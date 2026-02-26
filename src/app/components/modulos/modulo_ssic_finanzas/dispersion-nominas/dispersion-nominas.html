@@ -1,0 +1,2091 @@
+<bienvenido-component></bienvenido-component>
+<div id="vContent" class="marco" #vContent>
+  <div class="contenido">
+    <app-loader></app-loader>
+    <nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
+    <main class="contenidoPagina">
+      <div class="listas_ps revanecer">
+        <div class="lista-div lista-divNoFlex row">
+          <h4>{{'ordens_nominadisper' | translate}}</h4>
+          <div class="col-12" style="padding: 0;">
+            <div class="col-12 col-sm-3 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
+              <a class="btn btnGuardar btnRow btnBlueHead bg-blue-600" (click)="lista_gral_dispersion_mes();">
+                <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
+              </a>
+            </div>
+            <div class="col-12 col-sm-9 col-md-9 col-lg-10 col-xl-10 col-xxl-10"></div>
+          </div>
+
+          <p-tabs value="0" scrollable>
+            <p-tablist>
+              <p-tab value="0">{{'list_general' | translate}}</p-tab>
+              <p-tab value="1">{{'list_pend' | translate}}</p-tab>
+              <p-tab value="2">{{'list_lib' | translate}}</p-tab>
+              <p-tab value="3">{{'list_conc' | translate}}</p-tab>
+              <p-tab value="4">{{'pag_list' | translate}}</p-tab>
+              <p-tab value="5">trabajadores</p-tab>
+              <!--<p-tab value="6">{{'cancel_soli' | translate}}</p-tab>
+              <p-tab value="7">{{'advance_prepay' | translate}}</p-tab>
+              <p-tab value="8">{{'grap' | translate}}</p-tab>-->
+            </p-tablist>
+            <p-tabpanels>
+              <p-tabpanel value="0">
+                <p-table #odgen id="tabla_ord_disper_gral" [value]="ordenes_disper_general"
+                  [globalFilterFields]="searchPagoGeneral" showGridlines [resizableColumns]="true" [paginator]="true"
+                  [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+                  <ng-template #caption>
+                    <div class="flex"
+                      style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;"
+                      ngbDropdown>
+                      <a class="btn btn_extend"
+                        [ngClass]="indicadorOrdGral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'"
+                        style="margin-right:5px!important;" (click)="lista_gral_dispersion_mes();">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend"
+                        [ngClass]="indicadorOrdGral == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'"
+                        style="margin-right:5px!important;" (click)="lista_gral_dispersion_mes_ant();">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropBuyNotif" class="btn btn_extend"
+                        [ngClass]="indicadorOrdGral == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'"
+                        style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropBuyNotif"
+                        style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="disper_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="disper_otras_fechas" name="disper_otras_fechas"
+                            [(ngModel)]="rangoPeriodoNomOrd" appendTo="body" dateFormat="dd/mm/yy"
+                            placeholder="dd/mm/aaaa" selectionMode="range"
+                            (onSelect)="lista_gral_dispersion_periodo()" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend"
+                        [ngClass]="indicadorOrdGral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'"
+                        style="margin-right:5px!important;" (click)="lista_gral_dispersion_all_registros();">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text" (input)="odgen.filterGlobal($event.target.value, 'contains')"
+                          placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th rowspan="2" class="ultimo"></th>
+                      <th rowspan="2" class="ultimo"></th>
+                      <th rowspan="2" class="ultimo"></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="folio_ordenPago">folio&nbsp;<p-sortIcon
+                          field="folio_ordenPago" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_orden_pago">
+                        {{'fecha_cont_pay_order' | translate}}&nbsp;<p-sortIcon
+                          field="fecha_contabilizacion_orden_pago" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="factura_relacionada_string">{{'doc_ant' |
+                        translate}}&nbsp;<p-sortIcon field="factura_relacionada_string" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_doc_anterior">
+                        {{'fecha_cont_doc_ant' | translate}}&nbsp;<p-sortIcon
+                          field="fecha_contabilizacion_doc_anterior" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="orden_emisor_emp">{{'company_name' |
+                        translate}}&nbsp;<p-sortIcon field="orden_emisor_emp" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="autorizacion_pay">{{'autho_riza' |
+                        translate}}&nbsp;<p-sortIcon field="autorizacion_pay" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="fecha_autorizacion_pay">{{'date_autho_riza' |
+                        translate}}&nbsp;<p-sortIcon field="fecha_autorizacion_pay" /></th>
+                      <th colspan="11" pResizableColumn>{{'payed' | translate}}</th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
+                        pSortableColumn="importe_total_inicial">{{'total_refund' | translate}}&nbsp;<p-sortIcon
+                          field="importe_total_inicial" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
+                        pSortableColumn="importe_autorizado_inicial_format">{{'total_refund_auth' |
+                        translate}}&nbsp;<p-sortIcon field="importe_autorizado_inicial_format" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
+                        pSortableColumn="importe_autorizado_final">{{'total_refund_auth_converse' |
+                        translate}}&nbsp;<p-sortIcon field="importe_autorizado_final" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
+                        pSortableColumn="debe_format">DEBE&nbsp;<p-sortIcon field="debe_format" /></th>
+                    </tr>
+                    <tr>
+                      <th pResizableColumn pSortableColumn="pago_anticipado">{{'prepayment' |
+                        translate}}&nbsp;<p-sortIcon field="pago_anticipado" /></th>
+                      <th class="ultimo"></th>
+                      <th class="noneView"></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_folio">folio&nbsp;<p-sortIcon
+                          field="pago_realizado_folio" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_fecha_contabilizacion">{{'fecha_cont' |
+                        translate}}&nbsp;<p-sortIcon field="pago_realizado_fecha_contabilizacion" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_proveedor_name">{{'prov' |
+                        translate}}&nbsp;<p-sortIcon field="pago_realizado_proveedor_name" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_acreedor_name">{{'acree_name' |
+                        translate}}&nbsp;<p-sortIcon field="pago_realizado_acreedor_name" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_forma_pago_vinculada">{{'f_pago' |
+                        translate}}&nbsp;<p-sortIcon field="pago_realizado_forma_pago_vinculada" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_forma_metodo_pago_cfdi">{{'f_m_pago_cfdi' |
+                        translate}}&nbsp;<p-sortIcon field="pago_realizado_forma_metodo_pago_cfdi" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_monto">{{'total_import' |
+                        translate}}&nbsp;<p-sortIcon field="pago_realizado_monto" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_tipo_cambio">{{'mon_tipo_cambio' |
+                        translate}}&nbsp;<p-sortIcon field="pago_realizado_tipo_cambio" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_observaciones">{{'observ' |
+                        translate}}&nbsp;<p-sortIcon field="pago_realizado_observaciones" /></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-lPay>
+                    <tr>
+                      <td class="ultimo">
+                        <a class="btn bg-blue-600" [ngSwitch]="lPay.factura_relacionada_typo"
+                          [class.disabled]="lPay.factura_relacionada_typo === '---'"
+                          [attr.disabled]="lPay.factura_relacionada_typo === '---' ? true : null"
+                          [attr.aria-disabled]="lPay.factura_relacionada_typo === '---' ? 'true' : null"
+                          [attr.data-bs-toggle]="getModalToggle(lPay.factura_relacionada_typo)"
+                          [attr.data-bs-target]="getModalTarget(lPay.factura_relacionada_typo)"
+                          (click)="handleClick(lPay)">
+                          <i class="fa-solid fa-info"></i>
+                        </a>
+                      </td>
+                      <td class="ultimo">
+                        <a class="btn bg-red-700" [ngClass]="lPay.factura_relacionada_typo == '---' ? 'disabled' : ''"
+                          [attr.disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
+                          [attr.aria-disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
+                          [attr.target]="lPay.factura_relacionada_typo != '---' ? '_blank' : null"
+                          [attr.href]="lPay.factura_relacionada_typo != '---' ? (lPay.factura_relacionada_typo == 'compras' ? 'https://downloads.sos-mexico.com.mx/compras_pdf/'+lPay.factura_relacionada_token : 
+														(lPay.factura_relacionada_typo == 'ventas' ? 'https://downloads.sos-mexico.com.mx/ventas_pdf/'+lPay.factura_relacionada_token : 'https://downloads.sos-mexico.com.mx/reembolso_pdf/'+lPay.factura_relacionada_token)) : null">
+                          <i class="fa-solid fa-file-pdf"></i>
+                        </a>
+                      </td>
+                      <td class="ultimo">
+                        <a class="btn rounded-3" [ngClass]="auth_rechaz_ord_pago(lPay.token_ordenPago)"
+                          [attr.disabled]="lPay.orden_bloqueada || lPay.status_pago ? true : null"
+                          [attr.aria-disabled]="lPay.orden_bloqueada || lPay.status_pago ? true : null"
+                          (click)="!lPay.orden_bloqueada && !lPay.status_pago && (!lPay.autorizacion_pay ? autorizar_orden_pago(lPay.token_ordenPago,lPay.status_pago) : desautorizar_orden_pago(lPay.token_ordenPago,lPay.status_pago));">
+                          <i class="fa-solid" [ngClass]="!lPay.autorizacion_pay ? 'fa-file-shield' : 'fa-xmark'"></i>
+                        </a>
+                      </td>
+                      <td>{{lPay.folio_ordenPago}}</td>
+                      <td>{{lPay.fecha_contabilizacion_orden_pago}}</td>
+                      <td class="name">{{lPay.factura_relacionada_string}}</td>
+                      <td>{{lPay.fecha_contabilizacion_doc_anterior}}</td>
+                      <td>{{lPay.orden_emisor_emp}}</td>
+                      <!--<td>{{lPay.autorizacion__pay == true ? ['yes_auth' | translate] : ['not_auth' | translate]}}</td>-->
+                      <td>{{lPay.autorizacion_pay_text}}</td>
+                      <td>{{lPay.fecha_autorizacion_pay}}</td>
+                      <td class="td_importes">{{lPay.pago_anticipado}}</td>
+                      <td class="noneView">{{lPay.status_pago_date}}</td>
+
+                      <td class="ultimo">
+                        <p class="btn text-bg-success rounded-3" [ngClass]="lPay.status_pago == true ? 'disabled' : ''"
+                          [attr.disabled]="lPay.status_pago == true ? true : null"
+                          [attr.aria-disabled]="lPay.status_pago == true ? true : null"
+                          style="width: 100%!important;border-radius: 25px!important;padding: 3px;">
+                          <i class="fa-solid fa-check-double"></i>{{lPay.status_pago_date}}
+                        </p>
+                      </td>
+                      <td>{{lPay.pago_realizado_folio}}</td>
+                      <td>{{lPay.pago_realizado_fecha_contabilizacion}}</td>
+                      <td class="name">{{lPay.pago_realizado_proveedor_name}}</td>
+                      <td class="name">{{lPay.pago_realizado_acreedor_name}}</td>
+                      <td class="name">{{lPay.pago_realizado_forma_pago_vinculada}}</td>
+                      <td class="name">{{lPay.pago_realizado_forma_metodo_pago_cfdi}}</td>
+                      <td class="td_importes">{{lPay.pago_realizado_monto}}</td>
+                      <td class="td_importes">{{lPay.pago_realizado_tipo_cambio}}</td>
+                      <td class="name">{{lPay.pago_realizado_observaciones}}</td>
+
+                      <td class="td_importes">{{lPay.importe_total_inicial}}</td>
+                      <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
+                      <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
+                      <td class="td_importes">{{lPay.debe_format}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="25" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </p-tabpanel>
+              <p-tabpanel value="1">
+                <p-table #odpend id="tabla_ord_disper_pend" [value]="ordenes_disper_pendientes"
+                  [globalFilterFields]="searchPagoGeneral" showGridlines [resizableColumns]="true" [paginator]="true"
+                  [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+                  <ng-template #caption>
+                    <div class="flex"
+                      style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;"
+                      ngbDropdown>
+                      <!--(click)="abre_registrar_establecimiento();"-->
+                      <a class="btn btn_extend"
+                        [ngClass]="indicadorOrdPend == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'"
+                        style="margin-right:5px!important;" (click)="lista_dispersion_pend_mes();">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend"
+                        [ngClass]="indicadorOrdPend == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'"
+                        style="margin-right:5px!important;" (click)="lista_dispersion_pend_mes_ant();">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropNomPend" class="btn btn_extend"
+                        [ngClass]="indicadorOrdPend == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'"
+                        style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropNomPend"
+                        style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="disper_pend_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="disper_pend_otras_fechas" name="disper_pend_otras_fechas"
+                            [(ngModel)]="rangoPeriodoNomPendOrd" appendTo="body" dateFormat="dd/mm/yy"
+                            placeholder="dd/mm/aaaa" selectionMode="range"
+                            (onSelect)="lista_dispersion_pend_periodo()" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend"
+                        [ngClass]="indicadorOrdPend == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'"
+                        style="margin-right:5px!important;" (click)="lista_dispersion_pend_all_registros();">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text" (input)="odpend.filterGlobal($event.target.value, 'contains')"
+                          placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th rowspan="2" class="ultimo"></th>
+                      <th rowspan="2" class="ultimo"></th>
+                      <th rowspan="2" class="ultimo"></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="folio_ordenPago">folio&nbsp;<p-sortIcon
+                          field="folio_ordenPago" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_orden_pago">
+                        {{'fecha_cont_pay_order' | translate}}&nbsp;<p-sortIcon
+                          field="fecha_contabilizacion_orden_pago" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="factura_relacionada_string">{{'doc_ant' |
+                        translate}}&nbsp;<p-sortIcon field="factura_relacionada_string" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_doc_anterior">
+                        {{'fecha_cont_doc_ant' | translate}}&nbsp;<p-sortIcon
+                          field="fecha_contabilizacion_doc_anterior" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="orden_emisor_emp">{{'company_name' |
+                        translate}}&nbsp;<p-sortIcon field="orden_emisor_emp" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="autorizacion_pay">{{'autho_riza' |
+                        translate}}&nbsp;<p-sortIcon field="autorizacion_pay" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="fecha_autorizacion_pay">{{'date_autho_riza' |
+                        translate}}&nbsp;<p-sortIcon field="fecha_autorizacion_pay" /></th>
+                      <th colspan="11" pResizableColumn>{{'payed' | translate}}</th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
+                        pSortableColumn="importe_total_inicial">{{'total_refund' | translate}}&nbsp;<p-sortIcon
+                          field="importe_total_inicial" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
+                        pSortableColumn="importe_autorizado_inicial_format">{{'total_refund_auth' |
+                        translate}}&nbsp;<p-sortIcon field="importe_autorizado_inicial_format" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
+                        pSortableColumn="importe_autorizado_final">{{'total_refund_auth_converse' |
+                        translate}}&nbsp;<p-sortIcon field="importe_autorizado_final" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
+                        pSortableColumn="debe_format">DEBE&nbsp;<p-sortIcon field="debe_format" /></th>
+                    </tr>
+                    <tr>
+                      <th pResizableColumn pSortableColumn="pago_anticipado">{{'prepayment' |
+                        translate}}&nbsp;<p-sortIcon field="pago_anticipado" /></th>
+                      <th class="ultimo"></th>
+                      <th class="noneView"></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_folio">folio&nbsp;<p-sortIcon
+                          field="pago_realizado_folio" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_fecha_contabilizacion">{{'fecha_cont' |
+                        translate}}&nbsp;<p-sortIcon field="pago_realizado_fecha_contabilizacion" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_proveedor_name">{{'prov' |
+                        translate}}&nbsp;<p-sortIcon field="pago_realizado_proveedor_name" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_acreedor_name">{{'acree_name' |
+                        translate}}&nbsp;<p-sortIcon field="pago_realizado_acreedor_name" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_forma_pago_vinculada">{{'f_pago' |
+                        translate}}&nbsp;<p-sortIcon field="pago_realizado_forma_pago_vinculada" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_forma_metodo_pago_cfdi">{{'f_m_pago_cfdi' |
+                        translate}}&nbsp;<p-sortIcon field="pago_realizado_forma_metodo_pago_cfdi" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_monto">{{'total_import' |
+                        translate}}&nbsp;<p-sortIcon field="pago_realizado_monto" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_tipo_cambio">{{'mon_tipo_cambio' |
+                        translate}}&nbsp;<p-sortIcon field="pago_realizado_tipo_cambio" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_observaciones">{{'observ' |
+                        translate}}&nbsp;<p-sortIcon field="pago_realizado_observaciones" /></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-lPay>
+                    <tr>
+                      <td class="ultimo">
+                        <a class="btn bg-blue-600" [ngSwitch]="lPay.factura_relacionada_typo"
+                          [class.disabled]="lPay.factura_relacionada_typo === '---'"
+                          [attr.disabled]="lPay.factura_relacionada_typo === '---' ? true : null"
+                          [attr.aria-disabled]="lPay.factura_relacionada_typo === '---' ? 'true' : null"
+                          [attr.data-bs-toggle]="getModalToggle(lPay.factura_relacionada_typo)"
+                          [attr.data-bs-target]="getModalTarget(lPay.factura_relacionada_typo)"
+                          (click)="handleClick(lPay)">
+                          <i class="fa-solid fa-info"></i>
+                        </a>
+                      </td>
+                      <td class="ultimo">
+                        <a class="btn bg-red-700" [ngClass]="lPay.factura_relacionada_typo == '---' ? 'disabled' : ''"
+                          [attr.disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
+                          [attr.aria-disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
+                          [attr.target]="lPay.factura_relacionada_typo != '---' ? '_blank' : null"
+                          [attr.href]="lPay.factura_relacionada_typo != '---' ? (lPay.factura_relacionada_typo == 'compras' ? 'https://downloads.sos-mexico.com.mx/compras_pdf/'+lPay.factura_relacionada_token : 
+														(lPay.factura_relacionada_typo == 'ventas' ? 'https://downloads.sos-mexico.com.mx/ventas_pdf/'+lPay.factura_relacionada_token : 'https://downloads.sos-mexico.com.mx/reembolso_pdf/'+lPay.factura_relacionada_token)) : null">
+                          <i class="fa-solid fa-file-pdf"></i>
+                        </a>
+                      </td>
+                      <td class="ultimo">
+                        <a class="btn rounded-3" [ngClass]="auth_rechaz_ord_pago(lPay.token_ordenPago)"
+                          [attr.disabled]="lPay.orden_bloqueada || lPay.status_pago ? true : null"
+                          [attr.aria-disabled]="lPay.orden_bloqueada || lPay.status_pago ? true : null"
+                          (click)="!lPay.orden_bloqueada && !lPay.status_pago && (!lPay.autorizacion_pay ? autorizar_orden_pago(lPay.token_ordenPago,lPay.status_pago) : desautorizar_orden_pago(lPay.token_ordenPago,lPay.status_pago));">
+                          <i class="fa-solid" [ngClass]="!lPay.autorizacion_pay ? 'fa-file-shield' : 'fa-xmark'"></i>
+                        </a>
+                      </td>
+                      <td>{{lPay.folio_ordenPago}}</td>
+                      <td>{{lPay.fecha_contabilizacion_orden_pago}}</td>
+                      <td class="name">{{lPay.factura_relacionada_string}}</td>
+                      <td>{{lPay.fecha_contabilizacion_doc_anterior}}</td>
+                      <td>{{lPay.orden_emisor_emp}}</td>
+                      <!--<td>{{lPay.autorizacion__pay == true ? ['yes_auth' | translate] : ['not_auth' | translate]}}</td>-->
+                      <td>{{lPay.autorizacion_pay_text}}</td>
+                      <td>{{lPay.fecha_autorizacion_pay}}</td>
+                      <td class="td_importes">{{lPay.pago_anticipado}}</td>
+                      <td class="noneView">{{lPay.status_pago_date}}</td>
+
+                      <td class="ultimo">
+                        <p class="btn text-bg-success rounded-3" [ngClass]="lPay.status_pago == true ? 'disabled' : ''"
+                          [attr.disabled]="lPay.status_pago == true ? true : null"
+                          [attr.aria-disabled]="lPay.status_pago == true ? true : null"
+                          style="width: 100%!important;border-radius: 25px!important;padding: 3px;">
+                          <i class="fa-solid fa-check-double"></i>{{lPay.status_pago_date}}
+                        </p>
+                      </td>
+                      <td>{{lPay.pago_realizado_folio}}</td>
+                      <td>{{lPay.pago_realizado_fecha_contabilizacion}}</td>
+                      <td class="name">{{lPay.pago_realizado_proveedor_name}}</td>
+                      <td class="name">{{lPay.pago_realizado_acreedor_name}}</td>
+                      <td class="name">{{lPay.pago_realizado_forma_pago_vinculada}}</td>
+                      <td class="name">{{lPay.pago_realizado_forma_metodo_pago_cfdi}}</td>
+                      <td class="td_importes">{{lPay.pago_realizado_monto}}</td>
+                      <td class="td_importes">{{lPay.pago_realizado_tipo_cambio}}</td>
+                      <td class="name">{{lPay.pago_realizado_observaciones}}</td>
+
+                      <td class="td_importes">{{lPay.importe_total_inicial}}</td>
+                      <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
+                      <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
+                      <td class="td_importes">{{lPay.debe_format}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="25" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </p-tabpanel>
+              <p-tabpanel value="2">
+                <p-table #odliberadas id="tabla_ord_disper_lib" [value]="ordenes_disper_liberadas"
+                  [globalFilterFields]="searchPagoGeneral" showGridlines [resizableColumns]="true" [paginator]="true"
+                  [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+                  <ng-template #caption>
+                    <div class="flex"
+                      style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;"
+                      ngbDropdown>
+                      <!--(click)="abre_registrar_establecimiento();"-->
+                      <a class="btn btn_extend"
+                        [ngClass]="indicadorOrdLib == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'"
+                        style="margin-right:5px!important;" (click)="lista_dispersion_liberadas_mes();">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend"
+                        [ngClass]="indicadorOrdLib == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'"
+                        style="margin-right:5px!important;" (click)="lista_dispersion_liberadas_mes_ant();">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropNomLib" class="btn btn_extend"
+                        [ngClass]="indicadorOrdLib == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'"
+                        style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropNomLib"
+                        style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="disper_lib_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="disper_lib_otras_fechas" name="disper_lib_otras_fechas"
+                            [(ngModel)]="rangoPeriodoNomLibOrd" appendTo="body" dateFormat="dd/mm/yy"
+                            placeholder="dd/mm/aaaa" selectionMode="range"
+                            (onSelect)="lista_dispersion_liberadas_periodo()" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend"
+                        [ngClass]="indicadorOrdLib == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'"
+                        style="margin-right:5px!important;" (click)="lista_dispersion_liberadas_all_registros();">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text"
+                          (input)="odliberadas.filterGlobal($event.target.value, 'contains')"
+                          placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th rowspan="2" class="ultimo"></th>
+                      <th rowspan="2" class="ultimo"></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="folio_ordenPago">folio&nbsp;<p-sortIcon
+                          field="folio_ordenPago" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_orden_pago">
+                        {{'fecha_cont_pay_order' | translate}}&nbsp;<p-sortIcon
+                          field="fecha_contabilizacion_orden_pago" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="factura_relacionada_string">{{'doc_ant' |
+                        translate}}&nbsp;<p-sortIcon field="factura_relacionada_string" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_doc_anterior">
+                        {{'fecha_cont_doc_ant' | translate}}&nbsp;<p-sortIcon
+                          field="fecha_contabilizacion_doc_anterior" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="orden_emisor_emp">{{'company_name' |
+                        translate}}&nbsp;<p-sortIcon field="orden_emisor_emp" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="autorizacion_pay">{{'autho_riza' |
+                        translate}}&nbsp;<p-sortIcon field="autorizacion_pay" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="fecha_autorizacion_pay">{{'date_autho_riza' |
+                        translate}}&nbsp;<p-sortIcon field="fecha_autorizacion_pay" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="pago_anticipado">{{'prepayment' |
+                        translate}}&nbsp;<p-sortIcon field="pago_anticipado" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
+                        pSortableColumn="importe_total_inicial">{{'total_refund' | translate}}&nbsp;<p-sortIcon
+                          field="importe_total_inicial" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
+                        pSortableColumn="importe_autorizado_inicial_format">{{'total_refund_auth' |
+                        translate}}&nbsp;<p-sortIcon field="importe_autorizado_inicial_format" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
+                        pSortableColumn="importe_autorizado_final">{{'total_refund_auth_converse' |
+                        translate}}&nbsp;<p-sortIcon field="importe_autorizado_final" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
+                        pSortableColumn="debe_format">DEBE&nbsp;<p-sortIcon field="debe_format" /></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-lPay>
+                    <tr>
+                      <td class="td_selector">
+                        @switch (lPay.factura_relacionada_typo) {
+                        @case ('nominas') {
+                        <a class="btn btn_extend text-bg-success rounded-3" name="btnPagoNominasEfectivo"
+                          (click)="listar_pago_nomina_simple(lPay.token_ordenPago,lPay.factura_relacionada_token);">
+                          <i class="fa-solid fa-money-bill-wave"></i>&nbsp;{{'pay' | translate}}
+                        </a>
+                        }
+                        @case ('nominas_especie') {
+                        <a class="btn btn_extend text-bg-success rounded-3" name="btnPagoNominasEspecie"
+                          (click)="listar_pago_nomi_na_especie_simple(lPay.token_ordenPago,lPay.factura_relacionada_token);">
+                          <i class="fa-solid fa-money-bill-wave"></i>&nbsp;{{'pay' | translate}}
+                        </a>
+                        }
+                        @default {
+                        <p>Sin estatus compa.</p>
+                        }
+                        }
+                      </td>
+                      <td class="ultimo">
+                        <a class="btn bg-blue-600" [ngSwitch]="lPay.factura_relacionada_typo"
+                          [class.disabled]="lPay.factura_relacionada_typo === '---'"
+                          [attr.disabled]="lPay.factura_relacionada_typo === '---' ? true : null"
+                          [attr.aria-disabled]="lPay.factura_relacionada_typo === '---' ? 'true' : null"
+                          [attr.data-bs-toggle]="getModalToggle(lPay.factura_relacionada_typo)"
+                          [attr.data-bs-target]="getModalTarget(lPay.factura_relacionada_typo)"
+                          (click)="handleClick(lPay)">
+                          <i class="fa-solid fa-info"></i>
+                        </a>
+                      </td>
+                      <td>{{lPay.folio_ordenPago}}</td>
+                      <td>{{lPay.fecha_contabilizacion_orden_pago}}</td>
+                      <td>{{lPay.factura_relacionada_string}}</td>
+                      <td>{{lPay.fecha_contabilizacion_doc_anterior}}</td>
+                      <td>{{lPay.orden_emisor_emp}}</td>
+
+                      <td>{{lPay.autorizacion_pay ? ['yes_auth' | translate] : ['not_auth' | translate]}}</td>
+                      <td>{{lPay.fecha_autorizacion_pay}}</td>
+                      <td class="td_importes">{{lPay.pago_anticipado}}</td>
+                      <td class="td_importes">{{lPay.importe_total_inicial}}</td>
+                      <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
+                      <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
+                      <td class="td_importes">{{lPay.debe_format}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="25" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </p-tabpanel>
+              <p-tabpanel value="3">
+                <p-table #opconcluidas id="tabla_order_pago_list_concluidas" [value]="ordenes_disper_concluidas"
+                  [globalFilterFields]="searchPagoConcluidas" showGridlines [resizableColumns]="true" [paginator]="true"
+                  [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+                  <ng-template #caption>
+                    <div class="flex"
+                      style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;"
+                      ngbDropdown>
+                      <!--(click)="abre_registrar_establecimiento();"-->
+                      <a class="btn btn_extend"
+                        [ngClass]="indicadorOrdConc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'"
+                        style="margin-right:5px!important;" (click)="lista_dispersion_concluidas_mes();">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend"
+                        [ngClass]="indicadorOrdConc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'"
+                        style="margin-right:5px!important;" (click)="lista_dispersion_concluidas_mes_ant();">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropNomPend" class="btn btn_extend"
+                        [ngClass]="indicadorOrdConc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'"
+                        style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropNomPend"
+                        style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="ord_conc_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="ord_conc_otras_fechas" name="ord_conc_otras_fechas"
+                            [(ngModel)]="rangoPeriodoNomConcOrd" appendTo="body" dateFormat="dd/mm/yy"
+                            placeholder="dd/mm/aaaa" selectionMode="range"
+                            (onSelect)="lista_dispersion_concluidas_periodo()" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend"
+                        [ngClass]="indicadorOrdConc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'"
+                        style="margin-right:5px!important;" (click)="lista_dispersion_concluidas_all_registros();">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text"
+                          (input)="opconcluidas.filterGlobal($event.target.value, 'contains')"
+                          placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th rowspan="2" class="ultimo"></th>
+                      <th rowspan="2" class="ultimo"></th>
+                      <th rowspan="2" class="ultimo"></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="folio_ordenPago">folio&nbsp;<p-sortIcon
+                          field="folio_ordenPago" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_orden_pago">
+                        {{'fecha_cont_pay_order' | translate}}&nbsp;<p-sortIcon
+                          field="fecha_contabilizacion_orden_pago" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="factura_relacionada_string">{{'doc_ant' |
+                        translate}}&nbsp;<p-sortIcon field="factura_relacionada_string" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_doc_anterior">
+                        {{'fecha_cont_doc_ant' | translate}}&nbsp;<p-sortIcon
+                          field="fecha_contabilizacion_doc_anterior" /></th>
+
+                      <th colspan="3" pResizableColumn pSortableColumn="orden_emisor_personal_folio">{{'ter_cero' |
+                        translate}}&nbsp;<p-sortIcon field="orden_emisor_personal_folio" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="orden_emisor_emp">{{'company_name' |
+                        translate}}&nbsp;<p-sortIcon field="orden_emisor_emp" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="autorizacion_pay">{{'autho_riza' |
+                        translate}}&nbsp;<p-sortIcon field="autorizacion_pay" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="fecha_autorizacion_pay">{{'date_autho_riza' |
+                        translate}}&nbsp;<p-sortIcon field="fecha_autorizacion_pay" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="status_pago">{{'payed' |
+                        translate}}&nbsp;<p-sortIcon field="status_pago" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="pago_anticipado">{{'prepayment' |
+                        translate}}&nbsp;<p-sortIcon field="pago_anticipado" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
+                        pSortableColumn="importe_total_inicial">{{'total_refund' | translate}}&nbsp;<p-sortIcon
+                          field="importe_total_inicial" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
+                        pSortableColumn="importe_autorizado_inicial_format">{{'total_refund_auth' |
+                        translate}}&nbsp;<p-sortIcon field="importe_autorizado_inicial_format" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
+                        pSortableColumn="importe_autorizado_final">{{'total_refund_auth_converse' |
+                        translate}}&nbsp;<p-sortIcon field="importe_autorizado_final" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
+                        pSortableColumn="debe_format">DEBE&nbsp;<p-sortIcon field="debe_format" /></th>
+                    </tr>
+                    <tr>
+                      <th pResizableColumn pSortableColumn="orden_emisor_personal_folio">folio&nbsp;<p-sortIcon
+                          field="orden_emisor_personal_folio" /></th>
+                      <th pResizableColumn pSortableColumn="orden_emisor_personal_nombre">{{'name' |
+                        translate}}&nbsp;<p-sortIcon field="orden_emisor_personal_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="orden_emisor_personal_nombre_comercial">{{'comercial_name' |
+                        translate}}&nbsp;<p-sortIcon field="orden_emisor_personal_nombre_comercial" /></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-lPay>
+                    <tr>
+                      <td class="ultimo">
+                        <a class="btn bg-blue-600" [ngSwitch]="lPay.factura_relacionada_typo"
+                          [class.disabled]="lPay.factura_relacionada_typo === '---'"
+                          [attr.disabled]="lPay.factura_relacionada_typo === '---' ? true : null"
+                          [attr.aria-disabled]="lPay.factura_relacionada_typo === '---' ? 'true' : null"
+                          [attr.data-bs-toggle]="getModalToggle(lPay.factura_relacionada_typo)"
+                          [attr.data-bs-target]="getModalTarget(lPay.factura_relacionada_typo)"
+                          (click)="handleClick(lPay)">
+                          <i class="fa-solid fa-info"></i>
+                        </a>
+                      </td>
+                      <td class="ultimo">
+                        <a class="btn text-bg-success rounded-3" [ngClass]="lPay.status_pago ? 'disabled' : ''"
+                          [attr.disabled]="lPay.status_pago ? true : null"
+                          [attr.aria-disabled]="lPay.status_pago ? true : null"
+                          [attr.data-bs-toggle]="lPay.status_pago ? 'modal' : ''"
+                          [attr.data-bs-target]="lPay.status_pago ? '#modalEnviaEvidenciasPago' : ''">
+                          <i class="fa-solid fa-upload"></i>
+                        </a>
+                      </td>
+                      <td class="ultimo">
+                        <a class="btn text-bg-success rounded-3" [ngClass]="!lPay.status_pago ? 'disabled' : ''"
+                          [attr.data-bs-toggle]="lPay.status_pago ? 'modal' : ''"
+                          [attr.data-bs-target]="lPay.status_pago ? '#modalPagosRealizados' : ''"
+                          (click)="lPay.status_pago && orden_pago_pagos_realizados(lPay.token_ordenPago);">
+                          <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </a>
+                      </td>
+                      <td>{{lPay.folio_ordenPago}}</td>
+                      <td>{{lPay.fecha_contabilizacion_orden_pago}}</td>
+                      <td>{{lPay.factura_relacionada_string}}</td>
+                      <td>{{lPay.fecha_contabilizacion_doc_anterior}}</td>
+                      <td class="name">{{lPay.orden_emisor_personal_folio}}</td>
+                      <td class="name">{{lPay.orden_emisor_personal_nombre}}</td>
+                      <td class="name">{{lPay.orden_emisor_personal_nombre_comercial}}</td>
+                      <td>{{lPay.orden_emisor_emp}}</td>
+                      <td>{{lPay.autorizacion_pay ? ['yes_auth' | translate] : ['not_auth' | translate]}}</td>
+                      <td>{{lPay.fecha_autorizacion_pay}}</td>
+                      <td class="noneView">{{lPay.status_pago ? lPay.status_pago_date : ''}}</td>
+                      <td class="ultimo">
+                        <p class="btn btn_extend text-bg-success rounded-3"
+                          [ngClass]="!lPay.status_pago ? 'disabled' : ''"
+                          style="width: 100%!important;border-radius: 25px!important;padding: 3px;">
+                          <i class="fa-solid fa-check-double"></i>{{lPay.status_pago ? lPay.status_pago_date : ''}}
+                        </p>
+                      </td>
+                      <td class="td_importes">{{lPay.pago_anticipado}}</td>
+                      <td class="td_importes">{{lPay.importe_total_inicial}}</td>
+                      <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
+                      <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
+                      <td class="td_importes">{{lPay.debe_format}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="20" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </p-tabpanel>
+              <p-tabpanel value="4">
+                <p-table #lpagos_realizados id="pagos_done_lista_general" [value]="list_pagos_done_general"
+                  [globalFilterFields]="search_pagos_done" showGridlines [resizableColumns]="true" [paginator]="true"
+                  [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+                  <ng-template #caption>
+                    <div class="flex">
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text"
+                          (input)="lpagos_realizados.filterGlobal($event.target.value, 'contains')"
+                          placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th rowspan="2" class="ultimo"></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="folio_pagos">folio&nbsp;<p-sortIcon
+                          field="folio_pagos" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' |
+                        translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
+                      <th colspan="2">{{'doc_ant' | translate}}</th>
+                      <th colspan="3">status</th>
+
+                      <th rowspan="2" pResizableColumn pSortableColumn="medio_pago_vinculado">{{'f_pago' |
+                        translate}}&nbsp;<p-sortIcon field="medio_pago_vinculado" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="forma_metodo_pago_cfdi">{{'f_m_pago_cfdi' |
+                        translate}}&nbsp;<p-sortIcon field="forma_metodo_pago_cfdi" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="forma_metodo_pago_anticipos">medio de pago por
+                        anticipos&nbsp;<p-sortIcon field="forma_metodo_pago_anticipos" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="observacionesPago">{{'observ' |
+                        translate}}&nbsp;<p-sortIcon field="observacionesPago" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="p_moneda">{{'currency' |
+                        translate}}&nbsp;<p-sortIcon field="p_moneda" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="monto_pago_format">{{'total_import' |
+                        translate}}&nbsp;<p-sortIcon field="monto_pago_format" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="tipo_cambio_format">{{'mon_tipo_cambio' |
+                        translate}}&nbsp;<p-sortIcon field="tipo_cambio_format" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="monto_pago_resultant">{{'total_import_resultant'
+                        | translate}}&nbsp;<p-sortIcon field="monto_pago_resultant" /></th>
+                    </tr>
+                    <tr>
+                      <th pResizableColumn pSortableColumn="doc_anterior_folio">folio&nbsp;<p-sortIcon
+                          field="doc_anterior_folio" /></th>
+                      <th pResizableColumn pSortableColumn="doc_anterior_fecha_contabilizacion">{{'fecha_cont' |
+                        translate}}&nbsp;<p-sortIcon field="doc_anterior_fecha_contabilizacion" /></th>
+
+                      <th pResizableColumn pSortableColumn="pago_cancelado">status&nbsp;<p-sortIcon
+                          field="pago_cancelado" /></th>
+                      <th pResizableColumn pSortableColumn="pago_folio_cancelacion">folio&nbsp;<p-sortIcon
+                          field="pago_folio_cancelacion" /></th>
+                      <th pResizableColumn pSortableColumn="pago_fecha_contabilizacion_cancelacion">{{'fecha_cont' |
+                        translate}}&nbsp;<p-sortIcon field="pago_fecha_contabilizacion_cancelacion" /></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-payDone let-i="rowIndex">
+                    <tr>
+                      <td class="ultimo">
+                        <a class="btn text-bg-success rounded-3"
+                          (click)="pagos_realizados_desglose(payDone.token_pagos);">
+                          <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </a>
+                      </td>
+                      <td>{{payDone.folio_pagos}}</td>
+                      <td>{{payDone.fecha_contabilizacion}}</td>
+
+                      <td class="name">{{payDone.doc_anterior_folio}}</td>
+                      <td>{{payDone.doc_anterior_fecha_contabilizacion}}</td>
+
+                      <td class="name">{{(payDone.pago_cancelado ? 'canceled_reg' : 'approved_reg') | translate}}</td>
+                      <td class="name">{{payDone.pago_folio_cancelacion}}</td>
+                      <td>{{payDone.pago_fecha_contabilizacion_cancelacion}}</td>
+
+                      <td>{{payDone.medio_pago_vinculado}}</td>
+                      <td class="name">{{payDone.forma_metodo_pago_cfdi}}</td>
+                      <td [ngClass]="payDone.orden_factura_relacionada_typo == 'anticipos' ? 'name' : ''">
+                        {{payDone.orden_factura_relacionada_typo == 'anticipos' ? payDone.forma_pago_pago : ''}}</td>
+                      <td class="name">{{payDone.observacionesPago}}</td>
+                      <td>{{payDone.p_moneda}}</td>
+                      <td class="td_importes">{{payDone.monto_pago_format}}</td>
+                      <td class="td_importes">{{payDone.tipo_cambio_format}}</td>
+                      <td class="td_importes">{{payDone.monto_pago_resultant}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="16" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </p-tabpanel>
+              <p-tabpanel value="5">
+                <p-table #empleadosCat [value]="catalogo_trabajadores_list" showGridlines [resizableColumns]="true"
+                  [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+                  [rowsPerPageOptions]="[10,20,30,50,100]"
+                  [globalFilterFields]="['folio_empleado','paterno','materno','nombres','rfc','nomina','pagado','deuda']">
+                  <ng-template #caption>
+                    <div class="flex">
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text"
+                          (input)="empleadosCat.filterGlobal($event.target.value, 'contains')"
+                          placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th class="ultimo"></th>
+                      <th pResizableColumn pSortableColumn="folio_empleado">folio&nbsp;<p-sortIcon
+                          field="folio_empleado" /></th>
+                      <th pResizableColumn pSortableColumn="paterno">{{'surname' | translate}}&nbsp;<p-sortIcon
+                          field="paterno" /></th>
+                      <th pResizableColumn pSortableColumn="materno">{{'maternal_surname' | translate}}&nbsp;<p-sortIcon
+                          field="materno" /></th>
+                      <th pResizableColumn pSortableColumn="nombres">{{'personal_name' | translate}}&nbsp;<p-sortIcon
+                          field="nombres" /></th>
+                      <th pResizableColumn pSortableColumn="rfc">{{'rfc_company' | translate}}&nbsp;<p-sortIcon
+                          field="rfc" /></th>
+                      <th pResizableColumn pSortableColumn="nomina">N&oacute;mina acumulada&nbsp;<p-sortIcon
+                          field="nomina" /></th>
+                      <th pResizableColumn pSortableColumn="pagado">Monto dispersado&nbsp;<p-sortIcon field="pagado" />
+                      </th>
+                      <th pResizableColumn pSortableColumn="deuda">Monto por dispersar&nbsp;<p-sortIcon field="deuda" />
+                      </th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-worker>
+                    <tr>
+                      <td class="ultimo">
+                        <a class="btn bg-blue-600" (click)="verDetalleEmpleado(worker.token_empleado_vhum);">
+                          <i class="fa-solid fa-info"></i>
+                        </a>
+                      </td>
+                      <td>{{worker.folio_empleado}}</td>
+                      <td class="name">{{worker.paterno}}</td>
+                      <td class="name">{{worker.materno}}</td>
+                      <td class="name">{{worker.nombres}}</td>
+                      <td class="name">{{worker.rfc}}</td>
+                      <td class="td_importes">{{worker.nomina}}</td>
+                      <td class="td_importes">{{worker.pagado}}</td>
+                      <td class="td_importes">{{worker.deuda}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="9" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </p-tabpanel>
+              <!--<p-tabpanel value="6"></p-tabpanel>
+              <p-tabpanel value="7"></p-tabpanel>
+              <p-tabpanel value="8"></p-tabpanel>-->
+            </p-tabpanels>
+          </p-tabs>
+        </div>
+      </div>
+    </main>
+    <app-footer-inside></app-footer-inside>
+  </div>
+</div>
+
+<div class="modal fade bd-example-modal-lg" id="modalPagosRealizados" tabindex="-1"
+  aria-labelledby="modalPagosRealizadosLabel" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5 bg-blue-ModalTitle" id="modalPagosRealizadosLabel">Confirmaci&oacute;n de pago de
+          orden</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+          style="background-color: transparent !important;"></button>
+      </div>
+      <div class="modal-body">
+        <div class="card card_main col-12 row">
+          <h6 class="header-black">{{'reem' | translate}}</h6>
+          <p-table #tablePagosRealizadosList [value]="pagos_realizados_array"
+            [globalFilterFields]="['pagos_folio','pagos_fecha','pagos_fecha','pagos_monto','pagos_obser','pagos_persp','pagos_pauth','pagos_persa']"
+            dataKey="id" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
+            [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text"
+                    (input)="tablePagosRealizadosList.filterGlobal($event.target.value, 'contains')"
+                    placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th pResizableColumn pSortableColumn="pagos_folio">folio&nbsp;<p-sortIcon field="pagos_folio" /></th>
+                <th pResizableColumn pSortableColumn="pagos_fecha">{{'fecha_reg' | translate}}&nbsp;<p-sortIcon
+                    field="pagos_fecha" /></th>
+                <th pResizableColumn pSortableColumn="pagos_fecha">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon
+                    field="pagos_fecha" /></th>
+                <th pResizableColumn pSortableColumn="pagos_monto">Total&nbsp;<p-sortIcon field="pagos_monto" /></th>
+                <th pResizableColumn pSortableColumn="pagos_obser">{{'observ' | translate}}&nbsp;<p-sortIcon
+                    field="pagos_obser" /></th>
+                <th pResizableColumn pSortableColumn="pagos_persp">{{'observ' | translate}}&nbsp;<p-sortIcon
+                    field="pagos_persp" /></th>
+                <th pResizableColumn pSortableColumn="pagos_pauth">{{'observ' | translate}}&nbsp;<p-sortIcon
+                    field="pagos_pauth" /></th>
+                <th pResizableColumn pSortableColumn="pagos_persa">{{'observ' | translate}}&nbsp;<p-sortIcon
+                    field="pagos_persa" /></th>
+                <th class="ultimo">
+                  <p style="margin: 0!important;width: auto;border-radius: 25px;padding-left: 5px;padding-right: 5px;text-transform: math-auto;"
+                    class="btn btn_extend bg-indigo-600">
+                    <i class="fa-solid fa-file"
+                      style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>
+                    {{'files_uploaded' | translate}}
+                  </p>
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-prow>
+              <tr>
+                <td>{{prow.pagos_folio}}</td>
+                <td>{{prow.pagos_fecha}}</td>
+                <td>{{prow.pagos_fecha}}</td>
+                <td>{{prow.pagos_monto+" "+prow.pagos_monco}}</td>
+                <td>{{prow.pagos_obser}}</td>
+                <td>{{prow.pagos_persp}}</td>
+                <td>{{prow.pagos_pauth == true ? ['yes' | translate]+" "+prow.pagos_fauth : 'No'}}</td>
+                <td>{{prow.pagos_persa}}</td>
+                <td class="ultimo">
+                  <!--<button type="button" pButton icon="pi pi-chevron-down" (click)="verDocumentos(cancd)" [disabled]="cancd.anexos === 0"></button>-->
+                  <a class="btn btn_extend bg-indigo-600" [ngClass]="prow.pagos_anexos.length == 0 ? 'disabled' : ''"
+                    [attr.disabled]="prow.pagos_anexos.length == 0 ? true : null"
+                    [attr.aria-disabled]="prow.pagos_anexos.length == 0 ? true : null"
+                    (click)="prow.pagos_anexos.length > 0 && pagosRealizadosverDocs(prow);">
+                    <i class="fa-solid fa-angle-down"
+                      style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>
+                    {{'file_list_open' | translate}}
+                  </a>
+                </td>
+              </tr>
+              <tr *ngIf="prow === pagos_realizadosSeleccionadaDocs">
+                <td colspan="9">
+                  <p-table [value]="prow.pagos_anexos">
+                    <ng-template pTemplate="header">
+              <tr>
+                <th style="text-align: right;">Nombre del Documento</th>
+                <th class="ultimo"></th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-doc>
+              <tr>
+                <td style="text-align: right;">{{ doc.name_documento }}</td>
+                <td class="ultimo"><a class="btn btn_extend text-bg-primary rounded-4"
+                    (click)="viewDocumentoLink(doc.url_doc);"><i class="fa-solid fa-globe"></i></a></td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="2" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+          </td>
+          </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="9" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+          </p-table>
+        </div>
+      </div>
+      <div class="modal-footer"></div>
+    </div>
+  </div>
+</div>
+
+<p-dialog header="Confirmaci&oacute;n de pago de n&oacute;minas en efectivo"
+  [(visible)]="orden_pago_nomina_efectivo_ver" [modal]="true" [style]="{ width: '50rem' }"
+  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (orden_pago_nomina_efectivo_form) {
+  <form class="formRegistroPagoNominaEF" #formRegistroPagoNominaEF="ngForm" autocomplete="off"
+    name="formRegistroPagoNominaEF" enctype="multipart/form-data"
+    (ngSubmit)="validate_pago_for_nomina_efectivo && onSavePagoNominaEfectivo(formRegistroPagoNominaEF);">
+    <div class="col-12">
+      <div class="col-12 explain">
+        <h6 class="title">Deuda total</h6>
+        <h6 class="content">{{ordenPagoAdeudoNominaFormat()}}</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">Pago cubierto</h6>
+        <h6 class="content">${{pay_order_importe != 0 ? calculaTotalPagandoNomina() : '0.00'}}</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">Saldo</h6>
+        <h6 class="content">${{pay_order_importe != 0 ? calculaTotalNominaSaldo() : '0.00'}}</h6>
+      </div>
+
+      <div class="col-12 row" style="margin: 0!important;">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+          <label class="activeInput">{{'fecha_cont' | translate}}</label>
+          <input id="fechaContabilizacionPago" name="fechaContabilizacionCompra" type="date"
+            (change)="select_fecha_contabilizacion($event.target);">
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+          <label for="fechaAltaProd" class="activeInput">{{'mon_name' | translate}}</label>
+          <p-select [options]="catalogo_monedas_api" [(ngModel)]="pay_order_moneda_opcion"
+            name="pay_order_moneda_opcion" id="selectedMonedaCode" optionLabel="_filtro_busqueda" [filter]="true"
+            filterBy="_filtro_busqueda" [showClear]="true" [placeholder]="'opt_select' | translate"
+            class="w-full md:w-56" (onChange)="keyupMonedaPagoSave($event.value);">
+            <ng-template #selectedItem let-selectedOption>
+              <div class="flex items-center gap-2">
+                <div>{{selectedOption.code+" "+selectedOption.langEN}}</div>
+              </div>
+            </ng-template>
+            <ng-template let-mon #item>
+              <div class="flex items-center gap-2">
+                <div>{{mon.code+" "+mon.langEN}}</div>
+              </div>
+            </ng-template>
+          </p-select>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+          <label class="activeInput">{{'mon_tipo_cambio' | translate}}</label>
+          <input class="validate" [ngClass]="pay_order_moneda_code == emp_moneda_code ? 'disabled' : ''"
+            [attr.disabled]="pay_order_moneda_code == emp_moneda_code ? true : null"
+            [attr.aria-disabled]="pay_order_moneda_code == emp_moneda_code ? true : null"
+            [attr.value]="pay_order_moneda_code == emp_moneda_code ? '1.00' : ''" id="pagos_tipo_cambio" type="number"
+            min="1" max="100000000000000" (keyup)="editTipoCambio($event.target);">
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+          <label for="fechaAltaProd" class="activeInput">{{'f_pago' | translate}}</label>
+          <select id="pagos_forma_pago" class="browser-default"
+            [ngClass]="pay_order_moneda_code == '' ? 'disabled' : ''"
+            [attr.disabled]="pay_order_moneda_code == '' ? true : null"
+            [attr.aria-disabled]="pay_order_moneda_code == '' ? true : null"
+            (change)="pay_order_moneda_code != '' && selectFormaPagoSave($event.target);">
+            <option value="" disabled selected>{{'bus_car_por' | translate}}</option>
+            <option value="por-caja" *ngIf="listaCajasRegistradas.length > 0">por caja</option>
+            <option value="por-cuenta-bancaria" *ngIf="listaCuentasBancarias.length > 0">por cuenta bancaria</option>
+            <option value="por-monedero-electronico" *ngIf="listaCuentasMonederoElectronico.length > 0">por monedero
+              electr&oacute;nico</option>
+            <!--<option value="por-anticipos" *ngIf="proveedorAnticipoTotal > 0">por anticipos</option>
+						 <option value="por-saldos" *ngIf="ordenes_pago_listaProceso_prv_saldos_a_favor.length > 0">por saldos</option>-->
+          </select>
+        </div>
+      </div>
+
+      <div class="col-12" *ngIf="pay_order_forma_pago == 'por-caja'" style="margin-top: 5px!important;">
+        <div class="buscador row" style="margin-top: 10px!important">
+          <div class="content">
+            <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador btn-group lista_botones col" role="group"
+              aria-label="ejemplo">
+              <a class="btn btn_extend bg-indigo-600" (click)="showCajasRegistradas();">
+                <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
+              </a>
+            </div>
+          </div>
+        </div>
+        <p-table #opCajasLista [value]="listaCajasRegistradas" [globalFilterFields]="search_cajas_registradas"
+          dataKey="id" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
+          [rowsPerPageOptions]="[10,20,30,50,100]">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text" (input)="opCajasLista.filterGlobal($event.target.value, 'contains')"
+                  placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
+            </div>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th class="ultimo"></th>
+              <th pResizableColumn pSortableColumn="caja_folio">Caja&nbsp;<p-sortIcon field="caja_folio" /></th>
+              <th pResizableColumn pSortableColumn="establecimiento">Establecimiento&nbsp;<p-sortIcon
+                  field="establecimiento" /></th>
+              <th pResizableColumn pSortableColumn="salDoCaja">Saldo&nbsp;<p-sortIcon field="salDoCaja" /></th>
+              <th style="width: 200px!important;">Monto a aplicar</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-caj>
+            <tr>
+              <td>
+                <div class="form-check radio_check">
+                  <input class="form-check-input" type="checkbox" name="caja_select" [checked]="caj.select_for_pagos"
+                    (click)="selectCajaDisp($event.target,caj.token_caja);">
+                </div>
+              </td>
+              <td>{{caj.caja_folio+" "+caj.caja_alias}}</td>
+              <td>{{caj.establecimiento}}</td>
+              <td class="td_importes">{{caj.salDoCaja}}</td>
+              <td>
+                {{!caj.select_for_pagos ? '---' : ''}}
+                <input class="validate" name="monto_aplicar" *ngIf="caj.select_for_pagos" type="number"
+                  (input)="caj.select_for_pagos && importeByCaja($event.target,caj.token_caja);" [max]="caj.saldofloat"
+                  min="0" step="0.01" placeholder="Monto a aplicar" />
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="5" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+      <div class="col-12" *ngIf="pay_order_forma_pago == 'por-cuenta-bancaria'" style="margin-top: 5px!important;">
+        <div class="buscador row" style="margin-top: 10px!important">
+          <div class="content">
+            <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador btn-group lista_botones col" role="group"
+              aria-label="ejemplo">
+              <a class="btn btn_extend bg-indigo-600" (click)="getCuentasBancarias();">
+                <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
+              </a>
+            </div>
+          </div>
+        </div>
+        <p-table #tableCuentasBancarias [value]="listaCuentasBancarias"
+          [globalFilterFields]="[search_cuentas_bancarias]" dataKey="id" showGridlines [resizableColumns]="true"
+          [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text"
+                  (input)="tableCuentasBancarias.filterGlobal($event.target.value, 'contains')"
+                  placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
+            </div>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th class="ultimo"></th>
+              <th pResizableColumn pSortableColumn="folio_cuenta">folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
+              <th pResizableColumn pSortableColumn="banco_nombre_comercial">banco&nbsp;<p-sortIcon
+                  field="banco_nombre_comercial" /></th>
+              <th class="ultimo" pResizableColumn pSortableColumn="cuenta_bancaria">cuenta&nbsp;<p-sortIcon
+                  field="cuenta_bancaria" /></th>
+              <th pResizableColumn pSortableColumn="saldo_cuenta_format">Saldo&nbsp;<p-sortIcon
+                  field="saldo_cuenta_format" /></th>
+              <th style="width: 200px!important;">Monto a aplicar</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-cuent>
+            <tr>
+              <td>
+                <div class="form-check radio_check">
+                  <input class="form-check-input" type="checkbox" name="cuenta_bancaria_selected"
+                    [checked]="cuent.select_for_pagos" (click)="selectCuentaDisp($event.target,cuent.token_cuenta);">
+                </div>
+              </td>
+              <td>{{cuent.folio_cuenta}}</td>
+              <td>{{cuent.banco_clave+' '+cuent.banco_nombre_comercial}}</td>
+              <td>
+                <a class="btn btn_extend bg-blue-600" (click)="functCuentaNumber(cuent.token_cuenta);">
+                  {{cuent.cuenta_bancaria}}&nbsp;<i class="fa-solid"
+                    [ngClass]="cuent.cuenta_view ? 'fa-user-clock' : 'fa-eye'"></i>&nbsp;{{cuent.cuenta_view ? "
+                  "+cuent.cuenta_time : ""}}
+                </a>
+              </td>
+              <td class="td_importes">{{cuent.saldo_cuenta_format}}</td>
+              <td>
+                {{!cuent.select_for_pagos ? '---' : ''}}
+                <input class="validate" *ngIf="cuent.select_for_pagos" name="monto_aplicar" type="number"
+                  (input)="cuent.select_for_pagos && importeByCuenta($event.target,cuent.token_cuenta);"
+                  [max]="cuent.saldo_cuenta" min="0" step="0.01" placeholder="Monto a aplicar" />
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="6" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+      <div class="col-12" *ngIf="pay_order_forma_pago == 'por-monedero-electronico'" style="margin-top: 5px!important;">
+        <div class="buscador row" style="margin-top: 10px!important">
+          <div class="content">
+            <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador btn-group lista_botones col" role="group"
+              aria-label="ejemplo">
+              <a class="btn btn_extend bg-indigo-600" (click)="getMonederosElectronicos();">
+                <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
+              </a>
+            </div>
+          </div>
+        </div>
+        <p-table #tableCuentasMonElect [value]="listaCuentasMonederoElectronico"
+          [globalFilterFields]="search_cuentas_monedero_electronico" dataKey="id" showGridlines
+          [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text"
+                  (input)="tableCuentasMonElect.filterGlobal($event.target.value, 'contains')"
+                  placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
+            </div>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th class="ultimo"></th>
+              <th pResizableColumn pSortableColumn="folio_cuenta">Folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
+              <th pResizableColumn pSortableColumn="monedero">Monedero&nbsp;<p-sortIcon field="monedero" /></th>
+              <th pResizableColumn pSortableColumn="cuenta_frontend">Cuenta&nbsp;<p-sortIcon field="cuenta_frontend" />
+              </th>
+              <th pResizableColumn pSortableColumn="saldo_cuenta_format">Saldo&nbsp;<p-sortIcon
+                  field="saldo_cuenta_format" /></th>
+              <th style="width: 200px!important;">Monto a aplicar</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-monElect>
+            <tr>
+              <td>
+                <div class="form-check radio_check">
+                  <input class="form-check-input" type="checkbox" name="cuenta_bancaria_selected"
+                    [checked]="monElect.select_for_pagos"
+                    (click)="selectMonederoElectronicoDisp($event.target,monElect.token_cuentaMon);">
+                </div>
+              </td>
+              <td>{{monElect.folio_cuenta}}</td>
+              <td>{{monElect.monedero}}</td>
+              <td>{{monElect.cuenta_frontend}}</td>
+              <td class="td_importes">{{monElect.saldo_cuenta_format}}</td>
+              <td>
+                {{!monElect.select_for_pagos ? '---' : ''}}
+                <input class="validate" *ngIf="monElect.select_for_pagos" name="monto_aplicar" type="number"
+                  (input)="monElect.select_for_pagos && importeByMonedero($event.target,monElect.token_cuentaMon);"
+                  [max]="monElect.monto_real" min="0" step="0.01" placeholder="Monto a aplicar" />
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="6" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+
+      <div class="col-12" style="margin-top: 5px!important;">
+        <p-table #opListaProceso [value]="ordenes_pago_listaProceso" [globalFilterFields]="searchPagolistaProceso"
+          showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+          [rowsPerPageOptions]="[10,20,30,50,100]">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text" (input)="opListaProceso.filterGlobal($event.target.value, 'contains')"
+                  placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
+            </div>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th pSortableColumn="nomina_empleado_nombre">trabajador&nbsp;<p-sortIcon field="nomina_empleado_nombre" />
+              </th>
+              <th pSortableColumn="nomina_empleado_cbankCuenta">No. de cuenta&nbsp;<p-sortIcon
+                  field="nomina_empleado_cbankCuenta" /></th>
+              <th pSortableColumn="nomina_total_efectivo">total efectivo&nbsp;<p-sortIcon
+                  field="nomina_total_efectivo" /></th>
+              <th><i class="tiny material-icons">credit_card</i></th>
+              <th pResizableColumn pSortableColumn="debe_format">debe&nbsp;<p-sortIcon field="debe_format" /></th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-lNomRec>
+            <tr>
+              <td>{{lNomRec.nomina_empleado_nombre}}</td>
+              <td>{{lNomRec.nomina_empleado_cbankBancoNombre+" "+lNomRec.nomina_empleado_cbankCuenta}}</td>
+              <td class="td_importes">{{lNomRec.nomina_total_efectivo}}</td>
+              <td>
+                <input class="validate" name="importeOrdenPago" type="number"
+                  [ngClass]="pay_order_importe == 0 ? 'disabled' : ''" min="0" [max]="lNomRec.importe_restante"
+                  step="0.01" [attr.disabled]="pay_order_importe == 0 ? true : null"
+                  [attr.aria-disabled]="pay_order_importe == 0 ? true : null"
+                  (keyup)="pay_order_importe > 0 && keyupOrdenPImportePorPagar($event.target,lNomRec.token_nomina_recibo);">
+              </td>
+              <td>{{lNomRec.debe_format}}</td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="5" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+        <p-table [value]="ordenes_pago_listaProceso" dataKey="id" [resizableColumns]="true"
+          responsiveLayout="stack"><!--[paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30]" -->
+          <ng-template pTemplate="footer" class="footer_importes">
+            <tr>
+              <td class="td_importes" colspan="5"><strong class="row">
+                  <div class="col data_totales_cant">Total:&nbsp;${{pay_order_importe != 0 ? calculaTotalPagandoNomina()
+                    : '0.00'}}</div>
+                </strong></td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+      <div class="col-12 input-group" style="margin-bottom: 10px!important;">
+        <label class="activeInput">{{'observ' | translate}}</label>
+        <textarea id="pago_large_observ" class="validate" (keyup)="keyupObservacionPago($event.target);"></textarea>
+      </div>
+
+      <div class="col-12 field_file_drop">
+        <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedPagoOrden($event)"
+          (onFileOver)="fileOverPagoOrden($event)" (onFileLeave)="fileLeavePagoOrden($event)">
+          <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector"
+            style="display: flex;flex-wrap: wrap;flex-direction: column;align-items: center;align-content: center;justify-content: center;">
+            {{'load_files' | translate}}
+            <button type="button btn_load_file" (click)="openFileSelector()"
+              style="width: auto !important;height: 25px !important;color: #0782d0 !important;font-family: Arial, FontAwesome;background-color: transparent !important;border-radius: 25px;line-height: 20px;border: 1px solid;">
+              {{'browse_files' | translate}}
+            </button>
+          </ng-template>
+        </ngx-file-drop>
+        <table class="white centered" style="margin-top:5px!important;width: 100% !important;">
+          <thead>
+            <tr>
+              <th>{{'file' | translate}}</th>
+              <th class="ultimo"></th>
+            </tr>
+          </thead>
+          <tbody class="upload-name-style" *ngIf="filespayOrder.length != 0">
+            <tr *ngFor="let item of filespayOrder; index as i">
+              <td><strong>{{ item.relativePath }}</strong></td>
+              <td class="ultimo">
+                <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteAnexosPagoOrden(i);">
+                  <i class="fa-solid fa-xmark"></i>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="filespayOrder.length == 0">
+            <tr>
+              <td colspan="2">{{'no_rows' | translate}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+        <button class="btn btn_extend text-bg-success rounded-3"
+          [ngClass]="!validate_pago_for_nomina_efectivo ? 'disabled' : ''"
+          [attr.disabled]="!validate_pago_for_nomina_efectivo ? true : null"
+          [attr.aria-disabled]="!validate_pago_for_nomina_efectivo ? true : null">
+          <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+        </button>
+      </div>
+    </div>
+  </form>
+  }
+</p-dialog>
+
+<p-dialog header="Confirmaci&oacute;n de pago de n&oacute;minas en especie" [(visible)]="orden_pago_nomina_especie_ver"
+  [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+  [maximizable]="true">
+  @if (orden_pago_nomina_especie_form) {
+  <form class="formRegistroPagoESNomina" #formRegistroPagoESNomina="ngForm" autocomplete="off"
+    name="formRegistroPagoESNomina" enctype="multipart/form-data"
+    (ngSubmit)="validate_pago_for_nomina_especie && onSavePagoNominaEspecie(formRegistroPagoESNomina);">
+    <div class="col-12">
+      <div class="col-12 explain">
+        <h6 class="title">Deuda total</h6>
+        <h6 class="content">{{ordenPagoAdeudoNomiEspecieFormat()}}</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">Pago cubierto</h6>
+        <h6 class="content">${{pay_order_importe != 0 ? calculaTotalPagandoEspecieNomina() : '0.00'}}</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">Saldo</h6>
+        <h6 class="content">${{pay_order_importe != 0 ? calculaTotalEspecieNominaSaldo() : '0.00'}}</h6>
+      </div>
+
+      <div class="col-12 row" style="margin: 0!important;">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+          <label class="activeInput">{{'fecha_cont' | translate}}</label>
+          <input id="fechaContabilizacionPago" name="fechaContabilizacionCompra" type="date"
+            (change)="select_fecha_contabilizacion($event.target);">
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+          <label for="fechaAltaProd" class="activeInput">{{'mon_name' | translate}}</label>
+          <p-select [options]="catalogo_monedas_api" [(ngModel)]="pay_order_moneda_opcion"
+            name="pay_order_moneda_opcion" id="selectedMonedaCode" optionLabel="_filtro_busqueda" [filter]="true"
+            filterBy="_filtro_busqueda" [showClear]="true" [placeholder]="'opt_select' | translate"
+            class="w-full md:w-56" (onChange)="keyupMonedaPagoSave($event.value);">
+            <ng-template #selectedItem let-selectedOption>
+              <div class="flex items-center gap-2">
+                <div>{{selectedOption.code+" "+selectedOption.langEN}}</div>
+              </div>
+            </ng-template>
+            <ng-template let-mon #item>
+              <div class="flex items-center gap-2">
+                <div>{{mon.code+" "+mon.langEN}}</div>
+              </div>
+            </ng-template>
+          </p-select>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+          <label class="activeInput">{{'mon_tipo_cambio' | translate}}</label>
+          <input class="validate" [ngClass]="pay_order_moneda_code == emp_moneda_code ? 'disabled' : ''"
+            [attr.disabled]="pay_order_moneda_code == emp_moneda_code ? true : null"
+            [attr.aria-disabled]="pay_order_moneda_code == emp_moneda_code ? true : null"
+            [attr.value]="pay_order_moneda_code == emp_moneda_code ? '1.00' : ''" id="pagos_esp_tipo_cambio"
+            type="number" min="1" max="100000000000000" (keyup)="editTipoCambio($event.target);">
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+          <label for="fechaAltaProd" class="activeInput">{{'f_pago' | translate}}</label>
+          <select id="pagos_forma_pago" class="browser-default"
+            [ngClass]="pay_order_moneda_code == '' ? 'disabled' : ''"
+            [attr.disabled]="pay_order_moneda_code == '' ? true : null"
+            [attr.aria-disabled]="pay_order_moneda_code == '' ? true : null"
+            (change)="pay_order_moneda_code != '' && selectFormaPagoSave($event.target);">
+            <option value="" disabled selected>{{'bus_car_por' | translate}}</option>
+            <option value="por-caja" *ngIf="listaCajasRegistradas.length > 0">por caja</option>
+            <option value="por-cuenta-bancaria" *ngIf="listaCuentasBancarias.length > 0">por cuenta bancaria</option>
+            <option value="por-monedero-electronico" *ngIf="listaCuentasMonederoElectronico.length > 0">por monedero
+              electr&oacute;nico</option>
+            <!--<option value="por-anticipos" *ngIf="proveedorAnticipoTotal > 0">por anticipos</option>
+						 <option value="por-saldos" *ngIf="ordenes_pago_listaProceso_prv_saldos_a_favor.length > 0">por saldos</option>-->
+          </select>
+        </div>
+      </div>
+
+      <div class="col-12" *ngIf="pay_order_forma_pago == 'por-caja'" style="margin-top: 5px!important;">
+        <div class="buscador row" style="margin-top: 10px!important">
+          <div class="content">
+            <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador btn-group lista_botones col" role="group"
+              aria-label="ejemplo">
+              <a class="btn btn_extend bg-indigo-600" (click)="showCajasRegistradas();">
+                <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
+              </a>
+            </div>
+          </div>
+        </div>
+        <p-table #opEspCajasLista [value]="listaCajasRegistradas" [globalFilterFields]="search_cajas_registradas"
+          dataKey="id" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
+          [rowsPerPageOptions]="[10,20,30,50,100]">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text" (input)="opEspCajasLista.filterGlobal($event.target.value, 'contains')"
+                  placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
+            </div>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th class="ultimo"></th>
+              <th pResizableColumn pSortableColumn="caja_folio">Caja&nbsp;<p-sortIcon field="caja_folio" /></th>
+              <th pResizableColumn pSortableColumn="establecimiento">Establecimiento&nbsp;<p-sortIcon
+                  field="establecimiento" /></th>
+              <th pResizableColumn pSortableColumn="salDoCaja">Saldo&nbsp;<p-sortIcon field="salDoCaja" /></th>
+              <th style="width: 200px!important;">Monto a aplicar</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-caj>
+            <tr>
+              <td>
+                <div class="form-check radio_check">
+                  <input class="form-check-input" type="checkbox" name="caja_select" [checked]="caj.select_for_pagos"
+                    (click)="selectCajaDisp($event.target,caj.token_caja);">
+                </div>
+              </td>
+              <td>{{caj.caja_folio+" "+caj.caja_alias}}</td>
+              <td>{{caj.establecimiento}}</td>
+              <td class="td_importes">{{caj.salDoCaja}}</td>
+              <td>
+                {{!caj.select_for_pagos ? '---' : ''}}
+                <input class="validate" name="monto_aplicar" *ngIf="caj.select_for_pagos" type="number"
+                  (input)="caj.select_for_pagos && importeByCaja($event.target,caj.token_caja);" [max]="caj.saldofloat"
+                  min="0" step="0.01" placeholder="Monto a aplicar" />
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="5" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+      <div class="col-12" *ngIf="pay_order_forma_pago == 'por-cuenta-bancaria'" style="margin-top: 5px!important;">
+        <div class="buscador row" style="margin-top: 10px!important">
+          <div class="content">
+            <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador btn-group lista_botones col" role="group"
+              aria-label="ejemplo">
+              <a class="btn btn_extend bg-indigo-600" (click)="getCuentasBancarias();">
+                <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
+              </a>
+            </div>
+          </div>
+        </div>
+        <p-table #tableEspCuentasBancarias [value]="listaCuentasBancarias"
+          [globalFilterFields]="[search_cuentas_bancarias]" dataKey="id" showGridlines [resizableColumns]="true"
+          [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text"
+                  (input)="tableEspCuentasBancarias.filterGlobal($event.target.value, 'contains')"
+                  placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
+            </div>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th class="ultimo"></th>
+              <th pResizableColumn pSortableColumn="folio_cuenta">folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
+              <th pResizableColumn pSortableColumn="banco_nombre_comercial">banco&nbsp;<p-sortIcon
+                  field="banco_nombre_comercial" /></th>
+              <th class="ultimo" pResizableColumn pSortableColumn="cuenta_bancaria">cuenta&nbsp;<p-sortIcon
+                  field="cuenta_bancaria" /></th>
+              <th pResizableColumn pSortableColumn="saldo_cuenta_format">Saldo&nbsp;<p-sortIcon
+                  field="saldo_cuenta_format" /></th>
+              <th style="width: 200px!important;">Monto a aplicar</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-cuent>
+            <tr>
+              <td>
+                <div class="form-check radio_check">
+                  <input class="form-check-input" type="checkbox" name="cuenta_bancaria_selected"
+                    [checked]="cuent.select_for_pagos" (click)="selectCuentaDisp($event.target,cuent.token_cuenta);">
+                </div>
+              </td>
+              <td>{{cuent.folio_cuenta}}</td>
+              <td>{{cuent.banco_clave+' '+cuent.banco_nombre_comercial}}</td>
+              <td>
+                <a class="btn btn_extend bg-blue-600" (click)="functCuentaNumber(cuent.token_cuenta);">
+                  {{cuent.cuenta_bancaria}}&nbsp;<i class="fa-solid"
+                    [ngClass]="cuent.cuenta_view ? 'fa-user-clock' : 'fa-eye'"></i>&nbsp;{{cuent.cuenta_view ? "
+                  "+cuent.cuenta_time : ""}}
+                </a>
+              </td>
+              <td class="td_importes">{{cuent.saldo_cuenta_format}}</td>
+              <td>
+                {{!cuent.select_for_pagos ? '---' : ''}}
+                <input class="validate" *ngIf="cuent.select_for_pagos" name="monto_aplicar" type="number"
+                  (input)="cuent.select_for_pagos && importeByCuenta($event.target,cuent.token_cuenta);"
+                  [max]="cuent.saldo_cuenta" min="0" step="0.01" placeholder="Monto a aplicar" />
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="6" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+      <div class="col-12" *ngIf="pay_order_forma_pago == 'por-monedero-electronico'" style="margin-top: 5px!important;">
+        <div class="buscador row" style="margin-top: 10px!important">
+          <div class="content">
+            <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador btn-group lista_botones col" role="group"
+              aria-label="ejemplo">
+              <a class="btn btn_extend bg-indigo-600" (click)="getMonederosElectronicos();">
+                <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
+              </a>
+            </div>
+          </div>
+        </div>
+        <p-table #tableEspCuentasMonElect [value]="listaCuentasMonederoElectronico"
+          [globalFilterFields]="search_cuentas_monedero_electronico" dataKey="id" showGridlines
+          [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text"
+                  (input)="tableEspCuentasMonElect.filterGlobal($event.target.value, 'contains')"
+                  placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
+            </div>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th class="ultimo"></th>
+              <th pResizableColumn pSortableColumn="folio_cuenta">Folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
+              <th pResizableColumn pSortableColumn="monedero">Monedero&nbsp;<p-sortIcon field="monedero" /></th>
+              <th pResizableColumn pSortableColumn="cuenta_frontend">Cuenta&nbsp;<p-sortIcon field="cuenta_frontend" />
+              </th>
+              <th pResizableColumn pSortableColumn="saldo_cuenta_format">Saldo&nbsp;<p-sortIcon
+                  field="saldo_cuenta_format" /></th>
+              <th style="width: 200px!important;">Monto a aplicar</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-monElect>
+            <tr>
+              <td>
+                <div class="form-check radio_check">
+                  <input class="form-check-input" type="checkbox" name="cuenta_bancaria_selected"
+                    [checked]="monElect.select_for_pagos"
+                    (click)="selectMonederoElectronicoDisp($event.target,monElect.token_cuentaMon);">
+                </div>
+              </td>
+              <td>{{monElect.folio_cuenta}}</td>
+              <td>{{monElect.monedero}}</td>
+              <td>{{monElect.cuenta_frontend}}</td>
+              <td class="td_importes">{{monElect.saldo_cuenta_format}}</td>
+              <td>
+                {{!monElect.select_for_pagos ? '---' : ''}}
+                <input class="validate" *ngIf="monElect.select_for_pagos" name="monto_aplicar" type="number"
+                  (input)="monElect.select_for_pagos && importeByMonedero($event.target,monElect.token_cuentaMon);"
+                  [max]="monElect.monto_real" min="0" step="0.01" placeholder="Monto a aplicar" />
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="6" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+
+      <div class="col-12" style="margin-top: 5px!important;">
+        <p-table #opListaProceso [value]="ordenes_pago_listaProceso" [globalFilterFields]="searchPagolistaProceso"
+          showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+          [rowsPerPageOptions]="[10,20,30,50,100]">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text" (input)="opListaProceso.filterGlobal($event.target.value, 'contains')"
+                  placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
+            </div>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th pSortableColumn="nomina_empleado_nombre">trabajador&nbsp;<p-sortIcon field="nomina_empleado_nombre" />
+              </th>
+              <th pSortableColumn="nomina_empleado_cbankCuenta">No. de cuenta&nbsp;<p-sortIcon
+                  field="nomina_empleado_cbankCuenta" /></th>
+              <th pSortableColumn="nomina_total_en_especie">total en especie&nbsp;<p-sortIcon
+                  field="nomina_total_en_especie" /></th>
+              <th><i class="tiny material-icons">credit_card</i></th>
+              <th pResizableColumn pSortableColumn="debe_format">debe&nbsp;<p-sortIcon field="debe_format" /></th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-lPay>
+            <tr>
+              <td>{{lPay.nomina_empleado_nombre}}</td>
+              <td>{{lPay.nomina_empleado_cbankBancoNombre+" "+lPay.nomina_empleado_cbankCuenta}}</td>
+              <td class="td_importes">{{lPay.nomina_total_en_especie}}</td>
+              <td>
+                <input class="validate" name="importeOrdenPago" type="number"
+                  [ngClass]="pay_order_importe == 0 ? 'disabled' : ''" min="0" [max]="lPay.importe_restante" step="0.01"
+                  [attr.disabled]="pay_order_importe == 0 ? true : null"
+                  [attr.aria-disabled]="pay_order_importe == 0 ? true : null"
+                  (keyup)="pay_order_importe > 0 && keyupOrdenPImporteEspeciePorPagar($event.target,lPay.token_especie_desglose);">
+              </td>
+              <td>{{lPay.debe_format}}</td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="5" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+        <p-table [value]="ordenes_pago_listaProceso" dataKey="id" [resizableColumns]="true"
+          responsiveLayout="stack"><!--[paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30]" -->
+          <ng-template pTemplate="footer" class="footer_importes">
+            <tr>
+              <td class="td_importes" colspan="4"><strong class="row">
+                  <div class="col data_totales_cant">Total:&nbsp;${{pay_order_importe != 0 ?
+                    calculaTotalPagandoEspecieNomina() : '0.00'}}</div>
+                </strong></td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+      <div class="col-12 input-group" style="margin-bottom: 10px!important;">
+        <label class="activeInput">{{'observ' | translate}}</label>
+        <textarea id="pago_large_observ" class="validate" (keyup)="keyupObservacionPago($event.target);"></textarea>
+      </div>
+
+      <div class="col-12 field_file_drop">
+        <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedPagoOrden($event)"
+          (onFileOver)="fileOverPagoOrden($event)" (onFileLeave)="fileLeavePagoOrden($event)">
+          <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector"
+            style="display: flex;flex-wrap: wrap;flex-direction: column;align-items: center;align-content: center;justify-content: center;">
+            {{'load_files' | translate}}
+            <button type="button btn_load_file" (click)="openFileSelector()"
+              style="width: auto !important;height: 25px !important;color: #0782d0 !important;font-family: Arial, FontAwesome;background-color: transparent !important;border-radius: 25px;line-height: 20px;border: 1px solid;">
+              {{'browse_files' | translate}}
+            </button>
+          </ng-template>
+        </ngx-file-drop>
+        <table class="white centered" style="margin-top:5px!important;width: 100% !important;">
+          <thead>
+            <tr>
+              <th>{{'file' | translate}}</th>
+              <th class="ultimo"></th>
+            </tr>
+          </thead>
+          <tbody class="upload-name-style" *ngIf="filespayOrder.length != 0">
+            <tr *ngFor="let item of filespayOrder; index as i">
+              <td><strong>{{ item.relativePath }}</strong></td>
+              <td class="ultimo">
+                <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteAnexosPagoOrden(i);">
+                  <i class="fa-solid fa-xmark"></i>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="filespayOrder.length == 0">
+            <tr>
+              <td colspan="2">{{'no_rows' | translate}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+        <button class="btn btn_extend text-bg-success rounded-3"
+          [ngClass]="!validate_pago_for_nomina_especie ? 'disabled' : ''"
+          [attr.disabled]="!validate_pago_for_nomina_especie ? true : null"
+          [attr.aria-disabled]="!validate_pago_for_nomina_especie ? true : null">
+          <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+        </button>
+      </div>
+    </div>
+  </form>
+  }
+</p-dialog>
+
+<p-dialog header="Desglose de pagos realizados" [(visible)]="pago_desglose_ver" [modal]="true"
+  [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @for (info_pago of pago_desglose_info; track info_pago.id; let i = $index) {
+  <div class="col-12 explain">
+    <h6 class="title">Folio</h6>
+    <h6 class="content">{{info_pago.folio_pagos}}</h6>
+  </div>
+  <div class="col-12 explain">
+    <h6 class="title">{{'fecha_cont' | translate}}</h6>
+    <h6 class="content">{{info_pago.fecha_contabilizacion}}</h6>
+  </div>
+  <div class="col-12 explain">
+    <h6 class="title">{{'total_import' | translate}}</h6>
+    <h6 class="content">{{info_pago.monto_pago}}</h6>
+  </div>
+  <div class="col-12 explain">
+    <h6 class="title">{{'observ' | translate}}</h6>
+    <h6 class="content">{{info_pago.observacionesPago}}</h6>
+  </div>
+  <div class="col-12 explain">
+    <h6 class="title">{{'mon_tipo_cambio' | translate}}</h6>
+    <h6 class="content">{{info_pago.tipo_cambio}}</h6>
+  </div>
+  <div class="col-12 explain">
+    <h6 class="title">{{'mon_name' | translate}}</h6>
+    <h6 class="content">{{info_pago.p_moneda}}</h6>
+  </div>
+  <div class="col-12 explain" *ngIf="info_pago.medio_pago_vinculado != ''">
+    <h6 class="title">{{'f_pago' | translate}}</h6>
+    <h6 class="content">{{info_pago.medio_pago_vinculado}}</h6>
+  </div>
+  <div class="col-12 explain">
+    <h6 class="title">{{'f_m_pago_cfdi' | translate}}</h6>
+    <h6 class="content">{{info_pago.forma_metodo_pago_cfdi}}</h6>
+  </div>
+  <div class="col-12 explain" *ngIf="info_pago.proveedor_token != ''">
+    <h6 class="title">{{'prov' | translate}}</h6>
+    <h6 class="content">{{info_pago.proveedor_name}}</h6>
+  </div>
+  <div class="col-12 explain" *ngIf="info_pago.cliente_token != ''">
+    <h6 class="title">{{'kliente' | translate}}</h6>
+    <h6 class="content">{{info_pago.cliente_name}}</h6>
+  </div>
+  <div class="col-12 explain" *ngIf="info_pago.empleado_token != ''">
+    <h6 class="title">{{'employ' | translate}}</h6>
+    <h6 class="content">{{info_pago.empleado_name}}</h6>
+  </div>
+  <div class="col-12 explain" *ngIf="info_pago.acreedor_token != ''">
+    <h6 class="title">{{'acree_name' | translate}}</h6>
+    <h6 class="content">{{info_pago.acreedor_name}}</h6>
+  </div>
+  <div class="col-12 explain" *ngIf="info_pago.deudor_token != ''">
+    <h6 class="title">{{'deudor_name' | translate}}</h6>
+    <h6 class="content">{{info_pago.deudor_name}}</h6>
+  </div>
+  <div class="col-12 explain">
+    <h6 class="title">{{'autho_riza' | translate}}</h6>
+    <h6 class="content">{{info_pago.personal_pago_folio+" "+info_pago.personal_pago_name}}</h6>
+  </div>
+  <!--<div class="col-12 explain">
+			<h6 class="title">{{'autho_riza' | translate}}</h6>
+			<h6 class="content">{{info_pago.personal_autoriza_folio+" "+info_pago.personal_autoriza_name}}</h6>
+		</div>-->
+  <div class="col-12">
+    <div class="col-12 explain">
+      <h6 class="title">Ordenes de pago vinculadas</h6>
+    </div>
+    <p-table #opRelacionadasLista [value]="info_pago.ordenes_relacionadas_lista"
+      [globalFilterFields]="['factura_relacionada_typo','factura_relacionada_token','folio_ordenPago','fecha_contabilizacion_ordenPago','orden_emisor_personal',
+					'orden_emisor_emp','factura_relacionada_string','autorizacion_pay_text','fecha_autorizacion_pay','importe_total_inicial','importe_autorizado_inicial_format','importe_autorizado_final','debe_format']"
+      showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+      [rowsPerPageOptions]="[10,20,30,50,100]">
+      <ng-template #caption>
+        <div class="flex">
+          <p-iconfield iconPosition="left" class="ml-auto">
+            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+            <input pInputText type="text" (input)="opRelacionadasLista.filterGlobal($event.target.value, 'contains')"
+              placeholder="{{'bus_car' | translate}}" />
+          </p-iconfield>
+        </div>
+      </ng-template>
+      <ng-template #header>
+        <tr>
+          <th class="ultimo"></th>
+          <th>folio</th>
+          <th>{{'fecha_cont' | translate}}</th>
+          <th>{{'doc_ant' | translate}}</th>
+          <th>{{'autho_riza' | translate}}</th>
+          <th>{{'date_autho_riza' | translate}}</th>
+          <th style="padding-left: 5px;padding-right: 5px;">{{'total_refund' | translate}}</th>
+          <th style="padding-left: 5px;padding-right: 5px;">{{'total_refund_auth' | translate}}</th>
+          <th style="padding-left: 5px;padding-right: 5px;">{{'total_refund_auth_converse' | translate}}</th>
+          <th style="padding-left: 5px;padding-right: 5px;">DEBE</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-lPay>
+        <tr>
+          <td class="ultimo">
+            <a class="btn bg-red-700" [ngClass]="lPay.factura_relacionada_typo == '---' ? 'disabled' : ''"
+              [attr.disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
+              [attr.aria-disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
+              [attr.target]="lPay.factura_relacionada_typo != '---' ? '_blank' : null"
+              [attr.href]="lPay.factura_relacionada_typo != '---' ? (lPay.factura_relacionada_typo == 'compras' ? 'https://downloads.sos-mexico.com.mx/compras_pdf/'+lPay.factura_relacionada_token : 
+									(lPay.factura_relacionada_typo == 'ventas' ? 'https://downloads.sos-mexico.com.mx/ventas_pdf/'+lPay.factura_relacionada_token : 'https://downloads.sos-mexico.com.mx/reembolso_pdf/'+lPay.factura_relacionada_token)) : null">
+              <i class="fa-solid fa-file-pdf"></i>
+            </a>
+          </td>
+          <td>{{lPay.folio_ordenPago}}</td>
+          <td>{{lPay.factura_relacionada_string}}</td>
+          <td>{{lPay.autorizacion_pay_text}}</td>
+          <td>{{lPay.fecha_autorizacion_pay}}</td>
+          <td class="td_importes">{{lPay.importe_total_inicial}}</td>
+          <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
+          <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
+          <td class="td_importes">{{lPay.debe_format}}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="9" class="text-center py-4">
+            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+              {{'no_rows' | translate}}
+            </p>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <div class="col-12">
+    <div class="col-12 explain">
+      <h6 class="title">Movimientos de pago</h6>
+    </div>
+    <p-table #opDesglosePagosMedio [value]="info_pago.desglose_pagos_medio" showGridlines [resizableColumns]="true"
+      [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+      [globalFilterFields]="['folio_movimiento','movimiento_tipo','movimiento_folio','movimiento_name','monto_aplicado']"
+      [rowsPerPageOptions]="[10,20,30,50,100]">
+      <ng-template #caption>
+        <div class="flex">
+          <p-iconfield iconPosition="left" class="ml-auto">
+            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+            <input pInputText type="text" (input)="opDesglosePagosMedio.filterGlobal($event.target.value, 'contains')"
+              placeholder="{{'bus_car' | translate}}" />
+          </p-iconfield>
+        </div>
+      </ng-template>
+      <ng-template #header>
+        <tr>
+          <th pResizableColumn pSortableColumn="folio_movimiento">folio&nbsp;<p-sortIcon field="folio_movimiento" />
+          </th>
+          <th pResizableColumn pSortableColumn="movimiento_tipo">Cuenta&nbsp;<p-sortIcon field="movimiento_tipo" /></th>
+          <th pResizableColumn pSortableColumn="movimiento_monto">{{'total_import' | translate}}&nbsp;<p-sortIcon
+              field="movimiento_monto" /></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-lMov>
+        <tr>
+          <td>{{lMov.folio_movimiento}}</td>
+          <td>{{lMov.movimiento_tipo+" "+lMov.movimiento_folio+" "+lMov.movimiento_name}}</td>
+          <td class="td_importes">{{lMov.monto_aplicado}}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="3" class="text-center py-4">
+            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+              {{'no_rows' | translate}}
+            </p>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+  } @empty {
+  <div>No hay elementos</div>
+  }
+</p-dialog>
+
+<p-dialog header="Informaci&oacute;n del trabajador" [(visible)]="trabajador_detail_ver" [modal]="true"
+  [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @for (trab_info of trabajador_detail; track trab_info.id; let i = $index) {
+  <div class="col-12 explain">
+    <h6 class="title">Folio</h6>
+    <h6 class="content">{{trab_info.folio_empleado}}</h6>
+  </div>
+  @if (trab_info.rfc != '') {
+  <div class="col-12 explain">
+    <h6 class="title">RFC con Homoclave</h6>
+    <h6 class="content">{{trab_info.rfc}}</h6>
+  </div>
+  }
+  <div class="col-12 explain">
+    <h6 class="title">Nombre</h6>
+    <h6 class="content">{{trab_info.nombre_completo}}</h6>
+  </div>
+  @if (trab_info.cuenta_contable) {
+  <div class="col-12 explain">
+    <h6 class="title">Cuenta contable</h6>
+    <h6 class="content">{{trab_info.cuenta_contable}}</h6>
+  </div>
+  }
+  <div class="col-12 explain">
+    <h6 class="title">Monto por dispersar</h6>
+    <h6 class="content">{{trab_info.acr_total_saldo}}</h6>
+  </div>
+  <div class="col-12" style="padding: 0!important;margin-top: 5px!important;">
+    <div class="col-12 explain">
+      <h6 class="title">Desglose de pagos</h6>
+    </div>
+    <!--<th pResizableColumn pSortableColumn="nomina">N&oacute;mina acumulada&nbsp;<p-sortIcon field="nomina"/></th>
+      <th pResizableColumn pSortableColumn="pagado">Monto dispersado&nbsp;<p-sortIcon field="pagado"/></th>
+      <th pResizableColumn pSortableColumn="deuda">Monto por dispersar&nbsp;<p-sortIcon field="deuda"/></th>-->
+    <p-table #acrEstCuenta [value]="trab_info.estado_de_cuenta" [tableStyle]="{ 'min-width': '50rem' }"
+      [globalFilterFields]="[search_acreedor_estado_de_cuenta]">
+      <ng-template #caption>
+        <div class="flex"
+          style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
+          <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="margin-right:5px!important;"
+            (click)="descarga_excel_trab_estado_cuenta(trab_info.estado_de_cuenta);">descargar
+            <i class="fa-solid fa-file-excel"></i>
+          </a>
+          <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
+            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+            <input pInputText type="text" (input)="acrEstCuenta.filterGlobal($event.target.value, 'contains')"
+              placeholder="{{'bus_car' | translate}}" />
+          </p-iconfield>
+        </div>
+      </ng-template>
+      <ng-template #header>
+        <tr>
+          <th pResizableColumn pSortableColumn="folio_pagos">folio&nbsp;<p-sortIcon field="folio_pagos" /></th>
+          <th pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon
+              field="fecha_contabilizacion" /></th>
+          <th pResizableColumn pSortableColumn="cancelacion_doc_anterior">{{'doc_ant' | translate}}&nbsp;<p-sortIcon
+              field="cancelacion_doc_anterior" /></th>
+          <th pResizableColumn pSortableColumn="forma_pago_vinculada">{{'f_pago' | translate}}&nbsp;<p-sortIcon
+              field="forma_pago_vinculada" /></th>
+          <th pResizableColumn pSortableColumn="forma_pago_cfdi">{{'f_m_pago_cfdi' | translate}}&nbsp;<p-sortIcon
+              field="forma_pago_cfdi" /></th>
+          <th pResizableColumn pSortableColumn="observacionesPago">{{'observ' | translate}}&nbsp;<p-sortIcon
+              field="observacionesPago" /></th>
+          <th pResizableColumn pSortableColumn="monto_pago">{{'total_import' | translate}}&nbsp;<p-sortIcon
+              field="monto_pago" /></th>
+          <th pResizableColumn pSortableColumn="tipo_cambio_movimiento">{{'mon_tipo_cambio' |
+            translate}}&nbsp;<p-sortIcon field="tipo_cambio_movimiento" /></th>
+          <th pResizableColumn pSortableColumn="estado_cuenta_debe_format">debe&nbsp;(+)&nbsp;<p-sortIcon
+              field="estado_cuenta_debe_format" /></th>
+          <th pResizableColumn pSortableColumn="estado_cuenta_haber_format">haber&nbsp;(-)&nbsp;<p-sortIcon
+              field="estado_cuenta_haber_format" /></th>
+          <th pResizableColumn pSortableColumn="estado_cuenta_saldo_format">saldo&nbsp;(=)&nbsp;<p-sortIcon
+              field="estado_cuenta_saldo_format" /></th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-payDone let-i="rowIndex">
+        <tr>
+          <td>{{payDone.tipo_registro_e_cuenta == 'PAGO' ? payDone.pago_folio : (payDone.tipo_registro_e_cuenta ==
+            'CANCELACION' ? payDone.cancelacion_folio : (payDone.tipo_registro_e_cuenta == 'NOMINA' ?
+            payDone.nomina_folio : payDone.especie_folio))}}</td>
+          <td>{{payDone.fecha_contabilizacion}}</td>
+          <td>{{payDone.cancelacion_doc_anterior}}</td>
+          <td>{{payDone.forma_pago_vinculada}}</td>
+          <td>{{payDone.forma_pago_cfdi+" / "+payDone.metodo_pago_cfdi}}</td>
+          <td>{{payDone.observacionesPago}}</td>
+          <td class="td_importes">{{payDone.monto_pago}}</td>
+          <td class="td_importes">{{payDone.tipo_cambio_movimiento}}</td>
+          <td class="td_importes">{{payDone.estado_cuenta_debe_format}}</td>
+          <td class="td_importes">{{payDone.estado_cuenta_haber_format}}</td>
+          <td class="td_importes">{{payDone.estado_cuenta_saldo_format}}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="11" class="text-center py-4">
+            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+              {{'no_rows' | translate}}
+            </p>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="footer">
+        <tr>
+          <td class="td_importes" colspan="8"><strong>Totales</strong></td>
+          <td class="td_importes"><strong>{{trab_info.acr_total_debe}} <!--{{ totalDebe | currency:'MXN':'symbol' }}-->
+            </strong></td>
+          <td class="td_importes"><strong>{{trab_info.acr_total_haber}}
+              <!--{{ totalHaber | currency:'MXN':'symbol' }}--> </strong></td>
+          <td class="td_importes"><strong>{{trab_info.acr_total_saldo}}
+              <!--{{ totalSaldo | currency:'MXN':'symbol' }}--> </strong></td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+  } @empty {
+  <div>No hay elementos</div>
+  }
+</p-dialog>

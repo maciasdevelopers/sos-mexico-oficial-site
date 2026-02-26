@@ -1,0 +1,775 @@
+<bienvenido-component></bienvenido-component>
+<div id="vContent" class="marco" #vContent>
+	<div class="contenido">
+		<app-loader></app-loader>
+		<nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
+		<div class="contenidoPagina">
+			<div class="listas_ps revanecer">
+				<div class="fmAlta lista-divNoFlex row">
+					<h4>REGISTRO DE CLIENTES</h4>
+
+					<div class="col-12">
+						<div class="btn-group lista_botones col" role="group" aria-label="Basic example">
+							<a class="btn btn_extend bg-indigo-600" routerLink="../catalogodeclientes"><i class="fa-solid fa-rectangle-list"></i>&nbsp;Ver cat&aacute;logo de clientes</a>
+						</div>
+					</div>
+
+					<div class="form data-reg row"><!-- noneView-->
+						<div *ngIf="validateFoundClient == false" class="col-12 row" style="padding: 0;margin-bottom: 20px !important;">
+							<div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 fase_uno_nac">
+								<div class="card card_fase_uno row">
+									<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 seccion_logo_tipo" style="padding: 0;">
+										<img src="../assets/images/mx_logo.png">
+									</div>
+									<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 seccion_form">
+										<div class="col-12">
+											<h6 class="header_text">cliente nacional</h6>
+											<ul class="list-group list_opciones">
+												<li id="nacFisBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'nacional','clientFisica','nacFisBtn');especificacionesInputRfcClient();"><i class="fa-solid fa-person"></i>Persona f&iacute;sica</li>
+												<li id="nacMorBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'nacional','clientMoral','nacMorBtn');especificacionesInputRfcClient();"><i class="fa-solid fa-people-group"></i>Persona moral</li>
+											</ul>
+										</div>
+										<div class="col-12 formulario_verificacion">
+											<div class="col-12" style="padding:0!important;">
+												<div class="input-group rfcMayus" *ngIf="clientModelo.tipoClient == '' || clientModelo.tipoClient == 'extranjero' || clientModelo.subtipoClient == ''">
+													<label for="first_name" class="activeInput">Escriba su rfc con Homoclave</label>
+													<input id="verif_rfcClient" class="validate" name="verif_rfcClientMx" type="text" placeholder="Ej. ABCD000000XXX" disabled>
+												</div>
+												<div class="input-group rfcMayus" *ngIf="clientModelo.tipoClient != '' && clientModelo.tipoClient == 'nacional' && clientModelo.subtipoClient != '' && clientModelo.subtipoClient == 'clientFisica'">
+													<label for="first_name" class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
+													<input id="verif_rfcClient" class="verif_rfc validate inputWthPass" name="verif_rfcClientMx" type="text" autocomplete="off" data-length="13" placeholder="Ej. ABCD000000XXX" maxlength="13" (keyup)="keyupverif_rfcClient($event.target);">
+												</div>
+												<div class="input-group rfcMayus" *ngIf="clientModelo.tipoClient != '' && clientModelo.tipoClient == 'nacional' && clientModelo.subtipoClient != '' && clientModelo.subtipoClient == 'clientMoral'">
+													<label for="first_name" class="activeInput">Escriba su rfc con Homoclave (12 caracteres)</label>
+													<input id="verif_rfcClient" class="verif_rfc validate inputWthPass" name="verif_rfcClientMx" type="text" autocomplete="off" data-length="12" placeholder="Ej. ABC000000XXX" maxlength="12" (keyup)="keyupverif_rfcClient($event.target);">
+												</div>
+											</div>
+											<div class="col-12" style="padding:0!important;">
+												<div class="input-group rfcMayus">
+													<label for="txtMaternoPF_reg"class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente</label>
+													<input id="verifNameCliente_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" [disabled]="clientModelo.tipoClient == '' || clientModelo.tipoClient == 'extranjero' || clientModelo.subtipoClient == '' || clientModelo.rfc == ''"
+														(keyup)="checkNombreClient($event.target);">
+												</div>
+											</div>
+											<div class="col-12 row" style="padding:0!important;">
+												<div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
+												<div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="margin-top: 3px!important;margin-bottom: 3px!important;padding:0!important;">
+													<a class="btn btn_extend bg-blue-300" style="width: 100%!important;"
+														*ngIf="clientModelo.tipoClient == '' || clientModelo.tipoClient == 'extranjero' || clientModelo.subtipoClient == '' || clientModelo.rfc == '' || clientModelo.name_client == ''" disabled>Verificar RFC</a>
+													<a class="btn btn_extend bg-blue-300" style="width: 100%!important;"
+														*ngIf="clientModelo.tipoClient != '' && clientModelo.tipoClient == 'nacional' && clientModelo.subtipoClient != '' && clientModelo.name_client != '' && clientModelo.rfc != ''" (click)="funtcBuscaClientDBNac();" id="btnBuscaClientDB">Verificar RFC</a>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 fase_uno_ext">
+								<div class="card card_fase_uno row">
+									<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 seccion_logo_tipo" style="padding: 0;">
+										<i class="fa-solid fa-globe"></i>
+									</div>
+									<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 seccion_form">
+										<h6 class="header_text">cliente extranjero</h6>
+										<ul class="list-group list_opciones">
+											<li id="extFisBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'extranjero','clientFisica','extFisBtn');especificacionesInputRfcClient();"><i class="fa-solid fa-person"></i>Persona f&iacute;sica</li>
+											<li id="extMorBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'extranjero','clientMoral','extMorBtn');especificacionesInputRfcClient();"><i class="fa-solid fa-people-group"></i>Persona moral</li>
+										</ul>
+										<div class="col-12 formulario_verificacion">
+											<div class="col-12" style="padding:0!important;">
+												<div class="input-group rfcMayus"> <!-- *ngIf="clientModelo.tipoClient != '' && clientModelo.tipoClient == 'extranjero' && clientModelo.subtipoClient != '' && clientModelo.subtipoClient == 'clientMoral'"-->
+													<label for="first_name" class="activeInput">Escriba su rfc con Homoclave</label>
+													<input id="verif_rfcClient" class="verif_rfc validate" [ngClass]="validaExtseleccion() ? 'disabled' : ''" [attr.disabled]="validaExtseleccion() ? true : null" [attr.aria-disabled]="validaExtseleccion() ? true : null" 
+														name="verif_rfcClientExt" autocomplete="off" type="text" [placeholder]="clientModelo.subtipoClient == 'clientFisica' ? 'Ej. ABCD000000XXX' : 'Ej. ABC000000XXX'" [attr.data-length]="clientModelo.subtipoClient == 'clientFisica' ? 13 : 12" 
+														[attr.maxlength]="clientModelo.subtipoClient == 'clientFisica' ? 13 : 12" (keyup)="!validaExtseleccion() && keyupverif_rfcExtClient($event.target);">
+												</div>
+												<div class="input-group rfcMayus">
+													<label for="first_name" class="activeInput">Escriba Tax ID del cliente</label>
+													<input id="verif_idTaxClient" class="verif_rfc validate" name="verif_rfcClientMx" type="text" [disabled]="clientModelo.tipoClient == '' || clientModelo.tipoClient == 'nacional' || clientModelo.subtipoClient == ''" minlength="9" maxlength="40" autocomplete="off" (keyup)="keyupverif_TaxIdClient($event.target);">
+												</div>
+											</div>
+											<div class="col-12" style="padding:0!important;">
+												<div class="input-group rfcMayus">
+													<label for="txtMaternoPF_reg"class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente</label>
+													<input class="validate" name="verifRfcMaterno" type="text" autocomplete="off" [disabled]="clientModelo.tipoClient == '' || clientModelo.tipoClient == 'nacional' || clientModelo.subtipoClient == '' || clientModelo.rfc == ''"
+														(keyup)="checkNombreClient($event.target);" id="verifNameClienteExt_reg">
+												</div>
+											</div>
+											<div class="col-12 row" style="padding:0!important;">
+												<div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
+												<div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="margin-top: 3px!important;margin-bottom: 3px!important;padding:0!important;">
+													<a class="btn btn_extend bg-blue-300" style="width: 100%!important;"
+														*ngIf="clientModelo.tipoClient == '' || clientModelo.tipoClient == 'nacional' || clientModelo.subtipoClient == '' || clientModelo.rfc == '' || clientModelo.name_client == ''" disabled>Verificar RFC</a>
+													<a class="btn btn_extend bg-blue-300" style="width: 100%!important;"
+														*ngIf="clientModelo.tipoClient != '' && clientModelo.tipoClient == 'extranjero' && clientModelo.subtipoClient != '' && clientModelo.name_client != '' && clientModelo.rfc != ''" (click)="funtcBuscaClientDBExt();" id="btnBuscaClientDB">Verificar RFC</a>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div *ngIf="validateFoundClient == true" class="col-12" style="border-top: solid 1px lightgray!important;padding: 0 !important;"><!--*ngIf="validateFoundClient == true" -->
+							<form method="post" class="frmAddClient" id="frmAddClient" name="frmAddClient" enctype="multipart/form-data">
+								<div class="data-reg row">
+									<div class="col-12 row" style="padding: 0;">
+										<div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+											<h6 class="title">Clasificaci&oacute;n del cliente</h6>
+											<h6 class="content" *ngIf="vSubClasificacionClient == 'clientFisica'">Persona f&iacute;sica</h6>
+											<h6 class="content" *ngIf="vSubClasificacionClient == 'clientMoral'">Persona moral</h6>
+										</div>
+										<div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+											<h6 class="title">Rfc</h6>
+											<h6 class="content" *ngIf="clientModelo.rfc != ''">{{clientModelo.rfc}}</h6>
+											<h6 class="content" *ngIf="clientModelo.rfc == ''">---</h6>
+										</div>
+										<div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+											<h6 class="title">idTax</h6>
+											<h6 class="content" *ngIf="clientModelo.id_tax != ''">{{clientModelo.id_tax}}</h6>
+											<h6 class="content" *ngIf="clientModelo.id_tax == ''">---</h6>
+										</div>
+										<div class="col-12 explain">
+											<h6 class="title">Nombre completo / raz&oacute;n social del cliente</h6>
+											<h6 class="content" (click)="decideEditarDataCliente();">{{clientModelo.name_client+" "}}<i class="fa-solid" [ngClass]="decisionEditNombre == false ? 'fa-pen-to-square fa-beat' : 'fa-caret-up'"></i></h6>
+										</div>
+										<div class="col-12 row" style="padding:0!important;" *ngIf="decisionEditNombre == true">
+											<div class="col-12 col-sm-12 col-md-11 col-lg-11 col-xl-11 col-xxl-11 row" style="padding: 0;" *ngIf="clientModelo.tipoClient == 'nacional'">
+												<div class="input-group rfcMayus col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="padding-left: 0;">
+													<label for="txtMaternoPF_reg"class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente</label>
+													<input id="verifNameClientee_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" (keyup)="validaNewNombreClient($event.target);">
+												</div>
+												<div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="padding-left: 0;">
+													<div class="input-group rfcMayus" *ngIf="clientModelo.subtipoClient == 'clientFisica'">
+														<label class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
+														<input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="13" placeholder="Ej. ABCD000000XXX" maxlength="13" (keyup)="validaNewRfcClient($event.target);">
+													</div>
+													<div class="input-group rfcMayus" *ngIf="clientModelo.subtipoClient == 'clientMoral'">
+														<label class="activeInput">Escriba su rfc con Homoclave (12 caracteres)</label>
+														<input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="12" placeholder="Ej. ABC000000XXX" maxlength="12" (keyup)="validaNewRfcClient($event.target);">
+													</div>
+												</div>
+											</div>
+
+											<div class="col-12 col-sm-12 col-md-11 col-lg-11 col-xl-11 col-xxl-11 row" style="padding: 0;" *ngIf="clientModelo.tipoClient == 'extranjero'">
+												<div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus" style="padding-left: 0;">
+													<label for="txtMaternoPF_reg"class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente</label>
+													<input id="verifNameClientee_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" (keyup)="validaNewNombreClient($event.target);">
+												</div>
+												<div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4" style="padding-left: 0;">
+													<div class="input-group rfcMayus" *ngIf="clientModelo.subtipoClient == 'clientFisica'">
+														<label class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
+														<input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="13" placeholder="Ej. ABCD000000XXX" maxlength="13" (keyup)="validaNewRfcClient($event.target);">
+													</div>
+													<div class="input-group rfcMayus" *ngIf="clientModelo.subtipoClient == 'clientMoral'">
+														<label class="activeInput">Escriba su rfc con Homoclave (12 caracteres)</label>
+														<input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="12" placeholder="Ej. ABC000000XXX" maxlength="12" (keyup)="validaNewRfcClient($event.target);">
+													</div>
+												</div>
+												<div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus">
+													<label for="first_name" class="activeInput">Escriba Tax ID del cliente</label>
+													<input id="verif_idTaxClient" class="verif_rfc validate" name="verif_rfcClientMx" type="text" minlength="9" maxlength="40" autocomplete="off" (keyup)="validaNewTaxIdClient($event.target);">
+												</div>
+											</div>
+
+											<div class="col-12 col-sm-12 col-md-1 col-lg-1 col-xl-1 col-xxl-1" style="padding: 0;margin-left: -10px;">
+												<a class="btn btn_extend text-bg-success rounded-3 disabled" *ngIf="(clientModelo.name_client_back == '' || clientModelo.name_client_back == clientModelo.name_client) && (clientModelo.rfc_back == '' || clientModelo.rfc == clientModelo.rfc_back) && (clientModelo.id_tax_back == '' || clientModelo.id_tax == clientModelo.id_tax_back)" disabled aria-disabled="true"><i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}</a>
+												<a class="btn btn_extend text-bg-success rounded-3" (click)="guardaNew_DataCliente();"
+													*ngIf="(clientModelo.name_client_back != '' && clientModelo.name_client != clientModelo.name_client_back) || (clientModelo.rfc_back != '' && clientModelo.rfc != clientModelo.rfc_back) || (clientModelo.id_tax_back != '' && clientModelo.id_tax != clientModelo.id_tax_back)">
+													<i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}</a>
+											</div>
+										</div>
+										<div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="margin: 0;padding: 0;">
+											<span class="error" style="font-family: 'roboto_cr' !important;font-size: smaller;">* Campos obligatorios</span>
+										</div>
+										<div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="margin: 0;padding: 0;">
+											<a class="btn btnGuardar btnRow bg-red-700" style="font-family:'roboto_cr'!important;font-size: smaller;height: 20px;line-height: 20px;"
+												(click)="comeBackPrincipalMenu();"><i class="fa-solid fa-chevron-left"></i>&nbsp;Regresar al menu principal</a>
+										</div>
+									</div>
+									<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
+										<div class="col-12 explain"><h6 class="title">DATOS GENERALES</h6></div>
+										
+										<div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+											<label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">Nombre comercial</label>
+											<input class="validate" name="txtNomComercialPF" type="text" (keyup)="keyupComercialName($event.target);" id="txtnomCom_regPF">
+										</div>
+										<div *ngIf="vClasificacionClient == 'nacional'" class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+											<label for="txtcurpPF_reg" class="activeInput" *ngIf="vClasificacionClient == 'nacional'">CURP</label>
+											<input class="validate" name="txtcurpPF" type="text" (keyup)="keyupCurp($event.target);" id="txtcurpPF_reg">
+										</div>
+										<div *ngIf="vClasificacionClient == 'extranjero'" class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+											<label for="selPaisExtPF_reg" class="active activeSelect" id="lblselPaisExtPF_reg">País<span class="obligatorio">* Obligatorio</span></label>
+											<datalist id="listDataPais"><option *ngFor="let prow of arraYpais" [value]="prow.pais"></option></datalist>
+											<input class="validate" list="listDataPais" type="text" (change)="changePais($event.target);">
+										</div>
+										<div class="input-group input-field-website col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+											<label for="txtsitWeb_reg" class="activeInput" id="lblSitioWeb">Sitio web</label>
+											<input class="validate" name="txtSitioWebPF" type="text" (change)="changeSitioWeb($event.target);" id="txtsitWebPF_reg">
+										</div>
+	
+										<div class="input-group col-12">
+											<label for="selRegimenFiscal" class="active activeSelect obligatorios">Regimen fiscal<span class="obligatorio">* Obligatorio</span></label>
+											<select *ngIf="vSubClasificacionClient == 'clientFisica'" id="selRegimenFiscal" class="browser-default" name="selRegimenFiscal" (change)="changeRegimenFiscal($event.target);">
+												<option value="" disabled selected>{{'opt_select' | translate}}</option>
+												<option *ngFor="let ltrfis of PfAllRegFisArray" value="{{ltrfis.token_regimen_fiscal}}">{{ltrfis.regimen}}</option>
+											</select>
+											<select *ngIf="vSubClasificacionClient == 'clientMoral'" id="selRegimenFiscal" class="browser-default" name="selRegimenFiscal" (change)="changeRegimenFiscal($event.target);">
+												<option value="" disabled selected>{{'opt_select' | translate}}</option>
+												<option *ngFor="let ltrfis of PmAllRegFisArray" value="{{ltrfis.token_regimen_fiscal}}">{{ltrfis.regimen}}</option>
+											</select>
+										</div>
+	
+									</div>
+									<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
+										<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain"><h6 class="title">Utiliza informaci&oacute;n de contacto</h6></div>
+										<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+											<label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+											<input class="form-check-input" type="checkbox" (click)="decideocupaContacto($event.target);">
+											<label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+										</div>
+										<div id="decideinfocontacto" class="col-12 noneView" style="padding: 0;">
+	
+											<div class="modal fade bd-example-modal-lg" id="emailTelModalPersMain" tabindex="-1" role="dialog" aria-labelledby="emailTelModalPersMainLabel" aria-hidden="true">
+												<div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
+													<div class="modal-content">
+														<div class="modal-header">
+															<h1 class="modal-title fs-5 bg-blue-ModalTitle" id="emailTelModalPersMainLabel">Email / Telefono</h1>
+															<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
+														</div>
+														<div class="modal-body">
+															<div class="col-12" style="margin-bottom: 5px;">
+																<div class="card">
+																	<div class="card-header">{{'email' | translate}}</div>
+																	<div class="card-body">
+																		<ol class="list-group list-group-numbered">
+																			<li class="list-group-item">
+																				<div class="col-12 row">
+																					<div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
+																						<label for="fechaAltaProd" class="activeInput">{{'email' | translate}}</label>
+																						<input id="contPersClientEmail" class="validate" type="email" style="text-transform: lowercase!important;" (keyup)="keyupPersContEmail($event.target);">
+																					</div>
+																					<div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="display: flex;margin-top: 5px;justify-content: end;">
+																						<a class="btn btn_extend text-bg-success rounded-3" [ngClass]="txtMailPersonalClient_reg == '' ? 'disabled' : ''" [attr.disabled]="txtMailPersonalClient_reg == '' ? true : null" [attr.aria-disabled]="txtMailPersonalClient_reg == '' ? true : null"
+																							(click)="txtMailPersonalClient_reg != '' && addMailContacto();">
+																							<i class="fa-solid fa-plus"></i>&nbsp;{{'btn_add' | translate}}
+																						</a>
+																					</div>
+																				</div>
+																			</li>
+																			<li class="list-group-item d-flex justify-content-between align-items-start" *ngFor="let mailPers of contPersMailList;index as i">
+																				<div class="ms-2 me-auto">
+																					<div class="fw-bold">{{mailPers}}</div>
+																				</div>
+																				<a (click)="deleteMailContacto(i); enableBtnContacto();" class="btn btn_extend deleteRegCont text-bg-danger rounded-3 badge"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
+																			</li>
+																		</ol>
+																	</div>
+																</div>
+															</div>
+															<div class="col-12">
+																<div class="card">
+																	<div class="card-header">tel&eacute;fonos</div>
+																	<div class="card-body">
+																		<ol class="list-group list-group-numbered">
+																			<li class="list-group-item">
+																				<div class="col-12 row">
+																					<div class="input-group col-12">
+																						<form #f="ngForm" [formGroup]="phoneForm">
+																							<ngx-material-intl-tel-input [fieldControl]="phoneForm.get('phone')" [preferredCountries]="preferredCountries" [enablePlaceholder]="true" maxLength="15" name="phone"
+																								(keyup)="probarTextPhone();telefonoKeyupNumeroCont_reg($event.target);enableBtnContacto();">
+																							</ngx-material-intl-tel-input>
+																						</form>
+																					</div>
+																					<div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
+																						<label for="fechaAltaProd" class="activeInput">Tipo de tel&eacute;fono</label>
+																						<select class="browser-default" name="txtEtiquetaFiscal" id="etiquetaCont_regClient" (change)="telefonoTipoCont_regChange($event.target);">
+																							<option value="" disabled selected>{{'opt_select' | translate}}</option>
+																							<option value="casa">casa</option>
+																							<option value="movil">movil</option>
+																							<option value="trabajo">Trabajo</option>
+																							<option value="fax">fax</option>
+																							<option value="otro">otro</option>
+																						</select>
+																					</div>
+																					<div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
+																						<label for="fechaAltaProd" class="activeInput">Extensi&oacute;n</label>
+																						<input class="validate" type="number" (keyup)="telefonoKeyupExtension_reg($event.target);" (keyup)="enableBtnContacto();" id="txtExtension_regClient">
+																					</div>
+																				</div>
+																				<div class="col-12 row">
+																					<div class="input-group col-12 col-sm-12 col-md-8 col-lg-8 col-xl-9 col-xxl-9"></div>
+																					<div class="input-group col-12 col-sm-12 col-md-4 col-lg-4 col-xl-3 col-xxl-3" style="display: flex;margin-top: 5px;justify-content: end;">
+																						<a class="btn btn_extend text-bg-success rounded-3" [ngClass]="txtEtiquetaPersonal == '' || txtPhonePersonalAll == '' ? 'disabled' : ''" 
+																							[attr.disabled]="txtEtiquetaPersonal == '' || txtPhonePersonalAll == '' ? true : null" 
+																							[attr.aria-disabled]="txtEtiquetaPersonal == '' || txtPhonePersonalAll == '' ? true : null"
+																							(click)="(txtEtiquetaPersonal != '' && txtPhonePersonalAll != '') && addPhoneContacto();">
+																							<i class="fa-solid fa-plus"></i>&nbsp;{{'btn_add' | translate}}</a>
+																					</div>
+																				</div>
+																			</li>
+																			<li class="list-group-item d-flex justify-content-between align-items-start" *ngFor="let telPers of contPersTelefonoList;index as position">
+																				<div class="ms-2 me-auto">
+																					<div class="fw-bold">{{telPers.telefono_complete}}</div>
+																					{{telPers.etiqueta+" Ext."+telPers.extension}}
+																				</div>
+																				<a (click)="deletePhoneContacto(position); enableBtnContacto();" class="btn btn_extend deleteRegCont text-bg-danger rounded-3 badge"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
+																			</li>
+																		</ol>
+																	</div>
+																</div>
+															</div>
+														</div>
+														<div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+													</div>
+												</div>
+											</div>
+	
+											<table class="centered white">
+												<thead>
+													<tr>
+														<th>Apellido Paterno</th>
+														<th>Apellido Materno</th>
+														<th>Nombre(s)</th>
+														<th>Area</th>
+														<th>Cargo</th>
+														<th class="ultimo"><i class="fa-solid fa-at"></i></th>
+														<th class="ultimo"><i class="fa-solid fa-phone"></i></th>
+														<th class="ultimo"></th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><input id="contPersClientPaterno" class="validate" type="text" (keyup)="keyupPersContPaterno($event.target);"></td>
+														<td><input id="contPersClientMaterno" class="validate" type="text" (keyup)="keyupPersContMaterno($event.target);"></td>
+														<td><input id="contPersClientNombres" class="validate" type="text" (keyup)="keyupPersContNombres($event.target);"></td>
+														<td><input id="contPersClientArea" class="validate" type="text" (keyup)="keyupPersContArea($event.target);"></td>
+														<td><input id="contPersClientCargo" class="validate" type="text" (keyup)="keyupPersContCargo($event.target);"></td>
+														<td class="ultimo" colspan="2">
+															<a id="btnModalPersMailTelMain" class="btn btn_extend text-bg-primary" data-bs-toggle="modal" data-bs-target="#emailTelModalPersMain"><i class="fa-solid fa-info"></i></a>
+														</td>
+														<td class="ultimo">
+															<a id="addInfoContactoP" class="btn btn_extend text-bg-success rounded-3" (click)="clickfunctionaddInfoContacto();"disabled><i class="fa-solid fa-plus"></i>&nbsp;{{'btn_add' | translate}}</a>
+														</td>
+													</tr>
+													<tr *ngFor="let contClient of listaContactoPersonal;index as position">
+														<td>{{contClient.paterno}}</td>
+														<td>{{contClient.materno}}</td>
+														<td>{{contClient.nombre}}</td>
+														<td>{{contClient.area}}</td>
+														<td>{{contClient.cargo}}</td>
+														<td>
+															<select class="browser-default">
+																<option *ngFor="let mailPers of contClient.emails;index as positionCont" [value]="positionCont" style="text-transform: lowercase!important;">{{mailPers}}</option>
+															</select>
+														</td>
+														<td>
+															<select class="browser-default">
+																<option *ngFor="let telPers of contClient.telefonos;index as positionCont" [value]="positionCont" style="text-transform: lowercase!important;">
+																	<p *ngIf="telPers.etiqueta == 'casa'"><i class="fa-solid fa-house"></i>{{" "+telPers.telefono_complete+(telPers.extension != "" ? " ext: "+telPers.extension : "")}}</p>
+																	<p *ngIf="telPers.etiqueta == 'movil'"><i class="fa-solid fa-mobile"></i>{{" "+telPers.telefono_complete+(telPers.extension != "" ? " ext: "+telPers.extension : "")}}</p>
+																	<p *ngIf="telPers.etiqueta == 'trabajo'"><i class="fa-solid fa-square-phone"></i>{{" "+telPers.telefono_complete+(telPers.extension != "" ? " ext: "+telPers.extension : "")}}</p>
+																	<p *ngIf="telPers.etiqueta == 'fax'"><i class="fa-solid fa-fax"></i>{{" "+telPers.telefono_complete+(telPers.extension != "" ? " ext: "+telPers.extension : "")}}</p>
+																	<p *ngIf="telPers.etiqueta == 'otro'"><i class="fa-solid fa-circle-question"></i>{{" "+telPers.telefono_complete+(telPers.extension != "" ? " ext: "+telPers.extension : "")}}</p>
+																</option>
+															</select>
+														</td>
+														<td class="ultimo">
+															<a (click)="clickfunctiondeleteRegCont(contClient.num_lista)"
+															class="btn btn_extend text-bg-danger rounded-3"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
+														</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
+										<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain"><h6 class="title">¿Cuenta con documentaci&oacute;n fiscal?</h6></div>
+										<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+											<label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+											<input class="form-check-input" type="checkbox" (click)="decide_docs_fiscales($event.target);">
+											<label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+										</div>
+										<div id="decidedocs_fiscales" class="col-12 noneView" style="padding: 0;">
+											<!--situacion fiscal-->
+											<div class="modal fade bd-example-modal-lg" id="scannerSitFiscalClient" tabindex="-1" role="dialog" aria-labelledby="scannerSitFiscalClientLabel" aria-hidden="true">
+												<div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
+													<div class="modal-content">
+														<div class="modal-header">
+															<h1 class="modal-title fs-5 bg-blue-ModalTitle" id="scannerSitFiscalClientLabel">ESCANNER DE CONSTANCIA DE SITUACI&Oacute;N FISCAL</h1>
+															<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
+														</div>
+														<div class="modal-body">
+															<div class="col-12" style="display:flex;flex-wrap:wrap;justify-content: space-between;">
+																<div id="readerSitFiscalClient" style="height: 400px;width: 50%;background-color: #353535;border-radius: 8px 0 0 8px;"></div>
+																<div id="divImgClassSitfiscalClient" class="bg-indigo-600" style="height: 400px;width: 50%;border-radius: 0 8px 8px 0;display: flex;justify-content: center;align-items: center;">
+																	<i class="fa-solid fa-qrcode" style="font-size: 50px;"></i>
+																</div>
+															</div>
+														</div>
+														<div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+													</div>
+												</div>
+											</div>
+
+											<div class="modal fade bd-example-modal-lg" id="windowSitFiscalClient" tabindex="-1" role="dialog" aria-labelledby="windowSitFiscalClientLabel" aria-hidden="true">
+												<div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
+													<div class="modal-content">
+														<div class="modal-header">
+															<h1 class="modal-title fs-5 bg-blue-ModalTitle" id="windowSitFiscalClientLabel">CONSTANCIA DE SITUACI&Oacute;N FISCAL</h1>
+															<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
+														</div>
+														<div class="modal-body">
+															<div class="col-12" *ngIf="typoSituacionFiscal == 'application/pdf'">
+																<iframe id="framedocSituacionFiscal" style="width: 100%!important; height: 60vh!important;border-radius: 8px;position: relative;z-index: 0;" [src]="htmlSituacionFiscal" frameborder="0"></iframe>
+															</div>
+															<div class="col-12" *ngIf="typoSituacionFiscal != 'application/pdf'">
+																<img class="responsive-img" style="width: 100% !important;max-width: 100% !important;height: 100% !important;border-radius: 8px;position: relative;z-index: 0;" [src]="htmlSituacionFiscal">
+															</div>
+														</div>
+														<div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+													</div>
+												</div>
+											</div>
+
+											<!--cumplimientos-->
+											<div class="modal fade bd-example-modal-lg" id="scannerOpinionCumplimientoClient" tabindex="-1" role="dialog" aria-labelledby="scannerOpinionCumplimientoClientLabel" aria-hidden="true">
+												<div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
+													<div class="modal-content">
+														<div class="modal-header">
+															<h1 class="modal-title fs-5 bg-blue-ModalTitle" id="scannerOpinionCumplimientoClientLabel">ESCANNER DE CONSTANCIA DE OPINI&Oacute;N DE CUMPLIMIENTO DE OBLIGACIONES FISCALES</h1>
+															<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
+														</div>
+														<div class="modal-body">
+															<div class="col-12" style="display:flex;flex-wrap:wrap;justify-content: space-between;">
+																<div id="readerOpinionCumplimientoClient" style="height: 400px;width: 100%;margin-top: 100px;background-color: #353535;border-radius: 8px;"></div>
+																<div id="divImgClassCumplimientoObFiscalClient" class="bg-indigo-600" style="height: 400px;width: 50%;border-radius: 0 8px 8px 0;display: flex;justify-content: center;align-items: center;">
+																	<i class="fa-solid fa-qrcode" style="font-size: 50px;"></i>
+																</div>
+															</div>
+														</div>
+														<div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+													</div>
+												</div>
+											</div>
+
+											<div class="modal fade bd-example-modal-lg" id="windowOpinionCumplimientoClient" tabindex="-1" role="dialog" aria-labelledby="windowOpinionCumplimientoClientLabel" aria-hidden="true">
+												<div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
+													<div class="modal-content">
+														<div class="modal-header">
+															<h1 class="modal-title fs-5 bg-blue-ModalTitle" id="windowOpinionCumplimientoClientLabel">CONSTANCIA DE OPINI&Oacute;N DE CUMPLIMIENTO DE OBLIGACIONES FISCALES</h1>
+															<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
+														</div>
+														<div class="modal-body">
+															<div class="col-12" *ngIf="typoCumplimientoObFiscales == 'application/pdf'">
+																<iframe style="width: 100%!important; height: 60vh!important;border-radius: 8px;position: relative;z-index: 0;" [src]="htmlCumplimientoObFiscales" frameborder="0"></iframe>
+															</div>
+															<div class="col-12" *ngIf="typoCumplimientoObFiscales != 'application/pdf'">
+																<img class="responsive-img" style="width: 100% !important;max-width: 100% !important;height: 100% !important;border-radius: 8px;position: relative;z-index: 0;" [src]="htmlCumplimientoObFiscales">
+															</div>
+														</div>
+														<div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+													</div>
+												</div>
+											</div>
+
+											<!--contratos-->
+											<div class="modal fade bd-example-modal-lg" id="scannerContratosClient" tabindex="-1" role="dialog" aria-labelledby="scannerContratosClientLabel" aria-hidden="true">
+												<div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
+													<div class="modal-content">
+														<div class="modal-header">
+															<h1 class="modal-title fs-5 bg-blue-ModalTitle" id="scannerContratosClientLabel">ESCANNER DE CONSTANCIA DE CONTRATOS</h1>
+															<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
+														</div>
+														<div class="modal-body">
+															<div class="col-12" style="display:flex;flex-wrap:wrap;justify-content: space-between;">
+																<div id="readerContratosClient" style="height: 400px;width: 100%;margin-top: 100px;background-color: #353535;border-radius: 8px;"></div>
+																<div id="divImgClassContratosClient" class="bg-indigo-600" style="height: 400px;width: 50%;border-radius: 0 8px 8px 0;display: flex;justify-content: center;align-items: center;">
+																	<i class="fa-solid fa-qrcode" style="font-size: 50px;"></i>
+																</div>
+															</div>
+														</div>
+														<div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+													</div>
+												</div>
+											</div>
+
+											<div class="modal fade bd-example-modal-lg" id="windowContratosClient" tabindex="-1" role="dialog" aria-labelledby="windowContratosClientLabel" aria-hidden="true">
+												<div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
+													<div class="modal-content">
+														<div class="modal-header">
+															<h1 class="modal-title fs-5 bg-blue-ModalTitle" id="windowContratosClientLabel">Contratos</h1>
+															<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
+														</div>
+														<div class="modal-body">
+															<div class="col-12" *ngIf="typoContratos == 'application/pdf'">
+																<iframe style="width: 100%!important; height: 60vh!important;border-radius: 8px;position: relative;z-index: 0;" [src]="htmlContratos" frameborder="0"></iframe>
+															</div>
+															<div class="col-12" *ngIf="typoContratos != 'application/pdf'">
+																<img class="responsive-img" style="width: 100% !important;max-width: 100% !important;height: 100% !important;border-radius: 8px;position: relative;z-index: 0;" [src]="htmlContratos">
+															</div>
+														</div>
+														<div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+													</div>
+												</div>
+											</div>
+	
+											<table class="centered white">
+												<thead>
+													<tr>
+														<th style="width: 400px!important;"></th>
+														<th>{{'file_name' | translate}}</th>
+														<th class="ultimo"></th>
+														<th class="ultimo"></th>
+														<th class="ultimo"></th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr id="trDocSitFiscal">
+														<td>Constancia de situaci&oacute;n fiscal</td>
+														<td>
+															<div class="mb-3" style="margin: 0!important;">
+																<input class="form-control" type="file" id="file_situacion_fiscal" (change)="cargaDocssitfiscal($event);" placeholder="CONSTANCIA DE SITUACION FISCAL" style="padding: 0;line-height: 30px;width: 100%!important;">
+															</div>
+														</td>
+														<td class="ultimo">
+															<a class="btn btn_extend text-bg-primary" data-bs-toggle="modal" (click)="clickEscannersitfiscal();" data-bs-target="#scannerSitFiscalClient"><i class="fa-solid fa-qrcode"></i></a>
+														</td>
+														<td class="ultimo">
+															<a class="btn btn_extend text-bg-primary rounded-4" [ngClass]="htmlSituacionFiscal == '' ? 'disabled' : ''" [attr.disabled]="htmlSituacionFiscal == '' ? true : null" 
+															[attr.aria-disabled]="htmlSituacionFiscal == '' ? true : null" [attr.data-bs-toggle]="htmlSituacionFiscal != '' ? 'modal' : ''" [attr.data-bs-target]="htmlSituacionFiscal != '' && '#windowSitFiscalClient'"><i class="fa-regular fa-hand-pointer"></i></a>
+														</td>
+														<td class="ultimo">
+															<a class="btn btn_extend text-bg-danger rounded-3" [ngClass]="htmlSituacionFiscal == '' ? 'disabled' : ''" [attr.disabled]="htmlSituacionFiscal == '' ? true : null" 
+																[attr.aria-disabled]="htmlSituacionFiscal == '' ? true : null" (click)="htmlSituacionFiscal != '' && deleteDocSitfiscal();"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
+														</td>
+													</tr>
+													<tr id="trDocCumplimientoObFiscales">
+														<td>Constancia de cumplimiento de obligaciones fiscales</td>
+														<td>
+															<div class="mb-3" style="margin: 0!important;">
+																<input class="form-control" type="file" id="file_cumplimiento_obfisc" (change)="cargaDocscumplimiento($event);" placeholder="CONSTANCIA DE OPINION DE CUMPLIMIENTO DE OBLICACIONES FISCALES" style="padding: 0;line-height: 30px;width: 100%!important;">
+															</div>
+														</td>
+														<td class="ultimo">
+															<a class="btn btn_extend text-bg-primary" data-bs-toggle="modal" (click)="clickEscannercumplimiento();" data-bs-target="#scannerOpinionCumplimientoClient"><i class="fa-solid fa-qrcode"></i></a>
+														</td>
+														<td class="ultimo">
+															<a *ngIf="htmlCumplimientoObFiscales == ''" class="btn btn_extend text-bg-primary rounded-4 disabled" disabled aria-disabled="true"><i class="fa-regular fa-hand-pointer"></i></a>
+															<a *ngIf="htmlCumplimientoObFiscales != ''" class="btn btn_extend text-bg-primary" data-bs-toggle="modal" data-bs-target="#windowOpinionCumplimientoClient"><i class="fa-regular fa-hand-pointer"></i></a>
+														</td>
+														<td class="ultimo">
+															<a *ngIf="htmlCumplimientoObFiscales == ''" class="btn btn_extend text-bg-danger rounded-3 disabled" disabled aria-disabled="true"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
+															<a *ngIf="htmlCumplimientoObFiscales != ''" class="btn btn_extend text-bg-danger rounded-3" (click)="deleteDocCumplimientoObFiscales();"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
+														</td>
+													</tr>
+													<tr id="trDocContratos">
+														<td>Contratos</td>
+														<td>
+															<div class="mb-3" style="margin: 0!important;">
+																<input class="form-control" type="file" id="file_contratos" (change)="cargaDocsContratos($event);" placeholder="Contratos" style="padding: 0;line-height: 30px;width: 100%!important;">
+															</div>
+														</td>
+														<td class="ultimo">
+															<a class="btn btn_extend text-bg-primary" data-bs-toggle="modal" (click)="clickEscannercontratos();" data-bs-target="#scannerContratosClient"><i class="fa-solid fa-qrcode"></i></a>
+														</td>
+														<td class="ultimo">
+															<a *ngIf="htmlContratos == ''" class="btn btn_extend text-bg-primary rounded-4 disabled" disabled aria-disabled="true"><i class="fa-regular fa-hand-pointer"></i></a>
+															<a *ngIf="htmlContratos != ''" class="btn btn_extend text-bg-primary" data-bs-toggle="modal" data-bs-target="#windowContratosClient"><i class="fa-regular fa-hand-pointer"></i></a>
+														</td>
+														<td class="ultimo">
+															<a *ngIf="htmlContratos == ''" class="btn btn_extend text-bg-danger rounded-3 disabled" disabled aria-disabled="true"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
+															<a *ngIf="htmlContratos != ''" class="btn btn_extend text-bg-danger rounded-3" (click)="deleteDocContratos();"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
+														</td>
+													</tr>
+												</tbody>
+											</table>
+	
+											<div class="center evidenciaReg col-12" style="background-color:#fff;border-radius:30px!important;">
+												<ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)">
+													<ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+														<button class="btn bg-indigo-600" style="width: auto;font-size: small;" type="button" 
+															(click)="openFileSelector()">{{'load_files' | translate}} / {{'browse_files' | translate}}</button>
+													</ng-template>
+												</ngx-file-drop>
+					
+												<div class="upload-table">
+													<table class="centered white">
+														<thead>
+															<tr>
+																<th>{{'file' | translate}}</th>
+																<th class="ultimo"></th>
+															</tr>
+														</thead>
+														<tbody class="upload-name-style" *ngIf="files.length != 0">
+															<tr *ngFor="let item of files; index as i">
+																<td><strong>{{ item.relativePath }}</strong></td>
+																<td class="ultimo">
+																	<a class="btn text-bg-danger rounded-3"
+																		(click)="deleteAnexos(i);">
+																		<i class="fa-solid fa-eraser"></i>
+																	</a>
+																</td>
+															</tr>
+														</tbody>
+														<tbody class="upload-name-style" *ngIf="files.length == 0">
+															<tr>
+																<td colspan="2">{{'no_rows' | translate}}</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+											</div>
+	
+										</div>
+									</div>
+									<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
+										<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain"><h6 class="title">¿Tiene una l&iacute;nea de cr&eacute;dito activa?</h6></div>
+										<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+											<label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+											<input class="form-check-input" type="checkbox" (click)="aceptaCreditoClient($event.target);">
+											<label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+										</div>
+										<div id="decidecredito" class="col-12 noneView" style="padding: 0;">
+											<table class="centered white">
+												<thead>
+													<tr>
+														<th>Moneda</th>
+														<th>L&iacute;mite de credito</th>
+														<th>D&iacute;as de pago</th>
+														<th>Comienzo del computo de d&iacute;as de cr&eacute;dito</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td>
+															<datalist id="inputListMonClient"><option *ngFor="let arraMon of arrayMonedas" [value]="arraMon.langEN">{{"código "+arraMon.code+", "+arraMon.decimales+" decimales"}}</option></datalist>
+															<input class="validate" list="inputListMonClient" type="text" (change)="monedaChange($event.target);">
+														</td>
+														<td><input class="validate" name="txtlimiteCredito" type="number" pattern="[0-9]*" (keyup)="keyupLimiteCredito($event.target);"></td>
+														<td><input class="validate" name="txtdiaspagoCredit" type="number" (keyup)="keyupDiasPagoCredito($event.target);"></td>
+														<td>
+															<select name="selectComienzaPago" class="browser-default" (change)="changeComienzaPagoClient($event.target);">
+																<option value="" disabled selected>SELECCIONE UNA OPCIÓN</option>
+																<option value="cada.inicio.mes">Cada inicio de mes</option>
+																<option value="sistem.emite.orden.pago">Se emite/env&iacute;a orden de pago</option>
+																<option value="serecibe.facturadel.cliente">Se recibe factura del cliente</option>
+																<option value="producto.sale.bodegas.cliente">El producto salga de las bodegas del cliente</option>
+																<option value="producto.recibido.nuestras.bodegas">El producto es recibido en nuestras bodegas</option>
+															</select>
+														</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
+										<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain"><h6 class="title">¿Cuenta con forma de cobro preferencial?</h6></div>
+										<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+											<label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+											<input class="form-check-input" type="checkbox" (click)="tieneFormaCobroClient($event.target);">
+											<label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+										</div>
+										<div id="decideformapago" class="col-12 noneView" style="padding: 0;">
+
+											<div class="input-group col-12">
+												<label class="activeInput">Forma de cobro</label>
+												<datalist id="fpago_listReem"><option *ngFor="let fpago of listaFormasCobro" [value]="fpago.forma">{{"clave "+fpago.clave}}</option></datalist>
+												<input list="fpago_listReem" name="browser" type="text" (change)="changeFormaCobroAltaClient($event.target);">
+											</div>
+	
+										</div>
+									</div>
+									<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
+										<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain"><h6 class="title">¿Se emite factura al cliente antes o despues del cobro?</h6></div>
+										<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+											<label class="form-check-label" for="flexSwitchCheckReverse">Despues</label>
+											<input class="form-check-input" type="checkbox" (click)="emitirFactAntesDespues($event.target);">
+											<label class="form-check-label" for="flexSwitchCheckReverse">Antes</label>
+										</div>
+									</div>
+									<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
+										<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain"><h6 class="title">¿Se entrega el producto o servicio antes o despues del cobro?</h6></div>
+										<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+											<label class="form-check-label" for="flexSwitchCheckReverse">Despues</label>
+											<input class="form-check-input" type="checkbox" (click)="entregaDeProdAntesDespues($event.target);">
+											<label class="form-check-label" for="flexSwitchCheckReverse">Antes</label>
+										</div>
+									</div>
+									<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
+										<div class="col-12 explain"><h6 class="title">DIRECCIONES (UBICACI&Oacute;N)</h6></div>
+
+										<div *ngIf="vClasificacionClient != '' && vClasificacionClient == 'extranjero'" class="input-group col-12 row" style="padding: 0!important;">
+											<label for="selPaisExtPF_reg" class="active activeSelect" id="lblselPaisExtPF_reg">{{'dir_complete' | translate}}<span class="obligatorio">* Obligatorio</span></label>
+											<textarea id="txtCodPostalUbicacionExt" class="materialize-textarea validate" name="txtCodPostalSucExt" (keyup)="keyupUbicaciontxtCodPostalExt($event.target);" minlength="5"></textarea>
+										</div>
+	
+										<div *ngIf="vClasificacionClient != '' && vClasificacionClient == 'nacional'" class="col-12 row" style="padding: 0;">
+											<ul class="list-group collection_postales" style="margin-top: 0;">
+												<li class="list-group-item">
+													<div class="busqueda row">
+														<div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="display: flex;justify-content: flex-start;margin: auto;padding: 0;height: 30px;line-height: 30px;">
+															<h6>C&oacute;digo postal: </h6>
+														</div>
+														<div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 field_buscar">
+															<input class="validate" type="text" placeholder="{{'bus_car' | translate}}" (keyup)="buscaCodPostalDipomex($event.target);">
+														</div>
+													</div>
+												</li>
+												<li class="list-group-item">Estado: {{dipomex_cod_postal_estado}}</li>
+												<li class="list-group-item">Municipio: {{dipomex_cod_postal_municipio}}</li>
+												<li class="list-group-item">C&oacute;digo postal: {{dipomex_cod_postal_cp}}</li>
+												<li class="list-group-item" *ngIf="dipomex_cod_postal_colonias.length == 0">Colonias: ---</li>
+												<li class="list-group-item itemFor" *ngIf="dipomex_cod_postal_colonias.length > 0">Colonias: <p *ngFor="let col of dipomex_cod_postal_colonias" (click)="seleccionaColoniaCPDipomex(col);">{{col}}</p></li>
+												<li class="list-group-item itemColoniaSeleted" *ngIf="dipomex_cod_postal_colonia_vinculada != ''">Colonia seleccionada: {{dipomex_cod_postal_colonia_vinculada}}</li>
+											</ul>
+	
+											<table *ngIf="dipomex_cod_postal_cp != '' && dipomex_cod_postal_cp == ('unk_nown' | translate)" class="centered responsive-table">
+												<thead>
+													<tr>
+														<th>Estado</th>
+														<th>Municipio</th>
+														<th>C&oacute;digo postal</th>
+														<th>Colonia</th>
+														<th class="ultimo"></th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><input id="newDipoMexEstado" class="validate" type="text" (keyup)="keyupCPostal_EstName($event.target);"></td>
+														<td><input id="newDipoMexMunicipio" class="validate" type="text" (keyup)="keyupCPostal_Municipio($event.target);"></td>
+														<td><input id="newDipoMexCP" class="validate" type="text" (keyup)="keyupCPostal_CP($event.target);"></td>
+														<td><input id="newDipoMexColonia" class="validate" type="text" (keyup)="keyupCPostal_Colonia($event.target);"></td>
+														<td class="ultimo">
+															<a class="btn btnGuardar btnRow text-bg-success rounded-3" [ngClass]="validaCPNew == false ? 'disabled' : ''" [attr.disabled]="validaCPNew == false ? true : null" 
+																[attr.aria-disabled]="validaCPNew == false ? true : null" (click)="validaCPNew == true && addListPostal();"><i class="fa-solid fa-floppy-disk"></i></a>
+														</td>
+													</tr>
+													<tr *ngFor="let newCP of listnewdireccionNac;index as pos">
+														<td>{{newCP.estado}}</td>
+														<td>{{newCP.municipio}}</td>
+														<td>{{newCP.codigo_postal}}</td>
+														<td>{{newCP.colonia}}</td>
+														<td class="ultimo">
+															<a class="btn btnGuardar btn_extend btnRow text-bg-danger rounded-3" (click)="deleteListCPostal(pos);"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
+														</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="col-12 col-sm-3 col-md-3 col-lg-4 col-xl-4 col-xxl-4"></div>
+									<div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+										<a class="btn btnGuardar btnRow waves-light" type="submit" 
+											*ngIf="validateUbicacion == true" name="btnAltaProducto2"
+											(click)="solicitaRegistroCliente();"><i class="fa-solid fa-floppy-disk" style="margin-left:5px!important;"></i>Registrar cliente</a>
+									</div>
+									<div class="col-12 col-sm-3 col-md-3 col-lg-4 col-xl-4 col-xxl-4"></div>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

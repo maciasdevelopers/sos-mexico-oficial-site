@@ -1,0 +1,134 @@
+<bienvenido-component></bienvenido-component>
+<div id="vContent" class="marco" #vContent>
+  <div class="contenido">
+    <app-loader></app-loader>
+    <nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
+    <main class="contenidoPagina">
+      <div class="listas_ps revanecer">
+        <div id="listaClientes" class="lista-div lista-divNoFlex row">
+          <p-megaMenu [model]="menu_barra_superior" [attr.autoDisplay]="true"></p-megaMenu>
+          <!--Ordenes de compra-->
+          <div class="col-12" *ngIf="seccion_compras == 'compras_registro_directo'">
+            <div class="col-12 explain">
+              <h6 class="title">Registro de compras por productos</h6>
+            </div>
+            <app_compras_registro_productos></app_compras_registro_productos>
+          </div>
+          <div class="col-12" *ngIf="seccion_compras == 'compras_registro_cfdi'">
+            <div class="col-12 explain">
+              <h6 class="title">Registro de compras por CFDI</h6>
+            </div>
+            <app_compras_registro_cfdi></app_compras_registro_cfdi>
+          </div>
+          <div class="col-12" *ngIf="seccion_compras == 'compras_registro_instruccion'">
+            <div class="col-12 explain">
+              <h6 class="title">Registro de compras por istrucci&oacute;n</h6>
+            </div>
+            <app_compras_registro_instrucion></app_compras_registro_instrucion>
+          </div>
+          <div class="col-12" *ngIf="seccion_compras == 'app_interno_egresos_compras_descuentos'">
+            <div class="col-12 explain">
+              <h6 class="title">Solicitud de descuento</h6>
+            </div>
+            <app_interno_egresos_compras_descuentos></app_interno_egresos_compras_descuentos>
+          </div>
+          <div class="col-12" *ngIf="seccion_compras == 'compras_lista'">
+            <div class="col-12 explain">
+              <h6 class="title">Orden de compras</h6>
+            </div>
+            <app_interno_egresos_sequimiento_compras></app_interno_egresos_sequimiento_compras>
+          </div>
+          <div class="col-12" *ngIf="seccion_compras == 'app-devolucionproductosproveedor'">
+            <div class="col-12 explain">
+              <h6 class="title">Devolución de productos al proveedor</h6>
+            </div>
+            <app-devolucionproductosproveedor></app-devolucionproductosproveedor>
+          </div>
+          <!--Instrucción para la orden de compra-->
+          <div class="col-12" *ngIf="seccion_compras == 'app_interno_egresos_compras_requisicion_lista'">
+            <div class="col-12 explain">
+              <h6 class="title">Cat&aacute;logo de requisiciones</h6>
+            </div>
+            <app_interno_egresos_compras_requisicion_lista></app_interno_egresos_compras_requisicion_lista>
+          </div>
+          <div class="col-12" *ngIf="seccion_compras == 'app_interno_egresos_compras_requisicion_registro'">
+            <div class="col-12 explain">
+              <h6 class="title">NUEVA REQUISICION DE COMPRA</h6>
+            </div>
+            <app_interno_egresos_compras_requisicion_registro></app_interno_egresos_compras_requisicion_registro>
+          </div>
+          <div class="col-12" *ngIf="seccion_compras == 'app_interno_egresos_compras_cotizacion_lista'">
+            <div class="col-12 explain">
+              <h6 class="title">Cat&aacute;logo de cotizaciones</h6>
+            </div>
+            <app_interno_egresos_compras_cotizacion_lista></app_interno_egresos_compras_cotizacion_lista>
+          </div>
+          <div class="col-12" *ngIf="seccion_compras == 'app_interno_egresos_compras_cotizacion_registro'">
+            <div class="col-12 explain">
+              <h6 class="title">Solicitudes de cotizaci&oacute;n</h6>
+            </div>
+            <app_interno_egresos_compras_cotizacion_registro></app_interno_egresos_compras_cotizacion_registro>
+          </div>
+          <div class="col-12" *ngIf="seccion_compras == 'app_interno_egresos_compras_instruccion'">
+            <div class="col-12 explain">
+              <h6 class="title">NUEVA REQUISICION DE COMPRA</h6>
+            </div>
+            <app_interno_egresos_compras_instruccion></app_interno_egresos_compras_instruccion>
+          </div>
+          <div class="col-12" *ngIf="seccion_compras == 'app_interno_egresos_compras_instr_prvc'">
+            <!--<app_interno_egresos_compras_instr_prvc></app_interno_egresos_compras_instr_prvc>-->
+          </div>
+          <!--Seguimiento con proveedores-->
+          <div class="col-12" *ngIf="seccion_compras == 'app_compras_proveedores_anticipo'">
+            <div class="col-12 explain">
+              <h6 class="title">Registro de anticipos a proveedor</h6>
+            </div>
+            <app_compras_proveedores_anticipo></app_compras_proveedores_anticipo>
+          </div>
+          <!--Reembolsos-->
+          <div class="col-12" *ngIf="seccion_compras == 'app_compras_egr_reembolsos' || seccion_compras == 'app_compras_egr_comi_listas' || seccion_compras == 'app_compras_egr_comi_registro'">
+            <div class="col-12 explain">
+              <!--<h6 class="title">{{'reem_list' | translate}}</h6>-->
+              <h6 class="title">comisiones y reembolsos</h6>
+            </div>
+            <p-tabs value="0" scrollable>
+              <p-tablist>
+                <p-tab value="0">{{'reem_gen_list' | translate}}</p-tab>
+                <p-tab value="1">{{'reem_term_list' | translate}}</p-tab>
+                <p-tab value="2">Lista general de comisiones</p-tab>
+                <p-tab value="3">Comisiones no concluidas</p-tab>
+                <p-tab value="4">Comisiones concluidas</p-tab>
+                <p-tab value="5">Comisiones eliminadas</p-tab>
+                <p-tab value="6">{{'comi_soli' | translate}}</p-tab>
+              </p-tablist>
+              <p-tabpanels>
+                <p-tabpanel value="0">
+                  <app_compras_egr_reembolsos_lista_general></app_compras_egr_reembolsos_lista_general>
+                </p-tabpanel>
+                <p-tabpanel value="1">
+                  <app_compras_egr_reembolsos_lista_autorizados></app_compras_egr_reembolsos_lista_autorizados>
+                </p-tabpanel>
+                <p-tabpanel value="2">
+                  <app_compras_egr_comi_lista_general></app_compras_egr_comi_lista_general>
+                </p-tabpanel>
+                <p-tabpanel value="3">
+                  <app_compras_egr_comi_lista_no_conc></app_compras_egr_comi_lista_no_conc>
+                </p-tabpanel>
+                <p-tabpanel value="4">
+                  <app_compras_egr_comi_lista_conc></app_compras_egr_comi_lista_conc>
+                </p-tabpanel>
+                <p-tabpanel value="5">
+                  <app_compras_egr_comi_lista_deleted></app_compras_egr_comi_lista_deleted>
+                </p-tabpanel>
+                <p-tabpanel value="6">
+                  <app_compras_egr_comi_registro></app_compras_egr_comi_registro>
+                </p-tabpanel>
+              </p-tabpanels>
+            </p-tabs>
+          </div>
+        </div>
+      </div>
+    </main>
+    <app-footer-inside></app-footer-inside>
+  </div>
+</div>

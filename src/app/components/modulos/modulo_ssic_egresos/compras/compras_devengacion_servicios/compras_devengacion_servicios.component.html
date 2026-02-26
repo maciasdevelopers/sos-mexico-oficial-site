@@ -1,0 +1,382 @@
+<div class="col-12 row">
+  <div class="col-12">
+    <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
+      <!--<a class="btn btn_extend bg-indigo-600" (click)="miniMizaCtalogosProv();">
+        <i class="fa-solid" [ngClass]="!bool_compress_proveedores ? 'fa-compress' : 'fa-expand'"></i>&nbsp;{{(!bool_compress_proveedores ? 'contraer' : 'mostrar')+" catálogo de proveedores"}}</a>-->
+    </div>
+  </div>
+  <div id="soli_cot_prov_cat" class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
+    <div class="buscador row" style="margin-top: 10px!important">
+      <div class="content" style="padding: 0;">
+        <div class="col-12 row_buscador">
+          <input class="datasearch" type="text" [(ngModel)]="buyComprasBuscar" autocomplete="on"
+            placeholder="{{'bus_car' | translate}}">
+        </div>
+      </div>
+    </div>
+    <!--[value]="arrayComprasGeneral | filter:buyComprasBuscar"-->
+    <p-table [value]="arrayComprasGeneral" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+      [rowsPerPageOptions]="[10,20,30,50,100]">
+      <ng-template #header>
+        <tr>
+          <th class="ultimo"></th>
+          <th pSortableColumn="folio_compra">folio&nbsp;<p-sortIcon field="folio_compra" /></th>
+          <th pSortableColumn="fecha_registro">{{'fecha_reg' | translate}}&nbsp;<p-sortIcon field="fecha_registro" />
+          </th>
+          <th pSortableColumn="proveedor_folio">{{'prov' | translate}}&nbsp;<p-sortIcon field="proveedor_folio" /></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-cBuy>
+        <tr>
+          <td>
+            <div class="form-check radio_check">
+              <input class="form-check-input" type="radio" name="compraRow"
+                (click)="compraDesgloseDevengacion(cBuy.token_compras);">
+            </div>
+          </td>
+          <td>{{cBuy.folio_compra}}</td>
+          <td>{{cBuy.fecha_registro}}</td>
+          <td>{{cBuy.proveedor_folio+" "+cBuy.proveedor_nombre}}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="4" class="text-center py-4">
+            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+              {{'no_rows' | translate}}
+            </p>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+  <div id="soli_cot_registros" class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9">
+    <div class="col-12 row" *ngFor="let detBuy of arrayDetalleCompra">
+      <div class="col-12 explain">
+        <h6 class="title">Datos generales de la compra</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">Folio</h6>
+        <h6 class="content">{{detBuy.folio}}</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">proveedor</h6>
+        <h6 class="content">{{detBuy.proveedor_folio+" "+detBuy.proveedor_nombre}}</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">personal que realizó la compra</h6>
+        <h6 class="content">{{detBuy.persCompra}}</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">fecha de registro</h6>
+        <h6 class="content">{{detBuy.fecha_altaCompra}}</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">forma de pago</h6>
+        <h6 class="content">{{detBuy.forma_pago}}</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">M&eacute;todo de pago</h6>
+        <h6 class="content">{{detBuy.metodo_pago}}</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">Recibi&oacute; factura</h6>
+        <h6 class="content">{{detBuy.recibeFactura}}</h6>
+      </div>
+
+      <div class="col-12 row" style="margin-top: 10px!important;">
+        <div class="col-12 explain">
+          <h6 class="title">articulos comprados</h6>
+        </div>
+
+        <div class="buscador row" style="margin-top: 10px!important">
+          <div class="content">
+            <div class="col-12 col-sm-6 col-md-3 col-lg-2"></div>
+            <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador">
+              <input class="datasearch" type="text" [(ngModel)]="buyArtBuscar" autocomplete="on"
+                placeholder="{{'bus_car' | translate}}">
+            </div>
+          </div>
+        </div>
+        <!--[value]="arrayArticulos | filter:buyArtReceptBuscar"-->
+        <p-table [value]="arrayArticulos" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+          [rowsPerPageOptions]="[10,20,30,50,100]">
+          <ng-template #header>
+            <tr>
+              <th class="ultimo"></th>
+              <th pSortableColumn="tipo_articulo">tipo de articulo&nbsp;<p-sortIcon field="tipo_articulo" /></th>
+              <th pSortableColumn="folio_articulo">folio de articulo&nbsp;<p-sortIcon field="folio_articulo" /></th>
+              <th pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
+              <th pSortableColumn="precio_unitario">precio unitario&nbsp;<p-sortIcon field="precio_unitario" /></th>
+              <th class="ultimo"></th>
+              <th pSortableColumn="totalDetCompFormat">importe&nbsp;<p-sortIcon field="totalDetCompFormat" /></th>
+              <th class="ultimo"></th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-artList>
+            <tr>
+              <td class="img_dat">
+                <div class="col-12"><img class="circle optimizedImage" fill
+                    ngSrc="./assets/images/catalogos/default_servicio.jpg" alt=""></div>
+              </td>
+              <td>{{artList.tipo_articulo}}</td>
+              <td>{{artList.folio_articulo}}</td>
+              <td>{{artList.articulo}}</td>
+              <td>{{artList.precio_unitario}}</td>
+              <td class="ultimo">
+                <a class="btn btn_extend bg-indigo-600" (click)="verImpuestosUno(artList);"><i
+                    class="fa-solid fa-info"></i>&nbsp;impuestos relacionados</a>
+              </td>
+              <td>{{artList.totalDetCompFormat}}</td>
+
+              <td class="ultimo">
+                <a class="btn bg-indigo-600"
+                  (click)="verRechazoFor(artList,detBuy.token_compras,artList.token_detcompra);"><!--data-bs-toggle="modal" data-bs-target="#historialRechazos" -->
+                  <i class="fa-solid fa-info"></i>
+                </a>
+              </td>
+            </tr>
+            <tr *ngIf="artList === seccionImpuestosUno">
+              <td colspan="11">
+                <div class="col-12">
+                  <div class="col-12 explain">
+                    <h6 class="title">impuestos relacionados</h6>
+                  </div>
+                  <p-table [value]="artList.impuestos_det_buy" [paginator]="true" [rows]="10"
+                    [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+                    <ng-template #header>
+            <tr>
+              <th pSortableColumn="retencion_traslado">Tipo&nbsp;<p-sortIcon field="retencion_traslado" /></th>
+              <th pSortableColumn="base">Base&nbsp;<p-sortIcon field="base" /></th>
+              <th pSortableColumn="impuesto">Impuesto&nbsp;<p-sortIcon field="impuesto" /></th>
+              <th pSortableColumn="tipo_factor">TipoFactor&nbsp;<p-sortIcon field="tipo_factor" /></th>
+              <th pSortableColumn="tasa_cuota">TasaOCuota&nbsp;<p-sortIcon field="tasa_cuota" /></th>
+              <th pSortableColumn="importe">Importe&nbsp;<p-sortIcon field="importe" /></th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-imp_art>
+            <tr>
+              <td>{{imp_art.retencion_traslado}}</td>
+              <td>{{imp_art.base}}</td>
+              <td>{{imp_art.impuesto}}</td>
+              <td>{{imp_art.tipo_factor}}</td>
+              <td>{{imp_art.tasa_cuota}}</td>
+              <td>{{imp_art.importe}}</td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="6" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+      </td>
+      </tr>
+      <tr *ngIf="artList === seccionRechazos">
+        <td colspan="11">
+          <div class="col-12">
+            <div class="col-12 explain">
+              <h6 class="title">historial de cancelaci&oacute;n de recepci&oacute;n</h6>
+            </div>
+        <th>{{'observ' | translate}}</th>
+        <th>historial de devoluciones</th>
+
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
+          <label for="ivap" class="activeInput">fecha de devengaci&oacute;n</label>
+          <input class="validate" type="date"
+            (change)="validaFechaDevengado($event.target,artList.token_articulo,artList.token_detcompra);">
+        </div>
+
+        <div class="col-12 input-group" style="margin-bottom: 10px!important;">
+          <label for="ivap" class="activeInput">{{'observ' | translate}}</label>
+          <textarea id="reem_large_observ" class="validate"
+            (keyup)="observacionesKeyup($event.target,artList.token_articulo,artList.token_detcompra);"></textarea>
+        </div>
+
+        <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedDevenFiles($event)"
+          (onFileOver)="fileOverDevenFiles($event)" (onFileLeave)="fileLeaveDevenFiles($event)">
+          <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">{{'load_files' | translate}}
+            <button class="btn bg-indigo-600" style="width: auto;font-size: small;" type="button"
+              (click)="openFileSelector()">{{'browse_files' | translate}}</button>
+          </ng-template>
+        </ngx-file-drop>
+        <table class="white centered" style="margin-top:5px!important;width: 100% !important;">
+          <thead>
+            <tr>
+              <th>{{'file' | translate}}</th>
+              <th class="ultimo"></th>
+            </tr>
+          </thead>
+          <tbody class="upload-name-style" *ngIf="docsDevengacionNames.length != 0">
+            <tr *ngFor="let item of docsDevengacionNames; index as i">
+              <td><strong>{{item.nameFile}}</strong></td>
+              <td class="ultimo">
+                <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteAnexosDevenFiles(i);">
+                  <i class="fa-solid fa-xmark"></i>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="docsDevengacionNames.length == 0">
+            <tr>
+              <td colspan="2">{{'no_rows' | translate}}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="col-12 row" style="margin-top: 5px!important;">
+          <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-9"></div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-3"
+            style="display: flex !important;justify-content: end!important;padding: 0!important;">
+            <a class="btn btn_extend text-bg-success rounded-3"
+              [ngClass]="!validateRegistroDevengar(artList.token_articulo,artList.token_detcompra) ? 'disabled' : ''"
+              [attr.disabled]="!validateRegistroDevengar(artList.token_articulo,artList.token_detcompra) ? true : null"
+              [attr.aria-disabled]="!validateRegistroDevengar(artList.token_articulo,artList.token_detcompra) ? true : null"
+              (click)="validateRegistroDevengar(artList.token_articulo,artList.token_detcompra) && guardaDevengacionServicio(detBuy.token_compras,artList.token_detcompra,artList.token_articulo);">
+              <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+            </a>
+          </div>
+        </div>
+    </div>
+    </td>
+    </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="8" class="text-center py-4">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+            {{'no_rows' | translate}}
+          </p>
+        </td>
+      </tr>
+    </ng-template>
+    </p-table>
+  </div>
+
+  <div class="col-12 row" style="margin-top: 10px!important;">
+    <div class="col-12 explain">
+      <h6 class="title">articulos recibidos</h6>
+    </div>
+
+    <div class="buscador row" style="margin-top: 10px!important">
+      <div class="content">
+        <div class="col-12 col-sm-6 col-md-3 col-lg-2"></div>
+        <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador">
+          <input class="datasearch" type="text" [(ngModel)]="buyArtReceptBuscar" autocomplete="on"
+            placeholder="{{'bus_car' | translate}}">
+        </div>
+      </div>
+    </div>
+    <!--[value]="arrayArticulosRecibidos | filter:buyArtReceptBuscar"-->
+    <p-table [value]="arrayArticulosRecibidos" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+      [rowsPerPageOptions]="[10,20,30,50,100]">
+      <ng-template #header>
+        <tr>
+          <th class="ultimo"></th>
+          <th pSortableColumn="tipo_articulo">tipo de articulo&nbsp;<p-sortIcon field="tipo_articulo" /></th>
+          <th pSortableColumn="folio_articulo">Folio de articulo&nbsp;<p-sortIcon field="folio_articulo" /></th>
+          <th pSortableColumn="articulo">Articulo&nbsp;<p-sortIcon field="articulo" /></th>
+          <th pSortableColumn="cantidad">cantidad&nbsp;<p-sortIcon field="cantidad" /></th>
+          <th pSortableColumn="precio_unitario">Precio unitario&nbsp;<p-sortIcon field="precio_unitario" /></th>
+          <th class="ultimo"></th>
+          <th pSortableColumn="totalDetCompFormat">Importe&nbsp;<p-sortIcon field="totalDetCompFormat" /></th>
+          <th pSortableColumn="fecha_recep">Fecha de recepci&oacute;n&nbsp;<p-sortIcon field="fecha_recep" /></th>
+          <th pSortableColumn="folio_recep">Folio&nbsp;<p-sortIcon field="folio_recep" /></th>
+          <th pSortableColumn="lo_pedido">Es lo que se ha pedido&nbsp;<p-sortIcon field="lo_pedido" /></th>
+          <th pSortableColumn="llegoTiempo">Lleg&oacute; a tiempo&nbsp;<p-sortIcon field="llegoTiempo" /></th>
+          <th pSortableColumn="buenEstado">Lleg&oacute; en buen estado&nbsp;<p-sortIcon field="buenEstado" /></th>
+          <th pSortableColumn="calidadRecepcion">Es de la calidad que esperaba&nbsp;<p-sortIcon
+              field="calidadRecepcion" /></th>
+          <th pSortableColumn="observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="observaciones" /></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-recibArt>
+        <tr>
+          <td class="img_dat">
+            <div class="col-12">
+              <img class="circle optimizedImage" fill ngSrc="./assets/images/catalogos/default_servicio.jpg" alt="">
+            </div>
+          </td>
+          <td>{{recibArt.tipo_articulo}}</td>
+          <td>{{recibArt.folio_articulo}}</td>
+          <td>{{recibArt.articulo}}</td>
+          <td>{{recibArt.cantidad}}</td>
+          <td>{{recibArt.precio_unitario}}</td>
+          <td class="ultimo">
+            <a class="btn btn_extend bg-indigo-600" (click)="verImpuestosDos(recibArt);">
+              <i class="fa-solid fa-info"></i>&nbsp;Impuestos relacionados
+            </a>
+          </td>
+          <td>{{recibArt.totalDetCompFormat}}</td>
+          <td>{{recibArt.fecha_recep}}</td>
+          <td>{{recibArt.folio_recep}}</td>
+          <td class="tdSymbol"><i class="fa-solid" [ngClass]="recibArt.lo_pedido ? 'fa-check' : 'fa-xmark'"></i></td>
+          <td class="tdSymbol"><i class="fa-solid" [ngClass]="recibArt.llegoTiempo ? 'fa-check' : 'fa-xmark'"></i></td>
+          <td class="tdSymbol"><i class="fa-solid" [ngClass]="recibArt.buenEstado ? 'fa-check' : 'fa-xmark'"></i></td>
+          <td class="tdSymbol"><i class="fa-solid" [ngClass]="recibArt.calidadRecepcion ? 'fa-check' : 'fa-xmark'"></i>
+          </td>
+          <td>{{recibArt.observaciones}}</td>
+        </tr>
+        <tr *ngIf="recibArt === seccionImpuestosDos">
+          <td colspan="7">
+            <div class="col-12">
+              <p-table [value]="recibArt.impuestos_det_buy" [paginator]="true" [rows]="10"
+                [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+                <ng-template #header>
+        <tr>
+          <th pSortableColumn="retencion_traslado">Tipo&nbsp;<p-sortIcon field="retencion_traslado" /></th>
+          <th pSortableColumn="base">Base&nbsp;<p-sortIcon field="base" /></th>
+          <th pSortableColumn="impuesto">Impuesto&nbsp;<p-sortIcon field="impuesto" /></th>
+          <th pSortableColumn="tipo_factor">TipoFactor&nbsp;<p-sortIcon field="tipo_factor" /></th>
+          <th pSortableColumn="tasa_cuota">TasaOCuota&nbsp;<p-sortIcon field="tasa_cuota" /></th>
+          <th pSortableColumn="importe">Importe&nbsp;<p-sortIcon field="importe" /></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-imp_art>
+        <tr>
+          <td>{{imp_art.retencion_traslado}}</td>
+          <td>{{imp_art.base}}</td>
+          <td>{{imp_art.impuesto}}</td>
+          <td>{{imp_art.tipo_factor}}</td>
+          <td>{{imp_art.tasa_cuota}}</td>
+          <td>{{imp_art.importe}}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="6" class="text-center py-4">
+            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+              {{'no_rows' | translate}}
+            </p>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+  </td>
+  </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="15" class="text-center py-4">
+        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+          {{'no_rows' | translate}}
+        </p>
+      </td>
+    </tr>
+  </ng-template>
+  </p-table>
+</div>
+</div>
+</div>
+</div>

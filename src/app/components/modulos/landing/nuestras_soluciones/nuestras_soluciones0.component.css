@@ -1,0 +1,112 @@
+div.divNueSoluciones{
+  height: 100%;
+  margin:0!important;
+	margin-top: 10px!important;
+  margin-bottom: 10px;
+  background-color: rgba(255,255,255,0.5)!important;
+  border-radius: 8px;
+  z-index: 0;
+  position: relative;
+}
+
+/*collapsible*/
+div.listas_soluciones ul.collapsible{
+  margin:0!important;
+}
+
+div.listas_soluciones ul.collapsible li div.collapsible-header{
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  font-weight: bold;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  padding: 0!important;
+}
+
+div.listas_soluciones ul.collapsible li div.collapsible-header h6{
+  height: 100%;
+  margin: 0;
+  background-color: rgba(0,0,0,0.6);
+  width: 100%;
+  padding: 10px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+div.listas_soluciones ul.collapsible li div.collapsible-body{
+  padding: 0!important;
+}
+
+div.listas_soluciones ul.collapsible li div.collapsible-body .section{
+  padding: 0!important;
+}
+
+div.divNueSoluciones div.parallax-container{
+  height: 100px!important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+div.divNueSoluciones div.parallax-container h4.title_parallax{
+  width: 100%;
+  color: #e7e7ea;
+  color: #353535;
+  margin: 0;
+  text-align: left;
+  font-weight: bold;
+  padding-left: 30px;
+}
+
+div.divNueSoluciones .section .container{
+  margin: 10px!important;
+  width: 100%!important;
+}
+
+div.divNueSoluciones .section .container p{
+  margin: 0;
+  text-align: justify;
+  width: 100%;
+  margin-bottom: 5px!important
+}
+
+div.divNueSoluciones .section .container p strong{
+  font-weight: bold;
+}
+
+div.divNueSoluciones .section .container p.italico{
+  margin: 0;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+div.divNueSoluciones .section .container p.italico i{
+  display: inline-flex;
+  width: 60%
+}
+
+div.divNueSoluciones .section ol li{
+  text-align: justify;
+  margin-bottom: 5px;
+}
+
+div.divNueSoluciones .section ol li:last-child{
+  margin-bottom: 0;
+}
+
+@media screen and (max-width: 600px) {
+  div.divNueSoluciones div.parallax-container h4.title_parallax{
+    padding-left: 0px;
+    font-size: 20px!important;
+    text-align: center;
+  }
+}

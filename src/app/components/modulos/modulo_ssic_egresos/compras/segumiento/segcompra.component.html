@@ -1,0 +1,1623 @@
+<p-tabs value="0" (valueChange)="cambioDeSeccion($event)" scrollable>
+  <p-tablist>
+    <p-tab value="0">Registro general de compras realizadas</p-tab>
+    <p-tab value="1">Compras por autorizar</p-tab><!-- (click)="listaComprasPorAtuth();"-->
+    <p-tab value="2">Compras autorizadas</p-tab>
+    <p-tab value="3">Compras pagadas</p-tab>
+    <p-tab value="4">Recepci&oacute;n de facturas</p-tab>
+    <p-tab value="5">Ordenes de recepci&oacute;n de articulos</p-tab>
+    <p-tab value="6">Prorrateos</p-tab>
+    <p-tab value="7">Compras programadas</p-tab>
+    <p-tab value="8">Descuentos</p-tab>
+    <p-tab value="9">Devoluciones</p-tab>
+    <p-tab value="10">Notas de cr&eacute;dito</p-tab>
+  </p-tablist>
+
+  <p-tabpanels>
+    <p-tabpanel value="0">
+      <p-table #gralBuyList [value]="arrayComprasGeneral" [globalFilterFields]="searchComprasGeneral" showGridlines
+        [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+        [rowsPerPageOptions]="[10,20,30,50,100]">
+        <ng-template #caption>
+          <div class="flex"
+            style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;"
+            ngbDropdown>
+            <a class="btn btn_extend"
+              [ngClass]="indicadorComprasGeneral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'"
+              style="margin-right:5px!important;" (click)="lista_general_compras('este_mes');">
+              <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+            </a>
+            <a class="btn btn_extend"
+              [ngClass]="indicadorComprasGeneral == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'"
+              style="margin-right:5px!important;" (click)="lista_general_compras('mes_anterior');">
+              <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+            </a>
+            <a id="menuDropBuyRangos" class="btn btn_extend"
+              [ngClass]="indicadorComprasGeneral == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'"
+              style="margin-right:5px!important;" ngbDropdownToggle>
+              <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+            </a>
+            <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropBuyRangos"
+              style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+              <div class="col-12 input-group">
+                <label for="buy_otras_fechas" class="activeInput">Periodo de fechas</label>
+                <p-datepicker id="buy_otras_fechas" name="buy_otras_fechas" [(ngModel)]="rangoPeriodoCompras"
+                  appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range"
+                  (onSelect)="lista_general_compras('otras_fechas');" />
+              </div>
+            </div>
+            <a class="btn btn_extend"
+              [ngClass]="indicadorComprasGeneral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'"
+              style="margin-right:5px!important;" (click)="lista_general_compras('all_partidas');">
+              <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+            </a>
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th rowspan="2" class="ultimo"></th>
+            <th rowspan="2" pResizableColumn pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon
+                field="folio_compra" /></th>
+            <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' |
+              translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
+            <th colspan="3" pResizableColumn>{{'prov' | translate}}</th>
+            <th colspan="2">Compra a cr&eacute;dito</th>
+            <th rowspan="2" pSortableColumn="compra_moneda">{{'currency' | translate}}&nbsp;<p-sortIcon
+                field="compra_moneda" /></th>
+            <th rowspan="2" pSortableColumn="compra_subtotal">Subtotal&nbsp;<p-sortIcon field="compra_subtotal" /></th>
+            <th rowspan="2" pSortableColumn="compra_descuento">Descuento&nbsp;<p-sortIcon field="compra_descuento" />
+            </th>
+            <th rowspan="2" pSortableColumn="compra_retenciones">Retenciones&nbsp;<p-sortIcon
+                field="compra_retenciones" /></th>
+            <th rowspan="2" pSortableColumn="compra_traslados">Traslados&nbsp;<p-sortIcon field="compra_traslados" />
+            </th>
+            <th rowspan="2" pSortableColumn="importe_total_compra">Total&nbsp;<p-sortIcon
+                field="importe_total_compra" /></th>
+            <th colspan="16">Facturas (CFDI)</th>
+            <th colspan="5"><i class="fa-solid fa-dolly"></i>&nbsp;Orden de recepci&oacute;n</th>
+            <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
+            <th rowspan="2" class="ultimo"></th>
+            <th rowspan="2" class="ultimo"></th>
+          </tr>
+          <tr>
+            <th pResizableColumn pSortableColumn="proveedor_folio">folio&nbsp;<p-sortIcon field="proveedor_nombre" />
+            </th>
+            <th pResizableColumn pSortableColumn="proveedor_nombre">{{'prov' | translate}}&nbsp;<p-sortIcon
+                field="proveedor_nombre" /></th>
+            <th pResizableColumn pSortableColumn="proveedor_nombre_comercial">{{'comercial_name' | translate}}
+              &nbsp;<p-sortIcon field="proveedor_nombre" /></th>
+
+            <th pSortableColumn="compra_a_credito">Tipo&nbsp;<p-sortIcon field="compra_a_credito" /></th>
+            <th pSortableColumn="fecha_vencimiento">Fecha de vencimiento&nbsp;<p-sortIcon field="fecha_vencimiento" />
+            </th>
+            <!--facturas CFDI-->
+            <th pSortableColumn="aplica_recepcion_facturas">Aplica recepci&oacute;n de facturas&nbsp;<p-sortIcon
+                field="aplica_recepcion_facturas" /></th>
+            <th pSortableColumn="recibeFactura">recibi&oacute; Factura&nbsp;<p-sortIcon field="recibeFactura" /></th>
+            <th pSortableColumn="cfdi_comprobante_version">Versi&oacute;n&nbsp;<p-sortIcon
+                field="cfdi_comprobante_version" /></th>
+            <th pSortableColumn="cfdi_comprobante_serie">Serie&nbsp;<p-sortIcon field="cfdi_comprobante_serie" /></th>
+            <th pSortableColumn="cfdi_comprobante_folio">Folio&nbsp;<p-sortIcon field="cfdi_comprobante_folio" /></th>
+            <th pSortableColumn="cfdi_comprobante_fecha">Fecha&nbsp;<p-sortIcon field="cfdi_comprobante_fecha" /></th>
+            <th pSortableColumn="cfdi_comprobante_forma_de_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon
+                field="cfdi_comprobante_forma_de_pago" /></th>
+            <th pSortableColumn="cfdi_comprobante_metodo_de_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon
+                field="cfdi_comprobante_metodo_de_pago" /></th>
+            <th pSortableColumn="cfdi_comprobante_subtotal">Subtotal&nbsp;<p-sortIcon
+                field="cfdi_comprobante_subtotal" /></th>
+            <th pSortableColumn="cfdi_comprobante_moneda">Moneda&nbsp;<p-sortIcon field="cfdi_comprobante_moneda" />
+            </th>
+            <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">Tipo de cambio&nbsp;<p-sortIcon
+                field="cfdi_comprobante_tipo_de_cambio" /></th>
+            <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total" /></th>
+            <th pSortableColumn="cfdi_comprobante_confirmacion">Confirmaci&oacute;n&nbsp;<p-sortIcon
+                field="cfdi_comprobante_confirmacion" /></th>
+            <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon
+                field="cfdi_comprobante_tipo_de_comprobante" /></th>
+            <th pSortableColumn="cfdi_complementoFechaTimbrado">Fecha de timbrado&nbsp;<p-sortIcon
+                field="cfdi_complementoFechaTimbrado" /></th>
+            <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID" /></th>
+            <!--ordenes de recepción-->
+            <th pSortableColumn="total_articulos">articulos recibidos&nbsp;<p-sortIcon field="total_articulos" /></th>
+            <th pResizableColumn>lugar de recepci&oacute;n</th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+            <!--ordenes de pago-->
+            <th pSortableColumn="folio_orden_pago">Orden de pago&nbsp;<p-sortIcon field="folio_orden_pago" /></th>
+            <th pResizableColumn>Pago realizado</th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-cBuy>
+          <tr>
+            <td class="ultimo">
+              <a class="btn bg-blue-600"
+                (click)="showCompraSeleccionadaDesglose(cBuy.token_compras,cBuy.folio_compra);">
+                <i class="fa-solid fa-info"></i>
+              </a>
+            </td>
+            <td>{{cBuy.folio_compra}}</td>
+            <td>{{cBuy.fecha_contabilizacion}}</td>
+            <td>{{cBuy.proveedor_folio}}</td>
+            <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre}}</td>
+            <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre_comercial}}</td>
+            <td>{{cBuy.compra_a_credito}}</td>
+            <td>{{cBuy.fecha_vencimiento}}</td>
+            <td>{{cBuy.compra_moneda}}</td>
+            <td class="td_importes">{{cBuy.compra_subtotal}}</td>
+            <td class="td_importes">{{cBuy.compra_descuento}}</td>
+            <td class="td_importes">{{cBuy.compra_retenciones}}</td>
+            <td class="td_importes">{{cBuy.compra_traslados}}</td>
+            <td class="td_importes">{{cBuy.importe_total_compra}}</td>
+            <!--facturas CFDI-->
+            <td>{{cBuy.aplica_recepcion_facturas}}</td>
+            <td>{{cBuy.recibeFactura === true ? 'Antes' : 'Despues'}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_version}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_serie}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_folio}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_fecha}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_forma_de_pago}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_metodo_de_pago}}</td>
+            <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_subtotal}}
+            </td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_moneda}}</td>
+            <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" :
+              cBuy.cfdi_comprobante_tipo_de_cambio}}</td>
+            <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_total}}
+            </td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_confirmacion}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_tipo_de_comprobante}} </td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_complementoFechaTimbrado}} </td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_complementoUUID}}</td>
+            <!--ordenes de recepción-->
+            <td>{{cBuy.articulos_recibidos+" / "+cBuy.total_articulos}}</td>
+            <td>{{cBuy.lugarRecepcionTipo == 'N/A' ? cBuy.lugarRecepcionTipo : cBuy.lugarRecepcionTipo+"
+              "+cBuy.lugarRecepcionDireccion}}</td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? 'disabled' : ''"
+                [attr.disabled]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? true : null"
+                [attr.aria-disabled]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? true : null"
+                (click)="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion && generar_orden_recepcion(cBuy.token_compras,cBuy.proveedor_token)">
+                <i class="fa-solid fa-check-double"></i>&nbsp;
+                {{cBuy.existe_orden_recepcion ? 'Orden ' + cBuy.folio_orden_recepcion : 'Generar orden'}}
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_recepcion ? 'disabled' : ''"
+                [attr.disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_recepcion ? true : null"
+                [attr.aria-disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_recepcion ? true : null"
+                (click)="cBuy.status_autorizacion && cBuy.bloqueo_orden_recepcion && activar_orden_recepcion(cBuy.token_compras,cBuy.uuid_orden_recepcion)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Desbloquear
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion ? true : null"
+                [attr.aria-disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion ? true : null"
+                (click)="(cBuy.status_autorizacion && cBuy.existe_orden_recepcion) && showCompraSeleccionadaSeguimientoOrdenRecepcion(cBuy.token_compras,cBuy.folio_compra)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
+              </a>
+            </td>
+            <!--ordenes de pago-->
+            <td class="name">{{cBuy.folio_orden_pago == '---' ? '---' : cBuy.folio_orden_pago+"
+              "+cBuy.fecha_contabilizacion_orden_pago}}</td>
+            <td class="name">{{cBuy.pagos_realizados_folio == '---' ? '---' : cBuy.pagos_realizados_folio+"
+              "+cBuy.pagos_realizados_fecha_contabilizacion}}</td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!cBuy.status_autorizacion || cBuy.existe_orden_pago ? 'disabled' : ''"
+                [attr.disabled]="!cBuy.status_autorizacion || cBuy.existe_orden_pago ? true : null"
+                [attr.aria-disabled]="!cBuy.status_autorizacion || cBuy.existe_orden_pago ? true : null"
+                (click)="cBuy.status_autorizacion && !cBuy.existe_orden_pago && generar_orden_pago(cBuy.token_compras,cBuy.proveedor_token)">
+                <i class="fa-solid fa-check-double"></i>&nbsp;
+                {{cBuy.existe_orden_pago ? 'Orden ' + cBuy.folio_orden_pago : 'Generar orden'}}
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_pago ? 'disabled' : ''"
+                [attr.disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_pago ? true : null"
+                [attr.aria-disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_pago ? true : null"
+                (click)="cBuy.status_autorizacion && cBuy.bloqueo_orden_pago && activar_orden_pago(cBuy.token_compras,cBuy.token_orden_pago)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Desbloquear
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                [attr.aria-disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                (click)="(cBuy.status_autorizacion && cBuy.existe_orden_pago) && showCompraSeleccionadaSeguimientoOrdenPago(cBuy.token_compras,cBuy.folio_compra)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="cBuy.status_autorizacion ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion ? true : null"
+                [attr.disabled]="cBuy.status_autorizacion ? true : null"
+                (click)="!cBuy.status_autorizacion && autorizaCompra(cBuy.token_compras);">
+                <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar compra
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-danger rounded-3" (click)="cancelaCompra(cBuy.token_compras);">
+                <i class="fa-solid fa-eraser"></i>&nbsp;Cancelar compra
+              </a>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="100" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-tabpanel>
+    <p-tabpanel value="1">
+      <p-table #buyNotAuthList [value]="compnotAutorizedArray" [globalFilterFields]="searchComprasNotAutorized"
+        showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+        [rowsPerPageOptions]="[10,20,30,50,100]">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="buyNotAuthList.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th rowspan="2" class="ultimo"></th>
+            <th rowspan="2" pResizableColumn pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon
+                field="folio_compra" /></th>
+            <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' |
+              translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
+            <th rowspan="2" pResizableColumn pSortableColumn="proveedor_folio">folio&nbsp;<p-sortIcon
+                field="proveedor_nombre" /></th>
+            <th rowspan="2" pResizableColumn pSortableColumn="proveedor_nombre">{{'prov' | translate}}&nbsp;<p-sortIcon
+                field="proveedor_nombre" /></th>
+            <th rowspan="2" pResizableColumn pSortableColumn="proveedor_nombre_comercial">{{'comercial_name' |
+              translate}} &nbsp;<p-sortIcon field="proveedor_nombre" /></th>
+            <th colspan="2">Compra a cr&eacute;dito</th>
+            <th rowspan="2" pSortableColumn="compra_moneda">{{'currency' | translate}}&nbsp;<p-sortIcon
+                field="compra_moneda" /></th>
+            <th rowspan="2" pSortableColumn="compra_subtotal">Subtotal&nbsp;<p-sortIcon field="compra_subtotal" /></th>
+            <th rowspan="2" pSortableColumn="compra_descuento">Descuento&nbsp;<p-sortIcon field="compra_descuento" />
+            </th>
+            <th rowspan="2" pSortableColumn="compra_retenciones">Retenciones&nbsp;<p-sortIcon
+                field="compra_retenciones" /></th>
+            <th rowspan="2" pSortableColumn="compra_traslados">Traslados&nbsp;<p-sortIcon field="compra_traslados" />
+            </th>
+            <th rowspan="2" pSortableColumn="importe_total_compra">Total&nbsp;<p-sortIcon
+                field="importe_total_compra" /></th>
+            <th colspan="16">Facturas (CFDI)</th>
+            <th colspan="5"><i class="fa-solid fa-dolly"></i>&nbsp;Orden de recepci&oacute;n</th>
+            <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
+            <th rowspan="2" class="ultimo"></th>
+            <th rowspan="2" class="ultimo"></th>
+          </tr>
+          <tr>
+            <th pSortableColumn="compra_a_credito">Tipo&nbsp;<p-sortIcon field="compra_a_credito" /></th>
+            <th pSortableColumn="fecha_vencimiento">Fecha de vencimiento&nbsp;<p-sortIcon field="fecha_vencimiento" />
+            </th>
+            <!--facturas CFDI-->
+            <th pSortableColumn="aplica_recepcion_facturas">Aplica recepci&oacute;n de facturas&nbsp;<p-sortIcon
+                field="aplica_recepcion_facturas" /></th>
+            <th pSortableColumn="recibeFactura">recibi&oacute; Factura&nbsp;<p-sortIcon field="recibeFactura" /></th>
+            <th pSortableColumn="cfdi_comprobante_version">Versi&oacute;n&nbsp;<p-sortIcon
+                field="cfdi_comprobante_version" /></th>
+            <th pSortableColumn="cfdi_comprobante_serie">Serie&nbsp;<p-sortIcon field="cfdi_comprobante_serie" /></th>
+            <th pSortableColumn="cfdi_comprobante_folio">Folio&nbsp;<p-sortIcon field="cfdi_comprobante_folio" /></th>
+            <th pSortableColumn="cfdi_comprobante_fecha">Fecha&nbsp;<p-sortIcon field="cfdi_comprobante_fecha" /></th>
+            <th pSortableColumn="cfdi_comprobante_forma_de_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon
+                field="cfdi_comprobante_forma_de_pago" /></th>
+            <th pSortableColumn="cfdi_comprobante_metodo_de_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon
+                field="cfdi_comprobante_metodo_de_pago" /></th>
+            <th pSortableColumn="cfdi_comprobante_subtotal">Subtotal&nbsp;<p-sortIcon
+                field="cfdi_comprobante_subtotal" /></th>
+            <th pSortableColumn="cfdi_comprobante_moneda">Moneda&nbsp;<p-sortIcon field="cfdi_comprobante_moneda" />
+            </th>
+            <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">Tipo de cambio&nbsp;<p-sortIcon
+                field="cfdi_comprobante_tipo_de_cambio" /></th>
+            <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total" /></th>
+            <th pSortableColumn="cfdi_comprobante_confirmacion">Confirmaci&oacute;n&nbsp;<p-sortIcon
+                field="cfdi_comprobante_confirmacion" /></th>
+            <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon
+                field="cfdi_comprobante_tipo_de_comprobante" /></th>
+            <th pSortableColumn="cfdi_complementoFechaTimbrado">Fecha de timbrado&nbsp;<p-sortIcon
+                field="cfdi_complementoFechaTimbrado" /></th>
+            <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID" /></th>
+            <!--ordenes de recepción-->
+            <th pSortableColumn="total_articulos">articulos recibidos&nbsp;<p-sortIcon field="total_articulos" /></th>
+            <th>lugar de recepci&oacute;n</th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+            <!--ordenes de pago-->
+            <th pSortableColumn="folio_orden_pago">Orden de pago&nbsp;<p-sortIcon field="folio_orden_pago" /></th>
+            <th>Pago realizado</th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-cBuy>
+          <tr>
+            <td class="ultimo">
+              <a class="btn bg-blue-600"
+                (click)="showCompraSeleccionadaDesglose(cBuy.token_compras,cBuy.folio_compra);">
+                <i class="fa-solid fa-info"></i>
+              </a>
+            </td>
+            <td>{{cBuy.folio_compra}}</td>
+            <td>{{cBuy.fecha_contabilizacion}}</td>
+            <td>{{cBuy.proveedor_folio}}</td>
+            <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre}}</td>
+            <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre_comercial}}</td>
+            <td>{{cBuy.compra_a_credito}}</td>
+            <td>{{cBuy.fecha_vencimiento}}</td>
+            <td>{{cBuy.compra_moneda}}</td>
+            <td class="td_importes">{{cBuy.compra_subtotal}}</td>
+            <td class="td_importes">{{cBuy.compra_descuento}}</td>
+            <td class="td_importes">{{cBuy.compra_retenciones}}</td>
+            <td class="td_importes">{{cBuy.compra_traslados}}</td>
+            <td class="td_importes">{{cBuy.importe_total_compra}}</td>
+            <!--facturas CFDI-->
+            <td>{{cBuy.aplica_recepcion_facturas}}</td>
+            <td>{{cBuy.recibeFactura === true ? 'Antes' : 'Despues'}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_version}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_serie}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_folio}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_fecha}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_forma_de_pago}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_metodo_de_pago}}</td>
+            <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_subtotal}}
+            </td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_moneda}}</td>
+            <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" :
+              cBuy.cfdi_comprobante_tipo_de_cambio}}</td>
+            <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_total}}
+            </td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_confirmacion}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_tipo_de_comprobante}} </td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_complementoFechaTimbrado}} </td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_complementoUUID}}</td>
+            <!--ordenes de recepción-->
+            <td>{{cBuy.articulos_recibidos+" / "+cBuy.total_articulos}}</td>
+            <td>{{cBuy.lugarRecepcionTipo == 'N/A' ? cBuy.lugarRecepcionTipo : cBuy.lugarRecepcionTipo+"
+              "+cBuy.lugarRecepcionDireccion}}</td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? 'disabled' : ''"
+                [attr.disabled]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? true : null"
+                [attr.aria-disabled]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? true : null"
+                (click)="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion && generar_orden_recepcion(cBuy.token_compras,cBuy.proveedor_token)">
+                <i class="fa-solid fa-check-double"></i>&nbsp;
+                {{cBuy.existe_orden_recepcion ? 'Orden ' + cBuy.folio_orden_recepcion : 'Generar orden'}}
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_recepcion ? 'disabled' : ''"
+                [attr.disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_recepcion ? true : null"
+                [attr.aria-disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_recepcion ? true : null"
+                (click)="cBuy.status_autorizacion && cBuy.bloqueo_orden_recepcion && activar_orden_recepcion(cBuy.token_compras,cBuy.uuid_orden_recepcion)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Desbloquear
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion ? true : null"
+                [attr.aria-disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion ? true : null"
+                (click)="(cBuy.status_autorizacion && cBuy.existe_orden_recepcion) && showCompraSeleccionadaSeguimientoOrdenRecepcion(cBuy.token_compras,cBuy.folio_compra)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
+              </a>
+            </td>
+            <!--ordenes de pago-->
+            <td>{{cBuy.folio_orden_pago == '---' ? '---' : cBuy.folio_orden_pago+"
+              "+cBuy.fecha_contabilizacion_orden_pago}}</td>
+            <td>{{cBuy.pagos_realizados_folio == '---' ? '---' : cBuy.pagos_realizados_folio+"
+              "+cBuy.pagos_realizados_fecha_contabilizacion}}</td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                [attr.aria-disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                (click)="cBuy.status_autorizacion && !cBuy.existe_orden_pago && generar_orden_pago(cBuy.token_compras,cBuy.proveedor_token)">
+                <i class="fa-solid fa-check-double"></i>&nbsp;
+                {{cBuy.existe_orden_pago ? 'Orden ' + cBuy.folio_orden_pago : 'Generar orden'}}
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_pago ? 'disabled' : ''"
+                [attr.disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_pago ? true : null"
+                [attr.aria-disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_pago ? true : null"
+                (click)="cBuy.status_autorizacion && cBuy.bloqueo_orden_pago && activar_orden_pago(cBuy.token_compras,cBuy.token_orden_pago)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Desbloquear
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                [attr.aria-disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                (click)="(cBuy.status_autorizacion && cBuy.existe_orden_pago) && showCompraSeleccionadaSeguimientoOrdenPago(cBuy.token_compras,cBuy.folio_compra)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3" (click)="autorizaCompra(cBuy.token_compras);">
+                <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar compra
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-danger rounded-3" (click)="cancelaCompra(cBuy.token_compras);">
+                <i class="fa-solid fa-eraser"></i>&nbsp;Cancelar compra
+              </a>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="42" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-tabpanel>
+    <p-tabpanel value="2">
+      <p-table #buyAuthList [value]="arrayAutorizedCompras" [globalFilterFields]="searchComprasAutorized" showGridlines
+        [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+        [rowsPerPageOptions]="[10,20,30,50,100]">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="buyAuthList.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th rowspan="2" class="ultimo"></th>
+            <th rowspan="2" pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
+            <th rowspan="2" pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon
+                field="fecha_contabilizacion" /></th>
+            <th rowspan="2" pResizableColumn pSortableColumn="proveedor_folio">folio&nbsp;<p-sortIcon
+                field="proveedor_nombre" /></th>
+            <th rowspan="2" pResizableColumn pSortableColumn="proveedor_nombre">{{'prov' | translate}}&nbsp;<p-sortIcon
+                field="proveedor_nombre" /></th>
+            <th rowspan="2" pResizableColumn pSortableColumn="proveedor_nombre_comercial">{{'comercial_name' |
+              translate}} &nbsp;<p-sortIcon field="proveedor_nombre" /></th>
+            <th colspan="2">Compra a cr&eacute;dito</th>
+            <th rowspan="2" pSortableColumn="compra_moneda">{{'currency' | translate}}&nbsp;<p-sortIcon
+                field="compra_moneda" /></th>
+            <th rowspan="2" pSortableColumn="compra_subtotal">Subtotal&nbsp;<p-sortIcon field="compra_subtotal" /></th>
+            <th rowspan="2" pSortableColumn="compra_descuento">Descuento&nbsp;<p-sortIcon field="compra_descuento" />
+            </th>
+            <th rowspan="2" pSortableColumn="compra_retenciones">Retenciones&nbsp;<p-sortIcon
+                field="compra_retenciones" /></th>
+            <th rowspan="2" pSortableColumn="compra_traslados">Traslados&nbsp;<p-sortIcon field="compra_traslados" />
+            </th>
+            <th rowspan="2" pSortableColumn="importe_total_compra">Total&nbsp;<p-sortIcon
+                field="importe_total_compra" /></th>
+            <th colspan="16">Facturas (CFDI)</th>
+            <th colspan="5"><i class="fa-solid fa-dolly"></i>&nbsp;Orden de recepci&oacute;n</th>
+            <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
+            <!--<th rowspan="2" class="ultimo"></th>-->
+            <!--<th rowspan="2" class="ultimo"></th>-->
+          </tr>
+          <tr>
+            <th pSortableColumn="compra_a_credito">Tipo&nbsp;<p-sortIcon field="compra_a_credito" /></th>
+            <th pSortableColumn="fecha_vencimiento">Fecha de vencimiento&nbsp;<p-sortIcon field="fecha_vencimiento" />
+            </th>
+            <!--facturas CFDI-->
+            <th pSortableColumn="aplica_recepcion_facturas">Aplica recepci&oacute;n de facturas&nbsp;<p-sortIcon
+                field="aplica_recepcion_facturas" /></th>
+            <th pSortableColumn="recibeFactura">recibi&oacute; Factura&nbsp;<p-sortIcon field="recibeFactura" /></th>
+            <th pSortableColumn="cfdi_comprobante_version">Versi&oacute;n&nbsp;<p-sortIcon
+                field="cfdi_comprobante_version" /></th>
+            <th pSortableColumn="cfdi_comprobante_serie">Serie&nbsp;<p-sortIcon field="cfdi_comprobante_serie" /></th>
+            <th pSortableColumn="cfdi_comprobante_folio">Folio&nbsp;<p-sortIcon field="cfdi_comprobante_folio" /></th>
+            <th pSortableColumn="cfdi_comprobante_fecha">Fecha&nbsp;<p-sortIcon field="cfdi_comprobante_fecha" /></th>
+            <th pSortableColumn="cfdi_comprobante_forma_de_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon
+                field="cfdi_comprobante_forma_de_pago" /></th>
+            <th pSortableColumn="cfdi_comprobante_metodo_de_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon
+                field="cfdi_comprobante_metodo_de_pago" /></th>
+            <th pSortableColumn="cfdi_comprobante_subtotal">Subtotal&nbsp;<p-sortIcon
+                field="cfdi_comprobante_subtotal" /></th>
+            <th pSortableColumn="cfdi_comprobante_moneda">Moneda&nbsp;<p-sortIcon field="cfdi_comprobante_moneda" />
+            </th>
+            <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">Tipo de cambio&nbsp;<p-sortIcon
+                field="cfdi_comprobante_tipo_de_cambio" /></th>
+            <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total" /></th>
+            <th pSortableColumn="cfdi_comprobante_confirmacion">Confirmaci&oacute;n&nbsp;<p-sortIcon
+                field="cfdi_comprobante_confirmacion" /></th>
+            <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon
+                field="cfdi_comprobante_tipo_de_comprobante" /></th>
+            <th pSortableColumn="cfdi_complementoFechaTimbrado">Fecha de timbrado&nbsp;<p-sortIcon
+                field="cfdi_complementoFechaTimbrado" /></th>
+            <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID" /></th>
+            <!--ordenes de recepción-->
+            <th pSortableColumn="total_articulos">articulos recibidos&nbsp;<p-sortIcon field="total_articulos" /></th>
+            <th>lugar de recepci&oacute;n</th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+            <!--ordenes de pago-->
+            <th pSortableColumn="folio_orden_pago">Orden de pago&nbsp;<p-sortIcon field="folio_orden_pago" /></th>
+            <th>Pago realizado</th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-cBuy>
+          <tr>
+            <td class="ultimo">
+              <a class="btn bg-blue-600"
+                (click)="showCompraSeleccionadaDesglose(cBuy.token_compras,cBuy.folio_compra);">
+                <i class="fa-solid fa-info"></i>
+              </a>
+            </td>
+            <td>{{cBuy.folio_compra}}</td>
+            <td>{{cBuy.fecha_contabilizacion}}</td>
+            <td>{{cBuy.proveedor_folio}}</td>
+            <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre}}</td>
+            <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre_comercial}}</td>
+            <td>{{cBuy.compra_a_credito}}</td>
+            <td>{{cBuy.fecha_vencimiento}}</td>
+            <td>{{cBuy.compra_moneda}}</td>
+            <td class="td_importes">{{cBuy.compra_subtotal}}</td>
+            <td class="td_importes">{{cBuy.compra_descuento}}</td>
+            <td class="td_importes">{{cBuy.compra_retenciones}}</td>
+            <td class="td_importes">{{cBuy.compra_traslados}}</td>
+            <td class="td_importes">{{cBuy.importe_total_compra}}</td>
+            <!--facturas CFDI-->
+            <td>{{cBuy.aplica_recepcion_facturas}}</td>
+            <td>{{cBuy.recibeFactura === true ? 'Antes' : 'Despues'}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_version}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_serie}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_folio}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_fecha}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_forma_de_pago}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_metodo_de_pago}}</td>
+            <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_subtotal}}
+            </td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_moneda}}</td>
+            <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" :
+              cBuy.cfdi_comprobante_tipo_de_cambio}}</td>
+            <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_total}}
+            </td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_confirmacion}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_tipo_de_comprobante}} </td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_complementoFechaTimbrado}} </td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_complementoUUID}}</td>
+            <!--ordenes de recepción-->
+            <td>{{cBuy.articulos_recibidos+" / "+cBuy.total_articulos}}</td>
+            <td>{{cBuy.lugarRecepcionTipo == 'N/A' ? cBuy.lugarRecepcionTipo : cBuy.lugarRecepcionTipo+"
+              "+cBuy.lugarRecepcionDireccion}}</td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? 'disabled' : ''"
+                [attr.disabled]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? true : null"
+                [attr.aria-disabled]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? true : null"
+                (click)="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion && generar_orden_recepcion(cBuy.token_compras,cBuy.proveedor_token)">
+                <i class="fa-solid fa-check-double"></i>&nbsp;
+                {{cBuy.existe_orden_recepcion ? 'Orden ' + cBuy.folio_orden_recepcion : 'Generar orden'}}
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_recepcion ? 'disabled' : ''"
+                [attr.disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_recepcion ? true : null"
+                [attr.aria-disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_recepcion ? true : null"
+                (click)="cBuy.status_autorizacion && cBuy.bloqueo_orden_recepcion && activar_orden_recepcion(cBuy.token_compras,cBuy.uuid_orden_recepcion)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Desbloquear
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion ? true : null"
+                [attr.aria-disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion ? true : null"
+                (click)="(cBuy.status_autorizacion && cBuy.existe_orden_recepcion) && showCompraSeleccionadaSeguimientoOrdenRecepcion(cBuy.token_compras,cBuy.folio_compra)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
+              </a>
+            </td>
+            <!--ordenes de pago-->
+            <td>{{cBuy.folio_orden_pago == '---' ? '---' : cBuy.folio_orden_pago+"
+              "+cBuy.fecha_contabilizacion_orden_pago}}</td>
+            <td>{{cBuy.pagos_realizados_folio == '---' ? '---' : cBuy.pagos_realizados_folio+"
+              "+cBuy.pagos_realizados_fecha_contabilizacion}}</td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                [attr.aria-disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                (click)="cBuy.status_autorizacion && !cBuy.existe_orden_pago && generar_orden_pago(cBuy.token_compras,cBuy.proveedor_token)">
+                <i class="fa-solid fa-check-double"></i>&nbsp;
+                {{cBuy.existe_orden_pago ? 'Orden ' + cBuy.folio_orden_pago : 'Generar orden'}}
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_pago ? 'disabled' : ''"
+                [attr.disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_pago ? true : null"
+                [attr.aria-disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_pago ? true : null"
+                (click)="cBuy.status_autorizacion && cBuy.bloqueo_orden_pago && activar_orden_pago(cBuy.token_compras,cBuy.token_orden_pago)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Desbloquear
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                [attr.aria-disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                (click)="(cBuy.status_autorizacion && cBuy.existe_orden_pago) && showCompraSeleccionadaSeguimientoOrdenPago(cBuy.token_compras,cBuy.folio_compra)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
+              </a>
+            </td>
+            <!--<td>
+              <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="cBuy.status_autorizacion ? 'disabled' : ''" [attr.disabled]="cBuy.status_autorizacion ? true : null" [attr.disabled]="cBuy.status_autorizacion ? true : null" 
+                (click)="!cBuy.status_autorizacion && autorizaCompra(cBuy.token_compras);">
+                <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar compra
+              </a>
+            </td>
+            <td>
+              <a class="btn btn_extend text-bg-danger rounded-3" (click)="cancelaCompra(cBuy.token_compras);">
+                <i class="fa-solid fa-eraser"></i>&nbsp;Cancelar compra
+              </a>
+            </td>-->
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="40" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-tabpanel>
+    <p-tabpanel value="3">
+      <p-table #buyPagadasList [value]="arrayComprasPagadas" [globalFilterFields]="searchComprasPagadas" showGridlines
+        [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+        [rowsPerPageOptions]="[10,20,30,50,100]">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="buyPagadasList.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th rowspan="2" class="ultimo"></th>
+            <th rowspan="2" pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
+            <th rowspan="2" pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon
+                field="fecha_contabilizacion" /></th>
+            <th rowspan="2" pSortableColumn="proveedor_nombre">{{'prov' | translate}}&nbsp;<p-sortIcon
+                field="proveedor_nombre" /></th>
+            <th colspan="2">Compra a cr&eacute;dito</th>
+            <th rowspan="2" pSortableColumn="compra_moneda">{{'currency' | translate}}&nbsp;<p-sortIcon
+                field="compra_moneda" /></th>
+            <th rowspan="2" pSortableColumn="compra_subtotal">Subtotal&nbsp;<p-sortIcon field="compra_subtotal" /></th>
+            <th rowspan="2" pSortableColumn="compra_descuento">Descuento&nbsp;<p-sortIcon field="compra_descuento" />
+            </th>
+            <th rowspan="2" pSortableColumn="compra_retenciones">Retenciones&nbsp;<p-sortIcon
+                field="compra_retenciones" /></th>
+            <th rowspan="2" pSortableColumn="compra_traslados">Traslados&nbsp;<p-sortIcon field="compra_traslados" />
+            </th>
+            <th rowspan="2" pSortableColumn="importe_total_compra">Total&nbsp;<p-sortIcon
+                field="importe_total_compra" /></th>
+            <th colspan="16">Facturas (CFDI)</th>
+            <th colspan="5"><i class="fa-solid fa-dolly"></i>&nbsp;Orden de recepci&oacute;n</th>
+            <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
+          </tr>
+          <tr>
+            <th pSortableColumn="compra_a_credito">Tipo&nbsp;<p-sortIcon field="compra_a_credito" /></th>
+            <th pSortableColumn="fecha_vencimiento">Fecha de vencimiento&nbsp;<p-sortIcon field="fecha_vencimiento" />
+            </th>
+            <!--facturas CFDI-->
+            <th pSortableColumn="aplica_recepcion_facturas">Aplica recepci&oacute;n de facturas&nbsp;<p-sortIcon
+                field="aplica_recepcion_facturas" /></th>
+            <th pSortableColumn="recibeFactura">recibi&oacute; Factura&nbsp;<p-sortIcon field="recibeFactura" /></th>
+            <th pSortableColumn="cfdi_comprobante_version">Versi&oacute;n&nbsp;<p-sortIcon
+                field="cfdi_comprobante_version" /></th>
+            <th pSortableColumn="cfdi_comprobante_serie">Serie&nbsp;<p-sortIcon field="cfdi_comprobante_serie" /></th>
+            <th pSortableColumn="cfdi_comprobante_folio">Folio&nbsp;<p-sortIcon field="cfdi_comprobante_folio" /></th>
+            <th pSortableColumn="cfdi_comprobante_fecha">Fecha&nbsp;<p-sortIcon field="cfdi_comprobante_fecha" /></th>
+            <th pSortableColumn="cfdi_comprobante_forma_de_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon
+                field="cfdi_comprobante_forma_de_pago" /></th>
+            <th pSortableColumn="cfdi_comprobante_metodo_de_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon
+                field="cfdi_comprobante_metodo_de_pago" /></th>
+            <th pSortableColumn="cfdi_comprobante_subtotal">Subtotal&nbsp;<p-sortIcon
+                field="cfdi_comprobante_subtotal" /></th>
+            <th pSortableColumn="cfdi_comprobante_moneda">Moneda&nbsp;<p-sortIcon field="cfdi_comprobante_moneda" />
+            </th>
+            <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">Tipo de cambio&nbsp;<p-sortIcon
+                field="cfdi_comprobante_tipo_de_cambio" /></th>
+            <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total" /></th>
+            <th pSortableColumn="cfdi_comprobante_confirmacion">Confirmaci&oacute;n&nbsp;<p-sortIcon
+                field="cfdi_comprobante_confirmacion" /></th>
+            <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon
+                field="cfdi_comprobante_tipo_de_comprobante" /></th>
+            <th pSortableColumn="cfdi_complementoFechaTimbrado">Fecha de timbrado&nbsp;<p-sortIcon
+                field="cfdi_complementoFechaTimbrado" /></th>
+            <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID" /></th>
+            <!--ordenes de recepción-->
+            <th pSortableColumn="total_articulos">articulos recibidos&nbsp;<p-sortIcon field="total_articulos" /></th>
+            <th>lugar de recepci&oacute;n</th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+            <!--ordenes de pago-->
+            <th pSortableColumn="folio_orden_pago">Orden de pago&nbsp;<p-sortIcon field="folio_orden_pago" /></th>
+            <th>Pago realizado</th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-cBuy>
+          <tr>
+            <td class="ultimo">
+              <a class="btn bg-blue-600"
+                (click)="showCompraSeleccionadaDesglose(cBuy.token_compras,cBuy.folio_compra);">
+                <i class="fa-solid fa-info"></i>
+              </a>
+            </td>
+            <td>{{cBuy.folio_compra}}</td>
+            <td>{{cBuy.fecha_contabilizacion}}</td>
+            <td class="td_names_rfc" style="text-transform: uppercase !important;">{{cBuy.proveedor_folio+"
+              "+cBuy.proveedor_nombre}}</td>
+            <td>{{cBuy.compra_a_credito}}</td>
+            <td>{{cBuy.fecha_vencimiento}}</td>
+            <td>{{cBuy.compra_moneda}}</td>
+            <td class="td_importes">{{cBuy.compra_subtotal}}</td>
+            <td class="td_importes">{{cBuy.compra_descuento}}</td>
+            <td class="td_importes">{{cBuy.compra_retenciones}}</td>
+            <td class="td_importes">{{cBuy.compra_traslados}}</td>
+            <td class="td_importes">{{cBuy.importe_total_compra}}</td>
+            <!--facturas CFDI-->
+            <td>{{cBuy.aplica_recepcion_facturas}}</td>
+            <td>{{cBuy.recibeFactura === true ? 'Antes' : 'Despues'}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_version}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_serie}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_folio}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_fecha}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_forma_de_pago}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_metodo_de_pago}}</td>
+            <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_subtotal}}
+            </td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_moneda}}</td>
+            <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" :
+              cBuy.cfdi_comprobante_tipo_de_cambio}}</td>
+            <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_total}}
+            </td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_confirmacion}}</td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_tipo_de_comprobante}} </td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_complementoFechaTimbrado}} </td>
+            <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_complementoUUID}}</td>
+            <!--ordenes de recepción-->
+            <td>{{cBuy.articulos_recibidos+" / "+cBuy.total_articulos}}</td>
+            <td>{{cBuy.lugarRecepcionTipo == 'N/A' ? cBuy.lugarRecepcionTipo : cBuy.lugarRecepcionTipo+"
+              "+cBuy.lugarRecepcionDireccion}}</td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? 'disabled' : ''"
+                [attr.disabled]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? true : null"
+                [attr.aria-disabled]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? true : null"
+                (click)="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion && generar_orden_recepcion(cBuy.token_compras,cBuy.proveedor_token)">
+                <i class="fa-solid fa-check-double"></i>&nbsp;
+                {{cBuy.existe_orden_recepcion ? 'Orden ' + cBuy.folio_orden_recepcion : 'Generar orden'}}
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_recepcion ? 'disabled' : ''"
+                [attr.disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_recepcion ? true : null"
+                [attr.aria-disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_recepcion ? true : null"
+                (click)="cBuy.status_autorizacion && cBuy.bloqueo_orden_recepcion && activar_orden_recepcion(cBuy.token_compras,cBuy.uuid_orden_recepcion)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Desbloquear
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion ? true : null"
+                [attr.aria-disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion ? true : null"
+                (click)="(cBuy.status_autorizacion && cBuy.existe_orden_recepcion) && showCompraSeleccionadaSeguimientoOrdenRecepcion(cBuy.token_compras,cBuy.folio_compra)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
+              </a>
+            </td>
+            <!--ordenes de pago-->
+            <td>{{cBuy.folio_orden_pago == '---' ? '---' : cBuy.folio_orden_pago+"
+              "+cBuy.fecha_contabilizacion_orden_pago}}</td>
+            <td>{{cBuy.pagos_realizados_folio == '---' ? '---' : cBuy.pagos_realizados_folio+"
+              "+cBuy.pagos_realizados_fecha_contabilizacion}}</td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                [attr.aria-disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                (click)="cBuy.status_autorizacion && !cBuy.existe_orden_pago && generar_orden_pago(cBuy.token_compras,cBuy.proveedor_token)">
+                <i class="fa-solid fa-check-double"></i>&nbsp;
+                {{cBuy.existe_orden_pago ? 'Orden ' + cBuy.folio_orden_pago : 'Generar orden'}}
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_pago ? 'disabled' : ''"
+                [attr.disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_pago ? true : null"
+                [attr.aria-disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_pago ? true : null"
+                (click)="cBuy.status_autorizacion && cBuy.bloqueo_orden_pago && activar_orden_pago(cBuy.token_compras,cBuy.token_orden_pago)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Desbloquear
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                [attr.aria-disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                (click)="(cBuy.status_autorizacion && cBuy.existe_orden_pago) && showCompraSeleccionadaSeguimientoOrdenPago(cBuy.token_compras,cBuy.folio_compra)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
+              </a>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="38" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-tabpanel>
+    <p-tabpanel value="4">
+      <p-table #buyNoFact [value]="listaComprasSinFactura" [globalFilterFields]="searchComprasSinFactura"
+        [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="buyNoFact.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th rowspan="2" class="ultimo"></th>
+            <th rowspan="2" pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
+            <th rowspan="2" pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon
+                field="fecha_contabilizacion" /></th>
+            <th rowspan="2" pResizableColumn pSortableColumn="proveedor_folio">folio&nbsp;<p-sortIcon
+                field="proveedor_nombre" /></th>
+            <th rowspan="2" pResizableColumn pSortableColumn="proveedor_nombre">{{'prov' | translate}}&nbsp;<p-sortIcon
+                field="proveedor_nombre" /></th>
+            <th rowspan="2" pResizableColumn pSortableColumn="proveedor_nombre_comercial">{{'comercial_name' |
+              translate}} &nbsp;<p-sortIcon field="proveedor_nombre" /></th>
+            <th colspan="2">Compra a cr&eacute;dito</th>
+            <th rowspan="2" pSortableColumn="compra_moneda">{{'currency' | translate}}&nbsp;<p-sortIcon
+                field="compra_moneda" /></th>
+            <th rowspan="2" pSortableColumn="compra_subtotal">Subtotal&nbsp;<p-sortIcon field="compra_subtotal" /></th>
+            <th rowspan="2" pSortableColumn="compra_descuento">Descuento&nbsp;<p-sortIcon field="compra_descuento" />
+            </th>
+            <th rowspan="2" pSortableColumn="compra_retenciones">Retenciones&nbsp;<p-sortIcon
+                field="compra_retenciones" /></th>
+            <th rowspan="2" pSortableColumn="compra_traslados">Traslados&nbsp;<p-sortIcon field="compra_traslados" />
+            </th>
+            <th rowspan="2" pSortableColumn="importe_total_compra">Total&nbsp;<p-sortIcon
+                field="importe_total_compra" /></th>
+            <th colspan="2">Facturas (CFDI)</th>
+            <th colspan="5"><i class="fa-solid fa-dolly"></i>&nbsp;Orden de recepci&oacute;n</th>
+            <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
+            <th rowspan="2" class="ultimo"></th>
+            <th rowspan="2" class="ultimo"></th>
+          </tr>
+          <tr>
+            <th pSortableColumn="compra_a_credito">Tipo&nbsp;<p-sortIcon field="compra_a_credito" /></th>
+            <th pSortableColumn="fecha_vencimiento">Fecha de vencimiento&nbsp;<p-sortIcon field="fecha_vencimiento" />
+            </th>
+            <!--facturas CFDI-->
+            <th pSortableColumn="aplica_recepcion_facturas">Aplica recepci&oacute;n de facturas&nbsp;<p-sortIcon
+                field="aplica_recepcion_facturas" /></th>
+            <th pSortableColumn="recibeFactura">recibi&oacute; Factura&nbsp;<p-sortIcon field="recibeFactura" /></th>
+            <!--ordenes de recepción-->
+            <th pSortableColumn="total_articulos">articulos recibidos&nbsp;<p-sortIcon field="total_articulos" /></th>
+            <th>lugar de recepci&oacute;n</th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+            <!--ordenes de pago-->
+            <th pSortableColumn="folio_orden_pago">Orden de pago&nbsp;<p-sortIcon field="folio_orden_pago" /></th>
+            <th>Pago realizado</th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-cBuy>
+          <tr>
+            <td class="ultimo">
+              <a class="btn bg-blue-600"
+                (click)="showCompraSeleccionadaDesglose(cBuy.token_compras,cBuy.folio_compra);">
+                <i class="fa-solid fa-info"></i>
+              </a>
+            </td>
+            <td>{{cBuy.folio_compra}}</td>
+            <td>{{cBuy.fecha_contabilizacion}}</td>
+            <td>{{cBuy.proveedor_folio}}</td>
+            <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre}}</td>
+            <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre_comercial}}</td>
+            <td>{{cBuy.compra_a_credito}}</td>
+            <td>{{cBuy.fecha_vencimiento}}</td>
+            <td>{{cBuy.compra_moneda}}</td>
+            <td class="td_importes">{{cBuy.compra_subtotal}}</td>
+            <td class="td_importes">{{cBuy.compra_descuento}}</td>
+            <td class="td_importes">{{cBuy.compra_retenciones}}</td>
+            <td class="td_importes">{{cBuy.compra_traslados}}</td>
+            <td class="td_importes">{{cBuy.importe_total_compra}}</td>
+            <!--facturas CFDI-->
+            <td>{{cBuy.aplica_recepcion_facturas}}</td>
+            <td>{{cBuy.recibeFactura === true ? 'Antes' : 'Despues'}}</td>
+            <!--ordenes de recepción-->
+            <td>{{cBuy.articulos_recibidos+" / "+cBuy.total_articulos}}</td>
+            <td>{{cBuy.lugarRecepcionTipo == 'N/A' ? cBuy.lugarRecepcionTipo : cBuy.lugarRecepcionTipo+"
+              "+cBuy.lugarRecepcionDireccion}}</td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? 'disabled' : ''"
+                [attr.disabled]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? true : null"
+                [attr.aria-disabled]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? true : null"
+                (click)="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion && generar_orden_recepcion(cBuy.token_compras,cBuy.proveedor_token)">
+                <i class="fa-solid fa-check-double"></i>&nbsp;
+                {{cBuy.existe_orden_recepcion ? 'Orden ' + cBuy.folio_orden_recepcion : 'Generar orden'}}
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_recepcion ? 'disabled' : ''"
+                [attr.disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_recepcion ? true : null"
+                [attr.aria-disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_recepcion ? true : null"
+                (click)="cBuy.status_autorizacion && cBuy.bloqueo_orden_recepcion && activar_orden_recepcion(cBuy.token_compras,cBuy.uuid_orden_recepcion)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Desbloquear
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion ? true : null"
+                [attr.aria-disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_recepcion ? true : null"
+                (click)="(cBuy.status_autorizacion && cBuy.existe_orden_recepcion) && showCompraSeleccionadaSeguimientoOrdenRecepcion(cBuy.token_compras,cBuy.folio_compra)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
+              </a>
+            </td>
+            <!--ordenes de pago-->
+            <td>{{cBuy.folio_orden_pago == '---' ? '---' : cBuy.folio_orden_pago+"
+              "+cBuy.fecha_contabilizacion_orden_pago}}</td>
+            <td>{{cBuy.pagos_realizados_folio == '---' ? '---' : cBuy.pagos_realizados_folio+"
+              "+cBuy.pagos_realizados_fecha_contabilizacion}}</td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                [attr.aria-disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                (click)="cBuy.status_autorizacion && !cBuy.existe_orden_pago && generar_orden_pago(cBuy.token_compras,cBuy.proveedor_token)">
+                <i class="fa-solid fa-check-double"></i>&nbsp;
+                {{cBuy.existe_orden_pago ? 'Orden ' + cBuy.folio_orden_pago : 'Generar orden'}}
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_pago ? 'disabled' : ''"
+                [attr.disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_pago ? true : null"
+                [attr.aria-disabled]="!cBuy.status_autorizacion || !cBuy.bloqueo_orden_pago ? true : null"
+                (click)="cBuy.status_autorizacion && cBuy.bloqueo_orden_pago && activar_orden_pago(cBuy.token_compras,cBuy.token_orden_pago)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Desbloquear
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                [attr.aria-disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
+                (click)="(cBuy.status_autorizacion && cBuy.existe_orden_pago) && showCompraSeleccionadaSeguimientoOrdenPago(cBuy.token_compras,cBuy.folio_compra)">
+                <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="cBuy.status_autorizacion ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion ? true : null"
+                [attr.disabled]="cBuy.status_autorizacion ? true : null"
+                (click)="!cBuy.status_autorizacion && autorizaCompra(cBuy.token_compras);">
+                <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar compra
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-danger rounded-3" (click)="cancelaCompra(cBuy.token_compras);">
+                <i class="fa-solid fa-eraser"></i>&nbsp;Cancelar compra
+              </a>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="28" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-tabpanel>
+    <p-tabpanel value="5">
+      <p-table #orderReceptBuy [value]="listaOrdenesRecepcion" [paginator]="true" [rows]="10"
+        [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+        [globalFilterFields]="['folio_recep','fecha_recep','compra','articulo_tipo','articulo_folio','articulo_name','lo_pedido','llego_tiempo','buen_estado','calidad_recepcion','observaciones','establecimiento']">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="orderReceptBuy.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th pSortableColumn="folio_recep">folio&nbsp;<p-sortIcon field="folio_recep" /></th>
+            <th pSortableColumn="fecha_recep">{{'fecha_reg' | translate}}&nbsp;<p-sortIcon field="fecha_recep" /></th>
+            <th pSortableColumn="compra">compra vinculada&nbsp;<p-sortIcon field="compra" /></th>
+            <th pSortableColumn="articulo_tipo">articulo vinculado&nbsp;<p-sortIcon field="articulo_tipo" /></th>
+            <th pSortableColumn="lo_pedido">Es lo que se ha pedido&nbsp;<p-sortIcon field="lo_pedido" /></th>
+            <th pSortableColumn="llego_tiempo">Lleg&oacute; a tiempo&nbsp;<p-sortIcon field="llego_tiempo" /></th>
+            <th pSortableColumn="buen_estado">Lleg&oacute; en buen estado&nbsp;<p-sortIcon field="buen_estado" /></th>
+            <th pSortableColumn="calidad_recepcion">Es de la calidad que esperaba&nbsp;<p-sortIcon
+                field="calidad_recepcion" /></th>
+            <th pSortableColumn="observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="observaciones" /></th>
+            <th pSortableColumn="establecimiento">Establecimiento&nbsp;<p-sortIcon field="establecimiento" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-cBuy>
+          <tr>
+            <td>{{cBuy.folio_recep}}</td>
+            <td>{{cBuy.fecha_recep}}</td>
+            <td>{{cBuy.compra}}</td>
+            <td>{{cBuy.articulo_tipo+" "+cBuy.articulo_folio+" "+cBuy.articulo_name}}</td>
+            <td>{{cBuy.lo_pedido ? ['yes' | translate] : 'No'}}</td>
+            <td>{{cBuy.llego_tiempo ? ['yes' | translate] : 'No'}}</td>
+            <td>{{cBuy.buen_estado ? ['yes' | translate] : 'No'}}</td>
+            <td>{{cBuy.calidad_recepcion ? ['yes' | translate] : 'No'}}</td>
+            <td>{{cBuy.observaciones}}</td>
+            <td>{{cBuy.establecimiento}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="10" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-tabpanel>
+    <p-tabpanel value="6">
+      <p-table #prorratList [value]="arrayProrrateos"
+        [globalFilterFields]="['token_prorrateo','folio_prorrateo','folio_compra','fecha_prorrateo']" [paginator]="true"
+        [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="prorratList.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th class="ultimo"></th>
+            <th pSortableColumn="folio_prorrateo">folio de prorrateo&nbsp;<p-sortIcon field="folio_prorrateo" /></th>
+            <th pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
+            <th pSortableColumn="fecha_prorrateo">fecha de registro&nbsp;<p-sortIcon field="fecha_prorrateo" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-prorratList>
+          <tr>
+            <td>
+              <a class="btn bg-blue-600" (click)="infoProrrateo(prorratList.token_prorrateo);">
+                <i class="fa-solid fa-info"></i></a>
+            </td>
+            <td>{{prorratList.folio_prorrateo}}</td>
+            <td>{{prorratList.folio_compra}}</td>
+            <td>{{prorratList.fecha_prorrateo}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="4" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-tabpanel>
+    <p-tabpanel value="7">
+      <p-table #buyProgramedList [value]="arrayComprasProgramadas" [globalFilterFields]="searchComprasProgramadas"
+        [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="buyProgramedList.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th rowspan="2" pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon
+                field="folio_compra" />producto/servicio</th>
+            <th colspan="7">periodicidad de compra</th>
+            <th colspan="7">&uacute;ltima compra registrada</th>
+            <th rowspan="2">{{'prov' | translate}}</th>
+            <th rowspan="2">importe</th>
+            <th rowspan="2" class="ultimo"></th>
+            <th rowspan="2" class="ultimo"></th>
+            <th rowspan="2" class="ultimo"></th>
+          </tr>
+          <tr>
+            <th pSortableColumn="periodicidadCompra">periodicidad de compra&nbsp;<p-sortIcon
+                field="periodicidadCompra" /></th>
+            <th pSortableColumn="repeticionPeriodo">Iteracion de pago&nbsp;<p-sortIcon field="repeticionPeriodo" /></th>
+            <th pSortableColumn="tipoPeriodo">Periodo&nbsp;<p-sortIcon field="tipoPeriodo" /></th>
+            <th pSortableColumn="fechaFinPeriodo">Fecha de termino&nbsp;<p-sortIcon field="fechaFinPeriodo" /></th>
+            <th pSortableColumn="tipo_variabilidad">Variabilidad de importe&nbsp;<p-sortIcon
+                field="tipo_variabilidad" /></th>
+            <th pSortableColumn="importe_minimo">Importe m&iacute;nimo&nbsp;<p-sortIcon field="importe_minimo" /></th>
+            <th pSortableColumn="importe_maximo">Importe m&aacute;ximo&nbsp;<p-sortIcon field="importe_maximo" /></th>
+            <!--compra-->
+            <th pSortableColumn="folio_compra">folio&nbsp;<p-sortIcon field="folio_compra" /></th>
+            <th pSortableColumn="fecha_registro_compra">{{'fecha_reg' | translate}}&nbsp;<p-sortIcon
+                field="fecha_registro_compra" /></th>
+            <th pSortableColumn="forma_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="forma_pago" /></th>
+            <th pSortableColumn="metodo_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon field="metodo_pago" /></th>
+            <th pSortableColumn="recibeFactura">recibe Factura&nbsp;<p-sortIcon field="recibeFactura" /></th>
+            <th pSortableColumn="compra_moneda">{{'currency' | translate}}&nbsp;<p-sortIcon field="compra_moneda" />
+            </th>
+            <th pSortableColumn="compra_a_credito">compra a cr&eacute;dito&nbsp;<p-sortIcon field="compra_a_credito" />
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-cBuy>
+          <tr>
+            <td>{{cBuy.folio_prod+" "+cBuy.producto}}</td>
+            <td>{{cBuy.periodicidadCompra}}</td>
+            <td>{{cBuy.repeticionPeriodo}}</td>
+            <td>{{cBuy.tipoPeriodo}}</td>
+            <td>{{cBuy.fechaFinPeriodo}}</td>
+            <td>{{cBuy.tipo_variabilidad}}</td>
+            <td>{{cBuy.importe_minimo}}</td>
+            <td>{{cBuy.importe_maximo}}</td>
+
+            <td>{{cBuy.folio_compra}}</td>
+            <td>{{cBuy.fecha_registro_compra}}</td>
+            <td>{{cBuy.forma_pago}}</td>
+            <td>{{cBuy.metodo_pago}}</td>
+            <td>{{cBuy.recibeFactura === true ? 'Antes' : 'Despues'}}</td>
+            <td>{{cBuy.compra_moneda}}</td>
+            <td>{{cBuy.compra_a_credito}}</td>
+
+            <td>{{cBuy.proveedor_folio+" "+cBuy.proveedor_nombre}}</td>
+            <td>{{cBuy.importe_total_compra}}</td>
+            <td>
+              <!--<a class="btn btn_extend bg-blue-600" [ngClass]="cBuy.facturaXml == '' && cBuy.facturaPdf == '' ? 'disabled' : ''" 
+                [attr.disabled]="cBuy.facturaXml == '' && cBuy.facturaPdf == '' ? true : null" 
+                [attr.aria-disabled]="cBuy.facturaXml == '' && cBuy.facturaPdf == '' ? true : null" (click)="(cBuy.facturaXml != '' || cBuy.facturaPdf != '') && abreSeccionFacturas(cBuy);">
+                <i class="fa-solid fa-angle-down" style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i> {{'file_list_open' | translate}}
+              </a>-->
+            </td>
+            <td>
+              <a class="btn btn_extend bg-blue-600" [ngClass]="cBuy.evidenciaSAT == '' ? 'disabled' : ''"
+                [attr.disabled]="cBuy.evidenciaSAT == '' ? true : null"
+                [attr.aria-disabled]="cBuy.evidenciaSAT == '' ? true : null"
+                [attr.target]="cBuy.evidenciaSAT != '' ? '_blank' : ''"
+                [attr.href]="cBuy.evidenciaSAT != '' ? cBuy.urlEvdSAT : ''">
+                <i class="fa-solid fa-globe"
+                  style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>
+                {{cBuy.evidenciaSAT}}
+              </a>
+            </td>
+            <td>
+              <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="cBuy.status_autorizacion ? 'disabled' : ''"
+                [attr.disabled]="cBuy.status_autorizacion ? true : null"
+                [attr.disabled]="cBuy.status_autorizacion ? true : null"
+                (click)="!cBuy.status_autorizacion && autorizaCompra(cBuy.token_compras);">
+                <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar compra
+              </a>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="20" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-tabpanel>
+    <p-tabpanel value="8">
+      <p-table #descList [value]="listaDescuentos"
+        [globalFilterFields]="['folio','articulo','fecha_recep','folio_recep','lo_pedido','llegoTiempo','buenEstado','calidadRecepcion','observaciones']"
+        [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="descList.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th pSortableColumn="folio">folio de compra&nbsp;<p-sortIcon field="folio" /></th>
+            <th pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
+            <th pSortableColumn="fecha_recep"><i class="fa-solid fa-calendar"></i>&nbsp;fecha de
+              recepci&oacute;n&nbsp;<p-sortIcon field="fecha_recep" /></th>
+            <th pSortableColumn="folio_recep">folio de devoluci&oacute;n&nbsp;<p-sortIcon field="folio_recep" /></th>
+            <th pSortableColumn="lo_pedido">Es lo que se ha pedido&nbsp;<p-sortIcon field="lo_pedido" /></th>
+            <th pSortableColumn="llegoTiempo">Lleg&oacute; a tiempo&nbsp;<p-sortIcon field="llegoTiempo" /></th>
+            <th pSortableColumn="buenEstado">Lleg&oacute; en buen estado&nbsp;<p-sortIcon field="buenEstado" /></th>
+            <th pSortableColumn="calidadRecepcion">Es de la calidad que esperaba&nbsp;<p-sortIcon
+                field="calidadRecepcion" /></th>
+            <th pSortableColumn="observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="folio_compra" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-dev>
+          <tr>
+            <td>{{dev.folio}}</td>
+            <td>{{dev.articulo}}</td>
+            <td>{{dev.fecha_recep}}</td>
+            <td>{{dev.folio_recep}}</td>
+            <td class="tdSymbol"><i class="fa-solid" [ngClass]="dev.lo_pedido ? 'fa-check' : 'fa-xmark'"></i></td>
+            <td class="tdSymbol"><i class="fa-solid" [ngClass]="dev.llegoTiempo ? 'fa-check' : 'fa-xmark'"></i></td>
+            <td class="tdSymbol"><i class="fa-solid" [ngClass]="dev.buenEstado ? 'fa-check' : 'fa-xmark'"></i></td>
+            <td class="tdSymbol"><i class="fa-solid" [ngClass]="dev.calidadRecepcion ? 'fa-check' : 'fa-xmark'"></i>
+            </td>
+            <td>{{dev.observaciones}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="9" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-tabpanel>
+    <p-tabpanel value="9">
+      <p-table #devoList [value]="listaDevoluciones" [paginator]="true" [rows]="10"
+        [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+        [globalFilterFields]="['folio_devolucion','fecha_registro_devolucion','folio_compra','proveedor_folio','proveedor_nombre','establecimiento_folio','observaciones','authorized','authorized_fecha','cancelado','cancelado_fecha']">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="devoList.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th pSortableColumn="folio_devolucion">folio de devoluci&oacute;n&nbsp;<p-sortIcon
+                field="folio_devolucion" /></th>
+            <th pSortableColumn="fecha_registro_devolucion">{{'fecha_reg' | translate}}&nbsp;<p-sortIcon
+                field="fecha_registro_devolucion" /></th>
+            <th pSortableColumn="folio_compra">compra vinculada&nbsp;<p-sortIcon field="folio_compra" /></th>
+            <th pSortableColumn="proveedor_folio">{{'prov' | translate}}&nbsp;<p-sortIcon field="proveedor_folio" />
+            </th>
+            <th pSortableColumn="establecimiento_folio">Establecimiento&nbsp;<p-sortIcon
+                field="establecimiento_folio" /></th>
+            <th pSortableColumn="observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="observaciones" /></th>
+            <th>articulos vinculados</th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-dev>
+          <tr>
+            <td>{{dev.folio_devolucion}}</td>
+            <td>{{dev.fecha_registro_devolucion}}</td>
+            <td>{{dev.folio_compra}}</td>
+            <td>{{dev.proveedor_folio+" "+dev.proveedor_nombre}}</td>
+            <td>{{dev.establecimiento_folio}}</td>
+            <td>{{dev.observaciones}}</td>
+            <td>
+              <a class="btn btn_extend bg-blue-600" [ngClass]="dev.desglose.length == 0 ? 'disabled' : ''"
+                [attr.disabled]="dev.desglose.length == 0 ? true : null"
+                [attr.aria-disabled]="dev.desglose.length == 0 ? true : null"
+                (click)="dev.desglose.length > 0 && abreDesgloseDevoluciones(dev);">
+                <i class="fa-solid fa-angle-down"
+                  style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>
+                {{'file_list_open' | translate}}
+              </a>
+            </td>
+            <td>
+              <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="dev.authorized ? 'disabled' : ''"
+                [attr.disabled]="dev.authorized ? true : null" [attr.disabled]="dev.authorized ? true : null"
+                (click)="!dev.authorized && autorizaDevolucion(dev.token_compras_devoluciones);">
+                <i class="fa-solid fa-check-double"></i>&nbsp;{{dev.authorized ? 'Devoluci&oacute;n autorizada
+                '+dev.authorized_fecha : 'Autorizar devoluci&oacute;n'}}
+              </a>
+            </td>
+            <td>
+              <a class="btn btn_extend text-bg-danger rounded-3"
+                [ngClass]="dev.authorized || dev.cancelado ? 'disabled' : ''"
+                [attr.disabled]="dev.authorized || dev.cancelado ? true : null"
+                [attr.disabled]="dev.authorized || dev.cancelado ? true : null"
+                (click)="!dev.cancelado && cancelaDevolucion(dev.token_compras_devoluciones);">
+                <i class="fa-solid fa-eraser"></i>&nbsp;{{dev.cancelado ? 'Devoluci&oacute;n Cancelada
+                '+dev.cancelado_fecha : 'Cancelar devoluci&oacute;n'}}
+              </a>
+            </td>
+          </tr>
+          <tr *ngIf="dev === seccionDevolucionDesglose">
+            <td colspan="9">
+              <div class="col-12">
+                <p-table [value]="dev.desglose" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+                  [rowsPerPageOptions]="[10,20,30,50,100]">
+                  <ng-template #header>
+          <tr>
+            <th pSortableColumn="producto_folio">{{'prod' | translate}}&nbsp;<p-sortIcon field="producto_folio" /></th>
+            <th pSortableColumn="folio_rechazo">rechazo&nbsp;<p-sortIcon field="folio_rechazo" /></th>
+            <th pSortableColumn="lo_pedido">Es lo que se ha pedido&nbsp;<p-sortIcon field="lo_pedido" /></th>
+            <th pSortableColumn="llego_tiempo">Lleg&oacute; a tiempo&nbsp;<p-sortIcon field="llego_tiempo" /></th>
+            <th pSortableColumn="buen_estado">Lleg&oacute; en buen estado&nbsp;<p-sortIcon field="buen_estado" /></th>
+            <th pSortableColumn="calidad_recepcion">Es de la calidad que esperaba&nbsp;<p-sortIcon
+                field="calidad_recepcion" /></th>
+            <th pSortableColumn="observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="observaciones" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-des>
+          <tr>
+            <td>{{des.producto_folio+" "+des.producto_nombre}}</td>
+            <td>{{des.folio_rechazo+" "+des.fecha_rechazo}}</td>
+            <td>{{des.lo_pedido ? ['yes' | translate] : 'No'}}</td>
+            <td>{{des.llego_tiempo ? ['yes' | translate] : 'No'}}</td>
+            <td>{{des.buen_estado ? ['yes' | translate] : 'No'}}</td>
+            <td>{{des.calidad_recepcion ? ['yes' | translate] : 'No'}}</td>
+            <td>{{des.observaciones}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="9" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+      </div>
+      </td>
+      </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="9" class="text-center py-4">
+            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+              {{'no_rows' | translate}}
+            </p>
+          </td>
+        </tr>
+      </ng-template>
+      </p-table>
+    </p-tabpanel>
+    <p-tabpanel value="10">
+      <p-table #descuLista [value]="listaDescuentos" [paginator]="true" [rows]="10"
+        [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+        [globalFilterFields]="['folio','articulo','fecha_recep','folio_recep','lo_pedido','llegoTiempo','buenEstado','calidadRecepcion','observaciones']">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="descuLista.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th pSortableColumn="folio">folio de compra&nbsp;<p-sortIcon field="folio" /></th>
+            <th pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
+            <th pSortableColumn="fecha_recep"><i class="fa-solid fa-calendar"></i>&nbsp;fecha de
+              recepci&oacute;n&nbsp;<p-sortIcon field="fecha_recep" /></th>
+            <th pSortableColumn="folio_recep">folio de devoluci&oacute;n&nbsp;<p-sortIcon field="folio_recep" /></th>
+            <th pSortableColumn="lo_pedido">Es lo que se ha pedido&nbsp;<p-sortIcon field="lo_pedido" /></th>
+            <th pSortableColumn="llegoTiempo">Lleg&oacute; a tiempo&nbsp;<p-sortIcon field="llegoTiempo" /></th>
+            <th pSortableColumn="buenEstado">Lleg&oacute; en buen estado&nbsp;<p-sortIcon field="buenEstado" /></th>
+            <th pSortableColumn="calidadRecepcion">Es de la calidad que esperaba&nbsp;<p-sortIcon
+                field="calidadRecepcion" /></th>
+            <th pSortableColumn="observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="observaciones" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-dev>
+          <tr>
+            <td>{{dev.folio}}</td>
+            <td>{{dev.articulo}}</td>
+            <td>{{dev.fecha_recep}}</td>
+            <td>{{dev.folio_recep}}</td>
+            <td class="tdSymbol"><i class="fa-solid" [ngClass]="dev.lo_pedido ? 'fa-check' : 'fa-xmark'"></i></td>
+            <td class="tdSymbol"><i class="fa-solid" [ngClass]="dev.llegoTiempo ? 'fa-check' : 'fa-xmark'"></i></td>
+            <td class="tdSymbol"><i class="fa-solid" [ngClass]="dev.buenEstado ? 'fa-check' : 'fa-xmark'"></i></td>
+            <td class="tdSymbol"><i class="fa-solid" [ngClass]="dev.calidadRecepcion ? 'fa-check' : 'fa-xmark'"></i>
+            </td>
+            <td>{{dev.observaciones}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="9" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-tabpanel>
+  </p-tabpanels>
+</p-tabs>
+
+<p-dialog header="Prorrateos de compras" [(visible)]="verDialogoProrrateo" [attr.position]="'bottom'" [modal]="true"
+  [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (verDialogoProrrateo) {
+  <app_egresos_compras_prorrateos [tokenProrrateo]="tokenComprasProrrateo"></app_egresos_compras_prorrateos>
+  }
+</p-dialog>
+
+<div class="modal fade bd-example-modal-lg" id="modalComprasNotaCreditoRegistro" tabindex="-1" role="dialog"
+  aria-labelledby="modalComprasNotaCreditoRegistroLabel" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5 bg-blue-ModalTitle" id="modalComprasNotaCreditoRegistroLabel">Nueva nota de
+          cr&eacute;dito</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+          style="background-color: transparent !important;"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="notaForm" (ngSubmit)="guardarNota()">
+          <div class="grid grid-cols-3 gap-4">
+            <div>
+              <label>Número</label>
+              <input formControlName="numero" class="input" readonly />
+            </div>
+            <div>
+              <label>Fecha</label>
+              <input type="date" formControlName="fecha" class="input" />
+            </div>
+            <div>
+              <label>Tipo</label>
+              <select formControlName="tipo" class="input">
+                <option>Directa</option>
+                <option>Relacionada</option>
+              </select>
+            </div>
+
+            <div>
+              <label>RFC</label>
+              <input formControlName="rfc" class="input" />
+            </div>
+            <div class="col-span-2">
+              <label>Nombre</label>
+              <input formControlName="nombre" class="input w-full" />
+            </div>
+
+            <div><label>Núm. Ext</label><input formControlName="numeroExt" class="input" /></div>
+            <div><label>Núm. Int</label><input formControlName="numeroInt" class="input" /></div>
+            <div><label>C&oacute;digo Postal</label><input formControlName="cp" class="input" /></div>
+
+            <div class="col-span-2"><label>Poblaci&oacute;n</label><input formControlName="poblacion"
+                class="input w-full" /></div>
+            <div><label>País</label><input formControlName="pais" class="input" /></div>
+
+            <div><label>Cliente</label><input formControlName="cliente" class="input" /></div>
+            <div><label>Esquema</label><input formControlName="esquema" class="input" /></div>
+            <div><label>Entrega</label><input type="date" formControlName="entrega" class="input" /></div>
+          </div>
+
+          <h3 class="mt-4">Productos</h3>
+          <div formArrayName="productos">
+            <div [formGroupName]="0" class="grid grid-cols-4 gap-4">
+              <div><label>Producto</label><input formControlName="producto" class="input" /></div>
+              <div><label>Cantidad</label><input formControlName="cantidad" class="input" /></div>
+              <div><label>Precio Unitario</label><input formControlName="precioUnitario" class="input" /></div>
+              <div><label>IVA</label><input formControlName="iva" class="input" /></div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn mt-4">Guardar</button>
+        </form>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-dialog [header]="'Informaci&oacute;n de compras registradas (Datos generales) '+desglose_compra_folio" [modal]="true"
+  [(visible)]="ver_seccion_compra_desglose" [style]="{ width: '50rem' }"
+  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  <app-desglose-registro-compra></app-desglose-registro-compra>
+</p-dialog>
+
+<p-dialog [header]="'Informaci&oacute;n de compras registradas (Orden de recepci&oacute;n) '+desglose_compra_folio"
+  [modal]="true" [(visible)]="ver_seccion_compra_recepcion" [style]="{ width: '50rem' }"
+  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  <app-seguimiento-ordenrecepcion-registro-compra></app-seguimiento-ordenrecepcion-registro-compra>
+</p-dialog>
+
+<p-dialog [header]="'Informaci&oacute;n de compras registradas (Orden de pago) '+desglose_compra_folio" [modal]="true"
+  [(visible)]="ver_seccion_compra_pagos" [style]="{ width: '50rem' }"
+  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  <app-seguimiento-ordenpago-registro-compra></app-seguimiento-ordenpago-registro-compra>
+</p-dialog>

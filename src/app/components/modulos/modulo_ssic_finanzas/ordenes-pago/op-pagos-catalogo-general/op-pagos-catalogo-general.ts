@@ -1,0 +1,243 @@
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Usuarios } from '../../../../../modelos/Usuarios';
+import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
+import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { TranslateService } from '@ngx-translate/core';
+import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
+import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
+import Swal from 'sweetalert2';
+import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+
+@Component({
+  selector: 'fnzs_op_pagos_catalogo_general',
+  standalone: false,
+  templateUrl: './op-pagos-catalogo-general.html',
+  styleUrls: [
+    '../../../../../styles/listas_ps.css',
+    '../../../../../styles/datatable.css',
+    '../../../../../styles/tabs.css',
+    '../../../../../styles/input_group.css',
+    '../../../../../styles/buttons.css',
+    '../../../../../styles/footer.css',
+    '../../../../../styles/modals.css',
+    '../../../../../styles/cabecera.css',
+    '../../../../../styles/clientes.css',
+    '../../../../../styles/collapsible.css',
+    '../../../../../styles/encabezados.css',
+    '../../../../../styles/buscador.css',
+    '../../../../../styles/radioButtons.css',
+    '../../../../../styles/paginador.css',
+    '../../../../../styles/breadcrumb.css',
+    '../../../../../styles/dropdown.css',
+    '../../../../../styles/canvas.css',
+    '../../../../../styles/loading.css',
+    '../../../../../styles/navegador.css',
+    '../../../../../styles/listas_ps.css',
+    '../../../../../styles/landing.css',
+    '../../../../../styles/colores.css',
+    '../../../../../styles/explain.css',
+    '../../../../../styles/switches.css',
+    '../../finanzas.css',
+    './op-pagos-catalogo-general.css',
+  ]
+})
+export class OpPagosCatalogoGeneral implements OnInit{
+  public usuario: Usuarios;
+  public identidad: any;
+  search_pagos_done: any = [];
+  list_pagos_done: any = [];
+  indicadorOrdPagos:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  rangoPeriodoPagosOrd: Date[] | undefined;
+  public pago_desglose_view:boolean = false;
+  pago_desglose_info: any = [];
+
+  constructor(
+    private ordenPago: OrdenPagoService,
+    private validator: ValidatorServService,
+    private translate: TranslateService,
+    private sentinela: SentinelArkManager,
+    private servXlsx: DescargaExcel,
+    private relInterna: ComunicacionInternaService,
+    private cd: ChangeDetectorRef
+  ) {
+    translate.setDefaultLang('en');
+    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    this.identidad = this.sentinela.getIdentifUsuario();
+  }
+
+  ngOnInit(): void {
+    this.getRespuestaOrdSeccionModule();
+    this.getRespuestaPagoRealizado();
+    this.search_pagos_done = ['token_pagos', 'folio_pagos', 'fecha_contabilizacion', 'pago_cancelado', 'pago_folio_cancelacion', 'pago_fecha_cancelacion', 'pago_fecha_contabilizacion_cancelacion', 'monto_pago',
+      'monto_pago_format', 'monto_pago_resultant', 'observacionesPago', 'tipo_cambio', 'tipo_cambio_format', 'p_moneda', 'forma_pago_pago', 'forma_metodo_pago_cfdi', 'tercero_token', 'tercero_folio', 'tercero_name',
+      'tercero_comercial_name', 'financeadoa_token', 'financeadoa_folio', 'financeadoa_name', 'financeadoa_comercial_name', 'concepto', 'personal_pago_token', 'personal_pago_folio', 'personal_pago_name', 'pago_autorizado',
+      'fecha_pago_auth', 'personal_autoriza_token', 'personal_autoriza_folio', 'personal_autoriza_name', 'ordenes_relacionadas_lista', 'orden_factura_relacionada_typo', 'orden_factura_relacionada_token',
+      'orden_factura_relacionada_string', 'desglose_pagos_medio', 'medio_pago_vinculado', 'doc_anterior_folio', 'doc_anterior_fecha_contabilizacion'];
+  }
+
+  getRespuestaOrdSeccionModule() {
+    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "seccion_op_pagos_done") {
+          console.log(mensaje);
+          if (this.list_pagos_done.length === 0) this.lista_pagos_realizados('este_mes');
+        }
+      }
+    );
+  }
+
+  getRespuestaPagoRealizado() {
+    this.relInterna.mensajePagoRealizado$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "orden_pago_realizado") {
+          this.ver_pagos_realizados();
+        }
+      }
+    );
+  }
+
+  ver_pagos_realizados() {
+    this.lista_pagos_realizados(this.indicadorOrdPagos);
+  }
+
+  lista_pagos_realizados(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorOrdPagos = filtro;
+    switch (this.indicadorOrdPagos) {
+      case "este_mes":
+        this.ordenPago.listaPagosRealizadosMes().subscribe({
+          next: (response) => this.procesarRespuestaPagos(response),
+          error: (err) => this.manejarErrorPagos(err)
+        });
+        break;
+      case "mes_anterior":
+        this.ordenPago.listaPagosRealizadosAnteriorMes().subscribe({
+          next: (response) => this.procesarRespuestaPagos(response),
+          error: (err) => this.manejarErrorPagos(err)
+        });
+        break;
+      case "otras_fechas":
+        this.lista_pagos_realizados_periodo();
+        break;
+      case "all_partidas":
+        this.ordenPago.listaPagosRealizadosAll().subscribe({
+          next: (response) => this.procesarRespuestaPagos(response),
+          error: (err) => this.manejarErrorPagos(err)
+        });
+        break;
+      default:
+        break;
+    }
+  }
+
+  lista_pagos_realizados_periodo() {
+    var pag_done_otras_fechas = document.getElementById("pag_done_otras_fechas");
+    if (this.rangoPeriodoPagosOrd && this.rangoPeriodoPagosOrd[1]) {
+      const fechaInicio = this.rangoPeriodoPagosOrd[0];
+      const fechaFin = this.rangoPeriodoPagosOrd[1];
+      const periodo_inicio = fechaInicio.toISOString().split('T')[0];
+      const periodo_fin = fechaFin.toISOString().split('T')[0];
+      const validacionInicio = fechaInicio && this.validator.filtroFecha(periodo_inicio);
+      const validacionFin = fechaFin && this.validator.filtroFecha(periodo_fin);
+      if (validacionInicio && validacionFin) {
+        // Convertimos las fechas a formato yyyy-mm-dd
+        console.log("periodo_inicio " + periodo_inicio + " periodo_fin " + periodo_fin);
+        this.ordenPago.listaPagosRealizadosPeriodoFechas(periodo_inicio, periodo_fin).subscribe({
+          next: (response) => this.procesarRespuestaPagos(response),
+          error: (err) => this.manejarErrorPagos(err)
+        });
+      } else {
+        this.validator.errorInputRow(pag_done_otras_fechas);
+      }
+    } else {
+      this.validator.errorInputRow(pag_done_otras_fechas);
+    }
+  }
+
+  private procesarRespuestaPagos(response: any) {
+    if (response.status === 'success') {
+      this.list_pagos_done = response.lista_pagos;
+      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+    } else {
+      this.list_pagos_done = []; // O manejar mensaje de "sin datos"
+    }
+  }
+
+  private manejarErrorPagos(error: any) {
+    console.error('Error al cargar pagos realizados:', error);
+    this.list_pagos_done = [];
+  }
+
+  descarga_excel_pagos() {
+    const columnas: ExcelColumnas[] = [
+      { label: "folio", field: "folio_pagos", rowspan: 2, align: "center" },
+      { label: this.translate.instant("fecha_cont"), field: "fecha_contabilizacion", rowspan: 2, align: "center" },
+
+      {
+        label: this.translate.instant("doc_ant"), colspan: 2, align: "center", children: [
+          { label: "folio", field: "doc_anterior_folio", align: "center" },
+          { label: this.translate.instant("fecha_cont"), field: "doc_anterior_fecha_contabilizacion", align: "center" },
+        ]
+      },
+
+      {
+        label: "status", colspan: 3, align: "center", children: [
+          { label: "status", field: "pago_cancelado_translate", align: "center", translate: true },
+          { label: "folio", field: "pago_folio_cancelacion", align: "center" },
+          { label: this.translate.instant("fecha_cont"), field: "pago_fecha_contabilizacion_cancelacion", align: "center" },
+        ]
+      },
+
+      {
+        label: this.translate.instant("ter_cero"), colspan: 3, align: "center", children: [
+          { label: "folio", field: "tercero_folio", align: "left" },
+          { label: this.translate.instant("name"), field: "tercero_name", align: "left" },
+          { label: this.translate.instant("comercial_name"), field: "tercero_comercial_name", align: "left" },
+        ]
+      },
+
+      {
+        label: "financeado a", colspan: 3, align: "center", children: [
+          { label: "folio", field: "financeadoa_folio", align: "left" },
+          { label: this.translate.instant("name"), field: "financeadoa_name", align: "left" },
+          { label: this.translate.instant("comercial_name"), field: "financeadoa_comercial_name", align: "left" },
+        ]
+      },
+
+      { label: this.translate.instant("f_pago"), field: "medio_pago_vinculado", rowspan: 2, align: "left" },
+      { label: this.translate.instant("f_m_pago_cfdi"), field: "forma_metodo_pago_cfdi", rowspan: 2, align: "center" },
+      { label: "medio de pago por anticipos", field: "forma_metodo_pago_anticipos", rowspan: 2, align: "center" },
+      { label: this.translate.instant("observ"), field: "observacionesPago", rowspan: 2, align: "right" },
+      { label: this.translate.instant("currency"), field: "p_moneda", rowspan: 2, align: "right" },
+      { label: this.translate.instant("total_import"), field: "monto_pago_format", rowspan: 2, align: "right" },
+      { label: this.translate.instant("mon_tipo_cambio"), field: "tipo_cambio_format", rowspan: 2, align: "right" },
+      { label: this.translate.instant("total_import_resultant"), field: "monto_pago_resultant", rowspan: 2, align: "right" },
+    ];
+    this.servXlsx.descarga_xlsx_documento(this.list_pagos_done, columnas, 'pagos realizados', 'pagos realizados.xlsx');
+  }
+
+  pagos_realizados_desglose(token_pagos: any) {
+    this.pago_desglose_view = false;
+    this.ordenPago.desglosePagoRealizado(token_pagos).subscribe(
+      response => {
+        if (response.status == 'success') {
+          console.log(response);
+          this.pago_desglose_info = response.pagos_realizados;
+          this.pago_desglose_view = true;
+        }
+        if (response.status == 'error') {
+          let translate_response = this.translate.instant(response.message);
+          this.pago_desglose_view = false;
+          Swal.fire({
+            position: 'top-end',
+            icon: 'warning',
+            title: translate_response,
+            showConfirmButton: false,
+            timer: 3000
+          })
+        }
+      },
+      error => { console.log(error); }
+    );
+  }
+}

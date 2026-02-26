@@ -1,0 +1,72 @@
+.card-panel{
+	overflow-x: overlay;
+	background-color: transparent!important;
+	padding: 0;
+	box-shadow: none;
+	margin: 0;
+}
+
+.card-panel::-webkit-scrollbar,
+.card-panel::-webkit-ms-scrollbar{
+	width: 10px;
+	height: 5px;
+}
+
+.card-panel::-webkit-scrollbar-track,
+.card-panel::-webkit-ms-scrollbar-track{
+	background-color: transparent;
+	border-radius: 10px;
+}
+
+.card-panel::-webkit-scrollbar-thumb,
+.card-panel::-webkit-ms-scrollbar-thumb{
+	background-color: rgba(0, 0, 0, 0.4);
+	border-radius: 10px;
+}
+
+.card-panel table{
+	margin: 0;
+	min-width: 100%!important;
+	width: max-content!important;
+}
+
+
+/*row de cabacera*/
+  .listas_ps .fmAlta .datacliente{
+    background-color: #d3d3d3;
+    border-radius: 8px;
+    height: fit-content;
+  } 
+
+  .listas_ps .fmAlta .datacliente h4{
+    color: #353535;
+    font-weight: bold;
+    padding-bottom: 5px;
+  }
+
+  .listas_ps .fmAlta .datacliente a{
+    position: absolute;
+    right: 3%;
+    margin-top: 10px;
+  }
+  
+	.listas_ps .fmAlta .datacliente h6.titulo{
+    background-color: #353535;
+    border-radius: 8px;
+    height: 13px;
+    line-height: 13px;
+    color: #d3d3d3;
+    font-weight: bold;
+    font-size: 12px!important;
+  }
+  
+	.listas_ps .fmAlta .datacliente .input-field{
+    width: 100%; 
+    margin: 3px;
+  }  
+    
+	.listas_ps .fmAlta .datacliente .input-field input,
+	.listas_ps .fmAlta .datacliente input{
+    font-size: 13px;
+    height: 15px!important;
+	}
