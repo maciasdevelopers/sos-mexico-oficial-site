@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
 import { MonedasService } from '../../../../../servicios/monedas.service';
 import { CuentbancService } from '../../../../../servicios/ssic/cuentbanc.service';
@@ -13,6 +13,8 @@ import { FormaPagoService } from '../../../../../servicios/ssic/forma-pago.servi
 import { MetodoPagoServService } from '../../../../../servicios/ssic/metodo-pago-serv.service';
 import { MovimientosDineroService } from '../../../../../servicios/ssic/movimientos-dinero.service';
 import numeral from 'numeral';
+import html2canvas from 'html2canvas';
+import { jsPDF } from 'jspdf';
 
 @Component({
   selector: 'app-estado-movimientos-financiero',
@@ -55,7 +57,10 @@ export class EstadoMovimientosFinancieroComponent implements OnInit {
   objectCuentBanc = null;
   arrayCuentBanc:any = [];
   arrayCuentMovBanc:any = [];
+  public movimientos_deposito_cuenta_banc:string = numeral("0.00").format('$0,0.00');
+  public movimientos_retiro_cuenta_banc:string = numeral("0.00").format('$0,0.00');
   public saldo_cuenta_banc:string = numeral("0.00").format('$0,0.00');
+  @ViewChild('reporte_estado_cuenta_cuentBank',{static: false}) el!: ElementRef;
 
   constructor(
     private sentinela: SentinelArkManager,
@@ -131,6 +136,10 @@ export class EstadoMovimientosFinancieroComponent implements OnInit {
           this.name_banc = cuenta_banc.banco_clave+" "+cuenta_banc.banco_nombre_comercial;
           //this.token_cuenta_banc = event.value;
           
+          this.movimientos_deposito_cuenta_banc = response.movimientos_deposito;
+          this.movimientos_retiro_cuenta_banc = response.movimientos_retiro;
+          this.saldo_cuenta_banc = response.saldo_final;
+          
           this.arrayCuentMovBanc = response.movimientos;
           //for (let i = 0; i < this.arrayCuentMovBanc.length; i++) {
           //  console.log(this.arrayCuentMovBanc[i]['numero_cuenta_back']);
@@ -139,7 +148,6 @@ export class EstadoMovimientosFinancieroComponent implements OnInit {
           //  this.arrayCuentMovBanc[i]['numero_cuenta'] = cuentaCifrado.replace(cuentaCifrado.substring(cuentaCifrado.length-4,0),'**** **** **** ');
           //  //console.log(this.arrayCuentBanc[i]['cuenta']);
           //}
-          this.saldo_cuenta_banc = response.saldo_cuenta;
           //console.log(this.arrayCuentMovBanc);
         }
       },
@@ -147,5 +155,45 @@ export class EstadoMovimientosFinancieroComponent implements OnInit {
         console.log(error);
       }
     )
+  }
+
+  async descargarPdf(){
+    const pdf_data = this.el.nativeElement;
+    try {
+      // 1. Convertir el HTML a Canvas
+      const canvas = await html2canvas(pdf_data,{
+        scale:2,
+        useCORS:true,
+        logging:false,
+        backgroundColor: '#ffffff'
+      });
+
+      //2.- Dimensiones
+      const imgWidth = 208;// Ancho A4 en mm (dejando margen)
+      const pageHeight = 295;//alto A4 en mm
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      let heightLeft = imgHeight;
+
+      //3. Crear el PDF con jsPDF
+      const documento = new jsPDF('p','mm','a4')
+      let posicion = 0;
+      
+      const imgData = canvas.toDataURL('image/jpeg', 0.7);
+
+      //4. Manejo de múltiples páginas
+      documento.addImage(imgData,'JPEG',0,posicion,imgWidth,imgHeight,undefined,'FAST');
+
+      while (heightLeft > 0) {
+        posicion = heightLeft - imgHeight;
+        documento.addPage();
+        documento.addImage(imgData,'JPEG',0,posicion,imgWidth,imgHeight,undefined,'FAST');
+        heightLeft -= pageHeight;
+      }
+
+      //5. Descarga
+      documento.save('Estado_de_cuenta.pdf');
+    } catch (error) {
+      console.error('Error al generar el PDF:', error);
+    }
   }
 }
