@@ -222,7 +222,7 @@ export class ControlMovBancComponent implements OnInit {
       for (let i = 0; i < this.arrayCuentBanc.length; i++) {
         const cuenta_banc = this.arrayCuentBanc[i];
         if (cuenta_banc["token_cuenta"] == event.value) {
-          this.mov_banc.catalogoMovimientosBancCuenta(event.value).subscribe(
+          /*this.mov_banc.catalogoMovimientosBancCuenta(event.value).subscribe(
             response => {
               console.log(response.status);
               if (response.status == 'success') {
@@ -246,7 +246,7 @@ export class ControlMovBancComponent implements OnInit {
             error =>{
               console.log(error);
             }
-          )
+          )*/
         }
       }
     } else {
@@ -257,7 +257,7 @@ export class ControlMovBancComponent implements OnInit {
   }
 
   catalogoMovimientosBancCuentaWithToken(token_cuenta:any){
-    this.mov_banc.catalogoMovimientosBancCuenta(token_cuenta).subscribe(
+    /*this.mov_banc.catalogoMovimientosBancCuenta(token_cuenta).subscribe(
       response => {
         console.log(response.status);
         if (response.status == 'success') {
@@ -277,7 +277,7 @@ export class ControlMovBancComponent implements OnInit {
       error =>{
         console.log(error);
       }
-    )
+    )*/
   }
 
 //registro de ajuste

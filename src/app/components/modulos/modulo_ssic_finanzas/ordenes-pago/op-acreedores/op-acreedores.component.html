@@ -16,7 +16,7 @@
         <div class="col-12 input-group">
           <label for="pag_done_otras_fechas" class="activeInput">Periodo de fechas</label>
           <p-datepicker id="pag_done_otras_fechas" name="pag_done_otras_fechas" [(ngModel)]="rangoPeriodoAcree" appendTo="body" dateFormat="dd/mm/yy" 
-            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="catalogo_acreedores('otras_fechas');" />
+            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="catalogo_acreedores('otras_fechas');"/>
         </div>
       </div>
       <a class="btn btn_extend" [ngClass]="indicadorAcree == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="catalogo_acreedores('all_partidas');">

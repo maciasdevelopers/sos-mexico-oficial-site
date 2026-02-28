@@ -31,9 +31,9 @@ export class MovimientosDineroService {
     );
   }
 
-  catalogoMovimientosBancCuenta(token_cuenta:any):Observable<any>{
+  catalogoMovimientosBancCuenta(token_cuenta:string,periodo_inicio:string,periodo_fin:string):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cuenta":token_cuenta});
+    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cuenta":token_cuenta,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
     console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'finanzas_catalogos_movimientos_bancarios_cuenta_selected',parametros, {headers: headers}).pipe(

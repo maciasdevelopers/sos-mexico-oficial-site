@@ -55,7 +55,12 @@ export class EstadoMovimientosFinancieroComponent implements OnInit {
   public name_cuenta_banc:string = "";
   public name_banc:string = "";
   objectCuentBanc = null;
+  
   arrayCuentBanc:any = [];
+  public token_cuenta_banc:string = "";
+  public mov_cuenta_periodo_inicio:string = "";
+  public mov_cuenta_periodo_fin:string = "";
+  rangoPeriodoMovimientos: Date[] | undefined;
   arrayCuentMovBanc:any = [];
   public movimientos_deposito_cuenta_banc:string = numeral("0.00").format('$0,0.00');
   public movimientos_retiro_cuenta_banc:string = numeral("0.00").format('$0,0.00');
@@ -128,13 +133,52 @@ export class EstadoMovimientosFinancieroComponent implements OnInit {
   }
 
   selectCuentaBancaria(cuenta_banc:any){
-    this.mov_banc.catalogoMovimientosBancCuenta(cuenta_banc.token_cuenta).subscribe(
+    var estMovFinanCuenta = document.getElementById("estMovFinanCuenta");
+    const cbank = this.arrayCuentBanc.find((row: any) => row.token_cuenta === cuenta_banc.token_cuenta);
+    this.token_cuenta_banc = typeof cbank !== 'undefined' ? cbank.token_cuenta : '';
+    typeof cbank !== 'undefined' ? this.validator.correctoSelectBrowser(estMovFinanCuenta) : this.validator.errorSelectBrowser(estMovFinanCuenta);
+  }
+
+  lista_acreedores_periodo() {
+    var estMovFinanPeriodo = document.getElementById("estMovFinanPeriodo");
+    if (this.rangoPeriodoMovimientos && this.rangoPeriodoMovimientos[1]) {
+      const fechaInicio = this.rangoPeriodoMovimientos[0];
+      const fechaFin = this.rangoPeriodoMovimientos[1];
+      const periodo_inicio = fechaInicio.toISOString().split('T')[0];
+      const periodo_fin = fechaFin.toISOString().split('T')[0];
+      const validacionInicio = fechaInicio && this.validator.filtroFecha(periodo_inicio);
+      const validacionFin = fechaFin && this.validator.filtroFecha(periodo_fin);
+      if (validacionInicio && validacionFin) {
+        this.validator.correctoInputRow(estMovFinanPeriodo);
+        this.mov_cuenta_periodo_inicio = periodo_inicio;
+        this.mov_cuenta_periodo_fin = periodo_fin;
+      } else {
+        this.validator.errorInputRow(estMovFinanPeriodo);
+        this.mov_cuenta_periodo_inicio = "";
+        this.mov_cuenta_periodo_fin = "";
+      }
+    } else {
+      this.validator.errorInputRow(estMovFinanPeriodo);
+        this.mov_cuenta_periodo_inicio = "";
+        this.mov_cuenta_periodo_fin = "";
+    }
+  }
+
+  get validaCuentaMovimPeriod():Boolean{
+    const OKCuenta = this.token_cuenta_banc != '';
+    const OKPeriodoInicio = this.mov_cuenta_periodo_inicio != '';
+    const OKPeriodoFin = this.mov_cuenta_periodo_fin != '';
+    return OKCuenta && OKPeriodoInicio && OKPeriodoFin;
+  }
+
+  verMovimientosCuenta(){
+    this.mov_banc.catalogoMovimientosBancCuenta(this.token_cuenta_banc,this.mov_cuenta_periodo_inicio,this.mov_cuenta_periodo_fin).subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {
+          const cuenta_banc = this.arrayCuentBanc.find((row: any) => row.token_cuenta === this.token_cuenta_banc);
           this.name_cuenta_banc = cuenta_banc.cuenta_bancaria;
           this.name_banc = cuenta_banc.banco_clave+" "+cuenta_banc.banco_nombre_comercial;
-          //this.token_cuenta_banc = event.value;
           
           this.movimientos_deposito_cuenta_banc = response.movimientos_deposito;
           this.movimientos_retiro_cuenta_banc = response.movimientos_retiro;
