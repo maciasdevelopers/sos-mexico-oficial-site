@@ -11,10 +11,10 @@ import { ProveedoresService } from '../../../../../servicios/proveedores.service
 import { EmpleadosService } from '../../../../../servicios/ssic/empleados.service';
 import { FormaPagoService } from '../../../../../servicios/ssic/forma-pago.service';
 import { MetodoPagoServService } from '../../../../../servicios/ssic/metodo-pago-serv.service';
-import { MovimientosDineroService } from '../../../../../servicios/ssic/movimientos-dinero.service';
 import numeral from 'numeral';
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
+import { MovimientosFinancierosService } from '../../../../../servicios/ssic/movimientos-financieros-service';
 
 @Component({
   selector: 'app-estado-movimientos-financiero',
@@ -80,7 +80,7 @@ export class EstadoMovimientosFinancieroComponent implements OnInit {
     private _persServ:EmpleadosService,
     private _fpago:FormaPagoService,
     private _metPago:MetodoPagoServService,
-    private mov_banc:MovimientosDineroService
+    private mov_finan:MovimientosFinancierosService
   ) { 
     this.identidad = this.sentinela.getIdentifUsuario();
     //this.token_cuenta_banc = "";
@@ -172,7 +172,7 @@ export class EstadoMovimientosFinancieroComponent implements OnInit {
   }
 
   verMovimientosCuenta(){
-    this.mov_banc.catalogoMovimientosBancCuenta(this.token_cuenta_banc,this.mov_cuenta_periodo_inicio,this.mov_cuenta_periodo_fin).subscribe(
+    this.mov_finan.lisMovimFinanCuentaBancaria(this.token_cuenta_banc,this.mov_cuenta_periodo_inicio,this.mov_cuenta_periodo_fin).subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {

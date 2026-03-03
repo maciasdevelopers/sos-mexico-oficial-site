@@ -1,1 +1,19 @@
-<p>publicaciones works!</p>
+<form class="formDataNews" #formDataNews="ngForm" autocomplete="off" > <!--(ngSubmit)="registraNews(formDataNews)"-->
+  <div class=col-12>
+    <label for="tituloNews" class="activeInput" >Titulo</label>
+    <input id="tituloNews" name="tituloNews" class="validate " type="text">
+  </div>
+  <div class="col-12">
+    <label for="resenaNews" class="activeInput" >Reseña</label> 
+    <textarea id="resenaNews" name="resenaNews" class="validate"></textarea>
+  </div>
+  ----------------------------------------------------------------------------
+  <div class=col-12>
+    <label for="tituloNews" class="activeInput" >Titulo</label>
+    <input id="tituloNews" name="tituloNews" class="validate " type="text">
+  </div>
+  <div class="col-12">
+    <label for="resenaNews" class="activeInput" >Reseña</label> 
+    <textarea id="resenaNews" name="resenaNews" class="validate"></textarea>
+  </div>
+</form>

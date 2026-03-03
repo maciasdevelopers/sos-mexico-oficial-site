@@ -1,6 +1,5 @@
 <div class="col-12" *ngIf="viewFormulario">
-  <form class="row formDataCuentas" #formDataCuentas="ngForm" autocomplete="off"
-    (ngSubmit)="regCuentaBan(formDataCuentas);">
+  <form class="row formDataCuentas" #formDataCuentas="ngForm" autocomplete="off" (ngSubmit)="regCuentaBan(formDataCuentas);">
     <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
       <label class="activeInput">Banco</label>
       <p-select [options]="catalogoBancos" id="selectedBancoCuenta" optionLabel="nombre_comercial" [filter]="true"
