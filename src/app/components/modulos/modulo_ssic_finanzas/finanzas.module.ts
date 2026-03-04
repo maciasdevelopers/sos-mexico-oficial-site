@@ -69,7 +69,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { AccordionModule } from 'primeng/accordion';
 import { PanelModule } from 'primeng/panel';
 import { MovimientosCuentasPropiasComponent } from './registro_de_movimientos_financieros/movimientos-cuentas-propias/movimientos-cuentas-propias.component';
-import { EstadoMovimientosFinancieroComponent } from './reportes/estado-movimientos-financieros/estado-movimientos-financieros.component';
+import { EstadoMovimientosFinancierosComponent } from './reportes/estado-movimientos-financieros/estado-movimientos-financieros.component';
 import { SelectModule } from 'primeng/select';
 import { DividerModule } from 'primeng/divider';
 import { MultiSelectModule } from 'primeng/multiselect';
@@ -97,6 +97,12 @@ import { OpPagosCancelaciones } from './ordenes-pago/op-pagos-cancelaciones/op-p
 import { OpSolicitudesAnticipo } from './ordenes-pago/op-solicitudes-anticipo/op-solicitudes-anticipo';
 import { OpGraficaGeneral } from './ordenes-pago/op-grafica-general/op-grafica-general';
 import { OpDetalleFacturaInformative } from './ordenes-pago/op-detalle-factura-informative/op-detalle-factura-informative';
+import { EstadoMovimientosFinancierosCajasComponent } from './reportes/estado-movimientos-financieros-cajas-component/estado-movimientos-financieros-cajas-component';
+import { EstadoMovimientosFinancierosCuentasBankComponent } from './reportes/estado-movimientos-financieros-cuentas-bank-component/estado-movimientos-financieros-cuentas-bank-component';
+import { EstadoMovimientosFinancierosMonedElectComponent } from './reportes/estado-movimientos-financieros-moned-elect-component/estado-movimientos-financieros-moned-elect-component';
+import { EstadoMovimientosFinancierosAcreeComponent } from './reportes/estado-movimientos-financieros-acree-component/estado-movimientos-financieros-acree-component';
+import { EstadoMovimientosFinancierosDeudorComponent } from './reportes/estado-movimientos-financieros-deudor-component/estado-movimientos-financieros-deudor-component';
+import { EstadoMovimientosFinancierosProveedorComponent } from './reportes/estado-movimientos-financieros-proveedor-component/estado-movimientos-financieros-proveedor-component';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -131,7 +137,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     InfoBancariaComponent,
     IndicadoresEconomicosComponent,
     MovimientosCuentasPropiasComponent,
-    EstadoMovimientosFinancieroComponent,
+    EstadoMovimientosFinancierosComponent,
     AcreedoresListaComponent,
     AcreedoresRegistroComponent,
     DeudoresListaComponent,
@@ -150,6 +156,12 @@ export function HttpLoaderFactory(http: HttpClient) {
     OpSolicitudesAnticipo,
     OpGraficaGeneral,
     OpDetalleFacturaInformative,
+    EstadoMovimientosFinancierosCajasComponent,
+    EstadoMovimientosFinancierosCuentasBankComponent,
+    EstadoMovimientosFinancierosMonedElectComponent,
+    EstadoMovimientosFinancierosAcreeComponent,
+    EstadoMovimientosFinancierosDeudorComponent,
+    EstadoMovimientosFinancierosProveedorComponent,
   ],
   imports: [
     //BrowserModule,

@@ -17,7 +17,7 @@ import { jsPDF } from 'jspdf';
 import { MovimientosFinancierosService } from '../../../../../servicios/ssic/movimientos-financieros-service';
 
 @Component({
-  selector: 'app-estado-movimientos-financiero',
+  selector: 'fnzs_reportes_estado_movimientos_financieros',
   standalone: false,
   
   templateUrl: './estado-movimientos-financieros.component.html',
@@ -50,7 +50,7 @@ import { MovimientosFinancierosService } from '../../../../../servicios/ssic/mov
     './estado-movimientos-financieros.component.css',
   ]
 })
-export class EstadoMovimientosFinancieroComponent implements OnInit {
+export class EstadoMovimientosFinancierosComponent implements OnInit {
   public identidad: any;
   public name_cuenta_banc:string = "";
   public name_banc:string = "";
@@ -62,6 +62,7 @@ export class EstadoMovimientosFinancieroComponent implements OnInit {
   public mov_cuenta_periodo_fin:string = "";
   rangoPeriodoMovimientos: Date[] | undefined;
   arrayCuentMovBanc:any = [];
+  public movimientos_saldo_inicial:string = numeral("0.00").format('$0,0.00');
   public movimientos_deposito_cuenta_banc:string = numeral("0.00").format('$0,0.00');
   public movimientos_retiro_cuenta_banc:string = numeral("0.00").format('$0,0.00');
   public saldo_cuenta_banc:string = numeral("0.00").format('$0,0.00');
@@ -180,6 +181,7 @@ export class EstadoMovimientosFinancieroComponent implements OnInit {
           this.name_cuenta_banc = cuenta_banc.cuenta_bancaria;
           this.name_banc = cuenta_banc.banco_clave+" "+cuenta_banc.banco_nombre_comercial;
           
+          this.movimientos_saldo_inicial = response.movimientos_saldo_inicial;
           this.movimientos_deposito_cuenta_banc = response.movimientos_deposito;
           this.movimientos_retiro_cuenta_banc = response.movimientos_retiro;
           this.saldo_cuenta_banc = response.saldo_final;

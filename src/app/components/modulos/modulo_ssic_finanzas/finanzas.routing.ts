@@ -41,7 +41,7 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 		import { IndicadoresEconomicosComponent } from "./catalogos/indicadores-economicos/indicadores-economicos.component";
 		import { MovimientosCuentasPropiasComponent } from './registro_de_movimientos_financieros/movimientos-cuentas-propias/movimientos-cuentas-propias.component';
 	//reportes
-		import { EstadoMovimientosFinancieroComponent } from "./reportes/estado-movimientos-financieros/estado-movimientos-financieros.component";
+		import { EstadoMovimientosFinancierosComponent } from "./reportes/estado-movimientos-financieros/estado-movimientos-financieros.component";
 import { pagosGuard } from "../../../seguridad_escudo/pagos-guard";
 
 
@@ -99,7 +99,7 @@ const sosRutas: Routes = [
 		{path:'monedas_y_divisas',component:ComingSoonComponent,canActivate:[AuthGuardService]},
 	//Reportes
 		//Estado de movimientos financieros
-		{path:'estado_de_movimientos_financieros',component:EstadoMovimientosFinancieroComponent,canActivate:[AuthGuardService]},
+		{path:'estado_de_movimientos_financieros',component:EstadoMovimientosFinancierosComponent,canActivate:[AuthGuardService]},
 ];
 
 NgModule({

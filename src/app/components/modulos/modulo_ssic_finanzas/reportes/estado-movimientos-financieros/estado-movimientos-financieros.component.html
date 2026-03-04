@@ -28,8 +28,11 @@
               <p-tab value="5">{{'prov' | translate}}</p-tab>
             </p-tablist>
             <p-tabpanels>
-              <p-tabpanel value="0"></p-tabpanel>
+              <p-tabpanel value="0">
+                <fnzs_reportes_estado_movimientos_financieros_cajas></fnzs_reportes_estado_movimientos_financieros_cajas>
+              </p-tabpanel>
               <p-tabpanel value="1">
+                <fnzs_reportes_estado_movimientos_financieros_cuentas_bank></fnzs_reportes_estado_movimientos_financieros_cuentas_bank>
                 <div class="col-12 row">
                   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
                     <label for="estMovFinanCuenta" class="activeInput">No. de cuenta</label>
@@ -84,7 +87,7 @@
   
                       <div class="flex justify-content-between py-1">
                         <span>Saldo inicial</span>
-                        <span class="font-mono">{{0 | currency}}</span><!--saldoInicial-->
+                        <span class="font-mono">{{movimientos_saldo_inicial}}</span><!--{{saldoInicial | currency}}-->
                       </div>
                       <div class="flex justify-content-between py-1 text-green-600">
                         <span>Depósitos y adiciones</span>
@@ -130,10 +133,9 @@
                         <ng-template #body let-estCuent>
                           <tr>
                             <td>{{estCuent.folio_movimiento}}</td>
-                            <td>{{estCuent.fecha_movimiento}}</td>
+                            <td>{{ estCuent.fecha_movimiento | date: 'dd/MM/yyyy' }}</td>
                             <td>{{estCuent.documento_anterior_asociado}}</td>
-                            
-                            <td>{{estCuent.parte_relacionada}}</td>
+                            <td class="name">{{estCuent.parte_relacionada}}</td>
                             <td class="td_importes">{{estCuent.mov_monto_debe_format}}</td>
                             <td class="td_importes">{{estCuent.mov_monto_haber_format}}</td>
                             <td class="td_importes">{{estCuent.mov_monto_saldo_format}}</td>
@@ -164,10 +166,18 @@
                   <p>{{'opt_select' | translate}}</p>
                 }
               </p-tabpanel>
-              <p-tabpanel value="2"></p-tabpanel>
-              <p-tabpanel value="3"></p-tabpanel>
-              <p-tabpanel value="4"></p-tabpanel>
-              <p-tabpanel value="5"></p-tabpanel>
+              <p-tabpanel value="2">
+                <fnzs_reportes_estado_movimientos_financieros_moned_elect></fnzs_reportes_estado_movimientos_financieros_moned_elect>
+              </p-tabpanel>
+              <p-tabpanel value="3">
+                <fnzs_reportes_estado_movimientos_financieros_acree></fnzs_reportes_estado_movimientos_financieros_acree>
+              </p-tabpanel>
+              <p-tabpanel value="4">
+                <fnzs_reportes_estado_movimientos_financieros_deudor></fnzs_reportes_estado_movimientos_financieros_deudor>
+              </p-tabpanel>
+              <p-tabpanel value="5">
+                <fnzs_reportes_estado_movimientos_financieros_proveedor></fnzs_reportes_estado_movimientos_financieros_proveedor>
+              </p-tabpanel>
             </p-tabpanels>
         	</p-tabs>
         </div>

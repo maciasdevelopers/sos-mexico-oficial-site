@@ -22,13 +22,9 @@ export class MovimientosFinancierosService {
   }
 
   lisMovimFinanCuentaBancaria(token_cuenta:string,periodo_inicio:string,periodo_fin:string):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cuenta":token_cuenta,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'finanzas_reportes_estado_movimientos_financieros_cuenta',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_cuenta":token_cuenta,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    console.log(data);
+    return this.httpcliente.post(this.url+'finanzas_reportes_estado_movimientos_financieros_cuenta',data).pipe(catchError(this.handlerError));
   }
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){
