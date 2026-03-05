@@ -12,7 +12,8 @@ import { ServEncryptService } from './serv-encrypt.service';
 })
 export class CuentbancService {
   public url:string;
-  private cache$?: Observable<any>;
+  //private cache$?: Observable<any>;
+  private cache$?: Observable<any> | null = null;
   httpOptions = {
     Headers: new HttpHeaders({
       'Content-type': 'Aplication/json'
@@ -42,33 +43,12 @@ export class CuentbancService {
   }
 
   catCuentasBancariasMain():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+encodeURIComponent(json);
-    return this.httpcliente.post(this.url+'finanzas_catalogos_cuentasvig',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this.httpcliente.post(this.url+'finanzas_catalogos_cuentasvig',null).pipe(catchError(this.handlerError));
   }
 
   catCuentasBancariasCompras():Observable<any>{
     if (!this.cache$) {
-      const headers = new HttpHeaders().set(
-        'Content-Type',
-        'application/x-www-form-urlencoded'
-      );
-
-      const json = JSON.stringify({
-        user_token: sessionStorage.getItem('inside_session_code')
-      });
-
-      const parametros = 'json=' + encodeURIComponent(json);
-
-      this.cache$ = this.httpcliente.post(
-        this.url + 'finanzas_catalogos_cuentasvig',
-        parametros,
-        { headers }
-      ).pipe(
+      this.cache$ = this.httpcliente.post(this.url + 'finanzas_catalogos_cuentasvig',null).pipe(
         shareReplay(1), // 🔑 cachea el resultado para todos
         catchError(this.handlerError)
       );

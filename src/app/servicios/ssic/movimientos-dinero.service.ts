@@ -83,7 +83,7 @@ export class MovimientosDineroService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),movimiento_cp_token:movimiento_cp_token});
     console.log(json);
     let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'finanzas_mov_financieros_catalogo_movimiento_cuentas_propias',parametros, {headers: headers}).pipe(
+    return this.httpcliente.post(this.url+'finanzas_mov_financieros_catalogo_movimiento_cpropias_cancela',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }

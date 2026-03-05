@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EstadoMovimientosFinancieroComponent } from './estado-movimientos-financieros.component';
+import { EstadoMovimientosFinancierosComponent } from './estado-movimientos-financieros.component';
 
-describe('EstadoMovimientosFinancieroComponent', () => {
-  let component: EstadoMovimientosFinancieroComponent;
-  let fixture: ComponentFixture<EstadoMovimientosFinancieroComponent>;
+describe('EstadoMovimientosFinancierosComponent', () => {
+  let component: EstadoMovimientosFinancierosComponent;
+  let fixture: ComponentFixture<EstadoMovimientosFinancierosComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [EstadoMovimientosFinancieroComponent]
+      declarations: [EstadoMovimientosFinancierosComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(EstadoMovimientosFinancieroComponent);
+    fixture = TestBed.createComponent(EstadoMovimientosFinancierosComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -234,8 +234,7 @@ export class ActFijosService {
 
   //contabilidad
   contabActFijosEsteMes():Observable<any>{
-    return this._httpClient.post(this.url+'contabilidad_activos_fijos_este_mes',null)
-    .pipe(catchError(this.handlerError));
+    return this._httpClient.post(this.url+'contabilidad_activos_fijos_este_mes',null).pipe(catchError(this.handlerError));
   }
 
   contabActFijosMesAnterior():Observable<any>{
