@@ -44,6 +44,7 @@ import { DescargaExcel } from '../../../../../servicios/descarga-excel';
     '../estado-movimientos-financieros/estado-movimientos-financieros.component.css',
     './estado-movimientos-financieros-cuentas-bank-component.css',
   ]
+  
 })
 export class EstadoMovimientosFinancierosCuentasBankComponent implements OnInit {
   public identidad: any;
