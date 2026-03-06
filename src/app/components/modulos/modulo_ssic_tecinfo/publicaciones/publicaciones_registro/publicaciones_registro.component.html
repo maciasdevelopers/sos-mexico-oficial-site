@@ -1,19 +1,70 @@
 <form class="formDataNews" #formDataNews="ngForm" autocomplete="off" > <!--(ngSubmit)="registraNews(formDataNews)"-->
   <div class=col-12>
     <label for="tituloNews" class="activeInput" >Titulo</label>
-    <input id="tituloNews" name="tituloNews" class="validate " type="text">
+    <input id="tituloNews" name="tituloNews" class="validate " type="text" (keyup)="publicacionTitulo($event.target);">
   </div>
   <div class="col-12">
     <label for="resenaNews" class="activeInput" >Reseña</label> 
-    <textarea id="resenaNews" name="resenaNews" class="validate"></textarea>
+    <textarea id="resenaNews" name="resenaNews" class="validate" (keyup)="publicacionResena($event.target)"></textarea>
   </div>
-  ----------------------------------------------------------------------------
-  <div class=col-12>
-    <label for="tituloNews" class="activeInput" >Titulo</label>
-    <input id="tituloNews" name="tituloNews" class="validate " type="text">
-  </div>
+  <p-divider />
+
   <div class="col-12">
-    <label for="resenaNews" class="activeInput" >Reseña</label> 
-    <textarea id="resenaNews" name="resenaNews" class="validate"></textarea>
+    <div class="col-12 explain">
+      <h6 class="title">Contenido</h6>
+    </div>
+    @if (desglose_view) {
+      <div class=col-12>
+        <label for="subtituloNews" class="activeInput" >Subtitulo</label>
+        <input id="subtituloNews" name="subtituloNews" class="validate " type="text" (keyup)="publicacionSubtitulo($event.target);">
+      </div>
+      <div class="col-12">
+        <label for="informacionNews" class="activeInput" >Información</label> 
+        <textarea id="informacionNews" name="informacionNews" class="validate" (keyup)="publicacionInformacion($event.target);"></textarea>
+      </div>
+      <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+        <a class="btn btn_extend text-bg-success rounded-3"
+          [ngClass]="!valida_contenido_publicacion ? 'disabled' : ''"
+          [attr.disabled]="!valida_contenido_publicacion ? true : null"
+          [attr.aria-disabled]="!valida_contenido_publicacion ? true : null" (click)="redactaContenido();">
+          <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+        </a>
+      </div>
+    }
+    @for (content of newsModel.desglose; track $index) {
+    <div class="col-12 explain">
+      <h6 class="title">{{content.subtitulo}}</h6>
+      <h6 class="content">{{content.parrafo}}</h6>
+    </div>
+    }
+  </div>
+  
+  <div class="col-12" style="margin-top: 20px;">
+    <div class="col-12 explain">
+       <h6 class="title">Fuentes de Consulta</h6>
+    </div>
+    @if (fuentes_view) {
+      <div class="col-12">
+        <label for="fuenteName" class="activeInput">Fuente (Título/Link)</label>
+        <input id="fuenteName" name="fuenteName" class="validate" type="text" [(ngModel)]="fuente_text">
+      </div>
+      <div class="col-12">
+        <label for="detalleFuente" class="activeInput">Detalle de la Fuente</label> 
+        <input id="detalleFuente" name="detalleFuente" class="validate" type="text" [(ngModel)]="detalle_fuente_text">
+      </div>
+      <div class="col-12" style="display: flex !important; justify-content: end !important; margin-top: 5px !important;">
+        <a class="btn btn_extend text-bg-success rounded-3"
+           [ngClass]="!valida_fuente_publicacion ? 'disabled' : ''"
+           (click)="redactaFuente();">
+          <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+        </a>
+      </div>
+    }
+    @for (item of newsModel.fuentes_de_consulta; track $index) {
+      <div class="col-12 explain" style="border-left: 3px solid #388E3C; margin-bottom: 5px; padding-left: 10px;">
+        <h6 class="title"><b>Fuente:</b> {{item.fuente}}</h6>
+        <h6 class="content"><b>Detalle:</b> {{item.detalle_fuente}}</h6>
+      </div>
+    }
   </div>
 </form>

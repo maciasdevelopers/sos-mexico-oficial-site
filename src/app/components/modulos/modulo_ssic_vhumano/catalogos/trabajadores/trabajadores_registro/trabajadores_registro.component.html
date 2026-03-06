@@ -13,8 +13,7 @@
 </p-confirmpopup>
 
 @if (viewFormulario) {
-<form method="post" class="row formTrabajador" #formTrabajador="ngForm" [formGroup]="phoneForm" name="frmAddProv"
-  enctype="multipart/form-data" (ngSubmit)="validaRegistroTrabajador && registrarTrabajador(formTrabajador);">
+<form method="post" class="row formTrabajador" #formTrabajador="ngForm" [formGroup]="phoneForm" name="frmAddProv" enctype="multipart/form-data" (ngSubmit)="validaRegistroTrabajador && registrarTrabajador(formTrabajador);">
   <p-accordion value="0">
     <p-accordion-panel value="0">
       <p-accordion-header>Datos personales</p-accordion-header>

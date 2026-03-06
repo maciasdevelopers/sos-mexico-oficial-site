@@ -37,7 +37,8 @@ export class DireccionesService {
     let json = JSON.stringify({"clave_cod_postal":cod_postal});
     console.log(json);
     let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'dipomexcpostales',parametros, {headers: headers}).pipe(
+    let data = {"clave_cod_postal":cod_postal};
+    return this.httpcliente.post(this.url+'dipomexcpostales',data).pipe(
       catchError(this.handlerError)
     );
   }

@@ -1,7 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { publicacionesModelo } from '../../../../../modelos/publicacionesModelo';
 import { PublicacionesService } from '../../../../../servicios/ssic/publicaciones.service';
-
+import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import Swal from 'sweetalert2';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'control_panel_publicaciones_registro',
@@ -38,14 +40,130 @@ import { PublicacionesService } from '../../../../../servicios/ssic/publicacione
 })
 export class PublicacionesRegistroComponent implements OnInit {
   public newsModel: publicacionesModelo;
+  public resena_text:string = "";
+
+  public desglose_view:boolean = true;
+  public subtitulo_text:string = "";
+  public parrafo_text:string = "";
+
+  public fuentes_view: boolean = true;
+  public fuente_text: string = "";
+  public detalle_fuente_text: string = "";
   
   constructor(
-    private newService: PublicacionesService
+    private newService: PublicacionesService,
+    private translate: TranslateService,
+    private validator:ValidatorServService,
+    private cd: ChangeDetectorRef,
   ) { 
+    this.translate.setDefaultLang('en');
     this.newsModel = new publicacionesModelo("","",[],[]);
    }
 
   ngOnInit(): void {
   }
 
+  publicacionTitulo(event:any){
+    const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
+    this.newsModel.titulo = validacion ? event.value : '';
+    if (validacion) {
+      this.validator.correctoInputRow(event);
+    } else {
+      this.validator.errorInputRow(event);
+    } 
+  }
+
+  publicacionResena(event:any){
+    const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
+    this.newsModel.resena = validacion ? event.value : '';
+    if (validacion) {
+      this.validator.correctoInputRow(event);
+    } else {
+      this.validator.errorInputRow(event);
+    }
+    console.log(this.newsModel);
+  }
+
+  ////////////////////////////////////////////////////////////////////////////////////
+  publicacionSubtitulo(event:any){
+    const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
+    this.subtitulo_text = validacion ? event.value : '';
+    if (validacion) {
+      this.validator.correctoInputRow(event);
+    } else {
+      this.validator.errorInputRow(event);
+    }
+  }
+
+  publicacionInformacion(event:any){
+    const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
+    this.parrafo_text = validacion ? event.value: '';
+    if (validacion) {
+      this.validator.correctoInputRow(event)
+    } else {
+      this.validator.errorInputRow(event)
+    }
+  }
+
+  get valida_contenido_publicacion():boolean{
+    const valida_sub = this.subtitulo_text != '' && this.validator.filtroAlfaNumerico(this.subtitulo_text);
+    const valida_parrafo = this.parrafo_text != '' && this.validator.filtroAlfaNumerico(this.parrafo_text);
+    return valida_sub && valida_parrafo;
+  }
+
+  redactaContenido(){
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.desglose_view = false;
+        this.newsModel.desglose.push({
+          "subtitulo":this.subtitulo_text,
+          "parrafo":this.parrafo_text 
+        });
+        console.log(this.newsModel.desglose);
+        this.subtitulo_text = "";
+        this.parrafo_text = "";
+        this.desglose_view = true;
+        this.cd.detectChanges();
+      }
+    })
+  }
+  
+  get valida_fuente_publicacion(): boolean {
+    return this.fuente_text.trim() !== '' && this.detalle_fuente_text.trim() !== '';
+  }
+  
+  redactaFuente() {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: "¿Deseas agregar esta fuente de consulta?",
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.fuentes_view = false;
+        this.newsModel.fuentes_de_consulta.push({
+          "fuente": this.fuente_text,
+          "detalle_fuente": this.detalle_fuente_text
+        });
+        console.log("Fuentes actualizadas:", this.newsModel.fuentes_de_consulta);
+        this.fuente_text = "";
+        this.detalle_fuente_text = "";
+        this.fuentes_view = true;
+        this.cd.detectChanges();
+      }
+    });
+  }
 }

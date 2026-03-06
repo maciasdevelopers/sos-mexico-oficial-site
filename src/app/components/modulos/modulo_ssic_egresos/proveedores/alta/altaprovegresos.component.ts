@@ -1,29 +1,19 @@
-import { Component, OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation,  ViewChild } from '@angular/core';
 import { proveedorModelo } from '../../../../../modelos/proveedorModelo';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-
 import { global } from '../../../../../servicios/global_ssic';
-
-import { InterfUmedida } from '../../../../../interfaces/interf-umedida';
-import { UniMedServService } from '../../../../../servicios/uni-med-serv.service';
-
 import { InterfPais } from '../../../../../interfaces/interf-pais';
 import { PaisService } from '../../../../../servicios/ssic/pais.service';
 
 import { ProveedoresService } from '../../../../../servicios/proveedores.service';
 import { DireccionesService } from '../../../../../servicios/ssic/direcciones.service';
-
-import { InterfMonedas } from '../../../../../interfaces/interf-monedas';
 import { MonedasService } from '../../../../../servicios/monedas.service';
 import { InterfPagoForma } from '../../../../../interfaces/interf-pago-forma';
 import { FormaPagoService } from '../../../../../servicios/ssic/forma-pago.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-
 import { DomSanitizer } from '@angular/platform-browser';
-import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
-import { QRCodeComponent } from 'angularx-qrcode';
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
@@ -138,10 +128,8 @@ export class AltaProvEgresosComponent implements OnInit {
   @ViewChild('popOverPhone') popOverPhone!: Popover;
 
   constructor(
-    private renderer: Renderer2,
     private translate: TranslateService,
     private validator: ValidatorServService,
-    private _medidasCat: UniMedServService,
     private dirServ: DireccionesService,
     private _pais: PaisService,
     private _monedasServ: MonedasService,
@@ -149,7 +137,6 @@ export class AltaProvEgresosComponent implements OnInit {
     private sanitizer: DomSanitizer,
     private _provServ: ProveedoresService,
     private _regimen: RegimenFiscalService,
-    private encryptor: ServEncryptService,
     private relInterna: ComunicacionInternaService,
     private fb: FormBuilder,
     private confirmationService: ConfirmationService,
@@ -2153,7 +2140,7 @@ export class AltaProvEgresosComponent implements OnInit {
     this.validateToRegistro = this.validatePersonales && v_reembolsos && v_contacto && v_fiscales && v_credito && v_fpag && this.validateUbicacion ? true : false;
   }
 
-  solicitaRegistroProveedor(form: NgForm): void {
+  solicitaRegistroProveedor(form:{reset:() => void;}): void {
     if (this.validatePersonales && this.validateUbicacion) {
       Swal.fire({
         title: this.translate.instant("swal_attenc"),
@@ -2236,7 +2223,7 @@ export class AltaProvEgresosComponent implements OnInit {
                   })
                 }, 1000);
                 this.comeBackPrincipalMenu();
-                form.resetForm();
+                form.reset();
                 this.formAddProv.resetForm();
                 this.relInterna.mensajeProveedorRegistro("registro aprobado");
               }
