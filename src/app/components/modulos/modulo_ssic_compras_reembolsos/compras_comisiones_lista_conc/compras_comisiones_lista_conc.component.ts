@@ -566,7 +566,7 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit {
             if (response.status == "success") {
               console.log(response.cod_postal);
               this.dipomex_cod_postal_estado = response.cod_postal["estado"]+" ("+response.cod_postal["estado_abreviatura"]+")";
-              this.dipomex_cod_postal_municipio = response.cod_postal["municipio"];
+              this.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
               this.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
               this.dipomex_cod_postal_colonias = response.cod_postal["colonias"];
   

@@ -758,7 +758,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
             console.log(response.cod_postal);
             this.modeloTrab.domicilio_estado = response.cod_postal["estado"] + " (" + response.cod_postal["estado_abreviatura"] + ")";
             this.validator.correctoInputRow(trabDomicilioEstado);
-            this.modeloTrab.domicilio_municipio = response.cod_postal["municipio"];
+            this.modeloTrab.domicilio_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
             this.validator.correctoInputRow(trabDomicilioMunicipio);
             this.modeloTrab.domicilio_cod_postal = response.cod_postal["codigo_postal"];
             this.modeloTrab.domicilio_colonias_por_cp = response.cod_postal["colonias"];

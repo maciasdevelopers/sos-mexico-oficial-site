@@ -46,16 +46,14 @@
     @if (fuentes_view) {
       <div class="col-12">
         <label for="fuenteName" class="activeInput">Fuente (Título/Link)</label>
-        <input id="fuenteName" name="fuenteName" class="validate" type="text" [(ngModel)]="fuente_text">
+        <input id="fuenteName" name="fuenteName" class="validate" type="text" (keyup)="publicacionFuente($event.target);">
       </div>
       <div class="col-12">
         <label for="detalleFuente" class="activeInput">Detalle de la Fuente</label> 
-        <input id="detalleFuente" name="detalleFuente" class="validate" type="text" [(ngModel)]="detalle_fuente_text">
+        <input id="detalleFuente" name="detalleFuente" class="validate" type="text" (keyup)="publicacionFuentDetalle($event.target)">
       </div>
       <div class="col-12" style="display: flex !important; justify-content: end !important; margin-top: 5px !important;">
-        <a class="btn btn_extend text-bg-success rounded-3"
-           [ngClass]="!valida_fuente_publicacion ? 'disabled' : ''"
-           (click)="redactaFuente();">
+        <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!valida_fuente_publicacion ? 'disabled' : ''" (click)="redactaFuente();">
           <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
         </a>
       </div>
