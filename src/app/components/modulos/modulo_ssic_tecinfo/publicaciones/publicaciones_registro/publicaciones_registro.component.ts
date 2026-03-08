@@ -1,9 +1,11 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { publicacionesModelo } from '../../../../../modelos/publicacionesModelo';
 import { PublicacionesService } from '../../../../../servicios/ssic/publicaciones.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
+import { NgForm } from '@angular/forms';
+import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'control_panel_publicaciones_registro',
@@ -42,18 +44,18 @@ export class PublicacionesRegistroComponent implements OnInit {
   public newsModel: publicacionesModelo;
   public resena_text:string = "";
 
-  public desglose_view:boolean = true;
   public subtitulo_text:string = "";
   public parrafo_text:string = "";
 
-  public fuentes_view: boolean = true;
   public fuente_text: string = "";
   public detalle_fuente_text: string = "";
+  @ViewChild('formDataNews') formAddNews!: NgForm;
   
   constructor(
     private newService: PublicacionesService,
     private translate: TranslateService,
     private validator:ValidatorServService,
+    private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef,
   ) { 
     this.translate.setDefaultLang('en');
@@ -124,7 +126,7 @@ export class PublicacionesRegistroComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
       }).then((result) => {
         if (result.isConfirmed) {
-          this.desglose_view = false;
+          //this.desglose_view = false;
           this.newsModel.desglose.push({
             "subtitulo":this.subtitulo_text,
             "parrafo":this.parrafo_text 
@@ -132,8 +134,10 @@ export class PublicacionesRegistroComponent implements OnInit {
           console.log(this.newsModel.desglose);
           this.subtitulo_text = "";
           this.parrafo_text = "";
-          this.desglose_view = true;
           this.cd.detectChanges();
+          this.validator.limpiaInputRow(document.getElementById("subtituloNews"));
+          this.validator.limpiaInputRow(document.getElementById("informacionNews"));
+          //this.desglose_view = true;
         }
       })
     }
@@ -177,17 +181,86 @@ export class PublicacionesRegistroComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
       }).then((result) => {
         if (result.isConfirmed) {
-          this.fuentes_view = false;
+          //this.fuentes_view = false;
           this.newsModel.fuentes_de_consulta.push({
             "fuente": this.fuente_text,
             "detalle_fuente": this.detalle_fuente_text
           });
+          this.cd.detectChanges();
           this.fuente_text = "";
           this.detalle_fuente_text = "";
-          this.fuentes_view = true;
-          this.cd.detectChanges();
-    
+          this.validator.limpiaInputRow(document.getElementById("fuenteName"));
+          this.validator.limpiaInputRow(document.getElementById("detalleFuente"));
+          //this.fuentes_view = true;
         }
       });
     }
+
+    get OKRegPublic():boolean{
+      const pub_titulo = this.newsModel.titulo != '' && this.validator.filtroAlfaNumerico(this.newsModel.titulo);
+      const pub_resena = this.newsModel.resena != '' && this.validator.filtroAlfaNumerico(this.newsModel.resena);
+      const pub_desglose = this.newsModel.desglose.length > 0;
+      const fuentes = this.newsModel.fuentes_de_consulta.length > 0;
+      return pub_titulo && pub_resena && pub_desglose && fuentes;
+    }
+
+  registraNews(form:{reset:() => void;}){
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+          this.newService.publicacion_registrar(
+            this.newsModel.titulo,
+            this.newsModel.resena,
+            this.newsModel.desglose,
+            this.newsModel.fuentes_de_consulta
+          ).subscribe(
+            response => {
+              console.log(response.message);
+              let translate_response = this.translate.instant(response.message);
+              if (response.status == "success") {
+                setTimeout(function () {
+                  Swal.fire({
+                    position: "center",
+                    icon: "success",
+                    title: translate_response,
+                    showConfirmButton: false,
+                    timer: 3000,
+                    customClass: {
+                      popup: 'my-swal-zindex'
+                    }
+                  })
+                }, 1000);
+                form.reset();
+                this.formAddNews.resetForm();
+                this.newsModel = new publicacionesModelo("","",[],[]);
+                this.relInterna.mensajePublicacionRegistro("publicacion_registrada");
+              }
+              if (response.status == "error") {
+                Swal.fire({
+                  position: "top-end",
+                  icon: "warning",
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000,
+                  customClass: {
+                    popup: 'my-swal-zindex'
+                  }
+                })
+              }
+            },
+            error => {
+              //console.log(error);
+            }
+          )
+      }
+    })
+  }
 }

@@ -44,7 +44,6 @@
               "node_modules/datatables.net-dt/css/dataTables.dataTables.min.css",
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "node_modules/bootstrap/dist/css/bootstrap-grid.min.css",
-              "node_modules/quill/dist/quill.snow.css",
               "src/styles.css"
             ],
             "scripts": [

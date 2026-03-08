@@ -63,7 +63,6 @@ import { InputTextModule } from 'primeng/inputtext';
 import { Toast } from 'primeng/toast';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ButtonModule } from 'primeng/button';
-import { EditorModule } from 'primeng/editor';
 import { EmpresasRegistro } from './empresas/empresas-registro/empresas-registro';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
@@ -128,7 +127,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     Toast,
     ConfirmPopupModule,
     ButtonModule,
-    EditorModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

@@ -166,6 +166,9 @@ export class ComunicacionInternaService {
   //contabilidad
   private respuestaContDeclaracionesRegistro = new Subject<string>();
   mensajeContDeclaracionesRegistro$ = this.respuestaContDeclaracionesRegistro.asObservable();
+  
+  private respuestaPublicacionRegistro = new Subject<string>();
+  mensajePublicacionRegistro$ = this.respuestaPublicacionRegistro.asObservable();
 
   constructor() { }
 
@@ -409,6 +412,13 @@ export class ComunicacionInternaService {
   //contabilidad
   mensajeDeclaracionesRegistro(mensaje: any) {
     this.respuestaContDeclaracionesRegistro.next(mensaje);
+    //private respuestaContDeclaracionesRegistro = new Subject<string>();
+    //mensajeContDeclaracionesRegistro$ = this.respuestaContDeclaracionesRegistro.asObservable();
+  }
+
+  //contabilidad
+  mensajePublicacionRegistro(mensaje: any) {
+    this.respuestaPublicacionRegistro.next(mensaje);
     //private respuestaContDeclaracionesRegistro = new Subject<string>();
     //mensajeContDeclaracionesRegistro$ = this.respuestaContDeclaracionesRegistro.asObservable();
   }

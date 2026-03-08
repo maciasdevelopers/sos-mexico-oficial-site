@@ -17,6 +17,62 @@
 							</a>
 						</div>
 					</div>
+          
+          <p-table #prvGralList [value]="lista_publicaciones" showGridlines [resizableColumns]="true" columnResizeMode="expand" 
+            [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+            [globalFilterFields]="['token_cat_proveedores','folio','nombre','nombre_comercial','pais','rfc_generico','rfc_prov','tax_id_prov','cuenta_contable','autorizado','auth_fecha']">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text"
+                    (input)="prvGralList.filterGlobal($event.target.value, 'contains')"
+                    placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
+                <th pResizableColumn pSortableColumn="nombre">Fecha de publicaci&oacute;n&nbsp;<p-sortIcon field="nombre" /></th>
+                <th pResizableColumn pSortableColumn="nombre_comercial">T&iacute;tulo&nbsp;<p-sortIcon field="nombre_comercial" /></th>
+                <th pResizableColumn pSortableColumn="pais">pais&nbsp;<p-sortIcon field="pais" /></th>
+                <th class="ultimo"></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-row_prov>
+              <tr>
+                <td class="ultimo">
+                  <a class="btn bg-blue-600" data-bs-toggle="modal" data-bs-target="#windowProveedorInfo"><!--(click)="infoProvDetalle(row_prov.token_cat_proveedores);"-->
+                    <i class="fa-solid fa-info"></i>
+                  </a>
+                </td>
+                <td>{{row_prov.folio_publicacion}}</td>
+                <td>{{row_prov.fecha_publicacion}}</td>
+                <td class="name">{{row_prov.encabezado}}</td>
+                <td class="name">{{row_prov.resena}}</td>
+                <td class="ultimo">
+                  <a class="btn btn_extend text-bg-danger rounded-3" [class.disabled]="row_prov.utilizado"
+                    [attr.disabled]="row_prov.utilizado ? true : null"
+                    [attr.aria-disabled]="row_prov.utilizado ? 'true' : null"><!--(click)="!row_prov.utilizado && matarProveedor(row_prov.token_publicacion);"-->
+                    <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                  </a>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="11" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+
         </div>
       </div>
     </main>

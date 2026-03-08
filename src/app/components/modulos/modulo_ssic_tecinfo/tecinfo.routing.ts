@@ -33,7 +33,7 @@ const sosRutas: Routes = [
   {path:'usuarios',component: TeciPerfilesUsuariosComponent,canActivate:[AuthGuardService]},
   {path:'soporte_sos',component: ComingSoonComponent,canActivate:[AuthGuardService]},//SoporteComponent
   {path:'comunicacion',component: ComingSoonComponent,canActivate:[AuthGuardService]},//ComunicacionLista
-  {path:'publicaciones',component: ComingSoonComponent,canActivate:[AuthGuardService]}
+  {path:'publicaciones',component: PublicacionesListaComponent,canActivate:[AuthGuardService]}
 ];
 
 NgModule({

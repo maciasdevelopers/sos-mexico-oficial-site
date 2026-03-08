@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { PublicacionesService } from '../../../../../servicios/ssic/publicaciones.service';
 
 @Component({
   selector: 'app-publicaciones',
@@ -34,12 +36,32 @@ import { Component, OnInit } from '@angular/core';
 })
 export class PublicacionesListaComponent implements OnInit {
   public window_news_publicacion: boolean = false;
-  constructor() { }
+  lista_publicaciones:any = [];
+  constructor(
+    private relInterna: ComunicacionInternaService,
+    private newService: PublicacionesService,
+  ) { }
 
   ngOnInit(): void {
+    this.listadoPublicaciones();
   }
 
   verRegistroPublocacion(){
     this.window_news_publicacion = true;
+  }
+
+  listadoPublicaciones(){
+    this.newService.publicacionesCatalogo().subscribe(
+      response => {
+        console.log(response);
+        if (response.status == 'success') {
+          this.lista_publicaciones = response.arrayPublicaciones;
+          console.log(this.lista_publicaciones);
+        }
+      },
+      error =>{
+        console.log(error);
+      }
+    );
   }
 }
