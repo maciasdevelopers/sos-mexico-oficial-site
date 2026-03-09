@@ -42,7 +42,6 @@ import { ComunicacionInternaService } from '../../../../../servicios/comunicacio
 })
 export class PublicacionesRegistroComponent implements OnInit {
   public newsModel: publicacionesModelo;
-  public resena_text:string = "";
 
   public subtitulo_text:string = "";
   public parrafo_text:string = "";
@@ -60,7 +59,7 @@ export class PublicacionesRegistroComponent implements OnInit {
   ) { 
     this.translate.setDefaultLang('en');
     this.newsModel = new publicacionesModelo("","",[],[]);
-   }
+  }
 
   ngOnInit(): void {
   }
