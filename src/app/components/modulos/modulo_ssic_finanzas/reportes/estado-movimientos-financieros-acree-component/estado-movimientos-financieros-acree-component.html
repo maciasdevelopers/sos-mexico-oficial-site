@@ -20,7 +20,7 @@
     <p-datepicker id="estMovFinanPeriodo" name="estMovFinanPeriodo" [(ngModel)]="rangoPeriodoMovimientos" appendTo="body" dateFormat="dd/mm/yy" 
       placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="seleccion_periodo_movim();"/>
   </div>
-  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3" style="display: flex !important;justify-content: start!important;margin-top: 5px!important;">
+  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3" style="display: flex !important; justify-content: start!important; margin-top: 5px!important;align-items: end;padding-left: 0;">
     <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaAcreMovimPeriod ? 'disabled' : ''" [attr.disabled]="!validaAcreMovimPeriod ? true : null"
       [attr.aria-disabled]="!validaAcreMovimPeriod ? true : null" (click)="verMovimientosAcreedor();">
       <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
