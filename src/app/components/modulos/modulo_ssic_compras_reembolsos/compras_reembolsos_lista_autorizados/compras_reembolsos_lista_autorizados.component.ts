@@ -1,18 +1,13 @@
-import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input, OnDestroy } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import { SSICReembolsosService } from "../../../../servicios/ssic/ssic_reembolsos.service";
 import { ValidatorServService } from '../../../../servicios/validator-serv.service';
-import { FormaPagoService } from "../../../../servicios/ssic/forma-pago.service";
-import { MetodoPagoServService } from '../../../../servicios/ssic/metodo-pago-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from "sweetalert2";
+import { Subject, takeUntil } from 'rxjs';
 import '../../../../../assets/js/zxcvbn.js';
 import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
 import { ComunicacionInternaService } from "../../../../servicios/comunicacion-interna.service.js";
 import { Usuarios } from "../../../../modelos/Usuarios.js";
-import { InterfPagoForma } from "../../../../interfaces/interf-pago-forma.js";
-import { InterfMetodoPago } from "../../../../interfaces/interf-metodo-pago.js";
-import { ProveedoresService } from "../../../../servicios/proveedores.service.js";
-import { ImpuestosServService } from "../../../../servicios/ssic/impuestos-serv.service.js";
 import { UsuariosService } from "../../../../servicios/serv_user.service";
 import { SessionContextService } from "../../../../servicios/session-context";
 
@@ -51,29 +46,18 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
   public usuario: Usuarios;
   public identidad: any;
 
-  searchReem: any;
-  pageReem: number = 1;
-  public tokenReembolso: string = "";
-
   reem_auth_search: any = [];
 
-  reembolsos_list_auth_vista: string = "por_folio";
   reembolsos_list_autorizados_por_id: any = [];
   expandedRowsReembolsosAuthReem: { [s: string]: boolean } = {};
-  reembolsos_list_autorizados_by_reembolso: any = [];
-  expandedRowsReembolsosAuthComi: { [s: string]: boolean } = {};
-  reembolsos_list_autorizados_by_comision: any = [];
-  expandedRowsReembolsosAuthPRV: { [s: string]: boolean } = {};
-  reembolsos_list_autorizados_by_proveedor: any = [];
-  reembolsos_list_autorizados_no_vinc_compras: any = [];
-  reembolsos_list_autorizados_vinc_compras: any = [];
-  optionTool = { "placement": "top", "showDelay": "500" };
-
-  public min_date: string = "";
-  public max_date: string = "";
-
-  arraYFormaPago: InterfPagoForma[] = [];
-  arraYMetodoPago: InterfMetodoPago[] = [];
+  public folio_reembolso_main: string = "";
+  public folio_reembolso_solicitud: string = "";
+  reembolsoPerfilDocumentosAdjuntos: any = [];
+  viewModalDocumentosAdjuntos:boolean = false;
+  reembolsoPerfilCompraVinculacion: any = [];
+  viewModalCompraVinculacion:boolean = false;
+  reembolsoPerfilAutorizaciones: any = [];
+  viewModalListadoDeAutorizaciones:boolean = false;
 
   public eegr_privilegio_consulta: boolean = false;
   public eegr_privilegio_crear: boolean = false;
@@ -83,18 +67,13 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
 
   reem_soli_compras_vincular: any = [];
 
-  public modalPrincipalVisible: boolean = false;
-  public modalSecundarioVisible: boolean = false;
+  private destruir$ = new Subject<void>();
 
   constructor(
     public reem_serv: SSICReembolsosService,
-    public _fpago: FormaPagoService,
-    public _metPago: MetodoPagoServService,
-    public _provServ: ProveedoresService,
     private validator: ValidatorServService,
     private translate: TranslateService,
     private relInterna: ComunicacionInternaService,
-    public _catImp: ImpuestosServService,
     private sessionContext: SessionContextService,
     private userServ: UsuariosService,
     private sentinela: SentinelArkManager
@@ -104,13 +83,24 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.getRespuestaComiReemSeccionModule();
     this.getRespuestaReembolsosTerminados();
     this.ver_permisos_para_egresos();
-    this.reembolsos_lista_terminados();
     this.reem_auth_search = ['folio_reem', 'folio_solicitud', 'comision_folio', 'comision_proyecto', 'nombreEmiPers', 'company', 'fecha_gasto_html', 'ticket_gasto', 'pagado_a',
       'prov_folio', 'prov_name', 'prov_nombre_comercial', 'prov_rfc', 'fpago_clave', 'fpago_forma', 'moneda_code', 'importe_requ_info_entr_format', 'tipo_cambio_soli_format',
       'importe_requ_info_sali_format', 'observaciones', 'token_solicitud_reem', 'terminado', 'autorizacion_vh', 'fecha_registro_auth_vh', 'max_auth_egr', 'fecha_registro_auth_egr',
       'hora_registro_auth_egr'];
+  }
+
+  getRespuestaComiReemSeccionModule() {
+    this.relInterna.mensajeComiReemSeccionModule$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "seccion_comi_reem_autorizados") {
+          console.log(mensaje);
+          if (this.reembolsos_list_autorizados_por_id.length === 0) this.reembolsos_lista_terminados();
+        }
+      }
+    );
   }
 
   getRespuestaReembolsosTerminados() {
@@ -139,11 +129,6 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
         console.log(response);
         if (response.status == 'success') {
           this.reembolsos_list_autorizados_por_id = response.reem_lista_autorizados_by_id;
-          this.reembolsos_list_autorizados_by_reembolso = response.reem_lista_autorizados_by_reembolso;
-          this.reembolsos_list_autorizados_by_comision = response.reem_lista_autorizados_by_comision;
-          this.reembolsos_list_autorizados_by_proveedor = response.reem_lista_autorizados_by_proveedor;
-          this.reembolsos_list_autorizados_no_vinc_compras = response.reem_lista_autorizados_no_vinc_compras;
-          this.reembolsos_list_autorizados_vinc_compras = response.reem_lista_autorizados_vinc_compras;
         }
       },
       error => {
@@ -152,21 +137,12 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
     );
   }
 
-  //reembolsos
-  get reembolsos_conteo_auth_egr(): Boolean {
-    const total = this.reembolsos_list_autorizados_por_id.length;
-    const autorizados = this.reembolsos_list_autorizados_por_id.filter((row: any) => row.autorizacion_egr === true).length;
-    return autorizados == total;
-  }
-
-  verDocumentosAdjuntos(token_solicitud_reem: any) {
-    const soli_cfdi = this.reembolsos_list_autorizados_por_id.find((row: any) => row.token_solicitud_reem === token_solicitud_reem);
-    soli_cfdi.viewModalDocumentosAdjuntos = true;
-  }
-
-  verHistorial(token_solicitud_reem: any) {
-    const soli_cfdi = this.reembolsos_list_autorizados_por_id.find((row: any) => row.token_solicitud_reem === token_solicitud_reem);
-    soli_cfdi.viewModalListadoDeAutorizaciones = true;
+  verDocumentosAdjuntos(lreem: any) {
+    this.reembolsoPerfilDocumentosAdjuntos = [];
+    this.reembolsoPerfilDocumentosAdjuntos.push(lreem);
+    this.folio_reembolso_main = lreem.folio_reem;
+    this.folio_reembolso_solicitud = lreem.folio_solicitud;
+    this.viewModalDocumentosAdjuntos = true;
   }
 
   alertaViewDocs() {
@@ -217,26 +193,44 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
     this.eegr_privilegio_ver_docs ? window.open(url_doc, '_blank') : this.alertaViewDocs();
   }
 
-  disabled_btn_auth_simple(token_solicitud_reem: any) {
-    //console.log(token_solicitud_reem);
+  disabled_autorizados_btn_auth_vinc(token_solicitud_reem: any) {
     const reem_soli = this.reembolsos_list_autorizados_por_id.find((reem: any) => reem.token_solicitud_reem === token_solicitud_reem);
-    const condicion = reem_soli.terminado || reem_soli.autorizacion_vh == 'D' || reem_soli.max_auth_egr || reem_soli.autorizacion_egr;
+    const condicion = !reem_soli.terminado && reem_soli.max_auth_egr && reem_soli.autorizacion_egr && reem_soli.autorizacion_vh != 'D';
     return condicion;
   }
 
-  disabled_btn_cancelar_reembolso_simple(token_solicitud_reem: any) {
-    const reem_soli = this.reembolsos_list_autorizados_por_id.find((reem: any) => reem.token_solicitud_reem === token_solicitud_reem);
-    const condicion = reem_soli.terminado || reem_soli.autorizacion_vh == 'D' || !reem_soli.max_auth_egr || !reem_soli.autorizacion_egr || reem_soli.compras_vinculadas.length > 0;
-    return condicion;
+  abreModalReemComprasVincular(lreem: any) {
+    this.reembolsoPerfilCompraVinculacion = [];
+    this.reem_serv.list_reembolsos_compras_para_vincular(lreem.token_solicitud_reem,lreem.token_reem).pipe(takeUntil(this.destruir$)).subscribe(
+      response => {
+        console.log(response);
+        if (response.status == 'success') {
+          this.reembolsoPerfilCompraVinculacion.push(lreem);
+          this.reembolsoPerfilCompraVinculacion.compras_vincular = response.compras_vincular;
+          console.log(this.reembolsoPerfilCompraVinculacion);
+          this.reem_soli_compras_vincular = response.compras_vincular;
+          this.folio_reembolso_main = lreem.folio_reem;
+          this.folio_reembolso_solicitud = lreem.folio_solicitud;
+          this.viewModalCompraVinculacion = true;
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 
-  disabled_btn_auth_crea_compra(token_solicitud_reem: any) {
-    const reem_soli = this.reembolsos_list_autorizados_por_id.find((reem: any) => reem.token_solicitud_reem === token_solicitud_reem);
-    const condicion = !reem_soli.terminado && !reem_soli.max_auth_egr && reem_soli.autorizacion_vh != 'D' && reem_soli.comments_auth_egr_write != '' && !reem_soli.autorizacion_egr && reem_soli.xmlFacturaContent.length > 0;
-    return condicion;
+  keyupObservaReemComprasUNVincular(event: any, token_solicitud_reem: any) {
+    const canc_soli = this.reembolsos_list_autorizados_por_id.find((reem: any) => reem.token_solicitud_reem === token_solicitud_reem);
+    const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
+    canc_soli.soli_cancela_vinc_comentarios = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(canc_soli.soli_cancela_vinc_comentarios);
   }
 
-  authorizarReemForCompra(token_reem: any) {
+  solicitaDesvuinculacionReembolso(reem: any, token_compras: any) {
+    //token_solicitud_reem: any, token_compras: any, soli_cancela_vinc_comentarios: any 
+    //byid.token_solicitud_reem,byid.compras_vinculadas[0]['token_compras'],byid.soli_cancela_vinc_comentarios)
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -248,32 +242,30 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
       cancelButtonColor: '#D32F2F',
     }).then((result) => {
       if (result.isConfirmed) {
-        this.reem_serv.reembolso_egr_genera_op_compras(this.tokenReembolso).subscribe(
+        this.reem_serv.reembolso_cancela_vinc_compras(reem.token_reem,reem.token_solicitud_reem,token_compras,reem.soli_cancela_vinc_comentarios).subscribe(
           response => {
+            let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
-              let translate_response = this.translate.instant(response.message);
-              if (response.status == 'success') {
-                this.relInterna.mensajeEgresosReembolsosListaGeneral("reembolso_compra_movimiento");
-                this.reembolsos_lista_terminados();
-                setTimeout(function () {
-                  Swal.fire({
-                    position: 'center',
-                    icon: 'success',
-                    title: translate_response,
-                    showConfirmButton: false,
-                    timer: 3000
-                  })
-                }, 1000);
-              }
-              if (response.status == 'error') {
+              this.relInterna.mensajeEgresosReembolsosListaGeneral("reembolso_compra_movimiento");
+              this.reembolsos_lista_terminados();
+              setTimeout(function () {
                 Swal.fire({
-                  position: 'top-end',
-                  icon: 'warning',
+                  position: 'center',
+                  icon: 'success',
                   title: translate_response,
                   showConfirmButton: false,
                   timer: 3000
                 })
-              }
+              }, 1000);
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
             }
           },
           error => {
@@ -284,23 +276,9 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
     })
   }
 
-  disabled_btn_auth_vinc(token_solicitud_reem: any) {
-    const reem_soli = this.reembolsos_list_autorizados_por_id.find((reem: any) => reem.token_solicitud_reem === token_solicitud_reem);
-    const condicion = !reem_soli.terminado && reem_soli.max_auth_egr && reem_soli.autorizacion_egr && reem_soli.autorizacion_vh != 'D';
-    return condicion;
-  }
-
-  abreModalReemComprasVincular(token_solicitud_reem: any) {
+  verHistorial(token_solicitud_reem: any) {
     const soli_cfdi = this.reembolsos_list_autorizados_por_id.find((row: any) => row.token_solicitud_reem === token_solicitud_reem);
-    soli_cfdi.viewModalCompraVinculacion = true;
-    this.reem_soli_compras_vincular = soli_cfdi.compras_vincular;
-  }
-
-  select_fecha_contabilizacion_c_vincular(event: any, token_compras: any) {
-    const compra = this.reem_soli_compras_vincular.find((buy: any) => buy.token_compras === token_compras);
-    const validacion = event.value != "" && this.validator.filtroFecha(event.value) && typeof compra !== 'undefined';
-    compra.fecha_contabilizacion_html = validacion ? event.value : '';
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    soli_cfdi.viewModalListadoDeAutorizaciones = true;
   }
 
   input_observaciones_c_vincular(event: any, token_compras: any) {
@@ -323,7 +301,6 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
     }).then((result) => {
       if (result.isConfirmed) {
         const compra = this.reem_soli_compras_vincular.find((buy: any) => buy.token_compras === token_compras);
-        //compra.fecha_contabilizacion_html = validacion_xml ? event.value : '';
         this.reem_serv.reembolso_egr_auth_pagar_a_acreedor(token_reem, token_solicitud_reem, token_compras, compra.fecha_contabilizacion_html, observaciones).subscribe(
           response => {
             if (response.status == 'success') {
@@ -358,118 +335,5 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
         );
       }
     })
-  }
-
-  disabled_btn_soli_unvinc(token_solicitud_reem: any) {
-    const reem_soli = this.reembolsos_list_autorizados_por_id.find((reem: any) => reem.token_solicitud_reem === token_solicitud_reem);
-    const condicion = reem_soli.max_auth_egr && reem_soli.autorizacion_vh != 'D' && reem_soli.autorizacion_egr && reem_soli.compras_vinculadas.length > 0;
-    return condicion;
-  }
-
-  abreModalReemComprasUNVincular(token_solicitud_reem: any) {
-    const soli_cfdi = this.reembolsos_list_autorizados_por_id.find((row: any) => row.token_solicitud_reem === token_solicitud_reem);
-    soli_cfdi.viewModalCompraSoliCancelaVinculacion = true;
-    this.reem_soli_compras_vincular = soli_cfdi.compras_vincular;
-  }
-
-  keyupObservaReemComprasUNVincular(event: any, token_solicitud_reem: any) {
-    const canc_soli = this.reembolsos_list_autorizados_por_id.find((reem: any) => reem.token_solicitud_reem === token_solicitud_reem);
-    const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
-    canc_soli.soli_cancela_vinc_comentarios = validacion ? event.value : "";
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(canc_soli.soli_cancela_vinc_comentarios);
-  }
-
-  solicitaDesvuinculacionReembolso(token_solicitud_reem: any, token_compras: any, soli_cancela_vinc_comentarios: any) {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_update"),
-      icon: 'warning',
-      confirmButtonColor: '#388E3C',
-      confirmButtonText: this.translate.instant("swal_yes_update"),
-      showCancelButton: true,
-      cancelButtonText: this.translate.instant("swal_cancel"),
-      cancelButtonColor: '#D32F2F',
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.reem_serv.reembolso_cancela_vinc_compras(this.tokenReembolso, token_solicitud_reem, token_compras, soli_cancela_vinc_comentarios).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == 'success') {
-              this.relInterna.mensajeEgresosReembolsosListaGeneral("reembolso_compra_movimiento");
-              this.reembolsos_lista_terminados();
-              setTimeout(function () {
-                Swal.fire({
-                  position: 'center',
-                  icon: 'success',
-                  title: translate_response,
-                  showConfirmButton: false,
-                  timer: 3000
-                })
-              }, 1000);
-            }
-            if (response.status == 'error') {
-              Swal.fire({
-                position: 'top-end',
-                icon: 'warning',
-                title: translate_response,
-                showConfirmButton: false,
-                timer: 3000
-              })
-            }
-          },
-          error => {
-            console.log(error);
-          }
-        );
-      }
-    })
-  }
-
-  verListaAuthPorSecciones(event: any) {
-    console.log(event.value);
-    this.reembolsos_list_auth_vista = event.value;
-  }
-
-  disabled_autorizados_btn_auth_vinc(token_solicitud_reem: any) {
-    const reem_soli = this.reembolsos_list_autorizados_por_id.find((reem: any) => reem.token_solicitud_reem === token_solicitud_reem);
-    const condicion = !reem_soli.terminado && reem_soli.max_auth_egr && reem_soli.autorizacion_egr && reem_soli.autorizacion_vh != 'D';
-    return condicion;
-  }
-
-  toggleReembolsosAuthReem(row: any) {
-    const isExpanded = !!this.expandedRowsReembolsosAuthReem[row.token_reem];
-    this.expandedRowsReembolsosAuthReem = {};
-    if (!isExpanded) {
-      this.expandedRowsReembolsosAuthReem[row.token_reem] = true;
-    }
-  }
-
-  rExpandReembolsosAuthReem(row: any): boolean {
-    return !!this.expandedRowsReembolsosAuthReem[row.token_reem];
-  }
-
-  toggleReembolsosAuthComi(row: any) {
-    const isExpanded = !!this.expandedRowsReembolsosAuthComi[row.comision_token];
-    this.expandedRowsReembolsosAuthComi = {};
-    if (!isExpanded) {
-      this.expandedRowsReembolsosAuthComi[row.comision_token] = true;
-    }
-  }
-
-  rExpandReembolsosAuthComi(row: any): boolean {
-    return !!this.expandedRowsReembolsosAuthComi[row.comision_token];
-  }
-
-  toggleReembolsosAuthProv(row: any) {
-    const isExpanded = !!this.expandedRowsReembolsosAuthPRV[row.prov_tkn];
-    this.expandedRowsReembolsosAuthPRV = {};
-    if (!isExpanded) {
-      this.expandedRowsReembolsosAuthPRV[row.prov_tkn] = true;
-    }
-  }
-
-  rExpandReembolsosAuthProv(row: any): boolean {
-    return !!this.expandedRowsReembolsosAuthPRV[row.prov_tkn];
   }
 }

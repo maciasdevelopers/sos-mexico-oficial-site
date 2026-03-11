@@ -71,7 +71,7 @@ export class EgresosComisionesListasDeletedComponent implements OnInit {
 
   ngOnInit(): void {
     this.getRespuestaComisionDeshabilitada();
-    this.lista_comisiones_deshabilitadas();
+    this.getRespuestaComiReemSeccionModule();
     this.comi_disabled_search = [
       'token_comision_main',
       'folio_comision',
@@ -94,6 +94,17 @@ export class EgresosComisionesListasDeletedComponent implements OnInit {
       'concluida_fecha',
       'fecha_delete_comission'
     ];
+  }
+
+  getRespuestaComiReemSeccionModule() {
+    this.relInterna.mensajeComiReemSeccionModule$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "seccion_comi_eliminadas") {
+          console.log(mensaje);
+          if (this.array_comisiones_deshabilitadas.length === 0) this.lista_comisiones_deshabilitadas();
+        }
+      }
+    );
   }
 
   get permiso_editar() {

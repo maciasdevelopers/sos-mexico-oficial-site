@@ -96,9 +96,20 @@ export class EgresosComisionesRegistrarComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.monedas_lista();
-    this.lista_empleados();
+    this.getRespuestaComiReemSeccionModule();
     this.get_mes();
+  }
+
+  getRespuestaComiReemSeccionModule() {
+    this.relInterna.mensajeComiReemSeccionModule$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "seccion_comi_registro") {
+          console.log(mensaje);
+          if (this.catalogo_monedas_api.length === 0) this.monedas_lista();
+          if (this.arrayComisionados.length === 0) this.lista_empleados();
+        }
+      }
+    );
   }
 
   get permiso_crear() {

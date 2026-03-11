@@ -32,6 +32,21 @@
   text-align: justify;
 }
 
+.publicacion_preview .pub_seccion_buttons{
+	display: flex;
+	justify-content: end;
+}
+
+.publicacion_preview .pub_seccion_buttons a{
+	width: 25px!important;
+}
+
+.publicacion_preview .pub_contenedor{
+	border: dotted lightgrey 2px;
+	border-radius: 25px;
+	padding: 5px;
+}
+
 .publicacion_preview .pub_subtitulo{
 	height: 30px;
 	display: flex;

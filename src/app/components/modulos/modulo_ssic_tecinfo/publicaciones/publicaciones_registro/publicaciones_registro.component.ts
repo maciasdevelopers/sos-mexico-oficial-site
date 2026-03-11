@@ -6,7 +6,7 @@ import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
 import { NgForm } from '@angular/forms';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
-
+import { Geolocation } from '@capacitor/geolocation';
 @Component({
   selector: 'control_panel_publicaciones_registro',
   templateUrl: './publicaciones_registro.component.html',
@@ -127,6 +127,7 @@ export class PublicacionesRegistroComponent implements OnInit {
         if (result.isConfirmed) {
           //this.desglose_view = false;
           this.newsModel.desglose.push({
+            "activaEdicion":true,
             "subtitulo":this.subtitulo_text,
             "parrafo":this.parrafo_text 
           });

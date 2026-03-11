@@ -66,8 +66,31 @@
       <div class="col-12 desglose">
         @if (newsModel.desglose.length > 0) {
           @for (content of newsModel.desglose; track $index) {
-            <p class="pub_subtitulo">{{content.subtitulo}}</p>
-            <p class="pub_content_desglose">{{content.parrafo}}</p>
+            <div class="pub_contenedor" >
+              <div class="col-12 pub_seccion_buttons">
+                <a class="btn bg-yellow-500" [ngClass]="!valida_fuente_publicacion ? 'disabled' : ''" [attr.disabled]="!valida_fuente_publicacion ? true : null" 
+                  [attr.aria-disabled]="!valida_fuente_publicacion ? true : null" (click)="valida_fuente_publicacion && redactaFuente();">
+                  <i class="fa-regular fa-floppy-disk"></i>
+                </a>
+                <a class="btn text-bg-danger rounded-3" [ngClass]="!valida_fuente_publicacion ? 'disabled' : ''" [attr.disabled]="!valida_fuente_publicacion ? true : null" 
+                  [attr.aria-disabled]="!valida_fuente_publicacion ? true : null" (click)="valida_fuente_publicacion && redactaFuente();">
+                  <i class="fa-solid fa-eraser"></i>
+                </a>
+              </div>
+              @if (!content.activaEdicion) {
+                <p class="pub_subtitulo">{{content.subtitulo}}</p>
+                <p class="pub_content_desglose">{{content.parrafo}}</p>
+              } @else {
+                <div class=col-12>
+                  <label for="subtituloNews" class="activeInput" >Subtitulo</label>
+                  <input id="subtituloNews" name="subtituloNews" class="validate " type="text" (keyup)="publicacionSubtitulo($event.target);">
+                </div>
+                <div class="col-12">
+                  <label for="informacionNews" class="activeInput" >Información</label> 
+                  <textarea id="informacionNews" name="informacionNews" class="validate" (keyup)="publicacionInformacion($event.target);"></textarea>
+                </div>
+              }
+            </div>
           }
         } @else {
           <p class="pub_resena pub_vacia">Contenido de la publicaci&oacute;n</p>

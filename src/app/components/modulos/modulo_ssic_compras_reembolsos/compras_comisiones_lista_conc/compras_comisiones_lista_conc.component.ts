@@ -127,8 +127,8 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit {
 
   ngOnInit(): void {
     this.monedasCatalogoApi();
+    this.getRespuestaComiReemSeccionModule();
     this.getRespuestaComisionConcluida();
-    this.lista_comisiones_concluidas();
     this.listaPersonal();
     this.get_mes();
     this.comi_cconc_search = [
@@ -153,6 +153,17 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit {
     ];
   }
 
+  getRespuestaComiReemSeccionModule() {
+    this.relInterna.mensajeComiReemSeccionModule$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "seccion_comi_concluidas") {
+          console.log(mensaje);
+          if (this.array_comisiones_concluidas.length === 0) this.lista_comisiones_concluidas();
+        }
+      }
+    );
+  }
+  
   get permiso_editar() {
     return this.sessionContext.privilegio_editar;
   }

@@ -1,18 +1,3 @@
-<!--<bienvenido-component></bienvenido-component>
-<div id="vContent" class="marco" #vContent>
-  <div class="contenido">
-    <app-loader></app-loader>
-    <nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
-    <main class="contenidoPagina">
-      <div class="listas_ps revanecer">
-        <div class="lista-div lista-divNoFlex row">
-        </div>
-      </div>
-    </main>
-    <app-footer-inside></app-footer-inside>
-  </div>
-</div>-->
-
 <bienvenido-component></bienvenido-component>
 <div id="vContent" class="marco" #vContent>
   <div class="contenido">
@@ -22,9 +7,8 @@
       <div class="listas_ps revanecer">
         <div id="listaClientes" class="lista-div lista-divNoFlex row">
           <h4>comisiones y reembolsos</h4>
-          <!--<p-menubar [model]="menu_barra_superior"/>-->
           
-          <p-tabs value="0" scrollable>
+          <p-tabs value="0" (valueChange)="cambioDeSeccion($event)" scrollable>
             <p-tablist>
               <p-tab value="0">{{'reem_gen_list' | translate}}</p-tab>
               <p-tab value="1">{{'reem_term_list' | translate}}</p-tab>

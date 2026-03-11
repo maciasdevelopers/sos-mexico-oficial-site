@@ -5,6 +5,7 @@ import '../../../../../assets/js/zxcvbn.js';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { SentinelArkManager } from "../../../../servicios/sentinel-ark-manager.js";
 import { Usuarios } from "../../../../modelos/Usuarios.js";
+import { ComunicacionInternaService } from "../../../../servicios/comunicacion-interna.service.js";
 declare var zxcvbn:any;
 //import { getMessaging, getToken, onMessage } from "firebase/messaging";
 //const messaging = getMessaging();  
@@ -42,11 +43,10 @@ declare var zxcvbn:any;
 export class ComisionesYReembolsosComponent implements OnInit {
   public usuario: Usuarios;
   public identidad: any;
-  seccion_reem_comi:string = 'app_compras_egr_reembolsos';
-  menu_barra_superior:any = [];
 
   constructor(
     private translate:TranslateService,
+    private relInterna: ComunicacionInternaService,
     private sentinela: SentinelArkManager
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
@@ -54,49 +54,24 @@ export class ComisionesYReembolsosComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.listarBarraMenu();
-  }
-
-  listarBarraMenu() {
-    this.translate.get(['ssic_menu_ger','ssic_menu_ing','ssic_menu_egr','ssic_menu_inven','ssic_menu_prod','ssic_menu_fnzs','fnzs_ind_eco','ssic_menu_vhn','ssic_menu_con','ssic_menu_tec','comi_list','comi_soli','prov',
-      'prov_cat','prov_reg','comi','comi_list','comi_soli','prov','prov_cat','prov_reg','comi','comi_list','comi_soli','reem','reem_list','reem_soli','comi','comi_list','comi_soli','proy_list','proy_list','proy_new',
-      'cal_act_proy','gantt_diagram']).subscribe(translations => {
-      this.menu_barra_superior = [
-        {
-          label: translations['reem'],
-          items: [
-            {label: 'Lista general de solicitudes de reembolsos para autorizar',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('app_compras_egr_reembolsos')}
-          ]
-        },
-        //{key:'2-0-6',label:'Facturación del proveedor',link:'./plataformas/ssic/egresos/compras/proveedores/facturacion'},
-        {
-          label: translations['comi'],
-          items: [
-            { label: translations['comi_list'], icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('app_compras_egr_comi_listas')},
-            { label: translations['comi_soli'], icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('app_compras_egr_comi_registro')},
-          ]
-        }
-      ];
-    });
   }
 
   onMenuItemClick(opcion: string) {
-    //$('#modalComprasProrrateos').modal('show');
-    switch (opcion) {
-      //Reembolsos
-      case 'app_compras_egr_reembolsos':
-        this.seccion_reem_comi = 'app_compras_egr_reembolsos';
-        break;
-      case 'app_compras_egr_comi_listas':
-        this.seccion_reem_comi = 'app_compras_egr_comi_listas';
-        break;
-      case 'app_compras_egr_comi_registro':
-        this.seccion_reem_comi = 'app_compras_egr_comi_registro';
-        break;
+    //$('#modalComprasProrrateos').modal('show');  mensajeComiReemSeccionModule
+  }
+
+  cambioDeSeccion(tabIndex: string | number){
+    const index_tabla = tabIndex.toString();
+    switch (index_tabla) {
+      //case '0': this.relInterna.mensajeOrdSeccionModule('seccion_op_general'); break;
+      case '1': this.relInterna.mensajeComiReemSeccionModule('seccion_comi_reem_autorizados'); break;
+      case '2': this.relInterna.mensajeComiReemSeccionModule('seccion_comi_lista_general'); break;
+      case '3': this.relInterna.mensajeComiReemSeccionModule('seccion_comi_no_concluidas'); break;
+      case '4': this.relInterna.mensajeComiReemSeccionModule('seccion_comi_concluidas'); break;
+      case '5': this.relInterna.mensajeComiReemSeccionModule('seccion_comi_eliminadas'); break;
+      case '6': this.relInterna.mensajeComiReemSeccionModule('seccion_comi_registro'); break;
       default:
-        this.seccion_reem_comi = '';
         break;
     }
   }
-
 }

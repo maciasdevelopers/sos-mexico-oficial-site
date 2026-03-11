@@ -122,9 +122,9 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.getRespuestaComiReemSeccionModule();
     this.getRespuestaComisionLGeneral();
     this.monedasCatalogoApi();
-    this.lista_comisiones_general();
     this.listaPersonal();
     this.get_mes();
     this.comi_general_search = [
@@ -149,6 +149,17 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
       'bool_reapertura_fecha',
       'concluida_fecha'
     ];
+  }
+
+  getRespuestaComiReemSeccionModule() {
+    this.relInterna.mensajeComiReemSeccionModule$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "seccion_comi_lista_general") {
+          console.log(mensaje);
+          if (this.array_comisiones_general.length === 0) this.lista_comisiones_general();
+        }
+      }
+    );
   }
 
   get permiso_editar() {

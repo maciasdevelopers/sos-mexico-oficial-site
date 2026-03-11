@@ -137,6 +137,8 @@ export class ComunicacionInternaService {
   private respuestaComprasProrrateos = new Subject<string>();
   mensajeComprasProrrateos$ = this.respuestaComprasProrrateos.asObservable();
   //Reembolsos
+  private respuestaComiReemSeccionModule = new Subject<string>();
+  mensajeComiReemSeccionModule$ = this.respuestaComiReemSeccionModule.asObservable();
   private respuestaComprasDesgloseReembolso = new Subject<string>();
   mensajeComprasDesgloseReembolso$ = this.respuestaComprasDesgloseReembolso.asObservable();
   private respuestaComprasTokenReembolso = new Subject<string>();
@@ -355,6 +357,10 @@ export class ComunicacionInternaService {
   }
 
   //Reembolsos
+  mensajeComiReemSeccionModule(mensaje: any) {
+    this.respuestaComiReemSeccionModule.next(mensaje);
+  }
+
   mensajeComprasReembolsosDesglose(mensaje: any, token_reem: any) {
     console.log(mensaje + " " + token_reem);
     this.respuestaComprasDesgloseReembolso.next(mensaje);

@@ -48,6 +48,7 @@ export class OpPagosCancelaciones {
   indicadorSoliCancel:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
   rangoPeriodoSoliCancel: Date[] | undefined;
 
+  windowSoliCancelacionInfo:boolean = false;
   desglose_solicitud_cancelacion: any = [];
   desglose_solicitud_cancelacion_acreedor: any = [];
   desglose_solicitud_cancelacion_compras: any = [];
@@ -161,6 +162,7 @@ export class OpPagosCancelaciones {
     this.ordenPago.solicitud_cancelacion_orden_pago(soli_canc.token_cancel_reem, soli_canc.reem_cancel_main_token, soli_canc.reem_cancel_soli_token, soli_canc.reem_cancel_compra_vinc_token).subscribe(
       response => {
         if (response.status == 'success') {
+          this.windowSoliCancelacionInfo = true;
           this.desglose_solicitud_cancelacion_acreedor = response.info_acreedor;
           this.desglose_solicitud_cancelacion_compras = response.info_compras;
           this.desglose_solicitud_cancelacion_orden_pago = response.info_orden_pago;
