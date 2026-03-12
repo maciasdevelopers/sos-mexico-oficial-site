@@ -711,8 +711,8 @@ export class OrdenPagoService {
       catchError(this.handlerError)
     );
   }
-//
-  listando_soli_cancelacion_mov_acreedor():Observable<any>{ //no existe
+
+  listando_soli_cancelacion_mov_acreedor():Observable<any>{
     const link = this.url + 'finanzas_orden_pago_solicitudes_de_cancelacion_mov_acreedor';
     const token = sessionStorage.getItem('inside_session_code');
     const body = 'json=' + JSON.stringify({ user_token: token });
@@ -752,18 +752,11 @@ export class OrdenPagoService {
     );
   }
 
-  confirma_cancelacion_orden_pago(orden_pago_token:any,token_cancel_reem:any,fecha_contabilizacion:any,comentarios_confirma_cancelacion:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({
-      user_token:sessionStorage.getItem('inside_session_code'),
-      orden_pago_token:orden_pago_token,
-      token_cancel_reem:token_cancel_reem,
-      fecha_contabilizacion:fecha_contabilizacion,
-      comentarios_confirma_cancelacion:comentarios_confirma_cancelacion,
-    });
+  confirma_cancelacion_orden_pago(ordenes_de_pago:any,token_cancel_reem:any,fecha_contabilizacion:any,comentarios_confirma_cancelacion:any):Observable<any>{
+    let json = JSON.stringify({"ordenes_de_pago":ordenes_de_pago,"token_cancel_reem":token_cancel_reem,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
     console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_confirmar_cancelacion_orden_pago',parametros, {headers: headers}).pipe(
+    let data = {"ordenes_de_pago":ordenes_de_pago,"token_cancel_reem":token_cancel_reem,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
+    return this.httpClient.post(this.url+'finanzas_orden_pago_confirmar_cancelacion_orden_pago',data).pipe(
       catchError(this.handlerError)
     );
   }

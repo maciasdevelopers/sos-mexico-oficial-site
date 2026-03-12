@@ -53,6 +53,7 @@ export class OpPagosCancelaciones {
   desglose_solicitud_cancelacion_acreedor: any = [];
   desglose_solicitud_cancelacion_compras: any = [];
   desglose_solicitud_cancelacion_orden_pago: any = [];
+  expandedCancelOrdenPago: { [s: string]: boolean } = {};
   expandedCancelacionPagos: { [s: string]: boolean } = {};
 
   constructor(
@@ -206,8 +207,8 @@ export class OpPagosCancelaciones {
     console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
   }
 
-  solicitaDesvinculacionReembolso(orden_pago_token: any, token_cancel_reem: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
-    console.log(orden_pago_token);
+  solicitaDesvinculacionReembolso(token_cancel_reem: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
+    console.log(this.desglose_solicitud_cancelacion_orden_pago);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -219,7 +220,7 @@ export class OpPagosCancelaciones {
       cancelButtonColor: '#D32F2F',
     }).then((result) => {
       if (result.isConfirmed) {
-        this.ordenPago.confirma_cancelacion_orden_pago(orden_pago_token, token_cancel_reem, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
+        this.ordenPago.confirma_cancelacion_orden_pago(this.desglose_solicitud_cancelacion_orden_pago, token_cancel_reem, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {

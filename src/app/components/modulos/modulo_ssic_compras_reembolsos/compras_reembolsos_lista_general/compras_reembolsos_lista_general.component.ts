@@ -352,6 +352,8 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
             if (response.status == 'success') {
               this.reembolsos_lista_general();
               this.relInterna.mensajeEgresosReembolsosAutorizados("reembolso_autorizado");
+              reem.soli_cancela_vinc_comentarios = "";
+              this.validator.limpiaInputRow(document.getElementById("aclaraciones_solicitud_cancelacion"));
               setTimeout(function () {
                 Swal.fire({
                   position: 'center',

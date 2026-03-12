@@ -123,10 +123,8 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.monedasCatalogoApi();
     this.getRespuestaComiReemSeccionModule();
     this.getRespuestaComisionNoConcluida();
-    this.listaPersonal();
     this.get_mes();
 
     this.comi_nconc_search = [
@@ -214,6 +212,8 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit {
           console.log(response);
           this.comi_viewModal = true;
           this.arrayComisionDetalle = response.comi_contenido;
+          this.monedasCatalogoApi();
+          this.listaPersonal();
 
           this.arrayComisionDetalle.forEach((comi: any) => {
             if (!this.sessionContext.privilegio_editar && comi.comision_relaciones_total == 0) {

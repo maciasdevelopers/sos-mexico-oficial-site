@@ -124,8 +124,6 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
   ngOnInit(): void {
     this.getRespuestaComiReemSeccionModule();
     this.getRespuestaComisionLGeneral();
-    this.monedasCatalogoApi();
-    this.listaPersonal();
     this.get_mes();
     this.comi_general_search = [
       'token_comision_main',
@@ -207,6 +205,17 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
     );
   }
 
+  listaPersonal() {
+    this.comi_serv.comisionados_lista().subscribe(
+      response => {
+        console.log(response);
+        if (response.status == 'success') {
+          this.arrayComisionados = response.comisionados_lista;
+        }
+      }, error => { console.log(error); }
+    );
+  }
+
   ver_desglose_comision(token_comision_main: any) {
     this.comi_serv.comision_detalle_get_data(token_comision_main).subscribe(
       response => {
@@ -214,7 +223,8 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
           console.log(response);
           this.comi_viewModal = true;
           this.arrayComisionDetalle = response.comi_contenido;
-
+          this.monedasCatalogoApi();
+          this.listaPersonal();
           this.arrayComisionDetalle.forEach((comi: any) => {
             if (!this.sessionContext.privilegio_editar && comi.comision_relaciones_total == 0) {
               this.comi_update_bloqueado = 'Esta comisión no se puede editar, ' + this.translate.instant("perm_denied");
@@ -780,16 +790,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
   }
 
   //nuevo registro
-  listaPersonal() {
-    this.comi_serv.comisionados_lista().subscribe(
-      response => {
-        console.log(response);
-        if (response.status == 'success') {
-          this.arrayComisionados = response.comisionados_lista;
-        }
-      }, error => { console.log(error); }
-    );
-  }
+
 
   cerrarModal(modal: any) { $(modal).removeClass("open"); }
 
