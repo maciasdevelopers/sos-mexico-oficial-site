@@ -76,6 +76,7 @@ import { EgresosComisionesListaNoConcluidasComponent } from './compras_comisione
 import { EgresosComisionesListaConcluidasComponent } from './compras_comisiones_lista_conc/compras_comisiones_lista_conc.component';
 import { EgresosComisionesListasDeletedComponent } from './compras_comisiones_lista_deleted/compras_comisiones_lista_deleted.component';
 import { EgresosComisionesRegistrarComponent } from './compras_comisiones_registro/compras_comi_registro.component';
+import { DatePickerModule } from 'primeng/datepicker';
 
 
 @NgModule({
@@ -139,6 +140,7 @@ import { EgresosComisionesRegistrarComponent } from './compras_comisiones_regist
     PanelMenuModule,
     MenuModule,  
     CurrencyPipe,
+    DatePickerModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

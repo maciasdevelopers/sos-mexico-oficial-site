@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from "@angular/core";
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from "@angular/core";
 import { SSICReembolsosService } from "../../../../servicios/ssic/ssic_reembolsos.service";
 import { ValidatorServService } from '../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -68,6 +68,8 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
 
   reem_soli_compras_vincular: any = [];
   public search_compras_vincular_cfdi: any = [];
+  indicadorBuyVinc:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  rangoPeriodoBuyVinc: Date[] | undefined;
 
   private destruir$ = new Subject<void>();
 
@@ -79,7 +81,8 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     private primeAlerts: MessageService,
     private sessionContext: SessionContextService,
     private userServ: UsuariosService,
-    private sentinela: SentinelArkManager
+    private sentinela: SentinelArkManager,
+    private cd: ChangeDetectorRef
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
@@ -248,23 +251,79 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
 
   abreModalReemComprasVincular(lreem: any) {
     this.reembolsoPerfilCompraVinculacion = [];
-    this.reem_serv.list_reembolsos_compras_para_vincular(lreem.token_solicitud_reem,lreem.token_reem).pipe(takeUntil(this.destruir$)).subscribe(
-      response => {
-        console.log(response);
-        if (response.status == 'success') {
-          this.reembolsoPerfilCompraVinculacion.push(lreem);
-          this.reembolsoPerfilCompraVinculacion.compras_vincular = response.compras_vincular;
-          console.log(this.reembolsoPerfilCompraVinculacion);
-          this.reem_soli_compras_vincular = response.compras_vincular;
-          this.folio_reembolso_main = lreem.folio_reem;
-          this.folio_reembolso_solicitud = lreem.folio_solicitud;
-          this.viewModalCompraVinculacion = true;
-        }
-      },
-      error => {
-        console.log(error);
+    this.reembolsoPerfilCompraVinculacion.push(lreem);
+    console.log(this.reembolsoPerfilCompraVinculacion);
+    this.folio_reembolso_main = lreem.folio_reem;
+    this.folio_reembolso_solicitud = lreem.folio_solicitud;
+    this.viewModalCompraVinculacion = true;
+    this.ver_solicitudes_cancelacion(lreem,'este_mes');
+  }
+
+  ver_solicitudes_cancelacion(lreem: any,filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorBuyVinc = filtro;
+    switch (this.indicadorBuyVinc) {
+      case "este_mes":
+        this.reem_serv.list_reembolsos_compras_para_vincular_este_mes(lreem.token_solicitud_reem,lreem.token_reem).pipe(takeUntil(this.destruir$)).subscribe({
+          next: (response) => this.procesarRespuestaSoliCan(response),
+          error: (err) => this.manejarErrorSoliCan(err)
+        });
+        break;
+      case "mes_anterior":
+        this.reem_serv.list_reembolsos_compras_para_vincular_anterior_mes(lreem.token_solicitud_reem,lreem.token_reem).pipe(takeUntil(this.destruir$)).subscribe({
+          next: (response) => this.procesarRespuestaSoliCan(response),
+          error: (err) => this.manejarErrorSoliCan(err)
+        });
+        break;
+      case "otras_fechas":
+        this.soli_cancel_periodo(lreem);
+        break;
+      case "all_partidas":
+        this.reem_serv.list_reembolsos_compras_para_vincular_all_registros(lreem.token_solicitud_reem,lreem.token_reem).pipe(takeUntil(this.destruir$)).subscribe({
+          next: (response) => this.procesarRespuestaSoliCan(response),
+          error: (err) => this.manejarErrorSoliCan(err)
+        });
+        break;
+      default:
+        break;
+    }
+  }
+
+  soli_cancel_periodo(lreem: any) {
+    var pag_gen_otras_fechas = document.getElementById("pag_gen_otras_fechas");
+    if (this.rangoPeriodoBuyVinc && this.rangoPeriodoBuyVinc.length === 2) {
+      const fechaInicio = this.rangoPeriodoBuyVinc[0];
+      const fechaFin = this.rangoPeriodoBuyVinc[1];
+      const periodo_inicio = fechaInicio.toISOString().split('T')[0];
+      const periodo_fin = fechaFin.toISOString().split('T')[0];
+      const validacionInicio = fechaInicio && this.validator.filtroFecha(periodo_inicio);
+      const validacionFin = fechaFin && this.validator.filtroFecha(periodo_fin);
+      if (validacionInicio && validacionFin) {
+        // Convertimos las fechas a formato yyyy-mm-dd
+        console.log("periodo_inicio " + periodo_inicio + " periodo_fin " + periodo_fin);
+        this.reem_serv.list_reembolsos_compras_para_vincular_periodo_fechas(lreem.token_solicitud_reem,lreem.token_reem,periodo_inicio, periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+          next: (response) => this.procesarRespuestaSoliCan(response),
+          error: (err) => this.manejarErrorSoliCan(err)
+        });
+      } else {
+        this.validator.errorInputRow(pag_gen_otras_fechas);
       }
-    );
+    } else {
+      this.validator.errorInputRow(pag_gen_otras_fechas);
+    }
+  }
+
+  private procesarRespuestaSoliCan(response: any) {
+    if (response.status === 'success') {
+      this.reem_soli_compras_vincular = response.compras_vincular;
+      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+    } else {
+      this.reem_soli_compras_vincular = []; // O manejar mensaje de "sin datos"
+    }
+  }
+
+  private manejarErrorSoliCan(error: any) {
+    console.error('Error al cargar la lista solicitudes de cancelación:', error);
+    this.reem_soli_compras_vincular = [];
   }
 
   verHistorial(lreem: any) {

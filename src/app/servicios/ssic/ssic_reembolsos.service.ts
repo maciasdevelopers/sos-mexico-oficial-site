@@ -39,13 +39,36 @@ export class SSICReembolsosService {
     .pipe(catchError(this.handlerError));
   }
 
-  list_reembolsos_compras_para_vincular(token_solicitud_reem:any,token_reem:any) :Observable<any>{
+  list_reembolsos_compras_para_vincular_este_mes(token_solicitud_reem:any,token_reem:any) :Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_solicitud_reem":token_solicitud_reem,"token_reem":token_reem});
+    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_solicitud_reem":token_solicitud_reem,"token_reem":token_reem,"periodo":"este_mes"});
     console.log(json);
     let parametros = 'json='+json;
     return this._http.post(this.url+'egresos_reembolsos_compras_para_vincular',parametros, {headers: headers}).pipe(catchError(this.handlerError));
-    //return this._http.post(this.url+'egresos_reembolsos_lista_revision',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+  }
+
+  list_reembolsos_compras_para_vincular_anterior_mes(token_solicitud_reem:any,token_reem:any) :Observable<any>{
+    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
+    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_solicitud_reem":token_solicitud_reem,"token_reem":token_reem,"periodo":"mes_anterior"});
+    console.log(json);
+    let parametros = 'json='+json;
+    return this._http.post(this.url+'egresos_reembolsos_compras_para_vincular',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+  }
+
+  list_reembolsos_compras_para_vincular_periodo_fechas(token_solicitud_reem:any,token_reem:any,periodo_inicio:any,periodo_fin:any) :Observable<any>{
+    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
+    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_solicitud_reem":token_solicitud_reem,"token_reem":token_reem,"periodo":"otras_fechas","periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
+    console.log(json);
+    let parametros = 'json='+json;
+    return this._http.post(this.url+'egresos_reembolsos_compras_para_vincular',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+  }
+
+  list_reembolsos_compras_para_vincular_all_registros(token_solicitud_reem:any,token_reem:any) :Observable<any>{
+    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
+    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_solicitud_reem":token_solicitud_reem,"token_reem":token_reem,"periodo":"all_partidas"});
+    console.log(json);
+    let parametros = 'json='+json;
+    return this._http.post(this.url+'egresos_reembolsos_compras_para_vincular',parametros, {headers: headers}).pipe(catchError(this.handlerError));
   }
 
   list_reembolsos_egr_concluidos() :Observable<any>{

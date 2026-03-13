@@ -201,7 +201,7 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
 
   abreModalReemComprasVincular(lreem: any) {
     this.reembolsoPerfilCompraVinculacion = [];
-    this.reem_serv.list_reembolsos_compras_para_vincular(lreem.token_solicitud_reem,lreem.token_reem).pipe(takeUntil(this.destruir$)).subscribe(
+    this.reem_serv.list_reembolsos_compras_para_vincular_all_registros(lreem.token_solicitud_reem,lreem.token_reem).pipe(takeUntil(this.destruir$)).subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {
