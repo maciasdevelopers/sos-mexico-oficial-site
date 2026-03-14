@@ -59,6 +59,8 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit {
   //lista
     comi_cconc_search:any = [];
     array_comisiones_concluidas:any = [];
+    indicadorComiList:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+    rangoPeriodoComiList: Date[] | undefined;
 
   //detalle
     arrayComisionDetalle:any = [];
@@ -204,6 +206,58 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit {
           console.log(error);
         }
       );
+    }
+    
+    recargar_lista_comisiones() {
+      this.lista_comisiones_general(this.indicadorComiList);
+    }
+  
+    lista_comisiones_general(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+      this.indicadorComiList = filtro;
+      let periodo_inicio = '';
+      let periodo_fin = '';
+  
+      if (filtro == 'otras_fechas') {
+        var comi_gral_otras_fechas = document.getElementById("comi_gral_otras_fechas");
+        if (this.rangoPeriodoComiList && this.rangoPeriodoComiList.length === 2) {
+          const fechaInicio = this.rangoPeriodoComiList[0];
+          const fechaFin = this.rangoPeriodoComiList[1];
+          const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = fechaInicio.toISOString().split('T')[0];
+            periodo_fin = fechaFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(comi_gral_otras_fechas);
+          } else {
+            this.validator.errorInputRow(comi_gral_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(comi_gral_otras_fechas);
+          return;
+        }
+      }
+  
+      this.comi_serv.comisiones_lista_general(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+        next: (response) => this.procesarRespuestaComi(response),
+        error: (err) => this.manejarErrorComi(err)
+      });
+    }
+    
+    private procesarRespuestaComi(response: any) {
+      if (response.status === 'success') {
+        this.array_comisiones_general = response.comi_listado;
+        console.log("this.array_comisiones_general");
+        console.log(this.array_comisiones_general);
+        this.cd.detectChanges();
+      } else {
+        this.array_comisiones_general = [];
+      }
+    }
+  
+    private manejarErrorComi(error: any) {
+      console.error('Error al cargar la lista reembolsos:', error);
+      this.array_comisiones_general = [];
     }
     
     ver_desglose_comision(token_comision_main:any){

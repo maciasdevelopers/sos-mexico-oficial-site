@@ -8,8 +8,6 @@ import '../../../../../assets/js/zxcvbn.js';
 import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
 import { ComunicacionInternaService } from "../../../../servicios/comunicacion-interna.service.js";
 import { Usuarios } from "../../../../modelos/Usuarios.js";
-import { InterfPagoForma } from "../../../../interfaces/interf-pago-forma.js";
-import { InterfMetodoPago } from "../../../../interfaces/interf-metodo-pago.js";
 import { MessageService } from "primeng/api";
 import { UsuariosService } from "../../../../servicios/serv_user.service";
 import { SessionContextService } from "../../../../servicios/session-context";
@@ -50,6 +48,8 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
 
   reem_general_search: any = [];
   reembolsos_list_general: any = [];
+  indicadorReemList:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  rangoPeriodoReemList: Date[] | undefined;
   expandedRowsReembolsosGeneralReem: { [s: string]: boolean } = {};
   public folio_reembolso_main: string = "";
   public folio_reembolso_solicitud: string = "";
@@ -68,7 +68,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
 
   reem_soli_compras_vincular: any = [];
   public search_compras_vincular_cfdi: any = [];
-  indicadorBuyVinc:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorBuyVinc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
   rangoPeriodoBuyVinc: Date[] | undefined;
 
   private destruir$ = new Subject<void>();
@@ -91,7 +91,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.getRespuestaReembolsosLGeneral();
     this.ver_permisos_para_egresos();
-    this.reembolsos_lista_general();
+    this.reembolsos_lista_general('hoy');
 
     this.reem_general_search = ['folio_reem', 'folio_solicitud', 'comision_folio', 'comision_proyecto', 'nombreEmiPers', 'company', 'fecha_gasto_html', 'ticket_gasto', 'pagado_a',
       'prov_folio', 'prov_name', 'prov_nombre_comercial', 'prov_rfc', 'fpago_clave', 'fpago_forma', 'moneda_code', 'importe_requ_info_entr_format', 'tipo_cambio_soli_format',
@@ -107,7 +107,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     .pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "reembolso_compra_movimiento") {
-          this.reembolsos_lista_general();
+          this.reembolsos_lista_general(this.indicadorReemList);
         }
       }
     );
@@ -123,19 +123,54 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     });
   }
 
-  reembolsos_lista_general() {
-    this.reem_serv.list_reembolsos_egr_general()
-    .pipe(takeUntil(this.destruir$)).subscribe(
-      response => {
-        console.log(response);
-        if (response.status == 'success') {
-          this.reembolsos_list_general = response.reem_lista_general_by_id;
+  recargar_lista_reembolsos() {
+    this.reembolsos_lista_general(this.indicadorReemList);
+  }
+
+  reembolsos_lista_general(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorReemList = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var reem_gral_otras_fechas = document.getElementById("reem_gral_otras_fechas");
+      if (this.rangoPeriodoReemList && this.rangoPeriodoReemList.length === 2) {
+        const fechaInicio = this.rangoPeriodoReemList[0];
+        const fechaFin = this.rangoPeriodoReemList[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(reem_gral_otras_fechas);
+        } else {
+          this.validator.errorInputRow(reem_gral_otras_fechas);
+          return;
         }
-      },
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(reem_gral_otras_fechas);
+        return;
       }
-    );
+    }
+
+    this.reem_serv.list_reembolsos_egr_general(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaReem(response),
+      error: (err) => this.manejarErrorReem(err)
+    });
+  }
+
+  private procesarRespuestaReem(response: any) {
+    if (response.status === 'success') {
+      this.reembolsos_list_general = response.reem_lista_general_by_id;
+      this.cd.detectChanges();
+    } else {
+      this.reembolsos_list_general = [];
+    }
+  }
+
+  private manejarErrorReem(error: any) {
+    console.error('Error al cargar la lista reembolsos:', error);
+    this.reembolsos_list_general = [];
   }
 
   verDocumentosAdjuntos(lreem: any) {
@@ -175,7 +210,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
-              this.reembolsos_lista_general();
+              this.recargar_lista_reembolsos();
               this.relInterna.mensajeEgresosReembolsosAutorizados("reembolso_autorizado");
               setTimeout(function () {
                 Swal.fire({
@@ -231,7 +266,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
             let translate_response = this.translate.instant(response.message);
             this.primeAlerts.add({ severity: response.status, summary: 'SOS-México informa: ', detail: translate_response });
             if (response.status == 'success') {
-              this.reembolsos_lista_general();
+              this.recargar_lista_reembolsos();
               this.relInterna.mensajeEgresosReembolsosAutorizados("reembolso_autorizado");
             }
           },
@@ -256,60 +291,45 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     this.folio_reembolso_main = lreem.folio_reem;
     this.folio_reembolso_solicitud = lreem.folio_solicitud;
     this.viewModalCompraVinculacion = true;
-    this.ver_solicitudes_cancelacion(lreem,'este_mes');
+    this.ver_solicitudes_cancelacion(lreem,'hoy');
   }
 
-  ver_solicitudes_cancelacion(lreem: any,filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  ver_solicitudes_cancelacion(lreem: any,filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorBuyVinc = filtro;
-    switch (this.indicadorBuyVinc) {
-      case "este_mes":
-        this.reem_serv.list_reembolsos_compras_para_vincular_este_mes(lreem.token_solicitud_reem,lreem.token_reem).pipe(takeUntil(this.destruir$)).subscribe({
-          next: (response) => this.procesarRespuestaSoliCan(response),
-          error: (err) => this.manejarErrorSoliCan(err)
-        });
-        break;
-      case "mes_anterior":
-        this.reem_serv.list_reembolsos_compras_para_vincular_anterior_mes(lreem.token_solicitud_reem,lreem.token_reem).pipe(takeUntil(this.destruir$)).subscribe({
-          next: (response) => this.procesarRespuestaSoliCan(response),
-          error: (err) => this.manejarErrorSoliCan(err)
-        });
-        break;
-      case "otras_fechas":
-        this.soli_cancel_periodo(lreem);
-        break;
-      case "all_partidas":
-        this.reem_serv.list_reembolsos_compras_para_vincular_all_registros(lreem.token_solicitud_reem,lreem.token_reem).pipe(takeUntil(this.destruir$)).subscribe({
-          next: (response) => this.procesarRespuestaSoliCan(response),
-          error: (err) => this.manejarErrorSoliCan(err)
-        });
-        break;
-      default:
-        break;
-    }
-  }
+    let periodo_inicio = '';
+    let periodo_fin = '';
 
-  soli_cancel_periodo(lreem: any) {
-    var pag_gen_otras_fechas = document.getElementById("pag_gen_otras_fechas");
-    if (this.rangoPeriodoBuyVinc && this.rangoPeriodoBuyVinc.length === 2) {
-      const fechaInicio = this.rangoPeriodoBuyVinc[0];
-      const fechaFin = this.rangoPeriodoBuyVinc[1];
-      const periodo_inicio = fechaInicio.toISOString().split('T')[0];
-      const periodo_fin = fechaFin.toISOString().split('T')[0];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(periodo_inicio);
-      const validacionFin = fechaFin && this.validator.filtroFecha(periodo_fin);
-      if (validacionInicio && validacionFin) {
-        // Convertimos las fechas a formato yyyy-mm-dd
-        console.log("periodo_inicio " + periodo_inicio + " periodo_fin " + periodo_fin);
-        this.reem_serv.list_reembolsos_compras_para_vincular_periodo_fechas(lreem.token_solicitud_reem,lreem.token_reem,periodo_inicio, periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
-          next: (response) => this.procesarRespuestaSoliCan(response),
-          error: (err) => this.manejarErrorSoliCan(err)
-        });
+    if (filtro == 'otras_fechas') {
+      var reem_gral_vinc_buy_otras_fechas = document.getElementById("reem_gral_vinc_buy_otras_fechas");
+      if (this.rangoPeriodoBuyVinc && this.rangoPeriodoBuyVinc.length === 2) {
+        const fechaInicio = this.rangoPeriodoBuyVinc[0];
+        const fechaFin = this.rangoPeriodoBuyVinc[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(reem_gral_vinc_buy_otras_fechas);
+        } else {
+          this.validator.errorInputRow(reem_gral_vinc_buy_otras_fechas);
+          return;
+        }
       } else {
-        this.validator.errorInputRow(pag_gen_otras_fechas);
+        this.validator.errorInputRow(reem_gral_vinc_buy_otras_fechas);
+        return;
       }
-    } else {
-      this.validator.errorInputRow(pag_gen_otras_fechas);
     }
+
+    this.reem_serv.list_reembolsos_compras_para_vincular(
+      lreem.token_solicitud_reem,
+      lreem.token_reem,
+      filtro,
+      periodo_inicio, 
+      periodo_fin
+    ).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaSoliCan(response),
+      error: (err) => this.manejarErrorSoliCan(err)
+    });
   }
 
   private procesarRespuestaSoliCan(response: any) {
@@ -409,7 +429,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
-              this.reembolsos_lista_general();
+              this.recargar_lista_reembolsos();
               this.relInterna.mensajeEgresosReembolsosAutorizados("reembolso_autorizado");
               reem.soli_cancela_vinc_comentarios = "";
               this.validator.limpiaInputRow(document.getElementById("aclaraciones_solicitud_cancelacion"));
@@ -467,7 +487,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
             if (response.status == 'success') {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
-                this.reembolsos_lista_general();
+                this.recargar_lista_reembolsos();
                 this.relInterna.mensajeEgresosReembolsosAutorizados("reembolso_autorizado");
                 setTimeout(function () {
                   Swal.fire({
@@ -497,62 +517,6 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
       }
     })
   }
-
-  /*toggleReembolsosGeneralReem(row: any) {
-    const isExpanded = !!this.expandedRowsReembolsosGeneralReem[row.token_reem];
-    this.reem_general_search = "";
-    this.expandedRowsReembolsosGeneralReem = {};
-    if (!isExpanded) {
-      this.expandedRowsReembolsosGeneralReem[row.token_reem] = true;
-    }
-  }
-
-  rExpandReembolsosGeneralReem(row: any): boolean {
-    return !!this.expandedRowsReembolsosGeneralReem[row.token_reem];
-  }
-
-  //reembolsos
-  get reembolsos_conteo_auth_egr(): Boolean {
-    const total = this.reembolsos_list_general.length;
-    const autorizados = this.reembolsos_list_general.filter((row: any) => row.autorizacion_egr === true).length;
-    return autorizados == total;
-  }
-
-
-
-
-  disabled_btn_auth_crea_compra(token_solicitud_reem: any) {
-    const reem_soli = this.reembolsos_list_general.find((reem: any) => reem.token_solicitud_reem === token_solicitud_reem);
-    const condicion = !reem_soli.terminado && !reem_soli.max_auth_egr && reem_soli.autorizacion_vh != 'D' && reem_soli.comments_auth_egr_write != '' && !reem_soli.autorizacion_egr && reem_soli.xmlFacturaContent.length > 0;
-    return condicion;
-  }
-
-  select_fecha_contabilizacion_c_vincular(event: any, token_compras: any) {
-    const compra = this.reem_soli_compras_vincular.find((buy: any) => buy.token_compras === token_compras);
-    const validacion = event.value != "" && this.validator.filtroFecha(event.value) && typeof compra !== 'undefined';
-    compra.fecha_contabilizacion_html = validacion ? event.value : '';
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-  }
-
-
-
-
-
-  disabled_btn_soli_unvinc(token_solicitud_reem: any) {
-    const reem_soli = this.reembolsos_list_general.find((reem: any) => reem.token_solicitud_reem === token_solicitud_reem);
-    const condicion = reem_soli.max_auth_egr && reem_soli.autorizacion_vh != 'D' && reem_soli.autorizacion_egr && reem_soli.compras_vinculadas.length > 0;
-    return condicion;
-  }
-
-  abreModalReemComprasUNVincular(token_solicitud_reem: any) {
-    const soli_cfdi = this.reembolsos_list_general.find((row: any) => row.token_solicitud_reem === token_solicitud_reem);
-    soli_cfdi.viewModalCompraSoliCancelaVinculacion = true;
-    this.reem_soli_compras_vincular = soli_cfdi.compras_vincular;
-  }
-
-
-
-*/
 
   ngOnDestroy() {
     this.destruir$.next();

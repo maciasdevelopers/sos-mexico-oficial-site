@@ -26,6 +26,23 @@
             "outputPath": "dist",
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
+            "allowedCommonJsDependencies": [
+              "crypto-js",
+              "canvg",
+              "raf",
+              "rgbcolor",
+              "html2canvas",
+              "google-libphonenumber",
+              "sweetalert2",
+              "numeral",
+              "tesseract.js",
+              "to-words",
+              "jquery",
+              "exceljs",
+              "file-saver",
+              "@xmldom/xmldom",
+              "core-js"
+            ],
             "assets": [
               {
                 "glob": "**/*",

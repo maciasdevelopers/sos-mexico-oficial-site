@@ -191,7 +191,7 @@ ngOnInit(): void {
   }
 
   lista_ordenes_pago_general_periodo() {
-    var pag_gen_otras_fechas = document.getElementById("pag_gen_otras_fechas");
+    var pag_anticipos_otras_fechas = document.getElementById("pag_anticipos_otras_fechas");
     if (this.rangoPeriodoAnticipos && this.rangoPeriodoAnticipos.length === 2) {
       const fechaInicio = this.rangoPeriodoAnticipos[0];
       const fechaFin = this.rangoPeriodoAnticipos[1];
@@ -207,10 +207,10 @@ ngOnInit(): void {
         //  error: (err) => this.manejarErrorAnticipos(err)
         //});
       } else {
-        this.validator.errorInputRow(pag_gen_otras_fechas);
+        this.validator.errorInputRow(pag_anticipos_otras_fechas);
       }
     } else {
-      this.validator.errorInputRow(pag_gen_otras_fechas);
+      this.validator.errorInputRow(pag_anticipos_otras_fechas);
     }
   }
 

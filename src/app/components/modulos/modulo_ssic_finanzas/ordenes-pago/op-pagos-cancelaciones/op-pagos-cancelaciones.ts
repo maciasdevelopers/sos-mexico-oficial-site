@@ -118,7 +118,7 @@ export class OpPagosCancelaciones {
   }
 
   soli_cancel_periodo() {
-    var pag_gen_otras_fechas = document.getElementById("pag_gen_otras_fechas");
+    var pag_cancelaciones_otras_fechas = document.getElementById("pag_cancelaciones_otras_fechas");
     if (this.rangoPeriodoSoliCancel && this.rangoPeriodoSoliCancel.length === 2) {
       const fechaInicio = this.rangoPeriodoSoliCancel[0];
       const fechaFin = this.rangoPeriodoSoliCancel[1];
@@ -134,10 +134,10 @@ export class OpPagosCancelaciones {
         //  error: (err) => this.manejarErrorSoliCan(err)
         //});
       } else {
-        this.validator.errorInputRow(pag_gen_otras_fechas);
+        this.validator.errorInputRow(pag_cancelaciones_otras_fechas);
       }
     } else {
-      this.validator.errorInputRow(pag_gen_otras_fechas);
+      this.validator.errorInputRow(pag_cancelaciones_otras_fechas);
     }
   }
 

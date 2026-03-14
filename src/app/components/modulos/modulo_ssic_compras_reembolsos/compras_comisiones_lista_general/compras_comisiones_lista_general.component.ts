@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Usuarios } from '../../../../modelos/Usuarios';
 import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager'; 
 import { SsicComisionesService } from '../../../../servicios/ssic/ssic-comisiones.service';
@@ -10,6 +10,7 @@ import Swal from "sweetalert2";
 import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { SessionContextService } from '../../../../servicios/session-context';
+import { Subject, takeUntil } from 'rxjs';
 @Component({
   selector: 'app_compras_egr_comi_lista_general',
   templateUrl: './compras_comisiones_lista_general.component.html',
@@ -43,20 +44,17 @@ import { SessionContextService } from '../../../../servicios/session-context';
     './compras_comisiones_lista_general.component.css'
   ]
 })
-export class EgresosComisionesListaGeneralComponent implements OnInit {
+export class EgresosComisionesListaGeneralComponent implements OnInit, OnDestroy {
   public usuario: Usuarios;
   public identidad: any;
 
   formInfoRecibida: FormGroup;
 
-  optionTool = {
-    "placement": "top",
-    //"showDelay":"500"
-  };
-
   //lista
   comi_general_search: any = [];
   array_comisiones_general: any = [];
+  indicadorComiList:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  rangoPeriodoComiList: Date[] | undefined;
   //detalle
   arrayComisionDetalle: any = [];
   public folio_comision: string = "";
@@ -101,6 +99,8 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
   public tokenComision: any = "";
   public comi_viewModal: boolean = false;
 
+  private destruir$ = new Subject<void>();
+
   constructor(
     private sentinela: SentinelArkManager,
     private comi_serv: SsicComisionesService,
@@ -110,7 +110,8 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
     private relInterna: ComunicacionInternaService,
     private sessionContext: SessionContextService,
     private _monedasServ: MonedasService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private cd: ChangeDetectorRef
   ) {
     translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
@@ -154,7 +155,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
       (mensaje: any) => {
         if (mensaje == "seccion_comi_lista_general") {
           console.log(mensaje);
-          if (this.array_comisiones_general.length === 0) this.lista_comisiones_general();
+          if (this.array_comisiones_general.length === 0) this.lista_comisiones_general('hoy');
         }
       }
     );
@@ -172,10 +173,64 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
     this.relInterna.mensajeEgresosComisionLGeneral$.subscribe(
       (mensaje: any) => {
         if (mensaje == "comision_lista_general") {
-          this.lista_comisiones_general();
+          this.lista_comisiones_general(this.indicadorComiList);
         }
       }
     );
+  }
+
+  //lista
+
+  recargar_lista_comisiones() {
+    this.lista_comisiones_general(this.indicadorComiList);
+  }
+
+  lista_comisiones_general(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorComiList = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var comi_gral_otras_fechas = document.getElementById("comi_gral_otras_fechas");
+      if (this.rangoPeriodoComiList && this.rangoPeriodoComiList.length === 2) {
+        const fechaInicio = this.rangoPeriodoComiList[0];
+        const fechaFin = this.rangoPeriodoComiList[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(comi_gral_otras_fechas);
+        } else {
+          this.validator.errorInputRow(comi_gral_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(comi_gral_otras_fechas);
+        return;
+      }
+    }
+
+    this.comi_serv.comisiones_lista_general(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaComi(response),
+      error: (err) => this.manejarErrorComi(err)
+    });
+  }
+
+  private procesarRespuestaComi(response: any) {
+    if (response.status === 'success') {
+      this.array_comisiones_general = response.comi_listado;
+      console.log("this.array_comisiones_general");
+      console.log(this.array_comisiones_general);
+      this.cd.detectChanges();
+    } else {
+      this.array_comisiones_general = [];
+    }
+  }
+
+  private manejarErrorComi(error: any) {
+    console.error('Error al cargar la lista reembolsos:', error);
+    this.array_comisiones_general = [];
   }
 
   monedasCatalogoApi() {
@@ -187,22 +242,6 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
         }
       }
     )
-  }
-
-  //lista
-  lista_comisiones_general() {
-    this.comi_serv.comisiones_lista_general().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.array_comisiones_general = response.comi_listado;
-          console.log("this.array_comisiones_general");
-          console.log(this.array_comisiones_general);
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
   }
 
   listaPersonal() {
@@ -314,7 +353,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
                   timer: 3000
                 })
               }, 1000);
-              this.lista_comisiones_general();
+              this.recargar_lista_comisiones();
               this.relInterna.mensajeEgresosComisionNoConcluida("comision_no_concluida");
               this.relInterna.mensajeEgresosComisionConcluida("comision_concluida");
               this.relInterna.mensajeEgresosComisionDeshabilitada("comision_deshabilitada");
@@ -360,7 +399,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
                   timer: 3000
                 })
               }, 1000);
-              this.lista_comisiones_general();
+              this.recargar_lista_comisiones();
               this.relInterna.mensajeEgresosComisionNoConcluida("comision_no_concluida");
               this.relInterna.mensajeEgresosComisionConcluida("comision_concluida");
               this.relInterna.mensajeEgresosComisionDeshabilitada("comision_deshabilitada");
@@ -409,7 +448,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
                   timer: 3000
                 })
               }, 1000);
-              this.lista_comisiones_general();
+              this.recargar_lista_comisiones();
               this.relInterna.mensajeEgresosComisionNoConcluida("comision_no_concluida");
               this.relInterna.mensajeEgresosComisionConcluida("comision_concluida");
               this.relInterna.mensajeEgresosComisionDeshabilitada("comision_deshabilitada");
@@ -457,7 +496,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
                   timer: 3000
                 })
               }, 1000);
-              this.lista_comisiones_general();
+              this.recargar_lista_comisiones();
               this.relInterna.mensajeEgresosComisionNoConcluida("comision_no_concluida");
               this.relInterna.mensajeEgresosComisionConcluida("comision_concluida");
               this.relInterna.mensajeEgresosComisionDeshabilitada("comision_deshabilitada");
@@ -765,7 +804,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
                 })
               }, 1000);
               this.cleanFormRegistro();
-              this.lista_comisiones_general();
+              this.recargar_lista_comisiones();
               this.relInterna.mensajeEgresosComisionNoConcluida("comision_no_concluida");
               this.relInterna.mensajeEgresosComisionConcluida("comision_concluida");
               this.relInterna.mensajeEgresosComisionDeshabilitada("comision_deshabilitada");
@@ -832,5 +871,10 @@ export class EgresosComisionesListaGeneralComponent implements OnInit {
     this.validator.limpiaInput(document.getElementById("comi_dinero_recibido"));
     this.validator.limpiaInput(document.getElementById("selectedMonedaCode"));
     $("#comi_califica_vhum").prop("checked", false);
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

@@ -4,11 +4,35 @@
   <p-table #comiConc [value]="array_comisiones_concluidas" [globalFilterFields]="[comi_cconc_search]" [paginator]="true"
     [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
     <ng-template #caption>
-      <div class="flex">
+      <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+        <a class="btn btn_extend" [ngClass]="indicadorComiList == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_general('hoy');">
+          <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+        </a>
+        <a class="btn btn_extend" [ngClass]="indicadorComiList == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_general('esta_semana');">
+          <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+        </a>
+        <a class="btn btn_extend" [ngClass]="indicadorComiList == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_general('este_mes');">
+          <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+        </a>
+        <a class="btn btn_extend" [ngClass]="indicadorComiList == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_general('mes_anterior');">
+          <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+        </a>
+        <a id="menuDropBuyNotif" class="btn btn_extend" [ngClass]="indicadorComiList == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+          <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+        </a>
+        <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropBuyNotif" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+          <div class="col-12 input-group">
+            <label for="comi_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
+            <p-datepicker id="comi_gral_otras_fechas" name="comi_gral_otras_fechas" [(ngModel)]="rangoPeriodoComiList" appendTo="body" dateFormat="dd/mm/yy"
+              placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_comisiones_general('otras_fechas')" />
+          </div>
+        </div>
+        <a class="btn btn_extend" [ngClass]="indicadorComiList == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_general('all_partidas');">
+          <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+        </a>
         <p-iconfield iconPosition="left" class="ml-auto">
           <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-          <input pInputText type="text" (input)="comiConc.filterGlobal($event.target.value, 'contains')"
-            placeholder="{{'bus_car' | translate}}" />
+          <input pInputText type="text" (input)="comiConc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
         </p-iconfield>
       </div>
     </ng-template>
