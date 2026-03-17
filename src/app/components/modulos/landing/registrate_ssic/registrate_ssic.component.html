@@ -1,173 +1,24 @@
 <div class="col">
-  <p class="grey-text text-darken-3 lighten-3">Bienvenido al portal de <strong style="font-size:15px;">SOS-M&Eacute;XICO</strong>. De antemano agradecemos tu interés y tiempo.</p>
-  <p class="grey-text text-darken-3 lighten-3">Nuestro <strong style="font-size:15px;">SISTEMA DE SINERGIA INTEGRAL CORPORATIVA (“SSIC”)</strong> es una gran herramienta digital (software) desarrollada por nuestros especialistas.
-    Su objetivo principal es coadyuvar con nuestros clientes para dar Soluciones Oportunas Simples de manera profesional a su negocio, especialmente abarcando las
-    actividades principales derivadas la Administración, Contabilidad, Normatividad Fiscal y de prevención Legal. Organiza de forma sistemática cada una de las
-    operaciones que afecta a su negocio y con ello logrando automatizar gran parte de sus registros Administrativos y Contables, alcanzando con esto reportes
-    finales generados en tiempo real, de manera rápida y sencilla.</p>
-  <p class="grey-text text-darken-3 lighten-3">Los ejes principales de nuestras soluciones son los siguientes:</p>
-</div>
-<div class="col row" style="margin: 0;">
-  <div class="tarjeta_portal col-12">
-    <div class="card text-start" style="margin: 0;border-radius: 8px;">
-      <div class="card-body" style="padding: 10px;">
-        <h6 class="card-title">Los m&oacute;dulos principales que cubre esta el SSIC, son las siguientes:</h6>
-        <ol type="1">
-          <li>{{'ssic_menu_ing' | translate}}</li>
-          <li>{{'ssic_menu_egr' | translate}}</li>
-          <li>{{'ssic_menu_fnzs' | translate}}</li>
-          <li>{{'ssic_menu_vhn' | translate}}</li>
-          <li>{{'ssic_menu_con' | translate}}</li>
-          <li>{{'ssic_menu_tec' | translate}}</li>
-        </ol>
-      </div>
-    </div>
+  <p class="grey-text text-darken-3 lighten-3">De antemano agradecemos tu interés en contactarnos. Por favor deja tus datos a continuación y en breve un representante de nosotros se pondrá en contacto.</p>
+  <div class="input-group col-12">
+    <label for="verif_rfc" id="lblverif_rfc" class="activeInput" style="color: white!important;">Nombre</label>
+    <input class="verif_rfc validate" name="verif_rfc" type="text" id="rfc_viewPf">
   </div>
-  <div class="tarjeta_portal col-12">
-    <h6 class="card-title">¿No tienes una cuenta?, ¡Registrate aqu&iacute;!</h6>
-
-    <div class="verifica_rfc_anc row" *ngIf="boolRegistro == ''" id="verifica_rfc">
-      <div class="col-12">
-        <div class="card card-menuPage">
-          <a (click)="decideTipoRegistro('fis');">
-            <div class="card-content" style="display: flex;flex-wrap: wrap;justify-content: center;align-items: center;flex-direction: column;">
-              <div class="icon-page"><i class="fa-solid fa-user" style="font-size:40px"></i></div>
-              <p style="margin:0!important;">Persona f&iacute;sica</p>
-            </div>
-          </a>
-        </div>
-      </div>
-      <div class="col-12">
-        <div class="card card-menuPage">
-          <a (click)="decideTipoRegistro('mor');">
-            <div class="card-content" style="display: flex;flex-wrap: wrap;justify-content: center;align-items: center;flex-direction: column;">
-              <div class="icon-page"><i class="fa-solid fa-building" style="font-size:40px"></i></div>
-              <p style="margin:0!important;">Persona moral</p>
-            </div>
-          </a>
-        </div>
-      </div>
-      <div class="col-12 row">
-        <div class="col-12 col-sm-3 col-md-3 col-lg-4 col-xl-4 col-xxl-4"></div>
-        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="display:flex;justify-content:center;padding-top: 5px;">
-          <a id="cambio_reg_ext" class="btn btn_extend text-bg-primary rounded-3" routerLink="">Si NO eres residente de M&eacute;xico, da click aqu&iacute;</a>
-        </div>
-        <div class="col-12 col-sm-3 col-md-3 col-lg-4 col-xl-4 col-xxl-4"></div>
-      </div>
-    </div>
-
-    <div *ngIf="boolRegistro == 'fis'" class="inform-registro row" id="frm-registro-pf">
-      <h6>CREAR UNA CUENTA</h6>
-      <div class="input-group col-12">
-        <label for="verif_rfc" id="lblverif_rfc" class="activeInput">Escriba su rfc con Homoclave</label>
-        <input class="verif_rfc validate" name="verif_rfc" type="text" id="rfc_viewPf">
-      </div>
-      <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
-        <label class="activeInput" for="paterno_reg" id="lblReg_paterno">Apellido Paterno</label>
-        <input class="txtPaterno validate" name="txtPaterno" type="text" id="paterno_reg">
-      </div>
-      <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
-        <label class="activeInput" for="materno_reg" id="lblReg_materno">Apellido Materno</label>
-        <input class="txtMaterno validate" name="txtMaterno" type="text" id="materno_reg">
-      </div>
-      <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
-        <label class="activeInput" for="nombrepf_reg" id="lblReg_nombre">Nombre(s)</label>
-        <input class="txtnombrepf validate" name="txtnombrePF" type="text" id="nombrepf_reg">
-      </div>
-      <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
-        <label class="activeInput" for="txtFnacpf_reg" id="lblReg_fnacPF">Fecha de nacimiento dd/mm/aaaa</label>
-        <input class="datepicker" name="txtFnacPF" type="date" id="txtFnacpf_reg">
-      </div>
-      <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
-        <label class="activeInput" for="telefonopf_reg" id="lblReg_telefonoPF">Tel&eacute;fono</label>
-        <input class="txtTelefonopf validate" name="txtTelefonoPF" type="text" data-length="10" maxlength="10" id="telefonopf_reg">
-      </div>
-      <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
-        <label class="activeInput" for="mailpf_reg" id="lblReg_mailPF">Correo electr&oacute;nico</label>
-        <input class="txtmailpf validate" name="txtmailPF" type="email" id="mailpf_reg">
-        <span class="val_correom"><h6 class="vlb" id="correoOKm"></h6></span>
-        <span class="val_correo"><h6 class="vlb" id="correoOK"></h6></span>
-      </div>
-      <div class="col-12 row">
-        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
-        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
-          <button class="btn btnRow btnGuardar text-bg-success rounded-3" type="submit" name="registraPF" id="registraPF" style="padding: 0!important;" disabled>
-            <!--[disabled]="modelProd.genero == '' || modelProd.marca == '' || modelProd.clasificacion == '' || modelProd.stock_max < modelProd.stock_min"-->
-            <i class="fa-solid fa-floppy-disk" style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;Registrarse</button>
-        </div>
-      </div>
-      <div class="col-12 demo-container noneView" id="progressPF">
-        <div class="progress-bar">
-          <div class="progress-bar-value"></div>
-        </div>
-      </div>
-    </div>
-    <div *ngIf="boolRegistro == 'mor'" class="inform-registro row" id="frm-registro-pm">
-      <h6>CREAR UNA CUENTA</h6>
-      <div class="input-group col-12">
-        <label for="verif_rfc" id="lblverif_rfc" class="activeInput">Escriba su rfc con Homoclave</label>
-        <input class="verif_rfc validate" name="verif_rfc" type="text" id="rfc_viewPm">
-      </div>
-      <div class="input-group col-12">
-        <label class="activeInput" for="nombrePm_reg" id="lblnombrePm">Nombre de la empresa</label>
-        <input class="txtnombrePm validate" name="txtnombrePM" type="text" id="nombrePm_reg">
-      </div>
-      <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
-        <label class="activeInput" for="txtFconstpm_reg" id="lblFconstpm">Fecha de constituci&oacute;n dd/mm/aaaa</label>
-        <input class="datepicker" name="txtFconstPM" type="text" id="txtFconstpm_reg">
-      </div>
-      <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
-        <label class="activeInput" for="telefonoPm_reg" id="lbltelefonoPm">Tel&eacute;fono</label>
-        <input class="txtTelefonoPm validate" name="txtTelefonoPM" type="text" data-length="10" maxlength="10" id="telefonoPm_reg">
-      </div>
-      <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
-        <label class="activeInput" for="mailPm_reg" id="lblmailPm">Correo electr&oacute;nico</label>
-        <span class="val_correom"><h6 class="vlb" id="correoOKm"></h6></span>
-        <span class="val_correo"><h6 class="vlb" id="correoOK"></h6></span>
-        <input class="txtmailpm validate" name="txtmailPM" type="email" id="mailPm_reg">
-      </div>
-      <div class="col-12 row">
-        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
-        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
-          <button class="btn btnRow btnGuardar text-bg-success rounded-3" type="submit" name="registraPM" id="registraPM" style="padding: 0!important;" disabled>
-            <!--[disabled]="modelProd.genero == '' || modelProd.marca == '' || modelProd.clasificacion == '' || modelProd.stock_max < modelProd.stock_min"-->
-            <i class="fa-solid fa-floppy-disk" style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;Registrarse</button>
-        </div>
-      </div>
-      <div class="col-12 demo-container noneView" id="progressPM">
-        <div class="progress-bar">
-          <div class="progress-bar-value"></div>
-        </div>
-      </div>
-    </div>
-    <!--extranjero-->
-    <div class="verifica_rfc noneView row" id="verifica_registro_ext">
-      <div class="col-12">
-        <div class="radio">
-          <p class="radio">
-            <label>
-              <input type="radio" name="tipoRegistro" value="persFisica" id="persFisica">
-              <span>Persona f&iacute;sica</span>
-            </label>
-          </p>
-          <p class="radio">
-            <label>
-              <input type="radio" name="tipoRegistro" value="persMoral" id="persMoral">
-              <span>Persona moral</span>
-            </label>
-          </p>
-        </div>
-      </div>
-      <div class="col-12">
-        <div class="input-field">
-          <input class="verif_rfc validate" name="verif_rfc" type="text" id="verif_rfc" data-length="13" disabled>
-          <label for="verif_rfc" id="lblverif_rfcExt" class="activeInput disabled">Escriba su rfc con Homoclave</label>
-        </div>
-      </div>
-      <div class="col-12">
-        <button class="btn btn_extend text-bg-primary rounded-3" type="submit" name="verifrfc" id="btnverifrfcExt">Verificar RFC</button>
-      </div>
-    </div>
-
+  <div class="input-group col-12">
+    <label for="verif_rfc" id="lblverif_rfc" class="activeInput" style="color: white!important;">Email</label>
+    <input class="verif_rfc validate" name="verif_rfc" type="text" id="rfc_viewPf">
+  </div>
+  <div class="input-group col-12">
+    <label for="verif_rfc" id="lblverif_rfc" class="activeInput" style="color: white!important;">Telefono</label>
+    <input class="verif_rfc validate" name="verif_rfc" type="text" id="rfc_viewPf">
+  </div>
+  <div class="input-group col-12">
+    <label for="verif_rfc" id="lblverif_rfc" class="activeInput" style="color: white!important;">Comentarios</label>
+    <textarea name="comi_large_observ" id="comi_large_observ" class="validate"></textarea>
+  </div>
+  <div class="col-12" style="display: flex;justify-content: end;">
+    <button class="btn btn_extend text-bg-success rounded-3" type="submit" name="registraPF" id="registraPF" disabled>
+      <!--[disabled]="modelProd.genero == '' || modelProd.marca == '' || modelProd.clasificacion == '' || modelProd.stock_max < modelProd.stock_min"-->
+      <i class="fa-solid fa-floppy-disk" style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;Registrarse</button>
   </div>
 </div>

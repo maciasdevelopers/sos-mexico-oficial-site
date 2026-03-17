@@ -58,12 +58,12 @@
                         style="margin-right:5px!important;" (click)="ver_ordenes_pago_general('mes_anterior');">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                       </a>
-                      <a id="menuDropBuyNotif" class="btn btn_extend"
+                      <a id="menuDropPO" class="btn btn_extend"
                         [ngClass]="indicadorOrdGral == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'"
                         style="margin-right:5px!important;" ngbDropdownToggle>
                         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                       </a>
-                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropBuyNotif"
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropPO"
                         style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
                           <label for="pag_gen_otras_fechas" class="activeInput">Periodo de fechas</label>

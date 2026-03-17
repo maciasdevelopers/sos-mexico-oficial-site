@@ -51,12 +51,15 @@ export class SsicComisionesService {
     .pipe(catchError(this.handlerError));
   }
 
-  comision_listas_no_concluidas() :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
+  comision_listas_no_concluidas(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+    let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
     console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_comisiones_listas_no_concluidas',parametros, {headers: headers})
+    let data = {
+      "periodo":filtro,
+      "periodo_inicio":periodo_inicio,
+      "periodo_fin":periodo_fin
+    };
+    return this._http.post(this.url+'egresos_comisiones_listas_no_concluidas',data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -124,13 +127,15 @@ export class SsicComisionesService {
     .pipe(catchError(this.handlerError));
   }
 
-  comision_listas_concluidas() :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
+  comision_listas_concluidas(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+    let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
     console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_comisiones_listas_concluidas',parametros, {headers: headers})
-    .pipe(catchError(this.handlerError));
+    let data = {
+      "periodo":filtro,
+      "periodo_inicio":periodo_inicio,
+      "periodo_fin":periodo_fin
+    };
+    return this._http.post(this.url+'egresos_comisiones_listas_concluidas',data).pipe(catchError(this.handlerError));
   }
 
   comision_detalle_update(token_comision:any) :Observable<any>{

@@ -27,11 +27,9 @@ export class PublicacionesService {
   }
 
   publicacionCompleta(token_publicacion:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"token_publicacion":token_publicacion});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'ver_publicacion_completa',parametros, {headers: headers})
+    let data = {"token_publicacion":token_publicacion};
+    console.log(data);
+    return this._httpClient.post(this.url+'ver_publicacion_completa',data)
     .pipe(catchError(this.handlerError));
   }
 

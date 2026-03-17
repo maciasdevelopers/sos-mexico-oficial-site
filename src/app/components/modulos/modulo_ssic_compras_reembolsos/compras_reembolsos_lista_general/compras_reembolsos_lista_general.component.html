@@ -13,10 +13,10 @@
       <a class="btn btn_extend" [ngClass]="indicadorReemList == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="reembolsos_lista_general('mes_anterior');">
         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
       </a>
-      <a id="menuDropBuyNotif" class="btn btn_extend" [ngClass]="indicadorReemList == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+      <a id="menuDropComiGral" class="btn btn_extend" [ngClass]="indicadorReemList == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
       </a>
-      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropBuyNotif" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropComiGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
         <div class="col-12 input-group">
           <label for="reem_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
           <p-datepicker id="reem_gral_otras_fechas" name="reem_gral_otras_fechas" [(ngModel)]="rangoPeriodoReemList" appendTo="body" dateFormat="dd/mm/yy"
@@ -284,10 +284,10 @@
               <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion(byid,'mes_anterior');">
                 <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
               </a>
-              <a id="menuDropBuyNotif" class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+              <a id="menuDropReemGBuyVinc" class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
                 <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
               </a>
-              <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropBuyNotif" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+              <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropReemGBuyVinc" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                 <div class="col-12 input-group">
                   <label for="reem_gral_vinc_buy_otras_fechas" class="activeInput">Periodo de fechas</label>
                   <p-datepicker id="reem_gral_vinc_buy_otras_fechas" name="reem_gral_vinc_buy_otras_fechas" [(ngModel)]="rangoPeriodoBuyVinc" appendTo="body" dateFormat="dd/mm/yy"

@@ -47,12 +47,12 @@
                         style="margin-right:5px!important;" (click)="lista_gral_dispersion_mes_ant();">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                       </a>
-                      <a id="menuDropBuyNotif" class="btn btn_extend"
+                      <a id="menuDropDispNomina" class="btn btn_extend"
                         [ngClass]="indicadorOrdGral == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'"
                         style="margin-right:5px!important;" ngbDropdownToggle>
                         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                       </a>
-                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropBuyNotif"
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDispNomina"
                         style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
                           <label for="disper_otras_fechas" class="activeInput">Periodo de fechas</label>

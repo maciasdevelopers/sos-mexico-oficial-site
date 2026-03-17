@@ -5,29 +5,29 @@
     [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
     <ng-template #caption>
       <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-        <a class="btn btn_extend" [ngClass]="indicadorComiList == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_general('hoy');">
+        <a class="btn btn_extend" [ngClass]="indicadorComiConc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_concluidas('hoy');">
           <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
         </a>
-        <a class="btn btn_extend" [ngClass]="indicadorComiList == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_general('esta_semana');">
+        <a class="btn btn_extend" [ngClass]="indicadorComiConc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_concluidas('esta_semana');">
           <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
         </a>
-        <a class="btn btn_extend" [ngClass]="indicadorComiList == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_general('este_mes');">
+        <a class="btn btn_extend" [ngClass]="indicadorComiConc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_concluidas('este_mes');">
           <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
         </a>
-        <a class="btn btn_extend" [ngClass]="indicadorComiList == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_general('mes_anterior');">
+        <a class="btn btn_extend" [ngClass]="indicadorComiConc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_concluidas('mes_anterior');">
           <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
         </a>
-        <a id="menuDropBuyNotif" class="btn btn_extend" [ngClass]="indicadorComiList == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+        <a id="menuDropComiConc" class="btn btn_extend" [ngClass]="indicadorComiConc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
           <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
         </a>
-        <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropBuyNotif" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+        <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropComiConc" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
           <div class="col-12 input-group">
-            <label for="comi_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
-            <p-datepicker id="comi_gral_otras_fechas" name="comi_gral_otras_fechas" [(ngModel)]="rangoPeriodoComiList" appendTo="body" dateFormat="dd/mm/yy"
-              placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_comisiones_general('otras_fechas')" />
+            <label for="comi_conc_otras_fechas" class="activeInput">Periodo de fechas</label>
+            <p-datepicker id="comi_conc_otras_fechas" name="comi_conc_otras_fechas" [(ngModel)]="rangoPeriodoComiConc" appendTo="body" dateFormat="dd/mm/yy"
+              placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_comisiones_concluidas('otras_fechas')" />
           </div>
         </div>
-        <a class="btn btn_extend" [ngClass]="indicadorComiList == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_general('all_partidas');">
+        <a class="btn btn_extend" [ngClass]="indicadorComiConc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_concluidas('all_partidas');">
           <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
         </a>
         <p-iconfield iconPosition="left" class="ml-auto">

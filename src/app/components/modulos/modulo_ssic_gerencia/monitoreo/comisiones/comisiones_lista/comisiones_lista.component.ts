@@ -161,7 +161,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
 
   lista_comisiones_no_concluidas() {
     this.comi_nconc_view = false;
-    this.comi_serv.comision_listas_no_concluidas().subscribe(
+    this.comi_serv.comision_listas_no_concluidas('','','').subscribe(
       response => {
         this.comi_nconc_view = true;
         if (response.status == 'success') {
@@ -177,7 +177,7 @@ export class GerenciaComisionesListaComponent implements OnInit {
 
   lista_comisiones_concluidas() {
     this.comi_cconc_view = false;
-    this.comi_serv.comision_listas_concluidas().subscribe(
+    this.comi_serv.comision_listas_concluidas('','','').subscribe(
       response => {
         this.comi_cconc_view = true;
         if (response.status == 'success') {

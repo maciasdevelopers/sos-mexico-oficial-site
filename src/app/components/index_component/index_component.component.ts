@@ -38,12 +38,6 @@ export class RaizComponent implements OnInit{
   options = {};
 
   public fondoLoginSistemas:string;
-  //public usuario: sessionModelo;
-  //public contras: passwordsAngularModelo;
-  //public email_user:string = "";
-  //public process_reset_pass:string = "zero";
-  //public user_token_text:string = "";
-  //public code_verif_txt:string = "";
 
   public status: string = "";
   public module_working_token: any;
@@ -62,19 +56,6 @@ export class RaizComponent implements OnInit{
   public numberLogin:boolean = false;
   public symbolLogin:boolean = false;
 
-  //public mayusPrimera:boolean = true;
-  //public numberPrimera:boolean = true;
-  //public symbolPrimera:boolean = true;
-  //public strengthClassPrimera:string = 'strengthPrimera password-strength';
-  //public mayusConfirmacion:boolean = true;
-  //public numberConfirmacion:boolean = true;
-  //public symbolConfirmacion:boolean = true;
-  //public strengthClassConfirmacion:string = 'strengthConfirmacion password-strength';
-
-  //public eqpass:boolean = true;
-  //public eqpassword:any;
-  //public btnModalActPass:boolean = false;
-
   public visitasTotal:number = 0;
 
   public viewInicio:boolean = false;
@@ -92,6 +73,8 @@ export class RaizComponent implements OnInit{
 
   public boolPublicaciones:boolean = false;
   publicaciones_lista:any = [];
+  public view_publicacion_window:boolean = false;
+  publicacion_completa_desglose:any = [];
   arrayDetallePublicaciones:any = [];
   //login
   //public show_pass_reset:boolean = false;
@@ -107,8 +90,6 @@ export class RaizComponent implements OnInit{
     private cd: ChangeDetectorRef,
     private relInterna:ComunicacionInternaService) {
     this.token_firebase_web = "";
-    //this.usuario = new sessionModelo("","","","");
-    //this.contras = new passwordsAngularModelo('','','');
     this.cssService.cargaArchCss(["fuentes"]);
     this.fondoLoginSistemas = "background-image: url('../assets/images/modals/modal_login.png')!important;";
     translate.setDefaultLang('en');
@@ -179,7 +160,20 @@ export class RaizComponent implements OnInit{
         if (response.status == 'success') {
           this.boolPublicaciones = true;
           this.publicaciones_lista = response.arrayPublicaciones;
-          //console.log(this.arrayPublicacionesMin);
+          console.log(this.publicaciones_lista);
+          this.cd.detectChanges();
+        }
+      }, error => {console.log(error);}
+    );
+  }
+
+  ver_desglose_pub_completa(token_publicacion:any){
+    this.publicacionServ.publicacionCompleta(token_publicacion).subscribe(
+      response => {
+        console.log(response);
+        if (response.status == 'success') {
+          this.publicacion_completa_desglose = response.publicacion;
+          this.view_publicacion_window = true;
           this.cd.detectChanges();
         }
       }, error => {console.log(error);}
