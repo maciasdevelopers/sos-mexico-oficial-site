@@ -1,3 +1,7 @@
+.nav-link {
+	color: #fff!important;
+}
+
 p.intro_indicadores{
   margin-bottom: 5px;
   font-weight: bold;
@@ -8,12 +12,12 @@ p.intro_indicadores{
   text-transform: initial;
 }
 
-.publicacion_preview{
+.publicacion_complete{
 	height: 100%;
 	border-radius: 20px;
 }
 
-.publicacion_preview .pub_titulo{
+.publicacion_complete .pub_titulo{
 	min-height: 30px;
 	display: flex;
 	justify-content: start;
@@ -26,22 +30,19 @@ p.intro_indicadores{
   text-transform: initial;
 }
 
-.publicacion_preview .pub_vacia{
-  height: 100px;
-  color: #d3d3d3;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-}
-
-.publicacion_preview .pub_resena{
+.publicacion_complete .pub_resena{
 	font-family: Roboto;
   font-size: 0.9rem;
   margin-bottom: 10px;
   text-align: justify;
 }
 
-.publicacion_preview .pub_subtitulo{
+.publicacion_complete .desglose,
+.publicacion_complete .fuentes_de_consulta{
+	padding: 0!important;
+}
+
+.publicacion_complete .desglose .pub_subtitulo{
 	height: 30px;
 	display: flex;
 	justify-content: start;
@@ -54,7 +55,7 @@ p.intro_indicadores{
   text-transform: initial;
 }
 
-.publicacion_preview .pub_content_desglose{
+.publicacion_complete .desglose .pub_content_desglose{
 	font-family: Roboto;
   font-size: 0.9rem;
   margin: 0;
@@ -62,7 +63,7 @@ p.intro_indicadores{
   margin-bottom: 20px;
 }
 
-.publicacion_preview .fuentes_de_consulta_title{
+.publicacion_complete .fuentes_de_consulta .fuentes_de_consulta_title{
 	height: 30px;
 	display: flex;
 	justify-content: start;
@@ -75,7 +76,7 @@ p.intro_indicadores{
   text-transform: initial;
 }
 
-.publicacion_preview .pub_fuente_title{
+.publicacion_complete .fuentes_de_consulta .pub_fuente_title{
 	font-family: Roboto;
 	margin: 0!important;
   text-transform: initial;

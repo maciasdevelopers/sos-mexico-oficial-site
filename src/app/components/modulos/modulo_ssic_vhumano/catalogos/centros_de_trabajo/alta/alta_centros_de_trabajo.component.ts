@@ -20,7 +20,6 @@ import { EstablecimientosService } from '../../../../../../servicios/establecimi
     '../../../../../../styles/tabs.css',
     '../../../../../../styles/input_group.css',
     '../../../../../../styles/buttons.css',
-    '../../../../../../styles/footer.css',
     '../../../../../../styles/modals.css',
     '../../../../../../styles/cabecera.css',
     '../../../../../../styles/clientes.css',

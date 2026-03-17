@@ -69,6 +69,7 @@ import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { AuthInterceptor } from './interceptores/auth-interceptor';
 import { DividerModule } from 'primeng/divider';
 import { SessionContextService } from './servicios/session-context';
+import { FooterModule } from './components/modulos/footerModule/footer.module';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader();
@@ -128,6 +129,7 @@ export function iniciaSesionFactory(sessionContext:SessionContextService){
     DividerModule,
     BrowserModule,
     HttpClientModule,
+    FooterModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

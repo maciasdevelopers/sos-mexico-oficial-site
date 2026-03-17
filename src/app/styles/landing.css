@@ -184,77 +184,6 @@ div.spaceButton{display: flex!important;justify-content: center!important;}
     width: 100%;
   }
 
-  footer{
-    background-color: rgba(211, 211, 211, 0.9);
-    background-color: #363553;
-    background-color: #1f2937 !important;
-    min-height: 30px;
-    height: auto;
-    /*max-height: 60px;*/
-    width: 100%;
-    padding: 15px;
-  }
-  
-  footer div.social_media_redes p{
-    height: 23px;
-    text-align: justify;
-  }
-  
-  footer div.social_media_redes p i{
-    border-radius: 50%;
-    width: 20px;
-    height: 20px;
-    text-align: center;
-    line-height: 20px;
-  }
-  
-  footer div.social_media_redes p i.fa-instagram{
-    background: linear-gradient(to right,#833ab4,#fd1d1d,#fcb045);
-  }
-  
-  footer div.social_media_redes p i.fa-facebook{
-    background-color: #4267B2;
-  }
-  
-  footer div.social_media_redes p i.fa-x-twitter{
-    background: linear-gradient(to right,#1DA1F2,#009ffc);
-  }
-  
-  footer div.social_media_redes p i.fa-youtube{
-    background: linear-gradient(to right, #e52d27,#b31217);
-  }
-  
-  footer div.central_footer{
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    flex-direction: row;
-  }
-  
-  footer p{
-    margin: 0;
-    text-align: center;
-    color: #e7e7ea;
-    font-size: 13px !important;
-    font-family: roboto_bold;
-    text-transform: inherit;
-  }
-  
-  footer div.footerDos{
-    display: flex;
-    justify-content: flex-end;
-  }
-  
-  footer div.footerDos p{
-    margin: 0;
-    height: 30px;
-    line-height: 30px;
-    width: 10%;
-    text-align: center;
-    color: #353535;
-    font-family: fontAwesome;
-  }
-
   @media screen and (max-width: 600px) {
     header{
       background-color: rgba(255, 255, 255, 0.8)!important;
@@ -359,33 +288,6 @@ div.spaceButton{display: flex!important;justify-content: center!important;}
   
     div.contenido-landing div.contenidoCuerpo div.publicaciones div.titulo_down h6{
       font-size: 15px;
-    }
-  
-    footer div.footerDos{
-      display: flex;
-      justify-content: center;
-    }
-  
-    /*footer*/
-    footer div.social_media_redes{
-      margin-bottom: 5px;
-    }
-  
-    footer div.social_media_redes p{
-      height: 23px;
-      text-align: center;
-    }
-  
-    footer div.central_footer{
-      flex-direction: column!important;
-    }
-  
-    footer div.footerUno{
-      display: block!important;
-    }
-  
-    footer div.footerUno p{
-      width: 100%!important;
     }
 
     div.landing_seccion div.header_img div.titulo{

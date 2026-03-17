@@ -1,36 +1,52 @@
-<footer class="footer col-12 row">
-  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 social_media_redes">
-    <p class="textlog">Siguenos en nuestras redes sociales</p>
-    <p style="cursor:pointer;" class="tlog"><i class="fa-brands fa-instagram"></i> Siguenos en instagram</p>
-    <p style="cursor:pointer;" class="tlog"><i class="fa-brands fa-facebook"></i> Siguenos en facebook</p>
-    <p style="cursor:pointer;" class="tlog"><i class="fa-brands fa-x-twitter"></i> Siguenos en x-twitter</p>
-    <p style="cursor:pointer;" class="tlog"><i class="fa-brands fa-youtube"></i> Suscribete nuestro canal</p>
-  </div>
-  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 social_media_redes">
-    <p class="textlog"><i class="fa-solid fa-square-phone"></i> Telefonos de contacto</p>
-    <p style="cursor:pointer;" class="tlog"><i class="fa-solid fa-phone"></i> +52 (59) 7115 9152</p>
-    <p style="cursor:pointer;" class="tlog"><i class="fa-solid fa-phone"></i> +52 (55) 9000 8017</p>
-  </div>
-  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 social_media_redes">
-    <p class="textlog"><i class="fa-solid fa-envelope"></i> Correos de contacto</p>
-    <p style="cursor:pointer;" class="tlog">info&#x40;sos-mexico.com.mx</p>
-  </div>
-  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 social_media_redes">
-    <p class="textlog">Nuestra ubicaci&oacute;n</p>
-    <p style="height: auto;" class="tlog">Insurgentes  No. 9 Int. 202, Colonia centro</p>
-    <p style="height: auto;" class="tlog">Av. 20 de Noviembre 53b, Int 101 Amecameca, C.P. 56903, Estado de M&eacute;xico, M&eacute;xico</p>
-    <p style="height: auto;" class="tlog">Montecito No. 30, Piso 22, Oficina 25, Colonia n&aacute;poles Delegaci&oacute;n Benito Ju&aacute;rez, CDMX C.P. 03810</p>
-  </div>
+<footer class="footer_main_home">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h3 class="section-title">Siguenos</h3>
+        <div class="social-links">
+          <a class="instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a class="facebook" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a class="twitter" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a class="youtube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
 
-  <div class="col-12 row" style="padding: 0;">
-    <div class="col-12 col-sm-3 col-md-3 col-lg-3 col-xl-3 col-xxl-3"></div>
-    <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 col-xxl-6 central_footer row">
-      <p style="cursor:pointer;" class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3 col-xxl-3 textlog modal-trigger" href="#modalTerminosUso">Terminos de uso</p>
-      <p style="cursor:pointer;" class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3 col-xxl-3 textlog modal-trigger" href="#modalavisoPrivacidad">Aviso de privacidad</p>
-      <p style="cursor:pointer;" class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3 col-xxl-3 textlog modal-trigger" href="#modalAlertaFraudes">Alerta de fraudes</p>
-      <p class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3 col-xxl-3 textlog">Visitas: {{visitasTotal}}</p>
+      <div class="footer-section">
+        <h4 class="section-title">Tel&eacute;fonos de contacto</h4>
+        <div class="contact-item">
+          <i class="fa-solid fa-phone"></i>
+          <div>
+            <span>+52 (55) 9000 8017 <strong>(CDMX)</strong></span><br>
+            <span>+52 (59) 7115 9152 <strong>(Edomex)</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4 class="section-title">Correo de contacto</h4>
+        <div class="contact-item">
+          <i class="fa-solid fa-envelope"></i>
+          <span>info@sos-mexico.com.mx</span>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4 class="section-title">Contamos con oficinas en:</h4>
+        <p class="location-item"><i class="fa-solid fa-location-dot"></i> Ciudad de México</p>
+        <p class="location-item"><i class="fa-solid fa-location-dot"></i> Estado de México</p>
+        <p class="location-item">Atención a distancia en toda la República y en el Extranjero.</p>
+      </div>
     </div>
-    <div class="col-12 col-sm-3 col-md-3 col-lg-3 col-xl-3 col-xxl-3"></div>
+
+    <div class="footer-bottom">
+      <div class="legal-links">
+        <a class="modal-trigger" href="#modalTerminosUso">Términos</a>
+        <a class="modal-trigger" href="#modalavisoPrivacidad">Privacidad</a>
+        <a class="modal-trigger alert-fraud" href="#modalAlertaFraudes">Alerta de Fraudes</a>
+      </div>
+      <div class="footer-stats">
+        <span class="visitas-badge">Visitas: {{visitasTotal}}</span>
+      </div>
+    </div>
   </div>
-  <div class="col-12"></div>
 </footer>

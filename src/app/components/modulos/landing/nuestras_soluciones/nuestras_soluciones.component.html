@@ -6,26 +6,17 @@
   <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-9 col-xxl-9"
     style="display: flex;flex-wrap: wrap;justify-content: center;">
     <div class="col-12 row">
-      <p class="grey-text text-darken-3 lighten-3" style="margin: 0!important;"><strong
-          style="font-size:15px;">SOS-M&Eacute;XICO</strong> ofrece a nuestros clientes una serie de soluciones que
-        indudablemente se ajustan a tu negocio.</p>
-      <p class="grey-text text-darken-3 lighten-3" style="margin: 0!important;">Somos una <strong
-          style="font-size:15px;">firma de profesionistas y profesionales</strong> relacionados con temas de negocios.
+      <p class="grey-text text-darken-3 lighten-3" style="margin: 0!important;">Soluciones Oportunas Simples G&A (“<strong style="font-size:15px;">SOS-M&Eacute;XICO</strong>”) es una firma de profesionistas, integrada por Contadores, Abogados, Administradores, Ingenieros y otros profesionistas, quienes en conjunto ofrecen soluciones integrales con el principal objeto de cuidar, blindar y proteger el patrimonio de sus clientes y apoyándolos a alcanzar sus objetivos.
       </p>
-      <p class="grey-text text-darken-3 lighten-3" style="margin: 0!important;">Ayudamos a nuestros clientes a dar
-        <strong style="font-size:15px;">pasos seguros</strong> para que alcancen satisfactoriamente sus objetivos.</p>
-      <p class="grey-text text-darken-3 lighten-3" style="margin: 0!important;">Los ejes principales de nuestras
-        soluciones son los siguientes:</p>
+      <p class="grey-text text-darken-3 lighten-3" style="margin: 0!important;">Nuestras principales soluciones son las siguientes:</p>
     </div>
 
     <div class="col-12 row">
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 card-wrapper"
-        [class.is-expanded]="expan_adm_ded">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 card-wrapper" [class.is-expanded]="expan_adm_ded">
         <p-card class="solucion-card" (click)="expan_adm_ded = !expan_adm_ded">
           <ng-template #header>
             <div class="image-container">
-              <img ngSrc="./assets/images/soluciones/sol_adm.png" width="800" height="400" class="main-card-img"
-                [style]="expan_adm_ded ? 'border-radius: 8px 8px 0 0;' : 'border-radius: 8px;'">
+              <img ngSrc="./assets/images/soluciones/sol_adm.png" width="800" height="400" class="main-card-img" [style]="expan_adm_ded ? 'border-radius: 8px 8px 0 0;' : 'border-radius: 8px;'">
               <div class="close-icon" *ngIf="expan_adm_ded"><i class="fa-solid fa-xmark"></i></div>
             </div>
           </ng-template>
@@ -37,50 +28,21 @@
           </ng-template>
 
           <div class="card-content-scrollable" *ngIf="expan_adm_ded">
-            <p class="intro-text">Con esta soluci&oacute;n, creamos sinergia en tiempo real con las &aacute;reas del
-              negocio de nuestros clientes,
-              con la finalidad de maximizar los recursos humanos y materiales, logrando que sus actividades sean lo
-              m&aacute;s eficaces y eficientes durante el desarrollo de las etapas de
-              Planeaci&oacute;n, Organizaci&oacute;n, Direcci&oacute;n y Control.</p>
-
-            <p class="intro-text">Coadyudamos principalmente con las &aacute;reas administrativas, de las cuales emerge
-              de la administraci&oacute;n de un negocio y son las siguientes:</p>
-            <ol type="1" class="corp-list">
-              <li>Ventas</li>
-              <li>Cuentas por Cobrar</li>
-              <li>Compras</li>
-              <li>Cuentas por Pagar</li>
-              <li>Finanzas</li>
-              <li>Tesorer&iacute;a</li>
-              <li>Valor Humano</li>
-              <li>Contabilidad</li>
-            </ol>
-            <p class="final-text">Contamos con la experiencia profesional para ayudar a nuestros clientes a coordinar y
-              dar soluciones en estas
-              &aacute;reas, y que todas estas actividades sean reflejadas en el sistema que tengan implementado o
-              est&eacute;n implementando. Tambi&eacute;n es de mencionarse que tenemos
-              la opci&oacute;n de ofrecer nuestra gran herramienta denominada <strong>"Sistema de Sinergia Integral
-                Corporativa"</strong> tambi&eacute;n conocida como <strong>"SSIC"</strong>
-              y que est&aacute; diseñada especialmente para atender oportunamente estas &aacute;reas y con ello ayudar a
-              tomar las mejores decisiones de una forma simple.
-              Si deseas conocer m&aacute;s sobre esta gran herramienta, dirigete al menu principal y selecciona la
-              opci&oacute;n <strong>"{{'contact_us' | translate}}"</strong>.</p>
-            <!--<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum 10.</p>-->
+            <p class="intro-text">Creamos sinergia administrativa con nuestros clientes y sus operaciones comerciales.</p>
+            <p class="intro-text">Con esta solución, nuestro equipo alcanza una adecuada comunicación con nuestros clientes y así se logra obtener reportes 
+              administrativos oportunos que le ayudaran a alcanzar sus principales objetivos comerciales.</p>
+            <p class="intro-text">La principal forma de trabajo atiende a dos vertientes. La primera es utilizando los sistemas actuales, o los que el cliente considera confiables, 
+              ajustando los procesos administrativos y la operación del negocio para crear una sinergia entre nuestro cliente y nuestro equipo.</p>
+            <p class="intro-text">Y la segunda vertiente que ayuda oportunamente a crear una planeación, organización, dirección y control es, a través de nuestra herramienta digital 
+              que hemos desarrollado durante estos años de experiencia y que hemos denominado “Sistema Integral de Sinergia Corporativa” (“SSIC”) cuyo objetivo principal es el facilitar 
+              los registros administrativos y facilitar la comunicación y organización entre nuestro cliente y su equipo con el de SOS-MÉXICO, permitiendo en ello trabajar en 
+              tiempo real y reducir considerablemente costos, tiempos y riesgos durante la marcha del negocio.</p>
+            <p class="intro-text">Si quiere conocer más sobre nuestra herramienta “SSIC”, lo invitamos a dar clic en la siguiente liga: <strong>"Inicia Sesión"</strong></p>
           </div>
         </p-card>
         <div class="card-overlay" (click)="expan_adm_ded = false" *ngIf="expan_adm_ded"></div>
       </div>
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 card-wrapper"
-        [class.is-expanded]="expan_con_ded">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 card-wrapper" [class.is-expanded]="expan_con_ded">
         <p-card class="solucion-card" (click)="expan_con_ded = !expan_con_ded">
           <ng-template #header>
             <div class="image-container">
@@ -135,8 +97,7 @@
         </p-card>
         <div class="card-overlay" (click)="expan_con_ded = false" *ngIf="expan_con_ded"></div>
       </div>
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 card-wrapper"
-        [class.is-expanded]="expan_fis_ded">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 card-wrapper" [class.is-expanded]="expan_fis_ded">
         <p-card class="solucion-card" (click)="expan_fis_ded = !expan_fis_ded">
           <ng-template #header>
             <div class="image-container">
@@ -194,8 +155,7 @@
         </p-card>
         <div class="card-overlay" (click)="expan_fis_ded = false" *ngIf="expan_fis_ded"></div>
       </div>
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 card-wrapper"
-        [class.is-expanded]="expan_leg_ded">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 card-wrapper" [class.is-expanded]="expan_leg_ded">
         <p-card class="solucion-card" (click)="expan_leg_ded = !expan_leg_ded">
           <ng-template #header>
             <div class="image-container">
@@ -233,8 +193,7 @@
         </p-card>
         <div class="card-overlay" (click)="expan_leg_ded = false" *ngIf="expan_leg_ded"></div>
       </div>
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 card-wrapper"
-        [class.is-expanded]="expan_cex_ded">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 card-wrapper" [class.is-expanded]="expan_cex_ded">
         <p-card class="solucion-card" (click)="expan_cex_ded = !expan_cex_ded">
           <ng-template #header>
             <div class="image-container">
@@ -271,8 +230,7 @@
         </p-card>
         <div class="card-overlay" (click)="expan_cex_ded = false" *ngIf="expan_cex_ded"></div>
       </div>
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 card-wrapper"
-        [class.is-expanded]="expan_cor_ded">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 card-wrapper" [class.is-expanded]="expan_cor_ded">
         <p-card class="solucion-card" (click)="expan_cor_ded = !expan_cor_ded">
           <ng-template #header>
             <div class="image-container">
@@ -314,8 +272,7 @@
         </p-card>
         <div class="card-overlay" (click)="expan_cor_ded = false" *ngIf="expan_cor_ded"></div>
       </div>
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 card-wrapper"
-        [class.is-expanded]="expan_aud_ded">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 card-wrapper" [class.is-expanded]="expan_aud_ded">
         <p-card class="solucion-card" (click)="expan_aud_ded = !expan_aud_ded">
           <ng-template #header>
             <div class="image-container">
@@ -394,8 +351,7 @@
         </p-card>
         <div class="card-overlay" (click)="expan_aud_ded = false" *ngIf="expan_aud_ded"></div>
       </div>
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 card-wrapper"
-        [class.is-expanded]="expan_dhd_ded">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 card-wrapper" [class.is-expanded]="expan_dhd_ded">
         <p-card class="solucion-card" (click)="expan_dhd_ded = !expan_dhd_ded">
           <ng-template #header>
             <div class="image-container">

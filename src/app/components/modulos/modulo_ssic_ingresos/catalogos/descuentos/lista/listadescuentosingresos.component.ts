@@ -24,7 +24,6 @@ import { TranslateService } from '@ngx-translate/core';
     '../../../../../../styles/input_group.css',
     '../../../../../../styles/file_input.css',
     '../../../../../../styles/buttons.css',
-    '../../../../../../styles/footer.css',
     '../../../../../../styles/modals.css',
     '../../../../../../styles/cabecera.css',
     '../../../../../../styles/cards.css',
@@ -35,7 +34,6 @@ import { TranslateService } from '@ngx-translate/core';
     '../../../../../../styles/buscador.css',
     '../../../../../../styles/radioButtons.css',
     '../../../../../../styles/paginador.css',
-
     '../../../../../../styles/loading.css',
     '../../../../../../styles/navegador.css',
     '../../../../../../styles/listas_ps.css',

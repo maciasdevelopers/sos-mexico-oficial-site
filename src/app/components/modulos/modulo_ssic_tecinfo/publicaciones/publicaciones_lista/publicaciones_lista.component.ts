@@ -22,7 +22,6 @@ import Swal from 'sweetalert2';
     '../../../../../styles/dropdown.css',
     '../../../../../styles/tabs.css',
     '../../../../../styles/buttons.css',
-    '../../../../../styles/footer.css',
     '../../../../../styles/modals.css',
     '../../../../../styles/cabecera.css',
     '../../../../../styles/cards.css',

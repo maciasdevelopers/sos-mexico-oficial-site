@@ -15,7 +15,6 @@ import { EstablecimientosService } from '../../../../../servicios/establecimient
     '../../../../../styles/datatable.css',
     '../../../../../styles/input_group.css',
     '../../../../../styles/buttons.css',
-    '../../../../../styles/footer.css',
     '../../../../../styles/modals.css',
     '../../../../../styles/proveedores.css',
     '../../../../../styles/collapsible.css',

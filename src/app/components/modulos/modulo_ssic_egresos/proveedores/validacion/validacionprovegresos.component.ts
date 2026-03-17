@@ -27,12 +27,10 @@ import { TranslateService } from '@ngx-translate/core';
   standalone:false,
   styleUrls: [
     '../../../../../styles/listas_ps.css',
-    //'../../../../../styles/datatable.css',
     '../../../../../styles/datatable.css',
     '../../../../../styles/tabs.css',
     '../../../../../styles/input_group.css',
     '../../../../../styles/buttons.css',
-    '../../../../../styles/footer.css',
     '../../../../../styles/modals.css',
     '../../../../../styles/cabecera.css',
     '../../../../../styles/clientes.css',

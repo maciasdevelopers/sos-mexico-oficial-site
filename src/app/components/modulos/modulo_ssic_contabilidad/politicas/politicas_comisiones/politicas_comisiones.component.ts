@@ -22,7 +22,6 @@ import xmlFormat from 'xml-formatter';
     '../../../../../styles/datatable.css',
     '../../../../../styles/input_group.css',
     '../../../../../styles/buttons.css',
-    '../../../../../styles/footer.css',
     '../../../../../styles/modals.css',
     '../../../../../styles/clientes.css',
     '../../../../../styles/collapsible.css',

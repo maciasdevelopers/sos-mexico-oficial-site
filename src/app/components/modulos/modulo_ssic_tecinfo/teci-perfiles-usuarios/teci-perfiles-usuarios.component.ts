@@ -24,7 +24,6 @@ import { UsuariosService } from '../../../../servicios/serv_user.service';
     '../../../../styles/dropdown.css',
     '../../../../styles/tabs.css',
     '../../../../styles/buttons.css',
-    '../../../../styles/footer.css',
     '../../../../styles/modals.css',
     '../../../../styles/cabecera.css',
     '../../../../styles/cards.css',

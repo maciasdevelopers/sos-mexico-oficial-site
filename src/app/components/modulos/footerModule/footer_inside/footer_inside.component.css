@@ -1,71 +1,109 @@
-footer{
-  background-color: rgba(211, 211, 211, 0.9);
-  background-color: #363553;
-  min-height: 30px;
-  height: auto;
-  width: 100%;
-  margin: 0;
-  padding: 15px;
+.footer_main_home {
+  background: linear-gradient(135deg, rgba(26, 42, 58, 0.98) 0%, rgba(15, 23, 42, 1) 100%);
+  color: #f8fafc;
+  padding: 50px 20px 30px 20px;
+  font-family: 'Inter', sans-serif;
 }
 
-footer p{margin: 0!important;color: #e7e7ea;}
-
-footer div.social_media_redes p{
-  height: 23px;
-  text-align: justify;
+.footer-container {
+  max-width: 1800px;
+  margin: 0 auto;
 }
 
-footer div.social_media_redes p i{
-  border-radius: 50%;
-  width: 20px;
-  height: 20px;
-  text-align: center;
-  line-height: 20px;
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 40px;
 }
 
-footer div.social_media_redes p i.fa-instagram{
-  background: linear-gradient(to right,#833ab4,#fd1d1d,#fcb045);
+/* Títulos */
+.footer-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  background: linear-gradient(90deg, #fff, #94a3b8);
+  -webkit-text-fill-color: transparent;
 }
 
-footer div.social_media_redes p i.fa-facebook{
-  background-color: #4267B2;
+.section-title {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #64748b;
+  margin-bottom: 20px;
 }
 
-footer div.social_media_redes p i.fa-x-twitter{
-  background: linear-gradient(to right,#1DA1F2,#009ffc);
+/* Items de contacto */
+.contact-item, .location-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+  color: #cbd5e1;
 }
 
-footer div.social_media_redes p i.fa-youtube{
-  background: linear-gradient(to right, #e52d27,#b31217);
+.contact-item i, .location-item i {
+  color: #38bdf8; /* Azul brillante para iconos */
 }
 
-footer div.central_footer{
+/* Redes Sociales */
+.social-links {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.social-links a {
+  font-size: 1.2rem;
+  color: #94a3b8;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.social-links a:hover {transform: translateY(-3px);}
+.social-links a.instagram:hover {color: #833ab4;}
+.social-links a.facebook:hover {color: #4267b2;}
+.social-links a.twitter:hover {color: #009ffc;}
+.social-links a.youtube:hover {color: #b31217;}
+
+/* Parte Inferior */
+.footer-bottom {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
   flex-wrap: wrap;
-  flex-direction: row;
+  gap: 20px;
 }
 
-footer p{
-  margin: 0;
-  text-align: center;
-  color: #e7e7ea;
-  font-size: 13px !important;
-  font-family: roboto_bold;
-  text-transform: inherit;
+.legal-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.85rem;
+  margin-right: 25px;
+  transition: color 0.2s;
 }
 
-footer div.footerDos{
-  display: flex;
-  justify-content: flex-end;
+.legal-links a:hover { color: #fff; }
+
+.alert-fraud {
+  color: #f87171 !important; /* Rojo suave */
+  font-weight: 600;
 }
 
-footer div.footerDos p{
-  margin: 0;
-  height: 30px;
-  line-height: 30px;
-  width: 10%;
-  text-align: center;
-  color: #353535;
-  font-family: fontAwesome;
+.visitas-badge {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .footer-bottom { justify-content: center; text-align: center; }
 }

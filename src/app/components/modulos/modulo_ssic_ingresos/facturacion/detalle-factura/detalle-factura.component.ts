@@ -30,7 +30,6 @@ declare var zxcvbn: any;
     '../../../../../styles/datatable.css',
     '../../../../../styles/input_group.css',
     '../../../../../styles/buttons.css',
-    '../../../../../styles/footer.css',
     '../../../../../styles/modals.css',
     '../../../../../styles/modalFixed.css',
     '../../../../../styles/cabecera.css',

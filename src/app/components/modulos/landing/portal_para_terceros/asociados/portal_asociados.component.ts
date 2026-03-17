@@ -39,7 +39,6 @@ import { CountryISO } from "ngx-material-intl-tel-input";
     '../../../../../styles/tabs.css',
     '../../../../../styles/file_input.css',
     '../../../../../styles/buttons.css',
-    '../../../../../styles/footer.css',
     '../../../../../styles/modals.css',
     '../../../../../styles/cabecera.css',
     '../../../../../styles/cards.css',

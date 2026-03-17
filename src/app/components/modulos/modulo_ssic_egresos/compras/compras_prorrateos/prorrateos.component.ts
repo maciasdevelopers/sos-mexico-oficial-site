@@ -23,7 +23,6 @@ import { ComunicacionInternaService } from '../../../../../servicios/comunicacio
     '../../../../../styles/input_group.css',
     '../../../../../styles/file_input.css',
     '../../../../../styles/buttons.css',
-    '../../../../../styles/footer.css',
     '../../../../../styles/modals.css',
     '../../../../../styles/cabecera.css',
     '../../../../../styles/cards.css',
