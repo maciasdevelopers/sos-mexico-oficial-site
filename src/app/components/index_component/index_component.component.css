@@ -17,7 +17,7 @@ p.intro_indicadores{
 	border-radius: 20px;
 }
 
-.publicacion_complete .pub_titulo{
+.publicacion_complete span.p-dialog-title{
 	min-height: 30px;
 	display: flex;
 	justify-content: start;

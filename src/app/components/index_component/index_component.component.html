@@ -76,7 +76,7 @@
               <span class="card-title news-category">{{post.encabezado}}</span>
               <div class="inside">
                 <p style="color: dimgray;">{{post.resena}}</p>
-                <a class="btn btn_extend bg-white" (click)="ver_desglose_pub_completa(post.token_publicacion);"><i class="fa-solid fa-eye"></i>&nbsp;Ver publicaci&oacute;n completa</a>
+                <a class="btn btn_extend bg-white" (click)="ver_desglose_pub_completa(post);"><i class="fa-solid fa-eye"></i>&nbsp;Ver publicaci&oacute;n completa</a>
               </div>
             </div>
           </div>
@@ -89,7 +89,7 @@
     <app_nuestras_soluciones style="display: flex;justify-content: center;"></app_nuestras_soluciones>
   </section>
 
-  <section id="registrossic" class="split-layout">
+  <section id="registrossic" class="split-layout" style="display: flex;justify-content: center;">
     <div class="split-left">
       <div class="split-content">
         <div class="col-12">
@@ -188,14 +188,10 @@
 
 <app-footer-inside></app-footer-inside>
 
-<p-dialog class="publicacion_complete" [(visible)]="view_publicacion_window" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+<p-dialog [header]="publicacion_encabezado" class="publicacion_complete" [(visible)]="view_publicacion_window" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
   @for (pubDesg of publicacion_completa_desglose; track $index) {
-    <p class="pub_titulo">
-      {{pubDesg.encabezado}}
-    </p>
-    <p class="pub_resena">
-      {{pubDesg.resena}}
-    </p>
+    <!--<p class="pub_titulo">{{pubDesg.encabezado}}</p>-->
+    <p class="pub_resena">{{pubDesg.resena}}</p>
     <div class="col-12 desglose">
       @for (content of pubDesg.contenido; track $index) {
         <p class="pub_subtitulo">{{content.subtitulo}}</p>

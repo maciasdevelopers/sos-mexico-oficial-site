@@ -75,6 +75,7 @@ export class RaizComponent implements OnInit{
   publicaciones_lista:any = [];
   public view_publicacion_window:boolean = false;
   publicacion_completa_desglose:any = [];
+  public publicacion_encabezado:string = '';
   arrayDetallePublicaciones:any = [];
   //login
   //public show_pass_reset:boolean = false;
@@ -94,7 +95,7 @@ export class RaizComponent implements OnInit{
     this.fondoLoginSistemas = "background-image: url('../assets/images/modals/modal_login.png')!important;";
     translate.setDefaultLang('en');
     translate.use('es');
-    this.header_login_window = "login_header";
+    this.header_login_window = "access_ssic";
   }
 
   ngOnInit(): void {
@@ -167,12 +168,13 @@ export class RaizComponent implements OnInit{
     );
   }
 
-  ver_desglose_pub_completa(token_publicacion:any){
-    this.publicacionServ.publicacionCompleta(token_publicacion).subscribe(
+  ver_desglose_pub_completa(pub:any){
+    this.publicacionServ.publicacionCompleta(pub.token_publicacion).subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {
           this.publicacion_completa_desglose = response.publicacion;
+          this.publicacion_encabezado = pub.encabezado;
           this.view_publicacion_window = true;
           this.cd.detectChanges();
         }

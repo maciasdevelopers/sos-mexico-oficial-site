@@ -284,7 +284,7 @@ export class LoginComponent implements OnInit {
 
   openResetPassBool(boolean: any) {
     this.show_pass_reset = boolean == true ? true : false;
-    this.relInterna.mensajeLoginUser(boolean ? "pass_reset" : "login_header");
+    this.relInterna.mensajeLoginUser(boolean ? "pass_reset" : "access_ssic");
   }
 
 

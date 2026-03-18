@@ -67,7 +67,7 @@ export class DevolucionproductosproveedorComponent implements OnInit{
   }
 
   listaGencompras(){
-    this._comprServ.listaComprasAllRegistros().subscribe(
+    this._comprServ.listaGeneralCompras('all_partidas','','').subscribe(
       response => {
         if (response.status == 'success') {
           console.log(response);

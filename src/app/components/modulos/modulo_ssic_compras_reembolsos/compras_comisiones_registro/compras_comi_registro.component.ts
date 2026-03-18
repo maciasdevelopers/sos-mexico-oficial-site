@@ -7,8 +7,6 @@ import { DireccionesService } from "../../../../servicios/ssic/direcciones.servi
 import { MonedasService } from "../../../../servicios/monedas.service";
 import { TranslateService } from '@ngx-translate/core';
 import Swal from "sweetalert2";
-// To use Html5Qrcode (more info below)
-//<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
 import { SessionContextService } from '../../../../servicios/session-context';
 declare var zxcvbn: any;

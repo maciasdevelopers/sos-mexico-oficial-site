@@ -1,4 +1,4 @@
-import { Component,OnInit, ElementRef, Renderer2, ViewChild, Input, ChangeDetectorRef } from '@angular/core';
+import { Component,OnInit, ElementRef, Renderer2, ViewChild, Input, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ComprasServService } from '../../../../../servicios/ssic/compras-serv.service';
 import Swal from 'sweetalert2';
@@ -9,6 +9,7 @@ import { FormBuilder, FormGroup, NgForm } from '@angular/forms';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { EstablecimientosService } from '../../../../../servicios/establecimientos';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app_interno_egresos_sequimiento_compras',
@@ -41,7 +42,7 @@ import { EstablecimientosService } from '../../../../../servicios/establecimient
   ],
   //providers: [RequisicionesService,ServClientesService]
 })
-export class SeguimientoComprasComponent implements OnInit {
+export class SeguimientoComprasComponent implements OnInit, OnDestroy {
   public usuario: Usuarios;
 
   //establecimientos
@@ -51,7 +52,7 @@ export class SeguimientoComprasComponent implements OnInit {
   searchComprasGeneral:any = [];
   arrayComprasGeneral:any = [];
   rangoPeriodoCompras: Date[] | undefined;
-  indicadorComprasGeneral:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorComprasGeneral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
   @ViewChild('gralBuyList') gralBuyList!: NgForm;
 
   globalFilterValue: string = '';
@@ -114,6 +115,8 @@ export class SeguimientoComprasComponent implements OnInit {
   //notas de crédito
   notaForm:FormGroup;
   
+  private destruir$ = new Subject<void>();
+
   constructor(
     private validator:ValidatorServService,
     private _comprServ: ComprasServService,
@@ -173,7 +176,7 @@ export class SeguimientoComprasComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.lista_general_compras('este_mes');
+    this.lista_general_compras('hoy');
     //this.listaComprasPorAtuth();
     //this.listaComprasAutorizadas();
     //this.listaComprasPagadas();
@@ -283,37 +286,43 @@ export class SeguimientoComprasComponent implements OnInit {
     )
   }
 
+  cargar_lista_compras() {
+    this.lista_general_compras(this.indicadorComprasGeneral);
+  }
+
   //registro general de compras realizadas
 
-  lista_general_compras(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
-    console.log(filtro);
+  lista_general_compras(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
     this.indicadorComprasGeneral = filtro;
-    this.loading = true; // Recomendado activar loading
-    switch (this.indicadorComprasGeneral) {
-      case "este_mes":
-        this._comprServ.listaComprasEsteMes().subscribe({
-          next: (response) => this.procesarRespuesta(response),
-          error: (err) => this.manejarError(err)
-        });
-        break;
-      case "mes_anterior":
-        this._comprServ.listaComprasMesAnterior().subscribe({
-          next: (response) => this.procesarRespuesta(response),
-          error: (err) => this.manejarError(err)
-        });
-        break;
-      case "otras_fechas":
-        this.changeComprasPeriodos();
-        break;
-      case "all_partidas":
-        this._comprServ.listaComprasAllRegistros().subscribe({
-          next: (response) => this.procesarRespuesta(response),
-          error: (err) => this.manejarError(err)
-        });
-        break;
-      default:
-        break;
-    }
+    let periodo_inicio = '';
+    let periodo_fin = '';
+    this.loading = true;
+   
+   if (filtro == 'otras_fechas') {
+     var buy_otras_fechas = document.getElementById("buy_otras_fechas");
+     if (this.rangoPeriodoCompras && this.rangoPeriodoCompras.length === 2) {
+       const fechaInicio = this.rangoPeriodoCompras[0];
+       const fechaFin = this.rangoPeriodoCompras[1];
+       const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+       const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+       if (validacionInicio && validacionFin) {
+         periodo_inicio = fechaInicio.toISOString().split('T')[0];
+         periodo_fin = fechaFin.toISOString().split('T')[0];
+         this.validator.correctoInputRow(buy_otras_fechas);
+       } else {
+         this.validator.errorInputRow(buy_otras_fechas);
+         return;
+       }
+     } else {
+       this.validator.errorInputRow(buy_otras_fechas);
+       return;
+     }
+   }
+
+   this._comprServ.listaGeneralCompras(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+     next: (response) => this.procesarRespuesta(response),
+     error: (err) => this.manejarError(err)
+   });
   }
 
   private procesarRespuesta(response: any) {
@@ -330,36 +339,6 @@ export class SeguimientoComprasComponent implements OnInit {
     this.loading = false;
     console.error('Error al cargar compras:', error);
     this.arrayComprasGeneral = [];
-  }
-
-  cargar_lista_compras() {
-    this.lista_general_compras(this.indicadorComprasGeneral);
-  }
-
-  changeComprasPeriodos(){
-    var buy_otras_fechas = document.getElementById("buy_otras_fechas");
-    if (this.rangoPeriodoCompras && this.rangoPeriodoCompras[1]) {
-      const fechaInicio = this.rangoPeriodoCompras[0];
-      const fechaFin = this.rangoPeriodoCompras[1];
-      const data_fecha_inicio = fechaInicio.toISOString().split('T')[0];
-      const data_fecha_fin = fechaFin.toISOString().split('T')[0];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(data_fecha_inicio);
-      const validacionFin = fechaFin && this.validator.filtroFecha(data_fecha_fin);
-      if (validacionInicio && validacionFin) {
-        // Convertimos las fechas a formato yyyy-mm-dd
-        console.log("periodo_inicio "+data_fecha_inicio+" periodo_fin "+data_fecha_fin);
-        this._comprServ.listaComprasPeriodoFechas(data_fecha_inicio,data_fecha_fin).subscribe({
-          next: (response) => this.procesarRespuesta(response),
-          error: (err) => this.manejarError(err)
-        });
-      } else {
-        this.loading = false;
-        this.validator.errorInputRow(buy_otras_fechas);
-      }
-    } else {
-      this.loading = false;
-      this.validator.errorInputRow(buy_otras_fechas);
-    }
   }
 
   descarga_excel_compras(){
@@ -1055,5 +1034,10 @@ export class SeguimientoComprasComponent implements OnInit {
         )
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

@@ -64,13 +64,19 @@ nav.index_navbar li button{
   cursor: default;
 }
 
+nav.index_navbar li a{
+  font-size: 0.9rem!important;
+  text-transform: initial;
+  letter-spacing: 1px;
+  color: #64748b;
+}
+
 nav.index_navbar li a:hover,
 nav.index_navbar li a.active,
 nav.index_navbar li button:hover,
 nav.index_navbar li button.active{
-  font-weight: bold;
   border: none;
-  color: #d3d3d3!important;
+  color: #c0a16b!important;
 }
 
 nav.index_navbar li a.disabledView{

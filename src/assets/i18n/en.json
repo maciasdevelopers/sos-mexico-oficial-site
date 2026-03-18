@@ -318,6 +318,7 @@
   "yes_cancel_venta": "Yes, cancel sale",
   "login_header": "Sign in",
   "back_login_header": "Back to sign in",
+  "access_ssic": "Access",
   "login_username": "username",
   "login_username_error": "username invalid",
   "login_code_access": "Access code",

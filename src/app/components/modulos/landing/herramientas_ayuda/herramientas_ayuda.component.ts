@@ -78,6 +78,7 @@ export class HerramientasAyudaComponent implements OnInit {
       public retencion_total_view:string = '';
 
   //
+    public visible_visor_cfdi = false;
     public visible_calc_laborales = false;
     public visible_calc_act_recargos = false;
     public visible_calc_estimado_impuestos = false;
@@ -532,6 +533,7 @@ export class HerramientasAyudaComponent implements OnInit {
         );
     }
 //
+  verDialogVisorCFDI() {this.visible_visor_cfdi = true;}
   verDialogCalcLab() {this.visible_calc_laborales = true;}
   verDialogCalcRecargos() {this.visible_calc_act_recargos = true;}
   verDialogCalcEstImpuestos() {this.visible_calc_estimado_impuestos = true;}

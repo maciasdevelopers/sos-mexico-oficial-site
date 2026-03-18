@@ -105,7 +105,7 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit, OnDest
     public tokenComision:any = "";
     public comi_viewModal:boolean = false;
 
-  private destruir$ = new Subject<void>();
+    private destruir$ = new Subject<void>();
 
   constructor(
     private sentinela:SentinelArkManager,

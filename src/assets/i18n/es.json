@@ -318,6 +318,7 @@
   "yes_cancel_venta": "Sí, cancelar venta",
   "login_header": "Iniciar sesión",
   "back_login_header": "Volver al inicio de sesión",
+  "access_ssic": "Acceder",
   "login_username": "Nombre de usuario",
   "login_username_error": "Nombre de usuario incorrecto",
   "login_code_access": "Código de acceso",

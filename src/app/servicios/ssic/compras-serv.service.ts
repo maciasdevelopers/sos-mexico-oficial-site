@@ -21,50 +21,15 @@ export class ComprasServService {
     this.url = global.urlApi;
   }
 
-  listaComprasEsteMes():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
+  listaGeneralCompras(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+    let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
     console.log(json);
-    let parametros = 'json='+json;
-    //egresos_compras_lista_GeneralCompras
-    return this._httpClient.post(this.url+'egresos_compras_lista_GeneralComprasEsteMes',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
-  }
-
-  listaComprasMesAnterior():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    //egresos_compras_lista_GeneralCompras
-    return this._httpClient.post(this.url+'egresos_compras_lista_GeneralComprasMesAnterior',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
-  }
-
-  listaComprasPeriodoFechas(periodo_inicio:any,periodo_fin:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
+      "periodo":filtro,
       "periodo_inicio":periodo_inicio,
       "periodo_fin":periodo_fin
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    //egresos_compras_lista_GeneralCompras
-    return this._httpClient.post(this.url+'egresos_compras_lista_GeneralComprasPeriodoFechas',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
-  }
-
-  listaComprasAllRegistros():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    //egresos_compras_lista_GeneralCompras
-    return this._httpClient.post(this.url+'egresos_compras_lista_GeneralComprasAllRegistros',parametros, {headers: headers}).pipe(
+    };
+    return this._httpClient.post(this.url+'egresos_compras_lista_GeneralCompras',data).pipe(
       catchError(this.handlerError)
     ); // enviar las peticiones ajax
   }

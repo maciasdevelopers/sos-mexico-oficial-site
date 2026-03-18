@@ -622,6 +622,19 @@ p-dialog,.p-dialog{
   color: #353535!important;
 }
 
+.publicacion_complete .p-dialog-header .p-dialog-title{
+	min-height: 30px;
+	display: flex;
+	justify-content: start;
+	align-items: center;
+	font-family: Roboto;
+	font-weight: 800;
+  font-size: 1.5rem;
+  color: #c0a16b!important;
+  margin-bottom: 25px;
+  text-transform: initial;
+}
+
 div.p-dialog-mask{
   background-color: rgba(0, 0, 0, 0.3);    
   z-index: 1000!important;
