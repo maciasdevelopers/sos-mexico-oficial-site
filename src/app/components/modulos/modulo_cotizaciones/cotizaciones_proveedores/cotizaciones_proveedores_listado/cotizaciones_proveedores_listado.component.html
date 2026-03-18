@@ -293,6 +293,7 @@
                       </p-tablist>
                       <p-tabpanels>
                         <p-tabpanel value="0">
+                          
                           <p-table #prvGralList [value]="list_proveedores_general" showGridlines [resizableColumns]="true"
                             columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
                             [globalFilterFields]="['token_cat_proveedores','folio','nombre','nombre_comercial','pais','rfc_generico','rfc_prov','tax_id_prov','cuenta_contable','autorizado','auth_fecha']">
