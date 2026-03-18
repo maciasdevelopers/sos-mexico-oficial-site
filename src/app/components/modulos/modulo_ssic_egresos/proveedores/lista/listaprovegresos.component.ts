@@ -1,11 +1,9 @@
-import { Component, OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { global } from '../../../../../servicios/global_ssic';
 import { InterfUmedida } from '../../../../../interfaces/interf-umedida';
-import { UniMedServService } from '../../../../../servicios/uni-med-serv.service';
 import { InterfPais } from '../../../../../interfaces/interf-pais';
-import { PaisService } from '../../../../../servicios/ssic/pais.service';
 import { ProveedoresService } from '../../../../../servicios/proveedores.service';
 import { DireccionesService } from '../../../../../servicios/ssic/direcciones.service';
 import { MonedasService } from '../../../../../servicios/monedas.service';
@@ -13,7 +11,6 @@ import { InterfPagoForma } from '../../../../../interfaces/interf-pago-forma';
 import { FormaPagoService } from '../../../../../servicios/ssic/forma-pago.service';
 import Swal from 'sweetalert2';
 import { DomSanitizer } from '@angular/platform-browser';
-import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
 import numeral from 'numeral';
 import { QRCodeComponent } from 'angularx-qrcode';
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
@@ -25,6 +22,7 @@ import { FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms'
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-interno-egresos-catalogos-proveedores-lista',
@@ -56,7 +54,7 @@ import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
   ]
 })
 
-export class ListaProvEgresosComponent implements OnInit {
+export class ListaProvEgresosComponent implements OnInit, OnDestroy {
   declare Instascan: any;
   options = {};
   public usuario: Usuarios;
@@ -67,10 +65,17 @@ export class ListaProvEgresosComponent implements OnInit {
   public validateQRcodeProv: boolean = false;
   arraybitacoraProv: any = [];
   list_proveedores_general: any = [];
+  indicador_proveedores_general:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  rango_periodo_proveedores_general: Date[] | undefined;
 
   list_proveedores_mx: any = [];
+  indicador_proveedores_mx:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  rango_periodo_proveedores_mx: Date[] | undefined;
 
   list_proveedores_ext: any = [];
+  indicador_proveedores_ext:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  rango_periodo_proveedores_ext: Date[] | undefined;
+
   arrayCatProvDeleted: any = [];
 
   provDetalleData: any = [];
@@ -158,22 +163,22 @@ export class ListaProvEgresosComponent implements OnInit {
   decision_para_reembolsos: boolean = false;
   email_para_reembolsos: string = "";
 
+  private destruir$ = new Subject<void>();
+
   constructor(
-    private renderer: Renderer2,
-    public validator: ValidatorServService,
-    public _medidasCat: UniMedServService,
+    private validator: ValidatorServService,
     private dirServ: DireccionesService,
-    public _pais: PaisService,
-    public _monedasServ: MonedasService,
-    public _fpago: FormaPagoService,
+    private monedasServ: MonedasService,
+    private formaPagoServ: FormaPagoService,
     private sanitizer: DomSanitizer,
-    public _provServ: ProveedoresService,
+    private proveedorServ: ProveedoresService,
     private translate: TranslateService,
-    private _regimen: RegimenFiscalService,
-    public encryptor: ServEncryptService,
+    private fiscalRegimenServ: RegimenFiscalService,
     private servXlsx: DescargaExcel,
     private relInterna: ComunicacionInternaService,
-    private fb: FormBuilder) {
+    private fb: FormBuilder,
+    private cd: ChangeDetectorRef
+  ) {
     this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.formPhone = this.fb.group({
@@ -184,9 +189,9 @@ export class ListaProvEgresosComponent implements OnInit {
   ngOnInit(): void {
     this.getRespuestaRegistroProveed();
     this.listaBitacoraProv();
-    this.lista_proveedores();
-    this.lista_proveedores_mx();
-    this.lista_proveedores_ext();
+    this.lista_proveedores('hoy');
+    this.lista_proveedores_mx('hoy');
+    this.lista_proveedores_ext('hoy');
     this.listaProveedoresDeleted();
     this.listFormaPago();
     this.listarMonedas();
@@ -201,23 +206,23 @@ export class ListaProvEgresosComponent implements OnInit {
         $('#windowProveedorRegistro').modal('hide');
         $('.modal-backdrop').remove();
         mensaje == "registro aprobado" ? this.listaBitacoraProv() : null;
-        mensaje == "registro aprobado" ? this.lista_proveedores() : null;
-        mensaje == "registro aprobado" ? this.lista_proveedores_mx() : null;
-        mensaje == "registro aprobado" ? this.lista_proveedores_ext() : null;
+        mensaje == "registro aprobado" ? this.lista_proveedores('hoy') : null;
+        mensaje == "registro aprobado" ? this.lista_proveedores_mx('hoy') : null;
+        mensaje == "registro aprobado" ? this.lista_proveedores_ext('hoy') : null;
         mensaje == "registro aprobado" ? this.listaProveedoresDeleted() : null;
       }
     );
   }
 
   listFormaPago() {
-    this._fpago.getformapago().subscribe((data: InterfPagoForma[]) => {
+    this.formaPagoServ.getformapago().subscribe((data: InterfPagoForma[]) => {
       this.listaFormasPagoIn = data;
       console.log(this.listaFormasPagoIn);
     })
   }
 
   reg_fiscal_all() {
-    this._regimen.getAllRegimenFiscal().subscribe((data) => {
+    this.fiscalRegimenServ.getAllRegimenFiscal().subscribe((data) => {
       if (data.status == 'success') {
         this.AllRegFisArray = data.listRegFisc;
       }
@@ -226,7 +231,7 @@ export class ListaProvEgresosComponent implements OnInit {
   }
 
   reg_fiscal_pf() {
-    this._regimen.getPfRegimenFiscal().subscribe((data) => {
+    this.fiscalRegimenServ.getPfRegimenFiscal().subscribe((data) => {
       if (data.status == 'success') {
         this.PfAllRegFisArray = data.listRegFisc;
       }
@@ -235,7 +240,7 @@ export class ListaProvEgresosComponent implements OnInit {
   }
 
   reg_fiscal_pm() {
-    this._regimen.getPmRegimenFiscal().subscribe((data) => {
+    this.fiscalRegimenServ.getPmRegimenFiscal().subscribe((data) => {
       if (data.status == 'success') {
         this.PmAllRegFisArray = data.listRegFisc;
       }
@@ -245,7 +250,7 @@ export class ListaProvEgresosComponent implements OnInit {
   }
 
   listaBitacoraProv() {
-    this._provServ.catalogoProveedoresBitacora().subscribe(
+    this.proveedorServ.catalogoProveedoresBitacora().subscribe(
       response => {
         if (response.status == 'success') {
           //this.arraybitacoraProv = response.bitacora;
@@ -257,52 +262,161 @@ export class ListaProvEgresosComponent implements OnInit {
     );
   }
 
-  lista_proveedores() {
-    this._provServ.catalogoProveedoresGeneral().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response)
-          response.proveedores.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
-          this.list_proveedores_general = response.proveedores;
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
+  recargar_lista_proveedores() {
+    this.lista_proveedores(this.indicador_proveedores_general);
   }
 
-  lista_proveedores_mx() {
-    this._provServ.catalogoProveedoresMX().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response);
-          response.proveedores.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
-          this.list_proveedores_mx = response.proveedores;
+  lista_proveedores(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicador_proveedores_general = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var prov_gral_otras_fechas = document.getElementById("prov_gral_otras_fechas");
+      if (this.rango_periodo_proveedores_general && this.rango_periodo_proveedores_general.length === 2) {
+        const fechaInicio = this.rango_periodo_proveedores_general[0];
+        const fechaFin = this.rango_periodo_proveedores_general[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(prov_gral_otras_fechas);
+        } else {
+          this.validator.errorInputRow(prov_gral_otras_fechas);
+          return;
         }
-      },
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(prov_gral_otras_fechas);
+        return;
       }
-    );
+    }
+
+    this.proveedorServ.catalogoProveedoresGeneral(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaGralProv(response),
+      error: (err) => this.manejarErrorGralProv(err)
+    });
+  }
+  
+  private procesarRespuestaGralProv(response: any) {
+    if (response.status === 'success') {
+      response.proveedores.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
+      this.list_proveedores_general = response.proveedores;
+      this.cd.detectChanges();
+    } else {
+      this.list_proveedores_general = [];
+    }
   }
 
-  lista_proveedores_ext() {
-    this._provServ.catalogoProveedoresExtranjeros().subscribe(
-      response => {
-        if (response.status == 'success') {
-          response.proveedores.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
-          this.list_proveedores_ext = response.proveedores;
+  private manejarErrorGralProv(error: any) {
+    console.error('Error al cargar la lista de proveedores:', error);
+    this.list_proveedores_general = [];
+  }
+
+  recargar_proveedores_mx() {
+    this.lista_proveedores_mx(this.indicador_proveedores_mx);
+  }
+
+  lista_proveedores_mx(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicador_proveedores_mx = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var mx_prov_otras_fechas = document.getElementById("mx_prov_otras_fechas");
+      if (this.rango_periodo_proveedores_mx && this.rango_periodo_proveedores_mx.length === 2) {
+        const fechaInicio = this.rango_periodo_proveedores_mx[0];
+        const fechaFin = this.rango_periodo_proveedores_mx[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(mx_prov_otras_fechas);
+        } else {
+          this.validator.errorInputRow(mx_prov_otras_fechas);
+          return;
         }
-      },
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(mx_prov_otras_fechas);
+        return;
       }
-    );
+    }
+
+    this.proveedorServ.catalogoProveedoresMX(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaMXPRVList(response),
+      error: (err) => this.manejarErrorMXPRVList(err)
+    });
+  }
+  
+  private procesarRespuestaMXPRVList(response: any) {
+    if (response.status === 'success') {
+      response.proveedores.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
+      this.list_proveedores_mx = response.proveedores;
+      this.cd.detectChanges();
+    } else {
+      this.list_proveedores_mx = [];
+    }
+  }
+
+  private manejarErrorMXPRVList(error: any) {
+    console.error('Error al cargar la lista reembolsos:', error);
+    this.list_proveedores_mx = [];
+  }
+
+  recargar_lista_proveedores_ext() {
+    this.lista_proveedores_ext(this.indicador_proveedores_ext);
+  }
+
+  lista_proveedores_ext(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicador_proveedores_ext = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var ext_prv_otras_fechas = document.getElementById("ext_prv_otras_fechas");
+      if (this.rango_periodo_proveedores_ext && this.rango_periodo_proveedores_ext.length === 2) {
+        const fechaInicio = this.rango_periodo_proveedores_ext[0];
+        const fechaFin = this.rango_periodo_proveedores_ext[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(ext_prv_otras_fechas);
+        } else {
+          this.validator.errorInputRow(ext_prv_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(ext_prv_otras_fechas);
+        return;
+      }
+    }
+
+    this.proveedorServ.catalogoProveedoresExtranjeros(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaEXTPRVList(response),
+      error: (err) => this.manejarErrorEXTPRVList(err)
+    });
+  }
+  
+  private procesarRespuestaEXTPRVList(response: any) {
+    if (response.status === 'success') {
+      response.proveedores.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
+      this.list_proveedores_ext = response.proveedores;
+      this.cd.detectChanges();
+    } else {
+      this.list_proveedores_ext = [];
+    }
+  }
+
+  private manejarErrorEXTPRVList(error: any) {
+    console.error('Error al cargar la lista reembolsos:', error);
+    this.list_proveedores_ext = [];
   }
 
   listaProveedoresDeleted() {
-    this._provServ.provEliminados().subscribe(
+    this.proveedorServ.provEliminados().subscribe(
       response => {
         if (response.status == 'success') {
           this.arrayCatProvDeleted = response.proveedor;
@@ -349,7 +463,7 @@ export class ListaProvEgresosComponent implements OnInit {
     let funciones: any = this;
     console.log(`Scan result: ${decodedText}`, decodedResult);
     this.validateQRcodeProv = true;
-    this._provServ.verDetalleProveedor(decodedText).subscribe(
+    this.proveedorServ.verDetalleProveedor(decodedText).subscribe(
       response => {
         if (response.status == 'success') {
           console.log(response);
@@ -377,7 +491,7 @@ export class ListaProvEgresosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._provServ.solicitarValidateProveedor(token_proveedor).subscribe(
+        this.proveedorServ.solicitarValidateProveedor(token_proveedor).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
@@ -413,7 +527,7 @@ export class ListaProvEgresosComponent implements OnInit {
   }
 
   verDetalleProveedor(token_cat_proveedores: any) {
-    this._provServ.verDetalleProveedor(token_cat_proveedores).subscribe(
+    this.proveedorServ.verDetalleProveedor(token_cat_proveedores).subscribe(
       response => {
         if (response.status == 'success') {
           console.log(response);
@@ -431,7 +545,7 @@ export class ListaProvEgresosComponent implements OnInit {
   }
 
   infoProvDetalleSaldoAFavor(token_cat_proveedores: any) {
-    this._provServ.listarSaldosProveedor(token_cat_proveedores).subscribe(
+    this.proveedorServ.listarSaldosProveedor(token_cat_proveedores).subscribe(
       response => {
         if (response.status == "success") {
           console.log(response);
@@ -443,7 +557,7 @@ export class ListaProvEgresosComponent implements OnInit {
   }
 
   listar_anticipos_proveedor(token_cat_proveedores: any) {
-    this._provServ.listarAnticiposProveedor(token_cat_proveedores).subscribe(
+    this.proveedorServ.listarAnticiposProveedor(token_cat_proveedores).subscribe(
       response => {
         if (response.status == "success") {
           console.log(response);
@@ -467,7 +581,7 @@ export class ListaProvEgresosComponent implements OnInit {
 
   habilitar_prov_para_reembolsos(token_cat_proveedores: any) {
     if (this.decision_para_reembolsos) {
-      this._provServ.habilitaProvForReembolsos(token_cat_proveedores, this.email_para_reembolsos).subscribe(
+      this.proveedorServ.habilitaProvForReembolsos(token_cat_proveedores, this.email_para_reembolsos).subscribe(
         response => {
           let translate_response = this.translate.instant(response.message);
           if (response.status == 'success') {
@@ -480,9 +594,9 @@ export class ListaProvEgresosComponent implements OnInit {
                 timer: 3000
               })
             }, 1000);
-            this.lista_proveedores();
-            this.lista_proveedores_mx();
-            this.lista_proveedores_ext();
+            this.recargar_lista_proveedores();
+            this.recargar_proveedores_mx();
+            this.recargar_lista_proveedores_ext();
             this.infoProvDetalle(token_cat_proveedores);
           }
           if (response.status == 'error') {
@@ -500,7 +614,7 @@ export class ListaProvEgresosComponent implements OnInit {
         }
       )
     } else {
-      this._provServ.deshabilitaProvForReembolsos(token_cat_proveedores).subscribe(
+      this.proveedorServ.deshabilitaProvForReembolsos(token_cat_proveedores).subscribe(
         response => {
           let translate_response = this.translate.instant(response.message);
           if (response.status == 'success') {
@@ -513,9 +627,9 @@ export class ListaProvEgresosComponent implements OnInit {
                 timer: 3000
               })
             }, 1000);
-            this.lista_proveedores();
-            this.lista_proveedores_mx();
-            this.lista_proveedores_ext();
+            this.recargar_lista_proveedores();
+            this.recargar_proveedores_mx();
+            this.recargar_lista_proveedores_ext();
             this.infoProvDetalle(token_cat_proveedores);
           }
           if (response.status == 'error') {
@@ -586,8 +700,8 @@ export class ListaProvEgresosComponent implements OnInit {
 
   changeRegimenFiscal(event: any) {
     let prvIndex = this.provDetalleData[0];
-    const rfisc = this.AllRegFisArray.find((row: any) => row.token_regimen_fiscal === event.value);
-    prvIndex["regimen_fiscal_token_edit"] = rfisc.token_regimen_fiscal;
+    const rfisc = this.AllRegFisArray.find((row: any) => row.tokenfiscalRegimenServ_fiscal === event.value);
+    prvIndex["regimen_fiscal_token_edit"] = rfisc.tokenfiscalRegimenServ_fiscal;
     const validar = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && typeof rfisc !== 'undefined' && prvIndex["regimen_fiscal_token_edit"] != prvIndex["regimen_fiscal_token"];
     validar ? this.validator.correctoSelectBrowser(event) : this.validator.errorSelectBrowser(event);
   }
@@ -599,10 +713,10 @@ export class ListaProvEgresosComponent implements OnInit {
     const valid_prv_id_tax = prvIndex["id_tax_back"] == '' || prvIndex["id_tax"] == prvIndex["id_tax_back"];
     const valid_prv_nombre_comercial = prvIndex["nombre_comercial_edit"] == '' || prvIndex["nombre_comercial_edit"] == prvIndex["nombre_comercial"];
     const valid_prv_sitio_web = prvIndex["sitio_web_edit"] == '' || prvIndex["sitio_web_edit"] == prvIndex["sitio_web"];
-    const valid_prv_regimen_fiscal = prvIndex["regimen_fiscal_token_edit"] == '' || prvIndex["regimen_fiscal_token_edit"] == prvIndex["regimen_fiscal_token"];
+    const valid_prvfiscalRegimenServ_fiscal = prvIndex["regimen_fiscal_token_edit"] == '' || prvIndex["regimen_fiscal_token_edit"] == prvIndex["regimen_fiscal_token"];
     const valid_prv_ccontable = prvIndex["cuenta_contable_edit"] == '' || prvIndex["cuenta_contable_edit"] == prvIndex["cuenta_contable"];
 
-    return (valid_prv_name && valid_prv_frc && valid_prv_id_tax && valid_prv_nombre_comercial && valid_prv_sitio_web && valid_prv_regimen_fiscal && valid_prv_ccontable);
+    return (valid_prv_name && valid_prv_frc && valid_prv_id_tax && valid_prv_nombre_comercial && valid_prv_sitio_web && valid_prvfiscalRegimenServ_fiscal && valid_prv_ccontable);
   }
 
   guardaNew_DataPrv(token_cat_proveedores: any, clasificacion: any, subClasificacion: any, rfc_prov: any, tax_id_prov: any, nombre_proveedor_edit: any, nombre_comercial_edit: any, sitio_web_edit: any, regimen_fiscal_token_edit: any, cuenta_contable_edit: any) {
@@ -617,7 +731,7 @@ export class ListaProvEgresosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._provServ.updateGeneralesProveedor(
+        this.proveedorServ.updateGeneralesProveedor(
           token_cat_proveedores,
           clasificacion,
           subClasificacion == "PF" ? "provFisica" : "provMoral",
@@ -639,9 +753,9 @@ export class ListaProvEgresosComponent implements OnInit {
                 showConfirmButton: false,
                 timer: 3000
               });
-              this.lista_proveedores();
-              this.lista_proveedores_mx();
-              this.lista_proveedores_ext();
+              this.recargar_lista_proveedores();
+              this.recargar_proveedores_mx();
+              this.recargar_lista_proveedores_ext();
               this.infoProvDetalle(token_cat_proveedores);
             }
             if (response.status == "error") {
@@ -886,7 +1000,7 @@ export class ListaProvEgresosComponent implements OnInit {
           (this.personal_contacto_cargo != '' && this.validator.strFilter(this.personal_contacto_cargo) == true && this.personal_contacto_cargo.length >= 5) &&
           (this.personal_contacto_email_lista.length != 0 || this.personal_contacto_telefono_lista.length != 0)) {
 
-          this._provServ.registraNuevoContactoProv(
+          this.proveedorServ.registraNuevoContactoProv(
             token_cat_proveedores,
             this.personal_contacto_paterno,
             this.personal_contacto_materno,
@@ -905,9 +1019,9 @@ export class ListaProvEgresosComponent implements OnInit {
                     showConfirmButton: false,
                     timer: 3000
                   });
-                  this.lista_proveedores();
-                  this.lista_proveedores_mx();
-                  this.lista_proveedores_ext();
+                  this.recargar_lista_proveedores();
+                  this.recargar_proveedores_mx();
+                  this.recargar_lista_proveedores_ext();
                   this.infoProvDetalle(token_cat_proveedores);
 
                   this.personal_contacto_paterno = "";
@@ -1039,7 +1153,7 @@ export class ListaProvEgresosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._provServ.updateGeneralesContactoProv(token_cat_proveedores, token_contacto, paterno_edit, materno_edit, nombre_edit, area_contacto_edit, cargo_contacto_edit).subscribe(
+        this.proveedorServ.updateGeneralesContactoProv(token_cat_proveedores, token_contacto, paterno_edit, materno_edit, nombre_edit, area_contacto_edit, cargo_contacto_edit).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
@@ -1050,9 +1164,9 @@ export class ListaProvEgresosComponent implements OnInit {
                 showConfirmButton: false,
                 timer: 3000
               });
-              this.lista_proveedores();
-              this.lista_proveedores_mx();
-              this.lista_proveedores_ext();
+              this.recargar_lista_proveedores();
+              this.recargar_proveedores_mx();
+              this.recargar_lista_proveedores_ext();
               this.infoProvDetalle(token_cat_proveedores);
             }
             if (response.status == "error") {
@@ -1124,7 +1238,7 @@ export class ListaProvEgresosComponent implements OnInit {
         if ((this.txtEtiquetaPersonal != '' && this.validator.strFilter(this.txtEtiquetaPersonal) == true) && this.txtPhonePersonalAll != '' &&
           ((this.txtPhoneExtPersonal == '') || (this.txtPhoneExtPersonal != '' && this.txtPhoneExtPersonal.length >= 1 && this.validator.filtroNum(this.txtPhoneExtPersonal) == true))) {
 
-          this._provServ.agregaPhoneContactoProv(token_cat_proveedores, token_contacto, this.txtEtiquetaPersonal, this.txtPhonePersonalAll, this.txtPhoneExtPersonal).subscribe(
+          this.proveedorServ.agregaPhoneContactoProv(token_cat_proveedores, token_contacto, this.txtEtiquetaPersonal, this.txtPhonePersonalAll, this.txtPhoneExtPersonal).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {
@@ -1141,9 +1255,9 @@ export class ListaProvEgresosComponent implements OnInit {
                 this.validator.limpiaSelect(etiquetaCont_regClient);
                 this.validator.limpiaInputRow(txtTelefonoCont_reg);
                 this.validator.limpiaInputRow(txtExtension_reg);
-                this.lista_proveedores();
-                this.lista_proveedores_mx();
-                this.lista_proveedores_ext();
+                this.recargar_lista_proveedores();
+                this.recargar_proveedores_mx();
+                this.recargar_lista_proveedores_ext();
                 this.infoProvDetalle(token_cat_proveedores);
               }
               if (response.status == "error") {
@@ -1251,7 +1365,7 @@ export class ListaProvEgresosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._provServ.updatePhoneContactoProv(token_cat_proveedores, token_contacto, token_telefono, etiqueta, numero_telefono, extension).subscribe(
+        this.proveedorServ.updatePhoneContactoProv(token_cat_proveedores, token_contacto, token_telefono, etiqueta, numero_telefono, extension).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
@@ -1262,9 +1376,9 @@ export class ListaProvEgresosComponent implements OnInit {
                 showConfirmButton: false,
                 timer: 3000
               });
-              this.lista_proveedores();
-              this.lista_proveedores_mx();
-              this.lista_proveedores_ext();
+              this.recargar_lista_proveedores();
+              this.recargar_proveedores_mx();
+              this.recargar_lista_proveedores_ext();
               this.infoProvDetalle(token_cat_proveedores);
             }
             if (response.status == "error") {
@@ -1297,7 +1411,7 @@ export class ListaProvEgresosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._provServ.deletePhoneContactoProv(token_cat_proveedores, token_contacto, token_telefono).subscribe(
+        this.proveedorServ.deletePhoneContactoProv(token_cat_proveedores, token_contacto, token_telefono).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
@@ -1308,9 +1422,9 @@ export class ListaProvEgresosComponent implements OnInit {
                 showConfirmButton: false,
                 timer: 3000
               });
-              this.lista_proveedores();
-              this.lista_proveedores_mx();
-              this.lista_proveedores_ext();
+              this.recargar_lista_proveedores();
+              this.recargar_proveedores_mx();
+              this.recargar_lista_proveedores_ext();
               this.infoProvDetalle(token_cat_proveedores);
             }
             if (response.status == "error") {
@@ -1354,7 +1468,7 @@ export class ListaProvEgresosComponent implements OnInit {
       if (result.isConfirmed) {
         var contPersEmail: any = document.getElementById("contPersClientEmail");
         if (this.txtMailPersonalClient_reg != '' && this.validator.filtroCorreo(this.txtMailPersonalClient_reg) == true) {
-          this._provServ.agregaEMailContactoProv(token_cat_proveedores, token_contacto, this.txtMailPersonalClient_reg).subscribe(
+          this.proveedorServ.agregaEMailContactoProv(token_cat_proveedores, token_contacto, this.txtMailPersonalClient_reg).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {
@@ -1365,9 +1479,9 @@ export class ListaProvEgresosComponent implements OnInit {
                   showConfirmButton: false,
                   timer: 3000
                 });
-                this.lista_proveedores();
-                this.lista_proveedores_mx();
-                this.lista_proveedores_ext();
+                this.recargar_lista_proveedores();
+                this.recargar_proveedores_mx();
+                this.recargar_lista_proveedores_ext();
                 this.infoProvDetalle(token_cat_proveedores);
               }
               if (response.status == "error") {
@@ -1416,7 +1530,7 @@ export class ListaProvEgresosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._provServ.updateEMailContactoProv(token_cat_proveedores, token_contacto, token_correo, correo).subscribe(
+        this.proveedorServ.updateEMailContactoProv(token_cat_proveedores, token_contacto, token_correo, correo).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
@@ -1427,9 +1541,9 @@ export class ListaProvEgresosComponent implements OnInit {
                 showConfirmButton: false,
                 timer: 3000
               });
-              this.lista_proveedores();
-              this.lista_proveedores_mx();
-              this.lista_proveedores_ext();
+              this.recargar_lista_proveedores();
+              this.recargar_proveedores_mx();
+              this.recargar_lista_proveedores_ext();
               this.infoProvDetalle(token_cat_proveedores);
             }
             if (response.status == "error") {
@@ -1462,7 +1576,7 @@ export class ListaProvEgresosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._provServ.deleteEMailContactoProv(token_cat_proveedores, token_contacto, token_correo).subscribe(
+        this.proveedorServ.deleteEMailContactoProv(token_cat_proveedores, token_contacto, token_correo).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
@@ -1473,9 +1587,9 @@ export class ListaProvEgresosComponent implements OnInit {
                 showConfirmButton: false,
                 timer: 3000
               });
-              this.lista_proveedores();
-              this.lista_proveedores_mx();
-              this.lista_proveedores_ext();
+              this.recargar_lista_proveedores();
+              this.recargar_proveedores_mx();
+              this.recargar_lista_proveedores_ext();
               this.infoProvDetalle(token_cat_proveedores);
             }
             if (response.status == "error") {
@@ -1509,7 +1623,7 @@ export class ListaProvEgresosComponent implements OnInit {
   }
 
   listarMonedas() {
-    this._monedasServ.getApiMonedasCatalogo().subscribe(
+    this.monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
           console.log(response.monedas);
@@ -1595,7 +1709,7 @@ export class ListaProvEgresosComponent implements OnInit {
 
         if (creditos.token_creditos != "") {
           console.log(creditos.dias);
-          this._provServ.actualizaCreditosProv(
+          this.proveedorServ.actualizaCreditosProv(
             token_cat_proveedores,
             creditos.token_creditos,
             creditos.acepta,
@@ -1618,9 +1732,9 @@ export class ListaProvEgresosComponent implements OnInit {
                     timer: 3000
                   })
                 }, 1000);
-                this.lista_proveedores();
-                this.lista_proveedores_mx();
-                this.lista_proveedores_ext();
+                this.recargar_lista_proveedores();
+                this.recargar_proveedores_mx();
+                this.recargar_lista_proveedores_ext();
                 this.bool_valida_creditos = false;
                 this.infoProvDetalle(token_cat_proveedores);
               }
@@ -1639,7 +1753,7 @@ export class ListaProvEgresosComponent implements OnInit {
             }
           )
         } else {
-          this._provServ.registraCreditosProv(
+          this.proveedorServ.registraCreditosProv(
             token_cat_proveedores,
             this.decideaceptcredito,
             creditos.moneda_code,
@@ -1661,9 +1775,9 @@ export class ListaProvEgresosComponent implements OnInit {
                     timer: 3000
                   })
                 }, 1000);
-                this.lista_proveedores();
-                this.lista_proveedores_mx();
-                this.lista_proveedores_ext();
+                this.recargar_lista_proveedores();
+                this.recargar_proveedores_mx();
+                this.recargar_lista_proveedores_ext();
                 this.bool_valida_creditos = false;
                 this.infoProvDetalle(token_cat_proveedores);
               }
@@ -1698,7 +1812,7 @@ export class ListaProvEgresosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._provServ.eliminaCreditosProv(token_cat_proveedores, creditos_token_creditos).subscribe(
+        this.proveedorServ.eliminaCreditosProv(token_cat_proveedores, creditos_token_creditos).subscribe(
           response => {
             console.log(response.message);
             let translate_response = this.translate.instant(response.message);
@@ -1712,9 +1826,9 @@ export class ListaProvEgresosComponent implements OnInit {
                   timer: 3000
                 })
               }, 1000);
-              this.lista_proveedores();
-              this.lista_proveedores_mx();
-              this.lista_proveedores_ext();
+              this.recargar_lista_proveedores();
+              this.recargar_proveedores_mx();
+              this.recargar_lista_proveedores_ext();
               this.bool_valida_creditos = false;
               this.infoProvDetalle(token_cat_proveedores);
             }
@@ -1964,7 +2078,7 @@ export class ListaProvEgresosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._provServ.actualizaFormaPagoProv(token_cat_proveedores, this.provDetalleData[0]["forma_pago_tiene_edit"], this.provDetalleData[0]["forma_pago_token_edit"]).subscribe(
+        this.proveedorServ.actualizaFormaPagoProv(token_cat_proveedores, this.provDetalleData[0]["forma_pago_tiene_edit"], this.provDetalleData[0]["forma_pago_token_edit"]).subscribe(
           response => {
             console.log(response.message);
             let translate_response = this.translate.instant(response.message);
@@ -1978,9 +2092,9 @@ export class ListaProvEgresosComponent implements OnInit {
                   timer: 3000
                 })
               }, 1000);
-              this.lista_proveedores();
-              this.lista_proveedores_mx();
-              this.lista_proveedores_ext();
+              this.recargar_lista_proveedores();
+              this.recargar_proveedores_mx();
+              this.recargar_lista_proveedores_ext();
               this.infoProvDetalle(token_cat_proveedores);
             }
             if (response.status == "error") {
@@ -2005,7 +2119,7 @@ export class ListaProvEgresosComponent implements OnInit {
   recibeFactAntesDespues(token_cat_proveedores: any, event: any) {
     console.log(event.checked);
     if (event.checked == true) {
-      this._provServ.habilitaEmitirFacturaAntesPago(token_cat_proveedores).subscribe(
+      this.proveedorServ.habilitaEmitirFacturaAntesPago(token_cat_proveedores).subscribe(
         response => {
           let translate_response = this.translate.instant(response.message);
           if (response.status == 'success') {
@@ -2018,9 +2132,9 @@ export class ListaProvEgresosComponent implements OnInit {
                 timer: 3000
               })
             }, 1000);
-            this.lista_proveedores();
-            this.lista_proveedores_mx();
-            this.lista_proveedores_ext();
+            this.recargar_lista_proveedores();
+            this.recargar_proveedores_mx();
+            this.recargar_lista_proveedores_ext();
             this.infoProvDetalle(token_cat_proveedores);
           }
           if (response.status == 'error') {
@@ -2038,7 +2152,7 @@ export class ListaProvEgresosComponent implements OnInit {
         }
       )
     } else {
-      this._provServ.deshabilitaEmitirFacturaAntesPago(token_cat_proveedores).subscribe(
+      this.proveedorServ.deshabilitaEmitirFacturaAntesPago(token_cat_proveedores).subscribe(
         response => {
           let translate_response = this.translate.instant(response.message);
           if (response.status == 'success') {
@@ -2051,9 +2165,9 @@ export class ListaProvEgresosComponent implements OnInit {
                 timer: 3000
               })
             }, 1000);
-            this.lista_proveedores();
-            this.lista_proveedores_mx();
-            this.lista_proveedores_ext();
+            this.recargar_lista_proveedores();
+            this.recargar_proveedores_mx();
+            this.recargar_lista_proveedores_ext();
             this.infoProvDetalle(token_cat_proveedores);
           }
           if (response.status == 'error') {
@@ -2077,7 +2191,7 @@ export class ListaProvEgresosComponent implements OnInit {
   recibeProdAntesDespues(token_cat_proveedores: any, event: any) {
     console.log(event.checked);
     if (event.checked == true) {
-      this._provServ.habilitaEntregaDeProdAntesPago(token_cat_proveedores).subscribe(
+      this.proveedorServ.habilitaEntregaDeProdAntesPago(token_cat_proveedores).subscribe(
         response => {
           let translate_response = this.translate.instant(response.message);
           if (response.status == 'success') {
@@ -2090,9 +2204,9 @@ export class ListaProvEgresosComponent implements OnInit {
                 timer: 3000
               })
             }, 1000);
-            this.lista_proveedores();
-            this.lista_proveedores_mx();
-            this.lista_proveedores_ext();
+            this.recargar_lista_proveedores();
+            this.recargar_proveedores_mx();
+            this.recargar_lista_proveedores_ext();
             this.infoProvDetalle(token_cat_proveedores);
           }
           if (response.status == 'error') {
@@ -2110,7 +2224,7 @@ export class ListaProvEgresosComponent implements OnInit {
         }
       )
     } else {
-      this._provServ.deshabilitaEntregaDeProdAntesPago(token_cat_proveedores).subscribe(
+      this.proveedorServ.deshabilitaEntregaDeProdAntesPago(token_cat_proveedores).subscribe(
         response => {
           let translate_response = this.translate.instant(response.message);
           if (response.status == 'success') {
@@ -2123,9 +2237,9 @@ export class ListaProvEgresosComponent implements OnInit {
                 timer: 3000
               })
             }, 1000);
-            this.lista_proveedores();
-            this.lista_proveedores_mx();
-            this.lista_proveedores_ext();
+            this.recargar_lista_proveedores();
+            this.recargar_proveedores_mx();
+            this.recargar_lista_proveedores_ext();
             this.infoProvDetalle(token_cat_proveedores);
           }
           if (response.status == 'error') {
@@ -2216,7 +2330,7 @@ export class ListaProvEgresosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._provServ.dipoMexUpdateUbicaProv(token_cat_proveedores, token_direccion, this.dipomex_cod_postal_estado, this.dipomex_cod_postal_municipio, this.dipomex_cod_postal_cp, this.dipomex_cod_postal_colonia_vinculada).subscribe(
+        this.proveedorServ.dipoMexUpdateUbicaProv(token_cat_proveedores, token_direccion, this.dipomex_cod_postal_estado, this.dipomex_cod_postal_municipio, this.dipomex_cod_postal_cp, this.dipomex_cod_postal_colonia_vinculada).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -2229,9 +2343,9 @@ export class ListaProvEgresosComponent implements OnInit {
                   timer: 3000
                 })
               }, 1000);
-              this.lista_proveedores();
-              this.lista_proveedores_mx();
-              this.lista_proveedores_ext();
+              this.recargar_lista_proveedores();
+              this.recargar_proveedores_mx();
+              this.recargar_lista_proveedores_ext();
               this.infoProvDetalle(token_cat_proveedores);
             }
             if (response.status == 'error') {
@@ -2321,7 +2435,7 @@ export class ListaProvEgresosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._provServ.noApiUpdateUbicaProv(token_cat_proveedores, token_direccion, pos_dir["estado_edit"], pos_dir["municipio_edit"], pos_dir["c_postal_edit"], pos_dir["colonia_edit"]).subscribe(
+        this.proveedorServ.noApiUpdateUbicaProv(token_cat_proveedores, token_direccion, pos_dir["estado_edit"], pos_dir["municipio_edit"], pos_dir["c_postal_edit"], pos_dir["colonia_edit"]).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -2334,9 +2448,9 @@ export class ListaProvEgresosComponent implements OnInit {
                   timer: 3000
                 })
               }, 1000);
-              this.lista_proveedores();
-              this.lista_proveedores_mx();
-              this.lista_proveedores_ext();
+              this.recargar_lista_proveedores();
+              this.recargar_proveedores_mx();
+              this.recargar_lista_proveedores_ext();
               this.infoProvDetalle(token_cat_proveedores);
             }
             if (response.status == 'error') {
@@ -2390,7 +2504,7 @@ export class ListaProvEgresosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._provServ.movetorecycleprov(token_cat_proveedores).subscribe(
+        this.proveedorServ.movetorecycleprov(token_cat_proveedores).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -2401,9 +2515,9 @@ export class ListaProvEgresosComponent implements OnInit {
                 showConfirmButton: false,
                 timer: 3000
               })
-              this.lista_proveedores();
-              this.lista_proveedores_mx();
-              this.lista_proveedores_ext();
+              this.recargar_lista_proveedores();
+              this.recargar_proveedores_mx();
+              this.recargar_lista_proveedores_ext();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -2437,7 +2551,7 @@ export class ListaProvEgresosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._provServ.reviveProveedor(token_cat_proveedores).subscribe(
+        this.proveedorServ.reviveProveedor(token_cat_proveedores).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -2448,9 +2562,9 @@ export class ListaProvEgresosComponent implements OnInit {
                 showConfirmButton: false,
                 timer: 3000
               })
-              this.lista_proveedores();
-              this.lista_proveedores_mx();
-              this.lista_proveedores_ext();
+              this.recargar_lista_proveedores();
+              this.recargar_proveedores_mx();
+              this.recargar_lista_proveedores_ext();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -2484,7 +2598,7 @@ export class ListaProvEgresosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._provServ.remataProveedor(token_cat_proveedores).subscribe(
+        this.proveedorServ.remataProveedor(token_cat_proveedores).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -2495,9 +2609,9 @@ export class ListaProvEgresosComponent implements OnInit {
                 showConfirmButton: false,
                 timer: 3000
               })
-              this.lista_proveedores();
-              this.lista_proveedores_mx();
-              this.lista_proveedores_ext();
+              this.recargar_lista_proveedores();
+              this.recargar_proveedores_mx();
+              this.recargar_lista_proveedores_ext();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -2517,5 +2631,10 @@ export class ListaProvEgresosComponent implements OnInit {
 
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

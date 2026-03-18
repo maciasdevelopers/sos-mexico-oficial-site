@@ -28,12 +28,15 @@ export class ProveedoresService {
     this.url = global.urlApi;
   }
 
-  catalogoProveedoresGeneral():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
+  catalogoProveedoresGeneral(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+    let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
     console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_general',parametros, {headers: headers}).pipe(
+    let data = {
+      "periodo":filtro,
+      "periodo_inicio":periodo_inicio,
+      "periodo_fin":periodo_fin
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_general',data).pipe(
       catchError(this.handlerError)
     ); // enviar las peticiones ajax
   }
@@ -62,8 +65,18 @@ export class ProveedoresService {
     return peticion$;
   }
 
-  catalogoProveedoresMX():Observable<any>{
-    const link = this.url + 'egresos_catalogos_proveedores_mx';
+  catalogoProveedoresMX(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+    let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
+    console.log(json);
+    let data = {
+      "periodo":filtro,
+      "periodo_inicio":periodo_inicio,
+      "periodo_fin":periodo_fin
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_mx',data).pipe(
+      catchError(this.handlerError)
+    ); //
+    /*const link = this.url + 'egresos_catalogos_proveedores_mx';
     const token = sessionStorage.getItem('inside_session_code');
     const body = 'json=' + JSON.stringify({ user_token: token });
     const cacheKlave = link+'|'+token;
@@ -82,11 +95,21 @@ export class ProveedoresService {
       })
     );
     this.cache.set(cacheKlave,peticion$);
-    return peticion$;
+    return peticion$;*/
   }
 
-  catalogoProveedoresExtranjeros():Observable<any>{
-    const link = this.url + 'egresos_catalogos_proveedores_extranjeros';
+  catalogoProveedoresExtranjeros(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+    let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
+    console.log(json);
+    let data = {
+      "periodo":filtro,
+      "periodo_inicio":periodo_inicio,
+      "periodo_fin":periodo_fin
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_extranjeros',data).pipe(
+      catchError(this.handlerError)
+    );
+    /*const link = this.url + 'egresos_catalogos_proveedores_extranjeros';
     const token = sessionStorage.getItem('inside_session_code');
     const body = 'json=' + JSON.stringify({ user_token: token });
     const cacheKlave = link+'|'+token;
@@ -105,7 +128,7 @@ export class ProveedoresService {
       })
     );
     this.cache.set(cacheKlave,peticion$);
-    return peticion$;
+    return peticion$;*/
   }
 
   catalogoProveedoresBitacora():Observable<any>{

@@ -20,7 +20,7 @@
                 <i class="fa-solid fa-plus"></i>&nbsp;Vinculaci&oacute;n a usuarios</a>
 
               <a class="btn btn_extend bg-indigo-600"
-                (click)="lista_proveedores();lista_proveedores_mx();lista_proveedores_ext();">
+                (click)="lista_proveedores(indicador_proveedores_general);lista_proveedores_mx(indicador_proveedores_mx);lista_proveedores_ext(indicador_proveedores_ext);">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}</a>
 
               <a class="btn btn_extend bg-indigo-600" data-bs-toggle="modal" data-bs-target="#infoProvEliminados">
@@ -40,24 +40,46 @@
 
           <p-tabs value="0">
             <p-tablist>
-              <p-tab value="0" (click)="lista_proveedores();">Catálogo general de proveedores</p-tab>
-              <p-tab value="1" (click)="lista_proveedores_mx();">Catálogo de proveedores nacionales</p-tab>
-              <p-tab value="2" (click)="lista_proveedores_ext();">Catálogo de proveedores extranjeros</p-tab>
+              <p-tab value="0" (click)="lista_proveedores(indicador_proveedores_general);">Catálogo general de proveedores</p-tab><!---->
+              <p-tab value="1" (click)="lista_proveedores_mx(indicador_proveedores_mx);">Catálogo de proveedores nacionales</p-tab><!---->
+              <p-tab value="2" (click)="lista_proveedores_ext(indicador_proveedores_ext);">Catálogo de proveedores extranjeros</p-tab><!---->
               <p-tab value="3">{{'prov_reg' | translate}}</p-tab>
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
                 <p-table #prvGralList [value]="list_proveedores_general" showGridlines [resizableColumns]="true"
-                  columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
-                  [rowsPerPageOptions]="[10,20,30,50,100]"
+                  columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['token_cat_proveedores','folio','nombre','nombre_comercial','pais','rfc_generico','rfc_prov','tax_id_prov','cuenta_contable','autorizado','auth_fecha']">
                   <ng-template #caption>
-                    <div class="flex">
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropProvGralRangos" class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropProvGralRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="prov_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="prov_gral_otras_fechas" name="prov_gral_otras_fechas" [(ngModel)]="rango_periodo_proveedores_general" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_proveedores('otras_fechas');" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                        <input pInputText type="text"
-                          (input)="prvGralList.filterGlobal($event.target.value, 'contains')"
-                          placeholder="{{'bus_car' | translate}}" />
+                        <input pInputText type="text" (input)="prvGralList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
                       </p-iconfield>
                     </div>
                   </ng-template>
@@ -128,12 +150,35 @@
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['token_cat_proveedores','folio','nombre','nombre_comercial','rfc_generico','rfc_prov','cuenta_contable','autorizado','auth_fecha']">
                   <ng-template #caption>
-                    <div class="flex">
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropMXProvRangos" class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropMXProvRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="mx_prov_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="mx_prov_otras_fechas" name="mx_prov_otras_fechas" [(ngModel)]="rango_periodo_proveedores_mx" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_proveedores_mx('otras_fechas');" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                        <input pInputText type="text"
-                          (input)="mxListProvs.filterGlobal($event.target.value, 'contains')"
-                          placeholder="{{'bus_car' | translate}}" />
+                        <input pInputText type="text" (input)="mxListProvs.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
                       </p-iconfield>
                     </div>
                   </ng-template>
@@ -201,12 +246,35 @@
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['token_cat_proveedores','folio','nombre','nombre_comercial','pais','rfc_generico','rfc_prov','tax_id_prov','cuenta_contable','autorizado','auth_fecha']">
                   <ng-template #caption>
-                    <div class="flex">
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropEXTPRVRangos" class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropEXTPRVRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="ext_prv_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="ext_prv_otras_fechas" name="ext_prv_otras_fechas" [(ngModel)]="rango_periodo_proveedores_ext" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_proveedores_ext('otras_fechas');" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                        <input pInputText type="text"
-                          (input)="extListProvs.filterGlobal($event.target.value, 'contains')"
-                          placeholder="{{'bus_car' | translate}}" />
+                        <input pInputText type="text" (input)="extListProvs.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
                       </p-iconfield>
                     </div>
                   </ng-template>
@@ -284,8 +352,7 @@
   </div>
 </div>
 
-<div class="modal fade bd-example-modal-lg" id="windowProveedorAuthSoli" tabindex="-1" role="dialog"
-  aria-labelledby="windowProveedorAuthSoliLabel" aria-hidden="true">
+<div class="modal fade bd-example-modal-lg" id="windowProveedorAuthSoli" tabindex="-1" role="dialog" aria-labelledby="windowProveedorAuthSoliLabel" aria-hidden="true">
   <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
     <div class="modal-content">
       <div class="modal-header">
@@ -303,8 +370,7 @@
   </div>
 </div>
 
-<div class="modal fade bd-example-modal-lg" id="windowProvUserVincSoli" tabindex="-1" role="dialog"
-  aria-labelledby="windowProvUserVincSoliLabel" aria-hidden="true">
+<div class="modal fade bd-example-modal-lg" id="windowProvUserVincSoli" tabindex="-1" role="dialog" aria-labelledby="windowProvUserVincSoliLabel" aria-hidden="true">
   <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
     <div class="modal-content">
       <div class="modal-header">
@@ -320,8 +386,7 @@
   </div>
 </div>
 
-<div class="modal fade bd-example-modal-lg" id="infoProveedorRegQRCode" tabindex="-1" role="dialog"
-  aria-labelledby="infoProveedorRegQRCodeLabel" aria-hidden="true">
+<div class="modal fade bd-example-modal-lg" id="infoProveedorRegQRCode" tabindex="-1" role="dialog" aria-labelledby="infoProveedorRegQRCodeLabel" aria-hidden="true">
   <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
     <div class="modal-content">
       <div class="modal-header">
@@ -375,73 +440,73 @@
                       </h6>
                     </div>
                     @if (prVd.subClasificacionSimple == 'PF') {
-                    <p-divider />
-                    <div class="col-12 row" style="padding:0!important;">
-                      <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
-                        <h6 class="title">¿Desea habilitar al proveedor para reembolsos?</h6>
-                      </div>
-                      <div
-                        class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-                        <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
-                        <input class="form-check-input" type="checkbox" [checked]="prVd.habilitado_para_reembolsos"
-                          (click)="habilita_para_reembolsos($event.target);">
-                        <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
-                      </div>
-
-                      <div id="infoemail_det_reembolsos" class="col-12"
-                        [ngClass]="prVd.habilitado_para_reembolsos ? '' : 'noneView'" style="padding: 0;">
-                        <div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-                          <label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">{{'email' |
-                            translate}}</label>
-                          <input class="validate" type="email" style="text-transform: lowercase!important;"
-                            (keyup)="keyupEmailForReembolsos($event.target);">
+                      <p-divider />
+                      <div class="col-12 row" style="padding:0!important;">
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+                          <h6 class="title">¿Desea habilitar al proveedor para reembolsos?</h6>
+                        </div>
+                        <div
+                          class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                          <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                          <input class="form-check-input" type="checkbox" [checked]="prVd.habilitado_para_reembolsos"
+                            (click)="habilita_para_reembolsos($event.target);">
+                          <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+                        </div>
+  
+                        <div id="infoemail_det_reembolsos" class="col-12"
+                          [ngClass]="prVd.habilitado_para_reembolsos ? '' : 'noneView'" style="padding: 0;">
+                          <div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+                            <label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">{{'email' |
+                              translate}}</label>
+                            <input class="validate" type="email" style="text-transform: lowercase!important;"
+                              (keyup)="keyupEmailForReembolsos($event.target);">
+                          </div>
+                        </div>
+  
+                        <div class="col-12 row" style="display: flex;justify-content: end;">
+                          <a class="btn btn_extend text-bg-success rounded-3"
+                            [ngClass]="email_para_reembolsos == '' ? 'disabled' : ''"
+                            [attr.disabled]="email_para_reembolsos == '' ? true : null"
+                            [attr.aria-disabled]="email_para_reembolsos == '' ? true : null"
+                            (click)="habilitar_prov_para_reembolsos(prVd.token_proveedor);">
+                            <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                          </a>
                         </div>
                       </div>
-
-                      <div class="col-12 row" style="display: flex;justify-content: end;">
-                        <a class="btn btn_extend text-bg-success rounded-3"
-                          [ngClass]="email_para_reembolsos == '' ? 'disabled' : ''"
-                          [attr.disabled]="email_para_reembolsos == '' ? true : null"
-                          [attr.aria-disabled]="email_para_reembolsos == '' ? true : null"
-                          (click)="habilitar_prov_para_reembolsos(prVd.token_proveedor);">
-                          <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
-                        </a>
-                      </div>
-                    </div>
                     }
                     @if (prVd.clasificacion == 'nacional') {
-                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group rfcMayus">
-                      <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
-                      <input id="verifNameClientee_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" [attr.value]="prVd.nombre_proveedor" (keyup)="validaNewNombreProv($event.target);">
-                    </div>
-                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
-                      <label class="activeInput">{{prVd.subClasificacionSimple == 'PF' ? 'Escriba su rfc con Homoclave (13 caracteres)' :'Escriba su rfc con Homoclave (12 caracteres)'}}</label>
-                      <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off"
-                        [attr.value]="prVd.rfc_prov" [attr.data-length]="prVd.subClasificacionSimple == 'PF' ? 13 : 12"
-                        [attr.maxlength]="prVd.subClasificacionSimple == 'PF' ? 13 : 12" placeholder="Ej. ABC000000XXX"
-                        (keyup)="validaNewRfcProv($event.target);">
-                    </div>
-                    }
-                    @if (prVd.clasificacion == 'extranjero') {
-                    <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus" style="padding-left: 0;">
-                      <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
-                      <input id="verifNameClientee_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" (keyup)="validaNewNombreProv($event.target);">
-                    </div>
-                    <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4" style="padding-left: 0;">
-                      <div class="input-group rfcMayus">
+                      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group rfcMayus">
+                        <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
+                        <input id="verifNameClientee_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" [attr.value]="prVd.nombre_proveedor" (keyup)="validaNewNombreProv($event.target);">
+                      </div>
+                      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
                         <label class="activeInput">{{prVd.subClasificacionSimple == 'PF' ? 'Escriba su rfc con Homoclave (13 caracteres)' :'Escriba su rfc con Homoclave (12 caracteres)'}}</label>
                         <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off"
-                          [attr.value]="prVd.rfc_prov"
-                          [attr.data-length]="prVd.subClasificacionSimple == 'PF' ? 13 : 12"
-                          [attr.maxlength]="prVd.subClasificacionSimple == 'PF' ? 13 : 12"
-                          placeholder="Ej. ABC000000XXX" (keyup)="validaNewRfcProv($event.target);">
+                          [attr.value]="prVd.rfc_prov" [attr.data-length]="prVd.subClasificacionSimple == 'PF' ? 13 : 12"
+                          [attr.maxlength]="prVd.subClasificacionSimple == 'PF' ? 13 : 12" placeholder="Ej. ABC000000XXX"
+                          (keyup)="validaNewRfcProv($event.target);">
                       </div>
-                    </div>
-                    <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus">
-                      <label for="first_name" class="activeInput">Escriba Tax ID del proveedor</label>
-                      <input id="verif_idTaxClient" class="verif_rfc validate" name="verif_rfcClientMx" type="text"
-                        minlength="9" maxlength="40" autocomplete="off" (keyup)="validaNewTaxIdProv($event.target);">
-                    </div>
+                    }
+                    @if (prVd.clasificacion == 'extranjero') {
+                      <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus" style="padding-left: 0;">
+                        <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
+                        <input id="verifNameClientee_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" (keyup)="validaNewNombreProv($event.target);">
+                      </div>
+                      <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4" style="padding-left: 0;">
+                        <div class="input-group rfcMayus">
+                          <label class="activeInput">{{prVd.subClasificacionSimple == 'PF' ? 'Escriba su rfc con Homoclave (13 caracteres)' :'Escriba su rfc con Homoclave (12 caracteres)'}}</label>
+                          <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off"
+                            [attr.value]="prVd.rfc_prov"
+                            [attr.data-length]="prVd.subClasificacionSimple == 'PF' ? 13 : 12"
+                            [attr.maxlength]="prVd.subClasificacionSimple == 'PF' ? 13 : 12"
+                            placeholder="Ej. ABC000000XXX" (keyup)="validaNewRfcProv($event.target);">
+                        </div>
+                      </div>
+                      <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus">
+                        <label for="first_name" class="activeInput">Escriba Tax ID del proveedor</label>
+                        <input id="verif_idTaxClient" class="verif_rfc validate" name="verif_rfcClientMx" type="text"
+                          minlength="9" maxlength="40" autocomplete="off" (keyup)="validaNewTaxIdProv($event.target);">
+                      </div>
                     }
 
                     <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 input-group">
