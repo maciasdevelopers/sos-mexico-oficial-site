@@ -44,7 +44,7 @@ export class OpPagosCancelaciones {
   public usuario: Usuarios;
   public identidad: any;
   solicitudes_cancelacion: any = [];
-  indicadorSoliCancel:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorSoliCancel:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoSoliCancel: Date[] | undefined;
 
   windowSoliCancelacionInfo:boolean = false;
@@ -77,7 +77,7 @@ export class OpPagosCancelaciones {
       (mensaje: any) => {
         if (mensaje == "seccion_op_soli_cancelacion") {
           console.log(mensaje);
-          if (this.solicitudes_cancelacion.length === 0) this.ver_solicitudes_cancelacion('este_mes');
+          if (this.solicitudes_cancelacion.length === 0) this.ver_solicitudes_cancelacion('hoy');
         }
       }
     );
@@ -87,7 +87,7 @@ export class OpPagosCancelaciones {
     this.ver_solicitudes_cancelacion(this.indicadorSoliCancel);
   }
 
-  ver_solicitudes_cancelacion(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  ver_solicitudes_cancelacion(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorSoliCancel = filtro;
     switch (this.indicadorSoliCancel) {
       case "este_mes":

@@ -64,7 +64,7 @@ export class ProductosInventariosMainComponent implements OnInit {
   //productos
   buscarProductosTRUE:any = [];
   listaProductosTRUE:any = [];
-  indicadorProductosList:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorProductosList:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoProductos: Date[] | undefined;
   public prodGeneralesWindow:boolean = false;
   productoDetalleInfo:any = [];
@@ -298,7 +298,7 @@ export class ProductosInventariosMainComponent implements OnInit {
     this.listProductosGeneral(this.indicadorProductosList);
   }
 
-  listProductosGeneral(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  listProductosGeneral(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorProductosList = filtro;
     this.loading_prod = true; // Recomendado activar loading_prod
 

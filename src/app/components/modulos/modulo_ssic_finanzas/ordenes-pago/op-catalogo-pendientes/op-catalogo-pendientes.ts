@@ -46,7 +46,7 @@ export class OpCatalogoPendientes implements OnInit{
   public identidad: any;
   searchPagoPendientes: any = [];
   ordenes_pago_lista_pendientes: any = [];
-  indicadorOrdPend:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorOrdPend:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoPendOrd: Date[] | undefined;
 
   public factura_relacionada_token:string = '';
@@ -123,7 +123,7 @@ export class OpCatalogoPendientes implements OnInit{
     this.ver_ordenes_pago_pendientes(this.indicadorOrdPend);
   }
 
-  ver_ordenes_pago_pendientes(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  ver_ordenes_pago_pendientes(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorOrdPend = filtro;
     switch (this.indicadorOrdPend) {
       case "este_mes":

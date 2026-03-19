@@ -48,7 +48,7 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
   reem_auth_search: any = [];
 
   reembolsos_list_autorizados_por_id: any = [];
-  indicadorReemList:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorReemList:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoReemList: Date[] | undefined;
 
   expandedRowsReembolsosAuthReem: { [s: string]: boolean } = {};
@@ -69,7 +69,7 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
 
   reem_soli_compras_vincular: any = [];
   public search_compras_vincular_cfdi: any = [];
-  indicadorBuyVinc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorBuyVinc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoBuyVinc: Date[] | undefined;
 
   private destruir$ = new Subject<void>();
@@ -178,7 +178,7 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
   }
 
   private manejarErrorReem(error: any) {
-    console.error('Error al cargar la lista reembolsos:', error);
+    console.error('Error al cargar la lista de reembolsos:', error);
     this.reembolsos_list_autorizados_por_id = [];
   }
 

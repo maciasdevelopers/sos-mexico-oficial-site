@@ -42,13 +42,13 @@ export class InventKardexComponent implements OnInit {
   loading = false;
   
   listActivosKardex:any = [];
-  indicadorActivosList:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorActivosList:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoActivos: Date[] | undefined;
   deprec_registradas_activo:any = [];
   public modal_activo_kardex_detalle: boolean = false;
 
   listaProductosKardex:any = [];
-  indicadorProductosList:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorProductosList:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoProductos: Date[] | undefined;
   buscarProductosKardex:any = [];
   infoProductoKardex:any = [];
@@ -96,11 +96,11 @@ export class InventKardexComponent implements OnInit {
       'authorized_fecha',
       'utilizado'
     ];
-    this.listActFijosKardex('este_mes');
-    this.listProductosKardex('este_mes');
+    this.listActFijosKardex('hoy');
+    this.listProductosKardex('hoy');
   }
   
-  listActFijosKardex(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  listActFijosKardex(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorActivosList = filtro;
     this.loading = true; // Recomendado activar loading
 
@@ -187,7 +187,7 @@ export class InventKardexComponent implements OnInit {
     );
   }
 
-  listProductosKardex(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  listProductosKardex(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorProductosList = filtro;
     this.loading = true; // Recomendado activar loading
 

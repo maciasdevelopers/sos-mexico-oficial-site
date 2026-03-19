@@ -84,7 +84,7 @@ export class OpLiberadas implements OnInit {
   searchPagoLiberadas: any = [];
   searchPagolistaProceso: any = [];
   ordenes_pago_lista_liberadas: any = [];
-  indicadorOrdLib:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorOrdLib:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoNomLibOrd: Date[] | undefined;
   
   public factura_relacionada_token:string = '';
@@ -201,7 +201,7 @@ export class OpLiberadas implements OnInit {
       (mensaje: any) => {
         if (mensaje == "seccion_op_liberadas") {
           console.log(mensaje);
-          if (this.ordenes_pago_lista_liberadas.length === 0) this.ver_ordenes_pago_liberadas('este_mes');
+          if (this.ordenes_pago_lista_liberadas.length === 0) this.ver_ordenes_pago_liberadas('hoy');
         }
       }
     );
@@ -211,7 +211,7 @@ export class OpLiberadas implements OnInit {
     this.ver_ordenes_pago_liberadas(this.indicadorOrdLib);
   }
 
-  ver_ordenes_pago_liberadas(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  ver_ordenes_pago_liberadas(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorOrdLib = filtro;
     switch (this.indicadorOrdLib) {
       case "este_mes":

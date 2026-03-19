@@ -29,7 +29,6 @@ import { Subject, takeUntil } from 'rxjs';
   templateUrl: './listaprovegresos.component.html',
   standalone: false,
   styleUrls: [
-    '../../../../../styles/datatable.css',
     '../../../../../styles/input_group.css',
     '../../../../../styles/buttons.css',
     '../../../../../styles/modals.css',
@@ -59,24 +58,31 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
   options = {};
   public usuario: Usuarios;
   arrayCatUMedida: InterfUmedida[] = [];
-  arraYFormaPago: InterfPagoForma[] = [];
   classifmedidaArray: any = [];
+
+  public window_prov_by_qr_view: boolean = false;
+  public window_prov_auth_soli_view: boolean = false;
+  public window_prov_user_vinc_view: boolean = false;
+  public window_prov_detalle_view: boolean = false;
 
   public validateQRcodeProv: boolean = false;
   arraybitacoraProv: any = [];
+  public window_prov_bitacora_view: boolean = false;
+
   list_proveedores_general: any = [];
-  indicador_proveedores_general:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicador_proveedores_general:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rango_periodo_proveedores_general: Date[] | undefined;
 
   list_proveedores_mx: any = [];
-  indicador_proveedores_mx:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicador_proveedores_mx:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rango_periodo_proveedores_mx: Date[] | undefined;
 
   list_proveedores_ext: any = [];
-  indicador_proveedores_ext:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicador_proveedores_ext:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rango_periodo_proveedores_ext: Date[] | undefined;
 
   arrayCatProvDeleted: any = [];
+  public window_prov_deleted_view: boolean = false;
 
   provDetalleData: any = [];
   provDetalleSaldoTotalAFavor: string = "";
@@ -192,12 +198,6 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
     this.lista_proveedores('hoy');
     this.lista_proveedores_mx('hoy');
     this.lista_proveedores_ext('hoy');
-    this.listaProveedoresDeleted();
-    this.listFormaPago();
-    this.listarMonedas();
-    this.reg_fiscal_all()
-    this.reg_fiscal_pf()
-    this.reg_fiscal_pm();
   }
 
   getRespuestaRegistroProveed() {
@@ -212,6 +212,14 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
         mensaje == "registro aprobado" ? this.listaProveedoresDeleted() : null;
       }
     );
+  }
+
+  provAuthSoliVer(){
+    this.window_prov_auth_soli_view = true;
+  }
+
+  provUserVincVer(){
+    this.window_prov_user_vinc_view = true;
   }
 
   listFormaPago() {
@@ -247,6 +255,11 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
       console.log(this.PmAllRegFisArray);
       //
     });
+  }
+
+  verBitacoraProveedor(){
+    this.window_prov_bitacora_view = true;
+    if (this.arraybitacoraProv.length === 0) this.listaBitacoraProv();
   }
 
   listaBitacoraProv() {
@@ -360,7 +373,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
   }
 
   private manejarErrorMXPRVList(error: any) {
-    console.error('Error al cargar la lista reembolsos:', error);
+    console.error('Error al cargar la lista de proveedores:', error);
     this.list_proveedores_mx = [];
   }
 
@@ -411,8 +424,13 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
   }
 
   private manejarErrorEXTPRVList(error: any) {
-    console.error('Error al cargar la lista reembolsos:', error);
+    console.error('Error al cargar la lista de proveedores:', error);
     this.list_proveedores_ext = [];
+  }
+
+  verProveedoresEliminados(){
+    this.window_prov_deleted_view = true
+    if (this.arrayCatProvDeleted.length === 0) this.listaProveedoresDeleted();
   }
 
   listaProveedoresDeleted() {
@@ -457,10 +475,10 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
     let config: any = { fps: 10, qrbox: { width: 250, height: 250 } };
     let codeQrstfiscal: any = new Html5QrcodeScanner("viewScannerQrRfcProv", config, false);
     codeQrstfiscal.render(this.scanYesRfcProv, this.onScanErrorRfcProv);
+    this.window_prov_by_qr_view = true;
   }
 
   scanYesRfcProv(decodedText: any, decodedResult: any) {
-    let funciones: any = this;
     console.log(`Scan result: ${decodedText}`, decodedResult);
     this.validateQRcodeProv = true;
     this.proveedorServ.verDetalleProveedor(decodedText).subscribe(
@@ -468,6 +486,9 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
         if (response.status == 'success') {
           console.log(response);
           this.provDetalleData = response.proveedor;
+          this.reg_fiscal_all();
+          this.reg_fiscal_pf();
+          this.reg_fiscal_pm();
         }
       },
       error => {
@@ -524,6 +545,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
     this.verDetalleProveedor(token_cat_proveedores);
     this.infoProvDetalleSaldoAFavor(token_cat_proveedores);
     this.listar_anticipos_proveedor(token_cat_proveedores);
+    this.window_prov_detalle_view = true;
   }
 
   verDetalleProveedor(token_cat_proveedores: any) {
@@ -536,6 +558,9 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
             this.decision_para_reembolsos = prv.habilitado_para_reembolsos;
             prv.habilitado_para_reembolsos ? $("#infoemail_det_reembolsos").removeClass("noneView") : $("#infoemail_det_reembolsos").addClass("noneView");
           });
+          this.reg_fiscal_all();
+          this.reg_fiscal_pf();
+          this.reg_fiscal_pm();
         }
       },
       error => {
@@ -1620,6 +1645,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
   aceptaCreditoProv(event: any) {
     event.checked == true ? $("#decidecredito").removeClass("noneView") : $("#decidecredito").addClass("noneView");
     this.provDetalleData[0]["tieneCreditoAsignado_edit"] = event.checked == true ? true : false;
+    if (this.provDetalleData[0]["tieneCreditoAsignado_edit"] && this.listaMonedas.length === 0) this.listarMonedas();
   }
 
   listarMonedas() {
@@ -1854,6 +1880,7 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
   tieneFormaPagoProv(event: any) {
     event.checked == true ? $("#decideformapagoDetail").removeClass("noneView") : $("#decideformapagoDetail").addClass("noneView");
     this.provDetalleData[0]["forma_pago_tiene_edit"] = event.checked == true ? true : false;
+    if (this.provDetalleData[0]["forma_pago_tiene_edit"] && this.listaFormasPagoIn.length === 0) this.listFormaPago();
   }
 
   changeFormaPagoAltaProv(event: any) {

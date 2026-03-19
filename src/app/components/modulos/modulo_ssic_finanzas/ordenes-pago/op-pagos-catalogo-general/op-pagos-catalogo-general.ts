@@ -46,7 +46,7 @@ export class OpPagosCatalogoGeneral implements OnInit{
   public identidad: any;
   search_pagos_done: any = [];
   list_pagos_done: any = [];
-  indicadorOrdPagos:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorOrdPagos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoPagosOrd: Date[] | undefined;
   public pago_desglose_view:boolean = false;
   pago_desglose_info: any = [];
@@ -80,7 +80,7 @@ export class OpPagosCatalogoGeneral implements OnInit{
       (mensaje: any) => {
         if (mensaje == "seccion_op_pagos_done") {
           console.log(mensaje);
-          if (this.list_pagos_done.length === 0) this.lista_pagos_realizados('este_mes');
+          if (this.list_pagos_done.length === 0) this.lista_pagos_realizados('hoy');
         }
       }
     );
@@ -100,7 +100,7 @@ export class OpPagosCatalogoGeneral implements OnInit{
     this.lista_pagos_realizados(this.indicadorOrdPagos);
   }
 
-  lista_pagos_realizados(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  lista_pagos_realizados(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorOrdPagos = filtro;
     switch (this.indicadorOrdPagos) {
       case "este_mes":

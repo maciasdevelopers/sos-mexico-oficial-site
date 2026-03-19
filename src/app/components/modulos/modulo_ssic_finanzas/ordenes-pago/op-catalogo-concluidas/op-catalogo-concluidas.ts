@@ -46,7 +46,7 @@ export class OpCatalogoConcluidas implements OnInit{
   public identidad: any;
   searchPagoConcluidas: any = [];
   ordenes_pago_concluidas_lista: any = [];
-  indicadorOrdConc:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorOrdConc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoConcOrd: Date[] | undefined;
   pagos_realizados_array: any = [];
   public pagos_realizados_view:boolean = false;
@@ -85,7 +85,7 @@ export class OpCatalogoConcluidas implements OnInit{
       (mensaje: any) => {
         if (mensaje == "seccion_op_concluidas") {
           console.log(mensaje);
-          if (this.ordenes_pago_concluidas_lista.length === 0) this.ver_ordenes_pago_concluidas('este_mes');
+          if (this.ordenes_pago_concluidas_lista.length === 0) this.ver_ordenes_pago_concluidas('hoy');
         }
       }
     );
@@ -106,7 +106,7 @@ export class OpCatalogoConcluidas implements OnInit{
     this.ver_ordenes_pago_concluidas(this.indicadorOrdConc);
   }
 
-  ver_ordenes_pago_concluidas(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  ver_ordenes_pago_concluidas(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorOrdConc = filtro;
     switch (this.indicadorOrdConc) {
       case "este_mes":

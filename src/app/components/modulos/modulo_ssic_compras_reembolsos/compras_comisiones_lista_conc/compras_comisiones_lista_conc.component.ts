@@ -58,7 +58,7 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit, OnDest
   //lista
     comi_cconc_search:any = [];
     array_comisiones_concluidas:any = [];
-    indicadorComiConc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+    indicadorComiConc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
     rangoPeriodoComiConc: Date[] | undefined;
 
   //detalle
@@ -243,7 +243,7 @@ export class EgresosComisionesListaConcluidasComponent implements OnInit, OnDest
     }
   
     private manejarErrorComi(error: any) {
-      console.error('Error al cargar la lista reembolsos:', error);
+      console.error('Error al cargar la lista de comisiones:', error);
       this.array_comisiones_concluidas = [];
     }
     

@@ -172,7 +172,7 @@ export class ProveedoresAnticipoComponent implements OnInit{
 
 
   lista_Prov(){
-    this.provSer.catalogoProveedoresGeneral().subscribe(
+    this.provSer.catalogoProveedores_General().subscribe(
       response => {
         if(response.status == 'success'){
           this.lista_proveedores = response.proveedores;

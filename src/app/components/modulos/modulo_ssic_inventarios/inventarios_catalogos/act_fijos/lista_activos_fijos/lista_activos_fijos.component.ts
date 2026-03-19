@@ -59,7 +59,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit {
 
   listActivosTrue: any = [];
   rangoPeriodoActivos: Date[] | undefined;
-  indicadorActivosGeneral:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorActivosGeneral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   loading = false;
 
   public modal_activo_familia_detalle: boolean = false;
@@ -118,14 +118,14 @@ export class ListaActivoFijoEgresosComponent implements OnInit {
       { clave: "2629743", valor: "Por mes" },//clave:"periodMonth",
       { clave: "31556926", valor: "Por año" }//clave:"periodYear",
     ];
-    this.listFamActFijosTrue('este_mes');
+    this.listFamActFijosTrue('hoy');
   }
 
   verRegistroFamiliaActivos() {
     this.modal_registro_activo_familia = true;
   }
 
-  listFamActFijosTrue(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  listFamActFijosTrue(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorActivosGeneral = filtro;
     this.loading = true; // Recomendado activar loading
 

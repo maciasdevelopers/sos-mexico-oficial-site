@@ -8,7 +8,7 @@
           <h4 class="col-12">CATALOGO DE ACTIVOS FIJOS</h4>
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" (click)="listFamActFijosTrue('este_mes');">
+              <a class="btn btn_extend bg-indigo-600" (click)="listFamActFijosTrue('hoy');">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
               <a class="btn btn_extend bg-indigo-600" (click)="verRegistroFamiliaActivos();">
@@ -37,7 +37,7 @@
                 ngbDropdown>
                 <a class="btn btn_extend"
                   [ngClass]="indicadorActivosGeneral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'"
-                  style="margin-right:5px!important;" (click)="listFamActFijosTrue('este_mes');">
+                  style="margin-right:5px!important;" (click)="listFamActFijosTrue('hoy');">
                   <i class="fa-solid fa-calendar"></i>&nbsp;Este mes
                 </a>
                 <a class="btn btn_extend"

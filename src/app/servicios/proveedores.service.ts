@@ -29,13 +29,7 @@ export class ProveedoresService {
   }
 
   catalogoProveedoresGeneral(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
-    let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
-    console.log(json);
-    let data = {
-      "periodo":filtro,
-      "periodo_inicio":periodo_inicio,
-      "periodo_fin":periodo_fin
-    };
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
     return this._httpClient.post(this.url+'egresos_catalogos_proveedores_general',data).pipe(
       catchError(this.handlerError)
     ); // enviar las peticiones ajax
@@ -43,18 +37,19 @@ export class ProveedoresService {
 
   catalogoProveedoresForProcesos():Observable<any>{
     const link = this.url + 'egresos_catalogos_proveedores_for_procesos';
-    const token = sessionStorage.getItem('inside_session_code');
-    const body = 'json=' + JSON.stringify({ user_token: token });
-    const cacheKlave = link+'|'+token;
+    //const token = sessionStorage.getItem('inside_session_code');
+    //const body = 'json=' + JSON.stringify({ user_token: token });
+    //const headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
+    //const cacheKlave = link+'|'+token;
     //this.cache.delete(link + '|' + token);
+    let data = {"periodo":'all_partidas',"periodo_inicio":'',"periodo_fin":''};
+    const cacheKlave = link;    
 
     if (this.cache.has(cacheKlave)) {
       return this.cache.get(cacheKlave)!;
     }
 
-    const headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-
-    const peticion$ = this._httpClient.post(link,body, {headers}).pipe(
+    const peticion$ = this._httpClient.post(link,data).pipe(
       shareReplay(1),
       catchError(err => {
         console.error('Error en la petición:', err);
@@ -66,13 +61,7 @@ export class ProveedoresService {
   }
 
   catalogoProveedoresMX(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
-    let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
-    console.log(json);
-    let data = {
-      "periodo":filtro,
-      "periodo_inicio":periodo_inicio,
-      "periodo_fin":periodo_fin
-    };
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
     return this._httpClient.post(this.url+'egresos_catalogos_proveedores_mx',data).pipe(
       catchError(this.handlerError)
     ); //

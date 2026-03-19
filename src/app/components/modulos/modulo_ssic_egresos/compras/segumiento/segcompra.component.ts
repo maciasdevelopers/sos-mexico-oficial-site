@@ -52,7 +52,7 @@ export class SeguimientoComprasComponent implements OnInit, OnDestroy {
   searchComprasGeneral:any = [];
   arrayComprasGeneral:any = [];
   rangoPeriodoCompras: Date[] | undefined;
-  indicadorComprasGeneral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorComprasGeneral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   @ViewChild('gralBuyList') gralBuyList!: NgForm;
 
   globalFilterValue: string = '';
@@ -255,7 +255,7 @@ export class SeguimientoComprasComponent implements OnInit, OnDestroy {
     this.relInterna.mensajeCompraRegistro$.subscribe(
       (mensaje:any) => {
         if (mensaje == "nuevo_registro") {
-          this.lista_general_compras('este_mes');
+          this.lista_general_compras('hoy');
         }
       }
     );

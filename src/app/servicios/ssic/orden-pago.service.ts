@@ -46,46 +46,9 @@ export class OrdenPagoService {
     );
   }
 
-  listageneralordenespagoMes():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listageneralordenespago_mes',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  listageneralordenespagoAnteriorMes():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listageneralordenespago_anterior_mes',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  listageneralordenespagoPeriodoFechas(periodo_inicio:any,periodo_fin:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "periodo_inicio":periodo_inicio,
-      "periodo_fin":periodo_fin
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listageneralordenespago_periodo_fechas',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  listageneralordenespagoAll():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listageneralordenespago_all',parametros, {headers: headers}).pipe(
+  listageneralordenespago(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this.httpClient.post(this.url+'finanzas_orden_pago_listageneralordenespago',data).pipe(
       catchError(this.handlerError)
     );
   }

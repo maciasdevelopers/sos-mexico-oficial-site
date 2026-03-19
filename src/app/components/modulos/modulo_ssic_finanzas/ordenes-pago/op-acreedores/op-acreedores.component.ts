@@ -77,7 +77,7 @@ export class OpAcreedoresComponent implements OnInit {
   public emp_moneda_decimales: string = "";
 
   //acreedores 
-  indicadorAcree:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorAcree:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoAcree: Date[] | undefined;
   list_acreedores_general: any = [];
   acreeDetalleData: any = [];
@@ -145,7 +145,7 @@ export class OpAcreedoresComponent implements OnInit {
       (mensaje: any) => {
         if (mensaje == "seccion_op_acreedores") {
           console.log(mensaje);
-          if (this.list_acreedores_general.length === 0) this.catalogo_acreedores('este_mes');
+          if (this.list_acreedores_general.length === 0) this.catalogo_acreedores('hoy');
         }
       }
     );
@@ -176,7 +176,7 @@ export class OpAcreedoresComponent implements OnInit {
     this.catalogo_acreedores(this.indicadorAcree);
   }
 
-  catalogo_acreedores(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  catalogo_acreedores(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorAcree = filtro;
     switch (this.indicadorAcree) {
       case "este_mes":

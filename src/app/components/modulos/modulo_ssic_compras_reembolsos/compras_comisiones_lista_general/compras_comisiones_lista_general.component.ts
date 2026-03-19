@@ -52,7 +52,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit, OnDestroy
   //lista
   comi_general_search: any = [];
   array_comisiones_general: any = [];
-  indicadorComiList:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorComiList:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoComiList: Date[] | undefined;
   //detalle
   arrayComisionDetalle: any = [];
@@ -228,7 +228,7 @@ export class EgresosComisionesListaGeneralComponent implements OnInit, OnDestroy
   }
 
   private manejarErrorComi(error: any) {
-    console.error('Error al cargar la lista reembolsos:', error);
+    console.error('Error al cargar la lista de comisiones:', error);
     this.array_comisiones_general = [];
   }
 

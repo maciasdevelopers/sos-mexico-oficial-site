@@ -39,6 +39,9 @@ import { PaginatorModule } from 'primeng/paginator';
 import { NumeralModule } from 'ngx-numeral';
 import { TabsModule } from 'primeng/tabs';
 import { InputTextModule } from 'primeng/inputtext';
+import { TableModule } from 'primeng/table';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -68,6 +71,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     //TooltipModule,
     PaginatorModule,
     InputTextModule,
+    TableModule,
+    IconFieldModule,
+    InputIconModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

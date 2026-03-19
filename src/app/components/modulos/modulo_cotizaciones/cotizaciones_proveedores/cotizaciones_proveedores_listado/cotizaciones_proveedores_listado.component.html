@@ -20,7 +20,7 @@
                   <div class="col-12" *ngIf="privilegio_consulta">
                     <div class="col-12" style="padding: 0;">
                       <div class="col-12 col-sm-3 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
-                        <a (click)="lista_proveedores(indicador_proveedores_general);lista_proveedores_mx();lista_proveedores_ext();" class="btn btnGuardar btnRow btnBlueHead btn_color_brown"><i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}</a>
+                        <a (click)="lista_proveedores(indicador_proveedores_general);lista_proveedores_mx(indicador_proveedores_mx);lista_proveedores_ext(indicador_proveedores_ext);" class="btn btnGuardar btnRow btnBlueHead btn_color_brown"><i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}</a>
                       </div>
                       <div class="col-12 col-sm-9 col-md-9 col-lg-10 col-xl-10 col-xxl-10"></div>
                     </div>
@@ -288,15 +288,14 @@
                     <p-tabs value="0">
                       <p-tablist>
                         <p-tab value="0" (click)="lista_proveedores(indicador_proveedores_general);">Catálogo general de proveedores</p-tab>
-                        <p-tab value="1" (click)="lista_proveedores_mx();">Catálogo de proveedores nacionales</p-tab>
-                        <p-tab value="2" (click)="lista_proveedores_ext();">Catálogo de proveedores extranjeros</p-tab>
+                        <p-tab value="1" (click)="lista_proveedores_mx(indicador_proveedores_mx);">Catálogo de proveedores nacionales</p-tab>
+                        <p-tab value="2" (click)="lista_proveedores_ext(indicador_proveedores_ext);">Catálogo de proveedores extranjeros</p-tab>
                       </p-tablist>
                       <p-tabpanels>
                         <p-tabpanel value="0">
-                          
-                          <p-table #prvGralList [value]="list_proveedores_general" showGridlines [resizableColumns]="true"
+                          <p-table #prvGralList [value]="proveedores_catalogo_general" showGridlines [resizableColumns]="true"
                             columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
-                            [globalFilterFields]="['token_cat_proveedores','folio','nombre','nombre_comercial','pais','rfc_generico','rfc_prov','tax_id_prov','cuenta_contable','autorizado','auth_fecha']">
+                            [globalFilterFields]="['folio','rfc_prov','nombre','pais','autorizado']">
                             <ng-template #caption>
                               <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
                                 <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('hoy');">
@@ -305,7 +304,7 @@
                                 <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('esta_semana');">
                                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                                 </a>
-                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('este_mes');">
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('hoy');">
                                   <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                                 </a>
                                 <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('mes_anterior');">
@@ -334,54 +333,41 @@
                               <tr>
                                 <th class="ultimo"></th>
                                 <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
-                                <th pResizableColumn pSortableColumn="nombre">{{'prov' | translate}} &nbsp;<p-sortIcon field="nombre" /></th>
-                                <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
-                                <th pResizableColumn pSortableColumn="pais">pais&nbsp;<p-sortIcon field="pais" /></th>
-                                <th pResizableColumn pSortableColumn="rfc_generico">rfc generico&nbsp;<p-sortIcon field="rfc_generico" /></th>
                                 <th pResizableColumn pSortableColumn="rfc_prov">rfc&nbsp;<p-sortIcon field="rfc_prov" /></th>
-                                <th pResizableColumn pSortableColumn="tax_id_prov">idTax&nbsp;<p-sortIcon field="tax_id_prov" /></th>
-                                <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
+                                <th pResizableColumn pSortableColumn="nombre">{{'prov' | translate}} &nbsp;<p-sortIcon field="nombre" /></th>
+                                <th pResizableColumn pSortableColumn="pais">{{'country' | translate}}&nbsp;<p-sortIcon field="pais" /></th>
                                 <th pResizableColumn pSortableColumn="autorizado">{{'yes_auth' | translate}} &nbsp;<p-sortIcon field="autorizado" /></th>
-                                <th class="ultimo"></th>
                               </tr>
                             </ng-template>
-                            <ng-template #body let-row_prov>
+                            <ng-template #body let-prvGral>
                               <tr>
                                 <td class="ultimo">
-                                  <a class="btn bg-blue-600" data-bs-toggle="modal" data-bs-target="#windowProveedorInfo"
-                                    (click)="infoProvDetalle(row_prov.token_cat_proveedores);">
+                                  <a class="btn btn_color_brown" (click)="ver_prov_info(prvGral.token_cat_proveedores);" data-bs-toggle="modal" data-bs-target="#windowProveedorData">
                                     <i class="fa-solid fa-info"></i>
                                   </a>
                                 </td>
-                                <td>{{row_prov.folio}}</td>
-                                <td class="name">{{row_prov.nombre}}</td>
-                                <td class="name">{{row_prov.nombre_comercial}}</td>
-                                <td>{{row_prov.pais}}</td>
-                                <td>{{row_prov.rfc_generico}}</td>
-                                <td>{{row_prov.rfc_prov}}</td>
-                                <td>{{row_prov.tax_id_prov}}</td>
-                                <td>{{row_prov.cuenta_contable}}</td>
+                                <td>{{prvGral.folio}}</td>
+
+                                @if (prvGral.rfc_prov != '---') {
+                                  <td class="td_names_rfc">{{prvGral.rfc_prov}}</td>
+                                } @else {
+                                  <td></td>
+                                }
+                                <td class="name">{{prvGral.nombre}}</td>
+                                <td>{{prvGral.pais}}</td>
                                 <td class="ultimo">
-                                  <a class="btn btn_extend" [ngClass]="row_prov.autorizado == true ? 'text-bg-success rounded-3' : 'bg-blue-300'"
-                                    (click)="row_prov.autorizado == false && solicita_auth_prov(row_prov.token_cat_proveedores);">
-                                    <i class="fa-solid"
-                                      [ngClass]="row_prov.autorizado == true ? 'fa-check-double' : 'fa-check'"></i>
-                                    {{row_prov.autorizado == true ? row_prov.auth_fecha : ['auth_solicita' | translate]}}
-                                  </a>
-                                </td>
-                                <td class="ultimo">
-                                  <a class="btn btn_extend text-bg-danger rounded-3" [class.disabled]="row_prov.utilizado"
-                                    [attr.disabled]="row_prov.utilizado ? true : null"
-                                    [attr.aria-disabled]="row_prov.utilizado ? 'true' : null"
-                                    (click)="!row_prov.utilizado && matarProveedor(row_prov.token_cat_proveedores);"><i
-                                      class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                                  <a class="btn btn_extend rounded-3" [ngClass]="prvGral.autorizado ? 'text-bg-success' : 'text-bg-primary'"
+                                    [attr.disabled]="prvGral.autorizado ? true : null" [attr.aria-disabled]="prvGral.autorizado ? true : null"
+                                    (click)="!prvGral.autorizado && solicita_auth_prov(prvGral.token_cat_proveedores);">
+                                    <i class="fa-solid" [ngClass]="prvGral.autorizado ? 'fa-check' : 'fa-check-double'"></i>
+                                    {{prvGral.autorizado ? prvGral.auth_fecha : ('auth_solicita' | translate)}}
                                   </a>
                                 </td>
                               </tr>
                             </ng-template>
                             <ng-template pTemplate="emptymessage">
                               <tr>
-                                <td colspan="11" class="text-center py-4">
+                                <td colspan="6" class="text-center py-4">
                                   <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                                   <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                                     {{'no_rows' | translate}}
@@ -390,110 +376,167 @@
                               </tr>
                             </ng-template>
                           </p-table>
-                          <div class="col-12 row" *ngIf="prov_general_view == true">
-                            <table id="table_list_employes_prov_gral" class="display nowrap white centered" style="width:100%!important;margin:0!important;">
-                              <thead>
-                                <tr>
-                                  <th class="ultimo"></th>
-                                  <th>folio</th>
-                                  <th>rfc</th>
-                                  <th>{{'name' | translate}}</th>
-                                  <th>{{'country' | translate}}</th>
-                                  <th>{{'yes_auth' | translate}}</th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                                <tr *ngFor="let prvGral of proveedores_catalogo_general">
-                                  <td class="ultimo">
-                                    <a class="btn btn_color_brown" (click)="ver_prov_info(prvGral.token_cat_proveedores);" data-bs-toggle="modal" data-bs-target="#windowProveedorData"><i class="fa-solid fa-info"></i></a>
-                                  </td>
-                                  <td>{{prvGral.folio}}</td>
-                                  <td *ngIf="prvGral.rfc_prov != '---'" class="td_names_rfc">{{prvGral.rfc_prov}}</td>
-                                  <td *ngIf="prvGral.rfc_prov == '---'">{{prvGral.rfc_prov}}</td>
-                                  <td class="name">{{prvGral.nombre}}</td>
-                                  <td>{{prvGral.pais}}</td>
-                                  <td class="ultimo">
-                                    <a class="btn btn_extend rounded-3" [ngClass]="prvGral.autorizado ? 'text-bg-success' : 'text-bg-primary'"
-                                      [attr.disabled]="prvGral.autorizado ? true : null" [attr.aria-disabled]="prvGral.autorizado ? true : null"
-                                      (click)="!prvGral.autorizado && solicita_auth_prov(prvGral.token_cat_proveedores);">
-                                      <i class="fa-solid" [ngClass]="prvGral.autorizado ? 'fa-check' : 'fa-check-double'"></i>
-                                      {{prvGral.autorizado ? prvGral.auth_fecha : ('auth_solicita' | translate)}}
-                                    </a>
-                                  </td>
-                                </tr>
-                              </tbody>
-                            </table>
-                          </div>
                         </p-tabpanel>
                         <p-tabpanel value="1">
-                          <div class="col-12 row" *ngIf="prov_mx_view == true">
-                            <table id="table_list_employes_prov_mx" class="display nowrap white centered" style="width:100%!important;margin:0!important;">
-                              <thead>
-                                <tr>
-                                  <th class="ultimo"></th>
-                                  <th>folio</th>
-                                  <th>rfc</th>
-                                  <th>{{'name' | translate}}</th>
-                                  <th>{{'yes_auth' | translate}}</th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                                <tr *ngFor="let prvMx of proveedores_catalogo_mx">
-                                  <td class="ultimo">
-                                    <a class="btn btn_color_brown" (click)="ver_prov_info(prvMx.token_cat_proveedores);" data-bs-toggle="modal" data-bs-target="#windowProveedorData"><i class="fa-solid fa-info"></i></a>
-                                  </td>
-                                  <td>{{prvMx.folio}}</td>
-                                  <td *ngIf="prvMx.rfc_prov != '---'" class="td_names_rfc">{{prvMx.rfc_prov}}</td>
-                                  <td *ngIf="prvMx.rfc_prov == '---'">{{prvMx.rfc_prov}}</td>
-                                  <td class="name">{{prvMx.nombre}}</td>
-                                  <td class="ultimo">
-                                    <a class="btn btn_extend rounded-3" [ngClass]="prvMx.autorizado ? 'text-bg-success' : 'text-bg-primary'"
-                                      [attr.disabled]="prvMx.autorizado ? true : null" [attr.aria-disabled]="prvMx.autorizado ? true : null"
-                                      (click)="!prvMx.autorizado && solicita_auth_prov(prvMx.token_cat_proveedores);">
-                                      <i class="fa-solid" [ngClass]="prvMx.autorizado ? 'fa-check' : 'fa-check-double'"></i>
-                                      {{prvMx.autorizado ? prvMx.auth_fecha : ('auth_solicita' | translate)}}
-                                    </a>
-                                  </td>
-                                </tr>
-                              </tbody>
-                            </table>
-                          </div>
+                          <p-table #mxListProvs [value]="proveedores_catalogo_mx" [globalFilterFields]="['folio','rfc_prov','nombre','autorizado']" [paginator]="true"
+                            [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+                            <ng-template #caption>
+                              <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('hoy');">
+                                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                                </a>
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('esta_semana');">
+                                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                                </a>
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('hoy');">
+                                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                                </a>
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('mes_anterior');">
+                                  <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                                </a>
+                                <a id="menuDropMXProvRangos" class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                                  <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                                </a>
+                                <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropMXProvRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                                  <div class="col-12 input-group">
+                                    <label for="mx_prov_otras_fechas" class="activeInput">Periodo de fechas</label>
+                                    <p-datepicker id="mx_prov_otras_fechas" name="mx_prov_otras_fechas" [(ngModel)]="rango_periodo_proveedores_mx" appendTo="body" dateFormat="dd/mm/yy" 
+                                      placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_proveedores_mx('otras_fechas');" />
+                                  </div>
+                                </div>
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('all_partidas');">
+                                  <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                                </a>
+                                <p-iconfield iconPosition="left" class="ml-auto">
+                                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                  <input pInputText type="text" (input)="mxListProvs.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                                </p-iconfield>
+                              </div>
+                            </ng-template>
+                            <ng-template #header>
+                              <tr>
+                                <th class="ultimo"></th>
+                                <th pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
+                                <th pSortableColumn="rfc_prov">rfc&nbsp;<p-sortIcon field="rfc_prov" /></th>
+                                <th pSortableColumn="nombre">{{'name' | translate}}&nbsp;<p-sortIcon field="nombre" /></th>
+                                <th>{{'yes_auth' | translate}}</th>
+                              </tr>
+                            </ng-template>
+                            <ng-template #body let-prvMx>
+                              <tr>
+                                <td class="ultimo">
+                                  <a class="btn btn_color_brown" (click)="ver_prov_info(prvMx.token_cat_proveedores);" data-bs-toggle="modal" data-bs-target="#windowProveedorData"><i class="fa-solid fa-info"></i></a>
+                                </td>
+                                <td>{{prvMx.folio}}</td>
+
+                                @if (prvMx.rfc_prov != '---') {
+                                  <td class="td_names_rfc">{{prvMx.rfc_prov}}</td>
+                                } @else {
+                                  <td></td>
+                                }
+                                <td class="name">{{prvMx.nombre}}</td>
+                                <td class="ultimo">
+                                  <a class="btn btn_extend rounded-3" [ngClass]="prvMx.autorizado ? 'text-bg-success' : 'text-bg-primary'"
+                                    [attr.disabled]="prvMx.autorizado ? true : null" [attr.aria-disabled]="prvMx.autorizado ? true : null"
+                                    (click)="!prvMx.autorizado && solicita_auth_prov(prvMx.token_cat_proveedores);">
+                                    <i class="fa-solid" [ngClass]="prvMx.autorizado ? 'fa-check' : 'fa-check-double'"></i>
+                                    {{prvMx.autorizado ? prvMx.auth_fecha : ('auth_solicita' | translate)}}
+                                  </a>
+                                </td>
+                              </tr>
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                              <tr>
+                                <td colspan="5" class="text-center py-4">
+                                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                    {{'no_rows' | translate}}
+                                  </p>
+                                </td>
+                              </tr>
+                            </ng-template>
+                          </p-table>
                         </p-tabpanel>
                         <p-tabpanel value="2">
-                          <div class="col-12 row" *ngIf="prov_ext_view == true">
-                            <table id="table_list_employes_prov_ext" class="display nowrap white centered" style="width:100%!important;margin:0!important;">
-                              <thead>
-                                <tr>
-                                  <th class="ultimo"></th>
-                                  <th>folio</th>
-                                  <th>rfc</th>
-                                  <th>{{'name' | translate}}</th>
-                                  <th>{{'country' | translate}}</th>
-                                  <th>{{'yes_auth' | translate}}</th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                                <tr *ngFor="let prvExt of proveedores_catalogo_ext">
-                                  <td class="ultimo">
-                                    <a class="btn btn_color_brown" (click)="ver_prov_info(prvExt.token_cat_proveedores);" data-bs-toggle="modal" data-bs-target="#windowProveedorData"><i class="fa-solid fa-info"></i></a>
-                                  </td>
-                                  <td>{{prvExt.folio}}</td>
-                                  <td *ngIf="prvExt.rfc_prov != '---'" class="td_names_rfc">{{prvExt.rfc_prov}}</td>
-                                  <td *ngIf="prvExt.rfc_prov == '---'">{{prvExt.rfc_prov}}</td>
-                                  <td class="name">{{prvExt.nombre}}</td>
-                                  <td>{{prvExt.pais}}</td>
-                                  <td class="ultimo">
-                                    <a class="btn btn_extend rounded-3" [ngClass]="prvExt.autorizado ? 'text-bg-success' : 'text-bg-primary'"
-                                      [attr.disabled]="prvExt.autorizado ? true : null" [attr.aria-disabled]="prvExt.autorizado ? true : null"
-                                      (click)="!prvExt.autorizado && solicita_auth_prov(prvExt.token_cat_proveedores);">
-                                      <i class="fa-solid" [ngClass]="prvExt.autorizado ? 'fa-check' : 'fa-check-double'"></i>
-                                      {{prvExt.autorizado ? prvExt.auth_fecha : ('auth_solicita' | translate)}}
-                                    </a>
-                                  </td>
-                                </tr>
-                              </tbody>
-                            </table>
-                          </div>
+                          <p-table #extListProvs [value]="proveedores_catalogo_ext" [globalFilterFields]="['folio','rfc_prov','nombre','pais','autorizado']" [paginator]="true"
+                            [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+                            <ng-template #caption>
+                              <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('hoy');">
+                                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                                </a>
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('esta_semana');">
+                                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                                </a>
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('hoy');">
+                                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                                </a>
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('mes_anterior');">
+                                  <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                                </a>
+                                <a id="menuDropEXTPRVRangos" class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                                  <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                                </a>
+                                <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropEXTPRVRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                                  <div class="col-12 input-group">
+                                    <label for="ext_prv_otras_fechas" class="activeInput">Periodo de fechas</label>
+                                    <p-datepicker id="ext_prv_otras_fechas" name="ext_prv_otras_fechas" [(ngModel)]="rango_periodo_proveedores_ext" appendTo="body" dateFormat="dd/mm/yy" 
+                                      placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_proveedores_ext('otras_fechas');" />
+                                  </div>
+                                </div>
+                                <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('all_partidas');">
+                                  <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                                </a>
+                                <p-iconfield iconPosition="left" class="ml-auto">
+                                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                  <input pInputText type="text" (input)="extListProvs.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                                </p-iconfield>
+                              </div>
+                            </ng-template>
+                            <ng-template #header>
+                              <tr>
+                                <th class="ultimo"></th>
+                                <th pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
+                                <th pSortableColumn="rfc_prov">rfc&nbsp;<p-sortIcon field="rfc_prov" /></th>
+                                <th pResizableColumn pSortableColumn="nombre">{{'prov' | translate}} &nbsp;<p-sortIcon field="nombre" /></th>
+                                <th pResizableColumn pSortableColumn="pais">{{'country' | translate}}&nbsp;<p-sortIcon field="pais" /></th>
+                                <th pResizableColumn pSortableColumn="autorizado">{{'yes_auth' | translate}} &nbsp;<p-sortIcon field="autorizado" /></th>
+                              </tr>
+                            </ng-template>
+                            <ng-template #body let-prvExt>
+                              <tr class="trlink">
+                                <td class="ultimo">
+                                  <a class="btn btn_color_brown" (click)="ver_prov_info(prvExt.token_cat_proveedores);" data-bs-toggle="modal" data-bs-target="#windowProveedorData"><i class="fa-solid fa-info"></i></a>
+                                </td>
+                                <td>{{prvExt.folio}}</td>
+                                @if (prvExt.rfc_prov != '---') {
+                                  <td class="td_names_rfc">{{prvExt.rfc_prov}}</td>
+                                } @else {
+                                  <td></td>
+                                }
+                                <td class="name">{{prvExt.nombre}}</td>
+                                <td>{{prvExt.pais}}</td>
+                                <td class="ultimo">
+                                  <a class="btn btn_extend rounded-3" [ngClass]="prvExt.autorizado ? 'text-bg-success' : 'text-bg-primary'"
+                                    [attr.disabled]="prvExt.autorizado ? true : null" [attr.aria-disabled]="prvExt.autorizado ? true : null"
+                                    (click)="!prvExt.autorizado && solicita_auth_prov(prvExt.token_cat_proveedores);">
+                                    <i class="fa-solid" [ngClass]="prvExt.autorizado ? 'fa-check' : 'fa-check-double'"></i>
+                                    {{prvExt.autorizado ? prvExt.auth_fecha : ('auth_solicita' | translate)}}
+                                  </a>
+                                </td>
+                              </tr>
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                              <tr>
+                                <td colspan="6" class="text-center py-4">
+                                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                    {{'no_rows' | translate}}
+                                  </p>
+                                </td>
+                              </tr>
+                            </ng-template>
+                          </p-table>
                         </p-tabpanel>
                       </p-tabpanels>
                     </p-tabs>

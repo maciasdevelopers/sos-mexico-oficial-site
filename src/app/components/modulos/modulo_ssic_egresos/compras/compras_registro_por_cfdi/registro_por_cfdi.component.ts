@@ -143,7 +143,7 @@ export class RegistroCompraCFDIComponent implements OnInit {
   //activos
   listActivosFijos: any = [];
   rangoPeriodoActivos: Date[] | undefined;
-  indicadorActivosGeneral:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorActivosGeneral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   expandRowsActivoFijo: { [s: string]: boolean } = {};
 
   listActivosIntangibles: any = [];
@@ -301,7 +301,7 @@ export class RegistroCompraCFDIComponent implements OnInit {
   }
 
   //activos
-  listFamActFijosTrue(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  listFamActFijosTrue(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorActivosGeneral = filtro;
 
     switch (this.indicadorActivosGeneral) {

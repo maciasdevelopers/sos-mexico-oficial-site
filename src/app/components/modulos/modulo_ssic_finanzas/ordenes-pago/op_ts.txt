@@ -72,19 +72,19 @@ export class ListaOrdenesPagoComponent implements OnInit, AfterViewInit {
   //ordenes
   searchPagoGeneral: any = [];
   ordenes_pago_general_list: any = [];
-  indicadorOrdGral:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorOrdGral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoGralOrd: Date[] | undefined;
 
   //ordenes de pago pendientes
   searchPagoPendientes: any = [];
   ordenes_pago_lista_pendientes: any = [];
-  indicadorOrdPend:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorOrdPend:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoPendOrd: Date[] | undefined;
 
   //ordenes de pago concluidas
   searchPagoConcluidas: any = [];
   ordenes_pago_concluidas_lista: any = [];
-  indicadorOrdConc:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorOrdConc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoConcOrd: Date[] | undefined;
   pagos_realizados_array: any = [];
   pagos_realizadosSeleccionadaDocs: string = "";
@@ -463,7 +463,7 @@ export class ListaOrdenesPagoComponent implements OnInit, AfterViewInit {
     this.ver_ordenes_pago_general(this.indicadorOrdGral);
   }
 
-  ver_ordenes_pago_general(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  ver_ordenes_pago_general(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorOrdGral = filtro;
     switch (this.indicadorOrdGral) {
       case "este_mes":
@@ -580,7 +580,7 @@ export class ListaOrdenesPagoComponent implements OnInit, AfterViewInit {
   }
 
   //lista de ordenes de pago pendientes
-  ver_ordenes_pago_pendientes(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  ver_ordenes_pago_pendientes(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorOrdPend = filtro;
     switch (this.indicadorOrdPend) {
       case "este_mes":
@@ -846,7 +846,7 @@ export class ListaOrdenesPagoComponent implements OnInit, AfterViewInit {
     this.ver_ordenes_pago_concluidas(this.indicadorOrdConc);
   }
 
-  ver_ordenes_pago_concluidas(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  ver_ordenes_pago_concluidas(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorOrdGral = filtro;
     switch (this.indicadorOrdGral) {
       case "este_mes":

@@ -47,7 +47,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
 
   reem_general_search: any = [];
   reembolsos_list_general: any = [];
-  indicadorReemList:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorReemList:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoReemList: Date[] | undefined;
   expandedRowsReembolsosGeneralReem: { [s: string]: boolean } = {};
   public folio_reembolso_main: string = "";
@@ -67,7 +67,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
 
   reem_soli_compras_vincular: any = [];
   public search_compras_vincular_cfdi: any = [];
-  indicadorBuyVinc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorBuyVinc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoBuyVinc: Date[] | undefined;
 
   private destruir$ = new Subject<void>();
@@ -168,7 +168,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
   }
 
   private manejarErrorReem(error: any) {
-    console.error('Error al cargar la lista reembolsos:', error);
+    console.error('Error al cargar la lista de reembolsos:', error);
     this.reembolsos_list_general = [];
   }
 

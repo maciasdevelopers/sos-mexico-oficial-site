@@ -14,7 +14,7 @@ import { ValidatorServService } from '../../../../../../servicios/validator-serv
 })
 export class ProductosInventariosCatalogoComponent implements OnInit{
   loading = false;
-  indicadorProductosList:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorProductosList:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoProductos: Date[] | undefined;
   buscList_prod:any = [];
   listaProductosInventarios:any = [];
@@ -35,7 +35,7 @@ export class ProductosInventariosCatalogoComponent implements OnInit{
     this.getRespuestaRegistro();
     this.getRespuestaMoveToPapelera();
     this.getRespuestaRestaurarProd();
-    this.mostrar_productos_inventario('este_mes');
+    this.mostrar_productos_inventario('hoy');
     this.buscList_prod = [
       'folio_prod',
       'producto',
@@ -92,7 +92,7 @@ export class ProductosInventariosCatalogoComponent implements OnInit{
     this.mostrar_productos_inventario(this.indicadorProductosList);
   }
 
-  mostrar_productos_inventario(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  mostrar_productos_inventario(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorProductosList = filtro;
     this.loading = true; // Recomendado activar loading
 

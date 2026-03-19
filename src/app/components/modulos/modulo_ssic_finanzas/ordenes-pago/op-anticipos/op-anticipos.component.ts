@@ -61,7 +61,7 @@ export class OpAnticiposComponent implements OnInit{
   info_anticipo_auth:any = [];
   search_anticipos_catgral_list:string = "";
   anticipos_catgral_list:any = [];
-  indicadorAnticipos:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorAnticipos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoAnticipos: Date[] | undefined;
 
   desglose_anticipo_folio:string = '';
@@ -97,7 +97,7 @@ ngOnInit(): void {
       (mensaje: any) => {
         if (mensaje == "seccion_op_anticipos") {
           console.log(mensaje);
-          if (this.anticipos_catgral_list.length === 0) this.ver_anticipos_catalogo_general('este_mes');
+          if (this.anticipos_catgral_list.length === 0) this.ver_anticipos_catalogo_general('hoy');
         }
       }
     );
@@ -160,7 +160,7 @@ ngOnInit(): void {
     this.ver_anticipos_catalogo_general(this.indicadorAnticipos);
   }
 
-  ver_anticipos_catalogo_general(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  ver_anticipos_catalogo_general(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorAnticipos = filtro;
     switch (this.indicadorAnticipos) {
       case "este_mes":

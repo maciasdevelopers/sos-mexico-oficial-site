@@ -43,7 +43,7 @@ import { forkJoin } from 'rxjs';
 export class ContActFijosComponent implements OnInit,OnDestroy{
   listActivosCont: any = [];
   rangoPeriodoActivos: Date[] | undefined;
-  indicadorActivosGeneral:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorActivosGeneral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   loading = false;
 
   public modal_activo_deprec_detalle: boolean = false;
@@ -66,10 +66,10 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
   }
   
   ngOnInit(): void {
-    this.listActFijosTrue('este_mes');
+    this.listActFijosTrue('hoy');
   }
   
-  listActFijosTrue(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  listActFijosTrue(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorActivosGeneral = filtro;
     this.loading = true; // Recomendado activar loading
 

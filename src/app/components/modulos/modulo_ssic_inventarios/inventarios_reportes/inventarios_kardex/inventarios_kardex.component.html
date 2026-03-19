@@ -20,7 +20,7 @@
                     <div class="flex"
                       style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;"
                       ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicadorActivosList == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listActFijosKardex('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicadorActivosList == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listActFijosKardex('hoy');">
                         <i class="fa-solid fa-calendar"></i>&nbsp;Este mes
                       </a>
                       <a class="btn btn_extend" [ngClass]="indicadorActivosList == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" style="margin-right:5px!important;" (click)="listActFijosKardex('mes_anterior');">
@@ -130,7 +130,7 @@
                   [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosKardex('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosKardex('hoy');">
                         <i class="fa-solid fa-calendar"></i>&nbsp;Este mes
                       </a>
                       <a class="btn btn_extend" [ngClass]="indicadorProductosList == 'mes_anterior' ? ' bg-indigo-600' : ' bg-blue-600'" style="margin-right:5px!important;" (click)="listProductosKardex('mes_anterior');">

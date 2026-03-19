@@ -79,7 +79,7 @@ export class EstadoMovimientosFinancierosProveedorComponent implements OnInit {
   }
 
   lista_proveedores() {
-    this.provServ.catalogoProveedoresGeneral().subscribe(
+    this.provServ.catalogoProveedoresGeneral('all_partidas','','').subscribe(
       response => {
         if (response.status == 'success') {
           console.log(response)

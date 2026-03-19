@@ -41,7 +41,7 @@ import { ActFijosService } from '../../../../../servicios/ssic/act-fijos.service
 })
 export class InventariosOrdenesRecepcionComponent implements OnInit{
   //recepción de articulos
-  indicadorOrdenesRecepcion:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorOrdenesRecepcion:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoOrdenesRecepcion: Date[] | undefined;
   arrayOrdenesRecepcion:any = [];
 
@@ -72,11 +72,11 @@ export class InventariosOrdenesRecepcionComponent implements OnInit{
   }
 
   ngOnInit(): void {
-    this.listGeneralReceptCompras('este_mes');
+    this.listGeneralReceptCompras('hoy');
     this.recargaEstablecimientos();
   }
 
-  listGeneralReceptCompras(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  listGeneralReceptCompras(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorOrdenesRecepcion = filtro;
     switch (this.indicadorOrdenesRecepcion) {
       case "este_mes":

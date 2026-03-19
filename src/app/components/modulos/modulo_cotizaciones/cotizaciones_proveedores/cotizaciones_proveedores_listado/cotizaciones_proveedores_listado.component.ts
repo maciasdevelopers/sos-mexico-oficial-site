@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit} from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit} from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
 import { TranslateService } from '@ngx-translate/core';
@@ -54,13 +54,17 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
     searchProv:any;
     pageProv: number = 1;
     proveedores_catalogo_general:any = [];
-    indicador_proveedores_general:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+    indicador_proveedores_general:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
     rango_periodo_proveedores_general: Date[] | undefined;
-    public prov_general_view:boolean = false;
+
     proveedores_catalogo_mx:any = [];
-    public prov_mx_view:boolean = false;
+    indicador_proveedores_mx:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+    rango_periodo_proveedores_mx: Date[] | undefined;
+    
     proveedores_catalogo_ext:any = [];
-    public prov_ext_view:boolean = false;
+    indicador_proveedores_ext:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+    rango_periodo_proveedores_ext: Date[] | undefined;
+
     proveedor_detalle:any = [];
     options = {};
 
@@ -75,7 +79,9 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
     private sessionContext: SessionContextService,
     public _pais:PaisService,
     private loadPageServ: CargaPaginaService,
-    public proveedorServ: ProveedoresService) {
+    public proveedorServ: ProveedoresService,
+    private cd: ChangeDetectorRef
+  ) {
     translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
@@ -84,8 +90,8 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
   ngOnInit(): void {
     this.loadPageServ.comienza_contador_carga();
     this.lista_proveedores('hoy');
-    this.lista_proveedores_mx();
-    this.lista_proveedores_ext();
+    this.lista_proveedores_mx('hoy');
+    this.lista_proveedores_ext('hoy');
     this.listen();
   }
 
@@ -153,39 +159,107 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
       console.error('Error al cargar la lista de proveedores:', error);
       this.proveedores_catalogo_general = [];
     }
-
-    lista_proveedores_mx(){
-      this.prov_mx_view = false;
-      this.proveedorServ.catalogoProveedoresMX().subscribe(
-        response => {
-          this.prov_mx_view = true;
-          if (response.status == 'success') {
-            console.log(response);
-            response.proveedornac.sort((a:any,b:any) => a.nombre.localeCompare(b.nombre));
-            this.proveedores_catalogo_mx = response.proveedornac;
-          }
-        },
-        error => {
-          console.log(error);
-        }
-      );
+    
+    recargar_proveedores_mx() {
+      this.lista_proveedores_mx(this.indicador_proveedores_mx);
     }
-
-    lista_proveedores_ext(){
-      this.prov_ext_view = false;
-      this.proveedorServ.catalogoProveedoresExtranjeros().subscribe(
-        response => {
-          this.prov_ext_view = true;
-          if (response.status == 'success') {
-            console.log(response);
-            response.proveedorext.sort((a:any,b:any) => a.nombre.localeCompare(b.nombre));
-            this.proveedores_catalogo_ext = response.proveedorext;
+  
+    lista_proveedores_mx(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+      this.indicador_proveedores_mx = filtro;
+      let periodo_inicio = '';
+      let periodo_fin = '';
+  
+      if (filtro == 'otras_fechas') {
+        var mx_prov_otras_fechas = document.getElementById("mx_prov_otras_fechas");
+        if (this.rango_periodo_proveedores_mx && this.rango_periodo_proveedores_mx.length === 2) {
+          const fechaInicio = this.rango_periodo_proveedores_mx[0];
+          const fechaFin = this.rango_periodo_proveedores_mx[1];
+          const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = fechaInicio.toISOString().split('T')[0];
+            periodo_fin = fechaFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(mx_prov_otras_fechas);
+          } else {
+            this.validator.errorInputRow(mx_prov_otras_fechas);
+            return;
           }
-        },
-        error => {
-          console.log(error);
+        } else {
+          this.validator.errorInputRow(mx_prov_otras_fechas);
+          return;
         }
-      );
+      }
+  
+      this.proveedorServ.catalogoProveedoresMX(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+        next: (response) => this.procesarRespuestaMXPRVList(response),
+        error: (err) => this.manejarErrorMXPRVList(err)
+      });
+    }
+    
+    private procesarRespuestaMXPRVList(response: any) {
+      if (response.status === 'success') {
+        response.proveedores.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
+        this.proveedores_catalogo_mx = response.proveedores;
+        this.cd.detectChanges();
+      } else {
+        this.proveedores_catalogo_mx = [];
+      }
+    }
+  
+    private manejarErrorMXPRVList(error: any) {
+      console.error('Error al cargar la lista de proveedores:', error);
+      this.proveedores_catalogo_mx = [];
+    }
+    
+    recargar_lista_proveedores_ext() {
+      this.lista_proveedores_ext(this.indicador_proveedores_ext);
+    }
+  
+    lista_proveedores_ext(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+      this.indicador_proveedores_ext = filtro;
+      let periodo_inicio = '';
+      let periodo_fin = '';
+  
+      if (filtro == 'otras_fechas') {
+        var ext_prv_otras_fechas = document.getElementById("ext_prv_otras_fechas");
+        if (this.rango_periodo_proveedores_ext && this.rango_periodo_proveedores_ext.length === 2) {
+          const fechaInicio = this.rango_periodo_proveedores_ext[0];
+          const fechaFin = this.rango_periodo_proveedores_ext[1];
+          const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = fechaInicio.toISOString().split('T')[0];
+            periodo_fin = fechaFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(ext_prv_otras_fechas);
+          } else {
+            this.validator.errorInputRow(ext_prv_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(ext_prv_otras_fechas);
+          return;
+        }
+      }
+  
+      this.proveedorServ.catalogoProveedoresExtranjeros(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+        next: (response) => this.procesarRespuestaEXTPRVList(response),
+        error: (err) => this.manejarErrorEXTPRVList(err)
+      });
+    }
+    
+    private procesarRespuestaEXTPRVList(response: any) {
+      if (response.status === 'success') {
+        response.proveedores.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
+        this.proveedores_catalogo_ext = response.proveedores;
+        this.cd.detectChanges();
+      } else {
+        this.proveedores_catalogo_ext = [];
+      }
+    }
+  
+    private manejarErrorEXTPRVList(error: any) {
+      console.error('Error al cargar la lista de proveedores:', error);
+      this.proveedores_catalogo_ext = [];
     }
 
     ver_prov_info(token_proveedor:any){

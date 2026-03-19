@@ -47,7 +47,7 @@ export class OpCatalogoGeneral implements OnInit{
   public identidad: any;
   searchPagoGeneral: any = [];
   ordenes_pago_general_list: any = [];
-  indicadorOrdGral:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorOrdGral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoGralOrd: Date[] | undefined;
 
   public factura_relacionada_token:string = '';
@@ -68,7 +68,7 @@ export class OpCatalogoGeneral implements OnInit{
   }
 
   ngOnInit(): void {
-    if (this.ordenes_pago_general_list.length === 0) this.ver_ordenes_pago_general('este_mes');
+    if (this.ordenes_pago_general_list.length === 0) this.ver_ordenes_pago_general('hoy');
     this.getRespuestaAcreedoresMovimientos();
     this.getRespuestaOrdAuthChange();
     this.getRespuestaPagoRealizado();
@@ -134,57 +134,38 @@ export class OpCatalogoGeneral implements OnInit{
     this.ver_ordenes_pago_general(this.indicadorOrdGral);
   }
 
-  ver_ordenes_pago_general(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  ver_ordenes_pago_general(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorOrdGral = filtro;
-    switch (this.indicadorOrdGral) {
-      case "este_mes":
-        this.ordenPago.listageneralordenespagoMes().subscribe({
-          next: (response) => this.procesarRespuestaGeneral(response),
-          error: (err) => this.manejarErrorGeneral(err)
-        });
-        break;
-      case "mes_anterior":
-        this.ordenPago.listageneralordenespagoAnteriorMes().subscribe({
-          next: (response) => this.procesarRespuestaGeneral(response),
-          error: (err) => this.manejarErrorGeneral(err)
-        });
-        break;
-      case "otras_fechas":
-        this.lista_ordenes_pago_general_periodo();
-        break;
-      case "all_partidas":
-        this.ordenPago.listageneralordenespagoAll().subscribe({
-          next: (response) => this.procesarRespuestaGeneral(response),
-          error: (err) => this.manejarErrorGeneral(err)
-        });
-        break;
-      default:
-        break;
-    }
-  }
+    let periodo_inicio = '';
+    let periodo_fin = '';
 
-  lista_ordenes_pago_general_periodo() {
-    var pag_gen_otras_fechas = document.getElementById("pag_gen_otras_fechas");
-    if (this.rangoPeriodoGralOrd && this.rangoPeriodoGralOrd.length === 2) {
-      const fechaInicio = this.rangoPeriodoGralOrd[0];
-      const fechaFin = this.rangoPeriodoGralOrd[1];
-      const periodo_inicio = fechaInicio.toISOString().split('T')[0];
-      const periodo_fin = fechaFin.toISOString().split('T')[0];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(periodo_inicio);
-      const validacionFin = fechaFin && this.validator.filtroFecha(periodo_fin);
-      if (validacionInicio && validacionFin) {
-        // Convertimos las fechas a formato yyyy-mm-dd
-        console.log("periodo_inicio " + periodo_inicio + " periodo_fin " + periodo_fin);
-        this.ordenPago.listageneralordenespagoPeriodoFechas(periodo_inicio, periodo_fin).subscribe({
-          next: (response) => this.procesarRespuestaGeneral(response),
-          error: (err) => this.manejarErrorGeneral(err)
-        });
+    if (filtro == 'otras_fechas') {
+      var pag_gen_otras_fechas = document.getElementById("pag_gen_otras_fechas");
+      if (this.rangoPeriodoGralOrd && this.rangoPeriodoGralOrd.length === 2) {
+        const fechaInicio = this.rangoPeriodoGralOrd[0];
+        const fechaFin = this.rangoPeriodoGralOrd[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(pag_gen_otras_fechas);
+        } else {
+          this.validator.errorInputRow(pag_gen_otras_fechas);
+        }
       } else {
         this.validator.errorInputRow(pag_gen_otras_fechas);
       }
-    } else {
-      this.validator.errorInputRow(pag_gen_otras_fechas);
     }
+    
+    this.ordenPago.listageneralordenespago(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaGeneral(response),
+      error: (err) => this.manejarErrorGeneral(err)
+    });
+  }
+
+  lista_ordenes_pago_general_periodo() {
+
   }
 
   private procesarRespuestaGeneral(response: any) {

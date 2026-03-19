@@ -79,7 +79,7 @@ export class OpDeudoresComponent implements OnInit {
 
   //deudores
   list_deudores_general: any = [];
-  indicadorDeudores:'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'este_mes';
+  indicadorDeudores:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoDeudores: Date[] | undefined;
   deudorDetalleData: any = [];
   public deudorDetalleVer:boolean = false;
@@ -144,7 +144,7 @@ export class OpDeudoresComponent implements OnInit {
       (mensaje: any) => {
         if (mensaje == "seccion_op_deudores") {
           console.log(mensaje);
-          if (this.list_deudores_general.length === 0) this.ver_lista_deudores('este_mes');
+          if (this.list_deudores_general.length === 0) this.ver_lista_deudores('hoy');
         }
       }
     );
@@ -175,7 +175,7 @@ export class OpDeudoresComponent implements OnInit {
     this.ver_lista_deudores(this.indicadorDeudores);
   }
 
-  ver_lista_deudores(filtro: 'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  ver_lista_deudores(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorDeudores = filtro;
     switch (this.indicadorDeudores) {
       case "este_mes":

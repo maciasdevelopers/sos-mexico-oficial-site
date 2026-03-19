@@ -221,11 +221,30 @@ export class AltaProvEgresosComponent implements OnInit {
   }
 
   ngOnInit(): void {
+  }
+
+  listarPaises(){
     this._pais.getListaPais().subscribe((data: InterfPais[]) => {
       this.arraYpais = data;
       console.log(this.arraYpais);
     });
+  }
 
+  listarMonedas() {
+    this._monedasServ.getApiMonedasCatalogo().subscribe(
+      response => {
+        if (response.status == 'success') {
+          console.log(response.monedas);
+          this.catalogoMonedasApi = response.monedas;
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
+  }
+
+  listandoRegimenFiscal(){
     this._regimen.getAllRegimenFiscal().subscribe((data) => {
       if (data.status == 'success') {
         this.AllRegFisArray = data.listRegFisc;
@@ -246,22 +265,6 @@ export class AltaProvEgresosComponent implements OnInit {
       }
       console.log(this.PmAllRegFisArray);
     });
-    this.listarMonedAS();
-    this.listFormaPago();
-  }
-
-  listarMonedAS() {
-    this._monedasServ.getApiMonedasCatalogo().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response.monedas);
-          this.catalogoMonedasApi = response.monedas;
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
   }
 
   //nuevo registro
@@ -745,6 +748,8 @@ export class AltaProvEgresosComponent implements OnInit {
           this.provModelo.rfc_back = rfc;
           this.provModelo.id_tax_back = id_tax;
           this.provModelo.name_prov_back = nombre;
+          this.listandoRegimenFiscal();
+          this.listarPaises();
         }
         if (response.status == "error") {
           console.log(response);
@@ -761,7 +766,7 @@ export class AltaProvEgresosComponent implements OnInit {
         }
       },
       error => {
-        //console.log(error);
+        console.log(error);
       }
     )
   }
@@ -1768,6 +1773,7 @@ export class AltaProvEgresosComponent implements OnInit {
     this.provModelo.decideaceptcredito = event.checked ? true : false;
     event.checked ? $("#decidecredito").removeClass("noneView") : $("#decidecredito").addClass("noneView");
     this.activaFunctionRegistro();
+    if (this.provModelo.decideaceptcredito && this.catalogoMonedasApi.length === 0) this.listarMonedas();
   }
 
   monedaChange(event: any) {
@@ -1819,6 +1825,7 @@ export class AltaProvEgresosComponent implements OnInit {
     this.provModelo.decideformapago = event.checked ? true : false;
     event.checked ? $("#decideformapago").removeClass("noneView") : $("#decideformapago").addClass("noneView");
     this.activaFunctionRegistro();
+    if (this.provModelo.decideformapago && this.arraYFormaPago.length === 0) this.listFormaPago();
   }
 
   listFormaPago() {
