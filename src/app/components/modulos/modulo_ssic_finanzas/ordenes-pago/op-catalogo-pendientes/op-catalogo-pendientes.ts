@@ -125,70 +125,46 @@ export class OpCatalogoPendientes implements OnInit{
 
   ver_ordenes_pago_pendientes(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorOrdPend = filtro;
-    switch (this.indicadorOrdPend) {
-      case "este_mes":
-        this.ordenPago.listaordenespagopendientesMes().subscribe({
-          next: (response) => this.procesarRespuestaPendientes(response),
-          error: (err) => this.manejarErrorPendientes(err)
-        });
-        break;
-      case "mes_anterior":
-        this.ordenPago.listaordenespagopendientesAnteriorMes().subscribe({
-          next: (response) => this.procesarRespuestaPendientes(response),
-          error: (err) => this.manejarErrorPendientes(err)
-        });
-        break;
-      case "otras_fechas":
-        this.lista_ordenes_pago_pendientes_periodo();
-        break;
-      case "all_partidas":
-        this.ordenPago.listaordenespagopendientesAll().subscribe({
-          next: (response) => this.procesarRespuestaPendientes(response),
-          error: (err) => this.manejarErrorPendientes(err)
-        });
-        break;
-      default:
-        break;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var pag_pend_otras_fechas = document.getElementById("pag_pend_otras_fechas");
+      if (this.rangoPeriodoPendOrd && this.rangoPeriodoPendOrd[1]) {
+        const fechaInicio = this.rangoPeriodoPendOrd[0];
+        const fechaFin = this.rangoPeriodoPendOrd[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(pag_pend_otras_fechas);
+        } else {
+          this.validator.errorInputRow(pag_pend_otras_fechas);
+        }
+      } else {
+        this.validator.errorInputRow(pag_pend_otras_fechas);
+      }
     }
+
+    this.ordenPago.listaordenespagopendientes(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaPendientes(response),
+      error: (err) => this.manejarErrorPendientes(err)
+    });
   }
 
   private procesarRespuestaPendientes(response: any) {
     if (response.status === 'success') {
       this.ordenes_pago_lista_pendientes = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
-      //this.grafica_general_ord_pay();
+      this.cd.detectChanges();
     } else {
-      this.ordenes_pago_lista_pendientes = []; // O manejar mensaje de "sin datos"
+      this.ordenes_pago_lista_pendientes = [];
     }
   }
 
   private manejarErrorPendientes(error: any) {
     console.error('Error al cargar ordenes de pago pendientes:', error);
     this.ordenes_pago_lista_pendientes = [];
-  }
-
-  lista_ordenes_pago_pendientes_periodo() {
-    var pag_pend_otras_fechas = document.getElementById("pag_pend_otras_fechas");
-    if (this.rangoPeriodoPendOrd && this.rangoPeriodoPendOrd[1]) {
-      const fechaInicio = this.rangoPeriodoPendOrd[0];
-      const fechaFin = this.rangoPeriodoPendOrd[1];
-      const periodo_inicio = fechaInicio.toISOString().split('T')[0];
-      const periodo_fin = fechaFin.toISOString().split('T')[0];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(periodo_inicio);
-      const validacionFin = fechaFin && this.validator.filtroFecha(periodo_fin);
-      if (validacionInicio && validacionFin) {
-        // Convertimos las fechas a formato yyyy-mm-dd
-        console.log("periodo_inicio " + periodo_inicio + " periodo_fin " + periodo_fin);
-        this.ordenPago.listaordenespagopendientesPeriodoFechas(periodo_inicio, periodo_fin).subscribe({
-          next: (response) => this.procesarRespuestaPendientes(response),
-          error: (err) => this.manejarErrorPendientes(err)
-        });
-      } else {
-        this.validator.errorInputRow(pag_pend_otras_fechas);
-      }
-    } else {
-      this.validator.errorInputRow(pag_pend_otras_fechas);
-    }
   }
 
   descarga_excel_lpend() {

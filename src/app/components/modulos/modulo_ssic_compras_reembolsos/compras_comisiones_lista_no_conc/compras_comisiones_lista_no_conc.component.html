@@ -10,7 +10,7 @@
         <a class="btn btn_extend" [ngClass]="indicadorComiNoConc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_no_concluidas('esta_semana');">
           <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
         </a>
-        <a class="btn btn_extend" [ngClass]="indicadorComiNoConc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_no_concluidas('hoy');">
+        <a class="btn btn_extend" [ngClass]="indicadorComiNoConc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_no_concluidas('este_mes');">
           <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
         </a>
         <a class="btn btn_extend" [ngClass]="indicadorComiNoConc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_no_concluidas('mes_anterior');">

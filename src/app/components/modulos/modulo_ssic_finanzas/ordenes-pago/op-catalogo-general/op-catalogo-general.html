@@ -9,7 +9,7 @@
       <a class="btn btn_extend" [ngClass]="indicadorOrdGral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_general('esta_semana');">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorOrdGral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_general('hoy');">
+      <a class="btn btn_extend" [ngClass]="indicadorOrdGral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_general('este_mes');">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
       </a>
       <a class="btn btn_extend" [ngClass]="indicadorOrdGral == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_general('mes_anterior');">

@@ -2,7 +2,13 @@
   [globalFilterFields]="['reem_cancel_realizada','reem_cancel_realizada','folio_cancel_reem','reem_cancel_main_folio','reem_cancel_soli_folio','reem_cancel_compra_vinc_folio','reem_cancel_observaciones_mov','reem_cancel_realizada']">
   <ng-template #caption>
     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-      <a class="btn btn_extend" [ngClass]="indicadorSoliCancel == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion('hoy');">
+      <a class="btn btn_extend" [ngClass]="indicadorSoliCancel == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion('hoy');">
+        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+      </a>
+      <a class="btn btn_extend" [ngClass]="indicadorSoliCancel == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion('esta_semana');">
+        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+      </a>
+      <a class="btn btn_extend" [ngClass]="indicadorSoliCancel == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion('este_mes');">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
       </a>
       <a class="btn btn_extend" [ngClass]="indicadorSoliCancel == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion('mes_anterior');">

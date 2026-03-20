@@ -213,63 +213,41 @@ export class OpLiberadas implements OnInit {
 
   ver_ordenes_pago_liberadas(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorOrdLib = filtro;
-    switch (this.indicadorOrdLib) {
-      case "este_mes":
-        this.ordenPago.listaordenespagoliberadasMes().subscribe({
-          next: (response) => this.procesarResponseOPLib(response),
-          error: (err) => this.manejarErrorOPLib(err)
-        });
-        break;
-      case "mes_anterior":
-        this.ordenPago.listaordenespagoliberadasAnteriorMes().subscribe({
-          next: (response) => this.procesarResponseOPLib(response),
-          error: (err) => this.manejarErrorOPLib(err)
-        });
-        break;
-      case "otras_fechas":
-        this.ver_ordenes_pago_liberadas_periodo();
-        break;
-      case "all_partidas":
-        this.ordenPago.listaordenespagoliberadasAll().subscribe({
-          next: (response) => this.procesarResponseOPLib(response),
-          error: (err) => this.manejarErrorOPLib(err)
-        });
-        break;
-      default:
-        break;
-    }
-  }
+    let periodo_inicio = '';
+    let periodo_fin = '';
 
-  ver_ordenes_pago_liberadas_periodo() {
-    var disper_otras_fechas = document.getElementById("disper_lib_otras_fechas");
-    if (this.rangoPeriodoNomLibOrd && this.rangoPeriodoNomLibOrd.length === 2) {
-      const fechaInicio = this.rangoPeriodoNomLibOrd[0];
-      const fechaFin = this.rangoPeriodoNomLibOrd[1];
-      const periodo_inicio = fechaInicio.toISOString().split('T')[0];
-      const periodo_fin = fechaFin.toISOString().split('T')[0];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(periodo_inicio);
-      const validacionFin = fechaFin && this.validator.filtroFecha(periodo_fin);
-      if (validacionInicio && validacionFin) {
-        // Convertimos las fechas a formato yyyy-mm-dd
-        console.log("periodo_inicio " + periodo_inicio + " periodo_fin " + periodo_fin);
-        this.ordenPago.listaordenespagoliberadasPeriodoFechas(periodo_inicio, periodo_fin).subscribe({
-          next: (response) => this.procesarResponseOPLib(response),
-          error: (err) => this.manejarErrorOPLib(err)
-        });
+    if (filtro == 'otras_fechas') {
+      var disper_otras_fechas = document.getElementById("disper_lib_otras_fechas");
+      if (this.rangoPeriodoNomLibOrd && this.rangoPeriodoNomLibOrd.length === 2) {
+        const fechaInicio = this.rangoPeriodoNomLibOrd[0];
+        const fechaFin = this.rangoPeriodoNomLibOrd[1];
+        
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(disper_otras_fechas);
+        } else {
+          this.validator.errorInputRow(disper_otras_fechas);
+        }
       } else {
         this.validator.errorInputRow(disper_otras_fechas);
       }
-    } else {
-      this.validator.errorInputRow(disper_otras_fechas);
     }
+    
+    this.ordenPago.listaordenespagoliberadas(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarResponseOPLib(response),
+      error: (err) => this.manejarErrorOPLib(err)
+    });
   }
 
   private procesarResponseOPLib(response: any) {
     if (response.status === 'success') {
       this.ordenes_pago_lista_liberadas = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+      this.cd.detectChanges();
     } else {
-      this.ordenes_pago_lista_liberadas = []; // O manejar mensaje de "sin datos"
+      this.ordenes_pago_lista_liberadas = [];
     }
   }
 

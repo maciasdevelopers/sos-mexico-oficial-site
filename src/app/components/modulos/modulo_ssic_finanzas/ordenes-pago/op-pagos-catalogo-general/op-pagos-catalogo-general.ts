@@ -102,55 +102,32 @@ export class OpPagosCatalogoGeneral implements OnInit{
 
   lista_pagos_realizados(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorOrdPagos = filtro;
-    switch (this.indicadorOrdPagos) {
-      case "este_mes":
-        this.ordenPago.listaPagosRealizadosMes().subscribe({
-          next: (response) => this.procesarRespuestaPagos(response),
-          error: (err) => this.manejarErrorPagos(err)
-        });
-        break;
-      case "mes_anterior":
-        this.ordenPago.listaPagosRealizadosAnteriorMes().subscribe({
-          next: (response) => this.procesarRespuestaPagos(response),
-          error: (err) => this.manejarErrorPagos(err)
-        });
-        break;
-      case "otras_fechas":
-        this.lista_pagos_realizados_periodo();
-        break;
-      case "all_partidas":
-        this.ordenPago.listaPagosRealizadosAll().subscribe({
-          next: (response) => this.procesarRespuestaPagos(response),
-          error: (err) => this.manejarErrorPagos(err)
-        });
-        break;
-      default:
-        break;
-    }
-  }
-
-  lista_pagos_realizados_periodo() {
-    var pag_done_otras_fechas = document.getElementById("pag_done_otras_fechas");
-    if (this.rangoPeriodoPagosOrd && this.rangoPeriodoPagosOrd[1]) {
-      const fechaInicio = this.rangoPeriodoPagosOrd[0];
-      const fechaFin = this.rangoPeriodoPagosOrd[1];
-      const periodo_inicio = fechaInicio.toISOString().split('T')[0];
-      const periodo_fin = fechaFin.toISOString().split('T')[0];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(periodo_inicio);
-      const validacionFin = fechaFin && this.validator.filtroFecha(periodo_fin);
-      if (validacionInicio && validacionFin) {
-        // Convertimos las fechas a formato yyyy-mm-dd
-        console.log("periodo_inicio " + periodo_inicio + " periodo_fin " + periodo_fin);
-        this.ordenPago.listaPagosRealizadosPeriodoFechas(periodo_inicio, periodo_fin).subscribe({
-          next: (response) => this.procesarRespuestaPagos(response),
-          error: (err) => this.manejarErrorPagos(err)
-        });
+    let periodo_inicio = '';
+    let periodo_fin = '';
+    
+    if (filtro == 'otras_fechas') {
+      var pag_done_otras_fechas = document.getElementById("pag_done_otras_fechas");
+      if (this.rangoPeriodoPagosOrd && this.rangoPeriodoPagosOrd[1]) {
+        const fechaInicio = this.rangoPeriodoPagosOrd[0];
+        const fechaFin = this.rangoPeriodoPagosOrd[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(pag_done_otras_fechas);
+        } else {
+          this.validator.errorInputRow(pag_done_otras_fechas);
+        }
       } else {
         this.validator.errorInputRow(pag_done_otras_fechas);
       }
-    } else {
-      this.validator.errorInputRow(pag_done_otras_fechas);
     }
+    
+    this.ordenPago.listaPagosRealizados(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaPagos(response),
+      error: (err) => this.manejarErrorPagos(err)
+    });
   }
 
   private procesarRespuestaPagos(response: any) {

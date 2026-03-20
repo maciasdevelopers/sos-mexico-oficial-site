@@ -40,7 +40,6 @@ export class OrdenPagoService {
     });
     console.log(json);
     let parametros = 'json='+json;
-    //finanzas_orden_pago_listageneralordenespago
     return this.httpClient.post(this.url+'finanzas_orden_pago_pruebalistageneralordenespago',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
@@ -53,90 +52,16 @@ export class OrdenPagoService {
     );
   }
 
-  listaordenespagopendientesMes():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagopendientes_mes',parametros, {headers: headers}).pipe(
+  listaordenespagopendientes(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagopendientes',data).pipe(
       catchError(this.handlerError)
     );
   }
 
-  listaordenespagopendientesAnteriorMes():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagopendientes_anterior_mes',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  listaordenespagopendientesPeriodoFechas(periodo_inicio:any,periodo_fin:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "periodo_inicio":periodo_inicio,
-      "periodo_fin":periodo_fin
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagopendientes_periodo_fechas',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  listaordenespagopendientesAll():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagopendientes_all',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  listaordenespagoliberadasMes():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagoliberadas_mes',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  listaordenespagoliberadasAnteriorMes():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagoliberadas_anterior_mes',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  listaordenespagoliberadasPeriodoFechas(periodo_inicio:any,periodo_fin:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "periodo_inicio":periodo_inicio,
-      "periodo_fin":periodo_fin
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagoliberadas_periodo_fechas',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  listaordenespagoliberadasAll():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagoliberadas_all',parametros, {headers: headers}).pipe(
+  listaordenespagoliberadas(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagoliberadas',data).pipe(
       catchError(this.handlerError)
     );
   }
@@ -151,45 +76,9 @@ export class OrdenPagoService {
     );
   }
 
-  listaordenespagoconcluidasMes():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagoconcluidas_mes',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  listaordenespagoconcluidasAnteriorMes():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagoconcluidas_anterior_mes',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  listaordenespagoconcluidasPeriodoFechas(periodo_inicio:any,periodo_fin:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "periodo_inicio":periodo_inicio,
-      "periodo_fin":periodo_fin
-    });
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagoconcluidas_periodo_fechas',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  listaordenespagoconcluidasAll():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagoconcluidas_all',parametros, {headers: headers}).pipe(
+  listaordenespagoconcluidas(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagoconcluidas',data).pipe(
       catchError(this.handlerError)
     );
   }
@@ -224,45 +113,9 @@ export class OrdenPagoService {
     );
   }
 
-  listaPagosRealizadosMes():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_catalogo_pagos_done_mes',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  listaPagosRealizadosAnteriorMes():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_catalogo_pagos_done_anterior_mes',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  listaPagosRealizadosPeriodoFechas(periodo_inicio:any,periodo_fin:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "periodo_inicio":periodo_inicio,
-      "periodo_fin":periodo_fin
-    });
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_catalogo_pagos_done_periodo_fechas',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  listaPagosRealizadosAll():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_catalogo_pagos_done_all',parametros, {headers: headers}).pipe(
+  listaPagosRealizados(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this.httpClient.post(this.url+'finanzas_orden_pago_catalogo_pagos_done',data).pipe(
       catchError(this.handlerError)
     );
   }

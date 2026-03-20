@@ -11,7 +11,7 @@
         <a class="btn btn_extend" [ngClass]="indicadorComiConc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_concluidas('esta_semana');">
           <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
         </a>
-        <a class="btn btn_extend" [ngClass]="indicadorComiConc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_concluidas('hoy');">
+        <a class="btn btn_extend" [ngClass]="indicadorComiConc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_concluidas('este_mes');">
           <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
         </a>
         <a class="btn btn_extend" [ngClass]="indicadorComiConc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_comisiones_concluidas('mes_anterior');">

@@ -50,8 +50,8 @@
                       ngbDropdown>
                       <a class="btn btn_extend"
                         [ngClass]="indicadorOrdGral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'"
-                        style="margin-right:5px!important;" (click)="ver_ordenes_pago_general('hoy');">
-                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                        style="margin-right:5px!important;" (click)="ver_ordenes_pago_general('este_mes');">
+                        <i class="fa-solid fa-calendar-_days"></i>&nbsp;Este mes
                       </a>
                       <a class="btn btn_extend"
                         [ngClass]="indicadorOrdGral == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'"
@@ -246,8 +246,8 @@
                       <!--(click)="abre_registrar_establecimiento();"-->
                       <a class="btn btn_extend"
                         [ngClass]="indicadorOrdPend == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'"
-                        style="margin-right:5px!important;" (click)="ver_ordenes_pago_pendientes('hoy');">
-                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                        style="margin-right:5px!important;" (click)="ver_ordenes_pago_pendientes('este_mes');">
+                        <i class="fa-solid fa-calendar-_days"></i>&nbsp;Este mes
                       </a>
                       <a class="btn btn_extend"
                         [ngClass]="indicadorOrdPend == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'"
@@ -402,8 +402,8 @@
                       <!--(click)="abre_registrar_establecimiento();"-->
                       <a class="btn btn_extend"
                         [ngClass]="indicadorOrdConc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'"
-                        style="margin-right:5px!important;" (click)="ver_ordenes_pago_concluidas('hoy');">
-                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                        style="margin-right:5px!important;" (click)="ver_ordenes_pago_concluidas('este_mes');">
+                        <i class="fa-solid fa-calendar-_days"></i>&nbsp;Este mes
                       </a>
                       <a class="btn btn_extend"
                         [ngClass]="indicadorOrdConc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'"
@@ -570,7 +570,7 @@
                       <a class="btn btn_extend"
                         [ngClass]="indicadorOrdPagos == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'"
                         style="margin-right:5px!important;" (click)="lista_pagos_realizados_mes();">
-                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                        <i class="fa-solid fa-calendar-_days"></i>&nbsp;Este mes
                       </a>
                       <a class="btn btn_extend"
                         [ngClass]="indicadorOrdPagos == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'"

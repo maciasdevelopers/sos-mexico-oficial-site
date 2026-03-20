@@ -108,64 +108,40 @@ export class OpCatalogoConcluidas implements OnInit{
 
   ver_ordenes_pago_concluidas(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorOrdConc = filtro;
-    switch (this.indicadorOrdConc) {
-      case "este_mes":
-        this.ordenPago.listaordenespagoconcluidasMes().subscribe({
-          next: (response) => this.procesarRespuestaConcluidas(response),
-          error: (err) => this.manejarErrorConcluidas(err)
-        });
-        break;
-      case "mes_anterior":
-        this.ordenPago.listaordenespagoconcluidasAnteriorMes().subscribe({
-          next: (response) => this.procesarRespuestaConcluidas(response),
-          error: (err) => this.manejarErrorConcluidas(err)
-        });
-        break;
-      case "otras_fechas":
-        this.lista_ordenes_pago_concluidas_periodo();
-        break;
-      case "all_partidas":
-        this.ordenPago.listaordenespagoconcluidasAll().subscribe({
-          next: (response) => this.procesarRespuestaConcluidas(response),
-          error: (err) => this.manejarErrorConcluidas(err)
-        });
-        break;
-      default:
-        break;
-    }
-  }
+    let periodo_inicio = '';
+    let periodo_fin = '';
 
-  lista_ordenes_pago_concluidas_periodo() {
-    var ord_conc_otras_fechas = document.getElementById("ord_conc_otras_fechas");
-    if (this.rangoPeriodoConcOrd && this.rangoPeriodoConcOrd[1]) {
-      const fechaInicio = this.rangoPeriodoConcOrd[0];
-      const fechaFin = this.rangoPeriodoConcOrd[1];
-      const periodo_inicio = fechaInicio.toISOString().split('T')[0];
-      const periodo_fin = fechaFin.toISOString().split('T')[0];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(periodo_inicio);
-      const validacionFin = fechaFin && this.validator.filtroFecha(periodo_fin);
-      if (validacionInicio && validacionFin) {
-        // Convertimos las fechas a formato yyyy-mm-dd
-        console.log("periodo_inicio " + periodo_inicio + " periodo_fin " + periodo_fin);
-        this.ordenPago.listaordenespagoconcluidasPeriodoFechas(periodo_inicio, periodo_fin).subscribe({
-          next: (response) => this.procesarRespuestaConcluidas(response),
-          error: (err) => this.manejarErrorConcluidas(err)
-        });
+    if (filtro == 'otras_fechas') {
+      var ord_conc_otras_fechas = document.getElementById("ord_conc_otras_fechas");
+      if (this.rangoPeriodoConcOrd && this.rangoPeriodoConcOrd[1]) {
+        const fechaInicio = this.rangoPeriodoConcOrd[0];
+        const fechaFin = this.rangoPeriodoConcOrd[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(ord_conc_otras_fechas);
+        } else {
+          this.validator.errorInputRow(ord_conc_otras_fechas);
+        }
       } else {
         this.validator.errorInputRow(ord_conc_otras_fechas);
       }
-    } else {
-      this.validator.errorInputRow(ord_conc_otras_fechas);
     }
+
+    this.ordenPago.listaordenespagoconcluidas(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaConcluidas(response),
+      error: (err) => this.manejarErrorConcluidas(err)
+    });
   }
 
   private procesarRespuestaConcluidas(response: any) {
     if (response.status === 'success') {
       this.ordenes_pago_concluidas_lista = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
-      //this.grafica_general_ord_pay();
+      this.cd.detectChanges();
     } else {
-      this.ordenes_pago_concluidas_lista = []; // O manejar mensaje de "sin datos"
+      this.ordenes_pago_concluidas_lista = [];
     }
   }
 

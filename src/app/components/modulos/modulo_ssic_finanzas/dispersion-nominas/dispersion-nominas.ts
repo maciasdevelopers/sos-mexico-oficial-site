@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
 import { Usuarios } from '../../../../modelos/Usuarios';
 import { global } from '../../../../servicios/global_ssic';
@@ -21,6 +21,7 @@ import { ExcelColumnas } from '../../../../interfaces/ExcelColumnas';
 import { DescargaExcel } from '../../../../servicios/descarga-excel';
 import { NominaDispersionService } from '../../../../servicios/ssic/nomina-dispersion-service';
 import { SessionContextService } from '../../../../servicios/session-context';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-dispersion-nominas',
@@ -54,23 +55,23 @@ import { SessionContextService } from '../../../../servicios/session-context';
     './dispersion-nominas.css',
   ]
 })
-export class DispersionNominasComponent implements OnInit {
+export class DispersionNominasComponent implements OnInit, OnDestroy {
   public usuario: Usuarios;
   public identidad: any;
 
   searchPagoGeneral: any = [];
   ordenes_disper_general: any = [];
-  indicadorOrdGral: string = "este_mes";
+  indicadorOrdGral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoNomOrd: Date[] | undefined;
 
   searchPagoPendientes: any = [];
   ordenes_disper_pendientes: any = [];
-  indicadorOrdPend: string = "este_mes";
+  indicadorOrdPend:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoNomPendOrd: Date[] | undefined;
 
   searchPagoLiberadas: any = [];
   ordenes_disper_liberadas: any = [];
-  indicadorOrdLib: string = "este_mes";
+  indicadorOrdLib:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoNomLibOrd: Date[] | undefined;
 
   //pagar
@@ -103,7 +104,7 @@ export class DispersionNominasComponent implements OnInit {
 
   searchPagoConcluidas: any = [];
   ordenes_disper_concluidas: any = [];
-  indicadorOrdConc: string = "este_mes";
+  indicadorOrdConc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoNomConcOrd: Date[] | undefined;
   pagos_realizados_array: any = [];
   pagos_realizadosSeleccionadaDocs: string = "";
@@ -138,6 +139,8 @@ export class DispersionNominasComponent implements OnInit {
   public trabajador_detail_ver: boolean = false;
   search_acreedor_estado_de_cuenta: any = [];
 
+  private destruir$ = new Subject<void>();
+
   constructor(
     private ordenDisper: NominaDispersionService,
     private ordenPago: OrdenPagoService,
@@ -151,7 +154,9 @@ export class DispersionNominasComponent implements OnInit {
     private sessionContext: SessionContextService,
     private routerr: Router,
     private sentinela: SentinelArkManager,
-    private servXlsx: DescargaExcel) {
+    private servXlsx: DescargaExcel,
+    private cd: ChangeDetectorRef
+  ) {
     translate.setDefaultLang('en');
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.identidad = this.sentinela.getIdentifUsuario();
@@ -201,10 +206,10 @@ export class DispersionNominasComponent implements OnInit {
             //this.getRespuestaAcreedoresMovimientos();
             //this.getRespuestaDeudoresMovimientos();
 
-            this.lista_gral_dispersion_mes();
-            this.lista_dispersion_pend_mes();
-            this.lista_dispersion_liberadas_mes();
-            this.lista_dispersion_terminadas_mes();
+            this.lista_gral_dispersion('hoy');
+            this.lista_dispersion_pend('hoy');
+            this.lista_dispersion_liberadas('hoy');
+            this.lista_dispersion_concluidas('hoy');
             this.lista_nomina_pagos_realizados();
             this.listando_catalogo_trabajadores();
             this.showCajasRegistradas();
@@ -284,322 +289,204 @@ export class DispersionNominasComponent implements OnInit {
     )
   }
 
-  lista_gral_dispersion_mes() {
-    this.ordenDisper.lista_general_ordenes_dispersionMes().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response);
-          this.indicadorOrdGral = "este_mes";
-          this.ordenes_disper_general = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
+  recargar_lista_gral_dispersion() {
+    this.lista_gral_dispersion(this.indicadorOrdGral);
   }
 
-  lista_gral_dispersion_mes_ant() {
-    this.ordenDisper.lista_general_ordenes_dispersionAnteriorMes().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response);
-          this.indicadorOrdGral = "mes_anterior";
-          this.ordenes_disper_general = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
+  lista_gral_dispersion(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorOrdGral = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var disper_otras_fechas = document.getElementById("disper_otras_fechas");
+      if (this.rangoPeriodoNomOrd && this.rangoPeriodoNomOrd.length === 2) {
+        const fechaInicio = this.rangoPeriodoNomOrd[0];
+        const fechaFin = this.rangoPeriodoNomOrd[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(disper_otras_fechas);
+        } else {
+          this.validator.errorInputRow(disper_otras_fechas);
+          return;
         }
-      },
-      error => {
-        console.log(error);
-      }
-    );
-  }
-
-  lista_gral_dispersion_periodo() {
-    var disper_otras_fechas = document.getElementById("disper_otras_fechas");
-
-
-    if (this.rangoPeriodoNomOrd && this.rangoPeriodoNomOrd.length === 2) {
-      const fechaInicio = this.rangoPeriodoNomOrd[0];
-      const fechaFin = this.rangoPeriodoNomOrd[1];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-      const validacionFin = fechaFin && this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-      if (validacionInicio && validacionFin) {
-        // Convertimos las fechas a formato yyyy-mm-dd
-        const periodo_inicio = fechaInicio.toISOString().split('T')[0];
-        const periodo_fin = fechaFin.toISOString().split('T')[0];
-        console.log("periodo_inicio " + periodo_inicio + " periodo_fin " + periodo_fin);
-        this.ordenDisper.lista_general_ordenes_dispersionPeriodoFechas(periodo_inicio, periodo_fin).subscribe(
-          response => {
-            if (response.status == 'success') {
-              console.log(response);
-              this.indicadorOrdGral = "otras_fechas";
-              this.ordenes_disper_general = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-              this.validator.correctoInputRow(disper_otras_fechas);
-              this.validator.limpiaInputRow(disper_otras_fechas);
-            }
-          },
-          error => {
-            console.log(error);
-          }
-        );
       } else {
         this.validator.errorInputRow(disper_otras_fechas);
+        return;
       }
+    }
+
+    this.ordenDisper.lista_general_ordenes_dispersion(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaGralDispersion(response),
+      error: (err) => this.manejarErrorGralDispersion(err)
+    });
+  }
+
+  private procesarRespuestaGralDispersion(response: any) {
+    if (response.status === 'success') {
+      this.ordenes_disper_general = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
+      this.cd.detectChanges();
     } else {
-      this.validator.errorInputRow(disper_otras_fechas);
+      this.ordenes_disper_general = [];
     }
   }
 
-  lista_gral_dispersion_all_registros() {
-    this.ordenDisper.lista_general_ordenes_dispersionAll().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response);
-          this.indicadorOrdGral = "all_partidas";
-          this.ordenes_disper_general = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
+  private manejarErrorGralDispersion(error: any) {
+    console.error('Error al cargar la lista de ordenes de dispersión de nómina:', error);
+    this.ordenes_disper_general = [];
   }
 
-  lista_dispersion_pend_mes() {
-    this.ordenDisper.lista_pendientes_ordenes_dispersionMes().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response);
-          this.indicadorOrdPend = "este_mes";
-          this.ordenes_disper_pendientes = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
+  recargar_lista_dispersion_pend() {
+    this.lista_dispersion_pend(this.indicadorOrdPend);
   }
 
-  lista_dispersion_pend_mes_ant() {
-    this.ordenDisper.lista_pendientes_ordenes_dispersionAnteriorMes().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response);
-          this.indicadorOrdPend = "mes_anterior";
-          this.ordenes_disper_pendientes = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
-  }
+  lista_dispersion_pend(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorOrdPend = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
 
-  lista_dispersion_pend_periodo() {
-    var disper_otras_fechas = document.getElementById("disper_pend_otras_fechas");
-    if (this.rangoPeriodoNomPendOrd && this.rangoPeriodoNomPendOrd.length === 2) {
-      const fechaInicio = this.rangoPeriodoNomPendOrd[0];
-      const fechaFin = this.rangoPeriodoNomPendOrd[1];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-      const validacionFin = fechaFin && this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-      if (validacionInicio && validacionFin) {
-        // Convertimos las fechas a formato yyyy-mm-dd
-        const periodo_inicio = fechaInicio.toISOString().split('T')[0];
-        const periodo_fin = fechaFin.toISOString().split('T')[0];
-        console.log("periodo_inicio " + periodo_inicio + " periodo_fin " + periodo_fin);
-        this.ordenDisper.lista_pendientes_ordenes_dispersionPeriodoFechas(periodo_inicio, periodo_fin).subscribe(
-          response => {
-            if (response.status == 'success') {
-              console.log(response);
-              this.indicadorOrdPend = "otras_fechas";
-              this.ordenes_disper_pendientes = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-              this.validator.correctoInputRow(disper_otras_fechas);
-              this.validator.limpiaInputRow(disper_otras_fechas);
-            }
-          },
-          error => {
-            console.log(error);
-          }
-        );
+    if (filtro == 'otras_fechas') {
+      var disper_pend_otras_fechas = document.getElementById("disper_pend_otras_fechas");
+      if (this.rangoPeriodoNomPendOrd && this.rangoPeriodoNomPendOrd.length === 2) {
+        const fechaInicio = this.rangoPeriodoNomPendOrd[0];
+        const fechaFin = this.rangoPeriodoNomPendOrd[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(disper_pend_otras_fechas);
+        } else {
+          this.validator.errorInputRow(disper_pend_otras_fechas);
+          return;
+        }
       } else {
-        this.validator.errorInputRow(disper_otras_fechas);
+        this.validator.errorInputRow(disper_pend_otras_fechas);
+        return;
       }
+    }
+
+    this.ordenDisper.lista_pendientes_ordenes_dispersion(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaDispersionPend(response),
+      error: (err) => this.manejarErrorDispersionPend(err)
+    });
+  }
+  
+  private procesarRespuestaDispersionPend(response: any) {
+    if (response.status === 'success') {
+      this.ordenes_disper_pendientes = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
+      this.cd.detectChanges();
     } else {
-      this.validator.errorInputRow(disper_otras_fechas);
+      this.ordenes_disper_pendientes = [];
     }
   }
 
-  lista_dispersion_pend_all_registros() {
-    this.ordenDisper.lista_pendientes_ordenes_dispersionAll().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response);
-          this.indicadorOrdPend = "all_partidas";
-          this.ordenes_disper_pendientes = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
+  private manejarErrorDispersionPend(error: any) {
+    console.error('Error al cargar la lista de ordenes de dispersión de nómina pendientes:', error);
+    this.ordenes_disper_pendientes = [];
   }
 
-  lista_dispersion_liberadas_mes() {
-    this.ordenDisper.lista_liberadas_ordenes_dispersionMes().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response);
-          this.indicadorOrdLib = "este_mes";
-          this.ordenes_disper_liberadas = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
+  recargar_lista_dispersion_liberadas() {
+    this.lista_dispersion_liberadas(this.indicadorOrdLib);
   }
 
-  lista_dispersion_liberadas_mes_ant() {
-    this.ordenDisper.lista_liberadas_ordenes_dispersionAnteriorMes().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response);
-          this.indicadorOrdLib = "mes_anterior";
-          this.ordenes_disper_liberadas = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
-  }
+  lista_dispersion_liberadas(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorOrdLib = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
 
-  lista_dispersion_liberadas_periodo() {
-    var disper_otras_fechas = document.getElementById("disper_lib_otras_fechas");
-    if (this.rangoPeriodoNomLibOrd && this.rangoPeriodoNomLibOrd.length === 2) {
-      const fechaInicio = this.rangoPeriodoNomLibOrd[0];
-      const fechaFin = this.rangoPeriodoNomLibOrd[1];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-      const validacionFin = fechaFin && this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-      if (validacionInicio && validacionFin) {
-        // Convertimos las fechas a formato yyyy-mm-dd
-        const periodo_inicio = fechaInicio.toISOString().split('T')[0];
-        const periodo_fin = fechaFin.toISOString().split('T')[0];
-        console.log("periodo_inicio " + periodo_inicio + " periodo_fin " + periodo_fin);
-        this.ordenDisper.lista_liberadas_ordenes_dispersionPeriodoFechas(periodo_inicio, periodo_fin).subscribe(
-          response => {
-            if (response.status == 'success') {
-              console.log(response);
-              this.indicadorOrdLib = "otras_fechas";
-              this.ordenes_disper_liberadas = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-              this.validator.correctoInputRow(disper_otras_fechas);
-              this.validator.limpiaInputRow(disper_otras_fechas);
-            }
-          },
-          error => {
-            console.log(error);
-          }
-        );
+    if (filtro == 'otras_fechas') {
+      var disper_lib_otras_fechas = document.getElementById("disper_lib_otras_fechas");
+      if (this.rangoPeriodoNomLibOrd && this.rangoPeriodoNomLibOrd.length === 2) {
+        const fechaInicio = this.rangoPeriodoNomLibOrd[0];
+        const fechaFin = this.rangoPeriodoNomLibOrd[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(disper_lib_otras_fechas);
+        } else {
+          this.validator.errorInputRow(disper_lib_otras_fechas);
+          return;
+        }
       } else {
-        this.validator.errorInputRow(disper_otras_fechas);
+        this.validator.errorInputRow(disper_lib_otras_fechas);
+        return;
       }
+    }
+
+    this.ordenDisper.lista_liberadas_ordenes_dispersion(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaDispersionLiberadas(response),
+      error: (err) => this.manejarErrorDispersionLiberadas(err)
+    });
+  }
+  
+  private procesarRespuestaDispersionLiberadas(response: any) {
+    if (response.status === 'success') {
+      this.ordenes_disper_liberadas = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
+      this.cd.detectChanges();
     } else {
-      this.validator.errorInputRow(disper_otras_fechas);
+      this.ordenes_disper_liberadas = [];
     }
   }
 
-  lista_dispersion_liberadas_all_registros() {
-    this.ordenDisper.lista_liberadas_ordenes_dispersionAll().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response);
-          this.indicadorOrdLib = "all_partidas";
-          this.ordenes_disper_liberadas = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
+  private manejarErrorDispersionLiberadas(error: any) {
+    console.error('Error al cargar la lista de ordenes de dispersión de nómina liberadas:', error);
+    this.ordenes_disper_liberadas = [];
   }
 
-  lista_dispersion_concluidas_mes() {
-    this.ordenDisper.lista_concluidas_ordenes_dispersionMes().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response);
-          this.indicadorOrdConc = "este_mes";
-          this.ordenes_disper_concluidas = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
+  recargar_lista_dispersion_concluidas() {
+    this.lista_dispersion_concluidas(this.indicadorOrdConc);
   }
 
-  lista_dispersion_concluidas_mes_ant() {
-    this.ordenDisper.lista_concluidas_ordenes_dispersionAnteriorMes().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response);
-          this.indicadorOrdConc = "mes_anterior";
-          this.ordenes_disper_concluidas = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
-  }
+  lista_dispersion_concluidas(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorOrdConc = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
 
-  lista_dispersion_concluidas_periodo() {
-    var disper_otras_fechas = document.getElementById("disper_lib_otras_fechas");
-    if (this.rangoPeriodoNomConcOrd && this.rangoPeriodoNomConcOrd.length === 2) {
-      const fechaInicio = this.rangoPeriodoNomConcOrd[0];
-      const fechaFin = this.rangoPeriodoNomConcOrd[1];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-      const validacionFin = fechaFin && this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-      if (validacionInicio && validacionFin) {
-        // Convertimos las fechas a formato yyyy-mm-dd
-        const periodo_inicio = fechaInicio.toISOString().split('T')[0];
-        const periodo_fin = fechaFin.toISOString().split('T')[0];
-        console.log("periodo_inicio " + periodo_inicio + " periodo_fin " + periodo_fin);
-        this.ordenDisper.lista_concluidas_ordenes_dispersionPeriodoFechas(periodo_inicio, periodo_fin).subscribe(
-          response => {
-            if (response.status == 'success') {
-              console.log(response);
-              this.indicadorOrdConc = "otras_fechas";
-              this.ordenes_disper_concluidas = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-              this.validator.correctoInputRow(disper_otras_fechas);
-              this.validator.limpiaInputRow(disper_otras_fechas);
-            }
-          },
-          error => {
-            console.log(error);
-          }
-        );
+    if (filtro == 'otras_fechas') {
+      var ord_conc_otras_fechas = document.getElementById("ord_conc_otras_fechas");
+      if (this.rangoPeriodoNomConcOrd && this.rangoPeriodoNomConcOrd.length === 2) {
+        const fechaInicio = this.rangoPeriodoNomConcOrd[0];
+        const fechaFin = this.rangoPeriodoNomConcOrd[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(ord_conc_otras_fechas);
+        } else {
+          this.validator.errorInputRow(ord_conc_otras_fechas);
+          return;
+        }
       } else {
-        this.validator.errorInputRow(disper_otras_fechas);
+        this.validator.errorInputRow(ord_conc_otras_fechas);
+        return;
       }
+    }
+
+    this.ordenDisper.lista_concluidas_ordenes_dispersion(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaDispersionConcluidas(response),
+      error: (err) => this.manejarErrorDispersionConcluidas(err)
+    });
+  }
+  
+  private procesarRespuestaDispersionConcluidas(response: any) {
+    if (response.status === 'success') {
+      this.ordenes_disper_concluidas = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
+      this.cd.detectChanges();
     } else {
-      this.validator.errorInputRow(disper_otras_fechas);
+      this.ordenes_disper_concluidas = [];
     }
   }
 
-  lista_dispersion_concluidas_all_registros() {
-    this.ordenDisper.lista_concluidas_ordenes_dispersionAll().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response);
-          this.indicadorOrdConc = "all_partidas";
-          this.ordenes_disper_concluidas = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
+  private manejarErrorDispersionConcluidas(error: any) {
+    console.error('Error al cargar la lista de ordenes de dispersión de nómina concluidas:', error);
+    this.ordenes_disper_concluidas = [];
   }
 
   orden_pago_pagos_realizados(token_pagos: any) {
@@ -688,34 +575,10 @@ export class DispersionNominasComponent implements OnInit {
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
-                switch (this.indicadorOrdGral) {
-                  case "este_mes":
-                    this.lista_gral_dispersion_mes();
-                    this.lista_dispersion_pend_mes();
-                    this.lista_dispersion_liberadas_mes();
-                    this.lista_dispersion_terminadas_mes();
-                    break;
-                  case "mes_anterior":
-                    this.lista_gral_dispersion_mes_ant();
-                    this.lista_dispersion_pend_mes_ant();
-                    this.lista_dispersion_liberadas_mes_ant();
-                    this.lista_dispersion_terminadas_mes_ant();
-                    break;
-                  case "otras_fechas":
-                    this.lista_gral_dispersion_periodo();
-                    this.lista_dispersion_pend_periodo();
-                    this.lista_dispersion_liberadas_periodo();
-                    this.lista_dispersion_terminadas_periodo();
-                    break;
-                  case "all_partidas":
-                    this.lista_gral_dispersion_all_registros();
-                    this.lista_dispersion_pend_all_registros();
-                    this.lista_dispersion_liberadas_all_registros();
-                    this.lista_dispersion_terminadas_all_registros();
-                    break;
-                  default:
-                    break;
-                }
+                this.recargar_lista_gral_dispersion();
+                this.recargar_lista_dispersion_pend();
+                this.recargar_lista_dispersion_liberadas();
+                this.recargar_lista_dispersion_concluidas();
                 Swal.fire({
                   position: 'center',
                   icon: 'success',
@@ -767,34 +630,10 @@ export class DispersionNominasComponent implements OnInit {
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
-              switch (this.indicadorOrdGral) {
-                case "este_mes":
-                  this.lista_gral_dispersion_mes();
-                  this.lista_dispersion_pend_mes();
-                  this.lista_dispersion_liberadas_mes();
-                  this.lista_dispersion_terminadas_mes();
-                  break;
-                case "mes_anterior":
-                  this.lista_gral_dispersion_mes_ant();
-                  this.lista_dispersion_pend_mes_ant();
-                  this.lista_dispersion_liberadas_mes_ant();
-                  this.lista_dispersion_terminadas_mes_ant();
-                  break;
-                case "otras_fechas":
-                  this.lista_gral_dispersion_periodo();
-                  this.lista_dispersion_pend_periodo();
-                  this.lista_dispersion_liberadas_periodo();
-                  this.lista_dispersion_terminadas_periodo();
-                  break;
-                case "all_partidas":
-                  this.lista_gral_dispersion_all_registros();
-                  this.lista_dispersion_pend_all_registros();
-                  this.lista_dispersion_liberadas_all_registros();
-                  this.lista_dispersion_terminadas_all_registros();
-                  break;
-                default:
-                  break;
-              }
+              this.recargar_lista_gral_dispersion();
+              this.recargar_lista_dispersion_pend();
+              this.recargar_lista_dispersion_liberadas();
+              this.recargar_lista_dispersion_concluidas();
               Swal.fire({
                 position: 'center',
                 icon: 'success',
@@ -850,8 +689,6 @@ export class DispersionNominasComponent implements OnInit {
       const aplicar = account.monto_aplicar ? parseFloat(account.monto_aplicar.toString()) : 0;
       suma_order_importe += aplicar;
     });
-
-    //suma_order_importe += parseFloat(this.proveedorAnticipoaplicado.toString());
 
     const sald_list = this.ordenes_pago_listaProceso_prv_saldos_a_favor.filter((row: any) => row.select_for_pagos === true);
     sald_list.forEach((sald: any) => {
@@ -1317,34 +1154,11 @@ export class DispersionNominasComponent implements OnInit {
                 this.orden_pago_nomina_efectivo_form = false;
 
                 this.calculaTotalSaldo();
-                switch (this.indicadorOrdLib) {
-                  case "este_mes":
-                    this.lista_gral_dispersion_mes();
-                    this.lista_dispersion_pend_mes();
-                    this.lista_dispersion_liberadas_mes();
-                    this.lista_dispersion_terminadas_mes();
-                    break;
-                  case "mes_anterior":
-                    this.lista_gral_dispersion_mes_ant();
-                    this.lista_dispersion_pend_mes_ant();
-                    this.lista_dispersion_liberadas_mes_ant();
-                    this.lista_dispersion_terminadas_mes_ant();
-                    break;
-                  case "otras_fechas":
-                    this.lista_gral_dispersion_periodo();
-                    this.lista_dispersion_pend_periodo();
-                    this.lista_dispersion_liberadas_periodo();
-                    this.lista_dispersion_terminadas_periodo();
-                    break;
-                  case "all_partidas":
-                    this.lista_gral_dispersion_all_registros();
-                    this.lista_dispersion_pend_all_registros();
-                    this.lista_dispersion_liberadas_all_registros();
-                    this.lista_dispersion_terminadas_all_registros();
-                    break;
-                  default:
-                    break;
-                }
+                this.recargar_lista_gral_dispersion();
+                this.recargar_lista_dispersion_pend();
+                this.recargar_lista_dispersion_liberadas();
+                this.recargar_lista_dispersion_concluidas();
+
                 this.showCajasRegistradas();
                 this.getCuentasBancarias();
                 this.getMonederosElectronicos();
@@ -1522,34 +1336,10 @@ export class DispersionNominasComponent implements OnInit {
                 this.orden_pago_nomina_especie_ver = false;
                 this.orden_pago_nomina_especie_form = false;
                 this.calculaTotalSaldo();
-                switch (this.indicadorOrdLib) {
-                  case "este_mes":
-                    this.lista_gral_dispersion_mes();
-                    this.lista_dispersion_pend_mes();
-                    this.lista_dispersion_liberadas_mes();
-                    this.lista_dispersion_terminadas_mes();
-                    break;
-                  case "mes_anterior":
-                    this.lista_gral_dispersion_mes_ant();
-                    this.lista_dispersion_pend_mes_ant();
-                    this.lista_dispersion_liberadas_mes_ant();
-                    this.lista_dispersion_terminadas_mes_ant();
-                    break;
-                  case "otras_fechas":
-                    this.lista_gral_dispersion_periodo();
-                    this.lista_dispersion_pend_periodo();
-                    this.lista_dispersion_liberadas_periodo();
-                    this.lista_dispersion_terminadas_periodo();
-                    break;
-                  case "all_partidas":
-                    this.lista_gral_dispersion_all_registros();
-                    this.lista_dispersion_pend_all_registros();
-                    this.lista_dispersion_liberadas_all_registros();
-                    this.lista_dispersion_terminadas_all_registros();
-                    break;
-                  default:
-                    break;
-                }
+                this.recargar_lista_gral_dispersion();
+                this.recargar_lista_dispersion_pend();
+                this.recargar_lista_dispersion_liberadas();
+                this.recargar_lista_dispersion_concluidas();
 
                 this.showCajasRegistradas();
                 this.getCuentasBancarias();
@@ -1576,11 +1366,6 @@ export class DispersionNominasComponent implements OnInit {
       }
     })
   }
-
-  lista_dispersion_terminadas_mes() { }
-  lista_dispersion_terminadas_mes_ant() { }
-  lista_dispersion_terminadas_periodo() { }
-  lista_dispersion_terminadas_all_registros() { }
 
   lista_nomina_pagos_realizados() {
     this.ordenDisper.lista_general_ordenes_pagosMes().subscribe(
@@ -1669,5 +1454,10 @@ export class DispersionNominasComponent implements OnInit {
       { label: "saldo", field: "estado_cuenta_saldo_format", align: "right" }
     ];
     this.servXlsx.descarga_xlsx_documento(est_cuenta_acr, columnas, 'Estado de cuenta de acreedores', 'estado_de_cuenta_de_acreedores.xlsx');
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }
