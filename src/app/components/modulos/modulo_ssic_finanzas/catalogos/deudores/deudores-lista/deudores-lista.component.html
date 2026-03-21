@@ -40,12 +40,38 @@
                   [globalFilterFields]="[search_deu_filtro]" showGridlines [resizableColumns]="true" [paginator]="true"
                   [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
-                    <div class="flex">
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicadorDeudores == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_lista_deudores('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorDeudores == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_lista_deudores('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorDeudores == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_lista_deudores('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorDeudores == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_lista_deudores('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropDeuGral" class="btn btn_extend" [ngClass]="indicadorDeudores == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDeuGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="deu_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="deu_gral_otras_fechas" name="deu_gral_otras_fechas" [(ngModel)]="rangoPeriodoDeudores" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_lista_deudores('otras_fechas');" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicadorDeudores == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_lista_deudores('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
+                      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
+                        descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+                      </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                        <input pInputText type="text"
-                          (input)="deuGralList.filterGlobal($event.target.value, 'contains')"
-                          placeholder="{{'bus_car' | translate}}" />
+                        <input pInputText type="text" (input)="deuGralList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
                       </p-iconfield>
                     </div>
                   </ng-template>
@@ -54,22 +80,14 @@
                       <th class="ultimo"></th>
                       <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
                       <th pResizableColumn pSortableColumn="rfc_deu">rfc&nbsp;<p-sortIcon field="rfc_deu" /></th>
-                      <th pResizableColumn pSortableColumn="tax_id_deu">idTax&nbsp;<p-sortIcon field="tax_id_deu" />
-                      </th>
-                      <th pResizableColumn pSortableColumn="deu_titular">deudor&nbsp;<p-sortIcon field="deu_titular" />
-                      </th>
-                      <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}
-                        &nbsp;<p-sortIcon field="nombre_comercial" /></th>
-                      <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon
-                          field="cuenta_contable" /></th>
-                      <th pResizableColumn pSortableColumn="trab_nombre">empleado vinculado&nbsp;<p-sortIcon
-                          field="trab_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="prov_nombre">proveedor vinculado&nbsp;<p-sortIcon
-                          field="prov_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="acr_nombre">acreedor vinculado&nbsp;<p-sortIcon
-                          field="acr_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="deuda_al_deudor">Deuda al deudor&nbsp;<p-sortIcon
-                          field="deuda_al_deudor" /></th>
+                      <th pResizableColumn pSortableColumn="tax_id_deu">idTax&nbsp;<p-sortIcon field="tax_id_deu" /></th>
+                      <th pResizableColumn pSortableColumn="deu_titular">deudor&nbsp;<p-sortIcon field="deu_titular" /></th>
+                      <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
+                      <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
+                      <th pResizableColumn pSortableColumn="trab_nombre">empleado vinculado&nbsp;<p-sortIcon field="trab_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="prov_nombre">proveedor vinculado&nbsp;<p-sortIcon field="prov_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="acr_nombre">acreedor vinculado&nbsp;<p-sortIcon field="acr_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="deuda_al_deudor">Deuda al deudor&nbsp;<p-sortIcon field="deuda_al_deudor" /></th>
                       <th class="ultimo"></th>
                     </tr>
                   </ng-template>
@@ -88,10 +106,8 @@
                       <td [ngClass]="row_deu.nombre_comercial != 'N/A' ? 'name' : ''">{{row_deu.nombre_comercial}}</td>
                       <td>{{row_deu.cuenta_contable}}</td>
                       <td [ngClass]="row_deu.trab_nombre != 'N/A' ? 'name' : ''">{{row_deu.trab_folio != 'N/A' ? row_deu.trab_folio+" "+row_deu.trab_nombre : row_deu.trab_nombre}}</td>
-                      <td [ngClass]="row_deu.prov_nombre != 'N/A' ? 'name' : ''">{{row_deu.prov_folio != 'N/A' ?
-                        row_deu.prov_folio+" "+row_deu.prov_nombre : row_deu.prov_nombre}}</td>
-                      <td [ngClass]="row_deu.acr_nombre != 'N/A' ? 'name' : ''">{{row_deu.acr_folio != 'N/A' ?
-                        row_deu.acr_folio+" "+row_deu.acr_nombre : row_deu.acr_nombre}}</td>
+                      <td [ngClass]="row_deu.prov_nombre != 'N/A' ? 'name' : ''">{{row_deu.prov_folio != 'N/A' ? row_deu.prov_folio+" "+row_deu.prov_nombre : row_deu.prov_nombre}}</td>
+                      <td [ngClass]="row_deu.acr_nombre != 'N/A' ? 'name' : ''">{{row_deu.acr_folio != 'N/A' ? row_deu.acr_folio+" "+row_deu.acr_nombre : row_deu.acr_nombre}}</td>
                       <td class="td_importes">{{row_deu.deuda_al_deudor}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-danger rounded-3" [class.disabled]="row_deu.utilizado"
@@ -120,11 +136,38 @@
                   [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
-                    <div class="flex">
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicadorMXDeudores == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_deudores_mx('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorMXDeudores == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_deudores_mx('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorMXDeudores == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_deudores_mx('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorMXDeudores == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_deudores_mx('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropDeuMX" class="btn btn_extend" [ngClass]="indicadorMXDeudores == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDeuMX" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="deu_mx_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="deu_mx_otras_fechas" name="deu_mx_otras_fechas" [(ngModel)]="rangoPeriodoMXDeudores" appendTo="body" dateFormat="dd/mm/yy"
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_deudores_mx('otras_fechas')" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicadorMXDeudores == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_deudores_mx('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
+                      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_lgeneral();"-->
+                        descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+                      </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                        <input pInputText type="text" (input)="deuMxList.filterGlobal($event.target.value, 'contains')"
-                          placeholder="{{'bus_car' | translate}}" />
+                        <input pInputText type="text" (input)="deuMxList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
                       </p-iconfield>
                     </div>
                   </ng-template>
@@ -133,20 +176,13 @@
                       <th class="ultimo"></th>
                       <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
                       <th pResizableColumn pSortableColumn="rfc_deu">rfc&nbsp;<p-sortIcon field="rfc_deu" /></th>
-                      <th pResizableColumn pSortableColumn="deu_titular">acreedor&nbsp;<p-sortIcon
-                          field="deu_titular" /></th>
-                      <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}
-                        &nbsp;<p-sortIcon field="nombre_comercial" /></th>
-                      <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon
-                          field="cuenta_contable" /></th>
-                      <th pResizableColumn pSortableColumn="trab_nombre">empleado vinculado&nbsp;<p-sortIcon
-                          field="trab_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="prov_nombre">proveedor vinculado&nbsp;<p-sortIcon
-                          field="prov_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="acr_nombre">acreedor vinculado&nbsp;<p-sortIcon
-                          field="acr_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="deuda_al_deudor">Deuda al deudor&nbsp;<p-sortIcon
-                          field="deuda_al_deudor" /></th>
+                      <th pResizableColumn pSortableColumn="deu_titular">acreedor&nbsp;<p-sortIcon field="deu_titular" /></th>
+                      <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
+                      <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
+                      <th pResizableColumn pSortableColumn="trab_nombre">empleado vinculado&nbsp;<p-sortIcon field="trab_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="prov_nombre">proveedor vinculado&nbsp;<p-sortIcon field="prov_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="acr_nombre">acreedor vinculado&nbsp;<p-sortIcon field="acr_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="deuda_al_deudor">Deuda al deudor&nbsp;<p-sortIcon field="deuda_al_deudor" /></th>
                       <th class="ultimo"></th>
                     </tr>
                   </ng-template>
@@ -163,12 +199,9 @@
                       <td [ngClass]="deumx.deu_titular != 'N/A' ? 'name' : ''">{{deumx.deu_titular}}</td>
                       <td [ngClass]="deumx.nombre_comercial != 'N/A' ? 'name' : ''">{{deumx.nombre_comercial}}</td>
                       <td>{{deumx.cuenta_contable}}</td>
-                      <td [ngClass]="deumx.trab_nombre != 'N/A' ? 'name' : ''">{{deumx.trab_folio != 'N/A' ?
-                        deumx.trab_folio+" "+deumx.trab_nombre : deumx.trab_nombre}}</td>
-                      <td [ngClass]="deumx.prov_nombre != 'N/A' ? 'name' : ''">{{deumx.prov_folio != 'N/A' ?
-                        deumx.prov_folio+" "+deumx.prov_nombre : deumx.prov_nombre}}</td>
-                      <td [ngClass]="deumx.acr_nombre != 'N/A' ? 'name' : ''">{{deumx.acr_folio != 'N/A' ?
-                        deumx.acr_folio+" "+deumx.acr_nombre : deumx.acr_nombre}}</td>
+                      <td [ngClass]="deumx.trab_nombre != 'N/A' ? 'name' : ''">{{deumx.trab_folio != 'N/A' ? deumx.trab_folio+" "+deumx.trab_nombre : deumx.trab_nombre}}</td>
+                      <td [ngClass]="deumx.prov_nombre != 'N/A' ? 'name' : ''">{{deumx.prov_folio != 'N/A' ? deumx.prov_folio+" "+deumx.prov_nombre : deumx.prov_nombre}}</td>
+                      <td [ngClass]="deumx.acr_nombre != 'N/A' ? 'name' : ''">{{deumx.acr_folio != 'N/A' ? deumx.acr_folio+" "+deumx.acr_nombre : deumx.acr_nombre}}</td>
                       <td class="td_importes">{{deumx.deuda_al_deudor}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-danger rounded-3" [class.disabled]="deumx.utilizado"
@@ -197,11 +230,38 @@
                   showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
                   [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
-                    <div class="flex">
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicadorEXTDeudores == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_deudores_ext('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorEXTDeudores == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_deudores_ext('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorEXTDeudores == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_deudores_ext('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorEXTDeudores == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_deudores_ext('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropDeuEXT" class="btn btn_extend" [ngClass]="indicadorEXTDeudores == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDeuEXT" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="deu_ext_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="deu_ext_otras_fechas" name="deu_ext_otras_fechas" [(ngModel)]="rangoPeriodoEXTDeudores" appendTo="body" dateFormat="dd/mm/yy"
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_deudores_ext('otras_fechas')" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicadorEXTDeudores == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_deudores_ext('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
+                      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_lgeneral();"-->
+                        descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+                      </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                        <input pInputText type="text" (input)="deuExtList.filterGlobal($event.target.value, 'contains')"
-                          placeholder="{{'bus_car' | translate}}" />
+                        <input pInputText type="text" (input)="deuExtList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
                       </p-iconfield>
                     </div>
                   </ng-template>
@@ -210,22 +270,14 @@
                       <th class="ultimo"></th>
                       <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
                       <th pResizableColumn pSortableColumn="rfc_deu">rfc&nbsp;<p-sortIcon field="rfc_deu" /></th>
-                      <th pResizableColumn pSortableColumn="tax_id_deu">idTax&nbsp;<p-sortIcon field="tax_id_deu" />
-                      </th>
-                      <th pResizableColumn pSortableColumn="deu_titular">acreedor&nbsp;<p-sortIcon
-                          field="deu_titular" /></th>
-                      <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}
-                        &nbsp;<p-sortIcon field="nombre_comercial" /></th>
-                      <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon
-                          field="cuenta_contable" /></th>
-                      <th pResizableColumn pSortableColumn="trab_nombre">empleado vinculado&nbsp;<p-sortIcon
-                          field="trab_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="prov_nombre">proveedor vinculado&nbsp;<p-sortIcon
-                          field="prov_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="acr_nombre">acreedor vinculado&nbsp;<p-sortIcon
-                          field="acr_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="deuda_al_deudor">Deuda al deudor&nbsp;<p-sortIcon
-                          field="deuda_al_deudor" /></th>
+                      <th pResizableColumn pSortableColumn="tax_id_deu">idTax&nbsp;<p-sortIcon field="tax_id_deu" /></th>
+                      <th pResizableColumn pSortableColumn="deu_titular">acreedor&nbsp;<p-sortIcon field="deu_titular" /></th>
+                      <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
+                      <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
+                      <th pResizableColumn pSortableColumn="trab_nombre">empleado vinculado&nbsp;<p-sortIcon field="trab_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="prov_nombre">proveedor vinculado&nbsp;<p-sortIcon field="prov_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="acr_nombre">acreedor vinculado&nbsp;<p-sortIcon field="acr_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="deuda_al_deudor">Deuda al deudor&nbsp;<p-sortIcon field="deuda_al_deudor" /></th>
                       <th class="ultimo"></th>
                     </tr>
                   </ng-template>
@@ -243,12 +295,9 @@
                       <td [ngClass]="deu_ext.deu_titular != 'N/A' ? 'name' : ''">{{deu_ext.deu_titular}}</td>
                       <td [ngClass]="deu_ext.nombre_comercial != 'N/A' ? 'name' : ''">{{deu_ext.nombre_comercial}}</td>
                       <td>{{deu_ext.cuenta_contable}}</td>
-                      <td [ngClass]="deu_ext.trab_nombre != 'N/A' ? 'name' : ''">{{deu_ext.trab_folio != 'N/A' ?
-                        deu_ext.trab_folio+" "+deu_ext.trab_nombre : deu_ext.trab_nombre}}</td>
-                      <td [ngClass]="deu_ext.prov_nombre != 'N/A' ? 'name' : ''">{{deu_ext.prov_folio != 'N/A' ?
-                        deu_ext.prov_folio+" "+deu_ext.prov_nombre : deu_ext.prov_nombre}}</td>
-                      <td [ngClass]="deu_ext.acr_nombre != 'N/A' ? 'name' : ''">{{deu_ext.acr_folio != 'N/A' ?
-                        deu_ext.acr_folio+" "+deu_ext.acr_nombre : deu_ext.acr_nombre}}</td>
+                      <td [ngClass]="deu_ext.trab_nombre != 'N/A' ? 'name' : ''">{{deu_ext.trab_folio != 'N/A' ? deu_ext.trab_folio+" "+deu_ext.trab_nombre : deu_ext.trab_nombre}}</td>
+                      <td [ngClass]="deu_ext.prov_nombre != 'N/A' ? 'name' : ''">{{deu_ext.prov_folio != 'N/A' ? deu_ext.prov_folio+" "+deu_ext.prov_nombre : deu_ext.prov_nombre}}</td>
+                      <td [ngClass]="deu_ext.acr_nombre != 'N/A' ? 'name' : ''">{{deu_ext.acr_folio != 'N/A' ? deu_ext.acr_folio+" "+deu_ext.acr_nombre : deu_ext.acr_nombre}}</td>
                       <td class="td_importes">{{deu_ext.deuda_al_deudor}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-danger rounded-3" [class.disabled]="deu_ext.utilizado"
@@ -281,8 +330,7 @@
   </div>
 </div>
 
-<div class="modal fade bd-example-modal-lg" id="windowDeudorInfo" tabindex="-1" role="dialog"
-  aria-labelledby="windowDeudorInfoLabel" aria-hidden="true">
+<div class="modal fade bd-example-modal-lg" id="windowDeudorInfo" tabindex="-1" role="dialog" aria-labelledby="windowDeudorInfoLabel" aria-hidden="true">
   <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
     <div class="modal-content">
       <div class="modal-header">
@@ -297,9 +345,7 @@
             <h6 class="content">{{deuInfo.email}}</h6>
           </div>
           <div class="container col-12 row" style="padding: 0!important;margin: 0!important;">
-            <form class="row formRegDeudores" #formRegDeudores="ngForm" autocomplete="off" name="formRegDeudores"
-              enctype="multipart/form-data" [formGroup]="formDeudor"
-              (ngSubmit)="actualizarDeudor(deuInfo.token_cat_deudores);">
+            <form class="row formRegDeudores" #formRegDeudores="ngForm" autocomplete="off" name="formRegDeudores" enctype="multipart/form-data" [formGroup]="formDeudor" (ngSubmit)="actualizarDeudor(deuInfo.token_cat_deudores);">
               <!-- Tipo de deudor -->
               <div class="col-12">
                 <label class="activeInput">Tipo de deudor</label>
@@ -347,14 +393,14 @@
                 </div>
 
                 @if (esExtranjero) {
-                <!-- Tax ID (solo extranjero) *ngIf="esNacional || esExtranjero" -->
-                <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
-                  <label class="activeInput form-label">Tax ID</label>
-                  <input id="verif_taxIDDeudor" type="text" class="verif_rfc validate inputWthPass rfcMayus"
-                    [value]="deuInfo.tax_id_acr" formControlName="taxID" placeholder="Ej. 123456789">
-                  <div *ngIf="formDeudor.get('taxID')?.invalid && formDeudor.get('taxID')?.touched" class="text-danger">
-                    Tax ID requerido (mínimo 9 caracteres)</div>
-                </div>
+                  <!-- Tax ID (solo extranjero) *ngIf="esNacional || esExtranjero" -->
+                  <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
+                    <label class="activeInput form-label">Tax ID</label>
+                    <input id="verif_taxIDDeudor" type="text" class="verif_rfc validate inputWthPass rfcMayus"
+                      [value]="deuInfo.tax_id_acr" formControlName="taxID" placeholder="Ej. 123456789">
+                    <div *ngIf="formDeudor.get('taxID')?.invalid && formDeudor.get('taxID')?.touched" class="text-danger">
+                      Tax ID requerido (mínimo 9 caracteres)</div>
+                  </div>
                 }
 
                 <!-- Nombre o razón social -->

@@ -90,10 +90,10 @@ export class ProductosInventariosRegistroComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.listarClasificacionProductos();
-    this.catalogoUnidadDeMedidaApi();
-    this.monedasCatalogoApi();
-    this.proveedores_lista();
+    if (this.arrayClasifProductos.length === 0) this.listarClasificacionProductos();
+    if (this.unidadMedidaCatalogoApi.length === 0) this.catalogoUnidadDeMedidaApi();
+    if (this.catalogoMonedasApi.length === 0) this.monedasCatalogoApi();
+    if (this.arrayCatProv.length === 0) this.proveedores_lista();
     this.buscarCatProv = ['folio', 'rfc_prov', 'nombre', 'encendido', 'tiene_clave'];
   }
 

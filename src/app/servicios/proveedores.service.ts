@@ -982,14 +982,10 @@ export class ProveedoresService {
   }
 
   verificaExistProveedorByRFC(prov_rfc:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "prov_rfc":prov_rfc
-    });
+    let json = JSON.stringify({"prov_rfc":prov_rfc});
     console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_rfc',parametros, {headers: headers}).pipe(
+    let data = {"prov_rfc":prov_rfc};
+    return this._httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_rfc',data).pipe(
       catchError(this.handlerError)
     );
   }

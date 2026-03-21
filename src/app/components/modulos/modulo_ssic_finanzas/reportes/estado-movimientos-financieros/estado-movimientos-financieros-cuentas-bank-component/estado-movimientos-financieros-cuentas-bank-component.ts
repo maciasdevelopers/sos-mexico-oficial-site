@@ -1,46 +1,46 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { CuentbancService } from '../../../../../servicios/ssic/cuentbanc.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
+import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
+import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import numeral from 'numeral';
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
-import { MovimientosFinancierosService } from '../../../../../servicios/ssic/movimientos-financieros-service';
-import { LoaderServService } from '../../../../../servicios/ssic/loader-serv.service';
-import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { MovimientosFinancierosService } from '../../../../../../servicios/ssic/movimientos-financieros-service';
+import { LoaderServService } from '../../../../../../servicios/ssic/loader-serv.service';
+import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
+import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 
 @Component({
   selector: 'fnzs_reportes_estado_movimientos_financieros_cuentas_bank',
   standalone: false,
   templateUrl: './estado-movimientos-financieros-cuentas-bank-component.html',
   styleUrls: [
-    '../../../../../styles/listas_ps.css',
-    '../../../../../styles/datatable.css',
-    '../../../../../styles/tabs.css',
-    '../../../../../styles/input_group.css',
-    '../../../../../styles/buttons.css',
-    '../../../../../styles/modals.css',
-    '../../../../../styles/cabecera.css',
-    '../../../../../styles/clientes.css',
-    '../../../../../styles/collapsible.css',
-    '../../../../../styles/encabezados.css',
-    '../../../../../styles/buscador.css',
-    '../../../../../styles/radioButtons.css',
-    '../../../../../styles/paginador.css',
-    '../../../../../styles/breadcrumb.css',
-    '../../../../../styles/dropdown.css',
-    '../../../../../styles/canvas.css',
-    '../../../../../styles/loading.css',
-    '../../../../../styles/navegador.css',
-    '../../../../../styles/listas_ps.css',
-    '../../../../../styles/landing.css',
-    '../../../../../styles/colores.css',
-    '../../../../../styles/explain.css',
-    '../../../../../styles/switches.css',
-    '../../finanzas.css',
-    '../estado-movimientos-financieros/estado-movimientos-financieros.component.css',
+    '../../../../../../styles/listas_ps.css',
+    '../../../../../../styles/datatable.css',
+    '../../../../../../styles/tabs.css',
+    '../../../../../../styles/input_group.css',
+    '../../../../../../styles/buttons.css',
+    '../../../../../../styles/modals.css',
+    '../../../../../../styles/cabecera.css',
+    '../../../../../../styles/clientes.css',
+    '../../../../../../styles/collapsible.css',
+    '../../../../../../styles/encabezados.css',
+    '../../../../../../styles/buscador.css',
+    '../../../../../../styles/radioButtons.css',
+    '../../../../../../styles/paginador.css',
+    '../../../../../../styles/breadcrumb.css',
+    '../../../../../../styles/dropdown.css',
+    '../../../../../../styles/canvas.css',
+    '../../../../../../styles/loading.css',
+    '../../../../../../styles/navegador.css',
+    '../../../../../../styles/listas_ps.css',
+    '../../../../../../styles/landing.css',
+    '../../../../../../styles/colores.css',
+    '../../../../../../styles/explain.css',
+    '../../../../../../styles/switches.css',
+    '../../../finanzas.css',
+    '../../estado-movimientos-financieros/estado-movimientos-financieros.component.css',
     './estado-movimientos-financieros-cuentas-bank-component.css',
   ]
   

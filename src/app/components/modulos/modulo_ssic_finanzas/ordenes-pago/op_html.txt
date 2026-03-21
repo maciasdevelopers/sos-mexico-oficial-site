@@ -585,8 +585,8 @@
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropNomPend"
                         style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="pag_done_otras_fechas" class="activeInput">Periodo de fechas</label>
-                          <p-datepicker id="pag_done_otras_fechas" name="pag_done_otras_fechas"
+                          <label for="pag_done__otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="pag_done__otras_fechas" name="pag_done__otras_fechas"
                             [(ngModel)]="rangoPeriodoPagosOrd" appendTo="body" dateFormat="dd/mm/yy"
                             placeholder="dd/mm/aaaa" selectionMode="range"
                             (onSelect)="lista_pagos_realizados_periodo()" />

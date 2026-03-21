@@ -1016,7 +1016,7 @@ export class ListaOrdenesPagoComponent implements OnInit, AfterViewInit {
   }
 
   lista_pagos_realizados_periodo() {
-    var pag_done_otras_fechas = document.getElementById("pag_done_otras_fechas");
+    var pag_done__otras_fechas = document.getElementById("pag_done__otras_fechas");
     if (this.rangoPeriodoPagosOrd && this.rangoPeriodoPagosOrd.length === 2) {
       const fechaInicio = this.rangoPeriodoPagosOrd[0];
       const fechaFin = this.rangoPeriodoPagosOrd[1];
@@ -1033,7 +1033,7 @@ export class ListaOrdenesPagoComponent implements OnInit, AfterViewInit {
               console.log(response);
               this.indicadorOrdPagos = "otras_fechas";
               this.list_pagos_done = response.lista_pagos;
-              this.validator.correctoInputRow(pag_done_otras_fechas);
+              this.validator.correctoInputRow(pag_done__otras_fechas);
             }
           },
           error => {
@@ -1041,10 +1041,10 @@ export class ListaOrdenesPagoComponent implements OnInit, AfterViewInit {
           }
         );
       } else {
-        this.validator.errorInputRow(pag_done_otras_fechas);
+        this.validator.errorInputRow(pag_done__otras_fechas);
       }
     } else {
-      this.validator.errorInputRow(pag_done_otras_fechas);
+      this.validator.errorInputRow(pag_done__otras_fechas);
     }
   }
 

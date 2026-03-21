@@ -159,10 +159,7 @@ export class ComprasServService {
   }
 
   folioCompra():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_compras_selectFolioCompra',parametros,{headers:headers}).pipe(
+    return this._httpClient.post(this.url+'egresos_compras_selectFolioCompra',null).pipe(
       catchError(this.handlerError)
     );
   }

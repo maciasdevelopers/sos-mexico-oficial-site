@@ -178,61 +178,40 @@ export class OpAcreedoresComponent implements OnInit {
 
   catalogo_acreedores(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorAcree = filtro;
-    switch (this.indicadorAcree) {
-      case "este_mes":
-        this.acreedServ.catalogoAcreedoresGeneral().subscribe({
-          next: (response) => this.procesarRespuestaAcree(response),
-          error: (err) => this.manejarErrorAcree(err)
-        });
-        break;
-      case "mes_anterior":
-        this.acreedServ.catalogoAcreedoresGeneral().subscribe({
-          next: (response) => this.procesarRespuestaAcree(response),
-          error: (err) => this.manejarErrorAcree(err)
-        });
-        break;
-      case "otras_fechas":
-        this.lista_acreedores_periodo();
-        break;
-      case "all_partidas":
-        this.acreedServ.catalogoAcreedoresGeneral().subscribe({
-          next: (response) => this.procesarRespuestaAcree(response),
-          error: (err) => this.manejarErrorAcree(err)
-        });
-        break;
-      default:
-        break;
-    }
-  }
+    let periodo_inicio = '';
+    let periodo_fin = '';
 
-  lista_acreedores_periodo() {
-    var pag_done_otras_fechas = document.getElementById("pag_done_otras_fechas");
-    if (this.rangoPeriodoAcree && this.rangoPeriodoAcree[1]) {
-      const fechaInicio = this.rangoPeriodoAcree[0];
-      const fechaFin = this.rangoPeriodoAcree[1];
-      const periodo_inicio = fechaInicio.toISOString().split('T')[0];
-      const periodo_fin = fechaFin.toISOString().split('T')[0];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(periodo_inicio);
-      const validacionFin = fechaFin && this.validator.filtroFecha(periodo_fin);
-      if (validacionInicio && validacionFin) {
-        //this.acreedServ.catalogoAcreedoresGeneralPeriodoFechas(periodo_inicio, periodo_fin).subscribe({
-        //  next: (response) => this.procesarRespuestaAcree(response),
-        //  error: (err) => this.manejarErrorAcree(err)
-        //});
+    if (filtro == 'otras_fechas') {
+      var acree_gral_otras_fechas = document.getElementById("acree_gral_otras_fechas");
+      if (this.rangoPeriodoAcree && this.rangoPeriodoAcree[1]) {
+        const fechaInicio = this.rangoPeriodoAcree[0];
+        const fechaFin = this.rangoPeriodoAcree[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(acree_gral_otras_fechas);
+        } else {
+          this.validator.errorInputRow(acree_gral_otras_fechas);
+        }
       } else {
-        this.validator.errorInputRow(pag_done_otras_fechas);
+        this.validator.errorInputRow(acree_gral_otras_fechas);
       }
-    } else {
-      this.validator.errorInputRow(pag_done_otras_fechas);
     }
+
+    this.acreedServ.catalogoAcreedoresGeneral(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaAcree(response),
+      error: (err) => this.manejarErrorAcree(err)
+    });
   }
 
   private procesarRespuestaAcree(response: any) {
     if (response.status === 'success') {
       this.list_acreedores_general = response.acreedores;
-      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+      this.cd.detectChanges();
     } else {
-      this.list_acreedores_general = []; // O manejar mensaje de "sin datos"
+      this.list_acreedores_general = [];
     }
   }
 

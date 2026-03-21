@@ -46,20 +46,18 @@ export class AcreedoresService {
     return peticion$;
   }
 
-  catalogoAcreedoresGeneral():Observable<any>{
+  catalogoAcreedoresGeneral(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
     const link = this.url + 'finanzas_catalogos_acreedores_lista_general';
-    const token = sessionStorage.getItem('inside_session_code');
-    const body = 'json=' + JSON.stringify({ user_token: token });
-    const cacheKlave = link+'|'+token;
-    this.cache.delete(link + '|' + token);
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    console.log(data);
+    const cacheKlave = link+'|'+data;
+    this.cache.delete(link + '|' + data);
 
     if (this.cache.has(cacheKlave)) {
       return this.cache.get(cacheKlave)!;
     }
 
-    const headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-
-    const peticion$ = this._httpClient.post(link,body, {headers}).pipe(
+    const peticion$ = this._httpClient.post(link,data).pipe(
       shareReplay(1),
       catchError(err => {
         console.error('Error en la petición:', err);
@@ -70,19 +68,16 @@ export class AcreedoresService {
     return peticion$;
   }
 
-  catalogoAcreedoresMX():Observable<any>{
+  catalogoAcreedoresMX(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
     const link = this.url + 'finanzas_catalogos_acreedores_mx';
-    const token = sessionStorage.getItem('inside_session_code');
-    const body = 'json=' + JSON.stringify({ user_token: token });
-    const cacheKlave = link+'|'+token;
-    this.cache.delete(link + '|' + token);
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    const cacheKlave = link+'|'+data;
+    this.cache.delete(link + '|' + data);
     if (this.cache.has(cacheKlave)) {
       return this.cache.get(cacheKlave)!;
     }
 
-    const headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-
-    const peticion$ = this._httpClient.post(link,body, {headers}).pipe(
+    const peticion$ = this._httpClient.post(link,data).pipe(
       shareReplay(1),
       catchError(err => {
         console.error('Error en la petición:', err);
@@ -93,19 +88,16 @@ export class AcreedoresService {
     return peticion$;
   }
 
-  catalogoAcreedoresExtranjeros():Observable<any>{
+  catalogoAcreedoresExtranjeros(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
     const link = this.url + 'finanzas_catalogos_acreedores_extranjeros';
-    const token = sessionStorage.getItem('inside_session_code');
-    const body = 'json=' + JSON.stringify({ user_token: token });
-    const cacheKlave = link+'|'+token;
-    this.cache.delete(link + '|' + token);
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    const cacheKlave = link+'|'+data;
+    this.cache.delete(link + '|' + data);
     if (this.cache.has(cacheKlave)) {
       return this.cache.get(cacheKlave)!;
     }
 
-    const headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-
-    const peticion$ = this._httpClient.post(link,body, {headers}).pipe(
+    const peticion$ = this._httpClient.post(link,data).pipe(
       shareReplay(1),
       catchError(err => {
         console.error('Error en la petición:', err);

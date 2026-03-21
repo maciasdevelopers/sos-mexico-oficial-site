@@ -766,7 +766,7 @@ export class RegistroCompraCFDIComponent implements OnInit {
         //Articulo a homologar generales
         articulo_homologado_comprobacion: true,
         articulo_homologado_ventana_registro: false,
-        articulo_homologado_registro_tipo: false,
+        articulo_homologado_registro_tipo: '',
         articulo_homologado_token: "",
         articulo_homologado_view: false,
         articulo_homologado_nombre: "",
@@ -1003,6 +1003,11 @@ export class RegistroCompraCFDIComponent implements OnInit {
   //procesamiento de información
   verConceptoXMLProductosYServicios(row_cfdi_concept: any) {
     row_cfdi_concept.articulo_homologado_view = !row_cfdi_concept.articulo_homologado_view ? true : false;
+  }
+
+  verSeccionXMLRegistroProductosYServicios(row_cfdi_concept: any,seccion_registro:string) {
+    row_cfdi_concept.articulo_homologado_ventana_registro = true;
+    row_cfdi_concept.articulo_homologado_registro_tipo = seccion_registro;
   }
 
   selecionaArticuloCompra(row_cfdi_concept: any, token_articulo: any, identificador: any) {

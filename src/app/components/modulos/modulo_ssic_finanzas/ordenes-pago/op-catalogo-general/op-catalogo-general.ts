@@ -164,10 +164,6 @@ export class OpCatalogoGeneral implements OnInit{
     });
   }
 
-  lista_ordenes_pago_general_periodo() {
-
-  }
-
   private procesarRespuestaGeneral(response: any) {
     if (response.status === 'success') {
       this.ordenes_pago_general_list = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));

@@ -177,63 +177,40 @@ export class OpDeudoresComponent implements OnInit {
 
   ver_lista_deudores(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorDeudores = filtro;
-    switch (this.indicadorDeudores) {
-      case "este_mes":
-        this.deudorServ.catalogoDeudoresGeneral().subscribe({
-          next: (response) => this.procesarRespuestaDeudores(response),
-          error: (err) => this.manejarErrorDeudores(err)
-        });
-        break;
-      case "mes_anterior":
-        this.deudorServ.catalogoDeudoresGeneral().subscribe({
-          next: (response) => this.procesarRespuestaDeudores(response),
-          error: (err) => this.manejarErrorDeudores(err)
-        });
-        break;
-      case "otras_fechas":
-        this.lista_pagos_realizados_periodo();
-        break;
-      case "all_partidas":
-        this.deudorServ.catalogoDeudoresGeneral().subscribe({
-          next: (response) => this.procesarRespuestaDeudores(response),
-          error: (err) => this.manejarErrorDeudores(err)
-        });
-        break;
-      default:
-        break;
-    }
-  }
+    let periodo_inicio = '';
+    let periodo_fin = '';
 
-  lista_pagos_realizados_periodo() {
-    var pag_done_otras_fechas = document.getElementById("pag_done_otras_fechas");
-    if (this.rangoPeriodoDeudores && this.rangoPeriodoDeudores[1]) {
-      const fechaInicio = this.rangoPeriodoDeudores[0];
-      const fechaFin = this.rangoPeriodoDeudores[1];
-      const periodo_inicio = fechaInicio.toISOString().split('T')[0];
-      const periodo_fin = fechaFin.toISOString().split('T')[0];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(periodo_inicio);
-      const validacionFin = fechaFin && this.validator.filtroFecha(periodo_fin);
-      if (validacionInicio && validacionFin) {
-        // Convertimos las fechas a formato yyyy-mm-dd
-        console.log("periodo_inicio " + periodo_inicio + " periodo_fin " + periodo_fin);
-        //this.deudorServ.catalogoDeudoresGeneral(periodo_inicio, periodo_fin).subscribe({
-        //  next: (response) => this.procesarRespuestaDeudores(response),
-        //  error: (err) => this.manejarErrorDeudores(err)
-        //});
+    if (filtro == 'otras_fechas') {
+      var deu_gral_otras_fechas = document.getElementById("deu_gral_otras_fechas");
+      if (this.rangoPeriodoDeudores && this.rangoPeriodoDeudores[1]) {
+        const fechaInicio = this.rangoPeriodoDeudores[0];
+        const fechaFin = this.rangoPeriodoDeudores[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(deu_gral_otras_fechas);
+        } else {
+          this.validator.errorInputRow(deu_gral_otras_fechas);
+        }
       } else {
-        this.validator.errorInputRow(pag_done_otras_fechas);
+        this.validator.errorInputRow(deu_gral_otras_fechas);
       }
-    } else {
-      this.validator.errorInputRow(pag_done_otras_fechas);
     }
+
+    this.deudorServ.catalogoDeudoresGeneral(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaDeudores(response),
+      error: (err) => this.manejarErrorDeudores(err)
+    });
   }
 
   private procesarRespuestaDeudores(response: any) {
     if (response.status === 'success') {
       this.list_deudores_general = response.deudores;
-      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+      this.cd.detectChanges();
     } else {
-      this.list_deudores_general = []; // O manejar mensaje de "sin datos"
+      this.list_deudores_general = [];
     }
   }
 

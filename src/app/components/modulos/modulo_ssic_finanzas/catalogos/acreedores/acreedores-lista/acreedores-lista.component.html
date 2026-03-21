@@ -29,9 +29,9 @@
 
           <p-tabs value="0">
             <p-tablist>
-              <p-tab value="0" (click)="lista_acreedores();">Catálogo general de acreedores</p-tab>
-              <p-tab value="1" (click)="lista_acreedores_mx();">Catálogo de acreedores nacionales</p-tab>
-              <p-tab value="2" (click)="lista_acreedores_ext();">Catálogo de acreedores extranjeros</p-tab>
+              <p-tab value="0">Catálogo general de acreedores</p-tab>
+              <p-tab value="1">Catálogo de acreedores nacionales</p-tab><!-- (click)="lista_acreedores_mx();"-->
+              <p-tab value="2">Catálogo de acreedores extranjeros</p-tab><!-- (click)="lista_acreedores_ext();"-->
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
@@ -39,11 +39,38 @@
                   [globalFilterFields]="[search_acree_filtro]" [paginator]="true" [rows]="10"
                   [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
-                    <div class="flex">
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicadorAcree == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="catalogo_acreedores('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorAcree == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="catalogo_acreedores('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorAcree == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="catalogo_acreedores('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorAcree == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="catalogo_acreedores('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropacreGral" class="btn btn_extend" [ngClass]="indicadorAcree == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropacreGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="acree_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="acree_gral_otras_fechas" name="acree_gral_otras_fechas" [(ngModel)]="rangoPeriodoAcree" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="catalogo_acreedores('otras_fechas');"/>
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicadorAcree == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="catalogo_acreedores('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
+                      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
+                        descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+                      </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                        <input pInputText type="text"
-                          (input)="acrGralList.filterGlobal($event.target.value, 'contains')"
+                        <input pInputText type="text" (input)="acrGralList.filterGlobal($event.target.value, 'contains')"
                           placeholder="{{'bus_car' | translate}}" />
                       </p-iconfield>
                     </div>
@@ -54,20 +81,13 @@
                       <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
                       <th pResizableColumn pSortableColumn="acr_rfc">rfc&nbsp;<p-sortIcon field="acr_rfc" /></th>
                       <th pResizableColumn pSortableColumn="acr_taxId">idTax&nbsp;<p-sortIcon field="acr_taxId" /></th>
-                      <th pResizableColumn pSortableColumn="acr_titular">acreedor&nbsp;<p-sortIcon
-                          field="acr_titular" /></th>
-                      <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}
-                        &nbsp;<p-sortIcon field="nombre_comercial" /></th>
-                      <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon
-                          field="cuenta_contable" /></th>
-                      <th pResizableColumn pSortableColumn="trab_nombre">empleado vinculado&nbsp;<p-sortIcon
-                          field="trab_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="prov_nombre">proveedor vinculado&nbsp;<p-sortIcon
-                          field="prov_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="deu_nombre">deudor vinculado&nbsp;<p-sortIcon
-                          field="deu_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="deuda_al_acreedor">Deuda al acreedor &nbsp;<p-sortIcon
-                          field="deuda_al_acreedor" /></th>
+                      <th pResizableColumn pSortableColumn="acr_titular">acreedor&nbsp;<p-sortIcon field="acr_titular" /></th>
+                      <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
+                      <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
+                      <th pResizableColumn pSortableColumn="trab_nombre">empleado vinculado&nbsp;<p-sortIcon field="trab_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="prov_nombre">proveedor vinculado&nbsp;<p-sortIcon field="prov_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="deu_nombre">deudor vinculado&nbsp;<p-sortIcon field="deu_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="deuda_al_acreedor">Deuda al acreedor &nbsp;<p-sortIcon field="deuda_al_acreedor" /></th>
                       <th class="ultimo"></th>
                     </tr>
                   </ng-template>
@@ -86,12 +106,9 @@
                       <td [ngClass]="row_acree.nombre_comercial == 'N/A' ? '' : 'name'">{{row_acree.nombre_comercial}}
                       </td>
                       <td>{{row_acree.cuenta_contable}}</td>
-                      <td [ngClass]="row_acree.trab_nombre != 'N/A' ? 'name' : ''">{{row_acree.trab_folio != 'N/A' ?
-                        row_acree.trab_folio+" "+row_acree.trab_nombre : row_acree.trab_nombre}}</td>
-                      <td [ngClass]="row_acree.prov_nombre != 'N/A' ? 'name' : ''">{{row_acree.prov_folio != 'N/A' ?
-                        row_acree.prov_folio+" "+row_acree.prov_nombre : row_acree.prov_nombre}}</td>
-                      <td [ngClass]="row_acree.deu_nombre != 'N/A' ? 'name' : ''">{{row_acree.deu_folio != 'N/A' ?
-                        row_acree.deu_folio+" "+row_acree.deu_nombre : row_acree.deu_nombre}}</td>
+                      <td [ngClass]="row_acree.trab_nombre != 'N/A' ? 'name' : ''">{{row_acree.trab_folio != 'N/A' ? row_acree.trab_folio+" "+row_acree.trab_nombre : row_acree.trab_nombre}}</td>
+                      <td [ngClass]="row_acree.prov_nombre != 'N/A' ? 'name' : ''">{{row_acree.prov_folio != 'N/A' ? row_acree.prov_folio+" "+row_acree.prov_nombre : row_acree.prov_nombre}}</td>
+                      <td [ngClass]="row_acree.deu_nombre != 'N/A' ? 'name' : ''">{{row_acree.deu_folio != 'N/A' ? row_acree.deu_folio+" "+row_acree.deu_nombre : row_acree.deu_nombre}}</td>
                       <td class="td_importes">{{row_acree.deuda_al_acreedor}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-danger rounded-3"
@@ -121,11 +138,38 @@
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
-                    <div class="flex">
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicadorMXAcree == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_mx('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorMXAcree == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_mx('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorMXAcree == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_mx('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorMXAcree == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_mx('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropAcreeMX" class="btn btn_extend" [ngClass]="indicadorMXAcree == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropAcreeMX" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="acree_mx_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="acree_mx_otras_fechas" name="acree_mx_otras_fechas" [(ngModel)]="rangoPeriodoMXAcree" appendTo="body" dateFormat="dd/mm/yy"
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_acreedores_mx('otras_fechas')" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicadorMXAcree == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_mx('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
+                      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_lgeneral();"-->
+                        descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+                      </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                        <input pInputText type="text" (input)="acrMxList.filterGlobal($event.target.value, 'contains')"
-                          placeholder="{{'bus_car' | translate}}" />
+                        <input pInputText type="text" (input)="acrMxList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
                       </p-iconfield>
                     </div>
                   </ng-template>
@@ -134,20 +178,13 @@
                       <th class="ultimo"></th>
                       <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
                       <th pResizableColumn pSortableColumn="acr_rfc">rfc&nbsp;<p-sortIcon field="acr_rfc" /></th>
-                      <th pResizableColumn pSortableColumn="acr_titular">acreedor&nbsp;<p-sortIcon
-                          field="acr_titular" /></th>
-                      <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}
-                        &nbsp;<p-sortIcon field="nombre_comercial" /></th>
-                      <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon
-                          field="cuenta_contable" /></th>
-                      <th pResizableColumn pSortableColumn="trab_nombre">empleado vinculado&nbsp;<p-sortIcon
-                          field="trab_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="prov_nombre">proveedor vinculado&nbsp;<p-sortIcon
-                          field="prov_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="deu_nombre">deudor vinculado&nbsp;<p-sortIcon
-                          field="deu_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="deuda_al_acreedor">Deuda al acreedor &nbsp;<p-sortIcon
-                          field="deuda_al_acreedor" /></th>
+                      <th pResizableColumn pSortableColumn="acr_titular">acreedor&nbsp;<p-sortIcon field="acr_titular" /></th>
+                      <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
+                      <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
+                      <th pResizableColumn pSortableColumn="trab_nombre">empleado vinculado&nbsp;<p-sortIcon field="trab_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="prov_nombre">proveedor vinculado&nbsp;<p-sortIcon field="prov_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="deu_nombre">deudor vinculado&nbsp;<p-sortIcon field="deu_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="deuda_al_acreedor">Deuda al acreedor &nbsp;<p-sortIcon field="deuda_al_acreedor" /></th>
                       <th class="ultimo"></th>
                     </tr>
                   </ng-template>
@@ -164,12 +201,9 @@
                       <td [ngClass]="acreemx.acr_titular != 'N/A' ? 'name' : ''">{{acreemx.acr_titular}}</td>
                       <td [ngClass]="acreemx.nombre_comercial == 'N/A' ? '' : 'name'">{{acreemx.nombre_comercial}}</td>
                       <td>{{acreemx.cuenta_contable}}</td>
-                      <td [ngClass]="acreemx.trab_nombre != 'N/A' ? 'name' : ''">{{acreemx.trab_folio != 'N/A' ?
-                        acreemx.trab_folio+" "+acreemx.trab_nombre : acreemx.trab_nombre}}</td>
-                      <td [ngClass]="acreemx.prov_nombre != 'N/A' ? 'name' : ''">{{acreemx.prov_folio != 'N/A' ?
-                        acreemx.prov_folio+" "+acreemx.prov_nombre : acreemx.prov_nombre}}</td>
-                      <td [ngClass]="acreemx.deu_nombre != 'N/A' ? 'name' : ''">{{acreemx.deu_folio != 'N/A' ?
-                        acreemx.deu_folio+" "+acreemx.deu_nombre : acreemx.deu_nombre}}</td>
+                      <td [ngClass]="acreemx.trab_nombre != 'N/A' ? 'name' : ''">{{acreemx.trab_folio != 'N/A' ? acreemx.trab_folio+" "+acreemx.trab_nombre : acreemx.trab_nombre}}</td>
+                      <td [ngClass]="acreemx.prov_nombre != 'N/A' ? 'name' : ''">{{acreemx.prov_folio != 'N/A' ? acreemx.prov_folio+" "+acreemx.prov_nombre : acreemx.prov_nombre}}</td>
+                      <td [ngClass]="acreemx.deu_nombre != 'N/A' ? 'name' : ''">{{acreemx.deu_folio != 'N/A' ? acreemx.deu_folio+" "+acreemx.deu_nombre : acreemx.deu_nombre}}</td>
                       <td class="td_importes">{{acreemx.deuda_al_acreedor}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-danger rounded-3"
@@ -199,11 +233,38 @@
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
-                    <div class="flex">
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_ext('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_ext('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_ext('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_ext('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropExtAcree" class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropExtAcree" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="ext_acree_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="ext_acree_otras_fechas" name="ext_acree_otras_fechas" [(ngModel)]="rangoPeriodoEXTAcree" appendTo="body" dateFormat="dd/mm/yy"
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_acreedores_ext('otras_fechas')" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicadorEXTAcree == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_acreedores_ext('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
+                      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_lgeneral();"-->
+                        descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+                      </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                        <input pInputText type="text" (input)="acrExtList.filterGlobal($event.target.value, 'contains')"
-                          placeholder="{{'bus_car' | translate}}" />
+                        <input pInputText type="text" (input)="acrExtList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
                       </p-iconfield>
                     </div>
                   </ng-template>
@@ -213,20 +274,13 @@
                       <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
                       <th pResizableColumn pSortableColumn="acr_rfc">rfc&nbsp;<p-sortIcon field="acr_rfc" /></th>
                       <th pResizableColumn pSortableColumn="acr_taxId">idTax&nbsp;<p-sortIcon field="acr_taxId" /></th>
-                      <th pResizableColumn pSortableColumn="acr_titular">acreedor&nbsp;<p-sortIcon
-                          field="acr_titular" /></th>
-                      <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}
-                        &nbsp;<p-sortIcon field="nombre_comercial" /></th>
-                      <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon
-                          field="cuenta_contable" /></th>
-                      <th pResizableColumn pSortableColumn="trab_nombre">empleado vinculado&nbsp;<p-sortIcon
-                          field="trab_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="prov_nombre">proveedor vinculado&nbsp;<p-sortIcon
-                          field="prov_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="deu_nombre">deudor vinculado&nbsp;<p-sortIcon
-                          field="deu_nombre" /></th>
-                      <th pResizableColumn pSortableColumn="deuda_al_acreedor">Deuda al acreedor &nbsp;<p-sortIcon
-                          field="deuda_al_acreedor" /></th>
+                      <th pResizableColumn pSortableColumn="acr_titular">acreedor&nbsp;<p-sortIcon field="acr_titular" /></th>
+                      <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
+                      <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
+                      <th pResizableColumn pSortableColumn="trab_nombre">empleado vinculado&nbsp;<p-sortIcon field="trab_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="prov_nombre">proveedor vinculado&nbsp;<p-sortIcon field="prov_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="deu_nombre">deudor vinculado&nbsp;<p-sortIcon field="deu_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="deuda_al_acreedor">Deuda al acreedor &nbsp;<p-sortIcon field="deuda_al_acreedor" /></th>
                       <th class="ultimo"></th>
                     </tr>
                   </ng-template>
@@ -245,12 +299,9 @@
                       <td [ngClass]="acree_ext.nombre_comercial == 'N/A' ? '' : 'name'">{{acree_ext.nombre_comercial}}
                       </td>
                       <td>{{acree_ext.cuenta_contable}}</td>
-                      <td [ngClass]="acree_ext.trab_nombre != 'N/A' ? 'name' : ''">{{acree_ext.trab_folio != 'N/A' ?
-                        acree_ext.trab_folio+" "+acree_ext.trab_nombre : acree_ext.trab_nombre}}</td>
-                      <td [ngClass]="acree_ext.prov_nombre != 'N/A' ? 'name' : ''">{{acree_ext.prov_folio != 'N/A' ?
-                        acree_ext.prov_folio+" "+acree_ext.prov_nombre : acree_ext.prov_nombre}}</td>
-                      <td [ngClass]="acree_ext.deu_nombre != 'N/A' ? 'name' : ''">{{acree_ext.deu_folio != 'N/A' ?
-                        acree_ext.deu_folio+" "+acree_ext.deu_nombre : acree_ext.deu_nombre}}</td>
+                      <td [ngClass]="acree_ext.trab_nombre != 'N/A' ? 'name' : ''">{{acree_ext.trab_folio != 'N/A' ? acree_ext.trab_folio+" "+acree_ext.trab_nombre : acree_ext.trab_nombre}}</td>
+                      <td [ngClass]="acree_ext.prov_nombre != 'N/A' ? 'name' : ''">{{acree_ext.prov_folio != 'N/A' ? acree_ext.prov_folio+" "+acree_ext.prov_nombre : acree_ext.prov_nombre}}</td>
+                      <td [ngClass]="acree_ext.deu_nombre != 'N/A' ? 'name' : ''">{{acree_ext.deu_folio != 'N/A' ? acree_ext.deu_folio+" "+acree_ext.deu_nombre : acree_ext.deu_nombre}}</td>
                       <td class="td_importes">{{acree_ext.deuda_al_acreedor}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-danger rounded-3"

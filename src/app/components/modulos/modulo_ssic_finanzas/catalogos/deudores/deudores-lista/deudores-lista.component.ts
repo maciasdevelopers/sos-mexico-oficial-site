@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { DeudoresService } from '../../../../../../servicios/deudores.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { deudoresModelo } from '../../../../../../modelos/deudoresModelo';
@@ -47,8 +47,17 @@ import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal
 export class DeudoresListaComponent implements OnInit{
   search_deu_filtro:any = [];
   list_deudores_general:any = [];
+  indicadorDeudores:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoDeudores: Date[] | undefined;
+  
   list_deudores_mx:any = [];
+  indicadorMXDeudores:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoMXDeudores: Date[] | undefined;
+
   list_deudores_ext:any = [];
+  indicadorEXTDeudores:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoEXTDeudores: Date[] | undefined;
+
   arrayCatdeuDeleted:any = [];
 
   listaRelationsNombres:any = [];
@@ -78,7 +87,8 @@ export class DeudoresListaComponent implements OnInit{
     private relInterna:ComunicacionInternaService,
     private servXlsx:DescargaExcel,
     private _regimen:RegimenFiscalService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private cd: ChangeDetectorRef
   ){
     this.translate.setDefaultLang('en');
     this.deudorModelo = new deudoresModelo("","","","","","","",false,"","","","","");
@@ -89,12 +99,12 @@ export class DeudoresListaComponent implements OnInit{
 
   ngOnInit(): void {
     this.getRespuestaDeudorRegistro();
-    this.lista_deudores();
-    this.lista_deudores_mx();
-    this.lista_deudores_ext();
-    this.listando_personal();
-    this.lista_deudores_eliminados();
-    this.getRegimenesFiscales();
+    this.ver_lista_deudores('hoy');
+    this.ver_deudores_mx('hoy');
+    this.ver_deudores_ext('hoy');
+    //this.listando_personal();
+    //this.lista_deudores_eliminados();
+    //this.getRegimenesFiscales();
     this.search_deu_filtro = ['token_cat_deudores','folio','deu_rfc','deu_taxId','deu_titular','nombre_comercial','cuenta_contable','trab_folio','trab_nombre',
       'prov_folio','prov_nombre','acr_folio','acr_nombre','deuda_al_deudor','utilizado'];
   }
@@ -141,49 +151,151 @@ export class DeudoresListaComponent implements OnInit{
     );
   }
 
-  lista_deudores(){
-    this.deudorServ.catalogoDeudoresGeneral().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response)
-          response.deudores.sort((a:any,b:any) => a.deu_titular.localeCompare(b.deu_titular));
-          this.list_deudores_general = response.deudores;
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
+  lista_deudores() {
+    this.ver_lista_deudores(this.indicadorDeudores);
   }
 
-  lista_deudores_mx(){
-    this.deudorServ.catalogoDeudoresMX().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response)
-          response.deudores.sort((a:any,b:any) => a.deu_titular.localeCompare(b.deu_titular));
-          this.list_deudores_mx = response.deudores;
+  ver_lista_deudores(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorDeudores = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var deu_gral_otras_fechas = document.getElementById("deu_gral_otras_fechas");
+      if (this.rangoPeriodoDeudores && this.rangoPeriodoDeudores[1]) {
+        const fechaInicio = this.rangoPeriodoDeudores[0];
+        const fechaFin = this.rangoPeriodoDeudores[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(deu_gral_otras_fechas);
+        } else {
+          this.validator.errorInputRow(deu_gral_otras_fechas);
         }
-      },
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(deu_gral_otras_fechas);
       }
-    );
+    }
+
+    this.deudorServ.catalogoDeudoresGeneral(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaDeudores(response),
+      error: (err) => this.manejarErrorDeudores(err)
+    });
   }
 
-  lista_deudores_ext(){
-    this.deudorServ.catalogoDeudoresExtranjeros().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response)
-          response.deudores.sort((a:any,b:any) => a.deu_titular.localeCompare(b.deu_titular));
-          this.list_deudores_ext = response.deudores;
+  private procesarRespuestaDeudores(response: any) {
+    if (response.status === 'success') {
+      response.deudores.sort((a:any,b:any) => a.deu_titular.localeCompare(b.deu_titular));
+      this.list_deudores_general = response.deudores;
+      this.cd.detectChanges();
+    } else {
+      this.list_deudores_general = [];
+    }
+  }
+
+  private manejarErrorDeudores(error: any) {
+    console.error('Error al cargar deudores:', error);
+    this.list_deudores_general = [];
+  }
+
+  lista_deudores_mx() {
+    this.ver_deudores_mx(this.indicadorMXDeudores);
+  }
+
+  ver_deudores_mx(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorMXDeudores = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var deu_mx_otras_fechas = document.getElementById("deu_mx_otras_fechas");
+      if (this.rangoPeriodoMXDeudores && this.rangoPeriodoMXDeudores.length === 2) {
+        const fechaInicio = this.rangoPeriodoMXDeudores[0];
+        const fechaFin = this.rangoPeriodoMXDeudores[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(deu_mx_otras_fechas);
+        } else {
+          this.validator.errorInputRow(deu_mx_otras_fechas);
         }
-      },
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(deu_mx_otras_fechas);
       }
-    );
+    }
+    
+    this.deudorServ.catalogoDeudoresMX(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaDeuMX(response),
+      error: (err) => this.manejarErrorDeuMX(err)
+    });
+  }
+
+  private procesarRespuestaDeuMX(response: any) {
+    if (response.status === 'success') {
+      response.deudores.sort((a:any,b:any) => a.deu_titular.localeCompare(b.deu_titular));
+      this.list_deudores_mx = response.deudores;
+      this.cd.detectChanges();
+    } else {
+      this.list_deudores_mx = [];
+    }
+  }
+
+  private manejarErrorDeuMX(error: any) {
+    console.error('Error al cargar deudores:', error);
+    this.list_deudores_mx = [];
+  }
+
+  lista_deudores_ext() {
+    this.ver_deudores_ext(this.indicadorEXTDeudores);
+  }
+
+  ver_deudores_ext(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorEXTDeudores = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var deu_ext_otras_fechas = document.getElementById("deu_ext_otras_fechas");
+      if (this.rangoPeriodoEXTDeudores && this.rangoPeriodoEXTDeudores.length === 2) {
+        const fechaInicio = this.rangoPeriodoEXTDeudores[0];
+        const fechaFin = this.rangoPeriodoEXTDeudores[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(deu_ext_otras_fechas);
+        } else {
+          this.validator.errorInputRow(deu_ext_otras_fechas);
+        }
+      } else {
+        this.validator.errorInputRow(deu_ext_otras_fechas);
+      }
+    }
+    
+    this.deudorServ.catalogoDeudoresExtranjeros(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaDeuEXT(response),
+      error: (err) => this.manejarErrorDeuEXT(err)
+    });
+  }
+
+  private procesarRespuestaDeuEXT(response: any) {
+    if (response.status === 'success') {
+      response.deudores.sort((a:any,b:any) => a.deu_titular.localeCompare(b.deu_titular));
+      this.list_deudores_ext = response.deudores;
+      this.cd.detectChanges();
+    } else {
+      this.list_deudores_ext = [];
+    }
+  }
+
+  private manejarErrorDeuEXT(error: any) {
+    console.error('Error al cargar deudores:', error);
+    this.list_deudores_ext = [];
   }
 
   descarga_excel_deudores(){ 

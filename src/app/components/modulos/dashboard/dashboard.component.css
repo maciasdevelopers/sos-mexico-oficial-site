@@ -472,3 +472,118 @@
       height: calc(100% - 230px)!important;
     }
   }
+
+
+
+
+
+
+:root {
+  --bg-main: #f4f7fe;
+  --bg-card: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #94a3b8;
+  --accent-blue: #4f46e5;
+  --accent-green: #10b981;
+  --border-color: #e2e8f0;
+  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-wrapper {
+  background-color: var(--bg-main);
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Tarjetas */
+.card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-subtle);
+  border: 1px solid var(--border-color);
+}
+
+/* Grids */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+/* Tipografía */
+.card-title {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.card-category {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Accesos Directos */
+.shortcut-item {
+  background: var(--bg-card);
+  padding: 1rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.shortcut-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-blue);
+  box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+}
+
+.icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1rem;
+}
+
+.icon-box.blue { background: rgba(79, 70, 229, 0.1); color: var(--accent-blue); }
+.icon-box.green { background: rgba(16, 185, 129, 0.1); color: var(--accent-green); }
+
+.shortcut-text .title {
+  display: block;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.shortcut-text .desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Estilos de tendencias */
+.total-info .amount {
+  font-size: 2rem;
+  font-weight: 800;
+  display: block;
+  margin: 0.5rem 0;
+}
+
+.trend.up {
+  color: var(--accent-green);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
