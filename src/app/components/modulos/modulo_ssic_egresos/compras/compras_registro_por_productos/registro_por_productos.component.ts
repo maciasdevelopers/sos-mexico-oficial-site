@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { global } from '../../../../../servicios/global_ssic';
 import { RequisicionesService } from '../../../../../servicios/ssic/requisiciones.service';
@@ -94,10 +94,14 @@ export class RegistroCompraProductosComponent implements OnInit {
   //retenciones
   searchRetencionesTrue: string = "";
   impRetencionesCatalogo: any = [];
+  indicadorImpRetenciones:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoImpRetenciones: Date[] | undefined;
 
   //traslados
   searchTrasladosTrue: string = "";
   impTrasladosCatalogo: any = [];
+  indicadorImpTraslados:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoImpTraslados: Date[] | undefined;
 
   //fecha de registro
   public compra_fecha_registro: string = "";
@@ -212,7 +216,8 @@ export class RegistroCompraProductosComponent implements OnInit {
     private relInterna: ComunicacionInternaService,
     private _catImp: ImpuestosServService,
     private estabServ: EstablecimientosService,
-    private primeAlerts: MessageService
+    private primeAlerts: MessageService,
+    private cd: ChangeDetectorRef
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.translate.setDefaultLang('en');
@@ -525,28 +530,102 @@ export class RegistroCompraProductosComponent implements OnInit {
 
   //retenciones
   lista_impuestos_catalogo_retenciones() {
-    this._catImp.catalogoGeneralImpuestosRetencionesTrue().pipe(
-      tap(response => {
-        if (response?.status === 'success') {
-          this.impRetencionesCatalogo = response.impuestos;
-          console.log(this.impRetencionesCatalogo);
-          //searchRetencionesTrue:string = "";
+    this.ver_impuestos_catalogo_retenciones(this.indicadorImpRetenciones);
+  }
+
+  ver_impuestos_catalogo_retenciones(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorImpRetenciones = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var imp_retenciones_otras_fechas = document.getElementById("imp_retenciones_otras_fechas");
+      if (this.rangoPeriodoImpRetenciones && this.rangoPeriodoImpRetenciones.length === 2) {
+        const fechaInicio = this.rangoPeriodoImpRetenciones[0];
+        const fechaFin = this.rangoPeriodoImpRetenciones[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(imp_retenciones_otras_fechas);
+        } else {
+          this.validator.errorInputRow(imp_retenciones_otras_fechas);
         }
-      })
-    ).subscribe({ error: error => console.log(error) });
+      } else {
+        this.validator.errorInputRow(imp_retenciones_otras_fechas);
+      }
+    }
+    
+    this._catImp.catalogoGeneralImpuestosRetencionesTrue(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaRetImp(response),
+      error: (err) => this.manejarErrorRetImp(err)
+    });
+  }
+
+  private procesarRespuestaRetImp(response: any) {
+    if (response.status === 'success') {
+      this.impRetencionesCatalogo = response.impuestos;
+      console.log(this.impRetencionesCatalogo);
+      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+    } else {
+      this.impRetencionesCatalogo = []; // O manejar mensaje de "sin datos"
+    }
+  }
+
+  private manejarErrorRetImp(error: any) {
+    console.error('Error al cargar el catálogo de impuestos retenidos:', error);
+    this.impRetencionesCatalogo = [];
   }
 
   //traslados
   lista_impuestos_catalogo_traslados() {
-    this._catImp.catalogoGeneralImpuestosTrasladosTrue().pipe(
-      tap(response => {
-        if (response?.status === 'success') {
-          this.impTrasladosCatalogo = response.impuestos;
-          console.log(this.impTrasladosCatalogo);
-          //searchTrasladosTrue:string = "";
+    this.ver_impuestos_catalogo_traslados(this.indicadorImpTraslados);
+  }
+
+  ver_impuestos_catalogo_traslados(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorImpTraslados = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var imp_tras_otras_fechas = document.getElementById("imp_tras_otras_fechas");
+      if (this.rangoPeriodoImpTraslados && this.rangoPeriodoImpTraslados.length === 2) {
+        const fechaInicio = this.rangoPeriodoImpTraslados[0];
+        const fechaFin = this.rangoPeriodoImpTraslados[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(imp_tras_otras_fechas);
+        } else {
+          this.validator.errorInputRow(imp_tras_otras_fechas);
         }
-      })
-    ).subscribe({ error: error => console.log(error) });
+      } else {
+        this.validator.errorInputRow(imp_tras_otras_fechas);
+      }
+    }
+    
+    this._catImp.catalogoGeneralImpuestosTrasladosTrue(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaTrasImp(response),
+      error: (err) => this.manejarErrorTrasImp(err)
+    });
+  }
+
+  private procesarRespuestaTrasImp(response: any) {
+    if (response.status === 'success') {
+      this.impTrasladosCatalogo = response.impuestos;
+      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+      console.log(this.impTrasladosCatalogo);
+    } else {
+      this.impTrasladosCatalogo = []; // O manejar mensaje de "sin datos"
+    }
+  }
+
+  private manejarErrorTrasImp(error: any) {
+    console.error('Error al cargar el catálogo de impuestos trasladados:', error);
+    this.impTrasladosCatalogo = [];
   }
 
   //proveedores

@@ -47,7 +47,7 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
 
   reem_auth_search: any = [];
 
-  reembolsos_list_autorizados_por_id: any = [];
+  reembolsos_list_autorizados: any = [];
   indicadorReemList:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoReemList: Date[] | undefined;
 
@@ -106,7 +106,7 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
       (mensaje: any) => {
         if (mensaje == "seccion_comi_reem_autorizados") {
           console.log(mensaje);
-          if (this.reembolsos_list_autorizados_por_id.length === 0) this.reembolsos_lista_terminados('hoy');
+          if (this.reembolsos_list_autorizados.length === 0) this.reembolsos_lista_terminados('hoy');
         }
       }
     );
@@ -170,16 +170,16 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
 
   private procesarRespuestaReem(response: any) {
     if (response.status === 'success') {
-      this.reembolsos_list_autorizados_por_id = response.reem_lista_autorizados_by_id;
+      this.reembolsos_list_autorizados = response.reem_lista_autorizados;
       this.cd.detectChanges();
     } else {
-      this.reembolsos_list_autorizados_por_id = [];
+      this.reembolsos_list_autorizados = [];
     }
   }
 
   private manejarErrorReem(error: any) {
     console.error('Error al cargar la lista de reembolsos:', error);
-    this.reembolsos_list_autorizados_por_id = [];
+    this.reembolsos_list_autorizados = [];
   }
 
   verDocumentosAdjuntos(lreem: any) {
@@ -239,7 +239,7 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
   }
 
   disabled_autorizados_btn_auth_vinc(token_solicitud_reem: any) {
-    const reem_soli = this.reembolsos_list_autorizados_por_id.find((reem: any) => reem.token_solicitud_reem === token_solicitud_reem);
+    const reem_soli = this.reembolsos_list_autorizados.find((reem: any) => reem.token_solicitud_reem === token_solicitud_reem);
     const condicion = !reem_soli.terminado && reem_soli.max_auth_egr && reem_soli.autorizacion_egr && reem_soli.autorizacion_vh != 'D';
     return condicion;
   }
@@ -328,7 +328,7 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
   }
 
   keyupObservaReemComprasUNVincular(event: any, token_solicitud_reem: any) {
-    const canc_soli = this.reembolsos_list_autorizados_por_id.find((reem: any) => reem.token_solicitud_reem === token_solicitud_reem);
+    const canc_soli = this.reembolsos_list_autorizados.find((reem: any) => reem.token_solicitud_reem === token_solicitud_reem);
     const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
     canc_soli.soli_cancela_vinc_comentarios = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -384,7 +384,7 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
   }
 
   verHistorial(token_solicitud_reem: any) {
-    const soli_cfdi = this.reembolsos_list_autorizados_por_id.find((row: any) => row.token_solicitud_reem === token_solicitud_reem);
+    const soli_cfdi = this.reembolsos_list_autorizados.find((row: any) => row.token_solicitud_reem === token_solicitud_reem);
     soli_cfdi.viewModalListadoDeAutorizaciones = true;
   }
 

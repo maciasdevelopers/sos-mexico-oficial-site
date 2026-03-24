@@ -157,11 +157,9 @@ export class ImpuestosServService {
     return this._httpClient.post(this.url+'contabilidad_catalogoimpuestos_registrar',parametros,{headers:headers}).pipe(catchError(this.handlerError))
   }
 
-  catalogoGeneralImpuestosTrue():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'contabilidad_catalogo_general_impuestos',parametros,{headers:headers})
+  catalogoGeneralImpuestosTrue(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._httpClient.post(this.url+'contabilidad_catalogo_general_impuestos',data)
     .pipe(catchError(this.handlerError))
   }
 
@@ -173,19 +171,15 @@ export class ImpuestosServService {
     .pipe(catchError(this.handlerError))
   }
 
-  catalogoGeneralImpuestosRetencionesTrue():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'contabilidad_catalogo_general_impuestos_retenciones',parametros,{headers:headers})
+  catalogoGeneralImpuestosRetencionesTrue(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._httpClient.post(this.url+'contabilidad_catalogo_general_impuestos_retenciones',data)
     .pipe(catchError(this.handlerError))
   }
 
-  catalogoGeneralImpuestosTrasladosTrue():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'contabilidad_catalogo_general_impuestos_traslados',parametros,{headers:headers})
+  catalogoGeneralImpuestosTrasladosTrue(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._httpClient.post(this.url+'contabilidad_catalogo_general_impuestos_traslados',data)
     .pipe(catchError(this.handlerError))
   }
 

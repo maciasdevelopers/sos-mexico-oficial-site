@@ -22,155 +22,94 @@ export class SsicComisionesService {
   }
 
   comisionados_lista() :Observable<any>{ //no existe 
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_comisiones_comisionados',parametros, {headers: headers})
+    return this._http.post(this.url+'egresos_comisiones_comisionados',null)
     .pipe(catchError(this.handlerError));
   }
 
-  comision_lista_general() :Observable<any>{ //no existe 
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'comision_lista_general',parametros, {headers: headers})
+  comision_lista_general() :Observable<any>{
+    return this._http.post(this.url+'comision_lista_general',null)
     .pipe(catchError(this.handlerError));
   }
 
   comisiones_lista_general(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
-    let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
-    console.log(json);
-    let data = {
-      "periodo":filtro,
-      "periodo_inicio":periodo_inicio,
-      "periodo_fin":periodo_fin
-    };
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
     return this._http.post(this.url+'egresos_comisiones_lista_general',data)
     .pipe(catchError(this.handlerError));
   }
 
   comision_listas_no_concluidas(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
-    let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
-    console.log(json);
-    let data = {
-      "periodo":filtro,
-      "periodo_inicio":periodo_inicio,
-      "periodo_fin":periodo_fin
-    };
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
     return this._http.post(this.url+'egresos_comisiones_listas_no_concluidas',data)
     .pipe(catchError(this.handlerError));
   }
 
   comision_listas_recibe_dinero() :Observable<any>{ //no existe
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'comision_listas_recibe_dinero',parametros, {headers: headers})
+    return this._http.post(this.url+'comision_listas_recibe_dinero',null)
     .pipe(catchError(this.handlerError));
   }
 
   comision_registro_aviso_fnzs(tokenComision:any) :Observable<any>{ //no existe
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"tokenComision":tokenComision});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'comision_registro_aviso_fnzs',parametros, {headers: headers})
+    let data = {"tokenComision":tokenComision};
+    return this._http.post(this.url+'comision_registro_aviso_fnzs',data)
     .pipe(catchError(this.handlerError));
   }
 
   comision_registro_aviso_eegr(tokenComision:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"tokenComision":tokenComision});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_comisiones_comision_registro_aviso_eegr',parametros, {headers: headers})
+    let data = {"tokenComision":tokenComision};
+    return this._http.post(this.url+'egresos_comisiones_comision_registro_aviso_eegr',data)
     .pipe(catchError(this.handlerError));
   }
 
   comision_registro_aviso_vhum(tokenComision:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"tokenComision":tokenComision});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'valor_humano_comision_registro_aviso_vhum',parametros, {headers: headers})
+    let data = {"tokenComision":tokenComision};
+    return this._http.post(this.url+'valor_humano_comision_registro_aviso_vhum',data)
     .pipe(catchError(this.handlerError));
   }
 
   comision_terminar(token_comision:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_comision":token_comision});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_comisiones_terminar',parametros, {headers: headers})
+    let data = {"token_comision":token_comision};
+    return this._http.post(this.url+'egresos_comisiones_terminar',data)
     .pipe(catchError(this.handlerError));
   }
 
 
   comision_deshabilitar(token_comision:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_comision":token_comision});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_comisiones_deshabilitar',parametros, {headers: headers})
+    let data = {"token_comision":token_comision};
+    return this._http.post(this.url+'egresos_comisiones_deshabilitar',data)
     .pipe(catchError(this.handlerError));
   }
 
   comision_rehabilitar(token_comision:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_comision":token_comision});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_comisiones_rehabilitar',parametros, {headers: headers})
+    let data = {"token_comision":token_comision};
+    return this._http.post(this.url+'egresos_comisiones_rehabilitar',data)
     .pipe(catchError(this.handlerError));
   }
 
   comision_listas_concluidas(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
-    let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
-    console.log(json);
-    let data = {
-      "periodo":filtro,
-      "periodo_inicio":periodo_inicio,
-      "periodo_fin":periodo_fin
-    };
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
     return this._http.post(this.url+'egresos_comisiones_listas_concluidas',data).pipe(catchError(this.handlerError));
   }
 
   comision_detalle_update(token_comision:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_comision":token_comision});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_comisiones_detalle_update',parametros, {headers: headers})
+    let data = {"token_comision":token_comision};
+    return this._http.post(this.url+'egresos_comisiones_detalle_update',data)
     .pipe(catchError(this.handlerError));
   }
 
   comision_detalle_get_data(token_comision:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_comision":token_comision});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_comisiones_detalle_get_data',parametros, {headers: headers})
+    let data = {"token_comision":token_comision};
+    return this._http.post(this.url+'egresos_comisiones_detalle_get_data',data)
     .pipe(catchError(this.handlerError));
   }
 
   comision_deshabilitadas() :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_comisiones_deshabilitadas',parametros, {headers: headers})
+    return this._http.post(this.url+'egresos_comisiones_deshabilitadas',null)
     .pipe(catchError(this.handlerError));
   }
 
   list_reem_salidas_comision(usuario_acreedor_token:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_acreedor_token":usuario_acreedor_token});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'comision_reem_listas',parametros, {headers: headers})
+    let data = {"usuario_acreedor_token":usuario_acreedor_token};
+    return this._http.post(this.url+'comision_reem_listas',data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -193,9 +132,7 @@ export class SsicComisionesService {
     data_dipomex_cod_postal_cp:any,
     data_dipomex_cod_postal_colonia_vinculada:any,
     data_listnewdireccionNac:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "comi_proyecto":comi_proyecto,
       "comi_comisionado_tipo":comi_comisionado_tipo,
       "comi_comisionado_token":comi_comisionado_token,
@@ -213,10 +150,8 @@ export class SsicComisionesService {
       "dipomex_cod_postal_cp":data_dipomex_cod_postal_cp,
       "dipomex_cod_postal_colonia_vinculada":data_dipomex_cod_postal_colonia_vinculada,
       "listnewdireccionNac":data_listnewdireccionNac
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_comisiones_registrar',parametros, {headers: headers})
+    };
+    return this._http.post(this.url+'egresos_comisiones_registrar',data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -238,9 +173,7 @@ export class SsicComisionesService {
     data_dipomex_cod_postal_municipio:any,
     data_dipomex_cod_postal_cp:any,
     data_dipomex_cod_postal_colonia_vinculada:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "token_comision":token_comision,
       "comi_proyecto":comi_proyecto,
       "comi_comisionado_tipo":comi_comisionado_tipo,
@@ -258,37 +191,22 @@ export class SsicComisionesService {
       "dipomex_cod_postal_municipio":data_dipomex_cod_postal_municipio,
       "dipomex_cod_postal_cp":data_dipomex_cod_postal_cp,
       "dipomex_cod_postal_colonia_vinculada":data_dipomex_cod_postal_colonia_vinculada
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_comisiones_actualizar',parametros, {headers: headers})
+    };
+    return this._http.post(this.url+'egresos_comisiones_actualizar',data)
     .pipe(catchError(this.handlerError));
   }
 
   comisiones_monitoreo() :Observable<any>{ //no existe
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'gerencia_monitoreo_comisiones',parametros, {headers: headers})
-    .pipe(catchError(this.handlerError));
+    return this._http.post(this.url+'gerencia_monitoreo_comisiones',null).pipe(catchError(this.handlerError));
   }
 
   comisiones_solicitud_apertura() :Observable<any>{ //no existe
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'comisiones_solicitud_apertura',parametros, {headers: headers})
-    .pipe(catchError(this.handlerError));
+    return this._http.post(this.url+'comisiones_solicitud_apertura',null).pipe(catchError(this.handlerError));
   }
 
   egresos_comisiones_reabrir(token_comision:any) :Observable<any>{ // no existe
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_comision":token_comision});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_comisiones_reabrir',parametros, {headers: headers})
+    let data = {"token_comision":token_comision};
+    return this._http.post(this.url+'egresos_comisiones_reabrir',data)
     .pipe(catchError(this.handlerError));
   }
 

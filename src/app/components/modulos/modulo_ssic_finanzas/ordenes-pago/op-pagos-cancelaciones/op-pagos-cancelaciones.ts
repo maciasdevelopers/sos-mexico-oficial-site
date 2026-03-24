@@ -89,55 +89,32 @@ export class OpPagosCancelaciones {
 
   ver_solicitudes_cancelacion(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorSoliCancel = filtro;
-    switch (this.indicadorSoliCancel) {
-      case "este_mes":
-        this.ordenPago.listando_soli_cancelacion_mov_acreedor().subscribe({
-          next: (response) => this.procesarRespuestaSoliCan(response),
-          error: (err) => this.manejarErrorSoliCan(err)
-        });
-        break;
-      case "mes_anterior":
-        this.ordenPago.listando_soli_cancelacion_mov_acreedor().subscribe({
-          next: (response) => this.procesarRespuestaSoliCan(response),
-          error: (err) => this.manejarErrorSoliCan(err)
-        });
-        break;
-      case "otras_fechas":
-        this.soli_cancel_periodo();
-        break;
-      case "all_partidas":
-        this.ordenPago.listando_soli_cancelacion_mov_acreedor().subscribe({
-          next: (response) => this.procesarRespuestaSoliCan(response),
-          error: (err) => this.manejarErrorSoliCan(err)
-        });
-        break;
-      default:
-        break;
-    }
-  }
+    let periodo_inicio = '';
+    let periodo_fin = '';
 
-  soli_cancel_periodo() {
-    var pag_cancelaciones_otras_fechas = document.getElementById("pag_cancelaciones_otras_fechas");
-    if (this.rangoPeriodoSoliCancel && this.rangoPeriodoSoliCancel.length === 2) {
-      const fechaInicio = this.rangoPeriodoSoliCancel[0];
-      const fechaFin = this.rangoPeriodoSoliCancel[1];
-      const periodo_inicio = fechaInicio.toISOString().split('T')[0];
-      const periodo_fin = fechaFin.toISOString().split('T')[0];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(periodo_inicio);
-      const validacionFin = fechaFin && this.validator.filtroFecha(periodo_fin);
-      if (validacionInicio && validacionFin) {
-        // Convertimos las fechas a formato yyyy-mm-dd
-        console.log("periodo_inicio " + periodo_inicio + " periodo_fin " + periodo_fin);
-        //this.ordenPago.listando_soli_cancelacion_mov_acreedor(periodo_inicio, periodo_fin).subscribe({
-        //  next: (response) => this.procesarRespuestaSoliCan(response),
-        //  error: (err) => this.manejarErrorSoliCan(err)
-        //});
+    if (filtro == 'otras_fechas') {
+      var pag_cancelaciones_otras_fechas = document.getElementById("pag_cancelaciones_otras_fechas");
+      if (this.rangoPeriodoSoliCancel && this.rangoPeriodoSoliCancel.length === 2) {
+        const fechaInicio = this.rangoPeriodoSoliCancel[0];
+        const fechaFin = this.rangoPeriodoSoliCancel[1];
+        const validacionInicio = fechaInicio && this.validator.filtroFecha(periodo_inicio);
+        const validacionFin = fechaFin && this.validator.filtroFecha(periodo_fin);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(pag_cancelaciones_otras_fechas);
+        } else {
+          this.validator.errorInputRow(pag_cancelaciones_otras_fechas);
+        }
       } else {
         this.validator.errorInputRow(pag_cancelaciones_otras_fechas);
       }
-    } else {
-      this.validator.errorInputRow(pag_cancelaciones_otras_fechas);
     }
+
+    this.ordenPago.listando_soli_cancelacion_mov_acreedor(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaSoliCan(response),
+      error: (err) => this.manejarErrorSoliCan(err)
+    });
   }
 
   private procesarRespuestaSoliCan(response: any) {

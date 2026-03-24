@@ -528,20 +528,17 @@ export class OrdenPagoService {
     );
   }
 
-  listando_soli_cancelacion_mov_acreedor():Observable<any>{
+  listando_soli_cancelacion_mov_acreedor(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
     const link = this.url + 'finanzas_orden_pago_solicitudes_de_cancelacion_mov_acreedor';
-    const token = sessionStorage.getItem('inside_session_code');
-    const body = 'json=' + JSON.stringify({ user_token: token });
-    const cacheKlave = link+'|'+token;
-    this.cache.delete(link + '|' + token);
+    const cacheKlave = link+'|'+data;
+    this.cache.delete(link + '|' + data);
 
     if (this.cache.has(cacheKlave)) {
       return this.cache.get(cacheKlave)!;
     }
 
-    const headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-
-    const peticion$ = this.httpClient.post(link,body, {headers}).pipe(
+    const peticion$ = this.httpClient.post(link,data).pipe(
       shareReplay(1),
       catchError(err => {
         console.error('Error en la petición:', err);

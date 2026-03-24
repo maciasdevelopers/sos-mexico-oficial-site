@@ -105,7 +105,7 @@ export class ListaPreciosComponent implements OnInit {
   }
 
   getCatalogoGeneralImpuestos(){
-    this._catImp.catalogoGeneralImpuestosTrue().subscribe(
+    this._catImp.catalogoGeneralImpuestosTrue('all_partidas','','').subscribe(
       response => {
         if (response.status == 'success') {
           this.impuestosVigentesArray = response.catImpuesto;

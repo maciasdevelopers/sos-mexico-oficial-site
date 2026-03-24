@@ -160,7 +160,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
 
   private procesarRespuestaReem(response: any) {
     if (response.status === 'success') {
-      this.reembolsos_list_general = response.reem_lista_general_by_id;
+      this.reembolsos_list_general = response.reem_lista_general;
       this.cd.detectChanges();
     } else {
       this.reembolsos_list_general = [];

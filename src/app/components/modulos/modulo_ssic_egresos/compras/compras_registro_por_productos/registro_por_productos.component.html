@@ -423,11 +423,35 @@
           dataKey="id" [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
           responsiveLayout="stack">
           <ng-template #caption>
-            <div class="flex">
+            <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+              <a class="btn btn_extend" [ngClass]="indicadorImpRetenciones == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_impuestos_catalogo_retenciones('hoy');">
+                <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+              </a>
+              <a class="btn btn_extend" [ngClass]="indicadorImpRetenciones == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_impuestos_catalogo_retenciones('esta_semana');">
+                <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+              </a>
+              <a class="btn btn_extend" [ngClass]="indicadorImpRetenciones == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_impuestos_catalogo_retenciones('este_mes');">
+                <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+              </a>
+              <a class="btn btn_extend" [ngClass]="indicadorImpRetenciones == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_impuestos_catalogo_retenciones('mes_anterior');">
+                <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+              </a>
+              <a id="menuDropImpRetenciones" class="btn btn_extend" [ngClass]="indicadorImpRetenciones == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+              </a>
+              <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropImpRetenciones" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                <div class="col-12 input-group">
+                  <label for="imp_retenciones_otras_fechas" class="activeInput">Periodo de fechas</label>
+                  <p-datepicker id="imp_retenciones_otras_fechas" name="imp_retenciones_otras_fechas" [(ngModel)]="rangoPeriodoImpRetenciones" appendTo="body" dateFormat="dd/mm/yy"
+                    placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_impuestos_catalogo_retenciones('otras_fechas')" />
+                </div>
+              </div>
+              <a class="btn btn_extend" [ngClass]="indicadorImpRetenciones == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_impuestos_catalogo_retenciones('all_partidas');">
+                <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+              </a>
               <p-iconfield iconPosition="left" class="ml-auto">
                 <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                <input pInputText type="text" (input)="impRetList.filterGlobal($event.target.value, 'contains')"
-                  placeholder="{{'bus_car' | translate}}" />
+                <input pInputText type="text" (input)="impRetList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
               </p-iconfield>
             </div>
           </ng-template>
@@ -543,11 +567,35 @@
           dataKey="id" [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
           responsiveLayout="stack">
           <ng-template #caption>
-            <div class="flex">
+            <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+              <a class="btn btn_extend" [ngClass]="indicadorImpTraslados == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_impuestos_catalogo_traslados('hoy');">
+                <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+              </a>
+              <a class="btn btn_extend" [ngClass]="indicadorImpTraslados == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_impuestos_catalogo_traslados('esta_semana');">
+                <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+              </a>
+              <a class="btn btn_extend" [ngClass]="indicadorImpTraslados == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_impuestos_catalogo_traslados('este_mes');">
+                <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+              </a>
+              <a class="btn btn_extend" [ngClass]="indicadorImpTraslados == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_impuestos_catalogo_traslados('mes_anterior');">
+                <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+              </a>
+              <a id="menuDropImpTras" class="btn btn_extend" [ngClass]="indicadorImpTraslados == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+              </a>
+              <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropImpTras" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                <div class="col-12 input-group">
+                  <label for="imp_tras_otras_fechas" class="activeInput">Periodo de fechas</label>
+                  <p-datepicker id="imp_tras_otras_fechas" name="imp_tras_otras_fechas" [(ngModel)]="rangoPeriodoImpTraslados" appendTo="body" dateFormat="dd/mm/yy"
+                    placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_impuestos_catalogo_traslados('otras_fechas')" />
+                </div>
+              </div>
+              <a class="btn btn_extend" [ngClass]="indicadorImpTraslados == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_impuestos_catalogo_traslados('all_partidas');">
+                <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+              </a>
               <p-iconfield iconPosition="left" class="ml-auto">
                 <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                <input pInputText type="text" (input)="impTrasList.filterGlobal($event.target.value, 'contains')"
-                  placeholder="{{'bus_car' | translate}}" />
+                <input pInputText type="text" (input)="impTrasList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
               </p-iconfield>
             </div>
           </ng-template>

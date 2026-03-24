@@ -148,6 +148,8 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
   }
 
   inicializaMenus() {
+    const es_admin_emp = this.sessionContext.empresa_data?.es_administradora;
+    console.log(es_admin_emp);
     this.translate.get(['ssic_menu_ger', 'ssic_menu_ing', 'ssic_menu_egr', 'ssic_menu_inven', 'ssic_menu_prod', 'ssic_menu_fnzs', 'fnzs_ind_eco', 'ssic_menu_vhn', 'ssic_menu_con', 'ssic_menu_tec', 'comi_list', 'comi_soli', 'prov',
       'prov_cat', 'prov_reg', 'comi', 'comi_list', 'comi_soli', 'prov', 'prov_cat', 'prov_reg', 'comi', 'comi_list', 'comi_soli', 'reem', 'reem_list', 'reem_soli', 'comi', 'comi_list', 'comi_soli', 'proy_list', 'proy_list', 'proy_new',
       'cal_act_proy', 'gantt_diagram']).pipe(takeUntil(this.destruiyeNavBar$)).subscribe(translations => {
@@ -592,9 +594,11 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
             { key: '8-0', label: 'Apps complementarias', link: './plataformas/ssic/tecnologias_de_la_informacion/apps_complementarias'},
             { key: '8-1', label: 'Perfiles de empresas', link: './plataformas/ssic/tecnologias_de_la_informacion/empresas'},
             { key: '8-1', label: 'Perfiles de usuarios', link: './plataformas/ssic/tecnologias_de_la_informacion/usuarios'},
-            { key: '8-1', label: 'soporte y asistencia virtual', link: './plataformas/ssic/tecnologias_de_la_informacion/soporte_sos'},
-            { key: '8-2', label: 'comunicación', link: './plataformas/ssic/tecnologias_de_la_informacion/comunicacion'},
-            { key: '8-3', label: 'Publicaciones', link: './plataformas/ssic/tecnologias_de_la_informacion/publicaciones'}
+            { key: '8-1', label: 'Soporte y asistencia virtual', link: './plataformas/ssic/tecnologias_de_la_informacion/soporte_sos'},
+            { key: '8-2', label: 'Comunicación', link: './plataformas/ssic/tecnologias_de_la_informacion/comunicacion'},
+            ... (es_admin_emp ? [
+              { key: '8-3', label: 'Publicaciones', link: './plataformas/ssic/tecnologias_de_la_informacion/publicaciones'}
+            ] : [])
           ]
         }
       ];

@@ -21,12 +21,9 @@
                     <tr>
                       <th rowspan="2" class="ultimo"></th>
                       <th rowspan="2" pSortableColumn="producto">Producto&nbsp;<p-sortIcon field="producto" /></th>
-                      <th rowspan="2" pSortableColumn="selectKardesx">precio kardex&nbsp;<p-sortIcon
-                          field="selectKardesx" /></th>
-                      <th rowspan="2" pSortableColumn="arrayListaPrecios">impuestos&nbsp;<p-sortIcon
-                          field="arrayListaPrecios" /></th>
-                      <th *ngFor="let pricelist of arrayListaPrecios;" class="thProrrt" colspan="3">
-                        {{pricelist.nombre_lista}}</th>
+                      <th rowspan="2" pSortableColumn="selectKardesx">precio kardex&nbsp;<p-sortIcon field="selectKardesx" /></th>
+                      <th rowspan="2" pSortableColumn="arrayListaPrecios">impuestos&nbsp;<p-sortIcon field="arrayListaPrecios" /></th>
+                      <th *ngFor="let pricelist of arrayListaPrecios;" class="thProrrt" colspan="3">{{pricelist.nombre_lista}}</th>
                     </tr>
                     <tr>
                       <ng-container *ngFor="let pricelist of arrayListaPrecios">
@@ -39,46 +36,48 @@
                   <ng-template #body let-arrayProdVig>
                     <tr>
                       <td class="img_dat">
-                        <div class="col-12"><img class="circle optimizedImage" fill
-                            ngSrc="./assets/images/catalogos/default_producto.jpg" alt=""></div>
+                        <div class="col-12">
+                          <img class="circle optimizedImage" fill ngSrc="./assets/images/catalogos/default_producto.jpg" alt="">
+                        </div>
                       </td>
                       <td>{{arrayProdVig.clave+" "+arrayProdVig.clasificacion+" "+arrayProdVig.producto}}</td>
                       <td>${{arrayProdVig.selectKardesx}}</td>
                       <td class="ultimo">
-                        <a class="btn btnRow text-bg-success rounded-3 modal-trigger"><i
-                            class="fa-solid fa-info"></i></a>
-                      </td>
-                      <td class="td_detalle" *ngFor="let preciosprod of arrayProdVig.arrayListaPrecios;index as pos2"
-                        [style]="preciosprod.content_color">
-                    <tr *ngIf="preciosprod.validate_button == true">
-                      <td class="dat-first">
-                        <input type="number" [value]="preciosprod.precio_detalle"
-                          (keyup)="validaPrecioLista($event.target,arrayProdVig.c_token,pos2);">
-                      </td>
-                      <td class="dat-first">
-                        <a class="btn bg-blue-300"><i class="fas fa-tags"></i>
-                          <span class="notificacion">{{preciosprod.retenciones}}</span>
+                        <a class="btn btnRow text-bg-success rounded-3 modal-trigger">
+                          <i class="fa-solid fa-info"></i>
                         </a>
-                        ${{preciosprod.simulacion}}
                       </td>
-                      <td class="dat-third ultimo">
-                        <button
-                          (click)="actualizaPrecioLista($event.target,preciosprod.token_lista_precios,preciosprod.tkn_detalle_lista,'pos1',pos2);"
-                          class="btn text-bg-success rounded-3"><i class="fa-solid fa-pen-to-square"></i></button>
+                      <td class="td_detalle" *ngFor="let preciosprod of arrayProdVig.arrayListaPrecios;index as pos2" [style]="preciosprod.content_color">
+                        <tr *ngIf="preciosprod.validate_button == true">
+                          <td class="dat-first">
+                            <input type="number" [value]="preciosprod.precio_detalle" (keyup)="validaPrecioLista($event.target,arrayProdVig.c_token,pos2);">
+                          </td>
+                          <td class="dat-first">
+                            <a class="btn bg-blue-300"><i class="fas fa-tags"></i>
+                              <span class="notificacion">{{preciosprod.retenciones}}</span>
+                            </a>
+                            ${{preciosprod.simulacion}}
+                          </td>
+                          <td class="dat-third ultimo">
+                            <button class="btn text-bg-success rounded-3"
+                              (click)="actualizaPrecioLista($event.target,preciosprod.token_lista_precios,preciosprod.tkn_detalle_lista,'pos1',pos2);">
+                              <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                          </td>
+                        </tr>
+                        <tr *ngIf="preciosprod.validate_button == false">
+                          <td class="dat-first">
+                            <input type="number" (keyup)="validaPrecioLista($event.target,arrayProdVig.c_token,pos2);">
+                          </td>
+                          <td class="dat-first">${{preciosprod.simulacion}}</td>
+                          <td class="dat-third ultimo">
+                            <button class="btn text-bg-success rounded-3"
+                              (click)="registraPrecioLista($event.target,arrayProdVig.c_token,preciosprod.token_lista_precios,pos2);">
+                              <i class="fa-solid fa-floppy-disk"></i>
+                            </button>
+                          </td>
+                        </tr>
                       </td>
-                    </tr>
-                    <tr *ngIf="preciosprod.validate_button == false">
-                      <td class="dat-first">
-                        <input type="number" (keyup)="validaPrecioLista($event.target,arrayProdVig.c_token,pos2);">
-                      </td>
-                      <td class="dat-first">${{preciosprod.simulacion}}</td>
-                      <td class="dat-third ultimo">
-                        <button
-                          (click)="registraPrecioLista($event.target,arrayProdVig.c_token,preciosprod.token_lista_precios,pos2);"
-                          class="btn text-bg-success rounded-3"><i class="fa-solid fa-floppy-disk"></i></button>
-                      </td>
-                    </tr>
-                    </td>
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
@@ -100,8 +99,7 @@
                     <tr>
                       <th rowspan="2" class="ultimo"></th>
                       <th rowspan="2" pSortableColumn="servicio">servicio&nbsp;<p-sortIcon field="servicio" /></th>
-                      <th *ngFor="let pricelist of arrayListaPrecios;" class="thProrrt" colspan="3">
-                        {{pricelist.nombre_lista}}</th>
+                      <th *ngFor="let pricelist of arrayListaPrecios;" class="thProrrt" colspan="3">{{pricelist.nombre_lista}}</th>
                     </tr>
                     <tr>
                       <ng-container *ngFor="let pricelist of arrayListaPrecios">
@@ -115,39 +113,38 @@
                     <tr>
                       <td class="img"><img src="{{arraYsrvvig.imagen}}" alt="Contact Person"></td>
                       <td>{{arraYsrvvig.clave+" "+arraYsrvvig.clasificacion+" "+arraYsrvvig.servicio}}</td>
-                      <td class="td_detalle" *ngFor="let preciosserv of arraYsrvvig.arrayListaPrecios;index as pos2"
-                        [style]="preciosserv.content_color">
-                    <tr *ngIf="preciosserv.validate_button == true">
-                      <td class="dat-first"><input type="number" [value]="preciosserv.precio_detalle"
-                          (keyup)="validaServicioPrecioLista($event.target,arraYsrvvig.c_token,pos2);"></td>
-                      <td class="dat-second" *ngIf="preciosserv.impuestoArray.length > 0">
-                        <a class="btn btnRow text-bg-success rounded-3 modal-trigger"><i
-                            class="fa-solid fa-info"></i></a> ${{preciosserv.simulacion}}
+                      <td class="td_detalle" *ngFor="let preciosserv of arraYsrvvig.arrayListaPrecios;index as pos2" [style]="preciosserv.content_color">
+                        <tr *ngIf="preciosserv.validate_button == true">
+                          <td class="dat-first"><input type="number" [value]="preciosserv.precio_detalle"
+                              (keyup)="validaServicioPrecioLista($event.target,arraYsrvvig.c_token,pos2);"></td>
+                          <td class="dat-second" *ngIf="preciosserv.impuestoArray.length > 0">
+                            <a class="btn btnRow text-bg-success rounded-3 modal-trigger"><i
+                                class="fa-solid fa-info"></i></a> ${{preciosserv.simulacion}}
+                          </td>
+                          <td class="dat-second" *ngIf="preciosserv.impuestoArray.length == 0">${{preciosserv.simulacion}}
+                          </td>
+    
+                          <td class="ultimo">
+                            <button
+                              (click)="actualizaPrecioLista($event.target,arraYsrvvig.c_token,preciosserv.token_lista_precios,preciosserv.tkn_detalle_lista,pos2);"
+                              class="btn text-bg-success rounded-3"><i class="fa-solid fa-pen-to-square"></i></button>
+                          </td>
+                        </tr>
+                        <tr *ngIf="preciosserv.validate_button == false">
+                          <td class="dat-first">
+                            <input type="number" (keyup)="validaServicioPrecioLista($event.target,arraYsrvvig.c_token,pos2);">
+                          </td>
+                          <td class="dat-second">${{preciosserv.simulacion}}</td>
+                          <td class="ultimo">
+                            <button *ngIf="preciosserv.precio_detalle == ''" disabled class="btn text-bg-success rounded-3">
+                              <i class="fa-solid fa-floppy-disk"></i>
+                            </button>
+                            <button class="btn text-bg-success rounded-3" *ngIf="preciosserv.precio_detalle != ''"
+                              (click)="registraServicioPrecioLista($event.target,arraYsrvvig.c_token,preciosserv.token_lista_precios,'pos1',pos2);"><i
+                                class="fa-solid fa-floppy-disk"></i></button>
+                          </td>
+                        </tr>
                       </td>
-                      <td class="dat-second" *ngIf="preciosserv.impuestoArray.length == 0">${{preciosserv.simulacion}}
-                      </td>
-
-                      <td class="ultimo">
-                        <button
-                          (click)="actualizaPrecioLista($event.target,arraYsrvvig.c_token,preciosserv.token_lista_precios,preciosserv.tkn_detalle_lista,pos2);"
-                          class="btn text-bg-success rounded-3"><i class="fa-solid fa-pen-to-square"></i></button>
-                      </td>
-                    </tr>
-                    <tr *ngIf="preciosserv.validate_button == false">
-                      <td class="dat-first">
-                        <input type="number"
-                          (keyup)="validaServicioPrecioLista($event.target,arraYsrvvig.c_token,pos2);">
-                      </td>
-                      <td class="dat-second">${{preciosserv.simulacion}}</td>
-                      <td class="ultimo">
-                        <button *ngIf="preciosserv.precio_detalle == ''" disabled
-                          class="btn text-bg-success rounded-3"><i class="fa-solid fa-floppy-disk"></i></button>
-                        <button class="btn text-bg-success rounded-3" *ngIf="preciosserv.precio_detalle != ''"
-                          (click)="registraServicioPrecioLista($event.target,arraYsrvvig.c_token,preciosserv.token_lista_precios,'pos1',pos2);"><i
-                            class="fa-solid fa-floppy-disk"></i></button>
-                      </td>
-                    </tr>
-                    </td>
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="emptymessage">

@@ -22,11 +22,8 @@ export class SSICReembolsosService {
   }
 
   list_reembolsos_egr_general(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_reembolsos_lista_general',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._http.post(this.url+'egresos_reembolsos_lista_general',data).pipe(catchError(this.handlerError));
   }
 
   list_reembolsos_egr_pendientes() :Observable<any>{
@@ -39,26 +36,20 @@ export class SSICReembolsosService {
   }
 
   list_reembolsos_compras_para_vincular(token_solicitud_reem:any,token_reem:any,filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "token_solicitud_reem":token_solicitud_reem,
       "token_reem":token_reem,
       "periodo":filtro,
       "periodo_inicio":periodo_inicio,
       "periodo_fin":periodo_fin
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_reembolsos_compras_para_vincular',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    };
+    return this._http.post(this.url+'egresos_reembolsos_compras_para_vincular',data)
+    .pipe(catchError(this.handlerError));
   }
 
   list_reembolsos_egr_concluidos(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_reembolsos_lista_concluidos',parametros, {headers: headers})
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._http.post(this.url+'egresos_reembolsos_lista_concluidos',data)
     .pipe(catchError(this.handlerError));
   }
 

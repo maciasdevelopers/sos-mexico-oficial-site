@@ -7,7 +7,7 @@
       </div>
       <div class="col-12">
         <label for="resenaNews" class="activeInput">Reseña</label> 
-        <textarea id="resenaNews" name="resenaNews" class="validate" (keyup)="publicacionResena($event.target)"></textarea>
+        <textarea id="resenaNews" name="resenaNews" class="validate" (keyup)="publicacionResena($event.target);"></textarea>
       </div>
       
       <div class="col-12 explain">
@@ -65,15 +65,13 @@
       </p>
       <div class="col-12 desglose">
         @if (newsModel.desglose.length > 0) {
-          @for (content of newsModel.desglose; track $index) {
-            <div class="pub_contenedor" >
+          @for (content of newsModel.desglose; track $index; let posicion = $index) {
+            <div class="pub_contenedor">
               <div class="col-12 pub_seccion_buttons">
-                <a class="btn bg-yellow-500" [ngClass]="!valida_fuente_publicacion ? 'disabled' : ''" [attr.disabled]="!valida_fuente_publicacion ? true : null" 
-                  [attr.aria-disabled]="!valida_fuente_publicacion ? true : null" (click)="valida_fuente_publicacion && redactaFuente();">
+                <a class="btn bg-yellow-500" (click)="activarEdicionContenido(content);">
                   <i class="fa-regular fa-floppy-disk"></i>
                 </a>
-                <a class="btn text-bg-danger rounded-3" [ngClass]="!valida_fuente_publicacion ? 'disabled' : ''" [attr.disabled]="!valida_fuente_publicacion ? true : null" 
-                  [attr.aria-disabled]="!valida_fuente_publicacion ? true : null" (click)="valida_fuente_publicacion && redactaFuente();">
+                <a class="btn text-bg-danger" style="margin-left: 3px;" (click)="eliminacionContenido(posicion);">
                   <i class="fa-solid fa-eraser"></i>
                 </a>
               </div>
@@ -82,12 +80,18 @@
                 <p class="pub_content_desglose">{{content.parrafo}}</p>
               } @else {
                 <div class=col-12>
-                  <label for="subtituloNews" class="activeInput" >Subtitulo</label>
-                  <input id="subtituloNews" name="subtituloNews" class="validate " type="text" (keyup)="publicacionSubtitulo($event.target);">
+                  <label for="subtituloEditNews" class="activeInput" >Subtitulo</label>
+                  <input id="subtituloEditNews" name="subtituloEditNews" class="validate " type="text" [value]="content.subtitulo" (keyup)="edicionContenidoSubtitulo(content,$event.target);">
                 </div>
                 <div class="col-12">
-                  <label for="informacionNews" class="activeInput" >Información</label> 
-                  <textarea id="informacionNews" name="informacionNews" class="validate" (keyup)="publicacionInformacion($event.target);"></textarea>
+                  <label for="informacionEditNews" class="activeInput" >Información</label> 
+                  <textarea id="informacionEditNews" name="informacionEditNews" class="validate" (keyup)="edicionContenidoParrafo(content,$event.target);">{{content.parrafo}}</textarea>
+                </div>
+                <div class="col-12" style="display: flex !important;justify-content: end!important;">
+                  <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!valida_edicion_contenido(content) ? 'disabled' : ''" [attr.disabled]="!valida_edicion_contenido(content) ? true : null" 
+                    [attr.aria-disabled]="!valida_edicion_contenido(content) ? true : null" (click)="valida_edicion_contenido(content) && actualizaContenido(content);">
+                    <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                  </a>
                 </div>
               }
             </div>
@@ -99,8 +103,35 @@
       <div class="col-12 fuentes_de_consulta">
         @if (newsModel.fuentes_de_consulta.length > 0) {
           <p class="fuentes_de_consulta_title"><b>Fuentes de consulta</b></p>
-          @for (fuent of newsModel.fuentes_de_consulta; track $index) {
-            <p class="pub_fuente_title"><b>{{fuent.fuente}}:</b> {{fuent.detalle_fuente}}</p>
+          @for (fuent of newsModel.fuentes_de_consulta; track $index; let posicion = $index) {
+            <div class="pub_contenedor">
+              <div class="col-12 pub_seccion_buttons">
+                <a class="btn bg-yellow-500" (click)="activarEdicionFuente(fuent);">
+                  <i class="fa-regular fa-floppy-disk"></i>
+                </a>
+                <a class="btn text-bg-danger" style="margin-left: 3px;" (click)="eliminacionFuente(posicion);">
+                  <i class="fa-solid fa-eraser"></i>
+                </a>
+              </div>
+              @if (!fuent.activaEdicion) {
+                <p class="pub_fuente_title"><b>{{fuent.fuente}}:</b> {{fuent.detalle_fuente}}</p>
+              } @else {
+                <div class="col-12">
+                  <label for="fuenteEditName" class="activeInput">Fuente (Título/Link)</label>
+                  <input id="fuenteEditName" name="fuenteEditName" class="validate" type="text" [value]="fuent.fuente" (keyup)="edicionFuenteFuente(fuent,$event.target);">
+                </div>
+                <div class="col-12">
+                  <label for="detalleEditFuente" class="activeInput">Detalle de la Fuente</label> 
+                  <input id="detalleEditFuente" name="detalleEditFuente" class="validate" type="text" [value]="fuent.detalle_fuente" (keyup)="edicionFuenteDetalle(fuent,$event.target);">
+                </div>
+                <div class="col-12" style="display: flex !important;justify-content: end!important;">
+                  <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!valida_edicion_fuentes(fuent) ? 'disabled' : ''" [attr.disabled]="!valida_edicion_fuentes(fuent) ? true : null" 
+                    [attr.aria-disabled]="!valida_edicion_fuentes(fuent) ? true : null" (click)="valida_edicion_fuentes(fuent) && actualizaFuentes(fuent);">
+                    <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                  </a>
+                </div>
+              }
+            </div>
           }
         } @else {
           <p class="pub_resena pub_vacia">Fuentes de consulta</p>

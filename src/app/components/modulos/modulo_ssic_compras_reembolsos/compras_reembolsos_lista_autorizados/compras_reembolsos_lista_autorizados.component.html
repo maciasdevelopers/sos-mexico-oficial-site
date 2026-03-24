@@ -1,4 +1,4 @@
-<p-table #reemAuthGral [value]="reembolsos_list_autorizados_por_id" [globalFilterFields]="reem_auth_search" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+<p-table #reemAuthGral [value]="reembolsos_list_autorizados" [globalFilterFields]="reem_auth_search" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
   <ng-template #caption>
     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
       <a class="btn btn_extend" [ngClass]="indicadorReemList == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="reembolsos_lista_terminados('hoy');">

@@ -127,6 +127,7 @@ export class EgresosComisionesListasDeletedComponent implements OnInit {
   lista_comisiones_deshabilitadas() {
     this.comi_serv.comision_deshabilitadas().subscribe(
       response => {
+        console.log(response)
         if (response.status == 'success') {
           this.array_comisiones_deshabilitadas = response.comi_listado;
           console.log(this.array_comisiones_deshabilitadas);

@@ -64,6 +64,7 @@ import { Toast } from 'primeng/toast';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ButtonModule } from 'primeng/button';
 import { EmpresasRegistro } from './empresas/empresas-registro/empresas-registro';
+import { AdminGuardService } from '../../../servicios/admin-guard.service';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -144,6 +145,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     appRoutingProviders,
     AuthGuardService,
     DisAuthGuardService,
+    AdminGuardService,
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptorInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: LoadInterceptorInterceptor, multi: true },
 

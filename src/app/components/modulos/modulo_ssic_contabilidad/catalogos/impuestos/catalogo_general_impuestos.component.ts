@@ -1,4 +1,4 @@
-import { Component,OnInit, ViewEncapsulation} from '@angular/core';
+import { ChangeDetectorRef, Component,OnInit, ViewEncapsulation} from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -82,6 +82,9 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
 
   impListaBuscar:any = [];
   public impuestosListaTrue:any = [];
+  indicadorImpuestosCat:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoImpuestosCat: Date[] | undefined;
+
   public impuestosListaEnabled:any = [];
   public detalleImpuestosArray:any = [];
   public impDeletedBuscar: string = '';
@@ -94,7 +97,8 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
     private validator:ValidatorServService,
     private _monedasServ: MonedasService,
     private sentinela: SentinelArkManager,
-    private servXlsx:DescargaExcel
+    private servXlsx:DescargaExcel,
+    private cd: ChangeDetectorRef
   ) {
     this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
@@ -108,7 +112,7 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
     this.esquemaImpuestosCatalogoTrue();
     this.esquemaImpuestosCatalogoFalse();
 
-    this.catalogoGeneralImpuestoTrue();
+    this.catalogo_general_impuestos('hoy');
     this.catalogoGeneralImpuestosEnabled();
     this.catalogoGeneralImpuestosFalse();
     this.monedas_lista();
@@ -118,18 +122,53 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
       'gl_por_pagarcobrar','gl_pagada_o_cobrada','observaciones','habilitado'];
   }
 
-  catalogoGeneralImpuestoTrue(){
-    this._catImp.catalogoGeneralImpuestosTrue().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.impuestosListaTrue = response.impuestos;
-          console.log(this.impuestosListaTrue);
+  lista_catalogo_general_impuestos() {
+    this.catalogo_general_impuestos(this.indicadorImpuestosCat);
+  }
+
+  catalogo_general_impuestos(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorImpuestosCat = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var cat_impuestos_otras_fechas = document.getElementById("cat_impuestos_otras_fechas");
+      if (this.rangoPeriodoImpuestosCat && this.rangoPeriodoImpuestosCat.length === 2) {
+        const fechaInicio = this.rangoPeriodoImpuestosCat[0];
+        const fechaFin = this.rangoPeriodoImpuestosCat[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(cat_impuestos_otras_fechas);
+        } else {
+          this.validator.errorInputRow(cat_impuestos_otras_fechas);
         }
-      }, 
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(cat_impuestos_otras_fechas);
       }
-    );
+    }
+    
+    this._catImp.catalogoGeneralImpuestosTrue(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaImpuestos(response),
+      error: (err) => this.manejarErrorImpuestos(err)
+    });
+  }
+
+  private procesarRespuestaImpuestos(response: any) {
+    if (response.status === 'success') {
+      this.impuestosListaTrue = response.impuestos;
+      console.log(this.impuestosListaTrue);
+      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+    } else {
+      this.impuestosListaTrue = []; // O manejar mensaje de "sin datos"
+    }
+  }
+
+  private manejarErrorImpuestos(error: any) {
+    console.error('Error al cargar la lista general de impuestos:', error);
+    this.impuestosListaTrue = [];
   }
 
   descarga_excel_impuestos(){
@@ -270,7 +309,7 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
                 },1000);
                 this.impuesto_esquema = "";
                 this.impuesto_esquema_selection = [];
-                this.catalogoGeneralImpuestoTrue();
+                this.lista_catalogo_general_impuestos();
               }
               if (response.status == 'error') {
                 Swal.fire({
@@ -345,7 +384,7 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
                     timer: 3000
                   })
                 },1000);
-                this.catalogoGeneralImpuestoTrue();
+                this.lista_catalogo_general_impuestos();
                 this.verDetalleEsquemaImpuesto(esquema_token);
               }
               if (response.status == 'error') {
@@ -391,7 +430,7 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
                     timer: 3000
                   })
                 },1000);
-                this.catalogoGeneralImpuestoTrue();
+                this.lista_catalogo_general_impuestos();
                 this.verDetalleEsquemaImpuesto(esquema_token);
               }
               if (response.status == 'error') {
@@ -449,7 +488,7 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
                     timer: 3000
                   })
                 },1000);
-                this.catalogoGeneralImpuestoTrue();
+                this.lista_catalogo_general_impuestos();
                 this.verDetalleEsquemaImpuesto(esquema_token);
               }
               if (response.status == 'error') {
@@ -932,7 +971,7 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
                 },1000);
                 
                 this.limpiar_todo();
-                this.catalogoGeneralImpuestoTrue();
+                this.lista_catalogo_general_impuestos();
               }
               if (response.status == 'error') {
                 Swal.fire({
@@ -1194,7 +1233,7 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
                   })
                 },1000);
                 this.verDetalleImpuesto(this.detalleImpuestosArray[0]["token_catalogo_impuesto"]);
-                this.catalogoGeneralImpuestoTrue();
+                this.lista_catalogo_general_impuestos();
               }
               if (response.status == 'error') {
                 Swal.fire({
@@ -1239,7 +1278,7 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
                     timer: 3000
                   })
                 },1000);
-                this.catalogoGeneralImpuestoTrue();
+                this.lista_catalogo_general_impuestos();
                 this.catalogoGeneralImpuestosFalse();
               }
               if (response.status == 'error') {
@@ -1285,7 +1324,7 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
                     timer: 3000
                   })
                 },1000);
-                this.catalogoGeneralImpuestoTrue();
+                this.lista_catalogo_general_impuestos();
                 this.catalogoGeneralImpuestosEnabled();
               }
               if (response.status == 'error') {
@@ -1331,7 +1370,7 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
                     timer: 3000
                   })
                 },1000);
-                this.catalogoGeneralImpuestoTrue();
+                this.lista_catalogo_general_impuestos();
                 this.catalogoGeneralImpuestosEnabled();
               }
               if (response.status == 'error') {
@@ -1377,7 +1416,7 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
                     timer: 3000
                   })
                 },1000);
-                this.catalogoGeneralImpuestoTrue();
+                this.lista_catalogo_general_impuestos();
                 this.catalogoGeneralImpuestosFalse();
               }
               if (response.status == 'error') {
@@ -1423,7 +1462,7 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
                     timer: 3000
                   })
                 },1000);
-                this.catalogoGeneralImpuestoTrue();
+                this.lista_catalogo_general_impuestos();
                 this.catalogoGeneralImpuestosFalse();
               }
               if (response.status == 'error') {
