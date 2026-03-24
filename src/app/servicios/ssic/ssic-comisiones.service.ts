@@ -196,7 +196,7 @@ export class SsicComisionesService {
     .pipe(catchError(this.handlerError));
   }
 
-  comisiones_monitoreo() :Observable<any>{ //no existe
+  comisiones_monitoreo() :Observable<any>{
     return this._http.post(this.url+'gerencia_monitoreo_comisiones',null).pipe(catchError(this.handlerError));
   }
 
