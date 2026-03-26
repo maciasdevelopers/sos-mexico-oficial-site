@@ -5,12 +5,20 @@
       filterBy="folio,nombre,nombre_comercial" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectProveedor($event.value);">
       <ng-template #selectedItem let-scbnk>
         <div class="flex items-center gap-2">
-          <div>{{scbnk.folio+' '+scbnk.nombre+' ('+scbnk.nombre_comercial+') '}}</div>
+          @if (scbnk.nombre_comercial != '') {
+            <div>{{scbnk.folio+' '+scbnk.nombre+' ('+scbnk.nombre_comercial+') '}}</div>
+          } @else {
+            <div>{{scbnk.folio+' '+scbnk.nombre}}</div>
+          }
         </div>
       </ng-template>
       <ng-template let-cbank #item>
         <div class="flex items-center gap-2">
-          <div>{{cbank.folio+' '+cbank.nombre+' ('+cbank.nombre_comercial+') '}}</div>
+          @if (cbank.nombre_comercial != '') {
+            <div>{{cbank.folio+' '+cbank.nombre+' ('+cbank.nombre_comercial+') '}}</div>
+          } @else {
+            <div>{{cbank.folio+' '+cbank.nombre}}</div>
+          }
         </div>
       </ng-template>
     </p-select>
@@ -87,6 +95,7 @@
           <tr>
             <th pSortableColumn="folio_movimiento">folio&nbsp;<p-sortIcon field="folio_movimiento"/></th>
             <th pSortableColumn="fecha_movimiento">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_movimiento"/></th>
+            <th pSortableColumn="concepto_movimiento">{{'concept' | translate}}&nbsp;<p-sortIcon field="concepto_movimiento"/></th>
             <th pSortableColumn="documento_anterior_asociado">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="documento_anterior_asociado"/></th>
             <th pSortableColumn="parte_relacionada">Parte relacionada&nbsp;<p-sortIcon field="parte_relacionada"/></th>
             <th pSortableColumn="mov_monto_debe_format">debe&nbsp;(+)&nbsp;<p-sortIcon field="mov_monto_debe_format"/></th>
@@ -98,6 +107,7 @@
           <tr>
             <td>{{estCuent.folio_movimiento}}</td>
             <td>{{ estCuent.fecha_movimiento | date: 'dd/MM/yyyy' }}</td>
+            <td>{{estCuent.concepto_movimiento}}</td>
             <td>{{estCuent.documento_anterior_asociado}}</td>
             <td class="name">{{estCuent.parte_relacionada}}</td>
             
@@ -118,7 +128,7 @@
         </ng-template>
         <ng-template pTemplate="footer">
           <tr>
-            <td class="td_importes" colspan="4"><strong>Totales</strong></td>
+            <td class="td_importes" colspan="5"><strong>Totales</strong></td>
             <td class="td_importes"><strong>{{movimientos_deposito_prov+" "+moneda_movimientos}}<!--{{ totalDebe | currency:'MXN':'symbol' }}--></strong></td>
             <td class="td_importes"><strong>{{movimientos_retiro_prov+" "+moneda_movimientos}}<!--{{ totalHaber | currency:'MXN':'symbol' }}--></strong></td>
             <td class="td_importes"><strong>{{saldo_prov+" "+moneda_movimientos}}<!--{{ totalSaldo | currency:'MXN':'symbol' }}--></strong></td>
@@ -126,7 +136,7 @@
         </ng-template>
         <ng-template pTemplate="emptymessage">
           <tr>
-            <td colspan="7" class="text-center py-4">
+            <td colspan="8" class="text-center py-4">
               <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
               <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                 {{'no_rows' | translate}}
