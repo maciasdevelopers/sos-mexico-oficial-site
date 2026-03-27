@@ -83,7 +83,7 @@ export class EstadoMovimientosFinancierosAcreeComponent {
       response => {
         if (response.status == 'success') {
           console.log(response)
-          response.acreedores.sort((a:any,b:any) => a.acr_titular.localeCompare(b.acr_titular));
+          //response.acreedores.sort((a:any,b:any) => a.acr_titular.localeCompare(b.acr_titular));
           this.list_acreedores_general = response.acreedores;
         }
       },

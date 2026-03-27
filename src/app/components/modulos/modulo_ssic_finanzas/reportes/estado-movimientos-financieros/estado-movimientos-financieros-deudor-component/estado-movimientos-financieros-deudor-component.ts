@@ -83,7 +83,7 @@ export class EstadoMovimientosFinancierosDeudorComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           console.log(response)
-          response.deudores.sort((a:any,b:any) => a.deu_titular.localeCompare(b.deu_titular));
+          //response.deudores.sort((a:any,b:any) => a.deu_titular.localeCompare(b.deu_titular));
           this.list_deudores_general = response.deudores;
         }
       },
