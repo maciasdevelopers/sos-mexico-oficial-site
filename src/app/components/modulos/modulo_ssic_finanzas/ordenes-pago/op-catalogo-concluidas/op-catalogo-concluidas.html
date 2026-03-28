@@ -104,6 +104,7 @@
       <td class="name">{{lPay.orden_emisor_personal_nombre_comercial}}</td>
       <td>{{lPay.orden_emisor_emp}}</td>
       <td>{{lPay.autorizacion_pay ? ['yes_auth' | translate] : ['not_auth' | translate]}}</td>
+      
       <td>
         @if (lPay.fecha_autorizacion_pay != '') {
           {{lPay.fecha_autorizacion_pay}}
