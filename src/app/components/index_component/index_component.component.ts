@@ -6,6 +6,7 @@ import { VisitasService } from '../../servicios/ssic/visitas.service';
 import { TranslateService } from '@ngx-translate/core';
 import { FnzsIndicadoresService } from '../../servicios/ssic/fnzs-indicadores.service';
 import { ComunicacionInternaService } from '../../servicios/comunicacion-interna.service.js';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -129,30 +130,62 @@ export class RaizComponent implements OnInit{
   }
   
   lista_indicadores(){
-    this.indicadores_serv.verIndicadores().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.inpc = response.inpc;
-          this.tasa_recargos = response.tasa_recargos;
-          this.tipo_cmb_pdp = response.tipo_cmb_pdp;
-          this.salario_minimo = response.salario_minimo;
-          this.salario_min_fronterizo = response.salario_min_fronterizo;
-          this.uma = response.uma;
-          this.udi = response.udi;
-          //this.tiie = response.tiie;
-          this.cd.detectChanges();
-        }
-      }, error => {console.log(error);}
-    );
+    this.inpc = "---";
+    this.tasa_recargos = "---";
+    this.tipo_cmb_pdp = "---";
+    this.salario_minimo = "---";
+    this.salario_min_fronterizo = "---";
+    this.uma = "---";
+    this.udi = "---";
+    this.tiie = "---";
 
-    this.indicadores_serv.indicadores_tiie_banxico().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.tiie = response.valor;
+    forkJoin({
+      serv_inpc_banxico: this.indicadores_serv.indicadores_inpc_banxico(),
+      indicadores_list: this.indicadores_serv.verHomeIndicadores(),
+      serv_sal_min_gral_banxico:this.indicadores_serv.indicadores_sal_min_gral_banxico(),
+      serv_sal_min_front_banxico:this.indicadores_serv.indicadores_sal_min_front_banxico(),
+      serv_uma_banxico:this.indicadores_serv.indicadores_uma_banxico(),
+      serv_udi_banxico:this.indicadores_serv.indicadores_udi_banxico(),
+      serv_tipo_de_cambio_banxico:this.indicadores_serv.indicadores_tipo_de_cambio_banxico(),
+      serv_tiie_banxico: this.indicadores_serv.indicadores_tiie_banxico()
+    }).subscribe({
+      next: (res:any) => {
+        console.log(res.indicadores_list)
+        if (
+          res.serv_inpc_banxico.status === 'success' &&
+          res.indicadores_list.status === 'success' && 
+          res.serv_sal_min_gral_banxico.status === 'success' && 
+          res.serv_sal_min_front_banxico.status === 'success' && 
+          res.serv_uma_banxico.status === 'success' && 
+          res.serv_udi_banxico.status === 'success' && 
+          res.serv_tipo_de_cambio_banxico.status === 'success' && 
+          res.serv_tiie_banxico.status === 'success'
+        ) {
+          //inpc
+          this.inpc = res.serv_inpc_banxico.valor+" "+res.serv_inpc_banxico.fecha;
+          //tasa_recargos
+          this.tasa_recargos = res.indicadores_list.tasa_recargos;
+          //salario_minimo
+          this.salario_minimo = res.serv_sal_min_gral_banxico.valor+" "+res.serv_sal_min_gral_banxico.fecha;
+          //salario_min_fronterizo
+          //this.salario_min_fronterizo = res.serv_sal_min_front_banxico.valor+" "+res.serv_sal_min_front_banxico.fecha;
+          this.salario_min_fronterizo = res.indicadores_list.salario_min_fronterizo;
+          //uma
+          //this.uma = res.serv_uma_banxico.valor+" "+res.serv_uma_banxico.fecha;
+          this.uma = res.indicadores_list.uma;
+          //udi
+          this.udi = res.serv_udi_banxico.valor+" "+res.serv_udi_banxico.fecha;
+          //tipo_cmb_pdp
+          this.tipo_cmb_pdp = res.serv_tipo_de_cambio_banxico.valor+" "+res.serv_tipo_de_cambio_banxico.fecha;
+          //tiie
+          this.tiie = res.serv_tiie_banxico.valor+" "+res.serv_tiie_banxico.fecha;
           this.cd.detectChanges();
         }
-      }, error => {console.log(error);}
-    );
+      },
+      error: (err) => {
+        console.error("Fallo en la comunicación con el servidor contable", err);
+      },
+    });
   }
 
   lista_publicaciones_min(){

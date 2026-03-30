@@ -1,25 +1,19 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input} from "@angular/core";
-import { Usuarios } from "../../../../../modelos/Usuarios.js";
-//import { MainTerAssociatesService } from "../../../../../servicios/terceros/associates/main_associates.service.js";
-//import { LoginTerClientesService } from "../../../../../servicios/terceros/clients/login_ter_clientes.service";
-//import { LoginTerSuppliersService } from "../../../../../servicios/terceros/suppliers/login_ter_suppliers.service";
-//import { MainEmployeesService } from "../../../../../servicios/terceros/employees/main_employees.service";
-import { ValidatorServService } from "../../../../../servicios/validator-serv.service";
+import { ValidatorServService } from "../../../../servicios/validator-serv.service";
 import { TranslateService } from '@ngx-translate/core';
 import Swal from "sweetalert2";
 import { Router } from "@angular/router";
-import { passwordsAngularModelo } from "../../../../../modelos/passwordsAngularModelo.js";
 import { DomSanitizer } from "@angular/platform-browser";
-import { ServEncryptService } from "../../../../../servicios/ssic/serv-encrypt.service";
+import { ServEncryptService } from "../../../../servicios/ssic/serv-encrypt.service";
 declare var zxcvbn:any;
-import "../../../../../../assets/js/zxcvbn.js";
-import { VentasServService } from "../../../../../servicios/ssic/ventas-serv.service";
+import "../../../../../assets/js/zxcvbn.js";
+import { VentasServService } from "../../../../servicios/ssic/ventas-serv.service";
 import { CookieService } from "ngx-cookie-service";
 import { Subscription,interval,timer } from 'rxjs';
-import { SolicitudFacturaService } from "../../../../../servicios/solicitud-factura.service";
-import { RegimenFiscalService } from "../../../../../servicios/regimen-fiscal.service";
-import { direccionesDipoModelo } from "../../../../../modelos/direccionesDipoModelo.js";
-import { DireccionesService } from "../../../../../servicios/ssic/direcciones.service";
+import { SolicitudFacturaService } from "../../../../servicios/solicitud-factura.service";
+import { RegimenFiscalService } from "../../../../servicios/regimen-fiscal.service";
+import { direccionesDipoModelo } from "../../../../modelos/direccionesDipoModelo.js";
+import { DireccionesService } from "../../../../servicios/ssic/direcciones.service";
 import { FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
 import { CountryISO } from "ngx-material-intl-tel-input";
 
@@ -29,34 +23,34 @@ import { CountryISO } from "ngx-material-intl-tel-input";
   standalone:false,
   styleUrls: [
     './portal_asociados.component.css',
-    '../../../../../styles/input_group.css',
-    '../../../../../styles/login.css',
-    '../../../../../styles/images.css',
-    '../../../../../styles/passValidate.css',
-    '../../../../../styles/listas_ps.css',
-    '../../../../../styles/datatable.css',
-    '../../../../../styles/dropdown.css',
-    '../../../../../styles/tabs.css',
-    '../../../../../styles/file_input.css',
-    '../../../../../styles/buttons.css',
-    '../../../../../styles/modals.css',
-    '../../../../../styles/cabecera.css',
-    '../../../../../styles/cards.css',
-    '../../../../../styles/clientes.css',
-    '../../../../../styles/collapsible.css',
-    '../../../../../styles/row.css',
-    '../../../../../styles/encabezados.css',
-    '../../../../../styles/buscador.css',
-    '../../../../../styles/radioButtons.css',
-    '../../../../../styles/paginador.css',
-    '../../../../../styles/loading.css',
-    '../../../../../styles/landing.css',
-    '../../../../../styles/navegador.css',
-    '../../../../../styles/colores.css',
-    '../../../../../styles/parallax.css',
-    '../../../../../styles/div_explain.css',
-    '../../../../../styles/switches.css',
-    '../../../../../styles/dirpostales.css',
+    '../../../../styles/input_group.css',
+    '../../../../styles/login.css',
+    '../../../../styles/images.css',
+    '../../../../styles/passValidate.css',
+    '../../../../styles/listas_ps.css',
+    '../../../../styles/datatable.css',
+    '../../../../styles/dropdown.css',
+    '../../../../styles/tabs.css',
+    '../../../../styles/file_input.css',
+    '../../../../styles/buttons.css',
+    '../../../../styles/modals.css',
+    '../../../../styles/cabecera.css',
+    '../../../../styles/cards.css',
+    '../../../../styles/clientes.css',
+    '../../../../styles/collapsible.css',
+    '../../../../styles/row.css',
+    '../../../../styles/encabezados.css',
+    '../../../../styles/buscador.css',
+    '../../../../styles/radioButtons.css',
+    '../../../../styles/paginador.css',
+    '../../../../styles/loading.css',
+    '../../../../styles/landing.css',
+    '../../../../styles/navegador.css',
+    '../../../../styles/colores.css',
+    '../../../../styles/parallax.css',
+    '../../../../styles/div_explain.css',
+    '../../../../styles/switches.css',
+    '../../../../styles/dirpostales.css',
   ],
   providers:[
     //MainTerAssociatesService,

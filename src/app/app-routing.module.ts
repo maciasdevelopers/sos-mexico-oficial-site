@@ -6,7 +6,7 @@ import { DisAuthGuardService } from "./servicios/disauth-guard.service";
 import { PermissionDeniedComponent } from "./components/permission_denied/permission_denied.component";
 import { ErrorComponent } from "./components/error/error.component";
 import { RaizComponent } from './components/index_component/index_component.component';
-import { PortalAsociadosComponent } from "./components/modulos/landing/portal_para_terceros/asociados/portal_asociados.component";
+import { PortalAsociadosComponent } from './components/landing_module/portal_para_terceros/asociados/portal_asociados.component';
 
 
 const routes: Routes = [

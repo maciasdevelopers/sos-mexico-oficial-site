@@ -3,7 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable,throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { InterfSoluciones } from './interf-soluciones';
-import { global } from '../../../../servicios/global_ssic';
+import { global } from '../../../servicios/global_ssic';
 @Injectable({
   providedIn: 'root'
 })

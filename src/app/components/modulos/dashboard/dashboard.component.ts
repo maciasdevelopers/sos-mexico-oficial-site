@@ -104,7 +104,7 @@ export class DashboardComponent implements OnInit {
   }
 
   lista_indicadores() {
-    this.indicadores_serv.verIndicadores().subscribe(
+    this.indicadores_serv.verFnzsIndicadores().subscribe(
       response => {
         if (response.status == 'success') {
           this.inpc = response.inpc;
@@ -146,17 +146,17 @@ export class DashboardComponent implements OnInit {
 
   cambiarEmpresa(empresa_token: any) {
     this.sessionContext.selectEmpresaVinc(empresa_token)
-    .subscribe({
-      next: (context) => {
-        console.log(context);
-        // Guardar token nuevo
-        localStorage.setItem('user_code', context.large_token_access);
-        sessionStorage.setItem('inside_session_code', context.large_token_access);
-        this.sessionContext.setEmpresa(context);
-        // Opcional: refrescar app
-        //window.location.reload();
-      }
-    });
+      .subscribe({
+        next: (context) => {
+          console.log(context);
+          // Guardar token nuevo
+          localStorage.setItem('user_code', context.large_token_access);
+          sessionStorage.setItem('inside_session_code', context.large_token_access);
+          this.sessionContext.setEmpresa(context);
+          // Opcional: refrescar app
+          //window.location.reload();
+        }
+      });
   }
 
   loadingContext() {

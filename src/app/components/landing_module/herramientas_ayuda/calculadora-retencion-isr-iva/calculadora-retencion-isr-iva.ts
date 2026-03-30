@@ -1,16 +1,12 @@
-import { Component, OnInit, ElementRef, Renderer2, ViewChild } from '@angular/core';
-import { DescargablesService } from '../../../../servicios/ssic/descargables-serv.service';
+import { Component, OnInit } from '@angular/core';
 import { ValidatorServService } from '../../../../servicios/validator-serv.service';
-import numeral from 'numeral';
-import { OpenAIService } from '../../../../servicios/open-aiservice.service';
-import { event } from 'jquery';
 import { DocumentsService } from '../../../../servicios/documents.service';
-import { TranslateService } from '@ngx-translate/core';
+import numeral from 'numeral';
 
 @Component({
-  selector: 'app_herramientas_ayuda',
-  templateUrl: './herramientas_ayuda.component.html',
-  standalone:false,
+  selector: 'tools_calculadora_retencion_isr_iva',
+  standalone: false,
+  templateUrl: './calculadora-retencion-isr-iva.html',
   styleUrls: [
     '../../../../styles/landing.css',
     '../../../../styles/parallax.css',
@@ -21,85 +17,69 @@ import { TranslateService } from '@ngx-translate/core';
     '../../../../styles/explain.css',
     '../../../../styles/listas_ps.css',
     '../../../../styles/page_landing_index.css',
-    './calculadora_retenciones.css',
-    './herramientas_ayuda.component.css'
+    './calculadora-retencion-isr-iva.css'
   ],
-  providers:[]
 })
-export class HerramientasAyudaComponent implements OnInit {
+export class CalculadoraRetencionIsrIva implements OnInit {
  arraydescargables:any = [];
   //retenciones a terceros
-    public factor:number = 1;
-    public visible_calc_ret = false;
-    responseText = '';
-    public seccionCalculo:string = '';
-    //Calculo origen
-      public calculo_retencionOrigen:string = '';
-      public calculo_retencionEfectua_pago:string = '';
-    //perfiles
-      perfilesMain:any = [];
-      perfilesCalculo:any = [];
-      perfil_selected:string = 'nap';
-    //decimales
-      public retencion_decimales:string = '2';
-    //IVA
-      opcionesIVA = [
-        { id: 1, name: '16%' },
-        { id: 2, name: '8%' },
-        { id: 3, name: '0%' },
-        { id: 4, name: 'Exento'}
-      ];
-      ivaConfigurado: any;
-      public iva_establecido_percent:number = 0.16;
-      public iva_establecido_cant:number = 0.00;
-      public iva_establecido_view:string = '';
-      public estatusIVA:boolean = false;
+  public factor:number = 1;
+  responseText = '';
+  public seccionCalculo:string = '';
+  //Calculo origen
+    public calculo_retencionOrigen:string = '';
+    public calculo_retencionEfectua_pago:string = '';
+  //perfiles
+    perfilesMain:any = [];
+    perfilesCalculo:any = [];
+    perfil_selected:string = 'nap';
+  //decimales
+    public retencion_decimales:string = '2';
+  //IVA
+    opcionesIVA = [
+      { id: 1, name: '16%' },
+      { id: 2, name: '8%' },
+      { id: 3, name: '0%' },
+      { id: 4, name: 'Exento'}
+    ];
+    ivaConfigurado: any;
+    public iva_establecido_percent:number = 0.16;
+    public iva_establecido_cant:number = 0.00;
+    public iva_establecido_view:string = '';
+    public estatusIVA:boolean = false;
 
-    //Ley del IVA
-      public retencion_iva_liva_percent:number = 0.00;//(100 / 3) * 2
-      public retencion_iva_liva_cant:number = 0.00;
-      public retencion_iva_liva_view:string = ''
+  //Ley del IVA
+    public retencion_iva_liva_percent:number = 0.00;//(100 / 3) * 2
+    public retencion_iva_liva_cant:number = 0.00;
+    public retencion_iva_liva_view:string = ''
 
-    //ISR
-      public retencion_isr_porcentaje = 0.0125;
-      public retencion_isr:number = 0.00;
-      public retencion_isr_view:string = '';
+  //ISR
+    public retencion_isr_porcentaje = 0.0125;
+    public retencion_isr:number = 0.00;
+    public retencion_isr_view:string = '';
       
-    //Importe 
-      public retencion_importe:number = 0.00;
-      public retencion_importe_view:string = '';
+  //Importe 
+    public retencion_importe:number = 0.00;
+    public retencion_importe_view:string = '';
     
-    //subtotal
-      public retencion_subtotal:number = 0.00;
-      public retencion_subtotal_view:string = '';
+  //subtotal
+    public retencion_subtotal:number = 0.00;
+    public retencion_subtotal_view:string = '';
 
-    //Total
-      public retencion_total:number = 0.00;
-      public retencion_total_view:string = '';
-
-  //
-    public visible_visor_cfdi = false;
-    public visible_calc_laborales = false;
-    public visible_calc_act_recargos = false;
-    public visible_calc_estimado_impuestos = false;
+  //Total
+    public retencion_total:number = 0.00;
+    public retencion_total_view:string = '';
 
   constructor(
-    private descargables__:DescargablesService,
     private validator:ValidatorServService,
-    private aiService:OpenAIService,
-    private docs_serv:DocumentsService,
-    private translate:TranslateService
+    private docs_serv:DocumentsService
   ) {
   }
+
+
   ngOnInit(): void {
-    this.descargables__.getDescargables().subscribe((data) => {
-      this.arraydescargables = data.downloads;
-      //console.log(data);
-    });
     this.indexPerfil(); 
   }
-//retenciones a terceros
-  verDialogCalcRet() {this.visible_calc_ret = true;}
 
   //Calculo Origen
     selecPersonaOrigen(event:any){
@@ -532,9 +512,4 @@ export class HerramientasAyudaComponent implements OnInit {
           }
         );
     }
-//
-  verDialogVisorCFDI() {this.visible_visor_cfdi = true;}
-  verDialogCalcLab() {this.visible_calc_laborales = true;}
-  verDialogCalcRecargos() {this.visible_calc_act_recargos = true;}
-  verDialogCalcEstImpuestos() {this.visible_calc_estimado_impuestos = true;}
 }

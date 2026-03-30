@@ -31,6 +31,7 @@ import { CardModule } from 'primeng/card';
 import { BienvenidoModule } from './bienvenidoModule/bienvenido.module';
 import { DialogModule } from 'primeng/dialog';
 import { ImageModule } from 'primeng/image';
+
 //import { AuthInterceptor } from '../../interceptores/auth-interceptor';
 
 registerLocaleData(localeMX);

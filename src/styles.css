@@ -476,6 +476,16 @@ p-card.solucion-card .p-card-body{
   border-radius: 0 0 8px 8px;
 }
 
+.card-wrapper.is-expanded p-card.solucion-card .p-card-body {
+  height: 100%!important;
+  overflow: hidden!important;
+}
+
+.card-wrapper.is-expanded p-card.solucion-card .p-card-body .p-card-content{
+  border-top: 1px solid lightgray;
+  height: calc(100% - 225px)!important;
+}
+
 .p-card-body{padding: 2px!important;display: block!important;}
 .tercero_card .p-card-title,.tercero_card .p-card-subtitle{color: white!important;}
 .p-card-title{font-size: medium!important;margin: 0!important;color: black!important;}

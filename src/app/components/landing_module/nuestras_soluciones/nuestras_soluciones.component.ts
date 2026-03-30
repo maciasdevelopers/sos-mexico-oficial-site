@@ -7,12 +7,12 @@ import { InterfSoluciones } from './interf-soluciones';
   	templateUrl: './nuestras_soluciones.component.html',
     standalone:false,
   	styleUrls: [
-      '../../../../styles/landing.css',
-      '../../../../styles/parallax.css',
-      '../../../../styles/images.css',
-      '../../../../styles/modals.css',
-      '../../../../styles/cards.css',
-      '../../../../styles/page_landing_index.css',
+      '../../../styles/landing.css',
+      '../../../styles/parallax.css',
+      '../../../styles/images.css',
+      '../../../styles/modals.css',
+      '../../../styles/cards.css',
+      '../../../styles/page_landing_index.css',
       './nuestras_soluciones.component.css'
     ]
 })

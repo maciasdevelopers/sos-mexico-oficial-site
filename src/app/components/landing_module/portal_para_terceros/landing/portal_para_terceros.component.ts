@@ -1,17 +1,17 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input} from "@angular/core";
-import { Usuarios } from "../../../../../modelos/Usuarios.js";
-import { ValidatorServService } from "../../../../../servicios/validator-serv.service";
-import { UniMedServService } from "../../../../../servicios/uni-med-serv.service";
-import { InterfPais } from "../../../../../interfaces/interf-pais.js";
-import { PaisService } from "../../../../../servicios/ssic/pais.service";
+import { Usuarios } from "../../../../modelos/Usuarios.js";
+import { ValidatorServService } from "../../../../servicios/validator-serv.service";
+import { UniMedServService } from "../../../../servicios/uni-med-serv.service";
+import { InterfPais } from "../../../../interfaces/interf-pais.js";
+import { PaisService } from "../../../../servicios/ssic/pais.service";
 import { TranslateService } from '@ngx-translate/core';
-import { MonedasService } from "../../../../../servicios/monedas.service";
-import { InterfPagoForma } from "../../../../../interfaces/interf-pago-forma";
-import { FormaPagoService } from "../../../../../servicios/ssic/forma-pago.service";
+import { MonedasService } from "../../../../servicios/monedas.service";
+import { InterfPagoForma } from "../../../../interfaces/interf-pago-forma";
+import { FormaPagoService } from "../../../../servicios/ssic/forma-pago.service";
 import { Router } from "@angular/router";
-import { passwordsAngularModelo } from "../../../../../modelos/passwordsAngularModelo";
-import { ServEncryptService } from "../../../../../servicios/ssic/serv-encrypt.service";
-import "../../../../../../assets/js/zxcvbn.js";
+import { passwordsAngularModelo } from "../../../../modelos/passwordsAngularModelo";
+import { ServEncryptService } from "../../../../servicios/ssic/serv-encrypt.service";
+import "../../../../../assets/js/zxcvbn.js";
 
 @Component({
   selector: "app_portal_para_terceros",
@@ -19,15 +19,15 @@ import "../../../../../../assets/js/zxcvbn.js";
   standalone:false,
   styleUrls: [
     './portal_para_terceros.component.css',
-    '../../../../../styles/landing.css',
-    '../../../../../styles/modals.css',
-    '../../../../../styles/input_group.css',
-    '../../../../../styles/login.css',
-    '../../../../../styles/images.css',
-    '../../../../../styles/buttons.css',
-    '../../../../../styles/passValidate.css',
-    '../../../../../styles/parallax.css',
-    '../../../../../styles/cards.css',
+    '../../../../styles/landing.css',
+    '../../../../styles/modals.css',
+    '../../../../styles/input_group.css',
+    '../../../../styles/login.css',
+    '../../../../styles/images.css',
+    '../../../../styles/buttons.css',
+    '../../../../styles/passValidate.css',
+    '../../../../styles/parallax.css',
+    '../../../../styles/cards.css',
   ]
 })
 export class PortalParaTercerosComponent implements OnInit {

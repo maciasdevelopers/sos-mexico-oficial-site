@@ -47,11 +47,16 @@ import { NotificacionesService } from './servicios/notificaciones.service';
 
 //componentes
 import { RaizComponent } from './components/index_component/index_component.component';
-import { NuestrasSolucionesComponent } from './components/modulos/landing/nuestras_soluciones/nuestras_soluciones.component';
-import { RegistrateSsicComponent } from './components/modulos/landing/registrate_ssic/registrate_ssic.component';
-import { PortalParaTercerosComponent } from './components/modulos/landing/portal_para_terceros/landing/portal_para_terceros.component';
-import { PortalAsociadosComponent } from './components/modulos/landing/portal_para_terceros/asociados/portal_asociados.component';
-import { HerramientasAyudaComponent } from './components/modulos/landing/herramientas_ayuda/herramientas_ayuda.component';
+import { NuestrasSolucionesComponent } from './components/landing_module/nuestras_soluciones/nuestras_soluciones.component';
+import { RegistrateSsicComponent } from './components/landing_module/registrate_ssic/registrate_ssic.component';
+import { PortalParaTercerosComponent } from './components/landing_module/portal_para_terceros/landing/portal_para_terceros.component';
+import { PortalAsociadosComponent } from './components/landing_module/portal_para_terceros/asociados/portal_asociados.component';
+import { HerramientasAyudaComponent } from './components/landing_module/herramientas_ayuda/herramientas_ayuda.component';
+import { CalculadoraRetencionIsrIva } from './components/landing_module/herramientas_ayuda/calculadora-retencion-isr-iva/calculadora-retencion-isr-iva';
+import { VisorDeCfdi } from './components/landing_module/herramientas_ayuda/visor-de-cfdi/visor-de-cfdi';
+import { CalculadorasRelacionadasConTemasLaborales } from './components/landing_module/herramientas_ayuda/calculadoras-relacionadas-con-temas-laborales/calculadoras-relacionadas-con-temas-laborales';
+import { CalculadorasActualizacionesYRecargos } from './components/landing_module/herramientas_ayuda/calculadoras-actualizaciones-y-recargos/calculadoras-actualizaciones-y-recargos';
+import { CalculadorasCalculoEstimadoImpuestos } from './components/landing_module/herramientas_ayuda/calculadoras-calculo-estimado-impuestos/calculadoras-calculo-estimado-impuestos';
 import { PermissionDeniedComponent } from './components/permission_denied/permission_denied.component';
 import { ErrorComponent } from './components/error/error.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -88,6 +93,11 @@ export function iniciaSesionFactory(sessionContext:SessionContextService){
     PortalParaTercerosComponent,
     PortalAsociadosComponent,
     HerramientasAyudaComponent,
+    CalculadoraRetencionIsrIva,
+    VisorDeCfdi,
+    CalculadorasRelacionadasConTemasLaborales,
+    CalculadorasActualizacionesYRecargos,
+    CalculadorasCalculoEstimadoImpuestos,
     PermissionDeniedComponent,
     ErrorComponent,
     ComingSoonComponent,

@@ -1,11 +1,11 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild } from '@angular/core';
-import { Usuarios } from '../../../../modelos/Usuarios';
-import { LoaderServService } from '../../../../servicios/ssic/loader-serv.service';
-import { ValidatorServService } from '../../../../servicios/validator-serv.service';
-import { ServEncryptService } from '../../../../servicios/ssic/serv-encrypt.service';
-import { ServLandCSSService } from '../../../../servicios/serv-land-css.service';
+import { Usuarios } from '../../../modelos/Usuarios';
+import { LoaderServService } from '../../../servicios/ssic/loader-serv.service';
+import { ValidatorServService } from '../../../servicios/validator-serv.service';
+import { ServEncryptService } from '../../../servicios/ssic/serv-encrypt.service';
+import { ServLandCSSService } from '../../../servicios/serv-land-css.service';
 import { Router } from '@angular/router';
-import { ImagesServiceService } from '../../../../servicios/ssic/images-service.service';
+import { ImagesServiceService } from '../../../servicios/ssic/images-service.service';
 
 import Swal from 'sweetalert2';
 
@@ -14,11 +14,11 @@ import Swal from 'sweetalert2';
   templateUrl: './registrate_ssic.component.html',
   standalone:false,
   styleUrls: [
-    '../../../../styles/landing.css',
-    '../../../../styles/images.css',
-    '../../../../styles/parallax.css',
-    '../../../../styles/input_group.css',
-    '../../../../styles/buttons.css',
+    '../../../styles/landing.css',
+    '../../../styles/images.css',
+    '../../../styles/parallax.css',
+    '../../../styles/input_group.css',
+    '../../../styles/buttons.css',
     './registrate_ssic.component.css'
   ]
 })
