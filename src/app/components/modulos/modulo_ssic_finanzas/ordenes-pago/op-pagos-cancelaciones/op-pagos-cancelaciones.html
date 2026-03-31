@@ -143,8 +143,7 @@
   </div>
   <p-divider />
 
-  <p-table #opListCancel [value]="desglose_solicitud_cancelacion_orden_pago" dataKey="orden_pago_folio" [expandedRowKeys]="expandedCancelOrdenPago" 
-    styleClass="p-datatable-sm p-datatable-gridlines" [globalFilterFields]="['orden_pago_folio','orden_pago_fecha_contabilizacion']">
+  <p-table #opListCancel [value]="desglose_solicitud_cancelacion_orden_pago" dataKey="orden_pago_folio" [expandedRowKeys]="expandedCancelOrdenPago" styleClass="p-datatable-sm p-datatable-gridlines" [globalFilterFields]="['orden_pago_folio','orden_pago_fecha_contabilizacion']">
     <ng-template #caption>
       <div class="flex">
         <p-iconfield iconPosition="left" class="ml-auto">

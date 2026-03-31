@@ -156,8 +156,7 @@
                 </ng-template>
                 <ng-template #body let-payDone let-i="rowIndex">
                   <tr>
-                    <td>{{payDone.tipo_registro_e_cuenta == 'PAGO' ? payDone.pago_folio : payDone.movimiento_folio}}
-                    </td>
+                    <td class="name">{{payDone.tipo_registro_e_cuenta == 'PAGO' ? payDone.pago_folio : payDone.movimiento_folio}}</td>
                     <td>{{payDone.fecha_contabilizacion}}</td>
                     <td>{{payDone.documento_anterior}}</td>
                     <td>{{payDone.forma_pago_vinculada}}</td>
@@ -472,7 +471,7 @@
                       </ng-template>
                       <ng-template #body let-payDone>
                         <tr>
-                          <td>{{payDone.folio_pagos}}</td>
+                          <td class="name">{{payDone.folio_pagos}}</td>
                           <td>{{payDone.fecha_contabilizacion}}</td>
                           <td>{{payDone.forma_pago_vinculada}}</td>
                           <td>{{payDone.forma_pago_cfdi+" / "+payDone.metodo_pago_cfdi}}</td>

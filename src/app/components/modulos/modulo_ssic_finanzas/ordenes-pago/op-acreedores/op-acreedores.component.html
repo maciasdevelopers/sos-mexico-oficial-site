@@ -145,8 +145,7 @@
                 </ng-template>
                 <ng-template #header>
                   <tr>
-                    <th pResizableColumn pSortableColumn="folio_e_cuenta">folio&nbsp;<p-sortIcon field="folio_e_cuenta" />
-                    </th>
+                    <th pResizableColumn pSortableColumn="folio_e_cuenta">folio&nbsp;<p-sortIcon field="folio_e_cuenta" /></th>
                     <th pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
                     <th pResizableColumn pSortableColumn="cancelacion_doc_anterior">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="cancelacion_doc_anterior" /></th>
                     <th pResizableColumn pSortableColumn="forma_pago_vinculada">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="forma_pago_vinculada" /></th>
@@ -161,7 +160,7 @@
                 </ng-template>
                 <ng-template pTemplate="body" let-payDone let-i="rowIndex">
                   <tr>
-                    <td>{{payDone.folio_e_cuenta}}</td>
+                    <td class="name">{{payDone.folio_e_cuenta}}</td>
                     <td>{{payDone.fecha_contabilizacion}}</td>
                     <td>{{payDone.cancelacion_doc_anterior}}</td>
                     <td>{{payDone.forma_pago_vinculada}}</td>
@@ -473,7 +472,7 @@
                       </ng-template>
                       <ng-template #body let-payDone>
                         <tr>
-                          <td>{{payDone.folio_pagos}}</td>
+                          <td class="name">{{payDone.folio_pagos}}</td>
                           <td>{{payDone.fecha_contabilizacion}}</td>
                           <td class="name">{{payDone.doc_anterior_folio}}</td>
                           <td>{{payDone.doc_anterior_fecha_contabilizacion}}</td>

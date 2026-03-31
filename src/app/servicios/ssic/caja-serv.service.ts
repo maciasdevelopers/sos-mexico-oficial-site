@@ -193,7 +193,18 @@ export class CajaServService {
   }
 
   registraCaja(regCaja:cajaAngularModelo):Observable<any>{
-    let caja = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),regCaja});
+    let caja = JSON.stringify({
+      "user_token":sessionStorage.getItem('inside_session_code'),
+      "descripcion":regCaja.descripcion,
+      "establecimiento_token":regCaja.establecimiento_token,
+      "vendedor":regCaja.vendedor,
+      "moneda":regCaja.moneda,
+      "cuenta_contable":regCaja.cuenta_contable,
+      "servegresos":regCaja.servegresos,
+      "servingresos":regCaja.servingresos,
+      "servpropias":regCaja.servpropias,
+      //"turnos":regCaja.t,
+    });
     console.log(caja);
     let parametros = 'json='+caja;
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');

@@ -24,18 +24,15 @@ export class AcreedoresService {
 
   acreedoresNombresRelacionados():Observable<any>{
     const link = this.url + 'finanzas_catalogos_acreedores_nombres_relacionados';
-    const token = sessionStorage.getItem('inside_session_code');
-    const body = 'json=' + JSON.stringify({ user_token: token });
-    const cacheKlave = link+'|'+token;
-    this.cache.delete(link + '|' + token);
-
+    const cacheKlave = link;
+    this.cache.delete(link);
     if (this.cache.has(cacheKlave)) {
       return this.cache.get(cacheKlave)!;
     }
 
     const headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
 
-    const peticion$ = this._httpClient.post(link,body, {headers}).pipe(
+    const peticion$ = this._httpClient.post(link, {headers}).pipe(
       shareReplay(1),
       catchError(err => {
         console.error('Error en la petición:', err);
@@ -109,32 +106,24 @@ export class AcreedoresService {
   }
 
   verDetalleAcreedorGenerales(token_cat_acreedores:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_acreedores":token_cat_acreedores});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_detalle_generales',parametros, {headers: headers}).pipe(
+    let data = {"token_cat_acreedores":token_cat_acreedores};
+    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_detalle_generales',data).pipe(
       catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    );
   }
 
   verDetalleAcreedorPagos(token_cat_acreedores:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_acreedores":token_cat_acreedores});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_detalle_pagos',parametros, {headers: headers}).pipe(
+    let data = {"token_cat_acreedores":token_cat_acreedores};
+    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_detalle_pagos',data).pipe(
       catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    );
   }
 
   actualizaAcreedor(token_cat_acreedores:any,acreedor_data:any):Observable<any>{
     const nombre = acreedor_data.nombre;
     const correo_electronico = acreedor_data.correo_electronico;
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
 
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "token_cat_acreedores":token_cat_acreedores,
       "tipo":acreedor_data.tipoAcree,
       "subtipo":acreedor_data.subtipoAcree,
@@ -142,70 +131,50 @@ export class AcreedoresService {
       "taxID":acreedor_data.taxID,
       "nombre":nombre,
       "nombre_comercial":acreedor_data.nombre_comercial,
-
       "email_encrypt":correo_electronico ? this.encryptor.santoEncryptCode(correo_electronico) : '',
       "cuenta_contable":acreedor_data.cuenta_contable,
       "habilita_reembolsos":acreedor_data.habilita_reembolsos,
       "regimen_fiscal":acreedor_data.regimen_fiscal,
       "trabajador_vinculado":acreedor_data.trabajador_vinculado,
       "proveedor_vinculado":acreedor_data.proveedor_vinculado,
-      "deudor_vinculado":acreedor_data.deudor_vinculado,
-    });
+      "deudor_vinculado":acreedor_data.deudor_vinculado
+    };
+    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_actualiza',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
 
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_actualiza',parametros, {headers: headers}).pipe(
+  moverAPapeleraAcree(token_cat_acreedores:any):Observable<any>{
+    let data = {"token_cat_acreedores":token_cat_acreedores};
+    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_elimina_papelera',data).pipe(
       catchError(this.handlerError)
     );
   }
 
   acredoresEliminados():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_eliminados',parametros, {headers: headers}).pipe(
+    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_eliminados',null).pipe(
       catchError(this.handlerError)
-    ); // enviar las peticiones ajax
-  }
-
-  moverAPapeleraAcree(token_acreedor:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_acreedores":token_acreedor});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_elimina_papelera',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    ); 
   }
 
   restaurarAcreedor(token_cat_acreedores:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_acreedores":token_cat_acreedores});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_restaurar',parametros, {headers: headers}).pipe(
+    let data = {"token_cat_acreedores":token_cat_acreedores};
+    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_restaurar',data).pipe(
       catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    );
   }
 
   eliminarAcreedor(token_cat_acreedores:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_acreedores":token_cat_acreedores});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_elimina_permanente',parametros, {headers: headers}).pipe(
+    let data = {"token_cat_acreedores":token_cat_acreedores};
+    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_elimina_permanente',data).pipe(
       catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    );
   }
 
   registraAcreedor(acreedor_data:any,access_code:any,password_code:any):Observable<any>{
     const nombre = acreedor_data.nombre;
     const correo_electronico = acreedor_data.correo_electronico;
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "tipo":acreedor_data.tipoAcree,
       "subtipo":acreedor_data.subtipoAcree,
       "rfc":acreedor_data.rfc,
@@ -221,12 +190,9 @@ export class AcreedoresService {
       "password_code":password_code,
       "habilita_reembolsos":acreedor_data.habilita_reembolsos,
       "cuenta_contable":acreedor_data.cuenta_contable,
-      "regimen_fiscal":acreedor_data.regimen_fiscal,
-    });
-
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_registra',parametros, {headers: headers}).pipe(
+      "regimen_fiscal":acreedor_data.regimen_fiscal
+    };
+    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_registra',data).pipe(
       catchError(this.handlerError)
     );
   }
