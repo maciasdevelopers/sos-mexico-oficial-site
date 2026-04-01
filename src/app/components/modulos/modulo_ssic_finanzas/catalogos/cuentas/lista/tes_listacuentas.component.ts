@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
 import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
 import { cuentasModelo } from '../../../../../../modelos/cuentasModelo';
@@ -53,6 +53,9 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
   public viewModalNuevaCBancaria = false;
 
   arrayCuentBanc:any = [];
+  indicadorCuentBanc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoCuentBanc: Date[] | undefined;
+
   catalogoBancos:any = [];
   catalogoMonedasApi:any = [];
 
@@ -81,7 +84,9 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
     private translate:TranslateService,
     private servXlsx:DescargaExcel,
     private encryptor:ServEncryptService,
-    private fb: FormBuilder) {
+    private fb: FormBuilder,
+    private cd: ChangeDetectorRef
+  ) {
       this.translate.setDefaultLang('en');
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
       this.cuentaBanc = new cuentasModelo('','','','','','','','','','','',false,false,false,'');
@@ -92,7 +97,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.listaCuentasBancariaTRUE();
+    this.verCuentasBancariaTRUE('hoy');
     this.listaCuentasBancariasDeleted();
     this.getCatalogoBancos();
     this.monedasCatalogoApi();
@@ -139,22 +144,56 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
     );
   }
 
-  listaCuentasBancariaTRUE(){
-    this.cuentaBan.catCuentasBancariasMain().subscribe(
-      response =>{
-        if (response.status == 'success') {
-          console.log(response);
-          this.arrayCuentBanc = response.cuentas;
-          this.arrayCuentBanc = this.arrayCuentBanc.map((item:any) => ({
-            ...item,
-            banco_completo: item.banco_clave + ' ' + item.banco_nombre_comercial
-          }));
+  listaCuentasBancariaTRUE() {
+    this.verCuentasBancariaTRUE(this.indicadorCuentBanc);
+  }
+
+  verCuentasBancariaTRUE(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
+    this.indicadorCuentBanc = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var account_bank_otras_fechas = document.getElementById("account_bank_otras_fechas");
+      if (this.rangoPeriodoCuentBanc && this.rangoPeriodoCuentBanc[1]) {
+        const fechaInicio = this.rangoPeriodoCuentBanc[0];
+        const fechaFin = this.rangoPeriodoCuentBanc[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(account_bank_otras_fechas);
+        } else {
+          this.validator.errorInputRow(account_bank_otras_fechas);
         }
-      },
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(account_bank_otras_fechas);
       }
-    );
+    }
+
+    this.cuentaBan.catCuentasBancariasMain(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaCuentasBank(response),
+      error: (err) => this.manejarErrorCuentasBank(err)
+    });
+  }
+
+  private procesarRespuestaCuentasBank(response: any) {
+    if (response.status === 'success') {
+      this.arrayCuentBanc = response.cuentas;
+      this.arrayCuentBanc = this.arrayCuentBanc.map((item:any) => ({
+        ...item,
+        banco_completo: item.banco_clave + ' ' + item.banco_nombre_comercial
+      }));
+      this.cd.detectChanges();
+    } else {
+      this.arrayCuentBanc = [];
+    }
+  }
+
+  private manejarErrorCuentasBank(error: any) {
+    console.error('Error al cargar cuentas bancarias:', error);
+    this.arrayCuentBanc = [];
   }
 
   descarga_excel_bancos(){

@@ -31,7 +31,35 @@
               [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
               [globalFilterFields]="['token_cuenta','folio_cuenta','banco_clave','banco_nombre_comercial','cuenta_bancaria','cuenta_view','cuenta_time','egresos','ingresos','v_humano']">
               <ng-template #caption>
-                <div class="flex">
+                <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                  <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('hoy');">
+                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                  </a>
+                  <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('esta_semana');">
+                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                  </a>
+                  <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('este_mes');">
+                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                  </a>
+                  <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('mes_anterior');">
+                    <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                  </a>
+                  <a id="menuDroAccountBank" class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                    <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                  </a>
+                  <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroAccountBank" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                    <div class="col-12 input-group">
+                      <label for="account_bank_otras_fechas" class="activeInput">Periodo de fechas</label>
+                      <p-datepicker id="account_bank_otras_fechas" name="account_bank_otras_fechas" [(ngModel)]="rangoPeriodoCuentBanc" appendTo="body" dateFormat="dd/mm/yy" 
+                        placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verCuentasBancariaTRUE('otras_fechas');"/>
+                    </div>
+                  </div>
+                  <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('all_partidas');">
+                    <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                  </a>
+                  <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
+                    descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+                  </a>
                   <p-iconfield iconPosition="left" class="ml-auto">
                     <p-inputicon><i class="pi pi-search"></i></p-inputicon>
                     <input pInputText type="text" (input)="listCuentBanc.filterGlobal($event.target.value, 'contains')"

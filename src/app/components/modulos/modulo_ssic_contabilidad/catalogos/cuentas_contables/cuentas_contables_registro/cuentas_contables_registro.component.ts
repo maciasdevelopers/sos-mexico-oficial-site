@@ -89,7 +89,7 @@ export class CuentasContablesRegistroComponent implements OnInit {
   }
 
   ver_cuentas_bancarias(){
-    this.cuentaBan.catCuentasBancariasMain().subscribe(
+    this.cuentaBan.catCuentasBancariasMain('all_partidas','','').subscribe(
       response =>{
         if (response.status == 'success') {
           console.log(response);

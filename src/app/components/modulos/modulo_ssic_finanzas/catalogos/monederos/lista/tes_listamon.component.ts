@@ -179,7 +179,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
   }
 
   listarCuentasBancarias(){
-    this.cuentaBan.catCuentasBancariasMain().subscribe(
+    this.cuentaBan.catCuentasBancariasMain('all_partidas','','').subscribe(
       response =>{
         if (response.status == 'success') {
           console.log(response);

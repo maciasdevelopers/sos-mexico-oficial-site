@@ -25,30 +25,25 @@ export class CuentbancService {
   }
 
   getresponsableCuentaCompras():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let params = 'json='+json;
-    return this.httpcliente.post(this.url+'finanzas_catalogos_responsablecuenta',params,{headers: headers})
+    return this.httpcliente.post(this.url+'finanzas_catalogos_responsablecuenta',null)
     .pipe(catchError(this.handlerError))
   }
 
   getresponsableCuentaVentas():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let params = 'json='+json;
-    return this.httpcliente.post(this.url+'finanzas_catalogos_responsablecaja',params,{headers: headers})
+    return this.httpcliente.post(this.url+'finanzas_catalogos_responsablecaja',null)
     .pipe(catchError(this.handlerError))
   }
 
-  catCuentasBancariasMain():Observable<any>{
-    return this.httpcliente.post(this.url+'finanzas_catalogos_cuentasvig',null).pipe(catchError(this.handlerError));
+  catCuentasBancariasMain(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this.httpcliente.post(this.url+'finanzas_catalogos_cuentasvig',data)
+    .pipe(catchError(this.handlerError));
   }
 
-  catCuentasBancariasCompras():Observable<any>{
+  catCuentasBancariasCompras(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
     if (!this.cache$) {
-      this.cache$ = this.httpcliente.post(this.url + 'finanzas_catalogos_cuentasvig',null).pipe(
+      this.cache$ = this.httpcliente.post(this.url + 'finanzas_catalogos_cuentasvig',data).pipe(
         shareReplay(1), // 🔑 cachea el resultado para todos
         catchError(this.handlerError)
       );
@@ -57,53 +52,49 @@ export class CuentbancService {
   }
 
   folioCuentaBancaria(): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'finanzas_catalogos_foliocuentabanc',parametros, {headers: headers}).pipe(
+    return this.httpcliente.post(this.url+'finanzas_catalogos_foliocuentabanc',null).pipe(
       catchError(this.handlerError)
     );
   }
 
   registroCuentBanc(cuentasBanc:cuentasModelo):Observable<any>{
-    let cuenta = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),cuentasBanc});
-    console.log(cuenta);
-    let parametros = 'json='+encodeURIComponent(cuenta);
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    return this.httpcliente.post(this.url+'finanzas_catalogos_registracuentabancaria',parametros, {headers: headers}).pipe(
+    let data = {
+      "token_banco":cuentasBanc.token_banco,
+      "clave_banco":cuentasBanc.clave_banco,
+      "contrato":cuentasBanc.contrato,
+      "cuenta":cuentasBanc.cuenta,
+      "clabe_inter":cuentasBanc.clabe_inter,
+      "titularCuenta":cuentasBanc.titularCuenta,
+      "sucursal":cuentasBanc.sucursal,
+      "moneda_code":cuentasBanc.moneda_code,
+      "moneda_decimales":cuentasBanc.moneda_decimales,
+      "cuenta_contable":cuentasBanc.cuenta_contable,
+      "areaEgresos":cuentasBanc.areaEgresos,
+      "areaIngresos":cuentasBanc.areaIngresos,
+      "areaValHumano":cuentasBanc.areaValHumano,
+    };
+    return this.httpcliente.post(this.url+'finanzas_catalogos_registracuentabancaria',data).pipe(
       catchError(this.handlerError)
     );
   }
 
   verCuentaBancariaCompleta(cuentaBanc:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let cuenta = JSON.stringify({user_token:sessionStorage.getItem('inside_session_code'),token_cuenta:cuentaBanc});
-    console.log(cuenta);
-    let parametros = 'json='+encodeURIComponent(cuenta);
-    return this.httpcliente.post(this.url+'finanzas_catalogos_ver_cuenta_bancaria_completa',parametros, {headers: headers}).pipe(
+    let data = {"token_cuenta":cuentaBanc};
+    return this.httpcliente.post(this.url+'finanzas_catalogos_ver_cuenta_bancaria_completa',data).pipe(
       catchError(this.handlerError)
     );
   }
 
   verCuentaBancaria4Digitos(cuentaBanc:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let cuenta = JSON.stringify({user_token:sessionStorage.getItem('inside_session_code'),token_cuenta:cuentaBanc});
-    console.log(cuenta);
-    let parametros = 'json='+encodeURIComponent(cuenta);
-    return this.httpcliente.post(this.url+'finanzas_catalogos_ver_cuenta_bancaria_4_digitos',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_cuenta":cuentaBanc};
+    return this.httpcliente.post(this.url+'finanzas_catalogos_ver_cuenta_bancaria_4_digitos',data)
+    .pipe(catchError(this.handlerError));
   }
 
   detalleCuentaBancaria(cuentaBanc:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let cuenta = JSON.stringify({user_token:sessionStorage.getItem('inside_session_code'),token_cuenta:cuentaBanc});
-    console.log(cuenta);
-    let parametros = 'json='+encodeURIComponent(cuenta);
-    return this.httpcliente.post(this.url+'finanzas_catalogos_detallecuentavig',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_cuenta":cuentaBanc};
+    return this.httpcliente.post(this.url+'finanzas_catalogos_detallecuentavig',data)
+    .pipe(catchError(this.handlerError));
   }
 
   updateCuentBanc(
@@ -121,8 +112,7 @@ export class CuentbancService {
     areaValHumano:any,
     eliminacion_proceso:any,
     medios_operacion:any):Observable<any>{
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "token_cuenta":token_cuenta,
       "token_banco":token_banco,
       "contrato":contrato,
@@ -137,53 +127,32 @@ export class CuentbancService {
       "areaValHumano":areaValHumano,
       "eliminacion_proceso":eliminacion_proceso,
       "medios_operacion":medios_operacion
-    });
-    console.log(json);
-    let parametros = 'json='+encodeURIComponent(json);
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    return this.httpcliente.post(this.url+'finanzas_catalogos_updatecuentbncaria',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    };
+    return this.httpcliente.post(this.url+'finanzas_catalogos_updatecuentbncaria',data)
+    .pipe(catchError(this.handlerError));
   }
 
   cuentasDelete():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'finanzas_catalogos_cuentasdel',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this.httpcliente.post(this.url+'finanzas_catalogos_cuentasdel',null)
+    .pipe(catchError(this.handlerError));
   }
 
   deleteCuentaBancaria(tokenCuenta:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cuenta":tokenCuenta});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'finanzas_catalogos_eliminacuentaban',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_cuenta":tokenCuenta};
+    return this.httpcliente.post(this.url+'finanzas_catalogos_eliminacuentaban',data)
+    .pipe(catchError(this.handlerError));
   }
 
   restauraCuentaBancaria(tokenCuenta:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cuenta":tokenCuenta});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'finanzas_catalogos_restauracuentaban',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_cuenta":tokenCuenta};
+    return this.httpcliente.post(this.url+'finanzas_catalogos_restauracuentaban',data)
+    .pipe(catchError(this.handlerError));
   }
 
   eliminaPermCuentaBancaria(tokenCuenta:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cuenta":tokenCuenta});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'finanzas_catalogos_deltepermcuentaban',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_cuenta":tokenCuenta};
+    return this.httpcliente.post(this.url+'finanzas_catalogos_deltepermcuentaban',data)
+    .pipe(catchError(this.handlerError));
   }
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){

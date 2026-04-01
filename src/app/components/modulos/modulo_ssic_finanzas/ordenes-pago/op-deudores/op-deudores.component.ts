@@ -235,7 +235,7 @@ export class OpDeudoresComponent implements OnInit {
   }
 
   getCuentasBancarias() {
-    this.cuentaBan.catCuentasBancariasMain().subscribe(
+    this.cuentaBan.catCuentasBancariasMain('all_partidas','','').subscribe(
       response => {
         if (response.status == 'success') {
           this.listaCuentasBancarias = response.cuentas;

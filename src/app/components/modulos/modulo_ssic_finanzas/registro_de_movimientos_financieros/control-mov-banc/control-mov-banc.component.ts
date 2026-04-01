@@ -204,7 +204,7 @@ export class ControlMovBancComponent implements OnInit {
   }
 
   recargaListaCuentaBancaria(){
-    this.cuentaBan.catCuentasBancariasCompras().subscribe(
+    this.cuentaBan.catCuentasBancariasCompras('all_partidas','','').subscribe(
       response =>{
         if (response.status == 'success') {
           this.arrayCuentBanc = response.cuentas;

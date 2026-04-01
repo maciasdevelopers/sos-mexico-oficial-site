@@ -183,7 +183,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
   }
 
   getCuentasBancarias() {
-    this.cuentaBan.catCuentasBancariasCompras().subscribe(
+    this.cuentaBan.catCuentasBancariasCompras('all_partidas','','').subscribe(
       response => {
         if (response.status == 'success') {
           this.listaCuentasBancarias = response.cuentas;

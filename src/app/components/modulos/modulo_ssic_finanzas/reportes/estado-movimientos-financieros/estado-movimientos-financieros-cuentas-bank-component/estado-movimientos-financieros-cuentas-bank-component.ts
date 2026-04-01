@@ -81,7 +81,7 @@ export class EstadoMovimientosFinancierosCuentasBankComponent implements OnInit 
   }
 
   recargaListaCuentaBancaria(){
-    this.cuentaBan.catCuentasBancariasCompras().subscribe(
+    this.cuentaBan.catCuentasBancariasCompras('all_partidas','','').subscribe(
       response =>{
         console.log(response);
         if (response.status == 'success') {

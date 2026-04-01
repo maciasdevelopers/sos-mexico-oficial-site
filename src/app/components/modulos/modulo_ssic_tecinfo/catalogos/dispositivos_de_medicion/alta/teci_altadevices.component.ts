@@ -85,7 +85,7 @@ export class TECIAltaDeviceComponent implements OnInit {
       }
     )
 
-    this.cuentaBan.catCuentasBancariasMain().subscribe(
+    this.cuentaBan.catCuentasBancariasMain('all_partidas','','').subscribe(
       response =>{
         if (response.status == 'success') {
           this.arrayCuentaMonedero = response.cuentas;
