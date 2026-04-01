@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
 import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
 import { cajaAngularModelo } from '../../../../../../modelos/cajaAngularModelo';
@@ -22,6 +22,7 @@ import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 import { EstablecimientosService } from '../../../../../../servicios/establecimientos';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-interno-tesoreria-catalogos',
@@ -60,6 +61,8 @@ export class ListaCajasTesoreriaComponent implements OnInit {
 
   public caja:cajaAngularModelo;
   listaCajasRegistradas:any = [];
+  indicador_cajas_registradas:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rango_periodo_cajas_registradas: Date[] | undefined;
   formCaja!: FormGroup;
 
   caja_token_informacion:string = "";
@@ -72,6 +75,8 @@ export class ListaCajasTesoreriaComponent implements OnInit {
 
   listaCajasEliminadas:any = [];
   public ver_ventana_cajas_deleted:boolean = false;
+
+  private destruir$ = new Subject<void>();
 
   @ViewChild('btnStopVincAlm') btnStopVincAlm: ElementRef = {} as ElementRef;
   @ViewChild('btnDesvincAlmacen') btnDesvincAlmacen: ElementRef = {} as ElementRef;
@@ -97,7 +102,9 @@ export class ListaCajasTesoreriaComponent implements OnInit {
     private servXlsx:DescargaExcel,
     private estabServ:EstablecimientosService,
     private encryptor:ServEncryptService,
-    private fb: FormBuilder) {
+    private fb: FormBuilder,
+    private cd: ChangeDetectorRef
+  ) {
     this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.caja = new cajaAngularModelo('','','','','','','',false,false,false,false,false,false,'');
@@ -109,7 +116,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
 
   ngOnInit(): void {
     this.getRespuestaRegistro();
-    this.listadoCajas();
+    this.listadoCajas('hoy');
     this.listadoDeletedCajas();
     this.listarEstablecimientos();
     this.getListaMonedasAPI();
@@ -123,7 +130,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
   getRespuestaRegistro(){
     this.relInterna.mensajeInsertCAJA$.subscribe(
       (mensaje:any) => {
-        mensaje == "registro aprobado" ? this.listadoCajas() : null;
+        mensaje == "registro aprobado" ? this.recargar_listadoCajas() : null;
       }
     );
   }
@@ -187,19 +194,54 @@ export class ListaCajasTesoreriaComponent implements OnInit {
     );
   }
 
-  listadoCajas(){
-    this.cajaServ.verListaCajas().subscribe(
-      response => {
-        console.log(response);
-        if (response.status == 'success') {
-          this.listaCajasRegistradas = response.caja;
-          console.log(this.listaCajasRegistradas);
+  recargar_listadoCajas() {
+    this.listadoCajas(this.indicador_cajas_registradas);
+  }
+
+  listadoCajas(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
+    this.indicador_cajas_registradas = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var caja_list_otras_fechas = document.getElementById("caja_list_otras_fechas");
+      if (this.rango_periodo_cajas_registradas && this.rango_periodo_cajas_registradas.length === 2) {
+        const fechaInicio = this.rango_periodo_cajas_registradas[0];
+        const fechaFin = this.rango_periodo_cajas_registradas[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(caja_list_otras_fechas);
+        } else {
+          this.validator.errorInputRow(caja_list_otras_fechas);
+          return;
         }
-      },
-      error =>{
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(caja_list_otras_fechas);
+        return;
       }
-    );
+    }
+
+    this.cajaServ.verListaCajas(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaCajaList(response),
+      error: (err) => this.manejarErrorCajaList(err)
+    });
+  }
+
+  private procesarRespuestaCajaList(response: any) {
+    if (response.status === 'success') {
+      this.listaCajasRegistradas = response.caja;
+      this.cd.detectChanges();
+    } else {
+      this.listaCajasRegistradas = [];
+    }
+  }
+
+  private manejarErrorCajaList(error: any) {
+    console.error('Error al cargar la lista de cajas:', error);
+    this.listaCajasRegistradas = [];
   }
 
   descarga_excel_cajas(){ 
@@ -422,7 +464,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
             console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
-              this.listadoCajas();
+              this.recargar_listadoCajas();
               Swal.fire({
                 position:'center',
                 icon: 'success',
@@ -493,7 +535,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
             console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
-              this.listadoCajas();
+              this.recargar_listadoCajas();
               this.listadoDeletedCajas();
               Swal.fire({
                 position:'center',
@@ -540,7 +582,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
             console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
-              this.listadoCajas();
+              this.recargar_listadoCajas();
               this.listadoDeletedCajas();
               Swal.fire({
                 position:'center',
@@ -567,5 +609,10 @@ export class ListaCajasTesoreriaComponent implements OnInit {
         );
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

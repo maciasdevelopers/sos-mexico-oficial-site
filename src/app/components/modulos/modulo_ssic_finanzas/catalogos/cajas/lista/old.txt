@@ -806,7 +806,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
 
   listadoCajas(){
     this.view_lista_cajas = false;
-    this.cajaServ.verListaCajas().subscribe(
+    this.cajaServ.verListaCajas('all_partidas','','').subscribe(
       response => {
         console.log(response.status);
         this.view_lista_cajas = true;
@@ -851,7 +851,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
   onScanError(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
 
   recargaListaCaja(){
-    this.cajaServ.verListaCajas().subscribe(
+    this.cajaServ.verListaCajas('all_partidas','','').subscribe(
       response => {
         console.log(response.status);
         if (response.status == 'success') {

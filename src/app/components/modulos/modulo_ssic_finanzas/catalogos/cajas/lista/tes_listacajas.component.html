@@ -9,7 +9,7 @@
           <h4>CATALOGO DE CAJA</h4>
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" (click)="listadoCajas();listadoDeletedCajas();">
+              <a class="btn btn_extend bg-indigo-600" (click)="listadoCajas(indicador_cajas_registradas);listadoDeletedCajas();">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
               <a class="btn btn_extend bg-indigo-600" (click)="cajaVerFormReg();">
@@ -28,11 +28,35 @@
             </div>
           </div>
           <div class="col-12">
-            <p-table #listCajasTable id="tabla_cajas_gral" [value]="listaCajasRegistradas"
-              [globalFilterFields]="['token_caja','caja_folio','caja_alias','establecimiento']" dataKey="id"
+            <p-table #listCajasTable id="tabla_cajas_gral" [value]="listaCajasRegistradas" [globalFilterFields]="['token_caja','caja_folio','caja_alias','establecimiento']" dataKey="id"
               [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
               <ng-template #caption>
-                <div class="flex">
+                <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                  <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('hoy');">
+                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                  </a>
+                  <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('esta_semana');">
+                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                  </a>
+                  <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('este_mes');">
+                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                  </a>
+                  <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('mes_anterior');">
+                    <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                  </a>
+                  <a id="menuDropCajaRangos" class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                    <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                  </a>
+                  <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropCajaRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                    <div class="col-12 input-group">
+                      <label for="caja_list_otras_fechas" class="activeInput">Periodo de fechas</label>
+                      <p-datepicker id="caja_list_otras_fechas" name="caja_list_otras_fechas" [(ngModel)]="rango_periodo_cajas_registradas" appendTo="body" dateFormat="dd/mm/yy" 
+                        placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="listadoCajas('otras_fechas');" />
+                    </div>
+                  </div>
+                  <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('all_partidas');">
+                    <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                  </a>
                   <p-iconfield iconPosition="left" class="ml-auto">
                     <p-inputicon><i class="pi pi-search"></i></p-inputicon>
                     <input pInputText type="text" (input)="listCajasTable.filterGlobal($event.target.value, 'contains')"

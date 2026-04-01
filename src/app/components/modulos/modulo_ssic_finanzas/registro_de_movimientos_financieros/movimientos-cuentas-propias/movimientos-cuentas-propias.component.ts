@@ -244,7 +244,7 @@ export class MovimientosCuentasPropiasComponent implements OnInit{
 
 //registro
   listadoCajas(){
-    this.cajaServ.verListaCajas().subscribe(
+    this.cajaServ.verListaCajas('all_partidas','','').subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {

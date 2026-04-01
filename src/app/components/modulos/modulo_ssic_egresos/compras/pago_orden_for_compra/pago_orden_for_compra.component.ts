@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import Swal from 'sweetalert2';
@@ -53,6 +53,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
   public identidad: any;
   catalogo_monedas_api: any = [];
   listaCajasRegistradas: any = [];
+
   listaCuentasBancarias: any = [];
   listaCuentasMonederoElectronico: any = [];
   ordenes_pago_for_compra_prv_anticipos: any = [];
@@ -88,7 +89,8 @@ export class PagoOrdenForCompraComponent implements OnInit {
     private sessionContext: SessionContextService,
     private sentinela: SentinelArkManager,
     private provSer: ProveedoresService,
-    private relInterna: ComunicacionInternaService
+    private relInterna: ComunicacionInternaService,
+    private cd: ChangeDetectorRef
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.identidad = this.sentinela.getIdentifUsuario();
@@ -166,7 +168,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
   }
 
   showCajasRegistradas() {
-    this._cajServ.verListaCajas().subscribe(
+    this._cajServ.verListaCajas('all_partidas','','').subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {

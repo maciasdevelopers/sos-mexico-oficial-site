@@ -220,7 +220,7 @@ export class OpDeudoresComponent implements OnInit {
   }
 
   showCajasRegistradas() {
-    this._cajServ.verListaCajas().subscribe(
+    this._cajServ.verListaCajas('all_partidas','','').subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {

@@ -345,6 +345,17 @@ export class CFDIService {
     );
   }
 
+  //visor CFDI
+  visorCfdiEstadoXmlIngresos(uuid:any,emisor:any,receptor:any,total:any):Observable<any>{
+    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
+    let json = JSON.stringify({"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total});
+    console.log(json);
+    let parametros = 'json='+json;
+    return this._httpClient.post(this.url+'visor_cfdi_estado_xml_ingresos',parametros, {headers: headers}).pipe(
+      catchError(this.handlerError)
+    ); // enviar las peticiones ajax
+  }
+
   handlerError(error: { error: { message: string; }; status: any; message: any; }){
 		let errorMessage = 'Ocurrió un error inesperado. Intente más tarde.';
 		if(error.error instanceof ErrorEvent){

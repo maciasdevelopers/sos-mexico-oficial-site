@@ -79,7 +79,7 @@ export class EstadoMovimientosFinancierosCajasComponent implements OnInit {
   }
 
   listadoCajas(){
-    this.cajaServ.verListaCajas().subscribe(
+    this.cajaServ.verListaCajas('all_partidas','','').subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {

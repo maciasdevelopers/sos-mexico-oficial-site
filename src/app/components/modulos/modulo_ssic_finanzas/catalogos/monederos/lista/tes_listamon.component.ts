@@ -193,7 +193,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
   }
 
   listarCajasMonedero(){
-    this.cajaServ.verListaCajas().subscribe(
+    this.cajaServ.verListaCajas('all_partidas','','').subscribe(
       response => {
         console.log(response.status);
         if (response.status == 'success') {
