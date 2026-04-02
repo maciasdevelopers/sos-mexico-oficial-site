@@ -23,9 +23,10 @@
               <p-tab value="0">cajas</p-tab>
               <p-tab value="1">cuentas bancarias</p-tab>
               <p-tab value="2">monederos electr&oacute;nicos</p-tab>
-              <p-tab value="3">{{'acree_name' | translate}}</p-tab>
-              <p-tab value="4">{{'deudor_name' | translate}}</p-tab>
-              <p-tab value="5">{{'prov' | translate}}</p-tab>
+              <p-tab value="3">{{'ter_cli' | translate}}</p-tab>
+              <p-tab value="4">{{'deudors' | translate}}</p-tab>
+              <p-tab value="5">{{'ter_prv' | translate}}</p-tab>
+              <p-tab value="6">{{'acreedors' | translate}}</p-tab>
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
@@ -37,13 +38,14 @@
               <p-tabpanel value="2">
                 <fnzs_reportes_estado_movimientos_financieros_moned_elect></fnzs_reportes_estado_movimientos_financieros_moned_elect>
               </p-tabpanel>
-              <p-tabpanel value="3">
+              <p-tabpanel value="3"></p-tabpanel>
+              <p-tabpanel value="4">
                 <fnzs_reportes_estado_movimientos_financieros_acree></fnzs_reportes_estado_movimientos_financieros_acree>
               </p-tabpanel>
-              <p-tabpanel value="4">
+              <p-tabpanel value="5">
                 <fnzs_reportes_estado_movimientos_financieros_deudor></fnzs_reportes_estado_movimientos_financieros_deudor>
               </p-tabpanel>
-              <p-tabpanel value="5">
+              <p-tabpanel value="6">
                 <fnzs_reportes_estado_movimientos_financieros_proveedor></fnzs_reportes_estado_movimientos_financieros_proveedor>
               </p-tabpanel>
             </p-tabpanels>

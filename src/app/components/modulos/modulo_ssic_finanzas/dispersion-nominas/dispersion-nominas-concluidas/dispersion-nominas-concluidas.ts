@@ -1,0 +1,198 @@
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { Usuarios } from '../../../../../modelos/Usuarios';
+import { Subject, takeUntil } from 'rxjs';
+import { NominaDispersionService } from '../../../../../servicios/ssic/nomina-dispersion-service';
+import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { TranslateService } from '@ngx-translate/core';
+import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
+import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
+import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+
+@Component({
+  selector: 'fnzs_dispersion_nominas_concluidas',
+  standalone: false,
+  templateUrl: './dispersion-nominas-concluidas.html',
+  styleUrls: [
+    '../../../../../styles/listas_ps.css',
+    '../../../../../styles/datatable.css',
+    '../../../../../styles/tabs.css',
+    '../../../../../styles/input_group.css',
+    '../../../../../styles/buttons.css',
+    '../../../../../styles/modals.css',
+    '../../../../../styles/cabecera.css',
+    '../../../../../styles/clientes.css',
+    '../../../../../styles/collapsible.css',
+    '../../../../../styles/encabezados.css',
+    '../../../../../styles/buscador.css',
+    '../../../../../styles/radioButtons.css',
+    '../../../../../styles/paginador.css',
+    '../../../../../styles/breadcrumb.css',
+    '../../../../../styles/dropdown.css',
+    '../../../../../styles/canvas.css',
+    '../../../../../styles/loading.css',
+    '../../../../../styles/navegador.css',
+    '../../../../../styles/listas_ps.css',
+    '../../../../../styles/landing.css',
+    '../../../../../styles/colores.css',
+    '../../../../../styles/explain.css',
+    '../../../../../styles/switches.css',
+    '../../finanzas.css',
+    './dispersion-nominas-concluidas.css',
+  ]
+})
+export class DispersionNominasConcluidas implements OnInit, OnDestroy {
+  public usuario: Usuarios;
+  public identidad: any;
+
+  searchPagoConcluidas: any = [];
+  ordenes_disper_concluidas: any = [];
+  indicadorOrdConc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoNomConcOrd: Date[] | undefined;
+
+  pagos_realizados_array: any = [];
+  pagos_realizadosSeleccionadaDocs: string = "";
+  pagos_realizados_anexos: any = [];
+
+  private destruir$ = new Subject<void>();
+
+  constructor(
+    private ordenDisper: NominaDispersionService,
+    private validator: ValidatorServService,
+    private translate: TranslateService,
+    private sentinela: SentinelArkManager,
+    private servXlsx: DescargaExcel,
+    private cd: ChangeDetectorRef
+  ) {
+    translate.setDefaultLang('en');
+    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    this.identidad = this.sentinela.getIdentifUsuario();
+  }
+
+  ngOnInit(): void {
+    this.lista_dispersion_concluidas('hoy');
+
+    this.searchPagoConcluidas = ['id', 'token_ordenPago', 'folio_ordenPago', 'fecha_contabilizacion_doc_anterior', 'fecha_contabilizacion_orden_pago', 'fecha_registro', 'orden_bloqueada', 'autorizacion_pay', 'fecha_autorizacion_pay',
+      'factura_relacionada_typo', 'factura_relacionada_token', 'factura_relacionada_string', 'orden_emisor_emp', 'orden_emisor_personal_token', 'orden_emisor_personal_folio', 'orden_emisor_personal_nombre', 'orden_emisor_personal_nombre_comercial',
+      'importe_total_inicial_simple', 'orden_moneda_inicial_name', 'importe_total_inicial', 'importe_autorizado_inicial_simple', 'orden_moneda_inicial_autorizada_tkn', 'orden_moneda_inicial_autorizada_name',
+      'importe_autorizado_inicial_format', 'importe_autorizado_final_simple', 'importe_autorizado_final', 'orden_moneda_final_autorizada_name', 'importe_restante', 'importe_restante_format', 'importe_por_pagar', 'debe_simple',
+      'debe_format', 'pago_anticipado', 'status_pago', 'status_pago_date', 'empresa', 'comprador', 'open_inside', 'detail_orden', 'autorizacion_proceso', 'lista_pagos_realizados'];
+  }
+
+  recargar_lista_dispersion_concluidas() {
+    this.lista_dispersion_concluidas(this.indicadorOrdConc);
+  }
+
+  lista_dispersion_concluidas(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorOrdConc = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var ord_conc_otras_fechas = document.getElementById("ord_conc_otras_fechas");
+      if (this.rangoPeriodoNomConcOrd && this.rangoPeriodoNomConcOrd.length === 2) {
+        const fechaInicio = this.rangoPeriodoNomConcOrd[0];
+        const fechaFin = this.rangoPeriodoNomConcOrd[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(ord_conc_otras_fechas);
+        } else {
+          this.validator.errorInputRow(ord_conc_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(ord_conc_otras_fechas);
+        return;
+      }
+    }
+
+    this.ordenDisper.lista_concluidas_ordenes_dispersion(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaDispersionConcluidas(response),
+      error: (err) => this.manejarErrorDispersionConcluidas(err)
+    });
+  }
+  
+  private procesarRespuestaDispersionConcluidas(response: any) {
+    if (response.status === 'success') {
+      this.ordenes_disper_concluidas = response.ordenes;//.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
+      this.cd.detectChanges();
+    } else {
+      this.ordenes_disper_concluidas = [];
+    }
+  }
+
+  private manejarErrorDispersionConcluidas(error: any) {
+    console.error('Error al cargar la lista de ordenes de dispersión de nómina concluidas:', error);
+    this.ordenes_disper_concluidas = [];
+  }
+
+  getModalToggle(tipo: string): string | null {
+    return tipo === 'compras' || tipo === 'ventas' || tipo === 'reembolsos' ? 'modal' : null;
+  }
+
+  getModalTarget(tipo: string): string | null {
+    switch (tipo) {
+      case 'compras':
+        return '#modalInformativeCompras';
+      case 'ventas':
+        return '#modalInformativeVentas';
+      case 'reembolsos':
+        return '#modalInformativeReembolsos';
+      default:
+        return null;
+    }
+  }
+
+  handleClick(lPay: any): void {
+    switch (lPay.factura_relacionada_typo) {
+      case 'compras':
+        //this.ver_detalle_compra(lPay.factura_relacionada_token);
+        break;
+      case 'ventas':
+        //this.ver_detalle_venta(lPay.factura_relacionada_token);
+        break;
+      case 'reembolsos':
+        //this.ver_detalle_reembolso(lPay.factura_relacionada_token);
+        break;
+      default:
+        null
+        break;
+    }
+  }
+
+  orden_pago_pagos_realizados(token_pagos: any) {
+    /*this.ordenPago.desglosePagoRealizado(token_pagos).subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.pagos_realizados_array = response.pagos_realizados;
+          this.html_type_documento = null;
+          this.html_view_documento = null;
+        }
+        if (response.status == 'error') {
+          let translate_response = this.translate.instant(response.message);
+          Swal.fire({
+            position:'top-end',
+            icon: 'warning',
+            title: translate_response,
+            showConfirmButton:false,
+            timer: 3000
+          })
+        }
+      },
+      error => {console.log(error);}
+    );*/
+  }
+
+  pagosRealizadosverDocs(data: any) {
+    this.pagos_realizadosSeleccionadaDocs = this.pagos_realizadosSeleccionadaDocs === data ? null : data;
+  }
+
+  viewDocumentoLink(url: any) { window.open(url, '_blank'); }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
+  }
+}

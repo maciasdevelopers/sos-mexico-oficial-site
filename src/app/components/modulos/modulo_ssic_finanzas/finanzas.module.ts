@@ -87,7 +87,6 @@ import { DatePickerModule } from 'primeng/datepicker';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { OpLiberadas } from './ordenes-pago/op-liberadas/op-liberadas';
-import { DispersionNominasComponent } from './dispersion-nominas/dispersion-nominas';
 import { FederacionEstadosMunicipios } from './catalogos/federacion-estados-municipios/federacion-estados-municipios';
 import { OpCatalogoGeneral } from './ordenes-pago/op-catalogo-general/op-catalogo-general';
 import { OpCatalogoPendientes } from './ordenes-pago/op-catalogo-pendientes/op-catalogo-pendientes';
@@ -103,6 +102,13 @@ import { EstadoMovimientosFinancierosMonedElectComponent } from './reportes/esta
 import { EstadoMovimientosFinancierosAcreeComponent } from './reportes/estado-movimientos-financieros/estado-movimientos-financieros-acree-component/estado-movimientos-financieros-acree-component';
 import { EstadoMovimientosFinancierosDeudorComponent } from './reportes/estado-movimientos-financieros/estado-movimientos-financieros-deudor-component/estado-movimientos-financieros-deudor-component';
 import { EstadoMovimientosFinancierosProveedorComponent } from './reportes/estado-movimientos-financieros/estado-movimientos-financieros-proveedor-component/estado-movimientos-financieros-proveedor-component';
+import { DispersionNominasComponent } from './dispersion-nominas/dispersion-nominas';
+import { DispersionNominasGeneral } from './dispersion-nominas/dispersion-nominas-general/dispersion-nominas-general';
+import { DispersionNominasPendientes } from './dispersion-nominas/dispersion-nominas-pendientes/dispersion-nominas-pendientes';
+import { DispersionNominasLiberadas } from './dispersion-nominas/dispersion-nominas-liberadas/dispersion-nominas-liberadas';
+import { DispersionNominasConcluidas } from './dispersion-nominas/dispersion-nominas-concluidas/dispersion-nominas-concluidas';
+import { DispersionNominasPagos } from './dispersion-nominas/dispersion-nominas-pagos/dispersion-nominas-pagos';
+import { DispersionNominasTrabajadores } from './dispersion-nominas/dispersion-nominas-trabajadores/dispersion-nominas-trabajadores';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -162,6 +168,12 @@ export function HttpLoaderFactory(http: HttpClient) {
     EstadoMovimientosFinancierosAcreeComponent,
     EstadoMovimientosFinancierosDeudorComponent,
     EstadoMovimientosFinancierosProveedorComponent,
+    DispersionNominasGeneral,
+    DispersionNominasPendientes,
+    DispersionNominasLiberadas,
+    DispersionNominasConcluidas,
+    DispersionNominasPagos,
+    DispersionNominasTrabajadores,
   ],
   imports: [
     //BrowserModule,

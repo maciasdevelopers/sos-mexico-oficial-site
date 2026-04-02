@@ -410,9 +410,8 @@ export class IsnRegistroComponent implements OnInit {
 
   get validate_reporteISN_registro(): Boolean {
     const validaFechaContabilizacion = this.modelNominaImp.fecha_contabilizacion != "" && this.validator.filtroFecha(this.modelNominaImp.fecha_contabilizacion);
-
-    const validaFechaVencimiento = this.modelNominaImp.fecha_vencimiento != "" && this.validator.filtroFecha(this.modelNominaImp.fecha_vencimiento);
     const validaFechaPresentacion = this.modelNominaImp.fecha_presentacion != "" && this.validator.filtroFecha(this.modelNominaImp.fecha_presentacion);
+    const validaFechaVencimiento = this.modelNominaImp.fecha_vencimiento != "" && this.validator.filtroFecha(this.modelNominaImp.fecha_vencimiento);
 
     const entFed = this.fed_catalogo_activo.find((row: any) => row.fed_est_mun_token === this.modelNominaImp.estado);
     const validaEstado = this.modelNominaImp.estado != '' && typeof entFed !== 'undefined';
@@ -435,7 +434,7 @@ export class IsnRegistroComponent implements OnInit {
     const validaComplementariasImpuestoACargo = this.modelNominaImp.tipo_declaracion == 'normal' || (this.modelNominaImp.tipo_declaracion == 'comple' && complemenImpuestoACargo);
 
     //impuesto_actualizado
-    const validaImpuestoActualizado = this.modelNominaImp.impuesto_actualizado > 0 && this.validator.filtroNum(this.modelNominaImp.impuesto_actualizado);
+    const validaImpuestoActualizado = this.modelNominaImp.impuesto_actualizado >= 0 && this.validator.filtroNum(this.modelNominaImp.impuesto_actualizado);
 
     //impuesto_descuento
     const validaImpuestoDescuento = this.modelNominaImp.impuesto_descuento != '' && (this.modelNominaImp.impuesto_descuento == '0.00' || this.modelNominaImp.impuesto_descuento != '0.00') && this.validator.filtroNum(this.modelNominaImp.impuesto_descuento);

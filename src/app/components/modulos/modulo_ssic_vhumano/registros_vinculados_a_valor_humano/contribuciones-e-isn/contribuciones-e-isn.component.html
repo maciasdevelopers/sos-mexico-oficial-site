@@ -40,7 +40,9 @@
 
 <!--ISN (Impuestos sobre la nómina)-->
 <p-dialog header="Declaraci&oacute;n de impuestos sobre la n&oacute;mina" [(visible)]="modal_registro_declaracion_isn" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <vhum_impuesto_sobre_nomina_registro></vhum_impuesto_sobre_nomina_registro>
+	@if (modal_registro_declaracion_isn) {
+		<vhum_impuesto_sobre_nomina_registro></vhum_impuesto_sobre_nomina_registro>
+	}
 </p-dialog>
 
 <!--DASS (Aportaciones de Seguridad Social)-->

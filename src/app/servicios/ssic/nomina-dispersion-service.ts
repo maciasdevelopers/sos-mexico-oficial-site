@@ -23,8 +23,6 @@ export class NominaDispersionService {
 
 //general
   lista_general_ordenes_dispersion(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
-    let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
-    console.log(json);
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
     return this.httpClient.post(this.url+'finanzas_orden_dispersion_lista_general',data).pipe(
       catchError(this.handlerError)
@@ -36,27 +34,25 @@ export class NominaDispersionService {
     let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
     console.log(json);
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-    return this.httpClient.post(this.url+'finanzas_orden_dispersion_lista_pendientes_mes',data).pipe(
+    return this.httpClient.post(this.url+'finanzas_orden_dispersion_lista_pendientes',data).pipe(
       catchError(this.handlerError)
     );
   }
 
-//liberedas
+//liberadas
   lista_liberadas_ordenes_dispersion(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
-    let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
-    console.log(json);
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-    return this.httpClient.post(this.url+'finanzas_orden_dispersion_lista_liberadas_mes',data).pipe(
+    return this.httpClient.post(this.url+'finanzas_orden_dispersion_lista_liberadas',data).pipe(
       catchError(this.handlerError)
     );
   }
 
-//liberedas
+//concluidas
   lista_concluidas_ordenes_dispersion(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
     let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
     console.log(json);
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-    return this.httpClient.post(this.url+'finanzas_orden_dispersion_lista_concluidas_mes',data).pipe(
+    return this.httpClient.post(this.url+'finanzas_orden_dispersion_lista_concluidas',data).pipe(
       catchError(this.handlerError)
     );
   }
