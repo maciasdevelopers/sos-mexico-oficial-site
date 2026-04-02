@@ -160,6 +160,12 @@ export class OrdenPagoService {
     );
   }
 
+  desgloseNominaPagoRealizado(pago_realizado:any):Observable<any>{
+    let data = {"pago_realizado":pago_realizado};
+    return this.httpClient.post(this.url+'finanzas_orden_dispersion_desglose_pago_nomina',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   confirmaPagoSimpleOLD(
     order_importe:any,
     saldo_a_favor:any,

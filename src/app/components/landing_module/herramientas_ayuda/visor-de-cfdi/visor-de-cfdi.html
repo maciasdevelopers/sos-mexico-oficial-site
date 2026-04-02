@@ -19,7 +19,7 @@
           @for (comp of dataCFDI_comprobante_obj | keyvalue: keepOrder; track $index) {
             <div [ngClass]="comp.key === 'sello' || comp.key === 'certificado' ? 'explain explain_column' : 'col-12 explain'">
               <h6 class="title">{{ formatLabel($any(comp.key)) }}</h6>
-              <h6 class="content" [attr.style]="comp.key === 'sello' || comp.key === 'certificado' ? 'text-align: justify;word-wrap: break-word;max-width: 100%;' : ''">{{ comp.value }}</h6>
+              <h6 class="content" [attr.style]="comp.key === 'sello' || comp.key === 'certificado' ? 'text-align: justify;word-wrap: break-word;max-width: 100%;' : ''"> {{ comp.value }}</h6>
             </div>
           }
         </div>
@@ -100,14 +100,14 @@
                       [attr.disabled]="!activaBotonRetencionesEnabled(conceptList) ? true : null"
                       [attr.aria-disabled]="!activaBotonRetencionesEnabled(conceptList) ? true : null"
                       (click)="activaBotonRetencionesEnabled(conceptList) && verConceptoXMLRetenciones(conceptList);">
-                      <i class="fa-solid" [ngClass]="activaBotonRetencionesIcono(conceptList)"></i>
+                      <i class="fa-solid" style="color:white!important;" [ngClass]="activaBotonRetencionesIcono(conceptList)"></i>
                     </a>
                     <p-dialog header="Retenciones" [(visible)]="conceptList.articulo_retenciones_modal" [attr.position]="'bottom'" [modal]="true" [style]="{ width: '50rem' }" 
                       [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
                       <div class="col-12 row">
                         <div class="col-12">
                           <p-table #impRetListOne [value]="conceptList.retenciones" dataKey="id" [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" responsiveLayout="stack"
-                            [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe','impuesto_relacion_nombre']" [expandedRowKeys]="conceptList.expandedRowsRetenciones" rowExpandMode="single">
+                            [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe','impuesto_relacion_nombre']">
                             <ng-template #caption>
                               <div class="flex">
                                 <p-iconfield iconPosition="left" class="ml-auto">
@@ -165,7 +165,7 @@
                       [attr.disabled]="!activaBotonTrasladosEnabled(conceptList) ? true : null"
                       [attr.aria-disabled]="!activaBotonTrasladosEnabled(conceptList) ? true : null"
                       (click)="activaBotonTrasladosEnabled(conceptList) && verConceptoXMLTraslados(conceptList);">
-                      <i class="fa-solid" [ngClass]="activaBotonTrasladosIcono(conceptList)"></i>
+                      <i class="fa-solid" style="color:white!important;" [ngClass]="activaBotonTrasladosIcono(conceptList)"></i>
                     </a>
                     <p-dialog header="Traslados" [(visible)]="conceptList.articulo_traslados_modal" [attr.position]="'bottom'"
                       [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">

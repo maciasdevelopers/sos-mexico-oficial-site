@@ -91,12 +91,16 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
   }
 
   pagos_realizados_desglose(token_pagos: any) {
-    this.ordenPago.desglosePagoRealizado(token_pagos).subscribe(
+    this.ordenPago.desgloseNominaPagoRealizado(token_pagos).subscribe(
       response => {
         if (response.status == 'success') {
           console.log(response);
           this.pago_desglose_ver = true;
           this.pago_desglose_info = response.pagos_realizados;
+          this.pago_desglose_info.forEach((pay:any) => {
+            pay.ordenes_relacionadas_lista = pay.ordenes_relacionadas_lista.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
+          });
+          //ordenes_relacionadas_lista  response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
         }
         if (response.status == 'error') {
           let translate_response = this.translate.instant(response.message);

@@ -13,11 +13,9 @@ import numeral from 'numeral';
   templateUrl: './visor-de-cfdi.html',
   styleUrls: [
     '../../../../styles/landing.css',
-    '../../../../styles/parallax.css',
-    '../../../../styles/images.css',
-    '../../../../styles/cards.css',
     '../../../../styles/input_group.css',
-    '../../../../styles/switches.css',
+    '../../../../styles/buttons.css',
+    '../../../../styles/encabezados.css',
     '../../../../styles/explain.css',
     '../../../../styles/listas_ps.css',
     '../../../../styles/page_landing_index.css',
@@ -111,7 +109,7 @@ export class VisorDeCfdi implements OnInit {
     this.monedasCatalogoApi();
 
     this.dataCFDIBuscarConcepto = ['num_lista', 'NoIdentificacion', 'ObjetoImp', 'ClaveProdServ', 'Cantidad', 'ClaveUnidad', 'Unidad', 'Descripcion', 'ValorUnitario', 'Descuento',
-      'Importe', 'TotalRetenciones', 'TotalTraslados', 'Subtotal', 'Impuestos', 'articulo_retenciones_modal', 'retenciones', 'expandedRowsRetenciones', 'retenciones_llenadas',
+      'Importe', 'TotalRetenciones', 'TotalTraslados', 'Subtotal', 'Impuestos', 'articulo_retenciones_modal', 'retenciones', 'expandedRowsRetenciones',
       'articulo_traslados_modal', 'traslados', 'expandedRowsTraslados', 'traslados_llenados', 'articulo_homologado_iva', 'articulo_guardar_tkn', 'articulo_guardar_identificador',
       'articulo_homologado_comprobacion', 'articulo_homologado_ventana_registro', 'articulo_homologado_registro_tipo', 'articulo_homologado_token', 'articulo_homologado_view',
       'articulo_homologado_nombre', 'articulo_homologado_logotipo', 'articulo_homologado_clasificacion', 'articulo_homologado_identificador', 'articulo_homologado_serie_bool',
@@ -244,7 +242,7 @@ export class VisorDeCfdi implements OnInit {
 
       const generales_cfdi_validacion = this.dataCFDI_complemento_UUID && this.dataCFDI_emisor_Rfc && this.dataCFDI_receptor_Rfc && this.dataCFDI_comprobante_Total;
       if (!generales_cfdi_validacion) {
-        this.disparaErrorLocal(objeto, 'Faltan datos para validar el CFDI en el SAT 001.');
+        this.disparaErrorLocal(objeto, 'Faltan datos para validar el CFDI en el SAT.');
         return;
       }
       const total = parseFloat(this.dataCFDI_comprobante_Total).toFixed(6);
@@ -253,7 +251,6 @@ export class VisorDeCfdi implements OnInit {
 
       this.cfdiServ.visorCfdiEstadoXmlIngresos(this.dataCFDI_complemento_UUID, this.dataCFDI_emisor_Rfc, this.dataCFDI_receptor_Rfc, total).subscribe(
         response => {
-          console.log(response);
           const valida_resp_estado = response.status == 'success' && response.estado == 'Vigente' && (this.dataCFDI_comprobante_TipoComprobante == "I" || this.dataCFDI_comprobante_TipoComprobante == "E");
           if (!valida_resp_estado) {
             this.disparaErrorLocal(objeto, 'Faltan datos para validar el CFDI en el SAT.');
@@ -362,37 +359,40 @@ export class VisorDeCfdi implements OnInit {
           });
         });
       }
+      console.log(list_traslados);
 
       var descuentoPartida = cChild.getAttribute("Descuento") || 0;
       const cfdiSubtotal = parseFloat(cChild.getAttribute("Importe")) - parseFloat(descuentoPartida) + parseFloat(total_traslados.toString()) - parseFloat(total_retenciones.toString());
       return {
         num_lista: index + 1,
-        NoIdentificacion: cChild.getAttribute("NoIdentificacion") || "",
-        ObjetoImp: cChild.getAttribute("ObjetoImp") || "",
-        ClaveProdServ: cChild.getAttribute("ClaveProdServ") || "",
-        Cantidad: cChild.getAttribute("Cantidad") || 0,
-        ClaveUnidad: cChild.getAttribute("ClaveUnidad") || "",
-        Unidad: cChild.getAttribute("Unidad") || "",
         Descripcion: cChild.getAttribute("Descripcion") || "",
-
+        Unidad: cChild.getAttribute("Unidad") || "",
+        ClaveProdServ: cChild.getAttribute("ClaveProdServ") || "",
         ValorUnitario: numeral(cChild.getAttribute("ValorUnitario") || 0).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)),
+        Cantidad: cChild.getAttribute("Cantidad") || 0,
         Descuento: numeral(descuentoPartida).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)),
         Importe: numeral(parseFloat(cChild.getAttribute("Importe")) - parseFloat(descuentoPartida)).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)),
         TotalRetenciones: numeral(total_retenciones).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)),
+        articulo_retenciones_modal: false,
+        retenciones: list_retenciones,
         TotalTraslados: numeral(total_traslados).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)),
+        articulo_traslados_modal: false,
+        traslados: list_traslados,
         Subtotal: numeral(cfdiSubtotal).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)),
+
+        NoIdentificacion: cChild.getAttribute("NoIdentificacion") || "",
+        ObjetoImp: cChild.getAttribute("ObjetoImp") || "",
+        ClaveUnidad: cChild.getAttribute("ClaveUnidad") || "",
+
         //impuestos
         Impuestos: list_impuestos,
         //retenciones
-        articulo_retenciones_modal: false,
-        retenciones: list_retenciones,
-        expandedRowsRetenciones: expandRowsRetenciones,
-        retenciones_llenadas: false,
         //traslados
-        articulo_traslados_modal: false,
-        traslados: list_traslados,
-        expandedRowsTraslados: expandRowsTraslados,
-        traslados_llenados: false,
+        
+        //retenciones_llenadas: false,
+        //traslados_llenados: false,
+        //expandedRowsRetenciones: expandRowsRetenciones,
+        //expandedRowsTraslados: expandRowsTraslados,
         //iva
         articulo_homologado_iva: "",
         //Articulo para guardar
@@ -576,35 +576,27 @@ export class VisorDeCfdi implements OnInit {
     this.compra_total = numeral(total).format(formato);
   }
 
-  activaBotonRetencionesClass(row_cfdi_concept: any) {
+    activaBotonRetencionesClass(row_cfdi_concept: any) {
     var clase = "";
-    if (this.dataEmisor.length == 0 || row_cfdi_concept.articulo_homologado_identificador == '' || row_cfdi_concept.retenciones.length == 0) {
-      clase = "bg-blue-600 disabled";
+    if (this.dataEmisor.length > 0 && row_cfdi_concept.retenciones.length > 0) {
+      clase = "bg-blue-600";
     } else {
-      if (!row_cfdi_concept.retenciones_llenadas) {
-        clase = "bg-blue-600";
-      } else {
-        clase = "text-bg-success rounded-3";
-      }
+      clase = "bg-blue-600 disabled";
     }
     return clase;
   }
 
   activaBotonRetencionesEnabled(row_cfdi_concept: any) {
-    const valida_abre_tras = this.dataEmisor.length > 0 && row_cfdi_concept.articulo_homologado_identificador != '' || row_cfdi_concept.retenciones.length > 0;
+    const valida_abre_tras = this.dataEmisor.length > 0 && row_cfdi_concept.retenciones.length > 0;
     return valida_abre_tras;
   }
 
   activaBotonRetencionesIcono(row_cfdi_concept: any) {
     var clase = "";
-    if (this.dataEmisor.length == 0 || row_cfdi_concept.retenciones.length == 0) {
-      clase = "fa-ban";
+    if (this.dataEmisor.length > 0 && row_cfdi_concept.retenciones.length > 0) {
+      clase = "fa-eye";
     } else {
-      if (!row_cfdi_concept.retenciones_llenadas) {
-        clase = "fa-eye";
-      } else {
-        clase = "fa-check-double";
-      }
+      clase = "fa-ban";
     }
     return clase;
   }
@@ -613,35 +605,31 @@ export class VisorDeCfdi implements OnInit {
     row_cfdi_concept.articulo_retenciones_modal = !row_cfdi_concept.articulo_retenciones_modal ? true : false;
   }
 
+
   activaBotonTrasladosClass(row_cfdi_concept: any) {
     var clase = "";
-    if (this.dataEmisor.length == 0 || row_cfdi_concept.articulo_homologado_identificador == '' || row_cfdi_concept.traslados.length == 0) {
-      clase = "bg-blue-600 disabled";
+    const emi_vacio = Object.keys(this.dataCFDIEmisor_obj).length > 0;
+    if (emi_vacio && row_cfdi_concept.traslados.length > 0) {
+      clase = "bg-blue-600";
     } else {
-      if (!row_cfdi_concept.traslados_llenados) {
-        clase = "bg-blue-600";
-      } else {
-        clase = "text-bg-success rounded-3";
-      }
+      clase = "bg-blue-600 disabled";
     }
     return clase;
   }
 
   activaBotonTrasladosEnabled(row_cfdi_concept: any) {
-    const valida_abre_tras = this.dataEmisor.length > 0 && row_cfdi_concept.articulo_homologado_identificador != '' || row_cfdi_concept.traslados.length > 0;
+    const emi_vacio = Object.keys(this.dataCFDIEmisor_obj).length > 0;
+    const valida_abre_tras = emi_vacio && row_cfdi_concept.traslados.length > 0;
     return valida_abre_tras;
   }
 
   activaBotonTrasladosIcono(row_cfdi_concept: any) {
     var clase = "";
-    if (this.dataEmisor.length == 0 || row_cfdi_concept.traslados.length == 0) {
-      clase = "fa-ban";
+    const emi_vacio = Object.keys(this.dataCFDIEmisor_obj).length > 0;
+    if (emi_vacio && row_cfdi_concept.traslados.length > 0) {
+      clase = "fa-eye";
     } else {
-      if (!row_cfdi_concept.traslados_llenados) {
-        clase = "fa-eye";
-      } else {
-        clase = "fa-check-double";
-      }
+      clase = "fa-ban";
     }
     return clase;
   }

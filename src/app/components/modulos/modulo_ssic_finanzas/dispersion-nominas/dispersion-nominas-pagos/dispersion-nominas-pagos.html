@@ -195,6 +195,7 @@
               </a>
             </td>
             <td>{{lPay.folio_ordenPago}}</td>
+            <td>{{lPay.fecha_contabilizacion_ordenPago}}</td>
             <td>{{lPay.factura_relacionada_string}}</td>
             <td>{{lPay.autorizacion_pay_text}}</td>
             <td>{{lPay.fecha_autorizacion_pay}}</td>
@@ -217,6 +218,49 @@
       </p-table>
     </div>
   
+    <div class="col-12">
+      <div class="col-12 explain">
+        <h6 class="title">Dispersione de n&oacute;mina</h6>
+      </div>
+      <p-table #payDispersionesLista [value]="info_pago.dispersiones_lista"
+        [globalFilterFields]="['folio_dispersion','monto','empleado_referenciado']" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+        [rowsPerPageOptions]="[10,20,30,50,100]">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="payDispersionesLista.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th pResizableColumn pSortableColumn="folio_dispersion">Folio&nbsp;<p-sortIcon field="folio_dispersion" /></th>
+            <th pResizableColumn pSortableColumn="empleado_referenciado">{{'employ' | translate}}&nbsp;<p-sortIcon field="empleado_referenciado" /></th>
+            <th pResizableColumn pSortableColumn="monto">Monto&nbsp;<p-sortIcon field="monto" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-lPay>
+          <tr>
+            <td>{{lPay.folio_dispersion}}</td>
+            <td class="name">{{lPay.empleado_referenciado}}</td>
+            <td class="td_importes">{{lPay.monto}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="9" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+
     <div class="col-12">
       <div class="col-12 explain">
         <h6 class="title">Movimientos de pago</h6>
