@@ -238,14 +238,16 @@
           <tr>
             <th pResizableColumn pSortableColumn="folio_dispersion">Folio&nbsp;<p-sortIcon field="folio_dispersion" /></th>
             <th pResizableColumn pSortableColumn="empleado_referenciado">{{'employ' | translate}}&nbsp;<p-sortIcon field="empleado_referenciado" /></th>
-            <th pResizableColumn pSortableColumn="monto">Monto&nbsp;<p-sortIcon field="monto" /></th>
+            <th pResizableColumn pSortableColumn="monto_aplicado">Pago aplicado&nbsp;<p-sortIcon field="monto_aplicado" /></th>
+            <th pResizableColumn pSortableColumn="monto_restante">Pago restante&nbsp;<p-sortIcon field="monto_restante" /></th>
           </tr>
         </ng-template>
         <ng-template #body let-lPay>
           <tr>
             <td>{{lPay.folio_dispersion}}</td>
             <td class="name">{{lPay.empleado_referenciado}}</td>
-            <td class="td_importes">{{lPay.monto}}</td>
+            <td class="td_importes">{{lPay.monto_aplicado}}</td>
+            <td class="td_importes">{{lPay.monto_restante}}</td>
           </tr>
         </ng-template>
         <ng-template pTemplate="emptymessage">
