@@ -7,6 +7,8 @@ import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
 import { Subject } from 'rxjs';
+import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 
 @Component({
   selector: 'fnzs_dispersion_nominas_pagos',
@@ -48,7 +50,8 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
   vista_pagos_done: string = "por_folio";
   search_pagos_done: any = [];
   list_pagos_done_general: any = [];
-  expandedRowsPagosDone: { [s: string]: boolean } = {};
+  indicadorDisperNomOrdPagos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoPagosOrd: Date[] | undefined;
   pago_desglose_info: any = [];
   public pago_desglose_ver: boolean = false;
 
@@ -60,6 +63,8 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
     private translate: TranslateService,
     private sentinela: SentinelArkManager,
     private servXlsx: DescargaExcel,
+    private validator: ValidatorServService,
+    private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef
   ) {
     translate.setDefaultLang('en');
@@ -68,7 +73,7 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.lista_nomina_pagos_realizados();
+    this.getRespuestaOrdSeccionModule();
     this.search_pagos_done = ['token_pagos', 'folio_pagos', 'fecha_contabilizacion', 'pago_cancelado', 'pago_folio_cancelacion', 'pago_fecha_cancelacion', 'pago_fecha_contabilizacion_cancelacion', 'monto_pago',
       'monto_pago_format', 'monto_pago_resultant', 'observacionesPago', 'tipo_cambio', 'tipo_cambio_format', 'p_moneda', 'forma_pago_pago', 'forma_metodo_pago_cfdi', 'destino', 'tercero_token', 'tercero_folio', 'tercero_name',
       'tercero_comercial_name', 'financeadoa_token', 'financeadoa_folio', 'financeadoa_name', 'financeadoa_comercial_name', 'concepto', 'personal_pago_token', 'personal_pago_folio', 'personal_pago_name', 'pago_autorizado',
@@ -76,18 +81,59 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
       'orden_factura_relacionada_string', 'desglose_pagos_medio', 'medio_pago_vinculado', 'doc_anterior_folio', 'doc_anterior_fecha_contabilizacion'];
   }
 
-  lista_nomina_pagos_realizados() {
-    this.ordenDisper.lista_general_ordenes_pagosMes().subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response);
-          this.list_pagos_done_general = response.lista_pagos_general;
+  getRespuestaOrdSeccionModule() {
+    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "seccion_orden_disper_pagos_done") {
+          console.log(mensaje);
+          if (this.list_pagos_done_general.length === 0) this.lista_nomina_pagos_realizados('hoy');
         }
-      },
-      error => {
-        console.log(error);
       }
     );
+  }
+
+  lista_nomina_pagos_realizados(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorDisperNomOrdPagos = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+    
+    if (filtro == 'otras_fechas') {
+      var pag_dispersion_otras_fechas = document.getElementById("pag_dispersion_otras_fechas");
+      if (this.rangoPeriodoPagosOrd && this.rangoPeriodoPagosOrd[1]) {
+        const fechaInicio = this.rangoPeriodoPagosOrd[0];
+        const fechaFin = this.rangoPeriodoPagosOrd[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(pag_dispersion_otras_fechas);
+        } else {
+          this.validator.errorInputRow(pag_dispersion_otras_fechas);
+        }
+      } else {
+        this.validator.errorInputRow(pag_dispersion_otras_fechas);
+      }
+    }
+
+    this.ordenDisper.lista_general_ordenes_pagos(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaPagos(response),
+      error: (err) => this.manejarErrorPagos(err)
+    });
+  }
+
+  private procesarRespuestaPagos(response: any) {
+    if (response.status === 'success') {
+      this.list_pagos_done_general = response.lista_pagos_general;
+      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+    } else {
+      this.list_pagos_done_general = []; // O manejar mensaje de "sin datos"
+    }
+  }
+
+  private manejarErrorPagos(error: any) {
+    console.error('Error al cargar pagos realizados:', error);
+    this.list_pagos_done_general = [];
   }
 
   pagos_realizados_desglose(token_pagos: any) {

@@ -8,6 +8,7 @@ import { Router } from '@angular/router';
 //import { getMessaging, getToken, onMessage } from "firebase/messaging";
 //const messaging = getMessaging();
 import { Subject, takeUntil } from 'rxjs';
+import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'app-dispersion-nominas',
@@ -51,6 +52,7 @@ export class DispersionNominasComponent implements OnInit {
     private translate: TranslateService,
     private navSupServ: ServNavSuperiorService,
     private routerr: Router,
+    private relInterna: ComunicacionInternaService,
     private sentinela: SentinelArkManager
   ) {
     this.translate.setDefaultLang('en');
@@ -78,8 +80,21 @@ export class DispersionNominasComponent implements OnInit {
     );*/
   }
 
-  //ngOnDestroy() {
-  //  this.destruir$.next();
-  //  this.destruir$.complete();
-  //}
+  cambioDeSeccion(tabIndex: string | number){
+    const index_tabla = tabIndex.toString();
+    switch (index_tabla) {
+      case '1': this.relInterna.mensajeOrdSeccionModule('seccion_orden_disper_pendientes'); break;
+      case '2': this.relInterna.mensajeOrdSeccionModule('seccion_orden_disper_liberadas'); break;
+      case '3': this.relInterna.mensajeOrdSeccionModule('seccion_orden_disper_concluidas'); break;
+      case '4': this.relInterna.mensajeOrdSeccionModule('seccion_orden_disper_pagos_done'); break;
+      case '5': this.relInterna.mensajeOrdSeccionModule('seccion_orden_disper_trabajadores'); break;
+      default:
+        break;
+    }
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
+  }
 }

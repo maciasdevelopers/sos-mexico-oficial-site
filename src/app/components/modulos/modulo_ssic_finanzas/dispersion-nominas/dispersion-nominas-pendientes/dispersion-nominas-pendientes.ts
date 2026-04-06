@@ -8,6 +8,7 @@ import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.servi
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import Swal from 'sweetalert2';
+import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'fnzs_dispersion_nominas_pendientes',
@@ -47,7 +48,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
 
   searchPagoPendientes: any = [];
   ordenes_disper_pendientes: any = [];
-  indicadorOrdPend:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  indicadorDisperNomOrdPend:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoNomPendOrd: Date[] | undefined;
 
   private destruir$ = new Subject<void>();
@@ -59,6 +60,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
     private translate: TranslateService,
     private sentinela: SentinelArkManager,
     private servXlsx: DescargaExcel,
+    private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef
   ) {
     translate.setDefaultLang('en');
@@ -67,7 +69,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.lista_dispersion_pend('hoy');
+    this.getRespuestaOrdSeccionModule();
     this.searchPagoPendientes = ['id', 'token_ordenPago', 'folio_ordenPago', 'fecha_contabilizacion_doc_anterior', 'fecha_contabilizacion_orden_pago', 'fecha_registro', 'orden_bloqueada', 'autorizacion_pay', 'fecha_autorizacion_pay',
       'factura_relacionada_typo', 'factura_relacionada_token', 'factura_relacionada_string', 'orden_emisor_emp', 'orden_emisor_personal_token', 'orden_emisor_personal_folio', 'orden_emisor_personal_nombre',
       'orden_emisor_personal_nombre_comercial', 'importe_total_inicial_simple', 'orden_moneda_inicial_name', 'importe_total_inicial', 'importe_autorizado_inicial_simple', 'orden_moneda_inicial_autorizada_tkn',
@@ -75,12 +77,43 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
       'importe_por_pagar', 'debe_simple', 'debe_format', 'pago_anticipado', 'status_pago', 'status_pago_date', 'empresa', 'comprador', 'open_inside', 'detail_orden', 'autorizacion_proceso', 'lista_pagos_realizados'];
   }
 
+  getRespuestaOrdSeccionModule() {
+    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "seccion_orden_disper_pendientes") {
+          console.log(mensaje);
+          if (this.ordenes_disper_pendientes.length === 0) this.lista_dispersion_pend('hoy');
+        }
+      }
+    );
+  }
+
+  getRespuestaOrdAuthChange() {
+    this.relInterna.mensajeOrdAuthChange$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "orden_modificada_auth") {
+          this.recargar_lista_dispersion_pend();
+        }
+      }
+    );
+  }
+
+  getRespuestaAcreedoresMovimientos() {
+    this.relInterna.mensajeVHNominaRegistro$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "nomina_registrada") {
+          this.recargar_lista_dispersion_pend();
+        }
+      }
+    );
+  }
+
   recargar_lista_dispersion_pend() {
-    this.lista_dispersion_pend(this.indicadorOrdPend);
+    this.lista_dispersion_pend(this.indicadorDisperNomOrdPend);
   }
 
   lista_dispersion_pend(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
-    this.indicadorOrdPend = filtro;
+    this.indicadorDisperNomOrdPend = filtro;
     let periodo_inicio = '';
     let periodo_fin = '';
 

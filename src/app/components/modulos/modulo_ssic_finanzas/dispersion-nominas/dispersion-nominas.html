@@ -15,8 +15,7 @@
             </div>
             <div class="col-12 col-sm-9 col-md-9 col-lg-10 col-xl-10 col-xxl-10"></div>
           </div>
-
-          <p-tabs value="0" scrollable>
+          <p-tabs value="0" (valueChange)="cambioDeSeccion($event)" scrollable>
             <p-tablist>
               <p-tab value="0">{{'list_general' | translate}}</p-tab>
               <p-tab value="1">{{'list_pend' | translate}}</p-tab>

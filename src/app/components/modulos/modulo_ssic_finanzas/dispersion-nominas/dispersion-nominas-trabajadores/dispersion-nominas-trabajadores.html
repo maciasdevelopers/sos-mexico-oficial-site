@@ -3,11 +3,39 @@
   [rowsPerPageOptions]="[10,20,30,50,100]"
   [globalFilterFields]="['folio_empleado','paterno','materno','nombres','rfc','nomina','pagado','deuda']">
   <ng-template #caption>
-    <div class="flex">
+    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+      <a class="btn btn_extend" [ngClass]="indicadorDisperOrdTrabajadores == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_catalogo_trabajadores('hoy');">
+        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+      </a>
+      <a class="btn btn_extend" [ngClass]="indicadorDisperOrdTrabajadores == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_catalogo_trabajadores('esta_semana');">
+        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+      </a>
+      <a class="btn btn_extend" [ngClass]="indicadorDisperOrdTrabajadores == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_catalogo_trabajadores('este_mes');">
+        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+      </a>
+      <a class="btn btn_extend" [ngClass]="indicadorDisperOrdTrabajadores == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_catalogo_trabajadores('mes_anterior');">
+        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+      </a>
+      <a id="menuDropDispNominaTrabajadores" class="btn btn_extend"
+        [ngClass]="indicadorDisperOrdTrabajadores == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+      </a>
+      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDispNominaTrabajadores" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+        <div class="col-12 input-group">
+          <label for="trabajadores_dispersion_otras_fechas" class="activeInput">Periodo de fechas</label>
+          <p-datepicker id="trabajadores_dispersion_otras_fechas" name="trabajadores_dispersion_otras_fechas" [(ngModel)]="rangoPeriodoDisperOrdTrabajadores" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range" 
+            (onSelect)="lista_catalogo_trabajadores('otras_fechas');" />
+        </div>
+      </div>
+      <a class="btn btn_extend" [ngClass]="indicadorDisperOrdTrabajadores == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_catalogo_trabajadores('all_partidas');">
+        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+      </a>
+      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
+        descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+      </a>
       <p-iconfield iconPosition="left" class="ml-auto">
         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-        <input pInputText type="text"
-          (input)="empleadosCat.filterGlobal($event.target.value, 'contains')"
+        <input pInputText type="text" (input)="empleadosCat.filterGlobal($event.target.value, 'contains')"
           placeholder="{{'bus_car' | translate}}" />
       </p-iconfield>
     </div>

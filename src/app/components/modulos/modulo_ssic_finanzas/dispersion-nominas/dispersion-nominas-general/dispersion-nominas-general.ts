@@ -47,8 +47,8 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
 
   searchPagoGeneral: any = [];
   ordenes_disper_general: any = [];
-  indicadorOrdGral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
-  rangoPeriodoNomOrd: Date[] | undefined;
+  indicadorDisperNomOrdGral: 'hoy' | 'esta_semana' | 'este_mes' | 'mes_anterior' | 'otras_fechas' | 'all_partidas' = 'hoy';
+  rangoPeriodoNomGralOrd: Date[] | undefined;
 
   private destruir$ = new Subject<void>();
 
@@ -71,24 +71,24 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
       'orden_emisor_personal_nombre_comercial', 'orden_emisor_emp', 'autorizacion_pay_text', 'fecha_autorizacion_pay', 'pago_anticipado', 'status_pago', 'status_pago_date', 'pago_realizado_folio', 'pago_realizado_fecha_contabilizacion',
       'pago_realizado_proveedor_name', 'pago_realizado_acreedor_name', 'pago_realizado_forma_pago_vinculada', 'pago_realizado_forma_metodo_pago_cfdi', 'pago_realizado_monto', 'pago_realizado_tipo_cambio', 'pago_realizado_observaciones',
       'importe_total_inicial', 'importe_autorizado_inicial_format', 'importe_autorizado_final', 'debe_format'];
-      
+
     this.lista_gral_dispersion('hoy');
   }
 
   recargar_lista_gral_dispersion() {
-    this.lista_gral_dispersion(this.indicadorOrdGral);
+    this.lista_gral_dispersion(this.indicadorDisperNomOrdGral);
   }
 
-  lista_gral_dispersion(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
-    this.indicadorOrdGral = filtro;
+  lista_gral_dispersion(filtro: 'hoy' | 'esta_semana' | 'este_mes' | 'mes_anterior' | 'otras_fechas' | 'all_partidas') {
+    this.indicadorDisperNomOrdGral = filtro;
     let periodo_inicio = '';
     let periodo_fin = '';
 
     if (filtro == 'otras_fechas') {
       var disper_otras_fechas = document.getElementById("disper_otras_fechas");
-      if (this.rangoPeriodoNomOrd && this.rangoPeriodoNomOrd.length === 2) {
-        const fechaInicio = this.rangoPeriodoNomOrd[0];
-        const fechaFin = this.rangoPeriodoNomOrd[1];
+      if (this.rangoPeriodoNomGralOrd && this.rangoPeriodoNomGralOrd.length === 2) {
+        const fechaInicio = this.rangoPeriodoNomGralOrd[0];
+        const fechaFin = this.rangoPeriodoNomGralOrd[1];
         const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
         const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
         if (validacionInicio && validacionFin) {
@@ -105,7 +105,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
       }
     }
 
-    this.ordenDisper.lista_general_ordenes_dispersion(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+    this.ordenDisper.lista_general_ordenes_dispersion(filtro, periodo_inicio, periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
       next: (response) => this.procesarRespuestaGralDispersion(response),
       error: (err) => this.manejarErrorGralDispersion(err)
     });

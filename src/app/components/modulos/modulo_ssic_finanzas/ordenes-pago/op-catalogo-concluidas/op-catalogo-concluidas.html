@@ -15,10 +15,10 @@
       <a class="btn btn_extend" [ngClass]="indicadorOrdConc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_concluidas('mes_anterior');">
         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
       </a>
-      <a id="menuDropNomPend" class="btn btn_extend" [ngClass]="indicadorOrdConc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+      <a id="menuDropOPConcluidas" class="btn btn_extend" [ngClass]="indicadorOrdConc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
       </a>
-      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropNomPend" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropOPConcluidas" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
         <div class="col-12 input-group">
           <label for="ord_conc_otras_fechas" class="activeInput">Periodo de fechas</label>
           <p-datepicker id="ord_conc_otras_fechas" name="ord_conc_otras_fechas" [(ngModel)]="rangoPeriodoConcOrd" appendTo="body" dateFormat="dd/mm/yy"

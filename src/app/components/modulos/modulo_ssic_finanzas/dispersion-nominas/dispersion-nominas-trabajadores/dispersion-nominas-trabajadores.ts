@@ -6,6 +6,8 @@ import { NominaDispersionService } from '../../../../../servicios/ssic/nomina-di
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { TranslateService } from '@ngx-translate/core';
+import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'fnzs_dispersion_nominas_trabajadores',
@@ -45,6 +47,8 @@ export class DispersionNominasTrabajadores {
 
   //trabajadores
   catalogo_trabajadores_list: any = [];
+  indicadorDisperOrdTrabajadores:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoDisperOrdTrabajadores: Date[] | undefined;
   trabajador_detail: any = [];
   public trabajador_detail_ver: boolean = false;
   search_acreedor_estado_de_cuenta: any = [];
@@ -56,6 +60,8 @@ export class DispersionNominasTrabajadores {
     private translate: TranslateService,
     private sentinela: SentinelArkManager,
     private servXlsx: DescargaExcel,
+    private validator: ValidatorServService,
+    private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef
   ) {
     translate.setDefaultLang('en');
@@ -64,23 +70,66 @@ export class DispersionNominasTrabajadores {
   }
 
   ngOnInit(): void {
-    this.listando_catalogo_trabajadores();
-
+    this.getRespuestaOrdSeccionModule();
     this.search_acreedor_estado_de_cuenta = ['tipo_registro_e_cuenta', 'pago_folio', 'cancelacion_folio', 'movimiento_folio', 'fecha_contabilizacion', 'cancelacion_doc_anterior',
       'forma_pago_vinculada', 'forma_pago_cfdi', 'metodo_pago_cfdi', 'observacionesPago', 'monto_pago', 'tipo_cambio_movimiento', 'estado_cuenta_debe_format', 'estado_cuenta_haber_format',
       'estado_cuenta_saldo_format'];
   }
 
-  //trabajadores
-  listando_catalogo_trabajadores() {
-    this.ordenDisper.catalogoNominaTrabajadores().subscribe(
-      response => {
-        console.log(response);
-        if (response.status == 'success') {
-          this.catalogo_trabajadores_list = response.empleados;
+  getRespuestaOrdSeccionModule() {
+    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "seccion_orden_disper_trabajadores") {
+          console.log(mensaje);
+          if (this.catalogo_trabajadores_list.length === 0) this.lista_catalogo_trabajadores('hoy');
         }
-      }, error => { console.log(error); }
+      }
     );
+  }
+
+  //trabajadores
+  lista_catalogo_trabajadores(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorDisperOrdTrabajadores = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var trabajadores_dispersion_otras_fechas = document.getElementById("trabajadores_dispersion_otras_fechas");
+      if (this.rangoPeriodoDisperOrdTrabajadores && this.rangoPeriodoDisperOrdTrabajadores[1]) {
+        const fechaInicio = this.rangoPeriodoDisperOrdTrabajadores[0];
+        const fechaFin = this.rangoPeriodoDisperOrdTrabajadores[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(trabajadores_dispersion_otras_fechas);
+        } else {
+          this.validator.errorInputRow(trabajadores_dispersion_otras_fechas);
+        }
+      } else {
+        this.validator.errorInputRow(trabajadores_dispersion_otras_fechas);
+      }
+    }
+
+    this.ordenDisper.catalogoNominaTrabajadores(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaTrabajadores(response),
+      error: (err) => this.manejarErrorTrabajadores(err)
+    });
+  }
+
+  private procesarRespuestaTrabajadores(response: any) {
+    if (response.status === 'success') {
+      this.catalogo_trabajadores_list = response.empleados;
+      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+    } else {
+      this.catalogo_trabajadores_list = []; // O manejar mensaje de "sin datos"
+    }
+  }
+
+  private manejarErrorTrabajadores(error: any) {
+    console.error('Error al cargar catálogo de trabajadores:', error);
+    this.catalogo_trabajadores_list = [];
   }
 
   verDetalleEmpleado(token_empleado_vhum: any) {

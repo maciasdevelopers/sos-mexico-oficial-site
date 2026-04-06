@@ -7,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
 import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'fnzs_dispersion_nominas_concluidas',
@@ -46,7 +47,7 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
 
   searchPagoConcluidas: any = [];
   ordenes_disper_concluidas: any = [];
-  indicadorOrdConc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  indicadorDisperNomOrdConc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoNomConcOrd: Date[] | undefined;
 
   pagos_realizados_array: any = [];
@@ -61,6 +62,7 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
     private translate: TranslateService,
     private sentinela: SentinelArkManager,
     private servXlsx: DescargaExcel,
+    private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef
   ) {
     translate.setDefaultLang('en');
@@ -69,7 +71,7 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.lista_dispersion_concluidas('hoy');
+    this.getRespuestaOrdSeccionModule();
 
     this.searchPagoConcluidas = ['id', 'token_ordenPago', 'folio_ordenPago', 'fecha_contabilizacion_doc_anterior', 'fecha_contabilizacion_orden_pago', 'fecha_registro', 'orden_bloqueada', 'autorizacion_pay', 'fecha_autorizacion_pay',
       'factura_relacionada_typo', 'factura_relacionada_token', 'factura_relacionada_string', 'orden_emisor_emp', 'orden_emisor_personal_token', 'orden_emisor_personal_folio', 'orden_emisor_personal_nombre', 'orden_emisor_personal_nombre_comercial',
@@ -78,12 +80,23 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
       'debe_format', 'pago_anticipado', 'status_pago', 'status_pago_date', 'empresa', 'comprador', 'open_inside', 'detail_orden', 'autorizacion_proceso', 'lista_pagos_realizados'];
   }
 
+  getRespuestaOrdSeccionModule() {
+    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "seccion_orden_disper_concluidas") {
+          console.log(mensaje);
+          if (this.ordenes_disper_concluidas.length === 0) this.lista_dispersion_concluidas('hoy');
+        }
+      }
+    );
+  }
+
   recargar_lista_dispersion_concluidas() {
-    this.lista_dispersion_concluidas(this.indicadorOrdConc);
+    this.lista_dispersion_concluidas(this.indicadorDisperNomOrdConc);
   }
 
   lista_dispersion_concluidas(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
-    this.indicadorOrdConc = filtro;
+    this.indicadorDisperNomOrdConc = filtro;
     let periodo_inicio = '';
     let periodo_fin = '';
 

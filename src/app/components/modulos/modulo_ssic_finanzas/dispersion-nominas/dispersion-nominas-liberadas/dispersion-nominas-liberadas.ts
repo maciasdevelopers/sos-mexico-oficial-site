@@ -9,7 +9,6 @@ import { MonederoElectService } from '../../../../../servicios/ssic/monedero-ele
 import { MonedasService } from '../../../../../servicios/monedas.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ServNavSuperiorService } from '../../../../../servicios/ssic/serv-nav-superior.service';
 import { SessionContextService } from '../../../../../servicios/session-context';
 import { Router } from 'express';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
@@ -18,6 +17,7 @@ import { NgForm } from '@angular/forms';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import numeral from 'numeral';
 import Swal from 'sweetalert2';
+import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'fnzs_dispersion_nominas_liberadas',
@@ -57,7 +57,7 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
 
   searchPagoLiberadas: any = [];
   ordenes_disper_liberadas: any = [];
-  indicadorOrdLib:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  indicadorDisperNomOrdLib:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoNomLibOrd: Date[] | undefined;
 
   private destruir$ = new Subject<void>();
@@ -116,6 +116,7 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
     private translate: TranslateService,
     private sentinela: SentinelArkManager,
     private sessionContext: SessionContextService,
+    private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef
   ) {
     translate.setDefaultLang('en');
@@ -124,7 +125,7 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    //this.lista_dispersion_liberadas('hoy');
+    this.getRespuestaOrdSeccionModule();
 
     this.search_cajas_registradas = ['caja_folio', 'caja_alias', 'establecimiento', 'salDoCaja', 'select_for_pagos', 'token_caja'];
     this.search_cuentas_bancarias = ['select_for_pagos', 'folio_cuenta', 'banco_clave', 'banco_nombre_comercial', 'token_cuenta', 'cuenta_bancaria', 'cuenta_view', 'cuenta_time', 'saldo_cuenta_format'];
@@ -139,6 +140,17 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
 
     this.emp_moneda_code = this.sessionContext.empresa_data?.e_moneda_code;
     this.emp_moneda_decimales = this.sessionContext.empresa_data?.e_moneda_decimales;
+  }
+
+  getRespuestaOrdSeccionModule() {
+    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "seccion_orden_disper_liberadas") {
+          console.log(mensaje);
+          if (this.ordenes_disper_liberadas.length === 0) this.lista_dispersion_liberadas('hoy');
+        }
+      }
+    );
   }
 
   showCajasRegistradas() {
@@ -194,11 +206,11 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
   }
 
   recargar_lista_dispersion_liberadas() {
-    this.lista_dispersion_liberadas(this.indicadorOrdLib);
+    this.lista_dispersion_liberadas(this.indicadorDisperNomOrdLib);
   }
 
   lista_dispersion_liberadas(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
-    this.indicadorOrdLib = filtro;
+    this.indicadorDisperNomOrdLib = filtro;
     let periodo_inicio = '';
     let periodo_fin = '';
 
@@ -757,6 +769,7 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
           this.pay_order_observacion,
           this.docsOrdPayAnexos).subscribe(
             response => {
+              console.log(response);
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
                 setTimeout(function () {

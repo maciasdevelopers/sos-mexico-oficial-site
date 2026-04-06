@@ -41,8 +41,8 @@ import { ActFijosService } from '../../../../../servicios/ssic/act-fijos.service
 })
 export class InventariosOrdenesRecepcionComponent implements OnInit{
   //recepción de articulos
-  indicadorOrdenesRecepcion:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
-  rangoPeriodoOrdenesRecepcion: Date[] | undefined;
+  indicadorRecepcionOrdenes:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoRecepcionOrdenes: Date[] | undefined;
   arrayOrdenesRecepcion:any = [];
 
   public desglose_orden_recept_folio:string = "";
@@ -77,8 +77,8 @@ export class InventariosOrdenesRecepcionComponent implements OnInit{
   }
 
   listGeneralReceptCompras(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
-    this.indicadorOrdenesRecepcion = filtro;
-    switch (this.indicadorOrdenesRecepcion) {
+    this.indicadorRecepcionOrdenes = filtro;
+    switch (this.indicadorRecepcionOrdenes) {
       case "este_mes":
         this._comprServ.listaComprasRecepcionOrden().subscribe({
           next: (response) => this.procesar_respuesta_activo(response),
@@ -121,9 +121,9 @@ export class InventariosOrdenesRecepcionComponent implements OnInit{
 
   changeActivosPeriodos(){
     var act_otras_fechas = document.getElementById("act_otras_fechas");
-    if (this.rangoPeriodoOrdenesRecepcion && this.rangoPeriodoOrdenesRecepcion[1]) {
-      const fechaInicio = this.rangoPeriodoOrdenesRecepcion[0];
-      const fechaFin = this.rangoPeriodoOrdenesRecepcion[1];
+    if (this.rangoPeriodoRecepcionOrdenes && this.rangoPeriodoRecepcionOrdenes[1]) {
+      const fechaInicio = this.rangoPeriodoRecepcionOrdenes[0];
+      const fechaFin = this.rangoPeriodoRecepcionOrdenes[1];
       const data_fecha_inicio = fechaInicio.toISOString().split('T')[0];
       const data_fecha_fin = fechaFin.toISOString().split('T')[0];
       const validacionInicio = fechaInicio && this.validator.filtroFecha(data_fecha_inicio);
@@ -533,7 +533,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit{
                 showConfirmButton:false,
                 timer: 3000
               })
-              this.listGeneralReceptCompras(this.indicadorOrdenesRecepcion);
+              this.listGeneralReceptCompras(this.indicadorRecepcionOrdenes);
               if (this.servicios_lista.length > 1) {
                 this.compraDesgloseRecepcionYDevengacion(uuid_orden_recepcion);
               } else {
