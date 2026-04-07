@@ -467,15 +467,10 @@
               </td>
             </tr>
           </ng-template>
-        </p-table>
-        <p-table [value]="ordenes_pago_listaProceso" dataKey="id" [resizableColumns]="true"
-          responsiveLayout="stack"><!--[paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30]" -->
-          <ng-template pTemplate="footer" class="footer_importes">
+          <ng-template pTemplate="footer">
             <tr>
-              <td class="td_importes" colspan="5"><strong class="row">
-                  <div class="col data_totales_cant">Total:&nbsp;${{pay_order_importe != 0 ? calculaTotalPagandoNomina()
-                    : '0.00'}}</div>
-                </strong></td>
+              <td class="td_importes" colspan="4"><strong>Total:</strong></td>
+              <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalPagandoNomina() : '0.00'}}</strong></td>
             </tr>
           </ng-template>
         </p-table>
@@ -598,10 +593,7 @@
             <option value="" disabled selected>{{'bus_car_por' | translate}}</option>
             <option value="por-caja" *ngIf="listaCajasRegistradas.length > 0">por caja</option>
             <option value="por-cuenta-bancaria" *ngIf="listaCuentasBancarias.length > 0">por cuenta bancaria</option>
-            <option value="por-monedero-electronico" *ngIf="listaCuentasMonederoElectronico.length > 0">por monedero
-              electr&oacute;nico</option>
-            <!--<option value="por-anticipos" *ngIf="proveedorAnticipoTotal > 0">por anticipos</option>
-						 <option value="por-saldos" *ngIf="ordenes_pago_listaProceso_prv_saldos_a_favor.length > 0">por saldos</option>-->
+            <option value="por-monedero-electronico" *ngIf="listaCuentasMonederoElectronico.length > 0">por monedero electr&oacute;nico</option>
           </select>
         </div>
       </div>
@@ -865,15 +857,10 @@
               </td>
             </tr>
           </ng-template>
-        </p-table>
-        <p-table [value]="ordenes_pago_listaProceso" dataKey="id" [resizableColumns]="true"
-          responsiveLayout="stack"><!--[paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30]" -->
-          <ng-template pTemplate="footer" class="footer_importes">
+          <ng-template pTemplate="footer">
             <tr>
-              <td class="td_importes" colspan="4"><strong class="row">
-                  <div class="col data_totales_cant">Total:&nbsp;${{pay_order_importe != 0 ?
-                    calculaTotalPagandoEspecieNomina() : '0.00'}}</div>
-                </strong></td>
+              <td class="td_importes" colspan="4"><strong>Total:</strong></td>
+              <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalPagandoEspecieNomina() : '0.00'}}</strong></td>
             </tr>
           </ng-template>
         </p-table>

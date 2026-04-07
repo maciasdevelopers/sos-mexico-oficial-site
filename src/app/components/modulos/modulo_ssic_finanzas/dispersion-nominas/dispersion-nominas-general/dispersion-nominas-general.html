@@ -2,44 +2,32 @@
   showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
   [rowsPerPageOptions]="[10,20,30,50,100]">
   <ng-template #caption>
-    <div class="flex"
-      style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;"
-      ngbDropdown>
-      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'"
-        style="margin-right:5px!important;" (click)="lista_gral_dispersion('hoy');">
+    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_gral_dispersion('hoy');">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
       </a>
       <a class="btn btn_extend"
-        [ngClass]="indicadorDisperNomOrdGral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'"
-        style="margin-right:5px!important;" (click)="lista_gral_dispersion('esta_semana');">
+        [ngClass]="indicadorDisperNomOrdGral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_gral_dispersion('esta_semana');">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'"
-        style="margin-right:5px!important;" (click)="lista_gral_dispersion('este_mes');">
+      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_gral_dispersion('este_mes');">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
       </a>
       <a class="btn btn_extend"
-        [ngClass]="indicadorDisperNomOrdGral == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'"
-        style="margin-right:5px!important;" (click)="lista_gral_dispersion('mes_anterior');">
+        [ngClass]="indicadorDisperNomOrdGral == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_gral_dispersion('mes_anterior');">
         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
       </a>
       <a id="menuDropDispNominaGral" class="btn btn_extend"
-        [ngClass]="indicadorDisperNomOrdGral == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'"
-        style="margin-right:5px!important;" ngbDropdownToggle>
+        [ngClass]="indicadorDisperNomOrdGral == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
       </a>
-      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDispNominaGral"
-        style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDispNominaGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
         <div class="col-12 input-group">
           <label for="disper_otras_fechas" class="activeInput">Periodo de fechas</label>
-          <p-datepicker id="disper_otras_fechas" name="disper_otras_fechas" [(ngModel)]="rangoPeriodoNomGralOrd"
-            appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range"
-            (onSelect)="lista_gral_dispersion('otras_fechas');" />
+          <p-datepicker id="disper_otras_fechas" name="disper_otras_fechas" [(ngModel)]="rangoPeriodoNomGralOrd" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_gral_dispersion('otras_fechas');" />
         </div>
       </div>
-      <a class="btn btn_extend"
-        [ngClass]="indicadorDisperNomOrdGral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'"
-        style="margin-right:5px!important;" (click)="lista_gral_dispersion('all_partidas');">
+      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_gral_dispersion('all_partidas');">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
       <p-iconfield iconPosition="left" class="ml-auto">
@@ -54,56 +42,32 @@
       <th rowspan="2" class="ultimo"></th>
       <th rowspan="2" class="ultimo"></th>
       <th rowspan="2" class="ultimo"></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="folio_ordenPago">folio&nbsp;<p-sortIcon
-          field="folio_ordenPago" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_orden_pago">{{'fecha_cont_pay_order' |
-        translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_orden_pago" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="factura_relacionada_string">{{'doc_ant' |
-        translate}}&nbsp;<p-sortIcon field="factura_relacionada_string" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_doc_anterior">{{'fecha_cont_doc_ant' |
-        translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_doc_anterior" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="orden_emisor_emp">{{'company_name' |
-        translate}}&nbsp;<p-sortIcon field="orden_emisor_emp" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="autorizacion_pay">{{'autho_riza' | translate}}&nbsp;<p-sortIcon
-          field="autorizacion_pay" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="fecha_autorizacion_pay">{{'date_autho_riza' |
-        translate}}&nbsp;<p-sortIcon field="fecha_autorizacion_pay" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="folio_ordenPago">folio&nbsp;<p-sortIcon field="folio_ordenPago" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_orden_pago">{{'fecha_cont_pay_order' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_orden_pago" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="factura_relacionada_string">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="factura_relacionada_string" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_doc_anterior">{{'fecha_cont_doc_ant' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_doc_anterior" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="orden_emisor_emp">{{'company_name' | translate}}&nbsp;<p-sortIcon field="orden_emisor_emp" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="autorizacion_pay">{{'autho_riza' | translate}}&nbsp;<p-sortIcon field="autorizacion_pay" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="fecha_autorizacion_pay">{{'date_autho_riza' | translate}}&nbsp;<p-sortIcon field="fecha_autorizacion_pay" /></th>
       <th colspan="11" pResizableColumn>{{'payed' | translate}}</th>
-      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
-        pSortableColumn="importe_total_inicial">{{'total_refund' | translate}}&nbsp;<p-sortIcon
-          field="importe_total_inicial" /></th>
-      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
-        pSortableColumn="importe_autorizado_inicial_format">{{'total_refund_auth' | translate}}&nbsp;<p-sortIcon
-          field="importe_autorizado_inicial_format" /></th>
-      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn
-        pSortableColumn="importe_autorizado_final">{{'total_refund_auth_converse' | translate}}&nbsp;<p-sortIcon
-          field="importe_autorizado_final" /></th>
-      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="debe_format">
-        DEBE&nbsp;<p-sortIcon field="debe_format" /></th>
+      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_total_inicial">{{'total_refund' | translate}}&nbsp;<p-sortIcon field="importe_total_inicial" /></th>
+      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_inicial_format">{{'total_refund_auth' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_inicial_format" /></th>
+      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_final">{{'total_refund_auth_converse' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_final" /></th>
+      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="debe_format">DEBE&nbsp;<p-sortIcon field="debe_format" /></th>
     </tr>
     <tr>
-      <th pResizableColumn pSortableColumn="pago_anticipado">{{'prepayment' | translate}}&nbsp;<p-sortIcon
-          field="pago_anticipado" /></th>
+      <th pResizableColumn pSortableColumn="pago_anticipado">{{'prepayment' | translate}}&nbsp;<p-sortIcon field="pago_anticipado" /></th>
       <th class="ultimo"></th>
       <th class="noneView"></th>
-      <th pResizableColumn pSortableColumn="pago_realizado_folio">folio&nbsp;<p-sortIcon field="pago_realizado_folio" />
-      </th>
-      <th pResizableColumn pSortableColumn="pago_realizado_fecha_contabilizacion">{{'fecha_cont' |
-        translate}}&nbsp;<p-sortIcon field="pago_realizado_fecha_contabilizacion" /></th>
-      <th pResizableColumn pSortableColumn="pago_realizado_proveedor_name">{{'prov' | translate}}&nbsp;<p-sortIcon
-          field="pago_realizado_proveedor_name" /></th>
-      <th pResizableColumn pSortableColumn="pago_realizado_acreedor_name">{{'acree_name' | translate}}&nbsp;<p-sortIcon
-          field="pago_realizado_acreedor_name" /></th>
-      <th pResizableColumn pSortableColumn="pago_realizado_forma_pago_vinculada">{{'f_pago' |
-        translate}}&nbsp;<p-sortIcon field="pago_realizado_forma_pago_vinculada" /></th>
-      <th pResizableColumn pSortableColumn="pago_realizado_forma_metodo_pago_cfdi">{{'f_m_pago_cfdi' |
-        translate}}&nbsp;<p-sortIcon field="pago_realizado_forma_metodo_pago_cfdi" /></th>
-      <th pResizableColumn pSortableColumn="pago_realizado_monto">{{'total_import' | translate}}&nbsp;<p-sortIcon
-          field="pago_realizado_monto" /></th>
-      <th pResizableColumn pSortableColumn="pago_realizado_tipo_cambio">{{'mon_tipo_cambio' |
-        translate}}&nbsp;<p-sortIcon field="pago_realizado_tipo_cambio" /></th>
-      <th pResizableColumn pSortableColumn="pago_realizado_observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon
-          field="pago_realizado_observaciones" /></th>
+      <th pResizableColumn pSortableColumn="pago_realizado_folio">folio&nbsp;<p-sortIcon field="pago_realizado_folio" /></th>
+      <th pResizableColumn pSortableColumn="pago_realizado_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="pago_realizado_fecha_contabilizacion" /></th>
+      <th pResizableColumn pSortableColumn="pago_realizado_proveedor_name">{{'prov' | translate}}&nbsp;<p-sortIcon field="pago_realizado_proveedor_name" /></th>
+      <th pResizableColumn pSortableColumn="pago_realizado_acreedor_name">{{'acree_name' | translate}}&nbsp;<p-sortIcon field="pago_realizado_acreedor_name" /></th>
+      <th pResizableColumn pSortableColumn="pago_realizado_forma_pago_vinculada">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="pago_realizado_forma_pago_vinculada" /></th>
+      <th pResizableColumn pSortableColumn="pago_realizado_forma_metodo_pago_cfdi">{{'f_m_pago_cfdi' | translate}}&nbsp;<p-sortIcon field="pago_realizado_forma_metodo_pago_cfdi" /></th>
+      <th pResizableColumn pSortableColumn="pago_realizado_monto">{{'total_import' | translate}}&nbsp;<p-sortIcon field="pago_realizado_monto" /></th>
+      <th pResizableColumn pSortableColumn="pago_realizado_tipo_cambio">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="pago_realizado_tipo_cambio" /></th>
+      <th pResizableColumn pSortableColumn="pago_realizado_observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_realizado_observaciones" /></th>
     </tr>
   </ng-template>
   <ng-template #body let-lPay>

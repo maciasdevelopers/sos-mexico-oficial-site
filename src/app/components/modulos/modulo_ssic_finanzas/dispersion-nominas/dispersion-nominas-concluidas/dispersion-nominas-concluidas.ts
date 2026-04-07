@@ -8,6 +8,7 @@ import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manage
 import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'fnzs_dispersion_nominas_concluidas',
@@ -176,12 +177,10 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
   }
 
   orden_pago_pagos_realizados(token_pagos: any) {
-    /*this.ordenPago.desglosePagoRealizado(token_pagos).subscribe(
+    this.ordenPago.desglosePagoRealizado(token_pagos).subscribe(
       response => {
         if (response.status == 'success') {
           this.pagos_realizados_array = response.pagos_realizados;
-          this.html_type_documento = null;
-          this.html_view_documento = null;
         }
         if (response.status == 'error') {
           let translate_response = this.translate.instant(response.message);
@@ -195,7 +194,28 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
         }
       },
       error => {console.log(error);}
-    );*/
+    );
+  }
+
+  orden_pago_pagos_cancelar(token_pagos: any) {
+    this.ordenPago.desglosePagoRealizado(token_pagos).subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.pagos_realizados_array = response.pagos_realizados;
+        }
+        if (response.status == 'error') {
+          let translate_response = this.translate.instant(response.message);
+          Swal.fire({
+            position:'top-end',
+            icon: 'warning',
+            title: translate_response,
+            showConfirmButton:false,
+            timer: 3000
+          })
+        }
+      },
+      error => {console.log(error);}
+    );
   }
 
   pagosRealizadosverDocs(data: any) {
