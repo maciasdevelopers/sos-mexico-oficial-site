@@ -181,7 +181,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
   }
 
   getMonederosElectronicos(){
-    this.monedero.catalogoMonederosElect().subscribe(
+    this.monedero.catalogoMonederosElect('all_partidas','','').subscribe(
       response =>{
         if (response.status == 'success') {
           this.arrayMonederoElectro = response.monedero;

@@ -181,7 +181,7 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
   }
 
   getMonederosElectronicos() {
-    this.monedero.catalogoMonederosElect().subscribe(
+    this.monedero.catalogoMonederosElect('all_partidas','','').subscribe(
       response => {
         console.log(response)
         if (response.status == 'success') {

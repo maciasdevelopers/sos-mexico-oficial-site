@@ -83,7 +83,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
       this.arrayMonedas = data;
     })
 
-    this.monedero.catalogoMonederosElect().subscribe(
+    this.monedero.catalogoMonederosElect('all_partidas','','').subscribe(
       response =>{
         if (response.status == 'success') {
           this.arrayMonederoElectro = response.mondero;
@@ -150,7 +150,7 @@ export class ContListaDigitalPlataformComponent implements OnInit {
   onScanError(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
 
   recargaListaMonedero(){
-    this.monedero.catalogoMonederosElect().subscribe(
+    this.monedero.catalogoMonederosElect('all_partidas','','').subscribe(
       response =>{
         if (response.status == 'success') {
           this.arrayMonederoElectro = response.mondero;

@@ -59,6 +59,7 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
 
   constructor(
     private ordenDisper: NominaDispersionService,
+    private ordenPago: OrdenPagoService,
     private validator: ValidatorServService,
     private translate: TranslateService,
     private sentinela: SentinelArkManager,

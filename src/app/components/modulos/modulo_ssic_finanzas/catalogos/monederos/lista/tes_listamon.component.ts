@@ -51,6 +51,8 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
   public usuario:Usuarios;
   public monderoElect:monderoElectAngularModelo;
   listMonederoElectro:any = [];
+  indicadorMonederoElectro:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoMonederoElectro: Date[] | undefined;
   infoForm: FormGroup;
   
   public verFormNuevoMonElectronico:boolean = false;
@@ -102,7 +104,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.listarMonederosElect();
+    this.verMonederosElect('hoy');
     this.listarMonederosElectDelete();
     this.listarMonederosElectronicos();
     this.getListaMonedasAPI();
@@ -119,7 +121,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
   getRespuestaRegistro(){
     this.relInterna.mensajeInsertMONEDERO$.subscribe(
       (mensaje:any) => {
-        mensaje == "registro aprobado" ? this.listarMonederosElect() : null;
+        mensaje == "registro aprobado" ? this.listaMonederosElect() : null;
       }
     );
   }
@@ -206,18 +208,52 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
     );
   }
 
-  listarMonederosElect(){
-    this.monedero.catalogoMonederosElect().subscribe(
-      response =>{
-        console.log(response)
-        if (response.status == 'success') {
-          this.listMonederoElectro = response.monedero;
+  listaMonederosElect() {
+    this.verMonederosElect(this.indicadorMonederoElectro);
+  }
+
+  verMonederosElect(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
+    this.indicadorMonederoElectro = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var moned_otras_fechas = document.getElementById("moned_otras_fechas");
+      if (this.rangoPeriodoMonederoElectro && this.rangoPeriodoMonederoElectro[1]) {
+        const fechaInicio = this.rangoPeriodoMonederoElectro[0];
+        const fechaFin = this.rangoPeriodoMonederoElectro[1];
+        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
+        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          periodo_inicio = fechaInicio.toISOString().split('T')[0];
+          periodo_fin = fechaFin.toISOString().split('T')[0];
+          this.validator.correctoInputRow(moned_otras_fechas);
+        } else {
+          this.validator.errorInputRow(moned_otras_fechas);
         }
-      },
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(moned_otras_fechas);
       }
-    );
+    }
+
+    this.monedero.catalogoMonederosElect(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaMonedElect(response),
+      error: (err) => this.manejarErrorMonedElect(err)
+    });
+  }
+
+  private procesarRespuestaMonedElect(response: any) {
+    if (response.status === 'success') {
+      this.listMonederoElectro = response.monedero
+      this.cd.detectChanges();
+    } else {
+      this.listMonederoElectro = [];
+    }
+  }
+
+  private manejarErrorMonedElect(error: any) {
+    console.error('Error al cargar monederos electrónicos:', error);
+    this.listMonederoElectro = [];
   }
 
   functViewMonderoElectronico(token_cuentaMon:any){
@@ -562,7 +598,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
                 timer: 3000
               })
               this.listMediosOperacionNew = [];
-              this.listarMonederosElect();
+              this.listaMonederosElect();
               this.functViewMonderoElectronico(this.tokenCuentaMonederoRegistrado);
               this.verFormDetListMonedero = true;
             }
@@ -602,7 +638,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
             console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
-              this.listarMonederosElect();
+              this.listaMonederosElect();
               this.listarMonederosElectDelete();
               Swal.fire({
                 position:'center',
@@ -668,7 +704,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
             console.log(response.status);
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
-              this.listarMonederosElect();
+              this.listaMonederosElect();
               this.listarMonederosElectDelete();
               Swal.fire({
                 position:'center',
@@ -713,7 +749,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
               console.log(response.status);
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
-                this.listarMonederosElect();
+                this.listaMonederosElect();
                 this.listarMonederosElectDelete();
                 Swal.fire({
                   position:'center',

@@ -8,15 +8,14 @@
           <h4>CATALOGO DE MONEDERO ELECTR&Oacute;NICO</h4>
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" (click)="listarMonederosElect();listarMonederosElectDelete();">
+              <a class="btn btn_extend bg-indigo-600" (click)="listaMonederosElect();listarMonederosElectDelete();">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
               <a class="btn btn_extend bg-indigo-600" (click)="openFormNuevoMonElectronico();">
                 <i class="fa-solid fa-plus"></i>&nbsp;Registrar nuevo monedero electr&oacute;nico
               </a>
               <a class="btn btn_extend bg-indigo-600" (click)="openListMonederosElectDelete();">
-                <i class="fa-solid fa-trash" style="margin-left: 5px;"></i>&nbsp;Monederos electr&oacute;nicos
-                eliminados
+                <i class="fa-solid fa-trash" style="margin-left: 5px;"></i>&nbsp;Monederos electr&oacute;nicos eliminados
               </a>
               <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                 [ngClass]="listMonederoElectro.length == 0 ? 'disabled' : ''"
@@ -27,64 +26,88 @@
               </a>
             </div>
           </div>
-          <div class="col-12">
-            <p-table #monElectList id="tableMonederoElectro" [value]="listMonederoElectro"
-              [globalFilterFields]="['token_cuentaMon','folio_cuenta','monedero','cuenta_monedero','egresos','ingresos','v_humano']"
-              dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
-              <ng-template #caption>
-                <div class="flex">
-                  <p-iconfield iconPosition="left" class="ml-auto">
-                    <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                    <input pInputText type="text" (input)="monElectList.filterGlobal($event.target.value, 'contains')"
-                      placeholder="{{'bus_car' | translate}}" />
-                  </p-iconfield>
+          <p-table #monElectList id="tableMonederoElectro" [value]="listMonederoElectro" [globalFilterFields]="['token_cuentaMon','folio_cuenta','monedero','cuenta_monedero','egresos','ingresos','v_humano']"
+            dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('hoy');">
+                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                </a>
+                <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('esta_semana');">
+                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                </a>
+                <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('este_mes');">
+                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                </a>
+                <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('mes_anterior');">
+                  <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                </a>
+                <a id="menuDroElectMoned" class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                  <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                </a>
+                <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroElectMoned" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                  <div class="col-12 input-group">
+                    <label for="moned_otras_fechas" class="activeInput">Periodo de fechas</label>
+                    <p-datepicker id="moned_otras_fechas" name="moned_otras_fechas" [(ngModel)]="rangoPeriodoMonederoElectro" appendTo="body" dateFormat="dd/mm/yy" 
+                      placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verMonederosElect('otras_fechas');"/>
+                  </div>
                 </div>
-              </ng-template>
-              <ng-template #header>
-                <tr>
-                  <th class="ultimo"></th>
-                  <th pSortableColumn="folio_cuenta">Folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
-                  <th pSortableColumn="monedero">Monedero&nbsp;<p-sortIcon field="monedero" /></th>
-                  <th pSortableColumn="cuenta_monedero">Cuenta&nbsp;<p-sortIcon field="cuenta_monedero" /></th>
-                  <th pSortableColumn="egresos">Egresos y cuentas por pagar&nbsp;<p-sortIcon field="egresos" /></th>
-                  <th pSortableColumn="ingresos">Ingresos y cuentas por cobrar&nbsp;<p-sortIcon field="ingresos" /></th>
-                  <th pSortableColumn="v_humano">Valor humano&nbsp;<p-sortIcon field="v_humano" /></th>
-                  <th class="ultimo"></th>
-                </tr>
-              </ng-template>
-              <ng-template #body let-monElect>
-                <tr>
-                  <td class="ultimo">
-                    <a class="btn bg-blue-600" (click)="functViewMonderoElectronico(monElect.token_cuentaMon);">
-                      <i class="fa-solid fa-info"></i>
-                    </a>
-                  </td>
-                  <td>{{monElect.folio_cuenta}}</td>
-                  <td>{{monElect.plataforma_electronica}}</td>
-                  <td>{{monElect.cuenta_monedero}}</td>
-                  <td>{{monElect.egresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
-                  <td>{{monElect.ingresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
-                  <td>{{monElect.v_humano ? ['enabled' | translate] : ['disabled' | translate]}}</td>
-                  <td class="ultimo">
-                    <a class="btn btn_extend text-bg-danger rounded-3"
-                      (click)="functDeleteMnderoElctronico(monElect.token_cuentaMon);">
-                      <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                    </a>
-                  </td>
-                </tr>
-              </ng-template>
-              <ng-template pTemplate="emptymessage">
-                <tr>
-                  <td colspan="8" class="text-center py-4">
-                    <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                    <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                      {{'no_rows' | translate}}
-                    </p>
-                  </td>
-                </tr>
-              </ng-template>
-            </p-table>
-          </div>
+                <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('all_partidas');">
+                  <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                </a>
+                <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
+                  descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+                </a>
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="monElectList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="folio_cuenta">Folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
+                <th pSortableColumn="monedero">Monedero&nbsp;<p-sortIcon field="monedero" /></th>
+                <th pSortableColumn="cuenta_monedero">Cuenta&nbsp;<p-sortIcon field="cuenta_monedero" /></th>
+                <th pSortableColumn="egresos">Egresos y cuentas por pagar&nbsp;<p-sortIcon field="egresos" /></th>
+                <th pSortableColumn="ingresos">Ingresos y cuentas por cobrar&nbsp;<p-sortIcon field="ingresos" /></th>
+                <th pSortableColumn="v_humano">Valor humano&nbsp;<p-sortIcon field="v_humano" /></th>
+                <th class="ultimo"></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-monElect>
+              <tr>
+                <td class="ultimo">
+                  <a class="btn bg-blue-600" (click)="functViewMonderoElectronico(monElect.token_cuentaMon);">
+                    <i class="fa-solid fa-info"></i>
+                  </a>
+                </td>
+                <td>{{monElect.folio_cuenta}}</td>
+                <td>{{monElect.plataforma_electronica}}</td>
+                <td>{{monElect.cuenta_monedero}}</td>
+                <td>{{monElect.egresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                <td>{{monElect.ingresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                <td>{{monElect.v_humano ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                <td class="ultimo">
+                  <a class="btn btn_extend text-bg-danger rounded-3"
+                    (click)="functDeleteMnderoElctronico(monElect.token_cuentaMon);">
+                    <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                  </a>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="8" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
         </div>
       </div>
     </div>

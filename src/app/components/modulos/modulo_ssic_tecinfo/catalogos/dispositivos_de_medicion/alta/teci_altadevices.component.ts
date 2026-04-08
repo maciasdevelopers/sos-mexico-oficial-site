@@ -96,7 +96,7 @@ export class TECIAltaDeviceComponent implements OnInit {
       }
     )
 
-    this.monedero.catalogoMonederosElect().subscribe(
+    this.monedero.catalogoMonederosElect('all_partidas','','').subscribe(
       response =>{
         if (response.status == 'success') {
           this.arrayMonederoElectro = response.mondero;
