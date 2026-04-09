@@ -127,7 +127,7 @@
           </p-tablist>
           <p-tabpanels>
             <p-tabpanel value="0">
-              <p-table #acrEstCuenta [value]="acrInfo.estado_de_cuenta" [tableStyle]="{ 'min-width': '50rem' }" [globalFilterFields]="[search_acreedor_estado_de_cuenta]">
+              <p-table #acrEstCuenta [value]="acrInfo.estado_de_cuenta" showGridlines [resizableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }" [globalFilterFields]="[search_acreedor_estado_de_cuenta]">
                 <ng-template #caption>
                   <div class="flex"
                     style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
@@ -137,9 +137,7 @@
                     </a>
                     <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
                       <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                      <input pInputText type="text"
-                        (input)="acrEstCuenta.filterGlobal($event.target.value, 'contains')"
-                        placeholder="{{'bus_car' | translate}}" />
+                      <input pInputText type="text" (input)="acrEstCuenta.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
                     </p-iconfield>
                   </div>
                 </ng-template>

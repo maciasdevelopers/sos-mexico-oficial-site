@@ -2,7 +2,7 @@
   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
     <label for="estMovFinanCuenta" class="activeInput">No. de cuenta</label>
     <p-select [options]="arrayCuentBanc" id="estMovFinanCuenta" name="estMovFinanCuenta" [(ngModel)]="objectCuentBanc" optionLabel="folio_cuenta" [filter]="true" [showClear]="true"
-      filterBy="folio_cuenta,cuenta_bancaria,banco_clave,banco_nombre_comercial" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectCuentaBancaria($event.value);">
+      appendTo="body" filterBy="folio_cuenta,cuenta_bancaria,banco_clave,banco_nombre_comercial" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectCuentaBancaria($event.value);">
       <ng-template #selectedItem let-scbnk>
         <div class="flex items-center gap-2">
           <div>{{scbnk.folio_cuenta+' '+scbnk.cuenta_bancaria+' ('+scbnk.banco_clave+' '+scbnk.banco_nombre_comercial+') '}}</div>

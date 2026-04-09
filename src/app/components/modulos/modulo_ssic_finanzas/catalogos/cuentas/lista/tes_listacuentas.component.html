@@ -71,12 +71,12 @@
                 <tr>
                   <th class="ultimo"></th>
                   <th pSortableColumn="folio_cuenta">folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
-                  <th pSortableColumn="banco_nombre_comercial">banco&nbsp;<p-sortIcon field="banco_nombre_comercial" />
-                  </th>
+                  <th pSortableColumn="banco_nombre_comercial">banco&nbsp;<p-sortIcon field="banco_nombre_comercial" /></th>
                   <th pSortableColumn="cuenta_bancaria">cuenta&nbsp;<p-sortIcon field="cuenta_bancaria" /></th>
                   <th pSortableColumn="egresos">Egresos y cuentas por pagar&nbsp;<p-sortIcon field="egresos" /></th>
                   <th pSortableColumn="ingresos">Ingresos y cuentas por cobrar&nbsp;<p-sortIcon field="ingresos" /></th>
                   <th pSortableColumn="v_humano">Valor humano&nbsp;<p-sortIcon field="v_humano" /></th>
+                  <th pSortableColumn="saldo_cuenta_format">Saldo&nbsp;<p-sortIcon field="saldo_cuenta_format" /></th>
                   <th class="ultimo"></th>
                 </tr>
               </ng-template>
@@ -100,6 +100,7 @@
                   <td>{{ctaBank.egresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
                   <td>{{ctaBank.ingresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
                   <td>{{ctaBank.v_humano ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                  <td class="td_importes">{{ctaBank.saldo_cuenta_format}}</td>
                   <td class="ultimo">
                     <a class="btn btn_extend text-bg-danger rounded-3"
                       (click)="functDeleteCuenta(ctaBank.token_cuenta);">

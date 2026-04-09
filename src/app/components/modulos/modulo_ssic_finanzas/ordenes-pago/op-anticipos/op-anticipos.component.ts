@@ -57,7 +57,6 @@ export class OpAnticiposComponent implements OnInit{
   search_cuentas_monedero_electronico:any = [];
   listaCuentasMonederoElectronico:any = [];
 
-  solicitudes_anticipos_list:any = [];
   info_anticipo_auth:any = [];
   search_anticipos_catgral_list:string = "";
   anticipos_catgral_list:any = [];
@@ -195,10 +194,6 @@ ngOnInit(): void {
     });
   }
 
-  lista_ordenes_pago_general_periodo() {
-
-  }
-
   private procesarRespuestaAnticipos(response: any) {
     if (response.status === 'success') {
       this.anticipos_catgral_list = response.anticipos_registrados;
@@ -211,17 +206,6 @@ ngOnInit(): void {
   private manejarErrorAnticipos(error: any) {
     console.error('Error al cargar anticipos:', error);
     this.anticipos_catgral_list = [];
-  }
-
-  lista_anticipos_solicitudes(){
-    this.provSer.listarAnticiposProvSolicitudes().subscribe(
-      response => {
-        if (response.status == "success") {
-          console.log(response);
-          this.solicitudes_anticipos_list = response.anticipos_registrados;
-        }
-      }
-    );
   }
 
   anticipo_autorizacion_ventana(anticipo_uuid:any){
@@ -567,7 +551,6 @@ ngOnInit(): void {
                 this.getCajasRegistradas();
                 this.getCuentasBancarias();
                 this.getMonederosElectronicos();
-                this.lista_anticipos_solicitudes();
                 this.lista_anticipos_catalogo_general();
                 this.relInterna.mensajeAnticipoDeudorInsert("anticipo_autorizado");
                 this.filesAnticipo = [];

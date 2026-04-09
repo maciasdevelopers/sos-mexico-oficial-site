@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ProveedoresService } from '../../../../../servicios/proveedores.service';
 import { MonedasService } from '../../../../../servicios/monedas.service';
 import { subscribe } from 'diagnostics_channel';
@@ -8,6 +8,7 @@ import Swal from 'sweetalert2';
 import { FormaPagoService } from '../../../../../servicios/ssic/forma-pago.service';
 import { NgForm } from '@angular/forms';
 import numeral from 'numeral';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app_compras_proveedores_anticipo',
@@ -40,10 +41,14 @@ import numeral from 'numeral';
     './proveedores-anticipo.component.css'
   ]
 })
-export class ProveedoresAnticipoComponent implements OnInit{
+export class ProveedoresAnticipoComponent implements OnInit, OnDestroy {
   provBuscar:string = '';
   search_solicitudes_anticipos_list:any = [];
   solicitudes_anticipos_list:any = [];
+  indicadorAnticiposList:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoAnticiposList: Date[] | undefined;
+
+
   search_anticipos_autorizados_list:string = "";
   anticipos_autorizados_list:any = [];
 
@@ -67,17 +72,20 @@ export class ProveedoresAnticipoComponent implements OnInit{
   public fecha_contabilizacion:string = "";
   @ViewChild('formAddAnticipoNuevo') formAddAnticipoNuevo!: NgForm;
 
+  private destruir$ = new Subject<void>();
+
   constructor(
     private provSer:ProveedoresService,
     private provMon:MonedasService,
     private validator:ValidatorServService,
     private translate: TranslateService,
     private formPag: FormaPagoService,
-    ){
+    private cd: ChangeDetectorRef
+  ){
   }
 
   ngOnInit():void{
-    this.listar_solicitudes_anticipo_proveedor();
+    this.ver_solicitudes_anticipo_proveedor('hoy');
     this.listar_anticipos_proveedor();
     this.lista_Prov();
     this.monedasCatalogoApi();
@@ -97,20 +105,65 @@ export class ProveedoresAnticipoComponent implements OnInit{
   }
 
   listar_solicitudes_anticipo_proveedor(){
-    this.provSer.listarAnticiposProvSolicitudes().subscribe(
-      response => {
-        if (response.status == "success") {
-          console.log(response);
-          this.solicitudes_anticipos_list = response.anticipos_registrados;
+    this.ver_solicitudes_anticipo_proveedor(this.indicadorAnticiposList);
+  }
+
+  ver_solicitudes_anticipo_proveedor(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
+    this.indicadorAnticiposList = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+    
+    if (filtro == 'otras_fechas') {
+      var anticipos_otras_fechas = document.getElementById("anticipos_otras_fechas");
+      if (this.rangoPeriodoAnticiposList && this.rangoPeriodoAnticiposList.length === 2) {
+        const dateInicio = this.rangoPeriodoAnticiposList[0];
+        const dateFin = this.rangoPeriodoAnticiposList[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(anticipos_otras_fechas);
+          } else {
+            this.validator.errorInputRow(anticipos_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(anticipos_otras_fechas);
+          return;
         }
+      } else {
+        this.validator.errorInputRow(anticipos_otras_fechas);
+        return;
       }
-    );
+    }
+ 
+    this.provSer.listarAnticiposProvSolicitudes(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuesta(response),
+      error: (err) => this.manejarError(err)
+    });
+  }
+
+  private procesarRespuesta(response: any) {
+    if (response.status === 'success') {
+      this.solicitudes_anticipos_list = response.anticipos_registrados;
+      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+    } else {
+      this.solicitudes_anticipos_list = []; // O manejar mensaje de "sin datos"
+    }
+  }
+
+  private manejarError(error: any) {
+    console.error('Error al cargar anticipos:', error);
+    this.solicitudes_anticipos_list = [];
   }
 
   listar_anticipos_proveedor(){
     this.provSer.listarAnticiposProvCatalogoGeneral('all_partidas','','').subscribe(
       response => {
         if (response.status == "success") {
+          console.log("data");
           console.log(response);
           this.anticipos_autorizados_list = response.anticipos_registrados;
         }
@@ -312,6 +365,11 @@ export class ProveedoresAnticipoComponent implements OnInit{
 
   onpresAlpha(e:KeyboardEvent){
     this.validator.key_press_alfa(e);
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }
 

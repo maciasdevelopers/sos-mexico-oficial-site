@@ -99,9 +99,10 @@ import { OpDetalleFacturaInformative } from './ordenes-pago/op-detalle-factura-i
 import { EstadoMovimientosFinancierosCajasComponent } from './reportes/estado-movimientos-financieros/estado-movimientos-financieros-cajas-component/estado-movimientos-financieros-cajas-component';
 import { EstadoMovimientosFinancierosCuentasBankComponent } from './reportes/estado-movimientos-financieros/estado-movimientos-financieros-cuentas-bank-component/estado-movimientos-financieros-cuentas-bank-component';
 import { EstadoMovimientosFinancierosMonedElectComponent } from './reportes/estado-movimientos-financieros/estado-movimientos-financieros-moned-elect-component/estado-movimientos-financieros-moned-elect-component';
-import { EstadoMovimientosFinancierosAcreeComponent } from './reportes/estado-movimientos-financieros/estado-movimientos-financieros-acree-component/estado-movimientos-financieros-acree-component';
+import { EstadoMovimientosFinancierosClienteComponent } from './reportes/estado-movimientos-financieros/estado-movimientos-financieros-cliente-component/estado-movimientos-financieros-cliente-component';
 import { EstadoMovimientosFinancierosDeudorComponent } from './reportes/estado-movimientos-financieros/estado-movimientos-financieros-deudor-component/estado-movimientos-financieros-deudor-component';
 import { EstadoMovimientosFinancierosProveedorComponent } from './reportes/estado-movimientos-financieros/estado-movimientos-financieros-proveedor-component/estado-movimientos-financieros-proveedor-component';
+import { EstadoMovimientosFinancierosAcreeComponent } from './reportes/estado-movimientos-financieros/estado-movimientos-financieros-acree-component/estado-movimientos-financieros-acree-component';
 import { DispersionNominasComponent } from './dispersion-nominas/dispersion-nominas';
 import { DispersionNominasGeneral } from './dispersion-nominas/dispersion-nominas-general/dispersion-nominas-general';
 import { DispersionNominasPendientes } from './dispersion-nominas/dispersion-nominas-pendientes/dispersion-nominas-pendientes';
@@ -165,9 +166,10 @@ export function HttpLoaderFactory(http: HttpClient) {
     EstadoMovimientosFinancierosCajasComponent,
     EstadoMovimientosFinancierosCuentasBankComponent,
     EstadoMovimientosFinancierosMonedElectComponent,
-    EstadoMovimientosFinancierosAcreeComponent,
+    EstadoMovimientosFinancierosClienteComponent,
     EstadoMovimientosFinancierosDeudorComponent,
     EstadoMovimientosFinancierosProveedorComponent,
+    EstadoMovimientosFinancierosAcreeComponent,
     DispersionNominasGeneral,
     DispersionNominasPendientes,
     DispersionNominasLiberadas,

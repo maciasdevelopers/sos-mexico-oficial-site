@@ -1,20 +1,5 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { MonedasService } from '../../../../../servicios/monedas.service';
-import { CuentbancService } from '../../../../../servicios/ssic/cuentbanc.service';
-import { SessionContextService } from '../../../../../servicios/session-context';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { TranslateService } from '@ngx-translate/core';
-import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
-import { ClientesServService } from '../../../../../servicios/ssic/clientes-serv.service';
-import { ProveedoresService } from '../../../../../servicios/proveedores.service';
-import { EmpleadosService } from '../../../../../servicios/ssic/empleados.service';
-import { FormaPagoService } from '../../../../../servicios/ssic/forma-pago.service';
-import { MetodoPagoServService } from '../../../../../servicios/ssic/metodo-pago-serv.service';
-import numeral from 'numeral';
-import html2canvas from 'html2canvas';
-import { jsPDF } from 'jspdf';
-import { MovimientosFinancierosService } from '../../../../../servicios/ssic/movimientos-financieros-service';
 
 @Component({
   selector: 'fnzs_reportes_estado_movimientos_financieros',

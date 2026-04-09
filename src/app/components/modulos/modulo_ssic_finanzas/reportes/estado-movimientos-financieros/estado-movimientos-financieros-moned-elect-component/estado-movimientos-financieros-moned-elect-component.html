@@ -2,7 +2,7 @@
   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
     <label for="estMovFinanMonedero" class="activeInput">No. de cuenta</label>
     <p-select [options]="listMonederoElectro" id="estMovFinanMonedero" name="estMovFinanMonedero" [(ngModel)]="objectMonedero" optionLabel="folio_cuenta" [filter]="true" [showClear]="true"
-      filterBy="folio_cuenta,cuenta_monedero" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectMonederoElectronico($event.value);">
+      appendTo="body" filterBy="folio_cuenta,cuenta_monedero" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectMonederoElectronico($event.value);">
       <ng-template #selectedItem let-smoned>
         <div class="flex items-center gap-2">
           <div>{{smoned.folio_cuenta+' '+smoned.cuenta_monedero}}</div>

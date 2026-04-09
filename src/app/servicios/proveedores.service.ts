@@ -1405,9 +1405,9 @@ export class ProveedoresService {
     );
   }
 
-  listarAnticiposProvSolicitudes():Observable<any>{
-    //let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_solicitudes',null).pipe(
+  listarAnticiposProvSolicitudes(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_solicitudes',data).pipe(
       catchError(this.handlerError)
     );
   }
@@ -1427,31 +1427,24 @@ export class ProveedoresService {
   }
 
   autorizarAnticipo(ant_soli:any,anticipo_caja:any,anticipo_cuenta_bancaria:any,anticipo_cuenta_monedero:any,evidencias_anticipo:any):Observable<any>{
-    const formDataPago = new FormData();
-    var json_convert = JSON.stringify(
-      {  
-        "user_token":sessionStorage.getItem('inside_session_code'),
-        "anticipo_uuid":ant_soli.anticipo_uuid,
-        "anticipo_proveedor":ant_soli.proveedor_token,
-        "anticipo_fecha_contabilizacion":ant_soli.anticipo_procesos_fecha_contabilizacion,
-        "anticipo_moneda":ant_soli.anticipo_procesos_moneda,
-        "anticipo_moneda_decimales":ant_soli.anticipo_procesos_moneda_decimales,
-        "anticipo_importe":ant_soli.anticipo_procesos_importe,
-        "anticipo_tipo_cambio_number":ant_soli.anticipo_procesos_tipo_cambio_number,
-        "anticipo_f_pago":ant_soli.anticipo_procesos_f_pago,
-        "anticipo_caja":anticipo_caja,
-        "anticipo_cuenta_bancaria":anticipo_cuenta_bancaria,
-        "anticipo_cuenta_monedero":anticipo_cuenta_monedero,
-        "anticipo_comentarios":ant_soli.anticipo_procesos_comentarios
-      }
-    );
+    const formDataAnticipo = new FormData();
+    formDataAnticipo.append("anticipo_uuid",ant_soli.anticipo_uuid);
+    formDataAnticipo.append("anticipo_proveedor",ant_soli.proveedor_token);
+    formDataAnticipo.append("anticipo_fecha_contabilizacion",ant_soli.anticipo_procesos_fecha_contabilizacion);
+    formDataAnticipo.append("anticipo_moneda",ant_soli.anticipo_procesos_moneda);
+    formDataAnticipo.append("anticipo_moneda_decimales",ant_soli.anticipo_procesos_moneda_decimales);
+    formDataAnticipo.append("anticipo_importe",ant_soli.anticipo_procesos_importe);
+    formDataAnticipo.append("anticipo_tipo_cambio_number",ant_soli.anticipo_procesos_tipo_cambio_number);
+    formDataAnticipo.append("anticipo_f_pago",ant_soli.anticipo_procesos_f_pago);
+    formDataAnticipo.append("anticipo_caja",anticipo_caja);
+    formDataAnticipo.append("anticipo_cuenta_bancaria",anticipo_cuenta_bancaria);
+    formDataAnticipo.append("anticipo_cuenta_monedero",anticipo_cuenta_monedero);
+    formDataAnticipo.append("anticipo_comentarios",ant_soli.anticipo_procesos_comentarios);
     for (var i = 0; i < evidencias_anticipo.length; i++) {
-      formDataPago.append("evidencias_anticipo[]", evidencias_anticipo[i]);
+      formDataAnticipo.append("evidencias_anticipo[]", evidencias_anticipo[i]);
     }
-    formDataPago.append("json",json_convert);
-    console.log(json_convert);
     //let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_autorizar',formDataPago).pipe(
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_autorizar',formDataAnticipo).pipe(
       catchError(this.handlerError)
     );
   }

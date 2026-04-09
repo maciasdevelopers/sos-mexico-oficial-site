@@ -339,15 +339,44 @@ export class OrdenPagoService {
     formDataPago.append("nomina_especie_token",nomina_especie_token);
     formDataPago.append("order_importe",order_importe.toString());
     formDataPago.append("fecha_contabilizacion",fecha_contabilizacion);
-    formDataPago.append("order_caja",order_caja);
-    formDataPago.append("order_cuenta_bancaria",order_cuenta_bancaria);
-    formDataPago.append("order_monedero_electronico",order_monedero_electronico);
     formDataPago.append("saldo_a_favor",saldo_a_favor);
     formDataPago.append("order_moneda",order_moneda);
     formDataPago.append("order_tipo_cambio",order_tipo_cambio);
     formDataPago.append("order_forma_pago",order_forma_pago);
     formDataPago.append("trabajadores_dispersados",trabajadores_dispersados);
     formDataPago.append("order_observacion",order_observacion);
+    
+    if (order_caja) {
+      order_caja.forEach((caja:any, i:any) => {
+        formDataPago.append(`order_caja[${i}][token_caja]`, caja.token_caja);
+        formDataPago.append(`order_caja[${i}][monto_aplicar]`, caja.monto_aplicar);
+      });
+    }
+    
+    if (order_cuenta_bancaria) {
+      order_cuenta_bancaria.forEach((cuenta:any, i:any) => {
+        formDataPago.append(`order_cuenta_bancaria[${i}][token_cuenta]`, cuenta.token_cuenta);
+        formDataPago.append(`order_cuenta_bancaria[${i}][monto_aplicar]`, cuenta.monto_aplicar);
+      });
+    }
+    
+    if (order_monedero_electronico) {
+      order_monedero_electronico.forEach((moned:any, i:any) => {
+        formDataPago.append(`order_monedero_electronico[${i}][token_cuentaMon]`, moned.token_cuentaMon);
+        formDataPago.append(`order_monedero_electronico[${i}][monto_aplicar]`, moned.monto_aplicar);
+      });
+    }
+
+    if (trabajadores_dispersados) {
+      trabajadores_dispersados.forEach((trab:any, i:any) => {
+        formDataPago.append(`trabajadores_dispersados[${i}][token_nomina_recibo]`, trab.token_nomina_recibo);
+        formDataPago.append(`trabajadores_dispersados[${i}][nomina_moneda_name]`, trab.nomina_moneda_name);
+        formDataPago.append(`trabajadores_dispersados[${i}][nomina_empleado_token]`, trab.nomina_empleado_token);
+        formDataPago.append(`trabajadores_dispersados[${i}][importe_por_pagar]`, trab.importe_por_pagar);
+        formDataPago.append(`trabajadores_dispersados[${i}][debe_simple]`, trab.debe_simple);
+      });
+    }
+
     for (var i = 0; i < evidencias_pagos.length; i++) {
       formDataPago.append("evidencias_pagos[]", evidencias_pagos[i]);
     }

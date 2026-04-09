@@ -69,8 +69,8 @@
                   <th class="ultimo"></th>
                   <th pSortableColumn="caja_folio">No. caja &nbsp;<p-sortIcon field="caja_folio" /></th>
                   <th pSortableColumn="caja_alias">Alias &nbsp;<p-sortIcon field="caja_alias" /></th>
-                  <th pSortableColumn="establecimiento">Almacen (Alias) &nbsp;<p-sortIcon field="establecimiento" />
-                  </th>
+                  <th pSortableColumn="establecimiento">Almacen (Alias) &nbsp;<p-sortIcon field="establecimiento" /></th>
+                  <th pSortableColumn="salDoCaja">Saldo&nbsp;<p-sortIcon field="salDoCaja" /></th>
                   <th class="ultimo"></th>
                 </tr>
               </ng-template>
@@ -84,6 +84,7 @@
                   <td>{{cja.caja_folio}}</td>
                   <td>{{cja.caja_alias}}</td>
                   <td>{{cja.establecimiento}}</td>
+                  <td class="td_importes">{{cja.salDoCaja}}</td>
                   <td class="ultimo">
                     <a class="btn btn_extend text-bg-danger rounded-3" (click)="functDelCaja(cja.token_caja);">
                       <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}

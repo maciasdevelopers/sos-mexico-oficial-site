@@ -51,8 +51,8 @@ export class SeguimientoComprasComponent implements OnInit, OnDestroy {
   //catalogo general de compras
   searchComprasGeneral:any = [];
   arrayComprasGeneral:any = [];
-  rangoPeriodoCompras: Date[] | undefined;
   indicadorComprasGeneral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoCompras: Date[] | undefined;
   @ViewChild('gralBuyList') gralBuyList!: NgForm;
 
   globalFilterValue: string = '';
@@ -125,7 +125,8 @@ export class SeguimientoComprasComponent implements OnInit, OnDestroy {
     private servXlsx:DescargaExcel,
     private estabServ:EstablecimientosService,
     private cd: ChangeDetectorRef, 
-    private fb: FormBuilder) {
+    private fb: FormBuilder
+  ) {
     this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.notaForm = this.fb.group({

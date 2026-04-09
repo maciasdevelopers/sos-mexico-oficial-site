@@ -73,6 +73,7 @@
                 <th pSortableColumn="egresos">Egresos y cuentas por pagar&nbsp;<p-sortIcon field="egresos" /></th>
                 <th pSortableColumn="ingresos">Ingresos y cuentas por cobrar&nbsp;<p-sortIcon field="ingresos" /></th>
                 <th pSortableColumn="v_humano">Valor humano&nbsp;<p-sortIcon field="v_humano" /></th>
+                <th pSortableColumn="saldo_cuenta_format">Saldo&nbsp;<p-sortIcon field="saldo_cuenta_format" /></th>
                 <th class="ultimo"></th>
               </tr>
             </ng-template>
@@ -89,6 +90,7 @@
                 <td>{{monElect.egresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
                 <td>{{monElect.ingresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
                 <td>{{monElect.v_humano ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                <td>{{monElect.saldo_cuenta_format}}</td>
                 <td class="ultimo">
                   <a class="btn btn_extend text-bg-danger rounded-3"
                     (click)="functDeleteMnderoElctronico(monElect.token_cuentaMon);">

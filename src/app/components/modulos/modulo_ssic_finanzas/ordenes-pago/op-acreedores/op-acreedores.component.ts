@@ -130,7 +130,7 @@ export class OpAcreedoresComponent implements OnInit {
     this.emp_moneda_decimales = this.sessionContext.empresa_data?.e_moneda_decimales;
     this.getRespuestaAcreedores();
     this.getRespuestaAnticipos();
-    this.search_acreedor_estado_de_cuenta = ['tipo_registro_e_cuenta', 'pago_folio', 'cancelacion_folio', 'movimiento_folio', 
+    this.search_acreedor_estado_de_cuenta = ['tipo_registro_e_cuenta', 'folio_e_cuenta', 
       'fecha_contabilizacion', 
       'cancelacion_doc_anterior',
       'forma_pago_vinculada', 
