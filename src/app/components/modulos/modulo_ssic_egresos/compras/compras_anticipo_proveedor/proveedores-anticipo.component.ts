@@ -108,7 +108,7 @@ export class ProveedoresAnticipoComponent implements OnInit{
   }
 
   listar_anticipos_proveedor(){
-    this.provSer.listarAnticiposProvCatalogoGeneral().subscribe(
+    this.provSer.listarAnticiposProvCatalogoGeneral('all_partidas','','').subscribe(
       response => {
         if (response.status == "success") {
           console.log(response);

@@ -64,6 +64,7 @@ export class VisorDeCfdi implements OnInit {
   public dataCFDI_receptor_UsoCFDI: string = '';
   //cfdi:Comprobante//cfdi:Conceptos'
   dataCFDI_conceptos: any = [];
+  public dataCFDI_concepto_traslados:string = "";
   dataCFDIBuscarConcepto: any = [];
   retencionSeleccionada: any;
   trasladoSeleccionado: string = "";
@@ -81,6 +82,7 @@ export class VisorDeCfdi implements OnInit {
   //cfdi:Comprobante//cfdi:Complemento//t:TimbreFiscalDigital
   //dataCFDIComplemento:any = [];
   dataCFDIComplemento_obj: any = {};
+  dataCFDIComplemento_carta_porte_obj : any = {};
   public dataCFDI_complemento_UUID: string = '';
   public dataCFDI_complemento_SelloCFD: string = '';
   //activos
@@ -110,8 +112,8 @@ export class VisorDeCfdi implements OnInit {
 
     this.dataCFDIBuscarConcepto = ['num_lista', 'NoIdentificacion', 'ObjetoImp', 'ClaveProdServ', 'Cantidad', 'ClaveUnidad', 'Unidad', 'Descripcion', 'ValorUnitario', 'Descuento',
       'Importe', 'TotalRetenciones', 'TotalTraslados', 'Subtotal', 'Impuestos', 'articulo_retenciones_modal', 'retenciones', 'expandedRowsRetenciones',
-      'articulo_traslados_modal', 'traslados', 'expandedRowsTraslados', 'traslados_llenados', 'articulo_homologado_iva', 'articulo_guardar_tkn', 'articulo_guardar_identificador',
-      'articulo_homologado_comprobacion', 'articulo_homologado_ventana_registro', 'articulo_homologado_registro_tipo', 'articulo_homologado_token', 'articulo_homologado_view',
+      'traslados', 'expandedRowsTraslados', 'traslados_llenados', 'articulo_homologado_iva',
+      'articulo_homologado_registro_tipo', 'articulo_homologado_token', 'articulo_homologado_view',
       'articulo_homologado_nombre', 'articulo_homologado_logotipo', 'articulo_homologado_clasificacion', 'articulo_homologado_identificador', 'articulo_homologado_serie_bool',
       'articulo_homologado_serie_view', 'articulo_homologado_serie_token', 'articulo_homologado_serie_numero', 'articulo_homologado_lote_bool', 'articulo_homologado_lote_view',
       'articulo_homologado_lote_token', 'articulo_homologado_lote_numero', 'articulo_homologado_pedimento_bool', 'articulo_homologado_pedimento_view', 'articulo_homologado_pedimento_token',
@@ -197,6 +199,7 @@ export class VisorDeCfdi implements OnInit {
     this.dataCFDI_impuestos_trasladados_lista = [];
     //cfdi:Comprobante//cfdi:Complemento//t:TimbreFiscalDigital
     this.dataCFDIComplemento_obj = {};
+    this.dataCFDIComplemento_carta_porte_obj = {};
     this.dataCFDI_complemento_UUID = '';
     this.dataCFDI_complemento_SelloCFD = '';
   }
@@ -359,7 +362,6 @@ export class VisorDeCfdi implements OnInit {
           });
         });
       }
-      console.log(list_traslados);
 
       var descuentoPartida = cChild.getAttribute("Descuento") || 0;
       const cfdiSubtotal = parseFloat(cChild.getAttribute("Importe")) - parseFloat(descuentoPartida) + parseFloat(total_traslados.toString()) - parseFloat(total_retenciones.toString());
@@ -376,87 +378,12 @@ export class VisorDeCfdi implements OnInit {
         articulo_retenciones_modal: false,
         retenciones: list_retenciones,
         TotalTraslados: numeral(total_traslados).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)),
-        articulo_traslados_modal: false,
         traslados: list_traslados,
         Subtotal: numeral(cfdiSubtotal).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)),
-
         NoIdentificacion: cChild.getAttribute("NoIdentificacion") || "",
         ObjetoImp: cChild.getAttribute("ObjetoImp") || "",
         ClaveUnidad: cChild.getAttribute("ClaveUnidad") || "",
-
-        //impuestos
         Impuestos: list_impuestos,
-        //retenciones
-        //traslados
-        
-        //retenciones_llenadas: false,
-        //traslados_llenados: false,
-        //expandedRowsRetenciones: expandRowsRetenciones,
-        //expandedRowsTraslados: expandRowsTraslados,
-        //iva
-        articulo_homologado_iva: "",
-        //Articulo para guardar
-        articulo_guardar_tkn: "",
-        articulo_guardar_identificador: "",
-        //Articulo a homologar generales
-        articulo_homologado_comprobacion: true,
-        articulo_homologado_ventana_registro: false,
-        articulo_homologado_registro_tipo: '',
-        articulo_homologado_token: "",
-        articulo_homologado_view: false,
-        articulo_homologado_nombre: "",
-        articulo_homologado_logotipo: "",
-        articulo_homologado_clasificacion: "",
-        articulo_homologado_identificador: "",
-        //Articulo a homologar series
-        articulo_homologado_serie_bool: false,
-        articulo_homologado_serie_view: false,
-        articulo_homologado_serie_token: "",
-        articulo_homologado_serie_numero: "",
-        //Articulo a homologar lotes
-        articulo_homologado_lote_bool: false,
-        articulo_homologado_lote_view: false,
-        articulo_homologado_lote_token: "",
-        articulo_homologado_lote_numero: "",
-        //Articulo a homologar pedimentos
-        articulo_homologado_pedimento_bool: false,
-        articulo_homologado_pedimento_view: false,
-        articulo_homologado_pedimento_token: "",
-        articulo_homologado_pedimento_numero: "",
-        //Articulo a homologar uso
-        articulo_homologado_view_uso: false,
-        temp_articulo_uso: "",
-        temp_articulo_efecto_fiscal: "",
-        articulo_homologado_uso: "",
-        articulo_homologado_efecto_fiscal: "",
-        //Articulo a homologar uso
-        articulo_homologado_view_activos: false,
-        expandedRowsActivoFijo: expandRowsActivosFijos,
-        temp_activo_fijo: "",
-        //temp_activo_fijo_foliado: [],
-        articulo_homologado_activoFijo: "",
-        //articulo_homologado_activo_foliado: [],
-        temp_activo_diferido: "",
-        articulo_homologado_activoIntangible: "",
-        //prorrateos
-        articulo_homologado_prorratea: false,
-        //gastos relacionados
-        articulo_homologado_gastos_rel: [],
-        //periodicidad
-        articulo_homologado_periodicidad_view: false,
-        articulo_homologado_periodicidadPc: "",
-        articulo_homologado_iteracionPc: "",
-        articulo_homologado_periodoDetIndPc: "",
-        articulo_homologado_fechaFinPc: "",
-        //variabilidad de importe
-        articulo_homologado_tipoImporteVi: "",
-        articulo_homologado_monedaVi: "",
-        articulo_homologado_monedaDecimalesVi: "",
-        articulo_homologado_importeMinVi: "",
-        articulo_homologado_importeMaxVi: "",
-        articulo_homologado_periodicidad_reg: false,
-        //desglose
-        activa_desglose: false,
       }
     });
     console.log(this.dataCFDI_conceptos);
@@ -536,7 +463,9 @@ export class VisorDeCfdi implements OnInit {
   obtenUUID(nodo_complemento: any) {
     nodo_complemento.forEach((child: any) => {
       const raiz_complemento: any = child.children();
-      raiz_complemento.forEach((rChild: any) => {
+      console.log(raiz_complemento)
+      const nodo_timbre_fiscal = raiz_complemento.getNodesByName("tfd:TimbreFiscalDigital");
+      nodo_timbre_fiscal.forEach((rChild: any) => {
         this.dataCFDIComplemento_obj = {
           UUID: rChild.getAttribute("UUID") || '---',
           FechaTimbrado: rChild.getAttribute("FechaTimbrado") || '---',
@@ -544,6 +473,16 @@ export class VisorDeCfdi implements OnInit {
           NoCertificadoSAT: rChild.getAttribute("NoCertificadoSAT") || '---',
           SelloCFD: rChild.getAttribute("SelloCFD") || '---',
           SelloSAT: rChild.getAttribute("SelloSAT") || '---',
+        };
+      });
+
+      const nodo_carta_aporte = raiz_complemento.getNodesByName("cartaporte31:CartaPorte");
+      nodo_carta_aporte.forEach((rcp: any) => {
+        this.dataCFDIComplemento_carta_porte_obj = {
+          Version: rcp.getAttribute("Version") || '---',
+          IdCCP: rcp.getAttribute("IdCCP") || '---',
+          TranspInternac: rcp.getAttribute("TranspInternac") || '---',
+          TotalDistRec: rcp.getAttribute("TotalDistRec") || '---',
         };
       });
     });
@@ -635,6 +574,6 @@ export class VisorDeCfdi implements OnInit {
   }
 
   verConceptoXMLTraslados(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_traslados_modal = !row_cfdi_concept.articulo_traslados_modal ? true : false;
+    this.dataCFDI_concepto_traslados = this.dataCFDI_concepto_traslados === row_cfdi_concept ? null : row_cfdi_concept;
   }
 }

@@ -297,32 +297,37 @@ export class SeguimientoComprasComponent implements OnInit, OnDestroy {
     let periodo_inicio = '';
     let periodo_fin = '';
     this.loading = true;
-   
-   if (filtro == 'otras_fechas') {
-     var buy_otras_fechas = document.getElementById("buy_otras_fechas");
-     if (this.rangoPeriodoCompras && this.rangoPeriodoCompras.length === 2) {
-       const fechaInicio = this.rangoPeriodoCompras[0];
-       const fechaFin = this.rangoPeriodoCompras[1];
-       const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-       const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-       if (validacionInicio && validacionFin) {
-         periodo_inicio = fechaInicio.toISOString().split('T')[0];
-         periodo_fin = fechaFin.toISOString().split('T')[0];
-         this.validator.correctoInputRow(buy_otras_fechas);
-       } else {
-         this.validator.errorInputRow(buy_otras_fechas);
-         return;
-       }
-     } else {
-       this.validator.errorInputRow(buy_otras_fechas);
-       return;
-     }
-   }
-
-   this._comprServ.listaGeneralCompras(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
-     next: (response) => this.procesarRespuesta(response),
-     error: (err) => this.manejarError(err)
-   });
+    
+    if (filtro == 'otras_fechas') {
+      var buy_otras_fechas = document.getElementById("buy_otras_fechas");
+      if (this.rangoPeriodoCompras && this.rangoPeriodoCompras.length === 2) {
+        const dateInicio = this.rangoPeriodoCompras[0];
+        const dateFin = this.rangoPeriodoCompras[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(buy_otras_fechas);
+          } else {
+            this.validator.errorInputRow(buy_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(buy_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(buy_otras_fechas);
+        return;
+      }
+    }
+ 
+    this._comprServ.listaGeneralCompras(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuesta(response),
+      error: (err) => this.manejarError(err)
+    });
   }
 
   private procesarRespuesta(response: any) {

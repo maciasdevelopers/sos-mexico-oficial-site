@@ -217,14 +217,19 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
     if (filtro == 'otras_fechas') {
       var disper_lib_otras_fechas = document.getElementById("disper_lib_otras_fechas");
       if (this.rangoPeriodoNomLibOrd && this.rangoPeriodoNomLibOrd.length === 2) {
-        const fechaInicio = this.rangoPeriodoNomLibOrd[0];
-        const fechaFin = this.rangoPeriodoNomLibOrd[1];
-        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-        if (validacionInicio && validacionFin) {
-          periodo_inicio = fechaInicio.toISOString().split('T')[0];
-          periodo_fin = fechaFin.toISOString().split('T')[0];
-          this.validator.correctoInputRow(disper_lib_otras_fechas);
+        const dateInicio = this.rangoPeriodoNomLibOrd[0];
+        const dateFin = this.rangoPeriodoNomLibOrd[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(disper_lib_otras_fechas);
+          } else {
+            this.validator.errorInputRow(disper_lib_otras_fechas);
+            return;
+          }
         } else {
           this.validator.errorInputRow(disper_lib_otras_fechas);
           return;

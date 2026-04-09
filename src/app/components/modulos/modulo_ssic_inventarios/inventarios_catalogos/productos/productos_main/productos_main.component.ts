@@ -332,20 +332,25 @@ export class ProductosInventariosMainComponent implements OnInit {
   changeProductosPeriodos(){
     var act_otras_fechas = document.getElementById("act_otras_fechas");
     if (this.rangoPeriodoProductos && this.rangoPeriodoProductos[1]) {
-      const fechaInicio = this.rangoPeriodoProductos[0];
-      const fechaFin = this.rangoPeriodoProductos[1];
-      const data_fecha_inicio = fechaInicio.toISOString().split('T')[0];
-      const data_fecha_fin = fechaFin.toISOString().split('T')[0];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(data_fecha_inicio);
-      const validacionFin = fechaFin && this.validator.filtroFecha(data_fecha_fin);
-      if (validacionInicio && validacionFin) {
-        this.productoServ.productosGeneralPeriodoFechas(data_fecha_inicio,data_fecha_fin).subscribe({
-          next: (response) => this.procesar_respuesta_producto(response),
-          error: (err) => this.error_alerta_producto(err)
-        });
+      const dateInicio = this.rangoPeriodoProductos[0];
+      const dateFin = this.rangoPeriodoProductos[1];
+      if (dateInicio && dateFin) {
+        const data_fecha_inicio = dateInicio.toISOString().split('T')[0];
+        const data_fecha_fin = dateFin.toISOString().split('T')[0];
+        const validacionInicio = dateInicio && this.validator.filtroFecha(data_fecha_inicio);
+        const validacionFin = dateFin && this.validator.filtroFecha(data_fecha_fin);
+        if (validacionInicio && validacionFin) {
+          this.productoServ.productosGeneralPeriodoFechas(data_fecha_inicio,data_fecha_fin).subscribe({
+            next: (response) => this.procesar_respuesta_producto(response),
+            error: (err) => this.error_alerta_producto(err)
+          });
+        } else {
+          this.loading_prod = false;
+          this.validator.errorInputRow(act_otras_fechas);
+        }
       } else {
-        this.loading_prod = false;
         this.validator.errorInputRow(act_otras_fechas);
+        return;
       }
     } else {
       this.loading_prod = false;

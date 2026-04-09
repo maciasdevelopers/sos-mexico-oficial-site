@@ -105,14 +105,19 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
     if (filtro == 'otras_fechas') {
       var ord_conc_otras_fechas = document.getElementById("ord_conc_otras_fechas");
       if (this.rangoPeriodoNomConcOrd && this.rangoPeriodoNomConcOrd.length === 2) {
-        const fechaInicio = this.rangoPeriodoNomConcOrd[0];
-        const fechaFin = this.rangoPeriodoNomConcOrd[1];
-        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-        if (validacionInicio && validacionFin) {
-          periodo_inicio = fechaInicio.toISOString().split('T')[0];
-          periodo_fin = fechaFin.toISOString().split('T')[0];
-          this.validator.correctoInputRow(ord_conc_otras_fechas);
+        const dateInicio = this.rangoPeriodoNomConcOrd[0];
+        const dateFin = this.rangoPeriodoNomConcOrd[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(ord_conc_otras_fechas);
+          } else {
+            this.validator.errorInputRow(ord_conc_otras_fechas);
+            return;
+          }
         } else {
           this.validator.errorInputRow(ord_conc_otras_fechas);
           return;

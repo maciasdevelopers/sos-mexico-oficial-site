@@ -62,7 +62,7 @@ export class ListaCajasTesoreriaComponent implements OnInit {
   public caja:cajaAngularModelo;
   listaCajasRegistradas:any = [];
   indicador_cajas_registradas:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
-  rango_periodo_cajas_registradas: Date[] | undefined;
+  rangoPeriodoCajasRegistradas: Date[] | undefined;
   formCaja!: FormGroup;
 
   caja_token_informacion:string = "";
@@ -205,15 +205,20 @@ export class ListaCajasTesoreriaComponent implements OnInit {
 
     if (filtro == 'otras_fechas') {
       var caja_list_otras_fechas = document.getElementById("caja_list_otras_fechas");
-      if (this.rango_periodo_cajas_registradas && this.rango_periodo_cajas_registradas.length === 2) {
-        const fechaInicio = this.rango_periodo_cajas_registradas[0];
-        const fechaFin = this.rango_periodo_cajas_registradas[1];
-        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-        if (validacionInicio && validacionFin) {
-          periodo_inicio = fechaInicio.toISOString().split('T')[0];
-          periodo_fin = fechaFin.toISOString().split('T')[0];
-          this.validator.correctoInputRow(caja_list_otras_fechas);
+      if (this.rangoPeriodoCajasRegistradas && this.rangoPeriodoCajasRegistradas.length === 2) {
+        const dateInicio = this.rangoPeriodoCajasRegistradas[0];
+        const dateFin = this.rangoPeriodoCajasRegistradas[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(caja_list_otras_fechas);
+          } else {
+            this.validator.errorInputRow(caja_list_otras_fechas);
+            return;
+          }
         } else {
           this.validator.errorInputRow(caja_list_otras_fechas);
           return;

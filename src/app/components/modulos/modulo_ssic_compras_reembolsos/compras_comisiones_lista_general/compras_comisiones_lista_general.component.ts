@@ -192,14 +192,19 @@ export class EgresosComisionesListaGeneralComponent implements OnInit, OnDestroy
     if (filtro == 'otras_fechas') {
       var comi_gral_otras_fechas = document.getElementById("comi_gral_otras_fechas");
       if (this.rangoPeriodoComiList && this.rangoPeriodoComiList.length === 2) {
-        const fechaInicio = this.rangoPeriodoComiList[0];
-        const fechaFin = this.rangoPeriodoComiList[1];
-        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-        if (validacionInicio && validacionFin) {
-          periodo_inicio = fechaInicio.toISOString().split('T')[0];
-          periodo_fin = fechaFin.toISOString().split('T')[0];
-          this.validator.correctoInputRow(comi_gral_otras_fechas);
+        const dateInicio = this.rangoPeriodoComiList[0];
+        const dateFin = this.rangoPeriodoComiList[1];
+        if (dateInicio && dateFin) {          
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(comi_gral_otras_fechas);
+          } else {
+            this.validator.errorInputRow(comi_gral_otras_fechas);
+            return;
+          }
         } else {
           this.validator.errorInputRow(comi_gral_otras_fechas);
           return;

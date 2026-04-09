@@ -154,30 +154,33 @@ export class DeclaracionesRegistroComponent {
   selectEjercicioPeriodo() {
     var declaPeriodo = document.getElementById("declaPeriodo");
     if (this.periodo && this.periodo.length === 2) {
-      const fechaInicio = this.periodo[0];
-      const fechaFin = this.periodo[1];
-
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-      const validacionFin = fechaFin && this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-
-      if (validacionInicio && validacionFin) {
-        const inicioDate = new Date(fechaInicio.getFullYear(), fechaInicio.getMonth(), 1);
-        const finDate = new Date(fechaFin.getFullYear(), fechaFin.getMonth() + 1, 0);
-        // Convertimos las fechas a formato yyyy-mm-dd
-        const inicio = inicioDate.toISOString().split('T')[0];
-        const fin = finDate.toISOString().split('T')[0];
-
-        // Guardamos en tus variables de nómina
-        this.modelDeclaraciones.periodo_inicio = inicio;
-        this.modelDeclaraciones.periodo_fin = fin;
-
-        // Indicas al validador visual que está correcto
-        this.validator.correctoInputRow(declaPeriodo);
+      const dateInicio = this.periodo[0];
+      const dateFin = this.periodo[1];
+      if (dateInicio && dateFin) {
+        const validacionInicio = dateInicio && this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+        const validacionFin = dateFin && this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          const inicioDate = new Date(dateInicio.getFullYear(), dateInicio.getMonth(), 1);
+          const finDate = new Date(dateFin.getFullYear(), dateFin.getMonth() + 1, 0);
+          // Convertimos las fechas a formato yyyy-mm-dd
+          const inicio = inicioDate.toISOString().split('T')[0];
+          const fin = finDate.toISOString().split('T')[0];
+  
+          // Guardamos en tus variables de nómina
+          this.modelDeclaraciones.periodo_inicio = inicio;
+          this.modelDeclaraciones.periodo_fin = fin;
+  
+          // Indicas al validador visual que está correcto
+          this.validator.correctoInputRow(declaPeriodo);
+        } else {
+          // Si algo está mal, limpias y marcas error
+          this.modelDeclaraciones.periodo_inicio = '';
+          this.modelDeclaraciones.periodo_fin = '';
+          this.validator.errorInputRow(declaPeriodo);
+        }
       } else {
-        // Si algo está mal, limpias y marcas error
-        this.modelDeclaraciones.periodo_inicio = '';
-        this.modelDeclaraciones.periodo_fin = '';
         this.validator.errorInputRow(declaPeriodo);
+        return;
       }
     } else {
       // Si sólo hay una fecha o no hay nada

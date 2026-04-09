@@ -156,16 +156,21 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
     if (filtro == 'otras_fechas') {
       var account_bank_otras_fechas = document.getElementById("account_bank_otras_fechas");
       if (this.rangoPeriodoCuentBanc && this.rangoPeriodoCuentBanc[1]) {
-        const fechaInicio = this.rangoPeriodoCuentBanc[0];
-        const fechaFin = this.rangoPeriodoCuentBanc[1];
-        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-        if (validacionInicio && validacionFin) {
-          periodo_inicio = fechaInicio.toISOString().split('T')[0];
-          periodo_fin = fechaFin.toISOString().split('T')[0];
-          this.validator.correctoInputRow(account_bank_otras_fechas);
+        const dateInicio = this.rangoPeriodoCuentBanc[0];
+        const dateFin = this.rangoPeriodoCuentBanc[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(account_bank_otras_fechas);
+          } else {
+            this.validator.errorInputRow(account_bank_otras_fechas);
+          }
         } else {
           this.validator.errorInputRow(account_bank_otras_fechas);
+          return;
         }
       } else {
         this.validator.errorInputRow(account_bank_otras_fechas);

@@ -183,16 +183,21 @@ export class OpDeudoresComponent implements OnInit {
     if (filtro == 'otras_fechas') {
       var deu_gral_otras_fechas = document.getElementById("deu_gral_otras_fechas");
       if (this.rangoPeriodoDeudores && this.rangoPeriodoDeudores[1]) {
-        const fechaInicio = this.rangoPeriodoDeudores[0];
-        const fechaFin = this.rangoPeriodoDeudores[1];
-        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-        if (validacionInicio && validacionFin) {
-          periodo_inicio = fechaInicio.toISOString().split('T')[0];
-          periodo_fin = fechaFin.toISOString().split('T')[0];
-          this.validator.correctoInputRow(deu_gral_otras_fechas);
+        const dateInicio = this.rangoPeriodoDeudores[0];
+        const dateFin = this.rangoPeriodoDeudores[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(deu_gral_otras_fechas);
+          } else {
+            this.validator.errorInputRow(deu_gral_otras_fechas);
+          }
         } else {
           this.validator.errorInputRow(deu_gral_otras_fechas);
+          return;
         }
       } else {
         this.validator.errorInputRow(deu_gral_otras_fechas);

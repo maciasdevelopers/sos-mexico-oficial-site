@@ -569,28 +569,28 @@ export class NuevoReporteNomina implements OnInit{
   changeNominaPeriodo(event:any){
     var nomina_periodo_de = document.getElementById("nomina_periodo_de");
     if (this.rangoPeriodoNomina && this.rangoPeriodoNomina.length === 2) {
-      const fechaInicio = this.rangoPeriodoNomina[0];
-      const fechaFin = this.rangoPeriodoNomina[1];
-
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-      const validacionFin = fechaFin && this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-
-      if (validacionInicio && validacionFin) {
-        // Convertimos las fechas a formato yyyy-mm-dd
-        const inicio = fechaInicio.toISOString().split('T')[0];
-        const fin = fechaFin.toISOString().split('T')[0];
-  
-        // Guardamos en tus variables de nómina
-        this.modelNomina.periodo_inicio = inicio;
-        this.modelNomina.periodo_fin = fin;
-  
-        // Indicas al validador visual que está correcto
-        this.validator.correctoInputRow(nomina_periodo_de);
+      const dateInicio = this.rangoPeriodoNomina[0];
+      const dateFin = this.rangoPeriodoNomina[1];
+      
+      if (dateInicio && dateFin) {
+        const validacionInicio = dateInicio && this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+        const validacionFin = dateFin && this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+        if (validacionInicio && validacionFin) {
+          // Guardamos en tus variables de nómina
+          this.modelNomina.periodo_inicio = dateInicio.toISOString().split('T')[0];
+          this.modelNomina.periodo_fin = dateFin.toISOString().split('T')[0];
+    
+          // Indicas al validador visual que está correcto
+          this.validator.correctoInputRow(nomina_periodo_de);
+        } else {
+          // Si algo está mal, limpias y marcas error
+          this.modelNomina.periodo_inicio = '';
+          this.modelNomina.periodo_fin = '';
+          this.validator.errorInputRow(nomina_periodo_de);
+        }
       } else {
-        // Si algo está mal, limpias y marcas error
-        this.modelNomina.periodo_inicio = '';
-        this.modelNomina.periodo_fin = '';
         this.validator.errorInputRow(nomina_periodo_de);
+        return;
       }
     } else {
       // Si sólo hay una fecha o no hay nada

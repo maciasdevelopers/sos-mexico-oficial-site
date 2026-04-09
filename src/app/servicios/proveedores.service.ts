@@ -1406,31 +1406,22 @@ export class ProveedoresService {
   }
 
   listarAnticiposProvSolicitudes():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_solicitudes',parametros, {headers: headers}).pipe(
+    //let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_solicitudes',null).pipe(
       catchError(this.handlerError)
     );
   }
 
-  listarAnticiposProvCatalogoGeneral():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_catalogo',parametros, {headers: headers}).pipe(
+  listarAnticiposProvCatalogoGeneral(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_catalogo',data).pipe(
       catchError(this.handlerError)
     );
   }
 
   listarAnticiposProveedor(token_cat_proveedores:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_by_prov',parametros, {headers: headers}).pipe(
+    let data = {"token_cat_proveedores":token_cat_proveedores};
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_by_prov',data).pipe(
       catchError(this.handlerError)
     );
   }
@@ -1476,32 +1467,31 @@ export class ProveedoresService {
   }
 
   desgloseAnticipo(anticipo_uuid:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),anticipo_uuid:anticipo_uuid});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_catalogo',parametros, {headers: headers}).pipe(
+    let data = {"anticipo_uuid":anticipo_uuid};
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_catalogo',data).pipe(
       catchError(this.handlerError)
     );
   }
 
   listarAnticiposDisponiblesProveedor(token_cat_proveedores:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_disponibles',parametros, {headers: headers}).pipe(
+    let data = {"token_cat_proveedores":token_cat_proveedores};
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_disponibles',data).pipe(
       catchError(this.handlerError)
     );
   }
 
   registraAnticipoProveedor(token_cat_proveedores:any,fecha_contabilizacion:any,forma_pago:any,moneda_codigo:any,moneda_decimales:any,tipo_cambio:any,cantidad_anticipo:any,observaciones:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"moneda_codigo":moneda_codigo,"fecha_contabilizacion":fecha_contabilizacion,
-      "forma_pago":forma_pago,"moneda_decimales":moneda_decimales,"tipo_cambio":tipo_cambio,"cantidad_anticipo":cantidad_anticipo,"observaciones":observaciones});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_registro',parametros, {headers: headers}).pipe(
+    let data = {
+      "token_cat_proveedores":token_cat_proveedores,
+      "moneda_codigo":moneda_codigo,
+      "fecha_contabilizacion":fecha_contabilizacion,
+      "forma_pago":forma_pago,
+      "moneda_decimales":moneda_decimales,
+      "tipo_cambio":tipo_cambio,
+      "cantidad_anticipo":cantidad_anticipo,
+      "observaciones":observaciones
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_registro',data).pipe(
       catchError(this.handlerError)
     );
   }

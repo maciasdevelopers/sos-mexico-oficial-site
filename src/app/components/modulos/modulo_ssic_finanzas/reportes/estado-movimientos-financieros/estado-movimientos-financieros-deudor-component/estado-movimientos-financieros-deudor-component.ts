@@ -103,25 +103,30 @@ export class EstadoMovimientosFinancierosDeudorComponent implements OnInit {
   seleccion_deudor_periodo() {
     var estMovFinanDeudorPeriodo = document.getElementById("estMovFinanDeudorPeriodo");
     if (this.rangoPeriodoMovimientos && this.rangoPeriodoMovimientos[1]) {
-      const fechaInicio = this.rangoPeriodoMovimientos[0];
-      const fechaFin = this.rangoPeriodoMovimientos[1];
-      const periodo_inicio = fechaInicio.toISOString().split('T')[0];
-      const periodo_fin = fechaFin.toISOString().split('T')[0];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(periodo_inicio);
-      const validacionFin = fechaFin && this.validator.filtroFecha(periodo_fin);
-      if (validacionInicio && validacionFin) {
-        this.validator.correctoInputRow(estMovFinanDeudorPeriodo);
-        this.mov_deudor_periodo_inicio = periodo_inicio;
-        this.mov_deudor_periodo_fin = periodo_fin;
+      const dateInicio = this.rangoPeriodoMovimientos[0];
+      const dateFin = this.rangoPeriodoMovimientos[1];
+      if (dateInicio && dateFin) {
+        const periodo_inicio = dateInicio.toISOString().split('T')[0];
+        const periodo_fin = dateFin.toISOString().split('T')[0];
+        const validacionInicio = dateInicio && this.validator.filtroFecha(periodo_inicio);
+        const validacionFin = dateFin && this.validator.filtroFecha(periodo_fin);
+        if (validacionInicio && validacionFin) {
+          this.validator.correctoInputRow(estMovFinanDeudorPeriodo);
+          this.mov_deudor_periodo_inicio = periodo_inicio;
+          this.mov_deudor_periodo_fin = periodo_fin;
+        } else {
+          this.validator.errorInputRow(estMovFinanDeudorPeriodo);
+          this.mov_deudor_periodo_inicio = "";
+          this.mov_deudor_periodo_fin = "";
+        }
       } else {
         this.validator.errorInputRow(estMovFinanDeudorPeriodo);
-        this.mov_deudor_periodo_inicio = "";
-        this.mov_deudor_periodo_fin = "";
+        return;
       }
     } else {
       this.validator.errorInputRow(estMovFinanDeudorPeriodo);
-        this.mov_deudor_periodo_inicio = "";
-        this.mov_deudor_periodo_fin = "";
+      this.mov_deudor_periodo_inicio = "";
+      this.mov_deudor_periodo_fin = "";
     }
   }
 

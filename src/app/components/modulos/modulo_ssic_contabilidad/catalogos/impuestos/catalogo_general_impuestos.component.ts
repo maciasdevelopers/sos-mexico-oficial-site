@@ -134,16 +134,21 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
     if (filtro == 'otras_fechas') {
       var cat_impuestos_otras_fechas = document.getElementById("cat_impuestos_otras_fechas");
       if (this.rangoPeriodoImpuestosCat && this.rangoPeriodoImpuestosCat.length === 2) {
-        const fechaInicio = this.rangoPeriodoImpuestosCat[0];
-        const fechaFin = this.rangoPeriodoImpuestosCat[1];
-        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-        if (validacionInicio && validacionFin) {
-          periodo_inicio = fechaInicio.toISOString().split('T')[0];
-          periodo_fin = fechaFin.toISOString().split('T')[0];
-          this.validator.correctoInputRow(cat_impuestos_otras_fechas);
+        const dateInicio = this.rangoPeriodoImpuestosCat[0];
+        const dateFin = this.rangoPeriodoImpuestosCat[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(cat_impuestos_otras_fechas);
+          } else {
+            this.validator.errorInputRow(cat_impuestos_otras_fechas);
+          }
         } else {
           this.validator.errorInputRow(cat_impuestos_otras_fechas);
+          return;
         }
       } else {
         this.validator.errorInputRow(cat_impuestos_otras_fechas);

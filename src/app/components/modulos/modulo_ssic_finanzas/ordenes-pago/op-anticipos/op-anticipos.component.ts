@@ -162,55 +162,41 @@ ngOnInit(): void {
 
   ver_anticipos_catalogo_general(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorAnticipos = filtro;
-    switch (this.indicadorAnticipos) {
-      case "este_mes":
-        this.provSer.listarAnticiposProvCatalogoGeneral().subscribe({
-          next: (response) => this.procesarRespuestaAnticipos(response),
-          error: (err) => this.manejarErrorAnticipos(err)
-        });
-        break;
-      case "mes_anterior":
-        this.provSer.listarAnticiposProvCatalogoGeneral().subscribe({
-          next: (response) => this.procesarRespuestaAnticipos(response),
-          error: (err) => this.manejarErrorAnticipos(err)
-        });
-        break;
-      case "otras_fechas":
-        this.lista_ordenes_pago_general_periodo();
-        break;
-      case "all_partidas":
-        this.provSer.listarAnticiposProvCatalogoGeneral().subscribe({
-          next: (response) => this.procesarRespuestaAnticipos(response),
-          error: (err) => this.manejarErrorAnticipos(err)
-        });
-        break;
-      default:
-        break;
-    }
-  }
+    let periodo_inicio = '';
+    let periodo_fin = '';
 
-  lista_ordenes_pago_general_periodo() {
-    var pag_anticipos_otras_fechas = document.getElementById("pag_anticipos_otras_fechas");
-    if (this.rangoPeriodoAnticipos && this.rangoPeriodoAnticipos.length === 2) {
-      const fechaInicio = this.rangoPeriodoAnticipos[0];
-      const fechaFin = this.rangoPeriodoAnticipos[1];
-      const periodo_inicio = fechaInicio.toISOString().split('T')[0];
-      const periodo_fin = fechaFin.toISOString().split('T')[0];
-      const validacionInicio = fechaInicio && this.validator.filtroFecha(periodo_inicio);
-      const validacionFin = fechaFin && this.validator.filtroFecha(periodo_fin);
-      if (validacionInicio && validacionFin) {
-        // Convertimos las fechas a formato yyyy-mm-dd
-        console.log("periodo_inicio " + periodo_inicio + " periodo_fin " + periodo_fin);
-        //this.provSer.listarAnticiposProvCatalogoGeneral(periodo_inicio, periodo_fin).subscribe({
-        //  next: (response) => this.procesarRespuestaAnticipos(response),
-        //  error: (err) => this.manejarErrorAnticipos(err)
-        //});
+    if (filtro == 'otras_fechas') {
+      var pag_anticipos_otras_fechas = document.getElementById("pag_anticipos_otras_fechas");
+      if (this.rangoPeriodoAnticipos && this.rangoPeriodoAnticipos[1]) {
+        const dateInicio = this.rangoPeriodoAnticipos[0];
+        const dateFin = this.rangoPeriodoAnticipos[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(pag_anticipos_otras_fechas);
+          } else {
+            this.validator.errorInputRow(pag_anticipos_otras_fechas);
+          }
+        } else {
+          this.validator.errorInputRow(pag_anticipos_otras_fechas);
+          return;
+        }
       } else {
         this.validator.errorInputRow(pag_anticipos_otras_fechas);
       }
-    } else {
-      this.validator.errorInputRow(pag_anticipos_otras_fechas);
     }
+
+    this.provSer.listarAnticiposProvCatalogoGeneral(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaAnticipos(response),
+      error: (err) => this.manejarErrorAnticipos(err)
+    });
+  }
+
+  lista_ordenes_pago_general_periodo() {
+
   }
 
   private procesarRespuestaAnticipos(response: any) {

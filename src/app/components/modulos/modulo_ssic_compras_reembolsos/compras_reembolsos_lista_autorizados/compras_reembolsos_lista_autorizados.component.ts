@@ -144,14 +144,19 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
     if (filtro == 'otras_fechas') {
       var reem_auth_otras_fechas = document.getElementById("reem_auth_otras_fechas");
       if (this.rangoPeriodoReemList && this.rangoPeriodoReemList.length === 2) {
-        const fechaInicio = this.rangoPeriodoReemList[0];
-        const fechaFin = this.rangoPeriodoReemList[1];
-        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-        if (validacionInicio && validacionFin) {
-          periodo_inicio = fechaInicio.toISOString().split('T')[0];
-          periodo_fin = fechaFin.toISOString().split('T')[0];
-          this.validator.correctoInputRow(reem_auth_otras_fechas);
+        const dateInicio = this.rangoPeriodoReemList[0];
+        const dateFin = this.rangoPeriodoReemList[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(reem_auth_otras_fechas);
+          } else {
+            this.validator.errorInputRow(reem_auth_otras_fechas);
+            return;
+          }
         } else {
           this.validator.errorInputRow(reem_auth_otras_fechas);
           return;
@@ -283,14 +288,19 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
     if (filtro == 'otras_fechas') {
       var reem_auth_buy_vinc_otras_fechas = document.getElementById("reem_auth_buy_vinc_otras_fechas");
       if (this.rangoPeriodoBuyVinc && this.rangoPeriodoBuyVinc.length === 2) {
-        const fechaInicio = this.rangoPeriodoBuyVinc[0];
-        const fechaFin = this.rangoPeriodoBuyVinc[1];
-        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-        if (validacionInicio && validacionFin) {
-          periodo_inicio = fechaInicio.toISOString().split('T')[0];
-          periodo_fin = fechaFin.toISOString().split('T')[0];
-          this.validator.correctoInputRow(reem_auth_buy_vinc_otras_fechas);
+        const dateInicio = this.rangoPeriodoBuyVinc[0];
+        const dateFin = this.rangoPeriodoBuyVinc[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(reem_auth_buy_vinc_otras_fechas);
+          } else {
+            this.validator.errorInputRow(reem_auth_buy_vinc_otras_fechas);
+            return;
+          }
         } else {
           this.validator.errorInputRow(reem_auth_buy_vinc_otras_fechas);
           return;

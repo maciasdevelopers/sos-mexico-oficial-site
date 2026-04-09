@@ -95,16 +95,21 @@ export class OpPagosCancelaciones {
     if (filtro == 'otras_fechas') {
       var pag_cancelaciones_otras_fechas = document.getElementById("pag_cancelaciones_otras_fechas");
       if (this.rangoPeriodoSoliCancel && this.rangoPeriodoSoliCancel.length === 2) {
-        const fechaInicio = this.rangoPeriodoSoliCancel[0];
-        const fechaFin = this.rangoPeriodoSoliCancel[1];
-        const validacionInicio = fechaInicio && this.validator.filtroFecha(periodo_inicio);
-        const validacionFin = fechaFin && this.validator.filtroFecha(periodo_fin);
-        if (validacionInicio && validacionFin) {
-          periodo_inicio = fechaInicio.toISOString().split('T')[0];
-          periodo_fin = fechaFin.toISOString().split('T')[0];
-          this.validator.correctoInputRow(pag_cancelaciones_otras_fechas);
+        const dateInicio = this.rangoPeriodoSoliCancel[0];
+        const dateFin = this.rangoPeriodoSoliCancel[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = dateInicio && this.validator.filtroFecha(periodo_inicio);
+          const validacionFin = dateFin && this.validator.filtroFecha(periodo_fin);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(pag_cancelaciones_otras_fechas);
+          } else {
+            this.validator.errorInputRow(pag_cancelaciones_otras_fechas);
+          }
         } else {
           this.validator.errorInputRow(pag_cancelaciones_otras_fechas);
+          return;
         }
       } else {
         this.validator.errorInputRow(pag_cancelaciones_otras_fechas);

@@ -131,16 +131,21 @@ export class OpCatalogoPendientes implements OnInit{
     if (filtro == 'otras_fechas') {
       var pag_pend_otras_fechas = document.getElementById("pag_pend_otras_fechas");
       if (this.rangoPeriodoPendOrd && this.rangoPeriodoPendOrd[1]) {
-        const fechaInicio = this.rangoPeriodoPendOrd[0];
-        const fechaFin = this.rangoPeriodoPendOrd[1];
-        const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-        const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-        if (validacionInicio && validacionFin) {
-          periodo_inicio = fechaInicio.toISOString().split('T')[0];
-          periodo_fin = fechaFin.toISOString().split('T')[0];
-          this.validator.correctoInputRow(pag_pend_otras_fechas);
+        const dateInicio = this.rangoPeriodoPendOrd[0];
+        const dateFin = this.rangoPeriodoPendOrd[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(pag_pend_otras_fechas);
+          } else {
+            this.validator.errorInputRow(pag_pend_otras_fechas);
+          }
         } else {
           this.validator.errorInputRow(pag_pend_otras_fechas);
+          return;
         }
       } else {
         this.validator.errorInputRow(pag_pend_otras_fechas);

@@ -55,15 +55,15 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
     pageProv: number = 1;
     proveedores_catalogo_general:any = [];
     indicador_proveedores_general:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
-    rango_periodo_proveedores_general: Date[] | undefined;
+    rangoPeriodoProveedoresGeneral: Date[] | undefined;
 
     proveedores_catalogo_mx:any = [];
     indicador_proveedores_mx:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
-    rango_periodo_proveedores_mx: Date[] | undefined;
+    rangoPeriodoProveedoresMX: Date[] | undefined;
     
     proveedores_catalogo_ext:any = [];
     indicador_proveedores_ext:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
-    rango_periodo_proveedores_ext: Date[] | undefined;
+    rangoPeriodoProveedoresEXT: Date[] | undefined;
 
     proveedor_detalle:any = [];
     options = {};
@@ -120,15 +120,20 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
   
       if (filtro == 'otras_fechas') {
         var prov_gral_otras_fechas = document.getElementById("prov_gral_otras_fechas");
-        if (this.rango_periodo_proveedores_general && this.rango_periodo_proveedores_general.length === 2) {
-          const fechaInicio = this.rango_periodo_proveedores_general[0];
-          const fechaFin = this.rango_periodo_proveedores_general[1];
-          const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-          const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-          if (validacionInicio && validacionFin) {
-            periodo_inicio = fechaInicio.toISOString().split('T')[0];
-            periodo_fin = fechaFin.toISOString().split('T')[0];
-            this.validator.correctoInputRow(prov_gral_otras_fechas);
+        if (this.rangoPeriodoProveedoresGeneral && this.rangoPeriodoProveedoresGeneral.length === 2) {
+          const dateInicio = this.rangoPeriodoProveedoresGeneral[0];
+          const dateFin = this.rangoPeriodoProveedoresGeneral[1];
+          if (dateInicio && dateFin) {
+            const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+            const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+            if (validacionInicio && validacionFin) {
+              periodo_inicio = dateInicio.toISOString().split('T')[0];
+              periodo_fin = dateFin.toISOString().split('T')[0];
+              this.validator.correctoInputRow(prov_gral_otras_fechas);
+            } else {
+              this.validator.errorInputRow(prov_gral_otras_fechas);
+              return;
+            }
           } else {
             this.validator.errorInputRow(prov_gral_otras_fechas);
             return;
@@ -171,15 +176,20 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
   
       if (filtro == 'otras_fechas') {
         var mx_prov_otras_fechas = document.getElementById("mx_prov_otras_fechas");
-        if (this.rango_periodo_proveedores_mx && this.rango_periodo_proveedores_mx.length === 2) {
-          const fechaInicio = this.rango_periodo_proveedores_mx[0];
-          const fechaFin = this.rango_periodo_proveedores_mx[1];
-          const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-          const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-          if (validacionInicio && validacionFin) {
-            periodo_inicio = fechaInicio.toISOString().split('T')[0];
-            periodo_fin = fechaFin.toISOString().split('T')[0];
-            this.validator.correctoInputRow(mx_prov_otras_fechas);
+        if (this.rangoPeriodoProveedoresMX && this.rangoPeriodoProveedoresMX.length === 2) {
+          const dateInicio = this.rangoPeriodoProveedoresMX[0];
+          const dateFin = this.rangoPeriodoProveedoresMX[1];
+          if (dateInicio && dateFin) {
+            const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+            const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+            if (validacionInicio && validacionFin) {
+              periodo_inicio = dateInicio.toISOString().split('T')[0];
+              periodo_fin = dateFin.toISOString().split('T')[0];
+              this.validator.correctoInputRow(mx_prov_otras_fechas);
+            } else {
+              this.validator.errorInputRow(mx_prov_otras_fechas);
+              return;
+            }
           } else {
             this.validator.errorInputRow(mx_prov_otras_fechas);
             return;
@@ -222,15 +232,20 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
   
       if (filtro == 'otras_fechas') {
         var ext_prv_otras_fechas = document.getElementById("ext_prv_otras_fechas");
-        if (this.rango_periodo_proveedores_ext && this.rango_periodo_proveedores_ext.length === 2) {
-          const fechaInicio = this.rango_periodo_proveedores_ext[0];
-          const fechaFin = this.rango_periodo_proveedores_ext[1];
-          const validacionInicio = this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]);
-          const validacionFin = this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]);
-          if (validacionInicio && validacionFin) {
-            periodo_inicio = fechaInicio.toISOString().split('T')[0];
-            periodo_fin = fechaFin.toISOString().split('T')[0];
-            this.validator.correctoInputRow(ext_prv_otras_fechas);
+        if (this.rangoPeriodoProveedoresEXT && this.rangoPeriodoProveedoresEXT.length === 2) {
+          const dateInicio = this.rangoPeriodoProveedoresEXT[0];
+          const dateFin = this.rangoPeriodoProveedoresEXT[1];
+          if (dateInicio && dateFin) {            
+            const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+            const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+            if (validacionInicio && validacionFin) {
+              periodo_inicio = dateInicio.toISOString().split('T')[0];
+              periodo_fin = dateFin.toISOString().split('T')[0];
+              this.validator.correctoInputRow(ext_prv_otras_fechas);
+            } else {
+              this.validator.errorInputRow(ext_prv_otras_fechas);
+              return;
+            }
           } else {
             this.validator.errorInputRow(ext_prv_otras_fechas);
             return;
