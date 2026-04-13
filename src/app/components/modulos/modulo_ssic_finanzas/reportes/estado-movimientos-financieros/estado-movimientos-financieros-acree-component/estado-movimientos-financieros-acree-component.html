@@ -92,42 +92,49 @@
         </ng-template>
         <ng-template #header>
           <tr>
-            <th pSortableColumn="folio_movimiento">folio&nbsp;<p-sortIcon field="folio_movimiento"/></th>
-            <th pSortableColumn="fecha_movimiento">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_movimiento"/></th>
-            <th pSortableColumn="concepto_movimiento">{{'concept' | translate}}&nbsp;<p-sortIcon field="concepto_movimiento"/></th>
-            <th pSortableColumn="documento_anterior_asociado">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="documento_anterior_asociado"/></th>
-            <th pSortableColumn="parte_relacionada">Parte relacionada&nbsp;<p-sortIcon field="parte_relacionada"/></th>
-            <th pSortableColumn="mov_monto_debe_format">debe&nbsp;(+)&nbsp;<p-sortIcon field="mov_monto_debe_format"/></th>
-            <th pSortableColumn="mov_monto_haber_format">haber&nbsp;(-)&nbsp;<p-sortIcon field="mov_monto_haber_format"/></th>
-            <th pSortableColumn="mov_monto_saldo_format">saldo&nbsp;(=)&nbsp;<p-sortIcon field="mov_monto_saldo_format" /></th>
+            <th pResizableColumn pSortableColumn="folio_e_cuenta">folio&nbsp;<p-sortIcon field="folio_e_cuenta" /></th>
+            <th pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
+            <th pResizableColumn pSortableColumn="cancelacion_doc_anterior">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="cancelacion_doc_anterior" /></th>
+            <th pResizableColumn pSortableColumn="forma_pago_vinculada">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="forma_pago_vinculada" /></th>
+            <th pResizableColumn pSortableColumn="forma_pago_cfdi">{{'f_m_pago_cfdi' | translate}}&nbsp;<p-sortIcon field="forma_pago_cfdi" /></th>
+            <th pResizableColumn pSortableColumn="observacionesPago">{{'observ' | translate}}&nbsp;<p-sortIcon field="observacionesPago" /></th>
+            <th pResizableColumn pSortableColumn="monto_pago">{{'total_import' | translate}}&nbsp;<p-sortIcon field="monto_pago" /></th>
+            <th pResizableColumn pSortableColumn="tipo_cambio_movimiento">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="tipo_cambio_movimiento" /></th>
+            <th pResizableColumn pSortableColumn="estado_cuenta_debe_format">debe&nbsp;(-)&nbsp;<p-sortIcon field="estado_cuenta_debe_format" /></th>
+            <th pResizableColumn pSortableColumn="estado_cuenta_haber_format">haber&nbsp;(+)&nbsp;<p-sortIcon field="estado_cuenta_haber_format" /></th>
+            <th pResizableColumn pSortableColumn="estado_cuenta_saldo_format">saldo&nbsp;(=)&nbsp;<p-sortIcon field="estado_cuenta_saldo_format" /></th>
           </tr>
         </ng-template>
         <ng-template #body let-estCuent>
           <tr>
-            <td>{{estCuent.folio_movimiento}}</td>
-            <td>{{ estCuent.fecha_movimiento | date: 'dd/MM/yyyy' }}</td>
-            <td>{{estCuent.concepto_movimiento}}</td>
-            <td>{{estCuent.documento_anterior_asociado}}</td>
-            <td class="name">{{estCuent.parte_relacionada}}</td>
+            <td class="name">{{estCuent.folio_e_cuenta}}</td>
+            <td>{{ estCuent.fecha_contabilizacion | date: 'dd/MM/yyyy' }}</td>
+            <td>{{estCuent.cancelacion_doc_anterior}}</td>
+            <td>{{estCuent.forma_pago_vinculada}}</td>
+            <td>{{estCuent.f_m_pago_cfdi}}</td>
+            <td class="name">{{estCuent.observacionesPago}}</td>
             
-            @if (estCuent.mov_monto_debe_format !== '') {
-              <td class="td_importes">{{estCuent.mov_monto_debe_format+" "+moneda_movimientos}}</td>
+            <td class="td_importes">{{estCuent.monto_movimiento}}</td>
+            <td class="td_importes">{{estCuent.tipo_cambio_movimiento}}</td>
+            
+            @if (estCuent.mov_monto_debe !== 0) {
+              <td class="td_importes">{{estCuent.mov_monto_debe_format}}</td>
             } @else {
               <td></td> 
             }
             
-            @if (estCuent.mov_monto_haber_format !== '') {
-              <td class="td_importes">{{estCuent.mov_monto_haber_format+" "+moneda_movimientos}}</td>
+            @if (estCuent.mov_monto_haber !== 0) {
+              <td class="td_importes">{{estCuent.mov_monto_haber_format}}</td>
             } @else {
               <td></td> 
             }
 
-            <td class="td_importes">{{estCuent.mov_monto_saldo_format+" "+moneda_movimientos}}</td>
+            <td class="td_importes">{{estCuent.mov_monto_saldo_format}}</td>
           </tr>
         </ng-template>
         <ng-template pTemplate="footer">
           <tr>
-            <td class="td_importes" colspan="5"><strong>Totales</strong></td>
+            <td class="td_importes" colspan="8"><strong>Totales</strong></td>
             <td class="td_importes"><strong>{{movimientos_deposito_acreedor+" "+moneda_movimientos}}<!--{{ totalDebe | currency:'MXN':'symbol' }}--></strong></td>
             <td class="td_importes"><strong>{{movimientos_retiro_acreedor+" "+moneda_movimientos}}<!--{{ totalHaber | currency:'MXN':'symbol' }}--></strong></td>
             <td class="td_importes"><strong>{{saldo_acreedor+" "+moneda_movimientos}}<!--{{ totalSaldo | currency:'MXN':'symbol' }}--></strong></td>
