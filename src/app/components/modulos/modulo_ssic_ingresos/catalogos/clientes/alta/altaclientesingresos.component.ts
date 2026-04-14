@@ -2,7 +2,7 @@ import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation,
 import { Usuarios } from "../../../../../../modelos/Usuarios";
 import { global } from "../../../../../../servicios/global_ssic"; 
 import { HttpCancelService } from "../../../../../../servicios/ssic/http-cancel.service";
-import { ClientesServService } from "../../../../../../servicios/ssic/clientes-serv.service";
+import { ClientesService } from "../../../../../../servicios/ssic/clientes.service";
 import { InterfPais } from "../../../../../../interfaces/interf-pais";
 import { PaisService } from "../../../../../../servicios/ssic/pais.service";
 import { DireccionesService } from "../../../../../../servicios/ssic/direcciones.service";
@@ -174,7 +174,7 @@ export class AltaClientesIngresosComponent implements OnInit {
     private httpCancelServ: HttpCancelService,
 
     //clientes
-    private _client:ClientesServService,
+    private _client:ClientesService,
     private dirServ:DireccionesService,
     public _pais: PaisService,
     public _monedasServ: MonedasService,

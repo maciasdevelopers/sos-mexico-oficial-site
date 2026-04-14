@@ -7,7 +7,7 @@ import { Usuarios } from '../../../../../modelos/Usuarios';
 import { UbicacionServService } from '../../../../../servicios/ssic/ubicacion-serv.service';
 import { CajaServService } from '../../../../../servicios/ssic/caja-serv.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ClientesServService } from '../../../../../servicios/ssic/clientes-serv.service';
+import { ClientesService } from '../../../../../servicios/ssic/clientes.service';
 import { BancosServService } from '../../../../../servicios/ssic/bancos-serv.service';
 import numeral from 'numeral';
 import Swal from 'sweetalert2';
@@ -125,7 +125,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
     private bancos:BancosServService,
     private validator:ValidatorServService,
     private translate:TranslateService,
-    private _clientServ: ClientesServService) {
+    private _clientServ: ClientesService) {
     this.translate.setDefaultLang('en');
     this.txtHiddenclienteToken = '---';
     this.txtFolioClientV = '---';
@@ -173,7 +173,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
       this.arrayMonedasVent = data;
     })
 
-    this._clientServ.listaclientes().subscribe(
+    this._clientServ.catalogoClientesGeneral('all_partidas','','').subscribe(
       response => {
         if (response.status == 'success') {
           this.arrayvClientes = response.clientes;

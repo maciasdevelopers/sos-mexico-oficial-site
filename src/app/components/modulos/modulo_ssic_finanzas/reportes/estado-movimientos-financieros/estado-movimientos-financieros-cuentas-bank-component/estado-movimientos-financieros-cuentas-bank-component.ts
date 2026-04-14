@@ -139,7 +139,7 @@ export class EstadoMovimientosFinancierosCuentasBankComponent implements OnInit 
   }
 
   verMovimientosCuenta(){
-    this.mov_finan.lisMovimFinanCuentaBancaria(this.token_cuenta_banc,this.mov_cuenta_periodo_inicio,this.mov_cuenta_periodo_fin).subscribe(
+    this.mov_finan.listMovimFinanCuentaBancaria(this.token_cuenta_banc,this.mov_cuenta_periodo_inicio,this.mov_cuenta_periodo_fin).subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {

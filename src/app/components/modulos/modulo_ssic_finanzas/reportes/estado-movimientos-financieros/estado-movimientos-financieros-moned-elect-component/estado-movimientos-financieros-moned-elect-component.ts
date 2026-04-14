@@ -137,7 +137,7 @@ export class EstadoMovimientosFinancierosMonedElectComponent implements OnInit {
   }
 
   verMovimientosMonedero(){
-    this.mov_finan.lisMovimFinanMonederoElectronico(this.monedero_token,this.mov_monedero_periodo_inicio,this.mov_monedero_periodo_fin).subscribe(
+    this.mov_finan.listMovimFinanMonederoElectronico(this.monedero_token,this.mov_monedero_periodo_inicio,this.mov_monedero_periodo_fin).subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {

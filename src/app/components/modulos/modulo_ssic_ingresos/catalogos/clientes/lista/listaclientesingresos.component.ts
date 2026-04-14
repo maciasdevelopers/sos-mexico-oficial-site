@@ -1,4 +1,4 @@
-import { Component,OnInit, Input, ElementRef, Renderer2, ViewChild } from '@angular/core';
+import { Component,OnInit, Input, ElementRef, Renderer2, ViewChild, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { InterfPais } from '../../../../../../interfaces/interf-pais';
 import { PaisService } from '../../../../../../servicios/ssic/pais.service';
 import { ServiciosService } from '../../../../../../servicios/ssic/servicios.service';
@@ -13,7 +13,7 @@ import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { DomSanitizer } from '@angular/platform-browser';
 import { InterfPagoForma } from '../../../../../../interfaces/interf-pago-forma';
 import { FormaPagoService } from '../../../../../../servicios/ssic/forma-pago.service';
-import { ClientesServService } from '../../../../../../servicios/ssic/clientes-serv.service';
+import { ClientesService } from '../../../../../../servicios/ssic/clientes.service';
 import Swal from 'sweetalert2';
 import numeral from 'numeral';
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
@@ -26,6 +26,7 @@ import { ValidatorServService } from '../../../../../../servicios/validator-serv
 import { PhoneNumberUtil, PhoneNumberFormat } from 'google-libphonenumber';
 //import { parsePhoneNumber } from 'libphonenumber-js';
 import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal.service';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-interno-ingresos-catalogos',
@@ -57,7 +58,7 @@ import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal
     './listaclientesingresos.component.css']
 })
 
-export class ListaClientesIngresosComponent implements OnInit {
+export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
   public usuario: Usuarios;
   searchTelefonos:any;
   searchEmails:any;
@@ -69,12 +70,18 @@ export class ListaClientesIngresosComponent implements OnInit {
   arraycpostales:any = [];
 
   public validateQRcodeCliente:boolean = false;
-  catClientGenArray:any = [];
-  public view_general_clientes:boolean = false;
-  catClientNacArray:any = [];
-  public view_mx_clientes:boolean = false;
-  catClientExtArray:any = [];
-  public view_ext_clientes:boolean = false;
+  list_clientes_general:any = [];
+  indicador_clientes_general:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoClientesGeneral: Date[] | undefined;
+
+  list_clientes_mx:any = [];
+  indicador_clientes_mx:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoClientesMX: Date[] | undefined;
+
+  list_clientes_ext:any = [];
+  indicador_clientes_ext:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoClientesEXT: Date[] | undefined;
+
   detalleClienteArray:any = [];
   //contacto
     separateDialCode = false;
@@ -141,23 +148,28 @@ export class ListaClientesIngresosComponent implements OnInit {
 
   editUbicacionSeccion:string = "";
 
-  constructor(public renderer: Renderer2,
+  private destruir$ = new Subject<void>();
+
+  constructor(
+    private renderer: Renderer2,
     private dirServ:DireccionesService,
-    public _pais:PaisService,
-    public _servicioServ:ServiciosService,
-    public monedasServ: MonedasService,
-    public _medidasServ: UniMedServService,
-    public _descServ: DescuentosService,
-    public _promoServ: PromocionesService,
-    public _catSat: CatSatServService,
-    public _fpago: FormaPagoService,
+    private _pais:PaisService,
+    private _servicioServ:ServiciosService,
+    private monedasServ: MonedasService,
+    private _medidasServ: UniMedServService,
+    private _descServ: DescuentosService,
+    private _promoServ: PromocionesService,
+    private _catSat: CatSatServService,
+    private _fpago: FormaPagoService,
     private sanitizer:DomSanitizer,
     private translate:TranslateService,
-    public _clientServ: ClientesServService,
+    private _clientServ: ClientesService,
     private validator: ValidatorServService,
-    public _monedasServ: MonedasService,
+    private _monedasServ: MonedasService,
     private _regimen:RegimenFiscalService,
-    private fb: FormBuilder) {
+    private fb: FormBuilder,
+    private cd: ChangeDetectorRef
+  ) {
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
       this.formPhone = this.fb.group({
         phone: ['', [Validators.required]]
@@ -165,9 +177,9 @@ export class ListaClientesIngresosComponent implements OnInit {
     }
 
   ngOnInit(): void {
-    this.listaGeneralClientes();
-    this.listaMXClientes();
-    this.listaEXTClientes();
+    this.verCatGeneralClientes('hoy');
+    this.verMXClientes('hoy');
+    this.verEXTClientes('hoy');
     this.listaClientesEliminados();
     this.listFormaCobro();
     this.listarMonedas();
@@ -212,48 +224,171 @@ export class ListaClientesIngresosComponent implements OnInit {
   }
 
   listaGeneralClientes(){
-    this.view_general_clientes = false;
-    this._clientServ.listaclientes().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.view_general_clientes = true;
-          this.catClientGenArray = response.clientes;
+    this.verCatGeneralClientes(this.indicador_clientes_general);
+  }
+
+  verCatGeneralClientes(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicador_clientes_general = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var client_gral_otras_fechas = document.getElementById("client_gral_otras_fechas");
+      if (this.rangoPeriodoClientesGeneral && this.rangoPeriodoClientesGeneral.length === 2) {
+        const dateInicio = this.rangoPeriodoClientesGeneral[0];
+        const dateFin = this.rangoPeriodoClientesGeneral[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(client_gral_otras_fechas);
+          } else {
+            this.validator.errorInputRow(client_gral_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(client_gral_otras_fechas);
+          return;
         }
-      },
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(client_gral_otras_fechas);
+        return;
       }
-    );
+    }
+
+    this._clientServ.catalogoClientesGeneral(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaGralClient(response),
+      error: (err) => this.manejarErrorGralClient(err)
+    });
+  }
+
+  private procesarRespuestaGralClient(response: any) {
+    if (response.status === 'success') {
+      response.clientes.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
+      this.list_clientes_general = response.clientes;
+      this.cd.detectChanges();
+    } else {
+      this.list_clientes_general = [];
+    }
+  }
+
+  private manejarErrorGralClient(error: any) {
+    console.error('Error al cargar la lista de clientes:', error);
+    this.list_clientes_general = [];
   }
 
   listaMXClientes(){
-    this.view_mx_clientes = false;
-    this._clientServ.listaclientes().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.view_mx_clientes = true;
-          this.catClientNacArray = response.clientenac;
+    this.verMXClientes(this.indicador_clientes_mx);
+  }
+
+  verMXClientes(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicador_clientes_mx = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var mx_client_otras_fechas = document.getElementById("mx_client_otras_fechas");
+      if (this.rangoPeriodoClientesMX && this.rangoPeriodoClientesMX.length === 2) {
+        const dateInicio = this.rangoPeriodoClientesMX[0];
+        const dateFin = this.rangoPeriodoClientesMX[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(mx_client_otras_fechas);
+          } else {
+            this.validator.errorInputRow(mx_client_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(mx_client_otras_fechas);
+          return;
         }
-      },
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(mx_client_otras_fechas);
+        return;
       }
-    );
+    }
+
+    this._clientServ.catalogoClientesMX(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaMXClientList(response),
+      error: (err) => this.manejarErrorMXClientList(err)
+    });
+  }
+
+  private procesarRespuestaMXClientList(response: any) {
+    if (response.status === 'success') {
+      response.clientes.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
+      this.list_clientes_mx = response.clientes;
+      this.cd.detectChanges();
+    } else {
+      this.list_clientes_mx = [];
+    }
+  }
+
+  private manejarErrorMXClientList(error: any) {
+    console.error('Error al cargar la lista de clientes:', error);
+    this.list_clientes_mx = [];
   }
 
   listaEXTClientes(){
-    this.view_ext_clientes = false;
-    this._clientServ.listaclientes().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.view_ext_clientes = true;
-          this.catClientExtArray = response.clienteext;
+    this.verEXTClientes(this.indicador_clientes_ext);
+  }
+
+  verEXTClientes(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicador_clientes_ext = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var ext_client_otras_fechas = document.getElementById("ext_client_otras_fechas");
+      if (this.rangoPeriodoClientesEXT && this.rangoPeriodoClientesEXT.length === 2) {
+        const dateInicio = this.rangoPeriodoClientesEXT[0];
+        const dateFin = this.rangoPeriodoClientesEXT[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(ext_client_otras_fechas);
+          } else {
+            this.validator.errorInputRow(ext_client_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(ext_client_otras_fechas);
+          return;
         }
-      },
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(ext_client_otras_fechas);
+        return;
       }
-    );
+    }
+
+    this._clientServ.catalogoClientesExtranjeros(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaEXTClientList(response),
+      error: (err) => this.manejarErrorEXTClientList(err)
+    });
+  }
+
+  private procesarRespuestaEXTClientList(response: any) {
+    if (response.status === 'success') {
+      response.clientes.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
+      this.list_clientes_ext = response.clientes;
+      this.cd.detectChanges();
+    } else {
+      this.list_clientes_ext = [];
+    }
+  }
+
+  private manejarErrorEXTClientList(error: any) {
+    console.error('Error al cargar la lista de clientes:', error);
+    this.list_clientes_ext = [];
   }
 
   buscarScannRfcCliente(){
@@ -2309,5 +2444,10 @@ export class ListaClientesIngresosComponent implements OnInit {
 
   viewDocumentoLink(event:any){
     window.open(event, '_blank');
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

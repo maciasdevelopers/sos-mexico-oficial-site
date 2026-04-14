@@ -8,7 +8,7 @@ import { Usuarios } from '../../modelos/Usuarios';
 @Injectable({
   providedIn: 'root'
 })
-export class ClientesServService {
+export class ClientesService {
   public url: string;
   httpOptions:any = {
     Headers: new HttpHeaders({
@@ -20,11 +20,22 @@ export class ClientesServService {
     this.url = global.urlApi;
   }
 
-  listaclientes():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'ingresos_catalogos_listaclientes',params,{headers: headers})
+  catalogoClientesGeneral(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._httpClient.post(this.url+'ingresos_catalogos_clientes_general',data)
+    .pipe(catchError(this.handlerError));
+    //ingresos_catalogos_listaclientes
+  }
+
+  catalogoClientesMX(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._httpClient.post(this.url+'ingresos_catalogos_clientes_mx',data)
+    .pipe(catchError(this.handlerError))
+  }
+
+  catalogoClientesExtranjeros(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._httpClient.post(this.url+'ingresos_catalogos_clientes_extranjeros',data)
     .pipe(catchError(this.handlerError))
   }
 

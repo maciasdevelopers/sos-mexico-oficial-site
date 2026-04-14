@@ -138,7 +138,7 @@ export class EstadoMovimientosFinancierosDeudorComponent implements OnInit {
   }
 
   verMovimientosDeudor(){
-    this.mov_finan.lisMovimFinanDeudor(this.token_deudor,this.mov_deudor_periodo_inicio,this.mov_deudor_periodo_fin).subscribe(
+    this.mov_finan.listMovimFinanDeudor(this.token_deudor,this.mov_deudor_periodo_inicio,this.mov_deudor_periodo_fin).subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {

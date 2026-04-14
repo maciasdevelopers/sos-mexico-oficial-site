@@ -138,7 +138,7 @@ export class EstadoMovimientosFinancierosProveedorComponent implements OnInit {
   }
 
   verMovimientosProveedor(){
-    this.mov_finan.lisMovimFinanProveedor(this.token_proveedor,this.mov_prov_periodo_inicio,this.mov_prov_periodo_fin).subscribe(
+    this.mov_finan.listMovimFinanProveedor(this.token_proveedor,this.mov_prov_periodo_inicio,this.mov_prov_periodo_fin).subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {

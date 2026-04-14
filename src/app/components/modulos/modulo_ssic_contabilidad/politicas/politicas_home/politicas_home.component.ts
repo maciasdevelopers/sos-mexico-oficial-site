@@ -3,7 +3,7 @@ import { Usuarios } from "../../../../../modelos/Usuarios";
 import { global } from "../../../../../servicios/global_ssic"; 
 
 import { HttpCancelService } from "../../../../../servicios/ssic/http-cancel.service";
-import { ClientesServService } from "../../../../../servicios/ssic/clientes-serv.service";
+import { ClientesService } from "../../../../../servicios/ssic/clientes.service";
 
 import { InterfPais } from "../../../../../interfaces/interf-pais";
 import { PaisService } from "../../../../../servicios/ssic/pais.service";

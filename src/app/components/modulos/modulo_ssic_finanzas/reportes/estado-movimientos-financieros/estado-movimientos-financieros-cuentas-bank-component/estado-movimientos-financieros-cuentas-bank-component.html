@@ -105,18 +105,18 @@
             <td class="name">{{estCuent.parte_relacionada}}</td>
             
             @if (estCuent.mov_monto_debe_format !== '') {
-              <td class="td_importes">{{estCuent.mov_monto_debe_format+" "+moneda_movimientos}}</td>
+              <td class="td_importes">{{estCuent.mov_monto_debe_format}}</td>
             } @else {
               <td></td> 
             }
             
             @if (estCuent.mov_monto_haber_format !== '') {
-              <td class="td_importes">{{estCuent.mov_monto_haber_format+" "+moneda_movimientos}}</td>
+              <td class="td_importes">{{estCuent.mov_monto_haber_format}}</td>
             } @else {
               <td></td> 
             }
 
-            <td class="td_importes">{{estCuent.mov_monto_saldo_format+" "+moneda_movimientos}}</td>
+            <td class="td_importes">{{estCuent.mov_monto_saldo_format}}</td>
           </tr>
         </ng-template>
         <ng-template pTemplate="footer">

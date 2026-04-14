@@ -33,147 +33,141 @@
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
-                <div class="col-12 row" *ngIf="view_general_clientes == true">
-                  <table id="table_ing_client_row_all" class="display nowrap mdl-data-table white centered"
-                    style="width:100%!important;margin:0!important;">
-                    <thead>
-                      <tr>
-                        <th class="ultimo"></th>
-                        <th>Folio</th>
-                        <th>pais</th>
-                        <th>rfc / idTax</th>
-                        <th>Cliente</th>
-                        <th>{{'yes_auth' | translate}}</th>
-                        <th class="ultimo"></th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr *ngFor="let clientGen of catClientGenArray">
-                        <td class="ultimo">
-                          <a class="btn bg-blue-600" (click)="functViewClienteData(clientGen.token_cat_clientes);"
-                            data-bs-toggle="modal" data-bs-target="#windowClienteInfo"><i
-                              class="fa-solid fa-info"></i></a>
-                        </td>
-                        <!--<td class="noneView">{{clientGen.token}}</td>-->
-                        <td>{{clientGen.folio_client}}</td>
-                        <td>{{clientGen.pais}}</td>
-                        <td>{{clientGen.rfc}}</td>
-                        <td>{{clientGen.nombre}}</td>
-                        <td class="ultimo">
-                          <a class="btn btn_extend"
-                            [ngClass]="clientGen.authorized == true ? 'text-bg-success rounded-3 disabled' : 'text-bg-primary rounded-3'"
-                            [attr.disabled]="clientGen.authorized == true ? true : null"
-                            [attr.aria-disabled]="clientGen.authorized == true ? true : null"
-                            (click)="clientGen.authorized == false && solicitarValidacionCliente(clientGen.token_cat_clientes);">
-                            <i class="fa-solid"
-                              [ngClass]="clientGen.authorized == true ? 'fa-check-double' : 'fa-check'"></i>
-                            {{clientGen.authorized == true ? clientGen.auth_fecha : ['auth_solicita' | translate]}}
-                          </a>
-                        </td>
-                        <td class="ultimo">
-                          <a *ngIf="clientGen.publico_general == true"
-                            class="btn btn_extend text-bg-danger rounded-3 disabled" disabled aria-disabled="true"><i
-                              class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
-                          <a *ngIf="clientGen.publico_general == false"
-                            class="btn btn_extend text-bg-danger rounded-3"><i
-                              class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+                <table id="table_ing_client_row_all" class="display nowrap mdl-data-table white centered"
+                  style="width:100%!important;margin:0!important;">
+                  <thead>
+                    <tr>
+                      <th class="ultimo"></th>
+                      <th>Folio</th>
+                      <th>pais</th>
+                      <th>rfc / idTax</th>
+                      <th>Cliente</th>
+                      <th>{{'yes_auth' | translate}}</th>
+                      <th class="ultimo"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let clientGen of list_clientes_general">
+                      <td class="ultimo">
+                        <a class="btn bg-blue-600" (click)="functViewClienteData(clientGen.token_cat_clientes);"
+                          data-bs-toggle="modal" data-bs-target="#windowClienteInfo"><i
+                            class="fa-solid fa-info"></i></a>
+                      </td>
+                      <!--<td class="noneView">{{clientGen.token}}</td>-->
+                      <td>{{clientGen.folio_client}}</td>
+                      <td>{{clientGen.pais}}</td>
+                      <td>{{clientGen.rfc}}</td>
+                      <td>{{clientGen.nombre}}</td>
+                      <td class="ultimo">
+                        <a class="btn btn_extend"
+                          [ngClass]="clientGen.authorized == true ? 'text-bg-success rounded-3 disabled' : 'text-bg-primary rounded-3'"
+                          [attr.disabled]="clientGen.authorized == true ? true : null"
+                          [attr.aria-disabled]="clientGen.authorized == true ? true : null"
+                          (click)="clientGen.authorized == false && solicitarValidacionCliente(clientGen.token_cat_clientes);">
+                          <i class="fa-solid"
+                            [ngClass]="clientGen.authorized == true ? 'fa-check-double' : 'fa-check'"></i>
+                          {{clientGen.authorized == true ? clientGen.auth_fecha : ['auth_solicita' | translate]}}
+                        </a>
+                      </td>
+                      <td class="ultimo">
+                        <a *ngIf="clientGen.publico_general == true"
+                          class="btn btn_extend text-bg-danger rounded-3 disabled" disabled aria-disabled="true"><i
+                            class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
+                        <a *ngIf="clientGen.publico_general == false"
+                          class="btn btn_extend text-bg-danger rounded-3"><i
+                            class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
               </p-tabpanel>
               <p-tabpanel value="1">
-                <div class="col-12 row" *ngIf="view_mx_clientes == true">
-                  <table id="table_ing_client_row_mx" class="display nowrap mdl-data-table white centered"
-                    style="width:100%!important;margin:0!important;">
-                    <thead>
-                      <tr>
-                        <th class="ultimo"></th>
-                        <th>Folio</th>
-                        <th>rfc / idTax</th>
-                        <th>Cliente</th>
-                        <th>{{'yes_auth' | translate}}</th>
-                        <th class="ultimo"></th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr *ngFor="let clientNac of catClientNacArray">
-                        <td class="ultimo">
-                          <a class="btn bg-blue-600" (click)="functViewClienteData(clientNac.token);"
-                            data-bs-toggle="modal" data-bs-target="#windowClienteInfo"><i
-                              class="fa-solid fa-info"></i></a>
-                        </td>
-                        <!--<td class="noneView">{{clientNac.token}}</td>-->
-                        <td>{{clientNac.folio}}</td>
-                        <td>{{clientNac.rfc}}</td>
-                        <td>{{clientNac.nombre}}</td>
-                        <td class="ultimo">
-                          <a class="btn btn_extend"
-                            [ngClass]="clientNac.authorized == true ? 'text-bg-success rounded-3 disabled' : 'text-bg-primary rounded-3'"
-                            [attr.disabled]="clientNac.authorized == true ? true : null"
-                            [attr.aria-disabled]="clientNac.authorized == true ? true : null"
-                            (click)="clientNac.authorized == false && solicitarValidacionCliente(clientNac.token_cat_clientes);">
-                            <i class="fa-solid"
-                              [ngClass]="clientNac.authorized == true ? 'fa-check-double' : 'fa-check'"></i>
-                            {{clientNac.authorized == true ? clientNac.auth_fecha : ['auth_solicita' | translate]}}
-                          </a>
-                        </td>
-                        <td class="ultimo">
-                          <a class="btn btn_extend text-bg-danger rounded-3"><i
-                              class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+                <table id="table_ing_client_row_mx" class="display nowrap mdl-data-table white centered"
+                  style="width:100%!important;margin:0!important;">
+                  <thead>
+                    <tr>
+                      <th class="ultimo"></th>
+                      <th>Folio</th>
+                      <th>rfc / idTax</th>
+                      <th>Cliente</th>
+                      <th>{{'yes_auth' | translate}}</th>
+                      <th class="ultimo"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let clientNac of list_clientes_mx">
+                      <td class="ultimo">
+                        <a class="btn bg-blue-600" (click)="functViewClienteData(clientNac.token);"
+                          data-bs-toggle="modal" data-bs-target="#windowClienteInfo"><i
+                            class="fa-solid fa-info"></i></a>
+                      </td>
+                      <!--<td class="noneView">{{clientNac.token}}</td>-->
+                      <td>{{clientNac.folio}}</td>
+                      <td>{{clientNac.rfc}}</td>
+                      <td>{{clientNac.nombre}}</td>
+                      <td class="ultimo">
+                        <a class="btn btn_extend"
+                          [ngClass]="clientNac.authorized == true ? 'text-bg-success rounded-3 disabled' : 'text-bg-primary rounded-3'"
+                          [attr.disabled]="clientNac.authorized == true ? true : null"
+                          [attr.aria-disabled]="clientNac.authorized == true ? true : null"
+                          (click)="clientNac.authorized == false && solicitarValidacionCliente(clientNac.token_cat_clientes);">
+                          <i class="fa-solid"
+                            [ngClass]="clientNac.authorized == true ? 'fa-check-double' : 'fa-check'"></i>
+                          {{clientNac.authorized == true ? clientNac.auth_fecha : ['auth_solicita' | translate]}}
+                        </a>
+                      </td>
+                      <td class="ultimo">
+                        <a class="btn btn_extend text-bg-danger rounded-3"><i
+                            class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
               </p-tabpanel>
               <p-tabpanel value="2">
-                <div class="col-12 row" *ngIf="view_ext_clientes == true">
-                  <table id="table_ing_client_row_ext" class="display nowrap mdl-data-table white centered"
-                    style="width:100%!important;margin:0!important;">
-                    <thead>
-                      <tr>
-                        <th class="ultimo"></th>
-                        <th>Folio</th>
-                        <th>pais</th>
-                        <th>rfc / idTax</th>
-                        <th>Cliente</th>
-                        <th>{{'yes_auth' | translate}}</th>
-                        <th class="ultimo"></th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr *ngFor="let clientExt of catClientExtArray">
-                        <td class="ultimo">
-                          <a class="btn bg-blue-600" (click)="functViewClienteData(clientExt.token);"
-                            data-bs-toggle="modal" data-bs-target="#windowClienteInfo"><i
-                              class="fa-solid fa-info"></i></a>
-                        </td>
-                        <!--<td class="noneView">{{clientExt.token}}</td>-->
-                        <td>{{clientExt.folio}}</td>
-                        <td>{{clientExt.pais}}</td>
-                        <td>{{clientExt.rfc}}</td>
-                        <td>{{clientExt.nombre}}</td>
-                        <td class="ultimo">
-                          <a class="btn btn_extend"
-                            [ngClass]="clientExt.authorized == true ? 'text-bg-success rounded-3 disabled' : 'text-bg-primary rounded-3'"
-                            [attr.disabled]="clientExt.authorized == true ? true : null"
-                            [attr.aria-disabled]="clientExt.authorized == true ? true : null"
-                            (click)="clientExt.authorized == false && solicitarValidacionCliente(clientExt.token_cat_clientes);">
-                            <i class="fa-solid"
-                              [ngClass]="clientExt.authorized == true ? 'fa-check-double' : 'fa-check'"></i>
-                            {{clientExt.authorized == true ? clientExt.auth_fecha : ['auth_solicita' | translate]}}
-                          </a>
-                        </td>
-                        <td class="ultimo">
-                          <a class="btn btn_extend text-bg-danger rounded-3"><i
-                              class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+                <table id="table_ing_client_row_ext" class="display nowrap mdl-data-table white centered"
+                  style="width:100%!important;margin:0!important;">
+                  <thead>
+                    <tr>
+                      <th class="ultimo"></th>
+                      <th>Folio</th>
+                      <th>pais</th>
+                      <th>rfc / idTax</th>
+                      <th>Cliente</th>
+                      <th>{{'yes_auth' | translate}}</th>
+                      <th class="ultimo"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let clientExt of list_clientes_ext">
+                      <td class="ultimo">
+                        <a class="btn bg-blue-600" (click)="functViewClienteData(clientExt.token);"
+                          data-bs-toggle="modal" data-bs-target="#windowClienteInfo"><i
+                            class="fa-solid fa-info"></i></a>
+                      </td>
+                      <!--<td class="noneView">{{clientExt.token}}</td>-->
+                      <td>{{clientExt.folio}}</td>
+                      <td>{{clientExt.pais}}</td>
+                      <td>{{clientExt.rfc}}</td>
+                      <td>{{clientExt.nombre}}</td>
+                      <td class="ultimo">
+                        <a class="btn btn_extend"
+                          [ngClass]="clientExt.authorized == true ? 'text-bg-success rounded-3 disabled' : 'text-bg-primary rounded-3'"
+                          [attr.disabled]="clientExt.authorized == true ? true : null"
+                          [attr.aria-disabled]="clientExt.authorized == true ? true : null"
+                          (click)="clientExt.authorized == false && solicitarValidacionCliente(clientExt.token_cat_clientes);">
+                          <i class="fa-solid"
+                            [ngClass]="clientExt.authorized == true ? 'fa-check-double' : 'fa-check'"></i>
+                          {{clientExt.authorized == true ? clientExt.auth_fecha : ['auth_solicita' | translate]}}
+                        </a>
+                      </td>
+                      <td class="ultimo">
+                        <a class="btn btn_extend text-bg-danger rounded-3"><i
+                            class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
               </p-tabpanel>
             </p-tabpanels>
           </p-tabs>

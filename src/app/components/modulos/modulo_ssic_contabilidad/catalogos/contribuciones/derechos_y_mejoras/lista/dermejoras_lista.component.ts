@@ -16,7 +16,7 @@ import { ImpuestosServService } from '../../../../../../../servicios/ssic/impues
 import { Usuarios } from '../../../../../../../modelos/Usuarios';
 import { InterfPagoForma } from '../../../../../../../interfaces/interf-pago-forma';
 import { FormaPagoService } from '../../../../../../../servicios/ssic/forma-pago.service';
-import { ClientesServService } from '../../../../../../../servicios/ssic/clientes-serv.service';
+import { ClientesService } from '../../../../../../../servicios/ssic/clientes.service';
 
 @Component({
   selector: 'app-interno-ingresos-catalogos',
@@ -66,7 +66,7 @@ export class DerMejorasListaComponent implements OnInit {
     public _catSat: CatSatServService,
     public _fpago: FormaPagoService,
     public _catImp: ImpuestosServService,
-    public _clientServ: ClientesServService) {
+    public _clientServ: ClientesService) {
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     }
 

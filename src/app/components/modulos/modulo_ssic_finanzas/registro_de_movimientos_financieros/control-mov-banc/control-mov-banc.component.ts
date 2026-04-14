@@ -13,7 +13,7 @@ import { MonedasService } from '../../../../../servicios/monedas.service';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { TranslateService } from '@ngx-translate/core';
 
-import { ClientesServService } from '../../../../../servicios/ssic/clientes-serv.service';
+import { ClientesService } from '../../../../../servicios/ssic/clientes.service';
 import { ProveedoresService } from '../../../../../servicios/proveedores.service';
 import { EmpleadosService } from '../../../../../servicios/ssic/empleados.service';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
@@ -105,7 +105,7 @@ export class ControlMovBancComponent implements OnInit {
     private validator:ValidatorServService,
     private translate:TranslateService,
     private encryptor:ServEncryptService,
-    private _client:ClientesServService,
+    private _client:ClientesService,
     private _prov:ProveedoresService,
     private _persServ:EmpleadosService,
     private _fpago:FormaPagoService,
@@ -145,7 +145,7 @@ export class ControlMovBancComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this._client.listaclientes().subscribe(
+    this._client.catalogoClientesGeneral('all_partidas','','').subscribe(
       response => {
         if (response.status == 'success') {
           response.clientes.sort((a:any,b:any) => a.nombre.localeCompare(b.nombre));

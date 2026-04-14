@@ -139,7 +139,7 @@ export class EstadoMovimientosFinancierosCajasComponent implements OnInit {
   }
 
   verMovimientosCaja(){
-    this.mov_finan.lisMovimFinanCaja(this.token_caja,this.mov_caja_periodo_inicio,this.mov_caja_periodo_fin).subscribe(
+    this.mov_finan.listMovimFinanCaja(this.token_caja,this.mov_caja_periodo_inicio,this.mov_caja_periodo_fin).subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {

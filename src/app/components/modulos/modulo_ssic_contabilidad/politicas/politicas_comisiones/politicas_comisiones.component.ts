@@ -2,7 +2,7 @@ import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation,
 import { Usuarios } from "../../../../../modelos/Usuarios";
 import { global } from "../../../../../servicios/global_ssic"; 
 import { HttpCancelService } from "../../../../../servicios/ssic/http-cancel.service";
-import { ClientesServService } from "../../../../../servicios/ssic/clientes-serv.service";
+import { ClientesService } from "../../../../../servicios/ssic/clientes.service";
 import { ContabilidadPoliticasService } from "../../../../../servicios/ssic/contabilidad-politicas.service";
 import { ValidatorServService } from "../../../../../servicios/validator-serv.service";
 import { ServEncryptService } from "../../../../../servicios/ssic/serv-encrypt.service";

@@ -79,17 +79,17 @@
         </a>
       </td>
       <td>{{ aport.aport_ssocial_folio }}</td>
-      <td class="name">{{ aport.aport_ssocial_fecha_contabilizacion }}</td>
-      <td class="name">{{ aport.aport_ssocial_fecha_presentacion }}</td>
+      <td class="name">{{ aport.aport_ssocial_fecha_contabilizacion | date: 'dd/MM/yyyy' }}</td>
+      <td class="name">{{ aport.aport_ssocial_fecha_presentacion | date: 'dd/MM/yyyy' }}</td>
       <td class="name">{{ aport.aport_ssocial_registro_patronal_serie }}</td>
       <td class="name">{{ aport.periodo_pago_seguros_imss }}</td>
       <td class="name">{{ aport.pago_rcv_infonavit }}</td>
       <td class="name">{{ aport.folio_sua }}</td>
       <td class="name">{{ aport.clave_recepcion_archivo_pago }}</td>
-      <td class="name">{{ aport.propuesta_fecha_limite_pago }}</td>
+      <td class="name">{{ aport.propuesta_fecha_limite_pago | date: 'dd/MM/yyyy' }}</td>
       <td class="name">{{ aport.linea_captura_sipare }}</td>
       <td class="td_importes">{{ aport.propuesta_s_m_g_d_f }}</td>
-      <td class="name">{{ aport.propuesta_fecha_salario_minimo_pago }}</td>
+      <td class="name">{{ aport.propuesta_fecha_salario_minimo_pago | date: 'dd/MM/yyyy' }}</td>
       <td class="td_importes">{{ aport.propuesta_valor_uma }}</td>
       <td class="td_importes">{{ aport.propuesta_num_de_cotizantes }}</td>
       <td class="td_importes">{{ aport.propuesta_num_dias_a_cotizar }}</td>

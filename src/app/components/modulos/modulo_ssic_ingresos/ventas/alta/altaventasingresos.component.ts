@@ -6,7 +6,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { UbicacionServService } from '../../../../../servicios/ssic/ubicacion-serv.service';
 import { CajaServService } from '../../../../../servicios/ssic/caja-serv.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ClientesServService } from '../../../../../servicios/ssic/clientes-serv.service';
+import { ClientesService } from '../../../../../servicios/ssic/clientes.service';
 import { BancosServService } from '../../../../../servicios/ssic/bancos-serv.service';
 import { MonederoElectService } from '../../../../../servicios/ssic/monedero-elect.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -64,18 +64,18 @@ export class AltaVentasIngresosComponent implements OnInit {
     private monedero:MonederoElectService,
     private validator:ValidatorServService,
     private translate:TranslateService,
-    private _clientServ: ClientesServService) {
+    private _clientServ: ClientesService) {
     this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {
-    this.listaclientes();
+    this.lista_clientes();
     this.clientUpdatePaginated();
   }
 
-  listaclientes(){
-    this._clientServ.listaclientes().subscribe(
+  lista_clientes(){
+    this._clientServ.catalogoClientesGeneral('all_partidas','','').subscribe(
       response => {
         if (response.status == 'success') {
                   

@@ -78,7 +78,14 @@ export class AportacionesSeguridadSocialRegistroComponent implements OnInit{
 
   ngOnInit(): void {
     this.descarga_centros_de_trabajo();
+    this.inicializa_total_cuotas();
+    this.recalcularTodo();
+  }
+
+  inicializa_total_cuotas(){
     // Inicializa las filas en el mismo orden que tu HTML original
+    // si quieres, precarga algunos valores ejemplo:
+    // this.rows[1].patronal = 1000; this.rows[1].obrera = 100; this.rows[1].total = 1100;
     this.desglose_total_cuotas = [
       { type: 'section', label: 'ENFERMEDADES Y MATERNIDAD' },
       { type: 'input', label: '- CUOTA FIJA', patronal: null, obrera: null, total: null },
@@ -118,11 +125,6 @@ export class AportacionesSeguridadSocialRegistroComponent implements OnInit{
       { type: 'input', label: 'DONATIVO FUNDEMEX', patronal: null, obrera: null, total: null },
       { type: 'subtotal', label: 'SUBTOTAL VIVIENDA Y ACV', patronal: null, obrera: null, total: null }
     ];
-
-    // si quieres, precarga algunos valores ejemplo:
-    // this.rows[1].patronal = 1000; this.rows[1].obrera = 100; this.rows[1].total = 1100;
-
-    this.recalcularTodo();
   }
 
   descarga_centros_de_trabajo() {
@@ -528,6 +530,8 @@ export class AportacionesSeguridadSocialRegistroComponent implements OnInit{
               form.resetForm();
               this.aportaciones_ssocial_form = true;
               this.modelIMSSAport = new aportacionesIMSSModelo('','','','','','','','','','','','','','0','0','0','0','');
+              this.inicializa_total_cuotas();
+              this.totales = { patronal: 0, obrera: 0, total: 0 };
               
               this.nomina_registro_patronal = null;
               this.periodo_pago_seguros_imss = null;

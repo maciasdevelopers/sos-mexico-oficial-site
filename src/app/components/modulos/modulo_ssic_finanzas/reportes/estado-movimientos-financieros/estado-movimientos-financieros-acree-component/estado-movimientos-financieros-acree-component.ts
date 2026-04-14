@@ -138,7 +138,7 @@ export class EstadoMovimientosFinancierosAcreeComponent {
   }
 
   verMovimientosAcreedor(){
-    this.mov_finan.lisMovimFinanAcreedor(this.token_acreedor,this.mov_acreedor_periodo_inicio,this.mov_acreedor_periodo_fin).subscribe(
+    this.mov_finan.listMovimFinanAcreedor(this.token_acreedor,this.mov_acreedor_periodo_inicio,this.mov_acreedor_periodo_fin).subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {

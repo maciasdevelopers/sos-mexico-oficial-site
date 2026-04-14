@@ -6,7 +6,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { UbicacionServService } from '../../../../servicios/ssic/ubicacion-serv.service';
 import { CajaServService } from '../../../../servicios/ssic/caja-serv.service';
 import { ValidatorServService } from '../../../../servicios/validator-serv.service';
-import { ClientesServService } from '../../../../servicios/ssic/clientes-serv.service';
+import { ClientesService } from '../../../../servicios/ssic/clientes.service';
 import { BancosServService } from '../../../../servicios/ssic/bancos-serv.service';
 import { MonederoElectService } from '../../../../servicios/ssic/monedero-elect.service';
 import numeral from 'numeral';
@@ -187,7 +187,7 @@ export class AltaVentasMostradorComponent implements OnInit {
     private validator:ValidatorServService,
     private translate:TranslateService,
     private _catImp: ImpuestosServService,
-    private _clientServ: ClientesServService,
+    private _clientServ: ClientesService,
     private sentinela: SentinelArkManager,
     private encryptor:ServEncryptService,
     private pvServ:PuntoVentaService) {
