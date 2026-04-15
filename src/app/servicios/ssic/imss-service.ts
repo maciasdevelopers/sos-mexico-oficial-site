@@ -27,39 +27,39 @@ export class ImssService {
   }
 
   registra_aportacion_seg_social(modelIMSSAport:aportacionesIMSSModelo,desglose_total_cuotas:any,documentos_evidencia:any):Observable<any>{
-    const formDataPago = new FormData();
-    formDataPago.append("fecha_contabilizacion",modelIMSSAport.fecha_contabilizacion);
-    formDataPago.append("fecha_presentacion",modelIMSSAport.fecha_presentacion);
-    formDataPago.append("registro_patronal",modelIMSSAport.registro_patronal);
+    const dataFormIMSS = new FormData();
+    dataFormIMSS.append("fecha_contabilizacion",modelIMSSAport.fecha_contabilizacion);
+    dataFormIMSS.append("fecha_presentacion",modelIMSSAport.fecha_presentacion);
+    dataFormIMSS.append("registro_patronal",modelIMSSAport.registro_patronal);
 
-    this.agregaSiExiste(formDataPago,"periodo_pago_seguros_imss_anio",modelIMSSAport.periodo_pago_seguros_imss_anio);
-    //formDataPago.append("periodo_pago_seguros_imss_anio",modelIMSSAport.periodo_pago_seguros_imss_anio);
+    this.agregaSiExiste(dataFormIMSS,"periodo_pago_seguros_imss_anio",modelIMSSAport.periodo_pago_seguros_imss_anio);
+    //dataFormIMSS.append("periodo_pago_seguros_imss_anio",modelIMSSAport.periodo_pago_seguros_imss_anio);
 
-    this.agregaSiExiste(formDataPago,"periodo_pago_seguros_imss_mes",modelIMSSAport.periodo_pago_seguros_imss_mes);
-    //formDataPago.append("periodo_pago_seguros_imss_mes",modelIMSSAport.periodo_pago_seguros_imss_mes);
+    this.agregaSiExiste(dataFormIMSS,"periodo_pago_seguros_imss_mes",modelIMSSAport.periodo_pago_seguros_imss_mes);
+    //dataFormIMSS.append("periodo_pago_seguros_imss_mes",modelIMSSAport.periodo_pago_seguros_imss_mes);
 
-    this.agregaSiExiste(formDataPago,"pago_rcv_infonavit_inicio",modelIMSSAport.pago_rcv_infonavit_inicio);
-    //formDataPago.append("pago_rcv_infonavit_inicio",modelIMSSAport.pago_rcv_infonavit_inicio);
+    this.agregaSiExiste(dataFormIMSS,"pago_rcv_infonavit_inicio",modelIMSSAport.pago_rcv_infonavit_inicio);
+    //dataFormIMSS.append("pago_rcv_infonavit_inicio",modelIMSSAport.pago_rcv_infonavit_inicio);
 
-    this.agregaSiExiste(formDataPago,"pago_rcv_infonavit_fin",modelIMSSAport.pago_rcv_infonavit_fin);
-    //formDataPago.append("pago_rcv_infonavit_fin",modelIMSSAport.pago_rcv_infonavit_fin);
+    this.agregaSiExiste(dataFormIMSS,"pago_rcv_infonavit_fin",modelIMSSAport.pago_rcv_infonavit_fin);
+    //dataFormIMSS.append("pago_rcv_infonavit_fin",modelIMSSAport.pago_rcv_infonavit_fin);
     
-    formDataPago.append("folio_sua",modelIMSSAport.folio_sua); 
-    formDataPago.append("clave_recepcion_archivo_pago",modelIMSSAport.clave_recepcion_archivo_pago); 
-    formDataPago.append("propuesta_fecha_limite_pago",modelIMSSAport.propuesta_fecha_limite_pago); 
-    formDataPago.append("linea_captura_sipare",modelIMSSAport.linea_captura_sipare); 
-    formDataPago.append("propuesta_s_m_g_d_f",modelIMSSAport.propuesta_s_m_g_d_f); 
-    formDataPago.append("propuesta_fecha_salario_minimo_pago",modelIMSSAport.propuesta_fecha_salario_minimo_pago); 
-    formDataPago.append("propuesta_valor_uma",modelIMSSAport.propuesta_valor_uma); 
-    formDataPago.append("propuesta_num_de_cotizantes",modelIMSSAport.propuesta_num_de_cotizantes); 
-    formDataPago.append("propuesta_num_dias_a_cotizar",modelIMSSAport.propuesta_num_dias_a_cotizar); 
-    formDataPago.append("propuesta_num_de_acreditados",modelIMSSAport.propuesta_num_de_acreditados);
-    formDataPago.append("desglose_total_cuotas", JSON.stringify(desglose_total_cuotas)); 
-    formDataPago.append("observaciones",modelIMSSAport.observaciones);
+    dataFormIMSS.append("folio_sua",modelIMSSAport.folio_sua); 
+    dataFormIMSS.append("clave_recepcion_archivo_pago",modelIMSSAport.clave_recepcion_archivo_pago); 
+    dataFormIMSS.append("propuesta_fecha_limite_pago",modelIMSSAport.propuesta_fecha_limite_pago); 
+    dataFormIMSS.append("linea_captura_sipare",modelIMSSAport.linea_captura_sipare); 
+    dataFormIMSS.append("propuesta_s_m_g_d_f",modelIMSSAport.propuesta_s_m_g_d_f); 
+    dataFormIMSS.append("propuesta_fecha_salario_minimo_pago",modelIMSSAport.propuesta_fecha_salario_minimo_pago); 
+    dataFormIMSS.append("propuesta_valor_uma",modelIMSSAport.propuesta_valor_uma); 
+    dataFormIMSS.append("propuesta_num_de_cotizantes",modelIMSSAport.propuesta_num_de_cotizantes); 
+    dataFormIMSS.append("propuesta_num_dias_a_cotizar",modelIMSSAport.propuesta_num_dias_a_cotizar); 
+    dataFormIMSS.append("propuesta_num_de_acreditados",modelIMSSAport.propuesta_num_de_acreditados);
+    dataFormIMSS.append("desglose_total_cuotas", JSON.stringify(desglose_total_cuotas)); 
+    dataFormIMSS.append("observaciones",modelIMSSAport.observaciones);
     for (var i = 0; i < documentos_evidencia.length; i++) {
-      formDataPago.append("documentos_evidencia[]", documentos_evidencia[i]);
+      dataFormIMSS.append("documentos_evidencia[]", documentos_evidencia[i]);
     }
-    return this.httpcliente.post(this.url+'valor_humano_aportaciones_seguridad_social_registro',formDataPago).pipe(
+    return this.httpcliente.post(this.url+'valor_humano_aportaciones_seguridad_social_registro',dataFormIMSS).pipe(
       catchError(this.handlerError)
     );
   }
@@ -78,37 +78,47 @@ export class ImssService {
 
   desglose_aportacion_seg_social(aport_ssocial_token:any): Observable<any>{
     let data = {"aport_ssocial_token":aport_ssocial_token};
+    console.log(data);
     return this.httpcliente.post(this.url+'valor_humano_aportaciones_seguridad_social_desglose',data)
     .pipe(catchError(this.handlerError));
   }
 
-  actualiza_aportacion_seg_social(aport_ssocial_token:any,modelIMSSAport:aportacionesIMSSModelo,desglose_total_cuotas:any,documentos_evidencia:any):Observable<any>{
-    const formDataPago = new FormData();
-    formDataPago.append("aport_ssocial_token",aport_ssocial_token);
-    formDataPago.append("fecha_contabilizacion",modelIMSSAport.fecha_contabilizacion);
-    formDataPago.append("fecha_presentacion",modelIMSSAport.fecha_presentacion);
-    formDataPago.append("registro_patronal",modelIMSSAport.registro_patronal); 
-    formDataPago.append("periodo_pago_seguros_imss_anio",modelIMSSAport.periodo_pago_seguros_imss_anio); 
-    formDataPago.append("periodo_pago_seguros_imss_mes",modelIMSSAport.periodo_pago_seguros_imss_mes);
-    formDataPago.append("pago_rcv_infonavit_inicio",modelIMSSAport.pago_rcv_infonavit_inicio);
-    formDataPago.append("pago_rcv_infonavit_fin",modelIMSSAport.pago_rcv_infonavit_fin);
-    formDataPago.append("folio_sua",modelIMSSAport.folio_sua); 
-    formDataPago.append("clave_recepcion_archivo_pago",modelIMSSAport.clave_recepcion_archivo_pago); 
-    formDataPago.append("propuesta_fecha_limite_pago",modelIMSSAport.propuesta_fecha_limite_pago); 
-    formDataPago.append("linea_captura_sipare",modelIMSSAport.linea_captura_sipare); 
-    formDataPago.append("propuesta_s_m_g_d_f",modelIMSSAport.propuesta_s_m_g_d_f); 
-    formDataPago.append("propuesta_fecha_salario_minimo_pago",modelIMSSAport.propuesta_fecha_salario_minimo_pago); 
-    formDataPago.append("propuesta_valor_uma",modelIMSSAport.propuesta_valor_uma); 
-    formDataPago.append("propuesta_num_de_cotizantes",modelIMSSAport.propuesta_num_de_cotizantes); 
-    formDataPago.append("propuesta_num_dias_a_cotizar",modelIMSSAport.propuesta_num_dias_a_cotizar); 
-    formDataPago.append("propuesta_num_de_acreditados",modelIMSSAport.propuesta_num_de_acreditados);
-    formDataPago.append("desglose_total_cuotas",desglose_total_cuotas); 
-    formDataPago.append("observaciones",modelIMSSAport.observaciones); 
+  actualiza_aportacion_seg_social(aport_ssocial_token:any,modelIMSSAport:aportacionesIMSSModelo,desglose_total_cuotas:any,docs_eliminar:any,documentos_evidencia:any):Observable<any>{
+    const dataFormIMSS = new FormData();
+    dataFormIMSS.append("aport_ssocial_token",aport_ssocial_token);
+    dataFormIMSS.append("fecha_contabilizacion",modelIMSSAport.fecha_contabilizacion);
+    dataFormIMSS.append("fecha_presentacion",modelIMSSAport.fecha_presentacion);
+    dataFormIMSS.append("registro_patronal",modelIMSSAport.registro_patronal);
+
+    this.agregaSiExiste(dataFormIMSS,"periodo_pago_seguros_imss_anio",modelIMSSAport.periodo_pago_seguros_imss_anio); 
+    this.agregaSiExiste(dataFormIMSS,"periodo_pago_seguros_imss_mes",modelIMSSAport.periodo_pago_seguros_imss_mes);
+    this.agregaSiExiste(dataFormIMSS,"pago_rcv_infonavit_inicio",modelIMSSAport.pago_rcv_infonavit_inicio);
+    this.agregaSiExiste(dataFormIMSS,"pago_rcv_infonavit_fin",modelIMSSAport.pago_rcv_infonavit_fin);
+
+    dataFormIMSS.append("folio_sua",modelIMSSAport.folio_sua); 
+    dataFormIMSS.append("clave_recepcion_archivo_pago",modelIMSSAport.clave_recepcion_archivo_pago); 
+    dataFormIMSS.append("propuesta_fecha_limite_pago",modelIMSSAport.propuesta_fecha_limite_pago); 
+    dataFormIMSS.append("linea_captura_sipare",modelIMSSAport.linea_captura_sipare); 
+    dataFormIMSS.append("propuesta_s_m_g_d_f",modelIMSSAport.propuesta_s_m_g_d_f); 
+    dataFormIMSS.append("propuesta_fecha_salario_minimo_pago",modelIMSSAport.propuesta_fecha_salario_minimo_pago); 
+    dataFormIMSS.append("propuesta_valor_uma",modelIMSSAport.propuesta_valor_uma); 
+    dataFormIMSS.append("propuesta_num_de_cotizantes",modelIMSSAport.propuesta_num_de_cotizantes); 
+    dataFormIMSS.append("propuesta_num_dias_a_cotizar",modelIMSSAport.propuesta_num_dias_a_cotizar); 
+    dataFormIMSS.append("propuesta_num_de_acreditados",modelIMSSAport.propuesta_num_de_acreditados);
+    dataFormIMSS.append("desglose_total_cuotas",JSON.stringify(desglose_total_cuotas)); 
+    dataFormIMSS.append("observaciones",modelIMSSAport.observaciones);
+    if (docs_eliminar) {
+      docs_eliminar.forEach((doc:any, i:any) => {
+        dataFormIMSS.append(`docs_eliminar[${i}][token_documento]`, doc.token_documento);
+        dataFormIMSS.append(`docs_eliminar[${i}][name_documento]`, doc.name_documento);
+      });
+    }
+
     for (var i = 0; i < documentos_evidencia.length; i++) {
-      formDataPago.append("documentos_evidencia[]", documentos_evidencia[i]);
+      dataFormIMSS.append("documentos_evidencia[]", documentos_evidencia[i]);
     }
     //let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_aportaciones_seguridad_social_actualizar',formDataPago).pipe(
+    return this.httpcliente.post(this.url+'valor_humano_aportaciones_seguridad_social_actualizar',dataFormIMSS).pipe(
       catchError(this.handlerError)
     );
   }

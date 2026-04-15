@@ -47,7 +47,7 @@ export class AuthInterceptor implements HttpInterceptor {
         //console.log("Texto del estado:", error.statusText);
         let mensajeCuerpo = 'Ocurrió un error inesperado';
         if (error.status === 401) {
-          mensajeCuerpo = 'Su sesión ha expirado. Por favor, ingrese de nuevo.';
+          mensajeCuerpo = error.error?.message || mensajeCuerpo;
           // Aquí podrías redirigir al login: this.router.navigate(['/login']);
           sessionStorage.clear();
           localStorage.clear();

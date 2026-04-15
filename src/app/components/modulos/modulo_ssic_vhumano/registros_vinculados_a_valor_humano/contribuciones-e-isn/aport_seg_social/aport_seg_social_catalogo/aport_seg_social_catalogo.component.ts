@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
@@ -12,6 +12,8 @@ import { ImssService } from '../../../../../../../servicios/ssic/imss-service';
 import { aportacionesIMSSModelo } from '../../../../../../../modelos/aportacionesIMSSModelo';
 import { CentrosTrabajoService } from '../../../../../../../servicios/ssic/centros-trabajo-service';
 import { SessionContextService } from '../../../../../../../servicios/session-context';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 
 interface Row {
   type: 'section' | 'label' | 'label_aport' | 'input' | 'subtotal';
@@ -24,7 +26,6 @@ interface Row {
 @Component({
   selector: 'vhum_aportaciones_imss_catalogo',
   standalone: false,
-  
   templateUrl: './aport_seg_social_catalogo.component.html',
   styleUrls: [
     '../../../../../../../styles/loading.css',
@@ -95,7 +96,8 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit{
     private imssServ:ImssService,
     private ctraserv:CentrosTrabajoService,
     private sessionContext: SessionContextService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private cd: ChangeDetectorRef,
   ) {
     this.translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
@@ -487,6 +489,25 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit{
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
+  deleteAnexoDocs(aportinfo:any, token_documento: string): void {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_delete"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_delete"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const doc = aportinfo.docsAnexos.find((docu: any) => docu.token_documento === token_documento);
+        doc.eliminacion_proceso = doc.eliminacion_proceso ? false : true;
+        this.cd.detectChanges();
+      }
+    });
+  }
+
   public async droppedApSegSocial(files: NgxFileDropEntry[]) {
     this.filesAporSSOCIAL = files;
     this.AporSSOCIALAnexosNames = [];
@@ -625,17 +646,21 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit{
       const validaTotales = this.totales.patronal > 0 && this.totales.obrera > 0 && this.totales.total > 0 && this.huboCambios();
   
       const validacion_observacion = this.modelIMSSAport.observaciones != "" && this.validator.strFilter(this.modelIMSSAport.observaciones) && this.modelIMSSAport.observaciones.length >= 4 && this.modelIMSSAport.observaciones != imss.observaciones;
+
+      const docs_eliminar = imss.docsAnexos.filter((docu: any) => docu.eliminacion_proceso === true);
+      const validacion_eliminar_documents = docs_eliminar.length > 0;
+
       const validacion_documents = this.AporSSOCIALAnexosNames.length > 0; 
   
       return validaFechaContabilizacion || validaFechaPresentacion || validaRegistroPatronal || validaPeriodoPagoSegIMSS || validaPagoRCVInfonavit || validaFolioSUA || validaClaveRecepcionArchivoPago || validaPropuestaFechaLimitePago || validaPropuestaRefDEPagoSIPARE || 
         validaPropuestaSMGDF || validaPropuestaFechaSalarioMinimoPago || validaPropuestaValorUMA || validaPropuestaNumCotizantes || validaPropuestaNumDiasCotizar || 
-        validaPropuestaNumAcreditados || validaTotales || validacion_observacion || validacion_documents;
+        validaPropuestaNumAcreditados || validaTotales || validacion_observacion || validacion_eliminar_documents || validacion_documents;
     } else {
       return false;
     }
   }
 
-  aportacionSegSocialReporteUpdate(form:{reset:() => void;},aport_ssocial_token:string):void{
+  aportacionSegSocialReporteUpdate(form:{reset:() => void;},aport:any):void{
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
@@ -647,11 +672,14 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
+        //aport.aport_ssocial_token
+        const docs_eliminar = aport.docsAnexos.filter((docu: any) => docu.eliminacion_proceso === true);
         this.aportacion_seguridad_social_form = false;
         this.imssServ.actualiza_aportacion_seg_social(
-          aport_ssocial_token,
+          aport.aport_ssocial_token,
           this.modelIMSSAport,
           this.desglose_total_cuotas,
+          docs_eliminar,
           this.docsAporSSOCIALAnexos).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
@@ -665,7 +693,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit{
                   timer: 3000
                 })
               },1000);
-              this.verDetalleIMSS(aport_ssocial_token);
+              this.verDetalleIMSS(aport.aport_ssocial_token);
               form.reset();
               this.aportacion_seguridad_social_form = true;
               this.modelIMSSAport = new aportacionesIMSSModelo('','','','','','','','','','','','','','0','0','0','0','');

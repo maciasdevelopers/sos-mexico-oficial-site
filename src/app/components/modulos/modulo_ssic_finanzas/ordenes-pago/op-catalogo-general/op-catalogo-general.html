@@ -90,7 +90,7 @@
           [attr.disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
           [attr.aria-disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
           [attr.target]="lPay.factura_relacionada_typo != '---' ? '_blank' : null"
-          [attr.href]="lPay.factura_relacionada_typo != '---' ? ver_factura_seleccionada(lPay) : null">
+          [attr.href]="lPay.factura_relacionada_typo != '---' ? lPay.factura_relacionada_link : null">
           <i class="fa-solid fa-file-pdf"></i>
         </a>
       </td>

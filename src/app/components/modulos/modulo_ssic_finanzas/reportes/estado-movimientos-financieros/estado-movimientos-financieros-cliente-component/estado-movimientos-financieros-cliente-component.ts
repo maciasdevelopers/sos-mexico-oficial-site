@@ -76,6 +76,7 @@ export class EstadoMovimientosFinancierosClienteComponent implements OnInit {
 
   ngOnInit(): void {
     this.lista_clientes();
+    
   }
 
   lista_clientes(){

@@ -173,6 +173,7 @@ export class OpCatalogoGeneral implements OnInit{
 
   private procesarRespuestaGeneral(response: any) {
     if (response.status === 'success') {
+      console.log(response);
       this.ordenes_pago_general_list = response.ordenes.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
       this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
     } else {

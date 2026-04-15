@@ -136,47 +136,48 @@ export class LoginComponent implements OnInit {
     this.sentinela.inicia_session_usuario_main(this.usuario).subscribe({
       next:(response) => {
         if (response.status == 'success') {
-          const userData = response.dataUsers;
-          const token = response.large_token_access;
-          localStorage.setItem('user_code', token);
-          localStorage.setItem('user_info', JSON.stringify(userData));
-          localStorage.setItem('last_actividad', "" + Math.floor(Date.now() / 1000));
-          localStorage.setItem('session_active', 'true');
-          sessionStorage.setItem('inside_session_code', token);
-          this.sentinela.tiempo_inactivo_contador();
-          
-          var intervalo = setInterval(() => {
-            this.porcentaje_barra += 2;
-            $("#progress_login").css("width", this.porcentaje_barra + '%');
-            $("#progress_login").attr("aria-valuenow", this.porcentaje_barra);
-            if (this.porcentaje_barra >= 100) {
-              clearInterval(intervalo);
-              setTimeout(() => {
-                $("#progress_login").addClass("noneView");
-                form.reset();
-                this.routerr.navigate([response.modulo_destino]);
-              },500);
-            }
-          }, 30);
+          this.procesarSesionExitosa(response, form);
         } else {
-          this.manejarErrorLogin('error_conexion_servidor');
+          this.manejarErrorLogin(response.message || 'Error al iniciar sesión');
         }
       },
       error:(err) => {
-        console.log(<any>err);
-        this.manejarErrorLogin('error_conexion_servidor');
+        $("#progress_login").addClass("noneView");
+        console.log('Error login:', err);
       }
     });
   }
-  
+
+  private procesarSesionExitosa(response: any, form: { reset: () => void; }){
+    const userData = response.dataUsers;
+    const token = response.large_token_access;
+    localStorage.setItem('user_code', token);
+    localStorage.setItem('user_info', JSON.stringify(userData));
+    localStorage.setItem('last_actividad', "" + Math.floor(Date.now() / 1000));
+    localStorage.setItem('session_active', 'true');
+    sessionStorage.setItem('inside_session_code', token);
+    this.sentinela.tiempo_inactivo_contador();
+    
+    var intervalo = setInterval(() => {
+      this.porcentaje_barra += 2;
+      $("#progress_login").css("width", this.porcentaje_barra + '%');
+      $("#progress_login").attr("aria-valuenow", this.porcentaje_barra);
+      if (this.porcentaje_barra >= 100) {
+        clearInterval(intervalo);
+        setTimeout(() => {
+          $("#progress_login").addClass("noneView");
+          form.reset();
+          this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: "Bienvenido" });
+          this.routerr.navigate([response.modulo_destino]);
+        },500);
+      }
+    }, 30);
+  } 
+
   private manejarErrorLogin(mensaje: string) {
     $("#progress_login").addClass("noneView");
     const translate_response = this.translate.instant(mensaje);
-    this.primeAlerts.add({ 
-      severity: 'error', 
-      summary: 'SOS-México informa:', 
-      detail: translate_response 
-    });
+    this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: translate_response });
   }
   
   //enviar codigo de verificacion

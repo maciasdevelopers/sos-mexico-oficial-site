@@ -448,11 +448,9 @@ export class IsnCatalogoComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        isninfo.forEach((row: any) => {
-          const doc = row.isnAnexos.find((docu: any) => docu.token_documento === token_documento);
-          doc.eliminacion_proceso = doc.eliminacion_proceso ? false : true;
-          this.cd.detectChanges();
-        });
+        const doc = isninfo.isnAnexos.find((docu: any) => docu.token_documento === token_documento);
+        doc.eliminacion_proceso = doc.eliminacion_proceso ? false : true;
+        this.cd.detectChanges();
       }
     });
   }
