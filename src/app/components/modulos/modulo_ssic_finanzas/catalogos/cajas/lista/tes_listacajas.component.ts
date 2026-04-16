@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, Input, OnDestroy, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
 import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
 import { cajaAngularModelo } from '../../../../../../modelos/cajaAngularModelo';
@@ -54,7 +54,7 @@ import { Subject, takeUntil } from 'rxjs';
     '../../../finanzas.css',
     './tes_listacajas.component.css']
 })
-export class ListaCajasTesoreriaComponent implements OnInit {
+export class ListaCajasTesoreriaComponent implements OnInit, OnDestroy {
   public usuario:Usuarios;
   
   public caja_ver_form_reg:boolean = false;

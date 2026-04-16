@@ -1,4 +1,4 @@
-import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, HostListener, signal, ComponentFactoryResolver, ChangeDetectorRef} from '@angular/core';
+import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, HostListener, signal, ComponentFactoryResolver, ChangeDetectorRef, OnDestroy} from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ProductosService } from '../../../../../../servicios/ssic/productos.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -18,6 +18,7 @@ import convert from 'convert';
 import { Table } from 'primeng/table';
 import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-interno-egresos-catalogos-listaprod',
@@ -52,7 +53,7 @@ import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
   encapsulation: ViewEncapsulation.None,
 })
 
-export class ProductosInventariosMainComponent implements OnInit {
+export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
   loading_prod = false;
   
   public usuario: Usuarios;
@@ -106,6 +107,8 @@ export class ProductosInventariosMainComponent implements OnInit {
   public successMensajes:any []= [];
   @ViewChild('productosTrueList') table_prod_gral!: Table;
   
+  private destruir$ = new Subject<void>();
+
   constructor(
     private sanitizer:DomSanitizer,
     private translate:TranslateService,
@@ -301,61 +304,39 @@ export class ProductosInventariosMainComponent implements OnInit {
   listProductosGeneral(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorProductosList = filtro;
     this.loading_prod = true; // Recomendado activar loading_prod
+    let periodo_inicio = '';
+    let periodo_fin = '';
 
-    switch (this.indicadorProductosList) {
-      case "este_mes":
-        this.productoServ.productosGeneralEsteMes().subscribe({
-          next: (response) => this.procesar_respuesta_producto(response),
-          error: (err) => this.error_alerta_producto(err)
-        });
-        break;
-      case "mes_anterior":
-        this.productoServ.productosGeneralMesAnterior().subscribe({
-          next: (response) => this.procesar_respuesta_producto(response),
-          error: (err) => this.error_alerta_producto(err)
-        });
-        break;
-      case "otras_fechas":
-        this.changeProductosPeriodos();
-        break;
-      case "all_partidas":
-        this.productoServ.productosGeneralAllRegistros().subscribe({
-          next: (response) => this.procesar_respuesta_producto(response),
-          error: (err) => this.error_alerta_producto(err)
-        });
-        break;
-      default:
-        break;
-    }
-  }
-
-  changeProductosPeriodos(){
-    var act_otras_fechas = document.getElementById("act_otras_fechas");
-    if (this.rangoPeriodoProductos && this.rangoPeriodoProductos[1]) {
-      const dateInicio = this.rangoPeriodoProductos[0];
-      const dateFin = this.rangoPeriodoProductos[1];
-      if (dateInicio && dateFin) {
-        const data_fecha_inicio = dateInicio.toISOString().split('T')[0];
-        const data_fecha_fin = dateFin.toISOString().split('T')[0];
-        const validacionInicio = dateInicio && this.validator.filtroFecha(data_fecha_inicio);
-        const validacionFin = dateFin && this.validator.filtroFecha(data_fecha_fin);
-        if (validacionInicio && validacionFin) {
-          this.productoServ.productosGeneralPeriodoFechas(data_fecha_inicio,data_fecha_fin).subscribe({
-            next: (response) => this.procesar_respuesta_producto(response),
-            error: (err) => this.error_alerta_producto(err)
-          });
+    if (filtro == 'otras_fechas') {
+      var act_otras_fechas = document.getElementById("act_otras_fechas");
+      if (this.rangoPeriodoProductos && this.rangoPeriodoProductos.length === 2) {
+        const dateInicio = this.rangoPeriodoProductos[0];
+        const dateFin = this.rangoPeriodoProductos[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(act_otras_fechas);
+          } else {
+            this.validator.errorInputRow(act_otras_fechas);
+            return;
+          }
         } else {
-          this.loading_prod = false;
           this.validator.errorInputRow(act_otras_fechas);
+          return;
         }
       } else {
         this.validator.errorInputRow(act_otras_fechas);
         return;
       }
-    } else {
-      this.loading_prod = false;
-      this.validator.errorInputRow(act_otras_fechas);
     }
+    
+    this.productoServ.productosCatGeneral(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesar_respuesta_producto(response),
+      error: (err) => this.error_alerta_producto(err)
+    });
   }
 
   procesar_respuesta_producto(response: any){
@@ -1719,5 +1700,10 @@ export class ProductosInventariosMainComponent implements OnInit {
         )
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

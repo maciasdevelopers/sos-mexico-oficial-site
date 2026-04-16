@@ -14,6 +14,7 @@ import { CentrosTrabajoService } from '../../../../../../../servicios/ssic/centr
 import { SessionContextService } from '../../../../../../../servicios/session-context';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { ComunicacionInternaService } from '../../../../../../../servicios/comunicacion-interna.service';
 
 interface Row {
   type: 'section' | 'label' | 'label_aport' | 'input' | 'subtotal';
@@ -53,7 +54,7 @@ interface Row {
     '../../../../vhumano.css',
     './aport_seg_social_catalogo.component.css']
 })
-export class AportacionesSeguridadSocialCatalogoComponent implements OnInit{
+export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnDestroy {
   public identidad: any;
   public modelIMSSAport: aportacionesIMSSModelo;
   catalogo_registros_patronales:any = [];
@@ -63,6 +64,9 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit{
 //DASS (Aportaciones de Seguridad Social)
   search_aportaciones_de_imss:any = [];
   catalogo_aportaciones_de_imss:any = [];
+  imss_aport_list_indicador:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoImssAport: Date[] | undefined;
+
   public ver_aport_imss_seguimiento_pagos:boolean = false;
   aport_imss_seguimiento_pagos:any = [];
   aport_imss_pagos_historial:any = [];
@@ -87,6 +91,8 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit{
   bimestre_pago_rcv_infonavit:any = null;
   totales = { patronal: 0, obrera: 0, total: 0 };
 
+  private destruir$ = new Subject<void>();
+
   constructor(
     private translate:TranslateService,
     private validator:ValidatorServService,
@@ -96,6 +102,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit{
     private imssServ:ImssService,
     private ctraserv:CentrosTrabajoService,
     private sessionContext: SessionContextService,
+    private relInterna:ComunicacionInternaService,
     private fb: FormBuilder,
     private cd: ChangeDetectorRef,
   ) {
@@ -110,7 +117,8 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit{
   }
 
   ngOnInit(): void {
-    this.listando_imss_aportaciones();
+    this.ver_imss_aportaciones('hoy');
+    this.getRespuestaRegistro();
     this.listando_imss_deleted_declaraciones();
     this.descarga_centros_de_trabajo();
 
@@ -134,17 +142,70 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit{
     
   }
   
-  listando_imss_aportaciones() {
-    this.imssServ.catalogo_aportaciones_seg_social().subscribe(
-      response => {
-        console.log(response);
-        if (response.status == 'success') {
-          this.catalogo_aportaciones_de_imss = response.aportaciones;
-          console.log(this.catalogo_aportaciones_de_imss);
-        }
-      }, error => {console.log(error);}
+  getRespuestaRegistro(){
+    this.relInterna.mensajeVHAportaSEGSocialIMSS$.subscribe(
+      (mensaje:any) => {
+        mensaje == "aportacion_imss_registrada" ? this.listando_imss_aportaciones() : null;
+      }
     );
   }
+
+  listando_imss_aportaciones() {
+    this.ver_imss_aportaciones(this.imss_aport_list_indicador);
+  }
+
+  ver_imss_aportaciones(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
+    this.imss_aport_list_indicador = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var list_imss_aport_otras_fechas = document.getElementById("list_imss_aport_otras_fechas");
+      if (this.rangoPeriodoImssAport && this.rangoPeriodoImssAport.length === 2) {
+        const dateInicio = this.rangoPeriodoImssAport[0];
+        const dateFin = this.rangoPeriodoImssAport[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(list_imss_aport_otras_fechas);
+          } else {
+            this.validator.errorInputRow(list_imss_aport_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(list_imss_aport_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(list_imss_aport_otras_fechas);
+        return;
+      }
+    }
+    
+    this.imssServ.catalogo_aportaciones_seg_social(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaListImssAport(response),
+      error: (err) => this.manejarErrorListImssAport(err)
+    });
+  }
+
+  private procesarRespuestaListImssAport(response: any) {
+    if (response.status === 'success') {
+      this.catalogo_aportaciones_de_imss = response.aportaciones;
+      console.log(this.catalogo_aportaciones_de_imss);
+      this.cd.detectChanges();
+    } else {
+      this.catalogo_aportaciones_de_imss = [];
+    }
+  }
+
+  private manejarErrorListImssAport(error: any) {
+    console.error('Error al cargar la lista de aportaciones de seguridad social:', error);
+    this.catalogo_aportaciones_de_imss = [];
+  }
+
 
   verAportSSocialSeguimientoOrdenPago(aport_ssocial_token:any,aport_ssocial_ord_pago_token:any){
     this.ver_aport_imss_seguimiento_pagos = true;
@@ -1362,5 +1423,10 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit{
         );
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

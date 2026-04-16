@@ -51,72 +51,16 @@ export class ProductosService {
     }
 
   //inventarios
-    productosGeneralEsteMes():Observable<any>{
-      let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-      let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-      console.log(json);
-      let parametros = 'json='+json;//
-      return this._httpClient.post(this.url+'inventarios_catalogos_productos_general_este_mes',parametros, {headers: headers})
-      .pipe(catchError(this.handlerError));
-    }
-
-    productosGeneralMesAnterior():Observable<any>{
-      let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-      let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-      console.log(json);
-      let parametros = 'json='+json;
-      return this._httpClient.post(this.url+'inventarios_catalogos_productos_general_mes_anterior',parametros, {headers: headers})
-      .pipe(catchError(this.handlerError));
-    }
-
-    productosGeneralPeriodoFechas(periodo_inicio:any,periodo_fin:any):Observable<any>{
-      let data = {"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-      console.log(data);
-      return this._httpClient.post(this.url+'inventarios_catalogos_productos_general_periodos_fechas',data)
-      .pipe(catchError(this.handlerError));
-    }
-
-    productosGeneralAllRegistros():Observable<any>{
-      let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-      let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-      console.log(json);
-      let parametros = 'json='+json;
-      return this._httpClient.post(this.url+'inventarios_catalogos_productos_general_all_registros',parametros, {headers: headers})
+    productosCatGeneral(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''): Observable<any>{
+      let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+      return this._httpClient.post(this.url+'inventarios_catalogos_productos_general',data)
       .pipe(catchError(this.handlerError));
     }
 
   //inventarios
-    productosInventariosEsteMes():Observable<any>{
-      let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-      let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-      console.log(json);
-      let parametros = 'json='+json;//
-      return this._httpClient.post(this.url+'inventarios_catalogos_productos_inventarios_este_mes',parametros, {headers: headers})
-      .pipe(catchError(this.handlerError));
-    }
-
-    productosInventariosMesAnterior():Observable<any>{
-      let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-      let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-      console.log(json);
-      let parametros = 'json='+json;
-      return this._httpClient.post(this.url+'inventarios_catalogos_productos_inventarios_mes_anterior',parametros, {headers: headers})
-      .pipe(catchError(this.handlerError));
-    }
-
-    productosInventariosPeriodoFechas(periodo_inicio:any,periodo_fin:any):Observable<any>{
-      let data = {"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-      console.log(data);
-      return this._httpClient.post(this.url+'inventarios_catalogos_productos_inventarios_periodos_fechas',data)
-      .pipe(catchError(this.handlerError));
-    }
-
-    productosInventariosAllRegistros():Observable<any>{
-      let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-      let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-      console.log(json);
-      let parametros = 'json='+json;
-      return this._httpClient.post(this.url+'inventarios_catalogos_productos_inventarios_all_registros',parametros, {headers: headers})
+    productosInventariosCat(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''): Observable<any>{
+      let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+      return this._httpClient.post(this.url+'inventarios_catalogos_productos_inventarios',data)
       .pipe(catchError(this.handlerError));
     }
 

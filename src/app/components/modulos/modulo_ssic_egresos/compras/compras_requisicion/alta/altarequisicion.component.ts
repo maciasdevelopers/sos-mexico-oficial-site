@@ -112,7 +112,7 @@ export class AltaRequisicionComponent implements OnInit {
   ngOnInit(): void {
     this.url_activa = this.router.url;
 
-    this._prodService.productosGeneralEsteMes().subscribe(
+    this._prodService.productosCatGeneral('all_partidas','','').subscribe(
       response => {
         if (response.status == 'success') {
           this.arrayProductosVig = response.datosProducto;

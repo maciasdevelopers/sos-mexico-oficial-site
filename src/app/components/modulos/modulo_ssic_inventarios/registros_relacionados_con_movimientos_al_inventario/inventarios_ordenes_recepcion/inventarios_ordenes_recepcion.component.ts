@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { ComprasServService } from '../../../../../servicios/ssic/compras-serv.service';
 import { DireccionesService } from '../../../../../servicios/ssic/direcciones.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
@@ -7,6 +7,7 @@ import Swal from 'sweetalert2';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import { EstablecimientosService } from '../../../../../servicios/establecimientos';
 import { ActFijosService } from '../../../../../servicios/ssic/act-fijos.service';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app_interno_egresos_compras_ordenes_recepcion',
@@ -39,7 +40,7 @@ import { ActFijosService } from '../../../../../servicios/ssic/act-fijos.service
     './inventarios_ordenes_recepcion.component.css'
   ]
 })
-export class InventariosOrdenesRecepcionComponent implements OnInit{
+export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
   //recepción de articulos
   indicadorRecepcionOrdenes:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoRecepcionOrdenes: Date[] | undefined;
@@ -58,6 +59,8 @@ export class InventariosOrdenesRecepcionComponent implements OnInit{
   public docsDevengacionAnexos:any [] = [];
   public docsDevengacionNames:any = [];
   public reem_saved:boolean = false;
+
+  private destruir$ = new Subject<void>();
 
   constructor(
     private _comprServ: ComprasServService,
@@ -78,31 +81,39 @@ export class InventariosOrdenesRecepcionComponent implements OnInit{
 
   listGeneralReceptCompras(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorRecepcionOrdenes = filtro;
-    switch (this.indicadorRecepcionOrdenes) {
-      case "este_mes":
-        this._comprServ.listaComprasRecepcionOrden().subscribe({
-          next: (response) => this.procesar_respuesta_activo(response),
-          error: (err) => this.error_alerta_activo(err)
-        });
-        break;
-      case "mes_anterior":
-        this._comprServ.listaComprasRecepcionOrden().subscribe({
-          next: (response) => this.procesar_respuesta_activo(response),
-          error: (err) => this.error_alerta_activo(err)
-        });
-        break;
-      case "otras_fechas":
-        this.changeActivosPeriodos();
-        break;
-      case "all_partidas":
-        this._comprServ.listaComprasRecepcionOrden().subscribe({
-          next: (response) => this.procesar_respuesta_activo(response),
-          error: (err) => this.error_alerta_activo(err)
-        });
-        break;
-      default:
-        break;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var act_otras_fechas = document.getElementById("act_otras_fechas");
+      if (this.rangoPeriodoRecepcionOrdenes && this.rangoPeriodoRecepcionOrdenes.length === 2) {
+        const dateInicio = this.rangoPeriodoRecepcionOrdenes[0];
+        const dateFin = this.rangoPeriodoRecepcionOrdenes[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(act_otras_fechas);
+          } else {
+            this.validator.errorInputRow(act_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(act_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(act_otras_fechas);
+        return;
+      }
     }
+    
+    this._comprServ.listaComprasRecepcionOrden(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesar_respuesta_activo(response),
+      error: (err) => this.error_alerta_activo(err)
+    });
   }
 
   procesar_respuesta_activo(response: any){
@@ -117,34 +128,6 @@ export class InventariosOrdenesRecepcionComponent implements OnInit{
   error_alerta_activo(error: any){
     console.error('Error al cargar ordesnes de recepción:', error);
     this.arrayOrdenesRecepcion = [];
-  }
-
-  changeActivosPeriodos(){
-    var act_otras_fechas = document.getElementById("act_otras_fechas");
-    if (this.rangoPeriodoRecepcionOrdenes && this.rangoPeriodoRecepcionOrdenes[1]) {
-      const dateInicio = this.rangoPeriodoRecepcionOrdenes[0];
-      const dateFin = this.rangoPeriodoRecepcionOrdenes[1];
-      if (dateInicio && dateFin) {
-        const data_fecha_inicio = dateInicio.toISOString().split('T')[0];
-        const data_fecha_fin = dateFin.toISOString().split('T')[0];
-        const validacionInicio = dateInicio && this.validator.filtroFecha(data_fecha_inicio);
-        const validacionFin = dateFin && this.validator.filtroFecha(data_fecha_fin);
-        if (validacionInicio && validacionFin) {
-          this._comprServ.listaComprasRecepcionOrden().subscribe({
-            next: (response) => this.procesar_respuesta_activo(response),
-            error: (err) => this.error_alerta_activo(err)
-          });
-        } else {
-          this.validator.errorInputRow(act_otras_fechas);
-        }
-      } else {
-        this.validator.errorInputRow(act_otras_fechas);
-        return;
-      }
-      
-    } else {
-      this.validator.errorInputRow(act_otras_fechas);
-    }
   }
 
   recargaEstablecimientos(){
@@ -566,5 +549,10 @@ export class InventariosOrdenesRecepcionComponent implements OnInit{
         );
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

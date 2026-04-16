@@ -671,14 +671,10 @@ export class ComprasServService {
       }
 
     //recepcion de compras
-      listaComprasRecepcionOrden():Observable<any>{
-        let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-        let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-        //console.log(json);
-        let parametros = 'json='+json;
-        return this._httpClient.post(this.url+'egresos_compras_lista_ordenes_recepcion',parametros, {headers: headers}).pipe(
-          catchError(this.handlerError)
-        ); // enviar las peticiones ajax
+      listaComprasRecepcionOrden(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''): Observable<any>{
+        let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+        return this._httpClient.post(this.url+'egresos_compras_lista_ordenes_recepcion',data)
+        .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
       }
 
       establecePeriodoEspera(token_compras:any):Observable<any>{

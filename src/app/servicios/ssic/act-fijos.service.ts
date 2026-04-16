@@ -55,32 +55,9 @@ export class ActFijosService {
     .pipe(catchError(this.handlerError));
   }
 
-  activosFijosEsteMes():Observable<any>{
-    return this._httpClient.post(this.url+'inventarios_catalogos_listaActivosFijosEsteMes',null)
-    .pipe(catchError(this.handlerError));
-  }
-
-  activosFijosMesAnterior():Observable<any>{
-    return this._httpClient.post(this.url+'inventarios_catalogos_listaActivosFijosMesAnterior',null)
-    .pipe(catchError(this.handlerError));
-  }
-
-  activosFijosPeriodoFechas(periodo_inicio:any,periodo_fin:any):Observable<any>{
-    let data = {
-      "periodo_inicio":periodo_inicio,
-      "periodo_fin":periodo_fin
-    };
-    console.log(data);
-    return this._httpClient.post(this.url+'inventarios_catalogos_listaActivosFijosPeriodoFechas',data)
-    .pipe(catchError(this.handlerError));
-  }
-
-  activosFijosAllRegistros():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_listaActivosFijosAllRegistros',parametros, {headers: headers})
+  activosFijosCatalogo(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''): Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._httpClient.post(this.url+'inventarios_catalogos_listaActivosFijos',data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -233,29 +210,9 @@ export class ActFijosService {
   }
 
   //contabilidad
-  contabActFijosEsteMes():Observable<any>{
-    return this._httpClient.post(this.url+'contabilidad_activos_fijos_este_mes',null).pipe(catchError(this.handlerError));
-  }
-
-  contabActFijosMesAnterior():Observable<any>{
-    return this._httpClient.post(this.url+'contabilidad_activos_fijos_mes_anterior',null)
-    .pipe(catchError(this.handlerError));
-  }
-
-  contabActFijosPeriodoFechas(periodo_inicio:any,periodo_fin:any):Observable<any>{
-    let data = {"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-    console.log(data);
-    return this._httpClient.post(this.url+'contabilidad_activos_fijos_periodo_fechas',data)
-    .pipe(catchError(this.handlerError));
-  }
-
-  contabActFijosAllRegistros():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'contabilidad_activos_fijos_all_registros',parametros, {headers: headers})
-    .pipe(catchError(this.handlerError));
+  contabActFijosCat(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''): Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._httpClient.post(this.url+'contabilidad_activos_fijos_catalogo',data).pipe(catchError(this.handlerError));
   }
 
   activoFijoDetalleToDeprec(token_activof_unidad:string):Observable<any>{

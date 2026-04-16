@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { global } from '../../../../../servicios/global_ssic';
 import { RequisicionesService } from '../../../../../servicios/ssic/requisiciones.service';
@@ -18,7 +18,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Html5QrcodeScanner, Html5QrcodeScannerState } from "html5-qrcode";
 import { Html5Qrcode } from "html5-qrcode";
 import numeral from 'numeral';
-import { tap } from 'rxjs/operators';
+import { takeUntil, tap } from 'rxjs/operators';
 import { SeriesService } from '../../../../../servicios/ssic/series-service.service';
 import { MessageService } from 'primeng/api';
 import { ImpuestosServService } from '../../../../../servicios/ssic/impuestos-serv.service';
@@ -32,6 +32,7 @@ import { NgForm } from '@angular/forms';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import { EstablecimientosService } from '../../../../../servicios/establecimientos';
 import { SessionContextService } from '../../../../../servicios/session-context';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app_compras_registro_productos',
@@ -67,7 +68,7 @@ import { SessionContextService } from '../../../../../servicios/session-context'
   ],
   providers: [RequisicionesService, SentinelArkManager]
 })
-export class RegistroCompraProductosComponent implements OnInit {
+export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   //generales
   public usuario: Usuarios;
   public identidad: any;
@@ -172,6 +173,8 @@ export class RegistroCompraProductosComponent implements OnInit {
   public articulo_activo: string = "";
   public articulo_act_info: string = "";
   listActivosFijos: any = [];
+  rangoPeriodoActivos: Date[] | undefined;
+  indicadorActivosGeneral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   listActivosIntangibles: any = [];
   public modeloActFijo: activoFijoAngularModelo;
   public porccoutact: string = '';
@@ -198,6 +201,8 @@ export class RegistroCompraProductosComponent implements OnInit {
   //registro de compra
   public cargandoCompras: string = '';
   public compra_proceso_pago: boolean = false;
+
+  private destroy$ = new Subject<void>();
 
   constructor(
     private sentinela: SentinelArkManager,
@@ -239,7 +244,7 @@ export class RegistroCompraProductosComponent implements OnInit {
     this.lista_series_catalogo_true();
     this.listaLotesTrue();
     this.pedimentosTrueList();
-    this.listar_activos_fijos_true();
+    this.ver_activos_fijos_true('hoy');
     this.listar_activos_intang_true();
     this.function_permisos();
     this.proveedoresLista();
@@ -445,16 +450,58 @@ export class RegistroCompraProductosComponent implements OnInit {
 
   //activos
   listar_activos_fijos_true() {
-    this._actFijo.activosFijosEsteMes().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.listActivosFijos = response.datosActivo;
+    this.ver_activos_fijos_true(this.indicadorActivosGeneral);
+  }
+  
+  ver_activos_fijos_true(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorActivosGeneral = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var act_otras_fechas = document.getElementById("act_otras_fechas");
+      if (this.rangoPeriodoActivos && this.rangoPeriodoActivos.length === 2) {
+        const dateInicio = this.rangoPeriodoActivos[0];
+        const dateFin = this.rangoPeriodoActivos[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(act_otras_fechas);
+          } else {
+            this.validator.errorInputRow(act_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(act_otras_fechas);
+          return;
         }
-      },
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(act_otras_fechas);
+        return;
       }
-    );
+    }
+
+    this._actFijo.contabActFijosCat(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destroy$)).subscribe({
+      next: (response) => this.procesar_respuesta_activo(response),
+      error: (err) => this.error_alerta_activo(err)
+    });
+  }
+  
+  procesar_respuesta_activo(response: any){
+    if (response.status === 'success') {
+      this.listActivosFijos = response.datosActivo;
+      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+    } else {
+      this.listActivosFijos = []; // O manejar mensaje de "sin datos"
+    }
+  }
+
+  error_alerta_activo(error: any){
+    console.error('Error al cargar compras:', error);
+    this.listActivosFijos = [];
   }
 
   listar_activos_intang_true() {
@@ -2627,5 +2674,10 @@ export class RegistroCompraProductosComponent implements OnInit {
     this.aplica_recepcion_facturas = "";
 
     this.compra_by_prods = true;
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

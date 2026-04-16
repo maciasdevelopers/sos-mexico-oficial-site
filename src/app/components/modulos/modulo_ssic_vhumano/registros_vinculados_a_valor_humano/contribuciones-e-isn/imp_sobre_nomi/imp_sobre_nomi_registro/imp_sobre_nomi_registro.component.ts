@@ -505,10 +505,4 @@ export class IsnRegistroComponent implements OnInit {
       }
     })
   }
-
-  //mensajeNominaImpuestoRegistro(mensaje:any){nomina_impuestos_registrada
-  //  this.respuestaVHNominaImpuestoRegistro.next(mensaje);
-  // //private respuestaVHNominaImpuestoRegistro = new Subject<string>();
-  // //mensajeVHNominaImpuestoRegistro$ = this.respuestaVHNominaImpuestoRegistro.asObservable();
-  //}
 }

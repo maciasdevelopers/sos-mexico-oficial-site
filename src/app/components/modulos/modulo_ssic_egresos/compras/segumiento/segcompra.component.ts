@@ -464,7 +464,7 @@ export class SeguimientoComprasComponent implements OnInit, OnDestroy {
 
   //recepción de articulos
   listandoOrdenesRecepcionCompras(){
-    this._comprServ.listaComprasRecepcionOrden().subscribe(
+    this._comprServ.listaComprasRecepcionOrden('all_partidas','','').subscribe(
       response => {
         if (response.status == 'success') {
           console.log(response);

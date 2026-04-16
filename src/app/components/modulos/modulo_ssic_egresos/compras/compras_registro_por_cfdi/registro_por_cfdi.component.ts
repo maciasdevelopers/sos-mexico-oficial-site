@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { RequisicionesService } from '../../../../../servicios/ssic/requisiciones.service';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
@@ -12,7 +12,7 @@ import Swal from 'sweetalert2';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import numeral from 'numeral';
-import { tap } from 'rxjs/operators';
+import { takeUntil, tap } from 'rxjs/operators';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
 import { MessageService } from 'primeng/api';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
@@ -55,7 +55,7 @@ import { SessionContextService } from '../../../../../servicios/session-context'
   ],
   providers: [RequisicionesService, SentinelArkManager]
 })
-export class RegistroCompraCFDIComponent implements OnInit {
+export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
   public usuario: Usuarios;
   public identidad: any;
@@ -391,32 +391,39 @@ export class RegistroCompraCFDIComponent implements OnInit {
   //activos
   listFamActFijosTrue(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorActivosGeneral = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
 
-    switch (this.indicadorActivosGeneral) {
-      case "este_mes":
-        this._actFijo.activosFijosEsteMes().subscribe({
-          next: (response) => this.procesar_respuesta_activo(response),
-          error: (err) => this.error_alerta_activo(err)
-        });
-        break;
-      case "mes_anterior":
-        this._actFijo.activosFijosMesAnterior().subscribe({
-          next: (response) => this.procesar_respuesta_activo(response),
-          error: (err) => this.error_alerta_activo(err)
-        });
-        break;
-      case "otras_fechas":
-        this.changeActivosPeriodos();
-        break;
-      case "all_partidas":
-        this._actFijo.activosFijosAllRegistros().subscribe({
-          next: (response) => this.procesar_respuesta_activo(response),
-          error: (err) => this.error_alerta_activo(err)
-        });
-        break;
-      default:
-        break;
+    if (filtro == 'otras_fechas') {
+      var act_otras_fechas = document.getElementById("act_otras_fechas");
+      if (this.rangoPeriodoActivos && this.rangoPeriodoActivos.length === 2) {
+        const dateInicio = this.rangoPeriodoActivos[0];
+        const dateFin = this.rangoPeriodoActivos[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(act_otras_fechas);
+          } else {
+            this.validator.errorInputRow(act_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(act_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(act_otras_fechas);
+        return;
+      }
     }
+
+    this._actFijo.contabActFijosCat(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destroy$)).subscribe({
+      next: (response) => this.procesar_respuesta_activo(response),
+      error: (err) => this.error_alerta_activo(err)
+    });
   }
 
   procesar_respuesta_activo(response: any){
@@ -431,33 +438,6 @@ export class RegistroCompraCFDIComponent implements OnInit {
   error_alerta_activo(error: any){
     console.error('Error al cargar compras:', error);
     this.listActivosFijos = [];
-  }
-
-  changeActivosPeriodos(){
-    var act_otras_fechas = document.getElementById("act_otras_fechas");
-    if (this.rangoPeriodoActivos && this.rangoPeriodoActivos[1]) {
-      const dateInicio = this.rangoPeriodoActivos[0];
-      const dateFin = this.rangoPeriodoActivos[1];
-      if (dateInicio && dateFin) {
-        const data_fecha_inicio = dateInicio.toISOString().split('T')[0];
-        const data_fecha_fin = dateFin.toISOString().split('T')[0];
-        const validacionInicio = dateInicio && this.validator.filtroFecha(data_fecha_inicio);
-        const validacionFin = dateFin && this.validator.filtroFecha(data_fecha_fin);
-        if (validacionInicio && validacionFin) {
-          this._actFijo.activosFijosPeriodoFechas(data_fecha_inicio,data_fecha_fin).subscribe({
-            next: (response) => this.procesar_respuesta_activo(response),
-            error: (err) => this.error_alerta_activo(err)
-          });
-        } else {
-          this.validator.errorInputRow(act_otras_fechas);
-        }
-      } else {
-        this.validator.errorInputRow(act_otras_fechas);
-        return;
-      }
-    } else {
-      this.validator.errorInputRow(act_otras_fechas);
-    }
   }
 
   recargar_lista_activos() {

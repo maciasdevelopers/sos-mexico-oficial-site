@@ -525,7 +525,7 @@ export class AportacionesSeguridadSocialRegistroComponent implements OnInit{
                   timer: 3000
                 })
               },1000);
-              this.relInterna.mensajeNominaImpuestoRegistro("nomina_impuestos_registrada");
+              this.relInterna.mensajeVHAportaSEGSocialIMSS("aportacion_imss_registrada");
               form.reset();
               form.resetForm();
               this.aportaciones_ssocial_form = true;

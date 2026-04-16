@@ -165,6 +165,8 @@ export class ComunicacionInternaService {
   mensajeVHNominaRegistro$ = this.respuestaVHNominaRegistro.asObservable();
   private respuestaVHNominaImpuestoRegistro = new Subject<string>();
   mensajeVHNominaImpuestoRegistro$ = this.respuestaVHNominaImpuestoRegistro.asObservable();
+  private respuestaVHAportaSEGSocialIMSS = new Subject<string>();
+  mensajeVHAportaSEGSocialIMSS$ = this.respuestaVHAportaSEGSocialIMSS.asObservable();
   //contabilidad
   private respuestaContDeclaracionesRegistro = new Subject<string>();
   mensajeContDeclaracionesRegistro$ = this.respuestaContDeclaracionesRegistro.asObservable();
@@ -413,6 +415,12 @@ export class ComunicacionInternaService {
     this.respuestaVHNominaImpuestoRegistro.next(mensaje);
     //private respuestaVHNominaImpuestoRegistro = new Subject<string>();
     //mensajeVHNominaImpuestoRegistro$ = this.respuestaVHNominaImpuestoRegistro.asObservable();
+  }
+
+  mensajeVHAportaSEGSocialIMSS(mensaje: any) {
+    this.respuestaVHAportaSEGSocialIMSS.next(mensaje);
+    //private respuestaVHAportaSEGSocialIMSS = new Subject<string>();
+    //mensajeVHAportaSEGSocialIMSS$ = this.respuestaVHAportaSEGSocialIMSS.asObservable();
   }
 
   //contabilidad

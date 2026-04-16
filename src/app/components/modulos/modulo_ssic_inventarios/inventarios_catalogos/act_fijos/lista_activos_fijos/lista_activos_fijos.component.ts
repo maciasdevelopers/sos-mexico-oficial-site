@@ -1,5 +1,5 @@
 import { FormBuilder, FormGroup, NgForm, ReactiveFormsModule } from '@angular/forms';
-import { Component, OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 import { CatSatServService } from '../../../../../../servicios/ssic/cat-sat-serv.service';
@@ -12,6 +12,7 @@ import Swal from 'sweetalert2';
 import { DomSanitizer } from '@angular/platform-browser';
 import { AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { MessageService } from 'primeng/api';
+import { Subject, takeUntil } from 'rxjs';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 
 @Component({
@@ -47,7 +48,7 @@ import { MessageService } from 'primeng/api';
   encapsulation: ViewEncapsulation.None,
 })
 
-export class ListaActivoFijoEgresosComponent implements OnInit {
+export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
   //registro
   public usuario: Usuarios;
   public modeloActFijo: activoFijoAngularModelo;
@@ -82,6 +83,8 @@ export class ListaActivoFijoEgresosComponent implements OnInit {
 
   public modal_activo_familia_deleted: boolean = false;
   listActivosDeleted: any = [];
+
+  private destruir$ = new Subject<void>();
 
   constructor(
     private sanitizer: DomSanitizer,
@@ -128,32 +131,39 @@ export class ListaActivoFijoEgresosComponent implements OnInit {
   listFamActFijosTrue(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorActivosGeneral = filtro;
     this.loading = true; // Recomendado activar loading
+    let periodo_inicio = '';
+    let periodo_fin = '';
 
-    switch (this.indicadorActivosGeneral) {
-      case "este_mes":
-        this._actFijo.activosFijosEsteMes().subscribe({
-          next: (response) => this.procesar_respuesta_activo(response),
-          error: (err) => this.error_alerta_activo(err)
-        });
-        break;
-      case "mes_anterior":
-        this._actFijo.activosFijosMesAnterior().subscribe({
-          next: (response) => this.procesar_respuesta_activo(response),
-          error: (err) => this.error_alerta_activo(err)
-        });
-        break;
-      case "otras_fechas":
-        this.changeActivosPeriodos();
-        break;
-      case "all_partidas":
-        this._actFijo.activosFijosAllRegistros().subscribe({
-          next: (response) => this.procesar_respuesta_activo(response),
-          error: (err) => this.error_alerta_activo(err)
-        });
-        break;
-      default:
-        break;
+    if (filtro == 'otras_fechas') {
+      var act_otras_fechas = document.getElementById("act_otras_fechas");
+      if (this.rangoPeriodoActivos && this.rangoPeriodoActivos.length === 2) {
+        const dateInicio = this.rangoPeriodoActivos[0];
+        const dateFin = this.rangoPeriodoActivos[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(act_otras_fechas);
+          } else {
+            this.validator.errorInputRow(act_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(act_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(act_otras_fechas);
+        return;
+      }
     }
+    
+    this._actFijo.activosFijosCatalogo(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesar_respuesta_activo(response),
+      error: (err) => this.error_alerta_activo(err)
+    });
   }
 
   procesar_respuesta_activo(response: any){
@@ -170,35 +180,6 @@ export class ListaActivoFijoEgresosComponent implements OnInit {
     this.loading = false;
     console.error('Error al cargar compras:', error);
     this.listActivosTrue = [];
-  }
-
-  changeActivosPeriodos(){
-    var act_otras_fechas = document.getElementById("act_otras_fechas");
-    if (this.rangoPeriodoActivos && this.rangoPeriodoActivos[1]) {
-      const dateInicio = this.rangoPeriodoActivos[0];
-      const dateFin = this.rangoPeriodoActivos[1];
-      if (dateInicio && dateFin) {
-        const data_fecha_inicio = dateInicio.toISOString().split('T')[0];
-        const data_fecha_fin = dateFin.toISOString().split('T')[0];
-        const validacionInicio = dateInicio && this.validator.filtroFecha(data_fecha_inicio);
-        const validacionFin = dateFin && this.validator.filtroFecha(data_fecha_fin);
-        if (validacionInicio && validacionFin) {
-          this._actFijo.activosFijosPeriodoFechas(data_fecha_inicio,data_fecha_fin).subscribe({
-            next: (response) => this.procesar_respuesta_activo(response),
-            error: (err) => this.error_alerta_activo(err)
-          });
-        } else {
-          this.loading = false;
-          this.validator.errorInputRow(act_otras_fechas);
-        }
-      } else {
-        this.validator.errorInputRow(act_otras_fechas);
-        return;
-      }
-    } else {
-      this.loading = false;
-      this.validator.errorInputRow(act_otras_fechas);
-    }
   }
 
   recargar_lista_activos() {
@@ -564,5 +545,10 @@ export class ListaActivoFijoEgresosComponent implements OnInit {
         )
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

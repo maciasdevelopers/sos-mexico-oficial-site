@@ -1,10 +1,11 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { ProductosService } from '../../../../../servicios/ssic/productos.service';
 import { ActFijosService } from '../../../../../servicios/ssic/act-fijos.service';
 import { TranslateService } from '@ngx-translate/core';
 import { MessageService } from 'primeng/api';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-kardex',
@@ -37,7 +38,7 @@ import { MessageService } from 'primeng/api';
     './inventarios_kardex.component.css'
   ]
 })
-export class InventKardexComponent implements OnInit {
+export class InventKardexComponent implements OnInit, OnDestroy {
   public usuario: Usuarios;
   loading = false;
   
@@ -53,6 +54,8 @@ export class InventKardexComponent implements OnInit {
   buscarProductosKardex:any = [];
   infoProductoKardex:any = [];
   public modal_producto_kardex_detalle: boolean = false;
+
+  private destruir$ = new Subject<void>();
 
   constructor(
     private validator:ValidatorServService,
@@ -102,33 +105,40 @@ export class InventKardexComponent implements OnInit {
   
   listActFijosKardex(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorActivosList = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
     this.loading = true; // Recomendado activar loading
 
-    switch (this.indicadorActivosList) {
-      case "este_mes":
-        this.actFijo.contabActFijosEsteMes().subscribe({
-          next: (response) => this.procesar_respuesta_activo(response),
-          error: (err) => this.error_alerta_activo(err)
-        });
-        break;
-      case "mes_anterior":
-        this.actFijo.contabActFijosMesAnterior().subscribe({
-          next: (response) => this.procesar_respuesta_activo(response),
-          error: (err) => this.error_alerta_activo(err)
-        });
-        break;
-      case "otras_fechas":
-        this.changeActivosPeriodos();
-        break;
-      case "all_partidas":
-        this.actFijo.contabActFijosAllRegistros().subscribe({
-          next: (response) => this.procesar_respuesta_activo(response),
-          error: (err) => this.error_alerta_activo(err)
-        });
-        break;
-      default:
-        break;
+    if (filtro == 'otras_fechas') {
+      var act_otras_fechas = document.getElementById("act_otras_fechas");
+      if (this.rangoPeriodoActivos && this.rangoPeriodoActivos.length === 2) {
+        const dateInicio = this.rangoPeriodoActivos[0];
+        const dateFin = this.rangoPeriodoActivos[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(act_otras_fechas);
+          } else {
+            this.validator.errorInputRow(act_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(act_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(act_otras_fechas);
+        return;
+      }
     }
+
+    this.actFijo.contabActFijosCat(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesar_respuesta_activo(response),
+      error: (err) => this.error_alerta_activo(err)
+    });
   }
 
   procesar_respuesta_activo(response: any){
@@ -143,37 +153,8 @@ export class InventKardexComponent implements OnInit {
 
   error_alerta_activo(error: any){
     this.loading = false;
-    console.error('Error al cargar compras:', error);
+    console.error('Error al cargar el catálogo de activos:', error);
     this.listActivosKardex = [];
-  }
-
-  changeActivosPeriodos(){
-    var act_otras_fechas = document.getElementById("act_otras_fechas");
-    if (this.rangoPeriodoActivos && this.rangoPeriodoActivos[1]) {
-      const dateInicio = this.rangoPeriodoActivos[0];
-      const dateFin = this.rangoPeriodoActivos[1];
-      if (dateInicio && dateFin) {
-        const data_fecha_inicio = dateInicio.toISOString().split('T')[0];
-        const data_fecha_fin = dateFin.toISOString().split('T')[0];
-        const validacionInicio = dateInicio && this.validator.filtroFecha(data_fecha_inicio);
-        const validacionFin = dateFin && this.validator.filtroFecha(data_fecha_fin);
-        if (validacionInicio && validacionFin) {
-          this.actFijo.contabActFijosPeriodoFechas(data_fecha_inicio,data_fecha_fin).subscribe({
-            next: (response) => this.procesar_respuesta_activo(response),
-            error: (err) => this.error_alerta_activo(err)
-          });
-        } else {
-          this.loading = false;
-          this.validator.errorInputRow(act_otras_fechas);
-        }
-      } else {
-        this.validator.errorInputRow(act_otras_fechas);
-        return;
-      }
-    } else {
-      this.loading = false;
-      this.validator.errorInputRow(act_otras_fechas);
-    }
   }
 
   verActivoFijoToDeprec(token_activof_unidad: any) {
@@ -195,61 +176,39 @@ export class InventKardexComponent implements OnInit {
   listProductosKardex(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorProductosList = filtro;
     this.loading = true; // Recomendado activar loading
+    let periodo_inicio = '';
+    let periodo_fin = '';
 
-    switch (this.indicadorProductosList) {
-      case "este_mes":
-        this.productoServ.productosInventariosEsteMes().subscribe({
-          next: (response) => this.procesar_respuesta_producto(response),
-          error: (err) => this.error_alerta_producto(err)
-        });
-        break;
-      case "mes_anterior":
-        this.productoServ.productosInventariosMesAnterior().subscribe({
-          next: (response) => this.procesar_respuesta_producto(response),
-          error: (err) => this.error_alerta_producto(err)
-        });
-        break;
-      case "otras_fechas":
-        this.changeProductosPeriodos();
-        break;
-      case "all_partidas":
-        this.productoServ.productosInventariosAllRegistros().subscribe({
-          next: (response) => this.procesar_respuesta_producto(response),
-          error: (err) => this.error_alerta_producto(err)
-        });
-        break;
-      default:
-        break;
-    }
-  }
-
-  changeProductosPeriodos(){
-    var act_otras_fechas = document.getElementById("act_otras_fechas");
-    if (this.rangoPeriodoProductos && this.rangoPeriodoProductos[1]) {
-      const dateInicio = this.rangoPeriodoProductos[0];
-      const dateFin = this.rangoPeriodoProductos[1];
-      if (dateInicio && dateFin) {
-        const data_fecha_inicio = dateInicio.toISOString().split('T')[0];
-        const data_fecha_fin = dateFin.toISOString().split('T')[0];
-        const validacionInicio = dateInicio && this.validator.filtroFecha(data_fecha_inicio);
-        const validacionFin = dateFin && this.validator.filtroFecha(data_fecha_fin);
-        if (validacionInicio && validacionFin) {
-          this.productoServ.productosInventariosPeriodoFechas(data_fecha_inicio,data_fecha_fin).subscribe({
-            next: (response) => this.procesar_respuesta_producto(response),
-            error: (err) => this.error_alerta_producto(err)
-          });
+    if (filtro == 'otras_fechas') {
+      var act_otras_fechas = document.getElementById("act_otras_fechas");
+      if (this.rangoPeriodoProductos && this.rangoPeriodoProductos.length === 2) {
+        const dateInicio = this.rangoPeriodoProductos[0];
+        const dateFin = this.rangoPeriodoProductos[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(act_otras_fechas);
+          } else {
+            this.validator.errorInputRow(act_otras_fechas);
+            return;
+          }
         } else {
-          this.loading = false;
           this.validator.errorInputRow(act_otras_fechas);
+          return;
         }
       } else {
         this.validator.errorInputRow(act_otras_fechas);
         return;
       }
-    } else {
-      this.loading = false;
-      this.validator.errorInputRow(act_otras_fechas);
     }
+    
+    this.productoServ.productosInventariosCat(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesar_respuesta_producto(response),
+      error: (err) => this.error_alerta_producto(err)
+    });
   }
 
   procesar_respuesta_producto(response: any){
@@ -282,5 +241,10 @@ export class InventKardexComponent implements OnInit {
         console.log(error);
       }
     );
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

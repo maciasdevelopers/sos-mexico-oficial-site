@@ -64,10 +64,10 @@ export class ImssService {
     );
   }
 
-  catalogo_aportaciones_seg_social(): Observable<any>{
-    return this.httpcliente.post(this.url+'valor_humano_aportaciones_seguridad_social_reportes',null).pipe(
-      catchError(this.handlerError)
-    );
+  catalogo_aportaciones_seg_social(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''): Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this.httpcliente.post(this.url+'valor_humano_aportaciones_seguridad_social_reportes',data)
+    .pipe(catchError(this.handlerError));
   }
 
   aportSSocialSeguimientoOrdenPago(aport_ssocial_token:any,aport_ssocial_ord_pago_token:any): Observable<any>{

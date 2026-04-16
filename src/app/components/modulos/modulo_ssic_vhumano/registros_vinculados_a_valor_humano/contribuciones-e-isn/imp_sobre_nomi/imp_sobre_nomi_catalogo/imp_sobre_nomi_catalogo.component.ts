@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { DireccionesService } from '../../../../../../../servicios/ssic/direcciones.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
@@ -14,6 +14,7 @@ import { CFDIService } from '../../../../../../../servicios/xml/cfdi.service';
 import { SentinelArkManager } from '../../../../../../../servicios/sentinel-ark-manager';
 import { ImssService } from '../../../../../../../servicios/ssic/imss-service';
 import { SessionContextService } from '../../../../../../../servicios/session-context';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'vhum_isnomina_catalogo',
@@ -46,7 +47,7 @@ import { SessionContextService } from '../../../../../../../servicios/session-co
     '../../../../vhumano.css',
     './imp_sobre_nomi_catalogo.component.css']
 })
-export class IsnCatalogoComponent implements OnInit {
+export class IsnCatalogoComponent implements OnInit, OnDestroy {
   public identidad: any;
   public modelNominaImp: nominaImpuestoModelo;
   searchPagoGeneral: any = [];
@@ -60,7 +61,11 @@ export class IsnCatalogoComponent implements OnInit {
   //ISN (Impuestos sobre la nómina)
   public modal_registro_declaracion_isn: boolean = false;
   search_declaraciones_isn: any = [];
+
   catalogo_declaraciones_isn: any = [];
+  indicador_decla_list_isn:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoDeclaListIsn: Date[] | undefined;
+
   public ver_isn_seguimiento_pagos: boolean = false;
   isn_seguimiento_pagos: any = [];
   isn_pagos_historial: any = [];
@@ -77,6 +82,8 @@ export class IsnCatalogoComponent implements OnInit {
   public modal_deleted_declaraciones_isn: boolean = false;
   catalogo_deleted_declaraciones_isn: any = [];
 
+  private destruir$ = new Subject<void>();
+
   constructor(
     private dirServ: DireccionesService,
     private translate: TranslateService,
@@ -86,6 +93,7 @@ export class IsnCatalogoComponent implements OnInit {
     private nominaServ: NominaService,
     private cfdiServ: CFDIService,
     private sentinela: SentinelArkManager,
+    private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef,
     private fb: FormBuilder
   ) {
@@ -116,12 +124,21 @@ export class IsnCatalogoComponent implements OnInit {
       'nomi_imp_impuesto_total_a_pagar', 'nomi_imp_factura_doc_xml', 'nomi_imp_factura_doc_pdf'];
 
     this.descarga_estados_mexico();
-    this.listando_isn_declaraciones();
+    this.ver_isn_declaraciones('hoy');
     this.listando_isn_deleted_declaraciones();
+    this.getRespuestaRegistro();
     this.tipos_declaracion = [
       { valor: 'normal', tipo: 'Normal' },
       { valor: 'comple', tipo: 'Complementaria' }
     ];
+  }
+
+  getRespuestaRegistro(){
+    this.relInterna.mensajeVHNominaImpuestoRegistro$.subscribe(
+      (mensaje:any) => {
+        mensaje == "nomina_impuestos_registrada" ? this.listando_isn_declaraciones() : null;
+      }
+    );
   }
 
   descarga_estados_mexico() {
@@ -142,15 +159,59 @@ export class IsnCatalogoComponent implements OnInit {
   }
 
   listando_isn_declaraciones() {
-    this.nominaServ.catalogo_impuesto_sobre_nomina().subscribe(
-      response => {
-        console.log(response);
-        if (response.status == 'success') {
-          this.catalogo_declaraciones_isn = response.isn_lista;
-          console.log(this.catalogo_declaraciones_isn);
+    this.ver_isn_declaraciones(this.indicador_decla_list_isn);
+  }
+
+  ver_isn_declaraciones(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
+    this.indicador_decla_list_isn = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var list_decla_isn_otras_fechas = document.getElementById("list_decla_isn_otras_fechas");
+      if (this.rangoPeriodoDeclaListIsn && this.rangoPeriodoDeclaListIsn.length === 2) {
+        const dateInicio = this.rangoPeriodoDeclaListIsn[0];
+        const dateFin = this.rangoPeriodoDeclaListIsn[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(list_decla_isn_otras_fechas);
+          } else {
+            this.validator.errorInputRow(list_decla_isn_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(list_decla_isn_otras_fechas);
+          return;
         }
-      }, error => { console.log(error); }
-    );
+      } else {
+        this.validator.errorInputRow(list_decla_isn_otras_fechas);
+        return;
+      }
+    }
+    
+    this.nominaServ.catalogo_impuesto_sobre_nomina(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaDecIsnList(response),
+      error: (err) => this.manejarErrorDecIsnList(err)
+    });
+  }
+
+  private procesarRespuestaDecIsnList(response: any) {
+    if (response.status === 'success') {
+      this.catalogo_declaraciones_isn = response.isn_lista;
+      console.log(this.catalogo_declaraciones_isn);
+      this.cd.detectChanges();
+    } else {
+      this.catalogo_declaraciones_isn = [];
+    }
+  }
+
+  private manejarErrorDecIsnList(error: any) {
+    console.error('Error al cargar la lista de declaraciones de impuestos sobre nómina:', error);
+    this.catalogo_declaraciones_isn = [];
   }
 
   verISNSeguimientoOrdenPago(nomi_imp_token: any, nomi_imp_ord_pago_token: any) {
@@ -1108,5 +1169,10 @@ export class IsnCatalogoComponent implements OnInit {
         );
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

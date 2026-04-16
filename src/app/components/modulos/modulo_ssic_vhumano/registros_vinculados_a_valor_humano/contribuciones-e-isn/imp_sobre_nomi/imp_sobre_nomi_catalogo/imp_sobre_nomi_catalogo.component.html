@@ -2,7 +2,7 @@
   [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
   [globalFilterFields]="[search_declaraciones_isn]">
   <ng-template #caption>
-    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+    <div class="flex" style="display: flex!important;justify-content: start;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
       <a class="btn btn_extend bg-indigo-600" style="margin-right:5px!important;"
         (click)="listando_isn_declaraciones();listando_isn_deleted_declaraciones();">
         <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
@@ -21,9 +21,37 @@
         (click)="catalogo_declaraciones_isn.length > 0 && descarga_excel_isn();">
         <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
       </a>
+    </div>
+    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+      <a class="btn btn_extend" [ngClass]="indicador_decla_list_isn == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_isn_declaraciones('hoy');">
+        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+      </a>
+      <a class="btn btn_extend" [ngClass]="indicador_decla_list_isn == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_isn_declaraciones('esta_semana');">
+        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+      </a>
+      <a class="btn btn_extend" [ngClass]="indicador_decla_list_isn == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_isn_declaraciones('este_mes');">
+        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+      </a>
+      <a class="btn btn_extend" [ngClass]="indicador_decla_list_isn == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_isn_declaraciones('mes_anterior');">
+        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+      </a>
+      <a id="menuDropDeclaIsnRangos" class="btn btn_extend" [ngClass]="indicador_decla_list_isn == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+      </a>
+      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDeclaIsnRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+        <div class="col-12 input-group">
+          <label for="list_decla_isn_otras_fechas" class="activeInput">Periodo de fechas</label>
+          <p-datepicker id="list_decla_isn_otras_fechas" name="list_decla_isn_otras_fechas" [(ngModel)]="rangoPeriodoDeclaListIsn" appendTo="body" dateFormat="dd/mm/yy" 
+            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_isn_declaraciones('otras_fechas');" />
+        </div>
+      </div>
+      <a class="btn btn_extend" [ngClass]="indicador_decla_list_isn == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_isn_declaraciones('all_partidas');">
+        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+      </a>
       <p-iconfield iconPosition="left" class="ml-auto">
         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-        <input pInputText type="text" (input)="isnList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+        <input pInputText type="text" (input)="isnList.filterGlobal($event.target.value, 'contains')"
+          placeholder="{{'bus_car' | translate}}" />
       </p-iconfield>
     </div>
   </ng-template>
@@ -85,7 +113,7 @@
           <a class="btn btn_extend text-bg-primary rounded-4" target="_blank"
             [ngClass]="isnl.nomi_imp_factura_doc_xml == '' ? 'disabled' : ''"
             [attr.disabled]="isnl.nomi_imp_factura_doc_xml == '' ? true : null"
-            [attr.aria-disabled]="isnl.nomi_imp_factura_doc_xml == '' ? true : null" [href]="isnl.urlFactXml">
+            [attr.aria-disabled]="isnl.nomi_imp_factura_doc_xml == '' ? true : null" [href]="isnl.nomi_imp_url_doc_xml">
             <i class="fa-solid fa-code"></i>&nbsp;{{isnl.nomi_imp_factura_doc_xml}}
           </a>
         } @else {
@@ -103,7 +131,7 @@
           <a class="btn btn_extend text-bg-danger rounded-3" target="_blank"
             [ngClass]="isnl.nomi_imp_factura_doc_pdf == '' ? 'disabled' : ''"
             [attr.disabled]="isnl.nomi_imp_factura_doc_pdf == '' ? true : null"
-            [attr.aria-disabled]="isnl.nomi_imp_factura_doc_pdf == '' ? true : null" [href]="isnl.urlFactPdf">
+            [attr.aria-disabled]="isnl.nomi_imp_factura_doc_pdf == '' ? true : null" [href]="isnl.nomi_imp_url_doc_pdf">
             <i class="fa-solid fa-file-pdf"></i>&nbsp;{{isnl.nomi_imp_factura_doc_pdf}}
           </a>
         } @else {

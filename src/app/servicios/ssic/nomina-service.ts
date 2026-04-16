@@ -154,123 +154,90 @@ export class NominaService {
 //ISN
   registra_impuesto_sobre_nomina(modelNominaImp:nominaImpuestoModelo,documentos_evidencia:any):Observable<any>{
     const formDataPago = new FormData();
-    var json_convert = JSON.stringify(
-      {  
-        "user_token":sessionStorage.getItem('inside_session_code'),
-        "fecha_contabilizacion":modelNominaImp.fecha_contabilizacion, 
-        "fecha_vencimiento":modelNominaImp.fecha_vencimiento,
-        "fecha_presentacion":modelNominaImp.fecha_presentacion,
-        "estado":modelNominaImp.estado, 
-        "ejercicio":modelNominaImp.ejercicio,
-        "periodo_inicio":modelNominaImp.periodo_inicio,
-        "periodo_fin":modelNominaImp.periodo_fin,
-        "tipo_declaracion":modelNominaImp.tipo_declaracion, 
-        "moneda":modelNominaImp.moneda, 
-        "moneda_decimales":modelNominaImp.moneda_decimales, 
-        "total_remuneraciones_erogadas":modelNominaImp.total_remuneraciones_erogadas, 
-        "porcent_sobre_total_remuneraciones_erogadas":modelNominaImp.porcent_sobre_total_remuneraciones_erogadas, 
-        "complementarias_impuesto_a_cargo":modelNominaImp.complementarias_impuesto_a_cargo, 
-        "complementarias_saldo_a_favor":modelNominaImp.complementarias_saldo_a_favor, 
-        "impuesto_actualizado":modelNominaImp.impuesto_actualizado, 
-        "impuesto_descuento":modelNominaImp.impuesto_descuento, 
-        "impuesto_recargos":modelNominaImp.impuesto_recargos, 
-        "impuesto_recargos_condonados":modelNominaImp.impuesto_recargos_condonados, 
-        "subsi_n_resolu_impuesto_pagar":modelNominaImp.subsi_n_resolu_impuesto_pagar, 
-        "subsi_n_resolu_recargos":modelNominaImp.subsi_n_resolu_recargos, 
-        "compensa_n_resolucion":modelNominaImp.compensa_n_resolucion, 
-        "compensa_n_resolu_recargos":modelNominaImp.compensa_n_resolu_recargos, 
-        "impuesto_total_a_pagar":modelNominaImp.impuesto_total_a_pagar, 
-        "impuesto_saldo_a_favor":modelNominaImp.impuesto_saldo_a_favor, 
-        "observaciones":modelNominaImp.observaciones, 
-      }
-    );
+    formDataPago.append("fecha_contabilizacion",modelNominaImp.fecha_contabilizacion); 
+    formDataPago.append("fecha_vencimiento",modelNominaImp.fecha_vencimiento);
+    formDataPago.append("fecha_presentacion",modelNominaImp.fecha_presentacion);
+    formDataPago.append("estado",modelNominaImp.estado); 
+    formDataPago.append("ejercicio",modelNominaImp.ejercicio);
+    formDataPago.append("periodo_inicio",modelNominaImp.periodo_inicio);
+    formDataPago.append("periodo_fin",modelNominaImp.periodo_fin);
+    formDataPago.append("tipo_declaracion",modelNominaImp.tipo_declaracion); 
+    formDataPago.append("moneda",modelNominaImp.moneda); 
+    formDataPago.append("moneda_decimales",modelNominaImp.moneda_decimales.toString()); 
+    formDataPago.append("total_remuneraciones_erogadas",modelNominaImp.total_remuneraciones_erogadas.toString()); 
+    formDataPago.append("porcent_sobre_total_remuneraciones_erogadas",modelNominaImp.porcent_sobre_total_remuneraciones_erogadas.toString()); 
+    formDataPago.append("complementarias_impuesto_a_cargo",modelNominaImp.complementarias_impuesto_a_cargo.toString()); 
+    formDataPago.append("complementarias_saldo_a_favor",modelNominaImp.complementarias_saldo_a_favor.toString()); 
+    formDataPago.append("impuesto_actualizado",modelNominaImp.impuesto_actualizado.toString()); 
+    formDataPago.append("impuesto_descuento",modelNominaImp.impuesto_descuento); 
+    formDataPago.append("impuesto_recargos",modelNominaImp.impuesto_recargos.toString()); 
+    formDataPago.append("impuesto_recargos_condonados",modelNominaImp.impuesto_recargos_condonados.toString()); 
+    formDataPago.append("subsi_n_resolu_impuesto_pagar",modelNominaImp.subsi_n_resolu_impuesto_pagar.toString()); 
+    formDataPago.append("subsi_n_resolu_recargos",modelNominaImp.subsi_n_resolu_recargos.toString()); 
+    formDataPago.append("compensa_n_resolucion",modelNominaImp.compensa_n_resolucion.toString()); 
+    formDataPago.append("compensa_n_resolu_recargos",modelNominaImp.compensa_n_resolu_recargos.toString()); 
+    formDataPago.append("impuesto_total_a_pagar",modelNominaImp.impuesto_total_a_pagar.toString()); 
+    formDataPago.append("impuesto_saldo_a_favor",modelNominaImp.impuesto_saldo_a_favor.toString()); 
+    formDataPago.append("observaciones",modelNominaImp.observaciones); 
     for (var i = 0; i < documentos_evidencia.length; i++) {
       formDataPago.append("documentos_evidencia[]", documentos_evidencia[i]);
     }
-    formDataPago.append("json",json_convert);
-    console.log(json_convert);
-    //let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'valor_humano_impuesto_sobre_nomina_registro',formDataPago).pipe(
       catchError(this.handlerError)
     );
   }
 
-  catalogo_impuesto_sobre_nomina(): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_impuesto_sobre_nomina_reportes',parametros, {headers: headers}).pipe(
+  catalogo_impuesto_sobre_nomina(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''): Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this.httpcliente.post(this.url+'valor_humano_impuesto_sobre_nomina_reportes',data).pipe(
       catchError(this.handlerError)
     );
   }
 
   isnSeguimientoOrdenPago(nomi_imp_token:any,nomi_imp_ord_pago_token:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "nomi_imp_token":nomi_imp_token,
-      "nomi_imp_ord_pago_token":nomi_imp_ord_pago_token
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_impuesto_sobre_nomina_seguimiento_pagos',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"nomi_imp_token":nomi_imp_token,"nomi_imp_ord_pago_token":nomi_imp_ord_pago_token};
+    return this.httpcliente.post(this.url+'valor_humano_impuesto_sobre_nomina_seguimiento_pagos',data)
+    .pipe(catchError(this.handlerError));
   }
 
   desglose_impuesto_sobre_nomina(nomi_imp_token:string): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "nomi_imp_token":nomi_imp_token
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_impuesto_sobre_nomina_desglose',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"nomi_imp_token":nomi_imp_token};
+    return this.httpcliente.post(this.url+'valor_humano_impuesto_sobre_nomina_desglose',data)
+    .pipe(catchError(this.handlerError));
   }
   
   actualiza_impuesto_sobre_nomina(nomi_imp_token:string,modelNominaImp:nominaImpuestoModelo,docs_eliminar:any,documentos_evidencia:any):Observable<any>{
     const formDataPago = new FormData();
-    var json_convert = JSON.stringify(
-      {  
-        "user_token":sessionStorage.getItem('inside_session_code'),
-        "nomi_imp_token":nomi_imp_token,
-        "fecha_contabilizacion":modelNominaImp.fecha_contabilizacion, 
-        "fecha_vencimiento":modelNominaImp.fecha_vencimiento,
-        "fecha_presentacion":modelNominaImp.fecha_presentacion,
-        "estado":modelNominaImp.estado, 
-        "ejercicio":modelNominaImp.ejercicio,
-        "periodo_inicio":modelNominaImp.periodo_inicio,
-        "periodo_fin":modelNominaImp.periodo_fin,
-        "tipo_declaracion":modelNominaImp.tipo_declaracion, 
-        "moneda":modelNominaImp.moneda, 
-        "moneda_decimales":modelNominaImp.moneda_decimales, 
-        "total_remuneraciones_erogadas":modelNominaImp.total_remuneraciones_erogadas, 
-        "porcent_sobre_total_remuneraciones_erogadas":modelNominaImp.porcent_sobre_total_remuneraciones_erogadas, 
-        "complementarias_impuesto_a_cargo":modelNominaImp.complementarias_impuesto_a_cargo, 
-        "complementarias_saldo_a_favor":modelNominaImp.complementarias_saldo_a_favor, 
-        "impuesto_actualizado":modelNominaImp.impuesto_actualizado, 
-        "impuesto_descuento":modelNominaImp.impuesto_descuento, 
-        "impuesto_recargos":modelNominaImp.impuesto_recargos, 
-        "impuesto_recargos_condonados":modelNominaImp.impuesto_recargos_condonados, 
-        "subsi_n_resolu_impuesto_pagar":modelNominaImp.subsi_n_resolu_impuesto_pagar, 
-        "subsi_n_resolu_recargos":modelNominaImp.subsi_n_resolu_recargos, 
-        "compensa_n_resolucion":modelNominaImp.compensa_n_resolucion, 
-        "compensa_n_resolu_recargos":modelNominaImp.compensa_n_resolu_recargos, 
-        "impuesto_total_a_pagar":modelNominaImp.impuesto_total_a_pagar, 
-        "impuesto_saldo_a_favor":modelNominaImp.impuesto_saldo_a_favor, 
-        "observaciones":modelNominaImp.observaciones,
-        "docs_eliminar":docs_eliminar
-      }
-    );
+    formDataPago.append("nomi_imp_token",nomi_imp_token);
+    formDataPago.append("fecha_contabilizacion",modelNominaImp.fecha_contabilizacion); 
+    formDataPago.append("fecha_vencimiento",modelNominaImp.fecha_vencimiento);
+    formDataPago.append("fecha_presentacion",modelNominaImp.fecha_presentacion);
+    formDataPago.append("estado",modelNominaImp.estado);
+    formDataPago.append("ejercicio",modelNominaImp.ejercicio);
+    formDataPago.append("periodo_inicio",modelNominaImp.periodo_inicio);
+    formDataPago.append("periodo_fin",modelNominaImp.periodo_fin);
+    formDataPago.append("tipo_declaracion",modelNominaImp.tipo_declaracion); 
+    formDataPago.append("moneda",modelNominaImp.moneda);
+    formDataPago.append("moneda_decimales",modelNominaImp.moneda_decimales.toString()); 
+    formDataPago.append("total_remuneraciones_erogadas",modelNominaImp.total_remuneraciones_erogadas.toString()); 
+    formDataPago.append("porcent_sobre_total_remuneraciones_erogadas",modelNominaImp.porcent_sobre_total_remuneraciones_erogadas.toString()); 
+    formDataPago.append("complementarias_impuesto_a_cargo",modelNominaImp.complementarias_impuesto_a_cargo.toString()); 
+    formDataPago.append("complementarias_saldo_a_favor",modelNominaImp.complementarias_saldo_a_favor.toString()); 
+    formDataPago.append("impuesto_actualizado",modelNominaImp.impuesto_actualizado.toString()); 
+    formDataPago.append("impuesto_descuento",modelNominaImp.impuesto_descuento); 
+    formDataPago.append("impuesto_recargos",modelNominaImp.impuesto_recargos.toString()); 
+    formDataPago.append("impuesto_recargos_condonados",modelNominaImp.impuesto_recargos_condonados.toString()); 
+    formDataPago.append("subsi_n_resolu_impuesto_pagar",modelNominaImp.subsi_n_resolu_impuesto_pagar.toString()); 
+    formDataPago.append("subsi_n_resolu_recargos",modelNominaImp.subsi_n_resolu_recargos.toString()); 
+    formDataPago.append("compensa_n_resolucion",modelNominaImp.compensa_n_resolucion.toString()); 
+    formDataPago.append("compensa_n_resolu_recargos",modelNominaImp.compensa_n_resolu_recargos.toString()); 
+    formDataPago.append("impuesto_total_a_pagar",modelNominaImp.impuesto_total_a_pagar.toString()); 
+    formDataPago.append("impuesto_saldo_a_favor",modelNominaImp.impuesto_saldo_a_favor.toString()); 
+    formDataPago.append("observaciones",modelNominaImp.observaciones);
+    formDataPago.append("docs_eliminar",docs_eliminar);
     for (var i = 0; i < documentos_evidencia.length; i++) {
       formDataPago.append("documentos_evidencia[]", documentos_evidencia[i]);
     }
-    formDataPago.append("json",json_convert);
-    console.log(json_convert);
     //let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'valor_humano_impuesto_sobre_nomina_actualizar',formDataPago).pipe(
       catchError(this.handlerError)
@@ -279,7 +246,6 @@ export class NominaService {
 
   carga_cfdi_isn(nomi_imp_token:any,isn:any): Observable<any>{
     const formData = new FormData();
-    formData.append("user_token",sessionStorage.getItem('inside_session_code') || '');
     formData.append("nomi_imp_token",nomi_imp_token);
     
     isn.forEach((row:any,index:number) => {
@@ -307,52 +273,26 @@ export class NominaService {
   }
 
   eliminar_impuesto_sobre_nomina(nomi_imp_token:string): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "nomi_imp_token":nomi_imp_token
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_impuesto_sobre_nomina_eliminar',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"nomi_imp_token":nomi_imp_token};
+    return this.httpcliente.post(this.url+'valor_humano_impuesto_sobre_nomina_eliminar',data)
+    .pipe(catchError(this.handlerError));
   }
 
   catalogo_deleted_impuesto_sobre_nomina(): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_impuesto_sobre_nomina_reportes_eliminados',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this.httpcliente.post(this.url+'valor_humano_impuesto_sobre_nomina_reportes_eliminados',null)
+    .pipe(catchError(this.handlerError));
   }
 
   restaurar_impuesto_sobre_nomina(nomi_imp_token:string): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "nomi_imp_token":nomi_imp_token
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_impuesto_sobre_nomina_restaurar',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"nomi_imp_token":nomi_imp_token};
+    return this.httpcliente.post(this.url+'valor_humano_impuesto_sobre_nomina_restaurar',data)
+    .pipe(catchError(this.handlerError));
   }
 
   eliminacion_permanente_impuesto_sobre_nomina(nomi_imp_token:string): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "nomi_imp_token":nomi_imp_token
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_impuesto_sobre_nomina_eliminacion_permanente',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"nomi_imp_token":nomi_imp_token};
+    return this.httpcliente.post(this.url+'valor_humano_impuesto_sobre_nomina_eliminacion_permanente',data)
+    .pipe(catchError(this.handlerError));
   }
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){
