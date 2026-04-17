@@ -110,7 +110,7 @@ export class InventKardexComponent implements OnInit, OnDestroy {
     this.loading = true; // Recomendado activar loading
 
     if (filtro == 'otras_fechas') {
-      var act_otras_fechas = document.getElementById("act_otras_fechas");
+      var act_kardex_otras_fechas = document.getElementById("act_kardex_otras_fechas");
       if (this.rangoPeriodoActivos && this.rangoPeriodoActivos.length === 2) {
         const dateInicio = this.rangoPeriodoActivos[0];
         const dateFin = this.rangoPeriodoActivos[1];
@@ -120,17 +120,17 @@ export class InventKardexComponent implements OnInit, OnDestroy {
           if (validacionInicio && validacionFin) {
             periodo_inicio = dateInicio.toISOString().split('T')[0];
             periodo_fin = dateFin.toISOString().split('T')[0];
-            this.validator.correctoInputRow(act_otras_fechas);
+            this.validator.correctoInputRow(act_kardex_otras_fechas);
           } else {
-            this.validator.errorInputRow(act_otras_fechas);
+            this.validator.errorInputRow(act_kardex_otras_fechas);
             return;
           }
         } else {
-          this.validator.errorInputRow(act_otras_fechas);
+          this.validator.errorInputRow(act_kardex_otras_fechas);
           return;
         }
       } else {
-        this.validator.errorInputRow(act_otras_fechas);
+        this.validator.errorInputRow(act_kardex_otras_fechas);
         return;
       }
     }
@@ -180,7 +180,7 @@ export class InventKardexComponent implements OnInit, OnDestroy {
     let periodo_fin = '';
 
     if (filtro == 'otras_fechas') {
-      var act_otras_fechas = document.getElementById("act_otras_fechas");
+      var act_prod_otras_fechas = document.getElementById("act_prod_otras_fechas");
       if (this.rangoPeriodoProductos && this.rangoPeriodoProductos.length === 2) {
         const dateInicio = this.rangoPeriodoProductos[0];
         const dateFin = this.rangoPeriodoProductos[1];
@@ -190,17 +190,17 @@ export class InventKardexComponent implements OnInit, OnDestroy {
           if (validacionInicio && validacionFin) {
             periodo_inicio = dateInicio.toISOString().split('T')[0];
             periodo_fin = dateFin.toISOString().split('T')[0];
-            this.validator.correctoInputRow(act_otras_fechas);
+            this.validator.correctoInputRow(act_prod_otras_fechas);
           } else {
-            this.validator.errorInputRow(act_otras_fechas);
+            this.validator.errorInputRow(act_prod_otras_fechas);
             return;
           }
         } else {
-          this.validator.errorInputRow(act_otras_fechas);
+          this.validator.errorInputRow(act_prod_otras_fechas);
           return;
         }
       } else {
-        this.validator.errorInputRow(act_otras_fechas);
+        this.validator.errorInputRow(act_prod_otras_fechas);
         return;
       }
     }

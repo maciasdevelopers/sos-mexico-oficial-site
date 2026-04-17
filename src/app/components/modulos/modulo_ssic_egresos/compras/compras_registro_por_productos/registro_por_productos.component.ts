@@ -459,7 +459,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     let periodo_fin = '';
 
     if (filtro == 'otras_fechas') {
-      var act_otras_fechas = document.getElementById("act_otras_fechas");
+      var act_buy_prod_otras_fechas = document.getElementById("act_buy_prod_otras_fechas");
       if (this.rangoPeriodoActivos && this.rangoPeriodoActivos.length === 2) {
         const dateInicio = this.rangoPeriodoActivos[0];
         const dateFin = this.rangoPeriodoActivos[1];
@@ -469,17 +469,17 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
           if (validacionInicio && validacionFin) {
             periodo_inicio = dateInicio.toISOString().split('T')[0];
             periodo_fin = dateFin.toISOString().split('T')[0];
-            this.validator.correctoInputRow(act_otras_fechas);
+            this.validator.correctoInputRow(act_buy_prod_otras_fechas);
           } else {
-            this.validator.errorInputRow(act_otras_fechas);
+            this.validator.errorInputRow(act_buy_prod_otras_fechas);
             return;
           }
         } else {
-          this.validator.errorInputRow(act_otras_fechas);
+          this.validator.errorInputRow(act_buy_prod_otras_fechas);
           return;
         }
       } else {
-        this.validator.errorInputRow(act_otras_fechas);
+        this.validator.errorInputRow(act_buy_prod_otras_fechas);
         return;
       }
     }

@@ -1,35 +1,45 @@
-import { Component, OnInit, Renderer2 } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { ProductosService } from '../../../../../../servicios/ssic/productos.service';
 import Swal from 'sweetalert2';
+import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
-  selector: 'app-productos-vmostrador-catalogo',
+  selector: 'app_productos_vmostrador_catalogo',
   standalone: false,
   
   templateUrl: './productos-vmostrador-catalogo.component.html',
   styleUrl: './productos-vmostrador-catalogo.component.css'
 })
-export class ProductosVmostradorCatalogoComponent implements OnInit{
-  listaProductosInventarios:any = [];
+export class ProductosVmostradorCatalogoComponent implements OnInit, OnDestroy {
+  loading = false;
+  indicadorProductosList:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoProductos: Date[] | undefined;
+  listaProductosMostrador:any = [];
   public mensajeRegistro:string = "";
   buscList_prod:any = [];
+
+  private destruir$ = new Subject<void>();
+
   constructor(
     private relInterna:ComunicacionInternaService,
     private sanitizer:DomSanitizer,
     private translate:TranslateService,
+    private validator:ValidatorServService,
     private _prodService: ProductosService,
-    private renderer: Renderer2){
-
+    private cd: ChangeDetectorRef,
+    private renderer: Renderer2
+  ){
   }
 
   ngOnInit(): void {
     this.getRespuestaRegistro();
     this.getRespuestaMoveToPapelera();
     this.getRespuestaRestaurarProd();
-    this.listar_productos_mostrador();
+    this.ver_productos_mostrador('hoy');
     this.buscList_prod = ['folio_prod','producto','sat_clave_code','ventanas','token_cat_productos','authorized','authorized_fecha','utilizado'];
   }
 
@@ -56,18 +66,61 @@ export class ProductosVmostradorCatalogoComponent implements OnInit{
       }
     );
   }
-
   listar_productos_mostrador(){
-    this._prodService.prodVentasMostradorLista().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.listaProductosInventarios = response.listado;
+    this.ver_productos_mostrador(this.indicadorProductosList);
+  }
+  ver_productos_mostrador(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorProductosList = filtro;
+    this.loading = true; // Recomendado activar loading
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var prod_mostrador_otras_fechas = document.getElementById("prod_mostrador_otras_fechas");
+      if (this.rangoPeriodoProductos && this.rangoPeriodoProductos.length === 2) {
+        const dateInicio = this.rangoPeriodoProductos[0];
+        const dateFin = this.rangoPeriodoProductos[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(prod_mostrador_otras_fechas);
+          } else {
+            this.validator.errorInputRow(prod_mostrador_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(prod_mostrador_otras_fechas);
+          return;
         }
-      },
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(prod_mostrador_otras_fechas);
+        return;
       }
-    );
+    }
+
+    this._prodService.prodVentasMostradorLista(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesar_respuesta_producto(response),
+      error: (err) => this.error_alerta_producto(err)
+    });
+  }
+
+  procesar_respuesta_producto(response: any){
+    this.loading = false;
+    if (response.status === 'success') {
+      this.listaProductosMostrador = response.listado;
+      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+    } else {
+      this.listaProductosMostrador = []; // O manejar mensaje de "sin datos"
+    }
+  }
+
+  error_alerta_producto(error: any){
+    this.loading = false;
+    console.error('Error al cargar compras:', error);
+    this.listaProductosMostrador = [];
   }
 
   solicita_auth_producto(token_cat_productos:any){
@@ -158,5 +211,10 @@ export class ProductosVmostradorCatalogoComponent implements OnInit{
         )
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

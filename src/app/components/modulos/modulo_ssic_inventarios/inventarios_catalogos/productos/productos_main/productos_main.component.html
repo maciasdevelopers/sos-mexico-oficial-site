@@ -66,8 +66,8 @@
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropProdRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="act_otras_fechas" class="activeInput">Periodo de fechas</label>
-                          <p-datepicker id="act_otras_fechas" name="act_otras_fechas"
+                          <label for="prod_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="prod_gral_otras_fechas" name="prod_gral_otras_fechas"
                             [(ngModel)]="rangoPeriodoProductos" appendTo="body" dateFormat="dd/mm/yy"
                             placeholder="dd/mm/aaaa" selectionMode="range"
                             (onSelect)="listProductosGeneral('otras_fechas');" />
@@ -204,7 +204,7 @@
                 <app_productos_inventarios_catalogo></app_productos_inventarios_catalogo>
               </p-tabpanel>
               <p-tabpanel value="2">
-                <app-productos-vmostrador-catalogo></app-productos-vmostrador-catalogo>
+                <app_productos_vmostrador_catalogo></app_productos_vmostrador_catalogo>
               </p-tabpanel>
             </p-tabpanels>
           </p-tabs>

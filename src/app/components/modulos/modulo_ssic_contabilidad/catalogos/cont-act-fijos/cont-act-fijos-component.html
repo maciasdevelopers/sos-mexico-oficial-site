@@ -44,8 +44,8 @@
                 </a>
                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropActRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                   <div class="col-12 input-group">
-                    <label for="act_otras_fechas" class="activeInput">Periodo de fechas</label>
-                    <p-datepicker id="act_otras_fechas" name="act_otras_fechas" [(ngModel)]="rangoPeriodoActivos"
+                    <label for="act_contab_otras_fechas" class="activeInput">Periodo de fechas</label>
+                    <p-datepicker id="act_contab_otras_fechas" name="act_contab_otras_fechas" [(ngModel)]="rangoPeriodoActivos"
                       appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range"
                       (onSelect)="listActFijosTrue('otras_fechas');" />
                   </div>
@@ -205,6 +205,7 @@
               <th pSortableColumn="fecha_proximo_corte_contable">proximo corte contable&nbsp;<p-sortIcon field="fecha_proximo_corte_contable"/></th>
               <th pSortableColumn="fecha_ultimo_corte_fiscal">ultimo corte fiscal&nbsp;<p-sortIcon field="fecha_ultimo_corte_fiscal"/></th>
               <th pSortableColumn="fecha_proximo_corte_fiscal">proximo corte fiscal&nbsp;<p-sortIcon field="fecha_proximo_corte_fiscal"/></th>
+              <th pSortableColumn="mejoras_entre_deprec">mejoras entre depreciaci&oacute;n&nbsp;<p-sortIcon field="mejoras_entre_deprec"/></th>
               <th class="ultimo"></th>
               <th class="ultimo"></th>
             </tr>
@@ -221,6 +222,7 @@
               <td>{{actf.fecha_proximo_corte_contable}}</td>
               <td>{{actf.fecha_ultimo_corte_fiscal}}</td>
               <td>{{actf.fecha_proximo_corte_fiscal}}</td>
+              <td>{{actf.mejoras_entre_deprec}}</td>
               <td class="ultimo">
                 @if (!actf.depreciacion_bloqueada) {
                   <a class="btn btn_extend bg-lock" (click)="activo_det_lock_deprec(actf);">

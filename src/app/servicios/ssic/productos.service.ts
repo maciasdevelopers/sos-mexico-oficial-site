@@ -64,12 +64,9 @@ export class ProductosService {
       .pipe(catchError(this.handlerError));
     }
 
-    prodVentasMostradorLista():Observable<any>{
-      let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-      let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-      console.log(json);
-      let parametros = 'json='+json;
-      return this._httpClient.post(this.url+'inventarios_catalogos_productosMostrador',parametros, {headers: headers})
+    prodVentasMostradorLista(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''): Observable<any>{
+      let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+      return this._httpClient.post(this.url+'inventarios_catalogos_productos_mostrador',data)
       .pipe(catchError(this.handlerError));
     }
 

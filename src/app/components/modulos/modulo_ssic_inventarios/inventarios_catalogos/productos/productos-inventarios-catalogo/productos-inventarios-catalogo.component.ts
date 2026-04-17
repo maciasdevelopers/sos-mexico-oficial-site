@@ -103,7 +103,7 @@ export class ProductosInventariosCatalogoComponent implements OnInit, OnDestroy 
     let periodo_fin = '';
 
     if (filtro == 'otras_fechas') {
-      var act_otras_fechas = document.getElementById("act_otras_fechas");
+      var prod_inventario_otras_fechas = document.getElementById("prod_inventario_otras_fechas");
       if (this.rangoPeriodoProductos && this.rangoPeriodoProductos.length === 2) {
         const dateInicio = this.rangoPeriodoProductos[0];
         const dateFin = this.rangoPeriodoProductos[1];
@@ -113,17 +113,17 @@ export class ProductosInventariosCatalogoComponent implements OnInit, OnDestroy 
           if (validacionInicio && validacionFin) {
             periodo_inicio = dateInicio.toISOString().split('T')[0];
             periodo_fin = dateFin.toISOString().split('T')[0];
-            this.validator.correctoInputRow(act_otras_fechas);
+            this.validator.correctoInputRow(prod_inventario_otras_fechas);
           } else {
-            this.validator.errorInputRow(act_otras_fechas);
+            this.validator.errorInputRow(prod_inventario_otras_fechas);
             return;
           }
         } else {
-          this.validator.errorInputRow(act_otras_fechas);
+          this.validator.errorInputRow(prod_inventario_otras_fechas);
           return;
         }
       } else {
-        this.validator.errorInputRow(act_otras_fechas);
+        this.validator.errorInputRow(prod_inventario_otras_fechas);
         return;
       }
     }

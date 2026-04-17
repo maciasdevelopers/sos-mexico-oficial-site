@@ -23,9 +23,7 @@ export class ActFijosService {
   }
 
   registraActivoFijo(activoFijo:activoFijoAngularModelo):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "categoria":activoFijo.categoria,
       "categoriaCuentaContable" :activoFijo.categoriaCuentaContable,
       "depreciacionContableTipo":activoFijo.depreciacionContableTipo,
@@ -39,19 +37,13 @@ export class ActFijosService {
       "depreciacionFiscalCuenta":activoFijo.depreciacionFiscalCuentaUno,
       "depreciacionFiscalCuentaDos":activoFijo.depreciacionFiscalCuentaDos,
       "observaciones":activoFijo.observaciones
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_appendactivofijo',parametros, {headers: headers})
+    };
+    return this._httpClient.post(this.url+'inventarios_catalogos_appendactivofijo',data)
     .pipe(catchError(this.handlerError));
   }
 
   clasificacionAct():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_clasificacionfijosactv',parametros, {headers: headers})
+    return this._httpClient.post(this.url+'inventarios_catalogos_clasificacionfijosactv',null)
     .pipe(catchError(this.handlerError));
   }
 
@@ -67,19 +59,14 @@ export class ActFijosService {
     .pipe(catchError(this.handlerError));
   }
 
-  viewActivoFijo(tknActivo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"activodata":tknActivo});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_viewActivoFijo',parametros, {headers: headers})
+  viewActivoFijo(token_act_fijos:any):Observable<any>{
+    let data = {"token_act_fijos":token_act_fijos};
+    return this._httpClient.post(this.url+'inventarios_catalogos_viewActivoFijo',data)
     .pipe(catchError(this.handlerError));
   }
 
   actualizaGeneralesActivo(token_act_fijos:string,activoFijo:activoFijoAngularModelo):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "token_act_fijos":token_act_fijos,
       "categoria":activoFijo.categoria,
       "categoriaCuentaContable" :activoFijo.categoriaCuentaContable,
@@ -94,54 +81,36 @@ export class ActFijosService {
       "depreciacionFiscalCuenta":activoFijo.depreciacionFiscalCuentaUno,
       "depreciacionFiscalCuentaDos":activoFijo.depreciacionFiscalCuentaDos,
       "observaciones":activoFijo.observaciones
-    });
-
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_actualizageneralesactfijo',parametros, {headers: headers})
+    };
+    return this._httpClient.post(this.url+'inventarios_catalogos_actualizageneralesactfijo',data)
     .pipe(catchError(this.handlerError));
   }
 
-  deletepapeleraactivofijo(tknActivo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"activodata":tknActivo});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_deletepapeleraactivofijo',parametros, {headers: headers})
+  deletepapeleraactivofijo(token_act_fijos:any):Observable<any>{
+    let data = {"token_act_fijos":token_act_fijos};
+    return this._httpClient.post(this.url+'inventarios_catalogos_deletepapeleraactivofijo',data)
     .pipe(catchError(this.handlerError));
   }
 
   listaActivosFijosDeleted():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_listaActivosFijosDeleted',parametros, {headers: headers})
+    return this._httpClient.post(this.url+'inventarios_catalogos_listaActivosFijosDeleted',null)
     .pipe(catchError(this.handlerError));
   }
 
-  restartActivosFijos(tknActivo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"activodata":tknActivo});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_restartActivosFijos',parametros, {headers: headers})
+  restartActivosFijos(token_act_fijos:any):Observable<any>{
+    let data = {"token_act_fijos":token_act_fijos};
+    return this._httpClient.post(this.url+'inventarios_catalogos_restartActivosFijos',data)
     .pipe(catchError(this.handlerError));
   }
 
-  deleteDeadActivosFijos(tknActivo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"activodata":tknActivo});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_deleteDeadActivosFijos',parametros, {headers: headers})
+  deleteDeadActivosFijos(token_act_fijos:any):Observable<any>{
+    let data = {"token_act_fijos":token_act_fijos};
+    return this._httpClient.post(this.url+'inventarios_catalogos_deleteDeadActivosFijos',data)
     .pipe(catchError(this.handlerError));
   }
 
   agregaClassActivo(imgActClassCaarga:File,cActConcepto:any,cActContable:any,cActFiscal:any):Observable<any>{
     const formData = new FormData();
-    let sos_tokens:any = sessionStorage.getItem('inside_session_code');
-    formData.append('user_token',sos_tokens);
     formData.append('imgActClassCaarga', imgActClassCaarga, imgActClassCaarga.name);
     formData.append('datosclass',JSON.stringify({"cActConcepto":cActConcepto,"cActContable":cActContable,"cActFiscal":cActFiscal}));
     console.log(formData);
@@ -150,32 +119,33 @@ export class ActFijosService {
   }
 
   actualizaActivoProv(token_act_fijos:any,proveedor:any,activo_claveTkn:any,clave:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_act_fijos":token_act_fijos,
-      "tknProveedor":proveedor,"activo_claveTkn":activo_claveTkn,"clave":clave});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_updateactivofijoprov',parametros, {headers: headers})
+    let data = {
+      "token_act_fijos":token_act_fijos,
+      "tknProveedor":proveedor,
+      "activo_claveTkn":activo_claveTkn,
+      "clave":clave
+    };
+    return this._httpClient.post(this.url+'inventarios_catalogos_updateactivofijoprov',data)
     .pipe(catchError(this.handlerError));
   }
 
   eliminarActivoProv(token_act_fijos:any,proveedor:any,activo_claveTkn:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_act_fijos":token_act_fijos,
-    "tknProveedor":proveedor,"activo_claveTkn":activo_claveTkn});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_deleteactivofijoprov',parametros, {headers: headers})
+    let data = {
+      "token_act_fijos":token_act_fijos,
+      "tknProveedor":proveedor,
+      "activo_claveTkn":activo_claveTkn
+    };
+    return this._httpClient.post(this.url+'inventarios_catalogos_deleteactivofijoprov',data)
     .pipe(catchError(this.handlerError));
   }
 
   addNewActivoProv(token_act_fijos:any,proveedor:any,clave:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_act_fijos":token_act_fijos,
-      "tknProveedor":proveedor,"clave":clave});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_newactivofijoprov',parametros, {headers: headers})
+    let data = {
+      "token_act_fijos":token_act_fijos,
+      "tknProveedor":proveedor,
+      "clave":clave
+    };
+    return this._httpClient.post(this.url+'inventarios_catalogos_newactivofijoprov',data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -193,7 +163,7 @@ export class ActFijosService {
       formdataCompra.append('imagenEvidenciaPdf','');
     }
     console.log(arrayActFijos);
-    formdataCompra.append('dataCompra',JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_compra":token_compras,"arrayActFijos":arrayActFijos}));
+    formdataCompra.append('dataCompra',JSON.stringify({"token_compra":token_compras,"arrayActFijos":arrayActFijos}));
 
     return this._httpClient.post(this.url+'egresos_compras_buyrecibeactfijos',formdataCompra).pipe(
       catchError(this.handlerError)

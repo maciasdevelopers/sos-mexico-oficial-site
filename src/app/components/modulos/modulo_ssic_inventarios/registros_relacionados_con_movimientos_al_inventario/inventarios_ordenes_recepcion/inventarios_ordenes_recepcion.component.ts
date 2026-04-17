@@ -85,7 +85,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
     let periodo_fin = '';
 
     if (filtro == 'otras_fechas') {
-      var act_otras_fechas = document.getElementById("act_otras_fechas");
+      var ord_recep_otras_fechas = document.getElementById("ord_recep_otras_fechas");
       if (this.rangoPeriodoRecepcionOrdenes && this.rangoPeriodoRecepcionOrdenes.length === 2) {
         const dateInicio = this.rangoPeriodoRecepcionOrdenes[0];
         const dateFin = this.rangoPeriodoRecepcionOrdenes[1];
@@ -95,17 +95,17 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
           if (validacionInicio && validacionFin) {
             periodo_inicio = dateInicio.toISOString().split('T')[0];
             periodo_fin = dateFin.toISOString().split('T')[0];
-            this.validator.correctoInputRow(act_otras_fechas);
+            this.validator.correctoInputRow(ord_recep_otras_fechas);
           } else {
-            this.validator.errorInputRow(act_otras_fechas);
+            this.validator.errorInputRow(ord_recep_otras_fechas);
             return;
           }
         } else {
-          this.validator.errorInputRow(act_otras_fechas);
+          this.validator.errorInputRow(ord_recep_otras_fechas);
           return;
         }
       } else {
-        this.validator.errorInputRow(act_otras_fechas);
+        this.validator.errorInputRow(ord_recep_otras_fechas);
         return;
       }
     }
