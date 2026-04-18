@@ -611,13 +611,9 @@ export class ComprasServService {
       }
 
       detailNoProrratea(token_compra:any):Observable<any>{
-        let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-        let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_compra":token_compra});
-        console.log(json);
-        let parametros = 'json='+json;
-        return this._httpClient.post(this.url+'egresos_compras_detailegresosnoprorratefalse',parametros, {headers: headers}).pipe(
-          catchError(this.handlerError)
-        ); // enviar las peticiones ajax
+        let data = {"token_compra":token_compra};
+        return this._httpClient.post(this.url+'egresos_compras_detailegresosnoprorratefalse',data)
+        .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
       }
 
       listaProrrateos():Observable<any>{
@@ -639,31 +635,21 @@ export class ComprasServService {
       }
 
       historialegresosprorrateos(token_prorrateo:any,token_detalle_prorrt:any):Observable<any>{
-        let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-        let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_prorrateo":token_prorrateo,
-          "token_detalle_prorrt":token_detalle_prorrt});
-        console.log(json);
-        let parametros = 'json='+json;
-        return this._httpClient.post(this.url+'egresos_compras_historialegresosprorrateos',parametros, {headers: headers}).pipe(
-          catchError(this.handlerError)
-        ); // enviar las peticiones ajax
+        let data = {"token_prorrateo":token_prorrateo,"token_detalle_prorrt":token_detalle_prorrt};
+        return this._httpClient.post(this.url+'egresos_compras_historialegresosprorrateos',data)
+        .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
       }
 
       deletehistorialegresosprorrateos(token_prorrateo:any,token_detalle_prorrt:any,token_rel_prort:any,token_detcompra:any):Observable<any>{
-        let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-        let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_prorrateo":token_prorrateo,
-          "token_detalle_prorrt":token_detalle_prorrt,"token_rel_prort":token_rel_prort,"token_detcompra":token_detcompra});
-        console.log(json);
-        let parametros = 'json='+json;
-        return this._httpClient.post(this.url+'egresos_compras_deletehistoricdetalleprorrat',parametros, {headers: headers}).pipe(
-          catchError(this.handlerError)
-        ); // enviar las peticiones ajax
+        let data = {"token_prorrateo":token_prorrateo,"token_detalle_prorrt":token_detalle_prorrt,"token_rel_prort":token_rel_prort,"token_detcompra":token_detcompra};
+        return this._httpClient.post(this.url+'egresos_compras_deletehistoricdetalleprorrat',data)
+        .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
       }
 
-      guardarprorrateos(arraySelectedProrrateos:any):Observable<any>{
-        let json = JSON.stringify({arraySelectedProrrateos:arraySelectedProrrateos});
+      guardarprorrateos(fecha_contabilizacion:string,prorrateo_moneda:string,arraySelectedProrrateos:any):Observable<any>{
+        let json = JSON.stringify({"fecha_contabilizacion":fecha_contabilizacion,"prorrateo_moneda":prorrateo_moneda,"arraySelectedProrrateos":arraySelectedProrrateos});
         console.log(json);
-        let data = {arraySelectedProrrateos:arraySelectedProrrateos};
+        let data = {"fecha_contabilizacion":fecha_contabilizacion,"prorrateo_moneda":prorrateo_moneda,"arraySelectedProrrateos":arraySelectedProrrateos};
         console.log(data);
         return this._httpClient.post(this.url+'egresos_compras_guardaregresosprorrateos',data).pipe(
           catchError(this.handlerError)

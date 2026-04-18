@@ -174,8 +174,7 @@
   </div>
 </div>
 
-<p-dialog header="Depreciaciones de activos" [(visible)]="modal_activo_deprec_detalle" [modal]="true"
-  [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+<p-dialog header="Depreciaciones de activos" [(visible)]="modal_activo_deprec_detalle" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   <p-tabs value="0">
     <p-tablist>
       <p-tab value="0">Depreciaciones</p-tab>
@@ -272,8 +271,9 @@
               <th pSortableColumn="periodo">Periodo&nbsp;<p-sortIcon field="periodo"/></th>
               <th pSortableColumn="deprec_concepto">Concepto&nbsp;<p-sortIcon field="deprec_concepto"/></th>
               <th pSortableColumn="contable_monto">Gasto Contable&nbsp;<p-sortIcon field="contable_monto"/></th>
+              <th pSortableColumn="valor_en_libros_contable">Valor en libros contable&nbsp;<p-sortIcon field="valor_en_libros_contable"/></th>
               <th pSortableColumn="fiscal_monto">Gasto Fiscal&nbsp;<p-sortIcon field="fiscal_monto"/></th>
-              <th pSortableColumn="fecha_legible">Valor en Libros&nbsp;<p-sortIcon field="fecha_legible"/></th>
+              <th pSortableColumn="fecha_legible">Valor actualizado de inversi&oacute;n&nbsp;<p-sortIcon field="fecha_legible"/></th>
             </tr>
           </ng-template>
           <ng-template #body let-actf>
@@ -281,8 +281,9 @@
               <td>{{actf.fecha_legible}}</td>
               <td>{{actf.deprec_concepto}}</td>
               <td class="td_importes">{{actf.contable_monto}}</td>
+              <td class="td_importes">{{actf.valor_en_libros_contable}}</td>
               <td class="td_importes">{{actf.fiscal_monto}}</td>
-              <td class="td_importes">{{actf.contable_libros}}</td>
+              <td class="td_importes">{{actf.valor_actualizado_de_inversion}}</td>
             </tr>
           </ng-template>
           <ng-template pTemplate="emptymessage">

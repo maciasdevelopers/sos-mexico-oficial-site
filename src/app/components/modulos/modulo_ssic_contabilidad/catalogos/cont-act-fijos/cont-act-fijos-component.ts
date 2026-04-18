@@ -161,6 +161,8 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
       icon: 'warning',
+      input: 'date',
+      inputLabel: 'Fecha de bloqueo',
       confirmButtonColor: '#388E3C',
       confirmButtonText: this.translate.instant("swal_yes_insert"),
       showCancelButton: true,
@@ -168,7 +170,8 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.actFijo.bloqueaDepreciacionActivos(actf.token_activof_unidad).subscribe(
+        const fechaSeleccionada = result.value;
+        this.actFijo.bloqueaDepreciacionActivos(actf.token_activof_unidad,fechaSeleccionada).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -205,9 +208,18 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
       icon: 'warning',
-      input: 'date', // <--- Esto genera el input de fecha automáticamente
-      inputLabel: 'Fecha de registro',
-      inputValue: new Date().toISOString().split('T')[0],
+      html: `
+        <div class="col-12 input-group" style="text-align: left;">
+          <label for="swal_fecha_de_desbloqueo" style="line-height: 20px;color: #1f2937 !important;justify-content: center;align-items: center;font-family: 'roboto_cr', fontAwesome;font-size: smaller;margin-bottom: 0 !important;height: 20px;width: 100%;" 
+            class="swal2-label">Fecha de desbloqueo</label>
+          <input type="date" id="swal_fecha_de_desbloqueo" name="swal_fecha_de_desbloqueo" class="swal2-input">
+        </div>
+        <div class="col-12 input-group" style="text-align: left;">
+          <label for="swal_fecha_proximo_corte" style="line-height: 20px;color: #1f2937 !important;justify-content: center;align-items: center;font-family: 'roboto_cr', fontAwesome;font-size: smaller;margin-bottom: 0 !important;height: 20px;width: 100%;" 
+            class="swal2-label" style="margin-top: 15px; display: block;">Fecha de reinicio de depreciación</label>
+          <input type="date" id="swal_fecha_proximo_corte" name="swal_fecha_proximo_corte" class="swal2-input">
+        </div>
+      `,
       confirmButtonColor: '#388E3C',
       confirmButtonText: this.translate.instant("swal_yes_insert"),
       showCancelButton: true,
@@ -215,8 +227,9 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        const fechaSeleccionada = result.value; // Aquí tienes la fecha
-        this.actFijo.desbloqueaDepreciacionActivos(actf.token_activof_unidad,fechaSeleccionada).subscribe(
+        const fecha_de_desbloqueo = (document.getElementById('swal_fecha_de_desbloqueo') as HTMLInputElement).value;
+        const fecha_proximo_corte = (document.getElementById('swal_fecha_proximo_corte') as HTMLInputElement).value;
+        this.actFijo.desbloqueaDepreciacionActivos(actf.token_activof_unidad,fecha_de_desbloqueo,fecha_proximo_corte).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -253,6 +266,8 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
       icon: 'warning',
+      input: 'date',
+      inputLabel: 'Fecha de bloqueo',
       confirmButtonColor: '#388E3C',
       confirmButtonText: this.translate.instant("swal_yes_insert"),
       showCancelButton: true,
@@ -260,7 +275,8 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.actFijo.activoFijoDepreciar(actf.token_activof_unidad).subscribe(
+        const fecha_contabilizacion = result.value;
+        this.actFijo.activoFijoDepreciar(actf.token_activof_unidad,fecha_contabilizacion).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -349,6 +365,8 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
       icon: 'warning',
+      input: 'date',
+      inputLabel: 'Fecha de bloqueo',
       confirmButtonColor: '#388E3C',
       confirmButtonText: this.translate.instant("swal_yes_insert"),
       showCancelButton: true,
@@ -356,7 +374,8 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.actFijo.bloqueaDepreciacionActivos(actf.token_activof_unidad).subscribe(
+        const fechaSeleccionada = result.value;
+        this.actFijo.bloqueaDepreciacionActivos(actf.token_activof_unidad,fechaSeleccionada).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -392,9 +411,18 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
       icon: 'warning',
-      input: 'date', // <--- Esto genera el input de fecha automáticamente
-      inputLabel: 'Fecha de registro',
-      inputValue: new Date().toISOString().split('T')[0],
+      html: `
+        <div class="col-12 input-group" style="text-align: left;">
+          <label for="swal_det_fecha_de_desbloqueo" style="line-height: 20px;color: #1f2937 !important;justify-content: center;align-items: center;font-family: 'roboto_cr', fontAwesome;font-size: smaller;margin-bottom: 0 !important;height: 20px;width: 100%;" 
+            class="swal2-label">Fecha de desbloqueo</label>
+          <input type="date" id="swal_det_fecha_de_desbloqueo" name="swal_det_fecha_de_desbloqueo" class="swal2-input">
+        </div>
+        <div class="col-12 input-group" style="text-align: left;">
+          <label for="swal_det_fecha_proximo_corte" style="line-height: 20px;color: #1f2937 !important;justify-content: center;align-items: center;font-family: 'roboto_cr', fontAwesome;font-size: smaller;margin-bottom: 0 !important;height: 20px;width: 100%;" 
+            class="swal2-label" style="margin-top: 15px; display: block;">Fecha de reinicio de depreciación</label>
+          <input type="date" id="swal_det_fecha_proximo_corte" name="swal_det_fecha_proximo_corte" class="swal2-input">
+        </div>
+      `,
       confirmButtonColor: '#388E3C',
       confirmButtonText: this.translate.instant("swal_yes_insert"),
       showCancelButton: true,
@@ -402,8 +430,9 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        const fechaSeleccionada = result.value; // Aquí tienes la fecha
-        this.actFijo.desbloqueaDepreciacionActivos(actf.token_activof_unidad,fechaSeleccionada).subscribe(
+        const fecha_de_desbloqueo = (document.getElementById('swal_det_fecha_de_desbloqueo') as HTMLInputElement).value;
+        const fecha_proximo_corte = (document.getElementById('swal_det_fecha_proximo_corte') as HTMLInputElement).value;
+        this.actFijo.desbloqueaDepreciacionActivos(actf.token_activof_unidad,fecha_de_desbloqueo,fecha_proximo_corte).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {

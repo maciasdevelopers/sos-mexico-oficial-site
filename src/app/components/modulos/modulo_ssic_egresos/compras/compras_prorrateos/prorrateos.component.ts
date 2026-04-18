@@ -70,9 +70,14 @@ export class ProrrateosComponent implements OnInit {
     arraySelectedProrrateos:any = [];
 
     listaverticalProrrat:any = [];
-
+    public prorrateo_fecha_contabilizacion: string = "";
+    //monedas
+    catalogo_monedas_api: any = [];
+    prorrateo_moneda_opcion = null;
     public moneda_monedaOrden:string = '';
     public decimales_monedaOrden:number = 0;
+    public prorrateo_moneda_code: string = "";
+    public prorrateo_moneda_decimales: number = 0;
 
   constructor(
     private validator:ValidatorServService,
@@ -96,7 +101,19 @@ export class ProrrateosComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.monedas_lista();
     this.monedaEmpresa();
+  }
+
+  monedas_lista() {
+    this.servicioMonedas.getApiMonedasCatalogo().subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.catalogo_monedas_api = response.monedas;
+          console.log(this.catalogo_monedas_api);
+        }
+      }
+    )
   }
 
   monedaEmpresa(){
@@ -158,6 +175,23 @@ export class ProrrateosComponent implements OnInit {
         console.log(error);
       }
     );
+  }
+
+  select_fecha_contabilizacion(event: any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value);
+    this.prorrateo_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(this.prorrateo_fecha_contabilizacion);
+  }
+
+  keyupMonedaPagoSave(opcion: any) {
+    console.log(opcion._filtro_busqueda);
+    var selectedMonedaCode = document.getElementById("selectedMonedaCode");
+    const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
+    this.prorrateo_moneda_code = typeof mnd !== 'undefined' ? mnd.code : '';
+    this.prorrateo_moneda_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
+    //this.pay_order_tipo_cambio = typeof mnd !== 'undefined' && mnd.code == "MXN" ? 1.00 : 0;
+    typeof mnd !== 'undefined' ? this.validator.correctoSelectBrowser(selectedMonedaCode) : this.validator.errorSelectBrowser(selectedMonedaCode);
   }
 
   //prorrateos
@@ -561,6 +595,11 @@ export class ProrrateosComponent implements OnInit {
     }
 
     get validaSaveProrrateo():boolean{
+      const validacion_fecha_contabilizacion = this.prorrateo_fecha_contabilizacion != "" && this.validator.filtroFecha(this.prorrateo_fecha_contabilizacion);
+      
+      const mnd = this.catalogo_monedas_api.find((row: any) => row.code === this.prorrateo_moneda_code);
+      const validacion_moneda = this.prorrateo_moneda_code != '' && this.validator.filtroAlfaNumerico(this.prorrateo_moneda_code) == true && typeof mnd !== 'undefined';
+
       const porcentajeTotalNum = parseFloat(this.porcentajeTotal);
     
       // Condición 1: Debe haber al menos un producto/activo seleccionado
@@ -573,7 +612,7 @@ export class ProrrateosComponent implements OnInit {
       const esPorcentajeCorrecto = porcentajeTotalNum === 100;
 
       // Retorna true solo si todas las condiciones de integridad se cumplen
-      return tieneSeleccionados && tieneGastos && esPorcentajeCorrecto;
+      return validacion_fecha_contabilizacion && validacion_moneda && tieneSeleccionados && tieneGastos && esPorcentajeCorrecto;
     }
 
     btnGuardarProrrateoAffect(){
@@ -589,7 +628,7 @@ export class ProrrateosComponent implements OnInit {
       }).then((result) => {
         if (result.isConfirmed) {
           if (this.arraySelectedProrrateos.length != 0) {
-            this._comprServ.guardarprorrateos(this.arraySelectedProrrateos).subscribe(
+            this._comprServ.guardarprorrateos(this.prorrateo_fecha_contabilizacion,this.prorrateo_moneda_code,this.arraySelectedProrrateos).subscribe(
               response => {
                 let translate_response = this.translate.instant(response.message);
                 if (response.status == 'success') {

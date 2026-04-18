@@ -193,10 +193,10 @@ export class ActFijosService {
     .pipe(catchError(this.handlerError));
   }
 
-  activoFijoDepreciar(token_activof_unidad:string):Observable<any>{
-    let json = JSON.stringify({"token_activof_unidad":token_activof_unidad});
+  activoFijoDepreciar(token_activof_unidad:string,fecha_contabilizacion:string):Observable<any>{
+    let json = JSON.stringify({"token_activof_unidad":token_activof_unidad,"fecha_contabilizacion":fecha_contabilizacion});
     console.log(json);
-    let data = {"token_activof_unidad":token_activof_unidad};
+    let data = {"token_activof_unidad":token_activof_unidad,"fecha_contabilizacion":fecha_contabilizacion};
     return this._httpClient.post(this.url+'contabilidad_activos_fijos_depreciar_activo',data)
     .pipe(catchError(this.handlerError));
   }
@@ -226,19 +226,19 @@ export class ActFijosService {
     ); // enviar las peticiones ajax
   }
 
-  bloqueaDepreciacionActivos(token_activof_unidad:string):Observable<any>{
-    let json = JSON.stringify({"token_activof_unidad":token_activof_unidad});
+  bloqueaDepreciacionActivos(token_activof_unidad:string,fecha_bloqueo_deprec:string):Observable<any>{
+    let json = JSON.stringify({"token_activof_unidad":token_activof_unidad,"fecha_bloqueo_deprec":fecha_bloqueo_deprec});
     console.log(json);
-    let data = {"token_activof_unidad":token_activof_unidad};
+    let data = {"token_activof_unidad":token_activof_unidad,"fecha_bloqueo_deprec":fecha_bloqueo_deprec};
     return this._httpClient.post(this.url+'contabilidad_activos_fijos_bloquea_depreciacion',data).pipe(
       catchError(this.handlerError)
     ); // enviar las peticiones ajax
   }
 
-  desbloqueaDepreciacionActivos(token_activof_unidad:string,fecha_reinicio_deprec:string):Observable<any>{
-    let json = JSON.stringify({"token_activof_unidad":token_activof_unidad,"fecha_reinicio_deprec":fecha_reinicio_deprec});
+  desbloqueaDepreciacionActivos(token_activof_unidad:string,fecha_de_desbloqueo:string,fecha_proximo_corte:string):Observable<any>{
+    let json = JSON.stringify({"token_activof_unidad":token_activof_unidad,"fecha_de_desbloqueo":fecha_de_desbloqueo,"fecha_reinicio_deprec":fecha_proximo_corte});
     console.log(json);
-    let data = {"token_activof_unidad":token_activof_unidad,fecha_reinicio_deprec:fecha_reinicio_deprec};
+    let data = {"token_activof_unidad":token_activof_unidad,"fecha_de_desbloqueo":fecha_de_desbloqueo,"fecha_reinicio_deprec":fecha_proximo_corte};
     return this._httpClient.post(this.url+'contabilidad_activos_fijos_desbloquea_depreciacion',data).pipe(
       catchError(this.handlerError)
     ); // enviar las peticiones ajax

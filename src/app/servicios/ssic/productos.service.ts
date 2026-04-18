@@ -115,12 +115,9 @@ export class ProductosService {
       .pipe(catchError(this.handlerError));
     }
 
-    verKardexProducto(producto:any):Observable<any>{
-      let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-      let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"producto":producto});
-      console.log(json);
-      let parametros = 'json='+json;
-      return this._httpClient.post(this.url+'inventarios_catalogos_detalleproducto_kardex',parametros, {headers: headers})
+    verKardexProducto(token_cat_productos:any):Observable<any>{
+      let data = {"token_cat_productos":token_cat_productos};
+      return this._httpClient.post(this.url+'inventarios_catalogos_detalleproducto_kardex',data)
       .pipe(catchError(this.handlerError));
     }
 
