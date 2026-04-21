@@ -57,7 +57,7 @@
             <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
             <th colspan="3" pResizableColumn>{{'prov' | translate}}</th>
             <th colspan="2">Compra a cr&eacute;dito</th>
-            <th rowspan="2" pSortableColumn="compra_moneda">{{'currency' | translate}}&nbsp;<p-sortIcon field="compra_moneda" /></th>
+            <th rowspan="2" pSortableColumn="compra_moneda">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="compra_moneda" /></th>
             <th rowspan="2" pSortableColumn="compra_subtotal">Subtotal&nbsp;<p-sortIcon field="compra_subtotal" /></th>
             <th rowspan="2" pSortableColumn="compra_descuento">Descuento&nbsp;<p-sortIcon field="compra_descuento" /></th>
             <th rowspan="2" pSortableColumn="compra_retenciones">Retenciones&nbsp;<p-sortIcon field="compra_retenciones" /></th>
@@ -136,12 +136,10 @@
             <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_fecha}}</td>
             <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_forma_de_pago}}</td>
             <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_metodo_de_pago}}</td>
-            <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_subtotal}}
-            </td>
+            <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_subtotal}}</td>
             <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_moneda}}</td>
             <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_tipo_de_cambio}}</td>
-            <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_total}}
-            </td>
+            <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_total}}</td>
             <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_confirmacion}}</td>
             <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_tipo_de_comprobante}} </td>
             <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_complementoFechaTimbrado}} </td>
