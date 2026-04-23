@@ -210,7 +210,7 @@
             </tr>
           </ng-template>
           <ng-template #body let-actf>
-            <tr><!--token_activof_unidad status_unidad_activo-->
+            <tr>
               <td>{{actf.folio_activof_unidad}}</td>
               <td>{{actf.unidad_serie}}</td>
               <td>{{actf.unidad_otros}}</td>
@@ -245,7 +245,7 @@
           </ng-template>
           <ng-template pTemplate="emptymessage">
             <tr>
-              <td colspan="24" class="text-center py-4">
+              <td colspan="13" class="text-center py-4">
                 <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                 <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                   {{'no_rows' | translate}}
@@ -277,7 +277,7 @@
             </tr>
           </ng-template>
           <ng-template #body let-actf>
-            <tr><!--token_activof_unidad status_unidad_activo-->
+            <tr>
               <td>{{actf.fecha_legible}}</td>
               <td>{{actf.deprec_concepto}}</td>
               <td class="td_importes">{{actf.contable_monto}}</td>
@@ -288,7 +288,7 @@
           </ng-template>
           <ng-template pTemplate="emptymessage">
             <tr>
-              <td colspan="5" class="text-center py-4">
+              <td colspan="6" class="text-center py-4">
                 <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                 <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                   {{'no_rows' | translate}}

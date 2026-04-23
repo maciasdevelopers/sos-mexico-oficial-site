@@ -170,8 +170,8 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        const fechaSeleccionada = result.value;
-        this.actFijo.bloqueaDepreciacionActivos(actf.token_activof_unidad,fechaSeleccionada).subscribe(
+        const fecha_contabilizacion = result.value;
+        this.actFijo.bloqueaDepreciacionActivos(actf.token_activof_unidad,fecha_contabilizacion).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -183,6 +183,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
                 timer: 3000
               })
               this.verActivoFijoToDeprec(actf.token_activof_unidad);
+              this.ejecuta_depreciacion_guardar(actf.token_activof_unidad,fecha_contabilizacion);
               this.recargar_lista_activos();
             }
             if (response.status == 'error') {
@@ -267,7 +268,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
       text: this.translate.instant("swal_insert"),
       icon: 'warning',
       input: 'date',
-      inputLabel: 'Fecha de bloqueo',
+      inputLabel: 'Fecha de contabilización',
       confirmButtonColor: '#388E3C',
       confirmButtonText: this.translate.instant("swal_yes_insert"),
       showCancelButton: true,
@@ -276,35 +277,39 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
     }).then((result) => {
       if (result.isConfirmed) {
         const fecha_contabilizacion = result.value;
-        this.actFijo.activoFijoDepreciar(actf.token_activof_unidad,fecha_contabilizacion).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == 'success') {
-              Swal.fire({
-                position:'center',
-                icon: 'success',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-              this.recargar_lista_activos();
-            }
-            if (response.status == 'error') {
-              Swal.fire({
-                position:'top-end',
-                icon: 'warning',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-            }
-          },
-          error => {
-            console.log(error);
-          }
-        );
+        this.ejecuta_depreciacion_guardar(actf.token_activof_unidad,fecha_contabilizacion);
       }
     })
+  }
+
+  ejecuta_depreciacion_guardar(token_activof_unidad:string,fecha_contabilizacion:string){
+    this.actFijo.activoFijoDepreciar(token_activof_unidad,fecha_contabilizacion).subscribe(
+      response => {
+        let translate_response = this.translate.instant(response.message);
+        if (response.status == 'success') {
+          Swal.fire({
+            position:'center',
+            icon: 'success',
+            title: translate_response,
+            showConfirmButton:false,
+            timer: 3000
+          })
+          this.recargar_lista_activos();
+        }
+        if (response.status == 'error') {
+          Swal.fire({
+            position:'top-end',
+            icon: 'warning',
+            title: translate_response,
+            showConfirmButton:false,
+            timer: 3000
+          })
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 
   iniciar_deprec_fecha(event:any,actf:any){
