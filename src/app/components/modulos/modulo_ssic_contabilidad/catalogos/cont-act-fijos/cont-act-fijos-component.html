@@ -22,6 +22,115 @@
             </div>
           </div>
 
+$saldoFiscal = 0;
+$saldoContable = 0;
+
+$reporte->transform(function($item) use (&$saldoFiscal, &$saldoContable) {
+    // 1. Convertimos fechas
+    $item->fecha_legible = date('M Y', $item->periodo);
+    $item->periodo = date('d-m-Y', $item->periodo);
+
+    // 2. Lógica para el lado FISCAL
+    if ($item->deprec_concepto === 'incremento') {
+        $saldoFiscal += $item->fiscal_monto;
+    } elseif ($item->deprec_concepto === 'depreciación') {
+        // Usamos el valor de la BD como base inicial o si ya tenemos un saldo
+        $saldoFiscal = ($item->valor_actualizado_de_inversion > 0) ? $item->valor_actualizado_de_inversion : $saldoFiscal - $item->fiscal_monto;
+    }
+    $item->valor_actualizado_de_inversion = $saldoFiscal;
+
+    // 3. Lógica para el lado CONTABLE
+    if ($item->deprec_concepto === 'incremento') {
+        $saldoContable += $item->contable_monto;
+    } elseif ($item->deprec_concepto === 'depreciación') {
+        $saldoContable = ($item->valor_en_libros_contable > 0) ? $item->valor_en_libros_contable : $saldoContable - $item->contable_monto;
+    }
+    $item->valor_en_libros_contable = $saldoContable;
+
+    return $item;
+});
+
+  private function guardaDepreciacionFiscal($vActDeprec,$fecha_contabilizacion,$main_empresa_id) '{'
+    $valor_minimo_fiscal = 1.00;
+    $costo_adquisicion = (float)$vActDeprec->costo_adquisicion;
+
+    $ultimo_registro = DB::table("eegr_activos_fijos_depreciaciones")
+    ->where(['activof_unidad' => $vActDeprec->FUNIID, 'tipo' => 'fiscal'])
+    ->latest('periodo')
+    ->first();
+    $valor_libros_anterior = $ultimo_registro ? $ultimo_registro->valor_libros_final : $costo_adquisicion;
+
+    $mejoras_periodo = DB::table('eegr_compras_prorrateos_incrementos')
+    ->whereBetween("fecha_contabilizacion_incremento", [$vActDeprec->fecha_ultimo_corte_fiscal, $vActDeprec->fecha_proximo_corte_fiscal])
+    ->where('empresa', $main_empresa_id)
+    ->where('activof_unidad', $vActDeprec->FUNIID)
+    ->sum('incremento_monto');
+
+    if ($mejoras_periodo > 0) {
+      $monto_base_calculo = $valor_libros_anterior + $mejoras_periodo;
+    } else {
+      // Para mantener el gasto constante, si no hay mejora, 
+      // la base debe ser la que ya producía el gasto de 79.54.
+      // Si el último registro tenía una depreciación (importe), la base era (valor_libros + importe).
+      $base_anterior = $ultimo_registro ? ($ultimo_registro->valor_libros_final + $ultimo_registro->importe) : $costo_adquisicion;
+      $monto_base_calculo = $base_anterior;
+    }
+
+    //if ($ultimo_registro) {
+    //  echo "ultimo_registro "; 
+    //  $base_anterior = $ultimo_registro->valor_libros_final + $ultimo_registro->importe;
+    //  echo $ultimo_registro->valor_libros_final." ".$base_anterior." ";
+    //  $monto_original_activo = $base_anterior + $mejoras_periodo;
+    //}else {
+    //  $monto_original_activo = $costo_adquisicion + $mejoras_periodo;
+    //}
+
+    // 4. Calcular el gasto del mes sobre la base completa
+    if ($vActDeprec->deprec_fiscal_tipo === 'cuota') {
+      $gasto_mensual_teorico = $vActDeprec->deprec_fiscal_importe;
+    } else {
+      $fiscal_tasa_anual_decimal = $vActDeprec->deprec_fiscal_importe / 100;
+      $gasto_mensual_teorico = ($monto_base_calculo * $fiscal_tasa_anual_decimal) / 12;
+    }
+
+    // 5. Controlar que no nos pasemos del valor del activo
+    $pendiente_por_depreciar_fiscal = $monto_base_calculo - $valor_minimo_fiscal;
+    $gasto_final = max(0, min($gasto_mensual_teorico, $pendiente_por_depreciar_fiscal));
+
+    // 6. Valores finales para registro
+    $valor_libros_al_cierre = $monto_base_calculo - $gasto_final;
+    echo $gasto_final." ".$valor_libros_al_cierre;exit;
+    
+    if ($gasto_final > 0) {
+      DB::table('eegr_activos_fijos_depreciaciones')
+      ->insert(array(                
+        'token_activof_deprec' => Str::uuid(),
+        'activof_unidad' => $vActDeprec->FUNIID,
+        'deprec_concepto' => 'depreciación',
+        'tipo' => 'fiscal',
+        'fecha_cont_deprec_periodo' => $fecha_contabilizacion,
+        'periodo' => $vActDeprec->fecha_proximo_corte_fiscal, // El Unix Timestamp confirmado
+        'importe' => $gasto_final,
+        'valor_libros_final' => $valor_libros_al_cierre,
+        'empresa' => $main_empresa_id,
+        'depreciado' => 1 // Marcamos como aplicado
+      ));
+    }
+  }
+
+          
+        $detalleNominaQuery = DB::table("fnzs_pagos_nomina_empleado_especie AS pay_esp_disp")
+        ->join("vhum_nominas_especie_desglose AS desg_nesp", "desg_nesp.nomina_especie", "=", "desg_nesp.id")
+        ->join("fnzs_pagos_pago AS pay", "pay_esp_disp.pago_referenciado", "=", "pay.id")
+
+        //DB::table("vhum_nominas_especie_desglose AS desg_nesp")
+        ->join("vhum_empleados_catalogo AS nomi_trab", "desg_nesp.trabajador", "=", "nomi_trab.id")
+        ->join("sos_personas AS people", "nomi_trab.empleado_name", "=", "people.id")
+        ->join("teci_bancos AS bank", "nomi_trab.trabcuentabanc_banco", "=", "bank.id")
+        ->join("vhum_nominas_especie AS nesp", "desg_nesp.nomina_especie", "=", "nesp.id")
+        ->where('nesp.token_nominas_especie',$vNom->token_nominas_especie)
+        ->get();
+
           <p-table #fijListTrue [value]="listActivosCont"
             [globalFilterFields]="['token_act_fijos','folio_activo','categoria','tipo_depreciacion_desc','deprec_contable','deprec_fiscal','periodo_deprec']"
             showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
