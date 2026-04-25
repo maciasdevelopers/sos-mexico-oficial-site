@@ -183,79 +183,154 @@
     </p-tablist>
     <p-tabpanels>
       <p-tabpanel value="0">
-        <p-table #fijListTrue [value]="deprec_pendientes_activo" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
-          [globalFilterFields]="['token_act_fijos','folio_activo','categoria','tipo_depreciacion_desc','deprec_contable','deprec_fiscal','periodo_deprec']" [rowsPerPageOptions]="[10,20,30,50,100]">
-          <ng-template #caption>
-            <div class="flex">
-              <p-iconfield iconPosition="left" class="ml-auto">
-                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                <input pInputText type="text" (input)="fijListTrue.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
-              </p-iconfield>
+        <div class="col-12 explain">
+          <h6 class="title">Depreciaciones pendientes</h6>
+        </div>
+        <div class="col-12 row">
+          @for (actf of deprec_pendientes_activo; track $index) {
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+              <h6 class="title">Folio de unidad</h6>
+              <h6 class="content">{{actf.folio_activof_unidad}}</h6>
             </div>
-          </ng-template>
-          <ng-template #header>
-            <tr>
-              <th pSortableColumn="folio_activof_unidad">folio de unidad&nbsp;<p-sortIcon field="folio_activof_unidad"/></th>
-              <th pSortableColumn="unidad_serie">Serie&nbsp;<p-sortIcon field="unidad_serie"/></th>
-              <th pSortableColumn="unidad_otros">Otros&nbsp;<p-sortIcon field="unidad_otros"/></th>
-              <th pSortableColumn="unidad_observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="unidad_observaciones"/></th>
-              <th pSortableColumn="costo_adquisicion">costo de adquisici&oacute;n&nbsp;<p-sortIcon field="costo_adquisicion"/></th>
-              <th pSortableColumn="fecha_inicio_depreciacion">inicio de depreciaci&oacute;n&nbsp;<p-sortIcon field="fecha_inicio_depreciacion"/></th>
-              <th pSortableColumn="fecha_ultimo_corte_contable">ultimo corte contable&nbsp;<p-sortIcon field="fecha_ultimo_corte_contable"/></th>
-              <th pSortableColumn="fecha_proximo_corte_contable">proximo corte contable&nbsp;<p-sortIcon field="fecha_proximo_corte_contable"/></th>
-              <th pSortableColumn="fecha_ultimo_corte_fiscal">ultimo corte fiscal&nbsp;<p-sortIcon field="fecha_ultimo_corte_fiscal"/></th>
-              <th pSortableColumn="fecha_proximo_corte_fiscal">proximo corte fiscal&nbsp;<p-sortIcon field="fecha_proximo_corte_fiscal"/></th>
-              <th pSortableColumn="mejoras_entre_deprec">mejoras entre depreciaci&oacute;n&nbsp;<p-sortIcon field="mejoras_entre_deprec"/></th>
-              <th class="ultimo"></th>
-              <th class="ultimo"></th>
-            </tr>
-          </ng-template>
-          <ng-template #body let-actf>
-            <tr>
-              <td>{{actf.folio_activof_unidad}}</td>
-              <td>{{actf.unidad_serie}}</td>
-              <td>{{actf.unidad_otros}}</td>
-              <td>{{actf.unidad_observaciones}}</td>
-              <td>{{actf.costo_adquisicion}}</td>
-              <td>{{actf.fecha_inicio_depreciacion}}</td>
-              <td>{{actf.fecha_ultimo_corte_contable}}</td>
-              <td>{{actf.fecha_proximo_corte_contable}}</td>
-              <td>{{actf.fecha_ultimo_corte_fiscal}}</td>
-              <td>{{actf.fecha_proximo_corte_fiscal}}</td>
-              <td>{{actf.mejoras_entre_deprec}}</td>
-              <td class="ultimo">
-                @if (!actf.depreciacion_bloqueada) {
-                  <a class="btn btn_extend bg-lock" (click)="activo_det_lock_deprec(actf);">
-                    <i class="fa-solid fa-lock"></i>&nbsp;{{'lock_deprec' | translate}}
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+              <h6 class="title">Serie</h6>
+              <h6 class="content">{{actf.unidad_serie}}</h6>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+              <h6 class="title">Otros</h6>
+              <h6 class="content">{{actf.unidad_otros}}</h6>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+              <h6 class="title">{{'observ' | translate}}</h6>
+              <h6 class="content">{{actf.unidad_observaciones}}</h6>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+              <h6 class="title">Costo de adquisici&oacute;n</h6>
+              <h6 class="content">{{actf.costo_adquisicion}}</h6>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+              <h6 class="title">Inicio de depreciaci&oacute;n</h6>
+              <h6 class="content">{{actf.fecha_inicio_depreciacion}}</h6>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+              <h6 class="title">&Uacute;ltimo corte contable</h6>
+              <h6 class="content">{{actf.fecha_ultimo_corte_contable}}</h6>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+              <h6 class="title">P&oacute;ximo corte contable</h6>
+              <h6 class="content">{{actf.fecha_proximo_corte_contable}}</h6>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+              <h6 class="title">&Uacute;ltimo corte fiscal</h6>
+              <h6 class="content">{{actf.fecha_ultimo_corte_fiscal}}</h6>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+              <h6 class="title">P&oacute;ximo corte fiscal</h6>
+              <h6 class="content">{{actf.fecha_proximo_corte_fiscal}}</h6>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+              <h6 class="title">Mejoras entre depreciaci&oacute;n</h6>
+              <h6 class="content">{{actf.mejoras_entre_deprec}}</h6>
+            </div>
+            
+            <div class="col-12 row" style="display: flex;justify-content: end;padding-top: 0;padding-bottom: 0;margin-top: 10px!important;">
+              <div style="width: max-content;padding: 0;">
+                <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
+                  @if (!actf.depreciacion_bloqueada) {
+                    <a class="btn btn_extend bg-lock" style="border-right: 2px white solid;" name="btn_lock_deprec" (click)="open_form_lock_deprec();">
+                      <i class="fa-solid fa-lock" style="margin-left: 5px;"></i>&nbsp;{{'lock_deprec' | translate}}
+                    </a>
+                  } @else {
+                    <a class="btn btn_extend bg-unlock" style="border-right: 2px white solid;" name="btn_unlock_deprec" (click)="open_form_unlock_deprec();">
+                      <i class="fa-solid fa-unlock" style="margin-left: 5px;"></i>&nbsp;{{'unlock_deprec' | translate}}
+                    </a>
+                  }
+                  <a class="btn btn_extend text-bg-success rounded-3" name="btn_save_deprec" 
+                    [ngClass]="actf.depreciacion_bloqueada ? 'disabled' : ''"
+                    [attr.disabled]="actf.depreciacion_bloqueada ? true : null" 
+                    [attr.aria-disabled]="actf.depreciacion_bloqueada ? true : null"
+                    (click)="!actf.depreciacion_bloqueada && open_form_new_deprec();"
+                  >
+                    <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;{{'save_deprec' | translate}}
                   </a>
-                } @else {
-                  <a class="btn btn_extend bg-unlock" (click)="activo_det_unlock_deprec(actf);">
-                    <i class="fa-solid fa-unlock"></i>&nbsp;{{'unlock_deprec' | translate}}
-                  </a>
-                }
-              </td>
-              <td class="ultimo">
-                <a class="btn text-bg-success rounded-3" [ngClass]="actf.depreciacion_bloqueada ? 'disabled' : ''"
-                  [attr.disabled]="actf.depreciacion_bloqueada ? true : null"
-                  [attr.aria-disabled]="actf.depreciacion_bloqueada ? true : null"
-                  (click)="!actf.depreciacion_bloqueada && activo_guarda_depreciacion(actf);">
-                  <i class="fa-solid fa-floppy-disk"></i>
-                </a>
-              </td>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="emptymessage">
-            <tr>
-              <td colspan="13" class="text-center py-4">
-                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                  {{'no_rows' | translate}}
-                </p>
-              </td>
-            </tr>
-          </ng-template>
-        </p-table>
+                </div>
+              </div>
+            </div>
 
+            @if (lock_deprec_view_form) {
+              <form class="formDataLockDepreciacion" #formDataLockDepreciacion="ngForm" autocomplete="off" (ngSubmit)="activo_det_lock_deprec(actf,formDataLockDepreciacion);" style="padding: 0!important;">
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+                  <label class="activeInput" for="deprecNewFechaCont">{{'fecha_cont' | translate}}</label>
+                  <input id="deprecNewFechaCont" class="validate" type="date" name="deprecNewFechaCont" (change)="changeLockDeprecFechaCont($event.target);">
+                </div>
+                
+                <div class="col-12" style="display: flex !important;justify-content: end!important;">
+                  <button class="btn btn_extend text-bg-success rounded-3" type="submit" name="btnAltaProducto2" [ngClass]="lock_deprec_fecha_contabilizacion == '' ? 'disabled' : ''" 
+                    [attr.disabled]="lock_deprec_fecha_contabilizacion == '' ? true : null" [attr.aria-disabled]="lock_deprec_fecha_contabilizacion == '' ? true : null">
+                    <i class="fa-solid fa-floppy-disk" style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;{{'sav_cam' | translate}}</button>
+                </div>
+              </form>
+            }
+
+            @if (unlock_deprec_view_form) {
+              <form class="formDataUnlockDepreciacion" #formDataUnlockDepreciacion="ngForm" autocomplete="off" (ngSubmit)="activo_det_unlock_deprec(actf,formDataUnlockDepreciacion);" style="padding: 0!important;">
+                <div class="col-12 row" style="padding: 0!important;">
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+                    <label class="activeInput" for="deprecUnlockFechaDesbloqueo">Fecha de desbloqueo</label>
+                    <input id="deprecUnlockFechaDesbloqueo" class="validate" type="date" name="deprecUnlockFechaDesbloqueo" (change)="changeUnlockDeprecFechaDeDesbloqueo($event.target);">
+                  </div>
+
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+                    <label class="activeInput" for="deprecUnlockFechaProximoCorte">Fecha de reinicio de depreciaci&oacute;n</label>
+                    <input id="deprecUnlockFechaProximoCorte" class="validate" type="date" name="deprecUnlockFechaProximoCorte" (change)="changeUnlockDeprecFechaProximoCorte($event.target);">
+                  </div>
+
+                  <div class="col-12" style="display: flex !important;justify-content: end!important;">
+                    <button class="btn btn_extend text-bg-success rounded-3" type="submit" name="btnAltaProducto2" [ngClass]="!validaUnlockDeprecFecha ? 'disabled' : ''" 
+                      [attr.disabled]="!validaUnlockDeprecFecha ? true : null" [attr.aria-disabled]="!validaUnlockDeprecFecha ? true : null">
+                      <i class="fa-solid fa-floppy-disk" style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;{{'sav_cam' | translate}}</button>
+                  </div>
+                </div>
+              </form>
+            }
+
+            @if (new_deprec_view_form_registro) {
+              <form class="formDataDepreciacion" #formDataDepreciacion="ngForm" autocomplete="off" (ngSubmit)="activo_guarda_depreciacion(actf,formDataDepreciacion);" style="padding: 0!important;">
+                <div class="col-12 row" style="padding: 0!important;">
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+                    <label class="activeInput" for="deprecNewFechaCont">{{'fecha_cont' | translate}}</label>
+                    <input id="deprecNewFechaCont" class="validate" type="date" name="deprecNewFechaCont" (change)="changeDeprecFechaContabilizacion($event.target);">
+                  </div>
+  
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+                    <label class="activeInput" for="deprecNewGastoContable">Gasto contable</label>
+                    <input id="deprecNewGastoContable" class="validate" type="number" name="deprecNewGastoContable" [value]="actf.ultimo_deprec_importe_contable" (keyup)="changeDeprecGastoContable($event.target);">
+                  </div>
+  
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+                    <label class="activeInput" for="deprecNewDeduccionInversion">Deducci&oacute;n de inversi&oacute;n</label>
+                    <input id="deprecNewDeduccionInversion" class="validate" type="number" name="deprecNewDeduccionInversion" [value]="actf.ultimo_deprec_importe_fiscal" (keyup)="changeDeprecDeduccionInversion($event.target);">
+                  </div>
+  
+                  <div class="col-12 input-group">
+                    <label class="activeInput" for="deprecNewComments">{{'observ' | translate}}</label>
+                    <textarea id="deprecNewComments" class="validate" name="deprecNewComments" (keyup)="keyupDeprecObservaciones($event.target);"></textarea>
+                  </div>
+  
+                  <div class="col-12" style="display: flex !important;justify-content: end!important;">
+                    <button class="btn btn_extend text-bg-success rounded-3" type="submit" name="btnAltaProducto2" [ngClass]="!validaDeprecNew ? 'disabled' : ''" [attr.disabled]="!validaDeprecNew ? true : null" 
+                      [attr.aria-disabled]="!validaDeprecNew ? true : null">
+                      <i class="fa-solid fa-floppy-disk" style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;{{'sav_cam' | translate}}</button>
+                  </div>
+                </div>
+              </form>
+            }
+          }
+        </div>
+        
+        <div class="col-12 explain">
+          <h6 class="title">Depreciaciones registradas</h6>
+        </div>
         <p-table #fijListTrue [value]="deprec_registradas_activo" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
           [globalFilterFields]="['token_act_fijos','folio_activo','categoria','tipo_depreciacion_desc','deprec_contable','deprec_fiscal','periodo_deprec']" [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>
@@ -269,18 +344,20 @@
           </ng-template>
           <ng-template #header>
             <tr>
-              <th pSortableColumn="periodo">Periodo&nbsp;<p-sortIcon field="periodo"/></th>
+              <th pSortableColumn="fecha_legible">Periodo&nbsp;<p-sortIcon field="fecha_legible"/></th>
               <th pSortableColumn="deprec_concepto">Concepto&nbsp;<p-sortIcon field="deprec_concepto"/></th>
+              <th pSortableColumn="mejoras_monto">Mejoras&nbsp;<p-sortIcon field="mejoras_monto"/></th>
               <th pSortableColumn="contable_monto">Gasto Contable&nbsp;<p-sortIcon field="contable_monto"/></th>
               <th pSortableColumn="valor_en_libros_contable">Valor en libros contable&nbsp;<p-sortIcon field="valor_en_libros_contable"/></th>
-              <th pSortableColumn="fiscal_monto">Gasto Fiscal&nbsp;<p-sortIcon field="fiscal_monto"/></th>
-              <th pSortableColumn="fecha_legible">Valor actualizado de inversi&oacute;n&nbsp;<p-sortIcon field="fecha_legible"/></th>
+              <th pSortableColumn="fiscal_monto">Deducci&oacute;n de inversi&oacute;n&nbsp;<p-sortIcon field="fiscal_monto"/></th>
+              <th pSortableColumn="valor_actualizado_de_inversion">Valor actualizado de la inversi&oacute;n&nbsp;<p-sortIcon field="valor_actualizado_de_inversion"/></th>
             </tr>
           </ng-template>
           <ng-template #body let-actf>
             <tr>
               <td>{{actf.fecha_legible}}</td>
               <td>{{actf.deprec_concepto}}</td>
+              <td class="td_importes">{{actf.mejoras_monto}}</td>
               <td class="td_importes">{{actf.contable_monto}}</td>
               <td class="td_importes">{{actf.valor_en_libros_contable}}</td>
               <td class="td_importes">{{actf.fiscal_monto}}</td>

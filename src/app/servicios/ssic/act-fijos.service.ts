@@ -193,10 +193,22 @@ export class ActFijosService {
     .pipe(catchError(this.handlerError));
   }
 
-  activoFijoDepreciar(token_activof_unidad:string,fecha_contabilizacion:string):Observable<any>{
-    let json = JSON.stringify({"token_activof_unidad":token_activof_unidad,"fecha_contabilizacion":fecha_contabilizacion});
+  activoFijoDepreciar(token_activof_unidad:string,fecha_contabilizacion:string,observaciones:string,gasto_contable_manual:number,deduccion_de_inversion_manual:number):Observable<any>{
+    let json = JSON.stringify({
+      "token_activof_unidad":token_activof_unidad,
+      "fecha_contabilizacion":fecha_contabilizacion,
+      "observaciones":observaciones,
+      "gasto_contable_manual":gasto_contable_manual,
+      "deduccion_de_inversion_manual":deduccion_de_inversion_manual
+    });
     console.log(json);
-    let data = {"token_activof_unidad":token_activof_unidad,"fecha_contabilizacion":fecha_contabilizacion};
+    let data = {
+      "token_activof_unidad":token_activof_unidad,
+      "fecha_contabilizacion":fecha_contabilizacion,
+      "observaciones":observaciones,
+      "gasto_contable_manual":gasto_contable_manual,
+      "deduccion_de_inversion_manual":deduccion_de_inversion_manual
+    };
     return this._httpClient.post(this.url+'contabilidad_activos_fijos_depreciar_activo',data)
     .pipe(catchError(this.handlerError));
   }

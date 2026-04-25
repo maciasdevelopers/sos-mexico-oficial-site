@@ -55,6 +55,19 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
   depreciacion_tipos: any = [];
   depreciacion_periodos: any = [];
 
+  public lock_deprec_view_form:boolean = false;
+  public lock_deprec_fecha_contabilizacion:string = "";
+
+  public unlock_deprec_view_form:boolean = false;
+  public unlock_deprec_fecha_de_desbloqueo:string = "";
+  public unlock_deprec_fecha_proximo_corte:string = "";
+
+  public new_deprec_view_form_registro:boolean = false;
+  public new_deprec_fecha_contabilizacion:string = "";
+  public new_deprec_gasto_contable:number = 0;
+  public new_deprec_deduccion_de_inversion:number = 0;
+  public new_deprec_observaciones:string = "";
+
   private destruir$ = new Subject<void>();
 
   constructor(
@@ -131,6 +144,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
 
   descarga_excel_activos_fijos() { }
 
+///////////////////////////////////// desglose de activo fijo ////////////////////////////////////////////////
   verActivoFijoToDeprec(token_activof_unidad: any) {
     this.deprec_pendientes_activo = [];
     this.deprec_registradas_activo = [];
@@ -156,13 +170,21 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
     });
   }
 
-  activo_det_lock_deprec(actf:any){
+  open_form_lock_deprec(){
+    this.lock_deprec_view_form = this.lock_deprec_view_form ? false :true;
+  }
+
+  changeLockDeprecFechaCont(event:any){
+    const validacion = event.value != '' && this.validator.filtroFecha(event.value);
+    this.lock_deprec_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  activo_det_lock_deprec(actf:any,form:{reset:() => void;}){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
       icon: 'warning',
-      input: 'date',
-      inputLabel: 'Fecha de bloqueo',
       confirmButtonColor: '#388E3C',
       confirmButtonText: this.translate.instant("swal_yes_insert"),
       showCancelButton: true,
@@ -170,8 +192,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        const fecha_contabilizacion = result.value;
-        this.actFijo.bloqueaDepreciacionActivos(actf.token_activof_unidad,fecha_contabilizacion).subscribe(
+        this.actFijo.bloqueaDepreciacionActivos(actf.token_activof_unidad,this.lock_deprec_fecha_contabilizacion).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -182,8 +203,9 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
                 showConfirmButton:false,
                 timer: 3000
               })
+              form.reset();
               this.verActivoFijoToDeprec(actf.token_activof_unidad);
-              this.ejecuta_depreciacion_guardar(actf.token_activof_unidad,fecha_contabilizacion);
+              //this.ejecuta_depreciacion_guardar(actf.token_activof_unidad,this.lock_deprec_fecha_contabilizacion);
               this.recargar_lista_activos();
             }
             if (response.status == 'error') {
@@ -204,23 +226,33 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
     })
   }
 
-  activo_det_unlock_deprec(actf:any){
+  open_form_unlock_deprec(){
+    this.unlock_deprec_view_form = this.unlock_deprec_view_form ? false :true;
+  }
+
+  changeUnlockDeprecFechaDeDesbloqueo(event:any){
+    const validacion = event.value != '' && this.validator.filtroFecha(event.value);
+    this.unlock_deprec_fecha_de_desbloqueo = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  changeUnlockDeprecFechaProximoCorte(event:any){
+    const validacion = event.value != '' && this.validator.filtroFecha(event.value);
+    this.unlock_deprec_fecha_proximo_corte = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaUnlockDeprecFecha():boolean{
+    const validaFechaDesbloqueo = this.unlock_deprec_fecha_de_desbloqueo != '' && this.validator.filtroFecha(this.unlock_deprec_fecha_de_desbloqueo);
+    const validaFechaProximoCorte = this.unlock_deprec_fecha_proximo_corte != '' && this.validator.filtroFecha(this.unlock_deprec_fecha_proximo_corte);
+    return validaFechaDesbloqueo && validaFechaProximoCorte;
+  }
+
+  activo_det_unlock_deprec(actf:any,form:{reset:() => void;}){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
       icon: 'warning',
-      html: `
-        <div class="col-12 input-group" style="text-align: left;">
-          <label for="swal_fecha_de_desbloqueo" style="line-height: 20px;color: #1f2937 !important;justify-content: center;align-items: center;font-family: 'roboto_cr', fontAwesome;font-size: smaller;margin-bottom: 0 !important;height: 20px;width: 100%;" 
-            class="swal2-label">Fecha de desbloqueo</label>
-          <input type="date" id="swal_fecha_de_desbloqueo" name="swal_fecha_de_desbloqueo" class="swal2-input">
-        </div>
-        <div class="col-12 input-group" style="text-align: left;">
-          <label for="swal_fecha_proximo_corte" style="line-height: 20px;color: #1f2937 !important;justify-content: center;align-items: center;font-family: 'roboto_cr', fontAwesome;font-size: smaller;margin-bottom: 0 !important;height: 20px;width: 100%;" 
-            class="swal2-label" style="margin-top: 15px; display: block;">Fecha de reinicio de depreciación</label>
-          <input type="date" id="swal_fecha_proximo_corte" name="swal_fecha_proximo_corte" class="swal2-input">
-        </div>
-      `,
       confirmButtonColor: '#388E3C',
       confirmButtonText: this.translate.instant("swal_yes_insert"),
       showCancelButton: true,
@@ -228,9 +260,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        const fecha_de_desbloqueo = (document.getElementById('swal_fecha_de_desbloqueo') as HTMLInputElement).value;
-        const fecha_proximo_corte = (document.getElementById('swal_fecha_proximo_corte') as HTMLInputElement).value;
-        this.actFijo.desbloqueaDepreciacionActivos(actf.token_activof_unidad,fecha_de_desbloqueo,fecha_proximo_corte).subscribe(
+        this.actFijo.desbloqueaDepreciacionActivos(actf.token_activof_unidad,this.unlock_deprec_fecha_de_desbloqueo,this.unlock_deprec_fecha_proximo_corte).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -241,6 +271,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
                 showConfirmButton:false,
                 timer: 3000
               })
+              form.reset();
               this.verActivoFijoToDeprec(actf.token_activof_unidad);
               this.recargar_lista_activos();
             }
@@ -262,13 +293,45 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
     })
   }
 
-  activo_guarda_depreciacion(actf:any){
+  open_form_new_deprec(){
+    this.new_deprec_view_form_registro = this.new_deprec_view_form_registro ? false :true;
+  }
+
+  changeDeprecFechaContabilizacion(event:any){
+    const validacion = event.value != '' && this.validator.filtroFecha(event.value);
+    this.new_deprec_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  changeDeprecGastoContable(event:any){
+    const validacion = event.value != '' && this.validator.filtroNum(event.value);
+    this.new_deprec_gasto_contable = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  changeDeprecDeduccionInversion(event:any){
+    const validacion = event.value != '' && this.validator.filtroNum(event.value);
+    this.new_deprec_deduccion_de_inversion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  keyupDeprecObservaciones(event: any) {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    this.new_deprec_observaciones = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaDeprecNew():boolean{
+    const validaFechaContabilizacion = this.new_deprec_fecha_contabilizacion != '' && this.validator.filtroFecha(this.new_deprec_fecha_contabilizacion);
+    const validaObservaciones = this.new_deprec_observaciones != "" && this.validator.filtroAlfaNumerico(this.new_deprec_observaciones) && this.new_deprec_observaciones.length >= 4;
+    return validaFechaContabilizacion && validaObservaciones;
+  }
+
+  activo_guarda_depreciacion(actf:any,form:{reset:() => void;}){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
       icon: 'warning',
-      input: 'date',
-      inputLabel: 'Fecha de contabilización',
       confirmButtonColor: '#388E3C',
       confirmButtonText: this.translate.instant("swal_yes_insert"),
       showCancelButton: true,
@@ -276,14 +339,16 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        const fecha_contabilizacion = result.value;
-        this.ejecuta_depreciacion_guardar(actf.token_activof_unidad,fecha_contabilizacion);
+        this.ejecuta_depreciacion_guardar(actf.token_activof_unidad,this.new_deprec_fecha_contabilizacion,this.new_deprec_observaciones,this.new_deprec_gasto_contable,this.new_deprec_deduccion_de_inversion);
+        form.reset();
+        this.new_deprec_view_form_registro = false;
+        this.recargar_lista_activos();
       }
     })
   }
 
-  ejecuta_depreciacion_guardar(token_activof_unidad:string,fecha_contabilizacion:string){
-    this.actFijo.activoFijoDepreciar(token_activof_unidad,fecha_contabilizacion).subscribe(
+  ejecuta_depreciacion_guardar(token_activof_unidad:string,fecha_contabilizacion:string,observaciones:string,gasto_contable_manual:number,deduccion_de_inversion_manual:number){
+    this.actFijo.activoFijoDepreciar(token_activof_unidad,fecha_contabilizacion,observaciones,gasto_contable_manual,deduccion_de_inversion_manual).subscribe(
       response => {
         let translate_response = this.translate.instant(response.message);
         if (response.status == 'success') {
@@ -312,6 +377,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
     );
   }
 
+///////////////////////////////////// depreciacion masiva de activos ////////////////////////////////////////////////
   iniciar_deprec_fecha(event:any,actf:any){
     const validacion = event.value != '' && this.validator.filtroFecha(event.value) && actf;
     actf.fecha_iniciar_depreciacion = validacion ? event.value : '';
