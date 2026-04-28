@@ -64,56 +64,191 @@
             @if (empresa_to_access && mdl.modulo_nombre == 'ssic' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserssic" style="padding: 0!important;margin: 0!important;width: max-content!important;">
                 @if (menuSSIC) {
-                  <p-tree [value]="menuSSIC" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event);" (onNodeExpand)="onNodeExpand($event,menuSSIC);" (onNodeCollapse)="onNodeCollapse($event);"/>
+                  <p-tree 
+                    class="menu_nav" 
+                    [value]="menuSSIC" 
+                    styleClass="w-full md:w-[30rem]" 
+                    selectionMode="single" 
+                    (onNodeSelect)="onNodeSelected($event);" 
+                    (onNodeExpand)="onNodeExpand($event,menuSSIC);" 
+                    (onNodeCollapse)="onNodeCollapse($event);"
+                  >
+                    <ng-template let-node pTemplate="url">
+                      <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+                    </ng-template>
+                    <ng-template let-node pTemplate="default">
+                      <b>{{ node.label | translate}}</b>
+                    </ng-template>
+                  </p-tree>
                 }
               </div>
             }
     
             @if (mdl.modulo_nombre == 'ter_asoc' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserter_asoc" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
-                <p-tree [value]="menuTercAssoc" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event);" (onNodeExpand)="onNodeExpand($event,menuTercAssoc);" (onNodeCollapse)="onNodeCollapse($event);"/>
+                <p-tree 
+                  class="menu_nav" 
+                  [value]="menuTercAssoc" 
+                  styleClass="w-full md:w-[30rem]" 
+                  selectionMode="single" 
+                  (onNodeSelect)="onNodeSelected($event);" 
+                  (onNodeExpand)="onNodeExpand($event,menuTercAssoc);" 
+                  (onNodeCollapse)="onNodeCollapse($event);"
+                  >
+                  <ng-template let-node pTemplate="url">
+                    <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+                  </ng-template>
+                  <ng-template let-node pTemplate="default">
+                    <b>{{ node.label | translate}}</b>
+                  </ng-template>
+                </p-tree>
               </div>
             }
     
             @if (mdl.modulo_nombre == 'ter_cli' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserter_cli" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
-                <p-tree [value]="menuTercClientes" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event);" (onNodeExpand)="onNodeExpand($event,menuTercClientes);" (onNodeCollapse)="onNodeCollapse($event);"/>
+                <p-tree 
+                  class="menu_nav" 
+                  [value]="menuTercClientes" 
+                  styleClass="w-full md:w-[30rem]" 
+                  selectionMode="single" 
+                  (onNodeSelect)="onNodeSelected($event);" 
+                  (onNodeExpand)="onNodeExpand($event,menuTercClientes);" 
+                  (onNodeCollapse)="onNodeCollapse($event);"
+                  >
+                  <ng-template let-node pTemplate="url">
+                    <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+                  </ng-template>
+                  <ng-template let-node pTemplate="default">
+                    <b>{{ node.label | translate}}</b>
+                  </ng-template>
+                </p-tree>
               </div>
             }
   
             @if (mdl.modulo_nombre == 'cotizaciones' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUsercotizaciones" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
-                <p-tree [value]="menuUserCotizaciones" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event);" (onNodeExpand)="onNodeExpand($event,menuUserCotizaciones);" (onNodeCollapse)="onNodeCollapse($event);"/>
+                <p-tree 
+                  class="menu_nav" 
+                  [value]="menuUserCotizaciones" 
+                  styleClass="w-full md:w-[30rem]" 
+                  selectionMode="single" 
+                  (onNodeSelect)="onNodeSelected($event);" 
+                  (onNodeExpand)="onNodeExpand($event,menuUserCotizaciones);" 
+                  (onNodeCollapse)="onNodeCollapse($event);"
+                  >
+                  <ng-template let-node pTemplate="url">
+                    <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+                  </ng-template>
+                  <ng-template let-node pTemplate="default">
+                    <b>{{ node.label | translate}}</b>
+                  </ng-template>
+                </p-tree>
               </div>
             }
     
             @if (mdl.modulo_nombre == 'ter_prv' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserter_prv" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
-                <p-tree [value]="menuTercProveedores" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event);" (onNodeExpand)="onNodeExpand($event,menuTercProveedores);" (onNodeCollapse)="onNodeCollapse($event);"/>
+                <p-tree 
+                  class="menu_nav" 
+                  [value]="menuTercProveedores" 
+                  styleClass="w-full md:w-[30rem]" 
+                  selectionMode="single" 
+                  (onNodeSelect)="onNodeSelected($event);" 
+                  (onNodeExpand)="onNodeExpand($event,menuTercProveedores);" 
+                  (onNodeCollapse)="onNodeCollapse($event);"
+                  >
+                  <ng-template let-node pTemplate="url">
+                    <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+                  </ng-template>
+                  <ng-template let-node pTemplate="default">
+                    <b>{{ node.label | translate}}</b>
+                  </ng-template>
+                </p-tree>
               </div>
             }
     
             @if (mdl.modulo_nombre == 'logistica' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserlogistica" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
-                <p-tree [value]="menuLogistica" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event);" (onNodeExpand)="onNodeExpand($event,menuLogistica);" (onNodeCollapse)="onNodeCollapse($event);"/>
+                <p-tree 
+                  class="menu_nav" 
+                  [value]="menuLogistica" 
+                  styleClass="w-full md:w-[30rem]" 
+                  selectionMode="single" 
+                  (onNodeSelect)="onNodeSelected($event);" 
+                  (onNodeExpand)="onNodeExpand($event,menuLogistica);" 
+                  (onNodeCollapse)="onNodeCollapse($event);"
+                  >
+                  <ng-template let-node pTemplate="url">
+                    <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+                  </ng-template>
+                  <ng-template let-node pTemplate="default">
+                    <b>{{ node.label | translate}}</b>
+                  </ng-template>
+                </p-tree>
               </div>
             }
     
             @if (mdl.modulo_nombre == 'ter_emp' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserter_emp" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
-                <p-tree [value]="menuTercEmpleados" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event);" (onNodeExpand)="onNodeExpand($event,menuTercEmpleados);" (onNodeCollapse)="onNodeCollapse($event);"/>
+                <p-tree 
+                  class="menu_nav" 
+                  [value]="menuTercEmpleados" 
+                  styleClass="w-full md:w-[30rem]" 
+                  selectionMode="single" 
+                  (onNodeSelect)="onNodeSelected($event);" 
+                  (onNodeExpand)="onNodeExpand($event,menuTercEmpleados);" 
+                  (onNodeCollapse)="onNodeCollapse($event);"
+                  >
+                  <ng-template let-node pTemplate="url">
+                    <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+                  </ng-template>
+                  <ng-template let-node pTemplate="default">
+                    <b>{{ node.label | translate}}</b>
+                  </ng-template>
+                </p-tree>
               </div>
             }
   
             @if (mdl.modulo_nombre == 'descarga_xml' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserdescarga_xml" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
-                <p-tree [value]="menuDescargaXML" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event);" (onNodeExpand)="onNodeExpand($event,menuDescargaXML);" (onNodeCollapse)="onNodeCollapse($event);"/>
+                <p-tree 
+                  class="menu_nav" 
+                  [value]="menuDescargaXML" 
+                  styleClass="w-full md:w-[30rem]" 
+                  selectionMode="single" 
+                  (onNodeSelect)="onNodeSelected($event);" 
+                  (onNodeExpand)="onNodeExpand($event,menuDescargaXML);" 
+                  (onNodeCollapse)="onNodeCollapse($event);"
+                  >
+                  <ng-template let-node pTemplate="url">
+                    <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+                  </ng-template>
+                  <ng-template let-node pTemplate="default">
+                    <b>{{ node.label | translate}}</b>
+                  </ng-template>
+                </p-tree>
               </div>
             }
             
             @if (mdl.modulo_nombre == 'gestion_proyectos' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUsergestion_proyectos" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
-                <p-tree [value]="menuGestionProyectos" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event);" (onNodeExpand)="onNodeExpand($event,menuGestionProyectos);" (onNodeCollapse)="onNodeCollapse($event);"/>
+                <p-tree 
+                  class="menu_nav" 
+                  [value]="menuGestionProyectos" 
+                  styleClass="w-full md:w-[30rem]" 
+                  selectionMode="single" 
+                  (onNodeSelect)="onNodeSelected($event);" 
+                  (onNodeExpand)="onNodeExpand($event,menuGestionProyectos);" 
+                  (onNodeCollapse)="onNodeCollapse($event);"
+                  >
+                  <ng-template let-node pTemplate="url">
+                    <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+                  </ng-template>
+                  <ng-template let-node pTemplate="default">
+                    <b>{{ node.label | translate}}</b>
+                  </ng-template>
+                </p-tree>
               </div>
             }
           </li>

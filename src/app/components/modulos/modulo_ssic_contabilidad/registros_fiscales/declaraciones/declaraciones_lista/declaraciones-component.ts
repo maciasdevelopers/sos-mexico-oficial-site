@@ -48,6 +48,8 @@ export class DeclaracionesListaComponent implements OnInit{
   public modelDeclaracionPagar: declaracionPagarModelo;
   public declaracion_ver_form_reg:boolean = false;
   listaDeclaracionesRegistradas:any = [];
+  indicadorDeclaraciones:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoDeclaraciones: Date[] | undefined;
   searchDeclaGeneral:any = [];
   
   public ver_ventana_declaracion_detalle:boolean = false;
@@ -102,7 +104,7 @@ export class DeclaracionesListaComponent implements OnInit{
 
   ngOnInit(): void {
     this.getRespuestaNominaRegistro();
-    this.listadoDeclaraciones();
+    this.verDeclaraciones('hoy');
 
     this.searchDeclaGeneral = ['declaracion_folio','declaracion_fecha_contabilizacion','declaracion_tipo','declaracion_periodicidad',
       'declaracion_ejercicio','declaracion_periodo_inicio','declaracion_fecha_presentacion','declaracion_medio_presentacion',
@@ -126,7 +128,7 @@ export class DeclaracionesListaComponent implements OnInit{
     this.relInterna.mensajeContDeclaracionesRegistro$.subscribe(
       (mensaje: any) => {
         if (mensaje == "declaracion_registrada") {
-          this.listadoDeclaraciones();
+          this.verDeclaraciones('hoy');
         }
       }
     );
@@ -150,18 +152,58 @@ export class DeclaracionesListaComponent implements OnInit{
     this.declaracion_ver_form_reg = true;
   }
 
-  listadoDeclaraciones(){
-    this.decla_serv.catDeclaracionesMain().subscribe(
-      response =>{
-        if (response.status == 'success') {
-          console.log(response);
-          this.listaDeclaracionesRegistradas = response.declaraciones;
+  listadoDeclaraciones() {
+    this.verDeclaraciones(this.indicadorDeclaraciones);
+  }
+
+  verDeclaraciones(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorDeclaraciones = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var acree_gral_otras_fechas = document.getElementById("acree_gral_otras_fechas");
+      if (this.rangoPeriodoDeclaraciones && this.rangoPeriodoDeclaraciones[1]) {
+        const dateInicio = this.rangoPeriodoDeclaraciones[0];
+        const dateFin = this.rangoPeriodoDeclaraciones[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(acree_gral_otras_fechas);
+          } else {
+            this.validator.errorInputRow(acree_gral_otras_fechas);
+          }
+        } else {
+          this.validator.errorInputRow(acree_gral_otras_fechas);
+          return;
         }
-      },
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(acree_gral_otras_fechas);
       }
-    );
+    }
+
+    this.decla_serv.catDeclaracionesMain(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaAcree(response),
+      error: (err) => this.manejarErrorAcree(err)
+    });
+  }
+
+  private procesarRespuestaAcree(response: any) {
+    if (response.status === 'success') {
+      console.log(response);
+      this.listaDeclaracionesRegistradas = response.declaraciones;
+      this.cd.detectChanges();
+    } else {
+      this.listaDeclaracionesRegistradas = [];
+    }
+  }
+
+  private manejarErrorAcree(error: any) {
+    console.error('Error al cargar declaraciones:', error);
+    this.listaDeclaracionesRegistradas = [];
   }
 
   descarga_excel_declaraciones(){}

@@ -286,6 +286,10 @@ ul.p-tree-node-children p-treenode li ul.p-tree-node-children{
   overflow: overlay;
 }
 
+p-tree.menu_nav b{
+  font-weight: 500!important;
+  font-family: roboto_cr!important;
+}
 
 span.p-tree-node-label{margin-right: 5px!important;}
 div.p-tablist-tab-list{border: none;background-color: transparent !important;}

@@ -68,6 +68,8 @@ import { TreeModule } from 'primeng/tree';
 import { TreeSelectModule } from 'primeng/treeselect';
 import { NgxIndexedDBModule, DBConfig } from 'ngx-indexed-db';
 import { InputNumberModule } from 'primeng/inputnumber';
+import { VHReportesAsimiladosAnalisisComponent } from './reportes/analisis_de_asimilados/analisis_de_asimilados';
+import { NuevoReporteAsimilados } from './reportes/analisis_de_asimilados/nuevo-reporte-asimilados/nuevo-reporte-asimilados';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -108,6 +110,8 @@ const dbConfig: DBConfig = {
     AportacionesSeguridadSocialCatalogoComponent,
     AportacionesSeguridadSocialRegistroComponent,
     NuevoReporteNomina,
+    VHReportesAsimiladosAnalisisComponent,
+    NuevoReporteAsimilados,
   ],
   imports: [
     //BrowserModule,

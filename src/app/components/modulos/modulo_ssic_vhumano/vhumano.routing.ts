@@ -14,6 +14,7 @@ import { VHumReembolsosComponent } from "./otros/reembolsos/vh-reembolsos/vh-ree
 import { VHumReemDetComponent } from './otros/reembolsos/det-reembolsos/det-reembolsos.component';
 import { ContribucionesEIsnComponent } from './registros_vinculados_a_valor_humano/contribuciones-e-isn/contribuciones-e-isn.component';
 import { VHReportesNominaAnalisisComponent } from "./reportes/analisis_de_nomina/analisis_de_nomina.component";
+import { VHReportesAsimiladosAnalisisComponent } from './reportes/analisis_de_asimilados/analisis_de_asimilados';
 
 console.log(localStorage.length);
 const sosRutas: Routes = [
@@ -41,6 +42,8 @@ const sosRutas: Routes = [
   //Reportes
     //Analisis de nomina
     {path:'analisis_de_nomina',component: VHReportesNominaAnalisisComponent,canActivate:[AuthGuardService]},
+    //Analisis de asimilados
+    {path:'analisis_de_asimilados',component: VHReportesAsimiladosAnalisisComponent,canActivate:[AuthGuardService]},
 ];
 
 NgModule({

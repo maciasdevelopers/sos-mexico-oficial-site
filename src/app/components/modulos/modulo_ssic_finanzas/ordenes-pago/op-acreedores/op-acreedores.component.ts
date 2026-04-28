@@ -708,7 +708,8 @@ export class OpAcreedoresComponent implements OnInit {
     const deu_data = this.acree_pago_forma_pago == "por-compensacion" && this.deudorDetalleForCompensacion.length == 1 && this.deudorDetalleForCompensacion.filter((row: any) => row.deu_total_saldo_aplicar > 0);
     const validacion_movi_debe_haber = this.acree_pago_movi_debe_haber != "" && this.validator.filtroAlfaNumerico(this.acree_pago_movi_debe_haber);
     const validacion_importe = this.pay_acree_importe > 0 && this.validator.filtroNum(this.pay_acree_importe) == true;
-    const validacion_pagar_list = this.acree_pago_movi_debe_haber == 'haber' && (this.acree_pagos_lista_for_movimientos.length > 0 && this.acree_pagos_lista_for_movimientos.filter((row: any) => row.importe_por_pagar != "0.00").length > 0) || this.acree_pago_movi_debe_haber == 'debe';
+    //const validacion_pagar_list = this.acree_pago_movi_debe_haber == 'haber' && (this.acree_pagos_lista_for_movimientos.length > 0 && this.acree_pagos_lista_for_movimientos.filter((row: any) => row.importe_por_pagar != "0.00").length > 0) || this.acree_pago_movi_debe_haber == 'debe';
+    const validacion_pagar_list = this.acree_pago_movi_debe_haber == 'haber' || this.acree_pago_movi_debe_haber == 'debe';
 
     const validacion_salida_dinero = (typeof caja_list !== 'undefined' && caja_list.length > 0) || (typeof cuent_list !== 'undefined' && cuent_list.length > 0) ||
       (typeof moned_list !== 'undefined' && moned_list.length > 0) || (typeof deu_data !== 'undefined' && deu_data.length > 0);
