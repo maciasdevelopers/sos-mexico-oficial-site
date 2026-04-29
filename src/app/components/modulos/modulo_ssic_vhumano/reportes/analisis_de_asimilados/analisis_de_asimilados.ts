@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { AsimiladosService } from '../../../../../servicios/ssic/asimilados-service';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
@@ -46,6 +46,7 @@ import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
     '../../vhumano.css',
     './analisis_de_asimilados.css'
   ],
+  providers: [ConfirmationService]
 })
 export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   public identidad: any;
@@ -96,7 +97,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     private validator: ValidatorServService,
     private primeAlerts: MessageService,
     private relInterna: ComunicacionInternaService,
-    private nominaServ: AsimiladosService,
+    private asimService: AsimiladosService,
     private sentinela: SentinelArkManager,
     private cfdiServ: CFDIService,
     private sessionContext: SessionContextService,
@@ -184,7 +185,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   }
 
   listando_asimilados_reportes() {
-    this.nominaServ.catalogo_reportes_asimilados().subscribe(
+    this.asimService.catalogo_reportes_asimilados().subscribe(
       response => {
         console.log(response.status);
         if (response.status == 'success') {
@@ -200,7 +201,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
 
   verNominaEfectivoSeguimientoOrdenPago(token_nominas_periodos: any, nomina_efectivo_ord_pago_token: any) {
     this.ver_asimilados_seguimiento_pagos = true;
-    //this.nominaServ.nominaEfectivoSeguimientoOrdenPago(token_nominas_periodos, nomina_efectivo_ord_pago_token).subscribe(
+    //this.asimService.nominaEfectivoSeguimientoOrdenPago(token_nominas_periodos, nomina_efectivo_ord_pago_token).subscribe(
     //  response => {
     //    console.log(response.status);
     //    if (response.status == 'success') {
@@ -219,7 +220,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
 
   verNominaEspecieSeguimientoOrdenPago(token_nominas_periodos: any, nomina_especie_ord_pago_token: any) {
     this.ver_asimilados_especie_seguimiento_pagos = true;
-    //this.nominaServ.nominaEspecieSeguimientoOrdenPago(token_nominas_periodos, nomina_especie_ord_pago_token).subscribe(
+    //this.asimService.nominaEspecieSeguimientoOrdenPago(token_nominas_periodos, nomina_especie_ord_pago_token).subscribe(
     //  response => {
     //    console.log(response.status);
     //    if (response.status == 'success') {
@@ -236,7 +237,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   }
 
   verNominaDesglose(token_nominas_periodos: any) {
-    //this.nominaServ.nominaDesgloseDispersion(token_nominas_periodos).subscribe(
+    //this.asimService.nominaDesgloseDispersion(token_nominas_periodos).subscribe(
     //  response => {
     //    console.log(response.status);
     //    if (response.status == 'success') {
@@ -739,7 +740,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         //this.viewFormulario = false;
         //nomina_total_en_especie
         let nominas_facts = this.asimilados_desglose_dispersion.filter((row: any) => row.nomina_factura_xml !== null && row.nomina_factura_pdf !== null);
-        /*this.nominaServ.carga_cfdi_nominas(token_nominas_periodos, nominas_facts).subscribe(
+        /*this.asimService.carga_cfdi_nominas(token_nominas_periodos, nominas_facts).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             console.log(response);
@@ -786,7 +787,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        /*this.nominaServ.valorHumanoNominaEliminar(token_nominas_periodos).subscribe(
+        /*this.asimService.valorHumanoNominaEliminar(token_nominas_periodos).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -819,7 +820,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   }
 
   listando_reportes_deleted_de_asimilados() {
-    //this.nominaServ.catalogo_reportes_eliminados_nomina().subscribe(
+    //this.asimService.catalogo_reportes_eliminados_nomina().subscribe(
     //  response => {
     //    console.log(response.status);
     //    if (response.status == 'success') {
@@ -845,7 +846,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        /*this.nominaServ.valorHumanoNominaRestaurar(token_nominas_periodos).subscribe(
+        /*this.asimService.valorHumanoNominaRestaurar(token_nominas_periodos).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -889,7 +890,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        /*this.nominaServ.valorHumanoNominaEliminacionPermanente(token_nominas_periodos).subscribe(
+        /*this.asimService.valorHumanoNominaEliminacionPermanente(token_nominas_periodos).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {

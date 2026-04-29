@@ -48,7 +48,8 @@ import { NgxIndexedDBService } from 'ngx-indexed-db';
     '../../../../../../styles/switches.css',
     '../../../../../../styles/cards.css',
     '../../../vhumano.css',
-    './nuevo-reporte-nomina.css']
+    './nuevo-reporte-nomina.css'
+  ]
 })
 export class NuevoReporteNomina implements OnInit{
   public borrador_nomina:boolean = false; 

@@ -120,6 +120,20 @@ export class ProveedoresService {
     return peticion$;*/
   }
 
+  catalogoProveedoresPersFísicas(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_personas_fisicas',data).pipe(
+      catchError(this.handlerError)
+    ); // enviar las peticiones ajax
+  }
+
+  catalogoProveedoresPersMorales(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_personas_morales',data).pipe(
+      catchError(this.handlerError)
+    ); // enviar las peticiones ajax
+  }
+
   catalogoProveedoresBitacora():Observable<any>{
     const link = this.url + 'egresos_catalogos_proveedores_bitacora';
     const token = sessionStorage.getItem('inside_session_code');
