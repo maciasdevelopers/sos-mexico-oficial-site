@@ -135,83 +135,55 @@ export class ProveedoresService {
   }
 
   catalogoProveedoresBitacora():Observable<any>{
-    const link = this.url + 'egresos_catalogos_proveedores_bitacora';
-    const token = sessionStorage.getItem('inside_session_code');
-    const body = 'json=' + JSON.stringify({ user_token: token });
-    const cacheKlave = link+'|'+token;
-
-    if (this.cache.has(cacheKlave)) {
-      return this.cache.get(cacheKlave)!;
-    }
-
-    const headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-
-    const peticion$ = this._httpClient.post(link,body, {headers}).pipe(
-      shareReplay(1),
-      catchError(err => {
-        console.error('Error en la petición:', err);
-        return this.handlerError(err);
-      })
-    );
-    this.cache.set(cacheKlave,peticion$);
-    return peticion$;
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_bitacora',null)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   catalogoProvedoresForClaves():Observable<any>{
     const link = this.url + 'egresos_catalogos_proveedoresforclaves';
-    const token = sessionStorage.getItem('inside_session_code');
-    const body = 'json=' + JSON.stringify({ user_token: token });
-    const cacheKlave = link+'|'+token;
+    const cacheKlave = link;
 
     if (this.cache.has(cacheKlave)) {
       return this.cache.get(cacheKlave)!;
     }
 
-    const headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-
-    const peticion$ = this._httpClient.post(link,body, {headers}).pipe(shareReplay(1),catchError(this.handlerError));
+    const peticion$ = this._httpClient.post(link,null)
+    .pipe(shareReplay(1),catchError(this.handlerError));
     this.cache.set(cacheKlave,peticion$);
     return peticion$;
   }
 
   verDetalleProveedor(token_proveedor:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_detalle_proveedores',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"token_proveedor":token_proveedor};
+    return this._httpClient.post(this.url+'egresos_catalogos_detalle_proveedores',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   habilitaProvForReembolsos(token_cat_proveedores:any,email_para_reembolsos:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "token_cat_proveedores":token_cat_proveedores,
-      "email_para_reembolsos":email_para_reembolsos
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_habilita_para_reembolsos',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_cat_proveedores":token_cat_proveedores,"email_para_reembolsos":email_para_reembolsos};
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_habilita_para_reembolsos',data)
+    .pipe(catchError(this.handlerError));
   }
 
   deshabilitaProvForReembolsos(token_cat_proveedores:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_cancela_para_reembolsos',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_cat_proveedores":token_cat_proveedores};
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_cancela_para_reembolsos',data)
+    .pipe(catchError(this.handlerError));
   }
 
-  updateGeneralesProveedor(token_cat_proveedores:any,radioProv:any,subtipoProv:any,prov_rfc:any,id_tax:any,nombre:any,nombre_comercial:any,sitio_web:any,regimen_fiscal:any,cuenta_contable:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+  updateGeneralesProveedor(
+    token_cat_proveedores:any,
+    radioProv:any,
+    subtipoProv:any,
+    prov_rfc:any,
+    id_tax:any,
+    nombre:any,
+    nombre_comercial:any,
+    sitio_web:any,
+    regimen_fiscal:any,
+    cuenta_contable:any
+  ):Observable<any>{
+    let data = {
       "token_cat_proveedores":token_cat_proveedores,
       "radioProv":radioProv,
       "subtipoProv":subtipoProv,
@@ -222,12 +194,9 @@ export class ProveedoresService {
       "sitio_web":sitio_web,
       "regimen_fiscal":regimen_fiscal,
       "cuenta_contable":cuenta_contable
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_two',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_two',data)
+    .pipe(catchError(this.handlerError));
   }
 
   registraNuevoContactoProv(token_cat_proveedores:any,paterno_edit:any,materno_edit:any,nombre_edit:any,area_contacto_edit:any,cargo_contacto_edit:any,lista_emails:any,lista_telefonos:any):Observable<any>{
@@ -322,16 +291,28 @@ export class ProveedoresService {
     );
   }
 
-  actualizaCreditosProv(token_cat_proveedores:any,token_creditos:any,acepta:any,data_moneda_code:any,data_moneda_decimales:any,data_limite_credito:any,
-    data_dias_cobro_credito:any,data_comienzacomputo_credito:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"token_creditos":token_creditos,"aceptcredito":acepta,"data_moneda_code":data_moneda_code,
-      "data_moneda_decimales":data_moneda_decimales,"txtlimiteCredito":data_limite_credito,"txtdiasCobroCredit":data_dias_cobro_credito,"selectComienzaCobroClient":data_comienzacomputo_credito});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_creditos_update',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+  actualizaCreditosProv(
+    token_cat_proveedores:any,
+    token_creditos:any,
+    acepta:any,
+    data_moneda_code:any,
+    data_moneda_decimales:any,
+    data_limite_credito:any,
+    data_dias_cobro_credito:any,
+    data_comienzacomputo_credito:any
+  ):Observable<any>{
+    let data = {
+      "token_cat_proveedores":token_cat_proveedores,
+      "token_creditos":token_creditos,
+      "aceptcredito":acepta,
+      "data_moneda_code":data_moneda_code,
+      "data_moneda_decimales":data_moneda_decimales,
+      "txtlimiteCredito":data_limite_credito,
+      "txtdiasCobroCredit":data_dias_cobro_credito,
+      "selectComienzaCobroClient":data_comienzacomputo_credito
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_creditos_update',data)
+    .pipe(catchError(this.handlerError));
   }
 
   registraCreditosProv(
@@ -430,14 +411,25 @@ export class ProveedoresService {
     );
   }
 
-  dipoMexUpdateUbicaProv(token_cat_proveedores:any,token_direccion:any,estado:any,municipio:any,codigo_postal:any,colonia:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"token_direccion":token_direccion,"estado":estado,"municipio":municipio,"codigo_postal":codigo_postal,"colonia":colonia,"api":"api"});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_update_ubicacion_dipomex',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+  dipoMexUpdateUbicaProv(
+    token_cat_proveedores:any,
+    token_direccion:any,
+    estado:any,
+    municipio:any,
+    codigo_postal:any,
+    colonia:any
+  ):Observable<any>{
+    let data = {
+      "token_cat_proveedores":token_cat_proveedores,
+      "token_direccion":token_direccion,
+      "estado":estado,
+      "municipio":municipio,
+      "codigo_postal":codigo_postal,
+      "colonia":colonia,
+      "api":"api"
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_update_ubicacion_dipomex',data)
+    .pipe(catchError(this.handlerError));
   }
 
   noApiUpdateUbicaProv(token_cat_proveedores:any,token_direccion:any,estado:any,municipio:any,codigo_postal:any,colonia:any):Observable<any>{
@@ -451,340 +443,309 @@ export class ProveedoresService {
   }
 
   catalogo_prov_autorizados():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_autorizados',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_autorizados',null)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   catalogo_prov_no_autorizados():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_catalogo_prov_no_autorizados',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    return this._httpClient.post(this.url+'egresos_catalogos_catalogo_prov_no_autorizados',null)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   solicitarValidateProveedor(token_proveedor:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_solicitar_validacion_proveedores',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"token_proveedor":token_proveedor};
+    return this._httpClient.post(this.url+'egresos_catalogos_solicitar_validacion_proveedores',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   validarProveedor(token_proveedor:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_validacion_proceso_proveedores',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"token_proveedor":token_proveedor};
+    return this._httpClient.post(this.url+'egresos_catalogos_validacion_proceso_proveedores',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   provNotVincUser():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_prov_not_vinc_user',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_prov_not_vinc_user',null)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   proveedorVincularExistenteUser(soli_vinculo_token:any,token_proveedor:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "soli_vinculo_token":soli_vinculo_token,
-      "token_proveedor":token_proveedor
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_prov_vincular_existente_usuario',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"soli_vinculo_token":soli_vinculo_token,"token_proveedor":token_proveedor};
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_prov_vincular_existente_usuario',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   proveedorVincularNuevoUser(soli_vinculo_token:any,token_proveedor:any,access_code:any,password_code:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "soli_vinculo_token":soli_vinculo_token,
       "token_proveedor":token_proveedor,
       "access_code":access_code,
       "password_code":password_code
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_prov_vincular_nuevo_usuario',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_prov_vincular_nuevo_usuario',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   actualizaRfcProv(token_proveedor:any,rfc_generico:any,rfc_prov:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"rfc_generico":rfc_generico,"rfc_prov":rfc_prov});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_actualizarfcproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_proveedor":token_proveedor,
+      "rfc_generico":rfc_generico,
+      "rfc_prov":rfc_prov
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_actualizarfcproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   actualizaIdTaxProv(token_proveedor:any,tax_id_prov:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"tax_id_prov":tax_id_prov});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_actualizaidtaxproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_proveedor":token_proveedor,
+      "tax_id_prov":tax_id_prov
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_actualizaidtaxproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   actualizaGeneralesPF(
-    token_proveedor:any,paternoPersonales:any,maternoPersonales:any,nombrePersonales:any,
-    nombreComPersonales:any,curpTaxPersonales:any,selectPaisPersonales:any,sitWebPersonales:any
-    ):Observable<any>{
+    token_proveedor:any,
+    paternoPersonales:any,
+    maternoPersonales:any,
+    nombrePersonales:any,
+    nombreComPersonales:any,
+    curpTaxPersonales:any,
+    selectPaisPersonales:any,
+    sitWebPersonales:any
+  ):Observable<any>{
+    let data = {
+      "token_proveedor":token_proveedor,
+      "paternoPersonales":paternoPersonales,
+      "maternoPersonales":maternoPersonales,
+      "nombrePersonales":nombrePersonales,
+      "nombreComPersonales":nombreComPersonales,
+      "curpTaxPersonales":curpTaxPersonales,
+      "selectPaisPersonales":selectPaisPersonales,
+      "sitWebPersonales":sitWebPersonales
+    };
 
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),
-      "token_proveedor":token_proveedor,"paternoPersonales":paternoPersonales,"maternoPersonales":maternoPersonales,
-      "nombrePersonales":nombrePersonales,"nombreComPersonales":nombreComPersonales,"curpTaxPersonales":curpTaxPersonales,
-      "selectPaisPersonales":selectPaisPersonales,"sitWebPersonales":sitWebPersonales
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_actualizageneralespfproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    return this._httpClient.post(this.url+'egresos_catalogos_actualizageneralespfproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
-  actualizaGeneralesPM(token_proveedor:any,empresaPersonales:any,
-    nombreComPersonales:any,curpTaxPersonales:any,selectPaisPersonales:any,sitWebPersonales:any
-    ):Observable<any>{
+  actualizaGeneralesPM(
+    token_proveedor:any,
+    empresaPersonales:any,
+    nombreComPersonales:any,
+    curpTaxPersonales:any,
+    selectPaisPersonales:any,
+    sitWebPersonales:any
+  ):Observable<any>{
+    let data = {
+      "token_proveedor":token_proveedor,
+      "empresaPersonales":empresaPersonales,
+      "nombreComPersonales":nombreComPersonales,
+      "curpTaxPersonales":curpTaxPersonales,
+      "selectPaisPersonales":selectPaisPersonales,
+      "sitWebPersonales":sitWebPersonales
+    };
 
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),
-      "token_proveedor":token_proveedor,"empresaPersonales":empresaPersonales,"nombreComPersonales":nombreComPersonales,"curpTaxPersonales":curpTaxPersonales,
-      "selectPaisPersonales":selectPaisPersonales,"sitWebPersonales":sitWebPersonales
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_actualizageneralespmproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    return this._httpClient.post(this.url+'egresos_catalogos_actualizageneralespmproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   actualizaRedes(token_proveedor:any,redes_sociales:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"redes_sociales":redes_sociales});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_actualizaredesproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"token_proveedor":token_proveedor,"redes_sociales":redes_sociales};
+    return this._httpClient.post(this.url+'egresos_catalogos_actualizaredesproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   deletePersonalProv(token_proveedor:any,token_personal:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"token_personal":token_personal});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_eliminapersonalproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"token_proveedor":token_proveedor,"token_personal":token_personal};
+    return this._httpClient.post(this.url+'egresos_catalogos_eliminapersonalproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   nuevoPersonalProv(token_proveedor:any,arrayContactoPersonalProvv_reg:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"list_contacto":arrayContactoPersonalProvv_reg});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_ingresapersonalproveedor',parametros, {headers: headers}).pipe(
+    let data = {"token_proveedor":token_proveedor,"list_contacto":arrayContactoPersonalProvv_reg};
+    return this._httpClient.post(this.url+'egresos_catalogos_ingresapersonalproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
+  }
+
+  actualizaContPersonal(
+    token_proveedor:any,
+    token_personal:any,
+    personal_cont_paterno:any,
+    personal_cont_materno:any,
+    personal_cont_nombre:any,
+    personal_cont_area:any,
+    personal_cont_cargo:any
+  ):Observable<any>{
+    let data = {
+      "token_proveedor":token_proveedor,
+      "token_personal":token_personal,
+      "personal_cont_paterno":personal_cont_paterno,
+      "personal_cont_materno":personal_cont_materno,
+      "personal_cont_nombre":personal_cont_nombre,
+      "personal_cont_area":personal_cont_area,
+      "personal_cont_cargo":personal_cont_cargo
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_actualizapersonalgeneralesproveedor',data).pipe(
       catchError(this.handlerError)
     ); // enviar las peticiones ajax
   }
 
-  actualizaContPersonal(token_proveedor:any,token_personal:any,personal_cont_paterno:any,personal_cont_materno:any,
-    personal_cont_nombre:any,personal_cont_area:any,personal_cont_cargo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"token_personal":token_personal,
-      "personal_cont_paterno":personal_cont_paterno,"personal_cont_materno":personal_cont_materno,
-      "personal_cont_nombre":personal_cont_nombre,"personal_cont_area":personal_cont_area,
-      "personal_cont_cargo":personal_cont_cargo});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_actualizapersonalgeneralesproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+  nuevoTelefonoPersonal(
+    token_proveedor:any,
+    token_personal:any,
+    personal_etiqueta:any,
+    personal_icon:any,
+    personal_telefono:any,
+    personal_extension:any
+  ):Observable<any>{
+    let data = {
+      "token_proveedor":token_proveedor,
+      "token_personal":token_personal,
+      "personal_etiqueta":personal_etiqueta,
+      "personal_icon":personal_icon,
+      "personal_telefono":personal_telefono,
+      "personal_extension":personal_extension
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_agregapersonaltelefonoproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
-  nuevoTelefonoPersonal(token_proveedor:any,token_personal:any,personal_etiqueta:any,
-    personal_icon:any,personal_telefono:any,personal_extension:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"token_personal":token_personal,
-      "personal_etiqueta":personal_etiqueta,"personal_icon":personal_icon,
-      "personal_telefono":personal_telefono,"personal_extension":personal_extension});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_agregapersonaltelefonoproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
-  }
-
-  actualizaTelefonoPersonal(token_proveedor:any,token_personal:any,token_telefono:any,personal_etiqueta:any,
-    personal_icon:any,personal_telefono:any,personal_extension:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,
-      "token_personal":token_personal,"token_telefono":token_telefono,"personal_etiqueta":personal_etiqueta,
-      "personal_icon":personal_icon,"personal_telefono":personal_telefono,"personal_extension":personal_extension});
-
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_actualizapersonaltelefonoproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+  actualizaTelefonoPersonal(
+    token_proveedor:any,
+    token_personal:any,
+    token_telefono:any,
+    personal_etiqueta:any,
+    personal_icon:any,
+    personal_telefono:any,
+    personal_extension:any
+  ):Observable<any>{
+    let data = {
+      "token_proveedor":token_proveedor,
+      "token_personal":token_personal,
+      "token_telefono":token_telefono,
+      "personal_etiqueta":personal_etiqueta,
+      "personal_icon":personal_icon,
+      "personal_telefono":personal_telefono,
+      "personal_extension":personal_extension
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_actualizapersonaltelefonoproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   eliminaTelefonoPersonal(token_proveedor:any,token_personal:any,token_telefono:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"token_personal":token_personal,
-      "token_telefono":token_telefono});
-
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_eliminapersonaltelefonoproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_proveedor":token_proveedor,
+      "token_personal":token_personal,
+      "token_telefono":token_telefono
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_eliminapersonaltelefonoproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   restartTelefonoPersonal(token_proveedor:any,token_personal:any,token_telefono:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"token_personal":token_personal,
-      "token_telefono":token_telefono});
-
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_restartpersonaltelefonoproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_proveedor":token_proveedor,
+      "token_personal":token_personal,
+      "token_telefono":token_telefono
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_restartpersonaltelefonoproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   eliminaPermTelefonoPersonal(token_proveedor:any,token_personal:any,token_telefono:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"token_personal":token_personal,
-      "token_telefono":token_telefono});
-
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_eliminapermpersonaltelefonoproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_proveedor":token_proveedor,
+      "token_personal":token_personal,
+      "token_telefono":token_telefono
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_eliminapermpersonaltelefonoproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   nuevoCorreoPersonal(token_proveedor:any,token_personal:any,personal_correo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"token_personal":token_personal,
-      "personal_correo":personal_correo});
-
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_agregapersonalemailproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_proveedor":token_proveedor,
+      "token_personal":token_personal,
+      "personal_correo":personal_correo
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_agregapersonalemailproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   actualizaCorreoPersonal(token_proveedor:any,token_personal:any,token_correo:any,personal_correo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"token_personal":token_personal,
-      "token_correo":token_correo,"personal_correo":personal_correo});
-
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_actualizapersonalemailproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_proveedor":token_proveedor,
+      "token_personal":token_personal,
+      "token_correo":token_correo,
+      "personal_correo":personal_correo
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_actualizapersonalemailproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   eliminaCorreoPersonal(token_proveedor:any,token_personal:any,token_correo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"token_personal":token_personal,
-      "token_correo":token_correo});
-
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_eliminapersonalemailproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_proveedor":token_proveedor,
+      "token_personal":token_personal,
+      "token_correo":token_correo
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_eliminapersonalemailproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   restartCorreoPersonal(token_proveedor:any,token_personal:any,token_correo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"token_personal":token_personal,
-      "token_correo":token_correo});
-
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_restartpersonalemailproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_proveedor":token_proveedor,
+      "token_personal":token_personal,
+      "token_correo":token_correo
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_restartpersonalemailproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   eliminaPermCorreoPersonal(token_proveedor:any,token_personal:any,token_correo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"token_personal":token_personal,
-      "token_correo":token_correo});
-
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_eliminapermpersonalemailproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_proveedor":token_proveedor,
+      "token_personal":token_personal,
+      "token_correo":token_correo
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_eliminapermpersonalemailproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   restartPersonalProv(token_proveedor:any,token_personal:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"token_personal":token_personal});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_eliminapersonalproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_proveedor":token_proveedor,
+      "token_personal":token_personal
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_eliminapersonalproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   restauraPersonalProv(token_proveedor:any,token_personal:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"token_personal":token_personal});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_restartpersonalproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_proveedor":token_proveedor,
+      "token_personal":token_personal
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_restartpersonalproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   deletePermPersonalProv(token_proveedor:any,token_personal:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_proveedor":token_proveedor,"token_personal":token_personal});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_deletepermanentepersonalproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_proveedor":token_proveedor,
+      "token_personal":token_personal
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_deletepermanentepersonalproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   updatecontanciafiscalsitload(token_proveedor:any,imagenAltaPdfFiscal:File):Observable<any>{
     const formData = new FormData();
+    formData.append('token_cat_proveedores',token_proveedor);
     formData.append('imagenAltaPdfFiscal',imagenAltaPdfFiscal,imagenAltaPdfFiscal.name);
-    formData.append('proveedor',JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_proveedor}));
     console.log(formData);
     return this._httpClient.post(this.url+'egresos_catalogos_updatecontanciafiscalsitload',formData).pipe(
       catchError(this.handlerError)
@@ -792,19 +753,18 @@ export class ProveedoresService {
   }
 
   updatecontanciafiscalsitbase64(token_proveedor:any,base64AltaPdfFiscal:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_proveedor,"base64AltaPdfFiscal":base64AltaPdfFiscal});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_updatecontanciafiscalsitbase64',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_cat_proveedores":token_proveedor,
+      "base64AltaPdfFiscal":base64AltaPdfFiscal
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_updatecontanciafiscalsitbase64',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   updatecumplimientoload(token_proveedor:any,imagenAltaPdfCumplimientoObFiscales:File):Observable<any>{
     const formData = new FormData();
+    formData.append('token_cat_proveedores',token_proveedor);
     formData.append('imagenAltaPdfCumplimientoObFiscales',imagenAltaPdfCumplimientoObFiscales,imagenAltaPdfCumplimientoObFiscales.name);
-    formData.append('proveedor',JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_proveedor}));
     console.log(formData);
     return this._httpClient.post(this.url+'egresos_catalogos_updatecumplimientoload',formData).pipe(
       catchError(this.handlerError)
@@ -812,13 +772,12 @@ export class ProveedoresService {
   }
 
   updatecumplimientobase64(token_proveedor:any,base64AltaPdfCumplimientoObFiscales:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_proveedor,"base64AltaPdfCumplimientoObFiscales":base64AltaPdfCumplimientoObFiscales});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_updatecumplimientobase64',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_cat_proveedores":token_proveedor,
+      "base64AltaPdfCumplimientoObFiscales":base64AltaPdfCumplimientoObFiscales
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_updatecumplimientobase64',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   updateCreditos(token_cat_proveedores:any,creditos:any,decideaceptcredito:any):Observable<any>{
@@ -832,37 +791,35 @@ export class ProveedoresService {
   }
 
   updateFormaPagoProveedor(token_cat_proveedores:any,formaPago:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"formaPago":formaPago});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_updateformapagoproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_cat_proveedores":token_cat_proveedores,
+      "formaPago":formaPago
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_updateformapagoproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   updateFormaPagoProveedorEstCuenta(token_cat_proveedores:any,imagenPerfilPdfEstCuenta:File,base64AltaPdfEstCuenta:any):Observable<any>{
     const formData = new FormData();
     console.log(imagenPerfilPdfEstCuenta);
+    formData.append('token_cat_proveedores',token_cat_proveedores);
     if (imagenPerfilPdfEstCuenta) {
       formData.append('imagenPerfilPdfEstCuenta',imagenPerfilPdfEstCuenta,imagenPerfilPdfEstCuenta.name);
     }
     formData.append('base64AltaPdfEstCuenta',base64AltaPdfEstCuenta);
-    formData.append('proveedor',JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores}));
     console.log(formData);
-    return this._httpClient.post(this.url+'egresos_catalogos_updateformapagoproveedor',formData).pipe(
+    return this._httpClient.post(this.url+'egresos_catalogos_updatefpagoproveedorestcuenta',formData).pipe(
       catchError(this.handlerError)
     );
   }
 
   updateFormaPagoProveedorClabeInterb(token_cat_proveedores:any,formaPago:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"formaPago":formaPago});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_updateclabeinterbpagoproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_cat_proveedores":token_cat_proveedores,
+      "formaPago":formaPago
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_updateclabeinterbpagoproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   registraNuevaUbicacionNac(token_cat_proveedores:any,arrayubicacionNacionalProvv_reg:any):Observable<any>{
@@ -876,25 +833,27 @@ export class ProveedoresService {
     ); // enviar las peticiones ajax
   }
 
-  registraNuevaUbicacionExt(token_cat_proveedores:any,pais:any,arrayubicacionExtranjeroProvv_reg:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,
-      "pais":pais,"arrayubicacionExtranjeroProvv_reg":arrayubicacionExtranjeroProvv_reg});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_registranuevaubicacionextranjeroproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+  registraNuevaUbicacionExt(
+    token_cat_proveedores:any,
+    pais:any,
+    arrayubicacionExtranjeroProvv_reg:any
+  ):Observable<any>{
+    let data = {
+      "token_cat_proveedores":token_cat_proveedores,
+      "pais":pais,
+      "arrayubicacionExtranjeroProvv_reg":arrayubicacionExtranjeroProvv_reg
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_registranuevaubicacionextranjeroproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   deleteUbicacion(token_cat_proveedores:any,token_direccion:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"token_direccion":token_direccion});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_deleteubicacionproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_cat_proveedores":token_cat_proveedores,
+      "token_direccion":token_direccion
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_deleteubicacionproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   updateUbicacionNac(token_cat_proveedores:any,dirUbicacion:any):Observable<any>{
@@ -908,79 +867,57 @@ export class ProveedoresService {
   }
 
   updateUbicacionExt(token_cat_proveedores:any,dirUbicacion:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"dirUbicacion":dirUbicacion});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_updateubicacionextranjeroproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_cat_proveedores":token_cat_proveedores,
+      "dirUbicacion":dirUbicacion
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_updateubicacionextranjeroproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   restaurarUbicacion(token_cat_proveedores:any,token_direccion:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"token_direccion":token_direccion});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_restaurarubicacionproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_cat_proveedores":token_cat_proveedores,
+      "token_direccion":token_direccion
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_restaurarubicacionproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   deletePermUbicacion(token_cat_proveedores:any,token_direccion:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"token_direccion":token_direccion});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_deletepermubicacionproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {
+      "token_cat_proveedores":token_cat_proveedores,
+      "token_direccion":token_direccion
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_deletepermubicacionproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   provEliminados():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_catalogoprovdel',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    return this._httpClient.post(this.url+'egresos_catalogos_catalogoprovdel',null)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   movetorecycleprov(token_proveedor:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_proveedor});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_deleteproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"token_cat_proveedores":token_proveedor};
+    return this._httpClient.post(this.url+'egresos_catalogos_deleteproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   reviveProveedor(token_proveedor:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_proveedor});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_restaurarproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"token_cat_proveedores":token_proveedor};
+    return this._httpClient.post(this.url+'egresos_catalogos_restaurarproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   remataProveedor(token_proveedor:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_proveedor});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_deletepermproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"token_cat_proveedores":token_proveedor};
+    return this._httpClient.post(this.url+'egresos_catalogos_deletepermproveedor',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   verificaExistsAllProveedor(radioProv:any,subtipoProv:any,rfc_generico:any,prov_rfc:any,id_tax:any,nombre:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/json'); //cabeceras
-    let json = {
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "radioProv":radioProv,
       "subtipoProv":subtipoProv,
       "rfc_generico":rfc_generico,
@@ -988,16 +925,11 @@ export class ProveedoresService {
       "id_tax":id_tax,
       "nombre":nombre
     };
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_one',json, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this._httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_one',data)
+    .pipe(catchError(this.handlerError));
   }
 
   verificaExistProveedorByRFC(prov_rfc:any):Observable<any>{
-    let json = JSON.stringify({"prov_rfc":prov_rfc});
-    console.log(json);
     let data = {"prov_rfc":prov_rfc};
     return this._httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_rfc',data).pipe(
       catchError(this.handlerError)
@@ -1264,9 +1196,7 @@ export class ProveedoresService {
     data_dipomex_cod_postal_colonia_vinculada:any,
     data_listnewdireccionNac:any
   ):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "rfc_generico":data_rfc_generico,
       "prov_rfc":data_rfc_real,
       "id_tax":data_id_tax,
@@ -1284,11 +1214,8 @@ export class ProveedoresService {
       "dipomex_cod_postal_cp":data_dipomex_cod_postal_cp,
       "dipomex_cod_postal_colonia_vinculada":data_dipomex_cod_postal_colonia_vinculada,
       "listnewdireccionNac":data_listnewdireccionNac
-      //"tkn_cod_postal":tkn_cod_postal
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedor_registro_modulos_externos',parametros, {headers: headers}).pipe(
+    };
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedor_registro_modulos_externos',data).pipe(
       catchError(this.handlerError)
     );
   }
@@ -1364,55 +1291,49 @@ export class ProveedoresService {
       formData.append("files_anexos[]", data_files_anexos[i]);
     }
 
-    let json_registro = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      //"rfc-registro-pf":varriablleRfc,
-      "rfc_generico":data_rfc_generico,
-      "prov_rfc":data_rfc_real,
-      "id_tax":data_id_tax,
-      "radioProv":data_tipoProv,
-      "subtipoProv":data_subtipoProv,
-      "name_prov":data_name_prov,
-      "habilitado_para_reembolsos":data_habilitado_para_reembolsos,
-      "email_para_reembolsos": data_habilitado_para_reembolsos ? data_email_para_reembolsos : '',
-      "info_comparativa": data_habilitado_para_reembolsos ? this.encryptor.santoEncryptCode(data_email_para_reembolsos) : '',
-      "comercial_nombre":data_nombre_comercial,
-      "curp":data_curp,
-      "paistoken":data_pais,
-      "sitio_web":data_sitWeb,
-      "redesSociales":data_redesSociales,
-      "tknRegimenFiscal":data_tknRegimenFiscal,
-      "cuenta_contable":data_cuenta_contable,
+    formData.append('rfc_generico',data_rfc_generico);
+    formData.append('prov_rfc',data_rfc_real);
+    formData.append('id_tax',data_id_tax);
+    formData.append('radioProv',data_tipoProv);
+    formData.append('subtipoProv',data_subtipoProv);
+    formData.append('name_prov',data_name_prov);
+    formData.append('habilitado_para_reembolsos',data_habilitado_para_reembolsos);
+    formData.append('email_para_reembolsos',data_habilitado_para_reembolsos ? data_email_para_reembolsos : '');
+    formData.append('info_comparativa',data_habilitado_para_reembolsos ? this.encryptor.santoEncryptCode(data_email_para_reembolsos) : '');
+    formData.append('comercial_nombre',data_nombre_comercial);
+    formData.append('curp',data_curp);
+    formData.append('paistoken',data_pais);
+    formData.append('sitio_web',data_sitWeb);
+    formData.append('redesSociales',data_redesSociales);
+    formData.append('tknRegimenFiscal',data_tknRegimenFiscal);
+    formData.append('cuenta_contable',data_cuenta_contable);
 
-      "decideinfocontacto":data_decideinfocontacto,
-      "arrayContactoPersonalProvv_reg":data_arrayContactoPersonalProvv_reg,
+    formData.append('decideinfocontacto',data_decideinfocontacto);
+    formData.append('arrayContactoPersonalProvv_reg',data_arrayContactoPersonalProvv_reg);
 
-      "tiene_docs_fiscales":data_tiene_docs_fiscales,
-      "valnoCargaDocsFiscalesRazon":data_valnoCargaDocsFiscalesRazon,
-      "aceptaCredito":data_decideaceptcredito,
-      "txtMoneda":data_token_moneda,
-      "txtlimiteCredito":data_limite_credito,
-      "txtdiaspagoCredit":data_dias_pago_credito,
-      "selectComienzaPagoProv":data_comienzacomputo_credito,
+    formData.append('tiene_docs_fiscales',data_tiene_docs_fiscales);
+    formData.append('valnoCargaDocsFiscalesRazon',data_valnoCargaDocsFiscalesRazon);
+    formData.append('aceptaCredito',data_decideaceptcredito);
+    formData.append('txtMoneda',data_token_moneda);
+    formData.append('txtlimiteCredito',data_limite_credito);
+    formData.append('txtdiaspagoCredit',data_dias_pago_credito);
+    formData.append('selectComienzaPagoProv',data_comienzacomputo_credito);
       
-      "decideformapago":data_decideformapago,
-      "formaPagoAltaProv":data_token_forma_pago,
-      "tipoReferenciaPago":data_tipoReferenciaPago,
-      "clabeIntBanc":data_clabeInterbancariaBanco,
+    formData.append('decideformapago',data_decideformapago);
+    formData.append('formaPagoAltaProv',data_token_forma_pago);
+    formData.append('tipoReferenciaPago',data_tipoReferenciaPago);
+    formData.append('clabeIntBanc',data_clabeInterbancariaBanco);
 
-      "receptFactura":data_receptFactura,
-      "classRecibeArtPago":data_classRecibeArtPago,
-      "cod_postal":data_cod_postal,
-      "dipomex_cod_postal_estado":data_dipomex_cod_postal_estado,
-      "dipomex_cod_postal_municipio":data_dipomex_cod_postal_municipio,
-      "dipomex_cod_postal_cp":data_dipomex_cod_postal_cp,
-      "dipomex_cod_postal_colonia_vinculada":data_dipomex_cod_postal_colonia_vinculada,
-      "listnewdireccionNac":data_listnewdireccionNac
-    });
+    formData.append('receptFactura',data_receptFactura);
+    formData.append('classRecibeArtPago',data_classRecibeArtPago);
+    formData.append('cod_postal',data_cod_postal);
+    formData.append('dipomex_cod_postal_estado',data_dipomex_cod_postal_estado);
+    formData.append('dipomex_cod_postal_municipio',data_dipomex_cod_postal_municipio);
+    formData.append('dipomex_cod_postal_cp',data_dipomex_cod_postal_cp);
+    formData.append('dipomex_cod_postal_colonia_vinculada',data_dipomex_cod_postal_colonia_vinculada);
+    formData.append('listnewdireccionNac',data_listnewdireccionNac);
 
     console.log(data_name_prov)
-    console.log(json_registro);
-    formData.append('proveedor',json_registro);
     console.log(formData);
     return this._httpClient.post(this.url+'egresos_catalogos_egresos_registraproveedor',formData).pipe(
       catchError(this.handlerError)
@@ -1504,23 +1425,15 @@ export class ProveedoresService {
   }
 
   listarSaldosProveedor(token_cat_proveedores:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_saldos_catalogo',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_cat_proveedores":token_cat_proveedores};
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_saldos_catalogo',data)
+    .pipe(catchError(this.handlerError));
   }
 
   listarSaldosDisponiblesProveedor(token_cat_proveedores:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_saldos_disponible',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_cat_proveedores":token_cat_proveedores};
+    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_saldos_disponible',data)
+    .pipe(catchError(this.handlerError));
   }
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){

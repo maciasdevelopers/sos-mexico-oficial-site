@@ -21,7 +21,7 @@
   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
     <label for="estMovFinanProveedor" class="activeInput">{{'Receptor' | translate}}</label>
     <p-select [options]="catalogoProveedores" id="estMovFinanProveedor" name="estMovFinanProveedor" [(ngModel)]="objectProveedor" optionLabel="nombre_comercial" [filter]="true" [showClear]="true" 
-      appendTo="body" filterBy="folio,nombre,nombre_comercial" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectProveedor($event.value);">
+      appendTo="body" filterBy="folio,nombre,nombre_comercial" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectAsimilado($event.value);">
       <ng-template #selectedItem let-scbnk>
         <div class="flex items-center gap-2">
           @if (scbnk.nombre_comercial != '') {
@@ -41,6 +41,26 @@
         </div>
       </ng-template>
     </p-select>
+    <div class="col-12 explain">
+      <h6 class="title">Rfc</h6>
+      <h6 class="content">{{asimilado_rfc}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">Nombre</h6>
+      <h6 class="content">{{asimilado_nombre}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">UsoCFDI</h6>
+      <h6 class="content">CN01</h6>
+    </div> 
+    <div class="col-12 explain">
+      <h6 class="title">Regimen Fiscal</h6>
+      <h6 class="content">{{asimilado_regimen_fiscal}}</h6>
+    </div> 
+    <div class="col-12 explain">
+      <h6 class="title">DomicilioFiscalReceptor</h6>
+      <h6 class="content">56730</h6>
+    </div>
   </div>
   <p-divider />
   <p-table [value]="asimilado_arreglo_vacio" dataKey="id" [paginator]="true" [rows]="10"

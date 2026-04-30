@@ -46,6 +46,12 @@ export class NuevoReporteAsimilados implements OnInit {
   public viewNewAsimiladoForm: boolean = true;
   asimilado_arreglo_vacio:any = [];
 
+  public asimilado_fecha_contabilizacion: string = "";
+  public asimilado_token: string = "";
+  public asimilado_rfc: string = "---";
+  public asimilado_nombre: string = "---";
+  public asimilado_regimen_fiscal: string = "---";
+
   catalogoProveedores:any = [];
   objectProveedor = null;
   catalogo_monedas_api: any = [];
@@ -175,15 +181,18 @@ export class NuevoReporteAsimilados implements OnInit {
 
   select_fecha_contabilizacion(event:any): void {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
-    //this.nomina_fecha_contabilizacion = validacion ? event.value : '';
+    this.asimilado_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    //console.log(this.nomina_fecha_contabilizacion);
+    console.log(this.asimilado_fecha_contabilizacion);
   }
 
-  selectProveedor(prov_data:any){
+  selectAsimilado(prov_data:any){
     var estMovFinanProveedor = document.getElementById("estMovFinanProveedor");
     const prv = this.catalogoProveedores.find((row: any) => row.token_cat_proveedores === prov_data.token_cat_proveedores);
-    //this.token_proveedor = typeof prv !== 'undefined' ? prv.token_cat_proveedores : '';
+    this.asimilado_token = typeof prv !== 'undefined' ? prv.token_cat_proveedores : '';
+    this.asimilado_rfc = typeof prv !== 'undefined' ? prv.rfc_prov : '';
+    this.asimilado_nombre = typeof prv !== 'undefined' ? prv.nombre : '';
+    this.asimilado_regimen_fiscal = typeof prv !== 'undefined' ? prv.regimen_fiscal_descripcion : '';
     typeof prv !== 'undefined' ? this.validator.correctoSelectBrowser(estMovFinanProveedor) : this.validator.errorSelectBrowser(estMovFinanProveedor);
   }
 
