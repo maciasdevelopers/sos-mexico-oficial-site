@@ -49,93 +49,131 @@
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
-                <p-table #nomiReps [value]="list_asimilados_reportes" showGridlines [resizableColumns]="true"
+                <p-table #asimReps [value]="list_asimilados_reportes" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
                   [globalFilterFields]="['folio_interior','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">
                   <ng-template #caption>
-                    <div class="flex">
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicador_asim_rep_list == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_asimilados_reportes('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicador_asim_rep_list == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_asimilados_reportes('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicador_asim_rep_list == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_asimilados_reportes('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicador_asim_rep_list == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_asimilados_reportes('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropAsimRepRangos" class="btn btn_extend" [ngClass]="indicador_asim_rep_list == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropAsimRepRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="asim_rep_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="asim_rep_otras_fechas" name="asim_rep_otras_fechas" [(ngModel)]="rangoPeriodoDeclaListIsn" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_asimilados_reportes('otras_fechas');" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicador_asim_rep_list == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_asimilados_reportes('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                        <input pInputText type="text" (input)="nomiReps.filterGlobal($event.target.value, 'contains')"
+                        <input pInputText type="text" (input)="asimReps.filterGlobal($event.target.value, 'contains')"
                           placeholder="{{'bus_car' | translate}}" />
                       </p-iconfield>
                     </div>
                   </ng-template>
                   <ng-template #header>
                     <tr>
-                      <th rowspan="2" pResizableColumn pSortableColumn="folio_interior">folio&nbsp;<p-sortIcon
-                          field="folio_interior" /></th>
-                      <th rowspan="2" pResizableColumn pSortableColumn="nomina_numero">N&uacute;mero de
-                        n&oacute;mina&nbsp;<p-sortIcon field="nomina_numero" /></th>
-                      <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago (Efectivo)</th>
-                      <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago (Especie)</th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="asim_folio">folio&nbsp;<p-sortIcon field="asim_folio" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="asim_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="asim_fecha_contabilizacion" /></th>
+                      <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
+                      <th rowspan="2"><i class="fa-solid fa-file-code"></i>&nbsp;Factura CFDI (XML)</th>
+                      <th rowspan="2"><i class="fa-solid fa-file-pdf"></i>&nbsp;Factura CFDI (PDF)</th>
                       <th rowspan="2" class="ultimo"></th>
                       <th rowspan="2" class="ultimo"></th>
                     </tr>
                     <tr>
-                      <th pResizableColumn pSortableColumn="nomina_reporte_efectivo">reporte total&nbsp;<p-sortIcon
-                          field="nomina_reporte_efectivo" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_pago_efectivo">pagado&nbsp;<p-sortIcon
-                          field="nomina_pago_efectivo" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_saldo_efectivo">Saldo&nbsp;<p-sortIcon
-                          field="nomina_saldo_efectivo" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_efectivo_ord_pago_folio">Orden de
-                        pago&nbsp;<p-sortIcon field="nomina_efectivo_ord_pago_folio" /></th>
-                      <th class="ultimo"></th>
-
-                      <th pResizableColumn pSortableColumn="nomina_reporte_especie">reporte total&nbsp;<p-sortIcon
-                          field="nomina_reporte_especie" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_pago_especie">pagado&nbsp;<p-sortIcon
-                          field="nomina_pago_especie" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_saldo_especie">Saldo&nbsp;<p-sortIcon
-                          field="nomina_saldo_especie" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_especie_ord_pago_folio">Orden de
-                        pago&nbsp;<p-sortIcon field="nomina_especie_ord_pago_folio" /></th>
+                      <th pResizableColumn pSortableColumn="nomina_reporte_efectivo">reporte total&nbsp;<p-sortIcon field="nomina_reporte_efectivo" /></th>
+                      <th pResizableColumn pSortableColumn="nomina_pago_efectivo">pagado&nbsp;<p-sortIcon field="nomina_pago_efectivo" /></th>
+                      <th pResizableColumn pSortableColumn="nomina_saldo_efectivo">Saldo&nbsp;<p-sortIcon field="nomina_saldo_efectivo" /></th>
+                      <th pResizableColumn pSortableColumn="nomina_efectivo_ord_pago_folio">Orden de pago&nbsp;<p-sortIcon field="nomina_efectivo_ord_pago_folio" /></th>
                       <th class="ultimo"></th>
                     </tr>
                   </ng-template>
-                  <ng-template #body let-nom>
+                  <ng-template #body let-asim_row>
                     <tr>
-                      <td>{{nom.folio_interior}}</td>
-                      <td>{{nom.nomina_numero}}</td>
-                      <td class="td_importes">{{nom.nomina_reporte_efectivo}}</td>
-                      <td class="td_importes">{{nom.nomina_pago_efectivo}}</td>
-                      <td class="td_importes">{{nom.nomina_saldo_efectivo}}</td>
-                      <td>{{nom.nomina_efectivo_ord_pago_folio}}</td>
+                      <td>{{asim_row.asim_folio}}</td>
+                      <td>{{asim_row.asim_fecha_contabilizacion}}</td>
+                      <td class="td_importes">{{asim_row.asim_total_a_pagar}}</td>
+                      <td class="td_importes">{{asim_row.asim_pago}}</td>
+                      <td class="td_importes">{{asim_row.asim_saldo}}</td>
+                      <td>{{asim_row.asim_ord_pago_folio}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-success rounded-3"
-                          [ngClass]="nom.nomina_efectivo_ord_pago_token == '' ? 'disabled' : ''"
-                          [attr.disabled]="nom.nomina_efectivo_ord_pago_token == '' ? true : null"
-                          [attr.aria-disabled]="nom.nomina_efectivo_ord_pago_token == '' ? true : null"
-                          (click)="nom.nomina_efectivo_ord_pago_token != '' && verNominaEfectivoSeguimientoOrdenPago(nom.token_nominas_periodos,nom.nomina_efectivo_ord_pago_token);">
+                          [ngClass]="asim_row.asim_ord_pago_token == '' ? 'disabled' : ''"
+                          [attr.disabled]="asim_row.asim_ord_pago_token == '' ? true : null"
+                          [attr.aria-disabled]="asim_row.asim_ord_pago_token == '' ? true : null"
+                          (click)="asim_row.asim_ord_pago_token != '' && verReporteSeguimientoOrdenPago(asim_row.token_nominas_periodos,asim_row.asim_ord_pago_token);">
                           <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
                         </a>
                       </td>
-                      <td class="td_importes">{{nom.nomina_reporte_especie}}</td>
-                      <td class="td_importes">{{nom.nomina_pago_especie}}</td>
-                      <td class="td_importes">{{nom.nomina_saldo_especie}}</td>
-                      <td>{{nom.nomina_especie_ord_pago_folio}}</td>
-                      <td class="ultimo">
-                        <a class="btn btn_extend text-bg-success rounded-3"
-                          [ngClass]="nom.nomina_especie_ord_pago_token == '' ? 'disabled' : ''"
-                          [attr.disabled]="nom.nomina_especie_ord_pago_token == '' ? true : null"
-                          [attr.aria-disabled]="nom.nomina_especie_ord_pago_token == '' ? true : null"
-                          (click)="nom.nomina_especie_ord_pago_token != '' && verNominaEspecieSeguimientoOrdenPago(nom.token_nominas_periodos,nom.nomina_especie_ord_pago_token);">
-                          <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
-                        </a>
+                      <td>
+                        @if (asim_row.asim_factura_doc_xml != null) {
+                          <a class="btn btn_extend text-bg-primary rounded-4" target="_blank"
+                            [ngClass]="asim_row.asim_factura_doc_xml == '' ? 'disabled' : ''"
+                            [attr.disabled]="asim_row.asim_factura_doc_xml == '' ? true : null"
+                            [attr.aria-disabled]="asim_row.asim_factura_doc_xml == '' ? true : null" [href]="asim_row.asim_url_doc_xml">
+                            <i class="fa-solid fa-code"></i>&nbsp;{{asim_row.asim_factura_doc_xml}}
+                          </a>
+                        } @else {
+                          <div class="mb-3" style="margin: 0!important;">
+                            <input class="form-control" [ngClass]="!asim_row.asim_habilita_carga_docs ? 'disabled' : ''"
+                              [attr.disabled]="!asim_row.asim_habilita_carga_docs ? true : null"
+                              [attr.aria-disabled]="!asim_row.asim_habilita_carga_docs ? true : null" type="file" id="facturaxml"
+                              placeholder="XML" accept=".xml" style="padding: 0;line-height: 30px;width: 100%!important;"
+                              (change)="cargaXmlISN(asim_row.token_reporte_asim,$event,$event.target);">
+                          </div>
+                        }
                       </td>
-                      <td class="ultimo">
-                        <a class="btn btn_extend bg-blue-600" (click)="verNominaDesglose(nom.token_nominas_periodos);">
-                          <i class="fa-solid fa-folder-open"></i>&nbsp;desglosar n&oacute;mina
+                      <td>
+                        @if (asim_row.asim_factura_doc_pdf != null) {
+                          <a class="btn btn_extend text-bg-danger rounded-3" target="_blank"
+                            [ngClass]="asim_row.asim_factura_doc_pdf == '' ? 'disabled' : ''"
+                            [attr.disabled]="asim_row.asim_factura_doc_pdf == '' ? true : null"
+                            [attr.aria-disabled]="asim_row.asim_factura_doc_pdf == '' ? true : null" [href]="asim_row.asim_url_doc_pdf">
+                            <i class="fa-solid fa-file-pdf"></i>&nbsp;{{asim_row.asim_factura_doc_pdf}}
+                          </a>
+                        } @else {
+                          <div class="mb-3" style="margin: 0!important;">
+                            <input class="form-control" type="file" name="facturaCompraPdf" id="facturapdf" accept=".pdf"
+                              placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;"
+                              [ngClass]="!asim_row.asim_habilita_carga_docs || asim_row.asim_valida_xml == '' || asim_row.asim_valida_xml == 'errorXml' ? 'disabled' : ''"
+                              [attr.disabled]="!asim_row.asim_habilita_carga_docs || asim_row.asim_valida_xml == '' || asim_row.asim_valida_xml == 'errorXml' ? true : null"
+                              [attr.aria-disabled]="!asim_row.asim_habilita_carga_docs || asim_row.asim_valida_xml == '' || asim_row.asim_valida_xml == 'errorXml' ? true : null"
+                              (change)="asim_row.asim_valida_xml != '' && asim_row.asim_valida_xml == 'validoXml' && escanPdfISN(asim_row.token_reporte_asim,$event,$event.target);">
+                          </div>
+                        }
+                      </td>
+                      <td>
+                        <a class="btn btn_extend text-bg-success rounded-3"
+                          [ngClass]="!validaTrabCFDILoaded(asim_row.token_reporte_asim) ? 'disabled' : ''"
+                          [attr.disabled]="!validaTrabCFDILoaded(asim_row.token_reporte_asim) ? true : null"
+                          [attr.aria-disabled]="!validaTrabCFDILoaded(asim_row.token_reporte_asim) ? true : null"
+                          (click)="validaTrabCFDILoaded(asim_row.token_reporte_asim) && cargaISNCFDIS(asim_row.token_reporte_asim);">
+                          <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
                         </a>
                       </td>
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-danger rounded-3"
-                          [ngClass]="nom.vinculacion_a_pagos ? 'disabled' : ''"
-                          [attr.disabled]="nom.vinculacion_a_pagos ? true : null"
-                          [attr.aria-disabled]="nom.vinculacion_a_pagos ? true : null"
-                          (click)="!nom.vinculacion_a_pagos && deleteNomina(nom.token_nominas_periodos);">
+                          [ngClass]="asim_row.puede_eliminar ? 'disabled' : ''"
+                          [attr.disabled]="asim_row.puede_eliminar ? true : null"
+                          [attr.aria-disabled]="asim_row.puede_eliminar ? true : null"
+                          (click)="!asim_row.puede_eliminar && deleteAsimReporte(asim_row.token_nominas_periodos);">
                           <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
                         </a>
                       </td>

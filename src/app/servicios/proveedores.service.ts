@@ -1227,7 +1227,7 @@ export class ProveedoresService {
     data_tipoProv:any,
     data_subtipoProv:any,
     data_name_prov:any,
-    data_habilitado_para_reembolsos:any,
+    data_habilitado_para_reembolsos:boolean,
     data_email_para_reembolsos:any,
 
     data_nombre_comercial:any,
@@ -1297,7 +1297,7 @@ export class ProveedoresService {
     formData.append('radioProv',data_tipoProv);
     formData.append('subtipoProv',data_subtipoProv);
     formData.append('name_prov',data_name_prov);
-    formData.append('habilitado_para_reembolsos',data_habilitado_para_reembolsos);
+    formData.append('habilitado_para_reembolsos',data_habilitado_para_reembolsos ? 'true' : 'false');
     formData.append('email_para_reembolsos',data_habilitado_para_reembolsos ? data_email_para_reembolsos : '');
     formData.append('info_comparativa',data_habilitado_para_reembolsos ? this.encryptor.santoEncryptCode(data_email_para_reembolsos) : '');
     formData.append('comercial_nombre',data_nombre_comercial);
@@ -1308,24 +1308,24 @@ export class ProveedoresService {
     formData.append('tknRegimenFiscal',data_tknRegimenFiscal);
     formData.append('cuenta_contable',data_cuenta_contable);
 
-    formData.append('decideinfocontacto',data_decideinfocontacto);
+    formData.append('decideinfocontacto',data_decideinfocontacto ? 'true' : 'false');
     formData.append('arrayContactoPersonalProvv_reg',data_arrayContactoPersonalProvv_reg);
 
-    formData.append('tiene_docs_fiscales',data_tiene_docs_fiscales);
+    formData.append('tiene_docs_fiscales',data_tiene_docs_fiscales ? 'true' : 'false');
     formData.append('valnoCargaDocsFiscalesRazon',data_valnoCargaDocsFiscalesRazon);
-    formData.append('aceptaCredito',data_decideaceptcredito);
+    formData.append('aceptaCredito',data_decideaceptcredito ? 'true' : 'false');
     formData.append('txtMoneda',data_token_moneda);
     formData.append('txtlimiteCredito',data_limite_credito);
     formData.append('txtdiaspagoCredit',data_dias_pago_credito);
     formData.append('selectComienzaPagoProv',data_comienzacomputo_credito);
       
-    formData.append('decideformapago',data_decideformapago);
+    formData.append('decideformapago',data_decideformapago ? 'true' : 'false');
     formData.append('formaPagoAltaProv',data_token_forma_pago);
     formData.append('tipoReferenciaPago',data_tipoReferenciaPago);
     formData.append('clabeIntBanc',data_clabeInterbancariaBanco);
 
-    formData.append('receptFactura',data_receptFactura);
-    formData.append('classRecibeArtPago',data_classRecibeArtPago);
+    formData.append('receptFactura',data_receptFactura ? 'true' : 'false');
+    formData.append('classRecibeArtPago',data_classRecibeArtPago ? 'true' : 'false');
     formData.append('cod_postal',data_cod_postal);
     formData.append('dipomex_cod_postal_estado',data_dipomex_cod_postal_estado);
     formData.append('dipomex_cod_postal_municipio',data_dipomex_cod_postal_municipio);

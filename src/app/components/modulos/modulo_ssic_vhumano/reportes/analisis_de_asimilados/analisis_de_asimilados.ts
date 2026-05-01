@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
@@ -53,6 +53,8 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   public asimilados_totales: nominaTotalesModelo;
 
   list_asimilados_reportes: any = [];
+  indicador_asim_rep_list:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoDeclaListIsn: Date[] | undefined;
   searchPagoGeneral: any = [];
   search_pagos_done: any = [];
   public ver_asimilados_seguimiento_pagos: boolean = false;
@@ -102,6 +104,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     private cfdiServ: CFDIService,
     private sessionContext: SessionContextService,
     private _monedasServ: MonedasService,
+    private cd: ChangeDetectorRef,
     private servXlsx: DescargaExcel
   ){
     this.translate.setDefaultLang('en');
@@ -112,7 +115,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
 
   ngOnInit(): void {
     this.getRespuestaAsimiladosRegistro();
-    this.listando_asimilados_reportes();
+    this.ver_asimilados_reportes('hoy');
     this.listando_reportes_deleted_de_asimilados();
     this.monedasCatalogoApi();
     this.asimilados_busqueda_filtro = [
@@ -185,21 +188,62 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   }
 
   listando_asimilados_reportes() {
-    this.asimService.catalogo_reportes_asimilados().subscribe(
-      response => {
-        console.log(response.status);
-        if (response.status == 'success') {
-          this.list_asimilados_reportes = response.asimilados;
-          console.log(this.list_asimilados_reportes);
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    )
+    this.ver_asimilados_reportes(this.indicador_asim_rep_list);
   }
 
-  verNominaEfectivoSeguimientoOrdenPago(token_nominas_periodos: any, nomina_efectivo_ord_pago_token: any) {
+  ver_asimilados_reportes(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
+    this.indicador_asim_rep_list = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var asim_rep_otras_fechas = document.getElementById("asim_rep_otras_fechas");
+      if (this.rangoPeriodoDeclaListIsn && this.rangoPeriodoDeclaListIsn.length === 2) {
+        const dateInicio = this.rangoPeriodoDeclaListIsn[0];
+        const dateFin = this.rangoPeriodoDeclaListIsn[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(asim_rep_otras_fechas);
+          } else {
+            this.validator.errorInputRow(asim_rep_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(asim_rep_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(asim_rep_otras_fechas);
+        return;
+      }
+    }
+    
+    this.asimService.catalogo_reportes_asimilados(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaDecIsnList(response),
+      error: (err) => this.manejarErrorDecIsnList(err)
+    });
+  }
+
+  private procesarRespuestaDecIsnList(response: any) {
+    if (response.status === 'success') {
+      this.list_asimilados_reportes = response.reportes;
+      console.log(this.list_asimilados_reportes);
+      this.cd.detectChanges();
+    } else {
+      this.list_asimilados_reportes = [];
+    }
+  }
+
+  private manejarErrorDecIsnList(error: any) {
+    console.error('Error al cargar reportes de asimilados:', error);
+    this.list_asimilados_reportes = [];
+  }
+
+  verReporteSeguimientoOrdenPago(token_nominas_periodos: any, nomina_efectivo_ord_pago_token: any) {
     this.ver_asimilados_seguimiento_pagos = true;
     //this.asimService.nominaEfectivoSeguimientoOrdenPago(token_nominas_periodos, nomina_efectivo_ord_pago_token).subscribe(
     //  response => {
@@ -373,39 +417,34 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   listando_reportes_eliminados_asimilados() {
   }
 
-  cargaXmlDispersion(token_nomina_recibo: string, e: any, objeto: any): void {
+  cargaXmlISN(token_reporte_asim: string, e: any, objeto: any): void {
     const doc_xml = objeto.files[0];
     console.log(doc_xml.type);
     const validacion_xml = doc_xml.size <= 2000000 && doc_xml.type == 'text/xml';
     this.imagenEvidenciaXml = validacion_xml ? doc_xml : null;
-    validacion_xml ? this.lecturaInternaXML(token_nomina_recibo, objeto) : this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'CFDI es inválido.' });
+    validacion_xml ? this.lecturaInternaXML(token_reporte_asim, objeto) : this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'CFDI es inválido.' });
   }
 
   limpiaXMLData() {
-    //this.resultXml = '';
     //cfdi:Comprobante
-    //this.dataCFDI_comprobante = [];
-    //cfdi:Comprobante//cfdi:CfdiRelacionados
-    //this.dataCFDIRelacionados = [];
+    //this.isnCfdiComprobante = [];
     //cfdi:Comprobante//cfdi:Emisor
     //this.dataCFDI_emisor_Rfc = '';
-    //this.dataCFDIEmisor = [];
+    //this.isnCfdiEmisor = [];
     //cfdi:Comprobante//cfdi:Receptor
-    //this.dataCFDIReceptor = [];
     //this.dataCFDI_receptor_Rfc = '';
+    //this.isnCfdiReceptor = [];
     //cfdi:Comprobante//cfdi:Conceptos
-    //this.dataCFDI_conceptos = [];
+    //this.isnCfdiConceptos = [];
     //cfdi:Comprobante//cfdi:Complemento//t:TimbreFiscalDigital
-    //this.dataCFDIComplemento = [];
+    //this.isnCfdiComplemento = [];
     //this.dataCFDI_complemento_UUID = '';
     //this.dataCFDI_complemento_SelloCFD = '';
-    //cfdi:Comprobante//cfdi:Complemento//t:TimbreFiscalDigital//nomina12:Nomina
-    //this.dataCFDI_nomina = [];
   }
 
-  lecturaInternaXML(token_nomina_recibo: string, objeto: any) {
-    const desg = this.asimilados_desglose_dispersion.find((row: any) => row.token_nomina_recibo === token_nomina_recibo);
-    desg.nomina_cfdi_comprobante = [];
+  lecturaInternaXML(token_reporte_asim: string, objeto: any) {
+    const isn_data = this.list_asimilados_reportes.find((row: any) => row.token_reporte_asim === token_reporte_asim);
+    //this.isnCfdiComprobante = [];
     console.log("lectura comienza");
     this.limpiaXMLData();
     if (this.imagenEvidenciaXml) {
@@ -430,69 +469,65 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
           const complemento_UUID = this.cfdiServ.obtenComplementoUUID(childNodes.getNodesByName("cfdi:Complemento")).toString();
           const complemento_SelloCFD = this.cfdiServ.obtenComplementoSelloCFD(childNodes.getNodesByName("cfdi:Complemento")).toString();
 
-          const rfc_emp_nomina_emisor = this.sessionContext.empresa_data?.rfc_emp || "";
-          const company_emp_nomina_emisor = this.sessionContext.empresa_data?.company_name_large || "";
+          const rfc_emp_nomina_receptor = this.sessionContext.empresa_data?.rfc_emp || "";
+          const company_emp_nomina_receptor = this.sessionContext.empresa_data?.company_name_large || "";
 
-          const valida_cion_emisor_rfc = emisor_Rfc.toLowerCase() === rfc_emp_nomina_emisor.toLowerCase();
+          const valida_cion_emisor_rfc = emisor_Rfc.toLowerCase() === isn_data.nomi_imp_estado_rfc.toLowerCase();
 
-          const valida_cion_receptor_Rfc = receptor_Rfc.toLowerCase() === desg.nomina_empleado_rfc.toLowerCase();
+          const valida_cion_receptor_Rfc = receptor_Rfc.toLowerCase() === rfc_emp_nomina_receptor.toLowerCase();
           console.log("valida_cion_receptor_Rfc " + receptor_Rfc);
 
-          const fechaInicialPago = this.cfdiServ.obtenComplementoFechaInicialPago(childNodes.getNodesByName("cfdi:Complemento")).toString();
-          const fechaFinalPago = this.cfdiServ.obtenComplementoFechaFinalPago(childNodes.getNodesByName("cfdi:Complemento")).toString();
-          const valida_cion_periodo = desg.nomina_periodo_fecha_inicio === fechaInicialPago && desg.nomina_periodo_fecha_fin === fechaFinalPago;
-          console.log(desg.nomina_periodo_fecha_inicio);
-          const valida_cion_UUID = complemento_UUID && receptor_Rfc && receptor_Rfc && xmlNode.getAttribute('Total');
+          const valida_cion_UUID = complemento_UUID && emisor_Rfc && receptor_Rfc && xmlNode.getAttribute('Total');
 
-          if (valida_cion_emisor_rfc && valida_cion_receptor_Rfc && valida_cion_periodo && valida_cion_UUID) {
+          if (valida_cion_emisor_rfc && valida_cion_receptor_Rfc && valida_cion_UUID) { //valida_cion_periodo && 
             const total = parseFloat(xmlNode.getAttribute('Total')).toFixed(6);
 
-            this.cfdiServ.validaEstadoCFDINominas(complemento_UUID, emisor_Rfc, receptor_Rfc, total).subscribe(
+            this.cfdiServ.validaEstadoCFDIISN(complemento_UUID, emisor_Rfc, receptor_Rfc, total).subscribe(
               response => {
-                if (response.status == 'success' && response.estado == 'Vigente' && xmlNode.getAttribute('TipoDeComprobante') == "N") {
+                if (response.status == 'success' && response.estado == 'Vigente' && xmlNode.getAttribute('TipoDeComprobante') == "I") {
                   if (!response.encontrado) {
                     this.validator.correctoInputRow(objeto);
                     this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: 'CFDI es correcto.' });
-                    desg.nomina_valida_xml = 'validoXml';
+                    isn_data.nomi_imp_valida_xml = 'validoXml';
 
-                    desg.nomina_cfdi_comprobante.push({
+                    isn_data.nomi_imp_cfdi_comprobante.push({
                       "FechaContabilizacion": xmlNode.getAttribute('Fecha') ? xmlNode.getAttribute('Fecha') : '---',
                       "Version": xmlNode.getAttribute('Version') ? xmlNode.getAttribute('Version') : '---',
                       "Serie": xmlNode.getAttribute('Serie') ? xmlNode.getAttribute('Serie') : '---',
                       "Folio": xmlNode.getAttribute('Folio') ? xmlNode.getAttribute('Folio') : '---',
                       "Fecha": xmlNode.getAttribute('Fecha') ? xmlNode.getAttribute('Fecha') : '---',
+                      "Sello": xmlNode.getAttribute('Sello') ? xmlNode.getAttribute('Sello') : '---',
                       "FormaDePago": xmlNode.getAttribute('FormaPago') ? xmlNode.getAttribute('FormaPago') : '---',
+                      "NoDeCertificado": xmlNode.getAttribute('NoCertificado') ? xmlNode.getAttribute('NoCertificado') : '---',
+                      "Certificado": xmlNode.getAttribute('Certificado') ? xmlNode.getAttribute('Certificado') : '---',
                       "Subtotal": xmlNode.getAttribute('SubTotal') ? xmlNode.getAttribute('SubTotal') : '---',
                       "Descuento": xmlNode.getAttribute('Descuento') ? xmlNode.getAttribute('Descuento') : '0.00',
-                      "Moneda": xmlNode.getAttribute('Moneda') ? xmlNode.getAttribute('Moneda') : '---',
+                      "Moneda": xmlNode.getAttribute('Moneda') ? xmlNode.getAttribute('Moneda') : 'MXN',
                       "TipoDeCambio": xmlNode.getAttribute('TipoCambio') ? xmlNode.getAttribute('TipoCambio') : '1.00',
                       "Total": xmlNode.getAttribute('Total') ? xmlNode.getAttribute('Total') : '0.00',
                       "Confirmacion": xmlNode.getAttribute('confirmacion') ? xmlNode.getAttribute('confirmacion') : '---',
                       "TipoDeComprobante": xmlNode.getAttribute('TipoDeComprobante') ? xmlNode.getAttribute('TipoDeComprobante') : '---',
                       "MetodoDePago": xmlNode.getAttribute('MetodoPago') ? xmlNode.getAttribute('MetodoPago') : '---',
                       "LugarDeExpedición": xmlNode.getAttribute('LugarExpedicion') ? xmlNode.getAttribute('LugarExpedicion') : '---',
-                      "NoDeCertificado": xmlNode.getAttribute('NoCertificado') ? xmlNode.getAttribute('NoCertificado') : '---',
-                      "Sello": xmlNode.getAttribute('Sello') ? xmlNode.getAttribute('Sello') : '---',
-                      "Certificado": xmlNode.getAttribute('Certificado') ? xmlNode.getAttribute('Certificado') : '---',
                     });
+                    console.log(isn_data.nomi_imp_cfdi_comprobante);
 
                     nodo_emisor.forEach((child: any) => {
-                      desg.nomina_cfdi_emisor.push({
+                      isn_data.nomi_imp_cfdi_emisor.push({
                         "EmisorRfc": child.getAttribute('Rfc') ? child.getAttribute('Rfc') : '---',
                         "EmisorNombre": child.getAttribute('Nombre') ? child.getAttribute('Nombre') : '---',
                         "EmisorRegimenFiscal": child.getAttribute('RegimenFiscal') ? child.getAttribute('RegimenFiscal') : '---',
                       });
-                      //this.revisa_emisor_proveedor_registrado();
                     });
 
                     nodo_receptor.forEach((child: any) => {
-                      desg.nomina_cfdi_receptor.push({
+                      isn_data.nomi_imp_cfdi_receptor.push({
                         "ReceptorRfc": child.getAttribute('Rfc') ? child.getAttribute('Rfc') : '---',
-                        "ReceptorUsoCFDI": child.getAttribute('UsoCFDI') ? child.getAttribute('UsoCFDI') : '---'
+                        "ReceptorDomicilioFiscal": child.getAttribute('DomicilioFiscalReceptor') ? child.getAttribute('DomicilioFiscalReceptor') : '---',
+                        "ReceptorRegimenFiscal": child.getAttribute('RegimenFiscalReceptor') ? child.getAttribute('RegimenFiscalReceptor') : '---',
+                        "ReceptorUsoCFDI": child.getAttribute('UsoCFDI') ? child.getAttribute('UsoCFDI') : '---',
                       });
                     });
-
-                    console.log(desg.nomina_cfdi_comprobante);
 
                     nodo_conceptos.forEach(concepts => {
                       var list_conceptos: any = [];
@@ -502,173 +537,43 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
                           "Cantidad": cChild.getAttribute("Cantidad") ? cChild.getAttribute("Cantidad") : "",
                           "ClaveUnidad": cChild.getAttribute("ClaveUnidad") ? cChild.getAttribute("ClaveUnidad") : "",
                           "Descripcion": cChild.getAttribute("Descripcion") ? cChild.getAttribute("Descripcion") : "",
-                          "ValorUnitario": cChild.getAttribute("ValorUnitario") ? cChild.getAttribute("ValorUnitario") : "",
-                          "Importe": cChild.getAttribute("Importe") ? cChild.getAttribute("Importe") : "",
-                          "Descuento": cChild.getAttribute("Descuento") ? cChild.getAttribute("Descuento") : "",
+                          "ValorUnitario": cChild.getAttribute("ValorUnitario") ? cChild.getAttribute("ValorUnitario") : "0.00",
+                          "Importe": cChild.getAttribute("Importe") ? cChild.getAttribute("Importe") : "0.00",
+                          "Descuento": cChild.getAttribute("Descuento") ? cChild.getAttribute("Descuento") : "0.00",
                           "ObjetoImp": cChild.getAttribute("ObjetoImp") ? cChild.getAttribute("ObjetoImp") : "",
                         });
                       });
-                      desg.nomina_cfdi_conceptos = list_conceptos;
-                      console.log(desg.nomina_cfdi_conceptos);
+                      isn_data.nomi_imp_cfdi_conceptos = list_conceptos;
+                      console.log(isn_data.nomi_imp_cfdi_conceptos);
                     });
 
                     nodo_complemento.forEach((child: any) => {
                       const childNodes = child.children();
                       const timbreFiscalDigital = childNodes.getNodesByName("tfd:TimbreFiscalDigital");
                       timbreFiscalDigital.forEach((timbre: any) => {
-                        desg.nomina_cfdi_complemento.push({
+                        isn_data.nomi_imp_cfdi_complemento.push({
+                          "Version": timbre.getAttribute("Version") ? timbre.getAttribute("Version") : '---',
                           "UUID": timbre.getAttribute("UUID") ? timbre.getAttribute("UUID") : '---',
                           "FechaTimbrado": timbre.getAttribute("FechaTimbrado") ? timbre.getAttribute("FechaTimbrado") : '---',
                           "RfcProvCertif": timbre.getAttribute("RfcProvCertif") ? timbre.getAttribute("RfcProvCertif") : '---',
-                          "NoCertificadoSAT": timbre.getAttribute("NoCertificadoSAT") ? timbre.getAttribute("NoCertificadoSAT") : '---',
                           "SelloCFD": timbre.getAttribute("SelloCFD") ? timbre.getAttribute("SelloCFD") : '---',
+                          "NoCertificadoSAT": timbre.getAttribute("NoCertificadoSAT") ? timbre.getAttribute("NoCertificadoSAT") : '---',
                           "SelloSAT": timbre.getAttribute("SelloSAT") ? timbre.getAttribute("SelloSAT") : '---'
                         });
                       });
-                      //const timbreFDNodes = timbre.children();
-                      const nomina12Nomina = childNodes.getNodesByName("nomina12:Nomina");
-                      nomina12Nomina.forEach((nomina: any) => {
-                        const childNomina = nomina.children();
-
-                        var nomina_emisor: any = [];
-                        const nomiEmisor = childNomina.getNodesByName("nomina12:Emisor");
-                        nomiEmisor.forEach((nEmisor: any) => {
-                          nomina_emisor.push({
-                            "RegistroPatronal": nEmisor.getAttribute("RegistroPatronal")
-                          });
-                        });
-
-                        var nomina_receptor: any = [];
-                        const nomiReceptor = childNomina.getNodesByName("nomina12:Receptor");
-                        nomiReceptor.forEach((nReceptor: any) => {
-                          nomina_receptor.push({
-                            "Antigüedad": nReceptor.getAttribute("Antigüedad"),
-                            "Banco": nReceptor.getAttribute("Banco"),
-                            "ClaveEntFed": nReceptor.getAttribute("ClaveEntFed"),
-                            "CuentaBancaria": nReceptor.getAttribute("CuentaBancaria"),
-                            "Curp": nReceptor.getAttribute("Curp"),
-                            "Departamento": nReceptor.getAttribute("Departamento"),
-                            "FechaInicioRelLaboral": nReceptor.getAttribute("FechaInicioRelLaboral"),
-                            "NumEmpleado": nReceptor.getAttribute("NumEmpleado"),
-                            "NumSeguridadSocial": nReceptor.getAttribute("NumSeguridadSocial"),
-                            "PeriodicidadPago": nReceptor.getAttribute("PeriodicidadPago"),
-                            "Puesto": nReceptor.getAttribute("Puesto"),
-                            "RiesgoPuesto": nReceptor.getAttribute("RiesgoPuesto"),
-                            "SalarioBaseCotApor": nReceptor.getAttribute("SalarioBaseCotApor"),
-                            "SalarioDiarioIntegrado": nReceptor.getAttribute("SalarioDiarioIntegrado"),
-                            "Sindicalizado": nReceptor.getAttribute("Sindicalizado"),
-                            "TipoContrato": nReceptor.getAttribute("TipoContrato"),
-                            "TipoJornada": nReceptor.getAttribute("TipoJornada"),
-                            "TipoRegimen": nReceptor.getAttribute("TipoRegimen"),
-                          });
-                        });
-
-                        var nomina_percepciones: any = [];
-                        const nomiPercepciones = childNomina.getNodesByName("nomina12:Percepciones");
-                        nomiPercepciones.forEach((nPercepciones: any) => {
-                          var percepciones_percepcion: any = [];
-                          const childPercepciones = nPercepciones.children();
-                          const percepcionesPercepcion = childPercepciones.getNodesByName("nomina12:Percepcion");
-                          percepcionesPercepcion.forEach((pPercepcion: any) => {
-                            percepciones_percepcion.push({
-                              "Clave": pPercepcion.getAttribute("Clave"),
-                              "Concepto": pPercepcion.getAttribute("Concepto"),
-                              "ImporteExento": pPercepcion.getAttribute("ImporteExento"),
-                              "ImporteGravado": pPercepcion.getAttribute("ImporteGravado"),
-                              "TipoPercepcion": pPercepcion.getAttribute("TipoPercepcion")
-                            });
-                          });
-
-                          nomina_percepciones.push({
-                            "TotalExento": nPercepciones.getAttribute("TotalExento"),
-                            "TotalGravado": nPercepciones.getAttribute("TotalGravado"),
-                            "TotalSueldos": nPercepciones.getAttribute("TotalSueldos"),
-                            "Percepcion": percepciones_percepcion,
-                          });
-                        });
-
-                        var nomina_deducciones: any = [];
-                        const nomiDeducciones = childNomina.getNodesByName("nomina12:Deducciones");
-                        nomiDeducciones.forEach((nDeducciones: any) => {
-                          var deducciones_deduccion: any = [];
-                          const childDeducciones = nDeducciones.children();
-                          const deduccionesDeduccion = childDeducciones.getNodesByName("nomina12:Deduccion");
-                          deduccionesDeduccion.forEach((dDeduccion: any) => {
-                            deducciones_deduccion.push({
-                              "Clave": dDeduccion.getAttribute("Clave"),
-                              "Concepto": dDeduccion.getAttribute("Concepto"),
-                              "Importe": dDeduccion.getAttribute("Importe"),
-                              "TipoDeduccion": dDeduccion.getAttribute("TipoDeduccion")
-                            });
-                          });
-
-                          nomina_deducciones.push({
-                            "TotalImpuestosRetenidos": nDeducciones.getAttribute("TotalImpuestosRetenidos"),
-                            "TotalOtrasDeducciones": nDeducciones.getAttribute("TotalOtrasDeducciones"),
-                            "Deduccion": deducciones_deduccion,
-                          });
-                        });
-
-                        var nomina_otros_pagos: any = [];
-                        const nomiOtrosPagos = childNomina.getNodesByName("nomina12:OtrosPagos");
-                        nomiOtrosPagos.forEach((nOtrosPagos: any) => {
-                          const childOtrosPagos = nOtrosPagos.children();
-                          const nomiOtroPago = childOtrosPagos.getNodesByName("nomina12:OtroPago");
-                          nomiOtroPago.forEach((nOtroPago: any) => {
-                            var subsidio_al_empleo: any = [];
-                            const childOtroPago = nOtroPago.children();
-                            const nomiSubsidioAlEmpleo = childOtroPago.getNodesByName("nomina12:SubsidioAlEmpleo");
-
-                            nomiSubsidioAlEmpleo.forEach((nSubsidioAlEmpleo: any) => {
-                              subsidio_al_empleo.push({
-                                "SubsidioCausado": nSubsidioAlEmpleo.getAttribute("SubsidioCausado"),
-                              });
-                            });
-
-                            nomina_otros_pagos.push({
-                              "Clave": nOtroPago.getAttribute("Clave"),
-                              "Concepto": nOtroPago.getAttribute("Concepto"),
-                              "Importe": nOtroPago.getAttribute("Importe"),
-                              "TipoOtroPago": nOtroPago.getAttribute("TipoOtroPago"),
-                              "SubsidioAlEmpleo": subsidio_al_empleo,
-                            });
-                          });
-                        });
-
-                        desg.nomina_cfdi_nomina.push(
-                          {
-                            "FechaFinalPago": nomina.getAttribute("FechaFinalPago") ? nomina.getAttribute("FechaFinalPago") : '---',
-                            "FechaInicialPago": nomina.getAttribute("FechaInicialPago") ? nomina.getAttribute("FechaInicialPago") : '---',
-                            "FechaPago": nomina.getAttribute("FechaPago") ? nomina.getAttribute("FechaPago") : '---',
-                            "NumDiasPagados": nomina.getAttribute("NumDiasPagados") ? nomina.getAttribute("NumDiasPagados") : '---',
-                            "TipoNomina": nomina.getAttribute("TipoNomina") ? nomina.getAttribute("TipoNomina") : '---',
-                            "TotalDeducciones": nomina.getAttribute("TotalDeducciones") ? nomina.getAttribute("TotalDeducciones") : '---',
-                            "TotalOtrosPagos": nomina.getAttribute("TotalOtrosPagos") ? nomina.getAttribute("TotalOtrosPagos") : '---',
-                            "TotalPercepciones": nomina.getAttribute("TotalPercepciones") ? nomina.getAttribute("TotalPercepciones") : '---',
-                            "Version": nomina.getAttribute("Version") ? nomina.getAttribute("Version") : '---',
-                            "Emisor": nomina_emisor,
-                            "Receptor": nomina_receptor,
-                            "Percepciones": nomina_percepciones,
-                            "Deducciones": nomina_deducciones,
-                            "OtrosPagos": nomina_otros_pagos,
-                          }
-                        );
-                      });
                     });
 
-                    console.log(desg.nomina_cfdi_nomina);
-                    console.log(desg.nomina_cfdi_complemento);
-                    desg.nomina_factura_xml = this.imagenEvidenciaXml;
-                    //desg.nomina_cfdi_comprobante = this.dataCFDI_comprobante;
-                    //desg.nomina_cfdi_emisor = this.dataCFDIEmisor;
-                    //desg.nomina_cfdi_receptor = this.dataCFDIReceptor;
-                    //desg.nomina_cfdi_conceptos = this.dataCFDI_conceptos;
-                    //desg.nomina_cfdi_complemento = this.dataCFDIComplemento;
-                    //desg.nomina_cfdi_nomina = this.dataCFDI_nomina;
-                    console.log(desg);
+                    console.log(isn_data.nomi_imp_cfdi_complemento);
+                    isn_data.nomi_imp_factura_xml = this.imagenEvidenciaXml;
+                    //isn_data.nomi_imp_cfdi_comprobante = this.isnCfdiComprobante;
+                    //isn_data.nomi_imp_cfdi_emisor = this.isnCfdiEmisor;
+                    //isn_data.nomi_imp_cfdi_receptor = this.isnCfdiReceptor;
+                    //isn_data.nomi_imp_cfdi_conceptos = this.isnCfdiConceptos;
+                    //isn_data.nomi_imp_cfdi_complemento = this.isnCfdiComplemento;
+                    console.log(isn_data);
                   } else {
                     this.validator.errorInputRow(objeto);
-                    this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El documento CFDI ya se encuentra vinculado a otros procesos de nómina' });
+                    this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El documento CFDI ya se encuentra vinculado a otros procesos de impuestos sobre nómina' });
                   }
                 } else {
                   this.validator.errorInputRow(objeto);
@@ -680,16 +585,14 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
               }
             );
           } else {
-            desg.nomina_valida_xml = 'errorXml';
-            if (!valida_cion_emisor_rfc) this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El rfc del emisor no coincide con el rfc de ' + company_emp_nomina_emisor + '.' });
-            if (!valida_cion_receptor_Rfc) this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El rfc del receptor no coincide con el rfc de ' + desg.nomina_empleado_nombre + '.' });
-            if (!valida_cion_periodo) this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Los periodos de pago del documento CFDI no coinciden' });
+            isn_data.nomi_imp_valida_xml = 'errorXml';
+            if (!valida_cion_emisor_rfc) this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El rfc del emisor no coincide con el rfc de ' + isn_data.nomi_imp_estado_entidad + '.' });
+            if (!valida_cion_receptor_Rfc) this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El rfc del receptor no coincide con el rfc de ' + company_emp_nomina_receptor + '.' });
             if (!valida_cion_UUID) this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos para validar el CFDI en el SAT.' });
             this.validator.errorInputRow(objeto);
           }
-
         } else {
-          desg.nomina_valida_xml = 'errorXml';
+          isn_data.nomi_imp_valida_xml = 'errorXml';
           this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'CFDI es inválido.' });
           this.validator.errorInputRow(objeto);
         }
@@ -700,14 +603,14 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     }
   }
 
-  escanPdfDispersion(token_nomina_recibo: string, e: any, objeto: any): void {
+  escanPdfISN(token_reporte_asim: string, e: any, objeto: any): void {
     const doc_pdf = objeto.files[0];
     const validacion_pdf = doc_pdf.size <= 2000000 && (doc_pdf.type == 'application/pdf');
     this.imagenEvidenciaPdf = validacion_pdf ? doc_pdf : null;
     validacion_pdf ? this.validator.correctoInputRow(objeto) : this.validator.errorInputRow(objeto);
     if (validacion_pdf) {
-      const desg = this.asimilados_desglose_dispersion.find((row: any) => row.token_nomina_recibo === token_nomina_recibo);
-      desg.nomina_factura_pdf = this.imagenEvidenciaPdf;
+      const isn_data = this.list_asimilados_reportes.find((row: any) => row.token_reporte_asim === token_reporte_asim);
+      isn_data.nomi_imp_factura_pdf = this.imagenEvidenciaPdf;
     } else {
       let mensajeError = '';
       if (doc_pdf.size > 2000000) mensajeError = 'El archivo excede el tamaño permitido (2MB)';
@@ -720,12 +623,13 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     this.imagenEvidenciaPdf = null;
   }
 
-  get validaTrabCFDILoaded(): boolean {
-    const desg = this.asimilados_desglose_dispersion.filter((row: any) => row.nomina_factura_doc_xml === null && row.nomina_factura_doc_pdf === null && row.nomina_factura_xml !== null && row.nomina_factura_pdf !== null);
-    return desg.length > 0 ? true : false;
+  validaTrabCFDILoaded(token_reporte_asim: string): boolean {
+    const isn_data = this.list_asimilados_reportes.find((row: any) => row.token_reporte_asim === token_reporte_asim);
+    const validacion = isn_data.nomi_imp_factura_doc_xml === null && isn_data.nomi_imp_factura_doc_pdf === null && isn_data.nomi_imp_factura_xml !== null && isn_data.nomi_imp_factura_pdf !== null;
+    return validacion;
   }
 
-  cargaNominaCFDIS(token_nominas_periodos: string): void {
+  cargaISNCFDIS(token_reporte_asim: string): void {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
@@ -739,8 +643,8 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
       if (result.isConfirmed) {
         //this.viewFormulario = false;
         //nomina_total_en_especie
-        let nominas_facts = this.asimilados_desglose_dispersion.filter((row: any) => row.nomina_factura_xml !== null && row.nomina_factura_pdf !== null);
-        /*this.asimService.carga_cfdi_nominas(token_nominas_periodos, nominas_facts).subscribe(
+        let nominas_facts = this.list_asimilados_reportes.filter((row: any) => row.token_reporte_asim === token_reporte_asim);
+        this.asimService.carga_cfdi_asim(token_reporte_asim, nominas_facts).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             console.log(response);
@@ -755,7 +659,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
               //this.viewFormulario = true;
               //this.centTrabModel = new centroTrabajoModelo('','','','',false,'','');
               //this.relInterna.mensajeTrabajadorRegistro("centro_trabajo_registrado");
-              this.verNominaDesglose(token_nominas_periodos);
+              this.listando_asimilados_reportes();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -770,12 +674,12 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
           error => {
             console.log(error);
           }
-        );*/
+        );
       }
     });
   }
 
-  deleteNomina(token_nominas_periodos: any) {
+  deleteAsimReporte(token_nominas_periodos: any) {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_delete"),
