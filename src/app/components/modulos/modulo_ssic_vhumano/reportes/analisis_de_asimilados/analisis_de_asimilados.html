@@ -25,7 +25,7 @@
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
               <a class="btn btn_extend bg-indigo-600"
-                (click)="listando_asimilados_reportes();listando_reportes_eliminados_asimilados();">
+                (click)="listando_asimilados_reportes();listando_reportes_deleted_de_asimilados();">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
               <a class="btn btn_extend bg-green-600 descarga_lista_excel" (click)="descargarPlantillaAsimilados();">
@@ -44,7 +44,7 @@
           <p-tabs value="0" scrollable>
             <p-tablist>
               <p-tab value="0">reportes de asimilados</p-tab>
-              <p-tab value="1" (click)="verReportesEliminados();listando_reportes_eliminados_asimilados();">
+              <p-tab value="1" (click)="verReportesEliminados();listando_reportes_deleted_de_asimilados();">
                 <i class="fa-solid fa-trash"></i>&nbsp;reportes de asimilados eliminados
               </p-tab>
               <p-tab value="2"><i class="fa-solid fa-plus"></i>&nbsp;Nuevo reporte de asimilados</p-tab>
@@ -53,7 +53,7 @@
               <p-tabpanel value="0">
                 <p-table #asimReps [value]="list_asimilados_reportes" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
-                  [globalFilterFields]="['folio_interior','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">
+                  [globalFilterFields]="['asim_fecha_registro','asim_folio','asim_fecha_contabilizacion','asim_observaciones','asim_total_a_pagar','asim_pago','asim_saldo','asim_ord_pago_folio','asim_factura_doc_xml','asim_factura_doc_pdf']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
                       <a class="btn btn_extend" [ngClass]="indicador_asim_rep_list == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_asimilados_reportes('hoy');">
@@ -99,17 +99,17 @@
                       <th rowspan="2" class="ultimo"></th>
                     </tr>
                     <tr>
-                      <th pResizableColumn pSortableColumn="nomina_reporte_efectivo">reporte total&nbsp;<p-sortIcon field="nomina_reporte_efectivo" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_pago_efectivo">pagado&nbsp;<p-sortIcon field="nomina_pago_efectivo" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_saldo_efectivo">Saldo&nbsp;<p-sortIcon field="nomina_saldo_efectivo" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_efectivo_ord_pago_folio">Orden de pago&nbsp;<p-sortIcon field="nomina_efectivo_ord_pago_folio" /></th>
+                      <th pResizableColumn pSortableColumn="asim_total_a_pagar">reporte total&nbsp;<p-sortIcon field="asim_total_a_pagar" /></th>
+                      <th pResizableColumn pSortableColumn="asim_pago">pagado&nbsp;<p-sortIcon field="asim_pago" /></th>
+                      <th pResizableColumn pSortableColumn="asim_saldo">Saldo&nbsp;<p-sortIcon field="asim_saldo" /></th>
+                      <th pResizableColumn pSortableColumn="asim_ord_pago_folio">Orden de pago&nbsp;<p-sortIcon field="asim_ord_pago_folio" /></th>
                       <th class="ultimo"></th>
                     </tr>
                   </ng-template>
                   <ng-template #body let-asim_row>
                     <tr>                      
                       <td class="ultimo">
-                        <a class="btn bg-blue-600" (click)="verNominaDesglose(asim_row.token_reporte_asim);">
+                        <a class="btn bg-blue-600" (click)="verAsimiladosDesglose(asim_row.token_reporte_asim);">
                           <i class="fa-solid fa-info"></i>
                         </a>
                       </td>
@@ -171,7 +171,7 @@
                 <p-table #nomiElimReps [value]="list_asimilados_reportes_eliminados" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
-                  [globalFilterFields]="['folio_interior','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">
+                  [globalFilterFields]="['asim_fecha_registro','asim_folio','asim_fecha_contabilizacion','asim_observaciones','asim_total_a_pagar','asim_pago','asim_saldo','asim_ord_pago_folio']">
                   <ng-template #caption>
                     <div class="flex">
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -184,30 +184,36 @@
                   </ng-template>
                   <ng-template #header>
                     <tr>
-                      <th pResizableColumn pSortableColumn="folio_interior">folio&nbsp;<p-sortIcon
-                          field="folio_interior" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_numero">N&uacute;mero de
-                        n&oacute;mina&nbsp;<p-sortIcon field="nomina_numero" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_fecha_delete">{{'f_delete' |
-                        translate}}&nbsp;<p-sortIcon field="nomina_fecha_delete" /></th>
-                      <th class="ultimo"></th>
-                      <th class="ultimo"></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="asim_folio">folio&nbsp;<p-sortIcon field="asim_folio" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="asim_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="asim_fecha_contabilizacion" /></th>
+                      <th colspan="4"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
+                      <th rowspan="2" class="ultimo"></th>
+                      <th rowspan="2" class="ultimo"></th>
+                    </tr>
+                    <tr>
+                      <th pResizableColumn pSortableColumn="asim_total_a_pagar">reporte total&nbsp;<p-sortIcon field="asim_total_a_pagar" /></th>
+                      <th pResizableColumn pSortableColumn="asim_pago">pagado&nbsp;<p-sortIcon field="asim_pago" /></th>
+                      <th pResizableColumn pSortableColumn="asim_saldo">Saldo&nbsp;<p-sortIcon field="asim_saldo" /></th>
+                      <th pResizableColumn pSortableColumn="asim_ord_pago_folio">Orden de pago&nbsp;<p-sortIcon field="asim_ord_pago_folio" /></th>
                     </tr>
                   </ng-template>
-                  <ng-template #body let-nom>
+                  <ng-template #body let-asim_row>
                     <tr>
-                      <td>{{nom.folio_interior}}</td>
-                      <td>{{nom.nomina_numero}}</td>
-                      <td>{{nom.nomina_fecha_delete}}</td>
+                      <td>{{asim_row.asim_folio}}</td>
+                      <td>{{asim_row.asim_fecha_contabilizacion}}</td>
+                      <td class="td_importes">{{asim_row.asim_total_a_pagar}}</td>
+                      <td class="td_importes">{{asim_row.asim_pago}}</td>
+                      <td class="td_importes">{{asim_row.asim_saldo}}</td>
+                      <td>{{asim_row.asim_ord_pago_folio}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-success rounded-3"
-                          (click)="restauraNomina(nom.token_reporte_asim);">
+                          (click)="restauraAsimiladoReporte(asim_row.token_reporte_asim);">
                           <i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
                         </a>
                       </td>
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-danger rounded-3"
-                          (click)="deletePermanenteNomina(nom.token_reporte_asim);">
+                          (click)="deletePermanenteAsimiladoReporte(asim_row.token_reporte_asim);">
                           <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
                         </a>
                       </td>
@@ -236,7 +242,7 @@
   </div>
 </div>
 
-<p-dialog header="Informaci&oacute;n de n&oacute;mina {{asimilados_detalle_folio}}" [(visible)]="ver_asimilados_seguimiento_pagos" [modal]="true" [style]="{ width: '50rem' }"
+<p-dialog header="Informaci&oacute;n de reporte de asimilados {{asimilados_detalle_folio}}" [(visible)]="ver_asimilados_seguimiento_pagos" [modal]="true" [style]="{ width: '50rem' }"
   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   <p-table #opgen [value]="asimilados_seguimiento_pagos" [globalFilterFields]="searchPagoGeneral" showGridlines
     [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
@@ -436,15 +442,15 @@
   </p-table>
 </p-dialog>
 
-<p-dialog header="Desglose de n&oacute;mina {{asimilados_detalle_folio}}" [(visible)]="ver_asimilados_desglose" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+<p-dialog header="Desglose de reporte de asimilados {{asimilados_detalle_folio}}" [(visible)]="ver_asimilados_desglose" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (info_asim of asimilados_desglose_info; track info_asim.id; let i = $index) {
     <div class="col-12 row">
       @if (viewNewAsimiladoForm) {
-        <form class="formAsimReport" #formAsimReport="ngForm" [formGroup]="nominaForm" name="formAsimReport" enctype="multipart/form-data" (ngSubmit)="validaRegistroAsimiladosReport(info_asim.token_reporte_asim) && updateNominaReporte(formAsimReport,info_asim.token_reporte_asim);">
+        <form class="formAsimReport" #formAsimReport="ngForm" [formGroup]="asimiladoForm" name="formAsimReport" enctype="multipart/form-data" (ngSubmit)="validaRegistroAsimiladosReport(info_asim.token_reporte_asim) && updateAsimiladoReporte(formAsimReport,info_asim.token_reporte_asim);">
           <div class="col-12 row" style="padding: 0!important;">
             <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
               <label class="activeInput" for="newReportAsimFechaCont">{{'fecha_cont' | translate}}</label>
-              <input id="newReportAsimFechaCont" name="newReportAsimFechaCont" #newNominaFechaCont type="date" [value]="info_asim.asim_fecha_contabilizacion" (change)="select_fecha_contabilizacion($event.target);">
+              <input id="newReportAsimFechaCont" name="newReportAsimFechaCont" #newAsimFechaCont type="date" [value]="info_asim.asim_fecha_contabilizacion" (change)="select_fecha_contabilizacion($event.target);">
             </div>
             <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-4 col-xxl-4 explain" style="margin: 0!important;">
               <h6 class="title"><i class="fa-solid fa-file-code"></i>&nbsp;Factura CFDI (XML)</h6>
@@ -1041,8 +1047,8 @@
           }
           <p-divider />
           <div class="col-12 input-group" style="margin-bottom: 10px!important;">
-            <label for="new_nomina_observaciones" class="activeInput">{{'observ' | translate}}</label>
-            <textarea id="new_nomina_observaciones" #newNominaObservaciones class="validate" (keyup)="keyupObservacionReporte($event.target);">{{info_asim.asim_observaciones}}</textarea>
+            <label for="new_asim_observaciones" class="activeInput">{{'observ' | translate}}</label>
+            <textarea id="new_asim_observaciones" #newAsimObservaciones class="validate" (keyup)="keyupObservacionReporte($event.target);">{{info_asim.asim_observaciones}}</textarea>
           </div>
           <p-divider />
           <div class="col-12 field_file_drop">

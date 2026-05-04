@@ -124,13 +124,13 @@ export class AsimiladosService {
 
   valorHumanoAsimiladoRestaurar(token_reporte_asim:any): Observable<any>{
     let data = {"token_reporte_asim":token_reporte_asim};
-    return this.httpcliente.post(this.url+'("valor_humano_asimilados_restaurar',data)
+    return this.httpcliente.post(this.url+'valor_humano_asimilados_restaurar',data)
     .pipe(catchError(this.handlerError));
   }
 
   valorHumanoAsimiladosPermEliminar(token_reporte_asim:any): Observable<any>{
     let data = {"token_reporte_asim":token_reporte_asim};
-    return this.httpcliente.post(this.url+'("valor_humano_asimilados_eliminacion_permanente',data)
+    return this.httpcliente.post(this.url+'valor_humano_asimilados_eliminacion_permanente',data)
     .pipe(catchError(this.handlerError));
   }
 

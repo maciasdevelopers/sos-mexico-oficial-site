@@ -152,7 +152,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   public deducciones_impuesto_save:string = '';
   public selectvalidatexmlArticulos: boolean = false;
 
-  nominaForm: FormGroup;
+  asimiladoForm: FormGroup;
 
   list_asimilados_reportes_eliminados: any = [];
   constructor(
@@ -175,7 +175,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     this.translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.modelAsimilados = new asimiladosModelo('','','','',2,'',0.00,false,'',0.00,false,'');
-    this.nominaForm = this.fb.group({
+    this.asimiladoForm = this.fb.group({
       periodo_de_pago: [null],
       fecha_de_pago: [null],
       mon_name: [null],
@@ -307,7 +307,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     );
   }
 
-  verNominaDesglose(token_reporte_asim: any) {
+  verAsimiladosDesglose(token_reporte_asim: any) {
     this.asimilado_arreglo_vacio = [{"id":1}];
     this.monedasCatalogoApi();
 
@@ -377,7 +377,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
 
             asim_data.asim_desglose.forEach((desg:any) => {
               this.modelAsimilados.moneda_code = desg.desglose_asim_moneda || '';
-              this.nominaForm.patchValue({ mon_name: desg.desglose_asim_moneda });
+              this.asimiladoForm.patchValue({ mon_name: desg.desglose_asim_moneda });
               this.modelAsimilados.percepciones_servicio_token = desg.servicio_asociado_token;
               this.modelAsimilados.deducciones_impuesto_token = desg.impuesto_asociado_token;
             });
@@ -393,19 +393,19 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
               const mes_periodo_fin = new Date(cnomi.FechaFinalPago);
               mes_periodo_fin.setDate(new Date(mes_periodo_fin.getFullYear(), mes_periodo_fin.getMonth() + 1, 0).getDate());
               console.log(mes_periodo_fin);
-              this.nominaForm.patchValue({ periodo_de_pago: [mes_periodo_inicio, mes_periodo_fin] });
+              this.asimiladoForm.patchValue({ periodo_de_pago: [mes_periodo_inicio, mes_periodo_fin] });
       
               this.modelAsimilados.fecha_pago = cnomi.FechaPago || '';
-              this.nominaForm.patchValue({ fecha_de_pago: cnomi.FechaPago });
+              this.asimiladoForm.patchValue({ fecha_de_pago: cnomi.FechaPago });
       
               this.modelAsimilados.dias_pagados = cnomi.NumDiasPagados || '';
-              this.nominaForm.patchValue({ dias_pagados: cnomi.NumDiasPagados });
+              this.asimiladoForm.patchValue({ dias_pagados: cnomi.NumDiasPagados });
       
               this.modelAsimilados.total_percepciones = cnomi.TotalPercepciones || '';
-              this.nominaForm.patchValue({ total_percepciones: cnomi.TotalPercepciones });
+              this.asimiladoForm.patchValue({ total_percepciones: cnomi.TotalPercepciones });
       
               this.modelAsimilados.total_deducciones = cnomi.TotalDeducciones || '';
-              this.nominaForm.patchValue({ total_deducciones: cnomi.TotalDeducciones });
+              this.asimiladoForm.patchValue({ total_deducciones: cnomi.TotalDeducciones });
             });
           });
           console.log(this.asimilados_desglose_info);
@@ -898,21 +898,21 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         const mes_periodo_fin = new Date(mino.getAttribute("FechaFinalPago"));
         mes_periodo_fin.setDate(new Date(mes_periodo_fin.getFullYear(), mes_periodo_fin.getMonth() + 1, 0).getDate());
         console.log(mes_periodo_fin);
-        this.nominaForm.patchValue({ periodo_de_pago: [mes_periodo_inicio, mes_periodo_fin] });
+        this.asimiladoForm.patchValue({ periodo_de_pago: [mes_periodo_inicio, mes_periodo_fin] });
 
         this.modelAsimilados.fecha_pago = mino.getAttribute("FechaPago") || '';
-        this.nominaForm.patchValue({ fecha_de_pago: mino.getAttribute("FechaPago") });
+        this.asimiladoForm.patchValue({ fecha_de_pago: mino.getAttribute("FechaPago") });
         
-        this.nominaForm.patchValue({ mon_name: this.dataCFDI_comprobante_Moneda });
+        this.asimiladoForm.patchValue({ mon_name: this.dataCFDI_comprobante_Moneda });
 
         this.modelAsimilados.dias_pagados = mino.getAttribute("NumDiasPagados") || '';
-        this.nominaForm.patchValue({ dias_pagados: mino.getAttribute("NumDiasPagados") });
+        this.asimiladoForm.patchValue({ dias_pagados: mino.getAttribute("NumDiasPagados") });
 
         this.modelAsimilados.total_percepciones = mino.getAttribute("TotalPercepciones") || '';
-        this.nominaForm.patchValue({ total_percepciones: mino.getAttribute("TotalPercepciones") });
+        this.asimiladoForm.patchValue({ total_percepciones: mino.getAttribute("TotalPercepciones") });
 
         this.modelAsimilados.total_deducciones = mino.getAttribute("TotalDeducciones") || '';
-        this.nominaForm.patchValue({ total_deducciones: mino.getAttribute("TotalDeducciones") });
+        this.asimiladoForm.patchValue({ total_deducciones: mino.getAttribute("TotalDeducciones") });
         
         const raiz_nomina: any = mino.children();
         const nodo_nomina_receptor = raiz_nomina.getNodesByName("nomina12:Receptor");
@@ -1462,7 +1462,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     return OKPerServTkn || OKDedImpuTkn || OKObservaciones;
   }
 
-  updateNominaReporte(form: { reset: () => void; },token_reporte_asim: any):void{
+  updateAsimiladoReporte(form: { reset: () => void; },token_reporte_asim: any):void{
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
@@ -1567,17 +1567,12 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   verReportesEliminados() {
   }
 
-  listando_reportes_eliminados_asimilados() {
-  }
-
-
-
   listando_reportes_deleted_de_asimilados() {
     this.asimService.catalogo_reportes_deleted_asimilados().subscribe(
       response => {
         console.log(response.status);
         if (response.status == 'success') {
-          this.list_asimilados_reportes_eliminados = response.nominas;
+          this.list_asimilados_reportes_eliminados = response.reportes;
           console.log(this.list_asimilados_reportes_eliminados);
         }
       },
@@ -1587,7 +1582,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     )
   }
 
-  restauraNomina(token_reporte_asim: any) {
+  restauraAsimiladoReporte(token_reporte_asim: any) {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_restore"),
@@ -1599,7 +1594,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        /*this.asimService.valorHumanoNominaRestaurar(token_reporte_asim).subscribe(
+        this.asimService.valorHumanoAsimiladoRestaurar(token_reporte_asim).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -1626,12 +1621,12 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
           error => {
             console.log(error);
           }
-        );*/
+        );
       }
     });
   }
 
-  deletePermanenteNomina(token_reporte_asim: any) {
+  deletePermanenteAsimiladoReporte(token_reporte_asim: any) {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_delete"),
@@ -1643,7 +1638,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        /*this.asimService.valorHumanoNominaEliminacionPermanente(token_reporte_asim).subscribe(
+        this.asimService.valorHumanoAsimiladosPermEliminar(token_reporte_asim).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -1670,7 +1665,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
           error => {
             console.log(error);
           }
-        );*/
+        );
       }
     });
   }
