@@ -121,238 +121,238 @@
 <p-dialog header="Desglose de pagos realizados" [(visible)]="pago_desglose_ver" [modal]="true"
   [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (info_pago of pago_desglose_info; track info_pago.id; let i = $index) {
-  <div class="col-12 explain">
-    <h6 class="title">Folio</h6>
-    <h6 class="content">{{info_pago.folio_pagos}}</h6>
-  </div>
-  <div class="col-12 explain">
-    <h6 class="title">{{'fecha_cont' | translate}}</h6>
-    <h6 class="content">{{info_pago.fecha_contabilizacion}}</h6>
-  </div>
-  <div class="col-12 explain">
-    <h6 class="title">{{'total_import' | translate}}</h6>
-    <h6 class="content">{{info_pago.monto_pago}}</h6>
-  </div>
-  <div class="col-12 explain">
-    <h6 class="title">{{'observ' | translate}}</h6>
-    <h6 class="content">{{info_pago.observacionesPago}}</h6>
-  </div>
-  <div class="col-12 explain">
-    <h6 class="title">{{'mon_tipo_cambio' | translate}}</h6>
-    <h6 class="content">{{info_pago.tipo_cambio}}</h6>
-  </div>
-  <div class="col-12 explain">
-    <h6 class="title">{{'mon_name' | translate}}</h6>
-    <h6 class="content">{{info_pago.p_moneda}}</h6>
-  </div>
-  @if (info_pago.medio_pago_vinculado != '') {
-  <div class="col-12 explain">
-    <h6 class="title">{{'f_pago' | translate}}</h6>
-    <h6 class="content">{{info_pago.medio_pago_vinculado}}</h6>
-  </div>
-  }
-  <div class="col-12 explain">
-    <h6 class="title">{{'f_m_pago_cfdi' | translate}}</h6>
-    <h6 class="content">{{info_pago.forma_metodo_pago_cfdi}}</h6>
-  </div>
-  @if (info_pago.proveedor_token != '') {
-  <div class="col-12 explain">
-    <h6 class="title">{{'prov' | translate}}</h6>
-    <h6 class="content">{{info_pago.proveedor_name}}</h6>
-  </div>
-  }
-  @if (info_pago.cliente_token != '') {
-  <div class="col-12 explain">
-    <h6 class="title">{{'kliente' | translate}}</h6>
-    <h6 class="content">{{info_pago.cliente_name}}</h6>
-  </div>
-  }
-  @if (info_pago.empleado_token != '') {
-  <div class="col-12 explain">
-    <h6 class="title">{{'employ' | translate}}</h6>
-    <h6 class="content">{{info_pago.empleado_name}}</h6>
-  </div>
-  }
-  @if (info_pago.acreedor_token != '') {
-  <div class="col-12 explain">
-    <h6 class="title">{{'acree_name' | translate}}</h6>
-    <h6 class="content">{{info_pago.acreedor_name}}</h6>
-  </div>
-  }
-  @if (info_pago.deudor_token != '') {
-  <div class="col-12 explain">
-    <h6 class="title">{{'deudor_name' | translate}}</h6>
-    <h6 class="content">{{info_pago.deudor_name}}</h6>
-  </div>
-  }
-  <div class="col-12 explain">
-    <h6 class="title">{{'autho_riza' | translate}}</h6>
-    <h6 class="content">{{info_pago.personal_pago_folio+" "+info_pago.personal_pago_name}}</h6>
-  </div>
-  <div class="col-12">
     <div class="col-12 explain">
-      <h6 class="title">Ordenes de pago vinculadas</h6>
+      <h6 class="title">Folio</h6>
+      <h6 class="content">{{info_pago.folio_pagos}}</h6>
     </div>
-    <p-table #opRelacionadasLista [value]="info_pago.ordenes_relacionadas_lista"
-      [globalFilterFields]="['factura_relacionada_typo','factura_relacionada_token','folio_ordenPago','fecha_contabilizacion_ordenPago','orden_emisor_personal',
-            'orden_emisor_emp','factura_relacionada_string','autorizacion_pay_text','fecha_autorizacion_pay','importe_total_inicial','importe_autorizado_inicial_format','importe_autorizado_final','debe_format']"
-      showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
-      [rowsPerPageOptions]="[10,20,30,50,100]">
-      <ng-template #caption>
-        <div class="flex">
-          <p-iconfield iconPosition="left" class="ml-auto">
-            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-            <input pInputText type="text" (input)="opRelacionadasLista.filterGlobal($event.target.value, 'contains')"
-              placeholder="{{'bus_car' | translate}}" />
-          </p-iconfield>
-        </div>
-      </ng-template>
-      <ng-template #header>
-        <tr>
-          <th class="ultimo"></th>
-          <th>folio</th>
-          <th>{{'fecha_cont' | translate}}</th>
-          <th>{{'doc_ant' | translate}}</th>
-          <th>{{'autho_riza' | translate}}</th>
-          <th>{{'date_autho_riza' | translate}}</th>
-          <th style="padding-left: 5px;padding-right: 5px;">{{'total_refund' | translate}}</th>
-          <th style="padding-left: 5px;padding-right: 5px;">{{'total_refund_auth' | translate}}</th>
-          <th style="padding-left: 5px;padding-right: 5px;">{{'total_refund_auth_converse' | translate}}</th>
-          <th style="padding-left: 5px;padding-right: 5px;">DEBE</th>
-        </tr>
-      </ng-template>
-      <ng-template #body let-lPay>
-        <tr>
-          <td class="ultimo">
-            <a class="btn bg-red-700" [ngClass]="lPay.factura_relacionada_typo == '---' ? 'disabled' : ''"
-              [attr.disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
-              [attr.aria-disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
-              [attr.target]="lPay.factura_relacionada_typo != '---' ? '_blank' : null"
-              [attr.href]="lPay.factura_relacionada_typo != '---' ? (lPay.factura_relacionada_typo == 'compras' ? 'https://downloads.sos-mexico.com.mx/compras_pdf/'+lPay.factura_relacionada_token : 
-                    (lPay.factura_relacionada_typo == 'ventas' ? 'https://downloads.sos-mexico.com.mx/ventas_pdf/'+lPay.factura_relacionada_token : 'https://downloads.sos-mexico.com.mx/reembolso_pdf/'+lPay.factura_relacionada_token)) : null">
-              <i class="fa-solid fa-file-pdf"></i>
-            </a>
-          </td>
-          <td>{{lPay.folio_ordenPago}}</td>
-          <td>{{lPay.fecha_contabilizacion_ordenPago}}</td>
-          <td>{{lPay.factura_relacionada_string}}</td>
-          <td>{{lPay.autorizacion_pay_text}}</td>
-          <td>{{lPay.fecha_autorizacion_pay}}</td>
-          <td class="td_importes">{{lPay.importe_total_inicial}}</td>
-          <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
-          <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
-          <td class="td_importes">{{lPay.debe_format}}</td>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="emptymessage">
-        <tr>
-          <td colspan="9" class="text-center py-4">
-            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-              {{'no_rows' | translate}}
-            </p>
-          </td>
-        </tr>
-      </ng-template>
-    </p-table>
-  </div>
-
-  <div class="col-12">
     <div class="col-12 explain">
-      <h6 class="title">Dispersione de n&oacute;mina</h6>
+      <h6 class="title">{{'fecha_cont' | translate}}</h6>
+      <h6 class="content">{{info_pago.fecha_contabilizacion}}</h6>
     </div>
-    <p-table #payDispersionesLista [value]="info_pago.dispersiones_lista"
-      [globalFilterFields]="['folio_dispersion','monto','empleado_referenciado']" showGridlines
-      [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
-      [rowsPerPageOptions]="[10,20,30,50,100]">
-      <ng-template #caption>
-        <div class="flex">
-          <p-iconfield iconPosition="left" class="ml-auto">
-            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-            <input pInputText type="text" (input)="payDispersionesLista.filterGlobal($event.target.value, 'contains')"
-              placeholder="{{'bus_car' | translate}}" />
-          </p-iconfield>
-        </div>
-      </ng-template>
-      <ng-template #header>
-        <tr>
-          <th pResizableColumn pSortableColumn="folio_dispersion">Folio&nbsp;<p-sortIcon field="folio_dispersion" />
-          </th>
-          <th pResizableColumn pSortableColumn="empleado_referenciado">{{'employ' | translate}}&nbsp;<p-sortIcon
-              field="empleado_referenciado" /></th>
-          <th pResizableColumn pSortableColumn="monto_aplicado">Pago aplicado&nbsp;<p-sortIcon field="monto_aplicado" />
-          </th>
-          <th pResizableColumn pSortableColumn="monto_restante">Pago restante&nbsp;<p-sortIcon field="monto_restante" />
-          </th>
-        </tr>
-      </ng-template>
-      <ng-template #body let-lPay>
-        <tr>
-          <td>{{lPay.folio_dispersion}}</td>
-          <td class="name">{{lPay.empleado_referenciado}}</td>
-          <td class="td_importes">{{lPay.monto_aplicado}}</td>
-          <td class="td_importes">{{lPay.monto_restante}}</td>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="emptymessage">
-        <tr>
-          <td colspan="9" class="text-center py-4">
-            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-              {{'no_rows' | translate}}
-            </p>
-          </td>
-        </tr>
-      </ng-template>
-    </p-table>
-  </div>
-
-  <div class="col-12">
     <div class="col-12 explain">
-      <h6 class="title">Movimientos de pago</h6>
+      <h6 class="title">{{'total_import' | translate}}</h6>
+      <h6 class="content">{{info_pago.monto_pago}}</h6>
     </div>
-    <p-table #opDesglosePagosMedio [value]="info_pago.desglose_pagos_medio" showGridlines [resizableColumns]="true"
-      [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
-      [globalFilterFields]="['folio_movimiento','movimiento_tipo','movimiento_folio','movimiento_name','monto_aplicado']"
-      [rowsPerPageOptions]="[10,20,30,50,100]">
-      <ng-template #caption>
-        <div class="flex">
-          <p-iconfield iconPosition="left" class="ml-auto">
-            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-            <input pInputText type="text" (input)="opDesglosePagosMedio.filterGlobal($event.target.value, 'contains')"
-              placeholder="{{'bus_car' | translate}}" />
-          </p-iconfield>
-        </div>
-      </ng-template>
-      <ng-template #header>
-        <tr>
-          <th pResizableColumn pSortableColumn="folio_movimiento">folio&nbsp;<p-sortIcon field="folio_movimiento" />
-          </th>
-          <th pResizableColumn pSortableColumn="movimiento_tipo">Cuenta&nbsp;<p-sortIcon field="movimiento_tipo" /></th>
-          <th pResizableColumn pSortableColumn="movimiento_monto">{{'total_import' | translate}}&nbsp;<p-sortIcon
-              field="movimiento_monto" /></th>
-        </tr>
-      </ng-template>
-      <ng-template #body let-lMov>
-        <tr>
-          <td>{{lMov.folio_movimiento}}</td>
-          <td>{{lMov.movimiento_tipo+" "+lMov.movimiento_folio+" "+lMov.movimiento_name}}</td>
-          <td class="td_importes">{{lMov.monto_aplicado}}</td>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="emptymessage">
-        <tr>
-          <td colspan="3" class="text-center py-4">
-            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-              {{'no_rows' | translate}}
-            </p>
-          </td>
-        </tr>
-      </ng-template>
-    </p-table>
-  </div>
+    <div class="col-12 explain">
+      <h6 class="title">{{'observ' | translate}}</h6>
+      <h6 class="content">{{info_pago.observacionesPago}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">{{'mon_tipo_cambio' | translate}}</h6>
+      <h6 class="content">{{info_pago.tipo_cambio}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">{{'mon_name' | translate}}</h6>
+      <h6 class="content">{{info_pago.p_moneda}}</h6>
+    </div>
+    @if (info_pago.medio_pago_vinculado != '') {
+      <div class="col-12 explain">
+        <h6 class="title">{{'f_pago' | translate}}</h6>
+        <h6 class="content">{{info_pago.medio_pago_vinculado}}</h6>
+      </div>
+    }
+    <div class="col-12 explain">
+      <h6 class="title">{{'f_m_pago_cfdi' | translate}}</h6>
+      <h6 class="content">{{info_pago.forma_metodo_pago_cfdi}}</h6>
+    </div>
+    @if (info_pago.proveedor_token != '') {
+      <div class="col-12 explain">
+        <h6 class="title">{{'prov' | translate}}</h6>
+        <h6 class="content">{{info_pago.proveedor_name}}</h6>
+      </div>
+    }
+    @if (info_pago.cliente_token != '') {
+      <div class="col-12 explain">
+        <h6 class="title">{{'kliente' | translate}}</h6>
+        <h6 class="content">{{info_pago.cliente_name}}</h6>
+      </div>
+    }
+    @if (info_pago.empleado_token != '') {
+      <div class="col-12 explain">
+        <h6 class="title">{{'employ' | translate}}</h6>
+        <h6 class="content">{{info_pago.empleado_name}}</h6>
+      </div>
+    }
+    @if (info_pago.acreedor_token != '') {
+      <div class="col-12 explain">
+        <h6 class="title">{{'acree_name' | translate}}</h6>
+        <h6 class="content">{{info_pago.acreedor_name}}</h6>
+      </div>
+    }
+    @if (info_pago.deudor_token != '') {
+      <div class="col-12 explain">
+        <h6 class="title">{{'deudor_name' | translate}}</h6>
+        <h6 class="content">{{info_pago.deudor_name}}</h6>
+      </div>
+    }
+    <div class="col-12 explain">
+      <h6 class="title">{{'autho_riza' | translate}}</h6>
+      <h6 class="content">{{info_pago.personal_pago_folio+" "+info_pago.personal_pago_name}}</h6>
+    </div>
+    <div class="col-12">
+      <div class="col-12 explain">
+        <h6 class="title">Ordenes de pago vinculadas</h6>
+      </div>
+      <p-table #opRelacionadasLista [value]="info_pago.ordenes_relacionadas_lista"
+        [globalFilterFields]="['factura_relacionada_typo','factura_relacionada_token','folio_ordenPago','fecha_contabilizacion_ordenPago','orden_emisor_personal',
+              'orden_emisor_emp','factura_relacionada_string','autorizacion_pay_text','fecha_autorizacion_pay','importe_total_inicial','importe_autorizado_inicial_format','importe_autorizado_final','debe_format']"
+        showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+        [rowsPerPageOptions]="[10,20,30,50,100]">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="opRelacionadasLista.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th class="ultimo"></th>
+            <th>folio</th>
+            <th>{{'fecha_cont' | translate}}</th>
+            <th>{{'doc_ant' | translate}}</th>
+            <th>{{'autho_riza' | translate}}</th>
+            <th>{{'date_autho_riza' | translate}}</th>
+            <th style="padding-left: 5px;padding-right: 5px;">{{'total_refund' | translate}}</th>
+            <th style="padding-left: 5px;padding-right: 5px;">{{'total_refund_auth' | translate}}</th>
+            <th style="padding-left: 5px;padding-right: 5px;">{{'total_refund_auth_converse' | translate}}</th>
+            <th style="padding-left: 5px;padding-right: 5px;">DEBE</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-lPay>
+          <tr>
+            <td class="ultimo">
+              <a class="btn bg-red-700" [ngClass]="lPay.factura_relacionada_typo == '---' ? 'disabled' : ''"
+                [attr.disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
+                [attr.aria-disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
+                [attr.target]="lPay.factura_relacionada_typo != '---' ? '_blank' : null"
+                [attr.href]="lPay.factura_relacionada_typo != '---' ? (lPay.factura_relacionada_typo == 'compras' ? 'https://downloads.sos-mexico.com.mx/compras_pdf/'+lPay.factura_relacionada_token : 
+                      (lPay.factura_relacionada_typo == 'ventas' ? 'https://downloads.sos-mexico.com.mx/ventas_pdf/'+lPay.factura_relacionada_token : 'https://downloads.sos-mexico.com.mx/reembolso_pdf/'+lPay.factura_relacionada_token)) : null">
+                <i class="fa-solid fa-file-pdf"></i>
+              </a>
+            </td>
+            <td>{{lPay.folio_ordenPago}}</td>
+            <td>{{lPay.fecha_contabilizacion_ordenPago}}</td>
+            <td>{{lPay.factura_relacionada_string}}</td>
+            <td>{{lPay.autorizacion_pay_text}}</td>
+            <td>{{lPay.fecha_autorizacion_pay}}</td>
+            <td class="td_importes">{{lPay.importe_total_inicial}}</td>
+            <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
+            <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
+            <td class="td_importes">{{lPay.debe_format}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="9" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  
+    <div class="col-12">
+      <div class="col-12 explain">
+        <h6 class="title">Dispersione de n&oacute;mina</h6>
+      </div>
+      <p-table #payDispersionesLista [value]="info_pago.dispersiones_lista"
+        [globalFilterFields]="['folio_dispersion','monto','empleado_referenciado']" showGridlines
+        [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+        [rowsPerPageOptions]="[10,20,30,50,100]">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="payDispersionesLista.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th pResizableColumn pSortableColumn="folio_dispersion">Folio&nbsp;<p-sortIcon field="folio_dispersion" />
+            </th>
+            <th pResizableColumn pSortableColumn="empleado_referenciado">{{'employ' | translate}}&nbsp;<p-sortIcon
+                field="empleado_referenciado" /></th>
+            <th pResizableColumn pSortableColumn="monto_aplicado">Pago aplicado&nbsp;<p-sortIcon field="monto_aplicado" />
+            </th>
+            <th pResizableColumn pSortableColumn="monto_restante">Pago restante&nbsp;<p-sortIcon field="monto_restante" />
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-lPay>
+          <tr>
+            <td>{{lPay.folio_dispersion}}</td>
+            <td class="name">{{lPay.empleado_referenciado}}</td>
+            <td class="td_importes">{{lPay.monto_aplicado}}</td>
+            <td class="td_importes">{{lPay.monto_restante}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="9" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  
+    <div class="col-12">
+      <div class="col-12 explain">
+        <h6 class="title">Movimientos de pago</h6>
+      </div>
+      <p-table #opDesglosePagosMedio [value]="info_pago.desglose_pagos_medio" showGridlines [resizableColumns]="true"
+        [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+        [globalFilterFields]="['folio_movimiento','movimiento_tipo','movimiento_folio','movimiento_name','monto_aplicado']"
+        [rowsPerPageOptions]="[10,20,30,50,100]">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="opDesglosePagosMedio.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th pResizableColumn pSortableColumn="folio_movimiento">folio&nbsp;<p-sortIcon field="folio_movimiento" />
+            </th>
+            <th pResizableColumn pSortableColumn="movimiento_tipo">Cuenta&nbsp;<p-sortIcon field="movimiento_tipo" /></th>
+            <th pResizableColumn pSortableColumn="movimiento_monto">{{'total_import' | translate}}&nbsp;<p-sortIcon
+                field="movimiento_monto" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-lMov>
+          <tr>
+            <td>{{lMov.folio_movimiento}}</td>
+            <td>{{lMov.movimiento_tipo+" "+lMov.movimiento_folio+" "+lMov.movimiento_name}}</td>
+            <td class="td_importes">{{lMov.monto_aplicado}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="3" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
   } @empty {
-  <div>No hay elementos</div>
+    <div>No hay elementos</div>
   }
 </p-dialog>

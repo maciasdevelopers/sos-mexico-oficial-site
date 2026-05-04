@@ -21,29 +21,64 @@ export class AsimiladosService {
   }
 
   registra_reporte_asimilados(
+    imagenEvidenciaXMl:File,
+    imagenEvidenciaPdf:File,
     fecha_contabilizacion:any,
     asimilado:any,
     desglose:asimiladosModelo,
     observaciones:any,
-    documentos_evidencia:any
+    documentos_evidencia:any,
+
+    dataCFDI_comprobante_obj:any,
+    dataCFDIRelacionados_obj:any,
+    dataCFDIEmisor_obj:any,
+    dataCFDIReceptor_obj:any,
+    dataCFDI_conceptos:any,
+    dataCFDIComplemento_obj:any,
+    dataCFDIComplementoNomina_obj:any,
+    dataCFDIComplementoNominaReceptor_obj:any,
+    dataCFDIComplementoNominaPercepciones_obj:any,
+    dataCFDIComplementoNominaPercepcion_obj:any,
+    dataCFDIComplementoNominaDeducciones_obj:any,
+    dataCFDIComplementoNominaDeduccion_obj:any,
+
   ): Observable<any>{
-    const formDataPago = new FormData();
-    formDataPago.append("fecha_contabilizacion",fecha_contabilizacion); 
-    formDataPago.append("asimilado",asimilado);
-    formDataPago.append("periodo_inicio",desglose.periodo_inicio);
-    formDataPago.append("periodo_fin",desglose.periodo_fin);
-    formDataPago.append("fecha_pago",desglose.fecha_pago);
-    formDataPago.append("moneda_code",desglose.moneda_code);
-    formDataPago.append("dias_pagados",desglose.dias_pagados);
-    formDataPago.append("total_percepciones",desglose.total_percepciones.toString());
-    formDataPago.append("total_deducciones",desglose.total_deducciones.toString());
-    formDataPago.append("observaciones",observaciones);
+    const formDataAsim = new FormData();
+
+    imagenEvidenciaXMl ? formDataAsim.append('imagenEvidenciaXMl',imagenEvidenciaXMl,imagenEvidenciaXMl.name) : formDataAsim.append('imagenEvidenciaXMl','');
+    imagenEvidenciaPdf ? formDataAsim.append('imagenEvidenciaPdf',imagenEvidenciaPdf,imagenEvidenciaPdf.name) : formDataAsim.append('imagenEvidenciaPdf','');
+
+    formDataAsim.append("fecha_contabilizacion",fecha_contabilizacion); 
+    formDataAsim.append("asimilado",asimilado);
+    formDataAsim.append("periodo_inicio",desglose.periodo_inicio);
+    formDataAsim.append("periodo_fin",desglose.periodo_fin);
+    formDataAsim.append("fecha_pago",desglose.fecha_pago);
+    formDataAsim.append("moneda_code",desglose.moneda_code);
+    formDataAsim.append("dias_pagados",desglose.dias_pagados);
+    formDataAsim.append("total_percepciones",desglose.total_percepciones.toString());
+    formDataAsim.append("percepciones_servicio",desglose.percepciones_servicio_token);
+    formDataAsim.append("total_deducciones",desglose.total_deducciones.toString());
+    formDataAsim.append("deducciones_impuesto",desglose.deducciones_impuesto_token);
+    formDataAsim.append("observaciones",observaciones);
 
     for (var i = 0; i < documentos_evidencia.length; i++) {
-      formDataPago.append("documentos_evidencia[]", documentos_evidencia[i]);
+      formDataAsim.append("documentos_evidencia[]", documentos_evidencia[i]);
     }
 
-    return this.httpcliente.post(this.url+'valor_humano_asimilados_genera_registro',formDataPago)
+    formDataAsim.append("dataCFDI_comprobante_obj",JSON.stringify(dataCFDI_comprobante_obj));
+    formDataAsim.append("dataCFDIRelacionados_obj",JSON.stringify(dataCFDIRelacionados_obj));
+    formDataAsim.append("dataCFDIEmisor_obj",JSON.stringify(dataCFDIEmisor_obj));
+    formDataAsim.append("dataCFDIReceptor_obj",JSON.stringify(dataCFDIReceptor_obj));
+    formDataAsim.append("dataCFDI_conceptos",JSON.stringify(dataCFDI_conceptos));
+    formDataAsim.append("dataCFDIComplemento_obj",JSON.stringify(dataCFDIComplemento_obj));
+    formDataAsim.append("dataCFDIComplementoNomina_obj",JSON.stringify(dataCFDIComplementoNomina_obj));
+    formDataAsim.append("dataCFDIComplementoNominaReceptor_obj",JSON.stringify(dataCFDIComplementoNominaReceptor_obj));
+    formDataAsim.append("dataCFDIComplementoNominaPercepciones_obj",JSON.stringify(dataCFDIComplementoNominaPercepciones_obj));
+    formDataAsim.append("dataCFDIComplementoNominaPercepcion_obj",JSON.stringify(dataCFDIComplementoNominaPercepcion_obj));
+    formDataAsim.append("dataCFDIComplementoNominaDeducciones_obj",JSON.stringify(dataCFDIComplementoNominaDeducciones_obj));
+    formDataAsim.append("dataCFDIComplementoNominaDeduccion_obj",JSON.stringify(dataCFDIComplementoNominaDeduccion_obj));
+
+    return this.httpcliente.post(this.url+'valor_humano_asimilados_genera_registro',formDataAsim)
     .pipe(catchError(this.handlerError));
   }
 
@@ -53,34 +88,52 @@ export class AsimiladosService {
     .pipe(catchError(this.handlerError));
   }
 
-  carga_cfdi_asim(token_reporte_asim:any,asim:any): Observable<any>{
-    const formData = new FormData();
-    formData.append("token_reporte_asim",token_reporte_asim);
-    
-    asim.forEach((row:any,index:number) => {
-      Object.keys(row).forEach((key:any) => {
-        if (["asim_factura_xml","asim_factura_pdf"].includes(key)) return;
-        const cadenas = row[key];
-        if (typeof cadenas === 'object') {
-          formData.append(`isn[${index}][${key}]`,JSON.stringify(cadenas));
-        } else {
-          formData.append(`isn[${index}][${key}]`,cadenas);
-        } 
-      });
+  asimiladosSeguimientoOrdenPago(token_reporte_asim:any,asim_ord_pago_token:any): Observable<any>{
+    let data = {"token_reporte_asim":token_reporte_asim,"asim_ord_pago_token":asim_ord_pago_token};
+    return this.httpcliente.post(this.url+'valor_humano_asimilados_seguimiento_pagos',data)
+    .pipe(catchError(this.handlerError));
+  }
 
-      if (row.asim_factura_xml) {
-        formData.append(`isn[${index}][asim_factura_xml]`,row.asim_factura_xml,row.asim_factura_xml.name);
-      }
+  asimiladosDesglose(token_reporte_asim:any): Observable<any>{
+    let data = {"token_reporte_asim":token_reporte_asim};
+    return this.httpcliente.post(this.url+'valor_humano_asimilados_desglose',data)
+    .pipe(catchError(this.handlerError));
+  }
 
-      if (row.asim_factura_pdf) {
-        formData.append(`isn[${index}][asim_factura_pdf]`,row.asim_factura_pdf,row.asim_factura_pdf.name);
-      }
-    });
-    return this.httpcliente.post(this.url+'valor_humano_asimilados_carga_cfdi',formData).pipe(
-      catchError(this.handlerError)
-    );
+  asimiladosUpdate(token_reporte_asim:any,desglose:asimiladosModelo,observaciones:any): Observable<any>{
+    let data = {
+      "token_reporte_asim":token_reporte_asim,
+      "percepciones_servicio":desglose.percepciones_servicio_token,
+      "deducciones_impuesto":desglose.deducciones_impuesto_token,
+      "observaciones":observaciones
+    };
+    return this.httpcliente.post(this.url+'valor_humano_asimilados_actualizar',data)
+    .pipe(catchError(this.handlerError));
   }
   
+  valorHumanoAsimiladosEliminar(token_reporte_asim:any): Observable<any>{
+    let data = {"token_reporte_asim":token_reporte_asim};
+    return this.httpcliente.post(this.url+'valor_humano_asimilados_eliminar',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  catalogo_reportes_deleted_asimilados(): Observable<any>{
+    return this.httpcliente.post(this.url+'valor_humano_asimilados_reportes_eliminados',null)
+    .pipe(catchError(this.handlerError));
+  }
+
+  valorHumanoAsimiladoRestaurar(token_reporte_asim:any): Observable<any>{
+    let data = {"token_reporte_asim":token_reporte_asim};
+    return this.httpcliente.post(this.url+'("valor_humano_asimilados_restaurar',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  valorHumanoAsimiladosPermEliminar(token_reporte_asim:any): Observable<any>{
+    let data = {"token_reporte_asim":token_reporte_asim};
+    return this.httpcliente.post(this.url+'("valor_humano_asimilados_eliminacion_permanente',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   handlerError(error: { error: { message: string; }; status: any; message: any; }){
 		let errorMessage = 'Ocurrió un error inesperado. Intente más tarde.';
 		if(error.error instanceof ErrorEvent){

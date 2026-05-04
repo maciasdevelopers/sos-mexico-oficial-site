@@ -108,6 +108,29 @@ export class ComprasServService {
     );
   }
 
+  listaServiciosCompras():Observable<any>{
+    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
+    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
+    //console.log(json);
+    let parametros = 'json='+json;
+    return this._httpClient.post(this.url+'egresos_compras_listaservicioscomp',parametros, {headers: headers}).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
+  listaServiciosComprasProv(token_proveedor:any):Observable<any>{
+    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
+    let json = JSON.stringify({
+      "user_token":sessionStorage.getItem('inside_session_code'),
+      "proveedor":token_proveedor
+    });
+    console.log(json);
+    let parametros = 'json='+json;
+    return this._httpClient.post(this.url+'egresos_compras_listaprdservcompprov',parametros, {headers: headers}).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
   registraClaveProdPRV(tokenProveedor:any,token_articulo:any,identificador:any,
     prov_relacionado_registrar:any,
     prov_relacionado_tiene_clave:any,

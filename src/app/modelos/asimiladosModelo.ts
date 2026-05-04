@@ -7,7 +7,11 @@ export class asimiladosModelo{
     public moneda_decimales:number,
     public dias_pagados:string,
     public total_percepciones:number,
-    public total_deducciones:number
+    public percepciones_window:boolean,
+    public percepciones_servicio_token:string,
+    public total_deducciones:number,
+    public deducciones_window:boolean,
+    public deducciones_impuesto_token:string
   ){}
 }
 

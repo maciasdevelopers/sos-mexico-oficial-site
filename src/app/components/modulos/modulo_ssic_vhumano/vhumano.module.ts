@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, CurrencyPipe, NgOptimizedImage } from '@angular/common';
 import { NgModule,LOCALE_ID } from '@angular/core';
 import { routing, appRoutingProviders } from './vhumano.routing';
 import { AuthGuardService } from '../../../servicios/auth-guard.service';
@@ -126,6 +126,7 @@ const dbConfig: DBConfig = {
     MatPaginatorModule,
     PaginatorModule,
     NgxCaptureModule,
+    NgOptimizedImage,
     //NgxSearchFilterModule,
     NgxFileDropModule,
     BienvenidoModule,
