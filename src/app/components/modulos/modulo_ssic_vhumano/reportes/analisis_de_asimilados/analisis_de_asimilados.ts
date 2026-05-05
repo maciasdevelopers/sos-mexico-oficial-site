@@ -1574,6 +1574,8 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
         if (response.status == 'success') {
           this.list_asimilados_reportes_eliminados = response.reportes;
           console.log(this.list_asimilados_reportes_eliminados);
+        } else {
+          this.list_asimilados_reportes_eliminados = [];
         }
       },
       error => {
@@ -1607,6 +1609,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
               })
               this.listando_asimilados_reportes();
               this.listando_reportes_deleted_de_asimilados();
+              this.cd.detectChanges();
             }
             if (response.status == 'error') {
               Swal.fire({

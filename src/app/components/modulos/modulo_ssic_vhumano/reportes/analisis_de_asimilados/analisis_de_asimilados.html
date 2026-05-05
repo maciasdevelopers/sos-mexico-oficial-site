@@ -146,10 +146,10 @@
                       </td>
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-danger rounded-3"
-                          [ngClass]="asim_row.puede_eliminar ? 'disabled' : ''"
-                          [attr.disabled]="asim_row.puede_eliminar ? true : null"
-                          [attr.aria-disabled]="asim_row.puede_eliminar ? true : null"
-                          (click)="!asim_row.puede_eliminar && deleteAsimReporte(asim_row.token_reporte_asim);">
+                          [ngClass]="!asim_row.puede_eliminar ? 'disabled' : ''"
+                          [attr.disabled]="!asim_row.puede_eliminar ? true : null"
+                          [attr.aria-disabled]="!asim_row.puede_eliminar ? true : null"
+                          (click)="asim_row.puede_eliminar && deleteAsimReporte(asim_row.token_reporte_asim);">
                           <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
                         </a>
                       </td>
@@ -221,7 +221,7 @@
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
                     <tr>
-                      <td colspan="5" class="text-center py-4">
+                      <td colspan="8" class="text-center py-4">
                         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                           {{'no_rows' | translate}}

@@ -415,6 +415,21 @@ export class OpLiberadas implements OnInit {
     return numeral(saldo_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
+  calculaTotalSaldoSimple() {
+    var total_por_pagar = 0;
+    var moneda_autorizada = "";
+    var moneda_autorizada_decimales = "";
+    this.ordenes_pago_listaProceso.forEach((row: any) => {
+      total_por_pagar += parseFloat(row.importe_por_pagar);
+      moneda_autorizada = row.orden_moneda_final_autorizada_name;
+      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.orden_moneda_final_autorizada_name);
+      moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
+    });
+
+    var saldo_restante = parseFloat(this.pay_order_importe.toString()) - total_por_pagar;
+    return numeral(saldo_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales)));
+  }
+
   ordenes_pago_adeudo() {
     var importe_autorizado = 0;
     this.ordenes_pago_listaProceso.forEach((row: any) => {
@@ -946,7 +961,7 @@ export class OpLiberadas implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.orden_pago_simple_form = false;
+        //this.orden_pago_simple_form = false;
         const caja_list = this.listaCajasRegistradas.filter((row: any) => row.select_for_pagos === true);
         const cuent_list = this.listaCuentasBancarias.filter((row: any) => row.select_for_pagos === true);
         const moned_list = this.listaCuentasMonederoElectronico.filter((row: any) => row.select_for_pagos === true);
@@ -962,7 +977,7 @@ export class OpLiberadas implements OnInit {
           //proveedor
           this.ordenes_pago_listaProceso_prv_token,
           //calculo_total
-          this.calculaTotalSaldo(),
+          this.calculaTotalSaldoSimple(),
           this.pay_order_moneda_code,
           this.pay_order_tipo_cambio,
           this.pay_order_forma_pago,

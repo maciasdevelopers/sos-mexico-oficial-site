@@ -40,6 +40,7 @@
   <ng-template #header>
     <tr>
       <th rowspan="2" class="ultimo"></th>
+      <th rowspan="2" class="ultimo"></th>
       <th rowspan="2" pResizableColumn pSortableColumn="folio_pagos">folio&nbsp;<p-sortIcon field="folio_pagos" /></th>
       <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
       <th colspan="2">{{'doc_ant' | translate}}</th>
@@ -72,12 +73,13 @@
   <ng-template #body let-payDone let-i="rowIndex">
     <tr>
       <td class="ultimo">
-        <!--<a class="btn text-bg-success rounded-3" [ngClass]="!payDone.status_pago ? 'disabled' : ''"
-          (click)="payDone.status_pago && pagos_realizados_desglose(payDone.token_pagos);">
-          <i class="fa-solid fa-file-invoice-dollar"></i>
-        </a>-->
         <a class="btn text-bg-success rounded-3" (click)="pagos_realizados_desglose(payDone.token_pagos);">
           <i class="fa-solid fa-file-invoice-dollar"></i>
+        </a>
+      </td>
+      <td class="ultimo">
+        <a class="btn btn_extend text-bg-danger rounded-3" (click)="pagos_realizados_solicitar_cancelacion(payDone.token_pagos);">
+          <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
         </a>
       </td>
       <td>{{payDone.folio_pagos}}</td>

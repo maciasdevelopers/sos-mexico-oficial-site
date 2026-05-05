@@ -54,11 +54,15 @@
           <i class="fa-solid fa-info"></i>
         </a>
       </td>
-      <td>{{canc.folio_cancel_reem}}</td>
-      <td>{{canc.reem_cancel_main_folio+" solicitud "+canc.reem_cancel_soli_folio}}</td>
-      <td>{{canc.reem_cancel_compra_vinc_folio}}</td>
-      <td>{{canc.reem_cancel_observaciones_mov}}</td>
-      <td>{{canc.reem_cancel_realizada == true ? ['yes_auth' | translate] : ['not_auth' | translate]}}
+      <td>{{canc.cancel_soli_folio}}</td>
+      @if (canc.tipo_solicitud == 'REEMBOLSO') {
+        <td>{{canc.doc_anterior_folio+" solicitud "+canc.soli_reem_folio}}</td>
+      } @else {
+        <td>{{canc.doc_anterior_folio}}</td>
+      }
+      <td>{{canc.compras_folio}}</td>
+      <td>{{canc.cancel_soli_observaciones}}</td>
+      <td>{{canc.cancel_soli_cancel_realizada ? ['yes_auth' | translate] : ['not_auth' | translate]}}
       </td>
     </tr>
   </ng-template>

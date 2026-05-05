@@ -67,13 +67,9 @@ export class OrdenPagoService {
   }
 
   listaordenespagoparacompras(token_compras:any,token_ordenPago:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),token_compras:token_compras,token_ordenPago:token_ordenPago});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagoparacompras',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_compras":token_compras,"token_ordenPago":token_ordenPago};
+    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagoparacompras',data)
+    .pipe(catchError(this.handlerError));
   }
 
   listaordenespagoconcluidas(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
@@ -84,33 +80,21 @@ export class OrdenPagoService {
   }
 
   autorizar_ordenpago(orden_pago:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"orden_pago":orden_pago});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_autorizar_orden_pago',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"orden_pago":orden_pago};
+    return this.httpClient.post(this.url+'finanzas_orden_pago_autorizar_orden_pago',data)
+    .pipe(catchError(this.handlerError));
   }
 
   autorizar_ordenespago(ordenes:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"ordenes":ordenes});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_autorizar_ordenes_pago',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"ordenes":ordenes};
+    return this.httpClient.post(this.url+'finanzas_orden_pago_autorizar_ordenes_pago',data)
+    .pipe(catchError(this.handlerError));
   }
 
   desautorizar_ordenespago(orden_pago:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"orden_pago":orden_pago});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_desautorizar_orden_pago',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"orden_pago":orden_pago};
+    return this.httpClient.post(this.url+'finanzas_orden_pago_desautorizar_orden_pago',data)
+    .pipe(catchError(this.handlerError));
   }
 
   listaPagosRealizados(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
@@ -160,43 +144,17 @@ export class OrdenPagoService {
     );
   }
 
+  pagoRealizadoSolicitarCancelacion(pago_realizado:any):Observable<any>{
+    console.log("pago_realizado "+pago_realizado)
+    let data = {"pago_realizado":pago_realizado};
+    return this.httpClient.post(this.url+'finanzas_orden_pago_solicitar_cancelacion_pago',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   desgloseNominaPagoRealizado(pago_realizado:any):Observable<any>{
     let data = {"pago_realizado":pago_realizado};
     return this.httpClient.post(this.url+'finanzas_orden_dispersion_desglose_pago_nomina',data)
     .pipe(catchError(this.handlerError));
-  }
-
-  confirmaPagoSimpleOLD(
-    order_importe:any,
-    saldo_a_favor:any,
-    order_moneda:any,
-    order_tipo_cambio:any,
-    order_forma_pago:any,
-    order_metodo_de_pago:any,
-    order_caja:any,
-    order_cuenta_bancaria:any,
-    order_ordenes_pago:any,
-    order_observacion:any,
-    evidencias_pagos:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "order_importe":order_importe,
-      "saldo_a_favor":saldo_a_favor,
-      "order_moneda":order_moneda,
-      "order_tipo_cambio":order_tipo_cambio,
-      "order_forma_pago":order_forma_pago,
-      "order_metodo_de_pago":order_metodo_de_pago,
-      "order_caja":order_caja,
-      "order_cuenta_bancaria":order_cuenta_bancaria,
-      "order_ordenes_pago":order_ordenes_pago,
-      "order_observacion":order_observacion
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_ordenpago_registrapagosimple',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
   }
 
   pagoNominaDesglose(token_ordenPago:string,token_nominas_periodos:string):Observable<any>{
@@ -214,33 +172,83 @@ export class OrdenPagoService {
   }
 
   confirmaPagoSimple(
-    order_importe:any,fecha_contabilizacion:any,order_caja:any,order_cuenta_bancaria:any,order_monedero_electronico:any,anticipos:any,saldos:any,prv_token:any,
-    saldo_a_favor:any,order_moneda:any,order_tipo_cambio:any,order_forma_pago:any,order_ordenes_pago:any,order_observacion:any,evidencias_pagos:any):Observable<any>{
+    order_importe:any,
+    fecha_contabilizacion:any,
+    order_caja:any,
+    order_cuenta_bancaria:any,
+    order_monedero_electronico:any,
+    anticipos:any,
+    saldos:any,
+    prv_token:any,
+    saldo_a_favor:any,
+    order_moneda:any,
+    order_tipo_cambio:any,
+    order_forma_pago:any,
+    order_ordenes_pago:any,
+    order_observacion:any,
+    evidencias_pagos:any
+  ):Observable<any>{
     const formDataPago = new FormData();
-    var json_convert = JSON.stringify(
-      {  
-        "user_token":sessionStorage.getItem('inside_session_code'),
-        "order_importe":order_importe,
-        "fecha_contabilizacion":fecha_contabilizacion,
-        "order_caja":order_caja,
-        "order_cuenta_bancaria":order_cuenta_bancaria,
-        "order_monedero_electronico":order_monedero_electronico,
-        "anticipos":anticipos,
-        "saldos":saldos,
-        "prv_token":prv_token,
-        "saldo_a_favor":saldo_a_favor,
-        "order_moneda":order_moneda,
-        "order_tipo_cambio":order_tipo_cambio,
-        "order_forma_pago":order_forma_pago,
-        "order_ordenes_pago":order_ordenes_pago,
-        "order_observacion":order_observacion
-      }
-    );
+
+    formDataPago.append("order_importe",order_importe);
+    formDataPago.append("fecha_contabilizacion",fecha_contabilizacion);
+    //formDataPago.append("order_caja",order_caja);
+    //formDataPago.append("order_cuenta_bancaria",order_cuenta_bancaria);
+    //formDataPago.append("order_monedero_electronico",order_monedero_electronico);
+    formDataPago.append("anticipos",anticipos);
+    //formDataPago.append("saldos",saldos);
+    formDataPago.append("prv_token",prv_token);
+    formDataPago.append("saldo_a_favor",saldo_a_favor);
+    formDataPago.append("order_moneda",order_moneda);
+    formDataPago.append("order_tipo_cambio",order_tipo_cambio);
+    formDataPago.append("order_forma_pago",order_forma_pago);
+    //formDataPago.append("order_ordenes_pago",order_ordenes_pago);
+    formDataPago.append("order_observacion",order_observacion);
+
+    if (order_caja) {
+      order_caja.forEach((caja:any, i:any) => {
+        formDataPago.append(`order_caja[${i}][token_caja]`, caja.token_caja);
+        formDataPago.append(`order_caja[${i}][monto_aplicar]`, caja.monto_aplicar);
+      });
+    }
+
+    if (order_cuenta_bancaria) {
+      order_cuenta_bancaria.forEach((cuenta:any, i:any) => {
+        formDataPago.append(`order_cuenta_bancaria[${i}][token_cuenta]`, cuenta.token_cuenta);
+        formDataPago.append(`order_cuenta_bancaria[${i}][monto_aplicar]`, cuenta.monto_aplicar);
+      });
+    }
+
+    if (order_monedero_electronico) {
+      order_monedero_electronico.forEach((moned:any, i:any) => {
+        formDataPago.append(`order_monedero_electronico[${i}][token_cuentaMon]`, moned.token_cuentaMon);
+        formDataPago.append(`order_monedero_electronico[${i}][monto_aplicar]`, moned.monto_aplicar);
+      });
+    }
+
+    if (saldos) {
+      saldos.forEach((sald:any, i:any) => {
+        formDataPago.append(`saldos[${i}][uuid_saldo]`, sald.uuid_saldo);
+        formDataPago.append(`saldos[${i}][monto_real]`, sald.monto_real);
+        formDataPago.append(`saldos[${i}][monto_aplicar]`, sald.monto_aplicar);
+      });
+    }
+
+    if (order_ordenes_pago) {
+      order_ordenes_pago.forEach((ordp:any, i:any) => {
+        formDataPago.append(`order_ordenes_pago[${i}][factura_relacionada_typo]`, ordp.factura_relacionada_typo);
+        formDataPago.append(`order_ordenes_pago[${i}][folio_ordenPago]`, ordp.folio_ordenPago);
+        formDataPago.append(`order_ordenes_pago[${i}][token_ordenPago]`, ordp.token_ordenPago);
+        formDataPago.append(`order_ordenes_pago[${i}][factura_relacionada_token]`, ordp.factura_relacionada_token);
+        formDataPago.append(`order_ordenes_pago[${i}][factura_relacionada_string]`, ordp.factura_relacionada_string);
+        formDataPago.append(`order_ordenes_pago[${i}][importe_por_pagar]`, ordp.importe_por_pagar);
+        formDataPago.append(`order_ordenes_pago[${i}][debe_simple]`, ordp.debe_simple);
+      });
+    }
+
     for (var i = 0; i < evidencias_pagos.length; i++) {
       formDataPago.append("evidencias_pagos[]", evidencias_pagos[i]);
     }
-    formDataPago.append("json",json_convert);
-    console.log(json_convert);
     //let parametros = 'json='+json;
     return this.httpClient.post(this.url+'finanzas_orden_pago_ordenpago_registrapagosimple',formDataPago).pipe(
       catchError(this.handlerError)
@@ -570,7 +578,7 @@ export class OrdenPagoService {
 
   listando_soli_cancelacion_mov_acreedor(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-    const link = this.url + 'finanzas_orden_pago_solicitudes_de_cancelacion_mov_acreedor';
+    const link = this.url + 'finanzas_orden_pago_solicitudes_de_cancelacion';
     const cacheKlave = link+'|'+data;
     this.cache.delete(link + '|' + data);
 

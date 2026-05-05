@@ -221,4 +221,28 @@ export class OpPagosCatalogoGeneral implements OnInit{
       error => { console.log(error); }
     );
   }
+
+  pagos_realizados_solicitar_cancelacion(token_pagos: any) {
+    this.pago_desglose_view = false;
+    this.ordenPago.pagoRealizadoSolicitarCancelacion(token_pagos).subscribe(
+      response => {
+        if (response.status == 'success') {
+          console.log(response);
+          this.ver_pagos_realizados();
+        }
+        if (response.status == 'error') {
+          let translate_response = this.translate.instant(response.message);
+          this.pago_desglose_view = false;
+          Swal.fire({
+            position: 'top-end',
+            icon: 'warning',
+            title: translate_response,
+            showConfirmButton: false,
+            timer: 3000
+          })
+        }
+      },
+      error => { console.log(error); }
+    );
+  }
 }
