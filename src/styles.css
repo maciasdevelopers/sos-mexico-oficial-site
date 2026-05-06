@@ -800,6 +800,12 @@ p-dialog div.ng-trigger{
   height: 95%;
 }
 
+p-dialog.window_cancelacion div.ng-trigger{
+  width: 30rem!important;
+  /*height: 95%!important;*/
+  height: auto!important;
+}
+
 p-dialog.responsive div.ng-trigger{
     width: 50vw!important;
     height: auto!important;

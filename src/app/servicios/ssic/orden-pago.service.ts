@@ -135,18 +135,13 @@ export class OrdenPagoService {
   }
 
   desglosePagoRealizado(pago_realizado:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"pago_realizado":pago_realizado});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_catalogo_pagos_desglose',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"pago_realizado":pago_realizado};
+    return this.httpClient.post(this.url+'finanzas_orden_pago_catalogo_pagos_desglose',data)
+    .pipe(catchError(this.handlerError));
   }
 
-  pagoRealizadoSolicitarCancelacion(pago_realizado:any):Observable<any>{
-    console.log("pago_realizado "+pago_realizado)
-    let data = {"pago_realizado":pago_realizado};
+  pagoRealizadoSolicitarCancelacion(pago_realizado:any,contabilizacion:any,observaciones:any):Observable<any>{
+    let data = {"pago_realizado":pago_realizado,"solicitud_fecha_contabilizacion":contabilizacion,"solicitud_observaciones":observaciones};
     return this.httpClient.post(this.url+'finanzas_orden_pago_solicitar_cancelacion_pago',data)
     .pipe(catchError(this.handlerError));
   }
@@ -597,20 +592,31 @@ export class OrdenPagoService {
     return peticion$;
   }
 
+  solicitud_cancelacion_pago(token_cancel_solip:any,token_pagos:any):Observable<any>{
+    let data = {"token_cancel_solip":token_cancel_solip,"token_pagos":token_pagos};
+    console.log(data);
+    return this.httpClient.post(this.url+'finanzas_orden_pago_solicitud_cancelacion_pago',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  confirma_cancelacion_pago(cancel_soli_token:any,fecha_contabilizacion:any,comentarios_confirma_cancelacion:any):Observable<any>{
+    let json = JSON.stringify({"cancel_soli_token":cancel_soli_token,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
+    console.log(json);
+    let data = {"cancel_soli_token":cancel_soli_token,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
+    return this.httpClient.post(this.url+'finanzas_orden_pago_confirmar_cancelacion_pago',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
   solicitud_cancelacion_orden_pago(token_cancel_reem:any,reem_cancel_main_token:any,reem_cancel_soli_token:any,reem_cancel_compra_vinc_token:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "token_cancel_reem":token_cancel_reem,
       "reem_token":reem_cancel_main_token,
       "reem_soli_token":reem_cancel_soli_token,
-      "compra_token":reem_cancel_compra_vinc_token,
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'finanzas_orden_pago_solicitud_cancelacion_orden_pago',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+      "compra_token":reem_cancel_compra_vinc_token
+    };
+    return this.httpClient.post(this.url+'finanzas_orden_pago_solicitud_cancelacion_orden_pago',data)
+    .pipe(catchError(this.handlerError));
   }
 
   confirma_cancelacion_orden_pago(ordenes_de_pago:any,token_cancel_reem:any,fecha_contabilizacion:any,comentarios_confirma_cancelacion:any):Observable<any>{

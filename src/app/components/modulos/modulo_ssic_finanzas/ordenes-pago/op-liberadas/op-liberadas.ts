@@ -1430,6 +1430,6 @@ export class OpLiberadas implements OnInit {
             }
           );
       }
-    })
+    });
   }
 }

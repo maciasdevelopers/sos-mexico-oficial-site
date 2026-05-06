@@ -179,20 +179,13 @@ export class SSICReembolsosService {
   }
 
   list_o_p_reem() :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'finanzas_orden_pago_op_reembolso_lista',parametros, {headers: headers})
+    return this._http.post(this.url+'finanzas_orden_pago_op_reembolso_lista',null)
     .pipe(catchError(this.handlerError));
   }
 
   op_reembolso_detalle(token_reem:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_reem":token_reem});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'finanzas_orden_pago_op_reembolso_detalle',parametros, {headers: headers})
+    let data = {"token_reem":token_reem};
+    return this._http.post(this.url+'finanzas_orden_pago_op_reembolso_detalle',data)
     .pipe(catchError(this.handlerError));
   }
 
