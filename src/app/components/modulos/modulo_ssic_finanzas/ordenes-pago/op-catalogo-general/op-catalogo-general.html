@@ -42,6 +42,7 @@
       <th rowspan="2" class="ultimo"></th>
       <th rowspan="2" class="ultimo"></th>
       <th rowspan="2" class="ultimo"></th>
+      <th rowspan="2" class="ultimo"></th>
       <th rowspan="2" pResizableColumn pSortableColumn="folio_ordenPago">folio&nbsp;<p-sortIcon field="folio_ordenPago" /></th>
       <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_orden_pago">{{'fecha_cont_pay_order' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_orden_pago" /></th>
       <th rowspan="2" pResizableColumn pSortableColumn="factura_relacionada_string">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="factura_relacionada_string" /></th>
@@ -102,6 +103,11 @@
           <i class="fa-solid" [ngClass]="!lPay.autorizacion_pay ? 'fa-file-shield' : 'fa-xmark'"></i>
         </a>
       </td>
+      <td class="ultimo">
+        <a class="btn btn_extend text-bg-danger rounded-3" (click)="orden_pago_realizado_openform_cancelacion(lPay);">
+          <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
+        </a>
+      </td>
       <td>{{lPay.folio_ordenPago}}</td>
       <td>
         @if (lPay.fecha_contabilizacion_orden_pago != '') {
@@ -157,7 +163,7 @@
   </ng-template>
   <ng-template pTemplate="emptymessage">
     <tr>
-      <td colspan="29" class="text-center py-4">
+      <td colspan="30" class="text-center py-4">
         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
           {{'no_rows' | translate}}
@@ -166,6 +172,27 @@
     </tr>
   </ng-template>
 </p-table>
+
+<p-dialog header="Cancelaci&oacute;n de pago {{cancelacion_orden_pago_folio}}" class="window_cancelacion" [(visible)]="orden_pago_window_cancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (viewNewCancelacionForm) {
+    <form class="formCancelPago" #formCancelPago="ngForm" name="formCancelPago" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelacionPago && orden_pago_solicitar_cancelacion(formCancelPago);">
+      <div class="col-12 input-group">
+        <label class="activeInput" for="cancelPayFechaCont">{{'fecha_cont' | translate}}</label>
+        <input id="cancelPayFechaCont" name="cancelPayFechaCont" type="date" (change)="cancel_fecha_contabilizacion($event.target);">
+      </div>
+      <div class="col-12 input-group" style="margin-bottom: 10px!important;">
+        <label class="activeInput" for="cancelPayObservaciones">{{'observ' | translate}}</label>
+        <textarea id="cancelPayObservaciones" name="cancelPayObservaciones" class="validate" (keyup)="keyupObservacionCancelacion($event.target);"></textarea>
+      </div>
+      <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegistroCancelacionPago ? 'disabled' : ''" 
+          [attr.disabled]="!validaRegistroCancelacionPago ? true : null" [attr.aria-disabled]="!validaRegistroCancelacionPago ? true : null">
+          <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+        </button>
+      </div>
+    </form>
+  }
+</p-dialog>
 
 @if (factura_relacionada_token != '' && factura_relacionada_typo != '') {
   <fnzs_op_detalle_factura_informative [factura_token]="factura_relacionada_token" [factura_typo]="factura_relacionada_typo"></fnzs_op_detalle_factura_informative>

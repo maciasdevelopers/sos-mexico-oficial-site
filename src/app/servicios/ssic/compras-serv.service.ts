@@ -34,6 +34,13 @@ export class ComprasServService {
     ); // enviar las peticiones ajax
   }
 
+  compmrasSolicitarCancelacion(token_compras:any,contabilizacion:any,observaciones:any):Observable<any>{
+    let data = {"token_compras":token_compras,"solicitud_fecha_contabilizacion":contabilizacion,"solicitud_observaciones":observaciones};
+    console.log(data);
+    return this._httpClient.post(this.url+'egresos_compras_solicitar_cancelacion_compra',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   listaComprasRecepcionProds():Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});

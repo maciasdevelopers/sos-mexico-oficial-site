@@ -53,6 +53,13 @@ export class OpCatalogoGeneral implements OnInit{
   public factura_relacionada_token:string = '';
   public factura_relacionada_typo:string = '';
 
+  public orden_pago_window_cancelacion:boolean = false;
+  public viewNewCancelacionForm:boolean = false;
+  public cancelacion_orden_pago_token: string = "";
+  public cancelacion_orden_pago_folio: string = "";
+  public cancelacion_fecha_contabilizacion: string = "";
+  public cancelacion_observaciones: string = "";
+
   constructor(
     private ordenPago: OrdenPagoService,
     private validator: ValidatorServService,
@@ -354,5 +361,83 @@ export class OpCatalogoGeneral implements OnInit{
         );
       }
     })
+  }
+
+  orden_pago_realizado_openform_cancelacion(lPay: any) {
+    this.orden_pago_window_cancelacion = true;
+    this.cancelacion_orden_pago_token = lPay.token_ordenPago;
+    this.cancelacion_orden_pago_folio = lPay.folio_ordenPago;
+    this.limpia_form_cancelacion();
+  }
+
+  limpia_form_cancelacion() {
+    this.viewNewCancelacionForm = true;
+    this.cancelacion_fecha_contabilizacion = "";
+    this.cancelacion_observaciones = "";
+  }
+
+  cancel_fecha_contabilizacion(event:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
+    this.cancelacion_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(this.cancelacion_fecha_contabilizacion);
+  }
+
+  keyupObservacionCancelacion(event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    this.cancelacion_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaRegistroCancelacionPago():Boolean{
+    const OKFechaCont = this.cancelacion_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_fecha_contabilizacion);
+    const OKObservaciones = this.cancelacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_observaciones);
+
+    return this.cancelacion_orden_pago_token != '' && OKFechaCont && OKObservaciones;
+  }
+
+  orden_pago_solicitar_cancelacion(form: { reset: () => void; }):void{
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.viewNewCancelacionForm = false;
+        this.ordenPago.ordenPagoSolicitarCancelacion(this.cancelacion_orden_pago_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position:'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              });
+              form.reset();
+              this.orden_pago_window_cancelacion = false;
+              this.limpia_form_cancelacion();
+              this.lista_ordenes_pago_general();
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => { console.log(error); }
+        );
+      }
+    });
   }
 }

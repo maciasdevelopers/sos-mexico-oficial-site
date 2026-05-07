@@ -129,6 +129,7 @@ import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ProvVinculacionUsuarios } from './proveedores/prov-vinculacion-usuarios/prov-vinculacion-usuarios';
 import { DatePickerModule } from 'primeng/datepicker';
 import { ActivosFamRegistroModule } from '../modulo_ssic_activos_registro/activos_fam.module';
+import { EgresosSolicitudesDeCancelacion } from './egresos-solicitudes-de-cancelacion/egresos-solicitudes-de-cancelacion';
 
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -179,6 +180,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     SeguimientoOrdenpagoRegistroCompraComponent,
     SeguimientoOrdenrecepcionRegistroCompraComponent,
     ProvVinculacionUsuarios,
+    EgresosSolicitudesDeCancelacion,
     //CompraPeriodicaComponent,
     //ComprasDescuentosComponent,
   ],

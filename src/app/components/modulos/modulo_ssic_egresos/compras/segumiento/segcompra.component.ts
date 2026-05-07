@@ -106,6 +106,13 @@ export class SeguimientoComprasComponent implements OnInit, OnDestroy {
   public establecimiento_selected:string = "";
   arrayArticulos:any = [];
 
+  public compra_window_cancelacion:boolean = false;
+  public viewNewCancelacionForm:boolean = false;
+  public cancelacion_compra_token: string = "";
+  public cancelacion_compra_folio: string = "";
+  public cancelacion_fecha_contabilizacion: string = "";
+  public cancelacion_observaciones: string = "";
+
   //informacion recepcion de compra
   public ver_seccion_compra_recepcion:boolean = false;
 
@@ -767,6 +774,84 @@ export class SeguimientoComprasComponent implements OnInit, OnDestroy {
     this.ver_seccion_compra_desglose = true;
     this.desglose_compra_folio = folio_compra;
     this.relInterna.mensajeComprasDesglose("ver_desglose_compra",token_compras);
+  }
+
+  compra_realizada_openform_cancelacion(cBuy: any) {
+    this.compra_window_cancelacion = true;
+    this.cancelacion_compra_token = cBuy.token_compras;
+    this.cancelacion_compra_folio = cBuy.folio_compra;
+    this.limpia_form_cancelacion();
+  }
+
+  limpia_form_cancelacion() {
+    this.viewNewCancelacionForm = true;
+    this.cancelacion_fecha_contabilizacion = "";
+    this.cancelacion_observaciones = "";
+  }
+
+  cancel_fecha_contabilizacion(event:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
+    this.cancelacion_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(this.cancelacion_fecha_contabilizacion);
+  }
+
+  keyupObservacionCancelacion(event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    this.cancelacion_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaRegSoliCancelBuy():Boolean{
+    const OKFechaCont = this.cancelacion_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_fecha_contabilizacion);
+    const OKObservaciones = this.cancelacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_observaciones);
+
+    return this.cancelacion_compra_token != '' && OKFechaCont && OKObservaciones;
+  }
+
+  compra_solicitar_cancelacion(form: { reset: () => void; }):void{
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.viewNewCancelacionForm = false;
+        this._comprServ.compmrasSolicitarCancelacion(this.cancelacion_compra_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position:'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              });
+              form.reset();
+              this.compra_window_cancelacion = false;
+              this.limpia_form_cancelacion();
+              this.cargar_lista_compras();
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => { console.log(error); }
+        );
+      }
+    });
   }
 
   showCompraSeleccionadaSeguimientoOrdenRecepcion(token_compras:any,folio_compra:any) {

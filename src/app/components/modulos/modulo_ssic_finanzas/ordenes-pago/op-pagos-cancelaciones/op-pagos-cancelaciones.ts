@@ -55,18 +55,7 @@ export class OpPagosCancelaciones {
   expandedCancelPago: { [s: string]: boolean } = {};
 
   windowSoliCancelacionOrdenPagoInfo:boolean = false;
-  //desglose_solicitud_cancelacion: any = [];
-  //desglose_solicitud_cancelacion_acreedor: any = [];
-  //desglose_solicitud_cancelacion_compras: any = [];
-  //desglose_solicitud_cancelacion_orden_pago: any = [];
-  //expandedCancelOrdenPago: { [s: string]: boolean } = {};
-  //expandedCancelacionPagos: { [s: string]: boolean } = {};
-
-  windowSoliCancelacionCompraInfo:boolean = false;
-  //desglose_solicitud_cancelacion: any = [];
-  //desglose_solicitud_cancelacion_acreedor: any = [];
-  //desglose_solicitud_cancelacion_compras: any = [];
-  //desglose_solicitud_cancelacion_orden_pago: any = [];
+  desgloseSoliCancelacionOrdenPago: any = [];
   //expandedCancelOrdenPago: { [s: string]: boolean } = {};
   //expandedCancelacionPagos: { [s: string]: boolean } = {};
 
@@ -166,9 +155,6 @@ export class OpPagosCancelaciones {
       case 'ORDEN DE PAGO':
         this.solicitud_de_cancelacion_orden_de_pago(canc);
         break;
-      case 'COMPRA':
-        this.solicitud_de_cancelacion_compra(canc);
-        break;
       case 'REEMBOLSO':
         this.solicitud_de_cancelacion_reembolso(canc);
         break;
@@ -184,6 +170,7 @@ export class OpPagosCancelaciones {
 
     this.ordenPago.solicitud_cancelacion_pago(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
       response => {
+        console.log(response)
         if (response.status == 'success') {
           this.windowSoliCancelacionPagoInfo = true;
           this.desglose_solicitud_cancel_pago = response.pagos_realizados;
@@ -193,6 +180,15 @@ export class OpPagosCancelaciones {
           console.log(this.desglose_solicitud_cancel_pago);
           console.log(this.desglose_solicitud_cancel_mov_acreedor);
           console.log(this.desglose_solicitud_cancel_activ_movim);
+        } else {
+          let translate_response = this.translate.instant(response.message);
+          Swal.fire({
+            position: 'top-end',
+            icon: 'warning',
+            title: translate_response,
+            showConfirmButton: false,
+            timer: 3000
+          })
         }
       },
       error => {
@@ -252,54 +248,72 @@ export class OpPagosCancelaciones {
   solicitud_de_cancelacion_orden_de_pago(canc_soli: any) {
     this.desglose_solicitud_cancelacion = [];
     this.desglose_solicitud_cancelacion.push(canc_soli);
-    this.windowSoliCancelacionOrdenPagoInfo = true;
 
-    //this.ordenPago.solicitud_cancelacion_orden_pago(soli_canc.cancel_soli_token, soli_canc.doc_anterior_token, soli_canc.soli_reem_token, soli_canc.compras_token).subscribe(
-    //  response => {
-    //    if (response.status == 'success') {
-    //      this.windowSoliCancelacionOrdenPagoInfo = true;
-    //      this.desglose_solicitud_cancelacion_acreedor = response.info_acreedor;
-    //      this.desglose_solicitud_cancelacion_compras = response.info_compras;
-    //      this.desglose_solicitud_cancelacion_orden_pago = response.info_orden_pago;
-    //      console.log(this.desglose_solicitud_cancelacion_acreedor);
-    //      console.log(this.desglose_solicitud_cancelacion_compras);
-    //      console.log(this.desglose_solicitud_cancelacion_orden_pago);
-    //    }
-    //  },
-    //  error => {
-    //    console.log(error);
-    //  }
-    //);
+    this.ordenPago.solicitud_cancelacion_orden_pago(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.windowSoliCancelacionOrdenPagoInfo = true;
+          this.desgloseSoliCancelacionOrdenPago = response.orden_pago;
+          console.log(this.desgloseSoliCancelacionOrdenPago);
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 
-  solicitud_de_cancelacion_compra(canc_soli: any) {
-    this.desglose_solicitud_cancelacion = [];
-    this.desglose_solicitud_cancelacion.push(canc_soli);
-    this.windowSoliCancelacionCompraInfo = true;
-
-    //this.ordenPago.solicitud_cancelacion_orden_pago(soli_canc.cancel_soli_token, soli_canc.doc_anterior_token, soli_canc.soli_reem_token, soli_canc.compras_token).subscribe(
-    //  response => {
-    //    if (response.status == 'success') {
-    //      this.windowSoliCancelacionCompraInfo = true;
-    //      this.desglose_solicitud_cancelacion_acreedor = response.info_acreedor;
-    //      this.desglose_solicitud_cancelacion_compras = response.info_compras;
-    //      this.desglose_solicitud_cancelacion_orden_pago = response.info_orden_pago;
-    //      console.log(this.desglose_solicitud_cancelacion_acreedor);
-    //      console.log(this.desglose_solicitud_cancelacion_compras);
-    //      console.log(this.desglose_solicitud_cancelacion_orden_pago);
-    //    }
-    //  },
-    //  error => {
-    //    console.log(error);
-    //  }
-    //);
+  confirmaCancelacionOrdenPago(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonText: this.translate.instant("swal_cancel"),
+      cancelButtonColor: '#D32F2F',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.ordenPago.confirma_cancelacion_orden_pago(cancel_soli_token, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              this.detalle_solicitud_de_cancelacion(cancel_soli_token);
+              this.windowSoliCancelacionOrdenPagoInfo = false;
+              setTimeout(function () {
+                Swal.fire({
+                  position: 'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    })
   }
 
   solicitud_de_cancelacion_reembolso(canc_soli: any) {
     this.desglose_solicitud_cancelacion = [];
     this.desglose_solicitud_cancelacion.push(canc_soli);
 
-    this.ordenPago.solicitud_cancelacion_orden_pago(canc_soli.cancel_soli_token, canc_soli.doc_anterior_token, canc_soli.soli_reem_token, canc_soli.compras_token).subscribe(
+    this.ordenPago.solicitud_cancelacion_reembolso_orden_pago(canc_soli.cancel_soli_token, canc_soli.doc_anterior_token, canc_soli.soli_reem_token, canc_soli.compras_token).subscribe(
       response => {
         if (response.status == 'success') {
           this.windowSoliCancelacionReembolsoInfo = true;
@@ -331,11 +345,12 @@ export class OpPagosCancelaciones {
       cancelButtonColor: '#D32F2F',
     }).then((result) => {
       if (result.isConfirmed) {
-        this.ordenPago.confirma_cancelacion_orden_pago(this.desglose_solicitud_cancelacion_orden_pago, cancel_soli_token, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
+        this.ordenPago.confirma_cancelacion_reembolso_orden_pago(this.desglose_solicitud_cancelacion_orden_pago, cancel_soli_token, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.detalle_solicitud_de_cancelacion(cancel_soli_token);
+              this.windowSoliCancelacionReembolsoInfo = false;
               setTimeout(function () {
                 Swal.fire({
                   position: 'center',

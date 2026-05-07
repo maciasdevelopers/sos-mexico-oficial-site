@@ -44,6 +44,7 @@ import { App } from "../../../app";
 	//reembolsos
 		//import { EEGRComisionesAvisosComponent } from './eegr_comisiones/comisiones-avisos/comisiones-avisos.component';
 		import { ComisionesYReembolsosComponent } from './comisiones_y_reembolsos/comisiones_y_reembolsos.component';
+		import { EgresosSolicitudesDeCancelacion } from "./egresos-solicitudes-de-cancelacion/egresos-solicitudes-de-cancelacion";
 		import { TercReemListasComponent } from "./seccion_empleados/terc_reem_lista/terc_reem_lista.component";
 
 //console.log(sessionStorage.length);//sessionStorage.length
@@ -84,6 +85,7 @@ const sosRutas: Routes = [
 		//Impuestos aplicables a las compras
 	//reembolsos
 		{path:'comisiones_y_reembolsos',component: ComisionesYReembolsosComponent,canActivate:[AuthGuardService]},
+		{path:'solicitudes_de_cancelacion',component: EgresosSolicitudesDeCancelacion,canActivate:[AuthGuardService]},
 		//{path:'comisiones_registro/:tknComi',component: EEGRComisionesAvisosComponent,canActivate:[AuthGuardService]},
 		{path:'reembolsos/empleado/catalogo',component: TercReemListasComponent,canActivate:[AuthGuardService]},
 	//Reportes
