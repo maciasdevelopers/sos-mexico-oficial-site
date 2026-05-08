@@ -207,6 +207,7 @@ export class OrdenPagoService {
     //formDataPago.append("order_ordenes_pago",order_ordenes_pago);
     formDataPago.append("order_observacion",order_observacion);
 
+    
     if (order_caja) {
       order_caja.forEach((caja:any, i:any) => {
         formDataPago.append(`order_caja[${i}][token_caja]`, caja.token_caja);
