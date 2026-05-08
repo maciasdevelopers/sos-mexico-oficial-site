@@ -1371,9 +1371,31 @@ export class ProveedoresService {
     formDataAnticipo.append("anticipo_importe",ant_soli.anticipo_procesos_importe);
     formDataAnticipo.append("anticipo_tipo_cambio_number",ant_soli.anticipo_procesos_tipo_cambio_number);
     formDataAnticipo.append("anticipo_f_pago",ant_soli.anticipo_procesos_f_pago);
-    formDataAnticipo.append("anticipo_caja",anticipo_caja);
-    formDataAnticipo.append("anticipo_cuenta_bancaria",anticipo_cuenta_bancaria);
-    formDataAnticipo.append("anticipo_cuenta_monedero",anticipo_cuenta_monedero);
+    //formDataAnticipo.append("anticipo_caja",anticipo_caja);
+    //formDataAnticipo.append("anticipo_cuenta_bancaria",anticipo_cuenta_bancaria);
+    //formDataAnticipo.append("anticipo_cuenta_monedero",anticipo_cuenta_monedero);
+
+    if (anticipo_caja) {
+      anticipo_caja.forEach((caja:any, i:any) => {
+        formDataAnticipo.append(`anticipo_caja[${i}][token_caja]`, caja.token_caja);
+        formDataAnticipo.append(`anticipo_caja[${i}][monto_aplicar]`, caja.monto_aplicar);
+      });
+    }
+
+    if (anticipo_cuenta_bancaria) {
+      anticipo_cuenta_bancaria.forEach((cuenta:any, i:any) => {
+        formDataAnticipo.append(`anticipo_cuenta_bancaria[${i}][token_cuenta]`, cuenta.token_cuenta);
+        formDataAnticipo.append(`anticipo_cuenta_bancaria[${i}][monto_aplicar]`, cuenta.monto_aplicar);
+      });
+    }
+
+    if (anticipo_cuenta_monedero) {
+      anticipo_cuenta_monedero.forEach((moned:any, i:any) => {
+        formDataAnticipo.append(`anticipo_cuenta_monedero[${i}][token_cuentaMon]`, moned.token_cuentaMon);
+        formDataAnticipo.append(`anticipo_cuenta_monedero[${i}][monto_aplicar]`, moned.monto_aplicar);
+      });
+    }
+
     formDataAnticipo.append("anticipo_comentarios",ant_soli.anticipo_procesos_comentarios);
     for (var i = 0; i < evidencias_anticipo.length; i++) {
       formDataAnticipo.append("evidencias_anticipo[]", evidencias_anticipo[i]);
