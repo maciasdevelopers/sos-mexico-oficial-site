@@ -42,6 +42,8 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 		import { MovimientosCuentasPropiasComponent } from './registro_de_movimientos_financieros/movimientos-cuentas-propias/movimientos-cuentas-propias.component';
 	//reportes
 		import { EstadoMovimientosFinancierosComponent } from "./reportes/estado-movimientos-financieros/estado-movimientos-financieros.component";
+	//cancelaciones
+		import { FinanzasSolicitudesDeCancelacion } from "./finanzas-solicitudes-cancelacion/finanzas-solicitudes-cancelacion";
 import { pagosGuard } from "../../../seguridad_escudo/pagos-guard";
 
 
@@ -100,6 +102,8 @@ const sosRutas: Routes = [
 	//Reportes
 		//Estado de movimientos financieros
 		{path:'estado_de_movimientos_financieros',component:EstadoMovimientosFinancierosComponent,canActivate:[AuthGuardService]},
+	//cancelaciones
+		{path:'solicitudes_de_cancelacion',component:FinanzasSolicitudesDeCancelacion,canActivate:[AuthGuardService]},
 ];
 
 NgModule({

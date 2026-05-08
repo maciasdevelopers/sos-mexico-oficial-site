@@ -31,7 +31,6 @@ import Swal from 'sweetalert2';
     '../../../../styles/canvas.css',
     '../../../../styles/loading.css',
     '../../../../styles/navegador.css',
-    '../../../../styles/listas_ps.css',
     '../../../../styles/landing.css',
     '../../../../styles/colores.css',
     '../../../../styles/explain.css',
@@ -48,10 +47,9 @@ export class EgresosSolicitudesDeCancelacion implements OnInit, OnDestroy {
   rangoPeriodoCancelSoli: Date[] | undefined;
 
   desglose_solicitud_cancelacion: any = [];
-  windowSoliCancelacionPagoInfo:boolean = false;
-  desglose_solicitud_cancel_pago: any = [];
-  desglose_solicitud_cancel_mov_acreedor: any = [];
-  desglose_solicitud_cancel_activ_movim: any = [];
+  windowSoliCancelacionCompraInfo:boolean = false;
+  desglose_solicitud_cancel_compra: any = [];
+  desglose_solicitud_buy_cancel_ord_p:boolean = false;
   expandedCancelPago: { [s: string]: boolean } = {};
 
   constructor(
@@ -148,19 +146,16 @@ export class EgresosSolicitudesDeCancelacion implements OnInit, OnDestroy {
   solicitud_de_cancelacion_pago(canc_soli: any) {
     this.desglose_solicitud_cancelacion = [];
     this.desglose_solicitud_cancelacion.push(canc_soli);
-    this.windowSoliCancelacionPagoInfo = true;
+    this.windowSoliCancelacionCompraInfo = true;
 
     this.eegrCancelServ.solicitud_cancelacion_compra(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
       response => {
         console.log(response)
         if (response.status == 'success') {
-          this.windowSoliCancelacionPagoInfo = true;
-          this.desglose_solicitud_cancel_pago = response.pagos_realizados;
-          this.desglose_solicitud_cancel_mov_acreedor = response.info_compras;
-          this.desglose_solicitud_cancel_activ_movim = response.info_orden_pago;
-          console.log(this.desglose_solicitud_cancel_pago);
-          console.log(this.desglose_solicitud_cancel_mov_acreedor);
-          console.log(this.desglose_solicitud_cancel_activ_movim);
+          this.windowSoliCancelacionCompraInfo = true;
+          this.desglose_solicitud_buy_cancel_ord_p = response.canceled_orden_pago; 
+          this.desglose_solicitud_cancel_compra = response.data_compras;
+          console.log(this.desglose_solicitud_cancel_compra);
         } else {
           let translate_response = this.translate.instant(response.message);
           Swal.fire({
@@ -212,7 +207,7 @@ export class EgresosSolicitudesDeCancelacion implements OnInit, OnDestroy {
             if (response.status == 'success') {
               this.lista_solicitudes_cancelacion();
               this.detalle_solicitud_de_cancelacion(cancel_soli_token);
-              this.windowSoliCancelacionPagoInfo = false;
+              this.windowSoliCancelacionCompraInfo = false;
               setTimeout(function () {
                 Swal.fire({
                   position: 'center',

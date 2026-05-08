@@ -242,7 +242,18 @@ ngOnInit(): void {
 
   anticipo_autorizacion_importe(anticipo_uuid:any,event:any){
     const ant_soli = this.anticipos_catgral_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
-    const validacion = event.value != '' && this.validator.filtroNum(event.value) && event.value == ant_soli.anticipo_cantidad_anticipo && parseFloat(event.value) * parseFloat(ant_soli.anticipo_procesos_tipo_cambio_number) == ant_soli.anticipo_cantidad_anticipo_real;
+    if (!ant_soli) return;
+    console.log(ant_soli);
+
+    const valorIngresado = Number(event.value);
+    const valorReferencia = Number(ant_soli.anticipo_cantidad_anticipo);
+    const tipoCambio = Number(ant_soli.anticipo_procesos_tipo_cambio_number || 1);
+
+    const esNumeroValido = !isNaN(valorIngresado) && event.value !== '';
+    const esImporteCorrecto = valorIngresado.toFixed(ant_soli.anticipo_procesos_moneda_decimales) === valorReferencia.toFixed(ant_soli.anticipo_procesos_moneda_decimales);
+
+    //const validacion = event.value != '' && this.validator.filtroNum(event.value) && event.value == ant_soli.anticipo_cantidad_anticipo && parseFloat(event.value) * parseFloat(ant_soli.anticipo_procesos_tipo_cambio_number) == ant_soli.anticipo_cantidad_anticipo_real;
+    const validacion = event.value != '' && this.validator.filtroNum(event.value) && esNumeroValido && esImporteCorrecto;
     ant_soli.anticipo_procesos_importe = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.anticipo_autorizacion_importe_resultante_text(anticipo_uuid);
@@ -493,15 +504,31 @@ ngOnInit(): void {
 
   anticipo_autorizacion_validate(anticipo_uuid:any):Boolean {
     const ant_soli = this.anticipos_catgral_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
+    if (!ant_soli) return false;
+    
+    const numDecimals = Number(ant_soli.anticipo_procesos_moneda_decimales) || 2;
+    const valorReferencia = Number(ant_soli.anticipo_cantidad_anticipo).toFixed(numDecimals);
+
+    const compararMonto = (monto: any) => {
+      if (monto === undefined || monto === null) return false;
+      return Number(monto).toFixed(numDecimals) === valorReferencia;
+    };
+
     const validacion_fecha_contabilizacion = ant_soli.anticipo_procesos_fecha_contabilizacion != "" && this.validator.filtroFecha(ant_soli.anticipo_procesos_fecha_contabilizacion);
 
     const mnd = this.catalogo_monedas_api.find((row: any) => row.code === ant_soli.anticipo_procesos_moneda);
     const validacion_moneda = ant_soli.anticipo_procesos_moneda != '' && this.validator.filtroAlfaNumerico(ant_soli.anticipo_procesos_moneda) == true && typeof mnd !== 'undefined';
     const validacion_tipo_cambio = ant_soli.anticipo_procesos_tipo_cambio_number > 0 && this.validator.filtroNum(ant_soli.anticipo_procesos_tipo_cambio_number);
 
-    const caja_list = this.listaCajasRegistradas.filter((row:any) => row.select_for_pagos && row.monto_aplicar > 0 && row.monto_aplicar <= ant_soli.anticipo_cantidad_anticipo);
-    const cuent_list = this.listaCuentasBancarias.filter((row:any) => row.select_for_pagos && row.monto_aplicar > 0 && row.monto_aplicar <= ant_soli.anticipo_cantidad_anticipo);
-    const moned_list = this.listaCuentasMonederoElectronico.filter((row:any) => row.select_for_pagos && row.monto_aplicar > 0 && row.monto_aplicar <= ant_soli.anticipo_cantidad_anticipo);
+    const caja_list = this.listaCajasRegistradas.filter((row:any) => 
+      row.select_for_pagos === true && Number(row.monto_aplicar) > 0 && compararMonto(row.monto_aplicar)
+    );
+    const cuent_list = this.listaCuentasBancarias.filter((row:any) => 
+      row.select_for_pagos === true && Number(row.monto_aplicar) > 0 && compararMonto(row.monto_aplicar)
+    );
+    const moned_list = this.listaCuentasMonederoElectronico.filter((row:any) => 
+      row.select_for_pagos === true && Number(row.monto_aplicar) > 0 && compararMonto(row.monto_aplicar)
+    );
     const validacion_salida_dinero = (typeof caja_list !== 'undefined' && caja_list.length > 0) || (typeof cuent_list !== 'undefined' && cuent_list.length > 0) || 
       (typeof moned_list !== 'undefined' && moned_list.length > 0);// || (typeof ant_list !== 'undefined' && ant_list.length > 0) || (sald_list !== 'undefined' && sald_list.length > 0);
 

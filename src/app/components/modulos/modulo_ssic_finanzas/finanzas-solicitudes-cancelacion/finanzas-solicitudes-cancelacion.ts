@@ -1,46 +1,46 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
-import { Usuarios } from '../../../../../modelos/Usuarios';
-import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { Usuarios } from '../../../../modelos/Usuarios';
+import { OrdenPagoService } from '../../../../servicios/ssic/orden-pago.service';
+import { ValidatorServService } from '../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
+import { DescargaExcel } from '../../../../servicios/descarga-excel';
 import Swal from 'sweetalert2';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'fnzs_op_pagos_cancelaciones',
   standalone: false,
-  templateUrl: './op-pagos-cancelaciones.html',
+  templateUrl: './finanzas-solicitudes-cancelacion.html',
   styleUrls: [
-    '../../../../../styles/listas_ps.css',
-    '../../../../../styles/datatable.css',
-    '../../../../../styles/tabs.css',
-    '../../../../../styles/input_group.css',
-    '../../../../../styles/buttons.css',
-    '../../../../../styles/modals.css',
-    '../../../../../styles/cabecera.css',
-    '../../../../../styles/clientes.css',
-    '../../../../../styles/collapsible.css',
-    '../../../../../styles/encabezados.css',
-    '../../../../../styles/buscador.css',
-    '../../../../../styles/radioButtons.css',
-    '../../../../../styles/paginador.css',
-    '../../../../../styles/breadcrumb.css',
-    '../../../../../styles/dropdown.css',
-    '../../../../../styles/canvas.css',
-    '../../../../../styles/loading.css',
-    '../../../../../styles/navegador.css',
-    '../../../../../styles/listas_ps.css',
-    '../../../../../styles/landing.css',
-    '../../../../../styles/colores.css',
-    '../../../../../styles/explain.css',
-    '../../../../../styles/switches.css',
-    '../../finanzas.css',
-    './op-pagos-cancelaciones.css',
+    '../../../../styles/listas_ps.css',
+    '../../../../styles/datatable.css',
+    '../../../../styles/tabs.css',
+    '../../../../styles/input_group.css',
+    '../../../../styles/buttons.css',
+    '../../../../styles/modals.css',
+    '../../../../styles/cabecera.css',
+    '../../../../styles/clientes.css',
+    '../../../../styles/collapsible.css',
+    '../../../../styles/encabezados.css',
+    '../../../../styles/buscador.css',
+    '../../../../styles/radioButtons.css',
+    '../../../../styles/paginador.css',
+    '../../../../styles/breadcrumb.css',
+    '../../../../styles/dropdown.css',
+    '../../../../styles/canvas.css',
+    '../../../../styles/loading.css',
+    '../../../../styles/navegador.css',
+    '../../../../styles/listas_ps.css',
+    '../../../../styles/landing.css',
+    '../../../../styles/colores.css',
+    '../../../../styles/explain.css',
+    '../../../../styles/switches.css',
+    '../finanzas.css',
+    './finanzas-solicitudes-cancelacion.css',
   ]
 })
-export class OpPagosCancelaciones {
+export class FinanzasSolicitudesDeCancelacion {
   public usuario: Usuarios;
   public identidad: any;
   solicitudes_cancelacion: any = [];

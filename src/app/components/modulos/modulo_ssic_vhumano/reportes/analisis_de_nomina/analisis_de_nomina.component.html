@@ -64,40 +64,32 @@
                   </ng-template>
                   <ng-template #header>
                     <tr>
-                      <th rowspan="2" pResizableColumn pSortableColumn="folio_interior">folio&nbsp;<p-sortIcon
-                          field="folio_interior" /></th>
-                      <th rowspan="2" pResizableColumn pSortableColumn="nomina_numero">N&uacute;mero de
-                        n&oacute;mina&nbsp;<p-sortIcon field="nomina_numero" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="folio_interior">folio&nbsp;<p-sortIcon field="folio_interior" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="nomina_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="nomina_fecha_contabilizacion" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="nomina_numero">N&uacute;mero de n&oacute;mina&nbsp;<p-sortIcon field="nomina_numero" /></th>
                       <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago (Efectivo)</th>
                       <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago (Especie)</th>
                       <th rowspan="2" class="ultimo"></th>
                       <th rowspan="2" class="ultimo"></th>
                     </tr>
                     <tr>
-                      <th pResizableColumn pSortableColumn="nomina_reporte_efectivo">reporte total&nbsp;<p-sortIcon
-                          field="nomina_reporte_efectivo" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_pago_efectivo">pagado&nbsp;<p-sortIcon
-                          field="nomina_pago_efectivo" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_saldo_efectivo">Saldo&nbsp;<p-sortIcon
-                          field="nomina_saldo_efectivo" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_efectivo_ord_pago_folio">Orden de
-                        pago&nbsp;<p-sortIcon field="nomina_efectivo_ord_pago_folio" /></th>
+                      <th pResizableColumn pSortableColumn="nomina_reporte_efectivo">reporte total&nbsp;<p-sortIcon field="nomina_reporte_efectivo" /></th>
+                      <th pResizableColumn pSortableColumn="nomina_pago_efectivo">pagado&nbsp;<p-sortIcon field="nomina_pago_efectivo" /></th>
+                      <th pResizableColumn pSortableColumn="nomina_saldo_efectivo">Saldo&nbsp;<p-sortIcon field="nomina_saldo_efectivo" /></th>
+                      <th pResizableColumn pSortableColumn="nomina_efectivo_ord_pago_folio">Orden de pago&nbsp;<p-sortIcon field="nomina_efectivo_ord_pago_folio" /></th>
                       <th class="ultimo"></th>
 
-                      <th pResizableColumn pSortableColumn="nomina_reporte_especie">reporte total&nbsp;<p-sortIcon
-                          field="nomina_reporte_especie" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_pago_especie">pagado&nbsp;<p-sortIcon
-                          field="nomina_pago_especie" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_saldo_especie">Saldo&nbsp;<p-sortIcon
-                          field="nomina_saldo_especie" /></th>
-                      <th pResizableColumn pSortableColumn="nomina_especie_ord_pago_folio">Orden de
-                        pago&nbsp;<p-sortIcon field="nomina_especie_ord_pago_folio" /></th>
+                      <th pResizableColumn pSortableColumn="nomina_reporte_especie">reporte total&nbsp;<p-sortIcon field="nomina_reporte_especie" /></th>
+                      <th pResizableColumn pSortableColumn="nomina_pago_especie">pagado&nbsp;<p-sortIcon field="nomina_pago_especie" /></th>
+                      <th pResizableColumn pSortableColumn="nomina_saldo_especie">Saldo&nbsp;<p-sortIcon field="nomina_saldo_especie" /></th>
+                      <th pResizableColumn pSortableColumn="nomina_especie_ord_pago_folio">Orden de pago&nbsp;<p-sortIcon field="nomina_especie_ord_pago_folio" /></th>
                       <th class="ultimo"></th>
                     </tr>
                   </ng-template>
                   <ng-template #body let-nom>
                     <tr>
                       <td>{{nom.folio_interior}}</td>
+                      <td>{{nom.nomina_fecha_contabilizacion}}</td>
                       <td>{{nom.nomina_numero}}</td>
                       <td class="td_importes">{{nom.nomina_reporte_efectivo}}</td>
                       <td class="td_importes">{{nom.nomina_pago_efectivo}}</td>

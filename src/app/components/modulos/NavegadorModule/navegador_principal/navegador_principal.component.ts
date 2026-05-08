@@ -445,6 +445,9 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               { key: '5-4-0', label: 'Estado de movimientos financieros', link: './plataformas/ssic/finanzas/estado_de_movimientos_financieros' }
             ]
           },
+          {
+            key: '5-5', label: 'Solicitudes de cancelación', link: './plataformas/ssic/finanzas/solicitudes_de_cancelacion'
+          },
           //{key:'0-0',label: 'Control de movimientos bancarios',link:'./plataformas/ssic/finanzas/control_movimientos_bancarios'},
           //{key:'0-0',label: 'Control de movimientos en efectivo',link:'./plataformas/ssic/finanzas/control_movimientos_en_efectivo'},
           //{key:'0-0',label: 'Comisiones',link:'./plataformas/ssic/finanzas/comisiones'},   

@@ -1084,49 +1084,6 @@ export class SeguimientoComprasComponent implements OnInit, OnDestroy {
     })
   }
 
-  //cancelacion de compras
-  cancelaCompra(token_compras:any){
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_update"),
-      icon: 'warning',
-      confirmButtonColor: '#388E3C',
-      confirmButtonText: this.translate.instant("swal_yes_update"),
-      showCancelButton: true,
-      cancelButtonColor: '#D32F2F',
-      cancelButtonText: this.translate.instant("swal_cancel"),
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this._comprServ.cancelaCompra(token_compras).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == 'success') {
-              Swal.fire({
-                position:'center',
-                icon: 'success',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-            }
-            if (response.status == 'error') {
-              Swal.fire({
-                position:'top-end',
-                icon: 'warning',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-            }
-          },
-          error => {
-            console.log(error);
-          }
-        )
-      }
-    })
-  }
-
   ngOnDestroy() {
     this.destruir$.next();
     this.destruir$.complete();

@@ -42,7 +42,6 @@
       <th rowspan="2" class="ultimo"></th>
       <th rowspan="2" class="ultimo"></th>
       <th rowspan="2" class="ultimo"></th>
-      <th rowspan="2" class="ultimo"></th>
       <th rowspan="2" pResizableColumn pSortableColumn="folio_ordenPago">folio&nbsp;<p-sortIcon field="folio_ordenPago" /></th>
       <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_orden_pago">{{'fecha_cont_pay_order' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_orden_pago" /></th>
       <th rowspan="2" pResizableColumn pSortableColumn="factura_relacionada_string">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="factura_relacionada_string" /></th>
@@ -56,6 +55,7 @@
       <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_inicial_format">{{'total_refund_auth' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_inicial_format" /></th>
       <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_final">{{'total_refund_auth_converse' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_final" /></th>
       <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="debe_format">DEBE&nbsp;<p-sortIcon field="debe_format" /></th>
+      <th colspan="4">Cancelaci&oacute;n de orden de pago</th>
     </tr>
     <tr>
       <th pResizableColumn pSortableColumn="orden_emisor_personal_folio">folio&nbsp;<p-sortIcon field="orden_emisor_personal_folio" /></th>
@@ -73,6 +73,11 @@
       <th pResizableColumn pSortableColumn="pago_realizado_monto">{{'total_import' | translate}}&nbsp;<p-sortIcon field="pago_realizado_monto" /></th>
       <th pResizableColumn pSortableColumn="pago_realizado_tipo_cambio">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="pago_realizado_tipo_cambio" /></th>
       <th pResizableColumn pSortableColumn="pago_realizado_observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_realizado_observaciones" /></th>
+      <!--cancelacion cancel_buy-->
+      <th class="ultimo"></th>
+      <th pSortableColumn="pago_orden_cancel_fecha_cont">fecha de cancelaci&oacute;n&nbsp;<p-sortIcon field="pago_orden_cancel_fecha_cont" /></th>
+      <th pSortableColumn="pago_orden_cancel_user">cancela&nbsp;<p-sortIcon field="pago_orden_cancel_user" /></th>
+      <th pSortableColumn="pago_orden_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_orden_cancel_comentarios" /></th>
     </tr>
   </ng-template>
   <ng-template #body let-lPay>
@@ -101,11 +106,6 @@
           [attr.aria-disabled]="lPay.orden_bloqueada || lPay.status_pago ? true : null"
           (click)="!lPay.orden_bloqueada && !lPay.status_pago && (!lPay.autorizacion_pay ? autorizar_orden_pago(lPay.token_ordenPago,lPay.status_pago) : desautorizar_orden_pago(lPay.token_ordenPago));">
           <i class="fa-solid" [ngClass]="!lPay.autorizacion_pay ? 'fa-file-shield' : 'fa-xmark'"></i>
-        </a>
-      </td>
-      <td class="ultimo">
-        <a class="btn btn_extend text-bg-danger rounded-3" (click)="orden_pago_realizado_openform_cancelacion(lPay);">
-          <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
         </a>
       </td>
       <td>{{lPay.folio_ordenPago}}</td>
@@ -159,11 +159,25 @@
       <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
       <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
       <td class="td_importes">{{lPay.debe_format}}</td>
+      <td class="ultimo">
+        @if (lPay.op_cancel) {
+          <a class="btn btn_extend text-bg-danger rounded-3 disabled" disabled aria-disabled="true">
+            <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Orden de pago cancelada
+          </a>
+        } @else {
+          <a class="btn btn_extend text-bg-danger rounded-3" (click)="orden_pago_realizado_openform_cancelacion(lPay);">
+            <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
+          </a>
+        }
+      </td>
+      <td>{{lPay.pago_orden_cancel_fecha_cont}}</td>
+      <td>{{lPay.pago_orden_cancel_user}}</td>
+      <td>{{lPay.pago_orden_cancel_comentarios}}</td>
     </tr>
   </ng-template>
   <ng-template pTemplate="emptymessage">
     <tr>
-      <td colspan="30" class="text-center py-4">
+      <td colspan="32" class="text-center py-4">
         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
           {{'no_rows' | translate}}
