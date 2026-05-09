@@ -27,7 +27,6 @@ import { TranslateService } from '@ngx-translate/core';
   standalone:false,
   styleUrls: [
     '../../../../../styles/listas_ps.css',
-    '../../../../../styles/datatable.css',
     '../../../../../styles/tabs.css',
     '../../../../../styles/input_group.css',
     '../../../../../styles/buttons.css',

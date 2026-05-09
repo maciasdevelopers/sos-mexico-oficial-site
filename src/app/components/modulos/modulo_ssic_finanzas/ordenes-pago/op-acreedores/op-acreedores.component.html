@@ -239,8 +239,8 @@
                     <select id="pagos_acr_debe_o_haber" class="browser-default" [ngClass]="acree_pago_forma_pago == '' ? 'disabled' : ''" [attr.disabled]="acree_pago_forma_pago == '' ? true : null"
                       [attr.aria-disabled]="acree_pago_forma_pago == '' ? true : null" (change)="select_acree_debe_haber($event.target);">
                       <option value="" disabled selected>{{'opt_select' | translate}}</option>
-                      <option value="debe">Recibe del acreedor</option>
-                      <option value="haber">Entrega al acreedor</option>
+                      <option value="debe">Recibe del acreedor (debe)</option>
+                      <option value="haber">Entrega al acreedor (haber)</option>
                     </select>
                   </div>
     

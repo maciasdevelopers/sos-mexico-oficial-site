@@ -42,7 +42,6 @@ import { Popover } from 'primeng/popover';
   standalone:false,
   styleUrls: [
     '../../../../../styles/listas_ps.css',
-    '../../../../../styles/datatable.css',
     '../../../../../styles/dropdown.css',
     '../../../../../styles/tabs.css',
     '../../../../../styles/input_group.css',

@@ -33,7 +33,6 @@ import { ConfirmationService, MessageService } from 'primeng/api';
   standalone: false,
   styleUrls: [
     '../../../../../styles/listas_ps.css',
-    '../../../../../styles/datatable.css',
     '../../../../../styles/dropdown.css',
     '../../../../../styles/tabs.css',
     '../../../../../styles/input_group.css',
@@ -925,12 +924,12 @@ export class AltaProvEgresosComponent implements OnInit {
     this.validateAllPersonales();
   }
 
-  changePais(event: any) {
-    const country = this.arraYpais.find((row: any) => row.token_pais === event.value);
-    const validacion = event.value != '' && typeof country !== 'undefined';
+  changePais(token_pais:any){
+    var selPaisExtPF_reg = document.getElementById("selPaisExtPF_reg");
+    const country = this.arraYpais.find((row:any) => row.token_pais === token_pais);
+    const validacion = token_pais != "" && this.validator.filtroAlfaNumerico(country?.pais) && typeof country !== 'undefined';
     this.provModelo.paistoken = validacion ? country.token_pais : '';
-    validacion ? this.validator.correctoSelectBrowser(event) : this.validator.errorSelectBrowser(event);
-    this.validateAllPersonales();
+    validacion ? this.validator.correctoSelectBrowser(selPaisExtPF_reg) : this.validator.errorSelectBrowser(selPaisExtPF_reg);
   }
 
   changeSitioWeb(event: any) {
@@ -940,12 +939,12 @@ export class AltaProvEgresosComponent implements OnInit {
     this.validateAllPersonales();
   }
 
-  changeRegimenFiscal(event: any) {
-    const regfis = this.AllRegFisArray.find((row: any) => row.token_regimen_fiscal === event.value);
-    const validacion = event.value != '' && typeof regfis !== 'undefined';
+  changeRegimenFiscal(token_regimen_fiscal:any){
+    var selRegimenFiscal = document.getElementById("selRegimenFiscal");
+    const regfis = this.AllRegFisArray.find((row:any) => row.token_regimen_fiscal === token_regimen_fiscal);
+    const validacion = token_regimen_fiscal != "" && this.validator.filtroAlfaNumerico(regfis?.regimen) && typeof regfis !== 'undefined';
     this.provModelo.tknRegimenFiscal = validacion ? regfis.token_regimen_fiscal : '';
-    validacion ? this.validator.correctoSelectBrowser(event) : this.validator.errorSelectBrowser(event);
-    this.validateAllPersonales();
+    validacion ? this.validator.correctoSelectBrowser(selRegimenFiscal) : this.validator.errorSelectBrowser(selRegimenFiscal);
   }
 
   keyupValidateCuentaContable(event: any) {

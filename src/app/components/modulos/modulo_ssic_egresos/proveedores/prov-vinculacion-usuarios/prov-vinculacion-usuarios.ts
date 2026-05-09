@@ -14,7 +14,6 @@ import emailjs from '@emailjs/browser';
   templateUrl: './prov-vinculacion-usuarios.html',
   //styleUrl: './prov-vinculacion-usuarios.css'
   styleUrls: [
-    '../../../../../styles/datatable.css',
     '../../../../../styles/input_group.css',
     '../../../../../styles/buttons.css',
     '../../../../../styles/modals.css',

@@ -100,8 +100,8 @@
           <tr>
             <td>{{estCuent.folio_movimiento}}</td>
             <td>{{ estCuent.fecha_movimiento | date: 'dd/MM/yyyy' }}</td>
-            <td>{{estCuent.concepto_movimiento}}</td>
-            <td>{{estCuent.documento_anterior_asociado}}</td>
+            <td class="name">{{estCuent.concepto_movimiento}}</td>
+            <td class="name">{{estCuent.documento_anterior_asociado}}</td>
             <td class="name">{{estCuent.parte_relacionada}}</td>
             
             @if (estCuent.mov_monto_debe_format !== '') {
