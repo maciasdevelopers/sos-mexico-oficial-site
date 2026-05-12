@@ -103,6 +103,7 @@ export class InventKardexComponent implements OnInit, OnDestroy {
     this.listProductosKardex('hoy');
   }
   
+  //activos fijos
   listActFijosKardex(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorActivosList = filtro;
     let periodo_inicio = '';
@@ -173,6 +174,7 @@ export class InventKardexComponent implements OnInit, OnDestroy {
     );
   }
 
+  //productos
   listProductosKardex(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorProductosList = filtro;
     this.loading = true; // Recomendado activar loading

@@ -840,18 +840,6 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     art.articulo_guardar_identificador = valid_art ? identificador : '';
   }
 
-  toggleArticulo(row: any) {
-    const isExpanded = !!this.expandRowsProductos[row.listado];
-    this.expandRowsProductos = {};
-    if (!isExpanded) {
-      this.expandRowsProductos[row.listado] = true;
-    }
-  }
-
-  rExpandArticulo(row: any): boolean {
-    return !!this.expandRowsProductos[row.listado];
-  }
-
   prov_relacionado_registrar(event: any, listado: any) {
     let art = this.prodservCatGeneral.find((row: any) => row.listado === listado);
     art.prov_relacionado_registrar = event.checked ? true : false;

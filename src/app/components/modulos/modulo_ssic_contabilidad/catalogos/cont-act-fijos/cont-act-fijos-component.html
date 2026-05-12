@@ -331,8 +331,8 @@
         <div class="col-12 explain">
           <h6 class="title">Depreciaciones registradas</h6>
         </div>
-        <p-table #fijListTrue [value]="deprec_registradas_activo" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
-          [globalFilterFields]="['token_act_fijos','folio_activo','categoria','tipo_depreciacion_desc','deprec_contable','deprec_fiscal','periodo_deprec']" [rowsPerPageOptions]="[10,20,30,50,100]">
+        <p-table #fijListTrue [value]="deprec_registradas_activo" showGridlines [resizableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }"
+          [globalFilterFields]="['fecha_legible','deprec_concepto','mejoras_contables','contable_monto','valor_en_libros_contable','mejoras_de_inversion','fiscal_monto','valor_actualizado_de_inversion']">
           <ng-template #caption>
             <div class="flex">
               <p-iconfield iconPosition="left" class="ml-auto">
@@ -344,29 +344,36 @@
           </ng-template>
           <ng-template #header>
             <tr>
-              <th pSortableColumn="fecha_legible">Periodo&nbsp;<p-sortIcon field="fecha_legible"/></th>
-              <th pSortableColumn="deprec_concepto">Concepto&nbsp;<p-sortIcon field="deprec_concepto"/></th>
-              <th pSortableColumn="mejoras_monto">Mejoras&nbsp;<p-sortIcon field="mejoras_monto"/></th>
+              <th rowspan="2" pSortableColumn="fecha_legible">Periodo&nbsp;<p-sortIcon field="fecha_legible"/></th>
+              <th rowspan="2" pSortableColumn="deprec_concepto">Concepto&nbsp;<p-sortIcon field="deprec_concepto"/></th>
+              <th colspan="3">Gasto Contable&nbsp;</th>
+              <th colspan="3">Deducci&oacute;n de inversi&oacute;n&nbsp;</th>
+            </tr>
+            <tr>
+              <th pSortableColumn="mejoras_contables">Mejoras&nbsp;<p-sortIcon field="mejoras_contables"/></th>
               <th pSortableColumn="contable_monto">Gasto Contable&nbsp;<p-sortIcon field="contable_monto"/></th>
               <th pSortableColumn="valor_en_libros_contable">Valor en libros contable&nbsp;<p-sortIcon field="valor_en_libros_contable"/></th>
+
+              <th pSortableColumn="mejoras_de_inversion">Mejoras de inversión&nbsp;<p-sortIcon field="mejoras_de_inversion"/></th>
               <th pSortableColumn="fiscal_monto">Deducci&oacute;n de inversi&oacute;n&nbsp;<p-sortIcon field="fiscal_monto"/></th>
               <th pSortableColumn="valor_actualizado_de_inversion">Valor actualizado de la inversi&oacute;n&nbsp;<p-sortIcon field="valor_actualizado_de_inversion"/></th>
             </tr>
           </ng-template>
-          <ng-template #body let-actf>
+          <ng-template #body let-ldeprec>
             <tr>
-              <td>{{actf.fecha_legible}}</td>
-              <td>{{actf.deprec_concepto}}</td>
-              <td class="td_importes">{{actf.mejoras_monto}}</td>
-              <td class="td_importes">{{actf.contable_monto}}</td>
-              <td class="td_importes">{{actf.valor_en_libros_contable}}</td>
-              <td class="td_importes">{{actf.fiscal_monto}}</td>
-              <td class="td_importes">{{actf.valor_actualizado_de_inversion}}</td>
+              <td>{{ldeprec.fecha_legible}}</td>
+              <td>{{ldeprec.deprec_concepto}}</td>
+              <td class="td_importes">{{ldeprec.mejoras_contables}}</td>
+              <td class="td_importes">{{ldeprec.contable_monto}}</td>
+              <td class="td_importes">{{ldeprec.valor_en_libros_contable}}</td>
+              <td class="td_importes">{{ldeprec.mejoras_de_inversion}}</td>
+              <td class="td_importes">{{ldeprec.fiscal_monto}}</td>
+              <td class="td_importes">{{ldeprec.valor_actualizado_de_inversion}}</td>
             </tr>
           </ng-template>
           <ng-template pTemplate="emptymessage">
             <tr>
-              <td colspan="6" class="text-center py-4">
+              <td colspan="8" class="text-center py-4">
                 <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                 <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                   {{'no_rows' | translate}}
