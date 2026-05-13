@@ -23,78 +23,63 @@ export class LotesServService {
   }
 
   listaLotesvigentes():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json)
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_listalotesvigentes',params,{headers: headers})
+    return this._httpClient.post(this.url+'inventarios_catalogos_listalotesvigentes',null)
     .pipe(catchError(this.handlerError))
   }
 
   loteseliminacion(token_lote:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_lote":token_lote});
-    console.log(json)
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_listalotesdelete',params,{headers: headers})
+    let data = {"token_lote":token_lote};
+    return this._httpClient.post(this.url+'inventarios_catalogos_listalotesdelete',data)
     .pipe(catchError(this.handlerError))
   }
 
   listaLotesDetalle(token_lote:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_lote":token_lote});
-    let params = 'json='+json;
-    console.log(json);
-    return this._httpClient.post(this.url+'inventarios_catalogos_detalleegresoslote',params,{headers: headers})
+    let data = {"token_lote":token_lote};
+    return this._httpClient.post(this.url+'inventarios_catalogos_detalleegresoslote',data)
     .pipe(catchError(this.handlerError))
   }
 
   updateLotes(imagenAltaPdfevidencialote:any,modelLote:loteDetailAngularModelo):Observable<any>{
     const formData = new FormData();
-    console.log(imagenAltaPdfevidencialote);
-    let sos_tokens:any = sessionStorage.getItem('inside_session_code');
-    formData.append('user_token',sos_tokens);
+    formData.append('token_lote',modelLote.token_lote);
+    formData.append('fechaLote',modelLote.fechaLote);
+    formData.append('numeroLote',modelLote.numeroLote);
+    formData.append('comentarios',modelLote.comentarios);
+    //ormData.append('nameEvidencia',modelLote.nameEvidencia);
     if (imagenAltaPdfevidencialote != undefined) {
       formData.append('imagenAltaPdfevidencialote', imagenAltaPdfevidencialote, imagenAltaPdfevidencialote.name);
     }
-    formData.append('arrayLote',JSON.stringify(modelLote));
     console.log(formData);
     return this._httpClient.post(this.url+'inventarios_catalogos_actualizaegresoslote',formData)
     .pipe(catchError(this.handlerError));
   }
 
   listaLotesdeleted():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_listadeletedlotes',params,{headers: headers})
+    return this._httpClient.post(this.url+'inventarios_catalogos_listadeletedlotes',null)
     .pipe(catchError(this.handlerError))
   }
 
   lotesrestauracion(token_lote:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_lote":token_lote});
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_restartlote',params,{headers: headers})
+    let data = {"token_lote":token_lote};
+    return this._httpClient.post(this.url+'inventarios_catalogos_restartlote',data)
     .pipe(catchError(this.handlerError))
   }
 
   loteseliminacionperm(token_lote:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_lote":token_lote});
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_deleteloteperm',params,{headers: headers})
+    let data = {"token_lote":token_lote};
+    return this._httpClient.post(this.url+'inventarios_catalogos_deleteloteperm',data)
     .pipe(catchError(this.handlerError))
   }
 
   registroLotes(imagenAltaPdfevidencialote:File,modelLote:loteAngularModelo):Observable<any>{
     const formData = new FormData();
-    let sos_tokens:any = sessionStorage.getItem('inside_session_code');
-    formData.append('user_token',sos_tokens);
+    formData.append('fechaLote',modelLote.fechaLote);
+    formData.append('numeroLote',modelLote.numeroLote);
+    formData.append('comentarios',modelLote.comentarios);
+    formData.append('nameEvidencia',modelLote.nameEvidencia);
     if (imagenAltaPdfevidencialote) {
       formData.append('imagenAltaPdfevidencialote', imagenAltaPdfevidencialote, imagenAltaPdfevidencialote.name);
     }
-    formData.append('arrayLote',JSON.stringify(modelLote));
     console.log(formData);
     return this._httpClient.post(this.url+'inventarios_catalogos_registraLote',formData)
     .pipe(catchError(this.handlerError));

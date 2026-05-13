@@ -1144,18 +1144,6 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     }
   }
 
-  toggleArticulo(row: any) {
-    const isExpanded = !!this.expandRowsProductos[row.listado];
-    this.expandRowsProductos = {};
-    if (!isExpanded) {
-      this.expandRowsProductos[row.listado] = true;
-    }
-  }
-
-  rExpandArticulo(row: any): boolean {
-    return !!this.expandRowsProductos[row.listado];
-  }
-
   prov_relacionado_registrar(event: any, lgProd: any) {
     lgProd.prov_relacionado_registrar = event.checked ? true : false;
   }

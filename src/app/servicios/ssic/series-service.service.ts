@@ -23,65 +23,42 @@ export class SeriesService {
   }
 
   registroSeries(serie_code:any,uso_unico:any,comentarios:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"serie_code":serie_code,"uso_unico":uso_unico,"comentarios":comentarios});
-    console.log(json)
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_series_registro',params,{headers: headers})
+    let data = {"serie_code":serie_code,"uso_unico":uso_unico,"comentarios":comentarios};
+    return this._httpClient.post(this.url+'inventarios_catalogos_series_registro',data)
     .pipe(catchError(this.handlerError))
   }
 
   listaSeriesvigentes():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json)
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_series_catalogo',params,{headers: headers})
+    return this._httpClient.post(this.url+'inventarios_catalogos_series_catalogo',null)
     .pipe(catchError(this.handlerError))
   }
 
   infoSerieDetail(serie_token:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"serie_token":serie_token});
-    console.log(json)
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_series_detalle',params,{headers: headers})
+    let data = {"serie_token":serie_token};
+    return this._httpClient.post(this.url+'inventarios_catalogos_series_detalle',data)
     .pipe(catchError(this.handlerError))
   }
 
   eliminaSeriePapelera(serie_token:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"serie_token":serie_token});
-    console.log(json)
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_series_eliminapap',params,{headers: headers})
+    let data = {"serie_token":serie_token};
+    return this._httpClient.post(this.url+'inventarios_catalogos_series_eliminapap',data)
     .pipe(catchError(this.handlerError))
   }
 
   listaSeriesDeleted():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json)
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_series_eliminadas',params,{headers: headers})
+    return this._httpClient.post(this.url+'inventarios_catalogos_series_eliminadas',null)
     .pipe(catchError(this.handlerError))
   }
 
   serieRestaurar(serie_token:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"serie_token":serie_token});
-    console.log(json)
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_series_restaurar',params,{headers: headers})
+    let data = {"serie_token":serie_token};
+    return this._httpClient.post(this.url+'inventarios_catalogos_series_restaurar',data)
     .pipe(catchError(this.handlerError))
   }
 
   serieDeletePerm(serie_token:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"serie_token":serie_token});
-    console.log(json)
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_series_borrar',params,{headers: headers})
+    let data = {"serie_token":serie_token};
+    return this._httpClient.post(this.url+'inventarios_catalogos_series_borrar',data)
     .pipe(catchError(this.handlerError))
   }
 
