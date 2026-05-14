@@ -84,8 +84,7 @@
       </p-select>
     </div>
     <div class="col-12 explain" style="padding-left: 10px;">
-      <h6 class="content">{{"División "+centTrabModel.riesgo_division+", Grupo "+centTrabModel.riesgo_grupo+", Fraccion
-        "+centTrabModel.riesgo_fraccion+", Clave "+centTrabModel.riesgo_clave}}</h6>
+      <h6 class="content">{{"División "+centTrabModel.riesgo_division+", Grupo "+centTrabModel.riesgo_grupo+", Fraccion "+centTrabModel.riesgo_fraccion+", Clave "+centTrabModel.riesgo_clave}}</h6>
     </div>
   </div>
   <!--<div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
@@ -105,12 +104,10 @@
     <textarea id="cenTrabDesc" name="cenTrabDesc" class="validate"
       (keyup)="keyupCenTrabDescripcion($event.target);"></textarea>
   </div>
-  <p-table #estabTrueList [value]="catalogo_establecimientos" dataKey="id" [paginator]="true" [rows]="10"
-    [rowsPerPageOptions]="[10,20,30,50,100]"
+  <p-table #estabTrueList [value]="catalogo_establecimientos" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
     [globalFilterFields]="['token_establecimiento','estab_folio','estab_alias','estab_tipo','estab_desc','estab_encargado','aplica_ingresos','aplica_egresos','aplica_interno','aplica_almacen']">
     <ng-template #caption>
-      <div class="flex"
-        style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
+      <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
         <a class="btn btn_extend bg-blue-600" style="margin-right:5px!important;"
           (click)="abre_registrar_establecimiento();">
           <i class="fa-solid fa-plus"></i>&nbsp;registrar establecimiento

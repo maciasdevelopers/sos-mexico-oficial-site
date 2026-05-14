@@ -197,7 +197,7 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
   }
 
   descarga_establecimientos() {
-    this.estabServ.listaEstablecimientos().subscribe(
+    this.estabServ.listaEstablecimientosNoTrabCentros().subscribe(
       response => {
         console.log(response.status);
         if (response.status == 'success') {

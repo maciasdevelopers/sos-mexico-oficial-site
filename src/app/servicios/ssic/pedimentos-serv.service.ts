@@ -23,77 +23,66 @@ export class PedimentosService {
   }
 
   listapedimentosvigentes():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_listaegresospedimentosvigentes',params,{headers: headers})
+    return this._httpClient.post(this.url+'inventarios_catalogos_listaegresospedimentosvigentes',null)
     .pipe(catchError(this.handlerError))
   }
 
   listapedimentosDetalle(token_pedimento:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_pedimento":token_pedimento});
-    let params = 'json='+json;
-    console.log(json);
-    return this._httpClient.post(this.url+'inventarios_catalogos_detalleregresospedimento',params,{headers: headers})
+    let data = {"token_pedimento":token_pedimento};
+    return this._httpClient.post(this.url+'inventarios_catalogos_detalleregresospedimento',data)
     .pipe(catchError(this.handlerError))
   }
 
   updatePedimentosDetalle(imagenAltaPdfevidenciapedim:any,modelPedim:pedimentoDetailAngularModelo):Observable<any>{
     const formData = new FormData();
     console.log(imagenAltaPdfevidenciapedim);
-    let sos_tokens:any = sessionStorage.getItem('inside_session_code');
-    formData.append('user_token',sos_tokens);
+    formData.append('token_pedimento',modelPedim.token_pedimento);
+    formData.append('fechaPedim',modelPedim.fechaPedim);
+    formData.append('numeroPedim',modelPedim.numeroPedim);
+    formData.append('aduana',modelPedim.aduana);
+    formData.append('comentarios',modelPedim.comentarios);
+    formData.append('nameEvidencia',JSON.stringify(modelPedim.evidencias));
     if (imagenAltaPdfevidenciapedim != undefined) {
       formData.append('imagenAltaPdfevidenciapedim', imagenAltaPdfevidenciapedim, imagenAltaPdfevidenciapedim.name);
     }
-    formData.append('arrayPedim',JSON.stringify(modelPedim));
     console.log(formData);
     return this._httpClient.post(this.url+'inventarios_catalogos_actualizaegresospedimento',formData)
     .pipe(catchError(this.handlerError));
   }
 
   pedimentoseliminacion(token_pedimento:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_pedimento":token_pedimento});
-    console.log(json)
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_listaegresospedimentosdelete',params,{headers: headers})
+    let data = {"token_pedimento":token_pedimento};
+    return this._httpClient.post(this.url+'inventarios_catalogos_listaegresospedimentosdelete',data)
     .pipe(catchError(this.handlerError))
   }
 
   listapedimentosdeleted():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_listadeletedegresospedimentos',params,{headers: headers})
+    return this._httpClient.post(this.url+'inventarios_catalogos_listadeletedegresospedimentos',null)
     .pipe(catchError(this.handlerError))
   }
 
   pedimentosrestauracion(token_pedimento:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_pedimento":token_pedimento});
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_restartpedimento',params,{headers: headers})
+    let data = {"token_pedimento":token_pedimento};
+    return this._httpClient.post(this.url+'inventarios_catalogos_restartpedimento',data)
     .pipe(catchError(this.handlerError))
   }
 
   pedimentoseliminacionperm(token_pedimento:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_pedimento":token_pedimento});
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_pedimentodeleteperm',params,{headers: headers})
+    let data = {"token_pedimento":token_pedimento};
+    return this._httpClient.post(this.url+'inventarios_catalogos_pedimentodeleteperm',data)
     .pipe(catchError(this.handlerError))
   }
 
   registropedimentos(imagenAltaPdfevidenciapedim:File,modelPedim:pedimentoAngularModelo):Observable<any>{
     const formData = new FormData();
-    let sos_tokens:any = sessionStorage.getItem('inside_session_code');
-    formData.append('user_token',sos_tokens);
+    formData.append('fechaPedim',modelPedim.fechaPedim);
+    formData.append('numeroPedim',modelPedim.numeroPedim);
+    formData.append('aduana',modelPedim.aduana);
+    formData.append('comentarios',modelPedim.comentarios);
+    formData.append('nameEvidencia',modelPedim.nameEvidencia);
     if (imagenAltaPdfevidenciapedim) {
       formData.append('imagenAltaPdfevidenciapedim', imagenAltaPdfevidenciapedim, imagenAltaPdfevidenciapedim.name);
     }
-    formData.append('arrayPedim',JSON.stringify(modelPedim));
     console.log(formData);
     return this._httpClient.post(this.url+'inventarios_catalogos_registrapedimento',formData)
     .pipe(catchError(this.handlerError));

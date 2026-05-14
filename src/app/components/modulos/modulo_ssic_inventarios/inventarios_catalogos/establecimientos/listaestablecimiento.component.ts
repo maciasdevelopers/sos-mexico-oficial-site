@@ -1,6 +1,6 @@
 import { FormBuilder, NgForm, ReactiveFormsModule } from '@angular/forms';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Component, OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { PaisService } from '../../../../../servicios/ssic/pais.service';
@@ -14,7 +14,7 @@ import { QRCodeComponent } from 'angularx-qrcode';
 import { TranslateService } from '@ngx-translate/core';
 import { CountryISO } from 'ngx-material-intl-tel-input';
 import { establecimientoModelo } from '../../../../../modelos/establecimientoModelo';
-import { findIndex } from 'rxjs';
+import { findIndex, Subject, takeUntil } from 'rxjs';
 import { EstablecimientosService } from '../../../../../servicios/establecimientos';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
@@ -53,7 +53,7 @@ import { ComunicacionInternaService } from '../../../../../servicios/comunicacio
   encapsulation: ViewEncapsulation.None,
 })
 
-export class EstablecimientosInventariosComponent implements OnInit {
+export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
   public usuario: Usuarios;
 //registro
   listaEmpleados:any = [];
@@ -68,12 +68,19 @@ export class EstablecimientosInventariosComponent implements OnInit {
   secciones_de_trabajo_selected:any = [];
 //catalogos
   tipos_establecimiento:any = [];
+
   arrayEstablecimientosTRUE:any = [];
+  indicadorEstablecimientosTRUE:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoEstablecimientosTRUE: Date[] | undefined;
+
   establecimientoDetalle:any = [];
   establecimientoModal:boolean = false;
   establecimientoFolioAlias:string = "";
   arrayEstablecimientosFALSE:any = [];
   viewFormulario:boolean = true;
+
+  loading = false;
+  private destruir$ = new Subject<void>();
 
   constructor(
     private sanitizer: DomSanitizer,
@@ -86,6 +93,7 @@ export class EstablecimientosInventariosComponent implements OnInit {
     private _personal: EmpleadosService,
     private estabServ:EstablecimientosService,
     private relInterna:ComunicacionInternaService,
+    private cd: ChangeDetectorRef,
     private fb: FormBuilder
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
@@ -100,7 +108,7 @@ export class EstablecimientosInventariosComponent implements OnInit {
   ngOnInit(): void {
     this.catalogoEmpleados();
     this.listar_paises();
-    this.listarEstablecimientos();
+    this.verEstablecimientos('hoy');
     this.getRespuestaRegistroEstablecimiento();
     this.listarEstablecimientosDeleted();
     this.listar_establecimientos_tipo();
@@ -167,18 +175,61 @@ export class EstablecimientosInventariosComponent implements OnInit {
   }
 
   listarEstablecimientos() {
-    this.estabServ.listaEstablecimientos().subscribe(
-      response => {
-        console.log(response.status);
-        if (response.status == 'success') {
-          this.arrayEstablecimientosTRUE = response.establecimientos;
-          console.log(this.arrayEstablecimientosTRUE);
+    this.verEstablecimientos(this.indicadorEstablecimientosTRUE);
+  }
+
+  verEstablecimientos(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
+    this.indicadorEstablecimientosTRUE = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+    this.loading = true;
+
+    if (filtro == 'otras_fechas') {
+      var estab_otras_fechas = document.getElementById("estab_otras_fechas");
+      if (this.rangoPeriodoEstablecimientosTRUE && this.rangoPeriodoEstablecimientosTRUE.length === 2) {
+        const dateInicio = this.rangoPeriodoEstablecimientosTRUE[0];
+        const dateFin = this.rangoPeriodoEstablecimientosTRUE[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(estab_otras_fechas);
+          } else {
+            this.validator.errorInputRow(estab_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(estab_otras_fechas);
+          return;
         }
-      },
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(estab_otras_fechas);
+        return;
       }
-    )
+    }
+
+    this.estabServ.listaEstablecimientos(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuesta(response),
+      error: (err) => this.manejarError(err)
+    });
+  }
+
+  private procesarRespuesta(response: any) {
+    this.loading = false;
+    if (response.status === 'success') {
+      this.arrayEstablecimientosTRUE = response.establecimientos;
+      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+    } else {
+      this.arrayEstablecimientosTRUE = []; // O manejar mensaje de "sin datos"
+    }
+  }
+
+  private manejarError(error: any) {
+    this.loading = false;
+    console.error('Error al cargar establecimientos:', error);
+    this.arrayEstablecimientosTRUE = [];
   }
 
   infEstabView(token_establecimiento: any) { 
@@ -618,5 +669,10 @@ export class EstablecimientosInventariosComponent implements OnInit {
         );
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }
