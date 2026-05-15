@@ -2137,13 +2137,13 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       if (result.isConfirmed) {
         row_cfdi_concept.num_lista = this.dataCFDI_conceptos.length + 1;
         this.dataCFDI_conceptos.push(row_cfdi_concept);
+        this.cd.detectChanges();
         //this.articulos_nuevo_registro = [];
         this.recreaPrincipalLineRegistro();
         this.calculaTotalesCompra();
         this.selectvalidatexmlArticulos = false;
         console.log(this.dataCFDI_conceptos);
         console.log(this.articulos_nuevo_registro);
-        this.cd.detectChanges();
       }
     })
   }

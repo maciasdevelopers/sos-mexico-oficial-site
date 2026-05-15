@@ -10,7 +10,7 @@ import { EstablecimientosService } from '../../../../../../servicios/establecimi
   selector: 'app-devolucionproductosproveedor',
   standalone: false,
   
-  templateUrl: './devolucionproductosproveedor.component.html',
+  templateUrl: './compras_solicitar_devolucion.component.html',
   styleUrls: [
     '../../../../../../styles/datatable.css',
     '../../../../../../styles/input_group.css',
@@ -33,10 +33,10 @@ import { EstablecimientosService } from '../../../../../../servicios/establecimi
     '../../../../../../styles/switches.css',
     '../../../../../../styles/ubicaciones.css',
     '../../../egresos.css',
-    './devolucionproductosproveedor.component.css'
+    './compras_solicitar_devolucion.component.css'
   ]
 })
-export class DevolucionproductosproveedorComponent implements OnInit{
+export class CompraDevolucionSolicitarComponent implements OnInit{
   listaDevoluciones:any = [];
   seccionDevolucionDesglose:string = "";
 

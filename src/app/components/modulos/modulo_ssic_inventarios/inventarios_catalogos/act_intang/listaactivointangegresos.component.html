@@ -5,226 +5,380 @@
     <div class="contenidoPagina">
       <div class="listas_ps revanecer">
         <div id="listaActivosDif" class="lista-div lista-divNoFlex row">
-          <h4 class="col-12">CATALOGO DE ACTIVOS INTANGIBLES</h4>
+          <h4 class="col-12">CATALOGO DE ACTIVOS DIFERIDOS</h4>
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600"
-                (click)="listar_activos_intang_true();listar_activos_intang_deleted();">
-                <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}</a>
+              <a class="btn btn_extend bg-indigo-600" (click)="listar_activos_intang_true();listar_activos_intang_deleted();">
+                <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
+              </a>
+              <a class="btn btn_extend bg-indigo-600" (click)="verRegistroFamiliaActivos();">
+                <i class="fa-solid fa-plus"></i>&nbsp;Registrar familia de activos
+              </a>
+              <a class="btn btn_extend bg-indigo-600" (click)="listar_activos_intang_deleted();">
+                <i class="fa-solid fa-trash"></i>&nbsp;Familia de activos eliminadas
+              </a>
+              <a class="btn btn_extend bg-green-600 descarga_lista_excel"
+                [ngClass]="listActivosTrue.length == 0 ? 'disabled' : ''"
+                [attr.disabled]="listActivosTrue.length == 0 ? true : null"
+                [attr.aria-disabled]="listActivosTrue.length == 0 ? true : null"
+                (click)="listActivosTrue.length > 0 && descarga_excel_activos_diferidos();">
+                <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
+              </a>
             </div>
-            <p-splitter [panelSizes]="[25, 75]" styleClass="mb-8">
-              <ng-template #panel>
-                <div class="col-12">
-                  <h6 class="col-12">registro de activos</h6>
-                  <form class="row formRegActIntang" #formRegActIntang="ngForm" autocomplete="off"
-                    name="formRegActIntang" enctype="multipart/form-data"
-                    (ngSubmit)="registroActivoIntangible(formRegActIntang);">
-                    <div class="col-12 row">
-                      <div class="col-12 input-group">
-                        <label class="activeInput">Categoria</label>
-                        <datalist id="dtListCategoria">
-                          <option value="Marcas comerciales y nombres de dominio"></option>
-                          <option value="Patentes, derechos de autor y secretos comerciales"></option>
-                          <option value="Software y tecnología"></option>
-                          <option value="Contratos y acuerdos comerciales"></option>
-                          <option value="Relaciones con clientes y proveedores"></option>
-                          <option value="Conocimiento y habilidades especializadas de los empleados"></option>
-                          <option value="Reputación de la marca y prestigio de la empresa"></option>
-                          <option value="Derechos de explotación de franquicias y licencias"></option>
-                        </datalist>
-                        <input class="validate" type="text" name="medida_servicio" list="dtListCategoria"
-                          (input)="activoCategoria($event.target);">
-                      </div>
-                      <div class="col-12 input-group">
-                        <label class="activeInput">Tipo de amortizaci&oacute;n</label>
-                        <select name="txtGeneroAltaServ" required class="browser-default"
-                          (change)="selectTipoAmortizacion($event.target);">
-                          <option value="" disabled selected>{{'opt_select' | translate}}</option>
-                          <option value="porcentaje">Porcentaje</option>
-                          <option value="cuota">Cuota</option>
-                        </select>
-                      </div>
-                      <div class="col-12 input-group">
-                        <label class="activeInput">Amortizaci&oacute;n contable</label>
-                        <input class="validate" name="deprecContable" type="text"
-                          (keyup)="amortContableUpKey($event.target);" required>
-                      </div>
-                      <div class="col-12 input-group">
-                        <label class="activeInput">Amortizaci&oacute;n fiscal</label>
-                        <input class="validate" name="deprecFiscal" type="text"
-                          (keyup)="amortFiscalUpKey($event.target);" required>
-                      </div>
-                      <div class="col-12 input-group">
-                        <label class="activeInput">Periodo de amortizaci&oacute;n</label>
-                        <select name="uso_cfdi" (change)="changePeriodoAmort($event.target);">
-                          <option value="" disabled selected>{{'opt_select' | translate}}</option>
-                          <option value="periodDay">por d&iacute;a</option>
-                          <option value="periodWeek">por semana</option>
-                          <option value="periodMonth">por mes</option>
-                          <option value="periodYear">por año</option>
-                        </select>
-                      </div>
-                      <p-divider />
-                      <div class="col-12 row" style="margin-top: 5px!important;">
-                        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6"></div>
-                        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6"
-                          style="display: flex !important;justify-content: end!important;">
-                          <button class="btn btn_extend text-bg-success rounded-3"
-                            [ngClass]="!validateRegistroActivo ? 'disabled' : ''"
-                            [attr.disabled]="!validateRegistroActivo ? true : null"
-                            [attr.aria-disabled]="!validateRegistroActivo ? true : null" type="submit"
-                            name="btnAltaServicio2">
-                            <!--[disabled]="modelServ.genero == '' || modelServ.marca == '' || modelServ.clasificacion == '' || modelServ.stock_max < modelServ.stock_min"-->
-                            <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}</button>
-                        </div>
-                      </div>
-                    </div>
-                  </form>
-                </div>
-              </ng-template>
-              <ng-template #panel>
-                <div class="col-12">
-                  <p-tabs value="0">
-                    <p-tablist>
-                      <p-tab value="0">Cat&aacute;logo de activos</p-tab>
-                      <p-tab value="1">Activos eliminados</p-tab>
-                    </p-tablist>
-                    <p-tabpanels>
-                      <p-tabpanel value="0">
-                        <div class="col-12">
-                          <p-table #intanListTrue [value]="listActivosTrue" datakey="id" [paginator]="true" [rows]="10"
-                            [rowsPerPageOptions]="[10,20,30,50,100]"
-                            [globalFilterFields]="['token_act_intang','folio_activo','categoria','tipo_amortizacion_desc','amort_contable','amort_fiscal','periodo_deprec']">
-                            <ng-template #caption>
-                              <div class="flex">
-                                <p-iconfield iconPosition="left" class="ml-auto">
-                                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                                  <input pInputText type="text"
-                                    (input)="intanListTrue.filterGlobal($event.target.value, 'contains')"
-                                    placeholder="{{'bus_car' | translate}}" />
-                                </p-iconfield>
-                              </div>
-                            </ng-template>
-                            <ng-template #header>
-                              <tr>
-                                <th class="ultimo"></th>
-                                <th>Folio</th>
-                                <th>Categoria</th>
-                                <th>Tipo de amortizaci&oacute;n</th>
-                                <th>Amortizaci&oacute;n contable</th>
-                                <th>Amortizaci&oacute;n fiscal</th>
-                                <th>Amortizaci&oacute;n fiscal</th>
-                                <th class="ultimo"></th>
-                              </tr>
-                            </ng-template>
-                            <ng-template #body let-acti>
-                              <tr>
-                                <td>
-                                  <a class="btn bg-indigo-600" data-bs-toggle="modal"
-                                    data-bs-target="#modalInfoActivoReg"
-                                    (click)="funcViewActivoIntangible(acti.token_act_intang);">
-                                    <i class="fa-solid fa-info"></i>
-                                  </a>
-                                </td>
-                                <td>{{acti.folio_activo}}</td>
-                                <td>{{acti.categoria}}</td>
-                                <td>{{acti.tipo_amortizacion_desc}}</td>
-                                <td>{{acti.amort_contable}}</td>
-                                <td>{{acti.amort_fiscal}}</td>
-                                <td>{{acti.periodo_deprec}}</td>
-                                <td>
-                                  <a class="btn btn_extend text-bg-danger rounded-3"
-                                    (click)="funcDeleteActivoIntangible(acti.token_act_intang);">
-                                    <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                                  </a>
-                                </td>
-                              </tr>
-                            </ng-template>
-                            <ng-template pTemplate="emptymessage">
-                              <tr>
-                                <td colspan="8" class="text-center py-4">
-                                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                                    {{'no_rows' | translate}}
-                                  </p>
-                                </td>
-                              </tr>
-                            </ng-template>
-                          </p-table>
-                        </div>
-                      </p-tabpanel>
-                      <p-tabpanel value="1">
-                        <div class="col-12">
-                          <p-table #intanListDel [value]="listDeletedActivos" datakey="id" [paginator]="true"
-                            [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
-                            [globalFilterFields]="['token_act_intang','folio_activo','categoria','tipo_amortizacion_desc','amort_contable','amort_fiscal','periodo_deprec','fecha_delete']">
-                            <ng-template #caption>
-                              <div class="flex">
-                                <p-iconfield iconPosition="left" class="ml-auto">
-                                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                                  <input pInputText type="text"
-                                    (input)="intanListDel.filterGlobal($event.target.value, 'contains')"
-                                    placeholder="{{'bus_car' | translate}}" />
-                                </p-iconfield>
-                              </div>
-                            </ng-template>
-                            <ng-template #header>
-                              <tr>
-                                <th>Folio</th>
-                                <th>Categoria</th>
-                                <th>Tipo de amortizaci&oacute;n</th>
-                                <th>Amortizaci&oacute;n contable</th>
-                                <th>Amortizaci&oacute;n fiscal</th>
-                                <th>Amortizaci&oacute;n fiscal</th>
-                                <th>{{'f_delete' | translate}}</th>
-                                <th class="ultimo"></th>
-                                <th class="ultimo"></th>
-                              </tr>
-                            </ng-template>
-                            <ng-template #body let-actDel>
-                              <tr>
-                                <td>{{actDel.folio_activo}}</td>
-                                <td>{{actDel.categoria}}</td>
-                                <td>{{actDel.tipo_amortizacion_desc}}</td>
-                                <td>{{actDel.amort_contable}}</td>
-                                <td>{{actDel.amort_fiscal}}</td>
-                                <td>{{actDel.periodo_deprec}}</td>
-                                <td>{{actDel.fecha_delete}}</td>
-                                <td>
-                                  <a class="btn btn_extend text-bg-success rounded-3"
-                                    (click)="funcRestoreActivoIntangible(actDel.token_act_intang);">
-                                    <i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
-                                  </a>
-                                </td>
-                                <td>
-                                  <a class="btn btn_extend text-bg-danger rounded-3"
-                                    (click)="funcDeleteTotalActivoIntangible(actDel.token_act_intang);">
-                                    <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                                  </a>
-                                </td>
-                              </tr>
-                            </ng-template>
-                            <ng-template pTemplate="emptymessage">
-                              <tr>
-                                <td colspan="9" class="text-center py-4">
-                                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                                    {{'no_rows' | translate}}
-                                  </p>
-                                </td>
-                              </tr>
-                            </ng-template>
-                          </p-table>
-                        </div>
-                      </p-tabpanel>
-                    </p-tabpanels>
-                  </p-tabs>
-                </div>
-              </ng-template>
-            </p-splitter>
           </div>
+          
+          <p-table #intanListTrue [value]="listActivosTrue" 
+            [globalFilterFields]="['token_act_intang','folio_activo','categoria','tipo_amortizacion_desc','amort_contable','amort_fiscal','periodo_deprec']"
+            showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text"
+                    (input)="intanListTrue.filterGlobal($event.target.value, 'contains')"
+                    placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th>Folio</th>
+                <th>Categoria</th>
+                <th>Tipo de amortizaci&oacute;n</th>
+                <th>Amortizaci&oacute;n contable</th>
+                <th>Amortizaci&oacute;n fiscal</th>
+                <th>Amortizaci&oacute;n fiscal</th>
+                <th class="ultimo"></th> 
+              </tr>
+            </ng-template>
+            <ng-template #body let-acti>
+              <tr>
+                <td>
+                  <a class="btn bg-indigo-600" data-bs-toggle="modal"
+                    data-bs-target="#modalInfoActivoReg"
+                    (click)="funcViewActivoIntangible(acti.token_act_intang);">
+                    <i class="fa-solid fa-info"></i>
+                  </a>
+                </td>
+                <td>{{acti.folio_activo}}</td>
+                <td>{{acti.categoria}}</td>
+                <td>{{acti.tipo_amortizacion_desc}}</td>
+                <td>{{acti.amort_contable}}</td>
+                <td>{{acti.amort_fiscal}}</td>
+                <td>{{acti.periodo_deprec}}</td>
+                <td>
+                  <a class="btn btn_extend text-bg-danger rounded-3"
+                    (click)="funcDeleteActivoIntangible(acti.token_act_intang);">
+                    <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                  </a>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="8" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
         </div>
       </div>
     </div>
   </div>
 </div>
+
+<p-dialog header="Familia de activos" [(visible)]="modal_registro_activo_familia" [modal]="true"
+  [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  <inventarios_registro_fam_activos_diferidos></inventarios_registro_fam_activos_diferidos>
+</p-dialog>
+
+<p-dialog header="Familia de activos" [(visible)]="modal_activo_familia_detalle" [modal]="true"
+  [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @for (act_det of datosDetalleActivoDiferido; track $index) {
+    @if (!act_det.puede_editar) {
+    <div class="col-12 explain">
+      <h6 class="title">Categoria</h6>
+      <h6 class="content">{{act_det.categoria}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">Cuenta contable</h6>
+      <h6 class="content">{{act_det.categoria_cuenta_contable}}</h6>
+    </div>
+    <p-divider />
+    <div class="col-12 explain">
+      <h6 class="title">Depreciaci&oacute;n contable:</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">Tipo de depreciaci&oacute;n</h6>
+      <h6 class="content">{{act_det.deprec_contable_tipo}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">Periodo de depreciaci&oacute;n</h6>
+      <h6 class="content">{{act_det.deprec_contable_periodo_no_edit}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">Importe de depreciaci&oacute;n</h6>
+      <h6 class="content">{{act_det.deprec_contable_importe_no_edit}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">Cuenta contable</h6>
+      <h6 class="content">{{act_det.deprec_contable_cuenta}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">Cuenta contable dos</h6>
+      <h6 class="content">{{act_det.deprec_contable_cuenta_dos}}</h6>
+    </div>
+  
+    <p-divider />
+    <div class="col-12 explain">
+      <h6 class="title">Depreciaci&oacute;n fiscal:</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">Tipo de depreciaci&oacute;n</h6>
+      <h6 class="content">{{act_det.deprec_fiscal_tipo}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">Periodo de depreciaci&oacute;n</h6>
+      <h6 class="content">{{act_det.deprec_fiscal_periodo_no_edit}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">Importe de depreciaci&oacute;n</h6>
+      <h6 class="content">{{act_det.deprec_fiscal_importe_no_edit}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">Cuenta contable</h6>
+      <h6 class="content">{{act_det.deprec_fiscal_cuenta}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">Cuenta contable dos</h6>
+      <h6 class="content">{{act_det.deprec_fiscal_cuenta_dos}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">{{'observ' | translate}}</h6>
+      <h6 class="content">{{act_det.activo_observaciones}}</h6>
+    </div>
+    } @else if (view_form_reg_act_fijo) {
+    <form class="formRegActfijos" #formRegActfijos="ngForm" [formGroup]="actInfoForm" autocomplete="off"
+      name="formRegActfijos" enctype="multipart/form-data"
+      (ngSubmit)="validateUpdateActivo(act_det.token_act_fijos) && updateActivoFijo(formRegActfijos,act_det.token_act_fijos);">
+      <div class="col-12 row">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+          <label for="new_actf_categoria" class="activeInput">Categoria</label>
+          <!--[(ngModel)]="act_categoria"-->
+          <p-autocomplete id="new_actf_categoria" name="new_actf_categoria" formControlName="categoria"
+            [suggestions]="categorias_list" (completeMethod)="filtrar($event)" optionLabel="valor"
+            (onKeyUp)="activoCategoriaInput($event.target,act_det.token_act_fijos);"
+            (onSelect)="activoCategoriaSelect($event.value,act_det.token_act_fijos);" />
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+          <label for="new_actf_cat_ccontable" class="activeInput">Cuenta contable</label>
+          <input id="new_actf_cat_ccontable" name="new_actf_cat_ccontable" type="text" class="validate"
+            [value]="act_det.categoria_cuenta_contable"
+            (keyup)="catCuentaContable($event.target,act_det.token_act_fijos);" required>
+        </div>
+  
+        <p-divider />
+        <div class="col-12 explain">
+          <h6 class="title">Depreciaci&oacute;n contable:</h6>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-2 col-xxl-2 input-group">
+          <label for="new_actf_depcont_tipo" class="activeInput">Tipo de depreciaci&oacute;n</label>
+          <p-select [options]="depreciacion_tipos" id="new_actf_depcont_tipo" name="new_actf_depcont_tipo"
+            formControlName="depreciacionContableTipo" optionLabel="valor" [filter]="true" filterBy="valor"
+            optionValue="clave" appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate"
+            class="w-full md:w-56" (onChange)="depreciacionContableTipo($event.value,act_det.token_act_fijos);">
+            <ng-template #selectedItem let-selectedOption>
+              <div class="flex items-center gap-2">
+                <div>{{selectedOption.valor}}</div>
+              </div>
+            </ng-template>
+            <ng-template let-dep #item>
+              <div class="flex items-center gap-2">
+                <div>{{dep.valor}}</div>
+              </div>
+            </ng-template>
+          </p-select>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-2 col-xxl-2 input-group">
+          <label for="new_actf_depcont_periodo" class="activeInput">Periodo de depreciaci&oacute;n</label>
+          <p-select [options]="depreciacion_periodos" id="new_actf_depcont_periodo" name="new_actf_depcont_periodo"
+            formControlName="depreciacionContablePeriodo" optionLabel="valor" [filter]="true" filterBy="valor"
+            optionValue="clave" appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate"
+            class="w-full md:w-56" (onChange)="depreciacionContablePeriodo($event.value,act_det.token_act_fijos);">
+            <ng-template #selectedItem let-selectedOption>
+              <div class="flex items-center gap-2">
+                <div>{{selectedOption.valor}}</div>
+              </div>
+            </ng-template>
+            <ng-template let-dep #item>
+              <div class="flex items-center gap-2">
+                <div>{{dep.valor}}</div>
+              </div>
+            </ng-template>
+          </p-select>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-2 col-xxl-2 input-group">
+          <label class="activeInput">Importe de depreciaci&oacute;n</label>
+          <input class="validate" name="deprecContable" type="number" [value]="act_det.deprec_contable_importe"
+            (keyup)="depreciacionContableImporte($event.target,act_det.token_act_fijos);" required>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3 col-xxl-3 input-group">
+          <label class="activeInput">Cuenta contable</label>
+          <input class="validate" name="deprecContable" type="text" [value]="act_det.deprec_contable_cuenta"
+            (keyup)="depreciacionContableCuenta($event.target,act_det.token_act_fijos);" required>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3 col-xxl-3 input-group">
+          <label class="activeInput">Cuenta contable dos</label>
+          <input class="validate" name="deprecContable" type="text" [value]="act_det.deprec_contable_cuenta_dos"
+            (keyup)="depreciacionContableCuentaDos($event.target,act_det.token_act_fijos);" required>
+        </div>
+  
+        <p-divider />
+        <div class="col-12 explain">
+          <h6 class="title">Depreciaci&oacute;n fiscal:</h6>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-2 col-xxl-2 input-group">
+          <label for="new_actf_depfiscal_tipo" class="activeInput">Tipo de depreciaci&oacute;n</label>
+          <p-select [options]="depreciacion_tipos" id="new_actf_depfiscal_tipo" name="new_actf_depfiscal_tipo"
+            formControlName="depreciacionFiscalTipo" optionLabel="valor" [filter]="true" filterBy="valor"
+            optionValue="clave" appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate"
+            class="w-full md:w-56" (onChange)="depreciacionFiscalTipo($event.value,act_det.token_act_fijos);">
+            <ng-template #selectedItem let-selectedOption>
+              <div class="flex items-center gap-2">
+                <div>{{selectedOption.valor}}</div>
+              </div>
+            </ng-template>
+            <ng-template let-dep #item>
+              <div class="flex items-center gap-2">
+                <div>{{dep.valor}}</div>
+              </div>
+            </ng-template>
+          </p-select>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-2 col-xxl-2 input-group">
+          <label for="new_actf_depfiscal_periodo" class="activeInput">Periodo de depreciaci&oacute;n</label>
+          <p-select [options]="depreciacion_periodos" id="new_actf_depfiscal_periodo" name="new_actf_depfiscal_periodo"
+            formControlName="depreciacionFiscalPeriodo" optionLabel="valor" [filter]="true" filterBy="valor"
+            optionValue="clave" appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate"
+            class="w-full md:w-56" (onChange)="depreciacionFiscalPeriodo($event.value,act_det.token_act_fijos);">
+            <ng-template #selectedItem let-selectedOption>
+              <div class="flex items-center gap-2">
+                <div>{{selectedOption.valor}}</div>
+              </div>
+            </ng-template>
+            <ng-template let-dep #item>
+              <div class="flex items-center gap-2">
+                <div>{{dep.valor}}</div>
+              </div>
+            </ng-template>
+          </p-select>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-2 col-xxl-2 input-group">
+          <label class="activeInput">Importe de depreciaci&oacute;n</label>
+          <input class="validate" name="deprecContable" type="number" [value]="act_det.deprec_fiscal_importe"
+            (keyup)="depreciacionFiscalImporte($event.target,act_det.token_act_fijos);" required>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3 col-xxl-3 input-group">
+          <label class="activeInput">Cuenta contable</label>
+          <input class="validate" name="deprecContable" type="text" [value]="act_det.deprec_fiscal_cuenta"
+            (keyup)="depreciacionFiscalCuenta($event.target,act_det.token_act_fijos);" required>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3 col-xxl-3 input-group">
+          <label class="activeInput">Cuenta contable dos</label>
+          <input class="validate" name="deprecContable" type="text" [value]="act_det.deprec_fiscal_cuenta_dos"
+            (keyup)="depreciacionFiscalCuentaDos($event.target,act_det.token_act_fijos);" required>
+        </div>
+        <p-divider />
+  
+        <div class="col-12 input-group" style="margin-bottom: 10px!important;">
+          <label class="activeInput">{{'observ' | translate}}</label>
+          <textarea id="pago_large_observ" class="validate" [value]="act_det.activo_observaciones"
+            (keyup)="activoObservaciones($event.target,act_det.token_act_fijos);"></textarea>
+        </div>
+  
+        <div class="col-12 row" style="margin-top: 5px!important;">
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6"></div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6"
+            style="display: flex !important;justify-content: end!important;">
+            <button class="btn btn_extend text-bg-success rounded-3"
+              [ngClass]="!validateUpdateActivo(act_det.token_act_fijos) ? 'disabled' : ''"
+              [attr.disabled]="!validateUpdateActivo(act_det.token_act_fijos) ? true : null"
+              [attr.aria-disabled]="!validateUpdateActivo(act_det.token_act_fijos) ? true : null" type="submit"
+              name="btnAltaServicio2">
+              <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}</button>
+          </div>
+        </div>
+      </div>
+    </form>
+    }
+  }
+</p-dialog>
+
+<p-dialog header="Familia de activos" [(visible)]="modal_activo_familia_deleted" [modal]="true"
+  [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  <p-table #intanListDel [value]="listDeletedActivos" datakey="id" [paginator]="true"
+    [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
+    [globalFilterFields]="['token_act_intang','folio_activo','categoria','tipo_amortizacion_desc','amort_contable','amort_fiscal','periodo_deprec','fecha_delete']">
+    <ng-template #caption>
+      <div class="flex">
+        <p-iconfield iconPosition="left" class="ml-auto">
+          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+          <input pInputText type="text"
+            (input)="intanListDel.filterGlobal($event.target.value, 'contains')"
+            placeholder="{{'bus_car' | translate}}" />
+        </p-iconfield>
+      </div>
+    </ng-template>
+    <ng-template #header>
+      <tr>
+        <th>Folio</th>
+        <th>Categoria</th>
+        <th>Tipo de amortizaci&oacute;n</th>
+        <th>Amortizaci&oacute;n contable</th>
+        <th>Amortizaci&oacute;n fiscal</th>
+        <th>Amortizaci&oacute;n fiscal</th>
+        <th>{{'f_delete' | translate}}</th>
+        <th class="ultimo"></th>
+        <th class="ultimo"></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-actDel>
+      <tr>
+        <td>{{actDel.folio_activo}}</td>
+        <td>{{actDel.categoria}}</td>
+        <td>{{actDel.tipo_amortizacion_desc}}</td>
+        <td>{{actDel.amort_contable}}</td>
+        <td>{{actDel.amort_fiscal}}</td>
+        <td>{{actDel.periodo_deprec}}</td>
+        <td>{{actDel.fecha_delete}}</td>
+        <td>
+          <a class="btn btn_extend text-bg-success rounded-3"
+            (click)="funcRestoreActivoIntangible(actDel.token_act_intang);">
+            <i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
+          </a>
+        </td>
+        <td>
+          <a class="btn btn_extend text-bg-danger rounded-3"
+            (click)="funcDeleteTotalActivoIntangible(actDel.token_act_intang);">
+            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+          </a>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="9" class="text-center py-4">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+            {{'no_rows' | translate}}
+          </p>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-dialog>

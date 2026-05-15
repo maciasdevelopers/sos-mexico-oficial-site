@@ -10,10 +10,34 @@ import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 import Swal from 'sweetalert2';
 
 @Component({
-  selector: 'app-registro-general-compras',
+  selector: 'app_interno_egresos_registro_general_compras',
   standalone: false,
   templateUrl: './registro-general-compras.html',
-  styleUrl: './registro-general-compras.css'
+  styleUrls: [
+    '../../../../../../styles/listas_ps.css',
+    '../../../../../../styles/datatable.css',
+    '../../../../../../styles/dropdown.css',
+    '../../../../../../styles/tabs.css',
+    '../../../../../../styles/input_group.css',
+    '../../../../../../styles/file_input.css',
+    '../../../../../../styles/buttons.css',
+    '../../../../../../styles/modals.css',
+    '../../../../../../styles/cabecera.css',
+    '../../../../../../styles/cards.css',
+    '../../../../../../styles/clientes.css',
+    '../../../../../../styles/collapsible.css',
+    '../../../../../../styles/row.css',
+    '../../../../../../styles/encabezados.css',
+    '../../../../../../styles/buscador.css',
+    '../../../../../../styles/radioButtons.css',
+    '../../../../../../styles/paginador.css',
+    '../../../../../../styles/landing.css',
+    '../../../../../../styles/colores.css',
+    '../../../../../../styles/div_explain.css',
+    '../../../../../../styles/switches.css',
+    '../../../egresos.css',
+    './registro-general-compras.css'
+  ],
 })
 export class RegistroGeneralCompras implements OnInit, OnDestroy {
   //catalogo general de compras

@@ -470,7 +470,6 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
   verDeletedFamActFijos() {
     this.modal_activo_familia_deleted = false;
     this.listFamActFijosDeleted();
-
   }
 
   listFamActFijosDeleted(){

@@ -343,7 +343,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               { key: '3-1-6', label: 'Lineas de productos', link: './plataformas/ssic/inventarios/lineas_de_productos' },
               { key: '3-1-7', label: 'Departamentos', link: './plataformas/ssic/inventarios/departamentos' },
               { key: '3-1-8', label: 'Activos fijos', link: './plataformas/ssic/inventarios/activos_fijos' },
-              { key: '3-1-9', label: 'Activos intangibles', link: './plataformas/ssic/inventarios/activos_intangibles' },
+              { key: '3-1-9', label: 'Activos diferidos', link: './plataformas/ssic/inventarios/activos_diferidos' },
               { key: '3-1-10', label: 'Establecimientos', link: './plataformas/ssic/inventarios/establecimientos' },
               { key: '3-1-10', label: 'Listas de precios', link: './plataformas/ssic/inventarios/lista_de_precios' },
               { key: '3-1-10', label: 'unidades de medida', link: './plataformas/ssic/inventarios/unidades_de_medida' },

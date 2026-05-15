@@ -62,7 +62,7 @@ import { QRCodeComponent } from 'angularx-qrcode';
   encapsulation: ViewEncapsulation.None,
 })
 
-export class ListaActivoIntangibleEgresosComponent implements OnInit {
+export class ListaActivoDiferidoInventariosComponent implements OnInit {
 
   declare Instascan: any;
   options = {};

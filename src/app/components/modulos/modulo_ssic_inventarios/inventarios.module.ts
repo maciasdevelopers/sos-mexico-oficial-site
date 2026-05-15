@@ -18,7 +18,7 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 //import { ServLandCSSService } from './serv-land-css.service';
 import { LenguajesService } from '../../../servicios/lenguajes.service';
 
-import { App} from '../../../app';
+import { App } from '../../../app';
 //import { ErrorComponent } from '../error/error.component';
 import { DashboardModule } from '../dashboard.module';
 
@@ -64,13 +64,13 @@ import { DepartamentosComponent } from './inventarios_catalogos/departamentos/de
 import { ListaActivoFijoEgresosComponent } from './inventarios_catalogos/act_fijos/lista_activos_fijos/lista_activos_fijos.component';
 
 //Activos intangibles
-import { ListaActivoIntangibleEgresosComponent } from "./inventarios_catalogos/act_intang/listaactivointangegresos.component";
+import { ListaActivoDiferidoInventariosComponent } from "./inventarios_catalogos/act_intang/listaactivointangegresos.component";
 
 //Establecimientos
 import { EstablecimientosInventariosComponent } from './inventarios_catalogos/establecimientos/listaestablecimiento.component';
 
 //lista de precios
-import { ListaPreciosComponent } from './inventarios_catalogos/lista-precios/lista-precios.component'; 
+import { ListaPreciosComponent } from './inventarios_catalogos/lista-precios/lista-precios.component';
 
 import { ListaGastoEgresosComponent } from './inventarios_catalogos/gastos/lista/listagastoegresos.component';
 import { AltaGastoEgresosComponent } from './inventarios_catalogos/gastos/alta/altagastoegresos.component';
@@ -148,7 +148,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     InventServVentasListaComponent,
     InventServVentasMostradorRegistroComponent,
     InventServVentasMostradorListaComponent,
-    
+
     //InventServVentasDetalleComponent,
     //InventServVentasMostradorDetalleComponent,
     //InventServComprasDetalleComponent,
@@ -158,24 +158,24 @@ export function HttpLoaderFactory(http: HttpClient) {
 
     //Lotes
     CatalogoLoteInventComponent,
-    
+
     //Pedimentos aduanales
     ListaPedimentoEgresosComponent,
-    
+
     //Series
     SeriesCatalogoComponent,
-    
+
     //Lineas de productos
     LineasDeProductosComponent,
-    
+
     //Departamentos
     DepartamentosComponent,
-    
+
     //Activos fijos
     ListaActivoFijoEgresosComponent,
 
     //Activos intangibles
-    ListaActivoIntangibleEgresosComponent,
+    ListaActivoDiferidoInventariosComponent,
 
     //Establecimientos
     EstablecimientosInventariosComponent,

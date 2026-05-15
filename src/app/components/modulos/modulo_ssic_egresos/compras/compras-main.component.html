@@ -8,42 +8,115 @@
         <div id="listaClientes" class="lista-div lista-divNoFlex row">
           <p-megaMenu [model]="menu_barra_superior" [attr.autoDisplay]="true"></p-megaMenu>
           <!--Ordenes de compra-->
+          <div class="col-12" *ngIf="seccion_compras == 'registro_general_compras'">
+            <div class="col-12 explain">
+              <h6 class="title">Registro general de compras realizadas</h6>
+            </div>
+            <app_interno_egresos_registro_general_compras></app_interno_egresos_registro_general_compras>
+          </div>
+
+          <div class="col-12" *ngIf="seccion_compras == 'compras_por_autorizar'">
+            <div class="col-12 explain">
+              <h6 class="title">Compras por autorizar</h6>
+            </div>
+            <app_interno_egresos_compras_por_autorizar></app_interno_egresos_compras_por_autorizar>
+          </div>
+
+          <div class="col-12" *ngIf="seccion_compras == 'compras_autorizadas'">
+            <div class="col-12 explain">
+              <h6 class="title">Compras autorizadas</h6>
+            </div>
+            <app_interno_egresos_compras_autorizadas></app_interno_egresos_compras_autorizadas>
+          </div>
+
+          <div class="col-12" *ngIf="seccion_compras == 'compras_pagadas'">
+            <div class="col-12 explain">
+              <h6 class="title">Compras pagadas</h6>
+            </div>
+            <app_interno_egresos_compras_pagadas></app_interno_egresos_compras_pagadas>
+          </div>
+
+          <div class="col-12" *ngIf="seccion_compras == 'compras_sin_factura_recibida'">
+            <div class="col-12 explain">
+              <h6 class="title">Compras sin factura recibida</h6>
+            </div>
+            <app_interno_egresos_compras_sin_factura_recibida></app_interno_egresos_compras_sin_factura_recibida>
+          </div>
+
+          <div class="col-12" *ngIf="seccion_compras == 'compras_prorrateos'">
+            <div class="col-12 explain">
+              <h6 class="title">Prorrateos</h6>
+            </div>
+            <app_egresos_compras_lista_prorratean></app_egresos_compras_lista_prorratean>
+          </div>
+
+          <div class="col-12" *ngIf="seccion_compras == 'compras_programadas'">
+            <div class="col-12 explain">
+              <h6 class="title">Compras programadas</h6>
+            </div>
+            <app_interno_egresos_compras_programadas></app_interno_egresos_compras_programadas>
+          </div>
+
+          <div class="col-12" *ngIf="seccion_compras == 'solicitudes_de_descuento'">
+            <div class="col-12 explain">
+              <h6 class="title">Solicitudes de descuento</h6>
+            </div>
+            <app_interno_egresos_compras_descuentos_solicitudes></app_interno_egresos_compras_descuentos_solicitudes>
+          </div>
+
+          <div class="col-12" *ngIf="seccion_compras == 'solicitudes_de_devolucion'">
+            <div class="col-12 explain">
+              <h6 class="title">Solicitudes de devoluci&oacute;n</h6>
+            </div>
+            <app_interno_egresos_compras_devolucion_solicitudes></app_interno_egresos_compras_devolucion_solicitudes>
+          </div>
+
+          <div class="col-12" *ngIf="seccion_compras == 'notas_de_credito'">
+            <div class="col-12 explain">
+              <h6 class="title">Notas de cr&eacute;dito</h6>
+            </div>
+            <app_interno_egresos_compras_notas_de_credito></app_interno_egresos_compras_notas_de_credito>
+          </div>
+
+          <div class="col-12" *ngIf="seccion_compras == 'notas_de_debito'">
+            <div class="col-12 explain">
+              <h6 class="title">Notas de d&eacute;bito</h6>
+            </div>
+            <app_interno_egresos_compras_notas_de_debito></app_interno_egresos_compras_notas_de_debito>
+          </div>
+          <!--Seguimiento con proveedores-->
+          <div class="col-12" *ngIf="seccion_compras == 'anticipos_a_proveedor'">
+            <div class="col-12 explain">
+              <h6 class="title">Registro de anticipos a proveedor</h6>
+            </div>
+            <app_compras_proveedores_anticipo></app_compras_proveedores_anticipo>
+          </div>
+
           <div class="col-12" *ngIf="seccion_compras == 'compras_registro_directo'">
             <div class="col-12 explain">
-              <h6 class="title">Registro de compras por productos</h6>
+              <h6 class="title">Compra manual</h6>
             </div>
             <app_compras_registro_productos></app_compras_registro_productos>
           </div>
           <div class="col-12" *ngIf="seccion_compras == 'compras_registro_cfdi'">
             <div class="col-12 explain">
-              <h6 class="title">Registro de compras por CFDI</h6>
+              <h6 class="title">Compra base CFDI</h6>
             </div>
             <app_compras_registro_cfdi></app_compras_registro_cfdi>
           </div>
           <div class="col-12" *ngIf="seccion_compras == 'compras_registro_instruccion'">
             <div class="col-12 explain">
-              <h6 class="title">Registro de compras por istrucci&oacute;n</h6>
+              <h6 class="title">Compra base previa istrucci&oacute;n</h6>
             </div>
             <app_compras_registro_instrucion></app_compras_registro_instrucion>
           </div>
           <div class="col-12" *ngIf="seccion_compras == 'app_interno_egresos_compras_descuentos'">
             <div class="col-12 explain">
-              <h6 class="title">Solicitud de descuento</h6>
+              <h6 class="title">Solicitar de descuento</h6>
             </div>
-            <app_interno_egresos_compras_descuentos></app_interno_egresos_compras_descuentos>
+            <app_interno_egresos_compras_descuentos_solicitar></app_interno_egresos_compras_descuentos_solicitar>
           </div>
-          <div class="col-12" *ngIf="seccion_compras == 'compras_lista'">
-            <div class="col-12 explain">
-              <h6 class="title">Orden de compras</h6>
-            </div>
-            <app_interno_egresos_sequimiento_compras></app_interno_egresos_sequimiento_compras>
-          </div>
-          <div class="col-12" *ngIf="seccion_compras == 'app-devolucionproductosproveedor'">
-            <div class="col-12 explain">
-              <h6 class="title">Devolución de productos al proveedor</h6>
-            </div>
-            <app-devolucionproductosproveedor></app-devolucionproductosproveedor>
-          </div>
+
           <!--Instrucción para la orden de compra-->
           <div class="col-12" *ngIf="seccion_compras == 'app_interno_egresos_compras_requisicion_lista'">
             <div class="col-12 explain">
@@ -78,15 +151,8 @@
           <div class="col-12" *ngIf="seccion_compras == 'app_interno_egresos_compras_instr_prvc'">
             <!--<app_interno_egresos_compras_instr_prvc></app_interno_egresos_compras_instr_prvc>-->
           </div>
-          <!--Seguimiento con proveedores-->
-          <div class="col-12" *ngIf="seccion_compras == 'app_compras_proveedores_anticipo'">
-            <div class="col-12 explain">
-              <h6 class="title">Registro de anticipos a proveedor</h6>
-            </div>
-            <app_compras_proveedores_anticipo></app_compras_proveedores_anticipo>
-          </div>
           <!--Reembolsos-->
-          <div class="col-12" *ngIf="seccion_compras == 'app_compras_egr_reembolsos' || seccion_compras == 'app_compras_egr_comi_listas' || seccion_compras == 'app_compras_egr_comi_registro'">
+          <div class="col-12" *ngIf="seccion_compras == 'app_compras_egr_reembolsos'">
             <div class="col-12 explain">
               <!--<h6 class="title">{{'reem_list' | translate}}</h6>-->
               <h6 class="title">comisiones y reembolsos</h6>

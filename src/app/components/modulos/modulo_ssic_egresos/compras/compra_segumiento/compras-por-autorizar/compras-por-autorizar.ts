@@ -9,10 +9,34 @@ import { FormBuilder } from '@angular/forms';
 import Swal from 'sweetalert2';
 
 @Component({
-  selector: 'app-compras-por-autorizar',
+  selector: 'app_interno_egresos_compras_por_autorizar',
   standalone: false,
   templateUrl: './compras-por-autorizar.html',
-  styleUrl: './compras-por-autorizar.css'
+  styleUrls: [
+    '../../../../../../styles/listas_ps.css',
+    '../../../../../../styles/datatable.css',
+    '../../../../../../styles/dropdown.css',
+    '../../../../../../styles/tabs.css',
+    '../../../../../../styles/input_group.css',
+    '../../../../../../styles/file_input.css',
+    '../../../../../../styles/buttons.css',
+    '../../../../../../styles/modals.css',
+    '../../../../../../styles/cabecera.css',
+    '../../../../../../styles/cards.css',
+    '../../../../../../styles/clientes.css',
+    '../../../../../../styles/collapsible.css',
+    '../../../../../../styles/row.css',
+    '../../../../../../styles/encabezados.css',
+    '../../../../../../styles/buscador.css',
+    '../../../../../../styles/radioButtons.css',
+    '../../../../../../styles/paginador.css',
+    '../../../../../../styles/landing.css',
+    '../../../../../../styles/colores.css',
+    '../../../../../../styles/div_explain.css',
+    '../../../../../../styles/switches.css',
+    '../../../egresos.css',
+    './compras-por-autorizar.css'
+  ]
 })
 export class ComprasPorAutorizar implements OnInit, OnDestroy {
   //compras por autorizar

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
 import { TranslateService } from '@ngx-translate/core';
+import { ConnectableObservable } from 'rxjs';
 
 @Component({
   selector: 'app-compras-main',
@@ -36,7 +37,7 @@ import { TranslateService } from '@ngx-translate/core';
   ],
 })
 export class ComprasMainComponent implements OnInit{
-  seccion_compras:string = 'compras_lista';
+  seccion_compras:string = 'registro_general_compras';
   menu_barra_superior:any = [];
 
   constructor(private relInterna: ComunicacionInternaService,private translate:TranslateService){}
@@ -50,7 +51,7 @@ export class ComprasMainComponent implements OnInit{
     this.relInterna.mensajeCompraRegistro$.subscribe(
       (mensaje:any) => {
         if (mensaje == "nuevo_registro") {
-          this.seccion_compras = 'compras_lista';
+          this.seccion_compras = 'registro_general_compras';
         }
       }
     );
@@ -72,17 +73,27 @@ export class ComprasMainComponent implements OnInit{
               {
                 label: 'Seguimiento de compras',
                 items: [
-                  {label: 'Compras registradas',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('compras_lista')},
-                  {label: 'Solicitar descuento', icon: 'pi pi-percentage',command: (event:any) => this.onMenuItemClick('app_interno_egresos_compras_descuentos')},
-                  {label: 'Devolución de productos al proveedor', icon: 'pi pi-reply',command: (event:any) => this.onMenuItemClick('app-devolucionproductosproveedor')},
+                  {label: 'Registro general de compras realizadas',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('registro_general_compras')},
+                  {label: 'Compras por autorizar',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('compras_por_autorizar')},
+                  {label: 'Compras autorizadas',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('compras_autorizadas')},
+                  {label: 'Compras pagadas',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('compras_pagadas')},
+                  {label: 'Compras sin factura recibida',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('compras_sin_factura_recibida')},
+                  {label: 'Prorrateos',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('compras_prorrateos')},
+                  {label: 'Compras programadas',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('compras_programadas')},
+                  {label: 'Solicitudes de descuento',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('solicitudes_de_descuento')},
+                  {label: 'Solicitudes de devolución',icon: 'pi pi-reply',command: (event:any) => this.onMenuItemClick('solicitudes_de_devolucion')},
+                  {label: 'Notas de crédito',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('notas_de_credito')},
+                  {label: 'Notas de débito',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('notas_de_debito')},
+                  {label: 'Anticipos a proveedor',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('anticipos_a_proveedor')}
                 ]
               },
               {
                 label: 'Nuevo registro',
                 items: [
-                  { label: 'Compra manual', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('compras_registro_directo')},
-                  { label: 'Compra base CFDI', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('compras_registro_cfdi')},
-                  { label: 'Compra base previa instrucción', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('compras_registro_instruccion')}
+                  {label: 'Compra manual', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('compras_registro_directo')},
+                  {label: 'Compra base CFDI', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('compras_registro_cfdi')},
+                  {label: 'Compra base previa instrucción', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('compras_registro_instruccion')},
+                  {label: 'Solicitar descuento', icon: 'pi pi-percentage',command: (event:any) => this.onMenuItemClick('app_interno_egresos_compras_descuentos')},
                 ]
               },
             ]
@@ -118,69 +129,11 @@ export class ComprasMainComponent implements OnInit{
             ]
           ]
         },
-        //Seguimiento con proveedores
-        {
-          label: 'Seguimiento con proveedores',
-          icon: 'pi pi-shopping-cart',
-          items: [
-            [
-              //{key:'2-0-4',label:'Anticipo para proveedores',link:'./plataformas/ssic/egresos/compras/proveedores/anticipo'},
-              {
-                label: 'Anticipos',
-                items: [
-                  {label: 'Registro de anticipos a proveedor',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('app_compras_proveedores_anticipo')}
-                ]
-              },
-              //{key:'2-0-6',label:'Facturación del proveedor',link:'./plataformas/ssic/egresos/compras/proveedores/facturacion'},
-              {
-                label: 'Facturación',
-                items: [
-                  { label: 'Compra directa', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('compras_registro_directo')},
-                  { label: 'Compra por CFDI', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('compras_registro_cfdi')}
-                ]
-              },
-               //{key:'2-0-8',label:'Notas de crédito del proveedor',link:'./plataformas/ssic/egresos/compras/proveedores/notas_de_credito'},
-              {
-                label: 'Notas de crédito',
-                items: [
-                  { label: 'Compra directa', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('compras_registro_directo')},
-                  { label: 'Compra por CFDI', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('compras_registro_cfdi')}
-                ]
-              },
-              //{key:'2-0-9',label:'Notas de debito del proveedor',link:'./plataformas/ssic/egresos/compras/proveedores/notas_de_debito'},
-              {
-                label: 'Notas de debito',
-                items: [
-                  { label: 'Compra directa', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('compras_registro_directo')},
-                  { label: 'Compra por CFDI', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('compras_registro_cfdi')}
-                ]
-              },
-            ]
-          ]
-        },
         //Reembolsos
         {
           label: translations['reem'],
           icon: 'pi pi-shopping-cart',
-          items: [
-            [
-              //{key:'2-0-4',label:'Anticipo para proveedores',link:'./plataformas/ssic/egresos/compras/proveedores/anticipo'},
-              {
-                label: translations['reem'],
-                items: [
-                  {label: 'Lista general de solicitudes de reembolsos para autorizar',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('app_compras_egr_reembolsos')}
-                ]
-              },
-              //{key:'2-0-6',label:'Facturación del proveedor',link:'./plataformas/ssic/egresos/compras/proveedores/facturacion'},
-              {
-                label: translations['comi'],
-                items: [
-                  { label: translations['comi_list'], icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('app_compras_egr_comi_listas')},
-                  { label: translations['comi_soli'], icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('app_compras_egr_comi_registro')},
-                ]
-              }
-            ]
-          ]
+          command: (event:any) => this.onMenuItemClick('app_compras_egr_reembolsos')
         },
         //excel
         {
@@ -195,7 +148,9 @@ export class ComprasMainComponent implements OnInit{
 
   onMenuItemClick(opcion: string) {
     //$('#modalComprasProrrateos').modal('show');
-    switch (opcion) {
+    this.seccion_compras = opcion;
+    console.log(opcion)
+    /*switch (opcion) {
       //Ordenes de compra
       case 'compras_lista':
         this.seccion_compras = 'compras_lista';
@@ -254,7 +209,7 @@ export class ComprasMainComponent implements OnInit{
       default:
         this.seccion_compras = '';
         break;
-    }
+    }*/
   }
 
   menuSeleccionado(seccion:any) {

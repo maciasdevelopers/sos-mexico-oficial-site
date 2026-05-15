@@ -1,5 +1,5 @@
 import { CommonModule, CurrencyPipe, NgOptimizedImage, registerLocaleData } from '@angular/common';
-import { NgModule,LOCALE_ID } from '@angular/core';
+import { NgModule, LOCALE_ID } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { routing, appRoutingProviders } from './egresos.routing';
 import { AuthGuardService } from '../../../servicios/auth-guard.service';
@@ -18,7 +18,7 @@ import { TRANSLATE_HTTP_LOADER_CONFIG, TranslateHttpLoader } from '@ngx-translat
 //import { ServLandCSSService } from './serv-land-css.service';
 import { LenguajesService } from '../../../servicios/lenguajes.service';
 
-import { App} from '../../../app';
+import { App } from '../../../app';
 //import { ErrorComponent } from '../error/error.component';
 import { DashboardModule } from '../dashboard.module';
 
@@ -45,7 +45,8 @@ import { ProveedoresAnticipoComponent } from './compras/compra_nuevo_registro/co
 import { SeguimientoComprasComponent } from './compras/compra_segumiento/segcompra.component';
 import { ComprasListaProrrateanComponent } from './compras/compra_segumiento/compras_prorrateos/compras_lista_prorratean/compras_lista_prorratean.component';
 import { ComprasProrrateosInfoComponent } from './compras/compra_segumiento/compras_prorrateos/compras_prorrateos_info/compras_prorrateos_info.component';
-import { DevolucionproductosproveedorComponent } from './compras/compra_segumiento/compras_devoluciones/devolucionproductosproveedor.component';
+import { CompraDevolucionSolicitarComponent } from './compras/compra_nuevo_registro/compras_solicitar_devolucion/compras_solicitar_devolucion.component';
+import { CompraDevolucionSolicitudComponent } from './compras/compra_segumiento/compras_solicitudes_devolucion/compras_solicitudes_devolucion.component';
 //import { AltaComprasComponent } from './compras/compras/registro/registro_main/registro_main.component';
 //import { CompraPeriodicaComponent } from './compras/registro_compras/compras_periodicas/compras_periodicas.component';
 //import { ComprasDescuentosComponent } from './compras/registro_compras/compras_descuentos/compras-descuentos.component';
@@ -88,7 +89,8 @@ import { DialogModule } from 'primeng/dialog';
 registerLocaleData(localeMX);
 import { EEGRComisionesAvisosComponent } from '../modulo_ssic_compras_reembolsos/comisiones-avisos/comisiones-avisos.component';
 import { NgxMaterialIntlTelInputComponent } from 'ngx-material-intl-tel-input';
-import { ComprasDescuentosComponent } from './compras/compra_segumiento/compras_descuentos/compras-descuentos.component';
+import { ComprasSolicitarDescuentosComponent } from './compras/compra_nuevo_registro/compras_solicitar_descuentos/compras_solicitar_descuentos.component';
+import { ComprasSolicitudesDeDescuentoComponent } from './compras/compra_segumiento/compras_solicitudes_descuento/compras_solicitudes_descuento.component';
 import { FacturacionproveedorComponent } from './compras/compra_nuevo_registro/compras_facturacion/facturacionproveedor.component';
 import { NotasCreditoProvAltaComponent } from './compras/compra_nuevo_registro/compras_notas_de_credito_prov/compras_notascreditoprvalta/compras_notascreditoprvalta.component';
 import { NotasCreditoProvListaComponent } from './compras/compra_nuevo_registro/compras_notas_de_credito_prov/compras_notascreditoprvlista/compras_notascreditoprvlista.component';
@@ -137,6 +139,7 @@ import { RecepcionDeFacturas } from './compras/compra_segumiento/recepcion-de-fa
 import { ComprasProgramadas } from './compras/compra_segumiento/compras-programadas/compras-programadas';
 import { NotasDeCreditoRegistradas } from './compras/compra_segumiento/notas-de-credito-registradas/notas-de-credito-registradas';
 import { ComprasPagadas } from './compras/compra_segumiento/compras-pagadas/compras-pagadas';
+import { NotasDeDebitoRegistradas } from './compras/compra_segumiento/notas-de-debito-registradas/notas-de-debito-registradas';
 
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -174,10 +177,12 @@ export function HttpLoaderFactory(http: HttpClient) {
 
     EEGRComisionesAvisosComponent,
     InstruccionCompraComponent,
-    ComprasDescuentosComponent,
+    ComprasSolicitarDescuentosComponent,
+    ComprasSolicitudesDeDescuentoComponent,
     ProveedoresAnticipoComponent,
     FacturacionproveedorComponent,
-    DevolucionproductosproveedorComponent,
+    CompraDevolucionSolicitarComponent,
+    CompraDevolucionSolicitudComponent,
     NotasCreditoProvAltaComponent,
     NotasCreditoProvListaComponent,
     NotasDebitoProvAltaComponent,
@@ -195,6 +200,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ComprasProgramadas,
     NotasDeCreditoRegistradas,
     ComprasPagadas,
+    NotasDeDebitoRegistradas,
     //CompraPeriodicaComponent,
     //ComprasDescuentosComponent,
   ],
@@ -205,8 +211,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     HttpClientModule,
     FormsModule,
     ReactiveFormsModule,
-    NgbCollapseModule, 
-    NgbModule, 
+    NgbCollapseModule,
+    NgbModule,
     NgbPaginationModule,
     MatListModule,
     MatPaginatorModule,
@@ -216,7 +222,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgxFileDropModule,
     //RouterModule.forChild(routing),
     BienvenidoModule,
-    LoaderModule, 
+    LoaderModule,
     DashboardModule,
     FooterModule,
     TooltipModule,
@@ -250,7 +256,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     FieldsetModule,
     DataViewModule,
     PanelMenuModule,
-    MenuModule,  
+    MenuModule,
     CurrencyPipe,
     TextareaModule,
     ToastModule,
@@ -268,7 +274,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     NavegadorPrincipalModule,
     //SocketIoModule.forRoot(configSocket)
   ],
-  exports:[
+  exports: [
     FormsModule,
   ],
   providers: [

@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ListaActivoIntangibleEgresosComponent } from './listaactivointangegresos.component';
+import { ListaActivoDiferidoInventariosComponent } from './listaactivointangegresos.component';
 
-describe('ListaActivoIntangibleEgresosComponent', () => {
-  let component: ListaActivoIntangibleEgresosComponent;
-  let fixture: ComponentFixture<ListaActivoIntangibleEgresosComponent>;
+describe('ListaActivoDiferidoInventariosComponent', () => {
+  let component: ListaActivoDiferidoInventariosComponent;
+  let fixture: ComponentFixture<ListaActivoDiferidoInventariosComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ListaActivoIntangibleEgresosComponent ]
+      declarations: [ListaActivoDiferidoInventariosComponent]
     })
-    .compileComponents();
+      .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ListaActivoIntangibleEgresosComponent);
+    fixture = TestBed.createComponent(ListaActivoDiferidoInventariosComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

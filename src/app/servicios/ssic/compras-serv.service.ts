@@ -51,7 +51,6 @@ export class ComprasServService {
     ); // enviar las peticiones ajax
   }
 
-
   listaComprasDevengacionServ():Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
@@ -88,7 +87,13 @@ export class ComprasServService {
     ); // enviar las peticiones ajax
   }
 
-  getListaComprasPeriodicas():Observable<any>{
+  getListaComprasPeriodicas(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+    //let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
+    let data = {
+      "periodo":filtro,
+      "periodo_inicio":periodo_inicio,
+      "periodo_fin":periodo_fin
+    };
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
     //console.log(json);
@@ -856,6 +861,69 @@ export class ComprasServService {
         ); // enviar las peticiones ajax
       }
 
+    //descuentos
+      comprasRegistrarDescuento(
+        tipo_devolucion:any,
+        compra:any,
+        proveedor:any,
+        articulos:any,
+        establecimiento:any,
+        observaciones:any,
+      ):Observable<any>{
+        let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
+        let json = JSON.stringify({
+          "user_token":sessionStorage.getItem('inside_session_code'),
+          "tipo_devolucion":tipo_devolucion,
+          "compra":compra,
+          "proveedor":proveedor,
+          "articulos":articulos,
+          "establecimiento":establecimiento,
+          "observaciones":observaciones
+        });
+        console.log(json);
+        let parametros = 'json='+json;
+        return this._httpClient.post(this.url+'egresos_compras_registrardescuento',parametros, {headers: headers}).pipe(
+          catchError(this.handlerError)
+        ); // enviar las peticiones ajax
+      }
+
+      listaComprasDescuentos(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+        let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
+        console.log(json);
+        let data = {
+          "periodo":filtro,
+          "periodo_inicio":periodo_inicio,
+          "periodo_fin":periodo_fin
+        };
+        let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
+        //let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
+        //console.log(json);
+        let parametros = 'json='+json;
+        return this._httpClient.post(this.url+'egresos_compras_listacomprasdescuentos',parametros, {headers: headers}).pipe(
+          catchError(this.handlerError)
+        ); // enviar las peticiones ajax
+      }
+
+      autorizarComprasDescuentos(token_compras_descuentos:any):Observable<any>{
+        let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
+        let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_compras_descuentos":token_compras_descuentos});
+        console.log(json);
+        let parametros = 'json='+json;
+        return this._httpClient.post(this.url+'egresos_compras_autorizarcomprasdescuentos',parametros, {headers: headers}).pipe(
+          catchError(this.handlerError)
+        ); // enviar las peticiones ajax
+      }
+
+      cancelarComprasDescuentos(token_compras_descuentos:any):Observable<any>{
+        let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
+        let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_compras_descuentos":token_compras_descuentos});
+        console.log(json);
+        let parametros = 'json='+json;
+        return this._httpClient.post(this.url+'egresos_compras_cancelarcomprasdescuentos',parametros, {headers: headers}).pipe(
+          catchError(this.handlerError)
+        ); // enviar las peticiones ajax
+      }
+
     //devoluciones
       comprasRegistrarDevolucion(
         tipo_devolucion:any,
@@ -984,7 +1052,6 @@ export class ComprasServService {
       catchError(this.handlerError)
     );
   }
-
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){
     let errorMessage = 'Ocurrió un error inesperado. Intente más tarde.';
