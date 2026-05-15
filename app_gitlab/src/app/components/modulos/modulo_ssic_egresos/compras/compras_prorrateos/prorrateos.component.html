@@ -1,0 +1,368 @@
+@for (detailprort of detalleProrrateo; track $index) {
+<div class="col-12 explain">
+  <h6 class="title">fecha de registro:</h6>
+  <h6 class="content">{{detailprort.fecha_sistema_prorrateo}}</h6>
+</div>
+<div class="col-12 explain">
+  <h6 class="title">folio de compra:</h6>
+  <h6 class="content">{{detailprort.folio_compra}}</h6>
+</div>
+<div class="col-12 explain">
+  <h6 class="title">folio de prorrateo:</h6>
+  <h6 class="content">{{detailprort.folio_prorrateo}}</h6>
+</div>
+<p-divider />
+<div class="col-12 explain">
+  <h6 class="title">Gastos por distribuir:</h6>
+</div>
+<p-table #dt [value]="gastosADistribuir" dataKey="id" [paginator]="true" [rows]="10"
+  [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']" style="padding: 0;">
+  <ng-template pTemplate="header">
+    <tr>
+      <th class="ultimo"></th>
+      <th pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
+      <th pSortableColumn="documento_anterior">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="documento_anterior" />
+      </th>
+      <th pSortableColumn="totalDetCompFormat">importe&nbsp;<p-sortIcon field="totalDetCompFormat" /></th>
+      <th>cantidad de prorrateo</th>
+      <th pSortableColumn="restaTtotal">resta&nbsp;<p-sortIcon field="restaTtotal" /></th>
+      <th class="ultimo"></th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-itemGasto let-position="rowIndex">
+    <tr [style]="itemGasto.viewPrort">
+      <td>
+        <a class="btn bg-blue-600" (click)="descargarHistorialProrrateo(detailprort.token_prorrateo,itemGasto);">
+          <i class="fa-solid fa-info"></i>
+        </a>
+      </td>
+      <td class="name">{{itemGasto.articulo}}</td>
+      <td class="name">{{itemGasto.documento_anterior}}</td>
+      <td class="td_importes">${{itemGasto.totalDetCompFormat}}</td>
+      <td>
+        <input type="number" class="cantProrrateo" [ngClass]="itemGasto.resta <= 0 ? 'disabled' : ''"
+          [attr.disabled]="itemGasto.resta <= 0 ? true : null" [attr.aria-disabled]="itemGasto.resta <= 0 ? true : null"
+          (keyup)="itemGasto.resta > 0 && cantProrrateo($event.target,itemGasto);">
+      </td>
+      <td class="td_importes">${{itemGasto.restaFormat}}</td>
+      <td>
+        <div class="form-check radio_check">
+          <input class="form-check-input" type="checkbox" name="GastoXDistribuirTkn" [checked]="itemGasto.selected"
+            [ngClass]="!enableSelectGasto(itemGasto) ? 'disabled' : ''"
+            [attr.disabled]="!enableSelectGasto(itemGasto) ? true : null"
+            [attr.aria-disabled]="!enableSelectGasto(itemGasto) ? true : null"
+            (click)="enableSelectGasto(itemGasto) && selectProrratea($event.target,itemGasto);">
+        </div>
+      </td>
+    </tr>
+    <!--<tr *ngIf="itemGasto === prorrateoVerHistorial">
+        <td colspan="7">
+          <div class="col-12">
+            <p-table [value]="historialProrrateo" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+              <ng-template #header>
+                <tr>
+                  <th pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo"/></th>
+                  <th pSortableColumn="detalleCompra_cantidad">cantidad&nbsp;<p-sortIcon field="detalleCompra_cantidad"/></th>
+                  <th pSortableColumn="totalDetCompFormat">importe de compra&nbsp;<p-sortIcon field="totalDetCompFormat"/></th>
+                  <th pSortableColumn="histPrort_cantidad">importe de prorrateo&nbsp;<p-sortIcon field="histPrort_cantidad"/></th>
+                  <th pSortableColumn="histPrort_incremento">incremento&nbsp;<p-sortIcon field="histPrort_incremento"/></th>
+                  <th class="ultimo"></th>
+                </tr>
+              </ng-template>
+              <ng-template #body let-hist>
+                <tr>
+                  <td class="noneView">{{hist.c_token}}</td>
+                  <td>{{hist.articulo}}</td>
+                  <td>{{hist.detalleCompra_cantidad}}</td>
+                  <td>{{hist.totalDetCompFormat}}</td>
+                  <td>${{hist.histPrort_cantidad}}</td>
+                  <td>{{hist.histPrort_incremento}}</td>
+                  <td>
+                    <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteHistorialProrrateo($event.target,
+                      tokenProrrateoCompra,hist.token_detalle_prorrt,hist.token_rel_prort,hist.token_detcompra);">
+                      <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                    </a>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="6" class="text-center py-4">
+                    <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                    <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                      {{'no_rows' | translate}}
+                    </p>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </td>
+      </tr>-->
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="7" class="text-center py-4">
+        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+          {{'no_rows' | translate}}
+        </p>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+  <label for="prorrateables" class="activeInput">Aplicar a:</label>
+  <p-select [options]="listaOpcion" id="prorrateables" name="prorrateables" optionLabel="valor" [filter]="true"
+    filterBy="valor" optionValue="clave" appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate"
+    class="w-full md:w-56" (onChange)="prorrateoAplicarA($event.value);">
+    <ng-template #selectedItem let-selectedOption>
+      <div class="flex items-center gap-2">
+        <div>{{selectedOption.valor}}</div>
+      </div>
+    </ng-template>
+    <ng-template let-dep #item>
+      <div class="flex items-center gap-2">
+        <div>{{dep.valor}}</div>
+      </div>
+    </ng-template>
+  </p-select>
+</div>
+@switch (opcionProrrateoSelect) {
+  @case ('mercancias') {
+    <p-table [value]="arrayMercancias" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+      [rowsPerPageOptions]="[10,20,30,50,100]">
+      <ng-template #header>
+        <tr>
+          <th class="ultimo"></th>
+          <!-- <th class="ultimo"></th>-->
+          <th pSortableColumn="producto">producto&nbsp;<p-sortIcon field="producto" /></th>
+          <th pSortableColumn="documento_anterior_compra">{{'doc_ant' | translate}}&nbsp;<p-sortIcon
+              field="documento_anterior_compra" /></th>
+          <!--<th pSortableColumn="clasificacion">{{'clasificacion' | translate}}&nbsp;<p-sortIcon field="clasificacion"/></th>
+                <th pSortableColumn="clave">catalogo de sat&nbsp;<p-sortIcon field="clave"/></th>-->
+          <th pSortableColumn="cantidad">cantidad&nbsp;<p-sortIcon field="cantidad" /></th>
+          <th pSortableColumn="costo_ajustado">precio unitario&nbsp;<p-sortIcon field="costo_ajustado" /></th>
+          <th pSortableColumn="totalDetCompFormat">importe&nbsp;<p-sortIcon field="totalDetCompFormat" /></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-prtMerc let-i="rowIndex">
+        <tr>
+          <td>
+            <div class="form-check radio_check">
+              <input class="form-check-input" type="checkbox" name="selectMerc" [checked]="prtMerc.merc_selected"
+                [ngClass]="listaverticalProrrat.length == 0 ? 'disabled' : ''"
+                [attr.disabled]="listaverticalProrrat.length == 0 ? true : null"
+                [attr.aria-disabled]="listaverticalProrrat.length == 0 ? true : null"
+                (click)="selectMercanciaProrrateada($event.target,prtMerc);">
+            </div>
+          </td>
+          <!--<td class="img"><img src="{{prtMerc.imagen}}" alt="Contact Person"></td>-->
+          <td class="name">{{prtMerc.producto}}</td>
+          <td class="name">{{prtMerc.documento_anterior_compra}}</td>
+          <!--<td>{{prtMerc.clasificacion}}</td>
+                <td>{{prtMerc.clave}}</td>-->
+          <td>{{prtMerc.cantidad}}</td>
+          <td class="td_importes">${{prtMerc.costo_ajustado_format}}</td>
+          <td class="td_importes">{{prtMerc.totalDetCompFormat}}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="6" class="text-center py-4">
+            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+              {{'no_rows' | translate}}
+            </p>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  }
+  @case ('actFijos') {
+    <p-table [value]="arrayActivosFijos" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+      [rowsPerPageOptions]="[10,20,30,50,100]">
+      <ng-template #header>
+        <tr>
+          <th class="ultimo"></th>
+          <th pSortableColumn="folio_activof_unidad">activo&nbsp;<p-sortIcon field="folio_activof_unidad" /></th>
+          <th pSortableColumn="documento_anterior_compra">{{'doc_ant' | translate}}&nbsp;<p-sortIcon
+              field="documento_anterior_compra" /></th>
+          <th pSortableColumn="servicio">servicio&nbsp;<p-sortIcon field="servicio" /></th>
+          <th pSortableColumn="cantidad">cantidad&nbsp;<p-sortIcon field="cantidad" /></th>
+          <th pSortableColumn="costo_ajustado">importe final ajustado&nbsp;<p-sortIcon field="costo_ajustado" /></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-actfList let-i="rowIndex">
+        <tr>
+          <td>
+            <div class="form-check radio_check">
+              <input class="form-check-input" type="checkbox" name="selectActFijo" [checked]="actfList.act_fijo_selected"
+                (click)="selectActivoFijoProrrateado($event.target,actfList);">
+            </div>
+          </td>
+          <td class="name"><strong>{{actfList.folio_activof_unidad}}</strong> {{actfList.activo}}</td>
+          <td class="name">{{actfList.documento_anterior_compra}}</td>
+          <td class="name">{{actfList.servicio}}</td>
+          <td>{{actfList.cantidad}}</td>
+          <td class="td_importes">${{actfList.costo_ajustado_format+" "+actfList.moneda}}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7" class="text-center py-4">
+            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+              {{'no_rows' | translate}}
+            </p>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  }
+  @default {
+    <p>{{'opt_select' | translate}}</p>
+  }
+}
+
+<div class="col-12 card-panel teal">
+  @if (arraySelectedProrrateos.length == 0) {
+  <p-table #dt [value]="listaverticalProrrat" datakey="id" [paginator]="true" [rows]="10"
+    [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
+    <ng-template pTemplate="header">
+      <tr>
+        <th pSortableColumn="name">prorrateo&nbsp;<p-sortIcon field="name" /></th>
+        <th class="ultimo"></th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-select>
+      <tr>
+        <td>{{select.name}}</td>
+        <td>
+          <a class="btn btn_extend text-bg-danger rounded-3" (click)="btnDeleteProrrateoVertical(select);">
+            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+          </a>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="2" class="text-center py-4">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+            {{'no_rows' | translate}}
+          </p>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+  } @else {
+  <p-table [value]="arraySelectedProrrateos" class="tableProrrat" responsiveLayout="scroll">
+    <!-- CABECERA -->
+    <ng-template pTemplate="header">
+      <tr>
+        <th>articulo</th>
+        <th>tipo</th>
+        <th>precio unitario</th>
+        <th><i class="fa-solid fa-boxes-stacked"></i>&nbsp;total de articulos</th>
+        <th style="width: 100px;">&#x25;</th>
+        <!-- Columnas dinámicas -->
+        @for (selectHead of listaverticalProrrat; track $index) {
+        <th class="thProrrt"
+          [style]="listaverticalProrrat.length > 1 ? 'background-color: #353535!important;color: white!important;border-left: 1px solid white;' : 'background-color: #353535!important;color: white!important;'">
+          <div class="col-12" style="display: flex;justify-content: end;align-items: center;">
+            {{'Prt ' + ($index + 1) + ' ' + selectHead.name}}&nbsp;<a class="btn btn_extend text-bg-danger rounded-3"
+              (click)="btnDeleteProrrateoVertical(selectHead);"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' |
+              translate}}</a>
+          </div>
+        </th>
+        }
+        <th>Prorrateo total</th>
+        <th>sumatoria</th>
+        <th class="ultimo"></th>
+      </tr>
+    </ng-template>
+
+    <!-- CUERPO -->
+    <ng-template pTemplate="body" let-rowData let-i="rowIndex">
+      <tr>
+        <td>{{ rowData.name_art_prorrateo }}</td>
+        <td>{{ rowData.tipo_art_prorrateo }}</td>
+        <td class="td_importes">${{ rowData.costo_ajustado_format }}</td>
+        <td>{{ rowData['detalle'][0]['numero_articulos_prorratea'] }}</td>
+
+        <!-- Porcentaje editable -->
+        <td [ngClass]="arraySelectedProrrateos.length === 1 ? 'td_importes' : ''">
+          @if (arraySelectedProrrateos.length === 1) {
+          100%
+          } @else{
+          <input style="text-align: right!important;" type="text" [placeholder]="rowData.trPorcentaje_juega || null"
+            onkeypress="if(this.value.length > 4) return false;"
+            (keyup)="percentProrrateo($event.target, i, rowData.token_art_detbuy_prorrateo)" />
+          }
+        </td>
+        <!-- Columnas prorrateo dinámicas -->
+        @for (select of rowData.detalle; track $index) {
+        <td class="second td_importes">${{ select.result_porcentaje_juega }}</td>
+        }
+        <td class="td_importes">${{ rowData.trTotales }}</td>
+        <td class="td_importes" style="font-weight: bold;">
+          ${{ ( (rowData['detalle'][0]['costo_ajustado'] * 1) + (rowData.trTotales * 1) ).toFixed(decimales_monedaOrden)
+          }}
+        </td>
+        <td>
+          <a class="btn btn_extend text-bg-danger rounded-3" style="width:100% !important"
+            (click)="btnDeleteProrrateoHorizontal(i);">
+            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+          </a>
+        </td>
+      </tr>
+    </ng-template>
+
+    <!-- FILA DE TOTALES -->
+    <ng-template pTemplate="footer" style="display: contents!important;">
+      <tr>
+        <td class="td_importes" colspan="4">Total:</td>
+        <td class="td_importes">{{ porcentajeTotal }}%</td>
+
+        @for (selectHead of listaverticalProrrat; track $index) {
+        <td class="second td_importes">${{selectHead.cant_art_prorrateo}}</td>
+        }
+        <td class="second td_importes">${{(calculaTotalProrrateo).toFixed(decimales_monedaOrden)}}</td>
+        <td class="second td_importes">${{(prorrateoTotal).toFixed(decimales_monedaOrden)}}</td>
+        <td></td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="5" class="text-center py-4">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+            {{'no_rows' | translate}}
+          </p>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+  }
+</div>
+
+<div class="col-12 row" style="display: flex;justify-content: end;padding-top: 0;padding-bottom: 0;">
+  <div style="width: max-content;padding: 0;">
+    <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
+      <a class="btn btn_extend text-bg-success rounded-3" style="border-right: 2px white solid;"
+        [ngClass]="!boolCalcular ? 'disabled' : ''" [attr.disabled]="!boolCalcular ? true : null"
+        [attr.aria-disabled]="!boolCalcular ? true : null" (click)="boolCalcular && calcularProrrateoPorc();">
+        <i class="fa-solid fa-calculator"></i>&nbsp;Calcular
+      </a>
+      <a class="btn btn_extend text-bg-success rounded-3" style="border-right: 2px white solid;"
+        [ngClass]="!validaSaveProrrateo ? 'disabled' : ''" [attr.disabled]="!validaSaveProrrateo ? true : null"
+        [attr.aria-disabled]="!validaSaveProrrateo ? true : null"
+        (click)="validaSaveProrrateo && btnGuardarProrrateoAffect();">
+        <i class="fa-solid fa-cart-plus"></i>&nbsp;{{'sav_cam' | translate}}
+      </a>
+    </div>
+  </div>
+</div>
+}

@@ -1,0 +1,68 @@
+.listas_ps .fmAlta .articuloLista .totalventas .total div.titulo{
+    width: 60%!important;
+}
+
+.listas_ps .fmAlta .articuloLista .totalventas .total div.registro{
+    width: 40%!important;
+}
+
+.listas_ps .fmAlta .articuloLista .totalventas .total div p{
+    width: 100%!important;
+}
+
+.listas_ps .fmAlta .articuloLista .totalventas .total div.registro p{
+    color: #353535;
+}
+
+.errorTotal{
+    background-color: #6D1300!important;
+    color: #fff!important;
+    border-radius: 0 8px 8px 0;
+}
+
+.correctoTotal{
+    background-color: #00ff00;
+    color: #353535!important;
+    border-radius: 0 8px 8px 0;
+}
+
+.listas_ps .fmAlta .card-fpago,
+.listas_ps .fmAlta .card-lugar{
+    padding: 5px;
+}
+
+.listas_ps .fmAlta .card-fpago .card{
+    width: 100%!important;
+    background-color: #d3d3d3;
+} 
+
+.listas_ps .fmAlta .card-fpago .card .card-header{
+    height: 30px;
+    margin: 0;
+    border-radius: 8px 8px 0 0!important;
+    box-shadow: 1px 2px 5px #353535;
+    background-color: #45ac29;  
+}
+
+.listas_ps .fmAlta .card-fpago .card .card-header h6{
+margin: 0;
+height: 30px;
+line-height: 30px;
+text-align: center;
+font-weight: bold;
+color: #fff;
+}
+
+.listas_ps .fmAlta .card-fpago .card .card-content{
+padding: 5px!important;
+}
+
+.listas_ps .fmAlta .card-fpago .card .card-content .divBtnPago{
+justify-content: space-around;
+display: flex;
+}
+
+.listas_ps .fmAlta .card-fpago .card .card-content .divBtnPago{
+padding-left: 5px;
+padding-right: 5px;
+}
