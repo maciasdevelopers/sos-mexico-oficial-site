@@ -59,21 +59,43 @@ export class UniMedServService {
     return this._httpClient.get(this.url+'listamedidas',{headers: headers})
     .pipe(catchError(this.handlerError))
   }
+  
+  inventUnidadesMedidaCatalogo(): Observable<any> {
+    const endpoint = 'inventarios_catalogos_unidades_medida_catalogo';
+    const url = `${this.url}${endpoint}`;
+    const cacheKey = `${url}|null`;
+  
+    // 1. Verificar si ya existe en caché antes de cualquier otra acción
+    if (this.cache.has(cacheKey)) {
+      return this.cache.get(cacheKey)!;
+    }
+  
+    // 2. Si no está en caché, crear la petición
+    const peticion$ = this._httpClient.post<any>(url, null).pipe(
+      shareReplay(1), // Mantiene el último valor para suscriptores tardíos
+      catchError(err => {
+        // Si hay error, eliminamos la entrada fallida de la caché para permitir reintentos
+        this.cache.delete(cacheKey);
+        console.error('Error en la petición:', err);
+        return this.handlerError(err);
+      })
+    );
+  
+    // 3. Almacenar en caché y retornar
+    this.cache.set(cacheKey, peticion$);
+    return peticion$;
+  }
 
-  inventUnidadesMedidaCatalogo():Observable<any>{
-    const link = this.url + 'inventarios_catalogos_unidades_medida_catalogo';
-    const token = sessionStorage.getItem('inside_session_code');
-    const body = 'json=' + JSON.stringify({ user_token: token });
-    const cacheKlave = link+'|'+token;
-    this.cache.delete(link + '|' + token);
+  inventUnidades_MedidaCatalogo_():Observable<any>{
+    const link = this.url + 'inventarios_catalogos_unidades_med_ida_catalogo';
+    const cacheKlave = link+'|'+null;
+    this.cache.delete(link + '|' + null);
 
     if (this.cache.has(cacheKlave)) {
       return this.cache.get(cacheKlave)!;
     }
 
-    const headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-
-    const peticion$ = this._httpClient.post(link,body, {headers}).pipe(
+    const peticion$ = this._httpClient.post(link,null).pipe(
       shareReplay(1),
       catchError(err => {
         console.error('Error en la petición:', err);
@@ -85,6 +107,32 @@ export class UniMedServService {
   }
 
   inventUnidadesMedidaEnabledCatalogo():Observable<any>{
+    const endpoint = 'inventarios_catalogos_unidades_medida_enabled_catalogo';
+    const url = `${this.url}${endpoint}`;
+    const cacheKey = `${url}|null`;
+  
+    // 1. Verificar si ya existe en caché antes de cualquier otra acción
+    if (this.cache.has(cacheKey)) {
+      return this.cache.get(cacheKey)!;
+    }
+  
+    // 2. Si no está en caché, crear la petición
+    const peticion$ = this._httpClient.post<any>(url, null).pipe(
+      shareReplay(1), // Mantiene el último valor para suscriptores tardíos
+      catchError(err => {
+        // Si hay error, eliminamos la entrada fallida de la caché para permitir reintentos
+        this.cache.delete(cacheKey);
+        console.error('Error en la petición:', err);
+        return this.handlerError(err);
+      })
+    );
+  
+    // 3. Almacenar en caché y retornar
+    this.cache.set(cacheKey, peticion$);
+    return peticion$;
+  }
+
+  inventUnidadesMedida_EnabledCatalogo():Observable<any>{
     const link = this.url + 'inventarios_catalogos_unidades_medida_enabled_catalogo';
     const token = sessionStorage.getItem('inside_session_code');
     const body = 'json=' + JSON.stringify({ user_token: token });
@@ -109,182 +157,213 @@ export class UniMedServService {
   }
 
   uniMedCatalogoUpdateGenerales(token_unidad_medida:any,nombre:any,simbolo:any,categoria:any,sat_vinculo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    const token = sessionStorage.getItem('inside_session_code');
-    let json = JSON.stringify({
+    let data = {
       "token_unidad_medida":token_unidad_medida,
-      "user_token":token,
       "nombre":nombre,
       "simbolo":simbolo,
       "categoria":categoria,
       "sat_vinculo":sat_vinculo
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_unidades_medida_generales_update',parametros, {headers: headers}).pipe(
-      tap((res:any) => {
-        console.log(res);
-        if (res && res.status === 'success') {
-          const cacheKey = this.url + 'inventarios_catalogos_unidades_medida_catalogo' + '|' + token;
-          this.cache.delete(cacheKey);
-          console.log('[CACHE] Eliminado después de registrar unidad');
+    };
+
+    const endpoint = 'inventarios_catalogos_unidades_medida_generales_update';
+    const url = `${this.url}${endpoint}`;    
+    return this._httpClient.post(url, data).pipe(
+      tap((res: any) => {
+        // 2. Invalidación de caché solo si la respuesta es exitosa
+        if (res?.status === 'success') {
+          const cacheKey = `${this.url}inventarios_catalogos_unidades_medida_catalogo|null`;
+          
+          if (this.cache.has(cacheKey)) {
+            this.cache.delete(cacheKey);
+            console.log(`[CACHE] Eliminado después de actualizar unidad.`);
+          }
         }
       }),
-      catchError(this.handlerError)
+      catchError(err => {
+        console.error('Error al registrar unidad de medida:', err);
+        return this.handlerError(err);
+      })
     );
   }
 
   unidadesMedidaHabilitar(token_unidad_medida:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    const token = sessionStorage.getItem('inside_session_code');
-    let json = JSON.stringify({"user_token":token,"token_unidad_medida":token_unidad_medida});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_unidades_medida_generales_habilitar',parametros, {headers: headers}).pipe(
-      tap((res:any) => {
-        console.log(res);
-        if (res && res.status === 'success') {
-          const cacheKey = this.url + 'inventarios_catalogos_unidades_medida_catalogo' + '|' + token;
-          this.cache.delete(cacheKey);
-          console.log('[CACHE] Eliminado después de registrar unidad');
+    let data = {"token_unidad_medida":token_unidad_medida};
+
+    const endpoint = 'inventarios_catalogos_unidades_medida_generales_habilitar';
+    const url = `${this.url}${endpoint}`;    
+    return this._httpClient.post(url, data).pipe(
+      tap((res: any) => {
+        // 2. Invalidación de caché solo si la respuesta es exitosa
+        if (res?.status === 'success') {
+          const cacheKey = `${this.url}inventarios_catalogos_unidades_medida_catalogo|null`;
+          
+          if (this.cache.has(cacheKey)) {
+            this.cache.delete(cacheKey);
+            console.log(`[CACHE] Eliminado después de habilitar unidad.`);
+          }
         }
       }),
-      catchError(this.handlerError)
+      catchError(err => {
+        console.error('Error al registrar unidad de medida:', err);
+        return this.handlerError(err);
+      })
     );
   }
 
   unidadesMedidaDeshabilitar(token_unidad_medida:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    const token = sessionStorage.getItem('inside_session_code');
-    let json = JSON.stringify({"user_token":token,"token_unidad_medida":token_unidad_medida});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_unidades_medida_generales_deshabilitar',parametros, {headers: headers}).pipe(
-      tap((res:any) => {
-        console.log(res);
-        if (res && res.status === 'success') {
-          const cacheKey = this.url + 'inventarios_catalogos_unidades_medida_catalogo' + '|' + token;
-          this.cache.delete(cacheKey);
-          console.log('[CACHE] Eliminado después de registrar unidad');
+    let data = {"token_unidad_medida":token_unidad_medida};
+
+    const endpoint = 'inventarios_catalogos_unidades_medida_generales_deshabilitar';
+    const url = `${this.url}${endpoint}`;    
+    return this._httpClient.post(url, data).pipe(
+      tap((res: any) => {
+        // 2. Invalidación de caché solo si la respuesta es exitosa
+        if (res?.status === 'success') {
+          const cacheKey = `${this.url}inventarios_catalogos_unidades_medida_catalogo|null`;
+          
+          if (this.cache.has(cacheKey)) {
+            this.cache.delete(cacheKey);
+            console.log(`[CACHE] Eliminado después de deshabilitar unidad.`);
+          }
         }
       }),
-      catchError(this.handlerError)
+      catchError(err => {
+        console.error('Error al registrar unidad de medida:', err);
+        return this.handlerError(err);
+      })
     );
   }
 
   unidadesMedidaEliminarPapelera(token_unidad_medida:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    const token = sessionStorage.getItem('inside_session_code');
-    let json = JSON.stringify({"user_token":token,"token_unidad_medida":token_unidad_medida});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_unidades_medida_generales_eliminar_papelera',parametros, {headers: headers}).pipe(
-      tap((res:any) => {
-        console.log(res);
-        if (res && res.status === 'success') {
-          const cacheKey = this.url + 'inventarios_catalogos_unidades_medida_catalogo' + '|' + token;
-          this.cache.delete(cacheKey);
-          console.log('[CACHE] Eliminado después de registrar unidad');
+    let data = {"token_unidad_medida":token_unidad_medida};
+
+    const endpoint = 'inventarios_catalogos_unidades_medida_generales_eliminar_papelera';
+    const url = `${this.url}${endpoint}`;    
+    return this._httpClient.post(url, data).pipe(
+      tap((res: any) => {
+        // 2. Invalidación de caché solo si la respuesta es exitosa
+        if (res?.status === 'success') {
+          const cacheKey = `${this.url}inventarios_catalogos_unidades_medida_catalogo|null`;
+          
+          if (this.cache.has(cacheKey)) {
+            this.cache.delete(cacheKey);
+            console.log(`[CACHE] Eliminado después de eliminar unidad.`);
+          }
         }
       }),
-      catchError(this.handlerError)
+      catchError(err => {
+        console.error('Error al registrar unidad de medida:', err);
+        return this.handlerError(err);
+      })
     );
   }
 
   inventUnidadesMedidaEliminadasCatalogo():Observable<any>{
-    const link = this.url + 'inventarios_catalogos_unidades_medida_eliminadas_catalogo';
-    const token = sessionStorage.getItem('inside_session_code');
-    const body = 'json=' + JSON.stringify({ user_token: token });
-    const cacheKlave = link+'|'+token;
-    this.cache.delete(link + '|' + token);
-
-    if (this.cache.has(cacheKlave)) {
-      return this.cache.get(cacheKlave)!;
+    const endpoint = 'inventarios_catalogos_unidades_medida_eliminadas_catalogo';
+    const url = `${this.url}${endpoint}`;
+    const cacheKey = `${url}|null`;
+  
+    // 1. Verificar si ya existe en caché antes de cualquier otra acción
+    if (this.cache.has(cacheKey)) {
+      return this.cache.get(cacheKey)!;
     }
-
-    const headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-
-    const peticion$ = this._httpClient.post(link,body, {headers}).pipe(
-      shareReplay(1),
+  
+    // 2. Si no está en caché, crear la petición
+    const peticion$ = this._httpClient.post<any>(url, null).pipe(
+      shareReplay(1), // Mantiene el último valor para suscriptores tardíos
       catchError(err => {
+        // Si hay error, eliminamos la entrada fallida de la caché para permitir reintentos
+        this.cache.delete(cacheKey);
         console.error('Error en la petición:', err);
         return this.handlerError(err);
       })
     );
-    this.cache.set(cacheKlave,peticion$);
+  
+    // 3. Almacenar en caché y retornar
+    this.cache.set(cacheKey, peticion$);
     return peticion$;
   }
 
   unidadesMedidaRestaurar(token_unidad_medida:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    const token = sessionStorage.getItem('inside_session_code');
-    let json = JSON.stringify({"user_token":token,"token_unidad_medida":token_unidad_medida});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_unidades_medida_generales_restaurar',parametros, {headers: headers}).pipe(
-      tap((res:any) => {
-        console.log(res);
-        if (res && res.status === 'success') {
-          const cacheKey = this.url + 'inventarios_catalogos_unidades_medida_catalogo' + '|' + token;
-          this.cache.delete(cacheKey);
-          console.log('[CACHE] Eliminado después de registrar unidad');
+    let data = {"token_unidad_medida":token_unidad_medida};
+
+    const endpoint = 'inventarios_catalogos_unidades_medida_generales_restaurar';
+    const url = `${this.url}${endpoint}`;    
+    return this._httpClient.post(url, data).pipe(
+      tap((res: any) => {
+        // 2. Invalidación de caché solo si la respuesta es exitosa
+        if (res?.status === 'success') {
+          const cacheKey = `${this.url}inventarios_catalogos_unidades_medida_catalogo|null`;
+          
+          if (this.cache.has(cacheKey)) {
+            this.cache.delete(cacheKey);
+            console.log(`[CACHE] Eliminado después de restaurar unidad.`);
+          }
         }
       }),
-      catchError(this.handlerError)
+      catchError(err => {
+        console.error('Error al registrar unidad de medida:', err);
+        return this.handlerError(err);
+      })
     );
   }
 
   unidadesMedidaEliminacionPermanente(token_unidad_medida:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    const token = sessionStorage.getItem('inside_session_code');
-    let json = JSON.stringify({"user_token":token,"token_unidad_medida":token_unidad_medida});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_unidades_medida_generales_eliminacion_permanente',parametros, {headers: headers}).pipe(
-      tap((res:any) => {
-        console.log(res);
-        if (res && res.status === 'success') {
-          const cacheKey = this.url + 'inventarios_catalogos_unidades_medida_catalogo' + '|' + token;
-          this.cache.delete(cacheKey);
-          console.log('[CACHE] Eliminado después de registrar unidad');
+    let data = {"token_unidad_medida":token_unidad_medida};
+
+    const endpoint = 'inventarios_catalogos_unidades_medida_generales_eliminacion_permanente';
+    const url = `${this.url}${endpoint}`;    
+    return this._httpClient.post(url, data).pipe(
+      tap((res: any) => {
+        // 2. Invalidación de caché solo si la respuesta es exitosa
+        if (res?.status === 'success') {
+          const cacheKey = `${this.url}inventarios_catalogos_unidades_medida_catalogo|null`;
+          
+          if (this.cache.has(cacheKey)) {
+            this.cache.delete(cacheKey);
+            console.log(`[CACHE] Eliminado después de eliminar definitivamente unidad.`);
+          }
         }
       }),
-      catchError(this.handlerError)
+      catchError(err => {
+        console.error('Error al registrar unidad de medida:', err);
+        return this.handlerError(err);
+      })
     );
   }
 
   serviciosMedidasPost(clave:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"clave":clave});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'postmedidasatservicios',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"clave":clave};
+    return this._httpClient.post(this.url+'inventarios_catalogos_unidades_medida_postmedidasatservicios',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   uniMedCatalogoRegistrar(nombre:any,simbolo:any,categoria:any,sat_vinculo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    const token = sessionStorage.getItem('inside_session_code');
-    let json = JSON.stringify({
-      "user_token":token,
+    let data = {
       "nombre":nombre,
       "simbolo":simbolo,
       "categoria":categoria,
       "sat_vinculo":sat_vinculo
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_unidades_medida_registrar',parametros, {headers: headers}).pipe(
-      tap((res:any) => {
-        console.log(res);
-        if (res && res.status === 'success') {
-          const cacheKey = this.url + 'inventarios_catalogos_unidades_medida_catalogo' + '|' + token;
-          this.cache.delete(cacheKey);
-          console.log('[CACHE] Eliminado después de registrar unidad');
+    };
+    
+    const endpoint = 'inventarios_catalogos_unidades_medida_registrar';
+    const url = `${this.url}${endpoint}`;    
+    return this._httpClient.post(url, data).pipe(
+      tap((res: any) => {
+        // 2. Invalidación de caché solo si la respuesta es exitosa
+        if (res?.status === 'success') {
+          const cacheKey = `${this.url}inventarios_catalogos_unidades_medida_catalogo|null`;
+          
+          if (this.cache.has(cacheKey)) {
+            this.cache.delete(cacheKey);
+            console.log(`[CACHE] Eliminado después de eliminar definitivamente unidad.`);
+          }
         }
       }),
-      catchError(this.handlerError)
+      catchError(err => {
+        console.error('Error al registrar unidad de medida:', err);
+        return this.handlerError(err);
+      })
     );
   }
 

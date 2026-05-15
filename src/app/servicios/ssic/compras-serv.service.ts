@@ -62,7 +62,13 @@ export class ComprasServService {
     ); // enviar las peticiones ajax
   }
 
-  listaComprasRecibeFacturaDespues():Observable<any>{
+  listaComprasRecibeFacturaDespues(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+    //let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
+    let data = {
+      "periodo":filtro,
+      "periodo_inicio":periodo_inicio,
+      "periodo_fin":periodo_fin
+    };
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
     //console.log(json);
@@ -93,26 +99,14 @@ export class ComprasServService {
   }
 
   listaProdServCompras():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_compras_listaprdservcomp',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this._httpClient.post(this.url+'egresos_compras_listaprdservcomp',null)
+    .pipe(catchError(this.handlerError));
   }
 
   listaProdServComprasProv(token_proveedor:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "proveedor":token_proveedor
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_compras_listaprdservcompprov',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"proveedor":token_proveedor};
+    return this._httpClient.post(this.url+'egresos_compras_listaprdservcompprov',data)
+    .pipe(catchError(this.handlerError));
   }
 
   listaServiciosCompras():Observable<any>{
@@ -126,16 +120,9 @@ export class ComprasServService {
   }
 
   listaServiciosComprasProv(token_proveedor:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "proveedor":token_proveedor
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_compras_listaprdservcompprov',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"proveedor":token_proveedor};
+    return this._httpClient.post(this.url+'egresos_compras_listaprdservcompprov',data)
+    .pipe(catchError(this.handlerError));
   }
 
   registraClaveProdPRV(tokenProveedor:any,token_articulo:any,identificador:any,
@@ -424,7 +411,6 @@ export class ComprasServService {
     }
 
     let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
       "token_reem":token_reem,
       "token_solicitud_reem":token_solicitud_reem,
       "dataCFDI_name_documento":dataCFDI_name_documento,
@@ -462,7 +448,13 @@ export class ComprasServService {
 
   //seguimiento
     //compras no autorizadas
-      listaComprasNoAturizadas():Observable<any>{
+      listaComprasNoAturizadas(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+        //let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
+        let data = {
+          "periodo":filtro,
+          "periodo_inicio":periodo_inicio,
+          "periodo_fin":periodo_fin
+        };
         let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
         let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
         //console.log(json);
@@ -579,7 +571,13 @@ export class ComprasServService {
       }
 
     //Compras pagadas
-    listaComprasAutorizadas():Observable<any>{
+    listaComprasAutorizadas(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+      //let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
+      let data = {
+        "periodo":filtro,
+        "periodo_inicio":periodo_inicio,
+        "periodo_fin":periodo_fin
+      };
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
       //console.log(json);
@@ -589,7 +587,13 @@ export class ComprasServService {
       ); // enviar las peticiones ajax
     }
 
-    listaComprasPagadas():Observable<any>{
+    listaComprasPagadas(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+      //let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
+      let data = {
+        "periodo":filtro,
+        "periodo_inicio":periodo_inicio,
+        "periodo_fin":periodo_fin
+      };
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
       //console.log(json);
@@ -646,7 +650,13 @@ export class ComprasServService {
         .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
       }
 
-      listaProrrateos():Observable<any>{
+      listaProrrateos(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+        //let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
+        let data = {
+          "periodo":filtro,
+          "periodo_inicio":periodo_inicio,
+          "periodo_fin":periodo_fin
+        };
         let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
         let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
         //console.log(json);

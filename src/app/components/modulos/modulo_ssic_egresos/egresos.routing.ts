@@ -16,13 +16,13 @@ import { App } from "../../../app";
 			//import { TercComisionesDetailComponent } from "./seccion_empleados/terc_comi_det/terc_comi_det.component";
 	//compras
 		//Requisición
-			import { ListaRequisicionComponent } from "./compras/compras_requisicion/lista/listarequisicion.component";
-			import { AltaRequisicionComponent } from "./compras/compras_requisicion/alta/altarequisicion.component";
+			import { ListaRequisicionComponent } from "./compras/instruccion_para_orden_de_compra/compras_requisicion/lista/listarequisicion.component";
+			import { AltaRequisicionComponent } from "./compras/instruccion_para_orden_de_compra/compras_requisicion/alta/altarequisicion.component";
 		//Cotización
-			import { ListaCotizacionComponent } from "./compras/compras_cotizaciones/lista/listacotizacion.component";
-			import { AltaCotizacionComponent } from "./compras/compras_cotizaciones/nuevo_registro/altacotizacion.component";
+			import { ListaCotizacionComponent } from "./compras/instruccion_para_orden_de_compra/compras_cotizaciones/lista/listacotizacion.component";
+			import { AltaCotizacionComponent } from "./compras/instruccion_para_orden_de_compra/compras_cotizaciones/nuevo_registro/altacotizacion.component";
 		//Instrucción para la orden de compra
-			import { InstruccionCompraComponent } from "./compras/compras_instruccion/instruccion-compra.component";
+			import { InstruccionCompraComponent } from "./compras/instruccion_para_orden_de_compra/compras_instruccion/instruccion-compra.component";
 		//orden de compra
 			import { ComprasMainComponent } from "./compras/compras-main.component";
 			//import { AltaComprasComponent } from "./compras/compras/registro/registro_main/registro_main.component"; 
@@ -30,13 +30,13 @@ import { App } from "../../../app";
 			//import { ProrrateosComponent } from "./compras/compras/prorrateos/prorrateos.component";
 			//import { RecibeCompraComponent } from "./compras/compras/recibe-compra/recibe-compra.component";
 		//Anticipo para proveedores
-			import { ProveedoresAnticipoComponent } from "./compras/compras_anticipo_proveedor/proveedores-anticipo.component";
+			import { ProveedoresAnticipoComponent } from "./compras/compra_nuevo_registro/compras_anticipo_proveedor/proveedores-anticipo.component";
 		//Recepción de productos
 			//import { RecepcionproductosComponent } from "./compras/compras_recepcion_productos/compras_recepcion_productos.component";
   	//Facturación del proveedor
-			import { FacturacionproveedorComponent } from "./compras/compras_facturacion/facturacionproveedor.component";
+			import { FacturacionproveedorComponent } from "./compras/compra_nuevo_registro/compras_facturacion/facturacionproveedor.component";
   	//Devolución de productos al proveedor
-			import { DevolucionproductosproveedorComponent } from "./compras/compras_devoluciones/devolucionproductosproveedor.component";
+			import { DevolucionproductosproveedorComponent } from "./compras/compra_segumiento/compras_devoluciones/devolucionproductosproveedor.component";
   	//Notas de crédito del proveedor
 			//import { NotascreditoprovComponent } from "./compras/compras_notas_de_credito_prov/notascreditoprov.component";
   	//Notas de debito del proveedor

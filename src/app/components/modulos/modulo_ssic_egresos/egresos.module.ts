@@ -28,23 +28,24 @@ import { AltaProvEgresosComponent } from "./proveedores/alta/altaprovegresos.com
 import { EgresosAltaProvReembolsosComponent } from './proveedores/alta_para_reembolsos/egresos_alta_prov_reembolsos.component';
 
 //compras_requisicion
-import { ListaRequisicionComponent } from './compras/compras_requisicion/lista/listarequisicion.component';
-import { AltaRequisicionComponent } from './compras/compras_requisicion/alta/altarequisicion.component';
+import { ListaRequisicionComponent } from './compras/instruccion_para_orden_de_compra/compras_requisicion/lista/listarequisicion.component';
+import { AltaRequisicionComponent } from './compras/instruccion_para_orden_de_compra/compras_requisicion/alta/altarequisicion.component';
 //compras_cotizacion
-import { ListaCotizacionComponent } from './compras/compras_cotizaciones/lista/listacotizacion.component';
-import { AltaCotizacionComponent } from './compras/compras_cotizaciones/nuevo_registro/altacotizacion.component';
+import { ListaCotizacionComponent } from './compras/instruccion_para_orden_de_compra/compras_cotizaciones/lista/listacotizacion.component';
+import { AltaCotizacionComponent } from './compras/instruccion_para_orden_de_compra/compras_cotizaciones/nuevo_registro/altacotizacion.component';
 //compras_instruccion
-import { InstruccionCompraComponent } from './compras/compras_instruccion/instruccion-compra.component';
+import { InstruccionCompraComponent } from './compras/instruccion_para_orden_de_compra/compras_instruccion/instruccion-compra.component';
 //compras_registro
 import { ComprasMainComponent } from './compras/compras-main.component';
-import { RegistroCompraCFDIComponent } from './compras/compras_registro_por_cfdi/registro_por_cfdi.component';
-import { RegistroCompraInstruccionComponent } from './compras/compras_registro_por_instruccion/registro_por_instruccion.component';
-import { RegistroCompraProductosComponent } from './compras/compras_registro_por_productos/registro_por_productos.component';
-import { PagoOrdenForCompraComponent } from './compras/pago_orden_for_compra/pago_orden_for_compra.component';
-import { ProveedoresAnticipoComponent } from './compras/compras_anticipo_proveedor/proveedores-anticipo.component';
-import { SeguimientoComprasComponent } from './compras/segumiento/segcompra.component';
-import { ProrrateosComponent } from './compras/compras_prorrateos/prorrateos.component';
-import { DevolucionproductosproveedorComponent } from './compras/compras_devoluciones/devolucionproductosproveedor.component';
+import { RegistroCompraCFDIComponent } from './compras/compra_nuevo_registro/compras_registro_por_cfdi/registro_por_cfdi.component';
+import { RegistroCompraInstruccionComponent } from './compras/compra_nuevo_registro/compras_registro_por_instruccion/registro_por_instruccion.component';
+import { RegistroCompraProductosComponent } from './compras/compra_nuevo_registro/compras_registro_por_productos/registro_por_productos.component';
+import { PagoOrdenForCompraComponent } from './compras/compra_nuevo_registro/pago_orden_for_compra/pago_orden_for_compra.component';
+import { ProveedoresAnticipoComponent } from './compras/compra_nuevo_registro/compras_anticipo_proveedor/proveedores-anticipo.component';
+import { SeguimientoComprasComponent } from './compras/compra_segumiento/segcompra.component';
+import { ComprasListaProrrateanComponent } from './compras/compra_segumiento/compras_prorrateos/compras_lista_prorratean/compras_lista_prorratean.component';
+import { ComprasProrrateosInfoComponent } from './compras/compra_segumiento/compras_prorrateos/compras_prorrateos_info/compras_prorrateos_info.component';
+import { DevolucionproductosproveedorComponent } from './compras/compra_segumiento/compras_devoluciones/devolucionproductosproveedor.component';
 //import { AltaComprasComponent } from './compras/compras/registro/registro_main/registro_main.component';
 //import { CompraPeriodicaComponent } from './compras/registro_compras/compras_periodicas/compras_periodicas.component';
 //import { ComprasDescuentosComponent } from './compras/registro_compras/compras_descuentos/compras-descuentos.component';
@@ -87,13 +88,12 @@ import { DialogModule } from 'primeng/dialog';
 registerLocaleData(localeMX);
 import { EEGRComisionesAvisosComponent } from '../modulo_ssic_compras_reembolsos/comisiones-avisos/comisiones-avisos.component';
 import { NgxMaterialIntlTelInputComponent } from 'ngx-material-intl-tel-input';
-import { ComprasDevengacionServiciosComponent } from './compras/compras_devengacion_servicios/compras_devengacion_servicios.component';
-import { ComprasDescuentosComponent } from './compras/compras_descuentos/compras-descuentos.component';
-import { FacturacionproveedorComponent } from './compras/compras_facturacion/facturacionproveedor.component';
-import { NotasCreditoProvAltaComponent } from './compras/compras_notas_de_credito_prov/compras_notascreditoprvalta/compras_notascreditoprvalta.component';
-import { NotasCreditoProvListaComponent } from './compras/compras_notas_de_credito_prov/compras_notascreditoprvlista/compras_notascreditoprvlista.component';
-import { NotasDebitoProvAltaComponent } from './compras/compras_notas_de_debito_prov/compras_notasdebitoprvalta/compras_notasdebitoprvalta.component';
-import { NotasDebitoProvListaComponent } from './compras/compras_notas_de_debito_prov/compras_notasdebitoprvlista/compras_notasdebitoprvlista.component';
+import { ComprasDescuentosComponent } from './compras/compra_segumiento/compras_descuentos/compras-descuentos.component';
+import { FacturacionproveedorComponent } from './compras/compra_nuevo_registro/compras_facturacion/facturacionproveedor.component';
+import { NotasCreditoProvAltaComponent } from './compras/compra_nuevo_registro/compras_notas_de_credito_prov/compras_notascreditoprvalta/compras_notascreditoprvalta.component';
+import { NotasCreditoProvListaComponent } from './compras/compra_nuevo_registro/compras_notas_de_credito_prov/compras_notascreditoprvlista/compras_notascreditoprvlista.component';
+import { NotasDebitoProvAltaComponent } from './compras/compra_nuevo_registro/compras_notas_de_debito_prov/compras_notasdebitoprvalta/compras_notasdebitoprvalta.component';
+import { NotasDebitoProvListaComponent } from './compras/compra_nuevo_registro/compras_notas_de_debito_prov/compras_notasdebitoprvlista/compras_notasdebitoprvlista.component';
 import { MessageService } from 'primeng/api';
 import { MenubarModule } from 'primeng/menubar';
 import { ProductosModule } from '../modulo_articulos/productos.module';
@@ -115,9 +115,9 @@ import { MegaMenuModule } from 'primeng/megamenu';
 import { ConciliacionCFDIComponent } from './compras/conciliacion-cfdi/conciliacion-cfdi.component';
 import { CardModule } from 'primeng/card';
 import { FieldsetModule } from 'primeng/fieldset';
-import { DesgloseRegistroCompraComponent } from './compras/segumiento/desglose-registro-compra/desglose-registro-compra.component';
-import { SeguimientoOrdenpagoRegistroCompraComponent } from './compras/segumiento/seguimiento-ordenpago-registro-compra/seguimiento-ordenpago-registro-compra.component';
-import { SeguimientoOrdenrecepcionRegistroCompraComponent } from './compras/segumiento/seguimiento-ordenrecepcion-registro-compra/seguimiento-ordenrecepcion-registro-compra.component';
+import { DesgloseRegistroCompraComponent } from './compras/compra_segumiento/desglose-registro-compra/desglose-registro-compra.component';
+import { SeguimientoOrdenpagoRegistroCompraComponent } from './compras/compra_segumiento/seguimiento-ordenpago-registro-compra/seguimiento-ordenpago-registro-compra.component';
+import { SeguimientoOrdenrecepcionRegistroCompraComponent } from './compras/compra_segumiento/seguimiento-ordenrecepcion-registro-compra/seguimiento-ordenrecepcion-registro-compra.component';
 import { DataViewModule } from 'primeng/dataview';
 import { PanelMenuModule } from 'primeng/panelmenu';
 import { MenuModule } from 'primeng/menu';
@@ -130,6 +130,13 @@ import { ProvVinculacionUsuarios } from './proveedores/prov-vinculacion-usuarios
 import { DatePickerModule } from 'primeng/datepicker';
 import { ActivosFamRegistroModule } from '../modulo_ssic_activos_registro/activos_fam.module';
 import { EgresosSolicitudesDeCancelacion } from './egresos-solicitudes-de-cancelacion/egresos-solicitudes-de-cancelacion';
+import { RegistroGeneralCompras } from './compras/compra_segumiento/registro-general-compras/registro-general-compras';
+import { ComprasPorAutorizar } from './compras/compra_segumiento/compras-por-autorizar/compras-por-autorizar';
+import { ComprasAutorizadas } from './compras/compra_segumiento/compras-autorizadas/compras-autorizadas';
+import { RecepcionDeFacturas } from './compras/compra_segumiento/recepcion-de-facturas/recepcion-de-facturas';
+import { ComprasProgramadas } from './compras/compra_segumiento/compras-programadas/compras-programadas';
+import { NotasDeCreditoRegistradas } from './compras/compra_segumiento/notas-de-credito-registradas/notas-de-credito-registradas';
+import { ComprasPagadas } from './compras/compra_segumiento/compras-pagadas/compras-pagadas';
 
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -155,7 +162,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     RegistroCompraProductosComponent,
     PagoOrdenForCompraComponent,
     SeguimientoComprasComponent,
-    ProrrateosComponent,
+    ComprasListaProrrateanComponent,
+    ComprasProrrateosInfoComponent,
     ReportesComponent,
     ComisionesYReembolsosComponent,
 
@@ -166,7 +174,6 @@ export function HttpLoaderFactory(http: HttpClient) {
 
     EEGRComisionesAvisosComponent,
     InstruccionCompraComponent,
-    ComprasDevengacionServiciosComponent,
     ComprasDescuentosComponent,
     ProveedoresAnticipoComponent,
     FacturacionproveedorComponent,
@@ -181,6 +188,13 @@ export function HttpLoaderFactory(http: HttpClient) {
     SeguimientoOrdenrecepcionRegistroCompraComponent,
     ProvVinculacionUsuarios,
     EgresosSolicitudesDeCancelacion,
+    RegistroGeneralCompras,
+    ComprasPorAutorizar,
+    ComprasAutorizadas,
+    RecepcionDeFacturas,
+    ComprasProgramadas,
+    NotasDeCreditoRegistradas,
+    ComprasPagadas,
     //CompraPeriodicaComponent,
     //ComprasDescuentosComponent,
   ],
