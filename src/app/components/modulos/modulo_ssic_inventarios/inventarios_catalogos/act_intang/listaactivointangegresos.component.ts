@@ -1,6 +1,6 @@
 import { NgForm, ReactiveFormsModule } from '@angular/forms';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Component, OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { InterfClasificacion } from '../../../../../interfaces/interf-clasificacion';
@@ -26,6 +26,7 @@ import Swal from 'sweetalert2';
 import { DomSanitizer } from '@angular/platform-browser';
 import numeral from 'numeral';
 import { QRCodeComponent } from 'angularx-qrcode';
+import { Subject, takeUntil } from 'rxjs';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 
 @Component({
@@ -61,7 +62,7 @@ import { QRCodeComponent } from 'angularx-qrcode';
   encapsulation: ViewEncapsulation.None,
 })
 
-export class ListaActivoDiferidoInventariosComponent implements OnInit {
+export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestroy {
 
   //registro
   public usuario: Usuarios;
@@ -73,12 +74,16 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit {
   public modal_registro_activo_familia: boolean = false;
 
   listActivosTrue: any = [];
+  rangoPeriodoActivos: Date[] | undefined;
+  indicadorActivosGeneral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  loading = false;
 
   public modal_activo_familia_detalle: boolean = false;
   datosDetalleActivoDiferido: any = [];
 
   public modal_activo_familia_deleted: boolean = false;
   listDeletedActivos: any = [];
+  private destruir$ = new Subject<void>();
 
   constructor(
     private sanitizer: DomSanitizer,
@@ -89,14 +94,16 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit {
     public _intanServ: ActIntangiblesService,
     public _usoCFDI: CFDIService,
     private translate: TranslateService,
-    public _provServ: ProveedoresService) {
+    private cd: ChangeDetectorRef, 
+    public _provServ: ProveedoresService
+  ) {
     this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
-    this.modeloActIntangible = new activoIntangibleAngularModelo('', '', '', '', '', '', '', '', '', '');
+    this.modeloActIntangible = new activoIntangibleAngularModelo('','','','','','','','','','','');
   }
 
   ngOnInit(): void {
-    this.listar_activos_intang_true();
+    this.ver_activos_intang_true('hoy');
     this.listar_activos_intang_deleted();
   }
 
@@ -106,17 +113,62 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit {
 
   descarga_excel_activos_diferidos() { }
 
-  listar_activos_intang_true() {
-    this._intanServ.activosIntangGet().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.listActivosTrue = response.datosActivo;
+  listar_activos_intang_true(){
+    this.ver_activos_intang_true(this.indicadorActivosGeneral);
+  }
+
+  ver_activos_intang_true(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorActivosGeneral = filtro;
+    this.loading = true; // Recomendado activar loading
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var act_otras_fechas = document.getElementById("act_otras_fechas");
+      if (this.rangoPeriodoActivos && this.rangoPeriodoActivos.length === 2) {
+        const dateInicio = this.rangoPeriodoActivos[0];
+        const dateFin = this.rangoPeriodoActivos[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(act_otras_fechas);
+          } else {
+            this.validator.errorInputRow(act_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(act_otras_fechas);
+          return;
         }
-      },
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(act_otras_fechas);
+        return;
       }
-    );
+    }
+    
+    this._intanServ.activosIntangGet(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesar_respuesta_activo(response),
+      error: (err) => this.error_alerta_activo(err)
+    });
+  }
+
+  procesar_respuesta_activo(response: any){
+    this.loading = false;
+    if (response.status === 'success') {
+      this.listActivosTrue = response.datosActivo;
+      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+    } else {
+      this.listActivosTrue = []; // O manejar mensaje de "sin datos"
+    }
+  }
+
+  error_alerta_activo(error: any){
+    this.loading = false;
+    console.error('Error al cargar compras:', error);
+    this.listActivosTrue = [];
   }
 
   funcViewActivoIntangible(token_act_intang: any) {
@@ -288,4 +340,8 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit {
     });
   }
 
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
+  }
 }

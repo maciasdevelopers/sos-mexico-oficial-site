@@ -86,13 +86,17 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
   validateArticulosSelected:boolean = false;
   arrayDesgloceCompra:any = [];
   catalogo_monedas_api:any = [];
+
   buscarActivosFijos:string = "";
   listActivosFijos:any = [];
-  rangoPeriodoActivos: Date[] | undefined;
-  indicadorActivosGeneral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoFijosActivos: Date[] | undefined;
+  indicadorFijosActivos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   expandRowsActivoFijo: { [s: string]: boolean } = {};
+  
   buscarActivosIntangibles:string = "";
   listActivosIntangibles:any = [];
+  rangoPeriodoDiferidosActivos: Date[] | undefined;
+  indicadorDiferidosActivos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   arrayEstablecCompras:any = [];
 
   public compra_subtotal:string = numeral(0).format('0.00');
@@ -202,19 +206,19 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
 
   //activos
     listar_activos_fijos_true() {
-      this.ver_activos_fijos_true(this.indicadorActivosGeneral);
+      this.ver_activos_fijos_true(this.indicadorFijosActivos);
     }
   
     ver_activos_fijos_true(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
-      this.indicadorActivosGeneral = filtro;
+      this.indicadorFijosActivos = filtro;
       let periodo_inicio = '';
       let periodo_fin = '';
   
       if (filtro == 'otras_fechas') {
         var act_buy_inst_otras_fechas = document.getElementById("act_buy_inst_otras_fechas");
-        if (this.rangoPeriodoActivos && this.rangoPeriodoActivos.length === 2) {
-          const dateInicio = this.rangoPeriodoActivos[0];
-          const dateFin = this.rangoPeriodoActivos[1];
+        if (this.rangoPeriodoFijosActivos && this.rangoPeriodoFijosActivos.length === 2) {
+          const dateInicio = this.rangoPeriodoFijosActivos[0];
+          const dateFin = this.rangoPeriodoFijosActivos[1];
           if (dateInicio && dateFin) {
             const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
             const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
@@ -256,17 +260,59 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
       this.listActivosFijos = [];
     }
 
-    listar_activos_intang_true(){
-      this._intanServ.activosIntangGet().subscribe(
-        response => {
-          if (response.status == 'success') {
-            this.listActivosIntangibles = response.datosActivo;
+    listar_activos_intang_true() {
+      this.ver_activos_intang_true(this.indicadorDiferidosActivos);
+    }
+
+    ver_activos_intang_true(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+      this.indicadorDiferidosActivos = filtro;
+      let periodo_inicio = '';
+      let periodo_fin = '';
+  
+      if (filtro == 'otras_fechas') {
+        var act_buy_inst_otras_fechas = document.getElementById("act_buy_inst_otras_fechas");
+        if (this.rangoPeriodoDiferidosActivos && this.rangoPeriodoDiferidosActivos.length === 2) {
+          const dateInicio = this.rangoPeriodoDiferidosActivos[0];
+          const dateFin = this.rangoPeriodoDiferidosActivos[1];
+          if (dateInicio && dateFin) {
+            const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+            const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+            if (validacionInicio && validacionFin) {
+              periodo_inicio = dateInicio.toISOString().split('T')[0];
+              periodo_fin = dateFin.toISOString().split('T')[0];
+              this.validator.correctoInputRow(act_buy_inst_otras_fechas);
+            } else {
+              this.validator.errorInputRow(act_buy_inst_otras_fechas);
+              return;
+            }
+          } else {
+            this.validator.errorInputRow(act_buy_inst_otras_fechas);
+            return;
           }
-        },
-        error => {
-          console.log(error);
+        } else {
+          this.validator.errorInputRow(act_buy_inst_otras_fechas);
+          return;
         }
-      );
+      }
+  
+      this._intanServ.activosIntangGet(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destroy$)).subscribe({
+        next: (response) => this.procesar_respuesta_dif_activo(response),
+        error: (err) => this.error_alerta_dif_activo(err)
+      });
+    }
+    
+    procesar_respuesta_dif_activo(response: any){
+      if (response.status === 'success') {
+        this.listActivosIntangibles = response.datosActivo;
+        this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+      } else {
+        this.listActivosIntangibles = []; // O manejar mensaje de "sin datos"
+      }
+    }
+  
+    error_alerta_dif_activo(error: any){
+      console.error('Error al cargar compras:', error);
+      this.listActivosIntangibles = [];
     }
 
   //monedas

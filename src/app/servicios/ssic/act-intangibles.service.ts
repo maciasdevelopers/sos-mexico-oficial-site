@@ -63,12 +63,9 @@ export class ActIntangiblesService {
     .pipe(catchError(this.handlerError));
   }
 
-  activosIntangGet():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_listaActivosIntan',parametros, {headers: headers})
+  activosIntangGet(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''): Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this._httpClient.post(this.url+'inventarios_catalogos_listaActivosIntan',data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -170,23 +167,20 @@ export class ActIntangiblesService {
   }
 
   registraActivoIntangible(activoIntang:activoIntangibleAngularModelo):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "descripcion_activo":activoIntang.descripcion_activo,
+    let data = {
       "categoria":activoIntang.categoria,
-      "clave_sat":activoIntang.clave_sat,
-      "amortizacionMetodo":activoIntang.amortizacionMetodo,
-      "amortizacionContable":activoIntang.amortizacionContable,
-      "amortizacionFiscal":activoIntang.amortizacionFiscal,
-      "uso_cfdi":activoIntang.uso_cfdi,
-      "periodoAmortizacion":activoIntang.periodoAmortizacion,
-      "proveedor_relacionado_token":activoIntang.proveedor_relacionado_token,
-      "proveedor_relacionado_clave":activoIntang.proveedor_relacionado_clave
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_appendactivointangible',parametros, {headers: headers})
+      "categoriaCuentaContable" :activoIntang.categoriaCuentaContable,
+      "amortizacionContablePeriodo":activoIntang.amortizacionContablePeriodo,
+      "amortizacionContableTiempoEjecucion":activoIntang.amortizacionContableTiempoEjecucion,
+      "amortizacionContableCuentaUno":activoIntang.amortizacionContableCuentaUno,
+      "amortizacionContableCuentaDos":activoIntang.amortizacionContableCuentaDos,
+      "amortizacionFiscalPeriodo":activoIntang.amortizacionFiscalPeriodo,
+      "amortizacionFiscalTiempoEjecucion":activoIntang.amortizacionFiscalTiempoEjecucion,
+      "amortizacionFiscalCuentaUno":activoIntang.amortizacionFiscalCuentaUno,
+      "amortizacionFiscalCuentaDos":activoIntang.amortizacionFiscalCuentaDos,
+      "observaciones":activoIntang.observaciones
+    };
+    return this._httpClient.post(this.url+'inventarios_catalogos_appendactivointangible',data)
     .pipe(catchError(this.handlerError));
   }
 

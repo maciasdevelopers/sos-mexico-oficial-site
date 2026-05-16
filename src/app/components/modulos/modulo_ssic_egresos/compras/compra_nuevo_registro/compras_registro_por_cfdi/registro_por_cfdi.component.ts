@@ -146,11 +146,13 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   public dataCFDI_complemento_SelloCFD: string = '';
   //activos
   listActivosFijos: any = [];
-  rangoPeriodoActivos: Date[] | undefined;
-  indicadorActivosGeneral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoFijosActivos: Date[] | undefined;
+  indicadorFijosActivos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   expandRowsActivoFijo: { [s: string]: boolean } = {};
 
   listActivosIntangibles: any = [];
+  rangoPeriodoDiferidosActivos: Date[] | undefined;
+  indicadorDiferidosActivos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   expandRowsActivoDiferido: { [s: string]: boolean } = {};
   public compra_fecha_recepcion_activo: string = "";
 
@@ -389,16 +391,20 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   }
 
   //activos
+  recargar_lista_activos() {
+    this.listFamActFijosTrue(this.indicadorFijosActivos);
+  }
+
   listFamActFijosTrue(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
-    this.indicadorActivosGeneral = filtro;
+    this.indicadorFijosActivos = filtro;
     let periodo_inicio = '';
     let periodo_fin = '';
 
     if (filtro == 'otras_fechas') {
       var act_cbuy_cfdi_otras_fechas = document.getElementById("act_cbuy_cfdi_otras_fechas");
-      if (this.rangoPeriodoActivos && this.rangoPeriodoActivos.length === 2) {
-        const dateInicio = this.rangoPeriodoActivos[0];
-        const dateFin = this.rangoPeriodoActivos[1];
+      if (this.rangoPeriodoFijosActivos && this.rangoPeriodoFijosActivos.length === 2) {
+        const dateInicio = this.rangoPeriodoFijosActivos[0];
+        const dateFin = this.rangoPeriodoFijosActivos[1];
         if (dateInicio && dateFin) {
           const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
           const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
@@ -440,21 +446,59 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     this.listActivosFijos = [];
   }
 
-  recargar_lista_activos() {
-    this.listFamActFijosTrue(this.indicadorActivosGeneral);
+  listar_activos_intang_true() {
+    this.ver_activos_intang_true(this.indicadorDiferidosActivos);
   }
 
-  listar_activos_intang_true() {
-    this._intanServ.activosIntangGet().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.listActivosIntangibles = response.datosActivo;
+  ver_activos_intang_true(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorDiferidosActivos = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var act_dif_cbuy_cfdi_otras_fechas = document.getElementById("act_dif_cbuy_cfdi_otras_fechas");
+      if (this.rangoPeriodoDiferidosActivos && this.rangoPeriodoDiferidosActivos.length === 2) {
+        const dateInicio = this.rangoPeriodoDiferidosActivos[0];
+        const dateFin = this.rangoPeriodoDiferidosActivos[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(act_dif_cbuy_cfdi_otras_fechas);
+          } else {
+            this.validator.errorInputRow(act_dif_cbuy_cfdi_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(act_dif_cbuy_cfdi_otras_fechas);
+          return;
         }
-      },
-      error => {
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(act_dif_cbuy_cfdi_otras_fechas);
+        return;
       }
-    );
+    }
+
+    this._intanServ.activosIntangGet(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destroy$)).subscribe({
+      next: (response) => this.procesar_respuesta_diferido_activo(response),
+      error: (err) => this.error_alerta_diferido_activo(err)
+    });
+  }
+
+  procesar_respuesta_diferido_activo(response: any){
+    if (response.status === 'success') {
+      this.listActivosIntangibles = response.datosActivo;
+      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+    } else {
+      this.listActivosIntangibles = []; // O manejar mensaje de "sin datos"
+    }
+  }
+
+  error_alerta_diferido_activo(error: any){
+    console.error('Error al cargar compras:', error);
+    this.listActivosIntangibles = [];
   }
 
   recargaEstablecimientos() {
@@ -871,11 +915,12 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         articulo_homologado_view_activos: false,
         expandedRowsActivoFijo: expandRowsActivosFijos,
         temp_activo_fijo: "",
-        //temp_activo_fijo_foliado: [],
         articulo_homologado_activoFijo: "",
-        //articulo_homologado_activo_foliado: [],
+        //activos diferidos
         temp_activo_diferido: "",
         articulo_homologado_activoIntangible: "",
+        temp_activo_diferido_foliado: [],
+        articulo_homologado_activo_diferido_foliado: [],
         //prorrateos
         articulo_homologado_prorratea: false,
         //gastos relacionados
@@ -1527,28 +1572,14 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   selectActivoXmlFijo(row_cfdi_concept: any, token_activo: any) {
     if (row_cfdi_concept.temp_activo_fijo === token_activo) {
       row_cfdi_concept.temp_activo_fijo = '';
-      //row_cfdi_concept.temp_activo_fijo_foliado = [];
       return;
     }
 
     row_cfdi_concept.temp_activo_fijo = token_activo;
-    //row_cfdi_concept.temp_activo_fijo_foliado = [];
 
     this.expandRowsActivoFijo = { [token_activo]: true };
-
     console.log(row_cfdi_concept);
-
     if (!row_cfdi_concept) return;
-
-    //for (let i = 0; i < parseInt(row_cfdi_concept.Cantidad); i++) {
-    //  row_cfdi_concept.temp_activo_fijo_foliado.push({
-    //    activo_lista: i + 1,
-    //    activo_serie: '',
-    //    activo_otros: '',
-    //    activo_observaciones: ''
-    //  });
-    //}
-    //console.log(row_cfdi_concept.temp_activo_fijo_foliado);
   }
 
   isActivoSeleccionado(conceptList: any, filaActual: any): boolean {
@@ -1556,63 +1587,90 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     return tokenSeleccionado;
   }
 
-  //keyupACTFFoliadoSerie(event: any, afoli: any, row_cfdi_concept: any) {
-  //  const valor = event.innerText.trim();
-  //  console.log(valor);
-  //  const validacion = valor != "" && this.validator.filtroAlfaNumerico(valor) && afoli;
-  //  afoli.activo_serie = validacion ? valor : "";
-  //  validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-  //  console.log(row_cfdi_concept.temp_activo_fijo_foliado);
-  //}
-
-  //keyupACTFFoliadoOtros(event: any, afoli: any, row_cfdi_concept: any) {
-  //  const valor = event.innerText.trim();
-  //  console.log(valor);
-  //  const validacion = valor != "" && this.validator.filtroAlfaNumerico(valor) && afoli;
-  //  afoli.activo_otros = validacion ? valor : "";
-  //  validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-  //  console.log(row_cfdi_concept.temp_activo_fijo_foliado);
-  //}
-
-  //keyupACTFFoliadoObservaciones(event: any, afoli: any, row_cfdi_concept: any) {
-  //  const valor = event.innerText.trim();
-  //  console.log(valor);
-  //  const validacion = valor != "" && this.validator.filtroAlfaNumerico(valor) && afoli;
-  //  afoli.activo_observaciones = validacion ? valor : "";
-  //  validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-  //  console.log(row_cfdi_concept.temp_activo_fijo_foliado);
-  //}
-
   artActivoFijoValidar(row_cfdi_concept: any): Boolean {
-    //const actfol = row_cfdi_concept.temp_activo_fijo_foliado.filter((fol: any) => fol.activo_observaciones != '');
-    return row_cfdi_concept.temp_activo_fijo != '';// && row_cfdi_concept.temp_activo_fijo_foliado.length == row_cfdi_concept.Cantidad && actfol.length == Number(row_cfdi_concept.Cantidad);
+    return row_cfdi_concept.temp_activo_fijo != '';
   }
 
   artActivoFijoCancelar(row_cfdi_concept: any) {
     row_cfdi_concept.articulo_homologado_activoFijo = "";
-    row_cfdi_concept.articulo_homologado_activoIntangible = "";
     row_cfdi_concept.temp_activo_fijo = "";
     row_cfdi_concept.articulo_homologado_view_activos = false;
   }
 
   guardartActivoFijo(row_cfdi_concept: any) {
     row_cfdi_concept.articulo_homologado_activoFijo = row_cfdi_concept.articulo_homologado_uso == 'activo_fijo' ? row_cfdi_concept.temp_activo_fijo : '';
-    //if (row_cfdi_concept.articulo_homologado_uso == 'activo_fijo') {
-    //  row_cfdi_concept.articulo_homologado_activo_foliado = [...row_cfdi_concept.temp_activo_fijo_foliado];
-    //}
     row_cfdi_concept.temp_activo_fijo = "";
-    //row_cfdi_concept.temp_activo_fijo_foliado = [];
     row_cfdi_concept.articulo_homologado_view_activos = false;
     this.functionValidaXmlContentArticulos(row_cfdi_concept);
   }
 
   //diferidos
-  selectActivoXmlDiferido(event: any, row_cfdi_concept: any, token_activo: any) {
-    row_cfdi_concept.temp_activo_diferido = event.checked && token_activo != "" ? token_activo : '';
+  selectActivoXmlDiferido(event:any,row_cfdi_concept: any, token_activo: any) {
+    if (row_cfdi_concept.temp_activo_diferido === token_activo) {
+      row_cfdi_concept.temp_activo_diferido = '';
+      row_cfdi_concept.temp_activo_diferido_foliado = [];
+      return;
+    }
+
+    row_cfdi_concept.temp_activo_diferido = token_activo;
+
+    this.expandRowsActivoDiferido = { [token_activo]: true };
+
+    console.log(row_cfdi_concept);
+
+    if (!row_cfdi_concept) return;
+    
+    for (let i = 0; i < parseInt(row_cfdi_concept.Cantidad); i++) {
+      row_cfdi_concept.temp_activo_diferido_foliado.push({
+        activo_lista: i + 1,
+
+        amort_contable_periodo: '',
+        amort_contable_tiempo: '',
+        amort_contable_fecha_apartir: '', 
+        amort_contable_observaciones: '',
+        
+        amort_fiscal_periodo: '',
+        amort_fiscal_tiempo: '',
+        amort_fiscal_fecha_apartir: '',
+        amort_fiscal_observaciones: '',
+      });
+    }
+    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+  }
+
+  keyupACTFFoliadoSerie(event: any, afoli: any, row_cfdi_concept: any) {
+    const valor = event.innerText.trim();
+    console.log(valor);
+    const validacion = valor != "" && this.validator.filtroAlfaNumerico(valor) && afoli;
+    afoli.activo_serie = validacion ? valor : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+  }
+
+  keyupACTFFoliadoOtros(event: any, afoli: any, row_cfdi_concept: any) {
+    const valor = event.innerText.trim();
+    console.log(valor);
+    const validacion = valor != "" && this.validator.filtroAlfaNumerico(valor) && afoli;
+    afoli.activo_otros = validacion ? valor : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+  }
+
+  keyupACTFFoliadoObservaciones(event: any, afoli: any, row_cfdi_concept: any) {
+    const valor = event.innerText.trim();
+    console.log(valor);
+    const validacion = valor != "" && this.validator.filtroAlfaNumerico(valor) && afoli;
+    afoli.activo_observaciones = validacion ? valor : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+  }
+
+  artActivoDiferidoValidar(row_cfdi_concept: any): Boolean {
+    const actfol = row_cfdi_concept.temp_activo_diferido_foliado.filter((fol: any) => fol.activo_observaciones != '');
+    return row_cfdi_concept.temp_activo_fijo != '' && row_cfdi_concept.temp_activo_diferido_foliado.length == row_cfdi_concept.Cantidad && actfol.length == Number(row_cfdi_concept.Cantidad);
   }
 
   artActivoDiferidoCancelar(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_activoFijo = "";
     row_cfdi_concept.articulo_homologado_activoIntangible = "";
     row_cfdi_concept.temp_activo_diferido = "";
     row_cfdi_concept.articulo_homologado_view_activos = false;
@@ -1620,7 +1678,11 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
 
   guardartActivoDiferido(row_cfdi_concept: any) {
     row_cfdi_concept.articulo_homologado_activoIntangible = row_cfdi_concept.articulo_homologado_uso == 'activo_intangible' ? row_cfdi_concept.temp_activo_diferido : '';
+    if (row_cfdi_concept.articulo_homologado_uso == 'activo_fijo') {
+      row_cfdi_concept.articulo_homologado_activo_diferido_foliado = [...row_cfdi_concept.temp_activo_diferido_foliado];
+    }
     row_cfdi_concept.temp_activo_diferido = "";
+    row_cfdi_concept.temp_activo_diferido_foliado = [];
     row_cfdi_concept.articulo_homologado_view_activos = false;
     this.functionValidaXmlContentArticulos(row_cfdi_concept);
   }
