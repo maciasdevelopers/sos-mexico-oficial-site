@@ -893,35 +893,35 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   }
 
   //seleccion de articulos
-  verConceptoXMLProductosYServicios(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_view = !row_cfdi_concept.articulo_homologado_view ? true : false;
+  verConceptoXMLProductosYServicios(row_man_concept:any) {
+    row_man_concept.articulo_homologado_view = !row_man_concept.articulo_homologado_view ? true : false;
   }
 
-  verSeccionXMLRegistroProductosYServicios(row_cfdi_concept: any,seccion_registro:string) {
-    row_cfdi_concept.articulo_homologado_ventana_registro = true;
-    row_cfdi_concept.articulo_homologado_registro_tipo = seccion_registro;
+  verSeccionXMLRegistroProductosYServicios(row_man_concept:any,seccion_registro:string) {
+    row_man_concept.articulo_homologado_ventana_registro = true;
+    row_man_concept.articulo_homologado_registro_tipo = seccion_registro;
   }
 
-  selecionaArticuloCompra(row_cfdi_concept: any, token_articulo: any, identificador: any) {
+  selecionaArticuloCompra(row_man_concept:any, token_articulo: any, identificador: any) {
     const valid_art = token_articulo != "" && identificador != "" && this.validator.filtroAlfaNumerico(identificador);
-    row_cfdi_concept.articulo_guardar_tkn = valid_art ? token_articulo : '';
-    row_cfdi_concept.articulo_guardar_identificador = valid_art ? identificador : '';
+    row_man_concept.articulo_guardar_tkn = valid_art ? token_articulo : '';
+    row_man_concept.articulo_guardar_identificador = valid_art ? identificador : '';
   }
 
-  seleccionaArticuloGralCompra(row_cfdi_concept: any, token_articulo: any, identificador: any) {
+  seleccionaArticuloGralCompra(row_man_concept:any, token_articulo: any, identificador: any) {
     const valid_art = token_articulo != "" && identificador != "" && this.validator.filtroAlfaNumerico(identificador);
 
     if (identificador == 'Producto') {
       this._comprServ.verificaArticuloProd(this.provToken, token_articulo, identificador).subscribe(
         response => {
           if (response.status == 'success') {
-            row_cfdi_concept.articulo_guardar_tkn = valid_art ? token_articulo : '';
-            row_cfdi_concept.articulo_guardar_identificador = valid_art ? identificador : '';
+            row_man_concept.articulo_guardar_tkn = valid_art ? token_articulo : '';
+            row_man_concept.articulo_guardar_identificador = valid_art ? identificador : '';
           }
 
           if (response.status == 'error') {
             let translate_response = this.translate.instant(response.message);
-            this.functionValidaXmlContentArticulos(row_cfdi_concept);
+            this.functionValidaXmlContentArticulos(row_man_concept);
             Swal.fire({
               position: 'top-end',
               icon: 'warning',
@@ -941,14 +941,14 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       this._comprServ.verificaArticuloServ(this.provToken, token_articulo, identificador).subscribe(
         response => {
           if (response.status == 'success') {
-            row_cfdi_concept.articulo_guardar_tkn = valid_art ? token_articulo : '';
-            row_cfdi_concept.articulo_guardar_identificador = valid_art ? identificador : '';
+            row_man_concept.articulo_guardar_tkn = valid_art ? token_articulo : '';
+            row_man_concept.articulo_guardar_identificador = valid_art ? identificador : '';
           }
 
           if (response.status == 'error') {
             let translate_response = this.translate.instant(response.message);
             //event.checked = false;
-            this.functionValidaXmlContentArticulos(row_cfdi_concept);
+            this.functionValidaXmlContentArticulos(row_man_concept);
             Swal.fire({
               position: 'top-end',
               icon: 'warning',
@@ -1050,14 +1050,14 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     }
   }
 
-  cancelarArticuloCompra(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_guardar_tkn = '';
-    row_cfdi_concept.articulo_guardar_identificador = '';
-    row_cfdi_concept.articulo_homologado_view = false;
+  cancelarArticuloCompra(row_man_concept:any) {
+    row_man_concept.articulo_guardar_tkn = '';
+    row_man_concept.articulo_guardar_identificador = '';
+    row_man_concept.articulo_homologado_view = false;
     console.log(this.articulos_nuevo_registro);
   }
 
-  guardaArticuloCompraXML(row_cfdi_concept: any, token_articulo: any, identificador: any, noIdentificacionXML: any) {
+  guardaArticuloCompraXML(row_man_concept:any, token_articulo: any, identificador: any, noIdentificacionXML: any) {
     let gen_art_cat = this.prodservCatGeneral.find((row: any) => row.token_articulo === token_articulo);
 
     console.log(identificador + " " + noIdentificacionXML);
@@ -1065,23 +1065,23 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       this._comprServ.verificaArticuloProd(this.provToken, token_articulo, identificador).subscribe(
         response => {
           if (response.status == 'success') {
-            console.log(row_cfdi_concept);
-            row_cfdi_concept.clasificacion = "";
-            row_cfdi_concept.Descripcion = gen_art_cat.concepto;
-            row_cfdi_concept.articulo_homologado_serie_bool = response.bool_serie;
-            row_cfdi_concept.articulo_homologado_lote_bool = response.bool_lote;
-            row_cfdi_concept.articulo_homologado_pedimento_bool = response.bool_pedimento;
-            row_cfdi_concept.articulo_homologado_token = token_articulo;
-            row_cfdi_concept.articulo_homologado_identificador = response.identificador;
-            row_cfdi_concept.articulo_homologado_logotipo = gen_art_cat.imagen;
-            row_cfdi_concept.articulo_homologado_clasificacion = gen_art_cat.clasificacion;
-            row_cfdi_concept.articulo_homologado_view = false;
-            this.functionValidaXmlContentArticulos(row_cfdi_concept);
+            console.log(row_man_concept);
+            row_man_concept.clasificacion = "";
+            row_man_concept.Descripcion = gen_art_cat.concepto;
+            row_man_concept.articulo_homologado_serie_bool = response.bool_serie;
+            row_man_concept.articulo_homologado_lote_bool = response.bool_lote;
+            row_man_concept.articulo_homologado_pedimento_bool = response.bool_pedimento;
+            row_man_concept.articulo_homologado_token = token_articulo;
+            row_man_concept.articulo_homologado_identificador = response.identificador;
+            row_man_concept.articulo_homologado_logotipo = gen_art_cat.imagen;
+            row_man_concept.articulo_homologado_clasificacion = gen_art_cat.clasificacion;
+            row_man_concept.articulo_homologado_view = false;
+            this.functionValidaXmlContentArticulos(row_man_concept);
           }
 
           if (response.status == 'error') {
             let translate_response = this.translate.instant(response.message);
-            this.functionValidaXmlContentArticulos(row_cfdi_concept);
+            this.functionValidaXmlContentArticulos(row_man_concept);
             Swal.fire({
               position: 'top-end',
               icon: 'warning',
@@ -1100,21 +1100,21 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         response => {
           if (response.status == 'success') {
             console.log("gen_art_cat.listado " + gen_art_cat.listado)
-            console.log(row_cfdi_concept);
-            row_cfdi_concept.clasificacion = "";
-            row_cfdi_concept.Descripcion = gen_art_cat.concepto;
-            row_cfdi_concept.articulo_homologado_token = token_articulo;
-            row_cfdi_concept.articulo_homologado_identificador = response.identificador;
-            row_cfdi_concept.articulo_homologado_logotipo = gen_art_cat.imagen;
-            row_cfdi_concept.articulo_homologado_clasificacion = gen_art_cat.clasificacion;
-            row_cfdi_concept.articulo_homologado_view = false;
-            this.functionValidaXmlContentArticulos(row_cfdi_concept);
+            console.log(row_man_concept);
+            row_man_concept.clasificacion = "";
+            row_man_concept.Descripcion = gen_art_cat.concepto;
+            row_man_concept.articulo_homologado_token = token_articulo;
+            row_man_concept.articulo_homologado_identificador = response.identificador;
+            row_man_concept.articulo_homologado_logotipo = gen_art_cat.imagen;
+            row_man_concept.articulo_homologado_clasificacion = gen_art_cat.clasificacion;
+            row_man_concept.articulo_homologado_view = false;
+            this.functionValidaXmlContentArticulos(row_man_concept);
           }
 
           if (response.status == 'error') {
             let translate_response = this.translate.instant(response.message);
             //event.checked = false;
-            this.functionValidaXmlContentArticulos(row_cfdi_concept);
+            this.functionValidaXmlContentArticulos(row_man_concept);
             Swal.fire({
               position: 'top-end',
               icon: 'warning',
@@ -1129,63 +1129,63 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         }
       );
     }
-    console.log(row_cfdi_concept);
+    console.log(row_man_concept);
   }
 
-  verConceptoProductoDOSUMedida(row_cfdi_concept: any, simbolo: any) {
+  verConceptoProductoDOSUMedida(row_man_concept:any, simbolo: any) {
     var selectedUMedCatInvent = document.getElementById("selectedUMedCatInvent");
     const medUni = this.unidadMedidaCatalogoInventario.find((row: any) => row.simbolo === simbolo);//Unidad
     const validacion = simbolo != "" && this.validator.filtroAlfaNumerico(simbolo) && typeof medUni !== 'undefined';
-    row_cfdi_concept.Unidad = validacion && medUni ? medUni.nombre : "";
+    row_man_concept.Unidad = validacion && medUni ? medUni.nombre : "";
     validacion ? this.validator.correctoSelectBrowser(selectedUMedCatInvent) : this.validator.errorSelectBrowser(selectedUMedCatInvent);
-    console.log(row_cfdi_concept);
-    this.functionValidaXmlContentArticulos(row_cfdi_concept);
+    console.log(row_man_concept);
+    this.functionValidaXmlContentArticulos(row_man_concept);
   }
 
-  verConceptoProductoDOSPUnitario(row_cfdi_concept: any, event: any) {
+  verConceptoProductoDOSPUnitario(row_man_concept:any, event: any) {
     const validacion = event.value != "" && this.validator.filtroNum(event.value);
-    row_cfdi_concept.ValorUnitario = validacion ? numeral(event.value).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
+    row_man_concept.ValorUnitario = validacion ? numeral(event.value).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_cfdi_concept);
-    this.functionValidaXmlContentArticulos(row_cfdi_concept);
-    this.calculo_partida_importeDOS(row_cfdi_concept);
+    console.log(row_man_concept);
+    this.functionValidaXmlContentArticulos(row_man_concept);
+    this.calculo_partida_importeDOS(row_man_concept);
   }
 
-  verConceptoProductoDOSCantidad(row_cfdi_concept: any, event: any) {
+  verConceptoProductoDOSCantidad(row_man_concept:any, event: any) {
     const validacion = event.value != "" && this.validator.filtroNum(event.value);
-    row_cfdi_concept.Cantidad = validacion ? event.value : 0;
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.articulos_nuevo_registro);
-    this.functionValidaXmlContentArticulos(row_cfdi_concept);
-    this.calculo_partida_importeDOS(row_cfdi_concept);
-  }
-
-  verConceptoProductoDOSDescuentoUnidad(row_cfdi_concept: any, event: any) {
-    const validacion = event.value != "" && this.validator.filtroNum(event.value);
-    row_cfdi_concept.Descuento = validacion ? numeral(event.value).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
-    row_cfdi_concept.DescuentoFormat = validacion ? numeral(event.value).format('0,0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
+    row_man_concept.Cantidad = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     console.log(this.articulos_nuevo_registro);
-    this.functionValidaXmlContentArticulos(row_cfdi_concept);
-    this.calculo_partida_importeDOS(row_cfdi_concept);
+    this.functionValidaXmlContentArticulos(row_man_concept);
+    this.calculo_partida_importeDOS(row_man_concept);
   }
 
-  verConceptoProductoDOSRetenciones(row_cfdi_concept: any, event: any) {
+  verConceptoProductoDOSDescuentoUnidad(row_man_concept:any, event: any) {
     const validacion = event.value != "" && this.validator.filtroNum(event.value);
-    row_cfdi_concept.TotalRetenciones = validacion ? numeral(event.value).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
-    row_cfdi_concept.TotalRetencionesFormat = validacion ? numeral(event.value).format('0,0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
+    row_man_concept.Descuento = validacion ? numeral(event.value).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
+    row_man_concept.DescuentoFormat = validacion ? numeral(event.value).format('0,0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     console.log(this.articulos_nuevo_registro);
-    this.functionValidaXmlContentArticulos(row_cfdi_concept);
-    this.calculo_partida_importeDOS(row_cfdi_concept);
+    this.functionValidaXmlContentArticulos(row_man_concept);
+    this.calculo_partida_importeDOS(row_man_concept);
   }
 
-  activaBotonRetencionesClass(row_cfdi_concept: any) {
+  verConceptoProductoDOSRetenciones(row_man_concept:any, event: any) {
+    const validacion = event.value != "" && this.validator.filtroNum(event.value);
+    row_man_concept.TotalRetenciones = validacion ? numeral(event.value).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
+    row_man_concept.TotalRetencionesFormat = validacion ? numeral(event.value).format('0,0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(this.articulos_nuevo_registro);
+    this.functionValidaXmlContentArticulos(row_man_concept);
+    this.calculo_partida_importeDOS(row_man_concept);
+  }
+
+  activaBotonRetencionesClass(row_man_concept:any) {
     var clase = "";
-    if (this.proveedorSeleccionado.length == 0 || row_cfdi_concept.Descripcion == '' || row_cfdi_concept.TotalRetenciones == 0) {
+    if (this.proveedorSeleccionado.length == 0 || row_man_concept.Descripcion == '' || row_man_concept.TotalRetenciones == 0) {
       clase = "bg-blue-600 disabled";
     } else {
-      if (row_cfdi_concept.retenciones.length == 0 && !row_cfdi_concept.retenciones_llenadas) {
+      if (row_man_concept.retenciones.length == 0 && !row_man_concept.retenciones_llenadas) {
         clase = "bg-blue-600";
       } else {
         clase = "text-bg-success rounded-3";
@@ -1194,12 +1194,12 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     return clase;
   }
 
-  activaBotonRetencionesIcono(row_cfdi_concept: any) {
+  activaBotonRetencionesIcono(row_man_concept:any) {
     var clase = "";
-    if (this.proveedorSeleccionado.length == 0 || row_cfdi_concept.Descripcion == '' || row_cfdi_concept.TotalRetenciones == 0) {
+    if (this.proveedorSeleccionado.length == 0 || row_man_concept.Descripcion == '' || row_man_concept.TotalRetenciones == 0) {
       clase = "fa-ban";
     } else {
-      if (row_cfdi_concept.retenciones.length == 0 && !row_cfdi_concept.retenciones_llenadas) {
+      if (row_man_concept.retenciones.length == 0 && !row_man_concept.retenciones_llenadas) {
         clase = "fa-eye";
       } else {
         clase = "fa-check-double";
@@ -1208,38 +1208,38 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     return clase;
   }
 
-  enableRetenciones(row_cfdi_concept: any) {
-    const condicion = this.proveedorSeleccionado.length > 0 && row_cfdi_concept.Descripcion != '' && row_cfdi_concept.TotalRetenciones > 0;
+  enableRetenciones(row_man_concept:any) {
+    const condicion = this.proveedorSeleccionado.length > 0 && row_man_concept.Descripcion != '' && row_man_concept.TotalRetenciones > 0;
     return condicion;
   }
 
-  verConceptoXMLRetenciones(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_retenciones_modal = !row_cfdi_concept.articulo_retenciones_modal ? true : false;
+  verConceptoXMLRetenciones(row_man_concept:any) {
+    row_man_concept.articulo_retenciones_modal = !row_man_concept.articulo_retenciones_modal ? true : false;
   }
 
-  toggleRetencion(row: any, row_cfdi_concept: any) {
+  toggleRetencion(row: any, row_man_concept:any) {
     console.log(this.articulos_nuevo_registro);
 
-    const isExpanded = !!row_cfdi_concept.expandedRowsRetenciones[row.id];
-    row_cfdi_concept.expandedRowsRetenciones = {};
+    const isExpanded = !!row_man_concept.expandedRowsRetenciones[row.id];
+    row_man_concept.expandedRowsRetenciones = {};
     if (!isExpanded) {
-      row_cfdi_concept.expandedRowsRetenciones[row.id] = true;
+      row_man_concept.expandedRowsRetenciones[row.id] = true;
     }
   }
 
-  rExpandRetencion(row: any, row_cfdi_concept: any): boolean {
-    return !!row_cfdi_concept.expandedRowsRetenciones[row.id];
+  rExpandRetencion(row: any, row_man_concept:any): boolean {
+    return !!row_man_concept.expandedRowsRetenciones[row.id];
   }
 
-  selecciona_imp_retencion(row_cfdi_concept: any, event: any) {
+  selecciona_imp_retencion(row_man_concept:any, event: any) {
     let imp = this.impRetencionesCatalogo.find((row: any) => row.token_catalogo_impuesto == event.value);
     const validacion = event.value != "" && typeof imp !== 'undefined';
     if (validacion) {
-      const index = row_cfdi_concept.retenciones.findIndex((row: any) => row.impuesto_relacionado_token === imp.token_catalogo_impuesto);
+      const index = row_man_concept.retenciones.findIndex((row: any) => row.impuesto_relacionado_token === imp.token_catalogo_impuesto);
       if (index > -1) {
-        row_cfdi_concept.retenciones.splice(index, 1);
+        row_man_concept.retenciones.splice(index, 1);
       } else {
-        row_cfdi_concept.retenciones.push({
+        row_man_concept.retenciones.push({
           impuesto_relacionado_token: imp.token_catalogo_impuesto,
           impuesto_relacionado_nombre: imp.folio_impuesto + " " + imp.abreviacion_impuesto
         });
@@ -1248,38 +1248,38 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     console.log(this.articulos_nuevo_registro);
   }
 
-  habilita_guarda_imp_retencion(row_cfdi_concept: any): Boolean {
-    const retenciones_llenas = row_cfdi_concept.retenciones.length > 0;
+  habilita_guarda_imp_retencion(row_man_concept:any): Boolean {
+    const retenciones_llenas = row_man_concept.retenciones.length > 0;
     return retenciones_llenas;
   }
 
-  imp_retencion_cancelar(row_cfdi_concept: any) {
-    row_cfdi_concept.retenciones = [];
-    row_cfdi_concept.articulo_retenciones_modal = false;
-    row_cfdi_concept.retenciones_llenadas = false;
+  imp_retencion_cancelar(row_man_concept:any) {
+    row_man_concept.retenciones = [];
+    row_man_concept.articulo_retenciones_modal = false;
+    row_man_concept.retenciones_llenadas = false;
   }
 
-  guarda_imp_retencion(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_retenciones_modal = false;
-    row_cfdi_concept.retenciones_llenadas = true;
+  guarda_imp_retencion(row_man_concept:any) {
+    row_man_concept.articulo_retenciones_modal = false;
+    row_man_concept.retenciones_llenadas = true;
   }
 
-  verConceptoProductoDOSTraslados(row_cfdi_concept: any, event: any) {
+  verConceptoProductoDOSTraslados(row_man_concept:any, event: any) {
     const validacion = event.value != "" && this.validator.filtroNum(event.value);
-    row_cfdi_concept.TotalTraslados = validacion ? numeral(event.value).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
-    row_cfdi_concept.TotalTrasladosFormat = validacion ? numeral(event.value).format('0,0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
+    row_man_concept.TotalTraslados = validacion ? numeral(event.value).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
+    row_man_concept.TotalTrasladosFormat = validacion ? numeral(event.value).format('0,0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales)) : '0.00';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     console.log(this.articulos_nuevo_registro);
-    this.functionValidaXmlContentArticulos(row_cfdi_concept);
-    this.calculo_partida_importeDOS(row_cfdi_concept);
+    this.functionValidaXmlContentArticulos(row_man_concept);
+    this.calculo_partida_importeDOS(row_man_concept);
   }
 
-  activaBotonTrasladosClass(row_cfdi_concept: any) {
+  activaBotonTrasladosClass(row_man_concept:any) {
     var clase = "";
-    if (this.proveedorSeleccionado.length == 0 || row_cfdi_concept.Descripcion == '' || row_cfdi_concept.TotalTraslados == 0) {
+    if (this.proveedorSeleccionado.length == 0 || row_man_concept.Descripcion == '' || row_man_concept.TotalTraslados == 0) {
       clase = "bg-blue-600 disabled";
     } else {
-      if (row_cfdi_concept.traslados.length == 0 && !row_cfdi_concept.traslados_llenados) {
+      if (row_man_concept.traslados.length == 0 && !row_man_concept.traslados_llenados) {
         clase = "bg-blue-600";
       } else {
         clase = "text-bg-success rounded-3";
@@ -1288,12 +1288,12 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     return clase;
   }
 
-  activaBotonTrasladosIcono(row_cfdi_concept: any) {
+  activaBotonTrasladosIcono(row_man_concept:any) {
     var clase = "";
-    if (this.proveedorSeleccionado.length == 0 || row_cfdi_concept.Descripcion == '' || row_cfdi_concept.TotalTraslados == 0) {
+    if (this.proveedorSeleccionado.length == 0 || row_man_concept.Descripcion == '' || row_man_concept.TotalTraslados == 0) {
       clase = "fa-ban";
     } else {
-      if (row_cfdi_concept.traslados.length == 0 && !row_cfdi_concept.traslados_llenados) {
+      if (row_man_concept.traslados.length == 0 && !row_man_concept.traslados_llenados) {
         clase = "fa-eye";
       } else {
         clase = "fa-check-double";
@@ -1302,39 +1302,39 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     return clase;
   }
 
-  enableTraslados(row_cfdi_concept: any) {
-    const condicion = this.proveedorSeleccionado.length > 0 && row_cfdi_concept.Descripcion != '' && row_cfdi_concept.TotalTraslados > 0;
+  enableTraslados(row_man_concept:any) {
+    const condicion = this.proveedorSeleccionado.length > 0 && row_man_concept.Descripcion != '' && row_man_concept.TotalTraslados > 0;
     return condicion;
   }
 
-  verConceptoXMLTraslados(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_traslados_modal = !row_cfdi_concept.articulo_traslados_modal ? true : false;
+  verConceptoXMLTraslados(row_man_concept:any) {
+    row_man_concept.articulo_traslados_modal = !row_man_concept.articulo_traslados_modal ? true : false;
   }
 
-  toggleTraslado(row: any, row_cfdi_concept: any) {
+  toggleTraslado(row: any, row_man_concept:any) {
     console.log(this.articulos_nuevo_registro);
 
-    const isExpanded = !!row_cfdi_concept.expandedRowsTraslados[row.id];
-    row_cfdi_concept.expandedRowsTraslados = {};
+    const isExpanded = !!row_man_concept.expandedRowsTraslados[row.id];
+    row_man_concept.expandedRowsTraslados = {};
     if (!isExpanded) {
-      row_cfdi_concept.expandedRowsTraslados[row.id] = true;
+      row_man_concept.expandedRowsTraslados[row.id] = true;
     }
   }
 
-  rExpandTraslado(row: any, row_cfdi_concept: any): boolean {
-    return !!row_cfdi_concept.expandedRowsTraslados[row.id];
+  rExpandTraslado(row: any, row_man_concept:any): boolean {
+    return !!row_man_concept.expandedRowsTraslados[row.id];
   }
 
-  selecciona_imp_traslado(row_cfdi_concept: any, event: any) {
+  selecciona_imp_traslado(row_man_concept:any, event: any) {
     let imp = this.impTrasladosCatalogo.find((row: any) => row.token_catalogo_impuesto == event.value);
     const validacion = event.value != "" && typeof imp !== 'undefined';
 
     if (validacion) {
-      const index = row_cfdi_concept.traslados.findIndex((row: any) => row.impuesto_relacionado_token === imp.token_catalogo_impuesto);
+      const index = row_man_concept.traslados.findIndex((row: any) => row.impuesto_relacionado_token === imp.token_catalogo_impuesto);
       if (index > -1) {
-        row_cfdi_concept.traslados.splice(index, 1);
+        row_man_concept.traslados.splice(index, 1);
       } else {
-        row_cfdi_concept.traslados.push({
+        row_man_concept.traslados.push({
           impuesto_relacionado_token: imp.token_catalogo_impuesto,
           impuesto_relacionado_nombre: imp.folio_impuesto + " " + imp.abreviacion_impuesto
         });
@@ -1343,41 +1343,41 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     console.log(this.articulos_nuevo_registro);
   }
 
-  habilita_guarda_imp_traslado(row_cfdi_concept: any): Boolean {
-    const traslados_llenos = row_cfdi_concept.traslados.length > 0;
+  habilita_guarda_imp_traslado(row_man_concept:any): Boolean {
+    const traslados_llenos = row_man_concept.traslados.length > 0;
     return traslados_llenos;
   }
 
-  imp_traslado_cancelar(row_cfdi_concept: any) {
-    row_cfdi_concept.traslados = [];
-    row_cfdi_concept.articulo_traslados_modal = false;
-    row_cfdi_concept.traslados_llenados = false;
+  imp_traslado_cancelar(row_man_concept:any) {
+    row_man_concept.traslados = [];
+    row_man_concept.articulo_traslados_modal = false;
+    row_man_concept.traslados_llenados = false;
   }
 
-  guarda_imp_traslado(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_traslados_modal = false;
-    row_cfdi_concept.traslados_llenados = true;
+  guarda_imp_traslado(row_man_concept:any) {
+    row_man_concept.articulo_traslados_modal = false;
+    row_man_concept.traslados_llenados = true;
   }
 
-  calculo_partida_importeDOS(row_cfdi_concept: any) {
+  calculo_partida_importeDOS(row_man_concept:any) {
     //let art = this.prodservCatGeneral[ind];
-    let base_uno = (parseFloat(row_cfdi_concept.ValorUnitario) * parseFloat(this.dataCFDI_comprobante_TipoCambio)) * parseFloat(row_cfdi_concept.Cantidad);
-    let importe_compra = base_uno - parseFloat(row_cfdi_concept.Descuento);
-    row_cfdi_concept.Importe = numeral(importe_compra).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales));
-    row_cfdi_concept.ImporteFormat = numeral(importe_compra).format('0,0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales));
+    let base_uno = (parseFloat(row_man_concept.ValorUnitario) * parseFloat(this.dataCFDI_comprobante_TipoCambio)) * parseFloat(row_man_concept.Cantidad);
+    let importe_compra = base_uno - parseFloat(row_man_concept.Descuento);
+    row_man_concept.Importe = numeral(importe_compra).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales));
+    row_man_concept.ImporteFormat = numeral(importe_compra).format('0,0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales));
 
-    var total_compra = base_uno - parseFloat(row_cfdi_concept.Descuento) + parseFloat(row_cfdi_concept.TotalTraslados) - parseFloat(row_cfdi_concept.TotalRetenciones);
+    var total_compra = base_uno - parseFloat(row_man_concept.Descuento) + parseFloat(row_man_concept.TotalTraslados) - parseFloat(row_man_concept.TotalRetenciones);
     console.log("importe " + total_compra);
-    row_cfdi_concept.Subtotal = numeral(total_compra).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales));;
-    row_cfdi_concept.SubtotalFormat = numeral(total_compra).format('0,0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales));
+    row_man_concept.Subtotal = numeral(total_compra).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales));;
+    row_man_concept.SubtotalFormat = numeral(total_compra).format('0,0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales));
     //totalConImpuestoConversion
   }
 
-  verConceptoXMLProductosSeries(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_serie_view = !row_cfdi_concept.articulo_homologado_serie_view ? true : false;
+  verConceptoXMLProductosSeries(row_man_concept:any) {
+    row_man_concept.articulo_homologado_serie_view = !row_man_concept.articulo_homologado_serie_view ? true : false;
   }
 
-  selectPrdserieXml(row_cfdi_concept: any, serie_token: any) {
+  selectPrdserieXml(row_man_concept:any, serie_token: any) {
     let index_serie = this.seriesCatalogoTrue.findIndex((row: any) => row.serie_token == serie_token);
     this.token_serie = this.seriesCatalogoTrue[index_serie]["serie_token"];
     this.numero_serie = this.seriesCatalogoTrue[index_serie]["serie_codigo"];
@@ -1448,28 +1448,28 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     });
   }
 
-  artSerieCancelar(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_serie_token = "";
-    row_cfdi_concept.articulo_homologado_serie_numero = "";
+  artSerieCancelar(row_man_concept:any) {
+    row_man_concept.articulo_homologado_serie_token = "";
+    row_man_concept.articulo_homologado_serie_numero = "";
     this.token_serie = "";
     this.numero_serie = "";
-    row_cfdi_concept.articulo_homologado_serie_view = false;
+    row_man_concept.articulo_homologado_serie_view = false;
   }
 
-  guardartSerie(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_serie_token = this.token_serie;
-    row_cfdi_concept.articulo_homologado_serie_numero = this.numero_serie;
+  guardartSerie(row_man_concept:any) {
+    row_man_concept.articulo_homologado_serie_token = this.token_serie;
+    row_man_concept.articulo_homologado_serie_numero = this.numero_serie;
     this.token_serie = "";
     this.numero_serie = "";
-    row_cfdi_concept.articulo_homologado_serie_view = false;
-    this.functionValidaXmlContentArticulos(row_cfdi_concept);
+    row_man_concept.articulo_homologado_serie_view = false;
+    this.functionValidaXmlContentArticulos(row_man_concept);
   }
 
-  verConceptoXMLProductosLote(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_lote_view = !row_cfdi_concept.articulo_homologado_lote_view ? true : false;
+  verConceptoXMLProductosLote(row_man_concept:any) {
+    row_man_concept.articulo_homologado_lote_view = !row_man_concept.articulo_homologado_lote_view ? true : false;
   }
 
-  selectPrdLoteXml(row_cfdi_concept: any, token_lote: any) {
+  selectPrdLoteXml(row_man_concept:any, token_lote: any) {
     let index_lote = this.listLotesTrue.findIndex((row: any) => row.token_lote == token_lote);
     this.token_lote = this.listLotesTrue[index_lote]["token_lote"];
     this.numero_lote = this.listLotesTrue[index_lote]["numero_lote"];
@@ -1617,28 +1617,28 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     console.log(this.modelLote)
   }
 
-  artLoteCancelar(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_lote_token = "";
-    row_cfdi_concept.articulo_homologado_lote_numero = "";
+  artLoteCancelar(row_man_concept:any) {
+    row_man_concept.articulo_homologado_lote_token = "";
+    row_man_concept.articulo_homologado_lote_numero = "";
     this.token_lote = "";
     this.numero_lote = "";
-    row_cfdi_concept.articulo_homologado_lote_view = false;
+    row_man_concept.articulo_homologado_lote_view = false;
   }
 
-  guardartLote(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_lote_token = this.token_lote;
-    row_cfdi_concept.articulo_homologado_lote_numero = this.numero_lote;
+  guardartLote(row_man_concept:any) {
+    row_man_concept.articulo_homologado_lote_token = this.token_lote;
+    row_man_concept.articulo_homologado_lote_numero = this.numero_lote;
     this.token_lote = "";
     this.numero_lote = "";
-    row_cfdi_concept.articulo_homologado_lote_view = false;
-    this.functionValidaXmlContentArticulos(row_cfdi_concept);
+    row_man_concept.articulo_homologado_lote_view = false;
+    this.functionValidaXmlContentArticulos(row_man_concept);
   }
 
-  verConceptoXMLProductosPedimentoAduanal(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_pedimento_view = !row_cfdi_concept.articulo_homologado_pedimento_view ? true : false;
+  verConceptoXMLProductosPedimentoAduanal(row_man_concept:any) {
+    row_man_concept.articulo_homologado_pedimento_view = !row_man_concept.articulo_homologado_pedimento_view ? true : false;
   }
 
-  selectPrdPedimentoXml(row_cfdi_concept: any, token_pedimento: any) {
+  selectPrdPedimentoXml(row_man_concept:any, token_pedimento: any) {
     let index_pad = this.listaPedimentosTrue.findIndex((row: any) => row.token_pedimento == token_pedimento);
     this.token_padnal = this.listaPedimentosTrue[index_pad]["token_pedimento"];
     this.numero_padnal = this.listaPedimentosTrue[index_pad]["numero_pedimento"];
@@ -1790,27 +1790,27 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     console.log(this.modelPedim)
   }
 
-  artPrdPedimentoCancelar(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_pedimento_token = "";
-    row_cfdi_concept.articulo_homologado_pedimento_numero = "";
+  artPrdPedimentoCancelar(row_man_concept:any) {
+    row_man_concept.articulo_homologado_pedimento_token = "";
+    row_man_concept.articulo_homologado_pedimento_numero = "";
     this.token_padnal = "";
     this.numero_padnal = "";
-    row_cfdi_concept.articulo_homologado_pedimento_view = false;
+    row_man_concept.articulo_homologado_pedimento_view = false;
   }
 
-  guardartPrdPedimento(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_pedimento_token = this.token_padnal;
-    row_cfdi_concept.articulo_homologado_pedimento_numero = this.numero_padnal;
+  guardartPrdPedimento(row_man_concept:any) {
+    row_man_concept.articulo_homologado_pedimento_token = this.token_padnal;
+    row_man_concept.articulo_homologado_pedimento_numero = this.numero_padnal;
     this.token_padnal = "";
     this.numero_padnal = "";
-    row_cfdi_concept.articulo_homologado_pedimento_view = false;
-    this.functionValidaXmlContentArticulos(row_cfdi_concept);
+    row_man_concept.articulo_homologado_pedimento_view = false;
+    this.functionValidaXmlContentArticulos(row_man_concept);
   }
 
-  verConceptoXMLUsoActivo(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_view_uso = !row_cfdi_concept.articulo_homologado_view_uso ? true : false;
-    this.articulo_uso_interno = row_cfdi_concept.articulo_homologado_uso;
-    this.articulo_uso_fiscal = row_cfdi_concept.articulo_homologado_efecto_fiscal;
+  verConceptoXMLUsoActivo(row_man_concept:any) {
+    row_man_concept.articulo_homologado_view_uso = !row_man_concept.articulo_homologado_view_uso ? true : false;
+    this.articulo_uso_interno = row_man_concept.articulo_homologado_uso;
+    this.articulo_uso_fiscal = row_man_concept.articulo_homologado_efecto_fiscal;
   }
 
   selectUsoArticuloXml(event: any) {
@@ -1821,101 +1821,77 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     this.articulo_uso_fiscal = event.value != '' ? event.value : '';
   }
 
-  artUsoActivoCancelar(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_uso = "";
+  artUsoActivoCancelar(row_man_concept:any) {
+    row_man_concept.articulo_homologado_uso = "";
     this.articulo_uso_interno = "";
-    row_cfdi_concept.articulo_homologado_efecto_fiscal = "";
+    row_man_concept.articulo_homologado_efecto_fiscal = "";
     this.articulo_uso_fiscal = "";
-    row_cfdi_concept.articulo_homologado_view_uso = false;
+    row_man_concept.articulo_homologado_view_uso = false;
   }
 
-  guardartUsoActivo(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_uso = this.articulo_uso_interno;
+  guardartUsoActivo(row_man_concept:any) {
+    row_man_concept.articulo_homologado_uso = this.articulo_uso_interno;
     this.articulo_uso_interno = "";
-    row_cfdi_concept.articulo_homologado_efecto_fiscal = this.articulo_uso_fiscal;
+    row_man_concept.articulo_homologado_efecto_fiscal = this.articulo_uso_fiscal;
     this.articulo_uso_fiscal = "";
-    row_cfdi_concept.articulo_homologado_view_uso = false;
-    this.functionValidaXmlContentArticulos(row_cfdi_concept);
-    console.log(row_cfdi_concept);
+    row_man_concept.articulo_homologado_view_uso = false;
+    this.functionValidaXmlContentArticulos(row_man_concept);
+    console.log(row_man_concept);
   }
 
-  verConceptoXMLActivosLista(row_cfdi_concept: any) {
-    console.log(row_cfdi_concept.articulo_homologado_identificador);
-    row_cfdi_concept.articulo_homologado_view_activos = !row_cfdi_concept.articulo_homologado_view_activos ? true : false;
+  verConceptoXMLActivosLista(row_man_concept:any) {
+    console.log(row_man_concept.articulo_homologado_identificador);
+    row_man_concept.articulo_homologado_view_activos = !row_man_concept.articulo_homologado_view_activos ? true : false;
   }
 
   //fijos
-  selectActivoXmlFijo(row_cfdi_concept: any, token_activo: any) {
-    if (row_cfdi_concept.temp_activo_fijo === token_activo) {
-      row_cfdi_concept.temp_activo_fijo = '';
+  selectActivoXmlFijo(row_man_concept:any, token_activo: any) {
+    if (row_man_concept.temp_activo_fijo === token_activo) {
+      row_man_concept.temp_activo_fijo = '';
       return;
     }
 
-    row_cfdi_concept.temp_activo_fijo = token_activo;
+    row_man_concept.temp_activo_fijo = token_activo;
 
     this.expandRowsActivoFijo = { [token_activo]: true };
-    console.log(row_cfdi_concept);
-    if (!row_cfdi_concept) return;
+    console.log(row_man_concept);
+    if (!row_man_concept) return;
   }
 
-  artActivoFijoValidar(row_cfdi_concept: any): Boolean {
-    return row_cfdi_concept.temp_activo_fijo != '';
+  artActivoFijoValidar(row_man_concept:any): Boolean {
+    return row_man_concept.temp_activo_fijo != '';
   }
 
-  artActivoFijoCancelar(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_activoFijo = "";
-    row_cfdi_concept.temp_activo_fijo = "";
-    row_cfdi_concept.articulo_homologado_view_activos = false;
+  artActivoFijoCancelar(row_man_concept:any) {
+    row_man_concept.articulo_homologado_activoFijo = "";
+    row_man_concept.temp_activo_fijo = "";
+    row_man_concept.articulo_homologado_view_activos = false;
   }
 
-  guardartActivoFijo(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_activoFijo = row_cfdi_concept.articulo_homologado_uso == 'activo_fijo' ? row_cfdi_concept.temp_activo_fijo : '';
-    row_cfdi_concept.temp_activo_fijo = "";
-    row_cfdi_concept.articulo_homologado_view_activos = false;
-    this.functionValidaXmlContentArticulos(row_cfdi_concept);
+  guardartActivoFijo(row_man_concept:any) {
+    row_man_concept.articulo_homologado_activoFijo = row_man_concept.articulo_homologado_uso == 'activo_fijo' ? row_man_concept.temp_activo_fijo : '';
+    row_man_concept.temp_activo_fijo = "";
+    row_man_concept.articulo_homologado_view_activos = false;
+    this.functionValidaXmlContentArticulos(row_man_concept);
   }
 
-  //selectActivoXml(row_cfdi_concept: any, token_activo: any, folio_activo: any, categoria: any) {
-  //  this.articulo_activo = token_activo != "" ? token_activo : '';
-  //  this.articulo_act_info = token_activo != "" ? folio_activo + " " + categoria : '';
-  //}
-
-  //artActivoCancelar(row_cfdi_concept: any) {
-  //  row_cfdi_concept.articulo_homologado_activoFijo = "";
-  //  row_cfdi_concept.articulo_homologado_activoIntangible = "";
-  //  row_cfdi_concept.articulo_homologado_info = "";
-  //  this.articulo_activo = "";
-  //  this.articulo_act_info = "";
-  //  row_cfdi_concept.articulo_homologado_view_activos = false;
-  //}
-
-  //guardartActivo(row_cfdi_concept: any) {
-  //  row_cfdi_concept.articulo_homologado_activoFijo = row_cfdi_concept.articulo_homologado_uso == 'activo_fijo' ? this.articulo_activo : '';
-  //  row_cfdi_concept.articulo_homologado_activoIntangible = row_cfdi_concept.articulo_homologado_uso == 'activo_intangible' ? this.articulo_activo : '';
-  //  row_cfdi_concept.articulo_homologado_info = this.articulo_act_info;
-  //  this.articulo_activo = "";
-  //  this.articulo_act_info = "";
-  //  row_cfdi_concept.articulo_homologado_view_activos = false;
-  //  this.functionValidaXmlContentArticulos(row_cfdi_concept);
-  //}
-
-  selectActivoXmlDiferido(event:any,row_cfdi_concept: any, token_activo: any) {
-    if (row_cfdi_concept.temp_activo_diferido === token_activo) {
-      row_cfdi_concept.temp_activo_diferido = '';
-      row_cfdi_concept.temp_activo_diferido_foliado = [];
+  selectActivoXmlDiferido(event:any,row_man_concept:any, token_activo: any) {
+    if (row_man_concept.temp_activo_diferido === token_activo) {
+      row_man_concept.temp_activo_diferido = '';
+      row_man_concept.temp_activo_diferido_foliado = [];
       return;
     }
 
-    row_cfdi_concept.temp_activo_diferido = token_activo;
+    row_man_concept.temp_activo_diferido = token_activo;
 
     this.expandRowsActivoDiferido = { [token_activo]: true };
 
-    console.log(row_cfdi_concept);
+    console.log(row_man_concept);
 
-    if (!row_cfdi_concept) return;
+    if (!row_man_concept) return;
     
-    for (let i = 0; i < parseInt(row_cfdi_concept.Cantidad); i++) {
-      row_cfdi_concept.temp_activo_diferido_foliado.push({
+    for (let i = 0; i < parseInt(row_man_concept.Cantidad); i++) {
+      row_man_concept.temp_activo_diferido_foliado.push({
         activo_lista: i + 1,
 
         id_select_cont: 'amort_cont_periodo'+(i + 1),
@@ -1931,7 +1907,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         amort_fiscal_observaciones: '',
       });
     }
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
   isActivoSeleccionado(conceptList: any, filaActual: any): boolean {
@@ -1939,68 +1915,68 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     return tokenSeleccionado;
   }
 
-  keyupACTDFoliadoAmortContablePeriodo(clave:any, afoli: any, row_cfdi_concept: any) {
+  keyupACTDFoliadoAmortContablePeriodo(clave:any, afoli: any, row_man_concept:any) {
     var amort_cont_periodo = document.getElementById(afoli.id_select_cont);
     let dcperiod = this.amortizacion_periodos.find((row:any) => clave != '' && row.clave === clave);
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
     afoli.amort_contable_periodo = validacion ? clave : "";
     validacion ? this.validator.correctoSelectBrowser(amort_cont_periodo) : this.validator.errorSelectBrowser(amort_cont_periodo);
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
-  keyupACTDFoliadoAmortContableTiempo(event: any, afoli: any, row_cfdi_concept: any) {
+  keyupACTDFoliadoAmortContableTiempo(event: any, afoli: any, row_man_concept:any) {
     const validacion = event.value != "" && this.validator.filtroNum(event.value) && afoli;
     afoli.amort_contable_tiempo = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
-  keyupACTDFoliadoAmortContableFechaAPartir(event: any, afoli: any, row_cfdi_concept: any) {
+  keyupACTDFoliadoAmortContableFechaAPartir(event: any, afoli: any, row_man_concept:any) {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value) && afoli;
     afoli.amort_contable_fecha_apartir = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
-  keyupACTDFoliadoAmortContableObservaciones(event: any, afoli: any, row_cfdi_concept: any) {
+  keyupACTDFoliadoAmortContableObservaciones(event: any, afoli: any, row_man_concept:any) {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && afoli;
     afoli.amort_contable_observaciones = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
-  keyupACTDFoliadoAmortFiscalPeriodo(clave:any, afoli: any, row_cfdi_concept: any) {
+  keyupACTDFoliadoAmortFiscalPeriodo(clave:any, afoli: any, row_man_concept:any) {
     var amort_fisc_periodo = document.getElementById(afoli.id_select_fisc);
     let dcperiod = this.amortizacion_periodos.find((row:any) => clave != '' && row.clave === clave);
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
     afoli.amort_fiscal_periodo = validacion ? clave : "";
     validacion ? this.validator.correctoSelectBrowser(amort_fisc_periodo) : this.validator.errorSelectBrowser(amort_fisc_periodo);
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
-  keyupACTDFoliadoAmortFiscalTiempo(event: any, afoli: any, row_cfdi_concept: any) {
+  keyupACTDFoliadoAmortFiscalTiempo(event: any, afoli: any, row_man_concept:any) {
     const validacion = event.value != "" && this.validator.filtroNum(event.value) && afoli;
     afoli.amort_fiscal_tiempo = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
-  keyupACTDFoliadoAmortFiscalFechaAPartir(event: any, afoli: any, row_cfdi_concept: any) {
+  keyupACTDFoliadoAmortFiscalFechaAPartir(event: any, afoli: any, row_man_concept:any) {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value) && afoli;
     afoli.amort_fiscal_fecha_apartir = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
-  keyupACTDFoliadoAmortFiscalObservaciones(event: any, afoli: any, row_cfdi_concept: any) {
+  keyupACTDFoliadoAmortFiscalObservaciones(event: any, afoli: any, row_man_concept:any) {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && afoli;
     afoli.amort_fiscal_observaciones = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
   }
 
-  artActivoDiferidoValidar(row_cfdi_concept: any): Boolean {
-    const actfol = row_cfdi_concept.temp_activo_diferido_foliado.filter((fol: any) =>
+  artActivoDiferidoValidar(row_man_concept:any): Boolean {
+    const actfol = row_man_concept.temp_activo_diferido_foliado.filter((fol: any) =>
       fol.amort_contable_periodo != '' &&
       fol.amort_contable_tiempo != '' &&
       fol.amort_contable_fecha_apartir != '' &&
@@ -2010,31 +1986,29 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       fol.amort_fiscal_fecha_apartir != '' &&
       fol.amort_fiscal_observaciones != ''
     );
-    return row_cfdi_concept.temp_activo_diferido != '' && row_cfdi_concept.temp_activo_diferido_foliado.length == row_cfdi_concept.Cantidad && actfol.length == Number(row_cfdi_concept.Cantidad);
+    return row_man_concept.temp_activo_diferido != '' && row_man_concept.temp_activo_diferido_foliado.length == row_man_concept.Cantidad && actfol.length == Number(row_man_concept.Cantidad);
   }
 
-  artActivoDiferidoCancelar(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_activoIntangible = "";
-    row_cfdi_concept.temp_activo_diferido = "";
-    row_cfdi_concept.articulo_homologado_view_activos = false;
+  artActivoDiferidoCancelar(row_man_concept:any) {
+    row_man_concept.articulo_homologado_activoIntangible = "";
+    row_man_concept.temp_activo_diferido = "";
+    row_man_concept.articulo_homologado_view_activos = false;
   }
 
-  guardartActivoDiferido(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_activoIntangible = row_cfdi_concept.articulo_homologado_uso == 'activo_intangible' ? row_cfdi_concept.temp_activo_diferido : '';
-    if (row_cfdi_concept.articulo_homologado_uso == 'activo_fijo') {
-      row_cfdi_concept.articulo_homologado_activo_diferido_foliado = [...row_cfdi_concept.temp_activo_diferido_foliado];
+  guardartActivoDiferido(row_man_concept:any) {
+    row_man_concept.articulo_homologado_activoIntangible = row_man_concept.articulo_homologado_uso == 'activo_intangible' ? row_man_concept.temp_activo_diferido : '';
+    if (row_man_concept.articulo_homologado_uso == 'activo_fijo') {
+      row_man_concept.articulo_homologado_activo_diferido_foliado = [...row_man_concept.temp_activo_diferido_foliado];
     }
-    row_cfdi_concept.temp_activo_diferido = "";
-    row_cfdi_concept.temp_activo_diferido_foliado = [];
-    row_cfdi_concept.articulo_homologado_view_activos = false;
-    this.functionValidaXmlContentArticulos(row_cfdi_concept);
+    row_man_concept.temp_activo_diferido = "";
+    row_man_concept.temp_activo_diferido_foliado = [];
+    row_man_concept.articulo_homologado_view_activos = false;
+    this.functionValidaXmlContentArticulos(row_man_concept);
   }
 
-  selectProrrateoCompra(row_cfdi_concept: any, event: any) {
-    row_cfdi_concept.articulo_homologado_prorratea = event.checked;
+  selectProrrateoCompra(row_man_concept:any, event: any) {
+    row_man_concept.articulo_homologado_prorratea = event.checked;
   }
-
-
 
   validarGeneralArticulo(concepto: any) {
     const art_hom_ident = concepto.articulo_homologado_identificador;
@@ -2105,19 +2079,19 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     }
   }
 
-  functionValidaXmlContentArticulos(row_cfdi_concept: any) {
+  functionValidaXmlContentArticulos(row_man_concept:any) {
     try {
-      var result_validacion: any = this.validarGeneralArticulo(row_cfdi_concept);
+      var result_validacion: any = this.validarGeneralArticulo(row_man_concept);
       console.log(result_validacion);
       this.selectvalidatexmlArticulos = result_validacion;
-      row_cfdi_concept.activa_desglose = result_validacion;
+      row_man_concept.activa_desglose = result_validacion;
     } catch (error: any) {
       this.selectvalidatexmlArticulos = false;
       //console.error('Error en la validación de conceptos:', error.message);
     }
   }
 
-  descargaPartidaCompra(row_cfdi_concept: any) {
+  descargaPartidaCompra(row_man_concept:any) {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
@@ -2129,8 +2103,8 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        row_cfdi_concept.num_lista = this.dataCFDI_conceptos.length + 1;
-        this.dataCFDI_conceptos.push(row_cfdi_concept);
+        row_man_concept.num_lista = this.dataCFDI_conceptos.length + 1;
+        this.dataCFDI_conceptos.push(row_man_concept);
         this.cd.detectChanges();
         //this.articulos_nuevo_registro = [];
         this.recreaPrincipalLineRegistro();
@@ -2163,13 +2137,13 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     this.compra_total = numeral(totales_compra_total).format('0,0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales));
   }
 
-  verPartDownRetenciones(row_cfdi_concept: any) {
-    console.log(row_cfdi_concept);
-    row_cfdi_concept.articulo_retenciones_modal = !row_cfdi_concept.articulo_retenciones_modal ? true : false;
+  verPartDownRetenciones(row_man_concept:any) {
+    console.log(row_man_concept);
+    row_man_concept.articulo_retenciones_modal = !row_man_concept.articulo_retenciones_modal ? true : false;
   }
 
-  verPartDownTraslados(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_traslados_modal = !row_cfdi_concept.articulo_traslados_modal ? true : false;
+  verPartDownTraslados(row_man_concept:any) {
+    row_man_concept.articulo_traslados_modal = !row_man_concept.articulo_traslados_modal ? true : false;
   }
 
   eliminaPartida(posicion: any) {

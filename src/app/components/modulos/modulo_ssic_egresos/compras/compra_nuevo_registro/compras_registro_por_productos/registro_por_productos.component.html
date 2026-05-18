@@ -1348,13 +1348,22 @@
                                   </ng-template>
                                   <ng-template #header>
                                     <tr>
-                                      <th class="ultimo"></th>
-                                      <th pSortableColumn="folio_activo">Folio&nbsp;<p-sortIcon field="folio_activo" /></th>
-                                      <th pSortableColumn="categoria">Categoria&nbsp;<p-sortIcon field="categoria" /></th>
-                                      <th pSortableColumn="tipo_depreciacion_desc">Tipo de depreciaci&oacute;n&nbsp;<p-sortIcon field="tipo_depreciacion_desc" /></th>
-                                      <th pSortableColumn="deprec_contable">Depreciaci&oacute;n contable&nbsp;<p-sortIcon field="deprec_contable" /></th>
-                                      <th pSortableColumn="deprec_fiscal">Depreciaci&oacute;n fiscal&nbsp;<p-sortIcon field="deprec_fiscal" /></th>
-                                      <th pSortableColumn="periodo_deprec">Depreciaci&oacute;n fiscal&nbsp;<p-sortIcon field="periodo_deprec" /></th>
+                                      <th rowspan="2" class="ultimo"></th>
+                                      <th rowspan="2" pSortableColumn="folio_activo">Folio&nbsp;<p-sortIcon field="folio_activo" /></th>
+                                      <th rowspan="2" pSortableColumn="categoria">Categoria&nbsp;<p-sortIcon field="categoria" /></th>
+                                      <th colspan="4">Depreciaci&oacute;n contable&nbsp;</th>
+                                      <th colspan="4">Depreciaci&oacute;n fiscal&nbsp;</th>
+                                      <th rowspan="2">{{'observ' | translate}}</th>
+                                    </tr>
+                                    <tr>
+                                      <th pSortableColumn="folio_activo">Tipo&nbsp;<p-sortIcon field="folio_activo" /></th>
+                                      <th pSortableColumn="categoria">Periodo&nbsp;<p-sortIcon field="categoria" /></th>
+                                      <th pSortableColumn="deprec_contable">Importe&nbsp;<p-sortIcon field="deprec_contable" /></th>
+                                      <th pSortableColumn="deprec_fiscal">Cuenta contable&nbsp;<p-sortIcon field="deprec_fiscal" /></th>
+                                      <th pSortableColumn="folio_activo">Tipo&nbsp;<p-sortIcon field="folio_activo" /></th>
+                                      <th pSortableColumn="categoria">Periodo&nbsp;<p-sortIcon field="categoria" /></th>
+                                      <th pSortableColumn="deprec_contable">Importe&nbsp;<p-sortIcon field="deprec_contable" /></th>
+                                      <th pSortableColumn="deprec_fiscal">Cuenta contable&nbsp;<p-sortIcon field="deprec_fiscal" /></th>
                                     </tr>
                                   </ng-template>
                                   <ng-template #body let-actf>
@@ -1366,15 +1375,20 @@
                                       </td>
                                       <td>{{actf.folio_activo}}</td>
                                       <td>{{actf.categoria}}</td>
-                                      <td>{{actf.tipo_depreciacion_desc}}</td>
-                                      <td>{{actf.deprec_contable}}</td>
-                                      <td>{{actf.deprec_fiscal}}</td>
-                                      <td>{{actf.periodo_deprec}}</td>
+                                      <td>{{actf.deprec_contable_tipo}}</td>
+                                      <td>{{actf.deprec_contable_periodo}}</td>
+                                      <td>{{actf.deprec_contable_importe}}</td>
+                                      <td>{{actf.deprec_contable_cuenta}}</td>
+                                      <td>{{actf.deprec_fiscal_tipo}}</td>
+                                      <td>{{actf.deprec_fiscal_periodo}}</td>
+                                      <td>{{actf.deprec_fiscal_importe}}</td>
+                                      <td>{{actf.deprec_fiscal_cuenta}}</td>
+                                      <td>{{actf.activo_observaciones}}</td>
                                     </tr>
                                   </ng-template>
                                   <ng-template pTemplate="emptymessage">
                                     <tr>
-                                      <td colspan="7" class="text-center py-4">
+                                      <td colspan="12" class="text-center py-4">
                                         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                                         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                                           {{'no_rows' | translate}}
@@ -1591,10 +1605,9 @@
                                       </td>
                                     </tr>
                                   </ng-template>
-                                  
                                   <ng-template pTemplate="emptymessage">
                                     <tr>
-                                      <td colspan="7" class="text-center py-4">
+                                      <td colspan="14" class="text-center py-4">
                                         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                                         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                                           {{'no_rows' | translate}}

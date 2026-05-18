@@ -69,33 +69,69 @@ export class ActIntangiblesService {
     .pipe(catchError(this.handlerError));
   }
 
-  viewActivoIntan(tknActivo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"activodata":tknActivo});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_viewActivoIntan',parametros, {headers: headers})
+  viewActivoIntan(token_act_intang:any):Observable<any>{
+    let data = {"token_act_intang":token_act_intang};
+    return this._httpClient.post(this.url+'inventarios_catalogos_viewActivoIntan',data)
     .pipe(catchError(this.handlerError));
   }
 
-  actualizaGeneralesActivoIntan(token_act_intangs:any,
-    fechaAlta:any,
-    clasificacion:any,
-    clave_sat:any,
-    descripcion_activo:any,
-    amortizacionContable:any,
-    amortizacionFiscal:any,
-    periodoAmortizacion:any,
-    cfdi:any,
-    amortizacionMetodo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_act_intangs":token_act_intangs,
-      "fechaAlta":fechaAlta,"clasificacion":clasificacion,"clave_sat":clave_sat,
-      "descripcion_activo":descripcion_activo,"amortizacionContable":amortizacionContable, "amortizacionFiscal":amortizacionFiscal,
-      "periodoAmortizacion":periodoAmortizacion,"cfdi":cfdi,"amortizacionMetodo":amortizacionMetodo});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_actualizageneralesactintang',parametros, {headers: headers})
+  actualizaGeneralesActivoIntan(token_act_intang:any,activoIntang:activoIntangibleAngularModelo):Observable<any>{
+    let data = {
+      "token_act_intang":token_act_intang,
+      "categoria":activoIntang.categoria,
+      "categoriaCuentaContable" :activoIntang.categoriaCuentaContable,
+      "amortizacionContablePeriodo":activoIntang.amortizacionContablePeriodo,
+      "amortizacionContableTiempoEjecucion":activoIntang.amortizacionContableTiempoEjecucion,
+      "amortizacionContableCuentaUno":activoIntang.amortizacionContableCuentaUno,
+      "amortizacionContableCuentaDos":activoIntang.amortizacionContableCuentaDos,
+      "amortizacionFiscalPeriodo":activoIntang.amortizacionFiscalPeriodo,
+      "amortizacionFiscalTiempoEjecucion":activoIntang.amortizacionFiscalTiempoEjecucion,
+      "amortizacionFiscalCuentaUno":activoIntang.amortizacionFiscalCuentaUno,
+      "amortizacionFiscalCuentaDos":activoIntang.amortizacionFiscalCuentaDos,
+      "observaciones":activoIntang.observaciones
+    };
+    return this._httpClient.post(this.url+'inventarios_catalogos_actualizageneralesactintang',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  deletepapeleraactivointang(token_act_intang:any):Observable<any>{
+    let data = {"token_act_intang":token_act_intang};
+    return this._httpClient.post(this.url+'inventarios_catalogos_deletepapeleraactivointang',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  listaActivosIntanDeleted():Observable<any>{
+    return this._httpClient.post(this.url+'inventarios_catalogos_listaactivosintandeleted',null)
+    .pipe(catchError(this.handlerError));
+  }
+
+  restartActivosIntang(token_act_intang:any):Observable<any>{
+    let data = {"token_act_intang":token_act_intang};
+    return this._httpClient.post(this.url+'inventarios_catalogos_restartActivosintang',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  deleteDeadActivosIntang(token_act_intang:any):Observable<any>{
+    let data = {"token_act_intang":token_act_intang};
+    return this._httpClient.post(this.url+'inventarios_catalogos_deleteDeadActivosIntang',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  registraActivoIntangible(activoIntang:activoIntangibleAngularModelo):Observable<any>{
+    let data = {
+      "categoria":activoIntang.categoria,
+      "categoriaCuentaContable" :activoIntang.categoriaCuentaContable,
+      "amortizacionContablePeriodo":activoIntang.amortizacionContablePeriodo,
+      "amortizacionContableTiempoEjecucion":activoIntang.amortizacionContableTiempoEjecucion,
+      "amortizacionContableCuentaUno":activoIntang.amortizacionContableCuentaUno,
+      "amortizacionContableCuentaDos":activoIntang.amortizacionContableCuentaDos,
+      "amortizacionFiscalPeriodo":activoIntang.amortizacionFiscalPeriodo,
+      "amortizacionFiscalTiempoEjecucion":activoIntang.amortizacionFiscalTiempoEjecucion,
+      "amortizacionFiscalCuentaUno":activoIntang.amortizacionFiscalCuentaUno,
+      "amortizacionFiscalCuentaDos":activoIntang.amortizacionFiscalCuentaDos,
+      "observaciones":activoIntang.observaciones
+    };
+    return this._httpClient.post(this.url+'inventarios_catalogos_appendactivointangible',data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -126,61 +162,6 @@ export class ActIntangiblesService {
     console.log(json);
     let parametros = 'json='+json;
     return this._httpClient.post(this.url+'inventarios_catalogos_nuevactivointangprov',parametros, {headers: headers})
-    .pipe(catchError(this.handlerError));
-  }
-
-
-  deletepapeleraactivointang(tknActivo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"activodata":tknActivo});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_deletepapeleraactivointang',parametros, {headers: headers})
-    .pipe(catchError(this.handlerError));
-  }
-
-  listaActivosIntanDeleted():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_listaactivosintandeleted',parametros, {headers: headers})
-    .pipe(catchError(this.handlerError));
-  }
-
-  restartActivosIntang(tknActivo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"activodata":tknActivo});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_restartActivosintang',parametros, {headers: headers})
-    .pipe(catchError(this.handlerError));
-  }
-
-  deleteDeadActivosIntang(tknActivo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"activodata":tknActivo});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'inventarios_catalogos_deleteDeadActivosIntang',parametros, {headers: headers})
-    .pipe(catchError(this.handlerError));
-  }
-
-  registraActivoIntangible(activoIntang:activoIntangibleAngularModelo):Observable<any>{
-    let data = {
-      "categoria":activoIntang.categoria,
-      "categoriaCuentaContable" :activoIntang.categoriaCuentaContable,
-      "amortizacionContablePeriodo":activoIntang.amortizacionContablePeriodo,
-      "amortizacionContableTiempoEjecucion":activoIntang.amortizacionContableTiempoEjecucion,
-      "amortizacionContableCuentaUno":activoIntang.amortizacionContableCuentaUno,
-      "amortizacionContableCuentaDos":activoIntang.amortizacionContableCuentaDos,
-      "amortizacionFiscalPeriodo":activoIntang.amortizacionFiscalPeriodo,
-      "amortizacionFiscalTiempoEjecucion":activoIntang.amortizacionFiscalTiempoEjecucion,
-      "amortizacionFiscalCuentaUno":activoIntang.amortizacionFiscalCuentaUno,
-      "amortizacionFiscalCuentaDos":activoIntang.amortizacionFiscalCuentaDos,
-      "observaciones":activoIntang.observaciones
-    };
-    return this._httpClient.post(this.url+'inventarios_catalogos_appendactivointangible',data)
     .pipe(catchError(this.handlerError));
   }
 

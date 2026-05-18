@@ -167,6 +167,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
   }
 
   procesar_respuesta_activo(response: any){
+    console.log(response)
     this.loading = false;
     if (response.status === 'success') {
       this.listActivosTrue = response.datosActivo;
@@ -177,6 +178,7 @@ export class ListaActivoFijoEgresosComponent implements OnInit, OnDestroy {
   }
 
   error_alerta_activo(error: any){
+    console.log(error)
     this.loading = false;
     console.error('Error al cargar compras:', error);
     this.listActivosTrue = [];

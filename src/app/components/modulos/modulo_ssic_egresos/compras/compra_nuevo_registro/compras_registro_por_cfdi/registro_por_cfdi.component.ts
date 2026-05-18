@@ -145,6 +145,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   public dataCFDI_complemento_UUID: string = '';
   public dataCFDI_complemento_SelloCFD: string = '';
   //activos
+  amortizacion_periodos:any = []
   listActivosFijos: any = [];
   rangoPeriodoFijosActivos: Date[] | undefined;
   indicadorFijosActivos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
@@ -214,6 +215,12 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.amortizacion_periodos = [
+      {clave:"86400", valor:"Por día"},//clave:"periodDay",
+      {clave:"604800", valor:"Por semana"},//clave:"periodWeek",
+      {clave:"2629743", valor:"Por mes"},//clave:"periodMonth",
+      {clave:"31556926",valor:"Por año"}//clave:"periodYear",
+    ];
     this.articulos_nuevo_registro = [{ "id": 1, "num_lista": 0 }];
     //this.function_permisos();
     this.ver_compras_folio();
@@ -1582,11 +1589,6 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     if (!row_cfdi_concept) return;
   }
 
-  isActivoSeleccionado(conceptList: any, filaActual: any): boolean {
-    const tokenSeleccionado = conceptList.articulo_homologado_activoFijo != filaActual.token_act_fijos && conceptList.temp_activo_fijo != filaActual.token_act_fijos;
-    return tokenSeleccionado;
-  }
-
   artActivoFijoValidar(row_cfdi_concept: any): Boolean {
     return row_cfdi_concept.temp_activo_fijo != '';
   }
@@ -1624,11 +1626,13 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       row_cfdi_concept.temp_activo_diferido_foliado.push({
         activo_lista: i + 1,
 
+        id_select_cont: 'amort_cont_periodo'+(i + 1),
         amort_contable_periodo: '',
         amort_contable_tiempo: '',
         amort_contable_fecha_apartir: '', 
         amort_contable_observaciones: '',
         
+        id_select_fisc: 'amort_fisc_periodo'+(i + 1),
         amort_fiscal_periodo: '',
         amort_fiscal_tiempo: '',
         amort_fiscal_fecha_apartir: '',
@@ -1638,35 +1642,83 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     console.log(row_cfdi_concept.temp_activo_diferido_foliado);
   }
 
-  keyupACTFFoliadoSerie(event: any, afoli: any, row_cfdi_concept: any) {
-    const valor = event.innerText.trim();
-    console.log(valor);
-    const validacion = valor != "" && this.validator.filtroAlfaNumerico(valor) && afoli;
-    afoli.activo_serie = validacion ? valor : "";
+  isActivoSeleccionado(conceptList: any, filaActual: any): boolean {
+    const tokenSeleccionado = conceptList.articulo_homologado_activoFijo != filaActual.token_act_fijos && conceptList.temp_activo_fijo != filaActual.token_act_fijos;
+    return tokenSeleccionado;
+  }
+
+  keyupACTDFoliadoAmortContablePeriodo(clave:any, afoli: any, row_cfdi_concept: any) {
+    var amort_cont_periodo = document.getElementById(afoli.id_select_cont);
+    let dcperiod = this.amortizacion_periodos.find((row:any) => clave != '' && row.clave === clave);
+    const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
+    afoli.amort_contable_periodo = validacion ? clave : "";
+    validacion ? this.validator.correctoSelectBrowser(amort_cont_periodo) : this.validator.errorSelectBrowser(amort_cont_periodo);
+    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+  }
+
+  keyupACTDFoliadoAmortContableTiempo(event: any, afoli: any, row_cfdi_concept: any) {
+    const validacion = event.value != "" && this.validator.filtroNum(event.value) && afoli;
+    afoli.amort_contable_tiempo = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     console.log(row_cfdi_concept.temp_activo_diferido_foliado);
   }
 
-  keyupACTFFoliadoOtros(event: any, afoli: any, row_cfdi_concept: any) {
-    const valor = event.innerText.trim();
-    console.log(valor);
-    const validacion = valor != "" && this.validator.filtroAlfaNumerico(valor) && afoli;
-    afoli.activo_otros = validacion ? valor : "";
+  keyupACTDFoliadoAmortContableFechaAPartir(event: any, afoli: any, row_cfdi_concept: any) {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value) && afoli;
+    afoli.amort_contable_fecha_apartir = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     console.log(row_cfdi_concept.temp_activo_diferido_foliado);
   }
 
-  keyupACTFFoliadoObservaciones(event: any, afoli: any, row_cfdi_concept: any) {
-    const valor = event.innerText.trim();
-    console.log(valor);
-    const validacion = valor != "" && this.validator.filtroAlfaNumerico(valor) && afoli;
-    afoli.activo_observaciones = validacion ? valor : "";
+  keyupACTDFoliadoAmortContableObservaciones(event: any, afoli: any, row_cfdi_concept: any) {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && afoli;
+    afoli.amort_contable_observaciones = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     console.log(row_cfdi_concept.temp_activo_diferido_foliado);
   }
+
+  keyupACTDFoliadoAmortFiscalPeriodo(clave:any, afoli: any, row_cfdi_concept: any) {
+    var amort_fisc_periodo = document.getElementById(afoli.id_select_fisc);
+    let dcperiod = this.amortizacion_periodos.find((row:any) => clave != '' && row.clave === clave);
+    const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
+    afoli.amort_fiscal_periodo = validacion ? clave : "";
+    validacion ? this.validator.correctoSelectBrowser(amort_fisc_periodo) : this.validator.errorSelectBrowser(amort_fisc_periodo);
+    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+  }
+
+  keyupACTDFoliadoAmortFiscalTiempo(event: any, afoli: any, row_cfdi_concept: any) {
+    const validacion = event.value != "" && this.validator.filtroNum(event.value) && afoli;
+    afoli.amort_fiscal_tiempo = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+  }
+
+  keyupACTDFoliadoAmortFiscalFechaAPartir(event: any, afoli: any, row_cfdi_concept: any) {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value) && afoli;
+    afoli.amort_fiscal_fecha_apartir = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+  }
+
+  keyupACTDFoliadoAmortFiscalObservaciones(event: any, afoli: any, row_cfdi_concept: any) {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && afoli;
+    afoli.amort_fiscal_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(row_cfdi_concept.temp_activo_diferido_foliado);
+  }
+
 
   artActivoDiferidoValidar(row_cfdi_concept: any): Boolean {
-    const actfol = row_cfdi_concept.temp_activo_diferido_foliado.filter((fol: any) => fol.activo_observaciones != '');
+    const actfol = row_cfdi_concept.temp_activo_diferido_foliado.filter((fol: any) => 
+      fol.amort_contable_periodo != '' &&
+      fol.amort_contable_tiempo != '' &&
+      fol.amort_contable_fecha_apartir != '' &&
+      fol.amort_contable_observaciones != '' &&
+      fol.amort_fiscal_periodo != '' &&
+      fol.amort_fiscal_tiempo != '' &&
+      fol.amort_fiscal_fecha_apartir != '' &&
+      fol.amort_fiscal_observaciones != ''
+    );
     return row_cfdi_concept.temp_activo_fijo != '' && row_cfdi_concept.temp_activo_diferido_foliado.length == row_cfdi_concept.Cantidad && actfol.length == Number(row_cfdi_concept.Cantidad);
   }
 

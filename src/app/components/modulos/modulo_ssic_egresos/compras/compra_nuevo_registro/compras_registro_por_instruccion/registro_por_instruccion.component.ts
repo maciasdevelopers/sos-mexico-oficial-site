@@ -87,7 +87,6 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
   arrayDesgloceCompra:any = [];
   catalogo_monedas_api:any = [];
 
-  buscarActivosFijos:string = "";
   listActivosFijos:any = [];
   rangoPeriodoFijosActivos: Date[] | undefined;
   indicadorFijosActivos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
@@ -97,6 +96,8 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
   listActivosIntangibles:any = [];
   rangoPeriodoDiferidosActivos: Date[] | undefined;
   indicadorDiferidosActivos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  expandRowsActivoDiferido: { [s: string]: boolean } = {};
+  amortizacion_periodos:any = [];
   arrayEstablecCompras:any = [];
 
   public compra_subtotal:string = numeral(0).format('0.00');
@@ -131,6 +132,12 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.amortizacion_periodos = [
+      {clave:"86400", valor:"Por día"},//clave:"periodDay",
+      {clave:"604800", valor:"Por semana"},//clave:"periodWeek",
+      {clave:"2629743", valor:"Por mes"},//clave:"periodMonth",
+      {clave:"31556926",valor:"Por año"}//clave:"periodYear",
+    ];
     this.cotizaciones_lista();  
     this.proveedoresLista();
     this.listar_catalogo_general_prod_serv();
@@ -434,9 +441,14 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
         "articulo_homologado_view_uso":false,
         "articulo_homologado_uso":"",
         //Articulo a homologar uso
-        "articulo_homologado_view_activos":false,
-        "articulo_homologado_activoFijo":"",
-        "articulo_homologado_activoIntangible":"",
+        "articulo_homologado_view_activos": false,
+        "temp_activo_fijo": "",
+        "articulo_homologado_activoFijo": "",
+        "temp_activo_diferido": "",
+        "articulo_homologado_activoIntangible": "",
+        "temp_activo_diferido_foliado": [],
+        "articulo_homologado_activo_diferido_foliado": [],
+        "articulo_homologado_info": "",
         //prorrateos
         "articulo_homologado_prorratea":false,
         //gastos relacionados
@@ -551,48 +563,44 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
     });
   }
 
-  verVentanaArticulosRegistro(num_lista:any){
-    let artCFDI = this.prodservCatInstruccion.find((row:any) => row.num_lista ===  num_lista);
-    artCFDI.articulo_homologado_ventana_registro = true;
+  verVentanaArticulosRegistro(inst_concept:any){
+    inst_concept.articulo_homologado_ventana_registro = true;
   }
 
-  ventanaArtRegistroTipo(num_lista:any,tipo:any){
-    let artCFDI = this.prodservCatInstruccion.find((row:any) => row.num_lista ===  num_lista);
-    artCFDI.articulo_homologado_registro_tipo = tipo;
+  ventanaArtRegistroTipo(inst_concept:any,tipo:any){
+    inst_concept.articulo_homologado_registro_tipo = tipo;
   }
 
-  verCatalogoProductosYServicios(num_lista:any){
-    let index_art = this.prodservCatInstruccion.findIndex((row:any) => row.num_lista == num_lista);
-    this.prodservCatInstruccion[index_art]["articulo_homologado_view"] = this.prodservCatInstruccion[index_art]["articulo_homologado_view"] == false ? true : false;
+  verCatalogoProductosYServicios(inst_concept:any){
+    inst_concept.articulo_homologado_view = !inst_concept.articulo_homologado_view ? true : false;
   }
 
-  selecionaArticuloCompraXML(num_lista:any,token_articulo:any,identificador:any,noIdentificacionXML:any){
-    let index_art = this.prodservCatInstruccion.findIndex((row:any) => row.num_lista == num_lista);
-    let index_gen_art = this.prodservCatGeneral.findIndex((row:any) => row.token_articulo == token_articulo);
+  selecionaArticuloCompraXML(inst_concept:any,token_articulo:any,identificador:any,noIdentificacionXML:any){
+    const index_gen_art = this.prodservCatGeneral.find((row:any) => row.token_articulo == token_articulo);
 
     console.log(identificador+" "+noIdentificacionXML);
-    if (identificador == 'Producto') {
+    if (identificador == 'Producto' && typeof index_gen_art !== 'undefined') {
       this._comprServ.verificaArticuloProd(this.proveedor_token,token_articulo,identificador).subscribe(
         response => {
           if (response.status == 'success') {
-            this.prodservCatInstruccion[index_art]["articulo_homologado_view"] = false;
-            console.log(this.prodservCatInstruccion[index_art]);
-            this.prodservCatInstruccion[index_art]["imagen"] = "";
-            this.prodservCatInstruccion[index_art]["clasificacion"] = "";
+            inst_concept.articulo_homologado_view = false;
+            console.log(inst_concept);
+            inst_concept.imagen = "";
+            inst_concept.clasificacion = "";
 
-            this.prodservCatInstruccion[index_art]["articulo_homologado_serie_bool"] = response.bool_serie;
-            this.prodservCatInstruccion[index_art]["articulo_homologado_lote_bool"] = response.bool_lote;
-            this.prodservCatInstruccion[index_art]["articulo_homologado_pedimento_bool"] = response.bool_pedimento;
-            this.prodservCatInstruccion[index_art]["articulo_homologado_token"] = token_articulo;
-            this.prodservCatInstruccion[index_art]["articulo_homologado_identificador"] = response.identificador;
-            this.prodservCatInstruccion[index_art]["articulo_homologado_logotipo"] = this.prodservCatGeneral[index_gen_art]['imagen'];
-            this.prodservCatInstruccion[index_art]["articulo_homologado_clasificacion"] = this.prodservCatGeneral[index_gen_art]['clasificacion'];
-            this.functionValidaXmlContentArticulos(num_lista);
+            inst_concept.articulo_homologado_serie_bool = response.bool_serie;
+            inst_concept.articulo_homologado_lote_bool = response.bool_lote;
+            inst_concept.articulo_homologado_pedimento_bool = response.bool_pedimento;
+            inst_concept.articulo_homologado_token = token_articulo;
+            inst_concept.articulo_homologado_identificador = response.identificador;
+            inst_concept.articulo_homologado_logotipo = index_gen_art.imagen;
+            inst_concept.articulo_homologado_clasificacion = index_gen_art.clasificacion;
+            this.functionValidaXmlContentArticulos(inst_concept);
           }
 
           if (response.status == 'error') {
             let translate_response = this.translate.instant(response.message);
-            this.functionValidaXmlContentArticulos(num_lista);
+            this.functionValidaXmlContentArticulos(inst_concept);
             Swal.fire({
               position:'top-end',
               icon: 'warning',
@@ -608,26 +616,26 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
       );
     }
 
-    if (identificador == 'Servicio') {
+    if (identificador == 'Servicio' && typeof index_gen_art !== 'undefined') {
       this._comprServ.verificaArticuloServ(this.proveedor_token,token_articulo,identificador).subscribe(
         response => {
           if (response.status == 'success') {
-            this.prodservCatInstruccion[index_art]["articulo_homologado_view"] = false;
-            console.log(this.prodservCatInstruccion[index_art]);
-            this.prodservCatInstruccion[index_art]["imagen"] = "";
-            this.prodservCatInstruccion[index_art]["clasificacion"] = "";
+            inst_concept.articulo_homologado_view = false;
+            console.log(inst_concept);
+            inst_concept.imagen = "";
+            inst_concept.clasificacion = "";
 
-            this.prodservCatInstruccion[index_art]["articulo_homologado_token"] = token_articulo;
-            this.prodservCatInstruccion[index_art]["articulo_homologado_identificador"] = response.identificador;
-            this.prodservCatInstruccion[index_art]["articulo_homologado_logotipo"] = this.prodservCatGeneral[index_gen_art]['imagen'];
-            this.prodservCatInstruccion[index_art]["articulo_homologado_clasificacion"] = this.prodservCatGeneral[index_gen_art]['clasificacion'];
-            this.functionValidaXmlContentArticulos(num_lista);
+            inst_concept.articulo_homologado_token = token_articulo;
+            inst_concept.articulo_homologado_identificador = response.identificador;
+            inst_concept.articulo_homologado_logotipo = index_gen_art.imagen;
+            inst_concept.articulo_homologado_clasificacion = index_gen_art.clasificacion;
+            this.functionValidaXmlContentArticulos(inst_concept);
           }
 
           if (response.status == 'error') {
             let translate_response = this.translate.instant(response.message);
             //event.checked = false;
-            this.functionValidaXmlContentArticulos(num_lista);
+            this.functionValidaXmlContentArticulos(inst_concept);
             Swal.fire({
               position:'top-end',
               icon: 'warning',
@@ -644,133 +652,284 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
     }
   }
 
-  verConceptoINSTProductosSeries(num_lista:any){
-    let index_art = this.prodservCatInstruccion.findIndex((row:any) => row.num_lista == num_lista);
-    this.prodservCatInstruccion[index_art]["articulo_homologado_serie_view"] = this.prodservCatInstruccion[index_art]["articulo_homologado_serie_view"] == false ? true : false;
+  verConceptoINSTProductosSeries(inst_concept:any){
+    inst_concept.articulo_homologado_serie_view = !inst_concept.articulo_homologado_serie_view ? true : false;
   }
 
-  selectPrdserieXml(num_lista:any,serie_token:any){
-    let index_serie = this.seriesCatalogoTrue.findIndex((row:any) => row.serie_token == serie_token);
-    let index_art = this.prodservCatInstruccion.findIndex((row:any) => row.num_lista == num_lista);
-    this.prodservCatInstruccion[index_art]["articulo_homologado_serie_token"] = this.seriesCatalogoTrue[index_serie]["serie_token"];
-    this.prodservCatInstruccion[index_art]["articulo_homologado_serie_numero"] = this.seriesCatalogoTrue[index_serie]["serie_codigo"];
-    this.functionValidaXmlContentArticulos(num_lista);
+  selectPrdserieXml(inst_concept:any,serie_token:any){
+    let serie = this.seriesCatalogoTrue.find((row:any) => row.serie_token == serie_token);
+    inst_concept.articulo_homologado_serie_token = serie.serie_token;
+    inst_concept.articulo_homologado_serie_numero = serie.serie_codigo;
+    this.functionValidaXmlContentArticulos(inst_concept);
   }
 
-  verConceptoINSTProductosLote(num_lista:any){
-    let index_art = this.prodservCatInstruccion.findIndex((row:any) => row.num_lista == num_lista);
-    this.prodservCatInstruccion[index_art]["articulo_homologado_lote_view"] = this.prodservCatInstruccion[index_art]["articulo_homologado_lote_view"] == false ? true : false;
+  verConceptoINSTProductosLote(inst_concept:any){
+    inst_concept.articulo_homologado_lote_view = !inst_concept.articulo_homologado_lote_view ? true : false;
   }
 
-  selectPrdLoteXml(num_lista:any,token_lote:any){
-    let index_lote = this.listLotesTrue.findIndex((row:any) => row.token_lote == token_lote);
-    let index_art = this.prodservCatInstruccion.findIndex((row:any) => row.num_lista == num_lista);
-    this.prodservCatInstruccion[index_art]["articulo_homologado_lote_token"] = this.listLotesTrue[index_lote]["token_lote"];
-    this.prodservCatInstruccion[index_art]["articulo_homologado_lote_numero"] = this.listLotesTrue[index_lote]["numero_lote"];
-    this.functionValidaXmlContentArticulos(num_lista);
+  selectPrdLoteXml(inst_concept:any,token_lote:any){
+    let lote = this.listLotesTrue.find((row:any) => row.token_lote == token_lote);
+    inst_concept.articulo_homologado_lote_token = lote.token_lote;
+    inst_concept.articulo_homologado_lote_numero = lote.numero_lote;
+    this.functionValidaXmlContentArticulos(inst_concept);
   }
 
-  verConceptoINSTProductosPedimentoAduanal(num_lista:any){
-    let index_art = this.prodservCatInstruccion.findIndex((row:any) => row.num_lista == num_lista);
-    this.prodservCatInstruccion[index_art]["articulo_homologado_pedimento_view"] = this.prodservCatInstruccion[index_art]["articulo_homologado_pedimento_view"] == false ? true : false;
+  verConceptoINSTProductosPedimentoAduanal(inst_concept:any){
+    inst_concept.articulo_homologado_pedimento_view = !inst_concept.articulo_homologado_pedimento_view ? true : false;
   }
 
-  selectPrdPedimentoXml(num_lista:any,token_pedimento:any){
-    let index_pad = this.listaPedimentosTrue.findIndex((row:any) => row.token_pedimento == token_pedimento);
-    let index_art = this.prodservCatInstruccion.findIndex((row:any) => row.num_lista == num_lista);
-    this.prodservCatInstruccion[index_art]["articulo_homologado_pedimento_token"] = this.listaPedimentosTrue[index_pad]["token_pedimento"];
-    this.prodservCatInstruccion[index_art]["articulo_homologado_pedimento_numero"] = this.listaPedimentosTrue[index_pad]["numero_pedimento"];
-    this.functionValidaXmlContentArticulos(num_lista);
+  selectPrdPedimentoXml(inst_concept:any,token_pedimento:any){
+    let pad = this.listaPedimentosTrue.find((row:any) => row.token_pedimento == token_pedimento);
+    inst_concept.articulo_homologado_pedimento_token = pad.token_pedimento;
+    inst_concept.articulo_homologado_pedimento_numero = pad.numero_pedimento;
+    this.functionValidaXmlContentArticulos(inst_concept);
   }
 
-  verConceptoINSTUsoActivo(num_lista:any){
-    let index_art = this.prodservCatInstruccion.findIndex((row:any) => row.num_lista == num_lista);
-    this.prodservCatInstruccion[index_art]["articulo_homologado_view_uso"] = this.prodservCatInstruccion[index_art]["articulo_homologado_view_uso"] == false ? true : false;
+  verConceptoINSTUsoActivo(inst_concept:any){
+    inst_concept.articulo_homologado_view_uso = !inst_concept.articulo_homologado_view_uso ? true : false;
   }
 
-  selectUsoArticuloXml(event:any,num_lista:any){
-    let index_art = this.prodservCatInstruccion.findIndex((row:any) => row.num_lista == num_lista);
-    this.prodservCatInstruccion[index_art]["articulo_homologado_uso"] = event.value != '' ? event.value : '';
-    this.functionValidaXmlContentArticulos(num_lista);
+  selectUsoArticuloXml(event:any,inst_concept:any){
+    inst_concept.articulo_homologado_uso = event.value != '' ? event.value : '';
+    this.functionValidaXmlContentArticulos(inst_concept);
   }
 
-  verConceptoINSTActivosLista(num_lista:any){
-    let index_art = this.prodservCatInstruccion.findIndex((row:any) => row.num_lista == num_lista);
-    console.log(this.prodservCatInstruccion[index_art]["articulo_homologado_identificador"]);
-    this.prodservCatInstruccion[index_art]["articulo_homologado_view_activos"] = this.prodservCatInstruccion[index_art]["articulo_homologado_view_activos"] == false ? true : false;
+  verConceptoINSTActivosLista(inst_concept:any){
+    console.log(inst_concept.articulo_homologado_identificador);
+    inst_concept.articulo_homologado_view_activos = !inst_concept.articulo_homologado_view_activos ? true : false;
   }
 
-  selectActivoXml(num_lista:any,token_activo:any){
-    let index_art = this.prodservCatInstruccion.findIndex((row:any) => row.num_lista == num_lista);
-    console.log(this.prodservCatInstruccion[index_art]["articulo_homologado_identificador"]); 
-    this.prodservCatInstruccion[index_art]["articulo_homologado_activoFijo"] = this.prodservCatInstruccion[index_art]["articulo_homologado_uso"] == 'activo_fijo' ? token_activo : '';
-    this.prodservCatInstruccion[index_art]["articulo_homologado_activoIntangible"] = this.prodservCatInstruccion[index_art]["articulo_homologado_uso"] == 'activo_intangible' ? token_activo : '';
-    this.functionValidaXmlContentArticulos(num_lista);
+  //selectActivoXml(inst_concept:any,token_activo:any){
+  //  console.log(inst_concept.articulo_homologado_identificador); 
+  //  inst_concept.articulo_homologado_activoFijo = inst_concept.articulo_homologado_uso == 'activo_fijo' ? token_activo : '';
+  //  inst_concept.articulo_homologado_activoIntangible = inst_concept.articulo_homologado_uso == 'activo_intangible' ? token_activo : '';
+  //  this.functionValidaXmlContentArticulos(inst_concept);
+  //}
+
+  //fijos
+  selectActivoXmlFijo(row_cfdi_concept: any, token_activo: any) {
+    if (row_cfdi_concept.temp_activo_fijo === token_activo) {
+      row_cfdi_concept.temp_activo_fijo = '';
+      return;
+    }
+
+    row_cfdi_concept.temp_activo_fijo = token_activo;
+
+    this.expandRowsActivoFijo = { [token_activo]: true };
+    console.log(row_cfdi_concept);
+    if (!row_cfdi_concept) return;
   }
 
-  selectProrrateoCompra(num_lista:any,event:any){
-    let index_art = this.prodservCatInstruccion.findIndex((row:any) => row.num_lista == num_lista);
-    this.prodservCatInstruccion[index_art]["articulo_homologado_prorratea"] = event.checked;
+  artActivoFijoValidar(row_cfdi_concept: any): Boolean {
+    return row_cfdi_concept.temp_activo_fijo != '';
+  }
+
+  artActivoFijoCancelar(row_cfdi_concept: any) {
+    row_cfdi_concept.articulo_homologado_activoFijo = "";
+    row_cfdi_concept.temp_activo_fijo = "";
+    row_cfdi_concept.articulo_homologado_view_activos = false;
+  }
+
+  guardartActivoFijo(row_cfdi_concept: any) {
+    row_cfdi_concept.articulo_homologado_activoFijo = row_cfdi_concept.articulo_homologado_uso == 'activo_fijo' ? row_cfdi_concept.temp_activo_fijo : '';
+    row_cfdi_concept.temp_activo_fijo = "";
+    row_cfdi_concept.articulo_homologado_view_activos = false;
+    this.functionValidaXmlContentArticulos(row_cfdi_concept);
+  }
+
+  selectActivoXmlDiferido(event:any,row_man_concept:any, token_activo: any) {
+    if (row_man_concept.temp_activo_diferido === token_activo) {
+      row_man_concept.temp_activo_diferido = '';
+      row_man_concept.temp_activo_diferido_foliado = [];
+      return;
+    }
+
+    row_man_concept.temp_activo_diferido = token_activo;
+
+    this.expandRowsActivoDiferido = { [token_activo]: true };
+
+    console.log(row_man_concept);
+
+    if (!row_man_concept) return;
+    
+    for (let i = 0; i < parseInt(row_man_concept.Cantidad); i++) {
+      row_man_concept.temp_activo_diferido_foliado.push({
+        activo_lista: i + 1,
+
+        id_select_cont: 'amort_cont_periodo'+(i + 1),
+        amort_contable_periodo: '',
+        amort_contable_tiempo: '',
+        amort_contable_fecha_apartir: '', 
+        amort_contable_observaciones: '',
+        
+        id_select_fisc: 'amort_fisc_periodo'+(i + 1),
+        amort_fiscal_periodo: '',
+        amort_fiscal_tiempo: '',
+        amort_fiscal_fecha_apartir: '',
+        amort_fiscal_observaciones: '',
+      });
+    }
+    console.log(row_man_concept.temp_activo_diferido_foliado);
+  }
+
+  isActivoSeleccionado(conceptList: any, filaActual: any): boolean {
+    const tokenSeleccionado = conceptList.articulo_homologado_activoIntangible != filaActual.token_act_intang && conceptList.temp_activo_diferido != filaActual.token_act_intang;
+    return tokenSeleccionado;
+  }
+
+  keyupACTDFoliadoAmortContablePeriodo(clave:any, afoli: any, row_man_concept:any) {
+    var amort_cont_periodo = document.getElementById(afoli.id_select_cont);
+    let dcperiod = this.amortizacion_periodos.find((row:any) => clave != '' && row.clave === clave);
+    const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
+    afoli.amort_contable_periodo = validacion ? clave : "";
+    validacion ? this.validator.correctoSelectBrowser(amort_cont_periodo) : this.validator.errorSelectBrowser(amort_cont_periodo);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
+  }
+
+  keyupACTDFoliadoAmortContableTiempo(event: any, afoli: any, row_man_concept:any) {
+    const validacion = event.value != "" && this.validator.filtroNum(event.value) && afoli;
+    afoli.amort_contable_tiempo = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
+  }
+
+  keyupACTDFoliadoAmortContableFechaAPartir(event: any, afoli: any, row_man_concept:any) {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value) && afoli;
+    afoli.amort_contable_fecha_apartir = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
+  }
+
+  keyupACTDFoliadoAmortContableObservaciones(event: any, afoli: any, row_man_concept:any) {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && afoli;
+    afoli.amort_contable_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
+  }
+
+  keyupACTDFoliadoAmortFiscalPeriodo(clave:any, afoli: any, row_man_concept:any) {
+    var amort_fisc_periodo = document.getElementById(afoli.id_select_fisc);
+    let dcperiod = this.amortizacion_periodos.find((row:any) => clave != '' && row.clave === clave);
+    const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
+    afoli.amort_fiscal_periodo = validacion ? clave : "";
+    validacion ? this.validator.correctoSelectBrowser(amort_fisc_periodo) : this.validator.errorSelectBrowser(amort_fisc_periodo);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
+  }
+
+  keyupACTDFoliadoAmortFiscalTiempo(event: any, afoli: any, row_man_concept:any) {
+    const validacion = event.value != "" && this.validator.filtroNum(event.value) && afoli;
+    afoli.amort_fiscal_tiempo = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
+  }
+
+  keyupACTDFoliadoAmortFiscalFechaAPartir(event: any, afoli: any, row_man_concept:any) {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value) && afoli;
+    afoli.amort_fiscal_fecha_apartir = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
+  }
+
+  keyupACTDFoliadoAmortFiscalObservaciones(event: any, afoli: any, row_man_concept:any) {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && afoli;
+    afoli.amort_fiscal_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(row_man_concept.temp_activo_diferido_foliado);
+  }
+
+  artActivoDiferidoValidar(row_man_concept:any): Boolean {
+    const actfol = row_man_concept.temp_activo_diferido_foliado.filter((fol: any) =>
+      fol.amort_contable_periodo != '' &&
+      fol.amort_contable_tiempo != '' &&
+      fol.amort_contable_fecha_apartir != '' &&
+      fol.amort_contable_observaciones != '' &&
+      fol.amort_fiscal_periodo != '' &&
+      fol.amort_fiscal_tiempo != '' &&
+      fol.amort_fiscal_fecha_apartir != '' &&
+      fol.amort_fiscal_observaciones != ''
+    );
+    return row_man_concept.temp_activo_diferido != '' && row_man_concept.temp_activo_diferido_foliado.length == row_man_concept.Cantidad && actfol.length == Number(row_man_concept.Cantidad);
+  }
+
+  artActivoDiferidoCancelar(row_man_concept:any) {
+    row_man_concept.articulo_homologado_activoIntangible = "";
+    row_man_concept.temp_activo_diferido = "";
+    row_man_concept.articulo_homologado_view_activos = false;
+  }
+
+  guardartActivoDiferido(row_man_concept:any) {
+    row_man_concept.articulo_homologado_activoIntangible = row_man_concept.articulo_homologado_uso == 'activo_intangible' ? row_man_concept.temp_activo_diferido : '';
+    if (row_man_concept.articulo_homologado_uso == 'activo_fijo') {
+      row_man_concept.articulo_homologado_activo_diferido_foliado = [...row_man_concept.temp_activo_diferido_foliado];
+    }
+    row_man_concept.temp_activo_diferido = "";
+    row_man_concept.temp_activo_diferido_foliado = [];
+    row_man_concept.articulo_homologado_view_activos = false;
+    this.functionValidaXmlContentArticulos(row_man_concept);
+  }
+
+  selectProrrateoCompra(inst_concept:any,event:any){
+    inst_concept.articulo_homologado_prorratea = event.checked;
   }
 
   validarGeneralArticulo(concepto:any){
-    if (!concepto['articulo_homologado_clasificacion'] || !concepto['Importe'] || !concepto['articulo_homologado_token'] || !concepto['articulo_homologado_identificador']) {
+    if (!concepto.articulo_homologado_clasificacion || !concepto.Importe || !concepto.articulo_homologado_token || !concepto.articulo_homologado_identificador) {
       //throw new Error('Faltan datos obligatorios en el concepto.');
       this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos obligatorios en el concepto.'});
       return false;
     }
 
-    if (!concepto['articulo_homologado_serie_bool'] && !concepto['articulo_homologado_lote_bool'] && !concepto['articulo_homologado_pedimento_bool'] && !concepto['articulo_homologado_uso']) {
+    if (!concepto.articulo_homologado_serie_bool && !concepto.articulo_homologado_lote_bool && !concepto.articulo_homologado_pedimento_bool && !concepto.articulo_homologado_uso) {
       //throw new Error('Faltan datos obligatorios en el concepto.');
       this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos obligatorios en el uso del producto.'});
       return false;
     }
 
-    if (concepto['articulo_homologado_identificador'] === 'Producto') {
-      if (concepto['articulo_homologado_serie_bool'] && !concepto['articulo_homologado_serie_token']) {
+    if (concepto.articulo_homologado_identificador === 'Producto') {
+      if (concepto.articulo_homologado_serie_bool && !concepto.articulo_homologado_serie_token) {
         //throw new Error('Falta información de serie.');
         this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Falta información de serie.'});
         return false;
       }
-      if (concepto['articulo_homologado_lote_bool'] && !concepto['articulo_homologado_lote_token']) {
+      if (concepto.articulo_homologado_lote_bool && !concepto.articulo_homologado_lote_token) {
         //throw new Error('Falta información de lote.');
         this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Falta información de lote.'});
         return false;
       }
-      if (concepto['articulo_homologado_pedimento_bool'] && !concepto['articulo_homologado_pedimento_token']) {
+      if (concepto.articulo_homologado_pedimento_bool && !concepto.articulo_homologado_pedimento_token) {
         //throw new Error('Falta información de pedimento.');
         this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Falta información de pedimento.'});
         return false;
       }
 
-      if (!concepto['articulo_homologado_uso']) {
+      if (!concepto.articulo_homologado_uso) {
         //throw new Error('Faltan datos obligatorios en el concepto.');
         this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos obligatorios en el uso del producto.'});
         return false;
       }
 
-      if (concepto["articulo_homologado_uso"] === 'activo_fijo' && !concepto['articulo_homologado_activoFijo']) {
+      if (concepto["articulo_homologado_uso"] === 'activo_fijo' && !concepto.articulo_homologado_activoFijo) {
         //throw new Error('Falta información de activo fijo.');
         this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Falta información de activo fijo.'});
         return false;
       }
 
-      if (concepto['articulo_homologado_uso'] === 'activo_intangible' && !concepto['articulo_homologado_activoIntangible']) {
+      if (concepto.articulo_homologado_uso === 'activo_intangible' && !concepto.articulo_homologado_activoIntangible) {
         //throw new Error('Falta información de activo intangible.');
         this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Falta información de activo intangible.'});
         return false;
       } 
 
       return true;
-    } else if (concepto['articulo_homologado_identificador'] === 'Servicio') {
+    } else if (concepto.articulo_homologado_identificador === 'Servicio') {
 
-      if (!concepto['articulo_homologado_uso']) {
+      if (!concepto.articulo_homologado_uso) {
         //throw new Error('Faltan datos obligatorios en el concepto.');
         this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos obligatorios en el uso del servicio.'});
         return false;
       }
 
-      if (concepto['articulo_homologado_uso'] === 'activo_intangible' && !concepto['articulo_homologado_activoIntangible']) {
+      if (concepto.articulo_homologado_uso === 'activo_intangible' && !concepto.articulo_homologado_activoIntangible) {
         //throw new Error('Falta información de activo intangible.');
         this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Falta información de activo intangible.'});
         return false;
@@ -783,14 +942,12 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
     }
   }
 
-  functionValidaXmlContentArticulos(num_lista:any){
+  functionValidaXmlContentArticulos(inst_concept:any){
     try {
-      let index_art = this.prodservCatInstruccion.findIndex((row:any) => row.num_lista == num_lista);
-      const concepto = this.prodservCatInstruccion[index_art];
-      var result_validacion:any = this.validarGeneralArticulo(concepto);
+      var result_validacion:any = this.validarGeneralArticulo(inst_concept);
       console.log(result_validacion);
       this.validateArticulosSelected = result_validacion;
-      concepto["activa_desglose"] = result_validacion;
+      inst_concept.activa_desglose = result_validacion;
     } catch (error:any) {
       this.validateArticulosSelected = false;
       //console.error('Error en la validación de conceptos:', error.message);

@@ -996,7 +996,6 @@
                                                 <ng-template #header>
                                                   <tr>
                                                     <th rowspan="2" class="ultimo"></th>
-                                                    <!--<th rowspan="2" class="ultimo"></th>-->
                                                     <th rowspan="2" pSortableColumn="folio_activo">Folio&nbsp;<p-sortIcon field="folio_activo" /></th>
                                                     <th rowspan="2" pSortableColumn="categoria">Categoria&nbsp;<p-sortIcon field="categoria" /></th>
                                                     <th colspan="4">Depreciaci&oacute;n contable&nbsp;</th>
@@ -1038,7 +1037,7 @@
                                                 </ng-template>
                                                 <ng-template pTemplate="emptymessage">
                                                   <tr>
-                                                    <td colspan="11" class="text-center py-4">
+                                                    <td colspan="12" class="text-center py-4">
                                                       <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                                                       <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                                                         {{'no_rows' | translate}}
@@ -1172,7 +1171,7 @@
                                                 </ng-template>
                                                 <ng-template #expandedrow let-actf let-a="rowIndex">
                                                   <tr>
-                                                    <td colspan="13">
+                                                    <td colspan="14">
                                                       <p-table #impTrasCat [value]="conceptList.temp_activo_diferido_foliado" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
                                                        [globalFilterFields]="['activo_folio_unico','activo_serie','activo_otros','activo_observaciones']">
                                                         <ng-template #caption>
@@ -1185,18 +1184,60 @@
                                                         </ng-template>
                                                         <ng-template #header>
                                                           <tr>
-                                                            <th class="ultimo" pSortableColumn="activo_lista">No.&nbsp;<p-sortIcon field="activo_lista"/></th>
-                                                            <th pSortableColumn="activo_serie">Serie&nbsp;<p-sortIcon field="activo_serie"/></th>
-                                                            <th pSortableColumn="activo_otros">Otros&nbsp;<p-sortIcon field="activo_otros"/></th>
-                                                            <th pSortableColumn="activo_observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="activo_observaciones"/></th>
+                                                            <th rowspan="2" class="ultimo" pSortableColumn="activo_lista">No.&nbsp;<p-sortIcon field="activo_lista"/></th>
+                                                            <th colspan="4">Amortizaci&oacute;n contable&nbsp;</th>
+                                                            <th colspan="4">Amortizaci&oacute;n fiscal&nbsp;</th>
+                                                          </tr>
+                                                          <tr>
+                                                            <th pSortableColumn="amort_contable_periodo">Periodo&nbsp;<p-sortIcon field="amort_contable_periodo" /></th>
+                                                            <th pSortableColumn="amort_contable_tiempo">Tiempo de amortizaci&oacute;n&nbsp;<p-sortIcon field="amort_contable_tiempo" /></th>
+                                                            <th pSortableColumn="amort_contable_fecha_apartir">Comienza&nbsp;<p-sortIcon field="amort_contable_fecha_apartir" /></th>
+                                                            <th pSortableColumn="amort_contable_observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="amort_contable_observaciones" /></th>
+                                            
+                                                            <th pSortableColumn="amort_fiscal_periodo">Periodo&nbsp;<p-sortIcon field="amort_fiscal_periodo" /></th>
+                                                            <th pSortableColumn="amort_fiscal_tiempo">Tiempo de amortizaci&oacute;n&nbsp;<p-sortIcon field="amort_fiscal_tiempo" /></th>
+                                                            <th pSortableColumn="amort_fiscal_fecha_apartir">Comienza&nbsp;<p-sortIcon field="amort_fiscal_fecha_apartir" /></th>
+                                                            <th pSortableColumn="amort_fiscal_observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="amort_fiscal_observaciones" /></th>
                                                           </tr>
                                                         </ng-template>
                                                         <ng-template #body let-afoli>
                                                           <tr>
                                                             <td class="ultimo">{{afoli.activo_lista}}</td>
-                                                            <td class="td_names_rfc" contenteditable="true" (blur)="keyupACTFFoliadoSerie($event.target,afoli,conceptList);" [textContent]="afoli.activo_serie"></td>
-                                                            <td class="td_names_rfc" contenteditable="true" (blur)="keyupACTFFoliadoOtros($event.target,afoli,conceptList);" [textContent]="afoli.activo_otros"></td>
-                                                            <td class="td_names_rfc" contenteditable="true" (blur)="keyupACTFFoliadoObservaciones($event.target,afoli,conceptList);" [textContent]="afoli.activo_observaciones"></td>
+                                                            <td>
+                                                              <!--<input id="amort_cont_periodo" name="amort_cont_periodo" type="text" class="validate" (keyup)="keyupACTDFoliadoAmortContablePeriodo($event.target,afoli,conceptList);" required>-->
+                                                              <div class="col-12 input-group">
+                                                                <p-select [options]="amortizacion_periodos" [id]="afoli.id_select_cont" name="amort_cont_periodo" optionLabel="valor" [filter]="true" filterBy="valor" optionValue="clave"
+                                                                  appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="keyupACTDFoliadoAmortContablePeriodo($event.value,afoli,conceptList);">
+                                                                  <ng-template #selectedItem let-selectedOption>
+                                                                    <div class="flex items-center gap-2"><div>{{selectedOption.valor}}</div></div>
+                                                                  </ng-template>
+                                                                  <ng-template let-dep #item>
+                                                                    <div class="flex items-center gap-2"><div>{{dep.valor}}</div></div>
+                                                                  </ng-template>
+                                                                </p-select>
+                                                              </div>
+                                                            </td>
+                                                            <td><input id="amort_cont_tiempo" name="amort_cont_tiempo" type="number" class="validate" (keyup)="keyupACTDFoliadoAmortContableTiempo($event.target,afoli,conceptList);" required></td>
+                                                            <td><input id="amort_cont_apartir" name="amort_cont_apartir" type="date" class="validate" (change)="keyupACTDFoliadoAmortContableFechaAPartir($event.target,afoli,conceptList);" required></td>
+                                                            <td><input id="amort_cont_observ" name="amort_cont_observ" type="text" class="validate" (keyup)="keyupACTDFoliadoAmortContableObservaciones($event.target,afoli,conceptList);" required></td>
+              
+                                                            <td>
+                                                              <!--<input id="amort_fisc_periodo" name="amort_fisc_periodo" type="text" class="validate" (keyup)="keyupACTDFoliadoAmortFiscalPeriodo($event.target,afoli,conceptList);" required>-->
+                                                              <div class="col-12 input-group">
+                                                                <p-select [options]="amortizacion_periodos" [id]="afoli.id_select_fisc" name="amort_fisc_periodo" optionLabel="valor" [filter]="true" filterBy="valor" optionValue="clave"
+                                                                  appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="keyupACTDFoliadoAmortFiscalPeriodo($event.value,afoli,conceptList);">
+                                                                  <ng-template #selectedItem let-selectedOption>
+                                                                    <div class="flex items-center gap-2"><div>{{selectedOption.valor}}</div></div>
+                                                                  </ng-template>
+                                                                  <ng-template let-dep #item>
+                                                                    <div class="flex items-center gap-2"><div>{{dep.valor}}</div></div>
+                                                                  </ng-template>
+                                                                </p-select>
+                                                              </div>
+                                                            </td>
+                                                            <td><input id="amort_fisc_tiempo" name="amort_fisc_tiempo" type="number" class="validate" (keyup)="keyupACTDFoliadoAmortFiscalTiempo($event.target,afoli,conceptList);" required></td>
+                                                            <td><input id="amort_fisc_apartir" name="amort_fisc_apartir" type="date" class="validate" (change)="keyupACTDFoliadoAmortFiscalFechaAPartir($event.target,afoli,conceptList);" required></td>
+                                                            <td><input id="amort_fisc_observ" name="amort_fisc_observ" type="text" class="validate" (keyup)="keyupACTDFoliadoAmortFiscalObservaciones($event.target,afoli,conceptList);" required></td>
                                                           </tr>
                                                         </ng-template>
                                                         <ng-template pTemplate="emptymessage">
@@ -1218,7 +1259,7 @@
 
                                                 <ng-template pTemplate="emptymessage">
                                                   <tr>
-                                                    <td colspan="7" class="text-center py-4">
+                                                    <td colspan="14" class="text-center py-4">
                                                       <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                                                       <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                                                         {{'no_rows' | translate}}
