@@ -1707,7 +1707,6 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     console.log(row_cfdi_concept.temp_activo_diferido_foliado);
   }
 
-
   artActivoDiferidoValidar(row_cfdi_concept: any): Boolean {
     const actfol = row_cfdi_concept.temp_activo_diferido_foliado.filter((fol: any) => 
       fol.amort_contable_periodo != '' &&
