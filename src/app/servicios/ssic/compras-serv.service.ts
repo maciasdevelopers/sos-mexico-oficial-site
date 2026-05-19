@@ -88,7 +88,6 @@ export class ComprasServService {
   }
 
   getListaComprasPeriodicas(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
-    //let json = JSON.stringify({"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin});
     let data = {
       "periodo":filtro,
       "periodo_inicio":periodo_inicio,
@@ -115,13 +114,8 @@ export class ComprasServService {
   }
 
   listaServiciosCompras():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_compras_listaservicioscomp',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this._httpClient.post(this.url+'egresos_compras_listaservicioscomp',null)
+    .pipe(catchError(this.handlerError));
   }
 
   listaServiciosComprasProv(token_proveedor:any):Observable<any>{
@@ -135,19 +129,15 @@ export class ComprasServService {
     prov_relacionado_tiene_clave:any,
     prov_relacionado_clave:any
   ):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "tokenProveedor":tokenProveedor,
       "token_articulo":token_articulo,
       "identificador":identificador,
       "prov_relacionado_registrar":prov_relacionado_registrar,
       "prov_relacionado_tiene_clave":prov_relacionado_tiene_clave,
       "prov_relacionado_clave":prov_relacionado_clave
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_compras_registra_clave_articulo_prv',parametros, {headers: headers}).pipe(
+    };
+    return this._httpClient.post(this.url+'egresos_compras_registra_clave_articulo_prv',data).pipe(
       catchError(this.handlerError));
   }
 
@@ -172,12 +162,9 @@ export class ComprasServService {
   }
 
   verificaArticulo(token_articulo:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_articulo":token_articulo});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_compras_consultarticulocompra',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError));
+    let data = {"token_articulo":token_articulo};
+    return this._httpClient.post(this.url+'egresos_compras_consultarticulocompra',data)
+    .pipe(catchError(this.handlerError));
   }
 
   folioCompra():Observable<any>{
@@ -202,12 +189,9 @@ export class ComprasServService {
     compra_contado_credito:any,
     anticipo_aplicado:any,
     classRecibeArtPago:any,
-    //pagoTesoreriaCaja:any,
-    //datosCajaToken:any,
     compra_fecha_recepcion_activo:any,
     tipoLugarRecepcion:any,
     tknLugarRecepcion:any,
-
     imagenEvidenciaXMl:File,
     imagenEvidenciaPdf:File,
     imagenEvidenciaVerificacion:File,
@@ -216,42 +200,35 @@ export class ComprasServService {
     pagar:any):Observable<any>{
     const formdataCompra = new FormData();
     console.log(cfdi_conceptos);
+
+    formdataCompra.append("fecha_contabilizacion",fecha_contabilizacion);
+    formdataCompra.append("fecha_vencimiento",fecha_vencimiento);
+    formdataCompra.append("total",compra_total);
+    formdataCompra.append("token_proveedor",tokenProveedor);
+    formdataCompra.append("compra_contado_credito",compra_contado_credito);
+    formdataCompra.append("anticipo_aplicado",anticipo_aplicado);
+    formdataCompra.append("classRecibeArtPago",classRecibeArtPago);
+    formdataCompra.append("tentativa_recepcion_activo",compra_fecha_recepcion_activo);
+    formdataCompra.append("tipoLugarEntrega",tipoLugarRecepcion);
+    formdataCompra.append("tknLugarRecepcion",tknLugarRecepcion);
+    formdataCompra.append("compra_observaciones",compra_observaciones);
+    formdataCompra.append("pagar",pagar);
+    
+    formdataCompra.append("cfdi_comprobante",JSON.stringify(cfdi_comprobante)); 
+    formdataCompra.append("cfdi_relacionados",JSON.stringify(cfdi_relacionados)); 
+    formdataCompra.append("cfdi_emisor",JSON.stringify(cfdi_emisor));
+    formdataCompra.append("cfdi_receptor",JSON.stringify(cfdi_receptor));  
+    formdataCompra.append("cfdi_conceptos",JSON.stringify(cfdi_conceptos));
+    formdataCompra.append("cfdi_impuestos_retenidos",JSON.stringify(cfdi_impuestos_retenidos));
+    formdataCompra.append("cfdi_impuestos_trasladados",JSON.stringify(cfdi_impuestos_trasladados));
+    formdataCompra.append("cfdi_complemento",JSON.stringify(cfdi_complemento));
+
     imagenEvidenciaXMl ? formdataCompra.append('imagenEvidenciaXMl',imagenEvidenciaXMl,imagenEvidenciaXMl.name) : formdataCompra.append('imagenEvidenciaXMl','');
     imagenEvidenciaPdf ? formdataCompra.append('imagenEvidenciaPdf',imagenEvidenciaPdf,imagenEvidenciaPdf.name) : formdataCompra.append('imagenEvidenciaPdf','');
     imagenEvidenciaVerificacion ? formdataCompra.append('imagenEvidenciaVerificacion',imagenEvidenciaVerificacion,imagenEvidenciaVerificacion.name) : formdataCompra.append('imagenEvidenciaVerificacion','');
     for (var i = 0; i < compra_anexos.length; i++) {
       formdataCompra.append("compra_anexos[]", compra_anexos[i]);
     }
-
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "fecha_contabilizacion":fecha_contabilizacion,
-      "fecha_vencimiento":fecha_vencimiento,
-      "cfdi_comprobante":cfdi_comprobante, 
-      "total":compra_total,
-      "cfdi_relacionados":cfdi_relacionados, 
-      "cfdi_emisor":cfdi_emisor,
-      "token_proveedor":tokenProveedor,
-      "cfdi_receptor":cfdi_receptor,  
-      "cfdi_conceptos":cfdi_conceptos,
-      "cfdi_impuestos_retenidos":cfdi_impuestos_retenidos,
-      "cfdi_impuestos_trasladados":cfdi_impuestos_trasladados,
-      "cfdi_complemento":cfdi_complemento,
-      "compra_contado_credito":compra_contado_credito,
-      "anticipo_aplicado":anticipo_aplicado,
-      "classRecibeArtPago":classRecibeArtPago,
-      "tentativa_recepcion_activo":compra_fecha_recepcion_activo,
-      "tipoLugarEntrega":tipoLugarRecepcion,
-      "tknLugarRecepcion":tknLugarRecepcion,
-      "compra_observaciones":compra_observaciones,
-      "pagar":pagar,
-      //"pagoTesoreriaCaja":pagoTesoreriaCaja,
-      //"datosCajaToken":datosCajaToken,
-    });
-
-    console.log(json)
-    formdataCompra.append('json',json);
-    //console.log(uuid_anticipo);
 
     return this._httpClient.post(this.url+'egresos_compras_registracompraByCFDI',formdataCompra).pipe(
       catchError(this.handlerError)
@@ -337,7 +314,7 @@ export class ComprasServService {
     fecha_contabilizacion:any,
     fecha_vencimiento:any,
     tokenProveedor:any,
-    token_moneda:any,
+    compra_moneda:any,
     tipoDeCambio:any,
     arrayDesgloceCompra:any,
     compra_total:any,
@@ -349,31 +326,29 @@ export class ComprasServService {
     aplica_recepcion_facturas:any,
     compra_observaciones:any,
     compra_anexos:any,
-    pagar:any):Observable<any>{
+    pagar:any
+  ):Observable<any>{
     const formdataCompra = new FormData();
+
+    formdataCompra.append("fecha_contabilizacion",fecha_contabilizacion);
+    formdataCompra.append("fecha_vencimiento",fecha_vencimiento);
+    formdataCompra.append("token_proveedor",tokenProveedor);
+    formdataCompra.append("compra_moneda",compra_moneda);
+    formdataCompra.append("tipoDeCambio",tipoDeCambio);
+    formdataCompra.append("compra_conceptos",JSON.stringify(arrayDesgloceCompra));
+    formdataCompra.append("total",compra_total);
+    formdataCompra.append("compra_contado_credito",compra_contado_credito);
+    formdataCompra.append("classRecibeArtPago",classRecibeArtPago ? 'true' : 'false');
+    formdataCompra.append("tipoLugarEntrega",tipoLugarRecepcion);
+    formdataCompra.append("tknLugarRecepcion",tknLugarRecepcion);
+    formdataCompra.append("anticipo_aplicado",anticipo_aplicado);
+    formdataCompra.append("aplica_recepcion_facturas",aplica_recepcion_facturas);
+    formdataCompra.append("compra_observaciones",compra_observaciones);
+    formdataCompra.append("pagar",pagar);
+
     for (var i = 0; i < compra_anexos.length; i++) {
       formdataCompra.append("compra_anexos[]", compra_anexos[i]);
     }
-    let json = JSON.stringify(        {
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "fecha_contabilizacion":fecha_contabilizacion,
-      "fecha_vencimiento":fecha_vencimiento,
-      "token_proveedor":tokenProveedor,
-      "token_moneda":token_moneda,
-      "tipoDeCambio":tipoDeCambio,
-      "compra_conceptos":arrayDesgloceCompra,
-      "total":compra_total,
-      "compra_contado_credito":compra_contado_credito,
-      "classRecibeArtPago":classRecibeArtPago,
-      "tipoLugarEntrega":tipoLugarRecepcion,
-      "tknLugarRecepcion":tknLugarRecepcion,
-      "anticipo_aplicado":anticipo_aplicado,
-      "aplica_recepcion_facturas":aplica_recepcion_facturas,
-      "compra_observaciones":compra_observaciones,
-      "pagar":pagar,
-    });
-    console.log(json);
-    formdataCompra.append('json',json);
     return this._httpClient.post(this.url+'egresos_compras_registracompraByARTICULOS',formdataCompra).pipe(
       catchError(this.handlerError)
     ); // enviar las peticiones ajax

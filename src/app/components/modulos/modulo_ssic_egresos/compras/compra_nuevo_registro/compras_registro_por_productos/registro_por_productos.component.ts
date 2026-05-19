@@ -168,11 +168,9 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   @ViewChild('formRegistroPedAduanal') formPedAduanalReg!: NgForm;
   //activos
   amortizacion_periodos:any = [];
-  public articulo_uso_interno: string = "";
-  public articulo_uso_fiscal: string = "";
+  //public articulo_uso_interno: string = "";
+  //public articulo_uso_fiscal: string = "";
   //activos
-  public articulo_activo: string = "";
-  public articulo_act_info: string = "";
   listActivosFijos: any = [];
   rangoPeriodoFijosActivos: Date[] | undefined;
   indicadorFijosActivos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
@@ -248,7 +246,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     this.listaLotesTrue();
     this.pedimentosTrueList();
     this.ver_activos_fijos_true('hoy');
-    this.listar_activos_intang_true();
+    this.ver_activos_intang_true('hoy');
     this.function_permisos();
     this.proveedoresLista();
     this.monedasCatalogoApi();
@@ -348,14 +346,16 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       "articulo_homologado_pedimento_numero": "",
       //Articulo a homologar uso
       "articulo_homologado_view_uso": false,
+      "temp_articulo_uso": "",
       "articulo_homologado_uso": "",
+      "temp_articulo_efecto_fiscal": "",
       "articulo_homologado_efecto_fiscal": "",
       //Articulo a homologar uso
       "articulo_homologado_view_activos": false,
       "temp_activo_fijo": "",
       "articulo_homologado_activoFijo": "",
       "temp_activo_diferido": "",
-      "articulo_homologado_activoIntangible": "",
+      "articulo_homologado_activoDiferido": "",
       "temp_activo_diferido_foliado": [],
       "articulo_homologado_activo_diferido_foliado": [],
       "articulo_homologado_info": "",
@@ -1809,31 +1809,40 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
 
   verConceptoXMLUsoActivo(row_man_concept:any) {
     row_man_concept.articulo_homologado_view_uso = !row_man_concept.articulo_homologado_view_uso ? true : false;
-    this.articulo_uso_interno = row_man_concept.articulo_homologado_uso;
-    this.articulo_uso_fiscal = row_man_concept.articulo_homologado_efecto_fiscal;
+    row_man_concept.temp_articulo_uso = row_man_concept.articulo_homologado_uso;
+    row_man_concept.temp_articulo_efecto_fiscal = row_man_concept.articulo_homologado_efecto_fiscal;
   }
 
-  selectUsoArticuloXml(event: any) {
-    this.articulo_uso_interno = event.value != '' ? event.value : '';
+  selectUsoArticuloXml(event: any, row_cfdi_concept: any) {
+    console.log(event.value);
+    row_cfdi_concept.temp_articulo_uso = event.value != '' ? event.value : '';
+
+    if (event.value === 'activo_fijo' && this.listActivosFijos.length === 0) {
+      this.listar_activos_fijos_true();
+    } else if (event.value === 'activo_diferido' && this.listActivosIntangibles.length === 0) {
+      this.listar_activos_intang_true();
+    }
   }
 
-  selectEfectoFiscalUsoArticulo(event: any) {
-    this.articulo_uso_fiscal = event.value != '' ? event.value : '';
+  selectEfectoFiscalUsoArticulo(event: any,row_man_concept:any) {
+    row_man_concept.temp_articulo_efecto_fiscal = event.value != '' ? event.value : '';
   }
 
   artUsoActivoCancelar(row_man_concept:any) {
+    row_man_concept.temp_articulo_uso = "";
+    row_man_concept.temp_articulo_efecto_fiscal = "";
+    
     row_man_concept.articulo_homologado_uso = "";
-    this.articulo_uso_interno = "";
     row_man_concept.articulo_homologado_efecto_fiscal = "";
-    this.articulo_uso_fiscal = "";
     row_man_concept.articulo_homologado_view_uso = false;
   }
 
   guardartUsoActivo(row_man_concept:any) {
-    row_man_concept.articulo_homologado_uso = this.articulo_uso_interno;
-    this.articulo_uso_interno = "";
-    row_man_concept.articulo_homologado_efecto_fiscal = this.articulo_uso_fiscal;
-    this.articulo_uso_fiscal = "";
+    row_man_concept.articulo_homologado_uso = row_man_concept.temp_articulo_uso;
+    row_man_concept.articulo_homologado_efecto_fiscal = row_man_concept.temp_articulo_efecto_fiscal;
+
+    row_man_concept.temp_articulo_uso = "";
+    row_man_concept.temp_articulo_efecto_fiscal = "";
     row_man_concept.articulo_homologado_view_uso = false;
     this.functionValidaXmlContentArticulos(row_man_concept);
     console.log(row_man_concept);
@@ -1911,7 +1920,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   }
 
   isActivoSeleccionado(conceptList: any, filaActual: any): boolean {
-    const tokenSeleccionado = conceptList.articulo_homologado_activoIntangible != filaActual.token_act_intang && conceptList.temp_activo_diferido != filaActual.token_act_intang;
+    const tokenSeleccionado = conceptList.articulo_homologado_activoDiferido != filaActual.token_act_intang && conceptList.temp_activo_diferido != filaActual.token_act_intang;
     return tokenSeleccionado;
   }
 
@@ -1990,14 +1999,14 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   }
 
   artActivoDiferidoCancelar(row_man_concept:any) {
-    row_man_concept.articulo_homologado_activoIntangible = "";
+    row_man_concept.articulo_homologado_activoDiferido = "";
     row_man_concept.temp_activo_diferido = "";
     row_man_concept.articulo_homologado_view_activos = false;
   }
 
   guardartActivoDiferido(row_man_concept:any) {
-    row_man_concept.articulo_homologado_activoIntangible = row_man_concept.articulo_homologado_uso == 'activo_intangible' ? row_man_concept.temp_activo_diferido : '';
-    if (row_man_concept.articulo_homologado_uso == 'activo_fijo') {
+    row_man_concept.articulo_homologado_activoDiferido = row_man_concept.articulo_homologado_uso == 'activo_diferido' ? row_man_concept.temp_activo_diferido : '';
+    if (row_man_concept.articulo_homologado_uso == 'activo_diferido') {
       row_man_concept.articulo_homologado_activo_diferido_foliado = [...row_man_concept.temp_activo_diferido_foliado];
     }
     row_man_concept.temp_activo_diferido = "";
@@ -2066,7 +2075,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         return false;
       }
 
-      if (concepto.articulo_homologado_uso === 'activo_intangible' && !concepto.articulo_homologado_activoIntangible) {
+      if (concepto.articulo_homologado_uso === 'activo_diferido' && !concepto.articulo_homologado_activoDiferido) {
         //throw new Error('Falta información de activo intangible.');
         this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Falta información de activo intangible.' });
         return false;
@@ -2561,6 +2570,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     setTimeout(() => {
       this.mostrarSelectsCompra = true;
     });
+    this.dataCFDI_conceptos = [];
     //proceso de compra
     this.compra_contado_credito = 'contado';
 

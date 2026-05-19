@@ -872,7 +872,7 @@
                                       </div>
                                       @if (conceptList.articulo_homologado_identificador == 'ActivoFijo' || conceptList.articulo_homologado_identificador == 'ActivoDiferido') {
                                         <div class="form-check radio_check seleccion_uso_art">
-                                          <input class="form-check-input" type="radio" name="art_uso_interno" [value]="conceptList.articulo_homologado_identificador == 'ActivoFijo' ? 'activo_fijo' : 'activo_intangible'"
+                                          <input class="form-check-input" type="radio" name="art_uso_interno" [value]="conceptList.articulo_homologado_identificador == 'ActivoFijo' ? 'activo_fijo' : 'activo_diferido'"
                                             (click)="selectUsoArticuloXml($event.target,conceptList);">
                                           <label class="form-check-label" for="flexRadioDefault1">Activo fijo y/o intangible</label>
                                         </div>
@@ -938,12 +938,12 @@
                               </td>
                               <!--Activos-->
                               <td class="ultimo">
-                                @if (conceptList.articulo_homologado_uso == '' || (conceptList.articulo_homologado_uso != 'activo_intangible' && conceptList.articulo_homologado_uso != 'activo_fijo')) {
+                                @if (conceptList.articulo_homologado_uso == '' || (conceptList.articulo_homologado_uso != 'activo_diferido' && conceptList.articulo_homologado_uso != 'activo_fijo')) {
                                   {{'---'}}
-                                } @else if (conceptList.articulo_homologado_uso != '' && (conceptList.articulo_homologado_uso == 'activo_intangible' || conceptList.articulo_homologado_uso == 'activo_fijo')) {
-                                  <a class="btn" [ngClass]="conceptList.articulo_homologado_activoFijo == '' && conceptList.articulo_homologado_activoIntangible == '' ? 'bg-blue-600' : 'text-bg-success rounded-3'"
+                                } @else if (conceptList.articulo_homologado_uso != '' && (conceptList.articulo_homologado_uso == 'activo_diferido' || conceptList.articulo_homologado_uso == 'activo_fijo')) {
+                                  <a class="btn" [ngClass]="conceptList.articulo_homologado_activoFijo == '' && conceptList.articulo_homologado_activoDiferido == '' ? 'bg-blue-600' : 'text-bg-success rounded-3'"
                                     (click)="verConceptoXMLActivosLista(conceptList);">
-                                    <i class="fa-solid" [ngClass]="conceptList.articulo_homologado_activoFijo == '' && conceptList.articulo_homologado_activoIntangible == '' ? 'fa-info' : 'fa-check-double'"></i>
+                                    <i class="fa-solid" [ngClass]="conceptList.articulo_homologado_activoFijo == '' && conceptList.articulo_homologado_activoDiferido == '' ? 'fa-info' : 'fa-check-double'"></i>
                                   </a>
                                   <p-dialog [header]="conceptList.articulo_homologado_identificador == 'ActivoFijo' ? 'ACTIVOS FIJOS' : 'ACTIVOS INTANGIBLES'" [(visible)]="conceptList.articulo_homologado_view_activos" [style]="{ width: '50rem' }"
                                     [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
@@ -1082,7 +1082,7 @@
                                           <p-tabpanels>
                                             <p-tabpanel value="0">
                                               <p-table #intanActList [value]="listActivosIntangibles" [globalFilterFields]="['token_act_intang','folio_activo','categoria','tipo_amortizacion_desc','amort_contable','amort_fiscal','periodo_deprec']"
-                                                datakey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+                                                dataKey="num_act" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                                                 <ng-template #caption>
                                                   <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
                                                     <a class="btn btn_extend" [ngClass]="indicadorDiferidosActivos == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_activos_intang_true('hoy');">
@@ -1740,8 +1740,8 @@
             </div>
           </div>
           <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-4 col-xxl-4 input-group" [ngClass]="aplica_anticipo_a_proveedor != 'Sí' ? 'noneView' : ''">
-            <label for="fechaVencimientoCompra" class="activeInput">Anticipo aplicado:</label>
-            <input class="validate datepicker" id="fechaVencimientoCompra" name="fechaVencimientoCompra" type="number" (keyup)="redacta_anticipo_aplicado($event.target);">
+            <label for="compraAnticipoAplicado" class="activeInput">Anticipo aplicado:</label>
+            <input class="validate datepicker" id="compraAnticipoAplicado" name="compraAnticipoAplicado" type="number" (keyup)="redacta_anticipo_aplicado($event.target);">
           </div>
           <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-4 col-xxl-4 explain" [ngClass]="aplica_anticipo_a_proveedor != 'Sí' ? 'noneView' : ''" style="margin: 0;justify-content: flex-end;padding: 10px;">
             <h6 class="title">Anticipo restante:</h6>

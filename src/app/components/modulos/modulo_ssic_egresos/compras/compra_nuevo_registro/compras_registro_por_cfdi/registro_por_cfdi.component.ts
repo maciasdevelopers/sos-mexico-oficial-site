@@ -239,7 +239,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       'articulo_homologado_serie_view', 'articulo_homologado_serie_token', 'articulo_homologado_serie_numero', 'articulo_homologado_lote_bool', 'articulo_homologado_lote_view',
       'articulo_homologado_lote_token', 'articulo_homologado_lote_numero', 'articulo_homologado_pedimento_bool', 'articulo_homologado_pedimento_view', 'articulo_homologado_pedimento_token',
       'articulo_homologado_pedimento_numero', 'articulo_homologado_view_uso', 'articulo_homologado_uso', 'articulo_homologado_efecto_fiscal', 'articulo_homologado_view_activos',
-      'articulo_homologado_activoFijo', 'articulo_homologado_activoIntangible', 'articulo_homologado_prorratea', 'articulo_homologado_gastos_rel', 'articulo_homologado_periodicidad_view',
+      'articulo_homologado_activoFijo', 'articulo_homologado_activoDiferido', 'articulo_homologado_prorratea', 'articulo_homologado_gastos_rel', 'articulo_homologado_periodicidad_view',
       'articulo_homologado_periodicidadPc', 'articulo_homologado_iteracionPc', 'articulo_homologado_periodoDetIndPc', 'articulo_homologado_fechaFinPc', 'articulo_homologado_tipoImporteVi',
       'articulo_homologado_monedaVi', 'articulo_homologado_monedaDecimalesVi', 'articulo_homologado_importeMinVi', 'articulo_homologado_importeMaxVi', 'articulo_homologado_periodicidad_reg', 'activa_desglose'];
 
@@ -925,7 +925,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         articulo_homologado_activoFijo: "",
         //activos diferidos
         temp_activo_diferido: "",
-        articulo_homologado_activoIntangible: "",
+        articulo_homologado_activoDiferido: "",
         temp_activo_diferido_foliado: [],
         articulo_homologado_activo_diferido_foliado: [],
         //prorrateos
@@ -1542,7 +1542,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
 
     if (event.value === 'activo_fijo' && this.listActivosFijos.length === 0) {
       this.recargar_lista_activos();
-    } else if (event.value === 'activo_intangible' && this.listActivosIntangibles.length === 0) {
+    } else if (event.value === 'activo_diferido' && this.listActivosIntangibles.length === 0) {
       this.listar_activos_intang_true();
     }
   }
@@ -1643,7 +1643,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   }
 
   isActivoSeleccionado(conceptList: any, filaActual: any): boolean {
-    const tokenSeleccionado = conceptList.articulo_homologado_activoFijo != filaActual.token_act_fijos && conceptList.temp_activo_fijo != filaActual.token_act_fijos;
+    const tokenSeleccionado = conceptList.articulo_homologado_activoDiferido != filaActual.token_act_intang && conceptList.temp_activo_diferido != filaActual.token_act_intang;
     return tokenSeleccionado;
   }
 
@@ -1722,14 +1722,14 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   }
 
   artActivoDiferidoCancelar(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_activoIntangible = "";
+    row_cfdi_concept.articulo_homologado_activoDiferido = "";
     row_cfdi_concept.temp_activo_diferido = "";
     row_cfdi_concept.articulo_homologado_view_activos = false;
   }
 
   guardartActivoDiferido(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_homologado_activoIntangible = row_cfdi_concept.articulo_homologado_uso == 'activo_intangible' ? row_cfdi_concept.temp_activo_diferido : '';
-    if (row_cfdi_concept.articulo_homologado_uso == 'activo_fijo') {
+    row_cfdi_concept.articulo_homologado_activoDiferido = row_cfdi_concept.articulo_homologado_uso == 'activo_diferido' ? row_cfdi_concept.temp_activo_diferido : '';
+    if (row_cfdi_concept.articulo_homologado_uso == 'activo_diferido') {
       row_cfdi_concept.articulo_homologado_activo_diferido_foliado = [...row_cfdi_concept.temp_activo_diferido_foliado];
     }
     row_cfdi_concept.temp_activo_diferido = "";
@@ -1777,7 +1777,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         return false;
       }
 
-      if (concepto.articulo_homologado_uso === 'activo_intangible' && !concepto.articulo_homologado_activoIntangible) {
+      if (concepto.articulo_homologado_uso === 'activo_diferido' && !concepto.articulo_homologado_activoDiferido) {
         this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Falta información de activo intangible.' });
         return false;
       }
