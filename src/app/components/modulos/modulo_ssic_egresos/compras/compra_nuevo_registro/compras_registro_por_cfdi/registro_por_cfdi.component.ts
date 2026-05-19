@@ -155,7 +155,6 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   rangoPeriodoDiferidosActivos: Date[] | undefined;
   indicadorDiferidosActivos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   expandRowsActivoDiferido: { [s: string]: boolean } = {};
-  public compra_fecha_recepcion_activo: string = "";
 
   //Factura CFDI (PDF)
   public imagenEvidenciaPdf: any;
@@ -171,6 +170,9 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
 
   //lugar de entrega
   public tipoLugarRecepcion: string = '';
+  public compra_fecha_tentativa_salida: string = "";
+  public tknLugarSalida: string = '';
+  public compra_fecha_tentativa_recepcion: string = "";
   public tknLugarRecepcion: string = '';
 
   //establecimientos
@@ -1844,14 +1846,30 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     return CFDIart.length > 0;
   }
 
-  select_fecha_tentativa_recepcion(event: any): void {
+  select_fecha_tentativa_salida(event: any): void {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value);
-    this.compra_fecha_recepcion_activo = validacion ? event.value : '';
+    this.compra_fecha_tentativa_salida = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  selectDireccionEnt(event: any) {
-    this.tknLugarRecepcion = event.value != '' ? event.value : '';
+  selectCompraLugarSalida(token_direccion: string) {
+    var lugar_salida_compra = document.getElementById("lugar_salida_compra");
+    const validacion = token_direccion != "";
+    this.tknLugarSalida = validacion ? token_direccion : "";
+    validacion ? this.validator.correctoSelectBrowser(lugar_salida_compra) : this.validator.errorSelectBrowser(lugar_salida_compra);
+  }
+
+  select_fecha_tentativa_recepcion(event: any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value);
+    this.compra_fecha_tentativa_recepcion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  selectCompraLugarRecepcion(token_establecimiento: string) {
+    var lugar_recepcion_compra = document.getElementById("lugar_recepcion_compra");
+    const validacion = token_establecimiento != "";
+    this.tknLugarRecepcion = validacion ? token_establecimiento : "";
+    validacion ? this.validator.correctoSelectBrowser(lugar_recepcion_compra) : this.validator.errorSelectBrowser(lugar_recepcion_compra);
   }
 
   aplicaAnticipoAProveedor(event: any) {
@@ -2063,7 +2081,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       /*this.anticipo_uuid,*/
       this.proveedorAnticipoaplicado,
       this.classRecibeArtPago,
-      this.compra_fecha_recepcion_activo,
+      this.compra_fecha_tentativa_recepcion,
       this.tipoLugarRecepcion,
       this.tknLugarRecepcion,
       this.imagenEvidenciaXml,
@@ -2134,7 +2152,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       /*this.anticipo_uuid,*/
       this.proveedorAnticipoaplicado,
       this.classRecibeArtPago,
-      this.compra_fecha_recepcion_activo,
+      this.compra_fecha_tentativa_recepcion,
       this.tipoLugarRecepcion,
       this.tknLugarRecepcion,
       this.imagenEvidenciaXml,
@@ -2193,7 +2211,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       /*this.anticipo_uuid,*/
       this.proveedorAnticipoaplicado,
       this.classRecibeArtPago,
-      this.compra_fecha_recepcion_activo,
+      this.compra_fecha_tentativa_recepcion,
       this.tipoLugarRecepcion,
       this.tknLugarRecepcion,
       this.imagenEvidenciaXml,
@@ -2241,7 +2259,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     this.validator.limpiaInputRow(document.getElementById("fechaVencimientoCompra"));
     this.compra_fecha_contabilizacion = '';
     this.compra_fecha_vencimiento = '';
-    this.compra_fecha_recepcion_activo = '';
+    this.compra_fecha_tentativa_recepcion = '';
     this.ver_compras_folio();
     this.limpiaXMLData();
     this.imagenEvidenciaXml = null;
