@@ -140,6 +140,7 @@ import { ComprasProgramadas } from './compras/compra_segumiento/compras-programa
 import { NotasDeCreditoRegistradas } from './compras/compra_segumiento/notas-de-credito-registradas/notas-de-credito-registradas';
 import { ComprasPagadas } from './compras/compra_segumiento/compras-pagadas/compras-pagadas';
 import { NotasDeDebitoRegistradas } from './compras/compra_segumiento/notas-de-debito-registradas/notas-de-debito-registradas';
+import { EgresosLogisticaDeCompras } from './logistica-de-compras/logistica-de-compras';
 
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -201,6 +202,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     NotasDeCreditoRegistradas,
     ComprasPagadas,
     NotasDeDebitoRegistradas,
+    EgresosLogisticaDeCompras,
     //CompraPeriodicaComponent,
     //ComprasDescuentosComponent,
   ],

@@ -170,9 +170,9 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
 
   //lugar de entrega
   public tipoLugarRecepcion: string = '';
-  public compra_fecha_tentativa_salida: string = "";
+  public compra_fecha_tentativa_salida: string = '';
   public tknLugarSalida: string = '';
-  public compra_fecha_tentativa_recepcion: string = "";
+  public compra_fecha_tentativa_recepcion: string = '';
   public tknLugarRecepcion: string = '';
 
   //establecimientos
@@ -435,7 +435,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       }
     }
 
-    this._actFijo.contabActFijosCat(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destroy$)).subscribe({
+    this._actFijo.activosFijosCatalogo(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destroy$)).subscribe({
       next: (response) => this.procesar_respuesta_activo(response),
       error: (err) => this.error_alerta_activo(err)
     });
@@ -1720,7 +1720,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       fol.amort_fiscal_fecha_apartir != '' &&
       fol.amort_fiscal_observaciones != ''
     );
-    return row_cfdi_concept.temp_activo_fijo != '' && row_cfdi_concept.temp_activo_diferido_foliado.length == row_cfdi_concept.Cantidad && actfol.length == Number(row_cfdi_concept.Cantidad);
+    return row_cfdi_concept.temp_activo_diferido != '' && row_cfdi_concept.temp_activo_diferido_foliado.length == row_cfdi_concept.Cantidad && actfol.length == Number(row_cfdi_concept.Cantidad);
   }
 
   artActivoDiferidoCancelar(row_cfdi_concept: any) {
@@ -1735,7 +1735,6 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       row_cfdi_concept.articulo_homologado_activo_diferido_foliado = [...row_cfdi_concept.temp_activo_diferido_foliado];
     }
     row_cfdi_concept.temp_activo_diferido = "";
-    row_cfdi_concept.temp_activo_diferido_foliado = [];
     row_cfdi_concept.articulo_homologado_view_activos = false;
     this.functionValidaXmlContentArticulos(row_cfdi_concept);
   }
@@ -1819,7 +1818,8 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     // si es TRUE genera orden de pago, si es FALSE no
     this.classRecibeArtPago = event.checked;
   }
-
+  
+  //Punto de entrega o recepcion
   tipoDireccionEntregas(event: any) {
     switch (event.value) {
       case 'proveedor':
@@ -1838,12 +1838,6 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         this.tipoLugarRecepcion = '';
         break;
     }
-  }
-
-  //Punto de entrega o recepcion
-  get buyActivoFijoValidaList(): Boolean {
-    const CFDIart = this.dataCFDI_conceptos.filter((row: any) => row.articulo_homologado_identificador === 'ActivoFijo' || row.articulo_homologado_identificador == 'ActivoDiferido');
-    return CFDIart.length > 0;
   }
 
   select_fecha_tentativa_salida(event: any): void {
@@ -2022,11 +2016,21 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       if (result.isConfirmed) {
         this.cargandoCompras = 'cargando';
         const valida_cont_cred = this.compra_contado_credito != '' && (this.compra_contado_credito == 'contado' || (this.compra_contado_credito == 'credito' && this.compra_fecha_vencimiento != ""));
-        const valida_recepcion = this.tipoLugarRecepcion != '' && (this.tipoLugarRecepcion == 'noAplica' || (this.tipoLugarRecepcion != 'noAplica' && this.tknLugarRecepcion != ''));
+
+        const valida_recep_prov = this.compra_fecha_tentativa_salida != '' && this.validator.filtroFecha(this.compra_fecha_tentativa_salida) && this.tknLugarSalida != '' && 
+          this.validator.filtroFecha(this.compra_fecha_tentativa_recepcion) && this.tknLugarRecepcion != '';
+        const valida_recep_estab = this.compra_fecha_tentativa_salida != '' && this.validator.filtroFecha(this.compra_fecha_tentativa_salida) && 
+          this.validator.filtroFecha(this.compra_fecha_tentativa_recepcion) && this.tknLugarRecepcion != '';
+        const valida_recep_eaplicada = (this.tipoLugarRecepcion == 'proveedor' && valida_recep_prov) || (this.tipoLugarRecepcion == 'establecimiento' && valida_recep_estab);
+        const valida_recepcion = this.tipoLugarRecepcion != '' && (this.tipoLugarRecepcion == 'noAplica' || valida_recep_eaplicada);
+        
         if (this.dataCFDI_emisor_token != '' && this.dataCFDI_conceptos.length != 0 && valida_cont_cred && valida_recepcion) {
           const validaFacturas = this.imagenEvidenciaXml && this.imagenEvidenciaVerificacion;
           const validaPagoFormaMetodo = this.dataCFDI_comprobante_formaPago != '' && this.dataCFDI_comprobante_MetodoPago != '';
           validateXmlCompras = validaFacturas && validaPagoFormaMetodo && this.dataCFDI_comprobante_Moneda != '' && this.dataCFDI_receptor_UsoCFDI != '' ? 'true' : 'false';
+          this.dataCFDI_conceptos.forEach((con_xml:any) => {
+            con_xml.temp_activo_diferido_foliado = [];
+          });
           //? this.registrarCompraCFDI() : 
           if (validateXmlCompras == 'true') {
             switch (modalidad) {
@@ -2081,9 +2085,13 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       /*this.anticipo_uuid,*/
       this.proveedorAnticipoaplicado,
       this.classRecibeArtPago,
-      this.compra_fecha_tentativa_recepcion,
       this.tipoLugarRecepcion,
+
+      this.compra_fecha_tentativa_salida,
+      this.tknLugarSalida,
+      this.compra_fecha_tentativa_recepcion,
       this.tknLugarRecepcion,
+
       this.imagenEvidenciaXml,
       this.imagenEvidenciaPdf,
       this.imagenEvidenciaVerificacion,
@@ -2152,9 +2160,13 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       /*this.anticipo_uuid,*/
       this.proveedorAnticipoaplicado,
       this.classRecibeArtPago,
-      this.compra_fecha_tentativa_recepcion,
       this.tipoLugarRecepcion,
+
+      this.compra_fecha_tentativa_salida,
+      this.tknLugarSalida,
+      this.compra_fecha_tentativa_recepcion,
       this.tknLugarRecepcion,
+      
       this.imagenEvidenciaXml,
       this.imagenEvidenciaPdf,
       this.imagenEvidenciaVerificacion,
@@ -2211,9 +2223,13 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       /*this.anticipo_uuid,*/
       this.proveedorAnticipoaplicado,
       this.classRecibeArtPago,
-      this.compra_fecha_tentativa_recepcion,
       this.tipoLugarRecepcion,
+    
+      this.compra_fecha_tentativa_salida,
+      this.tknLugarSalida,
+      this.compra_fecha_tentativa_recepcion,
       this.tknLugarRecepcion,
+
       this.imagenEvidenciaXml,
       this.imagenEvidenciaPdf,
       this.imagenEvidenciaVerificacion,
@@ -2274,6 +2290,9 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
 
     //lugar de entrega
     this.tipoLugarRecepcion = '';
+    this.compra_fecha_tentativa_salida = '';
+    this.tknLugarSalida = '';
+    this.compra_fecha_tentativa_recepcion = '';
     this.tknLugarRecepcion = '';
 
     //registro de compra

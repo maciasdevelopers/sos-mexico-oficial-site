@@ -1961,166 +1961,96 @@
         </p-accordion-header>
         <p-accordion-content>
           <div class="col-12">
-            <div class="col-12 row">
-              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
-                <div class="form-check radio_check" style="line-height: 20px !important;">
-                  <input class="form-check-input" type="radio" name="punto_ent_recept" value="proveedor" [checked]="tipoLugarRecepcion == 'proveedor'" (click)="tipoDireccionEntregas($event.target);">
-                  <label class="form-check-label" for="punto_ent_recept">Establecimientos del proveedor</label>
-                </div>
-                <div class="form-check radio_check" style="line-height: 20px !important;">
-                  <input class="form-check-input" type="radio" name="punto_ent_recept" value="establecimiento" [checked]="tipoLugarRecepcion == 'establecimiento'" (click)="tipoDireccionEntregas($event.target);">
-                  <label class="form-check-label" for="punto_ent_recept">Nuestros establecimientos</label>
-                </div>
-                <div class="form-check radio_check" style="line-height: 20px !important;">
-                  <input class="form-check-input" type="radio" name="punto_ent_recept" value="noAplica" [checked]="tipoLugarRecepcion == 'noAplica'" (click)="tipoDireccionEntregas($event.target);">
-                  <label class="form-check-label" for="punto_ent_recept">No aplica</label>
-                </div>
-              </div>
-              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
+            <div class="form-check radio_check" style="line-height: 20px !important;">
+              <input class="form-check-input" type="radio" name="punto_ent_recept" value="proveedor" [checked]="tipoLugarRecepcion == 'proveedor'" (click)="tipoDireccionEntregas($event.target);">
+              <label class="form-check-label" for="punto_ent_recept">Establecimientos del proveedor</label>
             </div>
-      
-            @if (tipoLugarRecepcion == 'proveedor' && proveedorSeleccionado.length > 0) {
-              <div class="col-12">
+            <div class="form-check radio_check" style="line-height: 20px !important;">
+              <input class="form-check-input" type="radio" name="punto_ent_recept" value="establecimiento" [checked]="tipoLugarRecepcion == 'establecimiento'" (click)="tipoDireccionEntregas($event.target);">
+              <label class="form-check-label" for="punto_ent_recept">Nuestros establecimientos</label>
+            </div>
+            <div class="form-check radio_check" style="line-height: 20px !important;">
+              <input class="form-check-input" type="radio" name="punto_ent_recept" value="noAplica" [checked]="tipoLugarRecepcion == 'noAplica'" (click)="tipoDireccionEntregas($event.target);">
+              <label class="form-check-label" for="punto_ent_recept">No aplica</label>
+            </div>
+          </div>
+
+          @if (tipoLugarRecepcion == 'proveedor' && proveedorSeleccionado.length > 0) {
+            <div class="col-12 row">
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+                <label for="fechaTentativaSalidaCompra" class="activeInput">Fecha tentativa de salida</label>
+                <input class="validate datepicker" id="fechaTentativaSalidaCompra" name="fechaTentativaSalidaCompra" type="date" (change)="select_fecha_tentativa_salida($event.target);">
+              </div>
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-9 col-xxl-9 input-group">
+                <label for="lugar_salida_compra" class="activeInput">Lugar de salida</label>
                 @for (provDir of proveedorSeleccionado; track $index) {
-                  <div class="col-12">
-                    @if (provDir.nationality == 118) {
-                      <p-table #locationMx [value]="provDir.arrayUbicacion" [globalFilterFields]="['estado_main','municipio_main','c_postal_main','colonia_main']" datakey="id"
-                        [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
-                        <ng-template #caption>
-                          <div class="flex">
-                            <p-iconfield iconPosition="left" class="ml-auto">
-                              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                              <input pInputText type="text" (input)="locationMx.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
-                            </p-iconfield>
-                          </div>
-                        </ng-template>
-                        <ng-template #header>
-                          <tr>
-                            <th class="ultimo"></th>
-                            <th pSortableColumn="estado_main">Estado&nbsp;<p-sortIcon field="estado_main" /></th>
-                            <th pSortableColumn="municipio_main">Municipio&nbsp;<p-sortIcon field="municipio_main" /></th>
-                            <th pSortableColumn="c_postal_main">C&oacute;digo postal&nbsp;<p-sortIcon field="c_postal_main" /></th>
-                            <th pSortableColumn="colonia_main">Colonia&nbsp;<p-sortIcon field="colonia_main" /></th>
-                          </tr>
-                        </ng-template>
-                        <ng-template #body let-dir>
-                          <tr>
-                            <td>
-                              <div class="form-check radio_check">
-                                <input class="form-check-input" type="radio" name="exampleRadios" [value]="dir.token_direccion"
-                                  (click)="selectDireccionEnt($event.target);">
-                              </div>
-                            </td>
-                            <td>{{dir.estado_main}}</td>
-                            <td>{{dir.municipio_main}}</td>
-                            <td>{{dir.c_postal_main}}</td>
-                            <td>{{dir.colonia_main}}</td>
-                          </tr>
-                        </ng-template>
-                        <ng-template pTemplate="emptymessage">
-                          <tr>
-                            <td colspan="5" class="text-center py-4">
-                              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                                {{'no_rows' | translate}}
-                              </p>
-                            </td>
-                          </tr>
-                        </ng-template>
-                      </p-table>
-                    } @else {
-                      <p-table #locationExt [value]="provDir.arrayUbicacion"
-                        [globalFilterFields]="['clase','pais','cod_postalext']" datakey="id" [paginator]="true" [rows]="10"
-                        [rowsPerPageOptions]="[10,20,30,50,100]">
-                        <ng-template #caption>
-                          <div class="flex">
-                            <p-iconfield iconPosition="left" class="ml-auto">
-                              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                              <input pInputText type="text" (input)="locationExt.filterGlobal($event.target.value, 'contains')"
-                                placeholder="{{'bus_car' | translate}}" />
-                            </p-iconfield>
-                          </div>
-                        </ng-template>
-                        <ng-template #header>
-                          <tr>
-                            <th class="ultimo"></th>
-                            <th pSortableColumn="clase">alias&nbsp;<p-sortIcon field="clase" /></th>
-                            <th pSortableColumn="pais">pais&nbsp;<p-sortIcon field="pais" /></th>
-                            <th pSortableColumn="cod_postalext">Direcci&oacute;n&nbsp;<p-sortIcon field="cod_postalext" /></th>
-                          </tr>
-                        </ng-template>
-                        <ng-template #body let-dir>
-                          <tr>
-                            <td>
-                              <div class="form-check radio_check">
-                                <input class="form-check-input" type="radio" name="exampleRadios" [value]="dir.token_direccion"
-                                  (click)="selectDireccionEnt($event.target);">
-                              </div>
-                            </td>
-                            <td>{{dir.clase}}</td>
-                            <td>{{dir.pais}}</td>
-                            <td>{{dir.cod_postalext}}</td>
-                          </tr>
-                        </ng-template>
-                        <ng-template pTemplate="emptymessage">
-                          <tr>
-                            <td colspan="4" class="text-center py-4">
-                              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                                {{'no_rows' | translate}}
-                              </p>
-                            </td>
-                          </tr>
-                        </ng-template>
-                      </p-table>
-                    }
-                  </div>
+                  @if (provDir.nationality == 118) {
+                    <p-select [options]="provDir.arrayUbicacion" id="lugar_salida_compra" name="lugar_salida_compra" optionLabel="colonia_main" [filter]="true" filterBy="colonia_main,municipio_main,estado_main,c_postal_main" optionValue="token_direccion"
+                      appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectCompraLugarSalida($event.value);">
+                      <ng-template #selectedItem let-selectedDir>
+                        <div class="flex items-center gap-2"><div>{{selectedDir.colonia_main+" "+selectedDir.municipio_main+" "+selectedDir.estado_main+" "+selectedDir.c_postal_main}}</div></div>
+                      </ng-template>
+                      <ng-template let-dir #item>
+                        <div class="flex items-center gap-2"><div>{{dir.colonia_main+" "+dir.municipio_main+" "+dir.estado_main+" "+dir.c_postal_main}}</div></div>
+                      </ng-template>
+                    </p-select>
+                  } @else {
+                    <p-select [options]="provDir.arrayUbicacion" id="lugar_salida_compra" name="lugar_salida_compra" optionLabel="colonia_main" [filter]="true" filterBy="clase,pais,cod_postalext" optionValue="token_direccion"
+                      appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectCompraLugarSalida($event.value);">
+                      <ng-template #selectedItem let-selectedDir>
+                        <div class="flex items-center gap-2"><div>{{selectedDir.clase+" "+selectedDir.pais+" "+selectedDir.cod_postalext}}</div></div>
+                      </ng-template>
+                      <ng-template let-dir #item>
+                        <div class="flex items-center gap-2"><div>{{dir.clase+" "+dir.pais+" "+dir.cod_postalext}}</div></div>
+                      </ng-template>
+                    </p-select>
+                  }
                 }
               </div>
-            } @else if (tipoLugarRecepcion == 'establecimiento' && arrayEstablecCompras.length > 0) {
-              <p-table #buyEstabList [value]="arrayEstablecCompras" datakey="id" [paginator]="true" [rows]="10"
-                [rowsPerPageOptions]="[10,20,30,50,100]"
-                [globalFilterFields]="['estab_alias','estab_ubicacion_pais','colonia_main','c_postal_main','municipio_main','estado_main','dir_completa','cod_postalext','pais_nombre']">
-                <ng-template #caption>
-                  <div class="flex">
-                    <p-iconfield iconPosition="left" class="ml-auto">
-                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                      <input pInputText type="text" (input)="buyEstabList.filterGlobal($event.target.value, 'contains')"
-                        placeholder="{{'bus_car' | translate}}" />
-                    </p-iconfield>
-                  </div>
-                </ng-template>
-                <ng-template #header>
-                  <tr>
-                    <th class="ultimo"></th>
-                    <th pSortableColumn="estab_alias">alias&nbsp;<p-sortIcon field="estab_alias" /></th>
-                    <th pSortableColumn="estab_ubicacion_pais">Direcci&oacute;n completa&nbsp;<p-sortIcon field="estab_ubicacion_pais" /></th>
-                  </tr>
-                </ng-template>
-                <ng-template #body let-estab>
-                  <tr>
-                    <td>
-                      <div class="form-check radio_check">
-                        <input class="form-check-input" type="radio" name="exampleRadios" [value]="estab.token_establecimiento" (click)="selectDireccionEnt($event.target);">
-                      </div>
-                    </td>
-                    <td>{{estab.estab_alias}}</td>
-                    <td>{{estab.estab_ubicacion_pais == 'Mx' ? estab.colonia_main+' CP.'+estab.c_postal_main+', '+estab.municipio_main+', Estado: '+estab.estado_main : estab.dir_completa+', CP.'+estab.cod_postalext+', '+estab.pais_nombre}}</td>
-                  </tr>
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                  <tr>
-                    <td colspan="3" class="text-center py-4">
-                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                        {{'no_rows' | translate}}
-                      </p>
-                    </td>
-                  </tr>
-                </ng-template>
-              </p-table>
-            }
-          </div>
+              <p-divider />
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+                <label for="fechaTentativaRecepcionCompra" class="activeInput">Fecha tentativa de recepci&oacute;n</label>
+                <input class="validate datepicker" id="fechaTentativaRecepcionCompra" name="fechaTentativaRecepcionCompra" type="date" (change)="select_fecha_tentativa_recepcion($event.target);">
+              </div>
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-9 col-xxl-9 input-group">
+                <label for="lugar_recepcion_compra" class="activeInput">Lugar de recepci&oacute;n</label>
+                <p-select [options]="arrayEstablecCompras" id="lugar_recepcion_compra" name="lugar_recepcion_compra" optionLabel="colonia_main" [filter]="true" 
+                  filterBy="estab_alias,estab_ubicacion_pais,colonia_main,c_postal_mainmunicipio_main,estado_main,dir_completa,cod_postalext,pais_nombre" optionValue="token_establecimiento"
+                  appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectCompraLugarRecepcion($event.value);">
+                  <ng-template #selectedItem let-selEstab>
+                    <div class="flex items-center gap-2"><div>{{"("+selEstab.estab_alias+") "+(selEstab.estab_ubicacion_pais == 'Mx' ? selEstab.colonia_main+' CP.'+selEstab.c_postal_main+', '+selEstab.municipio_main+', Estado: '+selEstab.estado_main : selEstab.dir_completa+', CP.'+selEstab.cod_postalext+', '+selEstab.pais_nombre)}}</div></div>
+                  </ng-template>
+                  <ng-template let-estab #item>
+                    <div class="flex items-center gap-2"><div>{{"("+estab.estab_alias+") "+(estab.estab_ubicacion_pais == 'Mx' ? estab.colonia_main+' CP.'+estab.c_postal_main+', '+estab.municipio_main+', Estado: '+estab.estado_main : estab.dir_completa+', CP.'+estab.cod_postalext+', '+estab.pais_nombre)}}</div></div>
+                  </ng-template>
+                </p-select>
+              </div>
+            </div>
+          } @else if (tipoLugarRecepcion == 'establecimiento' && arrayEstablecCompras.length > 0) {
+            <div class="col-12 row">
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+                <label for="fechaTentativaSalidaCompra" class="activeInput">Fecha tentativa de salida</label>
+                <input class="validate datepicker" id="fechaTentativaSalidaCompra" name="fechaTentativaSalidaCompra" type="date" (change)="select_fecha_tentativa_salida($event.target);">
+              </div>
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+                <label for="fechaTentativaRecepcionCompra" class="activeInput">Fecha tentativa de recepci&oacute;n</label>
+                <input class="validate datepicker" id="fechaTentativaRecepcionCompra" name="fechaTentativaRecepcionCompra" type="date" (change)="select_fecha_tentativa_recepcion($event.target);">
+              </div>
+              <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6 input-group">
+                <label for="lugar_recepcion_compra" class="activeInput">Lugar de recepci&oacute;n</label>
+                <p-select [options]="arrayEstablecCompras" id="lugar_recepcion_compra" name="lugar_recepcion_compra" optionLabel="colonia_main" [filter]="true" 
+                  filterBy="estab_alias,estab_ubicacion_pais,colonia_main,c_postal_mainmunicipio_main,estado_main,dir_completa,cod_postalext,pais_nombre" optionValue="token_establecimiento"
+                  appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectCompraLugarRecepcion($event.value);">
+                  <ng-template #selectedItem let-selEstab>
+                    <div class="flex items-center gap-2"><div>{{"("+selEstab.estab_alias+") "+(selEstab.estab_ubicacion_pais == 'Mx' ? selEstab.colonia_main+' CP.'+selEstab.c_postal_main+', '+selEstab.municipio_main+', Estado: '+selEstab.estado_main : selEstab.dir_completa+', CP.'+selEstab.cod_postalext+', '+selEstab.pais_nombre)}}</div></div>
+                  </ng-template>
+                  <ng-template let-estab #item>
+                    <div class="flex items-center gap-2"><div>{{"("+estab.estab_alias+") "+(estab.estab_ubicacion_pais == 'Mx' ? estab.colonia_main+' CP.'+estab.c_postal_main+', '+estab.municipio_main+', Estado: '+estab.estado_main : estab.dir_completa+', CP.'+estab.cod_postalext+', '+estab.pais_nombre)}}</div></div>
+                  </ng-template>
+                </p-select>
+              </div>
+            </div>
+          }
         </p-accordion-content>
       </p-accordion-panel>
       <p-accordion-panel value="4" [disabled]="accordion_desactivado || proveedorAnticipoTotal == 0 ? true : false">

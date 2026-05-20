@@ -25,6 +25,8 @@ import { AltaCotizacionComponent } from "./compras/instruccion_para_orden_de_com
 import { InstruccionCompraComponent } from "./compras/instruccion_para_orden_de_compra/compras_instruccion/instruccion-compra.component";
 //orden de compra
 import { ComprasMainComponent } from "./compras/compras-main.component";
+//logistica de compras
+import { EgresosLogisticaDeCompras } from "./logistica-de-compras/logistica-de-compras";
 //import { AltaComprasComponent } from "./compras/compras/registro/registro_main/registro_main.component"; 
 //import { SeguimientoComprasComponent } from "./compras/compras/segumiento/segcompra.component";
 //import { ProrrateosComponent } from "./compras/compras/prorrateos/prorrateos.component";
@@ -60,9 +62,8 @@ const sosRutas: Routes = [
   { path: 'compras/instruccion_compra', component: InstruccionCompraComponent, canActivate: [AuthGuardService] },
   //orden de compra
   { path: 'compras/orden_de_compra', component: ComprasMainComponent, canActivate: [AuthGuardService] },
-  //{path:'compras/registro',component: AltaComprasComponent,canActivate:[AuthGuardService]},
-  //{path:'compras/seguimiento',component: SeguimientoComprasComponent,canActivate:[AuthGuardService]},
-  //{path:'compras/seguimiento/prorrateos/:tknPrort',component: ProrrateosComponent,canActivate:[AuthGuardService]},
+  //Logistica de compras
+  { path: 'compras/logistica_de_compras', component: EgresosLogisticaDeCompras, canActivate: [AuthGuardService] },
   //{path:'catalogode_erogacionesygastos',component: AltaComprasComponent,canActivate:[AuthGuardService]},
   //{path:'altade_erogacionesygastos',component: SeguimientoComprasComponent,canActivate:[AuthGuardService]},
   //{path:'seguimientodecompras_recepcion/:tknCompra',component: RecibeCompraComponent,canActivate:[AuthGuardService]},

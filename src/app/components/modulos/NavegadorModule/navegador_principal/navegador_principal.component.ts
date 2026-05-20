@@ -285,34 +285,27 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         key: '2', label: 'ssic_menu_egr', data: 'folder_monitoreo',
         children: [
           { key: '2-0', label: 'Compras', link: './plataformas/ssic/egresos/compras/orden_de_compra' },
+          { key: '2-1', label: 'Logistica de compras', link: './plataformas/ssic/egresos/compras/logistica_de_compras' },
+          { key: '2-2', label: 'Comisiones y reembolsos', link: './plataformas/ssic/egresos/comisiones_y_reembolsos' },
+          { key: '2-3', label: 'Solicitudes de cancelación', link: './plataformas/ssic/egresos/solicitudes_de_cancelacion' },
           {
-            key: '2-1', label: 'Comisiones y reembolsos', link: './plataformas/ssic/egresos/comisiones_y_reembolsos'
-            //children: [
-            //  {key:'2-1-2-0',label:translations['comi_list'],link:'./plataformas/ssic/egresos/catalogos/encargos_o_comisiones'},
-            //  {key:'2-1-2-1',label:translations['comi_soli'],link:'./plataformas/ssic/egresos/catalogos/encargos_o_comisiones/registro'},
-            //]
-          },
-          {
-            key: '2-2', label: 'Solicitudes de cancelación', link: './plataformas/ssic/egresos/solicitudes_de_cancelacion'
-          },
-          {
-            key: '2-3', label: 'Catalogos',
+            key: '2-4', label: 'Catalogos',
             children: [
-              { key: '2-3-0', label: 'Proveedores', link: './plataformas/ssic/egresos/proveedores' },
-              { key: '2-3-1', label: 'Impuestos aplicables a las compras', link: './plataformas/ssic/contabilidad/catalogo_general_impuestos' },
+              { key: '2-4-0', label: 'Proveedores', link: './plataformas/ssic/egresos/proveedores' },
+              { key: '2-4-1', label: 'Impuestos aplicables a las compras', link: './plataformas/ssic/contabilidad/catalogo_general_impuestos' },
 
             ]
           },
           {
-            key: '2-4', label: 'Reportes',
+            key: '2-5', label: 'Reportes',
             children: [
-              { key: '2-4-0', label: 'Lista general de partidas', link: './plataformas/ssic/egresos/lista_general_de_partidas' },
-              { key: '2-4-1', label: 'Lista de partidas abiertas', link: './plataformas/ssic/egresos/lista_de_partidas_abiertas' },
-              { key: '2-4-2', label: 'Lista de partidas cerradas', link: './plataformas/ssic/egresos/lista_de_partidas_cerradas' },
-              { key: '2-4-3', label: 'Reporte de compra de productos', link: './plataformas/ssic/egresos/reporte_de_compra_de_productos' },
-              { key: '2-4-4', label: 'Reporte de contratación de servicios', link: './plataformas/ssic/egresos/reporte_de_contratacion_de_servicios' },
-              { key: '2-4-5', label: 'Antigüedad de saldos por pagar', link: './plataformas/ssic/egresos/antigüedad_de_saldos_por_pagar' },
-              { key: '2-4-6', label: 'Conciliación fiscal-contable relacionada con compras', link: './plataformas/ssic/egresos/conciliacion_fiscal-contable_relacionada_con_compras' },
+              { key: '2-5-0', label: 'Lista general de partidas', link: './plataformas/ssic/egresos/lista_general_de_partidas' },
+              { key: '2-5-1', label: 'Lista de partidas abiertas', link: './plataformas/ssic/egresos/lista_de_partidas_abiertas' },
+              { key: '2-5-2', label: 'Lista de partidas cerradas', link: './plataformas/ssic/egresos/lista_de_partidas_cerradas' },
+              { key: '2-5-3', label: 'Reporte de compra de productos', link: './plataformas/ssic/egresos/reporte_de_compra_de_productos' },
+              { key: '2-5-4', label: 'Reporte de contratación de servicios', link: './plataformas/ssic/egresos/reporte_de_contratacion_de_servicios' },
+              { key: '2-5-5', label: 'Antigüedad de saldos por pagar', link: './plataformas/ssic/egresos/antigüedad_de_saldos_por_pagar' },
+              { key: '2-5-6', label: 'Conciliación fiscal-contable relacionada con compras', link: './plataformas/ssic/egresos/conciliacion_fiscal-contable_relacionada_con_compras' },
             ]
           },
         ]

@@ -186,7 +186,11 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
 
   //lugar de entrega
   public tipoLugarRecepcion: string = '';
+  public compra_fecha_tentativa_salida: string = '';
+  public tknLugarSalida: string = '';
+  public compra_fecha_tentativa_recepcion: string = '';
   public tknLugarRecepcion: string = '';
+
   public aplica_recepcion_facturas: string = "";
 
   //extras
@@ -491,7 +495,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       }
     }
 
-    this._actFijo.contabActFijosCat(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destroy$)).subscribe({
+    this._actFijo.activosFijosCatalogo(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destroy$)).subscribe({
       next: (response) => this.procesar_respuesta_activo(response),
       error: (err) => this.error_alerta_activo(err)
     });
@@ -2208,8 +2212,30 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     }
   }
 
-  selectDireccionEnt(event: any) {
-    this.tknLugarRecepcion = event.value != '' ? event.value : '';
+  select_fecha_tentativa_salida(event: any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value);
+    this.compra_fecha_tentativa_salida = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  selectCompraLugarSalida(token_direccion: string) {
+    var lugar_salida_compra = document.getElementById("lugar_salida_compra");
+    const validacion = token_direccion != "";
+    this.tknLugarSalida = validacion ? token_direccion : "";
+    validacion ? this.validator.correctoSelectBrowser(lugar_salida_compra) : this.validator.errorSelectBrowser(lugar_salida_compra);
+  }
+
+  select_fecha_tentativa_recepcion(event: any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value);
+    this.compra_fecha_tentativa_recepcion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  selectCompraLugarRecepcion(token_establecimiento: string) {
+    var lugar_recepcion_compra = document.getElementById("lugar_recepcion_compra");
+    const validacion = token_establecimiento != "";
+    this.tknLugarRecepcion = validacion ? token_establecimiento : "";
+    validacion ? this.validator.correctoSelectBrowser(lugar_recepcion_compra) : this.validator.errorSelectBrowser(lugar_recepcion_compra);
   }
 
   //anticipo
@@ -2418,8 +2444,12 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       this.compra_contado_credito,
       this.classRecibeArtPago,
       this.tipoLugarRecepcion,
+
+      this.compra_fecha_tentativa_salida,
+      this.tknLugarSalida,
+      this.compra_fecha_tentativa_recepcion,
       this.tknLugarRecepcion,
-      /*this.anticipo_uuid,*/
+
       this.proveedorAnticipoaplicado,
       this.aplica_recepcion_facturas,
       this.compra_observaciones,
@@ -2471,8 +2501,12 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       this.compra_contado_credito,
       this.classRecibeArtPago,
       this.tipoLugarRecepcion,
+
+      this.compra_fecha_tentativa_salida,
+      this.tknLugarSalida,
+      this.compra_fecha_tentativa_recepcion,
       this.tknLugarRecepcion,
-      /*this.anticipo_uuid,*/
+
       this.proveedorAnticipoaplicado,
       this.aplica_recepcion_facturas,
       this.compra_observaciones,
@@ -2522,8 +2556,12 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
       this.compra_contado_credito,
       this.classRecibeArtPago,
       this.tipoLugarRecepcion,
+
+      this.compra_fecha_tentativa_salida,
+      this.tknLugarSalida,
+      this.compra_fecha_tentativa_recepcion,
       this.tknLugarRecepcion,
-      /*this.anticipo_uuid,*/
+
       this.proveedorAnticipoaplicado,
       this.aplica_recepcion_facturas,
       this.compra_observaciones,
@@ -2579,6 +2617,9 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
 
     //lugar de entrega
     this.tipoLugarRecepcion = '';
+    this.compra_fecha_tentativa_salida = '';
+    this.tknLugarSalida = '';
+    this.compra_fecha_tentativa_recepcion = '';
     this.tknLugarRecepcion = '';
 
     //registro de compra

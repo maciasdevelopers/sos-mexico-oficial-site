@@ -47,7 +47,7 @@
       <th rowspan="2" pSortableColumn="compra_traslados">Traslados&nbsp;<p-sortIcon field="compra_traslados" /></th>
       <th rowspan="2" pSortableColumn="importe_total_compra">Total&nbsp;<p-sortIcon field="importe_total_compra" /></th>
       <th colspan="16">Facturas (CFDI)</th>
-      <th colspan="5"><i class="fa-solid fa-dolly"></i>&nbsp;Orden de recepci&oacute;n</th>
+      <th colspan="7"><i class="fa-solid fa-dolly"></i>&nbsp;Orden de recepci&oacute;n</th>
       <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
       <th rowspan="2" class="ultimo"></th>
       <th colspan="4">Cancelaci&oacute;n de compra</th>
@@ -76,8 +76,10 @@
       <th pSortableColumn="cfdi_complementoFechaTimbrado">Fecha de timbrado&nbsp;<p-sortIcon field="cfdi_complementoFechaTimbrado" /></th>
       <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID" /></th>
       <!--ordenes de recepción-->
-      <th pSortableColumn="total_articulos">articulos recibidos&nbsp;<p-sortIcon field="total_articulos" /></th>
-      <th pResizableColumn>lugar de recepci&oacute;n</th>
+      <th pResizableColumn pSortableColumn="total_articulos">articulos recibidos&nbsp;<p-sortIcon field="total_articulos" /></th>
+      <th pResizableColumn pSortableColumn="lugarRecepcionTipo">lugar de recepci&oacute;n&nbsp;<p-sortIcon field="lugarRecepcionTipo" /></th>
+      <th pResizableColumn pSortableColumn="fecha_tentativa_recepcion">Fecha tentativa de recepci&oacute;n&nbsp;<p-sortIcon field="fecha_tentativa_recepcion" /></th>
+      <th pResizableColumn pSortableColumn="fecha_real_recepcion">Fecha real de recepci&oacute;n&nbsp;<p-sortIcon field="fecha_real_recepcion" /></th>
       <th class="ultimo"></th>
       <th class="ultimo"></th>
       <th class="ultimo"></th>
@@ -134,7 +136,9 @@
       <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_complementoUUID}}</td>
       <!--ordenes de recepción-->
       <td>{{cBuy.articulos_recibidos+" / "+cBuy.total_articulos}}</td>
-      <td>{{cBuy.lugarRecepcionTipo == 'N/A' ? cBuy.lugarRecepcionTipo : cBuy.lugarRecepcionTipo+" "+cBuy.lugarRecepcionDireccion}}</td>
+      <td>{{cBuy.lugarRecepcionTipo == 'N/A' ? cBuy.lugarRecepcionTipo : cBuy.lugarRecepcionTipo+" "+cBuy.recepcion_estab_direccion}}</td>
+      <td>{{cBuy.fecha_tentativa_recepcion}}</td>
+      <td>{{cBuy.fecha_real_recepcion}}</td>
       <td class="ultimo">
         <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? 'disabled' : ''"
           [attr.disabled]="!cBuy.status_autorizacion || cBuy.existe_orden_recepcion ? true : null"

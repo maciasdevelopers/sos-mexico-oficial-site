@@ -247,7 +247,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
         }
       }
   
-      this._actFijo.contabActFijosCat(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destroy$)).subscribe({
+      this._actFijo.activosFijosCatalogo(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destroy$)).subscribe({
         next: (response) => this.procesar_respuesta_activo(response),
         error: (err) => this.error_alerta_activo(err)
       });
