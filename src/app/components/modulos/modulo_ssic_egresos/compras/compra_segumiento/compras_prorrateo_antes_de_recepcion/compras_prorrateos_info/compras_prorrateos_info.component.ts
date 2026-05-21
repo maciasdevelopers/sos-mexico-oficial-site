@@ -461,6 +461,31 @@ export class ComprasProrrateosInfoComponent implements OnInit, OnDestroy {
     this.calcularProrrateoPorc();
   }
 
+  selectActivoDiferidoProrrateado(event: any, actfList: any) {
+    this.boolCalcular = false;
+    if (event.checked) {
+      actfList.act_diferido_selected = true;
+      this.arraySelectedProrrateos.push({
+        "tipo_art_prorrateo": 'activo diferido',
+        "name_art_prorrateo": actfList.activo + " - " + actfList.folio_activod_unidad,
+        "token_art_detbuy_prorrateo": actfList.token_detcompra,
+        "token_art_prorrateo": actfList.token_act_intang,
+        "token_activof_unidad": actfList.token_activod_unidad,
+        "costo_ajustado": actfList.costo_ajustado,
+        "costo_ajustado_format": actfList.costo_ajustado_format + " " + actfList.moneda,
+        "trTotales": (0).toFixed(this.decimales_monedaOrden),
+        "trPorcentaje_juega": (0).toFixed(this.decimales_monedaOrden),
+        "detalle": []
+      });
+    } else {
+      actfList.act_diferido_selected = false;
+      const idx = this.arraySelectedProrrateos.findIndex((p: any) => p.token_activod_unidad === actfList.token_activod_unidad);
+      if (idx !== -1) this.arraySelectedProrrateos.splice(idx, 1);
+    }
+    this.recorreSelectedProrrateos();
+    this.calcularProrrateoPorc();
+  }
+
   percentProrrateo(event: any, iPosition: any, token_art_detbuy_prorrateo: any) {
     const selectos = this.arraySelectedProrrateos[iPosition];
     let percentFor: number = 0;

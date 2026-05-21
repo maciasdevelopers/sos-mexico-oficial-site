@@ -870,13 +870,12 @@
                                         <input class="form-check-input" type="radio" name="art_uso_interno" value="gasto" (click)="selectUsoArticuloXml($event.target,conceptList);">
                                         <label class="form-check-label" for="flexRadioDefault1">Gasto general</label>
                                       </div>
-                                      @if (conceptList.articulo_homologado_identificador == 'ActivoFijo' || conceptList.articulo_homologado_identificador == 'ActivoDiferido') {
-                                        <div class="form-check radio_check seleccion_uso_art">
-                                          <input class="form-check-input" type="radio" name="art_uso_interno" [value]="conceptList.articulo_homologado_identificador == 'ActivoFijo' ? 'activo_fijo' : 'activo_diferido'"
-                                            (click)="selectUsoArticuloXml($event.target,conceptList);">
-                                          <label class="form-check-label" for="flexRadioDefault1">Activo fijo y/o intangible</label>
-                                        </div>
-                                      }
+                                      <div class="form-check radio_check seleccion_uso_art">
+                                        <input class="form-check-input" type="radio" name="art_uso_interno" [value]="conceptList.articulo_homologado_identificador == 'ActivoFijo' ? 'activo_fijo' : 'activo_diferido'"
+                                          (click)="selectUsoArticuloXml($event.target,conceptList);">
+                                        <label class="form-check-label" for="flexRadioDefault1">Activo fijo y/o intangible</label>
+                                      </div>
+                                      <!--@if (conceptList.articulo_homologado_identificador == 'ActivoFijo' || conceptList.articulo_homologado_identificador == 'ActivoDiferido') {}-->
                                       @if (conceptList.articulo_homologado_identificador == 'Producto') {
                                         <div class="form-check radio_check seleccion_uso_art">
                                           <input class="form-check-input" type="radio" name="art_uso_interno" value="inventario" (click)="selectUsoArticuloXml($event.target,conceptList);">
