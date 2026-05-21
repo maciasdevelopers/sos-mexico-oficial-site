@@ -43,8 +43,8 @@ import { RegistroCompraProductosComponent } from './compras/compra_nuevo_registr
 import { PagoOrdenForCompraComponent } from './compras/compra_nuevo_registro/pago_orden_for_compra/pago_orden_for_compra.component';
 import { ProveedoresAnticipoComponent } from './compras/compra_nuevo_registro/compras_anticipo_proveedor/proveedores-anticipo.component';
 import { SeguimientoComprasComponent } from './compras/compra_segumiento/segcompra.component';
-import { ComprasListaProrrateanComponent } from './compras/compra_segumiento/compras_prorrateos/compras_lista_prorratean/compras_lista_prorratean.component';
-import { ComprasProrrateosInfoComponent } from './compras/compra_segumiento/compras_prorrateos/compras_prorrateos_info/compras_prorrateos_info.component';
+import { ComprasListaProrrateanComponent } from './compras/compra_segumiento/compras_prorrateo_antes_de_recepcion/compras_lista_prorratean/compras_lista_prorratean.component';
+import { ComprasProrrateosInfoComponent } from './compras/compra_segumiento/compras_prorrateo_antes_de_recepcion/compras_prorrateos_info/compras_prorrateos_info.component';
 import { CompraDevolucionSolicitarComponent } from './compras/compra_nuevo_registro/compras_solicitar_devolucion/compras_solicitar_devolucion.component';
 import { CompraDevolucionSolicitudComponent } from './compras/compra_segumiento/compras_solicitudes_devolucion/compras_solicitudes_devolucion.component';
 //import { AltaComprasComponent } from './compras/compras/registro/registro_main/registro_main.component';
@@ -141,7 +141,9 @@ import { NotasDeCreditoRegistradas } from './compras/compra_segumiento/notas-de-
 import { ComprasPagadas } from './compras/compra_segumiento/compras-pagadas/compras-pagadas';
 import { NotasDeDebitoRegistradas } from './compras/compra_segumiento/notas-de-debito-registradas/notas-de-debito-registradas';
 import { EgresosLogisticaDeCompras } from './logistica-de-compras/logistica-de-compras';
-
+import { ComprasDashboardLogisticaComponent } from './logistica-de-compras/compras_logistica_dashboard/compras_logistica_dashboard.component';
+import { ComprasDashboardMaquiladorComponent } from './logistica-de-compras/compras_logistica_maquilador/compras_logistica_maquilador.component';
+import { ComprasDashboardPrincipalComponent } from './logistica-de-compras/compras_logistica_principal/compras_logistica_principal.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader();
@@ -203,6 +205,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     ComprasPagadas,
     NotasDeDebitoRegistradas,
     EgresosLogisticaDeCompras,
+    ComprasDashboardLogisticaComponent,
+    ComprasDashboardMaquiladorComponent,
+    ComprasDashboardPrincipalComponent,
     //CompraPeriodicaComponent,
     //ComprasDescuentosComponent,
   ],

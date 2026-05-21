@@ -50,13 +50,8 @@ export class MonedasService {
   }
 
   monedaEmpresa():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'monedaempresa',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this._httpClient.post(this.url+'monedaempresa',null)
+    .pipe(catchError(this.handlerError));
   }
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){

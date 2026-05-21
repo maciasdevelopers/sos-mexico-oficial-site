@@ -69,6 +69,12 @@ export class ActIntangiblesService {
     .pipe(catchError(this.handlerError));
   }
 
+  activoscomprasdiferidosGet(cant_art_prorrateo:any):Observable<any>{
+    let data = {"cant_art_prorrateo":cant_art_prorrateo};
+    return this._httpClient.post(this.url+'egresos_compras_prorrateos_prorratear_activos_diferidos',data)
+    .pipe(catchError(this.handlerError));
+  }
+  
   viewActivoIntan(token_act_intang:any):Observable<any>{
     let data = {"token_act_intang":token_act_intang};
     return this._httpClient.post(this.url+'inventarios_catalogos_viewActivoIntan',data)

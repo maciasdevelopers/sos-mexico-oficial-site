@@ -91,14 +91,14 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
   constructor(
     private sanitizer: DomSanitizer,
     private renderer: Renderer2,
-    public validator: ValidatorServService,
-    public encryptor: ServEncryptService,
-    public _catSat: CatSatServService,
-    public _intanServ: ActIntangiblesService,
-    public _usoCFDI: CFDIService,
+    private validator: ValidatorServService,
+    private encryptor: ServEncryptService,
+    private _catSat: CatSatServService,
+    private _intanServ: ActIntangiblesService,
+    private _usoCFDI: CFDIService,
     private translate: TranslateService,
     private cd: ChangeDetectorRef, 
-    public _provServ: ProveedoresService,
+    private _provServ: ProveedoresService,
     private primeAlerts: MessageService,
     private fb: FormBuilder
   ) {

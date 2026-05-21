@@ -27,10 +27,6 @@ import { InstruccionCompraComponent } from "./compras/instruccion_para_orden_de_
 import { ComprasMainComponent } from "./compras/compras-main.component";
 //logistica de compras
 import { EgresosLogisticaDeCompras } from "./logistica-de-compras/logistica-de-compras";
-//import { AltaComprasComponent } from "./compras/compras/registro/registro_main/registro_main.component"; 
-//import { SeguimientoComprasComponent } from "./compras/compras/segumiento/segcompra.component";
-//import { ProrrateosComponent } from "./compras/compras/prorrateos/prorrateos.component";
-//import { RecibeCompraComponent } from "./compras/compras/recibe-compra/recibe-compra.component";
 //Anticipo para proveedores
 import { ProveedoresAnticipoComponent } from "./compras/compra_nuevo_registro/compras_anticipo_proveedor/proveedores-anticipo.component";
 //Recepción de productos
