@@ -8,7 +8,7 @@ import { Router } from '@angular/router';
 import Swal from 'sweetalert2';
 
 @Component({
-  selector: 'app-clientesLanding',
+  selector: 'egresos_logistica_compras_maquilador',
   templateUrl: './compras_logistica_maquilador.component.html',
   standalone:false,
   styleUrls: [
@@ -74,19 +74,7 @@ export class ComprasDashboardMaquiladorComponent implements OnInit {
   ngOnInit(): void {
     this.cargaOrdenesMaquilador();
 
-    this.prodservice.totalNotificaciones().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.number_notificaciones = response.total;
-          console.log(this.number_notificaciones);
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
-
-    setInterval(this.recargaNotificaciones.bind(this),10000);
+    this.recargaNotificaciones();
   }
 
   recargaNotificaciones(){

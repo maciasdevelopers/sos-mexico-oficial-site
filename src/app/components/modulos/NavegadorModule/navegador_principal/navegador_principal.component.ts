@@ -34,7 +34,7 @@ import { SessionContextService } from '../../../../servicios/session-context';
     '../../../../styles/colores.css',
     '../../../../styles/switches.css',
   ],
-  providers: [MessageService,ConfirmationService]
+  providers: [MessageService, ConfirmationService]
 })
 export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
   public isCollapsedNavegador: boolean = true;
@@ -285,7 +285,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         key: '2', label: 'ssic_menu_egr', data: 'folder_monitoreo',
         children: [
           { key: '2-0', label: 'Compras', link: './plataformas/ssic/egresos/compras/orden_de_compra' },
-          { key: '2-1', label: 'Logistica de compras', link: './plataformas/ssic/egresos/compras/logistica_de_compras' },
+          { key: '2-1', label: 'Logistica de compras', link: './plataformas/ssic/egresos/logistica_de_compras' },
           { key: '2-2', label: 'Comisiones y reembolsos', link: './plataformas/ssic/egresos/comisiones_y_reembolsos' },
           { key: '2-3', label: 'Solicitudes de cancelación', link: './plataformas/ssic/egresos/solicitudes_de_cancelacion' },
           {
@@ -551,10 +551,10 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               { key: '7-2-4', label: 'Catálogo general de impuestos', link: './plataformas/ssic/contabilidad/catalogo_general_impuestos' },
               { key: '7-2-5', label: 'Catálogo de deducciones para inversiones', link: './plataformas/ssic/contabilidad/catalogo_de_deducciones_para_inversiones' },
               { key: '7-2-6', label: 'Catálogo de obligaciones fiscales', link: './plataformas/ssic/contabilidad/catalogo_de_obligaciones_fiscales' },
-              { key: '7-2-7', label: 'Catálogo de registros fiscales', link: './plataformas/ssic/contabilidad/catalogo_de_registros_fiscales'},
-              { key: '7-2-8', label: 'Indicadores fiscales', link: './plataformas/ssic/contabilidad/indicadores_fiscales'},
-              { key: '7-2-9', label: 'Activos fijos', link: './plataformas/ssic/contabilidad/catalogos/activos_fijos'},
-              { key: '7-2-10', label: 'Activos diferidos', link: './plataformas/ssic/contabilidad/catalogos/activos_diferidos'}
+              { key: '7-2-7', label: 'Catálogo de registros fiscales', link: './plataformas/ssic/contabilidad/catalogo_de_registros_fiscales' },
+              { key: '7-2-8', label: 'Indicadores fiscales', link: './plataformas/ssic/contabilidad/indicadores_fiscales' },
+              { key: '7-2-9', label: 'Activos fijos', link: './plataformas/ssic/contabilidad/catalogos/activos_fijos' },
+              { key: '7-2-10', label: 'Activos diferidos', link: './plataformas/ssic/contabilidad/catalogos/activos_diferidos' }
             ]
           },
           {
@@ -584,13 +584,13 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
       {
         key: '8', label: 'ssic_menu_tec', data: 'folder_monitoreo',
         children: [
-          { key: '8-0', label: 'Apps complementarias', link: './plataformas/ssic/tecnologias_de_la_informacion/apps_complementarias'},
-          { key: '8-1', label: 'Perfiles de empresas', link: './plataformas/ssic/tecnologias_de_la_informacion/empresas'},
-          { key: '8-1', label: 'Perfiles de usuarios', link: './plataformas/ssic/tecnologias_de_la_informacion/usuarios'},
-          { key: '8-1', label: 'Soporte y asistencia virtual', link: './plataformas/ssic/tecnologias_de_la_informacion/soporte_sos'},
-          { key: '8-2', label: 'Comunicación', link: './plataformas/ssic/tecnologias_de_la_informacion/comunicacion'},
+          { key: '8-0', label: 'Apps complementarias', link: './plataformas/ssic/tecnologias_de_la_informacion/apps_complementarias' },
+          { key: '8-1', label: 'Perfiles de empresas', link: './plataformas/ssic/tecnologias_de_la_informacion/empresas' },
+          { key: '8-1', label: 'Perfiles de usuarios', link: './plataformas/ssic/tecnologias_de_la_informacion/usuarios' },
+          { key: '8-1', label: 'Soporte y asistencia virtual', link: './plataformas/ssic/tecnologias_de_la_informacion/soporte_sos' },
+          { key: '8-2', label: 'Comunicación', link: './plataformas/ssic/tecnologias_de_la_informacion/comunicacion' },
           ... (es_admin_emp ? [
-            { key: '8-3', label: 'Publicaciones', link: './plataformas/ssic/tecnologias_de_la_informacion/publicaciones'}
+            { key: '8-3', label: 'Publicaciones', link: './plataformas/ssic/tecnologias_de_la_informacion/publicaciones' }
           ] : [])
         ]
       }
@@ -695,12 +695,12 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
       'cal_act_proy', 'gantt_diagram']).pipe(takeUntil(this.destruiyeNavBar$)).subscribe(translations => {
 
 
-    });
+      });
   }
 
   get empresa$() {
     //console.log(this.sessionContext.empresa$());empresa_to_access_modules
-    return this.sessionContext.empresa$(); 
+    return this.sessionContext.empresa$();
   }
 
   get empresa_data() {
@@ -708,19 +708,19 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     return this.sessionContext.empresa_data;
   }
 
-  onNodeExpand(event: any,menu:any) {
+  onNodeExpand(event: any, menu: any) {
     const nodeExpanded = event.node;
 
     // 🔒 Cierra todos los demás nodos
     //this.expandedKeys = {};
     // ✅ Solo deja abierto el nodo expandido
     //this.expandedKeys[node.key] = true;
-    
-    const parent = this.findParent(menu,nodeExpanded.key);
+
+    const parent = this.findParent(menu, nodeExpanded.key);
     const siblings = parent ? parent.children : menu;
 
     if (siblings) {
-      siblings.forEach((node:any) => {
+      siblings.forEach((node: any) => {
         if (node.key !== nodeExpanded.key) {
           node.expanded = false;
         }
@@ -733,12 +733,12 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     delete this.expandedKeys[node.key];
   }
 
-  findParent(nodes:any[],key:string):any{
+  findParent(nodes: any[], key: string): any {
     for (let node of nodes) {
-      if (node.children && node.children.some((child:any) => child.key === key)) {
+      if (node.children && node.children.some((child: any) => child.key === key)) {
         return node;
       } else if (node.children) {
-        let found = this.findParent(node.children,key);
+        let found = this.findParent(node.children, key);
         if (found) return found;
       }
     }
@@ -813,18 +813,18 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
 
   cambiarEmpresa(empresa_token: any) {
     this.sessionContext.selectEmpresaVinc(empresa_token)
-    .subscribe({
-      next: (context) => {
-        console.log(context);
-        // Guardar token nuevo
-        localStorage.setItem('user_code', context.large_token_access);
-        sessionStorage.setItem('inside_session_code', context.large_token_access);
-        this.sessionContext.setEmpresa(context);
-        this.modalEmpresasVinculadasAlUsuarioVisible = false;
-        // Opcional: refrescar app
-        window.location.reload();
-      }
-    });
+      .subscribe({
+        next: (context) => {
+          console.log(context);
+          // Guardar token nuevo
+          localStorage.setItem('user_code', context.large_token_access);
+          sessionStorage.setItem('inside_session_code', context.large_token_access);
+          this.sessionContext.setEmpresa(context);
+          this.modalEmpresasVinculadasAlUsuarioVisible = false;
+          // Opcional: refrescar app
+          window.location.reload();
+        }
+      });
   }
 
   onNodeSelected(event: any): void {
@@ -864,7 +864,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     this.modalNotificacionesAlUsuarioVisible = true;
   }
 
-  verificarNotificacion(id:any,data:any) {
+  verificarNotificacion(id: any, data: any) {
     this.notifServ.marcarComoLeida(id).pipe(takeUntil(this.destruiyeNavBar$)).subscribe(
       response => {
         console.log(response);
@@ -878,7 +878,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     );
   }
 
-  ignorarNotificacion(id:any) {
+  ignorarNotificacion(id: any) {
     this.notifServ.marcarComoLeida(id).pipe(takeUntil(this.destruiyeNavBar$)).subscribe(
       response => {
         console.log(response);

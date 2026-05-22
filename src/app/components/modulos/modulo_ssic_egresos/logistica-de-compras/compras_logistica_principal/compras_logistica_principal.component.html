@@ -407,11 +407,9 @@
                             <!--<a (click)="deleteEvidencia(det_inf.token_proyecto,det_inf.token_tarea,det_inf.token_informe,evd.name_evidencia,posicion);"><i class="fa-solid fa-xmark"></i></a>-->
                           </div>
                         </div>
-                        <div *ngIf="evd.extension == 'jpg' || evd.extension == 'jpeg' || evd.extension == 'png'"
-                          class="card cardpdfs blue-grey darken-1">
+                        <div *ngIf="evd.extension == 'jpg' || evd.extension == 'jpeg' || evd.extension == 'png'" class="card cardpdfs blue-grey darken-1">
                           <div class="card-image">
-                            <img style="width: 100%!important;height: 100px;
-                              border-radius: 8px 8px 0 0!important;" src="{{evd.crudo}}">
+                            <img style="width: 100%!important;height: 100px; border-radius: 8px 8px 0 0!important;" src="{{evd.crudo}}">
                             <span class="card-title">{{evd.name_evidencia}}</span>
                           </div>
                           <div class="card-action">

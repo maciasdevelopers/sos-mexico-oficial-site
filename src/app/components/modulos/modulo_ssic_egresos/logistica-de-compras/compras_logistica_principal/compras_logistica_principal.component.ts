@@ -10,7 +10,7 @@ import Swal from 'sweetalert2';
 import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
-  selector: 'app-clientesLanding',
+  selector: 'egresos_logistica_compras_principal',
   templateUrl: './compras_logistica_principal.component.html',
   standalone:false,
   styleUrls: [
@@ -88,19 +88,7 @@ export class ComprasDashboardPrincipalComponent implements OnInit {
   }
   ngOnInit(): void {
     this.cargaOrdenesOrigen();
-
-    this.prodservice.totalNotificaciones().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.number_notificaciones = response.total;
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
-
-    setInterval(this.recargaNotificaciones.bind(this),10000);
+    this.recargaNotificaciones();
 
     this.prodservice.listaMedidas().subscribe(
       response => {
@@ -720,5 +708,4 @@ export class ComprasDashboardPrincipalComponent implements OnInit {
       }
     }
   }
-
 }
