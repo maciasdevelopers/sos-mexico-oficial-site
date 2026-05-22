@@ -610,13 +610,10 @@ export class ComprasServService {
   }
 
   detalleComprasRecepcionYDevengacion(orden_recepcion: any): Observable<any> {
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "orden_recepcion": orden_recepcion });
-    console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'egresos_compras_detallecompras_recep_deveng', parametros, { headers: headers }).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    console.log(orden_recepcion)
+    let data = {"orden_recepcion": orden_recepcion};
+    return this._httpClient.post(this.url + 'egresos_compras_detallecompras_recep_deveng', data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   detalleComprasDevengServ(token_compra: any): Observable<any> {
@@ -775,14 +772,9 @@ export class ComprasServService {
   }
 
   guardarRecepcionProductos(token_compras: any, arrayProductos: any): Observable<any> {
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compras, "productList": arrayProductos });
-
-    console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'egresos_compras_recibeprodutocompras', parametros, { headers: headers }).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"token_compra": token_compras, "productList": arrayProductos};
+    return this._httpClient.post(this.url + 'egresos_compras_recibeprodutocompras', data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   guardarDevengacionServicio(token_compras: any, arrayProductos: any, docsDevengacionAnexos: any, docsDevengacionNames: any): Observable<any> {

@@ -52,8 +52,9 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
   establecimientos_registrados:any = [];
   establecimiento_ngm = null;
   productos_lista:any = [];
-  activos_fijos_lista:any = [];
   servicios_lista:any = [];
+  activos_fijos_lista:any = [];
+  activos_diferidos_lista:any = [];
 
   public filesDevengacion: NgxFileDropEntry[] = [];
   public docsDevengacionAnexos:any [] = [];
@@ -162,9 +163,10 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
           //console.log(response.compras[0]['validaTimerFact']);
           console.log(this.arrayDetalleCompra);
           this.arrayDetalleCompra.forEach((row:any) => {
-            this.activos_fijos_lista = row.activos_fijos
-            this.productos_lista = row.productos
-            this.servicios_lista = row.servicios
+            this.productos_lista = row.productos;
+            this.activos_fijos_lista = row.activos_fijos;
+            this.servicios_lista = row.servicios;
+            this.activos_diferidos_lista = row.activos_diferidos;
           });
         }
       },
@@ -174,84 +176,58 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
     );
   }
 
-  activo_fecha_contabilizacion(event:any,actfList:any){
-    const validacion = event.value != '' && this.validator.filtroFecha(event.value) && actfList;
-    actfList.act_ivo_recep_fecha_contabilizacion = validacion ? event.value : '';
+//productos
+  productoFechaCont(event:any,prodList:any){
+    const validacion = event.value != '' && this.validator.filtroFecha(event.value) && prodList;
+    prodList.prod_recep_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  activo_es_lo_pedido(event:any,actfList:any){
-    actfList.lo_pedido = event.value == 'si' ? true : false;
+  productoEsLoPedido(event:any,prodList:any){
+    prodList.lo_pedido = event.value == 'si' ? true : false;
   }
   
-  activo_llego_a_tiempo(event:any,actfList:any){
-    actfList.llegoTiempo = event.value == 'si' ? true : false;
+  productoLlegoATiempo(event:any,prodList:any){
+    prodList.llegoTiempo = event.value == 'si' ? true : false;
   }
 
-  activo_llego_en_buen_estado(event:any,actfList:any){
-    actfList.buenEstado = event.value == 'si' ? true : false;
+  productoLlegoEnBuenEstado(event:any,prodList:any){
+    prodList.buenEstado = event.value == 'si' ? true : false;
   }
 
-  activo_calidad_esperada(event:any,actfList:any){
-    actfList.calidadRecepcion = event.value == 'si' ? true : false;
+  productoCalidadEsperada(event:any,prodList:any){
+    prodList.calidadRecepcion = event.value == 'si' ? true : false;
   }
     
-  keyupACTFFoliadoSerie(event:any,actfList:any) {
-    console.log(event.value);
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && actfList;
-    actfList.unidad_serie = validacion ? event.value : "";
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(actfList);
-  }
-
-  keyupACTFFoliadoOtros(event:any,actfList:any) {
-    console.log(event.value);
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && actfList;
-    actfList.unidad_otros = validacion ? event.value : "";
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(actfList);
-  }
-
-  activo_observaciones_finales(event:any,actfList:any){
+  productoObservaciones(event:any,prodList:any){
     const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
-    actfList.observaciones = validacion ? event.value : '';
+    prodList.observaciones = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
     
-  activo_check_valida(actfList:any): boolean {
-    return actfList.lo_pedido != null && actfList.llegoTiempo != null && actfList.buenEstado != null && actfList.calidadRecepcion != null && actfList.observaciones != null;
+  productoValidateCheck(prodList:any): boolean {
+    return prodList.lo_pedido != null && prodList.llegoTiempo != null && prodList.buenEstado != null && prodList.calidadRecepcion != null && prodList.observaciones != null;
   }
 
-  activo_check_recept(event:any,actfList:any){
-    actfList.checked_recept = event.value == 'si' ? true : false;      
-    actfList.recept = event.value == 'si' ? 'true' : 'false';
+  productoCheckRecep(event:any,prodList:any){
+    prodList.checked_recept = event.value == 'si' ? true : false;      
+    prodList.recept = event.value == 'si' ? 'true' : 'false';
   }
 
-  //activo_establecimiento(event:any,actfList:any){
-  //  const estab = this.establecimientos_registrados.find((row:any) => row.estab_folio === event.value);
-  //  console.log(estab)
-  //  const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value); 
-  //  actfList.establecimiento = validacion ? estab.token_establecimiento : '';
-  //  validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-  //  console.log(actfList.establecimiento)
-  //  //this.listaResponsableAlmacen(estab.token_establecimiento);
-  //}
-
-  activo_establecimiento(opcion:any,actfList:any){
-    console.log(opcion);
-    var recept_estab = document.getElementById('new_ord_recept_estab_'+actfList.token_activof_unidad);
+  productoEstablecimiento(opcion:any,prodList:any){
+    var recept_estab = document.getElementById('new_ord_recept_estab_'+prodList.token_articulo);
     const estab = this.establecimientos_registrados.find((row:any) => row.estab_folio === opcion.estab_folio);
     const validacion = opcion.estab_folio != '' && this.validator.filtroAlfaNumerico(opcion.estab_folio) && typeof estab !== 'undefined'; 
-    actfList.establecimiento = validacion ? estab.token_establecimiento : '';
+    prodList.establecimiento = validacion ? estab.token_establecimiento : '';
     validacion ? this.validator.correctoSelectBrowser(recept_estab) : this.validator.errorSelectBrowser(recept_estab);
-    console.log(actfList.establecimiento)
+    console.log(prodList)
   }
 
-  activo_valida_registro_recept(actfList:any): boolean {
-    return !actfList.recibido && actfList.lo_pedido != null && actfList.llegoTiempo != null && actfList.buenEstado != null && actfList.calidadRecepcion != null && actfList.observaciones != null && (actfList.recept == 'false' || (actfList.recept == 'true' && actfList.establecimiento != ""));
+  productoValidaRegistroRecep(prodList:any): boolean {
+    return prodList.lo_pedido != null && prodList.llegoTiempo != null && prodList.buenEstado != null && prodList.calidadRecepcion != null && prodList.observaciones != null && (prodList.recept == 'false' || (prodList.recept == 'true' && prodList.establecimiento != ""));
   }
 
-  activo_guarda_recepcion(uuid_orden_recepcion:any,token_compras:any,actfList:any){
+  productoGuardaRecepcion(uuid_orden_recepcion:any,token_compras:any,prodList:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
@@ -263,105 +239,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        console.log(actfList.token_activof_unidad);
-        const art_activo = this.activos_fijos_lista.filter((row:any) => row.token_activof_unidad === actfList.token_activof_unidad);//token_activof_unidad
-        this.actFijo.guardarRecepcionActivos(token_compras,art_activo).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == 'success') {
-              Swal.fire({
-                position:'center',
-                icon: 'success',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-              this.compraDesgloseRecepcionYDevengacion(uuid_orden_recepcion);
-            }
-            if (response.status == 'error') {
-              Swal.fire({
-                position:'top-end',
-                icon: 'warning',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-            }
-          },
-          error => {
-            console.log(error);
-          }
-        );
-      }
-    })
-  }
-
-//productos
-  prod_check_lo_pedido(event:any,producto_unidad:any,token_detcompra:any){
-    const art = this.productos_lista.find((row:any) => row.producto_unidad === producto_unidad && row.token_detcompra === token_detcompra);
-    art.lo_pedido = event.value == 'si' ? true : false;
-  }
-  
-  prod_check_llego_tiempo(event:any,producto_unidad:any,token_detcompra:any){
-    const art = this.productos_lista.find((row:any) => row.producto_unidad === producto_unidad && row.token_detcompra === token_detcompra);
-    art.llegoTiempo = event.value == 'si' ? true : false;
-  }
-
-  prod_check_buen_estado(event:any,producto_unidad:any,token_detcompra:any){
-    const art = this.productos_lista.find((row:any) => row.producto_unidad === producto_unidad && row.token_detcompra === token_detcompra);
-    art.buenEstado = event.value == 'si' ? true : false;
-  }
-
-  prod_check_calidad(event:any,producto_unidad:any,token_detcompra:any){
-    const art = this.productos_lista.find((row:any) => row.producto_unidad === producto_unidad && row.token_detcompra === token_detcompra);
-    art.calidadRecepcion = event.value == 'si' ? true : false;
-  }
-    
-  prod_observaciones(event:any,producto_unidad:any,token_detcompra:any){
-    const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
-    const art = this.productos_lista.find((row:any) => row.producto_unidad === producto_unidad && row.token_detcompra === token_detcompra);
-    art.observaciones = validacion ? event.value : '';
-  }
-    
-  prod_validate_check(producto_unidad:any,token_detcompra:any): boolean {
-    const art = this.productos_lista.find((row:any) => row.producto_unidad === producto_unidad && row.token_detcompra === token_detcompra);
-    return art.lo_pedido != null && art.llegoTiempo != null && art.buenEstado != null && art.calidadRecepcion != null && art.observaciones != null;
-  }
-
-  prod_check_recept(event:any,producto_unidad:any,token_detcompra:any){
-    const art = this.productos_lista.find((row:any) => row.producto_unidad === producto_unidad && row.token_detcompra === token_detcompra);
-    art.checked_recept = event.value == 'si' ? true : false;      
-    art.recept = event.value == 'si' ? 'true' : 'false';
-  }
-
-  prod_establecimiento(event:any,producto_unidad:any,token_detcompra:any){
-    const art = this.productos_lista.find((row:any) => row.producto_unidad === producto_unidad && row.token_detcompra === token_detcompra);
-    const estab = this.establecimientos_registrados.find((row:any) => row.estab_folio === event.value);
-    const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value); 
-    art.establecimiento = validacion ? estab.token_establecimiento : '';
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    //this.listaResponsableAlmacen(estab.token_establecimiento);
-  }
-
-  prod_valida_registro_recept(producto_unidad:any,token_detcompra:any): boolean {
-    const art = this.productos_lista.find((row:any) => row.producto_unidad === producto_unidad && row.token_detcompra === token_detcompra);
-    return art.lo_pedido != null && art.llegoTiempo != null && art.buenEstado != null && art.calidadRecepcion != null && art.observaciones != null && (art.recept == 'false' || (art.recept == 'true' && art.establecimiento != ""));
-  }
-
-  prod_guarda_recepcion(uuid_orden_recepcion:any,token_compras:any,token_detcompra:any,producto_unidad:any){
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_insert"),
-      icon: 'warning',
-      confirmButtonColor: '#388E3C',
-      confirmButtonText: this.translate.instant("swal_yes_insert"),
-      showCancelButton: true,
-      cancelButtonColor: '#D32F2F',
-      cancelButtonText: this.translate.instant("swal_cancel"),
-    }).then((result) => {
-      if (result.isConfirmed) {
-        const art = this.productos_lista.filter((row:any) => row.producto_unidad === producto_unidad && row.token_detcompra === token_detcompra);
-        this._comprServ.guardarRecepcionProductos(token_compras,art).subscribe(
+        this._comprServ.guardarRecepcionProductos(token_compras,prodList).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -483,6 +361,278 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
   }
 
   guardaDevengacionServicio(uuid_orden_recepcion:any,token_compras:any,token_detcompra:any,token_activof_unidad:any){
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const serv = this.servicios_lista.filter((row:any) => row.token_activof_unidad === token_activof_unidad && row.token_detcompra === token_detcompra);
+
+        // Acumuladores de archivos
+        let archivos_files: File[] = [];
+        let archivos_names: any[] = [];
+
+        // Recolectar todos los archivos
+        serv.forEach((serv:any) => {
+          if (Array.isArray(serv.archivos_cargados_files)) {
+            archivos_files.push(...serv.archivos_cargados_files);
+          }
+
+          if (Array.isArray(serv.archivos_cargados_names)) {
+            archivos_names.push(...serv.archivos_cargados_names);
+          }
+        });
+
+        this._comprServ.guardarDevengacionServicio(token_compras,serv,archivos_files,archivos_names).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position:'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              })
+              this.listGeneralReceptCompras(this.indicadorRecepcionOrdenes);
+              if (this.servicios_lista.length > 1) {
+                this.compraDesgloseRecepcionYDevengacion(uuid_orden_recepcion);
+              } else {
+                this.arrayDetalleCompra = [];
+                this.servicios_lista = [];
+              }
+              this.filesDevengacion = [];
+              this.docsDevengacionAnexos = [];
+              this.docsDevengacionNames = [];
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position:'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    })
+  }
+  
+//activos fijos
+  activoFijoFechaCont(event:any,actfList:any){
+    const validacion = event.value != '' && this.validator.filtroFecha(event.value) && actfList;
+    actfList.act_ivo_recep_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  activoFijoEsLoPedido(event:any,actfList:any){
+    actfList.lo_pedido = event.value == 'si' ? true : false;
+  }
+  
+  activoFijoLlegoATiempo(event:any,actfList:any){
+    actfList.llegoTiempo = event.value == 'si' ? true : false;
+  }
+
+  activoFijoLlegoEnBuenEstado(event:any,actfList:any){
+    actfList.buenEstado = event.value == 'si' ? true : false;
+  }
+
+  activoFijoCalidadEsperada(event:any,actfList:any){
+    actfList.calidadRecepcion = event.value == 'si' ? true : false;
+  }
+    
+  activoFijoFoliadoSerie(event:any,actfList:any) {
+    console.log(event.value);
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && actfList;
+    actfList.unidad_serie = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(actfList);
+  }
+
+  activoFijoFoliadoOtros(event:any,actfList:any) {
+    console.log(event.value);
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && actfList;
+    actfList.unidad_otros = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(actfList);
+  }
+
+  activoFijoObservacionesFinales(event:any,actfList:any){
+    const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
+    actfList.observaciones = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+    
+  activoFijoCheckValida(actfList:any): boolean {
+    return actfList.lo_pedido != null && actfList.llegoTiempo != null && actfList.buenEstado != null && actfList.calidadRecepcion != null && actfList.observaciones != null;
+  }
+
+  activoFijoCheckRecept(event:any,actfList:any){
+    actfList.checked_recept = event.value == 'si' ? true : false;      
+    actfList.recept = event.value == 'si' ? 'true' : 'false';
+  }
+
+  activoFijoEstablecimiento(opcion:any,actfList:any){
+    console.log(opcion);
+    var recept_estab = document.getElementById('new_ord_recept_estab_'+actfList.token_activof_unidad);
+    const estab = this.establecimientos_registrados.find((row:any) => row.estab_folio === opcion.estab_folio);
+    const validacion = opcion.estab_folio != '' && this.validator.filtroAlfaNumerico(opcion.estab_folio) && typeof estab !== 'undefined'; 
+    actfList.establecimiento = validacion ? estab.token_establecimiento : '';
+    validacion ? this.validator.correctoSelectBrowser(recept_estab) : this.validator.errorSelectBrowser(recept_estab);
+    console.log(actfList.establecimiento)
+  }
+
+  activoFijoValidaRegistroRecep(actfList:any): boolean {
+    return !actfList.recibido && actfList.lo_pedido != null && actfList.llegoTiempo != null && actfList.buenEstado != null && actfList.calidadRecepcion != null && actfList.observaciones != null && (actfList.recept == 'false' || (actfList.recept == 'true' && actfList.establecimiento != ""));
+  }
+
+  activoFijoGuardaRecepcion(uuid_orden_recepcion:any,token_compras:any,actfList:any){
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        console.log(actfList.token_activof_unidad);
+        const art_activo = this.activos_fijos_lista.filter((row:any) => row.token_activof_unidad === actfList.token_activof_unidad);//token_activof_unidad
+        this.actFijo.guardarRecepcionActivos(token_compras,art_activo).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position:'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              })
+              this.compraDesgloseRecepcionYDevengacion(uuid_orden_recepcion);
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position:'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    })
+  }
+
+//activos diferidos
+  activoDiferidoFechaDevengado(event:any,token_activof_unidad:any,token_detcompra:any){
+    const serv = this.servicios_lista.find((row:any) => row.token_activof_unidad === token_activof_unidad && row.token_detcompra === token_detcompra);
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value) == true && typeof serv !== 'undefined'; 
+    serv.fecha_devengado = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  activoDiferidoObservaciones(event:any,token_activof_unidad:any,token_detcompra:any){
+    const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
+    const serv = this.servicios_lista.find((row:any) => row.token_activof_unidad === token_activof_unidad && row.token_detcompra === token_detcompra);
+    serv.observaciones = validacion ? event.value : '';
+  }
+
+  activoDiferidoValidateRegistroDevengar(token_activof_unidad:any,token_detcompra:any): boolean {
+    const serv = this.servicios_lista.find((row:any) => row.token_activof_unidad === token_activof_unidad && row.token_detcompra === token_detcompra);
+    return serv.fecha_devengado != '' && serv.observaciones != '';
+  }
+
+  public activoDiferidoDroppedDevenFiles(files: NgxFileDropEntry[],token_activof_unidad:any) {
+    const art = this.servicios_lista.find((row:any) => row.token_activof_unidad === token_activof_unidad);
+    let archivosPendientes = 0;
+    art.archivos_cargados_names = [];
+    art.archivos_cargados_files = [];
+    for (let i = 0; i < files.length; i++) {
+      const droppedFile = files[i]
+      // Is it a file?
+      if (droppedFile.fileEntry.isFile) {
+        const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
+        archivosPendientes++; // sumamos uno cada que empezamos a procesar uno
+        fileEntry.file((file: File) => {
+          var nameFile = file.name;
+          if (file.size <= 2000000 && this.validator.filtroTipoArchivo(file.type) == true) {
+            art.archivos_cargados_names.push({"typoElement":this.validator.devuelveTipoArchivo(file.type),"nameFile":nameFile});
+            art.archivos_cargados_files.push(file);
+          } else {
+            let mensajeError = '';
+            if (file.size > 2000000) {mensajeError = 'El archivo '+nameFile+' excede el tamaño permitido (2MB)';}
+            if (this.validator.filtroTipoArchivo(file.type) == false) {mensajeError = 'El archivo '+nameFile+' debe ser en formato pdf, xml, png o jpg';}
+            Swal.fire({
+              position:'top-end',
+              icon: 'warning',
+              title: mensajeError,
+              showConfirmButton:false,
+              timer: 3000
+            })
+            archivosPendientes--;
+            return;
+          }
+        });
+      } else {
+        // It was a directory (empty directories are added, otherwise only files)
+        const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
+        console.log(droppedFile.relativePath, fileEntry);
+      }
+    }
+    console.log("docsDevengacionAnexos.length "+this.docsDevengacionAnexos.length);
+  }
+
+  public activoDiferidoFileOverDevenFiles(event:any){
+    console.log(event);
+  }
+
+  public activoDiferidoFileLeaveDevenFiles(event:any){
+    console.log(event);
+  }
+
+  activoDiferidoDeleteAnexosFiles(posicion:any,token_activof_unidad:any) {
+    const art = this.servicios_lista.find((row:any) => row.token_activof_unidad === token_activof_unidad);
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: "¿Desea eliminar el archivo Seleccionedo?",
+      icon: 'question',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_delete"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then(
+      (result) => {
+        if (result.isConfirmed) {
+          art.archivos_cargados_names.splice(posicion,1);
+          art.archivos_cargados_files.splice(posicion,1);
+          this.filesDevengacion.splice(posicion,1);
+          console.log(this.docsDevengacionAnexos.length);
+        }
+      }
+    );
+  }
+
+  activoDiferidoGuardaDevengacion(uuid_orden_recepcion:any,token_compras:any,token_detcompra:any,token_activof_unidad:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
