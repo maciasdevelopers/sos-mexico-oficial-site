@@ -1,0 +1,110 @@
+<div class="col-12 explain">
+  <h6 class="title">Fecha tentativa de salida:</h6>
+  <h6 class="content">20-02-2025</h6>
+</div>
+
+@if (view_form_inicio_logistica) {
+  <form class="row formDataLogistica" #formDataLogistica="ngForm" autocomplete="off" (ngSubmit)="validaFormInicioTransitoCompra && registraInicioTransitoCompra(formDataLogistica);">
+    <div class="col-12 row">
+      <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group" style="margin-bottom: 5px;">
+        <label for="fechaSalidaCompra" class="activeInput"><span class="obligatorio">Fecha de salida</span></label>
+        <input class="validate datepicker" id="fechaSalidaCompra" name="fechaSalidaCompra" type="date" required (keyup)="select_fecha_tentativa_salida($event.target);">
+      </div>
+  
+      <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
+        <label for="tipoTransporte" class="activeInput"><span class="obligatorio">Tipo de transporte</span></label>
+        <input class="validate datepicker" id="tipoTransporte" name="tipoTransporte" type="text" required (keyup)="salida_nombre_chofer($event.target);">
+      </div>
+
+      <div class="col-12 input-group">
+        <label for="fechaChoferNombre" class="activeInput"><span class="obligatorio">Especificaciones del transporte</span></label>
+        <textarea class="validate" id="txtCodPostalUbicacionExt" name="txtCodPostalSucExt" (keyup)="salida_nombre_chofer($event.target);" minlength="5" style="max-height: 80px!important;"></textarea>
+      </div>
+
+      <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 input-group">
+        <label for="fechaChoferNombre" class="activeInput"><span class="obligatorio">Operador</span></label>
+        <input class="validate datepicker" id="fechaChoferNombre" name="fechaChoferNombre" type="text" required (keyup)="salida_nombre_chofer($event.target);">
+      </div>
+
+      <p-divider [attr.style]="'margin-top: 10px!important;'" />
+      <div class="col-12 explain">
+        <h6 class="title">Destino:</h6>
+      </div>
+      
+      <div class="col-12">
+        <div class="form-check radio_check" style="line-height: 20px !important;">
+          <input class="form-check-input" type="radio" name="punto_ent_recept" value="establecimiento_final" [checked]="logisticBuyModel.tipoLugarDestino == 'establecimiento_final'" (click)="tipoDireccionDestino($event.target);">
+          <label class="form-check-label" for="punto_ent_recept">{{compra_estab_direccion}}</label>
+        </div>
+        <div class="form-check radio_check" style="line-height: 20px !important;">
+          <input class="form-check-input" type="radio" name="punto_ent_recept" value="otro" [checked]="logisticBuyModel.tipoLugarDestino == 'otro'" (click)="tipoDireccionDestino($event.target);">
+          <label class="form-check-label" for="punto_ent_recept">Otro</label>
+        </div>
+      </div>
+
+      @if (logisticBuyModel.tipoLugarDestino == 'otro') {
+        <div class="col-12 input-group">
+          <label class="activeInput">Describa destino</label>
+          <textarea class="validate" id="txtCodPostalUbicacionExt" name="txtCodPostalSucExt" (keyup)="salida_nombre_chofer($event.target);" minlength="5" style="max-height: 80px!important;"></textarea>
+        </div>
+      }
+      
+      <div class="col-12 field_file_drop">
+        <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedLogistica($event)" (onFileOver)="fileOverLogistica($event)" (onFileLeave)="fileLeaveLogistica($event)">
+          <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector" style="display: flex;flex-wrap: wrap;flex-direction: column;align-items: center;align-content: center;justify-content: center;">
+            {{'load_files' | translate}}
+            <a type="button btn_load_file" (click)="openFileSelector()" style="width: auto !important;height: 25px !important;color: #0782d0 !important;font-family: Arial, FontAwesome;background-color: transparent !important;border-radius: 25px;line-height: 20px;border: 1px solid;">
+              {{'browse_files' | translate}}
+            </a>
+          </ng-template>
+        </ngx-file-drop>
+      
+        <p-table #docsList [value]="anexosLogisticaFiles" [globalFilterFields]="['relativePath']" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text" (input)="docsList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
+            </div>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th>{{'file' | translate}}</th>
+              <th class="ultimo"></th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-item let-rowIndex="rowIndex">
+            <tr>
+              <td><strong>{{ item.relativePath }}</strong></td>
+              <td class="ultimo">
+                <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteAnexosLogistica(rowIndex);">
+                  <i class="fa-solid fa-xmark"></i>
+                </a>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="2" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+      
+      <div class="col-12 row">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-9"></div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-3" style="display: flex !important;justify-content: end!important;">
+          <button class="btn btn_extend text-bg-success rounded-3" type="submit" name="btnAltaProducto2" [ngClass]="!validaFormInicioTransitoCompra ? 'disabled' : ''" 
+            [attr.disabled]="!validaFormInicioTransitoCompra ? true : null" [attr.aria-disabled]="!validaFormInicioTransitoCompra ? true : null">
+            <i class="fa-solid fa-floppy-disk" style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;{{'sav_cam' | translate}}</button>
+        </div>
+      </div>
+    </div>
+  </form>
+}

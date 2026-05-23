@@ -1,0 +1,454 @@
+    $empresa = $request->get('malchut_ctx')->malchut_hotam;
+    $usuario = $request->get('user_auth')->keter_davidic;
+
+    if (!$empresa) {
+      return response()->json(['status' => 'error','message' => 'Usuario no autenticado, debe seleccionar una empresa'], 428);
+    }
+
+    if (!$usuario) {
+      return response()->json(['status' => 'error','message' => 'Usuario no autenticado'], 401);
+    }
+
+    $validate = \Validator::make($request->all(),[
+      'periodo' => 'required|string',
+      'periodo_inicio' => 'nullable|string',
+      'periodo_fin' => 'nullable|string',
+    ]);
+
+    if ($validate->fails()) {
+			$dataMensaje = array(
+				'status' => 'error',
+				'code' => 200,
+				'message' => 'El rango de fechas es inválido',
+				'errors' => $validate->errors()
+			);
+    } else {
+      $periodo = $request->input('periodo');
+
+      switch ($periodo) {
+        case 'hoy':
+          $fechaInicio = strtotime(date('Y-m-d 00:00:00'));
+          $fechaFin = strtotime(date('Y-m-d 23:59:59'));
+          break;
+        case 'esta_semana':
+          $lunes = date('Y-m-d', strtotime('monday this week'));
+          $fechaInicio = strtotime(date($lunes.' 00:00:00'));
+          $fechaFin = strtotime(date('Y-m-d 23:59:59'));
+          break;
+        case 'este_mes':
+          $fechaInicio = strtotime(date('Y-m-01 00:00:00'));
+          $fechaFin = strtotime(date('Y-m-t 23:59:59'));
+          break;
+        case 'mes_anterior':
+          $fechaInicio = strtotime("first day of last month 00:00:00");
+          $fechaFin = strtotime("last day of last month 23:59:59");
+          break;
+        case 'otras_fechas':
+          $periodo_inicio = $request->input('periodo_inicio');
+          $periodo_fin = $request->input('periodo_fin');
+          $fechaInicio = strtotime($periodo_inicio . " 00:00:00");
+          $fechaFin = strtotime($periodo_fin . " 23:59:59");
+          break;
+        case 'all_partidas':
+          $fechaInicio = NULL;
+          $fechaFin = NULL;
+          break;
+        default:
+          $fechaInicio = NULL;
+          $fechaFin = NULL;
+          break;
+      }
+      
+      if ($listOrdenes->isEmpty()) {
+        $dataMensaje = array(
+          'code' => 200,
+          'status' => 'error',
+          'message' => 'No se encontraron ordenes de dispersión de nómina registradas'
+        );
+      } else {
+        $JwtAuth = new \App\Helpers\JwtAuth();
+        $ordenes_pago_lista_general = $this->eachGeneralDisper($listOrdenes,$empresa,$usuario,$JwtAuth);
+
+        $dataMensaje = array(
+          'ordenes' => collect($ordenes_pago_lista_general)->sortBy('id')->values(),
+          'code' => 200,
+          'status' => 'success'
+        );
+      }
+    }
+    return response()->json($dataMensaje, $dataMensaje['code']);
+
+
+
+
+
+
+
+
+	public function egr_reembolso_auth_pagar_a_acreedor(Request $request){
+		$JwtAuth = new \JwtAuth();
+		$jsonUser = $request->input('json');
+		$parametros = json_decode($jsonUser);
+		$parametrosArray = json_decode($jsonUser, true);
+
+		if (!empty($parametros) && !empty($parametrosArray)) {
+			$validate = \Validator::make($parametrosArray, [
+				"user_token" => "required|string",
+				"tokenReembolso" => "required|string",
+				"tkn_solicitud" => "required|string",
+				"token_compras" => "required|string",
+        "fecha_contabilizacion" => "required|string",
+				"observaciones" => "required|string",
+			]);
+
+			if ($validate->fails()) {
+				$dataMensaje = array(
+					'status' => 'error',
+					'code' => 200,
+					'message' => 'La infomación que ha intantado registrar es invalida',
+					'errors' => $validate->errors()
+				);
+			} else {
+				$usuario = $JwtAuth->checkToken($parametrosArray["user_token"], true);
+
+				$patron = '/[0-9A-Za-zƒŠŒŽšœžŸÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèé êëìíîïðñòóôõöøùúûüýþÿ.,;:()\/\%&$¡!¨*]/';
+				$patronFecha = '/^[0-9-]*$/';
+				$patronNum = '/^[0-9$,.-]*$/';
+
+				$fecha_sistema = time();
+				$tokenReembolso = $parametrosArray["tokenReembolso"];
+				$tkn_solicitud = $parametrosArray["tkn_solicitud"];
+				$token_compras = $parametrosArray["token_compras"];
+				$fecha_contabilizacion = $parametrosArray["fecha_contabilizacion"];
+				$observaciones = $parametrosArray["observaciones"];
+        //exit;
+
+				$validar_tokenReembolso = isset($tokenReembolso) && !empty($tokenReembolso);
+				$validar_tkn_solicitud = isset($tkn_solicitud) && !empty($tkn_solicitud);
+				$validar_token_compras = isset($token_compras) && !empty($token_compras);
+				$validar_fecha_contabilizacion = isset($fecha_contabilizacion) && !empty($fecha_contabilizacion) && preg_match($JwtAuth->filtroFecha(),$fecha_contabilizacion);
+				$validar_observaciones = isset($observaciones) && !empty($observaciones) && preg_match($JwtAuth->filtroAlfaNumerico(),$observaciones);
+
+				if ($validar_tokenReembolso && $validar_tkn_solicitud && $validar_token_compras && $validar_fecha_contabilizacion && $validar_observaciones) {
+					$list_reem = DB::table("terc_reembolso_main AS reem_main")
+					->join("main_empresas AS emp", "reem_main.receptor", "=", "emp.id")
+					->join("terc_reembolso_solicitud AS reem_soli", "reem_main.id", "=", "reem_soli.reembolso_main")
+					->join("vhum_empleados_catalogo AS pers", "reem_main.user_emisor", "=", "pers.id")
+					->join("teci_usuarios_catalogo AS users", "pers.id", "=", "users.empleado")
+					->where("reem_main.token_reem",$tokenReembolso)
+					->where("reem_main.status_reem",TRUE)
+					->where("reem_main.borrador_reem",FALSE)
+					->where("reem_soli.token_solicitud_reem",$tkn_solicitud)
+					->where("reem_soli.status_activacion",TRUE)
+					->where("reem_soli.autorizacion_egr","A")
+					->where("emp.empresa_token",$usuario->empresa_token)
+          ->get();
+
+					foreach ($list_reem as $vReem) {
+            //echo $fecha_contabilizacion;
+						if ($vReem->autorizacion_vh == "N" || $vReem->autorizacion_vh == "A") {
+							date_default_timezone_set($vReem->zona_horaria);
+              $folio_reem = 'REEM-' . $JwtAuth->generarFolio($vReem->folio_reem).(!is_null($vReem->post_folio_reem) ? '-'.$vReem->post_folio_reem : '');
+							$folio_soli_reem = $JwtAuth->generarFolio($vReem->folio_solicitud);
+
+							$fpago_clave = $vReem->forma_pago;
+              $fpago_forma = $JwtAuth->getFormasPagoAPI($vReem->forma_pago);
+              $select_reembolso_main = DB::table("terc_reembolso_main")->where("token_reem",$vReem->token_reem)->value("id");
+              $select_reem_soli = DB::table("terc_reembolso_solicitud")->where("token_solicitud_reem",$vReem->token_solicitud_reem)->value("id");
+
+              $all_soli_reem = DB::table("terc_reembolso_main AS reem_main")
+              ->join("terc_reembolso_solicitud AS reem_soli", "reem_main.id", "=", "reem_soli.reembolso_main")
+              ->where("reem_main.token_reem",$vReem->token_reem)->get();
+
+              $approv_soli_reem = DB::table("terc_reembolso_main AS reem_main")
+              ->join("terc_reembolso_solicitud AS reem_soli", "reem_main.id", "=", "reem_soli.reembolso_main")
+              ->where(["reem_main.token_reem" => $vReem->token_reem, "reem_soli.autorizacion_egr" => "A"])
+              ->orwhere(["reem_main.token_reem" => $vReem->token_reem, "reem_soli.autorizacion_egr" => "D"])->get();
+
+              if (count($approv_soli_reem) == count($all_soli_reem)) {
+                $update_revision_vh = DB::table("terc_reembolso_main")->where(["token_reem" => $vReem->token_reem])->limit(1)->update(array("last_revision_egr" => time()));
+              }
+
+              $listaCompras = DB::table("eegr_compras AS buy")
+							->leftJoin("cfdi_vinculacion_compras AS vinc_buy", "buy.id", "=", "vinc_buy.compra_vinculada")
+							->leftJoin("cfdi_comprobantes_fiscales AS cfd", "vinc_buy.comprobante_fiscal", "=", "cfd.id")
+              ->join("main_empresas AS emp", "buy.comprador", "=", "emp.id")
+              ->join("main_empresa_usuario AS empuser", "emp.id", "=", "empuser.empresa")
+              ->join("teci_usuarios_catalogo AS users", "empuser.usuario", "=", "users.id")
+              ->where('buy.status_autorizacion',TRUE)
+              ->where('buy.token_compras',$token_compras)
+              ->where('emp.empresa_token',$usuario->empresa_token)
+              ->where('users.usuario_token',$usuario->user_token)
+              ->get();
+
+              foreach ($listaCompras as $vBuy) {
+                $empresa_main = DB::table("main_empresas")->where("empresa_token",$usuario->empresa_token)->value("id");
+                $personal_main = DB::table("vhum_empleados_catalogo AS pers")
+                ->join("main_empresa_usuario AS empuser", "pers.id", "=", "empuser.empleado")
+                ->join("main_empresas AS emp", "empuser.empresa", "=", "emp.id")
+                ->where("emp.empresa_token",$usuario->empresa_token)->value("pers.id");
+
+                //$fecha_contabilizacion = $vBuy->fecha_contabilizacion;
+                $order_importe = 0;
+
+                if ($vBuy->compra_vinculada) {
+                  $order_importe = $vBuy->cfdi_comprobante_total;
+                } else {
+                  //$order_importe = $vBuy->compra_vinculada ? $vBuy->cfdi_comprobante_total : 0;
+                  $queryDEtailsTotal = DB::table("eegr_compras AS buy")
+                  ->join("eegr_compras_detalle AS detBuy", "buy.id", "=", "detBuy.numero_compra")
+                  ->where("buy.token_compras",$vBuy->token_compras)
+                  ->get();
+                
+                  foreach ($queryDEtailsTotal as $vDet) {
+                    $resultante = 0;
+                    $det_subtotal = ($vDet->precio_unitario * $vDet->cantidad) - $vDet->descuento;
+                    $resultante = $det_subtotal + $vDet->traslados_total - $vDet->retenciones_total;
+                    $order_importe += $resultante;
+                  }
+                }
+                //echo $order_importe;
+
+                $order_tipo_cambio = $vBuy->compra_vinculada ? $vBuy->cfdi_comprobante_tipo_de_cambio : $vBuy->tipo_de_cambio;
+                $order_moneda = $vBuy->compra_vinculada ? $vBuy->cfdi_comprobante_moneda : $vBuy->moneda;
+                $buy_compra_id = DB::table('eegr_compras')->where("token_compras",$vBuy->token_compras)->value("id");
+                $vincReemBuy = DB::table('eegr_compras')->where("token_compras",$vBuy->token_compras)
+                ->limit(1)->update(array("reembolso_vinculado_main" => $select_reembolso_main,"reembolso_vinculado_soli" => $select_reem_soli));
+
+                $queryOrdenPagoCompras = DB::table("fnzs_pagos_orden AS orden")
+                ->join("eegr_compras AS buy", "orden.factura_compra", "=", "buy.id")
+                ->where('buy.token_compras',$token_compras)
+                ->get();
+
+                foreach ($queryOrdenPagoCompras as $rOrdPag) {
+                  $update_auth_true = DB::table("fnzs_pagos_orden")->where("token_ordenPago",$rOrdPag->token_ordenPago)
+                  ->limit(1)->update(array(
+                    "fecha_contabilizacion_ordenPago" => $fecha_contabilizacion != "" ? $JwtAuth->convierteFechaEpoc($fecha_contabilizacion) : NULL,
+                    "orden_bloqueada" => FALSE,
+                    "autorizacion_pay" => TRUE,
+                    "fecha_autorizacion_pay" => $fecha_sistema,
+                    "orden_terminada_bool" => TRUE, 
+                    "orden_terminada_fecha" => time()
+                  ));
+                  
+                  //$acreedor = DB::table("fnzs_catalogo_acreedores")->where("token_cat_acreedores",$select_acreedor)->value("id");
+                  $select_acreedor = DB::table("terc_reembolso_main AS reem")
+                  ->join("fnzs_catalogo_acreedores AS catAcree", "reem.user_acreedor", "catAcree.id")
+                  ->where("reem.token_reem",$tokenReembolso)->value("catAcree.id");
+
+                  $queryPagoVinc = DB::table("fnzs_pagos_pago_ordenes_vinculadas AS vinc")
+                  ->join("fnzs_pagos_orden AS order", "vinc.orden_pago_vinculada", "order.id")
+                  ->join("fnzs_pagos_pago AS pay", "vinc.pago_realizado", "pay.id")
+                  ->where("order.token_ordenPago",$rOrdPag->token_ordenPago)
+                  ->get();
+                  //echo "count(queryPagoVinc) ".count($queryPagoVinc);
+                  if (count($queryPagoVinc) == 0) {
+                    $folioPagos = DB::select("SELECT IF (max(folio_pagos) IS NOT NULL,(max(folio_pagos)+1),1) AS folio FROM fnzs_pagos_pago AS payment JOIN main_empresas AS emp JOIN main_empresa_usuario AS empuser 
+                      JOIN teci_usuarios_catalogo AS users WHERE payment.empresa = emp.id AND emp.empresa_token = ? AND emp.id = empuser.empresa AND empuser.usuario = users.id AND users.usuario_token = ?",
+                      [$usuario->empresa_token, $usuario->user_token]
+                    );
+
+                    $tokenPago = $JwtAuth->encriptarToken($order_importe.$order_tipo_cambio.$fecha_sistema);
+                    $folio_pago_generar = "PAY-".$JwtAuth->generarFolio($folioPagos[0]->folio);
+
+                    $insertPagoMon = DB::table("fnzs_pagos_pago")
+                    ->insert(
+                      array(
+                        "token_pagos" => $tokenPago,
+                        "folio_pagos" => $folioPagos[0]->folio,
+                        "folio_operacion" => "",
+                        "fecha_sistema" => $fecha_sistema,
+                        "fecha_pago" => time(),
+                        "fecha_contabilizacion" => $JwtAuth->convierteFechaEpoc($fecha_contabilizacion),
+                        "monto_pago" => $order_importe,
+                        "observacionesPago" => $JwtAuth->encriptar($observaciones),
+                        "tipo_cambio" => $order_tipo_cambio,
+                        "p_moneda" => $order_moneda,
+                        "forma_pago_pago" => $fpago_clave,
+                        "vinc_acreedor" => $select_acreedor ? $select_acreedor : NULL,
+                        "compra" => $buy_compra_id,	
+                        "reembolso_main" => $select_reembolso_main,	
+                        "reembolso_solicitud" => $select_reem_soli,	
+                        "concepto" => $JwtAuth->encriptar("Pago por concepto de reembolso"),	
+                        //almacen Índice	int(10)			Sí	NULL			Cambiar Cambiar	Eliminar Eliminar	
+                        "personal_pago" => $personal_main,
+                        "pago_autorizado" => TRUE,
+                        "fecha_pago_auth" => time(),
+                        "personal_autoriza" => $personal_main,
+                        "empresa" => $empresa_main,
+                        "status_pagos" => TRUE,
+                        "fecha_deletePagos" => ''
+                      )
+                    );
+
+                    $id_pago_realizado = DB::table("fnzs_pagos_pago")->where("token_pagos",$tokenPago)->value("id");
+                    $id_ord_pago = DB::table("fnzs_pagos_orden")->where("token_ordenPago",$rOrdPag->token_ordenPago)->value("id");
+
+                    $insertPagoVinc = DB::table("fnzs_pagos_pago_ordenes_vinculadas")
+                    ->insert(array("pago_realizado" => $id_pago_realizado,"orden_pago_vinculada" => $id_ord_pago,"orden_pago_monto" => $order_importe));
+                  } else {
+                    foreach ($queryPagoVinc as $pVinc) {
+                      $insertPagoMon = DB::table("fnzs_pagos_pago")
+                      ->where('token_pagos',$pVinc->token_pagos)
+                      ->limit(1)->update(
+                        array(
+                          'vinc_acreedor' => $select_acreedor ? $select_acreedor : NULL,
+                        )
+                      );
+                    }
+                  }
+
+                  $vhPersEmpEmi = DB::table("terc_reembolso_main AS reem_main")
+                    ->join("vhum_empleados_catalogo AS pers", "reem_main.user_receptor_vh", "=", "pers.id")
+                    ->join("teci_usuarios_catalogo AS users", "pers.id", "=", "users.empleado")
+                    ->where(["reem_main.token_reem" => $vReem->token_reem])->get();
+                      
+                  foreach ($vhPersEmpEmi as $vpVH) {
+                    $titulo_alerta = "Solicitud de reembolso registrada con el folio: " . $folio_reem . " y solicitud: " . $folio_soli_reem . " fue aprobada satisfactoriamente para el pago correspondiente";
+                    $JwtAuth->notificacionPushDevices($vpVH->usuario_token, "SOS-México - Portal para empleados", $titulo_alerta);
+                  }
+                
+                  $eegrPersEmpEmi = DB::table("terc_reembolso_main AS reem_main")
+                    ->join("vhum_empleados_catalogo AS pers", "reem_main.user_receptor_vh", "=", "pers.id")
+                    ->join("teci_usuarios_catalogo AS users", "pers.id", "=", "users.empleado")
+                    ->where(["reem_main.token_reem" => $vReem->token_reem])->get();
+                
+                  foreach ($eegrPersEmpEmi as $vpEGR) {
+                    $titulo_alerta = "Solicitud de reembolso registrada con el folio: " . $folio_reem . " y solicitud: " . $folio_soli_reem . " fue aprobada satisfactoriamente para el pago correspondiente";
+                    $JwtAuth->notificacionPushDevices($vpEGR->usuario_token, "SOS-México - Portal para empleados", $titulo_alerta);
+                  }
+                
+                  $selectPersEmpEmi = DB::table("terc_reembolso_main AS reem_main")
+                    ->join("vhum_empleados_catalogo AS pers", "reem_main.user_emisor", "=", "pers.id")
+                    ->join("teci_usuarios_catalogo AS users", "pers.id", "=", "users.empleado")
+                    ->where(["reem_main.token_reem" => $vReem->token_reem])->get();
+                
+                  foreach ($selectPersEmpEmi as $vPemi) {
+                    $titulo_alerta = "Solicitud de reembolso registrada con el folio: " . $folio_reem . " y solicitud: " . $folio_soli_reem . " fue aprobada satisfactoriamente para el pago correspondiente";
+                    $JwtAuth->notificacionPushDevices($vPemi->usuario_token, "SOS-México - Portal para empleados", $titulo_alerta);
+                  }
+                }
+              }
+
+              $relacionCompras = DB::table("eegr_compras AS buy")
+							->join("cfdi_vinculacion_compras AS vinc_buy", "buy.id", "=", "vinc_buy.compra_vinculada")
+							->join("cfdi_comprobantes_fiscales AS cfd", "vinc_buy.comprobante_fiscal", "=", "cfd.id")
+              ->where("buy.token_compras",$token_compras)->select("buy.folio_compra","cfd.cfdi_comprobante_total")->first();
+
+              $factura_relacionada_string = $relacionCompras ? "COMP-".$JwtAuth->generarFolio($relacionCompras->folio_compra) : '';
+              $importe_por_pagar = $relacionCompras ? $vBuy->cfdi_comprobante_total : '0.00';
+
+              $mensaje_user = "Recibiste un pago del reembolso con folio $factura_relacionada_string por un total de: $$importe_por_pagar $order_moneda";
+              $JwtAuth->notificacionPushDevices($vReem->usuario_token, "Revisión de solicitud de reembolso por egresos", $mensaje_user);
+              $vhPersEmpEmi = DB::table("terc_reembolso_main AS reem_main")
+                ->join("vhum_empleados_catalogo AS pers", "reem_main.user_receptor_vh", "=", "pers.id")
+                ->join("teci_usuarios_catalogo AS users", "pers.id", "=", "users.empleado")
+                ->where(["reem_main.token_reem" => $vReem->token_reem])->get();
+
+              foreach ($vhPersEmpEmi as $vpVH) {
+                $JwtAuth->notificacionPushDevices($vpVH->usuario_token, "SOS-México - Portal para empleados", $mensaje_user); 
+              }
+
+              $eegrPersEmpEmi = DB::table("terc_reembolso_main AS reem_main")
+                ->join("vhum_empleados_catalogo AS pers", "reem_main.user_receptor_egr", "=", "pers.id")
+                ->join("teci_usuarios_catalogo AS users", "pers.id", "=", "users.empleado")
+                ->where(["reem_main.token_reem" => $vReem->token_reem])->get();
+
+              foreach ($eegrPersEmpEmi as $vpEGR) {
+                $JwtAuth->notificacionPushDevices($vpEGR->usuario_token, "SOS-México - Portal para empleados", $mensaje_user); 
+              }
+
+              $dataMensaje = array(
+                'status' => 'success',
+                'code' => 200,
+                'message' => '¡Pago realizado existosamente, revise su información y comuniquese con al área correspondiente al pago realizado!'
+              );
+						} else {
+							$dataMensaje = array('status' => 'error', 'code' => 200, 'message' => 'Reembolso no autorizado por el departamento de valor humano');
+						}
+					}
+				} else {
+          $mensaje_error = '';
+					if (!$validar_tokenReembolso) {$mensaje_error = 'Folio de reembolso incorrecto';}
+					if (!$validar_tkn_solicitud) {$mensaje_error = 'La solicitud de reembolso es invalida';}
+					if (!$validar_token_compras) {$mensaje_error = 'Error en Compra relacionada';}
+					if (!$validar_fecha_contabilizacion) {$mensaje_error = 'Error en fecha de contabilización de compra relacionada';}
+					if (!$validar_observaciones) {$mensaje_error = 'Error en observaciones';}
+					$dataMensaje = array('status' => 'error','code' => 200,'message' => $mensaje_error);
+				}
+			}
+		} else {
+			$dataMensaje = array(
+				'status' => 'error',
+				'code' => 200,
+				'message' => 'La informacion que intenta registrar no es valida'
+			);
+		}
+		return response()->json($dataMensaje, $dataMensaje['code']);
+	}
+
+Existen errores en los datos que desea registrar
+No se encontraron impuestos registrados
+Existen errores en los datos que desea actualizar
+Existen errores en los datos seleccionados
+
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class AsimiladosModelo extends Model{
+  use HasFactory;
+  protected $table = 'vhum_reporte_asimilados_main';
+  protected $hidden = ['id'];
+}
+
+create table vhum_reporte_asimilados_main(
+  id int(10) primary key not null auto_increment,
+  token_reporte_asim text,
+  asim_folio_interior int(5),
+  asim_subfolio varchar(5),
+  asim_fecha_contabilizacion varchar(10),
+  asim_factura_xml text,
+  asim_factura_pdf text,
+  asim_observaciones text,
+  asim_empresa int(10),
+  asim_status boolean,
+  asim_fecha_delete varchar(10),
+  foreign key (asim_empresa) references main_empresas (id)
+);
+
+create table vhum_reporte_asimilados_desglose(
+  id int(10) primary key not null auto_increment,
+  asim_reporte int(10),
+  token_desglose_asim text,
+  desglose_asim_folio int(5),
+  desglose_asim_periodo_inicio varchar(10),
+  desglose_asim_periodo_fin varchar(10),
+  desglose_asim_fecha_pago varchar(10),
+  desglose_asim_moneda char(3),
+  desglose_asim_dias_pagados decimal(5,2),
+  total_deducciones decimal(50,6),
+  total_percepciones decimal(50,6),
+  foreign key (asim_reporte) references vhum_reporte_asimilados_main (id)
+);
+
+CREATE TABLE eegr_compras_logistica_bitacora (
+  id int(10) primary key NOT NULL AUTO_INCREMENT,
+  compra_relacionada int(10) NOT NULL,
+  estado_alcanzado varchar(30) NOT NULL,
+  chofer varchar(150) DEFAULT NULL,
+  camion varchar(100) DEFAULT NULL,
+  placas varchar(30) DEFAULT NULL,
+  evidencia_url text DEFAULT NULL,
+  observaciones text DEFAULT NULL,
+  empresa_vinculada int(10) NOT NULL,
+  usuario_registra int(10) NOT NULL,
+  created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (compra_relacionada) REFERENCES eegr_compras (id) ON DELETE CASCADE,
+  FOREIGN KEY (empresa_vinculada) REFERENCES main_empresas (id) ON DELETE CASCADE,
+  FOREIGN KEY (usuario_registra) REFERENCES teci_usuarios_catalogo (id)
+);

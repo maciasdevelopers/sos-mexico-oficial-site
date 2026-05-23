@@ -144,6 +144,7 @@ import { EgresosLogisticaDeCompras } from './logistica-de-compras/logistica-de-c
 import { ComprasDashboardLogisticaComponent } from './logistica-de-compras/compras_logistica_dashboard/compras_logistica_dashboard.component';
 import { ComprasDashboardMaquiladorComponent } from './logistica-de-compras/compras_logistica_maquilador/compras_logistica_maquilador.component';
 import { ComprasDashboardPrincipalComponent } from './logistica-de-compras/compras_logistica_principal/compras_logistica_principal.component';
+import { LogisticaIniciarTransitoComponent } from './logistica-de-compras/logistica-iniciar-transito-component/logistica-iniciar-transito-component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader();
@@ -208,6 +209,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ComprasDashboardLogisticaComponent,
     ComprasDashboardMaquiladorComponent,
     ComprasDashboardPrincipalComponent,
+    LogisticaIniciarTransitoComponent,
     //CompraPeriodicaComponent,
     //ComprasDescuentosComponent,
   ],
