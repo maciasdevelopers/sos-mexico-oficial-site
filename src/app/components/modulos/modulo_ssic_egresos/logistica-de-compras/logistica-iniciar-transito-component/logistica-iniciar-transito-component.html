@@ -49,6 +49,90 @@
         </div>
       }
       
+      <p-table #gralBuyList [value]="listado_articulos" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+        [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+        <ng-template #caption>
+          <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th rowspan="2" class="ultimo"></th>
+            <th rowspan="2" pResizableColumn pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
+            <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
+            <th colspan="3" pResizableColumn>{{'prov' | translate}}</th>
+            <th colspan="2">Compra a cr&eacute;dito</th>
+            <th rowspan="2" pSortableColumn="compra_moneda">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="compra_moneda" /></th>
+            <th rowspan="2" pSortableColumn="compra_subtotal">Subtotal&nbsp;<p-sortIcon field="compra_subtotal" /></th>
+            <th rowspan="2" pSortableColumn="compra_descuento">Descuento&nbsp;<p-sortIcon field="compra_descuento" /></th>
+            <th rowspan="2" pSortableColumn="compra_retenciones">Retenciones&nbsp;<p-sortIcon field="compra_retenciones" /></th>
+            <th rowspan="2" pSortableColumn="compra_traslados">Traslados&nbsp;<p-sortIcon field="compra_traslados" /></th>
+            <th rowspan="2" pSortableColumn="importe_total_compra">Total&nbsp;<p-sortIcon field="importe_total_compra" /></th>
+            <th colspan="2">Facturas (CFDI)</th>
+            <th colspan="4"><i class="fa-solid fa-dolly"></i>&nbsp;Orden de recepci&oacute;n</th>
+          </tr>
+          <tr>
+            <th pResizableColumn pSortableColumn="proveedor_folio">folio&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
+            <th pResizableColumn pSortableColumn="proveedor_nombre">{{'prov' | translate}}&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
+            <th pResizableColumn pSortableColumn="proveedor_nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
+            <th pSortableColumn="compra_a_credito">Tipo&nbsp;<p-sortIcon field="compra_a_credito" /></th>
+            <th pSortableColumn="fecha_vencimiento">Fecha de vencimiento&nbsp;<p-sortIcon field="fecha_vencimiento" /></th>
+            <!--facturas CFDI-->
+            <th pSortableColumn="aplica_recepcion_facturas">Aplica recepci&oacute;n de facturas&nbsp;<p-sortIcon field="aplica_recepcion_facturas" /></th>
+            <th pSortableColumn="recibeFactura">recibi&oacute; Factura&nbsp;<p-sortIcon field="recibeFactura" /></th>
+            <!--ordenes de recepción-->
+            <th pResizableColumn pSortableColumn="total_articulos">articulos recibidos&nbsp;<p-sortIcon field="total_articulos" /></th>
+            <th pResizableColumn pSortableColumn="lugarRecepcionTipo">lugar de recepci&oacute;n&nbsp;<p-sortIcon field="lugarRecepcionTipo" /></th>
+            <th pResizableColumn pSortableColumn="fecha_tentativa_recepcion">Fecha tentativa de recepci&oacute;n&nbsp;<p-sortIcon field="fecha_tentativa_recepcion" /></th>
+            <th pResizableColumn pSortableColumn="fecha_real_recepcion">Fecha real de recepci&oacute;n&nbsp;<p-sortIcon field="fecha_real_recepcion" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-cBuy>
+          <tr>
+            <td class="ultimo">
+              <a class="btn btn_extend bg-blue-600">
+                <i class="fa-solid fa-truck-ramp-box"></i>&nbsp;Liberar para tr&aacute;nsito
+              </a>
+            </td>
+            <td>{{cBuy.folio_compra}}</td>
+            <td>{{cBuy.fecha_contabilizacion}}</td>
+            <td>{{cBuy.proveedor_folio}}</td>
+            <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre}}</td>
+            <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre_comercial}}</td>
+            <td>{{cBuy.compra_a_credito}}</td>
+            <td>{{cBuy.fecha_vencimiento}}</td>
+            <td>{{cBuy.compra_moneda}}</td>
+            <td class="td_importes">{{cBuy.compra_subtotal}}</td>
+            <td class="td_importes">{{cBuy.compra_descuento}}</td>
+            <td class="td_importes">{{cBuy.compra_retenciones}}</td>
+            <td class="td_importes">{{cBuy.compra_traslados}}</td>
+            <td class="td_importes">{{cBuy.importe_total_compra}}</td>
+            <!--facturas CFDI-->
+            <td>{{cBuy.aplica_recepcion_facturas}}</td>
+            <td>{{cBuy.recibeFactura === true ? 'Antes' : 'Despues'}}</td>
+            <!--ordenes de recepción-->
+            <td>{{cBuy.articulos_recibidos+" / "+cBuy.total_articulos}}</td>
+            <td>{{cBuy.lugarRecepcionTipo == 'N/A' ? cBuy.lugarRecepcionTipo : cBuy.lugarRecepcionTipo+" "+cBuy.recepcion_estab_direccion}}</td>
+            <td>{{cBuy.fecha_tentativa_recepcion}}</td>
+            <td>{{cBuy.fecha_real_recepcion}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="20" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+
       <div class="col-12 field_file_drop">
         <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedLogistica($event)" (onFileOver)="fileOverLogistica($event)" (onFileLeave)="fileLeaveLogistica($event)">
           <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector" style="display: flex;flex-wrap: wrap;flex-direction: column;align-items: center;align-content: center;justify-content: center;">

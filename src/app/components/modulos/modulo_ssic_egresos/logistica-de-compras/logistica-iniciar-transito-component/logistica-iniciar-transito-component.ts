@@ -84,6 +84,7 @@ export class LogisticaIniciarTransitoComponent {
           this.listado_articulos = [];
           response.compra.forEach((buy: any) => {
             this.compra_estab_direccion = buy.recepcion_estab_direccion;
+            this.listado_articulos = buy.compra_partidas;
           });
           this.cd.detectChanges();
         }
