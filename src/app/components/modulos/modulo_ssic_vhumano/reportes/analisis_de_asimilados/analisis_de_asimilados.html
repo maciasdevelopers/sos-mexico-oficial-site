@@ -94,8 +94,8 @@
                       <th rowspan="2" pResizableColumn pSortableColumn="asim_folio">folio&nbsp;<p-sortIcon field="asim_folio" /></th>
                       <th rowspan="2" pResizableColumn pSortableColumn="asim_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="asim_fecha_contabilizacion" /></th>
                       <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
-                      <th rowspan="2"><i class="fa-solid fa-file-code"></i>&nbsp;Factura CFDI (XML)</th>
-                      <th rowspan="2"><i class="fa-solid fa-file-pdf"></i>&nbsp;Factura CFDI (PDF)</th>
+                      <th rowspan="2"><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</th>
+                      <th rowspan="2"><i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}</th>
                       <th rowspan="2" class="ultimo"></th>
                     </tr>
                     <tr>
@@ -453,11 +453,11 @@
               <input id="newReportAsimFechaCont" name="newReportAsimFechaCont" #newAsimFechaCont type="date" [value]="info_asim.asim_fecha_contabilizacion" (change)="select_fecha_contabilizacion($event.target);">
             </div>
             <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-4 col-xxl-4 explain" style="margin: 0!important;">
-              <h6 class="title"><i class="fa-solid fa-file-code"></i>&nbsp;Factura CFDI (XML)</h6>
+              <h6 class="title"><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</h6>
               <h6 id="newReportAsimXML" class="content">{{info_asim.asim_factura_doc_xml}}</h6>
             </div>
             <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-4 col-xxl-4 explain" style="margin: 0!important;">
-              <h6 class="title"><i class="fa-solid fa-file-pdf"></i>&nbsp;Factura CFDI (PDF)</h6>
+              <h6 class="title"><i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}</h6>
               <h6 id="newReportAsimPDF" class="content">{{info_asim.asim_factura_doc_pdf}}</h6>
             </div>
           </div>

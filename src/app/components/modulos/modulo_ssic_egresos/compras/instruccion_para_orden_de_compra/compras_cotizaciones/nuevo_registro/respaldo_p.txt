@@ -50,7 +50,7 @@
 																										<tr class="descuento"><td>Descuento</td></tr>
 																										<tr class="descuento"><td>Cr&eacute;dito</td></tr>
 																										<tr class="garantia"><td>Garant&iacute;a</td></tr>
-																										<tr class="unidad_medida"><td>Unidad de medida</td></tr>
+																										<tr class="unidad_medida"><td>{{'uni_med' | translate}}</td></tr>
 																										<tr class="forma_pago"><td>Forma de pago</td></tr>
 																										<tr class="valoracion"><td>Valoraci&oacute;n</td></tr>
 																										<tr class="valoracion" *ngFor="let more of inside.adicionales"><td>{{more.clave}}</td></tr>

@@ -47,7 +47,7 @@
   <table class="col-12 centered white">
     <tbody>
       <tr>
-        <td><i class="fa-solid fa-file-code"></i>&nbsp;Factura CFDI (XML)</td>
+        <td><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</td>
         <td>
           <div class="mb-3" style="margin: 0!important;">
             <input class="form-control" type="file" id="facturaxml" (change)="cargaXmlCompra($event,$event.target);"
@@ -63,7 +63,7 @@
         </td>
       </tr>
       <tr>
-        <td><i class="fa-solid fa-file-pdf"></i>&nbsp;Factura CFDI (PDF)</td>
+        <td><i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}</td>
         <td>
           <div class="mb-3" style="margin: 0!important;">
             <input class="form-control" type="file" name="facturaCompraPdf" id="facturapdf"
@@ -894,7 +894,7 @@
                               
                                   <p-divider [attr.style]="'margin-top: 50px!important;'" />
                                   <div class="col-12 explain">
-                                    <h6 class="title">Efecto fiscal</h6>
+                                    <h6 class="title">{{'fisc_effect' | translate}}</h6>
                                   </div>
                                   <div class="col-12 row">
                                     <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
@@ -908,7 +908,7 @@
                                       </div>
                                       <div class="form-check radio_check seleccion_uso_art">
                                         <input class="form-check-input" type="radio" name="art_uso_efecto_fiscal" value="ded_inversion" (click)="selectEfectoFiscalUsoArticulo($event.target,conceptList);">
-                                        <label class="form-check-label" for="flexRadioDefault1">Deducci&oacute;n de Inversion</label>
+                                        <label class="form-check-label" for="flexRadioDefault1">Deducci&oacute;n de Inversi&oacute;n</label>
                                       </div>
                                       <div class="form-check radio_check seleccion_uso_art">
                                         <input class="form-check-input" type="radio" name="art_uso_efecto_fiscal" value="no_deducible" (click)="selectEfectoFiscalUsoArticulo($event.target,conceptList);">

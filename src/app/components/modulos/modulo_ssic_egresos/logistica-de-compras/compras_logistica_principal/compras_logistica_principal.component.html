@@ -58,7 +58,7 @@
                             <h6>{{det.cantidad}}</h6>
                           </div>
                           <div class="columna col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
-                            <h6 class="active">Unidad de medida</h6>
+                            <h6 class="active">{{'uni_med' | translate}}</h6>
                             <h6>{{det.unidad_medida}}</h6>
                           </div>
                           <div class="columna col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
@@ -201,7 +201,7 @@
                           <h6>{{ord_lt.cantidad}}</h6>
                         </div>
                         <div class="columna col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
-                          <h6 class="active">Unidad de medida</h6>
+                          <h6 class="active">{{'uni_med' | translate}}</h6>
                           <h6>{{ord_lt.unidad_medida}}</h6>
                         </div>
                         <div class="columna col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
@@ -299,7 +299,7 @@
           <option value="" disabled selected>Selecciona una opción</option>
           <option *ngFor="let med of array_unidad_medida" value="{{med.token_unidad_medida}}">{{med.unidad_medida}}</option>
         </select>
-        <label class="active activeSelect" for="unidad_medida_orden">Unidad de medida</label>
+        <label class="active activeSelect" for="unidad_medida_orden">{{'uni_med' | translate}}</label>
       </div>
 
       <div class="input-field input-field-select col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">

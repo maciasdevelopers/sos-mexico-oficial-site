@@ -6,11 +6,11 @@
         <input id="newReportAsimFechaCont" name="newReportAsimFechaCont" #newNominaFechaCont type="date" (change)="select_fecha_contabilizacion($event.target);">
       </div>
       <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-4 col-xxl-4 input-group">
-        <label class="activeInput" for="newReportAsimXML"><i class="fa-solid fa-file-code"></i>&nbsp;Factura CFDI (XML)</label>
+        <label class="activeInput" for="newReportAsimXML"><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</label>
         <input id="newReportAsimXML" class="form-control" type="file" name="newReportAsimXML" placeholder="XML" accept=".xml" (change)="cargaXmlAsimReporte($event,$event.target);" style="padding: 0;line-height: 30px;width: 100%!important;">
       </div>
       <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-4 col-xxl-4 input-group">
-        <label class="activeInput" for="newReportAsimPDF"><i class="fa-solid fa-file-pdf"></i>&nbsp;Factura CFDI (PDF)</label>
+        <label class="activeInput" for="newReportAsimPDF"><i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}</label>
         <input id="newReportAsimPDF" class="form-control" type="file" name="newReportAsimPDF" [ngClass]="resultXml == '' || resultXml == 'errorXml' ? 'disabled' : ''"
           [attr.disabled]="resultXml == '' || resultXml == 'errorXml' ? true : null" [attr.aria-disabled]="resultXml == '' || resultXml == 'errorXml' ? true : null"
           (change)="resultXml != '' && resultXml == 'validoXml' && escanPdfCompra($event,$event.target);" accept=".pdf" placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;">

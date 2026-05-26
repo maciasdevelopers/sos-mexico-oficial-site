@@ -221,6 +221,9 @@
   "menu_serv_hire_rep": "Reporte de contratación de servicios",
   "menu_ap_aging": "Antigüedad de saldos por pagar",
   "menu_pur_tax_recon": "Conciliación fiscal-contable relacionada con compras",
+  "fisc_effect": "Efecto fiscal",
+  "cfdi_xml_import": "Importar factura CFDI (XML)",
+  "cfdi_pdf_import": "Importar factura CFDI (PDF)",
 
   "ssic_menu_inven": "Inventarios",
   "menu_inv_mov_records": "Registros relacionados con movimientos al inventario",
@@ -242,6 +245,7 @@
   "menu_facilities": "Establecimientos",
   "menu_price_lists": "Listas de precios",
   "menu_uom": "unidades de medida",
+  "uni_med": "unidad de medida",
   "menu_prod_serv_list": "Lista general de productos y servicios",
   "menu_kardex": "Kardex",
   "menu_stock_rep": "Reporte de stock",

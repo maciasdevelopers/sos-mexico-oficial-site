@@ -40,7 +40,7 @@
     <table class="col-12 centered white">
       <tbody>
         <tr>
-          <td><i class="fa-solid fa-file-code"></i>&nbsp;Factura CFDI (XML)</td>
+          <td><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</td>
           <td>
             {{info.facturaXml != '' ? info.facturaXml : ''}}
             <div class="mb-3" *ngIf="info.facturaXml == ''" style="margin: 0!important;">
@@ -61,7 +61,7 @@
           </td>
         </tr>
         <tr>
-          <td><i class="fa-solid fa-file-pdf"></i>&nbsp;Factura CFDI (PDF)</td>
+          <td><i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}</td>
           <td>
             {{info.facturaPdf != '' ? info.facturaPdf : ''}}
             <div class="mb-3" *ngIf="info.facturaPdf == ''" style="margin: 0!important;">

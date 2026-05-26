@@ -221,6 +221,9 @@
   "menu_serv_hire_rep": "Service Procurement Report",
   "menu_ap_aging": "Accounts Payable Aging",
   "menu_pur_tax_recon": "Tax-Accounting Purchase Reconciliation",
+  "fisc_effect": "Tax impact / Tax implication",
+  "cfdi_xml_import": "Import CFDI (XML)",
+  "cfdi_pdf_import": "Import CFDI (PDF)",
 
   "ssic_menu_inven": "Inventories",
   "menu_inv_mov_records": "Inventory Movement Records",
@@ -242,6 +245,7 @@
   "menu_facilities": "Facilities / Establishments",
   "menu_price_lists": "Units of Measure",
   "menu_uom": "Units of Measurement (UOM)",
+  "uni_med": "Unit of Measurement",
   "menu_prod_serv_list": "Global Goods & Services Directory",
   "menu_kardex": "Stock Ledger (Kardex)",
   "menu_stock_rep": "Stock Report",

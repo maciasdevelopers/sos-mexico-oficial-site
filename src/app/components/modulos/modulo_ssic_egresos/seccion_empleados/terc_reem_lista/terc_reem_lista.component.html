@@ -467,7 +467,7 @@
                           <div class="col-12">
                             <div class="col-12 input-group" style="margin-bottom: 10px!important;">
                               <label for="new_nomina_observaciones" class="activeInput"><i
-                                  class="fa-solid fa-file-code"></i>&nbsp;Factura CFDI (XML)</label>
+                                  class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</label>
                               <input class="form-control" type="file" id="facturaxml" name="facturaxml"
                                 placeholder="XML" accept=".xml" style="width: 100%;"
                                 (change)="cargaXmlReem($event,$event.target,rSoli.tkn_prov,rSoli.rfc_prov,rSoli.moneda_origen_codigo,rSoli.moneda_origen_decimales);">
@@ -489,7 +489,7 @@
                           <div class="col-12">
                             <div class="col-12 input-group" style="margin-bottom: 10px!important;">
                               <label for="new_nomina_observaciones" class="activeInput"><i
-                                  class="fa-solid fa-file-pdf"></i>&nbsp;Factura CFDI (PDF)</label>
+                                  class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}</label>
                               <input class="form-control" type="file" id="facturapdf" name="facturapdf"
                                 placeholder="PDF" accept=".pdf" style="width: 100%;"
                                 (change)="cargaPdfReem($event.target);">
