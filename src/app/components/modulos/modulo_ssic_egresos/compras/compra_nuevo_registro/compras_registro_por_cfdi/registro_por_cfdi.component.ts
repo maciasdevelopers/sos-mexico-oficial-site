@@ -2122,7 +2122,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
             title: translate_response,
             showConfirmButton: false,
             timer: 3000
-          })
+          });
         }
       },
       error => {

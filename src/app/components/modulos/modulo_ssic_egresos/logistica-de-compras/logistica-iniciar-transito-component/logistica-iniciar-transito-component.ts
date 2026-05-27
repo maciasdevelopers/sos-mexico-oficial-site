@@ -427,16 +427,17 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
       if (result.isConfirmed) {
         this.view_form_inicio_logistica = false;
         this.logisticaService.logisticaCompraIniciaTransito(this.logisticBuyModel).subscribe({
-          next: (response) => {
-            this.primeAlerts.add({
-              severity: 'success', 
-              summary: 'Hito Registrado', 
-              detail: 'La línea de tiempo logística ha sido actualizada con éxito al estilo Marketplace.'
-            });
-            this.view_form_inicio_logistica = true; // Cerramos o limpiamos el modal/formulario
-            form.reset();
-            this.logisticBuyModel = new logisticaCompraModelo('','','','','',this.listaTransportes);
-            this.relInterna.mensajeCAJAInsert("registro aprobado");
+          next: (response) => {    
+            let translate_response = this.translate.instant(response.message);        
+            if (response.status === 'success') {
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response });
+              this.view_form_inicio_logistica = true; // Cerramos o limpiamos el modal/formulario
+              form.reset();
+              this.logisticBuyModel = new logisticaCompraModelo('','','','','',this.listaTransportes);
+              this.relInterna.mensajeCAJAInsert("registro aprobado");
+            } else {
+              this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: translate_response });
+            }
           },
           error: (error) => {
             this.primeAlerts.add({
