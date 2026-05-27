@@ -225,3 +225,124 @@
     </div>
   </form>
 }
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante 
+    xmlns:cfdi="http://www.sat.gob.mx/cfd/4" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" 
+    Version="4.0" 
+    Serie="TRA" 
+    Folio="000125" 
+    Fecha="2026-05-25T11:15:00" 
+    Sello="...Sello Digital del Emisor..." 
+    NoCertificado="00001000000500000000" 
+    Certificado="...Certificado..." 
+    SubTotal="0" 
+    Moneda="XXX" 
+    Total="0" 
+    TipoDeComprobante="T" 
+    Exportacion="01" 
+    LugarExpedicion="56600"> <!-- CP del Almacén Origen -->
+
+    <!-- EMISOR: Tus datos fiscales como empresa de logística/compras -->
+    <cfdi:Emisor 
+        Rfc="SOS251215AAA" 
+        Nombre="SOLUCIONES OPORTUNAS SIMPLES GA" 
+        RegimenFiscal="601"/> <!-- General de Ley Personas Morales -->
+
+    <!-- RECEPTOR: Al ser traslado interno, eres tú mismo con uso Sin Efectos Fiscales -->
+    <cfdi:Receptor 
+        Rfc="SOS251215AAA" 
+        Nombre="SOLUCIONES OPORTUNAS SIMPLES GA" 
+        DomicilioFiscalReceptor="56600" 
+        RegimenFiscalReceptor="601" 
+        UsoCFDI="S01"/> <!-- S01 = Sin efectos fiscales -->
+
+    <!-- CONCEPTOS: Detalle de las prendas que se transportan -->
+    <cfdi:Conceptos>
+        
+        <!-- Concepto 1: Playeras de algodón -->
+        <cfdi:Concepto 
+            ClaveProdServ="53101602"
+            NoIdentificacion="SKU-PLAYERA-01" 
+            Cantidad="500.00" 
+            ClaveUnidad="H87"
+            Unidad="PIEZA" 
+            Descripcion="Playeras de algodon manga corta varios colores" 
+            ValorUnitario="0.00"
+            Importe="0.00"
+            ObjetoImp="01"/> <!-- 01 = No objeto de impuesto -->
+
+        <!-- Concepto 2: Pantalones de Mezclilla -->
+        <cfdi:Concepto 
+            ClaveProdServ="53101501"
+            NoIdentificacion="SKU-JEANS-02" 
+            Cantidad="350.00" 
+            ClaveUnidad="H87"
+            Unidad="PIEZA" 
+            Descripcion="Pantalones de mezclilla azul para caballero" 
+            ValorUnitario="0.00"
+            Importe="0.00"
+            ObjetoImp="01"/> <!-- 01 = No objeto de impuesto -->
+
+    </cfdi:Conceptos>
+
+    <!-- Nota: No lleva nodo <cfdi:Impuestos> -->
+    
+</cfdi:Comprobante>
+
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante 
+    xmlns:cfdi="http://www.sat.gob.mx/cfd/4" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xmlns:cartaporte30="http://www.sat.gob.mx/CartaPorte30"
+    xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/CartaPorte30 http://www.sat.gob.mx/sitio_internet/cfd/CartaPorte/CartaPorte30.xsd" 
+    Version="4.0" 
+    Serie="TRA" 
+    Folio="000126" 
+    Fecha="2026-05-25T11:30:00" 
+    Sello="...Sello Digital..." 
+    NoCertificado="00001000000500000000" 
+    Certificado="...Certificado..." 
+    SubTotal="0" 
+    Moneda="XXX" 
+    Total="0" 
+    TipoDeComprobante="T" 
+    Exportacion="01" 
+    LugarExpedicion="56600">
+	<cfdi:Emisor Rfc="SOS251215AAA" Nombre="SOLUCIONES OPORTUNAS SIMPLES GA" RegimenFiscal="601"/>
+	<cfdi:Receptor Rfc="SOS251215AAA" Nombre="SOLUCIONES OPORTUNAS SIMPLES GA" DomicilioFiscalReceptor="56600" RegimenFiscalReceptor="601" UsoCFDI="S01"/>
+	<cfdi:Conceptos>
+		<cfdi:Concepto ClaveProdServ="53101602" Cantidad="500.00" ClaveUnidad="H87" Unidad="PIEZA" Descripcion="Playeras de algodon manga corta varios colores" ValorUnitario="0.00" Importe="0.00" ObjetoImp="01"/>
+		<cfdi:Concepto ClaveProdServ="53101501" Cantidad="350.00" ClaveUnidad="H87" Unidad="PIEZA" Descripcion="Pantalones de mezclilla azul para caballero" ValorUnitario="0.00" Importe="0.00" ObjetoImp="01"/>
+	</cfdi:Conceptos>
+	<cfdi:Complemento>
+		<cartaporte30:CartaPorte 
+            Version="3.0" 
+            TranspInternac="No" 
+            TotalDistRec="120.00" 
+            IdCCP="ccc12345-6789-40ab-a123-1234567890ab">
+			<cartaporte30:Ubicaciones>
+				<cartaporte30:Ubicacion TipoUbicacion="Origen" IDUbicacion="OR000001" RFCRemitente="SOS251215AAA" FechaHoraSalida="2026-05-25T14:00:00">
+					<cartaporte30:Domicilio Calle="Av. Central" NumExterior="100" Colonia="0024" Municipio="025" Estado="MEX" Pais="MEX" CodigoPostal="56600"/>
+				</cartaporte30:Ubicacion>
+				<cartaporte30:Ubicacion TipoUbicacion="Destino" IDUbicacion="DE000001" RFCDestinatario="SOS251215AAA" FechaHoraProgLlegada="2026-05-25T16:30:00" DistanciaRecorrer="120.00">
+					<cartaporte30:Domicilio Calle="Blvd. Norte" NumExterior="50" Colonia="0115" Municipio="005" Estado="PUE" Pais="MEX" CodigoPostal="72000"/>
+				</cartaporte30:Ubicacion>
+			</cartaporte30:Ubicaciones>
+			<cartaporte30:Mercancias PesoBrutoTotal="425.00" UnidadPeso="KGM" NumTotalMercancias="2">
+				<cartaporte30:Mercancia BienesTrans="53101602" Descripcion="Playeras de algodon manga corta" Cantidad="500.00" ClaveUnidad="H87" PesoEnKg="175.00"/>
+				<cartaporte30:Mercancia BienesTrans="53101501" Descripcion="Pantalones de mezclilla azul" Cantidad="350.00" ClaveUnidad="H87" PesoEnKg="250.00"/>
+				<cartaporte30:Autotransporte PermSCT="TPXX00" NumPermisoSCT="PermisoNoRequerido">
+					<cartaporte30:IdentificacionVehicular ConfigVehicular="C2" PlacaVM="LE1234A" AnioModeloVM="2022"/>
+					<cartaporte30:Seguros AseguraRespCivil="Seguros Tepeyac S.A." PolizaRespCivil="POL-998877A"/>
+				</cartaporte30:Autotransporte>
+			</cartaporte30:Mercancias>
+			<cartaporte30:FiguraTransporte>
+				<cartaporte30:TiposFigura TipoFigura="01" RFCFigura="PERJ850510XX1" NumLicencia="LIC-MEX-99221" NombreFigura="JUAN PEREZ RODRIGUEZ"/>
+			</cartaporte30:FiguraTransporte>
+		</cartaporte30:CartaPorte>
+	</cfdi:Complemento>
+</cfdi:Comprobante>

@@ -1441,6 +1441,12 @@ p-dialog.responsive div.ng-trigger .p-dialog-header button.p-button,
   border-right: 1px solid #d1d1d1;
 }
 
+p-tableheadercheckbox,p-tablecheckbox{
+  display: flex;
+  justify-content: center;
+  align-content: center;
+}
+
 div.ngx-file-drop__content{
   display: flex;
   align-items: center;

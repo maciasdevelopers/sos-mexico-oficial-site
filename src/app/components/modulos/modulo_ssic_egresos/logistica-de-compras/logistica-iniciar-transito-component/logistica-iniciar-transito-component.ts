@@ -8,7 +8,7 @@ import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { logisticaCompraModelo } from '../../../../../modelos/logistica/logisticaCompraModelo';
 import Swal from 'sweetalert2';
 import { NgxFileDropEntry, FileSystemFileEntry } from 'ngx-file-drop';
-import { Subscription } from 'rxjs';
+import { ConnectableObservable, Subscription } from 'rxjs';
 import { MessageService } from 'primeng/api';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CountryISO } from 'ngx-material-intl-tel-input';
@@ -51,44 +51,57 @@ interface Hito {
   ]
 })
 export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
-  listaTipoTransporte: any = [
-    { clave: "terrestre", valor: "Terrestre (Camión/Tráiler)" },
-    { clave: "maritimo", valor: "Marítimo (Buque/Contenedor)" },
-    { clave: "aereo", valor: "Aéreo (Avión)" }
-  ];
-
   // Variables de control de la vista (similares a tu entorno actual)
   public view_form_inicio_logistica: boolean = true;
-  public esHitoInicial: boolean = true;
-  
-  // Datos maestros de la compra (Mock/Simulados del flujo general)
-  public compraId: number = 105; 
-  public compra_fecha_tentativa_salida: string = '2026-05-25';
-  public direccionProveedor: string = 'Av. Industrias #450, Monterrey, NL, México';
-  public direccionDestinoCliente: string = 'Almacén Central SOS, Chalco, EdoMex, México';
-
-  // Formulario Maestro
-  public trackingForm!: FormGroup;
-
-  // Catálogo estandarizado de hitos estilo Marketplace
-  public listaHitos: Hito[] = [
-    { clave: 'RECOLECTADO', valor: '📦 RECOLECTADO (Salida inicial del proveedor)' },
-    { clave: 'EN_TRANSITO', valor: '🚚 EN TRÁNSITO (Ruta intermedia)' },
-    { clave: 'TRANSBORDO',  valor: '✈️ TRANSBORDO (Cambio de medio/unidad)' },
-    { clave: 'ENTREGADO',   valor: '🏁 ENTREGADO (Arribo final a almacén)' }
-  ];
-
-  // Listado de artículos base de la orden de compra que se distribuirán
-  private articulosCompraBase: any[] = [
-    { articulo_descripcion: 'Varilla Corrugada 3/8"', cantidad: 10000, unidad_medida: 'KG', efecto_fiscal: 'Gravado', sku: '', upc: '' },
-    { articulo_descripcion: 'Cemento Portland Gris', cantidad: 200, unidad_medida: 'Sacos', efecto_fiscal: 'Gravado', sku: '', upc: '' }
-  ];
-
+  public esSalidaInicial: boolean = true;
+  //Subscription
+  private subs: Subscription = new Subscription();
+  //modelo de datos
+  public logisticBuyModel:logisticaCompraModelo;
+  //compras
   detalleCompra: any = [];
   listado_articulos: any = [];
-  public logisticBuyModel:logisticaCompraModelo;
-  public compra_estab_direccion: string = '';
-  private subs: Subscription = new Subscription();
+  public compra_fecha_tentativa_salida:string = '';
+  //direcciones
+  public direccionDestinoMisAlmacenes: string = '';
+  // Formulario Maestro
+  // Catálogo estandarizado de hitos estilo Marketplace
+  public listaEtapasTraslado: Hito[] = [
+    { clave: 'recolectado', valor: '📦 RECOLECTADO (Salida inicial del proveedor)' },
+    { clave: 'entransito', valor: '🚚 EN TRÁNSITO (Ruta intermedia)' },
+    { clave: 'transbordo',  valor: '✈️ TRANSBORDO (Cambio de medio/unidad)' },
+    { clave: 'entregado',   valor: '🏁 ENTREGADO (Arribo final a almacén)' }
+  ];
+  // Variables de control de la vista (similares a tu entorno actual)
+  listaTipoTransporte: any = [
+    { clave: 'terrestre', valor: 'Terrestre (Camión/Tráiler)' },
+    { clave: 'maritimo', valor: 'Marítimo (Buque/Contenedor)' },
+    { clave: 'aereo', valor: 'Aéreo (Avión)' }
+  ];
+
+  CountryISO = CountryISO.Mexico;
+  preferredCountries: CountryISO[] = [CountryISO.Mexico, CountryISO.UnitedStates];
+  phoneForm: { [key: number]: FormGroup } = {};
+
+  listaTransportes: any = [{ 
+    tipo_transporte: 'terrestre',
+    operador_nombre: '',
+    operador_telefono: '',
+    identificador_principal: '', // Placas / Contenedor / Guía
+    identificador_secundario: '',                        // Remolque / Booking / Vuelo
+    permiso_autorizacion: '',
+    direccion_origen: '',
+    direccion_destino_especifica: this.direccionDestinoMisAlmacenes,
+    cfdi_xml_url: [null],
+    cfdi_pdf_url: [null],
+    articulos: [],
+    articulos_seleccionados: []  
+  }];
+  //Factura CFDI (XML)
+  public imagenEvidenciaXml: any;
+  public resultXml: string = '';
+  //Factura CFDI (PDF)
+  public imagenEvidenciaPdf: any;
 
   constructor(
     private logisticaService: LogisticaService,
@@ -98,14 +111,15 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     private relInterna: ComunicacionInternaService,
     private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef,
-    private messageService: MessageService,
+    private primeAlerts: MessageService,
     private fb: FormBuilder
   ) {
     this.translate.setDefaultLang('en');
-    //this.phoneForm = this.fb.group({
-    //  telefono: ['', [Validators.required]]
-    //});
-    this.logisticBuyModel = new logisticaCompraModelo('','','','','','','','','','','','','','','','','','');
+    this.phoneForm[0] = this.fb.group({
+      telefono: ['', [Validators.required]]
+    });
+    //this.logisticBuyModel = new logisticaCompraModelo('','','','','','','','','','','','','','','','','','','','','');
+    this.logisticBuyModel = new logisticaCompraModelo('','','','','',this.listaTransportes);
   }
 
   @Input() set tokenCompra(value: string) {
@@ -116,9 +130,8 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
   }
 
   ngOnInit(): void {
-    this.initForm();
     // Al arrancar, inicializamos el formulario con el primer camión obligatorio
-    this.anadirTransporte();
+    //this.anadirTransporte();
   }
 
   verfInfoCompra() {
@@ -129,8 +142,18 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
           this.listado_articulos = [];
           response.compra.forEach((buy: any) => {
             this.compra_fecha_tentativa_salida = buy.fecha_tentativa_salida;
-            this.compra_estab_direccion = buy.recepcion_estab_direccion;
+            this.direccionDestinoMisAlmacenes = buy.recepcion_estab_direccion;
             this.listado_articulos = buy.compra_partidas;
+
+            if (this.logisticBuyModel.transportes && this.logisticBuyModel.transportes[0]) {
+              this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(this.listado_articulos));
+
+              // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y UPC de la unidad 1:
+              this.logisticBuyModel.transportes[0].articulos.forEach((art: any) => {
+                art.sku = '';
+                art.upc = '';
+              });
+            }
           });
           this.cd.detectChanges();
         }
@@ -138,160 +161,296 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     );
   }
 
-  /**
-   * 1. Inicializa la estructura de la Cabecera Global del Formulario
-   */
-  private initForm(): void {
-    this.trackingForm = this.fb.group({
-      compra_relacionada: [this.compraId, [Validators.required]],
-      estado_alcanzado: ['RECOLECTADO', [Validators.required]],
-      fecha_real_salida: [new Date().toISOString().split('T')[0], [Validators.required]],
-      fecha_tentativa_llegada: ['', [Validators.required]],
-      observaciones: [''],
-      empresa_vinculada: [1, [Validators.required]], // ID de la empresa SOS activa
-      usuario_registra: [12, [Validators.required]], // ID del usuario autenticado
-      // Aquí vive el FormArray que lee el @for del HTML
-      transportes: this.fb.array([]) 
-    });
-  }
+  public onHitoChange(etapa_seleccionada: string): void {
+    var etapa_del_traslado = document.getElementById("etapa_del_traslado");
+    let option = this.listaEtapasTraslado.find((row: any) => row.clave === etapa_seleccionada);
+    const validacion = etapa_seleccionada != "" && this.validator.filtroAlfaNumerico(etapa_seleccionada) && typeof option !== 'undefined';
+    this.logisticBuyModel.estado_alcanzado = validacion ? option.clave : '';
+    validacion ? this.validator.correctoSelectBrowser(etapa_del_traslado) : this.validator.errorSelectBrowser(etapa_del_traslado);
 
-  /**
-   * 2. Getter para acceder de forma rápida y tipada al FormArray de transportes en la vista
-   */
-  get transportesArray(): FormArray {
-    return this.trackingForm.get('transportes') as FormArray;
-  }
-
-  /**
-   * 3. Crea dinámicamente un bloque de formulario (FormGroup) para una unidad de transporte
-   */
-  private crearTransporteGroup(): FormGroup {
-    return this.fb.group({
-      tipo_transporte: ['TERRESTRE', [Validators.required]],
-      operador_nombre: ['', [Validators.required, Validators.maxLength(150)]],
-      operador_telefono: ['', [Validators.maxLength(25)]],
-      identificador_principal: ['', [Validators.required]], // Placas / Contenedor / Guía
-      identificador_secundario: [''],                        // Remolque / Booking / Vuelo
-      permiso_autorizacion: [''],
-      
-      // Direcciones inmutables por camión (precargadas por defecto)
-      direccion_origen: [this.direccionProveedor, [Validators.required]],
-      direccion_destino_especifica: [this.direccionDestinoCliente, [Validators.required]],
-      
-      // Archivos guardados temporalmente en base64 o string-url después de subirse
-      cfdi_xml_url: [null],
-      cfdi_pdf_url: [null],
-      
-      // Sub-arreglo de artículos asignados de forma exclusiva a este camión específico
-      articulos: this.fb.array(this.generarPartidasArticulos())
-    });
-  }
-
-  /**
-   * 4. Genera las filas de la tabla de artículos clonando el catálogo base de la compra
-   */
-  private generarPartidasArticulos(): FormGroup[] {
-    return this.articulosCompraBase.map(art => {
-      return this.fb.group({
-        articulo_descripcion: [art.articulo_descripcion, [Validators.required]],
-        cantidad: [0, [Validators.required, Validators.min(0.0001)]], // El operador dividirá la carga manualmente
-        unidad_medida: [art.unidad_medida],
-        efecto_fiscal: [art.efecto_fiscal],
-        sku: [art.sku],
-        upc: [art.upc]
-      });
-    });
-  }
-
-  /**
-   * 5. Acciones públicas para agregar o quitar camiones desde los botones del HTML
-   */
-  public anadirTransporte(): void {
-    this.transportesArray.push(this.crearTransporteGroup());
-  }
-
-  public removerTransporte(index: number): void {
-    if (this.transportesArray.length > 1) {
-      this.transportesArray.removeAt(index);
-    }
-  }
-
-  /**
-   * 6. Helper para que la tabla interna de artículos de cada camión pueda ser leída por el *ngFor
-   */
-  public getArticulosControl(transporteIdx: number): any[] {
-    const transporteGroup = this.transportesArray.at(transporteIdx) as FormGroup;
-    return (transporteGroup.get('articulos') as FormArray).controls;
-  }
-
-  /**
-   * 7. Escucha los cambios de Hito (Si es intermedio, bloquea los campos SKU/UPC en la vista)
-   */
-  public onHitoChange(hitoSeleccionado: string): void {
-    this.esHitoInicial = (hitoSeleccionado === 'RECOLECTADO');
+    this.esSalidaInicial = (etapa_seleccionada === 'recolectado');
     
     // Lógica inteligente: Si no es el hito inicial, consultamos al backend de Laravel
     // para traer el destino anterior inmediato y setearlo como nuevo origen automático
-    if (!this.esHitoInicial) {
-      //this.logisticaService.obtenerUltimoParadero(this.compraId).subscribe({
-      //  next: (res: any) => {
-      //    if (res && res.direccion_origen_sugerida) {
-      //      // Recorremos cada camión del formulario y le inyectamos su nuevo origen heredado
-      //      this.transportesArray.controls.forEach((trans) => {
-      //        trans.get('direccion_origen')?.setValue(res.direccion_origen_sugerida);
-      //      });
-      //    }
-      //  }
-      //});
+    if (!this.esSalidaInicial) {
+      this.logisticaService.logisticaCompraObtenUltimoParadero(this.logisticBuyModel.compra_relacionada_token).subscribe({
+        next: (res: any) => {
+          if (res && res.direccion_origen_sugerida) {
+            // Recorremos cada camión del formulario y le inyectamos su nuevo origen heredado
+            this.logisticBuyModel.transportes.forEach((trans:any) => {
+              trans.direccion_origen = res.direccion_origen_sugerida;
+            });
+          }
+        }
+      });
     }
   }
 
-  /**
-   * 8. Procesa la subida del XML de un camión específico usando el índice del arreglo
-   */
-  public subirXmlTransporte(event: any, idx: number): void {
-    const file = event.target.files[0];
-    if (file) {
-      // Simulación de subida de archivo a tu API/Storage.
-      // Al responder con éxito, guardamos la URL en el control del camión correspondiente
-      //this.logisticaService.subirDocumentoTemporal(file).subscribe((urlTemporal: string) => {
-      //  this.transportesArray.at(idx).get('cfdi_xml_url')?.setValue(urlTemporal);
-      //  this.messageService.add({severity:'success', summary:'XML Cargado', detail:`Amparado al camión #${idx + 1}`});
-      //});
+  select_fecha_real_salida(event: any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value);
+    this.logisticBuyModel.fecha_real_salida = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  select_fecha_tentativa_llegada(event: any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value);
+    this.logisticBuyModel.tentativaLlegadaLugarDestino = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  //Unidades / Medios de Transporte Despachados
+
+  public removerTransporte(index: number): void {
+    if (this.logisticBuyModel.transportes.length > 1) {
+      this.logisticBuyModel.transportes.splice(index, 1);// removeAt(index)
     }
   }
 
-  /**
-   * 9. Envía el Payload compuesto directamente a tu API de Laravel
-   */
-  public registrarHitoLogistico(): void {
-    if (this.trackingForm.invalid) {
-      this.messageService.add({severity:'error', summary:'Error', detail:'Por favor llena todos los campos obligatorios antes de continuar.'});
+  select_tipo_transporte(clave: any,transporte:any) {
+    var medioDeTransporte = document.getElementById("medioDeTransporte");
+    let option = this.listaTipoTransporte.find((row: any) => clave != '' && row.clave === clave);
+    const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof option !== 'undefined';
+    transporte.tipo_transporte = validacion ? option.clave : '';
+    validacion ? this.validator.correctoSelectBrowser(medioDeTransporte) : this.validator.errorSelectBrowser(medioDeTransporte);
+  }
+
+  salida_nombre_operador(event:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    transporte.operador_nombre = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  probarTextPhone(idx:any){
+    if (this.phoneForm[idx].valid) {
+      console.log(this.phoneForm);
+      //const phone = this.phoneForm.get('telefono')?.value;
+      console.log(this.phoneForm[idx].value.telefono);
+      const phone = this.phoneForm[idx].value.telefono;
+      if (phone) {
+        console.log('Número internacional:', phone.internationalNumber);
+        console.log('Número nacional:', phone.nationalNumber);
+        console.log('Código de país:', phone.countryCode);
+        console.log('Dial code:', phone.dialCode);
+      }
+    }
+  }
+
+  keyupTrabContTelefonoNumero(event:any,transporte:any,idx:any){
+    var telefonoDelOperador = document.getElementById("telefonoDelOperador");
+    const phone = this.phoneForm[idx].value.telefono;
+    const validacion = this.phoneForm[idx].valid && phone.length >= 5 && this.validator.filtroPhone(phone);
+    transporte.operador_telefono = validacion ? phone : '';
+    validacion ? this.validator.correctoTelefonos(telefonoDelOperador) : this.validator.errorTelefonos(telefonoDelOperador);
+  }
+
+  salida_identificador_principal(event:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    transporte.identificador_principal = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  salida_identificador_secundario(event:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    transporte.identificador_secundario = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  salida_permiso_autorizacion(event:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    transporte.permiso_autorizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  salida_direccion_origen(event:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    transporte.direccion_origen = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  salida_direccion_destino_especifica(event:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    transporte.direccion_destino_especifica = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  async subirXmlTransporte(e: any, objeto: any,transporte:any): Promise<void> {
+    const doc_xml = objeto.files[0];
+
+    const xml_tipo = doc_xml.type == 'text/xml' && doc_xml.name.toLowerCase().endsWith('.xml');
+    const xml_size = doc_xml.size <= 2000000;
+    if (xml_tipo && xml_size) {
+      transporte.cfdi_xml_url = doc_xml;
+      try {
+        //await this.lecturaInternaXML(objeto);
+      } catch (error) {
+        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error en el procesamiento de información' });
+      }
+    } else {
+      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: !xml_tipo ? 'El archivo no es un XML.' : 'El archivo supera el límite de 2MB.' });
+      this.validator.errorInputRow(objeto);
+    }
+  }
+
+  escanPdfCompra(e: any, objeto: any,transporte:any): void {
+    const doc_pdf = objeto.files[0];
+    const validacion_pdf = doc_pdf.size <= 2000000 && (doc_pdf.type == 'application/pdf');
+    transporte.cfdi_pdf_url = validacion_pdf ? doc_pdf : null;
+    validacion_pdf ? this.validator.correctoInputRow(objeto) : this.validator.errorInputRow(objeto);
+    if (!validacion_pdf) {
+      let mensajeError = '';
+      if (doc_pdf.size > 2000000) mensajeError = 'El archivo excede el tamaño permitido (2MB)';
+      if (doc_pdf.type != 'application/pdf') mensajeError = 'El archivo Debe ser en formato pdf';
+      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: mensajeError });
+    }
+  }
+
+  // Añade esta función en tu archivo logistica-iniciar-transito-component.ts
+  public tieneArticulosIncompletos(articulos: any[]): boolean {
+    if (!articulos || articulos.length === 0) return true;
+
+    // Devuelve true si encuentra al menos un artículo sin SKU, UPC o cantidad
+    return articulos.some(art => art.sku === '' || art.upc === '' || art.cantidad === '');
+  }
+
+  articulo_cantidad(event: any,cBuy:any): void {
+    const validacion = event.value != "" && this.validator.filtroNum(event.value);
+    cBuy.cantidad = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  articulo_sku(event: any,cBuy:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    cBuy.sku = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(transporte.articulos_seleccionados);
+  }
+
+  articulo_upc(event: any,cBuy:any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    cBuy.upc = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  public anadirTransporte(): void {
+    const articulosIndependientes = JSON.parse(JSON.stringify(this.listado_articulos));
+    articulosIndependientes.forEach((art: any) => {
+      art.sku = '';
+      art.upc = '';
+    });
+    
+    const nuevoTransporte = { 
+      tipo_transporte: 'terrestre',
+      operador_nombre: '',
+      operador_telefono: '',
+      identificador_principal: '', // Placas / Contenedor / Guía
+      identificador_secundario: '',                        // Remolque / Booking / Vuelo
+      permiso_autorizacion: '',
+      direccion_origen: '',
+      direccion_destino_especifica: this.direccionDestinoMisAlmacenes,
+      cfdi_xml_url: [null],
+      cfdi_pdf_url: [null],
+      articulos: articulosIndependientes,
+      articulos_seleccionados: []  
+    };
+    this.logisticBuyModel.transportes.push(nuevoTransporte);//this.listaTransportes
+    const nuevoIdx = this.logisticBuyModel.transportes.length - 1;
+    this.phoneForm[nuevoIdx] = this.fb.group({
+      telefono: ['', [Validators.required]]
+    });
+  }
+
+  especificaciones_transporte(event: any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    this.logisticBuyModel.observaciones = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaFormInicioTransitoCompra():boolean{
+    const m = this.logisticBuyModel;
+    let option = this.listaEtapasTraslado.find((row: any) => row.clave === m.estado_alcanzado);
+
+    // 1. Validaciones base obligatorias
+    let valido = m.compra_relacionada_token !== '' &&
+      m.estado_alcanzado !== '' && this.validator.filtroAlfaNumerico(m.estado_alcanzado) && typeof option !== 'undefined' &&
+      m.fecha_real_salida !== '' && this.validator.filtroFecha(m.fecha_real_salida) && 
+      m.tentativaLlegadaLugarDestino !== '' && this.validator.filtroFecha(m.tentativaLlegadaLugarDestino) && 
+      m.observaciones !== '' && this.validator.filtroAlfaNumerico(m.observaciones);
+
+    let transportesValidos = m.transportes.every((transp:any) => {
+      let t_transp = this.listaTipoTransporte.find((row: any) => row.clave === transp.tipo_transporte);
+      let camposUnidadOk = transp.tipo_transporte != "" && this.validator.filtroAlfaNumerico(transp.tipo_transporte) && typeof t_transp !== 'undefined' &&
+      transp.operador_nombre != "" && this.validator.filtroAlfaNumerico(transp.operador_nombre) &&
+      transp.operador_telefono.length >= 5 && this.validator.filtroPhone(transp.operador_telefono) &&
+      transp.identificador_principal != "" && this.validator.filtroAlfaNumerico(transp.identificador_principal) &&
+      transp.identificador_secundario != "" && this.validator.filtroAlfaNumerico(transp.identificador_secundario) &&
+      transp.direccion_origen != "" && this.validator.filtroAlfaNumerico(transp.direccion_origen) &&
+      transp.direccion_destino_especifica != "" && this.validator.filtroAlfaNumerico(transp.direccion_destino_especifica);
+
+      // Validación de artículos seleccionados mediante el Checkbox
+      // A: Debe tener al menos un artículo seleccionado en esta unidad
+      let tieneArticulos = transp.articulos_seleccionados && transp.articulos_seleccionados.length > 0;
+    
+      // B: Todos los artículos seleccionados en esta unidad deben tener cantidad, SKU y UPC completos
+      let articulosCompletosOk = tieneArticulos && transp.articulos_seleccionados.every((art: any) => {
+        return art.sku && art.sku !== '' && art.upc && art.upc !== '' && art.cantidad && art.cantidad !== '';
+      });
+      return camposUnidadOk && articulosCompletosOk;
+    });
+
+    // 4. Validar que al menos las partidas tengan sus datos completos si es obligatorio
+    //const partidasValidas = this.listado_articulos.every((art:any) => art.sku && art.sku !== '');
+    
+    // Asignamos el estado final al guardián del botón submit
+    return valido && transportesValidos;// && partidasValidas;
+  }
+
+  public registrarHitoLogistico(form:{reset:() => void;}): void {
+    if (!this.validaFormInicioTransitoCompra) {
+      this.primeAlerts.add({ 
+        severity: 'warn', 
+        summary: 'Campos Incompletos', 
+        detail: 'Por favor complete todos los campos requeridos y seleccione los artículos asignados.' 
+      });
       return;
     }
 
-    const payloadUnificado = this.trackingForm.value;
-
-    //this.logisticaService.registrarHitoMarketplace(payloadUnificado).subscribe({
-    //  next: (response) => {
-    //    this.messageService.add({
-    //      severity: 'success', 
-    //      summary: 'Hito Registrado', 
-    //      detail: 'La línea de tiempo logística ha sido actualizada con éxito al estilo Marketplace.'
-    //    });
-    //    this.view_form_inicio_logistica = false; // Cerramos o limpiamos el modal/formulario
-    //  },
-    //  error: (error) => {
-    //    this.messageService.add({
-    //      severity: 'error', 
-    //      summary: 'Fallo en Servidor', 
-    //      detail: error.error?.message || 'Ocurrió un problema al procesar la transacción.'
-    //    });
-    //  }
-    //});
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.view_form_inicio_logistica = false;
+        this.logisticaService.logisticaCompraIniciaTransito(this.logisticBuyModel).subscribe({
+          next: (response) => {
+            this.primeAlerts.add({
+              severity: 'success', 
+              summary: 'Hito Registrado', 
+              detail: 'La línea de tiempo logística ha sido actualizada con éxito al estilo Marketplace.'
+            });
+            this.view_form_inicio_logistica = true; // Cerramos o limpiamos el modal/formulario
+            form.reset();
+            this.logisticBuyModel = new logisticaCompraModelo('','','','','',this.listaTransportes);
+            this.relInterna.mensajeCAJAInsert("registro aprobado");
+          },
+          error: (error) => {
+            this.primeAlerts.add({
+              severity: 'error', 
+              summary: 'Fallo en Servidor', 
+              detail: error.error?.message || 'Ocurrió un problema al procesar la transacción.'
+            });
+          }
+        });
+      }
+    })
   }
 
   ngOnDestroy(): void {
-    //this.subs.unsubscribe();
+    this.subs.unsubscribe();
   }
 }

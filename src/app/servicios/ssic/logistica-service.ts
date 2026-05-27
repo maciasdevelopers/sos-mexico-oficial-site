@@ -5,6 +5,7 @@ import { catchError } from 'rxjs/operators';
 import { InterfClasificacion } from '../../interfaces/interf-clasificacion';
 import { global } from '../global_ssic';
 import { Usuarios } from '../../modelos/Usuarios';
+import { logisticaCompraModelo } from '../../modelos/logistica/logisticaCompraModelo';
 
 @Injectable({
   providedIn: 'root'
@@ -30,6 +31,24 @@ export class LogisticaService {
   logisticaCompraDesglosePartidas(token_compras:string): Observable<any> {
     let data = {"token_compras":token_compras};
     return this._httpClient.post(this.url + 'egresos_logistica_compras_desglose_partidas', data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  logisticaCompraObtenUltimoParadero(token_compras:string): Observable<any> {
+    let data = {"token_compras":token_compras};
+    return this._httpClient.post(this.url + 'egresos_logistica_compras_ultimo_paradero', data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  logisticaCompraIniciaTransito(logisticBuyModel:logisticaCompraModelo): Observable<any> {
+    const formLogistica = new FormData();
+    formLogistica.append("compra_relacionada_token", logisticBuyModel.compra_relacionada_token);
+    formLogistica.append("estado_alcanzado", logisticBuyModel.estado_alcanzado);
+    formLogistica.append("fecha_real_salida", logisticBuyModel.fecha_real_salida);
+    formLogistica.append("tentativaLlegadaLugarDestino", logisticBuyModel.tentativaLlegadaLugarDestino);
+    formLogistica.append("observaciones", logisticBuyModel.observaciones);
+    formLogistica.append("transportes", JSON.stringify(logisticBuyModel.transportes));
+    return this._httpClient.post(this.url + 'egresos_logistica_compras_guardar_transito', formLogistica)
     .pipe(catchError(this.handlerError));
   }
 

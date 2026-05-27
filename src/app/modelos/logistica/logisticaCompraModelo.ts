@@ -1,33 +1,12 @@
 export class logisticaCompraModelo{
   constructor(
     public compra_relacionada_token:string,
-    public compra_relacionada_folio:string,
+    public estado_alcanzado:string,
     public fecha_real_salida:string,
-    public transporte_tipo:string,
-    public transporte_placas:string,
-    public remolque_placas:string,
-    public permisoSct:string,
-    public numeroContenedor:string,
-    public bookingNumber:string,
-    public guiaAerea:string,
-    public codigoVuelo:string,
-    public transporte_especificaciones:string,
-    public operador_nombre:string,
-    public operador_telefono:string,
-
-    public transporte_identificador:string,
-    public tipoLugarDestino:string,
-    public descripcionLugarDestino:string,
     public tentativaLlegadaLugarDestino:string,
-    //public moneda:string,
-    //public moneda_code:string,
-    //public cuenta_contable:string,
-    //public servegresos:boolean,
-    //public servingresos:boolean,
-    //public servpropias:boolean,
-    //public capt_cliente:boolean,
-    //public capt_precio_x_articulo:boolean,
-    //public capt_primero_cantidad:boolean,
-    //public folio_corte:string,
+    public observaciones:string,
+    public transportes:any,
+    //public tipoLugarDestino:string,
+    //public descripcionLugarDestino:string
   ){}
 }

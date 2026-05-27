@@ -4,23 +4,31 @@
 </div>
 
 @if (view_form_inicio_logistica) {
-  <form class="row formDataLogistica" [formGroup]="trackingForm" autocomplete="off" (ngSubmit)="registrarHitoLogistico()">
+  <form class="row formDataLogistica" #formDataLogistica="ngForm" name="formDataLogistica" autocomplete="off" (ngSubmit)="registrarHitoLogistico(formDataLogistica)">
     <div class="col-12 row">
       <div class="col-12 col-md-6 col-lg-4 input-group">
-        <label for="hito_actual" class="activeInput"><span class="obligatorio">Hito / Evento de Ruta</span></label>
-        <p-select [options]="listaHitos" formControlName="estado_alcanzado" optionLabel="valor" optionValue="clave" 
-          appendTo="body" [placeholder]="'Selecciona el estatus actual' | translate" class="w-full" (onChange)="onHitoChange($event.value)">
+        <label for="etapa_del_traslado" class="activeInput"><span class="obligatorio">Etapa del Traslado</span></label>
+        <p-select 
+          [options]="listaEtapasTraslado" 
+          id="etapa_del_traslado"
+          name="etapa_del_traslado" 
+          optionLabel="valor" 
+          optionValue="clave" 
+          appendTo="body" 
+          [placeholder]="'Selecciona el estatus actual' | translate" 
+          class="w-full" 
+          (onChange)="onHitoChange($event.value)">
         </p-select>
       </div>
 
       <div class="col-12 col-md-6 col-lg-4 input-group">
-        <label for="fecha_evento" class="activeInput"><span class="obligatorio">Fecha de salida</span></label>
-        <input class="validate datepicker" formControlName="fecha_real_salida" type="date" required>
+        <label for="fechaSalidaCompra" class="activeInput"><span class="obligatorio">Fecha de salida</span></label>
+        <input class="validate datepicker" id="fechaSalidaCompra" name="fechaSalidaCompra" type="date" required (change)="select_fecha_real_salida($event.target);">
       </div>
 
       <div class="col-12 col-md-6 col-lg-4 input-group">
         <label for="fechaTentativaLlegada" class="activeInput"><span class="obligatorio">Fecha tentativa de arribo final</span></label>
-        <input class="validate datepicker" formControlName="fecha_tentativa_llegada" type="date" required>
+        <input class="validate datepicker" id="fechaTentativaLlegada" name="fechaTentativaLlegada" type="date" required (change)="select_fecha_tentativa_llegada($event.target);">
       </div>
 
       <p-divider/>
@@ -29,26 +37,20 @@
         <h6 class="title">Unidades / Medios de Transporte Despachados:</h6>
       </div>
 
-      <div formArrayName="transportes" class="col-12">
-        @for (transporte of transportesArray.controls; track $index; let idx = $index) {
+      <div class="col-12">
+        @for (transporte of logisticBuyModel.transportes; track $index; let idx = $index) {
           <div class="card card_main col-12" style="padding: 0!important;">
             <div class="card-body" style="padding: 10px!important;">
               <h5 class="card-title">📦 Unidad {{ idx + 1 }}</h5>
-              @if (transportesArray.length > 1) {
+              @if (logisticBuyModel.transportes.length > 1) {
                 <button type="button" class="btn btn-sm btn-danger" (click)="removerTransporte(idx)"><i class="fa-solid fa-trash"></i> Quitar Unidad</button>
               }
-              <div class="inside" [formGroupName]="idx">
+              <div class="inside">
                 <div class="col-12 row">
                   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
-                    <label class="activeInput"><span class="obligatorio">Medio de transporte</span></label>
-                    <!--<select class="form-select" formControlName="tipo_transporte">
-                      <option value="TERRESTRE">Terrestre (Camión/Tráiler)</option>
-                      <option value="MARITIMO">Marítimo (Buque/Contenedor)</option>
-                      <option value="AEREO">Aéreo (Avión)</option>
-                    </select>-->
-
-                    <p-select [options]="listaTipoTransporte" id="tipoTransporte" name="tipoTransporte" optionLabel="valor" [filter]="true" filterBy="valor" optionValue="clave" 
-                      appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" formControlName="tipo_transporte">
+                    <label for="medioDeTransporte" class="activeInput"><span class="obligatorio">Medio de transporte</span></label>
+                    <p-select [options]="listaTipoTransporte" id="medioDeTransporte" name="medioDeTransporte" optionLabel="valor" [filter]="true" filterBy="valor" optionValue="clave" 
+                      appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="select_tipo_transporte($event.value,transporte);">
                       <ng-template #selectedItem let-selectedOption>
                         <div class="flex items-center gap-2">
                           <div>{{selectedOption.valor}}</div>
@@ -57,76 +59,81 @@
                     </p-select>
                   </div>
                   <div class="col-12 col-sm-12 col-md-3 col-lg-6 col-xl-4 col-xxl-4 input-group">
-                    <label class="activeInput"><span class="obligatorio">Nombre del Operador / Línea</span></label>
-                    <input class="validate" formControlName="operador_nombre" type="text" required>
+                    <label for="nombreDelOperadorLinea" class="activeInput"><span class="obligatorio">Nombre del Operador / L&iacute;nea</span></label>
+                    <input id="nombreDelOperadorLinea" name="nombreDelOperadorLinea" class="validate" type="text" required (keyup)="salida_nombre_operador($event.target,transporte);">
                   </div>
         
-                  <div class="col-12 col-sm-12 col-md-3 col-lg-6 col-xl-4 col-xxl-4 input-group">
-                    <label class="activeInput">Teléfono del Operador</label>
-                    <input class="validate" formControlName="operador_telefono" type="tel">
+                  <div class="col-12 col-sm-12 col-md-3 col-lg-6 col-xl-4 col-xxl-4 input-group" [formGroup]="phoneForm[idx]">
+                    <label for="telefonoDelOperador" class="activeInput">Tel&eacute;fono del Operador</label>
+                    <ngx-material-intl-tel-input id="telefonoDelOperador" name="telefonoDelOperador" [fieldControl]="phoneForm[idx].get('telefono')" [preferredCountries]="preferredCountries" 
+                      enablePlaceholder]="true" maxLength="15" (input)="probarTextPhone(idx);keyupTrabContTelefonoNumero($event,transporte,idx);">
+                    </ngx-material-intl-tel-input>
                   </div>
                   <p-divider [attr.style]="'margin-top: 15px!important; margin-bottom: 5px!important;'" />
-                  @if (transporte.get('tipo_transporte')?.value === 'TERRESTRE') {
+                  @if (transporte.tipo_transporte === 'terrestre') {
                     <div class="col-12 col-md-4 input-group mt-2">
-                      <label class="activeInput"><span class="obligatorio">Placas del Tractor</span></label>
-                      <input class="validate" formControlName="identificador_principal" type="text" required>
+                      <label for="transpIdentificadorPrincipal" class="activeInput"><span class="obligatorio">Placas del Camion / Tractor</span></label>
+                      <input class="validate" id="transpIdentificadorPrincipal" name="transpIdentificadorPrincipal" type="text" required (keyup)="salida_identificador_principal($event.target,transporte);">
                     </div>
                     <div class="col-12 col-md-4 input-group mt-2">
-                      <label class="activeInput">Placas del Remolque / Caja</label>
-                      <input class="validate" formControlName="identificador_secundario" type="text">
+                      <label for="transpIdentificadorSecundario" class="activeInput">Placas del Remolque / Caja</label>
+                      <input class="validate" id="transpIdentificadorSecundario" name="transpIdentificadorSecundario" type="text" (keyup)="salida_identificador_secundario($event.target,transporte);">
                     </div>
                     <div class="col-12 col-md-4 input-group mt-2">
-                      <label class="activeInput">Permiso SCT / SICT</label>
-                      <input class="validate" formControlName="permiso_autorizacion" type="text">
+                      <label for="permisoSCT_SICT" class="activeInput">Permiso SCT / SICT</label>
+                      <input class="validate" id="permisoSCT_SICT" name="permisoSCT_SICT" type="text" (keyup)="salida_permiso_autorizacion($event.target,transporte);">
                     </div>
                   }
         
-                  @if (transporte.get('tipo_transporte')?.value === 'MARITIMO') {
+                  @if (transporte.tipo_transporte === 'maritimo') {
                     <div class="col-12 col-md-6 input-group mt-2">
-                      <label class="activeInput"><span class="obligatorio">No. Contenedor (Container No.)</span></label>
-                      <input class="validate" formControlName="identificador_principal" type="text" required placeholder="Ej. CSNU1234567">
+                      <label for="transpIdentificadorPrincipal" class="activeInput"><span class="obligatorio">No. Contenedor (Container No.)</span></label>
+                      <input class="validate" id="transpIdentificadorPrincipal" name="transpIdentificadorPrincipal" type="text" required placeholder="Ej. CSNU1234567" (keyup)="salida_identificador_principal($event.target,transporte);">
                     </div>
                     <div class="col-12 col-md-6 input-group mt-2">
-                      <label class="activeInput"><span class="obligatorio">Booking Number / Reserva</span></label>
-                      <input class="validate" formControlName="identificador_secundario" type="text" required>
-                    </div>
-                  }
-        
-                  @if (transporte.get('tipo_transporte')?.value === 'AEREO') {
-                    <div class="col-12 col-md-6 input-group mt-2">
-                      <label class="activeInput"><span class="obligatorio">Número de Guía Aérea (AWB)</span></label>
-                      <input class="validate" formControlName="identificador_principal" type="text" required placeholder="000-00000000">
-                    </div>
-                    <div class="col-12 col-md-6 input-group mt-2">
-                      <label class="activeInput">Código de Vuelo</label>
-                      <input class="validate" formControlName="identificador_secundario" type="text">
+                      <label for="transpIdentificadorSecundario" class="activeInput"><span class="obligatorio">Booking Number / Reserva</span></label>
+                      <input class="validate" id="transpIdentificadorSecundario" name="transpIdentificadorSecundario" type="text" required (keyup)="salida_identificador_secundario($event.target,transporte);">
                     </div>
                   }
         
+                  @if (transporte.tipo_transporte === 'aereo') {
+                    <div class="col-12 col-md-6 input-group mt-2">
+                      <label for="transpIdentificadorPrincipal" class="activeInput"><span class="obligatorio">N&uacute;mero de Gu&iacute;a A&eacute;rea (AWB)</span></label>
+                      <input class="validate" id="transpIdentificadorPrincipal" name="transpIdentificadorPrincipal" type="text" required placeholder="000-00000000" (keyup)="salida_identificador_principal($event.target,transporte);">
+                    </div>
+                    <div class="col-12 col-md-6 input-group mt-2">
+                      <label for="transpIdentificadorSecundario" class="activeInput">C&oacute;digo de Vuelo</label>
+                      <input class="validate" id="transpIdentificadorSecundario" name="transpIdentificadorSecundario" type="text" (keyup)="salida_identificador_secundario($event.target,transporte);">
+                    </div>
+                  }
+        
                   <div class="col-12 col-md-6 input-group mt-2">
-                    <label class="activeInput"><span class="obligatorio">📍 Dirección de Origen (Despacho)</span></label>
-                    <input class="validate" formControlName="direccion_origen" type="text" required>
+                    <label for="direccionDeOrigen" class="activeInput"><span class="obligatorio">📍 Direcci&oacute;n de Origen (Despacho)</span></label>
+                    <input class="validate" id="direccionDeOrigen" name="direccionDeOrigen" type="text" required (keyup)="salida_direccion_origen($event.target,transporte);">
                   </div>
                   <div class="col-12 col-md-6 input-group mt-2">
-                    <label class="activeInput"><span class="obligatorio">📍 Dirección de Destino (Paradero)</span></label>
-                    <input class="validate" formControlName="direccion_destino_especifica" type="text" required>
+                    <label for="direccionDeDestino" class="activeInput"><span class="obligatorio">📍 Direcci&oacute;n de Destino (Paradero)</span></label>
+                    <input class="validate" id="direccionDeDestino" name="direccionDeDestino" type="text" required (keyup)="salida_direccion_destino_especifica($event.target,transporte);">
                   </div>
         
                   <div class="col-12 col-md-6 input-group mt-2">
-                    <label class="activeInput">XML Carta Porte / Traslado</label>
-                    <input class="form-control" type="file" accept=".xml" (change)="subirXmlTransporte($event, idx)" style="padding: 0; line-height: 30px;">
+                    <label for="facturaTrasladoXML" class="activeInput">XML Carta Porte / Traslado</label>
+                    <input class="form-control" id="facturaTrasladoXML" name="facturaTrasladoXML" type="file" accept=".xml" style="padding: 0;line-height: 30px;width: 100%!important;"
+                      (change)="subirXmlTransporte($event,$event.target,transporte)">
                   </div>
                   <div class="col-12 col-md-6 input-group mt-2">
-                    <label class="activeInput">PDF Carta Porte / Traslado</label>
-                    <input class="form-control" type="file" accept=".pdf" style="padding: 0; line-height: 30px;">
+                    <label for="facturaTrasladoPDF" class="activeInput">PDF Carta Porte / Traslado</label>
+                    <input class="form-control" id="facturaTrasladoPDF" name="facturaTrasladoPDF" type="file" [ngClass]="resultXml != 'validoXml' ? 'disabled' : ''" style="padding: 0;line-height: 30px;width: 100%!important;"
+                      [attr.disabled]="resultXml != 'validoXml' ? true : null" [attr.aria-disabled]="resultXml != 'validoXml' ? true : null"
+                      accept=".pdf" placeholder="PDF" (change)="resultXml == 'validoXml' && escanPdfCompra($event,$event.target,transporte);">
                   </div>
         
                   <div class="col-12">
-                    <span class="fw-bold text-secondary">📋 Distribución de Mercancía para esta Unidad:</span>
-                    <table class="table table-sm table-bordered mt-1">
+                    <span class="fw-bold text-secondary">📋 Distribuci&oacute;n de Mercanc&iacute;a para esta Unidad:</span>
+                    <!--<table class="table table-sm table-bordered mt-1">
                       <thead class="table-dark">
                         <tr>
-                          <th>Artículo</th>
+                          <th>Art&iacute;culo</th>
                           <th style="width: 15%">Cantidad asignada</th>
                           <th>U. Medida</th>
                           <th>SKU</th>
@@ -140,13 +147,13 @@
                             <input class="form-control form-control-sm" type="number" formControlName="cantidad" required>
                           </td>
                           <td>{{ art.value.unidad_medida }}</td>
-                          <td><input class="form-control form-control-sm" type="text" formControlName="sku" [readonly]="!esHitoInicial"></td>
-                          <td><input class="form-control form-control-sm" type="text" formControlName="upc" [readonly]="!esHitoInicial"></td>
+                          <td><input class="form-control form-control-sm" type="text" formControlName="sku" [readonly]="!esSalidaInicial"></td>
+                          <td><input class="form-control form-control-sm" type="text" formControlName="upc" [readonly]="!esSalidaInicial"></td>
                         </tr>
                       </tbody>
-                    </table>
+                    </table>-->
                     
-                    <p-table #gralBuyList [value]="listado_articulos" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+                    <p-table #gralBuyList [value]="transporte.articulos" [(selection)]="transporte.articulos_seleccionados" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
                       [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                       <ng-template #caption>
                         <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
@@ -158,6 +165,7 @@
                       </ng-template>
                       <ng-template #header>
                         <tr>
+                          <th style="width: 4rem"><p-tableHeaderCheckbox [disabled]="tieneArticulosIncompletos(transporte.articulos)"/></th>
                           <th pResizableColumn pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
                           <th pResizableColumn pSortableColumn="cantidad">cantidad&nbsp;<p-sortIcon field="cantidad" /></th>
                           <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
@@ -168,17 +176,23 @@
                       </ng-template>
                       <ng-template #body let-cBuy let-rowIndex="rowIndex">
                         <tr>
+                          <td>
+                            <p-tableCheckbox 
+                              [value]="cBuy" 
+                              [disabled]="cBuy.sku === '' || cBuy.upc === '' || cBuy.cantidad === ''"
+                            />
+                          </td>
                           <td>{{cBuy.articulo}}</td>
-                          <td>{{cBuy.cantidad}}</td>
+                          <td><input class="validate" name="articuloCantidad_{{rowIndex}}" type="text" [value]="cBuy.cantidad" (keyup)="articulo_cantidad($event.target,cBuy);"></td>
                           <td>{{cBuy.unidad_medida}}</td>
                           <td>{{cBuy.efecto_fiscal}}</td>
-                          <td><input class="validate" name="articuloSku_{{rowIndex}}" type="text" [(ngModel)]="cBuy.sku"><!-- (keyup)="articulo_sku($event.target,cBuy);"--></td>
-                          <td><input class="validate" name="articuloUpc_{{rowIndex}}" type="text" [(ngModel)]="cBuy.upc"><!-- (keyup)="articulo_upc($event.target,cBuy);"--></td>
+                          <td><input class="validate" name="articuloSku_{{rowIndex}}" type="text" [value]="cBuy.sku" (keyup)="articulo_sku($event.target,cBuy,transporte);"></td>
+                          <td><input class="validate" name="articuloUpc_{{rowIndex}}" type="text" [value]="cBuy.upc" (keyup)="articulo_upc($event.target,cBuy);"></td>
                         </tr>
                       </ng-template>
                       <ng-template pTemplate="emptymessage">
                         <tr>
-                          <td colspan="6" class="text-center py-4">
+                          <td colspan="7" class="text-center py-4">
                             <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                             <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                               {{'no_rows' | translate}}
@@ -196,20 +210,21 @@
       </div>
 
       <div class="col-12 mb-3">
-        <button type="button" class="btn btn-outline-primary" (click)="anadirTransporte()"><i class="fa-solid fa-plus"></i> Añadir Otro Camión / Medio de Transporte</button>
+        <button type="button" class="btn btn-outline-primary" (click)="anadirTransporte()"><i class="fa-solid fa-plus"></i> Añadir Otro Cami&oacute;n / Medio de Transporte</button>
       </div>
 
       <p-divider styleClass="mt-2" />
 
       <div class="col-12 input-group">
-        <label for="observaciones" class="activeInput">Especificaciones globales / Notas del movimiento de ruta</label>
-        <textarea class="validate" formControlName="observaciones" style="max-height: 80px!important;"></textarea>
+        <label for="especificacionesTransporte" class="activeInput">Especificaciones globales / Notas del movimiento de ruta</label>
+        <textarea class="validate" id="especificacionesTransporte" name="especificacionesTransporte" (keyup)="especificaciones_transporte($event.target);" minlength="5" style="max-height: 80px!important;"></textarea>
       </div>
 
       <div class="col-12 row mt-3">
         <div class="col-12 flex justify-content-end">
-          <button class="btn text-bg-success rounded-3" type="submit" [disabled]="!trackingForm.valid">
-            <i class="fa-solid fa-floppy-disk"></i>&nbsp;Asentar Evento en Línea de Tiempo
+          <button class="btn text-bg-success rounded-3" type="submit" [ngClass]="!validaFormInicioTransitoCompra ? 'disabled' : ''" 
+            [attr.disabled]="!validaFormInicioTransitoCompra ? true : null" [attr.aria-disabled]="!validaFormInicioTransitoCompra ? true : null">
+            <i class="fa-solid fa-floppy-disk"></i>&nbsp;Asentar Evento en L&iacute;nea de Tiempo
           </button>
         </div>
       </div>
