@@ -48,27 +48,23 @@
                 <th rowspan="2" pResizableColumn pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
                 <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
                 <th colspan="3" pResizableColumn>{{'prov' | translate}}</th>
-                <th colspan="2">Compra a cr&eacute;dito</th>
-                <th rowspan="2" pSortableColumn="compra_moneda">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="compra_moneda" /></th>
-                <th rowspan="2" pSortableColumn="compra_subtotal">Subtotal&nbsp;<p-sortIcon field="compra_subtotal" /></th>
-                <th rowspan="2" pSortableColumn="compra_descuento">Descuento&nbsp;<p-sortIcon field="compra_descuento" /></th>
-                <th rowspan="2" pSortableColumn="compra_retenciones">Retenciones&nbsp;<p-sortIcon field="compra_retenciones" /></th>
-                <th rowspan="2" pSortableColumn="compra_traslados">Traslados&nbsp;<p-sortIcon field="compra_traslados" /></th>
-                <th rowspan="2" pSortableColumn="importe_total_compra">Total&nbsp;<p-sortIcon field="importe_total_compra" /></th>
                 <th colspan="2">Facturas (CFDI)</th>
+                <th colspan="3"><i class="fa-solid fa-dolly"></i>&nbsp;Logistica para recepci&oacute;n</th>
                 <th colspan="4"><i class="fa-solid fa-dolly"></i>&nbsp;Orden de recepci&oacute;n</th>
               </tr>
               <tr>
                 <th pResizableColumn pSortableColumn="proveedor_folio">folio&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
                 <th pResizableColumn pSortableColumn="proveedor_nombre">{{'prov' | translate}}&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
                 <th pResizableColumn pSortableColumn="proveedor_nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
-                <th pSortableColumn="compra_a_credito">Tipo&nbsp;<p-sortIcon field="compra_a_credito" /></th>
-                <th pSortableColumn="fecha_vencimiento">Fecha de vencimiento&nbsp;<p-sortIcon field="fecha_vencimiento" /></th>
                 <!--facturas CFDI-->
                 <th pSortableColumn="aplica_recepcion_facturas">Aplica recepci&oacute;n de facturas&nbsp;<p-sortIcon field="aplica_recepcion_facturas" /></th>
                 <th pSortableColumn="recibeFactura">recibi&oacute; Factura&nbsp;<p-sortIcon field="recibeFactura" /></th>
                 <!--ordenes de recepción-->
-                <th pResizableColumn pSortableColumn="total_articulos">articulos recibidos&nbsp;<p-sortIcon field="total_articulos" /></th>
+                <th pResizableColumn pSortableColumn="articulos_en_espera">Art&iacute;culos en espera&nbsp;<p-sortIcon field="articulos_en_espera" /></th>
+                <th pResizableColumn pSortableColumn="articulos_en_transito">Art&iacute;culos en tr&aacute;nsito&nbsp;<p-sortIcon field="articulos_en_transito" /></th>
+                <th pResizableColumn pSortableColumn="articulos_entregados">Art&iacute;culos entregados&nbsp;<p-sortIcon field="articulos_entregados" /></th>
+                <!--ordenes de recepción-->
+                <th pResizableColumn pSortableColumn="articulos_recibidos">articulos recibidos&nbsp;<p-sortIcon field="articulos_recibidos" /></th>
                 <th pResizableColumn pSortableColumn="lugarRecepcionTipo">lugar de recepci&oacute;n&nbsp;<p-sortIcon field="lugarRecepcionTipo" /></th>
                 <th pResizableColumn pSortableColumn="fecha_tentativa_recepcion">Fecha tentativa de recepci&oacute;n&nbsp;<p-sortIcon field="fecha_tentativa_recepcion" /></th>
                 <th pResizableColumn pSortableColumn="fecha_real_recepcion">Fecha real de recepci&oacute;n&nbsp;<p-sortIcon field="fecha_real_recepcion" /></th>
@@ -87,19 +83,15 @@
                 <td>{{cBuy.proveedor_folio}}</td>
                 <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre}}</td>
                 <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre_comercial}}</td>
-                <td>{{cBuy.compra_a_credito}}</td>
-                <td>{{cBuy.fecha_vencimiento}}</td>
-                <td>{{cBuy.compra_moneda}}</td>
-                <td class="td_importes">{{cBuy.compra_subtotal}}</td>
-                <td class="td_importes">{{cBuy.compra_descuento}}</td>
-                <td class="td_importes">{{cBuy.compra_retenciones}}</td>
-                <td class="td_importes">{{cBuy.compra_traslados}}</td>
-                <td class="td_importes">{{cBuy.importe_total_compra}}</td>
                 <!--facturas CFDI-->
                 <td>{{cBuy.aplica_recepcion_facturas}}</td>
                 <td>{{cBuy.recibeFactura === true ? 'Antes' : 'Despues'}}</td>
                 <!--ordenes de recepción-->
-                <td>{{cBuy.articulos_recibidos+" / "+cBuy.total_articulos}}</td>
+                <td>{{cBuy.articulos_en_espera}}</td>
+                <td>{{cBuy.articulos_en_transito}}</td>
+                <td>{{cBuy.articulos_entregados}}</td>
+                <!--ordenes de recepción-->
+                <td>{{cBuy.articulos_recibidos}}</td>
                 <td>{{cBuy.lugarRecepcionTipo == 'N/A' ? cBuy.lugarRecepcionTipo : cBuy.lugarRecepcionTipo+" "+cBuy.recepcion_estab_direccion}}</td>
                 <td>{{cBuy.fecha_tentativa_recepcion}}</td>
                 <td>{{cBuy.fecha_real_recepcion}}</td>
@@ -107,7 +99,7 @@
             </ng-template>
             <ng-template pTemplate="emptymessage">
               <tr>
-                <td colspan="20" class="text-center py-4">
+                <td colspan="12" class="text-center py-4">
                   <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                   <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                     {{'no_rows' | translate}}

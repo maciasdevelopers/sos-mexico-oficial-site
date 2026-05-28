@@ -60,17 +60,23 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
   public logisticBuyModel:logisticaCompraModelo;
   //compras
   detalleCompra: any = [];
-  listado_articulos: any = [];
+  listado_original_articulos: any = [];
+  listado_articulos_procesos: any = [];
+  unidadesAnterioresReferencia: any = [];
   public compra_fecha_tentativa_salida:string = '';
   //direcciones
   public direccionDestinoMisAlmacenes: string = '';
   // Formulario Maestro
   // Catálogo estandarizado de hitos estilo Marketplace
   public listaEtapasTraslado: Hito[] = [
-    { clave: 'recolectado', valor: '📦 RECOLECTADO (Salida inicial del proveedor)' },
-    { clave: 'entransito', valor: '🚚 EN TRÁNSITO (Ruta intermedia)' },
-    { clave: 'transbordo',  valor: '✈️ TRANSBORDO (Cambio de medio/unidad)' },
+    { clave: 'recolectado', valor: '📦 EN TRÁNSITO (Salida inicial del proveedor)' },
+    { clave: 'entransito', valor: '🚚 🚢 ✈️ EN TRÁNSITO (Ruta intermedia)' },
     { clave: 'entregado',   valor: '🏁 ENTREGADO (Arribo final a almacén)' }
+
+    //{ clave: 'recolectado', valor: '📦 RECOLECTADO (Salida inicial del proveedor)' },
+    //{ clave: 'entransito', valor: '🚚 EN TRÁNSITO (Ruta intermedia)' },
+    //{ clave: 'transbordo',  valor: '✈️ TRANSBORDO (Cambio de medio/unidad)' },
+    //{ clave: 'entregado',   valor: '🏁 ENTREGADO (Arribo final a almacén)' }
   ];
   // Variables de control de la vista (similares a tu entorno actual)
   listaTipoTransporte: any = [
@@ -139,14 +145,17 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
       this.logisticaService.logisticaCompraDesglosePartidas(this.logisticBuyModel.compra_relacionada_token).subscribe(response => {
         if (response.status === 'success') {
           this.detalleCompra = response.compra;
-          this.listado_articulos = [];
+          this.listado_original_articulos = [];
+          this.listado_articulos_procesos = [];
+          this.unidadesAnterioresReferencia = [];
           response.compra.forEach((buy: any) => {
             this.compra_fecha_tentativa_salida = buy.fecha_tentativa_salida;
             this.direccionDestinoMisAlmacenes = buy.recepcion_estab_direccion;
-            this.listado_articulos = buy.compra_partidas;
+            this.listado_original_articulos = buy.compra_partidas;
+            this.listado_articulos_procesos = buy.compra_partidas;
 
             if (this.logisticBuyModel.transportes && this.logisticBuyModel.transportes[0]) {
-              this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(this.listado_articulos));
+              this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(this.listado_original_articulos));
 
               // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y UPC de la unidad 1:
               this.logisticBuyModel.transportes[0].articulos.forEach((art: any) => {
@@ -173,16 +182,43 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     // Lógica inteligente: Si no es el hito inicial, consultamos al backend de Laravel
     // para traer el destino anterior inmediato y setearlo como nuevo origen automático
     if (!this.esSalidaInicial) {
+      this.unidadesAnterioresReferencia = [];
       this.logisticaService.logisticaCompraObtenUltimoParadero(this.logisticBuyModel.compra_relacionada_token).subscribe({
         next: (res: any) => {
-          if (res && res.direccion_origen_sugerida) {
-            // Recorremos cada camión del formulario y le inyectamos su nuevo origen heredado
-            this.logisticBuyModel.transportes.forEach((trans:any) => {
-              trans.direccion_origen = res.direccion_origen_sugerida;
-            });
+          if (res && res.status === 'success' && res.data) {
+
+            // GUARDAMOS LA SÁBANA DE DATOS PARA CONSULTA, NO PARA FORZAR EL FORMULARIO
+            this.unidadesAnterioresReferencia = res.data.unidades_anteriores;
+            // POR DEFECTO, si el formulario está vacío o solo tiene la unidad inicial, 
+            // le sugerimos como origen la ubicación de la primera unidad del tramo anterior.
+            if (this.unidadesAnterioresReferencia.length > 0 && this.logisticBuyModel.transportes[0]) {
+              this.logisticBuyModel.transportes[0].direccion_origen = this.unidadesAnterioresReferencia[0].direccion_destino_especifica;
+            }
+
+            this.listado_articulos_procesos = res.data.mercanciaEnTransito;
+            if (this.logisticBuyModel.transportes && this.logisticBuyModel.transportes[0]) {
+              this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(this.listado_articulos_procesos));
+
+              // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y UPC de la unidad 1:
+              this.logisticBuyModel.transportes[0].articulos.forEach((art: any) => {
+                art.sku = '';
+                art.upc = '';
+              });
+            }
+            this.cd.detectChanges();
           }
         }
       });
+    } else {
+      if (this.logisticBuyModel.transportes && this.logisticBuyModel.transportes[0]) {
+        this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(this.listado_original_articulos));
+
+        // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y UPC de la unidad 1:
+        this.logisticBuyModel.transportes[0].articulos.forEach((art: any) => {
+          art.sku = '';
+          art.upc = '';
+        });
+      }
     }
   }
 
@@ -332,7 +368,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
   }
 
   public anadirTransporte(): void {
-    const articulosIndependientes = JSON.parse(JSON.stringify(this.listado_articulos));
+    const articulosIndependientes = JSON.parse(JSON.stringify(this.listado_articulos_procesos));
     articulosIndependientes.forEach((art: any) => {
       art.sku = '';
       art.upc = '';

@@ -30,6 +30,24 @@
         <label for="fechaTentativaLlegada" class="activeInput"><span class="obligatorio">Fecha tentativa de arribo final</span></label>
         <input class="validate datepicker" id="fechaTentativaLlegada" name="fechaTentativaLlegada" type="date" required (change)="select_fecha_tentativa_llegada($event.target);">
       </div>
+      
+      @if (!esSalidaInicial && unidadesAnterioresReferencia.length > 0) {
+        <p-divider/>
+        <div class="alert alert-info col-12 mb-3 shadow-sm rounded-3">
+          <div class="fw-bold mb-1">
+            <i class="fa-solid fa-circle-info"></i> Resumen del Tramo Anterior (Historial de Ubicaciones):
+          </div>
+          <div class="row">
+            @for (uniAnt of unidadesAnterioresReferencia; track uniAnt.id_unidad_anterior) {
+              <div class="col-12 col-md-6 styleMeasures" style="font-size: 0.85rem;">
+                <strong>📍 Unidad {{ $index + 1 }} ({{ uniAnt.tipo_transporte | uppercase }}):</strong> 
+                Llegó a: <span class="text-success fw-bold">{{ uniAnt.direccion_destino_especifica }}</span> <br>
+                <small class="text-muted">Operador: {{ uniAnt.operador_nombre }} | Placas/Guía: {{ uniAnt.identificador_principal }}</small>
+              </div>
+            }
+          </div>
+        </div>
+      }
 
       <p-divider/>
 

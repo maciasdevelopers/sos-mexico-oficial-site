@@ -145,18 +145,18 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
     }
   }
 
+  private manejarError(error: any) {
+    this.loading = false;
+    console.error('Error al cargar compras:', error);
+    this.arrayComprasGeneral = [];
+  }
+
   showCompraWindowIniciaTransito(compra:any) {
     //compra.token_compras,compra.folio_compra
     this.ver_compra_inicio_logistica_transito = true;
     this.desglose_compra_token = compra.token_compras;
     this.desglose_compra_folio = compra.folio_compra;
     //this.relInterna.mensajeComprasDesglose("ver_desglose_compra",token_compras);
-  }
-
-  private manejarError(error: any) {
-    this.loading = false;
-    console.error('Error al cargar compras:', error);
-    this.arrayComprasGeneral = [];
   }
 
   ngOnDestroy() {
