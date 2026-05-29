@@ -76,10 +76,8 @@
                                   <select name="tipoReq" class="browser-default"
                                     [disabled]="reqrow.requi_caracteristicas_list.length == 0 && reqrow.requi_caracteristicas_other == null">
                                     <option value="">{{'opt_select' | translate}}</option>
-                                    <option *ngFor="let carval of reqrow.requi_caracteristicas_list">{{carval.clave+"
-                                      "+carval.valorFront}}</option>
-                                    <option *ngIf="reqrow.requi_caracteristicas_other != null">{{"Otras características
-                                      "+reqrow.requi_caracteristicas_other}}</option>
+                                    <option *ngFor="let carval of reqrow.requi_caracteristicas_list">{{carval.clave+" "+carval.valorFront}}</option>
+                                    <option *ngIf="reqrow.requi_caracteristicas_other != null">{{"Otras características "+reqrow.requi_caracteristicas_other}}</option>
                                   </select>
                                 </td>
                                 <td>{{reqrow.requi_cantidad}}</td>

@@ -79,10 +79,17 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     //{ clave: 'entregado',   valor: '🏁 ENTREGADO (Arribo final a almacén)' }
   ];
   // Variables de control de la vista (similares a tu entorno actual)
-  listaTipoTransporte: any = [
+  public listaTipoTransporte: any = [
     { clave: 'terrestre', valor: 'Terrestre (Camión/Tráiler)' },
     { clave: 'maritimo', valor: 'Marítimo (Buque/Contenedor)' },
     { clave: 'aereo', valor: 'Aéreo (Avión)' }
+  ];
+  // llaves del GS1
+  public code_gs1_llaves_tipos: any = [
+    { clave: 'GTIN-12', valor: 'UPC (GTIN-12)' },
+    { clave: 'GTIN-13', valor: 'EAN (GTIN-13)' },
+    { clave: 'GTIN-14', valor: 'Caja (GTIN-14)' },
+    { clave: 'GIAI', valor: 'Activo Fijo (GIAI)' }
   ];
 
   CountryISO = CountryISO.Mexico;
@@ -157,10 +164,11 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
             if (this.logisticBuyModel.transportes && this.logisticBuyModel.transportes[0]) {
               this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(this.listado_original_articulos));
 
-              // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y UPC de la unidad 1:
+              // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y GS1 de la unidad 1:
               this.logisticBuyModel.transportes[0].articulos.forEach((art: any) => {
                 art.sku = '';
-                art.upc = '';
+                art.new_tipo_llave_gs1 = '';
+                art.new_codigo_gs1 = '';
               });
             }
           });
@@ -199,10 +207,11 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
             if (this.logisticBuyModel.transportes && this.logisticBuyModel.transportes[0]) {
               this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(this.listado_articulos_procesos));
 
-              // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y UPC de la unidad 1:
+              // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y GS1 de la unidad 1:
               this.logisticBuyModel.transportes[0].articulos.forEach((art: any) => {
                 art.sku = '';
-                art.upc = '';
+                art.new_tipo_llave_gs1 = '';
+                art.new_codigo_gs1 = '';
               });
             }
             this.cd.detectChanges();
@@ -213,22 +222,23 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
       if (this.logisticBuyModel.transportes && this.logisticBuyModel.transportes[0]) {
         this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(this.listado_original_articulos));
 
-        // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y UPC de la unidad 1:
+        // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y GS1 de la unidad 1:
         this.logisticBuyModel.transportes[0].articulos.forEach((art: any) => {
           art.sku = '';
-          art.upc = '';
+          art.new_tipo_llave_gs1 = '';
+          art.new_codigo_gs1 = '';
         });
       }
     }
   }
 
-  select_fecha_real_salida(event: any): void {
+  select_fecha_real_salida(event:any): void {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value);
     this.logisticBuyModel.fecha_real_salida = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  select_fecha_tentativa_llegada(event: any): void {
+  select_fecha_tentativa_llegada(event:any): void {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value);
     this.logisticBuyModel.tentativaLlegadaLugarDestino = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -344,26 +354,56 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
   public tieneArticulosIncompletos(articulos: any[]): boolean {
     if (!articulos || articulos.length === 0) return true;
 
-    // Devuelve true si encuentra al menos un artículo sin SKU, UPC o cantidad
-    return articulos.some(art => art.sku === '' || art.upc === '' || art.cantidad === '');
+    // Devuelve true si encuentra al menos un artículo sin SKU, GS1 o cantidad
+    return articulos.some(art => art.sku === '' || (art.reg_codigo_gs1 === '' && art.new_codigo_gs1 === '') || art.cantidad === '');
   }
 
-  articulo_cantidad(event: any,cBuy:any): void {
+  articulo_cantidad(event:any,cBuy:any): void {
     const validacion = event.value != "" && this.validator.filtroNum(event.value);
     cBuy.cantidad = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  articulo_sku(event: any,cBuy:any,transporte:any): void {
+  articulo_sku(event:any,cBuy:any,transporte:any): void {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
     cBuy.sku = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     console.log(transporte.articulos_seleccionados);
   }
 
-  articulo_upc(event: any,cBuy:any): void {
+  articulo_gs1_declara_tipo(clave:any,cBuy:any,transporte:any,selectIndex:any) {
+    console.log('articuloGs1tipos_'+selectIndex);
+    var articuloGs1tipos = document.getElementById('articuloGs1tipos_'+selectIndex);
+    let dcperiod = this.code_gs1_llaves_tipos.find((row:any) => clave != '' && row.clave === clave);
+    const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof dcperiod !== 'undefined';
+    cBuy.new_tipo_llave_gs1 = validacion ? clave : "";
+    validacion ? this.validator.correctoSelectBrowser(articuloGs1tipos) : this.validator.errorSelectBrowser(articuloGs1tipos);
+    console.log(transporte.articulos_seleccionados);
+  }
+  
+  obtenerPlaceholder(tipoLlave: string): string {
+    switch(tipoLlave) {
+      case 'GTIN-12': return 'Ej. 123456789012 (12 díg)';
+      case 'GTIN-13': return 'Ej. 7501234567890 (13 díg)';
+      case 'GTIN-14': return 'Ej. 17501234567897 (14 díg)';
+      case 'GIAI':    return 'Ej. Activo Alfanumérico (Hasta 30)';
+      default:        return 'Seleccione tipo de código';
+    }
+  }
+
+  obtenerMaxlength(tipoLlave: string): number {
+    switch(tipoLlave) {
+      case 'GTIN-12': return 12;
+      case 'GTIN-13': return 13;
+      case 'GTIN-14': return 14;
+      case 'GIAI':    return 30;
+      default:        return 50;
+    }
+  }
+
+  articulo_gs1_key(event:any,cBuy:any): void {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    cBuy.upc = validacion ? event.value : '';
+    cBuy.new_codigo_gs1 = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -371,7 +411,8 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     const articulosIndependientes = JSON.parse(JSON.stringify(this.listado_articulos_procesos));
     articulosIndependientes.forEach((art: any) => {
       art.sku = '';
-      art.upc = '';
+      art.new_tipo_llave_gs1 = '';
+      art.new_codigo_gs1 = '';
     });
     
     const nuevoTransporte = { 
@@ -395,7 +436,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     });
   }
 
-  especificaciones_transporte(event: any): void {
+  especificaciones_transporte(event:any): void {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
     this.logisticBuyModel.observaciones = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -426,9 +467,9 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
       // A: Debe tener al menos un artículo seleccionado en esta unidad
       let tieneArticulos = transp.articulos_seleccionados && transp.articulos_seleccionados.length > 0;
     
-      // B: Todos los artículos seleccionados en esta unidad deben tener cantidad, SKU y UPC completos
+      // B: Todos los artículos seleccionados en esta unidad deben tener cantidad, SKU y GS1 completos
       let articulosCompletosOk = tieneArticulos && transp.articulos_seleccionados.every((art: any) => {
-        return art.sku && art.sku !== '' && art.upc && art.upc !== '' && art.cantidad && art.cantidad !== '';
+        return art.sku && art.sku !== '' && ((art.reg_tipo_llave_gs1 !== '' && art.reg_codigo_gs1 !== '') || (art.new_codigo_gs1 && art.new_codigo_gs1 !== '')) && art.cantidad && art.cantidad !== '';
       });
       return camposUnidadOk && articulosCompletosOk;
     });
