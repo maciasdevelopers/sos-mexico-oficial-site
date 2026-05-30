@@ -1,0 +1,140 @@
+import { ChangeDetectorRef, Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { LogisticaService } from '../../../../../servicios/ssic/logistica-service';
+import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { ComprasServService } from '../../../../../servicios/ssic/compras-serv.service';
+import { TranslateService } from '@ngx-translate/core';
+import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { MessageService } from 'primeng/api';
+import Swal from 'sweetalert2';
+
+@Component({
+  selector: 'logistica_compras_registra_llegada_fecha_component',
+  standalone: false,
+  templateUrl: './logistica-registra-llegada-fecha-component.html',
+  styleUrls: [
+    '../../../../../styles/listas_ps.css',
+    '../../../../../styles/datatable.css',
+    '../../../../../styles/dropdown.css',
+    '../../../../../styles/tabs.css',
+    '../../../../../styles/input_group.css',
+    '../../../../../styles/file_input.css',
+    '../../../../../styles/buttons.css',
+    '../../../../../styles/modals.css',
+    '../../../../../styles/cabecera.css',
+    '../../../../../styles/cards.css',
+    '../../../../../styles/clientes.css',
+    '../../../../../styles/collapsible.css',
+    '../../../../../styles/row.css',
+    '../../../../../styles/encabezados.css',
+    '../../../../../styles/buscador.css',
+    '../../../../../styles/radioButtons.css',
+    '../../../../../styles/paginador.css',
+    '../../../../../styles/landing.css',
+    '../../../../../styles/colores.css',
+    '../../../../../styles/div_explain.css',
+    '../../../../../styles/explain.css',
+    '../../../../../styles/switches.css',
+    '../../../../../styles/navegador.css',
+    '../../egresos.css',
+    './logistica-registra-llegada-fecha-component.css'
+  ]
+})
+export class LogisticaRegistraLlegadaFechaComponent implements OnInit, OnDestroy{
+  public compra_relacionada_token:string = "";
+  listado_hitos: any = [];
+  private subs: Subscription = new Subscription();
+
+  constructor(
+    private logisticaService: LogisticaService,
+    private validator: ValidatorServService,
+    private _comprServ: ComprasServService,
+    private translate: TranslateService,
+    private relInterna: ComunicacionInternaService,
+    private cd: ChangeDetectorRef,
+    private primeAlerts: MessageService,
+  ) {
+    this.translate.setDefaultLang('en');
+  }
+
+  ngOnInit(): void {
+  }
+
+  @Input() set tokenCompra(value: string) {
+    if (value) {
+      this.compra_relacionada_token = value;
+      this.verfInfoCompra();
+    }
+  }
+
+  verfInfoCompra() {
+    this.subs.add(
+      this.logisticaService.logisticaCompraArribosSinFechaRegistrada(this.compra_relacionada_token).subscribe(response => {
+        if (response.status === 'success') {
+          this.listado_hitos = response.hitosRegistrados;
+          this.cd.detectChanges();
+        }
+      })
+    );
+  }
+
+  select_fecha_real_llegada(event:any,hito:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value);
+    hito.new_fecha_real_arribo = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  observaciones_llegada(event:any,hito:any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    hito.new_observaciones_arribo = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  public registrarHitoLlegada(hito:any): void {
+    if (hito.new_fecha_real_arribo == '' || hito.new_observaciones_arribo == '') {
+      this.primeAlerts.add({ 
+        severity: 'warn', 
+        summary: 'Campos Incompletos', 
+        detail: 'Por favor complete todos los campos requeridos.' 
+      });
+      return;
+    }
+
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.logisticaService.logisticaCompraRegistrarLlegada(this.compra_relacionada_token,hito.token_seguimiento_transito,hito.new_fecha_real_arribo,hito.new_observaciones_arribo).subscribe({
+          next: (response) => {    
+            let translate_response = this.translate.instant(response.message);        
+            if (response.status === 'success') {
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response });
+              this.verfInfoCompra();
+              this.relInterna.mensajeCAJAInsert("registro aprobado");
+            } else {
+              this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: translate_response });
+            }
+          },
+          error: (error) => {
+            this.primeAlerts.add({
+              severity: 'error', 
+              summary: 'Fallo en Servidor', 
+              detail: error.error?.message || 'Ocurrió un problema al procesar la transacción.'
+            });
+          }
+        });
+      }
+    })
+  }
+
+  ngOnDestroy(): void {
+    this.subs.unsubscribe();
+  }
+}

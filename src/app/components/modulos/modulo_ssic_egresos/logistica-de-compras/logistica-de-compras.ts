@@ -54,6 +54,8 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
   private destruir$ = new Subject<void>();
   //informacion desglose de compra
   public ver_compra_inicio_logistica_transito:boolean = false;
+  public ver_compra_registra_llegada_fecha:boolean = false;
+  public ver_compra_autoriza_llegada:boolean = false;
   public desglose_compra_token:string = "";
   public desglose_compra_folio:string = "";
 
@@ -154,6 +156,22 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
   showCompraWindowIniciaTransito(compra:any) {
     //compra.token_compras,compra.folio_compra
     this.ver_compra_inicio_logistica_transito = true;
+    this.desglose_compra_token = compra.token_compras;
+    this.desglose_compra_folio = compra.folio_compra;
+    //this.relInterna.mensajeComprasDesglose("ver_desglose_compra",token_compras);
+  }
+
+  showCompraWindowRegistraFechaLlegada(compra:any) {
+    //compra.token_compras,compra.folio_compra
+    this.ver_compra_registra_llegada_fecha = true;
+    this.desglose_compra_token = compra.token_compras;
+    this.desglose_compra_folio = compra.folio_compra;
+    //this.relInterna.mensajeComprasDesglose("ver_desglose_compra",token_compras);
+  }
+
+  showCompraWindowIniciaLlegadaAutorizar(compra:any) {
+    //compra.token_compras,compra.folio_compra
+    this.ver_compra_autoriza_llegada = true;
     this.desglose_compra_token = compra.token_compras;
     this.desglose_compra_folio = compra.folio_compra;
     //this.relInterna.mensajeComprasDesglose("ver_desglose_compra",token_compras);

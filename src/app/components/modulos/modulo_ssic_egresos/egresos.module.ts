@@ -141,10 +141,9 @@ import { NotasDeCreditoRegistradas } from './compras/compra_segumiento/notas-de-
 import { ComprasPagadas } from './compras/compra_segumiento/compras-pagadas/compras-pagadas';
 import { NotasDeDebitoRegistradas } from './compras/compra_segumiento/notas-de-debito-registradas/notas-de-debito-registradas';
 import { EgresosLogisticaDeCompras } from './logistica-de-compras/logistica-de-compras';
-import { ComprasDashboardLogisticaComponent } from './logistica-de-compras/compras_logistica_dashboard/compras_logistica_dashboard.component';
-import { ComprasDashboardMaquiladorComponent } from './logistica-de-compras/compras_logistica_maquilador/compras_logistica_maquilador.component';
-import { ComprasDashboardPrincipalComponent } from './logistica-de-compras/compras_logistica_principal/compras_logistica_principal.component';
 import { LogisticaIniciarTransitoComponent } from './logistica-de-compras/logistica-iniciar-transito-component/logistica-iniciar-transito-component';
+import { LogisticaRegistraLlegadaFechaComponent } from './logistica-de-compras/logistica-registra-llegada-fecha-component/logistica-registra-llegada-fecha-component';
+import { LogisticaAutorizaLlegadaComponent } from './logistica-de-compras/logistica-autoriza-llegada-component/logistica-autoriza-llegada-component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader();
@@ -206,10 +205,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     ComprasPagadas,
     NotasDeDebitoRegistradas,
     EgresosLogisticaDeCompras,
-    ComprasDashboardLogisticaComponent,
-    ComprasDashboardMaquiladorComponent,
-    ComprasDashboardPrincipalComponent,
     LogisticaIniciarTransitoComponent,
+    LogisticaRegistraLlegadaFechaComponent,
+    LogisticaAutorizaLlegadaComponent,
     //CompraPeriodicaComponent,
     //ComprasDescuentosComponent,
   ],

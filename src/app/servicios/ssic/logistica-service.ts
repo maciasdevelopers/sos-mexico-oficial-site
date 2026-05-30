@@ -34,6 +34,29 @@ export class LogisticaService {
     .pipe(catchError(this.handlerError));
   }
 
+  logisticaCompraArribosSinFechaRegistrada(token_compras:string): Observable<any> {
+    let data = {"token_compras":token_compras};
+    return this._httpClient.post(this.url + 'egresos_logistica_compras_arribos_sin_fecha_registrada', data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  logisticaCompraRegistrarLlegada(token_compras:string,token_seguimiento_transito:string,new_fecha_real_arribo:string,new_observaciones_arribo:string): Observable<any> {
+    let data = {
+      "token_compras":token_compras,
+      "token_seguimiento_transito":token_seguimiento_transito,
+      "fecha_real_arribo":new_fecha_real_arribo,
+      "observaciones_arribo":new_observaciones_arribo
+    };
+    return this._httpClient.post(this.url + 'egresos_logistica_compras_llegada_registrar', data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  logisticaCompraArribosNoAutorizados(token_compras:string): Observable<any> {
+    let data = {"token_compras":token_compras};
+    return this._httpClient.post(this.url + 'egresos_logistica_compras_arribos_no_autorizados', data)
+    .pipe(catchError(this.handlerError));
+  }
+
   logisticaCompraObtenUltimoParadero(token_compras:string): Observable<any> {
     let data = {"token_compras":token_compras};
     return this._httpClient.post(this.url + 'egresos_logistica_compras_ultimo_paradero', data)

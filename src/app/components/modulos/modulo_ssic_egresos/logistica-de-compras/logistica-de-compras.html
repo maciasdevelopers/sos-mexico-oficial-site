@@ -50,7 +50,7 @@
                 <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
                 <th colspan="3" pResizableColumn>{{'prov' | translate}}</th>
                 <th colspan="2">Facturas (CFDI)</th>
-                <th colspan="3"><i class="fa-solid fa-dolly"></i>&nbsp;Logistica para recepci&oacute;n</th>
+                <th colspan="5"><i class="fa-solid fa-dolly"></i>&nbsp;Logistica para recepci&oacute;n</th>
                 <th colspan="5"><i class="fa-solid fa-dolly"></i>&nbsp;Orden de recepci&oacute;n</th>
               </tr>
               <tr>
@@ -64,6 +64,8 @@
                 <th pResizableColumn pSortableColumn="articulos_en_espera">Art&iacute;culos en espera&nbsp;<p-sortIcon field="articulos_en_espera" /></th>
                 <th pResizableColumn pSortableColumn="articulos_en_transito">Art&iacute;culos en tr&aacute;nsito&nbsp;<p-sortIcon field="articulos_en_transito" /></th>
                 <th pResizableColumn pSortableColumn="articulos_entregados">Art&iacute;culos entregados&nbsp;<p-sortIcon field="articulos_entregados" /></th>
+                <th pResizableColumn pSortableColumn="transitos_sin_fecha_llegada" class="ultimo"><p-sortIcon field="transitos_sin_fecha_llegada" /></th>
+                <th pResizableColumn pSortableColumn="transitos_llegada_sin_auth" class="ultimo"><p-sortIcon field="transitos_llegada_sin_auth" /></th>
                 <!--ordenes de recepción-->
                 <th rowspan="2" class="ultimo"></th>
                 <th pResizableColumn pSortableColumn="articulos_recibidos">articulos recibidos&nbsp;<p-sortIcon field="articulos_recibidos" /></th>
@@ -75,10 +77,15 @@
             <ng-template #body let-cBuy>
               <tr>
                 <td class="ultimo">
-                  <a class="btn btn_extend bg-blue-600"
-                    (click)="showCompraWindowIniciaTransito(cBuy);">
-                    <i class="fa-solid fa-truck-ramp-box"></i>&nbsp;Liberar para tr&aacute;nsito
-                  </a>
+                  @if (!cBuy.habilita_reg_new_salidas) {
+                    <a class="btn btn_extend bg-blue-600 disabled" disabled>
+                      <i class="fa-solid fa-truck-ramp-box"></i>&nbsp;Liberar para tr&aacute;nsito
+                    </a>
+                  } @else {
+                    <a class="btn btn_extend bg-blue-600" (click)="showCompraWindowIniciaTransito(cBuy);">
+                      <i class="fa-solid fa-truck-ramp-box"></i>&nbsp;Liberar para tr&aacute;nsito
+                    </a>
+                  }
                 </td>
                 <td class="ultimo">
                   <div class="flex flex-column gap-1" style="min-width: 100px;">
@@ -97,6 +104,32 @@
                 <td [ngClass]="cBuy.clase_espera" class="text-center transition-colors">{{cBuy.articulos_en_espera}}</td>
                 <td [ngClass]="cBuy.clase_transito" class="text-center transition-colors">{{cBuy.articulos_en_transito}}</td>
                 <td [ngClass]="cBuy.clase_entregados" class="text-center transition-colors">{{cBuy.articulos_entregados}}</td>
+                <td>
+                  @if (cBuy.transitos_sin_fecha_llegada == 0) {
+                    <a class="btn btn_extend bg-blue-600 disabled position-relative" disabled style="display: inline-flex;align-items: center;justify-content: center;">
+                      <i class="fa-solid fa-calendar-check"></i>&nbsp;Registrar arribo
+                      <span class="badge_list">{{cBuy.transitos_sin_fecha_llegada}}</span>
+                    </a>
+                  } @else {
+                    <a class="btn btn_extend bg-blue-600 position-relative" style="display: inline-flex;align-items: center;justify-content: center;" (click)="showCompraWindowRegistraFechaLlegada(cBuy);">
+                      <i class="fa-solid fa-calendar-check"></i>&nbsp;Registrar arribo
+                      <span class="badge_list">{{cBuy.transitos_sin_fecha_llegada}}</span>
+                    </a>
+                  }
+                </td>
+                <td>
+                  @if (cBuy.transitos_llegada_sin_auth == 0) {
+                    <a class="btn btn_extend bg-blue-600 disabled position-relative" disabled disabled style="display: inline-flex;align-items: center;justify-content: center;">
+                      <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar arribo
+                      <span class="badge_list">{{cBuy.transitos_llegada_sin_auth}}</span>
+                    </a>
+                  } @else {
+                    <a class="btn btn_extend bg-blue-600 position-relative" disabled style="display: inline-flex;align-items: center;justify-content: center;" (click)="showCompraWindowIniciaLlegadaAutorizar(cBuy);">
+                      <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar arribo
+                      <span class="badge_list">{{cBuy.transitos_llegada_sin_auth}}</span>
+                    </a>
+                  }
+                </td>
                 <!--ordenes de recepción-->
                 <td class="ultimo">
                   <div class="flex flex-column gap-1" style="min-width: 100px;">
@@ -129,7 +162,18 @@
 
 <p-dialog 
   [header]="'Logistica de compras (Liberar para tr&aacute;nsito) '+desglose_compra_folio" [(visible)]="ver_compra_inicio_logistica_transito" 
-  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true"
->
+  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true">
   <logistica_compras_iniciar_transito_component [tokenCompra]="desglose_compra_token"></logistica_compras_iniciar_transito_component>
+</p-dialog>
+
+<p-dialog 
+  [header]="'Logistica de compras (Registrar arribo) '+desglose_compra_folio" [(visible)]="ver_compra_registra_llegada_fecha" 
+  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true">
+  <logistica_compras_registra_llegada_fecha_component [tokenCompra]="desglose_compra_token"></logistica_compras_registra_llegada_fecha_component>
+</p-dialog>
+
+<p-dialog 
+  [header]="'Logistica de compras (Autorizar arribo) '+desglose_compra_folio" [(visible)]="ver_compra_autoriza_llegada" 
+  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true">
+  <logistica_compras_autoriza_llegada_component [tokenCompra]="desglose_compra_token"></logistica_compras_autoriza_llegada_component>
 </p-dialog>

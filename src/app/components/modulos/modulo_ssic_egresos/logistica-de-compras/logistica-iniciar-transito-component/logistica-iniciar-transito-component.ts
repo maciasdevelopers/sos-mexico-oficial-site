@@ -166,7 +166,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
 
               // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y GS1 de la unidad 1:
               this.logisticBuyModel.transportes[0].articulos.forEach((art: any) => {
-                art.sku = '';
+                art.new_sku = '';
                 art.new_tipo_llave_gs1 = '';
                 art.new_codigo_gs1 = '';
               });
@@ -209,7 +209,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
 
               // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y GS1 de la unidad 1:
               this.logisticBuyModel.transportes[0].articulos.forEach((art: any) => {
-                art.sku = '';
+                art.new_sku = '';
                 art.new_tipo_llave_gs1 = '';
                 art.new_codigo_gs1 = '';
               });
@@ -224,7 +224,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
 
         // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y GS1 de la unidad 1:
         this.logisticBuyModel.transportes[0].articulos.forEach((art: any) => {
-          art.sku = '';
+          art.new_sku = '';
           art.new_tipo_llave_gs1 = '';
           art.new_codigo_gs1 = '';
         });
@@ -355,18 +355,18 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     if (!articulos || articulos.length === 0) return true;
 
     // Devuelve true si encuentra al menos un artículo sin SKU, GS1 o cantidad
-    return articulos.some(art => art.sku === '' || (art.reg_codigo_gs1 === '' && art.new_codigo_gs1 === '') || art.cantidad === '');
+    return articulos.some(art => (art.reg_sku === '' && art.new_sku === '') || (art.reg_codigo_gs1 === '' && art.new_codigo_gs1 === '') || art.cantidad_transitar === 0 || art.cantidad_transitar > art.cantidad_pendiente_transito);
   }
 
   articulo_cantidad(event:any,cBuy:any): void {
-    const validacion = event.value != "" && this.validator.filtroNum(event.value);
-    cBuy.cantidad = validacion ? event.value : '';
+    const validacion = event.value != "" && this.validator.filtroNum(event.value) && event.value <= cBuy.cantidad_pendiente_transito;
+    cBuy.cantidad_transitar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   articulo_sku(event:any,cBuy:any,transporte:any): void {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    cBuy.sku = validacion ? event.value : '';
+    cBuy.new_sku = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     console.log(transporte.articulos_seleccionados);
   }
@@ -410,7 +410,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
   public anadirTransporte(): void {
     const articulosIndependientes = JSON.parse(JSON.stringify(this.listado_articulos_procesos));
     articulosIndependientes.forEach((art: any) => {
-      art.sku = '';
+      art.new_sku = '';
       art.new_tipo_llave_gs1 = '';
       art.new_codigo_gs1 = '';
     });
@@ -469,13 +469,16 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     
       // B: Todos los artículos seleccionados en esta unidad deben tener cantidad, SKU y GS1 completos
       let articulosCompletosOk = tieneArticulos && transp.articulos_seleccionados.every((art: any) => {
-        return art.sku && art.sku !== '' && ((art.reg_tipo_llave_gs1 !== '' && art.reg_codigo_gs1 !== '') || (art.new_codigo_gs1 && art.new_codigo_gs1 !== '')) && art.cantidad && art.cantidad !== '';
+        const OKSku = (art.reg_sku !== '' || (art.new_sku && art.new_sku !== ''));
+        const OKGs1 = ((art.reg_tipo_llave_gs1 !== '' && art.reg_codigo_gs1 !== '') || (art.new_codigo_gs1 && art.new_codigo_gs1 !== ''));
+        const OKCantPend = art.cantidad_transitar &&  art.cantidad_transitar > 0 && art.cantidad_transitar <= art.cantidad_pendiente_transito;
+        return OKSku && OKGs1 && OKCantPend;
       });
       return camposUnidadOk && articulosCompletosOk;
     });
 
     // 4. Validar que al menos las partidas tengan sus datos completos si es obligatorio
-    //const partidasValidas = this.listado_articulos.every((art:any) => art.sku && art.sku !== '');
+    //const partidasValidas = this.listado_articulos.every((art:any) => art.new_sku && art.new_sku !== '');
     
     // Asignamos el estado final al guardián del botón submit
     return valido && transportesValidos;// && partidasValidas;

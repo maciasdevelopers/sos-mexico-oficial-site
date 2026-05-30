@@ -162,7 +162,8 @@
                         <tr>
                           <th style="width: 4rem"><p-tableHeaderCheckbox [disabled]="tieneArticulosIncompletos(transporte.articulos)"/></th>
                           <th pResizableColumn pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
-                          <th pResizableColumn pSortableColumn="cantidad">cantidad&nbsp;<p-sortIcon field="cantidad" /></th>
+                          <th pResizableColumn pSortableColumn="cantidad">cantidad comprada&nbsp;<p-sortIcon field="cantidad" /></th>
+                          <th pResizableColumn pSortableColumn="cantidad">cantidad pendiente de env&iacute;o&nbsp;<p-sortIcon field="cantidad" /></th>
                           <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
                           <th pSortableColumn="efecto_fiscal">{{'fisc_effect' | translate}}&nbsp;<p-sortIcon field="efecto_fiscal" /></th>
                           <th>sku</th>
@@ -175,14 +176,21 @@
                           <td>
                             <p-tableCheckbox 
                               [value]="cBuy" 
-                              [disabled]="cBuy.sku === '' || cBuy.upc === '' || cBuy.cantidad === ''"
+                              [disabled]="cBuy.cantidad_transitar == 0 || cBuy.cantidad_transitar > cBuy.cantidad_pendiente_transito || cBuy.sku === '' || cBuy.upc === '' || cBuy.cantidad === ''"
                             />
                           </td>
                           <td>{{cBuy.articulo}}</td>
-                          <td><input class="validate" name="articuloCantidad_{{rowIndex}}" type="text" [value]="cBuy.cantidad" (keyup)="articulo_cantidad($event.target,cBuy);"></td>
+                          <td>{{cBuy.cantidad_comprada}}</td>
+                          <td><input class="validate" name="articuloCantidad_{{rowIndex}}" type="number" [value]="cBuy.cantidad_pendiente_transito" (keyup)="articulo_cantidad($event.target,cBuy);"></td>
                           <td>{{cBuy.unidad_medida}}</td>
                           <td>{{cBuy.efecto_fiscal}}</td>
-                          <td><input class="validate" name="articuloSku_{{rowIndex}}" type="text" [value]="cBuy.sku" (keyup)="articulo_sku($event.target,cBuy,transporte);"></td>
+                          <td>
+                            @if (cBuy.reg_sku != '') {
+                              {{cBuy.reg_sku}}
+                            } @else {
+                              <input class="validate" name="articuloSku_{{rowIndex}}" type="text" [value]="cBuy.new_sku" (keyup)="articulo_sku($event.target,cBuy,transporte);">
+                            }
+                          </td>
                           <td>
                             @if (cBuy.reg_tipo_llave_gs1 != '') {
                               {{cBuy.reg_tipo_llave_gs1}}
