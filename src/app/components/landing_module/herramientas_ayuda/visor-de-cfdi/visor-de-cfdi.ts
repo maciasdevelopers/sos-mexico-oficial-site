@@ -515,7 +515,7 @@ export class VisorDeCfdi implements OnInit {
     this.compra_total = numeral(total).format(formato);
   }
 
-    activaBotonRetencionesClass(row_cfdi_concept: any) {
+  activaBotonRetencionesClass(row_cfdi_concept: any) {
     var clase = "";
     if (this.dataEmisor.length > 0 && row_cfdi_concept.retenciones.length > 0) {
       clase = "bg-blue-600";
@@ -543,7 +543,6 @@ export class VisorDeCfdi implements OnInit {
   verConceptoXMLRetenciones(row_cfdi_concept: any) {
     row_cfdi_concept.articulo_retenciones_modal = !row_cfdi_concept.articulo_retenciones_modal ? true : false;
   }
-
 
   activaBotonTrasladosClass(row_cfdi_concept: any) {
     var clase = "";

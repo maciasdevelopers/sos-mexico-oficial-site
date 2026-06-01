@@ -162,13 +162,14 @@
           }
         </div>
 
-        @if (hito.fecha_real_arribo_reg != '' && hito.observaciones_arribo_reg != '') {
+        @if (!hito.arribo_autorizado) {
           <div class="col-12 explain">
-            <h6 class="title">Registrar llegada:</h6>
+            <h6 class="title">Autorizar llegada:</h6>
           </div>
+
           <div class="col-12 col-md-6 col-lg-4 input-group">
             <label for="fechaSalidaCompra" class="activeInput"><span class="obligatorio">Fecha de autorizaci&oacute;n</span></label>
-            <input class="validate datepicker" id="fechaSalidaCompra" name="fechaSalidaCompra" type="date" required (change)="select_fecha_real_llegada($event.target,hito);">
+            <input class="validate datepicker" id="fechaSalidaCompra" name="fechaSalidaCompra" type="date" required (change)="select_fecha_auth($event.target,hito);">
           </div>
           <div class="col-12 col-md-6 col-lg-4 input-group">
             <label for="fechaSalidaCompra" class="activeInput"><span class="obligatorio">Tipo de autorizaci&oacute;n</span></label>
@@ -181,12 +182,11 @@
               appendTo="body" 
               [placeholder]="'Selecciona el estatus actual' | translate" 
               class="w-full" 
-              (onChange)="onHitoChange($event.value,hito)">
+              (onChange)="onAuthTipoChange($event.value,hito)">
             </p-select>
-            
           </div>
 
-          @if (hito.new_origen_autorizacion == 'externo') {
+          @if (hito.new_auth_arribo_origen == 'externo') {
             <div class="col-12 col-sm-12 col-md-3 col-lg-6 col-xl-4 col-xxl-4 input-group">
               <label for="nombreDelOperadorLinea" class="activeInput"><span class="obligatorio">Nombre de quien autoriza</span></label>
               <input id="nombreDelOperadorLinea" name="nombreDelOperadorLinea" class="validate" type="text" required (keyup)="autoriza_nombre_persona($event.target,hito);">
@@ -199,12 +199,12 @@
           </div>
           
           <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
-            @if (hito.new_fecha_real_arribo == '' || hito.new_observaciones_arribo == '') {
+            @if (!validate_autorizacion(hito)) {
               <a class="btn btn_extend text-bg-success rounded-3 disabled" disabled aria-disabled="true">
                 <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
               </a>
             } @else {
-              <a class="btn btn_extend text-bg-success rounded-3" (click)="registrarHitoLlegada(hito);">
+              <a class="btn btn_extend text-bg-success rounded-3" (click)="registrarHitoAutorizacion(hito);">
                 <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
               </a>
             }

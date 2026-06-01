@@ -57,13 +57,37 @@ export class LogisticaService {
     .pipe(catchError(this.handlerError));
   }
 
+  logisticaCompraRegistrarAutorizacion(
+    token_compras:string,
+    token_seguimiento_transito:string,
+    etapa_anterior:string,
+    auth_arribo_fecha:string,
+    auth_arribo_tipo:string,
+    auth_arribo_origen:string,
+    auth_arribo_autorizador:string,
+    auth_arribo_observaciones:string,
+  ): Observable<any> {
+    let data = {
+      "token_compras":token_compras,
+      "token_seguimiento_transito":token_seguimiento_transito,
+      "etapa_anterior":etapa_anterior,
+      "auth_arribo_fecha":auth_arribo_fecha,
+      "auth_arribo_tipo":auth_arribo_tipo,
+      "auth_arribo_origen":auth_arribo_origen,
+      "auth_arribo_autorizador":auth_arribo_autorizador,
+      "auth_arribo_observaciones":auth_arribo_observaciones,
+    };
+    return this._httpClient.post(this.url + 'egresos_logistica_compras_llegada_autorizar', data)
+    .pipe(catchError(this.handlerError));
+  }
+
   logisticaCompraObtenUltimoParadero(token_compras:string): Observable<any> {
     let data = {"token_compras":token_compras};
     return this._httpClient.post(this.url + 'egresos_logistica_compras_ultimo_paradero', data)
     .pipe(catchError(this.handlerError));
   }
 
-  logisticaCompraIniciaTransito(logisticBuyModel:logisticaCompraModelo): Observable<any> {
+  logisticaCompraIniciaTransito(logisticBuyModel:logisticaCompraModelo,transito_anexos: any): Observable<any> {
     const formLogistica = new FormData();
     formLogistica.append("compra_relacionada_token", logisticBuyModel.compra_relacionada_token);
     formLogistica.append("estado_alcanzado", logisticBuyModel.estado_alcanzado);
@@ -71,6 +95,9 @@ export class LogisticaService {
     formLogistica.append("tentativaLlegadaLugarDestino", logisticBuyModel.tentativaLlegadaLugarDestino);
     formLogistica.append("observaciones", logisticBuyModel.observaciones);
     formLogistica.append("transportes", JSON.stringify(logisticBuyModel.transportes));
+    for (var i = 0; i < transito_anexos.length; i++) {
+      formLogistica.append("transito_anexos[]", transito_anexos[i]);
+    }
     return this._httpClient.post(this.url + 'egresos_logistica_compras_guardar_transito', formLogistica)
     .pipe(catchError(this.handlerError));
   }

@@ -45,7 +45,7 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
   listado_hitos: any = [];
 
   public tiposAutorizaciones: any = [
-    { clave: 'liberacion_aduana', valor: 'Llegada a aduana / punto intermedio' },
+    { clave: 'liberacionaduana', valor: 'Llegada a aduana / punto intermedio' },
     { clave: 'arribo', valor: 'Arribo final a almacén' }
   ];
 
@@ -84,34 +84,43 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
     );
   }
 
-  select_fecha_real_llegada(event:any,hito:any): void {
+  select_fecha_auth(event:any,hito:any): void {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value);
-    hito.new_fecha_real_arribo = validacion ? event.value : '';
+    hito.new_auth_arribo_fecha = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  public onHitoChange(clave: string,hito:any): void {
+  public onAuthTipoChange(clave: string,hito:any): void {
     var tipo_auto_rizacion_l = document.getElementById("tipo_auto_rizacion_l");
     let option = this.tiposAutorizaciones.find((row: any) => row.clave === clave);
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof option !== 'undefined';
-    hito.new_tipo_autorizacion = validacion ? option.clave : '';
-    hito.new_origen_autorizacion = hito.new_tipo_autorizacion == 'liberacion_aduana' ? 'externo' : 'interno';
+    hito.new_auth_arribo_tipo = validacion ? option.clave : '';
+    hito.new_auth_arribo_origen = hito.new_auth_arribo_tipo == 'liberacionaduana' ? 'externo' : 'interno';
     validacion ? this.validator.correctoSelectBrowser(tipo_auto_rizacion_l) : this.validator.errorSelectBrowser(tipo_auto_rizacion_l);
   }
 
   autoriza_nombre_persona(event:any,hito:any): void {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    hito.new_persona_autoriza = validacion ? event.value : '';
+    hito.new_auth_arribo_autorizador = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   observaciones_autorizacion(event:any,hito:any): void {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    hito.new_observaciones_autorizacion = validacion ? event.value : '';
+    hito.new_auth_arribo_observaciones = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  public registrarHitoLlegada(hito:any): void {
+  validate_autorizacion(hito:any):boolean {
+    const arribo_fecha = hito.new_auth_arribo_fecha != "" && this.validator.filtroFecha(hito.new_auth_arribo_fecha);
+    const arribo_tipo = hito.new_auth_arribo_tipo != "" && this.validator.filtroAlfaNumerico(hito.new_auth_arribo_tipo);
+    const arribo_origen = hito.new_auth_arribo_origen != "" && this.validator.filtroAlfaNumerico(hito.new_auth_arribo_origen);
+    const arribo_observaciones = hito.new_auth_arribo_observaciones != "" && this.validator.filtroAlfaNumerico(hito.new_auth_arribo_observaciones);
+  
+    return arribo_fecha && arribo_tipo && arribo_origen && arribo_observaciones;
+  }
+
+  public registrarHitoAutorizacion(hito:any): void {
     if (hito.new_fecha_real_arribo == '' || hito.new_observaciones_arribo == '') {
       this.primeAlerts.add({ 
         severity: 'warn', 
@@ -132,7 +141,16 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.logisticaService.logisticaCompraRegistrarLlegada(this.compra_relacionada_token,hito.token_seguimiento_transito,hito.new_fecha_real_arribo,hito.new_observaciones_arribo).subscribe({
+        this.logisticaService.logisticaCompraRegistrarAutorizacion(
+          this.compra_relacionada_token,
+          hito.token_seguimiento_transito,
+          hito.etapa_anterior,
+          hito.new_auth_arribo_fecha,
+          hito.new_auth_arribo_tipo,
+          hito.new_auth_arribo_origen,
+          hito.new_auth_arribo_autorizador,
+          hito.new_auth_arribo_observaciones
+        ).subscribe({
           next: (response) => {    
             let translate_response = this.translate.instant(response.message);        
             if (response.status === 'success') {
