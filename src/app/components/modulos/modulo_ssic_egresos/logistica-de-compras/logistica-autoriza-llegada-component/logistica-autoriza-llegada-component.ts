@@ -7,6 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { MessageService } from 'primeng/api';
 import Swal from 'sweetalert2';
+import { NgxFileDropEntry } from 'ngx-file-drop';
 
 @Component({
   selector: 'logistica_compras_autoriza_llegada_component',
@@ -48,6 +49,10 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
     { clave: 'liberacionaduana', valor: 'Llegada a aduana / punto intermedio' },
     { clave: 'arribo', valor: 'Arribo final a almacén' }
   ];
+
+  public anexosTransitoFiles: NgxFileDropEntry[] = [];
+  public anexosTransitoDocs: any[] = [];
+  public anexosTransitoNames: any = [];
 
   private subs: Subscription = new Subscription();
 
@@ -110,6 +115,97 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
     hito.new_auth_arribo_observaciones = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
+  
+  public droppedTransito(files: NgxFileDropEntry[]) {
+    // 1. Limpiamos estados para recibir el nuevo set de archivos
+    this.anexosTransitoFiles = files;
+    this.anexosTransitoNames = [];
+    this.anexosTransitoDocs = [];
+
+    for (let i = 0; i < files.length; i++) {
+      const droppedFile = files[i];
+
+      if (droppedFile.fileEntry.isFile) {
+        const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
+
+        fileEntry.file((file: File) => {
+          const typoElement = file.type;
+          const nameFile = file.name;
+          const sizeFile = file.size;
+
+          // 2. Validación de tipos y tamaño (2MB)
+          const allowedTypes = ['application/pdf', 'text/xml', 'image/jpeg', 'image/jpg', 'image/png'];
+          const isAllowedType = allowedTypes.includes(typoElement);
+          const isAllowedSize = sizeFile <= 2000000;
+
+          if (isAllowedType && isAllowedSize) {
+            // 3. Inserción directa y limpia
+            // Ya no necesitamos el ciclo for (j...) porque limpiamos al inicio
+            this.anexosTransitoNames.push({ "typoElement": typoElement, "nameFile": nameFile });
+            this.anexosTransitoDocs.push(file);
+
+            console.log(`Archivo aceptado: ${nameFile}`);
+          } else {
+            // 4. Manejo de errores específico
+            let mensajeError = '';
+            if (!isAllowedSize) {
+              mensajeError = `El archivo ${nameFile} excede el tamaño permitido (2MB)`;
+            } else if (!isAllowedType) {
+              mensajeError = `El archivo ${nameFile} tiene un formato no permitido (PDF, XML, JPG, PNG)`;
+            }
+
+            Swal.fire({
+              position: 'top-end',
+              icon: 'warning',
+              title: mensajeError,
+              showConfirmButton: false,
+              timer: 3000
+            });
+
+            // Opcional: Remover de la lista de visualización si falló la validación técnica
+            const index = this.anexosTransitoFiles.findIndex(f => f.relativePath === droppedFile.relativePath);
+            if (index > -1) this.anexosTransitoFiles.splice(index, 1);
+          }
+        });
+      }
+    }
+  }
+
+  public fileOverTransito(event: any) {
+    console.log(event);
+  }
+
+  public fileLeaveTransito(event: any) {
+    console.log(event);
+  }
+
+  deleteAnexosTransito(posicion: number) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: "¿Desea eliminar el archivo seleccionado?",
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_delete"), // Asegúrate de tener esta llave en tu i18n
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Eliminamos de los 3 arreglos usando el mismo índice
+        this.anexosTransitoFiles.splice(posicion, 1);
+        this.anexosTransitoNames.splice(posicion, 1);
+        this.anexosTransitoDocs.splice(posicion, 1);
+
+        Swal.fire({
+          position: 'center',
+          icon: 'success',
+          title: 'Archivo eliminado correctamente',
+          showConfirmButton: false,
+          timer: 1500
+        });
+      }
+    });
+  }
 
   validate_autorizacion(hito:any):boolean {
     const arribo_fecha = hito.new_auth_arribo_fecha != "" && this.validator.filtroFecha(hito.new_auth_arribo_fecha);
@@ -149,7 +245,8 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
           hito.new_auth_arribo_tipo,
           hito.new_auth_arribo_origen,
           hito.new_auth_arribo_autorizador,
-          hito.new_auth_arribo_observaciones
+          hito.new_auth_arribo_observaciones,
+          this.anexosTransitoDocs
         ).subscribe({
           next: (response) => {    
             let translate_response = this.translate.instant(response.message);        

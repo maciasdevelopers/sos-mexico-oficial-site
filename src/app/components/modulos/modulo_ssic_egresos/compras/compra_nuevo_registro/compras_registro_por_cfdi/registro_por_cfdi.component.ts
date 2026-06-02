@@ -142,6 +142,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   //cfdi:Comprobante//cfdi:Complemento//t:TimbreFiscalDigital
   //dataCFDIComplemento:any = [];
   dataCFDIComplemento_obj: any = {};
+  dataCFDIComplemento_carta_porte_obj: any = {};
   public dataCFDI_complemento_UUID: string = '';
   public dataCFDI_complemento_SelloCFD: string = '';
   //activos
@@ -190,6 +191,11 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
 
   private pagoSubscription!: Subscription;
   private proveedorRegistroSubscription!: Subscription;
+
+  complem_cporte_ubica_domi: any;
+  complem_cporte_merc_autot_atidveh: any;
+  complem_cporte_merc_autot_seguros: any;
+  complem_cporte_merc_autot_remolques: any;
 
   constructor(
     private sentinela: SentinelArkManager,
@@ -604,6 +610,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     this.dataCFDI_impuestos_trasladados_lista = [];
     //cfdi:Comprobante//cfdi:Complemento//t:TimbreFiscalDigital
     this.dataCFDIComplemento_obj = {};
+    this.dataCFDIComplemento_carta_porte_obj = {};
     this.dataCFDI_complemento_UUID = '';
     this.dataCFDI_complemento_SelloCFD = '';
   }
@@ -649,7 +656,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
 
       const generales_cfdi_validacion = this.dataCFDI_complemento_UUID && this.dataCFDI_emisor_Rfc && this.dataCFDI_receptor_Rfc && this.dataCFDI_comprobante_Total;
       if (!generales_cfdi_validacion) {
-        this.disparaErrorLocal(objeto, 'Faltan datos para validar el CFDI en el SAT.');
+        this.disparaErrorLocal(objeto, 'Faltan datos para validar el CFDI en el SAT1.');
         return;
       }
       const total = parseFloat(this.dataCFDI_comprobante_Total).toFixed(6);
@@ -658,6 +665,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
 
       this.cfdiServ.validaEstadoCFDICompras(this.dataCFDI_complemento_UUID, this.dataCFDI_emisor_Rfc, this.dataCFDI_receptor_Rfc, total).subscribe(
         response => {
+          console.log(response);
           const valida_resp_estado = response.status == 'success' && response.estado == 'Vigente' && (this.dataCFDI_comprobante_TipoComprobante == "I" || this.dataCFDI_comprobante_TipoComprobante == "E");
           if (!valida_resp_estado) {
             this.disparaErrorLocal(objeto, 'Faltan datos para validar el CFDI en el SAT.');
@@ -1043,7 +1051,8 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   obtenUUID(nodo_complemento: any) {
     nodo_complemento.forEach((child: any) => {
       const raiz_complemento: any = child.children();
-      raiz_complemento.forEach((rChild: any) => {
+      const nodo_timbre_fiscal = raiz_complemento.getNodesByName("tfd:TimbreFiscalDigital");
+      nodo_timbre_fiscal.forEach((rChild: any) => {
         this.dataCFDIComplemento_obj = {
           UUID: rChild.getAttribute("UUID") || '---',
           FechaTimbrado: rChild.getAttribute("FechaTimbrado") || '---',
@@ -1053,7 +1062,193 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           SelloSAT: rChild.getAttribute("SelloSAT") || '---',
         };
       });
+
+      const nodo_carta_aporte = raiz_complemento.getNodesByName("cartaporte31:CartaPorte");
+      nodo_carta_aporte.forEach((rcp: any) => {
+        const raiz_cporte: any = rcp.children();
+        let list_ubicaciones: any = [];
+        let list_mercancias: any = [];
+        let list_figura_transporte: any = [];
+
+        const nodo_ubicaciones = raiz_cporte.getNodesByName("cartaporte31:Ubicaciones");
+        nodo_ubicaciones.forEach((ubir:any) => {
+          const raiz_ubica: any = ubir.children();
+          const nodo_ubicacion = raiz_ubica.getNodesByName("cartaporte31:Ubicacion");
+          nodo_ubicacion.forEach((ubid:any) => {
+            let ubi_domicilio: any = [];
+            const ubica_domi: any = ubid.children();
+            const nodo_domicilio = ubica_domi.getNodesByName("cartaporte31:Domicilio");
+            nodo_domicilio.forEach((udomi:any) => {
+              const row_domicilio = {
+                Calle: udomi.getAttribute("Calle") || "",
+                Colonia: udomi.getAttribute("Colonia") || "",
+                Localidad: udomi.getAttribute("Localidad") || "",
+                Municipio: udomi.getAttribute("Municipio") || "",
+                Estado: udomi.getAttribute("Estado") || "",
+                Pais: udomi.getAttribute("Pais") || "",
+                CodigoPostal: udomi.getAttribute("CodigoPostal") || "",
+              };
+              ubi_domicilio.push(row_domicilio);
+            });
+  
+            const row_ubicacion = {
+              TipoUbicacion: ubid.getAttribute("TipoUbicacion") || "",
+              RFCRemitenteDestinatario: ubid.getAttribute("RFCRemitenteDestinatario") || "", 
+              NombreRemitenteDestinatario: ubid.getAttribute("NombreRemitenteDestinatario") || "", 
+              FechaHoraSalidaLlegada: ubid.getAttribute("FechaHoraSalidaLlegada") || "",
+              DistanciaRecorrida: ubid.getAttribute("DistanciaRecorrida") || "",
+              Domicilio:ubi_domicilio
+            };
+            list_ubicaciones.push(row_ubicacion);
+          });
+        });
+        console.log(list_ubicaciones);
+
+        const nodo_mercancias = raiz_cporte.getNodesByName("cartaporte31:Mercancias");
+        nodo_mercancias.forEach((mercr:any) => {
+          let mercancia: any = [];
+          const raiz_merc: any = mercr.children();
+          const nodo_mercancia = raiz_merc.getNodesByName("cartaporte31:Mercancia");
+          nodo_mercancia.forEach((merca:any) => {
+            const row_mercancia = {
+              BienesTransp: merca.getAttribute("BienesTransp") || "",
+              Descripcion: merca.getAttribute("Descripcion") || "", 
+              Cantidad: merca.getAttribute("Cantidad") || "", 
+              ClaveUnidad: merca.getAttribute("ClaveUnidad") || "",
+              PesoEnKg: merca.getAttribute("PesoEnKg") || ""
+            };
+            mercancia.push(row_mercancia);
+          });
+
+          let autotransporte: any = [];
+          const nodo_autotransp = raiz_merc.getNodesByName("cartaporte31:Autotransporte");
+          nodo_autotransp.forEach((autot:any) => {
+            let identificacionvehicular: any = [];//
+            let seguros: any = [];//
+            let remolques: any = [];//
+            
+            const raiz_autot: any = autot.children();
+            const nodo_ident_vehi = raiz_autot.getNodesByName("cartaporte31:IdentificacionVehicular");
+            nodo_ident_vehi.forEach((vehi:any) => {
+              const row_ident_vehi = {
+                ConfigVehicular: vehi.getAttribute("ConfigVehicular") || "",
+                PesoBrutoVehicular: vehi.getAttribute("PesoBrutoVehicular") || "", 
+                PlacaVM: vehi.getAttribute("PlacaVM") || "", 
+                AnioModeloVM: vehi.getAttribute("AnioModeloVM") || ""
+              };
+              identificacionvehicular.push(row_ident_vehi);
+            });
+
+            const nodo_seguros = raiz_autot.getNodesByName("cartaporte31:Seguros");
+            nodo_seguros.forEach((segu_ro:any) => {
+              const row_seguros = {
+                AseguraRespCivil: segu_ro.getAttribute("AseguraRespCivil") || "",
+                PolizaRespCivil: segu_ro.getAttribute("PolizaRespCivil") || ""
+              };
+              seguros.push(row_seguros);
+            });
+
+            const nodo_remolques = raiz_autot.getNodesByName("cartaporte31:Remolques");
+            nodo_remolques.forEach((remo_r:any) => {
+              const raiz_remolques: any = remo_r.children();
+              const nodo_remolque = raiz_remolques.getNodesByName("cartaporte31:Remolque");
+              nodo_remolque.forEach((remol:any) => {
+                const row_remolque = {
+                  SubTipoRem: remol.getAttribute("SubTipoRem") || "",
+                  Placa: remol.getAttribute("Placa") || ""
+                };
+                remolques.push(row_remolque);
+              });
+            });
+
+            const row_autot = {
+              PermSCT: autot.getAttribute("PermSCT") || "",
+              NumPermisoSCT: autot.getAttribute("NumPermisoSCT") || "",
+              IdentificacionVehicular: identificacionvehicular,
+              Seguros: seguros,
+              Remolques: remolques,
+            };
+            autotransporte.push(row_autot);
+          });
+
+          const row_merc_raiz = {
+            PesoBrutoTotal: mercr.getAttribute("PesoBrutoTotal") || "",
+            UnidadPeso: mercr.getAttribute("UnidadPeso") || "", 
+            NumTotalMercancias: mercr.getAttribute("NumTotalMercancias") || "",
+            Mercancia:mercancia,
+            Autotransporte:autotransporte
+          };
+          list_mercancias.push(row_merc_raiz);
+        });
+        console.log(list_mercancias);
+
+        const nodo_figura_transporte = raiz_cporte.getNodesByName("cartaporte31:FiguraTransporte");
+        nodo_figura_transporte.forEach((fig_t:any) => {
+          const raiz_fig_t: any = fig_t.children();
+          const nodo_tipos_figura = raiz_fig_t.getNodesByName("cartaporte31:TiposFigura");
+          nodo_tipos_figura.forEach((ctf:any) => {
+            const row_tipos_figura = {
+              TipoFigura: ctf.getAttribute("TipoFigura") || "",
+              RFCFigura: ctf.getAttribute("RFCFigura") || "", 
+              NumLicencia: ctf.getAttribute("NumLicencia") || "", 
+              NombreFigura: ctf.getAttribute("NombreFigura") || ""
+            };
+            list_figura_transporte.push(row_tipos_figura);
+          });
+        });
+        console.log(list_ubicaciones);
+
+        this.dataCFDIComplemento_carta_porte_obj = {
+          Version: rcp.getAttribute("Version") || '---',
+          IdCCP: rcp.getAttribute("IdCCP") || '---',
+          TranspInternac: rcp.getAttribute("TranspInternac") || '---',
+          TotalDistRec: rcp.getAttribute("TotalDistRec") || '---',
+          ubicaciones: list_ubicaciones,
+          mercancias: list_mercancias,
+          FiguraTransporte: list_figura_transporte
+        };
+      });      
     });
+  }
+
+  //obtenUUID(nodo_complemento:any,transporte:any) {
+  //  nodo_complemento.forEach((child: any) => {
+  //    const raiz_complemento: any = child.children();
+  //    console.log(raiz_complemento)
+  //    const nodo_timbre_fiscal = raiz_complemento.getNodesByName("tfd:TimbreFiscalDigital");
+  //    nodo_timbre_fiscal.forEach((rChild: any) => {
+  //      transporte.dataCFDIComplemento_obj = {
+  //        UUID: rChild.getAttribute("UUID") || '---',
+  //        FechaTimbrado: rChild.getAttribute("FechaTimbrado") || '---',
+  //        RfcProvCertif: rChild.getAttribute("RfcProvCertif") || '---',
+  //        NoCertificadoSAT: rChild.getAttribute("NoCertificadoSAT") || '---',
+  //        SelloCFD: rChild.getAttribute("SelloCFD") || '---',
+  //        SelloSAT: rChild.getAttribute("SelloSAT") || '---',
+  //      };
+  //    });
+  //  });
+  //}
+
+  verConceptoDireccion(ubica:any) {
+    this.complem_cporte_ubica_domi = this.complem_cporte_ubica_domi === ubica ? null : ubica;
+  }
+
+  verATIDVehConcepto(atidveh:any) {
+    this.complem_cporte_merc_autot_atidveh = this.complem_cporte_merc_autot_atidveh === atidveh ? null : atidveh;
+    this.complem_cporte_merc_autot_seguros = null;
+    this.complem_cporte_merc_autot_remolques = null;
+  }
+
+  verSegurosTranspConcepto(seguros:any) {
+    this.complem_cporte_merc_autot_atidveh = null;
+    this.complem_cporte_merc_autot_seguros = this.complem_cporte_merc_autot_seguros === seguros ? null : seguros;
+    this.complem_cporte_merc_autot_remolques = null;
+  }
+
+  verRemolquesTranspConcepto(remolques:any) {
+    this.complem_cporte_merc_autot_atidveh = null;
+    this.complem_cporte_merc_autot_seguros = null;
+    this.complem_cporte_merc_autot_remolques = this.complem_cporte_merc_autot_remolques === remolques ? null : remolques;
   }
 
   comprobarVinculacionArticulos() {
@@ -2081,6 +2276,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       this.dataCFDI_impuestos_retenidos_lista,
       this.dataCFDI_impuestos_trasladados_lista,
       this.dataCFDIComplemento_obj,
+      this.dataCFDIComplemento_carta_porte_obj,
       this.compra_contado_credito,
       /*this.anticipo_uuid,*/
       this.proveedorAnticipoaplicado,
@@ -2156,6 +2352,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       this.dataCFDI_impuestos_retenidos_lista,
       this.dataCFDI_impuestos_trasladados_lista,
       this.dataCFDIComplemento_obj,
+      this.dataCFDIComplemento_carta_porte_obj,
       this.compra_contado_credito,
       /*this.anticipo_uuid,*/
       this.proveedorAnticipoaplicado,
@@ -2219,6 +2416,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       this.dataCFDI_impuestos_retenidos_lista,
       this.dataCFDI_impuestos_trasladados_lista,
       this.dataCFDIComplemento_obj,
+      this.dataCFDIComplemento_carta_porte_obj,
       this.compra_contado_credito,
       /*this.anticipo_uuid,*/
       this.proveedorAnticipoaplicado,

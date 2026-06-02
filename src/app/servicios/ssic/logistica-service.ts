@@ -40,14 +40,28 @@ export class LogisticaService {
     .pipe(catchError(this.handlerError));
   }
 
-  logisticaCompraRegistrarLlegada(token_compras:string,token_seguimiento_transito:string,new_fecha_real_arribo:string,new_observaciones_arribo:string): Observable<any> {
-    let data = {
-      "token_compras":token_compras,
-      "token_seguimiento_transito":token_seguimiento_transito,
-      "fecha_real_arribo":new_fecha_real_arribo,
-      "observaciones_arribo":new_observaciones_arribo
-    };
-    return this._httpClient.post(this.url + 'egresos_logistica_compras_llegada_registrar', data)
+  logisticaCompraRegistrarLlegada(
+    token_compras:string,
+    token_seguimiento_transito:string,
+    new_fecha_real_arribo:string,
+    new_observaciones_arribo:string,
+    transito_anexos:any
+  ): Observable<any> {
+    const formLogistica = new FormData();
+    formLogistica.append("token_compras",token_compras);
+    formLogistica.append("token_seguimiento_transito",token_seguimiento_transito);
+    formLogistica.append("fecha_real_arribo",new_fecha_real_arribo);
+    formLogistica.append("observaciones_arribo",new_observaciones_arribo);
+    for (var i = 0; i < transito_anexos.length; i++) {
+      formLogistica.append("transito_anexos[]", transito_anexos[i]);
+    }
+    //let data = {
+    //  "token_compras":token_compras,
+    //  "token_seguimiento_transito":token_seguimiento_transito,
+    //  "fecha_real_arribo":new_fecha_real_arribo,
+    //  "observaciones_arribo":new_observaciones_arribo
+    //};
+    return this._httpClient.post(this.url + 'egresos_logistica_compras_llegada_registrar', formLogistica)
     .pipe(catchError(this.handlerError));
   }
 
@@ -66,18 +80,31 @@ export class LogisticaService {
     auth_arribo_origen:string,
     auth_arribo_autorizador:string,
     auth_arribo_observaciones:string,
+    transito_anexos:any
   ): Observable<any> {
-    let data = {
-      "token_compras":token_compras,
-      "token_seguimiento_transito":token_seguimiento_transito,
-      "etapa_anterior":etapa_anterior,
-      "auth_arribo_fecha":auth_arribo_fecha,
-      "auth_arribo_tipo":auth_arribo_tipo,
-      "auth_arribo_origen":auth_arribo_origen,
-      "auth_arribo_autorizador":auth_arribo_autorizador,
-      "auth_arribo_observaciones":auth_arribo_observaciones,
-    };
-    return this._httpClient.post(this.url + 'egresos_logistica_compras_llegada_autorizar', data)
+    const formLogistica = new FormData();
+    formLogistica.append("token_compras",token_compras);
+    formLogistica.append("token_seguimiento_transito",token_seguimiento_transito);
+    formLogistica.append("etapa_anterior",etapa_anterior);
+    formLogistica.append("auth_arribo_fecha",auth_arribo_fecha);
+    formLogistica.append("auth_arribo_tipo",auth_arribo_tipo);
+    formLogistica.append("auth_arribo_origen",auth_arribo_origen);
+    formLogistica.append("auth_arribo_autorizador",auth_arribo_autorizador);
+    formLogistica.append("auth_arribo_observaciones",auth_arribo_observaciones);
+    for (var i = 0; i < transito_anexos.length; i++) {
+      formLogistica.append("transito_anexos[]", transito_anexos[i]);
+    }
+    //let data = {
+    //  "token_compras":token_compras,
+    //  "token_seguimiento_transito":token_seguimiento_transito,
+    //  "etapa_anterior":etapa_anterior,
+    //  "auth_arribo_fecha":auth_arribo_fecha,
+    //  "auth_arribo_tipo":auth_arribo_tipo,
+    //  "auth_arribo_origen":auth_arribo_origen,
+    //  "auth_arribo_autorizador":auth_arribo_autorizador,
+    //  "auth_arribo_observaciones":auth_arribo_observaciones,
+    //};
+    return this._httpClient.post(this.url + 'egresos_logistica_compras_llegada_autorizar',formLogistica)
     .pipe(catchError(this.handlerError));
   }
 

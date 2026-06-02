@@ -184,6 +184,7 @@ export class ComprasServService {
     cfdi_impuestos_retenidos: any,
     cfdi_impuestos_trasladados: any,
     cfdi_complemento: any,
+    cfdi_complemento_carta_porte: any,
     compra_contado_credito: any,
     anticipo_aplicado: any,
     classRecibeArtPago: any,
@@ -228,6 +229,7 @@ export class ComprasServService {
     formdataCompra.append("cfdi_impuestos_retenidos", JSON.stringify(cfdi_impuestos_retenidos));
     formdataCompra.append("cfdi_impuestos_trasladados", JSON.stringify(cfdi_impuestos_trasladados));
     formdataCompra.append("cfdi_complemento", JSON.stringify(cfdi_complemento));
+    formdataCompra.append("cfdi_complemento_carta_porte", JSON.stringify(cfdi_complemento_carta_porte));
 
     imagenEvidenciaXMl ? formdataCompra.append('imagenEvidenciaXMl', imagenEvidenciaXMl, imagenEvidenciaXMl.name) : formdataCompra.append('imagenEvidenciaXMl', '');
     imagenEvidenciaPdf ? formdataCompra.append('imagenEvidenciaPdf', imagenEvidenciaPdf, imagenEvidenciaPdf.name) : formdataCompra.append('imagenEvidenciaPdf', '');
