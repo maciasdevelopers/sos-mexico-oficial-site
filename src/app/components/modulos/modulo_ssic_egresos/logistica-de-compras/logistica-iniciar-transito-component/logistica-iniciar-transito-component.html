@@ -1128,3 +1128,200 @@
     </div>
   </form>
 }
+
+CREATE TABLE comprobante_carta_porte (
+    id int(10) primary key not null auto_increment,
+    comprobante_fiscal INT NOT NULL, -- Relación con tu tabla de CFDI principal
+    version VARCHAR(5) DEFAULT '3.1' NOT NULL,
+    id_ccp VARCHAR(36) NOT NULL, -- El UUID único del complemento (IdCCP)
+    transp_internac VARCHAR(2) NOT NULL, -- Sí / No
+    regimen_aduanero VARCHAR(100) NULL,
+    entrada_salida_merc VARCHAR(3) NULL,
+    pais_origen_destino VARCHAR(3) NULL,
+    via_entrada_salida VARCHAR(2) NULL,
+    total_dist_rec DECIMAL(10, 2) NOT NULL, -- TotalDistRec
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (comprobante_fiscal) REFERENCES cfdi_comprobantes_fiscales(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE carta_porte_ubicaciones (
+    id int(10) primary key not null auto_increment,
+    carta_porte int(10),
+    tipo_ubicacion VARCHAR(10) NOT NULL, -- Origen / Destino
+    id_ubicacion VARCHAR(10) NULL, -- Atributo IDUbicacion opcional (ej: OR000001)
+    rfc_remitente_destinatario VARCHAR(13) NOT NULL,
+    nombre_remitente_destinatario VARCHAR(254) NULL,
+    fecha_hora_salida_llegada DATETIME NOT NULL,
+    distancia_recorrida DECIMAL(10, 2) DEFAULT 0.00, -- Obligatorio para Destinos
+    -- Campos extraídos del subnodo Domicilio
+    calle VARCHAR(100) NULL,
+    numero_exterior VARCHAR(30) NULL,
+    numero_interior VARCHAR(30) NULL,
+    colonia VARCHAR(10) NULL, -- Clave de catálogo SAT
+    localidad VARCHAR(10) NULL, -- Clave de catálogo SAT
+    municipio VARCHAR(10) NULL, -- Clave de catálogo SAT
+    estado VARCHAR(5) NOT NULL, -- Clave de catálogo SAT (ej: CHH, COA)
+    pais VARCHAR(3) NOT NULL, -- Clave de catálogo SAT (ej: MEX)
+    codigo_postal VARCHAR(10) NOT NULL,
+    FOREIGN KEY (carta_porte) REFERENCES comprobante_carta_porte(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE carta_porte_mercancias_totales (
+    id int(10) primary key not null auto_increment,
+    carta_porte int(10),
+    peso_bruto_total DECIMAL(14, 3) NOT NULL,
+    unidad_peso VARCHAR(3) NOT NULL, -- Clave SAT (ej: KGM)
+    peso_neto_total DECIMAL(14, 3) NULL,
+    num_total_mercancias INT NOT NULL,
+    cargo_por_tasacion DECIMAL(12, 2) NULL,
+    FOREIGN KEY (carta_porte) REFERENCES comprobante_carta_porte(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE carta_porte_mercancia_detalle (
+    id int(10) primary key not null auto_increment,
+    mercancias_totales int(10),
+    bienes_transp VARCHAR(15) NOT NULL, -- Clave de producto SAT (ej: 50191500)
+    descripcion TEXT NOT NULL,
+    cantidad DECIMAL(14, 3) NOT NULL,
+    clave_unidad VARCHAR(5) NOT NULL, -- Clave SAT (ej: H87)
+    dimensiones VARCHAR(30) NULL,
+    material_peligroso VARCHAR(2) NULL,
+    cve_material_peligroso VARCHAR(10) NULL,
+    embalaje VARCHAR(10) NULL,
+    peso_en_kg DECIMAL(14, 3) NOT NULL,
+    valor_mercancia DECIMAL(14, 2) NULL,
+    moneda VARCHAR(3) NULL,
+    FOREIGN KEY (mercancias_totales) REFERENCES carta_porte_mercancias_totales(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE carta_porte_autotransporte (
+    id int(10) primary key not null auto_increment,
+    mercancias_totales int(10),
+    perm_sct VARCHAR(10) NOT NULL, -- Clave catálogo SAT (ej: TPAF01)
+    num_permiso_sct VARCHAR(50) NOT NULL,
+    -- Identificación Vehicular
+    config_vehicular VARCHAR(10) NOT NULL, -- Clave SAT (ej: C2R2)
+    peso_bruto_vehicular DECIMAL(10, 2) NOT NULL,
+    placa_vm VARCHAR(10) NOT NULL,
+    anio_modelo_vm INT NOT NULL,
+    -- Seguros
+    asegura_resp_civil VARCHAR(150) NOT NULL,
+    poliza_resp_civil VARCHAR(50) NOT NULL,
+    asegura_med_ambiente VARCHAR(150) NULL,
+    poliza_med_ambiente VARCHAR(50) NULL,
+    FOREIGN KEY (mercancias_totales) REFERENCES carta_porte_mercancias_totales(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE carta_porte_remolques (
+    id int(10) primary key not null auto_increment,
+    autotransporte int(10),
+    sub_tipo_rem VARCHAR(10) NOT NULL, -- Clave catálogo SAT (ej: CTR007)
+    placa VARCHAR(10) NOT NULL,
+    FOREIGN KEY (autotransporte) REFERENCES carta_porte_autotransporte(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE carta_porte_figura_transporte (
+    id int(10) primary key not null auto_increment,
+    carta_porte int(10),
+    tipo_figura VARCHAR(2) NOT NULL, -- Clave catálogo SAT (01-Operador, 02-Propietario, etc.)
+    rfc_figura VARCHAR(13) NULL, -- Puede ser de extranjero si no cuenta con RFC mexicano
+    num_licencia VARCHAR(30) NULL, -- Obligatorio para operadores
+    nombre_figura VARCHAR(254) NULL,
+    num_reg_id_trib_figura VARCHAR(40) NULL,
+    residencia_fiscal_figura VARCHAR(3) NULL,
+    FOREIGN KEY (carta_porte) REFERENCES comprobante_carta_porte(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+mercancias_totales_token 
+
+
+Transporte Maritimo
+PermSCT	Requerido	catCartaPorte:c_TipoPermiso	Atributo opcional para registrar la clave del permiso proporcionado por la Secretaría de Infraestructura, Comunicaciones y Transportes (SICT).
+NumPermisoSCT	Requerido	String	Atributo opcional para registrar el número del permiso otorgado por la Secretaría de Infraestructura, Comunicaciones y Transportes (SICT).
+NombreAseg	Opcional	String	Atributo opcional para registrar el nombre de la aseguradora que cubre la protección e indemnización por responsabilidad civil de la embarcación.
+NumPolizaSeguro	Opcional	String	Atributo opcional para registrar el número de póliza asignada por la aseguradora que cubre la protección e indemnización por responsabilidad civil de la embarcación.
+TipoEmbarcacion	Requerido	catCartaPorte:c_ConfigMaritima	Atributo requerido para registrar la clave de identificación del tipo de embarcación.
+Matricula	Requerido	String	Atributo requerido para registrar el número de la matrícula o registro de la embarcación.
+NumeroOMI	Requerido	String	Atributo requerido para registrar el número de identificación asignado por la Organización Marítima Internaciona.
+AnioEmbarcacion	Opcional	Entero	Atributo opcional para registrar el año de la embarcación.
+NombreEmbarc	Opcional	String	Atributo opcional para registrar el nombre de la embarcación.
+NacionalidadEmbarc	Requerido	catCFDI:c_Pais	Atributo requerido para registrar la clave del país correspondiente a la nacionalidad de la embarcación.
+UnidadesDeArqBruto	Requerido	Decimal	Atributo requerido para registrar el valor de las unidades de arqueo bruto conforme a las medidas internacionales definidas por el ITC.
+TipoCarga	Requerido	catCartaPorte:c_ClaveTipoCarga	Atributo requerido para especificar el tipo de carga en el cual se clasifican los bienes y/o mercancías.
+Eslora	Opcional	Decimal	Atributo opcional para registrar la longitud de eslora, definida en pies, con la que cuenta la embarcación o el buque.
+Manga	Opcional	Decimal	Atributo opcional para registrar la longitud de manga, definida en pies, con la que cuenta la embarcación o el buque.
+Calado	Opcional	Decimal	Atributo opcional para registrar la longitud del calado, definida en pies, con la que cuenta la embarcación o el buque.
+Puntal	Opcional	Decimal	Atributo opcional para registrar la longitud del puntal, definida en pies, con la que cuenta la embarcación o el buque.
+LineaNaviera	Opcional	String	Atributo opcional para registrar el nombre de la línea naviera autorizada de gestionar el traslado de las mercancias.
+NombreAgenteNaviero	Requerido	String	Atributo requerido para registrar el nombre del agente naviero consignatario autorizado para gestionar el traslado de las mercancias.
+NumAutorizacionNaviero	Requerido	catCartaPorte:c_NumAutorizacionNaviero	Atributo requerido para expresar el número de la autorización como agente naviero consignatario emitida por la autoridad correspondiente.
+NumViaje	Opcional	String	Atributo opcional para registrar el número del viaje con el que se identifica el traslado.
+NumConocEmbarc	Opcional	String	Atributo opcional para registrar el número de conocimiento de embarque.
+PermisoTempNavegacion	Opcional	String
+
+Contenedor
+TipoContenedor	Requerido	catCartaPorte:c_ContenedorMaritimo	Atributo requerido para registrar la clave de identificación correspondiente con el tipo de contenedor marítimo en el que se transportan los bienes y/o mercancías.
+MatriculaContenedor	Opcional	String	tributo condicional para registrar la matrícula o el número de identificación del contenedor marítimo.
+NumPrecinto	Opcional	String	Atributo condicional para registrar el número del sello o precinto de los contenedores marítimos.
+IdCCPRelacionado	Opcional	String	Atributo condicional para registrar el identificador del complemento Carta Porte (IdCCP) de un CFDI previamente certificado.
+PlacaVMCCP	Opcional	String	Atributo condicional para registrar los caracteres alfanuméricos, sin guiones ni espacios de la placa vehicular del autotransporte.
+FechaCertificacionCCP	Opcional	tdCFDI:t_FechaH	Atributo condicional para registrar la fecha y hora de certificación del CDFI con complemento Carta Porte del autotransporte.
+
+RemolquesCCP->RemolqueCCP
+SubTipoRemCCP	Requerido	catCartaPorte:c_SubTipoRem	Atributo requerido para expresar la clave del subtipo de remolque o semirremolques que se emplean con el autotransporte.
+PlacaCCP	Requerido	String	Atributo requerido para registrar los caracteres alfanuméricos, sin guiones ni espacios de la placa vehicular del autotransporte.
+
+Transporte Aereo
+PermSCT	Requerido	catCartaPorte:c_TipoPermiso	Atributo requerido para registrar la clave del permiso proporcionado por la Secretaría de Infraestructura, Comunicaciones y Transportes (SICT).
+NumPermisoSCT	Requerido	String	Atributo requerido para registrar el número de permiso o valor análogo proporcionado por la Secretaría de Infraestructura, Comunicaciones y Transportes (SICT).
+MatriculaAeronave	Opcional	String	Atributo opcional para  longitud de 10 posiciones y se compone de valores alfanuméricos, más el carácter especial denominado guion medio “-“.
+NombreAseg	Opcional	String	Atributo opcional para registrar el nombre de la aseguradora que cubre los riesgos de la aeronave.
+NumPolizaSeguro	Opcional	String	Atributo opcional para registrar el número de póliza asignado por la aseguradora que cubre la protección e indemnización por responsabilidad civil de la aeronave.
+NumeroGuia	Requerido	String	Atributo requerido para registrar el número de guía aérea con el que se trasladan los bienes y/o mercancías.
+LugarContrato	Opcional	tdCFDI:t_Descrip120	Atributo opcional para registrar el lugar, entidad, región, localidad o análogo, donde se celebró el contrato para realizar el traslado.
+CodigoTransportista	Requerido	catCartaPorte:c_CodigoTransporteAereo	Atributo requerido para registrar el valor del código que tiene asignado el transportista el cual debe contener alguna de las claves contenidas en el catálogo correspondiente.
+RFCEmbarcador	Opcional	tdCFDI:t_RFC	Atributo opcional para registrar el RFC del embarcador de los bienes y/o mercancías que se trasladan.
+NumRegIdTribEmbarc	Opcional	String	Atributo condicional para incorporar el número de identificación o registro fiscal del país de residencia cuando el embarcador sea residente en el extranjero.
+ResidenciaFiscalEmbarc	Opcional	catCFDI:c_Pais	Atributo condicional para registrar la clave del país de residencia para efectos fiscales del embarcador.
+NombreEmbarcador	Opcional	String	Atributo opcional para registrar el nombre del embarcador.
+
+Transporte Ferroviario
+TipoDeServicio	Requerido	catCartaPorte:c_TipoDeServicio	Atributo requerido para registrar la clave del tipo de servicio utilizado para el traslado de los bienes y/o mercancías por vía férrea.
+TipoDeTrafico	Requerido	catCartaPorte:c_TipoDeTrafico	Atributo requerido para registrar la clave del tipo de tráfico (interrelación entre concesionarios) para realizar el traslado.
+NombreAseg	Opcional	String	Atributo opcional para registrar el nombre de la aseguradora que cubre los riesgos para el traslado de los bienes y/o mercancías por vía férrea.
+NumPolizaSeguro	Opcional	String	Atributo opcional para registrar el número de póliza asignada por la aseguradora para la protección e indemnización por responsabilidad civil en el traslado de los bienes y/o mercancías que se realiza por vía férrea.
+
+Derechos De Paso
+TipoDerechoDePaso	Requerido	catCartaPorte:c_DerechosDePaso	Atributo requerido para registrar la clave del derecho de paso pagado por el transportista en las vías férreas de las cuales no es concesionario o asignatario.
+KilometrajePagado	Requerido	Decimal	Atributo requerido para registrar el total de kilómetros pagados por el transportista en las vías férreas de las cuales no es concesionario o asignatario con el derecho de paso.
+
+Carro
+TipoCarro	Requerido	catCartaPorte:c_TipoCarro	Atributo requerido para registrar la clave del tipo de carro utilizado para el traslado de los bienes y/o mercancías por vía férrea.
+MatriculaCarro	Requerido	String	Atributo requerido para registrar el número de contenedor, carro de ferrocarril o número económico del vehículo en el que se trasladan los bienes y/o mercancías por vía férrea.
+GuiaCarro	Requerido	String	Atributo requerido para registrar el número de guía asignado al contenedor, carro de ferrocarril o vehículo, en el que se trasladan los bienes y/o mercancías por vía férrea.
+ToneladasNetasCarro	Requerido	Decimal	Atributo requerido para registrar la cantidad de las toneladas netas depositadas en el contenedor.
+
+Contenedor Ferroviario
+TipoContenedor	Requerido	catCartaPorte:c_Contenedor	Atributo requerido para registrar la clave con la que se identifica al tipo de contenedor o el vagón en el que se realiza el traslado de los bienes y/o mercancías.
+PesoContenedorVacio	Requerido	Decimal	Atributo requerido para registrar en kilogramos, el peso del contenedor vacío.
+PesoNetoMercancia	Requerido	Decimal	Atributo requerido para registrar en kilogramos el peso neto de los bienes y/o mercancías que son trasladados en el contenedor.
+
+Partes Transporte
+ParteTransporte	Requerido	catCartaPorte:c_ParteTransporte	Atributo requerido para registrar información de la parte del transporte de la cual el emisor del comprobante es distinto al dueño de la misma, por ejemplo: vehículos, máquinas, contenedores, plataformas, etc.
+
+1 CartaPorte
+  1.1 Autotransporte
+    1.1.1 IdentificacionVehicular
+    1.1.2 Seguros
+    1.1.3 RemolquesCCP
+      1.1.3.1 RemolqueCCP
+  1.2 Transporte Maritimo
+    1.2.1 Contenedor
+  1.3 Transporte Aereo
+  1.4 Transporte Ferroviario
+    1.4.1 Derechos De Paso
+    1.4.2 Carro
+      1.4.2.1 Contenedor Ferroviario
+  1.5 Partes Transporte
