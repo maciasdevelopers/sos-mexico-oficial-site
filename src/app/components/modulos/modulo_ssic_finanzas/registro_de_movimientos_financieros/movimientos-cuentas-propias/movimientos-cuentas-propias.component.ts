@@ -85,6 +85,12 @@ export class MovimientosCuentasPropiasComponent implements OnInit{
   @ViewChild('movRegList') movRegTable!: Table;
   @ViewChild('cancelMovList') cancelMovTable!: Table;
 
+  public cancelacion_movimiento_window:boolean = true;
+  public cancelacion_movimiento_folio:string = "";
+  public cancelacion_movimiento_token:string = "";
+  public cancelacion_movimiento_fecha_contabilizacion:string = "";
+  public cancelacion_movimiento_observaciones:string = "";
+
   constructor( 
     private cajaServ:CajaServService,
     private cuentaBan:CuentbancService,
@@ -163,6 +169,12 @@ export class MovimientosCuentasPropiasComponent implements OnInit{
       {label: this.translate.instant("observ"), field: "movimiento_cp_observaciones", align: "left"},
     ];
     this.servXlsx.descarga_xlsx_documento(this.list_movimientos_registrados,columnas,'movimientos registrados','movimientos registrados.xlsx');
+  }
+
+  movimientoCuentasPropiasCancelStart(mcp:any){
+    this.cancelacion_movimiento_window = true;
+    this.cancelacion_movimiento_token = mcp.movimiento_cp_token;
+    this.cancelacion_movimiento_folio = mcp.movimiento_cp_folio;
   }
 
   catalogoMovimientoCuentasPropiasCancelar(movimiento_cp_token:any){
