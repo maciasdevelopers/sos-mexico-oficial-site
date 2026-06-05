@@ -43,7 +43,32 @@
                   [globalFilterFields]="[search_movimientos_registrados]" [paginator]="true" [rows]="10"
                   [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
-                    <div class="flex">
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicador_mov_cp == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_movimientos_registrados('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicador_mov_cp == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_movimientos_registrados('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicador_mov_cp == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_movimientos_registrados('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicador_mov_cp == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_movimientos_registrados('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropMovCP" class="btn btn_extend" [ngClass]="indicador_mov_cp == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropMovCP" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="mov_cp_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="mov_cp_otras_fechas" name="mov_cp_otras_fechas" [(ngModel)]="rangoPeriodoMovCP" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_movimientos_registrados('otras_fechas');" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicador_mov_cp == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_movimientos_registrados('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
                         <input pInputText type="text" (input)="movRegList.filterGlobal($event.target.value, 'contains')"
@@ -346,19 +371,19 @@
 </div>
 
 <p-dialog header="Cancelaci&oacute;n de movimiento entre cuentas propias {{cancelacion_movimiento_folio}}" class="window_cancelacion" [(visible)]="cancelacion_movimiento_window" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  @if (viewNewCancelacionForm) {
-    <form class="formCancelPago" #formCancelPago="ngForm" name="formCancelPago" enctype="multipart/form-data" (ngSubmit)="validaRegSoliCancelBuy && compra_solicitar_cancelacion(formCancelPago);">
+  @if (cancelacion_movimiento_form) {
+    <form class="formCancelPago" #formCancelPago="ngForm" name="formCancelPago" enctype="multipart/form-data" (ngSubmit)="validaRegSoliCancelMCP && catalogoMovimientoCuentasPropiasCancelar(formCancelPago);">
       <div class="col-12 input-group">
         <label class="activeInput" for="cancelPayFechaCont">{{'fecha_cont' | translate}}</label>
-        <input id="cancelPayFechaCont" name="cancelPayFechaCont" type="date" (change)="cancel_fecha_contabilizacion($event.target);">
+        <input id="cancelPayFechaCont" name="cancelPayFechaCont" type="date" (change)="cancel_fecha_contabilizacion_mcp($event.target);">
       </div>
       <div class="col-12 input-group" style="margin-bottom: 10px!important;">
         <label class="activeInput" for="cancelPayObservaciones">{{'observ' | translate}}</label>
-        <textarea id="cancelPayObservaciones" name="cancelPayObservaciones" class="validate" (keyup)="keyupObservacionCancelacion($event.target);"></textarea>
+        <textarea id="cancelPayObservaciones" name="cancelPayObservaciones" class="validate" (keyup)="keyupObservacionCancelacion_mcp($event.target);"></textarea>
       </div>
       <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
-        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegSoliCancelBuy ? 'disabled' : ''" 
-          [attr.disabled]="!validaRegSoliCancelBuy ? true : null" [attr.aria-disabled]="!validaRegSoliCancelBuy ? true : null">
+        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegSoliCancelMCP ? 'disabled' : ''" 
+          [attr.disabled]="!validaRegSoliCancelMCP ? true : null" [attr.aria-disabled]="!validaRegSoliCancelMCP ? true : null">
           <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
         </button>
       </div>

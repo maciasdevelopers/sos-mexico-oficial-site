@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CajaServService } from '../../../../../servicios/ssic/caja-serv.service';
 import { CuentbancService } from '../../../../../servicios/ssic/cuentbanc.service';
 import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
@@ -13,6 +13,7 @@ import { MovimientosDineroService } from '../../../../../servicios/ssic/movimien
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { Table } from 'primeng/table';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-movimientos-cuentas-propias',
@@ -46,9 +47,11 @@ import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
     '../../finanzas.css',
     './movimientos-cuentas-propias.component.css']
 })
-export class MovimientosCuentasPropiasComponent implements OnInit{
+export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
   search_movimientos_registrados:any = [];
   list_movimientos_registrados:any = [];
+  indicador_mov_cp:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoMovCP: Date[] | undefined;
 
   movimientos_registradosDetalleData:any = [];
 
@@ -85,11 +88,14 @@ export class MovimientosCuentasPropiasComponent implements OnInit{
   @ViewChild('movRegList') movRegTable!: Table;
   @ViewChild('cancelMovList') cancelMovTable!: Table;
 
-  public cancelacion_movimiento_window:boolean = true;
+  public cancelacion_movimiento_window:boolean = false;
+  public cancelacion_movimiento_form:boolean = true;
   public cancelacion_movimiento_folio:string = "";
   public cancelacion_movimiento_token:string = "";
   public cancelacion_movimiento_fecha_contabilizacion:string = "";
   public cancelacion_movimiento_observaciones:string = "";
+
+  private destruir$ = new Subject<void>();
 
   constructor( 
     private cajaServ:CajaServService,
@@ -100,12 +106,14 @@ export class MovimientosCuentasPropiasComponent implements OnInit{
     private translate: TranslateService,
     private movimDinero:MovimientosDineroService,
     private servXlsx:DescargaExcel,
-    private validator:ValidatorServService){
+    private validator:ValidatorServService,
+    private cd: ChangeDetectorRef
+  ){
     this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {
-    this.listando_movimientos_registrados();
+    this.ver_movimientos_registrados('hoy');
     this.listando_movimientos_cancelados();
     this.listadoCajas();
     this.listaCuentasBancariaTRUE();
@@ -142,19 +150,60 @@ export class MovimientosCuentasPropiasComponent implements OnInit{
   }
 
 //movimientos
-  listando_movimientos_registrados(){
-    this.movimDinero.catalogoMovimientoCuentasPropias().subscribe(
-      response => {
-        console.log(response);
-        if (response.status == 'success') {
-          this.list_movimientos_registrados = response.movimientos;
-          console.log(this.list_movimientos_registrados);
+  listando_movimientos_registrados() {
+    this.ver_movimientos_registrados(this.indicador_mov_cp);
+  }
+
+  ver_movimientos_registrados(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicador_mov_cp = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+    
+    if (filtro == 'otras_fechas') {
+      var mov_cp_otras_fechas = document.getElementById("mov_cp_otras_fechas");
+      if (this.rangoPeriodoMovCP && this.rangoPeriodoMovCP.length === 2) {
+        const dateInicio = this.rangoPeriodoMovCP[0];
+        const dateFin = this.rangoPeriodoMovCP[1];
+        if (dateInicio && dateFin) {            
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(mov_cp_otras_fechas);
+          } else {
+            this.validator.errorInputRow(mov_cp_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(mov_cp_otras_fechas);
+          return;
         }
-      },
-      error =>{
-        console.log(error);
+      } else {
+        this.validator.errorInputRow(mov_cp_otras_fechas);
+        return;
       }
-    );
+    }
+  
+    this.movimDinero.catalogoMovimientoCuentasPropias(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaEXTPRVList(response),
+      error: (err) => this.manejarErrorEXTPRVList(err)
+    });
+  }
+  
+  private procesarRespuestaEXTPRVList(response: any) {
+    if (response.status === 'success') {
+      this.list_movimientos_registrados = response.movimientos;
+      console.log(this.list_movimientos_registrados);
+      this.cd.detectChanges();
+    } else {
+      this.list_movimientos_registrados = [];
+    }
+  }
+
+  private manejarErrorEXTPRVList(error: any) {
+    console.error('Error al cargar la lista de proveedores:', error);
+    this.list_movimientos_registrados = [];
   }
   
   descarga_excel_movimientos_registrados(){
@@ -171,13 +220,33 @@ export class MovimientosCuentasPropiasComponent implements OnInit{
     this.servXlsx.descarga_xlsx_documento(this.list_movimientos_registrados,columnas,'movimientos registrados','movimientos registrados.xlsx');
   }
 
+  cancel_fecha_contabilizacion_mcp(event:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
+    this.cancelacion_movimiento_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(this.cancelacion_movimiento_fecha_contabilizacion);
+  }
+
+  keyupObservacionCancelacion_mcp(event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    this.cancelacion_movimiento_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
   movimientoCuentasPropiasCancelStart(mcp:any){
     this.cancelacion_movimiento_window = true;
     this.cancelacion_movimiento_token = mcp.movimiento_cp_token;
     this.cancelacion_movimiento_folio = mcp.movimiento_cp_folio;
   }
 
-  catalogoMovimientoCuentasPropiasCancelar(movimiento_cp_token:any){
+  get validaRegSoliCancelMCP():Boolean{
+    const OKFechaCont = this.cancelacion_movimiento_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_movimiento_fecha_contabilizacion);
+    const OKObservaciones = this.cancelacion_movimiento_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_movimiento_observaciones);
+
+    return this.cancelacion_movimiento_token != '' && OKFechaCont && OKObservaciones;
+  }
+
+  catalogoMovimientoCuentasPropiasCancelar(form: { reset: () => void; }){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -189,7 +258,8 @@ export class MovimientosCuentasPropiasComponent implements OnInit{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.movimDinero.catalogoMovimientoCuentasPropiasCancelar(movimiento_cp_token).subscribe(
+        this.cancelacion_movimiento_form = false;
+        this.movimDinero.catalogoMovimientoCuentasPropiasCancelar(this.cancelacion_movimiento_token,this.cancelacion_movimiento_fecha_contabilizacion,this.cancelacion_movimiento_observaciones).subscribe(
           response => {
             console.log(response);
             let translate_response = this.translate.instant(response.message);
@@ -198,11 +268,14 @@ export class MovimientosCuentasPropiasComponent implements OnInit{
                 Swal.fire({
                   position:'center',
                   icon: 'success',
-                  title: translate_response+" "+response.folio_reem,
+                  title: translate_response,
                   showConfirmButton:false,
                   timer: 3000
                 })
               },1000);
+              form.reset();
+              this.cancelacion_movimiento_form = true;
+              this.cancelacion_movimiento_window = false;
               this.listando_movimientos_registrados();
               this.listando_movimientos_cancelados();
             }
@@ -633,5 +706,10 @@ export class MovimientosCuentasPropiasComponent implements OnInit{
         );
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

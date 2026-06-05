@@ -5,17 +5,17 @@
   <div class="row">
     @for (hito of listado_hitos; track $index) {
       <div class="col-12 row styleMeasures" style="font-size: 0.85rem;" [ngClass]="!hito.registro_activo ? 'disabledView' : ''">
-        <div class="col-12 col-md-6 col-lg-4 explain explain_column" style="margin: 0!important;">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
           <h6 class="title">Etapa del Traslado</h6>
           <h6 class="content">{{hito.etapa_anterior}}</h6>
         </div>
   
-        <div class="col-12 col-md-6 col-lg-4 explain explain_column" style="margin: 0!important;">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
           <h6 class="title">Fecha de salida</h6>
           <h6 class="content">{{hito.fecha_real_salida}}</h6>
         </div>
   
-        <div class="col-12 col-md-6 col-lg-4 explain explain_column" style="margin: 0!important;">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
           <h6 class="title">Fecha tentativa de arribo final</h6>
           <h6 class="content">{{hito.fecha_tentativa_arribo}}</h6>
         </div>
@@ -25,7 +25,7 @@
           <h6 class="content">{{hito.observaciones_salida}}</h6>
         </div>
 
-        <div class="col-12 col-md-6 col-lg-4 explain explain_column" style="margin: 0!important;">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
           <h6 class="title">Fecha real de arribo</h6>
           <h6 class="content">{{hito.fecha_real_arribo_reg}}</h6>
         </div>
@@ -167,11 +167,11 @@
             <h6 class="title">Autorizar llegada:</h6>
           </div>
 
-          <div class="col-12 col-md-6 col-lg-4 input-group">
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
             <label for="fechaSalidaCompra" class="activeInput"><span class="obligatorio">Fecha de autorizaci&oacute;n</span></label>
             <input class="validate datepicker" id="fechaSalidaCompra" name="fechaSalidaCompra" type="date" required (change)="select_fecha_auth($event.target,hito);">
           </div>
-          <div class="col-12 col-md-6 col-lg-4 input-group">
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
             <label for="fechaSalidaCompra" class="activeInput"><span class="obligatorio">Tipo de autorizaci&oacute;n</span></label>
             <p-select 
               [options]="tiposAutorizaciones" 

@@ -66,6 +66,9 @@ export class FinanzasSolicitudesDeCancelacion {
   expandedCancelOrdenPago: { [s: string]: boolean } = {};
   expandedCancelacionPagos: { [s: string]: boolean } = {};
 
+  windowSoliCancelacionMCPInfo:boolean = false;
+  desgloseSoliCancelacionMCP: any = [];
+
   constructor(
     private ordenPago: OrdenPagoService,
     private validator: ValidatorServService,
@@ -157,6 +160,9 @@ export class FinanzasSolicitudesDeCancelacion {
         break;
       case 'REEMBOLSO':
         this.solicitud_de_cancelacion_reembolso(canc);
+        break;
+      case 'CUENTAS PROPIAS':
+        this.solicitud_de_cancelacion_mcp(canc);
         break;
     
       default:
@@ -279,6 +285,7 @@ export class FinanzasSolicitudesDeCancelacion {
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
+              this.lista_solicitudes_cancelacion();
               this.detalle_solicitud_de_cancelacion(cancel_soli_token);
               this.windowSoliCancelacionOrdenPagoInfo = false;
               setTimeout(function () {
@@ -351,6 +358,71 @@ export class FinanzasSolicitudesDeCancelacion {
             if (response.status == 'success') {
               this.detalle_solicitud_de_cancelacion(cancel_soli_token);
               this.windowSoliCancelacionReembolsoInfo = false;
+              setTimeout(function () {
+                Swal.fire({
+                  position: 'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    })
+  }
+
+  solicitud_de_cancelacion_mcp(canc_soli: any) {
+    this.desglose_solicitud_cancelacion = [];
+    this.desglose_solicitud_cancelacion.push(canc_soli);
+
+    this.ordenPago.solicitud_cancelacion_mcp(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.windowSoliCancelacionMCPInfo = true;
+          this.desgloseSoliCancelacionMCP = response.movimiento_relacionado;
+          console.log(this.desgloseSoliCancelacionMCP);
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
+  }
+
+  confirmaCancelacionMCP(cancel_soli_token: any,movimiento_cp_token:any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonText: this.translate.instant("swal_cancel"),
+      cancelButtonColor: '#D32F2F',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.ordenPago.confirma_cancelacion_mcp(cancel_soli_token,movimiento_cp_token, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              this.lista_solicitudes_cancelacion();
+              this.detalle_solicitud_de_cancelacion(cancel_soli_token);
+              this.windowSoliCancelacionMCPInfo = false;
               setTimeout(function () {
                 Swal.fire({
                   position: 'center',

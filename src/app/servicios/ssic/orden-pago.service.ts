@@ -380,8 +380,8 @@ export class OrdenPagoService {
 
     if (trabajadores_dispersados) {
       trabajadores_dispersados.forEach((trab:any, i:any) => {
-        formDataPago.append(`trabajadores_dispersados[${i}][token_nomina_recibo]`, trab.token_nomina_recibo);
-        formDataPago.append(`trabajadores_dispersados[${i}][nomina_moneda_name]`, trab.nomina_moneda_name);
+        formDataPago.append(`trabajadores_dispersados[${i}][token_especie_desglose]`, trab.token_especie_desglose);
+        formDataPago.append(`trabajadores_dispersados[${i}][nomina_esp_moneda_name]`, trab.nomina_esp_moneda_name);
         formDataPago.append(`trabajadores_dispersados[${i}][nomina_empleado_token]`, trab.nomina_empleado_token);
         formDataPago.append(`trabajadores_dispersados[${i}][importe_por_pagar]`, trab.importe_por_pagar);
         formDataPago.append(`trabajadores_dispersados[${i}][debe_simple]`, trab.debe_simple);
@@ -648,6 +648,27 @@ export class OrdenPagoService {
     console.log(json);
     let data = {"ordenes_de_pago":ordenes_de_pago,"token_cancel_reem":token_cancel_reem,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
     return this.httpClient.post(this.url+'finanzas_orden_pago_confirmar_cancelacion_reembolso_orden_pago',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
+  solicitud_cancelacion_mcp(token_cancel_mcp:any,movimiento_cp_token:any):Observable<any>{
+    let data = {"token_cancel_mcp":token_cancel_mcp,"movimiento_cp_token":movimiento_cp_token};
+    console.log(data);
+    return this.httpClient.post(this.url+'finanzas_orden_pago_solicitud_cancelacion_mcp',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  confirma_cancelacion_mcp(token_cancel_mcp:any,movimiento_cp_token:any,fecha_contabilizacion:any,observaciones:any):Observable<any>{
+    let json = JSON.stringify({"token_cancel_mcp":token_cancel_mcp,"movimiento_cp_token":movimiento_cp_token,"fecha_contabilizacion":fecha_contabilizacion,"observaciones":observaciones});
+    console.log(json);
+    let data = {
+      "token_cancel_mcp":token_cancel_mcp,
+      "movimiento_cp_token":movimiento_cp_token,
+      "fecha_contabilizacion":fecha_contabilizacion,
+      "observaciones":observaciones
+    };
+    return this.httpClient.post(this.url+'finanzas_orden_pago_confirmar_cancelacion_mcp',data).pipe(
       catchError(this.handlerError)
     );
   }

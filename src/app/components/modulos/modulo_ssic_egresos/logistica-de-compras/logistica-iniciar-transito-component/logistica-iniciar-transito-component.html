@@ -6,7 +6,7 @@
 @if (view_form_inicio_logistica) {
   <form class="row formDataLogistica" #formDataLogistica="ngForm" name="formDataLogistica" autocomplete="off" (ngSubmit)="registrarHitoLogistico(formDataLogistica)">
     <div class="col-12 row">
-      <div class="col-12 col-md-6 col-lg-4 input-group">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
         <label for="etapa_del_traslado" class="activeInput"><span class="obligatorio">Etapa del Traslado</span></label>
         <p-select 
           [options]="listaEtapasTraslado" 
@@ -21,12 +21,12 @@
         </p-select>
       </div>
 
-      <div class="col-12 col-md-6 col-lg-4 input-group">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
         <label for="fechaSalidaCompra" class="activeInput"><span class="obligatorio">Fecha de salida</span></label>
         <input class="validate datepicker" id="fechaSalidaCompra" name="fechaSalidaCompra" type="date" required (change)="select_fecha_real_salida($event.target);">
       </div>
 
-      <div class="col-12 col-md-6 col-lg-4 input-group">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
         <label for="fechaTentativaLlegada" class="activeInput"><span class="obligatorio">Fecha tentativa de arribo final</span></label>
         <input class="validate datepicker" id="fechaTentativaLlegada" name="fechaTentativaLlegada" type="date" required (change)="select_fecha_tentativa_llegada($event.target);">
       </div>
