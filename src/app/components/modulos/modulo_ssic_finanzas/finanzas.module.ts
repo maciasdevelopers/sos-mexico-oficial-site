@@ -106,10 +106,12 @@ import { EstadoMovimientosFinancierosAcreeComponent } from './reportes/estado-mo
 import { DispersionNominasComponent } from './dispersion-nominas/dispersion-nominas';
 import { DispersionNominasGeneral } from './dispersion-nominas/dispersion-nominas-general/dispersion-nominas-general';
 import { DispersionNominasPendientes } from './dispersion-nominas/dispersion-nominas-pendientes/dispersion-nominas-pendientes';
-import { DispersionNominasLiberadas } from './dispersion-nominas/dispersion-nominas-liberadas/dispersion-nominas-liberadas';
+import { DispersionNominasLiberadas } from './dispersion-nominas/dispersion-nominas-liberadas/nominas-liberadas-lista/nominas-liberadas-lista';
 import { DispersionNominasConcluidas } from './dispersion-nominas/dispersion-nominas-concluidas/dispersion-nominas-concluidas';
 import { DispersionNominasPagos } from './dispersion-nominas/dispersion-nominas-pagos/dispersion-nominas-pagos';
 import { DispersionNominasTrabajadores } from './dispersion-nominas/dispersion-nominas-trabajadores/dispersion-nominas-trabajadores';
+import { PagoNominaEfectivoComponent } from './dispersion-nominas/dispersion-nominas-liberadas/pago-nomina-efectivo-component/pago-nomina-efectivo-component';
+import { PagoNominaEspecieComponent } from './dispersion-nominas/dispersion-nominas-liberadas/pago-nomina-especie-component/pago-nomina-especie-component';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -176,6 +178,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     DispersionNominasConcluidas,
     DispersionNominasPagos,
     DispersionNominasTrabajadores,
+    PagoNominaEfectivoComponent,
+    PagoNominaEspecieComponent,
   ],
   imports: [
     //BrowserModule,

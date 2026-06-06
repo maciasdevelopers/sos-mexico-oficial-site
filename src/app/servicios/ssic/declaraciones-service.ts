@@ -79,59 +79,59 @@ export class DeclaracionesService {
   }
 
   actualiza_declaracion(declaracion_token:string,modelDeclaraciones:declaracionesModelo,documentos_evidencia:any):Observable<any>{
-    const desgloseRegList = modelDeclaraciones.declaraciones_lista_registrada.filter((desg_list:any) => desg_list.proceso_eliminacion === true);
+    const desgloseDeleteList = modelDeclaraciones.declaraciones_lista_registrada.filter((desg_list:any) => desg_list.proceso_eliminacion === true);
     const anexosRegList = modelDeclaraciones.anexos_registrados.filter((desg_list:any) => desg_list.eliminacion_proceso === true);
-    const formDataPago = new FormData();
+    const formDataFedDec = new FormData();
 
-    formDataPago.append("declaracion_token",declaracion_token);
-    formDataPago.append("fecha_contabilizacion",modelDeclaraciones.fecha_contabilizacion); 
-    formDataPago.append("tipo_declaracion",modelDeclaraciones.tipo_declaracion); 
-    formDataPago.append("periodicidad",modelDeclaraciones.periodicidad); 
-    formDataPago.append("ejercicio",modelDeclaraciones.ejercicio);
-    formDataPago.append("periodo_inicio",modelDeclaraciones.periodo_inicio);
-    formDataPago.append("periodo_fin",modelDeclaraciones.periodo_fin);
-    formDataPago.append("fecha_presentacion",modelDeclaraciones.fecha_presentacion); 
-    formDataPago.append("medio_presentacion",modelDeclaraciones.medio_presentacion); 
-    formDataPago.append("fecha_vencimiento",modelDeclaraciones.fecha_vencimiento); 
-    formDataPago.append("version",modelDeclaraciones.version); 
-    formDataPago.append("numero_operacion",modelDeclaraciones.numero_operacion); 
-    formDataPago.append("linea_de_captura",modelDeclaraciones.linea_de_captura);
-    formDataPago.append("moneda",modelDeclaraciones.moneda); 
+    formDataFedDec.append("declaracion_token",declaracion_token);
+    formDataFedDec.append("fecha_contabilizacion",modelDeclaraciones.fecha_contabilizacion); 
+    formDataFedDec.append("tipo_declaracion",modelDeclaraciones.tipo_declaracion); 
+    formDataFedDec.append("periodicidad",modelDeclaraciones.periodicidad); 
+    formDataFedDec.append("ejercicio",modelDeclaraciones.ejercicio);
+    formDataFedDec.append("periodo_inicio",modelDeclaraciones.periodo_inicio);
+    formDataFedDec.append("periodo_fin",modelDeclaraciones.periodo_fin);
+    formDataFedDec.append("fecha_presentacion",modelDeclaraciones.fecha_presentacion); 
+    formDataFedDec.append("medio_presentacion",modelDeclaraciones.medio_presentacion); 
+    formDataFedDec.append("fecha_vencimiento",modelDeclaraciones.fecha_vencimiento); 
+    formDataFedDec.append("version",modelDeclaraciones.version); 
+    formDataFedDec.append("numero_operacion",modelDeclaraciones.numero_operacion); 
+    formDataFedDec.append("linea_de_captura",modelDeclaraciones.linea_de_captura);
+    formDataFedDec.append("moneda",modelDeclaraciones.moneda); 
  
-    if (desgloseRegList) {
-      desgloseRegList.forEach((lista_eliminar:any, d:any) => {
-        formDataPago.append(`declaraciones_lista_eliminar[${d}][dec_desglose_token]`, lista_eliminar.dec_desglose_token);
+    if (desgloseDeleteList) {
+      desgloseDeleteList.forEach((dec_delete:any, d:any) => {
+        formDataFedDec.append(`declaraciones_lista_eliminar[${d}][dec_desglose_token]`, dec_delete.dec_desglose_token);
       });
     }
  
     if (modelDeclaraciones.declaraciones_lista_pagar) {
-      modelDeclaraciones.declaraciones_lista_pagar.forEach((lista_pagar:any, p:any) => {
-        formDataPago.append(`declaraciones_lista_pagar[${p}][concepto_pago_token]`, lista_pagar.concepto_pago_token);
-        formDataPago.append(`declaraciones_lista_pagar[${p}][concepto_pago_name]`, lista_pagar.concepto_pago_name);
-        formDataPago.append(`declaraciones_lista_pagar[${p}][importe_a_favor]`, lista_pagar.importe_a_favor);
-        formDataPago.append(`declaraciones_lista_pagar[${p}][a_cargo]`, lista_pagar.a_cargo);
-        formDataPago.append(`declaraciones_lista_pagar[${p}][actualizaciones]`, lista_pagar.actualizaciones);
-        formDataPago.append(`declaraciones_lista_pagar[${p}][recargos]`, lista_pagar.recargos);
-        formDataPago.append(`declaraciones_lista_pagar[${p}][otros_cargos]`, lista_pagar.otros_cargos);
-        formDataPago.append(`declaraciones_lista_pagar[${p}][otros_abonos]`, lista_pagar.otros_abonos);
-        formDataPago.append(`declaraciones_lista_pagar[${p}][cantidad_a_pagar]`, lista_pagar.cantidad_a_pagar);
+      modelDeclaraciones.declaraciones_lista_pagar.forEach((dec_reg:any, p:any) => {
+        formDataFedDec.append(`declaraciones_lista_pagar[${p}][concepto_pago_token]`, dec_reg.concepto_pago_token);
+        formDataFedDec.append(`declaraciones_lista_pagar[${p}][concepto_pago_name]`, dec_reg.concepto_pago_name);
+        formDataFedDec.append(`declaraciones_lista_pagar[${p}][importe_a_favor]`, dec_reg.importe_a_favor);
+        formDataFedDec.append(`declaraciones_lista_pagar[${p}][a_cargo]`, dec_reg.a_cargo);
+        formDataFedDec.append(`declaraciones_lista_pagar[${p}][actualizaciones]`, dec_reg.actualizaciones);
+        formDataFedDec.append(`declaraciones_lista_pagar[${p}][recargos]`, dec_reg.recargos);
+        formDataFedDec.append(`declaraciones_lista_pagar[${p}][otros_cargos]`, dec_reg.otros_cargos);
+        formDataFedDec.append(`declaraciones_lista_pagar[${p}][otros_abonos]`, dec_reg.otros_abonos);
+        formDataFedDec.append(`declaraciones_lista_pagar[${p}][cantidad_a_pagar]`, dec_reg.cantidad_a_pagar);
       });
     }
 
-    formDataPago.append("observaciones",modelDeclaraciones.observaciones); 
+    formDataFedDec.append("observaciones",modelDeclaraciones.observaciones); 
     
     if (anexosRegList) {
-      anexosRegList.forEach((lista_pagar:any, a:any) => {
-        formDataPago.append(`anexos_lista_eliminar[${a}][token_documento]`, lista_pagar.token_documento);
-        formDataPago.append(`anexos_lista_eliminar[${a}][name_documento]`, lista_pagar.name_documento);
+      anexosRegList.forEach((anex_delete:any, a:any) => {
+        formDataFedDec.append(`anexos_lista_eliminar[${a}][token_documento]`, anex_delete.token_documento);
+        formDataFedDec.append(`anexos_lista_eliminar[${a}][name_documento]`, anex_delete.name_documento);
       });
     }
 
     for (var i = 0; i < documentos_evidencia.length; i++) {
-      formDataPago.append("documentos_evidencia[]", documentos_evidencia[i]);
+      formDataFedDec.append("documentos_evidencia[]", documentos_evidencia[i]);
     }
     //let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'contabilidad_declaraciones_imp_federales_actualizacion',formDataPago).pipe(
+    return this.httpcliente.post(this.url+'contabilidad_declaraciones_imp_federales_actualizacion',formDataFedDec).pipe(
       catchError(this.handlerError)
     );
   }

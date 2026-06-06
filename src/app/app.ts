@@ -71,12 +71,14 @@ export class App implements OnInit {
     sessionStorage.setItem('inside_session_code', token_usent ?? '');
     this.sentinela.tiempo_inactivo_contador();
 
-    this.notificaComprasPriodicasDia();
-    interval(300000)
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(() => {
+    if (sessionStorage.length > 0) {
       this.notificaComprasPriodicasDia();
-    });
+      interval(300000)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.notificaComprasPriodicasDia();
+      });
+    }
   }
 
   async requestPermissionNotificaciones() {
@@ -133,10 +135,15 @@ export class App implements OnInit {
   notificaComprasPriodicasDia(){
     this.notifServ.getNotificacionesSinLeerUser().subscribe(
       (data) => {
-        for (let i = 0; i < data.length; i++) {
-          const element = data[i];
-          console.log(element);
-          this.primeAlerts.add({ severity: 'info', summary: 'SOS-México informa: ', detail:element,sticky: true,key:'toastNotificacionesUser'})
+        let notif_pendientes = data.length;
+        if (notif_pendientes == 1) {
+          for (let i = 0; i < notif_pendientes; i++) {
+            const element = data[i];
+            console.log(element);
+            this.primeAlerts.add({ severity: 'info', summary: 'SOS-México informa: ', detail:element,sticky: true,key:'toastNotificacionesUser'})
+          }
+        } else if (notif_pendientes > 1) {
+          this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa: ', detail:`${notif_pendientes} notificaciones pendientes`,key:'toastNotificacionesUser'})
         }
       }
     );

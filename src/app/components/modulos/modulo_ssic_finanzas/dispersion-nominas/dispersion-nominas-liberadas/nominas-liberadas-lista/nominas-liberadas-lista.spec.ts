@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DispersionNominasLiberadas } from './dispersion-nominas-liberadas';
+import { DispersionNominasLiberadas } from './nominas-liberadas-lista';
 
 describe('DispersionNominasLiberadas', () => {
   let component: DispersionNominasLiberadas;

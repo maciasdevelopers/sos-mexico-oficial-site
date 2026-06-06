@@ -242,6 +242,11 @@ div.p-popover-content button:last-child{
   border-radius: 0 0 25px 25px!important;
 }
 
+div.p-toast-message-warn{
+  color: #353535!important;
+}
+
+
 p-treenode{font-size:0.8rem;}
 .p-tree {
   display: block;

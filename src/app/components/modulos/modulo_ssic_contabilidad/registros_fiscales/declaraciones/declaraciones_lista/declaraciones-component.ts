@@ -92,7 +92,7 @@ export class DeclaracionesListaComponent implements OnInit{
     this.translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.modelDeclaraciones = new declaracionesModelo('','','','','','','','','','0','','','MXN',2,[],[],'',[]);
-    this.modelDeclaracionPagar = new declaracionPagarModelo('','','','','','','','','');
+    this.modelDeclaracionPagar = new declaracionPagarModelo('','',0,0,0,0,0,0,0);
     this.infoDecForm = this.fb.group({
       tipo_declaracion: [null],
       periodicidad: [null],
@@ -524,25 +524,25 @@ export class DeclaracionesListaComponent implements OnInit{
 
   keyupDesgPayActualizaciones(event:any){
     const validacion = event.value != '' && this.validator.filtroNum(event.value);
-    this.modelDeclaracionPagar.actualizaciones = validacion ? event.value : '';
+    this.modelDeclaracionPagar.actualizaciones = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   keyupDesgPayRecargos(event:any){
     const validacion = event.value != '' && this.validator.filtroNum(event.value);
-    this.modelDeclaracionPagar.recargos = validacion ? event.value : '';
+    this.modelDeclaracionPagar.recargos = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   keyupDesgPayOtrosCargos(event:any){
     const validacion = event.value != '' && this.validator.filtroNum(event.value);
-    this.modelDeclaracionPagar.otros_cargos = validacion ? event.value : '';
+    this.modelDeclaracionPagar.otros_cargos = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   keyupDesgPayOtrosAbonos(event:any){
     const validacion = event.value != '' && this.validator.filtroNum(event.value);
-    this.modelDeclaracionPagar.otros_abonos = validacion ? event.value : '';
+    this.modelDeclaracionPagar.otros_abonos = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -550,17 +550,17 @@ export class DeclaracionesListaComponent implements OnInit{
     const decp = this.modelDeclaracionPagar;
     let suman = Number(decp.a_cargo || 0) + Number(decp.actualizaciones || 0) + Number(decp.recargos || 0) + Number(decp.otros_cargos || 0);
     let suma_total = suman - Number(decp.otros_abonos || 0);
-    decp.cantidad_a_cargo = suma_total.toString();
+    decp.cantidad_a_cargo = suma_total;
     return suma_total;
   }
 
   get validaDesglose(): Boolean {
     let impList = this.impuestos_list_declaracion.find((row:any) => row.token_catalogo_impuesto === this.modelDeclaracionPagar.concepto_de_pago_token);
     const validaConcepto = this.modelDeclaracionPagar.concepto_de_pago_token != '' && typeof impList !== 'undefined';
-    const validaImporteAFavor = this.modelDeclaracionPagar.importe_a_favor != '' && this.validator.filtroNum(this.modelDeclaracionPagar.importe_a_favor);
-    const validaACargo = this.modelDeclaracionPagar.a_cargo != '' && this.validator.filtroNum(this.modelDeclaracionPagar.a_cargo);
-    const validaRecargos = this.modelDeclaracionPagar.recargos != '' && this.validator.filtroNum(this.modelDeclaracionPagar.recargos);
-    const validaCantidadACargo = this.modelDeclaracionPagar.cantidad_a_cargo != '' && this.validator.filtroNum(this.modelDeclaracionPagar.cantidad_a_cargo);
+    const validaImporteAFavor = this.modelDeclaracionPagar.importe_a_favor >= 0 && this.validator.filtroNum(this.modelDeclaracionPagar.importe_a_favor);
+    const validaACargo = this.modelDeclaracionPagar.a_cargo >= 0 && this.validator.filtroNum(this.modelDeclaracionPagar.a_cargo);
+    const validaRecargos = this.modelDeclaracionPagar.recargos >= 0 && this.validator.filtroNum(this.modelDeclaracionPagar.recargos);
+    const validaCantidadACargo = this.modelDeclaracionPagar.cantidad_a_cargo >= 0 && this.validator.filtroNum(this.modelDeclaracionPagar.cantidad_a_cargo);
     return validaConcepto && validaACargo && validaCantidadACargo;
   }
 
@@ -579,15 +579,15 @@ export class DeclaracionesListaComponent implements OnInit{
         this.modelDeclaraciones.declaraciones_lista_pagar.push({
           "concepto_pago_token": this.modelDeclaracionPagar.concepto_de_pago_token,
           "concepto_pago_name": this.modelDeclaracionPagar.concepto_de_pago_name,
-          "importe_a_favor": parseInt(this.modelDeclaracionPagar.importe_a_favor),
-          "a_cargo": parseInt(this.modelDeclaracionPagar.a_cargo),
-          "actualizaciones": parseInt(this.modelDeclaracionPagar.actualizaciones),
-          "recargos": parseInt(this.modelDeclaracionPagar.recargos),
-          "otros_cargos": parseInt(this.modelDeclaracionPagar.otros_cargos),
-          "otros_abonos": parseInt(this.modelDeclaracionPagar.otros_abonos),
-          "cantidad_a_pagar": parseInt(this.modelDeclaracionPagar.cantidad_a_cargo),
+          "importe_a_favor": parseInt(this.modelDeclaracionPagar.importe_a_favor.toString()),
+          "a_cargo": parseInt(this.modelDeclaracionPagar.a_cargo.toString()),
+          "actualizaciones": parseInt(this.modelDeclaracionPagar.actualizaciones.toString()),
+          "recargos": parseInt(this.modelDeclaracionPagar.recargos.toString()),
+          "otros_cargos": parseInt(this.modelDeclaracionPagar.otros_cargos.toString()),
+          "otros_abonos": parseInt(this.modelDeclaracionPagar.otros_abonos.toString()),
+          "cantidad_a_pagar": parseInt(this.modelDeclaracionPagar.cantidad_a_cargo.toString()),
         });
-        this.modelDeclaracionPagar = new declaracionPagarModelo('','','','','','','','','');
+        this.modelDeclaracionPagar = new declaracionPagarModelo('','',0,0,0,0,0,0,0);
         this.validator.limpiaInputRow(document.getElementById("desgPayConcepto"));
         this.validator.limpiaInputRow(document.getElementById("desgPayImporteAFavor"));
         this.validator.limpiaInputRow(document.getElementById("desgPayACargo"));
@@ -841,7 +841,7 @@ export class DeclaracionesListaComponent implements OnInit{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.ver_info_declaracion_detalle = false;
+        //this.ver_info_declaracion_detalle = false;
         this.decla_serv.actualiza_declaracion(declaracion_token,this.modelDeclaraciones,this.docsDeclaracionAnexos).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);

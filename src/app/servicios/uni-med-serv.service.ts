@@ -110,25 +110,26 @@ export class UniMedServService {
     const endpoint = 'inventarios_catalogos_unidades_medida_enabled_catalogo';
     const url = `${this.url}${endpoint}`;
     const cacheKey = `${url}|null`;
-  
-    // 1. Verificar si ya existe en caché antes de cualquier otra acción
+    
+    // 1. Si ya existe el Observable en caché, lo devolvemos de inmediato
     if (this.cache.has(cacheKey)) {
       return this.cache.get(cacheKey)!;
     }
   
-    // 2. Si no está en caché, crear la petición
+    // 2. Si no existe, creamos el flujo
     const peticion$ = this._httpClient.post<any>(url, null).pipe(
-      shareReplay(1), // Mantiene el último valor para suscriptores tardíos
+      shareReplay(1), // Comparte la última respuesta exitosa con todos
       catchError(err => {
-        // Si hay error, eliminamos la entrada fallida de la caché para permitir reintentos
+        // SI FALLA: Eliminamos inmediatamente de la caché para que el siguiente intento lo vuelva a intentar
         this.cache.delete(cacheKey);
         console.error('Error en la petición:', err);
-        return this.handlerError(err);
+        return this.handlerError(err); // Asegúrate de que esto retorne un error con throwError
       })
     );
   
-    // 3. Almacenar en caché y retornar
+    // 3. Guardamos el OBSERVABLE en la caché para peticiones simultáneas
     this.cache.set(cacheKey, peticion$);
+    
     return peticion$;
   }
 
