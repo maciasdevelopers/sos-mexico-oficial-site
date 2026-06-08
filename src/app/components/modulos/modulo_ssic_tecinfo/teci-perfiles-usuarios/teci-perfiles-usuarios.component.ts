@@ -1177,6 +1177,7 @@ export class TeciPerfilesUsuariosComponent implements OnInit {
   }
 
   userEgresosPermCrear(usuario_empresa: any, usuario_user: any, perm_crear: any) {
+     console.log(usuario_user);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),

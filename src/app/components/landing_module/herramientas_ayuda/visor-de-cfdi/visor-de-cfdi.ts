@@ -482,7 +482,7 @@ export class VisorDeCfdi implements OnInit {
           Version: rcp.getAttribute("Version") || '---',
           IdCCP: rcp.getAttribute("IdCCP") || '---',
           TranspInternac: rcp.getAttribute("TranspInternac") || '---',
-          TotalDistRec: rcp.getAttribute("TotalDistRec") || '---',
+          TotalDistRec: rcp.getAttribute("TotalDistRec") || 0,
         };
       });
     });

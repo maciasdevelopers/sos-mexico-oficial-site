@@ -1114,7 +1114,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
               NavegacionTrafico: ubid.getAttribute("NavegacionTrafico") || "",
               FechaHoraSalidaLlegada: ubid.getAttribute("FechaHoraSalidaLlegada") || "",
               TipoEstacion: ubid.getAttribute("TipoEstacion") || "",
-              DistanciaRecorrida: ubid.getAttribute("DistanciaRecorrida") || "",
+              DistanciaRecorrida: ubid.getAttribute("DistanciaRecorrida") || 0,
 
               Calle: ubi_domi_calle,
               NumeroExterior: ubi_numero_exterior,
@@ -1198,7 +1198,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
               BienesTransp: merca.getAttribute("BienesTransp") || "",
               ClaveSTCC: merca.getAttribute("ClaveSTCC") || "",
               Descripcion: merca.getAttribute("Descripcion") || "", 
-              Cantidad: merca.getAttribute("Cantidad") || "", 
+              Cantidad: merca.getAttribute("Cantidad") || 0, 
               ClaveUnidad: merca.getAttribute("ClaveUnidad") || "",
               Unidad: merca.getAttribute("Unidad") || "",
               Dimensiones: merca.getAttribute("Dimensiones") || "",
@@ -1227,8 +1227,8 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
               DatosFormulador: merca.getAttribute("DatosFormulador") || "",
               DatosMaquilador: merca.getAttribute("DatosMaquilador") || "",
               UsoAutorizado: merca.getAttribute("UsoAutorizado") || "",
-              PesoEnKg: merca.getAttribute("PesoEnKg") || "",
-              ValorMercancia: merca.getAttribute("ValorMercancia") || "",
+              PesoEnKg: merca.getAttribute("PesoEnKg") || 0,
+              ValorMercancia: merca.getAttribute("ValorMercancia") || 0,
               Moneda: merca.getAttribute("Moneda") || "",
               FraccionArancelaria: merca.getAttribute("FraccionArancelaria") || "",
               UUIDComercioExt: merca.getAttribute("UUIDComercioExt") || "",
@@ -1244,11 +1244,11 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           });
 
           const row_merc_raiz = {
-            PesoBrutoTotal: mercr.getAttribute("PesoBrutoTotal") || "",
+            PesoBrutoTotal: mercr.getAttribute("PesoBrutoTotal") || 0,
             UnidadPeso: mercr.getAttribute("UnidadPeso") || "", 
-            PesoNetoTotal: mercr.getAttribute("PesoNetoTotal") || "",
-            NumTotalMercancias: mercr.getAttribute("NumTotalMercancias") || "",
-            CargoPorTasacion: mercr.getAttribute("CargoPorTasacion") || "",
+            PesoNetoTotal: mercr.getAttribute("PesoNetoTotal") || 0,
+            NumTotalMercancias: mercr.getAttribute("NumTotalMercancias") || 0,
+            CargoPorTasacion: mercr.getAttribute("CargoPorTasacion") || 0,
             LogisticaInversaRecoleccionDevolucion: mercr.getAttribute("LogisticaInversaRecoleccionDevolucion") || "",
             Mercancia:mercancia
           };
@@ -1271,7 +1271,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           const nodo_ident_vehi = raiz_autot.getNodesByName("cartaporte31:IdentificacionVehicular");
           nodo_ident_vehi.forEach((vehi:any) => {
             ident_vehi_config_vehicular = vehi.getAttribute("ConfigVehicular") || "";
-            ident_vehi_peso_bruto_vehicular = vehi.getAttribute("PesoBrutoVehicular") || ""; 
+            ident_vehi_peso_bruto_vehicular = vehi.getAttribute("PesoBrutoVehicular") || 0; 
             ident_vehi_placa_vm = vehi.getAttribute("PlacaVM") || ""; 
             ident_vehi_anio_modelo_vm = vehi.getAttribute("AnioModeloVM") || "";
           });
@@ -1291,7 +1291,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
             seguros_PolizaMedAmbiente = segu_ro.getAttribute("PolizaMedAmbiente") || "";
             seguros_AseguraCarga = segu_ro.getAttribute("AseguraCarga") || "";
             seguros_PolizaCarga = segu_ro.getAttribute("PolizaCarga") || "";
-            seguros_PrimaSeguro = segu_ro.getAttribute("PrimaSeguro") || "";
+            seguros_PrimaSeguro = segu_ro.getAttribute("PrimaSeguro") || 0;
           });
 
           let remolques: any = [];//
@@ -1358,12 +1358,12 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
             AnioEmbarcacion: marit.getAttribute("AnioEmbarcacion") || "",
             NombreEmbarc: marit.getAttribute("NombreEmbarc") || "",
             NacionalidadEmbarc: marit.getAttribute("NacionalidadEmbarc") || "",
-            UnidadesDeArqBruto: marit.getAttribute("UnidadesDeArqBruto") || "",
+            UnidadesDeArqBruto: marit.getAttribute("UnidadesDeArqBruto") || 0,
             TipoCarga: marit.getAttribute("TipoCarga") || "",
-            Eslora: marit.getAttribute("Eslora") || "",
-            Manga: marit.getAttribute("Manga") || "",
-            Calado: marit.getAttribute("Calado") || "",
-            Puntal: marit.getAttribute("Puntal") || "",
+            Eslora: marit.getAttribute("Eslora") || 0,
+            Manga: marit.getAttribute("Manga") || 0,
+            Calado: marit.getAttribute("Calado") || 0,
+            Puntal: marit.getAttribute("Puntal") || 0,
             LineaNaviera: marit.getAttribute("LineaNaviera") || "",
             NombreAgenteNaviero: marit.getAttribute("NombreAgenteNaviero") || "",
             NumAutorizacionNaviero: marit.getAttribute("NumAutorizacionNaviero") || "",
@@ -1403,7 +1403,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           nodoTransFerroDerechos.forEach((dere:any) => {
             derechos_de_paso.push({
               TipoDerechoDePaso: dere.getAttribute("TipoDerechoDePaso") || "",
-              KilometrajePagado: dere.getAttribute("KilometrajePagado") || ""
+              KilometrajePagado: dere.getAttribute("KilometrajePagado") || 0
             });
           });
 
@@ -1415,8 +1415,8 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
             nodoTransFerroCarroContenedor.forEach((conten_car:any) => {
               carro_contenedor.push({
                 TipoContenedor: conten_car.getAttribute("TipoContenedor") || "",
-                PesoContenedorVacio: conten_car.getAttribute("PesoContenedorVacio") || "",
-                PesoNetoMercancia: conten_car.getAttribute("PesoNetoMercancia") || ""
+                PesoContenedorVacio: conten_car.getAttribute("PesoContenedorVacio") || 0,
+                PesoNetoMercancia: conten_car.getAttribute("PesoNetoMercancia") || 0
               });
             });
           
@@ -1424,7 +1424,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
               TipoCarro: car_f.getAttribute("TipoCarro") || "",
               MatriculaCarro: car_f.getAttribute("MatriculaCarro") || "",
               GuiaCarro: car_f.getAttribute("GuiaCarro") || "",
-              ToneladasNetasCarro: car_f.getAttribute("ToneladasNetasCarro") || "",
+              ToneladasNetasCarro: car_f.getAttribute("ToneladasNetasCarro") || 0,
               Contenedor: carro_contenedor
             });
           });
@@ -1474,7 +1474,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           EntradaSalidaMerc: rcp.getAttribute("EntradaSalidaMerc") || '---',
           PaisOrigenDestino: rcp.getAttribute("PaisOrigenDestino") || '---',
           ViaEntradaSalida: rcp.getAttribute("ViaEntradaSalida") || '---',
-          TotalDistRec: rcp.getAttribute("TotalDistRec") || '---',
+          TotalDistRec: rcp.getAttribute("TotalDistRec") || 0,
           RegistroISTMO: rcp.getAttribute("RegistroISTMO") || '---',
           UbicacionPoloOrigen: rcp.getAttribute("UbicacionPoloOrigen") || '---',
           UbicacionPoloDestino: rcp.getAttribute("UbicacionPoloDestino") || '---',

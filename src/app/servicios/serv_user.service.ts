@@ -60,13 +60,8 @@ export class UsuariosService {
 
   //usuarios
   usuarios_catalogo_general(): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'catalogo_usuarios',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this.httpcliente.post(this.url+'catalogo_usuarios',null)
+    .pipe(catchError(this.handlerError));
   }
 
   usuarios_catalogo_desglose(usuario_token:any): Observable<any>{
