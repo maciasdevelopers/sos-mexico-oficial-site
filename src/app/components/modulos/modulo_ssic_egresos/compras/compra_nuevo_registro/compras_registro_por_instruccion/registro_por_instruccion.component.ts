@@ -514,7 +514,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
   getRespuestaProveedorArticulos(){
     this.relInterna.mensajeProdInvent$.subscribe(
       (mensaje:any) => {
-        mensaje == "registro aprobado" ? this.descargaDataProvComprasList(this.proveedor_token) : null;
+        mensaje == "producto registrado" ? this.descargaDataProvComprasList(this.proveedor_token) : null;
       }
     );
   }
@@ -525,7 +525,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
         //$('#windowProveedorRegistro').modal('hide');
         //$('.modal-backdrop').remove();
         console.log("services reg.");
-        mensaje == "registro aprobado" ? this.descargaDataProvComprasList(this.proveedor_token) : null;
+        mensaje == "servicio registrado" ? this.descargaDataProvComprasList(this.proveedor_token) : null;
       }
     );
   }

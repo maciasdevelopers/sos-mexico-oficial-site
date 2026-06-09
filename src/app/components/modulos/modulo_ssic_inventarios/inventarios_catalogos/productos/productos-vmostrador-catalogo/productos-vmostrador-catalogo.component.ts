@@ -46,7 +46,7 @@ export class ProductosVmostradorCatalogoComponent implements OnInit, OnDestroy {
   getRespuestaRegistro(){
     this.relInterna.mensajeProdInvent$.subscribe(
       (mensaje:any) => {
-        mensaje == "registro aprobado" ? this.listar_productos_mostrador() : null;
+        mensaje == "producto registrado" ? this.listar_productos_mostrador() : null;
       }
     );
   }

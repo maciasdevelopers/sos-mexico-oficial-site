@@ -548,7 +548,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
                   showConfirmButton: false,
                   timer: 3000
                 });
-                this.relInterna.mensajeRegistroProdInvent("registro aprobado");
+                this.relInterna.mensajeRegistroProdInvent("producto registrado");
               }, 3000);
             }
             if (response.status == 'error') {

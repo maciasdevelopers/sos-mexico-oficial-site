@@ -174,13 +174,8 @@
       </div>
 
       <div class="col-12 row" style="margin: 0!important;">
-        <!--<div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2 col-xxl-2 input-group">
-					 <label class="activeInput">Importe de pago</label>
-					 <input class="validate" name="pagos_importe" id="pagos_importe" type="text" (keyup)="keyupImportePagoSave($event.target);">
-				 </div>-->
         <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
           <label class="activeInput">{{'fecha_cont' | translate}}</label>
-          <!--<p-datepicker id="fechaContabilizacionPago" [(ngModel)]="pay_order_fecha_cont_date" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" (onSelect)="select_fecha_contabilizacion($event);"/>-->
           <input id="fechaContabilizacionPago" name="fechaContabilizacionCompra" type="date" (change)="select_fecha_contabilizacion($event.target);">
         </div>
         <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
@@ -585,20 +580,20 @@
         <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedPagoOrden($event)" (onFileOver)="fileOverPagoOrden($event)" (onFileLeave)="fileLeavePagoOrden($event)">
           <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector" style="display: flex;flex-wrap: wrap;flex-direction: column;align-items: center;align-content: center;justify-content: center;">
             {{'load_files' | translate}}
-            <button type="button btn_load_file" (click)="openFileSelector()"
+            <a type="button btn_load_file" (click)="openFileSelector()"
               style="width: auto !important;height: 25px !important;color: #0782d0 !important;font-family: Arial, FontAwesome;background-color: transparent !important;border-radius: 25px;line-height: 20px;border: 1px solid;">
               {{'browse_files' | translate}}
-            </button>
+            </a>
           </ng-template>
         </ngx-file-drop>
 
-        <p-table #acrGralList [value]="filespayOrder" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+        <p-table #orderPagoList [value]="filespayOrder" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
           [globalFilterFields]="['relativePath']">
           <ng-template #caption>
             <div class="flex">
               <p-iconfield iconPosition="left" class="ml-auto">
                 <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                <input pInputText type="text" (input)="acrGralList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                <input pInputText type="text" (input)="orderPagoList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
               </p-iconfield>
             </div>
           </ng-template>
@@ -970,20 +965,20 @@
           <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedPagoOrden($event)" (onFileOver)="fileOverPagoOrden($event)" (onFileLeave)="fileLeavePagoOrden($event)">
             <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector" style="display: flex;flex-wrap: wrap;flex-direction: column;align-items: center;align-content: center;justify-content: center;">
               {{'load_files' | translate}}
-              <button type="button btn_load_file" (click)="openFileSelector()"
+              <a type="button btn_load_file" (click)="openFileSelector()"
                 style="width: auto !important;height: 25px !important;color: #0782d0 !important;font-family: Arial, FontAwesome;background-color: transparent !important;border-radius: 25px;line-height: 20px;border: 1px solid;">
                 {{'browse_files' | translate}}
-              </button>
+              </a>
             </ng-template>
           </ngx-file-drop>
           
-          <p-table #acrGralList [value]="filespayOrder" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+          <p-table #docsNominaPagoList [value]="filespayOrder" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
             [globalFilterFields]="['relativePath']">
             <ng-template #caption>
               <div class="flex">
                 <p-iconfield iconPosition="left" class="ml-auto">
                   <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                  <input pInputText type="text" (input)="acrGralList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                  <input pInputText type="text" (input)="docsNominaPagoList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
                 </p-iconfield>
               </div>
             </ng-template>
@@ -1357,20 +1352,20 @@
           <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedPagoOrden($event)" (onFileOver)="fileOverPagoOrden($event)" (onFileLeave)="fileLeavePagoOrden($event)">
             <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector" style="display: flex;flex-wrap: wrap;flex-direction: column;align-items: center;align-content: center;justify-content: center;">
               {{'load_files' | translate}}
-              <button type="button btn_load_file" (click)="openFileSelector()"
+              <a type="button btn_load_file" (click)="openFileSelector()"
                 style="width: auto !important;height: 25px !important;color: #0782d0 !important;font-family: Arial, FontAwesome;background-color: transparent !important;border-radius: 25px;line-height: 20px;border: 1px solid;">
                 {{'browse_files' | translate}}
-              </button>
+              </a>
             </ng-template>
           </ngx-file-drop>
 
-          <p-table #acrGralList [value]="filespayOrder" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+          <p-table #docsNominaEspPagoList [value]="filespayOrder" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
             [globalFilterFields]="['relativePath']">
             <ng-template #caption>
               <div class="flex">
                 <p-iconfield iconPosition="left" class="ml-auto">
                   <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                  <input pInputText type="text" (input)="acrGralList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                  <input pInputText type="text" (input)="docsNominaEspPagoList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
                 </p-iconfield>
               </div>
             </ng-template>

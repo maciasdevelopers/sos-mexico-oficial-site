@@ -279,7 +279,7 @@ export class InventServComprasAltaComponent implements OnInit {
                   this.validateServ = false;
                   this.proveedoresLista();
                   this.modelServ = new servicioAngularModelo('','','L1IzLzhPMTFRSmhMeDMvY1E3ZnhkZz09OjoxMjM0NTY3ODEyMzQ1Njc4','','','ZG5IOHVYOU13QjlqaW1McmwvZ0E5Zz09OjoxMjM0NTY3ODEyMzQ1Njc4','',[],0.00,'','','');
-                  this.relInterna.mensajeInsertServCompras("registro aprobado");
+                  this.relInterna.mensajeInsertServCompras("servicio registrado");
                 },1000);
               }
               if (response.status == 'error') {

@@ -91,6 +91,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
 
   //establecimientos
   arrayEstablecCompras: any = [];
+  public compra_establecimientos_registro_modal: boolean = false;
 
   //retenciones
   searchRetencionesTrue: string = "";
@@ -242,7 +243,6 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     ];
     this.getRespuestaRegistroPago();
     this.getRespuestaRegistroProveed();
-    this.getRespuestaProveedorArticulos();
     this.getRespuestaProveedorServicios();
     this.ver_compras_folio();
     this.listar_catalogo_general_prod_serv();
@@ -259,6 +259,9 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     this.lista_impuestos_catalogo_traslados();
     this.recreaPrincipalLineRegistro();
     this.catalogoUnidadDeMedidaApi();
+    this.getRespuestaRegistroEstablecimiento();
+    this.getRespuestaRegistroINVENT();
+
     this.compra_by_prods = true;
     this.dataCFDIBuscarRetenciones = ['token_catalogo_impuesto', 'folio_impuesto', 'abreviacion_impuesto', 'concepto_impuesto', 'modulo', 'nivel_aplicacion', 'catalogo_sat',
       'tipo_impuesto', 'exento', 'calculo', 'txtimporte', 'tipo_cambio', 'monedas_codigo', 'monedas_moneda', 'base_aplicable', 'desglose', 'gl_por_pagarcobrar', 'gl_pagada_o_cobrada', 'observaciones'];
@@ -615,6 +618,10 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     )
   }
 
+  verEstablecimientoFormRegistro() {
+    this.compra_establecimientos_registro_modal = true;
+  }
+
   //permisos
   function_permisos() {
     const conf_egresos = this.sessionContext.empresa_data?.conf_egresos;
@@ -749,13 +756,17 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     );
   }
 
-  getRespuestaProveedorArticulos() {
+  getRespuestaRegistroINVENT(){
     this.relInterna.mensajeProdInvent$.subscribe(
-      (mensaje: any) => {
+      (mensaje:any) => {
+        if (mensaje == "producto registrado") {
         $('#windowProveedorRegistro').modal('hide');
-        $('.modal-backdrop').remove();
-        mensaje == "registro aprobado" ? this.descargaDataProvComprasList(this.provToken) : null;
-        mensaje == "registro aprobado" ? this.listar_catalogo_general_prod_serv() : null;
+          $('#modalPrdInventarioReg').modal('hide');
+          $('.modal-backdrop').remove();
+          this.listar_articulos_proveedor(this.provToken);
+          this.descargaDataProvComprasList(this.provToken);
+          this.listar_catalogo_general_prod_serv();
+        }
       }
     );
   }
@@ -766,8 +777,8 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         $('#windowProveedorRegistro').modal('hide');
         $('.modal-backdrop').remove();
         console.log("services reg.");
-        mensaje == "registro aprobado" ? this.descargaDataProvComprasList(this.provToken) : null;
-        mensaje == "registro aprobado" ? this.listar_catalogo_general_prod_serv() : null;
+        mensaje == "servicio registrado" ? this.descargaDataProvComprasList(this.provToken) : null;
+        mensaje == "servicio registrado" ? this.listar_catalogo_general_prod_serv() : null;
       }
     );
   }
@@ -2195,6 +2206,14 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   }
 
   //Punto de entrega o recepcion
+  getRespuestaRegistroEstablecimiento(){
+    this.relInterna.mensajeInsertEstablecimiento$.subscribe(
+      (mensaje:any) => {
+        mensaje == "establecimiento_registrado" ? this.recargaEstablecimientos() : null;
+      }
+    );
+  }
+
   tipoDireccionEntregas(event: any) {
     switch (event.value) {
       case 'proveedor':
@@ -2202,6 +2221,9 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
         break;
       case 'establecimiento':
         this.tipoLugarRecepcion = 'establecimiento';
+        if (this.arrayEstablecCompras.length === 0) {
+          this.recargaEstablecimientos();
+        }
         break;
       case 'noAplica':
         this.tipoLugarRecepcion = 'noAplica';

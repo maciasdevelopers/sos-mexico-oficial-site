@@ -443,11 +443,6 @@ export class OpLiberadas implements OnInit {
     const caja_list = this.listaCajasRegistradas.filter((row: any) => row.select_for_pagos === true);
     caja_list.forEach((caj: any) => {
       const aplicar = caj.monto_aplicar ? parseFloat(caj.monto_aplicar.toString()) : 0;
-      // Validar que no se aplique más de lo disponible
-      //console.log(caj.monto_aplicar);
-      //if (aplicar > caj.saldofloat) {
-      //  caj.monto_aplicar = caj.saldofloat;
-      //}
       suma_order_importe += aplicar;
     });
 
@@ -455,21 +450,12 @@ export class OpLiberadas implements OnInit {
     console.log(cuent_list.length);
     cuent_list.forEach((account: any) => {
       const aplicar = account.monto_aplicar ? parseFloat(account.monto_aplicar.toString()) : 0;
-      //console.log(account.monto_aplicar);
-      //if (aplicar > account.saldo_cuenta) {
-      //  account.monto_aplicar = account.saldo_cuenta;
-      //}
       suma_order_importe += aplicar;
     });
 
     const moned_list = this.listaCuentasMonederoElectronico.filter((row: any) => row.select_for_pagos === true);
     moned_list.forEach((account: any) => {
       const aplicar = account.monto_aplicar ? parseFloat(account.monto_aplicar.toString()) : 0;
-      // Validar que no se aplique más de lo disponible
-      //console.log(account.monto_aplicar);
-      //if (aplicar > account.saldo_cuenta) {
-      //  account.monto_aplicar = account.saldo_cuenta;
-      //}
       suma_order_importe += aplicar;
     });
 
@@ -478,11 +464,6 @@ export class OpLiberadas implements OnInit {
     const sald_list = this.ordenes_pago_listaProceso_prv_saldos_a_favor.filter((row: any) => row.select_for_pagos === true);
     sald_list.forEach((sald: any) => {
       const aplicar = sald.monto_aplicar ? parseFloat(sald.monto_aplicar.toString()) : 0;
-      // Validar que no se aplique más de lo disponible
-      //console.log(sald.monto_aplicar);
-      //if (aplicar > sald.monto_real) {
-      //  sald.monto_aplicar = sald.monto_real;
-      //}
       suma_order_importe += aplicar;
     });
 

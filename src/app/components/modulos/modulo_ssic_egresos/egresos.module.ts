@@ -130,6 +130,7 @@ import { ToastModule } from 'primeng/toast';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ProvVinculacionUsuarios } from './proveedores/prov-vinculacion-usuarios/prov-vinculacion-usuarios';
 import { DatePickerModule } from 'primeng/datepicker';
+import { FloatLabelModule } from 'primeng/floatlabel';
 import { ActivosFamRegistroModule } from '../modulo_ssic_activos_registro/activos_fam.module';
 import { EgresosSolicitudesDeCancelacion } from './egresos-solicitudes-de-cancelacion/egresos-solicitudes-de-cancelacion';
 import { RegistroGeneralCompras } from './compras/compra_segumiento/registro-general-compras/registro-general-compras';
@@ -144,6 +145,8 @@ import { EgresosLogisticaDeCompras } from './logistica-de-compras/logistica-de-c
 import { LogisticaIniciarTransitoComponent } from './logistica-de-compras/logistica-iniciar-transito-component/logistica-iniciar-transito-component';
 import { LogisticaRegistraLlegadaFechaComponent } from './logistica-de-compras/logistica-registra-llegada-fecha-component/logistica-registra-llegada-fecha-component';
 import { LogisticaAutorizaLlegadaComponent } from './logistica-de-compras/logistica-autoriza-llegada-component/logistica-autoriza-llegada-component';
+import { EstablecimientosModule } from '../modulo_establecimientos/establecimientos.module';
+import { A11yModule } from "@angular/cdk/a11y";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader();
@@ -271,16 +274,18 @@ export function HttpLoaderFactory(http: HttpClient) {
     ConfirmPopupModule,
     EgresosComprasReembolsosModule,
     ActivosFamRegistroModule,
+    FloatLabelModule,
     TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: HttpLoaderFactory,
-        deps: [HttpClient]
-      }
+        loader: {
+            provide: TranslateLoader,
+            useFactory: HttpLoaderFactory,
+            deps: [HttpClient]
+        }
     }),
     NavegadorPrincipalModule,
-    //SocketIoModule.forRoot(configSocket)
-  ],
+    EstablecimientosModule,
+    A11yModule
+],
   exports: [
     FormsModule,
   ],

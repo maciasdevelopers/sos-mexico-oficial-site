@@ -199,7 +199,7 @@ export class ProductosVmostradorRegistroComponent implements OnInit{
                   showConfirmButton:false,
                   timer: 3000
                 });
-                this.relInterna.mensajeRegistroProdVentasMostrador("registro aprobado");
+                this.relInterna.mensajeRegistroProdVentasMostrador("producto registrado");
               },3000);
             }
             if (response.status == 'error') {

@@ -128,7 +128,7 @@ export class InventServiciosMainComponent implements OnInit {
   getRespuestaRegistroINVENT(){
     this.relInterna.mensajeInsertServCompras$.subscribe(
       (mensaje:any) => {
-        if (mensaje == "registro aprobado") {
+        if (mensaje == "servicio registrado") {
           this.listaGeneralServicios();
           this.viewSeccionServInventComprasReg = false;
         }

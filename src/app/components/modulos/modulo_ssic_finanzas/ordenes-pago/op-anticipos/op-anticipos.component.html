@@ -401,13 +401,13 @@
                       </a>
                     </ng-template>
                   </ngx-file-drop>
-                  <p-table #acrGralList [value]="filesAnticipo" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+                  <p-table #opAnticiposList [value]="filesAnticipo" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
                     [globalFilterFields]="['relativePath']">
                     <ng-template #caption>
                       <div class="flex">
                         <p-iconfield iconPosition="left" class="ml-auto">
                           <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                          <input pInputText type="text" (input)="acrGralList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                          <input pInputText type="text" (input)="opAnticiposList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
                         </p-iconfield>
                       </div>
                     </ng-template>

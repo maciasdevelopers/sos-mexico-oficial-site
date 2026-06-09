@@ -51,28 +51,46 @@ import { SessionContextService } from '../../../../../../servicios/session-conte
 export class PagoOrdenForCompraComponent implements OnInit {
   public usuario: Usuarios;
   public identidad: any;
-  catalogo_monedas_api: any = [];
-  listaCajasRegistradas: any = [];
+  pay_order_moneda_opcion = null;
 
-  listaCuentasBancarias: any = [];
-  listaCuentasMonederoElectronico: any = [];
-  ordenes_pago_for_compra_prv_anticipos: any = [];
+  //anticipos proveedor  
   ordenes_pago_anticipo_total: number = 0;
-  ordenes_pago_for_compra_prv_saldos_a_favor: any = [];
+  search_prv_saldos_a_favor: any = [];
+  public aplica_anticipo_a_proveedor: string = "No";
+  proveedorAnticipos: any = [];
+  proveedorAnticipoTotal: number = 0;
+  proveedorAnticipoTotalFormat: string = "";
+  proveedorAnticipoaplicado: number = 0;
+  proveedorAnticipoRestanteFormat: string = "";
+
+  //lista cajas registradas
+  search_cajas_registradas: any = [];
+  listaCajasRegistradas: any = [];
+  //lista cuentas bancarias
+  search_cuentas_bancarias: any = [];
+  listaCuentasBancarias: any = [];
+  //monederos
+  search_cuentas_monedero_electronico: any = [];
+  listaCuentasMonederoElectronico: any = [];
+  //monedas
+  catalogo_monedas_api: any = [];
+  monedas_acree_pago = null;
+  public emp_moneda_code: string = "";
+  public emp_moneda_decimales: string = "";
+  public pay_order_moneda_code: string = "";
+  public pay_order_moneda_decimales: number = 0;
+  ordenes_pago_listaProceso_prv_saldos_a_favor: any = [];
 
   ordenes_pago_for_compra_prv_token: string = "";
   ordenes_pago_for_compra_prv_name: string = "";
   public pay_importe: number = 0;
   public pay_order_importe: number = 0;
-  public pay_order_moneda_code: string = "";
-  public pay_order_moneda_decimales: number = 0;
   public pay_order_fecha_contabilizacion: string = "";
-  public emp_moneda_code: string = "";
-  public emp_moneda_decimales: string = "";
   public pay_order_tipo_cambio: number = 1.00;
   public pay_order_forma_pago: string = "";
   public pay_order_observacion: string = "";
   ordenes_pago_for_compra: any = [];
+  searchPagolistaProceso: any = [];
   public filespayOrder: NgxFileDropEntry[] = [];
   public docsOrdPayAnexos: any[] = [];
   public ordPayAnexosNames: any = [];
@@ -100,6 +118,11 @@ export class PagoOrdenForCompraComponent implements OnInit {
     this.emp_moneda_code = this.sessionContext.empresa_data?.e_moneda_code;
     this.emp_moneda_decimales = this.sessionContext.empresa_data?.e_moneda_decimales;
     this.getRespuestaRegistroBuy();
+    this.search_cajas_registradas = ['caja_folio', 'caja_alias', 'establecimiento', 'salDoCaja', 'select_for_pagos', 'token_caja'];
+    this.search_cuentas_bancarias = ['select_for_pagos', 'folio_cuenta', 'banco_clave', 'banco_nombre_comercial', 'token_cuenta', 'cuenta_bancaria', 'cuenta_view', 'cuenta_time', 'saldo_cuenta_format'];
+    this.search_cuentas_monedero_electronico = ['select_for_pagos', 'token_cuentaMon', 'folio_cuenta', 'monedero', 'cuenta_frontend', 'saldo_cuenta_format'];
+    this.search_prv_saldos_a_favor = ['select_for_pagos', 'fecha_de_registro', 'fecha_aplicacion', 'monto_real_format', 'tipo_cambio'];
+    this.searchPagolistaProceso = ['id', 'folio_ordenPago', 'orden_emisor_personal_nombre', 'orden_emisor_emp', 'factura_relacionada_string', 'importe_total_inicial', 'importe_autorizado_inicial_format','importe_autorizado_final', 'importe_restante_format'];
   }
 
   getRespuestaRegistroBuy() {
@@ -213,9 +236,13 @@ export class PagoOrdenForCompraComponent implements OnInit {
     this.provSer.listarAnticiposDisponiblesProveedor(token_cat_proveedores).subscribe(
       response => {
         if (response.status == "success") {
+          console.log(response);
           console.log(response.anticipos_registrados);
-          this.ordenes_pago_for_compra_prv_anticipos = response.anticipos_registrados;
-          this.ordenes_pago_anticipo_total = this.ordenes_pago_for_compra_prv_anticipos.reduce((ant: any, a: any) => ant + a.monto_real, 0);
+          this.aplica_anticipo_a_proveedor = "";
+          this.proveedorAnticipoTotal = response.anticipo_total;
+          this.proveedorAnticipoTotalFormat = response.anticipo_total_format;
+          this.proveedorAnticipoRestanteFormat = response.anticipo_total_format;
+          this.proveedorAnticipos = response.anticipos_registrados;
         }
       }
     );
@@ -226,7 +253,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
       response => {
         if (response.status == "success") {
           console.log(response.saldos_registrados);
-          this.ordenes_pago_for_compra_prv_saldos_a_favor = response.saldos_registrados;
+          this.ordenes_pago_listaProceso_prv_saldos_a_favor = response.saldos_registrados;
         }
       }
     );
@@ -242,13 +269,14 @@ export class PagoOrdenForCompraComponent implements OnInit {
     validacion_xml ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupMonedaPagoSave(event: any) {
-    const mnd = this.catalogo_monedas_api.find((row: any) => row.langEN === event.value || row.code === event.value);
-    const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value) && typeof mnd !== 'undefined';
-    this.pay_order_moneda_code = validacion ? mnd.code : '';
-    this.pay_order_moneda_decimales = validacion ? mnd.decimales : '';
-    this.pay_order_tipo_cambio = validacion && this.pay_order_moneda_code == this.emp_moneda_code ? 1.00 : 0;
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  keyupMonedaPagoSave(opcion: any) {
+    console.log(opcion._filtro_busqueda);
+    var selectedMonedaCode = document.getElementById("selectedMonedaCode");
+    const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
+    this.pay_order_moneda_code = typeof mnd !== 'undefined' ? mnd.code : '';
+    this.pay_order_moneda_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
+    this.pay_order_tipo_cambio = typeof mnd !== 'undefined' && mnd.code == "MXN" ? 1.00 : 0;
+    typeof mnd !== 'undefined' ? this.validator.correctoSelectBrowser(selectedMonedaCode) : this.validator.errorSelectBrowser(selectedMonedaCode);
   }
 
   editTipoCambio(event: any) {
@@ -366,30 +394,25 @@ export class PagoOrdenForCompraComponent implements OnInit {
     this.aumentaImporteAll();
   }
 
-  selectAnticipoProv(uuid_anticipo: any, event: any) {
-    const ant = this.ordenes_pago_for_compra_prv_anticipos.find((row: any) => row.uuid_anticipo === uuid_anticipo);
-    const validacion = uuid_anticipo != "" && typeof ant !== 'undefined';
+  redacta_anticipo_aplicado(event: any): void {
+    var importe_autorizado = 0;
+    this.ordenes_pago_for_compra.forEach((row: any) => {
+      importe_autorizado += parseFloat(row.importe_autorizado_final_simple);
+    });
 
-    if (validacion) {
-      ant.select_for_pagos = event.checked;
-      ant.aplicable_disabled = ant.monto_real < this.ordenes_pago_adeudo() ? true : false;
-      ant.monto_aplicar = ant.monto_real < this.ordenes_pago_adeudo() ? ant.monto_real : 0;
-    }
-    console.log(ant);
-    this.aumentaImporteAll();
+    const validacion = event.value != "" && this.validator.filtroNum(event.value) && event.value <= this.proveedorAnticipoTotal && event.value <= importe_autorizado;
+    this.proveedorAnticipoaplicado = validacion ? event.value : 0;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    this.calcula_anticipo_restante();
+    validacion ? this.aumentaImporteAll() : null;
   }
 
-  importeByAnticipoProv(uuid_anticipo: any, event: any) {
-    const ant = this.ordenes_pago_for_compra_prv_anticipos.find((row: any) => row.uuid_anticipo === uuid_anticipo);
-    const validacion = event.value != 0 && this.validator.filtroNum(event.value) && typeof ant !== 'undefined';
-    ant.monto_aplicar = validacion ? event.value : 0;
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    validacion ? this.aumentaImporteAll() : null;
-    console.log(ant);
+  calcula_anticipo_restante() {
+    this.proveedorAnticipoRestanteFormat = "$" + numeral(this.proveedorAnticipoTotal - this.proveedorAnticipoaplicado).format('0,0.' + '0'.repeat(this.pay_order_moneda_decimales)) + " " + this.pay_order_moneda_code;
   }
 
   selectSaldoProv(uuid_saldo: any, event: any) {
-    const sald = this.ordenes_pago_for_compra_prv_saldos_a_favor.find((row: any) => row.uuid_saldo === uuid_saldo);
+    const sald = this.ordenes_pago_listaProceso_prv_saldos_a_favor.find((row: any) => row.uuid_saldo === uuid_saldo);
     const validacion = uuid_saldo != "" && typeof sald !== 'undefined';
     sald.select_for_pagos = validacion ? event.checked : false;
 
@@ -403,7 +426,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
   }
 
   importeBySaldoProv(uuid_saldo: any, event: any) {
-    const sald = this.ordenes_pago_for_compra_prv_saldos_a_favor.find((row: any) => row.uuid_saldo === uuid_saldo);
+    const sald = this.ordenes_pago_listaProceso_prv_saldos_a_favor.find((row: any) => row.uuid_saldo === uuid_saldo);
     const validacion = event.value != 0 && this.validator.filtroNum(event.value) && typeof sald !== 'undefined';
     sald.monto_aplicar = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -416,11 +439,6 @@ export class PagoOrdenForCompraComponent implements OnInit {
     const caja_list = this.listaCajasRegistradas.filter((row: any) => row.select_for_pagos === true);
     caja_list.forEach((caj: any) => {
       const aplicar = caj.monto_aplicar ? parseFloat(caj.monto_aplicar.toString()) : 0;
-      // Validar que no se aplique más de lo disponible
-      //console.log(caj.monto_aplicar);
-      //if (aplicar > caj.saldofloat) {
-      //  caj.monto_aplicar = caj.saldofloat;
-      //}
       suma_order_importe += aplicar;
     });
 
@@ -428,37 +446,20 @@ export class PagoOrdenForCompraComponent implements OnInit {
     console.log(cuent_list.length);
     cuent_list.forEach((account: any) => {
       const aplicar = account.monto_aplicar ? parseFloat(account.monto_aplicar.toString()) : 0;
-      //console.log(account.monto_aplicar);
-      //if (aplicar > account.saldo_cuenta) {
-      //  account.monto_aplicar = account.saldo_cuenta;
-      //}
       suma_order_importe += aplicar;
     });
 
     const moned_list = this.listaCuentasMonederoElectronico.filter((row: any) => row.select_for_pagos === true);
     moned_list.forEach((account: any) => {
       const aplicar = account.monto_aplicar ? parseFloat(account.monto_aplicar.toString()) : 0;
-      // Validar que no se aplique más de lo disponible
-      //console.log(account.monto_aplicar);
-      //if (aplicar > account.saldo_cuenta) {
-      //  account.monto_aplicar = account.saldo_cuenta;
-      //}
       suma_order_importe += aplicar;
     });
 
-    const ant_list = this.ordenes_pago_for_compra_prv_anticipos.filter((row: any) => row.select_for_pagos === true);
-    ant_list.forEach((ant: any) => {
-      suma_order_importe += parseFloat(ant.cantidad_anticipo.toString());
-    });
+    suma_order_importe += parseFloat(this.proveedorAnticipoaplicado.toString());
 
-    const sald_list = this.ordenes_pago_for_compra_prv_saldos_a_favor.filter((row: any) => row.select_for_pagos === true);
+    const sald_list = this.ordenes_pago_listaProceso_prv_saldos_a_favor.filter((row: any) => row.select_for_pagos === true);
     sald_list.forEach((sald: any) => {
       const aplicar = sald.monto_aplicar ? parseFloat(sald.monto_aplicar.toString()) : 0;
-      // Validar que no se aplique más de lo disponible
-      //console.log(sald.monto_aplicar);
-      //if (aplicar > sald.monto_real) {
-      //  sald.monto_aplicar = sald.monto_real;
-      //}
       suma_order_importe += aplicar;
     });
 
@@ -506,7 +507,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  public droppedReem(files: NgxFileDropEntry[]) {
+  public droppedPagoOrden(files: NgxFileDropEntry[]) {
     this.filespayOrder = files;
     this.ordPayAnexosNames = [];
     this.docsOrdPayAnexos = [];
@@ -562,15 +563,15 @@ export class PagoOrdenForCompraComponent implements OnInit {
     console.log(this.docsOrdPayAnexos.length);
   }
 
-  public fileOverReem(event: any) {
+  public fileOverPagoOrden(event: any) {
     console.log(event);
   }
 
-  public fileLeaveReem(event: any) {
+  public fileLeavePagoOrden(event: any) {
     console.log(event);
   }
 
-  deleteAnexosReem(posicion: any) {
+  deleteAnexosPagoOrden(posicion: any) {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: "¿Desea eliminar el archivo Seleccionedo?",
@@ -604,9 +605,8 @@ export class PagoOrdenForCompraComponent implements OnInit {
     const caja_list = this.listaCajasRegistradas.filter((row: any) => row.select_for_pagos === true);
     const cuent_list = this.listaCuentasBancarias.filter((row: any) => row.select_for_pagos === true);
     const moned_list = this.listaCuentasMonederoElectronico.filter((row: any) => row.select_for_pagos === true);
-    const ant_list = this.ordenes_pago_for_compra_prv_anticipos.filter((row: any) => row.select_for_pagos === true);
-    const sald_list = this.ordenes_pago_for_compra_prv_saldos_a_favor.filter((row: any) => row.select_for_pagos === true);
-    const validacion_salida_dinero = (typeof caja_list !== 'undefined' && caja_list.length > 0) || (typeof cuent_list !== 'undefined' && cuent_list.length > 0) || (typeof moned_list !== 'undefined' && moned_list.length > 0) || (typeof ant_list !== 'undefined' && ant_list.length > 0) || (sald_list !== 'undefined' && sald_list.length > 0);
+    const sald_list = this.ordenes_pago_listaProceso_prv_saldos_a_favor.filter((row: any) => row.select_for_pagos === true);
+    const validacion_salida_dinero = (typeof caja_list !== 'undefined' && caja_list.length > 0) || (typeof cuent_list !== 'undefined' && cuent_list.length > 0) || (typeof moned_list !== 'undefined' && moned_list.length > 0) || (this.proveedorAnticipoaplicado > 0) || (sald_list !== 'undefined' && sald_list.length > 0);
 
     var importe_registrado_por_pagar = 0;
     const pagar_list = this.ordenes_pago_for_compra.filter((row: any) => row.importe_por_pagar != "0.00");
@@ -628,28 +628,27 @@ export class PagoOrdenForCompraComponent implements OnInit {
     this.ordenes_pago_for_compra = [];
     this.ordenes_pago_for_compra_prv_token = "";
     this.ordenes_pago_for_compra_prv_name = "";
-    this.ordenes_pago_for_compra_prv_anticipos = [];
-    this.ordenes_pago_for_compra_prv_saldos_a_favor = [];
+    this.ordenes_pago_listaProceso_prv_saldos_a_favor = [];
     this.pay_order_fecha_contabilizacion = "";
-    this.validator.limpiaInputRow(document.getElementById("fechaContabilizacionPago"));
+    //this.validator.limpiaInputRow(document.getElementById("fechaContabilizacionPago"));
     this.pay_order_importe = 0;
     this.pay_importe = 0;
     this.pay_order_moneda_code = "";
     this.pay_order_moneda_decimales = 0;
-    this.validator.limpiaInputRow(document.getElementById("pagos_moneda"));
+    //this.validator.limpiaInputRow(document.getElementById("pagos_moneda"));
     console.log("pagos_moneda");
     this.pay_order_tipo_cambio = 1.00;
-    this.validator.limpiaInputRow(document.getElementById("pagos_tipo_cambio"));
-    $("#pagos_tipo_cambio").val(this.pay_order_tipo_cambio);
+    //this.validator.limpiaInputRow(document.getElementById("pagos_tipo_cambio"));
+    //$("#pagos_tipo_cambio").val(this.pay_order_tipo_cambio);
     this.pay_order_forma_pago = "";
-    this.validator.limpiaInputRow(document.getElementById("pagos_forma_pago"));
+    //this.validator.limpiaInputRow(document.getElementById("pagos_forma_pago"));
     this.pay_order_observacion = "";
-    this.validator.limpiaTextarea(document.getElementById("pago_large_observ"));
+    //this.validator.limpiaTextarea(document.getElementById("pago_large_observ"));
     this.ordPayAnexosNames = [];
     this.docsOrdPayAnexos = [];
     this.filespayOrder = [];
-    $('#modalEnviaEvidenciasMultiPago').modal('hide');
-    $('.modal-backdrop').remove();
+    //$('#modalEnviaEvidenciasMultiPago').modal('hide');
+    //$('.modal-backdrop').remove();
   }
 
   onSavePagoForCompra(form: NgForm): void {
@@ -667,15 +666,14 @@ export class PagoOrdenForCompraComponent implements OnInit {
         const caja_list = this.listaCajasRegistradas.filter((row: any) => row.select_for_pagos === true);
         const cuent_list = this.listaCuentasBancarias.filter((row: any) => row.select_for_pagos === true);
         const moned_list = this.listaCuentasMonederoElectronico.filter((row: any) => row.select_for_pagos === true);
-        const ant_list = this.ordenes_pago_for_compra_prv_anticipos.filter((row: any) => row.select_for_pagos === true);
-        const sald_list = this.ordenes_pago_for_compra_prv_saldos_a_favor.filter((row: any) => row.select_for_pagos === true);
+        const sald_list = this.ordenes_pago_listaProceso_prv_saldos_a_favor.filter((row: any) => row.select_for_pagos === true);
         this.ordenPago.confirmaPagoSimple(
           this.pay_order_importe,
           this.pay_order_fecha_contabilizacion,
           caja_list,
           cuent_list,
           moned_list,
-          ant_list,
+          this.proveedorAnticipoaplicado,
           sald_list,
           //proveedor
           this.ordenes_pago_for_compra_prv_token,

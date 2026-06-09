@@ -182,7 +182,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
   getRespuestaRegistroINVENT(){
     this.relInterna.mensajeProdInvent$.subscribe(
       (mensaje:any) => {
-        if (mensaje == "registro aprobado") {
+        if (mensaje == "producto registrado") {
           this.lista_general_productos();
           $('#modalPrdInventarioReg').modal('hide');
           $('.modal-backdrop').remove();

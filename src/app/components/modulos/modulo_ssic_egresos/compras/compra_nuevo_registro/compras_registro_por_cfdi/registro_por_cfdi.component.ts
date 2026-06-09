@@ -178,6 +178,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
 
   //establecimientos
   arrayEstablecCompras: any = [];
+  public compra_establecimientos_registro_modal: boolean = false;
 
   //extras
   public compra_observaciones: string = '';
@@ -233,8 +234,10 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     //this.function_permisos();
     this.ver_compras_folio();
     this.monedasCatalogoApi();
-
+    this.getRespuestaRegistroINVENT();
+    this.getRespuestaProveedorServicios();
     this.getRespuestaRegistroPago();
+    this.getRespuestaRegistroEstablecimiento();
     this.getRespuestaRegistroProveed();
     //this.getRespuestaProveedorArticulos();
     //this.getRespuestaProveedorServicios();
@@ -276,7 +279,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       }
     )
   }
-
+  
   listar_catalogo_general_prod_serv() {
     this._comprServ.listaProdServCompras().subscribe(
       response => {
@@ -531,6 +534,10 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     )
   }
 
+  verEstablecimientoFormRegistro() {
+    this.compra_establecimientos_registro_modal = true;
+  }
+
   ver_compras_folio() {
     this._comprServ.folioCompra().subscribe(
       response => {
@@ -745,6 +752,30 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
         console.log(error);
       }
     )
+  }
+
+  getRespuestaRegistroINVENT(){
+    this.relInterna.mensajeProdInvent$.subscribe(
+      (mensaje:any) => {
+        if (mensaje == "producto registrado") {
+          this.listar_articulos_proveedor(this.dataCFDI_emisor_token);
+          $('#modalPrdInventarioReg').modal('hide');
+          $('.modal-backdrop').remove();
+        }
+      }
+    );
+  }
+
+  getRespuestaProveedorServicios() {
+    this.relInterna.mensajeInsertServCompras$.subscribe(
+      (mensaje: any) => {
+        $('#windowProveedorRegistro').modal('hide');
+        $('.modal-backdrop').remove();
+        console.log("services reg.");
+        mensaje == "servicio registrado" ? this.listar_articulos_proveedor(this.dataCFDI_emisor_token) : null;
+        mensaje == "servicio registrado" ? this.listar_catalogo_general_prod_serv() : null;
+      }
+    );
   }
 
   listar_articulos_proveedor(token_cat_proveedores: any) {
@@ -2278,6 +2309,14 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   }
   
   //Punto de entrega o recepcion
+  getRespuestaRegistroEstablecimiento(){
+    this.relInterna.mensajeInsertEstablecimiento$.subscribe(
+      (mensaje:any) => {
+        mensaje == "establecimiento_registrado" ? this.recargaEstablecimientos() : null;
+      }
+    );
+  }
+
   tipoDireccionEntregas(event: any) {
     switch (event.value) {
       case 'proveedor':
@@ -2526,6 +2565,10 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   }
 
   registrarCompraCFDI_Pagar() {
+    this.compra_proceso_pago = true;
+  }
+
+  registrarCompraCFDI__Pagar() {
     this._comprServ.registraCompraPorCFDI(
       this.compra_fecha_contabilizacion,
       this.compra_fecha_vencimiento,

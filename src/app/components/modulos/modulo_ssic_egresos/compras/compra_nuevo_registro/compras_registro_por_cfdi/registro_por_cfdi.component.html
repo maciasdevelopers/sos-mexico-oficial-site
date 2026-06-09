@@ -275,6 +275,15 @@
                                         </p-tablist>
                                         <p-tabpanels>
                                           <p-tabpanel value="0">
+                                            <div class="col-12 row" style="display: flex;justify-content: end;padding-top: 0;padding-bottom: 0;">
+                                              <div style="width: max-content;padding: 0;">
+                                                <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
+                                                  <a class="btn btn_extend text-bg-success rounded-3" style="border-right: 2px white solid;" (click)="listar_articulos_proveedor(dataCFDI_emisor_token);">
+                                                    <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
+                                                  </a>
+                                                </div>
+                                              </div>
+                                            </div>
                                             <p-table #prdVincLista [value]="productosVincLista" dataKey="id" [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" responsiveLayout="stack"
                                               [globalFilterFields]="['token_articulo','num_lista','identificador','clasificacion','sat','clave','concepto']">
                                               <ng-template #caption>
@@ -330,6 +339,15 @@
                                             </p-table>
                                           </p-tabpanel>
                                           <p-tabpanel value="1">
+                                            <div class="col-12 row" style="display: flex;justify-content: end;padding-top: 0;padding-bottom: 0;">
+                                              <div style="width: max-content;padding: 0;">
+                                                <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
+                                                  <a class="btn btn_extend text-bg-success rounded-3" style="border-right: 2px white solid;" (click)="listar_catalogo_general_prod_serv();">
+                                                    <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
+                                                  </a>
+                                                </div>
+                                              </div>
+                                            </div>
                                             <p-table #prodServCatGral [value]="prodservCatGeneral" dataKey="listado" [resizableColumns]="true"
                                               [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" responsiveLayout="stack"
                                               [globalFilterFields]="['num_lista','token_articulo','identificador','clasificacion','sat','clave','concepto']"
@@ -2024,7 +2042,7 @@
               <label for="fechaTentativaSalidaCompra" class="activeInput">Fecha tentativa de salida</label>
               <input class="validate datepicker" id="fechaTentativaSalidaCompra" name="fechaTentativaSalidaCompra" type="date" (change)="select_fecha_tentativa_salida($event.target);">
             </div>
-            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-9 col-xxl-9 input-group">
+            <div class="col-12 input-group">
               <label for="lugar_salida_compra" class="activeInput">Lugar de salida</label>
               @for (provDir of dataEmisor; track $index) {
                 @if (provDir.nationality == 118) {
@@ -2055,8 +2073,18 @@
               <label for="fechaTentativaRecepcionCompra" class="activeInput">Fecha tentativa de recepci&oacute;n</label>
               <input class="validate datepicker" id="fechaTentativaRecepcionCompra" name="fechaTentativaRecepcionCompra" type="date" (change)="select_fecha_tentativa_recepcion($event.target);">
             </div>
-            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-9 col-xxl-9 input-group">
+            <div class="col-12 input-group">
               <label for="lugar_recepcion_compra" class="activeInput">Lugar de recepci&oacute;n</label>
+              <div class="col-12 row" style="display: flex;justify-content: start;width: max-content;padding: 0;">
+                <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
+                  <a class="btn btn_extend text-bg-success rounded-3" style="border-right: 2px white solid;" (click)="recargaEstablecimientos();">
+                    <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
+                  </a>
+                  <a class="btn btn_extend text-bg-success rounded-3" (click)="verEstablecimientoFormRegistro();">
+                    <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;Registrar establecimiento
+                  </a>
+                </div>
+              </div>
               <p-select [options]="arrayEstablecCompras" id="lugar_recepcion_compra" name="lugar_recepcion_compra" optionLabel="colonia_main" [filter]="true" 
                 filterBy="estab_alias,estab_ubicacion_pais,colonia_main,c_postal_mainmunicipio_main,estado_main,dir_completa,cod_postalext,pais_nombre" optionValue="token_establecimiento"
                 appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectCompraLugarRecepcion($event.value);">
@@ -2079,8 +2107,18 @@
               <label for="fechaTentativaRecepcionCompra" class="activeInput">Fecha tentativa de recepci&oacute;n</label>
               <input class="validate datepicker" id="fechaTentativaRecepcionCompra" name="fechaTentativaRecepcionCompra" type="date" (change)="select_fecha_tentativa_recepcion($event.target);">
             </div>
-            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6 input-group">
+            <div class="col-12 input-group" style="flex-direction: column;">
               <label for="lugar_recepcion_compra" class="activeInput">Lugar de recepci&oacute;n</label>
+              <div class="col-12 row" style="display: flex;justify-content: start;width: max-content;padding: 0;">
+                <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
+                  <a class="btn btn_extend text-bg-success rounded-3" style="border-right: 2px white solid;" (click)="recargaEstablecimientos();">
+                    <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
+                  </a>
+                  <a class="btn btn_extend text-bg-success rounded-3" (click)="verEstablecimientoFormRegistro();">
+                    <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;Registrar establecimiento
+                  </a>
+                </div>
+              </div>
               <p-select [options]="arrayEstablecCompras" id="lugar_recepcion_compra" name="lugar_recepcion_compra" optionLabel="colonia_main" [filter]="true" 
                 filterBy="estab_alias,estab_ubicacion_pais,colonia_main,c_postal_mainmunicipio_main,estado_main,dir_completa,cod_postalext,pais_nombre" optionValue="token_establecimiento"
                 appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectCompraLugarRecepcion($event.value);">
@@ -2091,6 +2129,7 @@
                   <div class="flex items-center gap-2"><div>{{"("+estab.estab_alias+") "+(estab.estab_ubicacion_pais == 'Mx' ? estab.colonia_main+' CP.'+estab.c_postal_main+', '+estab.municipio_main+', Estado: '+estab.estado_main : estab.dir_completa+', CP.'+estab.cod_postalext+', '+estab.pais_nombre)}}</div></div>
                 </ng-template>
               </p-select>
+              <!--<p-floatlabel class="w-full md:w-56"></p-floatlabel>-->
             </div>
           </div>
         }
@@ -2140,9 +2179,9 @@
   <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedCompra($event)" (onFileOver)="fileOverCompra($event)" (onFileLeave)="fileLeaveCompra($event)">
     <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector" style="display: flex;flex-wrap: wrap;flex-direction: column;align-items: center;align-content: center;justify-content: center;">
       {{'load_files' | translate}}
-      <button type="button btn_load_file" (click)="openFileSelector()" style="width: auto !important;height: 25px !important;color: #0782d0 !important;font-family: Arial, FontAwesome;background-color: transparent !important;border-radius: 25px;line-height: 20px;border: 1px solid;">
+      <a type="button btn_load_file" (click)="openFileSelector()" style="width: auto !important;height: 25px !important;color: #0782d0 !important;font-family: Arial, FontAwesome;background-color: transparent !important;border-radius: 25px;line-height: 20px;border: 1px solid;">
         {{'browse_files' | translate}}
-      </button>
+      </a>
     </ng-template>
   </ngx-file-drop>
 
@@ -2193,12 +2232,15 @@
         (click)="habilitaBtnRegistro && validateRegistraCompraCFDI('pagar');">
         <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;{{'sav_cam_pay' | translate}}
       </a>
-      <a class="btn btn_extend text-bg-success rounded-3" style="border-right: 2px white solid;"
+      <a class="btn btn_extend text-bg-success rounded-3" style="border-right: 2px white solid;" name="btnAltaCompra2" (click)="registrarCompraCFDI_Pagar();">
+        <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;{{'sav_cam_purchase_list' | translate}}
+      </a>
+      <!--<a class="btn btn_extend text-bg-success rounded-3" style="border-right: 2px white solid;"
         [ngClass]="!habilitaBtnRegistro ? 'disabled' : ''" [attr.disabled]="!habilitaBtnRegistro ? true : null"
         [attr.aria-disabled]="!habilitaBtnRegistro ? true : null" name="btnAltaCompra2"
         (click)="habilitaBtnRegistro && validateRegistraCompraCFDI('listado');">
         <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;{{'sav_cam_purchase_list' | translate}}
-      </a>
+      </a>-->
       <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBtnRegistro ? 'disabled' : ''"
         [attr.disabled]="!habilitaBtnRegistro ? true : null" [attr.aria-disabled]="!habilitaBtnRegistro ? true : null"
         name="btnAltaCompra1" (click)="habilitaBtnRegistro && validateRegistraCompraCFDI('registrando');">
@@ -2212,4 +2254,8 @@
   <div class="col-12 row">
     <app_orden_pago_para_compras></app_orden_pago_para_compras>
   </div>
+</p-dialog>
+
+<p-dialog header="Registro de establecimientos para compras" [(visible)]="compra_establecimientos_registro_modal" [attr.position]="'bottom'" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  <app-registro-establecimiento class="row"></app-registro-establecimiento>
 </p-dialog>
