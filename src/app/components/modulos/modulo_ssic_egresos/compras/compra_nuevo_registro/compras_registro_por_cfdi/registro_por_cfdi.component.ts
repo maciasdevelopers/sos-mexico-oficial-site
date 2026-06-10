@@ -197,6 +197,9 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   complem_cporte_merc_autot_atidveh: any;
   complem_cporte_merc_autot_seguros: any;
   complem_cporte_merc_autot_remolques: any;
+  complem_cporte_contenedor_maritimo: any;
+  complem_cporte_ferro_derechos_de_paso: any;
+  complem_cporte_ferro_carro: any;
 
   constructor(
     private sentinela: SentinelArkManager,
@@ -1369,12 +1372,12 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
           const nodoContenedorMar = raiz_marit.getNodesByName("cartaporte31:ContenedorM");
           nodoContenedorMar.forEach((contM:any) => {
             ContenedorMar.push({
-              TipoContenedor: contM.getAttribute("SubTipoRem") || "",
-              MatriculaContenedor: contM.getAttribute("SubTipoRem") || "",
-              NumPrecinto: contM.getAttribute("SubTipoRem") || "",
-              IdCCPRelacionado: contM.getAttribute("SubTipoRem") || "",
-              PlacaVMCCP: contM.getAttribute("SubTipoRem") || "",
-              FechaCertificacionCCP: contM.getAttribute("SubTipoRem") || "",
+              TipoContenedor: contM.getAttribute("TipoContenedor") || "",
+              MatriculaContenedor: contM.getAttribute("MatriculaContenedor") || "",
+              NumPrecinto: contM.getAttribute("NumPrecinto") || "",
+              IdCCPRelacionado: contM.getAttribute("IdCCPRelacionado") || "",
+              PlacaVMCCP: contM.getAttribute("PlacaVMCCP") || "",
+              FechaCertificacionCCP: contM.getAttribute("FechaCertificacionCCP") || "",
             });
           });
           
@@ -1543,6 +1546,20 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     this.complem_cporte_merc_autot_atidveh = null;
     this.complem_cporte_merc_autot_seguros = null;
     this.complem_cporte_merc_autot_remolques = this.complem_cporte_merc_autot_remolques === remolques ? null : remolques;
+  }
+
+  verTranspMarContenedorM(contenedor:any) {
+    this.complem_cporte_contenedor_maritimo = this.complem_cporte_contenedor_maritimo === contenedor ? null : contenedor;
+  }
+
+  verTranspFerroDerechosDePaso(DerechosDePaso:any) {
+    this.complem_cporte_ferro_derechos_de_paso = this.complem_cporte_ferro_derechos_de_paso === DerechosDePaso ? null : DerechosDePaso;
+  }
+  verTranspFerroCarro(Carro:any) {
+    this.complem_cporte_ferro_carro = this.complem_cporte_ferro_carro === Carro ? null : Carro;
+  }
+  verTranspCarroConten(Contenedor:any,ferroviario:any) {
+    ferroviario.ver_contenedor = ferroviario.ver_contenedor === Contenedor ? null : Contenedor;
   }
 
   comprobarVinculacionArticulos() {
@@ -2565,10 +2582,6 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
   }
 
   registrarCompraCFDI_Pagar() {
-    this.compra_proceso_pago = true;
-  }
-
-  registrarCompraCFDI__Pagar() {
     this._comprServ.registraCompraPorCFDI(
       this.compra_fecha_contabilizacion,
       this.compra_fecha_vencimiento,

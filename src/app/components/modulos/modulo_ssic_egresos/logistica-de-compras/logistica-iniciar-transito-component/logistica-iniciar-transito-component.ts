@@ -145,8 +145,10 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
       //impuestos //cfdi:Comprobante/cfdi:Impuestos
       dataCFDI_impuestos_retenidos_total: 0,
       dataCFDI_impuestos_retenidos_lista: [],
+      dataCFDI_concepto_retenciones: null,
       dataCFDI_impuestos_trasladados_total: 0,
       dataCFDI_impuestos_trasladados_lista: [],
+      dataCFDI_concepto_traslados: null,
       //cfdi:Comprobante//cfdi:Complemento//t:TimbreFiscalDigital
       //dataCFDIComplemento:any = [];
       dataCFDIComplemento_obj: {},
@@ -201,7 +203,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     // Al arrancar, inicializamos el formulario con el primer camión obligatorio
     //this.anadirTransporte();
     this.dataCFDIBuscarConcepto = ['num_lista', 'NoIdentificacion', 'ObjetoImp', 'ClaveProdServ', 'Cantidad', 'ClaveUnidad', 'Unidad', 'Descripcion', 'ValorUnitario', 'Descuento',
-      'Importe', 'TotalRetenciones', 'TotalTraslados', 'Subtotal', 'Impuestos', 'articulo_retenciones_modal', 'retenciones', 'expandedRowsRetenciones',
+      'Importe', 'TotalRetenciones', 'TotalTraslados', 'Subtotal', 'Impuestos', 'retenciones', 'expandedRowsRetenciones',
       'traslados', 'expandedRowsTraslados', 'traslados_llenados', 'articulo_homologado_iva',
       'articulo_homologado_registro_tipo', 'articulo_homologado_token', 'articulo_homologado_view',
       'articulo_homologado_nombre', 'articulo_homologado_logotipo', 'articulo_homologado_clasificacion', 'articulo_homologado_identificador', 'articulo_homologado_serie_bool',
@@ -624,7 +626,6 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
         Descuento: numeral(descuentoPartida).format('0.' + '0'.repeat(transporte.dataCFDI_comprobante_MoneDecimales)),
         Importe: numeral(parseFloat(cChild.getAttribute("Importe")) - parseFloat(descuentoPartida)).format('0.' + '0'.repeat(transporte.dataCFDI_comprobante_MoneDecimales)),
         TotalRetenciones: numeral(total_retenciones).format('0.' + '0'.repeat(transporte.dataCFDI_comprobante_MoneDecimales)),
-        articulo_retenciones_modal: false,
         retenciones: list_retenciones,
         TotalTraslados: numeral(total_traslados).format('0.' + '0'.repeat(transporte.dataCFDI_comprobante_MoneDecimales)),
         traslados: list_traslados,
@@ -999,12 +1000,12 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
           const nodoContenedorMar = raiz_marit.getNodesByName("cartaporte31:ContenedorM");
           nodoContenedorMar.forEach((contM:any) => {
             ContenedorMar.push({
-              TipoContenedor: contM.getAttribute("SubTipoRem") || "",
-              MatriculaContenedor: contM.getAttribute("SubTipoRem") || "",
-              NumPrecinto: contM.getAttribute("SubTipoRem") || "",
-              IdCCPRelacionado: contM.getAttribute("SubTipoRem") || "",
-              PlacaVMCCP: contM.getAttribute("SubTipoRem") || "",
-              FechaCertificacionCCP: contM.getAttribute("SubTipoRem") || "",
+              TipoContenedor: contM.getAttribute("TipoContenedor") || "",
+              MatriculaContenedor: contM.getAttribute("MatriculaContenedor") || "",
+              NumPrecinto: contM.getAttribute("NumPrecinto") || "",
+              IdCCPRelacionado: contM.getAttribute("IdCCPRelacionado") || "",
+              PlacaVMCCP: contM.getAttribute("PlacaVMCCP") || "",
+              FechaCertificacionCCP: contM.getAttribute("FechaCertificacionCCP") || "",
             });
           });
           
@@ -1143,18 +1144,14 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
           ubicaciones: list_ubicaciones,
           mercancias: list_mercancias,
           Autotransporte:autotransporte,
-          FiguraTransporte: list_figura_transporte,
           TransporteMaritimo: transporte_maritimo,
           TransporteAereo: transporte_aereo,
           TransporteFerroviario: transporte_ferroviario,
           PartesTransporte: partes_transporte,
+          FiguraTransporte: list_figura_transporte,
         };
       });
     });
-  }
-
-  verConceptoDireccion(ubica:any,transporte:any) {
-    transporte.ver_domi = transporte.ver_domi === ubica ? null : ubica;
   }
 
   verATIDVehConcepto(atidveh:any,transporte:any) {
@@ -1173,6 +1170,20 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     transporte.ver_atidveh = null;
     transporte.ver_seguros = null;
     transporte.ver_remolques = transporte.ver_remolques === remolques ? null : remolques;
+  }
+
+  verTranspMarContenedorM(contenedor:any,transporte:any) {
+    transporte.ver_contenedor_m = transporte.ver_contenedor_m === contenedor ? null : contenedor;
+  }
+
+  verTranspFerroDerechosDePaso(DerechosDePaso:any,transporte:any) {
+    transporte.ver_derechos_de_paso = transporte.ver_derechos_de_paso === DerechosDePaso ? null : DerechosDePaso;
+  }
+  verTranspFerroCarro(Carro:any,transporte:any) {
+    transporte.ver_carro = transporte.ver_carro === Carro ? null : Carro;
+  }
+  verTranspCarroConten(Contenedor:any,ferroviario:any) {
+    ferroviario.ver_contenedor = ferroviario.ver_contenedor === Contenedor ? null : Contenedor;
   }
 
   private disparaErrorLocal(objeto:any,mensaje:string,transporte:any) {
@@ -1210,7 +1221,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
   }
 
   verConceptoXMLRetenciones(row_cfdi_concept:any,transporte:any) {
-    row_cfdi_concept.articulo_retenciones_modal = !row_cfdi_concept.articulo_retenciones_modal ? true : false;
+    transporte.dataCFDI_concepto_retenciones = transporte.dataCFDI_concepto_retenciones === row_cfdi_concept ? null : row_cfdi_concept;
   }
 
   activaBotonTrasladosClass(row_cfdi_concept:any,transporte:any) {
@@ -1366,8 +1377,10 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
         //impuestos //cfdi:Comprobante/cfdi:Impuestos
         dataCFDI_impuestos_retenidos_total: 0,
         dataCFDI_impuestos_retenidos_lista: [],
+        dataCFDI_concepto_retenciones: null,
         dataCFDI_impuestos_trasladados_total: 0,
         dataCFDI_impuestos_trasladados_lista: [],
+        dataCFDI_concepto_traslados: null,
         //cfdi:Comprobante//cfdi:Complemento//t:TimbreFiscalDigital
         //dataCFDIComplemento:any = [];
         dataCFDIComplemento_obj: {},

@@ -193,3 +193,14 @@ p.spanButton span{
   border-color: transparent!important;
 }
 
+.btn_load_file{
+  width: auto !important;
+  height: 25px !important;
+  color: #0782d0 !important;
+  font-family: Arial, FontAwesome;
+  background-color: transparent !important;
+  border-radius: 25px!important;
+  line-height: 20px;
+  border: 1px solid;
+  padding: 5px !important;
+}

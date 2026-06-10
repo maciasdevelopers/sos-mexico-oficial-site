@@ -616,9 +616,9 @@
               <p-accordion-content>
                 <div class="col-12 row">
                   @for (last of dataCFDIComplemento_obj | keyvalue: keepOrder; track $index) {
-                    <div [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'explain explain_column' : 'col-12 col-sm-12 col-md-6 col-lg-3 col-xl-3 col-xxl-3 explain'">
+                    <div [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'explain explain_column' : 'col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain'">
                       <h6 class="title">{{ formatLabel($any(last.key)) }}</h6>
-                      <h6 class="content" [attr.style]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'text-align: justify;word-wrap: break-word;max-width: 100%;' : ''">{{ last.value }}</h6>
+                      <h6 class="content" [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'content_text_large' : ''">{{ last.value }}</h6>
                     </div>
                   }
                 </div>
@@ -663,8 +663,8 @@
         (onFileOver)="fileOverImpAsimilados($event)" (onFileLeave)="fileLeaveImpAsimilados($event)">
         <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector" style="display: flex;flex-wrap: wrap;flex-direction: column;align-items: center;align-content: center;justify-content: center;">
           {{'load_files' | translate}}
-          <a type="button btn_load_file" (click)="openFileSelector()" 
-            style="width: auto !important;height: 25px !important;color: #0782d0 !important;font-family: Arial, FontAwesome;background-color: transparent !important;border-radius: 25px;line-height: 20px;border: 1px solid;">
+          <a class="btn btn_load_file" type="button btn_load_file" (click)="openFileSelector()" 
+            style="color: #0782d0 !important;">
             {{'browse_files' | translate}}
           </a>
         </ng-template>

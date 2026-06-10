@@ -169,8 +169,8 @@
           (onFileOver)="fileOverImpNomina($event)" (onFileLeave)="fileLeaveImpNomina($event)">
           <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector" style="display: flex;flex-wrap: wrap;flex-direction: column;align-items: center;align-content: center;justify-content: center;">
             {{'load_files' | translate}}
-            <a type="button btn_load_file" (click)="openFileSelector()" 
-              style="width: auto !important;height: 25px !important;color: #0782d0 !important;font-family: Arial, FontAwesome;background-color: transparent !important;border-radius: 25px;line-height: 20px;border: 1px solid;">
+            <a class="btn btn_load_file" type="button btn_load_file" (click)="openFileSelector()" 
+              style="color: #0782d0 !important;">
               {{'browse_files' | translate}}
             </a>
           </ng-template>

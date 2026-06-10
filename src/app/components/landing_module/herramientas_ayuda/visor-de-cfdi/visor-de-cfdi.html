@@ -19,7 +19,7 @@
           @for (comp of dataCFDI_comprobante_obj | keyvalue: keepOrder; track $index) {
             <div [ngClass]="comp.key === 'sello' || comp.key === 'certificado' ? 'explain explain_column' : 'col-12 explain'">
               <h6 class="title">{{ formatLabel($any(comp.key)) }}</h6>
-              <h6 class="content" [attr.style]="comp.key === 'sello' || comp.key === 'certificado' ? 'text-align: justify;word-wrap: break-word;max-width: 100%;' : ''"> {{ comp.value }}</h6>
+              <h6 class="content" [ngClass]="comp.key === 'sello' || comp.key === 'certificado' ? 'content_text_large' : ''"> {{ comp.value }}</h6>
             </div>
           }
         </div>
@@ -354,9 +354,9 @@
         <div class="col-12">
           <div class="col-12 row">
             @for (last of dataCFDIComplemento_obj | keyvalue: keepOrder; track $index) {
-              <div [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'explain explain_column' : 'col-12 col-sm-12 col-md-6 col-lg-3 col-xl-3 col-xxl-3 explain'">
+              <div [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'explain explain_column' : 'col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain'">
                 <h6 class="title">{{ formatLabel($any(last.key)) }}</h6>
-                <h6 class="content" [attr.style]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'text-align: justify;word-wrap: break-word;max-width: 100%;' : ''">{{ last.value }}</h6>
+                <h6 class="content" [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'content_text_large' : ''">{{ last.value }}</h6>
               </div>
             }
           </div>

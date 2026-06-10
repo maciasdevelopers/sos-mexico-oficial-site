@@ -1495,9 +1495,9 @@
                     <p-accordion-content>
                       <div class="col-12 row">
                         @for (last of dataCFDIComplemento_obj | keyvalue: keepOrder; track $index) {
-                          <div [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'explain explain_column' : 'col-12 col-sm-12 col-md-6 col-lg-3 col-xl-3 col-xxl-3 explain'">
+                          <div [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'explain explain_column' : 'col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain'">
                             <h6 class="title">{{ formatLabel($any(last.key)) }}</h6>
-                            <h6 class="content" [attr.style]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'text-align: justify;word-wrap: break-word;max-width: 100%;' : ''">{{ last.value }}</h6>
+                            <h6 class="content" [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'content_text_large' : ''">{{ last.value }}</h6>
                           </div>
                         }
                       </div>
@@ -1511,8 +1511,17 @@
                     <p-accordion-content>
                       <div class="col-12 row">
                         @for (cporte of dataCFDIComplemento_carta_porte_obj | keyvalue: keepOrder; track $index) {
-                          @if (cporte.key != 'ubicaciones' && cporte.key != 'mercancias' && cporte.key != 'Autotransporte' && cporte.key != 'FiguraTransporte') {
-                            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                          @if (
+                            cporte.key != 'ubicaciones' && 
+                            cporte.key != 'mercancias' && 
+                            cporte.key != 'Autotransporte' && 
+                            cporte.key != 'TransporteMaritimo' && 
+                            cporte.key != 'TransporteAereo' && 
+                            cporte.key != 'TransporteFerroviario' && 
+                            cporte.key != 'PartesTransporte' && 
+                            cporte.key != 'FiguraTransporte'
+                          ) {
+                            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain" style="margin: 0!important;">
                               <h6 class="title">{{ formatLabel($any(cporte.key)) }}</h6>
                               <h6 class="content">{{ cporte.value }}</h6>
                             </div>
@@ -1523,7 +1532,7 @@
                               <h6 class="title">Ubicaciones</h6>
                             </div>
                             <p-table #conceptUbicaciones [value]="$any(cporte.value)" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
-                              [globalFilterFields]="['TipoUbicacion','RFCRemitenteDestinatario','NombreRemitenteDestinatario','FechaHoraSalidaLlegada','DistanciaRecorrida']">
+                              [globalFilterFields]="['TipoUbicacion','Calle','NumeroExterior','NumeroInterior','Colonia','Localidad','Referencia','Municipio','Estado','Pais','CodigoPostal','RFCRemitenteDestinatario','NombreRemitenteDestinatario','FechaHoraSalidaLlegada','DistanciaRecorrida']">
                               <ng-template #caption>
                                 <div class="flex">
                                   <p-iconfield iconPosition="left" class="ml-auto">
@@ -1534,8 +1543,17 @@
                               </ng-template>
                               <ng-template #header>
                                 <tr>
-                                  <th class="ultimo"></th>
                                   <th pSortableColumn="TipoUbicacion">TipoUbicacion&nbsp;<p-sortIcon field="TipoUbicacion" /></th>
+                                  <th pSortableColumn="Calle">Calle&nbsp;<p-sortIcon field="Calle" /></th>
+                                  <th pSortableColumn="NumeroExterior">NumeroExterior&nbsp;<p-sortIcon field="NumeroExterior" /></th>
+                                  <th pSortableColumn="NumeroInterior">NumeroInterior&nbsp;<p-sortIcon field="NumeroInterior" /></th>
+                                  <th pSortableColumn="Colonia">Colonia&nbsp;<p-sortIcon field="Colonia" /></th>
+                                  <th pSortableColumn="Localidad">Localidad&nbsp;<p-sortIcon field="Localidad" /></th>
+                                  <th pSortableColumn="Referencia">Referencia&nbsp;<p-sortIcon field="Referencia" /></th>
+                                  <th pSortableColumn="Municipio">Municipio&nbsp;<p-sortIcon field="Municipio" /></th>
+                                  <th pSortableColumn="Estado">Estado&nbsp;<p-sortIcon field="Estado" /></th>
+                                  <th pSortableColumn="Pais">Pais&nbsp;<p-sortIcon field="Pais" /></th>
+                                  <th pSortableColumn="CodigoPostal">CodigoPostal&nbsp;<p-sortIcon field="CodigoPostal" /></th>
                                   <th pSortableColumn="RFCRemitenteDestinatario">RFCRemitenteDestinatario&nbsp;<p-sortIcon field="RFCRemitenteDestinatario" /></th>
                                   <th pSortableColumn="NombreRemitenteDestinatario">NombreRemitenteDestinatario&nbsp;<p-sortIcon field="NombreRemitenteDestinatario" /></th>
                                   <th pSortableColumn="FechaHoraSalidaLlegada">FechaHoraSalidaLlegada&nbsp;<p-sortIcon field="FechaHoraSalidaLlegada" /></th>
@@ -1544,107 +1562,21 @@
                               </ng-template>
                               <ng-template #body let-ubica>
                                 <tr>
-                                  <td class="ultimo">
-                                    <a class="btn bg-blue-600" (click)="verConceptoDireccion(ubica);">
-                                      <i class="fa-solid fa-eye" style="color: white!important;"></i>
-                                    </a>
-                                  </td>
                                   <td>{{ubica.TipoUbicacion}}</td>
+                                  <td>{{ubica.Calle}}</td>
+                                  <td>{{ubica.NumeroExterior}}</td>
+                                  <td>{{ubica.NumeroInterior}}</td>
+                                  <td>{{ubica.Colonia}}</td>
+                                  <td>{{ubica.Localidad}}</td>
+                                  <td>{{ubica.Referencia}}</td>
+                                  <td>{{ubica.Municipio}}</td>
+                                  <td>{{ubica.Estado}}</td>
+                                  <td>{{ubica.Pais}}</td>
+                                  <td>{{ubica.CodigoPostal}}</td>
                                   <td>{{ubica.RFCRemitenteDestinatario}}</td>
                                   <td>{{ubica.NombreRemitenteDestinatario}}</td>
                                   <td>{{ubica.FechaHoraSalidaLlegada}}</td>
                                   <td>{{ubica.DistanciaRecorrida}}</td>
-                                </tr>
-                                <tr *ngIf="ubica === complem_cporte_ubica_domi">
-                                  <td colspan="6">
-                                    <div class="col-12 row">
-                                      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                        <h6 class="title">Calle</h6>
-                                        <h6 class="content">{{ ubica.Calle }}</h6>
-                                      </div>
-                                      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                        <h6 class="title">NumeroExterior</h6>
-                                        <h6 class="content">{{ ubica.NumeroExterior }}</h6>
-                                      </div>
-                                      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                        <h6 class="title">NumeroInterior</h6>
-                                        <h6 class="content">{{ ubica.NumeroInterior }}</h6>
-                                      </div>
-                                      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                        <h6 class="title">Colonia</h6>
-                                        <h6 class="content">{{ ubica.Colonia }}</h6>
-                                      </div>
-                                      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                        <h6 class="title">Localidad</h6>
-                                        <h6 class="content">{{ ubica.Localidad }}</h6>
-                                      </div>
-                                      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                        <h6 class="title">Referencia</h6>
-                                        <h6 class="content">{{ ubica.Referencia }}</h6>
-                                      </div>
-                                      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                        <h6 class="title">Municipio</h6>
-                                        <h6 class="content">{{ ubica.Municipio }}</h6>
-                                      </div>
-                                      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                        <h6 class="title">Estado</h6>
-                                        <h6 class="content">{{ ubica.Estado }}</h6>
-                                      </div>
-                                      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                        <h6 class="title">Pais</h6>
-                                        <h6 class="content">{{ ubica.Pais }}</h6>
-                                      </div>
-                                      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                        <h6 class="title">CodigoPostal</h6>
-                                        <h6 class="content">{{ ubica.CodigoPostal }}</h6>
-                                      </div>
-                                    </div>
-                                    <p-table #impTrasList [value]="ubica.Domicilio" dataKey="id" [resizableColumns]="true" [paginator]="true"
-                                      [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" responsiveLayout="stack"
-                                      [globalFilterFields]="['Calle','Colonia','Localidad','Municipio','Estado','Pais','CodigoPostal']">
-                                      <ng-template #caption>
-                                        <div class="flex">
-                                          <p-iconfield iconPosition="left" class="ml-auto">
-                                            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                                            <input pInputText type="text" (input)="impTrasList.filterGlobal($event.target.value, 'contains')"
-                                              placeholder="{{'bus_car' | translate}}" />
-                                          </p-iconfield>
-                                        </div>
-                                      </ng-template>
-                                      <ng-template #header>
-                                        <tr>
-                                          <th style="width: 100px" pSortableColumn="Calle">Calle&nbsp;<p-sortIcon field="Calle" /></th>
-                                          <th style="width: 100px" pSortableColumn="Colonia">Colonia&nbsp;<p-sortIcon field="Colonia" /></th>
-                                          <th style="width: 120px" pSortableColumn="Localidad">Localidad&nbsp;<p-sortIcon field="Localidad" /></th>
-                                          <th style="width: 120px" pSortableColumn="Municipio">Municipio&nbsp;<p-sortIcon field="Municipio" /></th>
-                                          <th style="width: 100px" pSortableColumn="Estado">Estado&nbsp;<p-sortIcon field="Estado" /></th>
-                                          <th style="width: 120px" pSortableColumn="Pais">Pais&nbsp;<p-sortIcon field="Pais" /></th>
-                                          <th style="width: 100px" pSortableColumn="CodigoPostal">CodigoPostal&nbsp;<p-sortIcon field="CodigoPostal" /></th>
-                                        </tr>
-                                      </ng-template>
-                                      <ng-template #body let-domi let-i="rowIndex">
-                                        <tr>
-                                          <td>{{domi.Calle}}</td>
-                                          <td>{{domi.Colonia}}</td>
-                                          <td>{{domi.Localidad}}</td>
-                                          <td>{{domi.Municipio}}</td>
-                                          <td>{{domi.Estado}}</td>
-                                          <td>{{domi.Pais}}</td>
-                                          <td>{{domi.CodigoPostal}}</td>
-                                        </tr>
-                                      </ng-template>
-                                      <ng-template pTemplate="emptymessage">
-                                        <tr>
-                                          <td colspan="5" class="text-center py-4">
-                                            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                                            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                                              {{'no_rows' | translate}}
-                                            </p>
-                                          </td>
-                                        </tr>
-                                      </ng-template>
-                                    </p-table>
-                                  </td>
                                 </tr>
                               </ng-template>
                               <ng-template pTemplate="emptymessage">
@@ -1666,19 +1598,17 @@
                             </div>
                             @let datosMercancia = $any(cporte.value);
                             @for (merc of datosMercancia; track $index) {
-                              <div class="col-12 row">
-                                <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin: 0!important;">
-                                  <h6 class="title">Peso Bruto Total</h6>
-                                  <h6 class="content">{{ merc.PesoBrutoTotal }}</h6>
-                                </div>
-                                <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin: 0!important;">
-                                  <h6 class="title">Unidad Peso</h6>
-                                  <h6 class="content">{{ merc.UnidadPeso }}</h6>
-                                </div>
-                                <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin: 0!important;">
-                                  <h6 class="title">Núm. Total Mercancías</h6>
-                                  <h6 class="content">{{ merc.NumTotalMercancias }}</h6>
-                                </div>
+                              <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                                <h6 class="title">Peso Bruto Total</h6>
+                                <h6 class="content">{{ merc.PesoBrutoTotal }}</h6>
+                              </div>
+                              <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                                <h6 class="title">Unidad Peso</h6>
+                                <h6 class="content">{{ merc.UnidadPeso }}</h6>
+                              </div>
+                              <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                                <h6 class="title">Núm. Total Mercancías</h6>
+                                <h6 class="content">{{ merc.NumTotalMercancias }}</h6>
                               </div>
                               <p-table #conceptMercancia [value]="merc.Mercancia" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
                                 [globalFilterFields]="['BienesTransp','Descripcion','Cantidad','ClaveUnidad','PesoEnKg']">
@@ -1721,7 +1651,6 @@
                               </p-table>
                             }
                           }
-
                           @if (cporte.key == 'Autotransporte') {
                             <p-divider/>
                             <div class="col-12 explain">
@@ -1740,15 +1669,17 @@
                               </ng-template>
                               <ng-template #header>
                                 <tr>
-                                  <th class="ultimo"></th>
-                                  <th class="ultimo"></th>
-                                  <th class="ultimo"></th>
                                   <th pSortableColumn="PermSCT">PermSCT&nbsp;<p-sortIcon field="PermSCT" /></th>
                                   <th pSortableColumn="NumPermisoSCT">NumPermisoSCT&nbsp;<p-sortIcon field="NumPermisoSCT" /></th>
+                                  <th class="ultimo"></th>
+                                  <th class="ultimo"></th>
+                                  <th class="ultimo"></th>
                                 </tr>
                               </ng-template>
                               <ng-template #body let-transpAuto>
                                 <tr>
+                                  <td>{{transpAuto.PermSCT}}</td>
+                                  <td>{{transpAuto.NumPermisoSCT}}</td>
                                   <td class="ultimo">
                                     <a class="btn btn_extend bg-blue-600" (click)="verATIDVehConcepto(transpAuto);">
                                       <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;Identificaci&oacute;n Vehicular
@@ -1764,124 +1695,570 @@
                                       <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;Remolques
                                     </a>
                                   </td>
-                                  <td>{{transpAuto.PermSCT}}</td>
-                                  <td>{{transpAuto.NumPermisoSCT}}</td>
                                 </tr>
-                                <tr *ngIf="transpAuto === complem_cporte_merc_autot_atidveh">
-                                  <td colspan="5">
-                                    <div class="col-12 row">
-                                      @if (transpAuto.ConfigVehicular) {
-                                        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                          <h6 class="title">ConfigVehicular</h6>
-                                          <h6 class="content">{{ transpAuto.ConfigVehicular }}</h6>
-                                        </div>
-                                      }
-                                      @if (transpAuto.PesoBrutoVehicular) {
-                                        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                          <h6 class="title">PesoBrutoVehicular</h6>
-                                          <h6 class="content">{{ transpAuto.PesoBrutoVehicular }}</h6>
-                                        </div>
-                                      }
-                                      @if (transpAuto.PlacaVM) {
-                                        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                          <h6 class="title">PlacaVM</h6>
-                                          <h6 class="content">{{ transpAuto.PlacaVM }}</h6>
-                                        </div>
-                                      }
-                                      @if (transpAuto.AnioModeloVM) {
-                                        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                          <h6 class="title">AnioModeloVM</h6>
-                                          <h6 class="content">{{ transpAuto.AnioModeloVM }}</h6>
-                                        </div>
-                                      }
-                                    </div>
+                                @if (transpAuto === complem_cporte_merc_autot_atidveh) {
+                                  <tr>
+                                    <td colspan="5">
+                                      <div class="col-12 row">
+                                        @if (transpAuto.ConfigVehicular) {
+                                          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                            <h6 class="title">ConfigVehicular</h6>
+                                            <h6 class="content">{{ transpAuto.ConfigVehicular }}</h6>
+                                          </div>
+                                        }
+                                        @if (transpAuto.PesoBrutoVehicular) {
+                                          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                            <h6 class="title">PesoBrutoVehicular</h6>
+                                            <h6 class="content">{{ transpAuto.PesoBrutoVehicular }}</h6>
+                                          </div>
+                                        }
+                                        @if (transpAuto.PlacaVM) {
+                                          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                            <h6 class="title">PlacaVM</h6>
+                                            <h6 class="content">{{ transpAuto.PlacaVM }}</h6>
+                                          </div>
+                                        }
+                                        @if (transpAuto.AnioModeloVM) {
+                                          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                            <h6 class="title">AnioModeloVM</h6>
+                                            <h6 class="content">{{ transpAuto.AnioModeloVM }}</h6>
+                                          </div>
+                                        }
+                                      </div>
+                                    </td>
+                                  </tr>
+                                }
+                                @if (transpAuto === complem_cporte_merc_autot_seguros) {
+                                  <tr>
+                                    <td colspan="5">
+                                      <div class="col-12 row">
+                                        @if (transpAuto.AseguraRespCivil) {
+                                          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                            <h6 class="title">AseguraRespCivil</h6>
+                                            <h6 class="content">{{ transpAuto.AseguraRespCivil }}</h6>
+                                          </div>
+                                        }
+                                        @if (transpAuto.PolizaRespCivil) {
+                                          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                            <h6 class="title">PolizaRespCivil</h6>
+                                            <h6 class="content">{{ transpAuto.PolizaRespCivil }}</h6>
+                                          </div>
+                                        }
+                                        @if (transpAuto.AseguraMedAmbiente) {
+                                          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                            <h6 class="title">AseguraMedAmbiente</h6>
+                                            <h6 class="content">{{ transpAuto.AseguraMedAmbiente }}</h6>
+                                          </div>
+                                        }
+                                        @if (transpAuto.PolizaMedAmbiente) {
+                                          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                            <h6 class="title">PolizaMedAmbiente</h6>
+                                            <h6 class="content">{{ transpAuto.PolizaMedAmbiente }}</h6>
+                                          </div>
+                                        }
+                                        @if (transpAuto.AseguraCarga) {
+                                          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                            <h6 class="title">AseguraCarga</h6>
+                                            <h6 class="content">{{ transpAuto.AseguraCarga }}</h6>
+                                          </div>
+                                        }
+                                        @if (transpAuto.PolizaCarga) {
+                                          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                            <h6 class="title">PolizaCarga</h6>
+                                            <h6 class="content">{{ transpAuto.PolizaCarga }}</h6>
+                                          </div>
+                                        }
+                                        @if (transpAuto.PrimaSeguro) {
+                                          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                            <h6 class="title">PrimaSeguro</h6>
+                                            <h6 class="content">{{ transpAuto.PrimaSeguro }}</h6>
+                                          </div>
+                                        }
+                                      </div>
+                                    </td>
+                                  </tr>
+                                }
+                                @if (transpAuto === complem_cporte_merc_autot_remolques) {
+                                  <tr>
+                                    <td colspan="5">
+                                      <p-table #impTrasList [value]="transpAuto.Remolques" dataKey="id" [resizableColumns]="true" [paginator]="true"
+                                        [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" responsiveLayout="stack"
+                                        [globalFilterFields]="['SubTipoRem','Placa']">
+                                        <ng-template #caption>
+                                          <div class="flex">
+                                            <p-iconfield iconPosition="left" class="ml-auto">
+                                              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                              <input pInputText type="text" (input)="impTrasList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                                            </p-iconfield>
+                                          </div>
+                                        </ng-template>
+                                        <ng-template #header>
+                                          <tr>
+                                            <th style="width: 100px" pSortableColumn="SubTipoRem">SubTipoRem&nbsp;<p-sortIcon field="SubTipoRem" /></th>
+                                            <th style="width: 120px" pSortableColumn="Placa">Placa&nbsp;<p-sortIcon field="Placa" /></th>
+                                          </tr>
+                                        </ng-template>
+                                        <ng-template #body let-remque let-i="rowIndex">
+                                          <tr>
+                                            <td>{{remque.SubTipoRem}}</td>
+                                            <td>{{remque.Placa}}</td>
+                                          </tr>
+                                        </ng-template>
+                                        <ng-template pTemplate="emptymessage">
+                                          <tr>
+                                            <td colspan="2" class="text-center py-4">
+                                              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                                {{'no_rows' | translate}}
+                                              </p>
+                                            </td>
+                                          </tr>
+                                        </ng-template>
+                                      </p-table>
+                                    </td>
+                                  </tr>
+                                }
+                              </ng-template>
+                              <ng-template pTemplate="emptymessage">
+                                <tr>
+                                  <td colspan="2" class="text-center py-4">
+                                    <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                    <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                      {{'no_rows' | translate}}
+                                    </p>
                                   </td>
                                 </tr>
-                                <tr *ngIf="transpAuto === complem_cporte_merc_autot_seguros">
-                                  <td colspan="5">
-                                    <div class="col-12 row">
-                                      @if (transpAuto.AseguraRespCivil) {
-                                        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                          <h6 class="title">AseguraRespCivil</h6>
-                                          <h6 class="content">{{ transpAuto.AseguraRespCivil }}</h6>
-                                        </div>
-                                      }
-                                      @if (transpAuto.PolizaRespCivil) {
-                                        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                          <h6 class="title">PolizaRespCivil</h6>
-                                          <h6 class="content">{{ transpAuto.PolizaRespCivil }}</h6>
-                                        </div>
-                                      }
-                                      @if (transpAuto.AseguraMedAmbiente) {
-                                        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                          <h6 class="title">AseguraMedAmbiente</h6>
-                                          <h6 class="content">{{ transpAuto.AseguraMedAmbiente }}</h6>
-                                        </div>
-                                      }
-                                      @if (transpAuto.PolizaMedAmbiente) {
-                                        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                          <h6 class="title">PolizaMedAmbiente</h6>
-                                          <h6 class="content">{{ transpAuto.PolizaMedAmbiente }}</h6>
-                                        </div>
-                                      }
-                                      @if (transpAuto.AseguraCarga) {
-                                        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                          <h6 class="title">AseguraCarga</h6>
-                                          <h6 class="content">{{ transpAuto.AseguraCarga }}</h6>
-                                        </div>
-                                      }
-                                      @if (transpAuto.PolizaCarga) {
-                                        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                          <h6 class="title">PolizaCarga</h6>
-                                          <h6 class="content">{{ transpAuto.PolizaCarga }}</h6>
-                                        </div>
-                                      }
-                                      @if (transpAuto.PrimaSeguro) {
-                                        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-                                          <h6 class="title">PrimaSeguro</h6>
-                                          <h6 class="content">{{ transpAuto.PrimaSeguro }}</h6>
-                                        </div>
-                                      }
-                                    </div>
+                              </ng-template>
+                            </p-table>
+                          }
+                          @if (cporte.key == 'TransporteMaritimo') {
+                            <p-divider/>
+                            <div class="col-12 explain">
+                              <h6 class="title">Transporte Maritimo</h6>
+                            </div>
+                            @let datosTransporteMaritimo = $any(cporte.value);
+                            <p-table #conceptTranspMar [value]="datosTransporteMaritimo" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
+                              [globalFilterFields]="[
+                                'PermSCT',
+                                'NumPermisoSCT',
+                                'NombreAseg',
+                                'NumPolizaSeguro',
+                                'TipoEmbarcacion',
+                                'Matricula',
+                                'NumeroOMI',
+                                'AnioEmbarcacion',
+                                'NombreEmbarc',
+                                'NacionalidadEmbarc',
+                                'UnidadesDeArqBruto',
+                                'TipoCarga',
+                                'Eslora',
+                                'Manga',
+                                'Calado',
+                                'Puntal',
+                                'LineaNaviera',
+                                'NombreAgenteNaviero',
+                                'NumAutorizacionNaviero',
+                                'NumViaje',
+                                'NumConocEmbarc',
+                                'PermisoTempNavegacion'
+                              ]">
+                              <ng-template #caption>
+                                <div class="flex">
+                                  <p-iconfield iconPosition="left" class="ml-auto">
+                                    <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                    <input pInputText type="text" (input)="conceptTranspMar.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                                  </p-iconfield>
+                                </div>
+                              </ng-template>
+                              <ng-template #header>
+                                <tr>
+                                  <th class="ultimo"></th>
+                                  <th pSortableColumn="PermSCT">PermSCT&nbsp;<p-sortIcon field="PermSCT" /></th>
+                                  <th pSortableColumn="NumPermisoSCT">NumPermisoSCT&nbsp;<p-sortIcon field="NumPermisoSCT" /></th>
+                                  <th pSortableColumn="NombreAseg">NombreAseg&nbsp;<p-sortIcon field="NombreAseg" /></th>
+                                  <th pSortableColumn="NumPolizaSeguro">NumPolizaSeguro&nbsp;<p-sortIcon field="NumPolizaSeguro" /></th>
+                                  <th pSortableColumn="TipoEmbarcacion">TipoEmbarcacion&nbsp;<p-sortIcon field="TipoEmbarcacion" /></th>
+                                  <th pSortableColumn="Matricula">Matricula&nbsp;<p-sortIcon field="Matricula" /></th>
+                                  <th pSortableColumn="NumeroOMI">NumeroOMI&nbsp;<p-sortIcon field="NumeroOMI" /></th>
+                                  <th pSortableColumn="AnioEmbarcacion">AnioEmbarcacion&nbsp;<p-sortIcon field="AnioEmbarcacion" /></th>
+                                  <th pSortableColumn="NombreEmbarc">NombreEmbarc&nbsp;<p-sortIcon field="NombreEmbarc" /></th>
+                                  <th pSortableColumn="NacionalidadEmbarc">NacionalidadEmbarc&nbsp;<p-sortIcon field="NacionalidadEmbarc" /></th>
+                                  <th pSortableColumn="UnidadesDeArqBruto">UnidadesDeArqBruto&nbsp;<p-sortIcon field="UnidadesDeArqBruto" /></th>
+                                  <th pSortableColumn="TipoCarga">TipoCarga&nbsp;<p-sortIcon field="TipoCarga" /></th>
+                                  <th pSortableColumn="Eslora">Eslora&nbsp;<p-sortIcon field="Eslora" /></th>
+                                  <th pSortableColumn="Manga">Manga&nbsp;<p-sortIcon field="Manga" /></th>
+                                  <th pSortableColumn="Calado">Calado&nbsp;<p-sortIcon field="Calado" /></th>
+                                  <th pSortableColumn="Puntal">Puntal&nbsp;<p-sortIcon field="Puntal" /></th>
+                                  <th pSortableColumn="LineaNaviera">LineaNaviera&nbsp;<p-sortIcon field="LineaNaviera" /></th>
+                                  <th pSortableColumn="NombreAgenteNaviero">NombreAgenteNaviero&nbsp;<p-sortIcon field="NombreAgenteNaviero" /></th>
+                                  <th pSortableColumn="NumAutorizacionNaviero">NumAutorizacionNaviero&nbsp;<p-sortIcon field="NumAutorizacionNaviero" /></th>
+                                  <th pSortableColumn="NumViaje">NumViaje&nbsp;<p-sortIcon field="NumViaje" /></th>
+                                  <th pSortableColumn="NumConocEmbarc">NumConocEmbarc&nbsp;<p-sortIcon field="NumConocEmbarc" /></th>
+                                  <th pSortableColumn="PermisoTempNavegacion">PermisoTempNavegacion&nbsp;<p-sortIcon field="PermisoTempNavegacion" /></th>
+                                </tr>
+                              </ng-template>
+                              <ng-template #body let-mariTimo>
+                                <tr>
+                                  <td class="ultimo">
+                                    <a class="btn btn_extend bg-blue-600" (click)="verTranspMarContenedorM(mariTimo);">
+                                      <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;Contenedor
+                                    </a>
+                                  </td>
+                                  <td>{{mariTimo.PermSCT}}</td>
+                                  <td>{{mariTimo.NumPermisoSCT}}</td>
+                                  <td>{{mariTimo.NombreAseg}}</td>
+                                  <td>{{mariTimo.NumPolizaSeguro}}</td>
+                                  <td>{{mariTimo.TipoEmbarcacion}}</td>
+                                  <td>{{mariTimo.Matricula}}</td>
+                                  <td>{{mariTimo.NumeroOMI}}</td>
+                                  <td>{{mariTimo.AnioEmbarcacion}}</td>
+                                  <td>{{mariTimo.NombreEmbarc}}</td>
+                                  <td>{{mariTimo.NacionalidadEmbarc}}</td>
+                                  <td>{{mariTimo.UnidadesDeArqBruto}}</td>
+                                  <td>{{mariTimo.TipoCarga}}</td>
+                                  <td>{{mariTimo.Eslora}}</td>
+                                  <td>{{mariTimo.Manga}}</td>
+                                  <td>{{mariTimo.Calado}}</td>
+                                  <td>{{mariTimo.Puntal}}</td>
+                                  <td>{{mariTimo.LineaNaviera}}</td>
+                                  <td>{{mariTimo.NombreAgenteNaviero}}</td>
+                                  <td>{{mariTimo.NumAutorizacionNaviero}}</td>
+                                  <td>{{mariTimo.NumViaje}}</td>
+                                  <td>{{mariTimo.NumConocEmbarc}}</td>
+                                  <td>{{mariTimo.PermisoTempNavegacion}}</td>
+                                </tr>
+                                @if (mariTimo === complem_cporte_contenedor_maritimo) {
+                                  <tr>
+                                    <td colspan="5">
+                                      <p-table #marContenedorM [value]="mariTimo.ContenedorM" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
+                                        [globalFilterFields]="['TipoContenedor','MatriculaContenedor','NumPrecinto','IdCCPRelacionado','PlacaVMCCP','FechaCertificacionCCP']">
+                                        <ng-template #caption>
+                                          <div class="flex">
+                                            <p-iconfield iconPosition="left" class="ml-auto">
+                                              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                              <input pInputText type="text" (input)="marContenedorM.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                                            </p-iconfield>
+                                          </div>
+                                        </ng-template>
+                                        <ng-template #header>
+                                          <tr>
+                                            <th pSortableColumn="TipoContenedor">TipoContenedor&nbsp;<p-sortIcon field="TipoContenedor" /></th>
+                                            <th pSortableColumn="MatriculaContenedor">MatriculaContenedor&nbsp;<p-sortIcon field="MatriculaContenedor" /></th>
+                                            <th pSortableColumn="NumPrecinto">NumPrecinto&nbsp;<p-sortIcon field="NumPrecinto" /></th>
+                                            <th pSortableColumn="IdCCPRelacionado">IdCCPRelacionado&nbsp;<p-sortIcon field="IdCCPRelacionado" /></th>
+                                            <th pSortableColumn="PlacaVMCCP">PlacaVMCCP&nbsp;<p-sortIcon field="PlacaVMCCP" /></th>
+                                            <th pSortableColumn="FechaCertificacionCCP">FechaCertificacionCCP&nbsp;<p-sortIcon field="FechaCertificacionCCP" /></th>
+                                          </tr>
+                                        </ng-template>
+                                        <ng-template #body let-mariTimo>
+                                          <tr>
+                                            <td>{{mariTimo.TipoContenedor}}</td>
+                                            <td>{{mariTimo.MatriculaContenedor}}</td>
+                                            <td>{{mariTimo.NumPrecinto}}</td>
+                                            <td>{{mariTimo.IdCCPRelacionado}}</td>
+                                            <td>{{mariTimo.PlacaVMCCP}}</td>
+                                            <td>{{mariTimo.FechaCertificacionCCP}}</td>
+                                          </tr>
+                                        </ng-template>
+                                        <ng-template pTemplate="emptymessage">
+                                          <tr>
+                                            <td colspan="6" class="text-center py-4">
+                                              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                                {{'no_rows' | translate}}
+                                              </p>
+                                            </td>
+                                          </tr>
+                                        </ng-template>
+                                      </p-table>
+                                    </td>
+                                  </tr>
+                                }
+                              </ng-template>
+                              <ng-template pTemplate="emptymessage">
+                                <tr>
+                                  <td colspan="23" class="text-center py-4">
+                                    <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                    <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                      {{'no_rows' | translate}}
+                                    </p>
                                   </td>
                                 </tr>
-                                <tr *ngIf="transpAuto === complem_cporte_merc_autot_remolques">
-                                  <td colspan="5">
-                                    <p-table #impTrasList [value]="transpAuto.Remolques" dataKey="id" [resizableColumns]="true" [paginator]="true"
-                                      [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" responsiveLayout="stack"
-                                      [globalFilterFields]="['SubTipoRem','Placa']">
-                                      <ng-template #caption>
-                                        <div class="flex">
-                                          <p-iconfield iconPosition="left" class="ml-auto">
-                                            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                                            <input pInputText type="text" (input)="impTrasList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
-                                          </p-iconfield>
-                                        </div>
-                                      </ng-template>
-                                      <ng-template #header>
-                                        <tr>
-                                          <th style="width: 100px" pSortableColumn="SubTipoRem">SubTipoRem&nbsp;<p-sortIcon field="SubTipoRem" /></th>
-                                          <th style="width: 120px" pSortableColumn="Placa">Placa&nbsp;<p-sortIcon field="Placa" /></th>
-                                        </tr>
-                                      </ng-template>
-                                      <ng-template #body let-remque let-i="rowIndex">
-                                        <tr>
-                                          <td>{{remque.SubTipoRem}}</td>
-                                          <td>{{remque.Placa}}</td>
-                                        </tr>
-                                      </ng-template>
-                                      <ng-template pTemplate="emptymessage">
-                                        <tr>
-                                          <td colspan="2" class="text-center py-4">
-                                            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                                            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                                              {{'no_rows' | translate}}
-                                            </p>
-                                          </td>
-                                        </tr>
-                                      </ng-template>
-                                    </p-table>
+                              </ng-template>
+                            </p-table>
+                          }
+                          @if (cporte.key == 'TransporteAereo') {
+                            <p-divider/>
+                            <div class="col-12 explain">
+                              <h6 class="title">Transporte Aereo</h6>
+                            </div>
+                            @let datosTransporteAereo = $any(cporte.value);
+                            <p-table #conceptTranspAereo [value]="datosTransporteAereo" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
+                              [globalFilterFields]="['PermSCT','NumPermisoSCT','MatriculaAeronave','NombreAseg','NumPolizaSeguro','NumeroGuia','LugarContrato','CodigoTransportista','RFCEmbarcador','NumRegIdTribEmbarc','ResidenciaFiscalEmbarc','NombreEmbarcador']">
+                              <ng-template #caption>
+                                <div class="flex">
+                                  <p-iconfield iconPosition="left" class="ml-auto">
+                                    <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                    <input pInputText type="text" (input)="conceptTranspAereo.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                                  </p-iconfield>
+                                </div>
+                              </ng-template>
+                              <ng-template #header>
+                                <tr>
+                                  <th pSortableColumn="PermSCT">PermSCT&nbsp;<p-sortIcon field="PermSCT" /></th>
+                                  <th pSortableColumn="NumPermisoSCT">NumPermisoSCT&nbsp;<p-sortIcon field="NumPermisoSCT" /></th>
+                                  <th pSortableColumn="MatriculaAeronave">MatriculaAeronave&nbsp;<p-sortIcon field="MatriculaAeronave" /></th>
+                                  <th pSortableColumn="NombreAseg">NombreAseg&nbsp;<p-sortIcon field="NombreAseg" /></th>
+                                  <th pSortableColumn="NumPolizaSeguro">NumPolizaSeguro&nbsp;<p-sortIcon field="NumPolizaSeguro" /></th>
+                                  <th pSortableColumn="NumeroGuia">NumeroGuia&nbsp;<p-sortIcon field="NumeroGuia" /></th>
+                                  <th pSortableColumn="LugarContrato">LugarContrato&nbsp;<p-sortIcon field="LugarContrato" /></th>
+                                  <th pSortableColumn="CodigoTransportista">CodigoTransportista&nbsp;<p-sortIcon field="CodigoTransportista" /></th>
+                                  <th pSortableColumn="RFCEmbarcador">RFCEmbarcador&nbsp;<p-sortIcon field="RFCEmbarcador" /></th>
+                                  <th pSortableColumn="NumRegIdTribEmbarc">NumRegIdTribEmbarc&nbsp;<p-sortIcon field="NumRegIdTribEmbarc" /></th>
+                                  <th pSortableColumn="ResidenciaFiscalEmbarc">ResidenciaFiscalEmbarc&nbsp;<p-sortIcon field="ResidenciaFiscalEmbarc" /></th>
+                                  <th pSortableColumn="NombreEmbarcador">NombreEmbarcador&nbsp;<p-sortIcon field="NombreEmbarcador" /></th>
+                                </tr>
+                              </ng-template>
+                              <ng-template #body let-mariTimo>
+                                <tr>
+                                  <td>{{mariTimo.PermSCT}}</td>
+                                  <td>{{mariTimo.NumPermisoSCT}}</td>
+                                  <td>{{mariTimo.MatriculaAeronave}}</td>
+                                  <td>{{mariTimo.NombreAseg}}</td>
+                                  <td>{{mariTimo.NumPolizaSeguro}}</td>
+                                  <td>{{mariTimo.NumeroGuia}}</td>
+                                  <td>{{mariTimo.LugarContrato}}</td>
+                                  <td>{{mariTimo.CodigoTransportista}}</td>
+                                  <td>{{mariTimo.RFCEmbarcador}}</td>
+                                  <td>{{mariTimo.NumRegIdTribEmbarc}}</td>
+                                  <td>{{mariTimo.ResidenciaFiscalEmbarc}}</td>
+                                  <td>{{mariTimo.NombreEmbarcador}}</td>
+                                </tr>
+                              </ng-template>
+                              <ng-template pTemplate="emptymessage">
+                                <tr>
+                                  <td colspan="12" class="text-center py-4">
+                                    <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                    <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                      {{'no_rows' | translate}}
+                                    </p>
                                   </td>
+                                </tr>
+                              </ng-template>
+                            </p-table>
+                          }
+                          @if (cporte.key == 'TransporteFerroviario') {
+                            <p-divider/>
+                            <div class="col-12 explain">
+                              <h6 class="title">Transporte Ferroviario</h6>
+                            </div>
+                            @let datosTransporteFerroviario = $any(cporte.value);
+                            <p-table #conceptTranspFerro [value]="datosTransporteFerroviario" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
+                              [globalFilterFields]="['TipoDeServicio','TipoDeTrafico','NombreAseg','NumPolizaSeguro']">
+                              <ng-template #caption>
+                                <div class="flex">
+                                  <p-iconfield iconPosition="left" class="ml-auto">
+                                    <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                    <input pInputText type="text" (input)="conceptTranspFerro.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                                  </p-iconfield>
+                                </div>
+                              </ng-template>
+                              <ng-template #header>
+                                <tr>
+                                  <th class="ultimo"></th>
+                                  <th class="ultimo"></th>
+                                  <th pSortableColumn="TipoDeServicio">TipoDeServicio&nbsp;<p-sortIcon field="TipoDeServicio" /></th>
+                                  <th pSortableColumn="TipoDeTrafico">TipoDeTrafico&nbsp;<p-sortIcon field="TipoDeTrafico" /></th>
+                                  <th pSortableColumn="NombreAseg">NombreAseg&nbsp;<p-sortIcon field="NombreAseg" /></th>
+                                  <th pSortableColumn="NumPolizaSeguro">NumPolizaSeguro&nbsp;<p-sortIcon field="NumPolizaSeguro" /></th>
+                                </tr>
+                              </ng-template>
+                              <ng-template #body let-rrofe>
+                                <tr>
+                                  <td class="ultimo">
+                                    <a class="btn btn_extend bg-blue-600" (click)="verTranspFerroDerechosDePaso(rrofe);">
+                                      <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;DerechosDePaso
+                                    </a>
+                                  </td>
+                                  
+                                  <td class="ultimo">
+                                    <a class="btn btn_extend bg-blue-600" (click)="verTranspFerroCarro(rrofe);">
+                                      <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;Carro
+                                    </a>
+                                  </td>
+                                  <td>{{rrofe.TipoDeServicio}}</td>
+                                  <td>{{rrofe.TipoDeTrafico}}</td>
+                                  <td>{{rrofe.NombreAseg}}</td>
+                                  <td>{{rrofe.NumPolizaSeguro}}</td>
+                                </tr>
+                                @if (rrofe === complem_cporte_ferro_derechos_de_paso) {
+                                  <tr>
+                                    <td colspan="6">
+                                      <p-table #ferroDerechosDePaso [value]="rrofe.DerechosDePaso" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
+                                        [globalFilterFields]="['TipoDerechoDePaso','KilometrajePagado']">
+                                        <ng-template #caption>
+                                          <div class="flex">
+                                            <p-iconfield iconPosition="left" class="ml-auto">
+                                              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                              <input pInputText type="text" (input)="ferroDerechosDePaso.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                                            </p-iconfield>
+                                          </div>
+                                        </ng-template>
+                                        <ng-template #header>
+                                          <tr>
+                                            <th pSortableColumn="TipoDerechoDePaso">TipoDerechoDePaso&nbsp;<p-sortIcon field="TipoDerechoDePaso" /></th>
+                                            <th pSortableColumn="KilometrajePagado">KilometrajePagado&nbsp;<p-sortIcon field="KilometrajePagado" /></th>
+                                          </tr>
+                                        </ng-template>
+                                        <ng-template #body let-derPaso>
+                                          <tr>
+                                            <td>{{derPaso.TipoDerechoDePaso}}</td>
+                                            <td>{{derPaso.KilometrajePagado}}</td>
+                                          </tr>
+                                        </ng-template>
+                                        <ng-template pTemplate="emptymessage">
+                                          <tr>
+                                            <td colspan="2" class="text-center py-4">
+                                              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                                {{'no_rows' | translate}}
+                                              </p>
+                                            </td>
+                                          </tr>
+                                        </ng-template>
+                                      </p-table>
+                                    </td>
+                                  </tr>
+                                }
+                                @if (rrofe === complem_cporte_ferro_carro) {
+                                  <tr>
+                                    <td colspan="6">
+                                      <p-table #ferroCarro [value]="rrofe.Carro" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
+                                        [globalFilterFields]="['TipoCarro','MatriculaCarro','GuiaCarro','ToneladasNetasCarro']">
+                                        <ng-template #caption>
+                                          <div class="flex">
+                                            <p-iconfield iconPosition="left" class="ml-auto">
+                                              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                              <input pInputText type="text" (input)="ferroCarro.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                                            </p-iconfield>
+                                          </div>
+                                        </ng-template>
+                                        <ng-template #header>
+                                          <tr>
+                                            <th class="ultimo"></th>
+                                            <th pSortableColumn="TipoCarro">TipoCarro&nbsp;<p-sortIcon field="TipoCarro" /></th>
+                                            <th pSortableColumn="MatriculaCarro">MatriculaCarro&nbsp;<p-sortIcon field="MatriculaCarro" /></th>
+                                            <th pSortableColumn="GuiaCarro">GuiaCarro&nbsp;<p-sortIcon field="GuiaCarro" /></th>
+                                            <th pSortableColumn="ToneladasNetasCarro">ToneladasNetasCarro&nbsp;<p-sortIcon field="ToneladasNetasCarro" /></th>
+                                          </tr>
+                                        </ng-template>
+                                        <ng-template #body let-carRo>
+                                          <tr>
+                                            <td class="ultimo">
+                                              <a class="btn btn_extend bg-blue-600" (click)="verTranspCarroConten(carRo,rrofe);">
+                                                <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;Carro
+                                              </a>
+                                            </td>
+                                            <td>{{carRo.TipoCarro}}</td>
+                                            <td>{{carRo.MatriculaCarro}}</td>
+                                            <td>{{carRo.GuiaCarro}}</td>
+                                            <td>{{carRo.ToneladasNetasCarro}}</td>
+                                          </tr>
+                                          @if (carRo === carRo.ver_contenedor) {
+                                            <tr>
+                                              <td colspan="5">
+                                                <p-table #ferroCarro [value]="carRo.Contenedor" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
+                                                  [globalFilterFields]="['TipoContenedor','PesoContenedorVacio','PesoNetoMercancia']">
+                                                  <ng-template #caption>
+                                                    <div class="flex">
+                                                      <p-iconfield iconPosition="left" class="ml-auto">
+                                                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                                        <input pInputText type="text" (input)="ferroCarro.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                                                      </p-iconfield>
+                                                    </div>
+                                                  </ng-template>
+                                                  <ng-template #header>
+                                                    <tr>
+                                                      <th pSortableColumn="TipoContenedor">TipoContenedor&nbsp;<p-sortIcon field="TipoContenedor" /></th>
+                                                      <th pSortableColumn="PesoContenedorVacio">PesoContenedorVacio&nbsp;<p-sortIcon field="PesoContenedorVacio" /></th>
+                                                      <th pSortableColumn="PesoNetoMercancia">PesoNetoMercancia&nbsp;<p-sortIcon field="PesoNetoMercancia" /></th>
+                                                    </tr>
+                                                  </ng-template>
+                                                  <ng-template #body let-carConten>
+                                                    <tr>
+                                                      <td>{{carConten.TipoContenedor}}</td>
+                                                      <td>{{carConten.PesoContenedorVacio}}</td>
+                                                      <td>{{carConten.PesoNetoMercancia}}</td>
+                                                    </tr>
+                                                  </ng-template>
+                                                  <ng-template pTemplate="emptymessage">
+                                                    <tr>
+                                                      <td colspan="3" class="text-center py-4">
+                                                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                                          {{'no_rows' | translate}}
+                                                        </p>
+                                                      </td>
+                                                    </tr>
+                                                  </ng-template>
+                                                </p-table>
+                                              </td>
+                                            </tr>
+                                          }
+                                        </ng-template>
+                                        <ng-template pTemplate="emptymessage">
+                                          <tr>
+                                            <td colspan="5" class="text-center py-4">
+                                              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                                {{'no_rows' | translate}}
+                                              </p>
+                                            </td>
+                                          </tr>
+                                        </ng-template>
+                                      </p-table>
+                                    </td>
+                                  </tr>
+                                }
+                              </ng-template>
+                              <ng-template pTemplate="emptymessage">
+                                <tr>
+                                  <td colspan="6" class="text-center py-4">
+                                    <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                    <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                      {{'no_rows' | translate}}
+                                    </p>
+                                  </td>
+                                </tr>
+                              </ng-template>
+                            </p-table>
+                          }
+                          @if (cporte.key == 'PartesTransporte') {
+                            <p-divider/>
+                            <div class="col-12 explain">
+                              <h6 class="title">PartesTransporte</h6>
+                            </div>
+                            @let datosPartesTransporte = $any(cporte.value);
+                            <p-table #conceptTranspAereo [value]="datosPartesTransporte" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
+                              [globalFilterFields]="['ParteTransporte','IdPartesTransporte']">
+                              <ng-template #caption>
+                                <div class="flex">
+                                  <p-iconfield iconPosition="left" class="ml-auto">
+                                    <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                    <input pInputText type="text" (input)="conceptTranspAereo.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                                  </p-iconfield>
+                                </div>
+                              </ng-template>
+                              <ng-template #header>
+                                <tr>
+                                  <th pSortableColumn="ParteTransporte">ParteTransporte&nbsp;<p-sortIcon field="ParteTransporte" /></th>
+                                  <th pSortableColumn="IdPartesTransporte">IdPartesTransporte&nbsp;<p-sortIcon field="IdPartesTransporte" /></th>
+                                </tr>
+                              </ng-template>
+                              <ng-template #body let-mariTimo>
+                                <tr>
+                                  <td>{{mariTimo.ParteTransporte}}</td>
+                                  <td>{{mariTimo.IdPartesTransporte}}</td>
                                 </tr>
                               </ng-template>
                               <ng-template pTemplate="emptymessage">
@@ -1896,7 +2273,7 @@
                               </ng-template>
                             </p-table>
                           }
-                          
+
                           @if (cporte.key == 'FiguraTransporte') {
                             <p-divider/>
                             <div class="col-12 explain">
@@ -2179,7 +2556,7 @@
   <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedCompra($event)" (onFileOver)="fileOverCompra($event)" (onFileLeave)="fileLeaveCompra($event)">
     <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector" style="display: flex;flex-wrap: wrap;flex-direction: column;align-items: center;align-content: center;justify-content: center;">
       {{'load_files' | translate}}
-      <a type="button btn_load_file" (click)="openFileSelector()" style="width: auto !important;height: 25px !important;color: #0782d0 !important;font-family: Arial, FontAwesome;background-color: transparent !important;border-radius: 25px;line-height: 20px;border: 1px solid;">
+      <a class="btn btn_load_file" type="button btn_load_file" (click)="openFileSelector()" style="color: #0782d0 !important;">
         {{'browse_files' | translate}}
       </a>
     </ng-template>
@@ -2232,15 +2609,12 @@
         (click)="habilitaBtnRegistro && validateRegistraCompraCFDI('pagar');">
         <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;{{'sav_cam_pay' | translate}}
       </a>
-      <a class="btn btn_extend text-bg-success rounded-3" style="border-right: 2px white solid;" name="btnAltaCompra2" (click)="registrarCompraCFDI_Pagar();">
-        <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;{{'sav_cam_purchase_list' | translate}}
-      </a>
-      <!--<a class="btn btn_extend text-bg-success rounded-3" style="border-right: 2px white solid;"
+      <a class="btn btn_extend text-bg-success rounded-3" style="border-right: 2px white solid;"
         [ngClass]="!habilitaBtnRegistro ? 'disabled' : ''" [attr.disabled]="!habilitaBtnRegistro ? true : null"
         [attr.aria-disabled]="!habilitaBtnRegistro ? true : null" name="btnAltaCompra2"
         (click)="habilitaBtnRegistro && validateRegistraCompraCFDI('listado');">
         <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;{{'sav_cam_purchase_list' | translate}}
-      </a>-->
+      </a>
       <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBtnRegistro ? 'disabled' : ''"
         [attr.disabled]="!habilitaBtnRegistro ? true : null" [attr.aria-disabled]="!habilitaBtnRegistro ? true : null"
         name="btnAltaCompra1" (click)="habilitaBtnRegistro && validateRegistraCompraCFDI('registrando');">

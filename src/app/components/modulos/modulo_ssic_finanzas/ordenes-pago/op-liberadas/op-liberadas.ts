@@ -613,17 +613,9 @@ export class OpLiberadas implements OnInit {
   }
 
   select_fecha_contabilizacion(event: any): void {
-    //var fecha_cont_pag = document.getElementById("fechaContabilizacionPago"); 
-    //const fecha = event.toISOString().split('T')[0];
-    //const validacion = fecha != "" && this.validator.filtroFecha(fecha); 
-    //this.pay_order_fecha_contabilizacion = validacion ? fecha : '';
-    //validacion ? this.validator.correctoInputRow(fecha_cont_pag) : this.validator.errorInputRow(fecha_cont_pag);
-    //console.log(this.pay_order_fecha_contabilizacion);
-
     const validacion = event.value != "" && this.validator.filtroFecha(event.value);
     this.pay_order_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.pay_order_fecha_contabilizacion);
   }
 
   keyupMonedaPagoSave(opcion: any) {
@@ -634,13 +626,6 @@ export class OpLiberadas implements OnInit {
     this.pay_order_moneda_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
     this.pay_order_tipo_cambio = typeof mnd !== 'undefined' && mnd.code == "MXN" ? 1.00 : 0;
     typeof mnd !== 'undefined' ? this.validator.correctoSelectBrowser(selectedMonedaCode) : this.validator.errorSelectBrowser(selectedMonedaCode);
-
-    //const mnd = this.catalogo_monedas_api.find((row: any) => row.langEN === event.value || row.code === event.value);
-    //const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value) && typeof mnd !== 'undefined';
-    //this.pay_order_moneda_code = validacion ? mnd.code : '';
-    //this.pay_order_moneda_decimales = validacion ? mnd.decimales : '';
-    //this.pay_order_tipo_cambio = validacion && this.pay_order_moneda_code == this.emp_moneda_code ? 1.00 : 0;
-    //validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   editTipoCambio(event: any) {
@@ -909,10 +894,13 @@ export class OpLiberadas implements OnInit {
     const validacion_tipo_cambio = this.pay_order_tipo_cambio > 0 && this.validator.filtroNum(this.pay_order_tipo_cambio) == true;
 
     const caja_list = this.listaCajasRegistradas.filter((row: any) => row.select_for_pagos === true);
+    const OKCaja = typeof caja_list !== 'undefined' && caja_list.length > 0;
     const cuent_list = this.listaCuentasBancarias.filter((row: any) => row.select_for_pagos === true);
+    const OKCuenta = typeof cuent_list !== 'undefined' && cuent_list.length > 0;
     const moned_list = this.listaCuentasMonederoElectronico.filter((row: any) => row.select_for_pagos === true);
+    const OKMoned = typeof moned_list !== 'undefined' && moned_list.length > 0;
     const sald_list = this.ordenes_pago_listaProceso_prv_saldos_a_favor.filter((row: any) => row.select_for_pagos === true);
-    const validacion_salida_dinero = (typeof caja_list !== 'undefined' && caja_list.length > 0) || (typeof cuent_list !== 'undefined' && cuent_list.length > 0) || (typeof moned_list !== 'undefined' && moned_list.length > 0) || (this.proveedorAnticipoaplicado > 0) || (sald_list !== 'undefined' && sald_list.length > 0);
+    const validacion_salida_dinero = OKCaja || OKCuenta || OKMoned || (this.proveedorAnticipoaplicado > 0) || (sald_list !== 'undefined' && sald_list.length > 0);
 
     var importe_registrado_por_pagar = 0;
     const pagar_list = this.ordenes_pago_listaProceso.filter((row: any) => row.importe_por_pagar != "0.00");
@@ -927,7 +915,6 @@ export class OpLiberadas implements OnInit {
     const validacion_documents = this.ordPayAnexosNames.length > 0;
 
     return validacion_fecha_contabilizacion && validacion_importe && validacion_moneda && validacion_tipo_cambio && validacion_salida_dinero && validacion_pagando && validacion_observacion && validacion_documents;
-    //this.ordPay_validate_to_save = true;
   }
 
   onSavePagoSimple(form: NgForm): void {

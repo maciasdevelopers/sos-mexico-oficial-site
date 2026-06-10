@@ -173,10 +173,15 @@ export class PagoOrdenForCompraComponent implements OnInit {
 
   ordenes_pago_adeudoFormat() {
     var importe_autorizado = 0;
+    var moneda_autorizada = "";
+    var moneda_autorizada_decimales = "";
     this.ordenes_pago_for_compra.forEach((row: any) => {
       importe_autorizado += parseFloat(row.importe_autorizado_final_simple);
+      moneda_autorizada = row.orden_moneda_final_autorizada_name;
+      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.orden_moneda_final_autorizada_name);
+      moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
     });
-    return numeral(importe_autorizado).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())));
+    return "$" + numeral(importe_autorizado).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
   monedas_lista() {
@@ -434,6 +439,15 @@ export class PagoOrdenForCompraComponent implements OnInit {
     console.log(sald);
   }
 
+  keyupOrdenPImportePorPagar(event: any, token_ordenPago: any) {
+    let ord = this.ordenes_pago_for_compra.find((row: any) => row.token_ordenPago === token_ordenPago);
+    const validacion = event.value != '' && this.validator.filtroNum(event.value) && parseFloat(event.value) <= parseFloat(ord.importe_restante) && typeof ord !== 'undefined';
+    ord.importe_por_pagar = validacion ? event.value : '0.00';
+    ord.debe_simple = validacion ? parseFloat(ord.importe_restante) - parseFloat(ord.importe_por_pagar) : ord.importe_restante;
+    ord.debe_format = validacion ? numeral(ord.debe_simple).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString()))) : numeral(ord.importe_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())));
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
   aumentaImporteAll() {
     var suma_order_importe = 0;
     const caja_list = this.listaCajasRegistradas.filter((row: any) => row.select_for_pagos === true);
@@ -472,33 +486,41 @@ export class PagoOrdenForCompraComponent implements OnInit {
       ord.debe_format = numeral(ord.debe_simple).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())));
     }
   }
-
-  keyupOrdenPImportePorPagar(event: any, token_ordenPago: any) {
-    let ord = this.ordenes_pago_for_compra.find((row: any) => row.token_ordenPago === token_ordenPago);
-    const validacion = event.value != '' && this.validator.filtroNum(event.value) && parseFloat(event.value) <= parseFloat(ord.importe_restante) && typeof ord !== 'undefined';
-    ord.importe_por_pagar = validacion ? event.value : '0.00';
-    ord.debe_simple = validacion ? parseFloat(ord.importe_restante) - parseFloat(ord.importe_por_pagar) : ord.importe_restante;
-    ord.debe_format = validacion ? numeral(ord.debe_simple).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString()))) : numeral(ord.importe_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())));
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-  }
-
-  calculaTotalPagando() {
+  
+  calculaTotalPagando() {//ordenes_pago_for_compra
     var importe_autorizado = 0;
+    var moneda_autorizada = "";
+    var moneda_autorizada_decimales = "";
+    //console.log(this.ordenes_pago_listaProceso);
     this.ordenes_pago_for_compra.forEach((row: any) => {
+      var importe_pagado = 0;
+      const lpag = row.lista_pagos_realizados;
+      lpag.forEach((pr: any) => {
+        const pagado = pr.monto_pago_simple ? parseFloat(pr.monto_pago_simple.toString()) : 0;
+        importe_pagado += pagado;
+      });
       importe_autorizado += parseFloat(row.importe_por_pagar);
+      importe_autorizado += importe_pagado;
+      moneda_autorizada = row.orden_moneda_final_autorizada_name;
+      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.orden_moneda_final_autorizada_name);
+      moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
     });
-    return numeral(importe_autorizado).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())));
+    return numeral(importe_autorizado).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
   calculaTotalSaldo() {
-    //var saldo_restante = this.pay_order_importe;
-    var total_por_pagar = 0;
-    this.ordenes_pago_for_compra.forEach((row: any) => {
-      total_por_pagar += parseFloat(row.importe_por_pagar);
-    });
-
-    var saldo_restante = parseFloat(this.pay_order_importe.toString()) - total_por_pagar;
-    return numeral(saldo_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())));
+      var total_por_pagar = 0;
+      var moneda_autorizada = "";
+      var moneda_autorizada_decimales = "";
+      this.ordenes_pago_for_compra.forEach((row: any) => {
+        total_por_pagar += parseFloat(row.importe_por_pagar);
+        moneda_autorizada = row.orden_moneda_final_autorizada_name;
+        const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.orden_moneda_final_autorizada_name);
+        moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
+      });
+  
+      var saldo_restante = parseFloat(this.pay_order_importe.toString()) - total_por_pagar;
+      return numeral(saldo_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
   keyupObservacionPago(event: any) {
@@ -603,10 +625,13 @@ export class PagoOrdenForCompraComponent implements OnInit {
     const validacion_tipo_cambio = this.pay_order_tipo_cambio > 0 && this.validator.filtroNum(this.pay_order_tipo_cambio) == true;
 
     const caja_list = this.listaCajasRegistradas.filter((row: any) => row.select_for_pagos === true);
+    const OKCaja = typeof caja_list !== 'undefined' && caja_list.length > 0;
     const cuent_list = this.listaCuentasBancarias.filter((row: any) => row.select_for_pagos === true);
+    const OKCuenta = typeof cuent_list !== 'undefined' && cuent_list.length > 0;
     const moned_list = this.listaCuentasMonederoElectronico.filter((row: any) => row.select_for_pagos === true);
+    const OKMoned = typeof moned_list !== 'undefined' && moned_list.length > 0;
     const sald_list = this.ordenes_pago_listaProceso_prv_saldos_a_favor.filter((row: any) => row.select_for_pagos === true);
-    const validacion_salida_dinero = (typeof caja_list !== 'undefined' && caja_list.length > 0) || (typeof cuent_list !== 'undefined' && cuent_list.length > 0) || (typeof moned_list !== 'undefined' && moned_list.length > 0) || (this.proveedorAnticipoaplicado > 0) || (sald_list !== 'undefined' && sald_list.length > 0);
+    const validacion_salida_dinero = OKCaja || OKCuenta || OKMoned || (this.proveedorAnticipoaplicado > 0) || (sald_list !== 'undefined' && sald_list.length > 0);
 
     var importe_registrado_por_pagar = 0;
     const pagar_list = this.ordenes_pago_for_compra.filter((row: any) => row.importe_por_pagar != "0.00");
@@ -621,7 +646,6 @@ export class PagoOrdenForCompraComponent implements OnInit {
     const validacion_documents = this.ordPayAnexosNames.length > 0;
 
     return validacion_fecha_contabilizacion && validacion_importe && validacion_moneda && validacion_tipo_cambio && validacion_salida_dinero && validacion_pagando && validacion_observacion && validacion_documents;
-    //this.ordPay_validate_to_save = true;
   }
 
   limpiaSeccionPagos() {

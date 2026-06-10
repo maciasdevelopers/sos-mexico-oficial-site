@@ -7,6 +7,8 @@ div.explain_column h6.content{padding-left: 3px!important;}
 div.explain select{width: auto!important;height: 15px!important;line-height: 15px!important;padding: 0;font-size: 12px;}
 div.explain select option{height: 15px!important;line-height: 15px!important;}
 
+div.explain h6.content_text_large{word-break: break-all;text-align: justify;word-wrap: break-word;max-width: 100%;}
+
 div.explain_est_cuent h6{
   text-transform: initial!important;
   font-family: Prompt!important;
