@@ -138,7 +138,7 @@
           </div>
         </div>
         <p-table #tableCuentasBancarias [value]="listaCuentasBancarias"
-          [globalFilterFields]="[search_cuentas_bancarias]" dataKey="id" showGridlines [resizableColumns]="true"
+          [globalFilterFields]="search_cuentas_bancarias" dataKey="id" showGridlines [resizableColumns]="true"
           [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>
             <div class="flex">

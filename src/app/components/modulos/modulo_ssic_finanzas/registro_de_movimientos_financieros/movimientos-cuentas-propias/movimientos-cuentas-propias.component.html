@@ -40,7 +40,7 @@
             <p-tabpanels>
               <p-tabpanel value="0">
                 <p-table #movRegList id="table_movimientos_registrados" [value]="list_movimientos_registrados"
-                  [globalFilterFields]="[search_movimientos_registrados]" [paginator]="true" [rows]="10"
+                  [globalFilterFields]="search_movimientos_registrados" [paginator]="true" [rows]="10"
                   [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>

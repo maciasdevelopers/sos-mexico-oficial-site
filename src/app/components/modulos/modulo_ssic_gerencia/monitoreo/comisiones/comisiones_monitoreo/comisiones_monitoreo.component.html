@@ -20,7 +20,7 @@
           <div class="col-12" *ngIf="view_monitor_comi == true">
             <div class="card card_main col-12 row">
               <h6 class="header-black">{{'reem' | translate}}</h6>
-              <p-table #monitorListComi [value]="list_comisiones_monitor" [globalFilterFields]="[searchComi]"
+              <p-table #monitorListComi [value]="list_comisiones_monitor" [globalFilterFields]="searchComi"
                 dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                 <ng-template #caption>
                   <div class="flex">

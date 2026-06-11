@@ -25,7 +25,7 @@
                     </div>
                     <div class="col-12 col-sm-9 col-md-9 col-lg-10 col-xl-10 col-xxl-10"></div>
                   </div>
-                  <p-table #reemTrueList [value]="listReembolsosTrue" [globalFilterFields]="[searchReemTrue]"
+                  <p-table #reemTrueList [value]="listReembolsosTrue" [globalFilterFields]="searchReemTrue"
                     dataKey="folio_reem" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
                     [scrollable]="true">
                     <ng-template #caption>
@@ -257,31 +257,16 @@
                         <td class="td_importes">{{lreem.total_tipo_cambio}}</td>
                         <td class="td_importes">{{lreem.total_reem_saliente+" ("+lreem.moneda_saliente+")"}}</td>
                         <td *ngIf="lreem.nombreRecPersVH == null">N/A</td>
-                        <td *ngIf="lreem.nombreRecPersVH != null" [style]="lreem.reem_soli_auth_vhm_style">
-                          {{lreem.soli_reem_auth_vhm+"/"+lreem.soli_reem_list+" ("+lreem.nombreRecPersVH+" -
-                          "+lreem.name_receptor+")"}}</td>
+                        <td *ngIf="lreem.nombreRecPersVH != null" [style]="lreem.reem_soli_auth_vhm_style">{{lreem.soli_reem_auth_vhm+"/"+lreem.soli_reem_list+" ("+lreem.nombreRecPersVH+" - "+lreem.name_receptor+")"}}</td>
                         <td *ngIf="lreem.nombreRecPersEGR == null">N/A</td>
-                        <td *ngIf="lreem.nombreRecPersEGR != null" [style]="lreem.reem_soli_auth_egr_style">
-                          {{lreem.soli_reem_auth_egr+"/"+lreem.soli_reem_list+" ("+lreem.nombreRecPersEGR+" -
-                          "+lreem.name_receptor+")"}}</td>
-                        <td
-                          *ngIf="lreem.soli_reem_auth_vhm == lreem.soli_reem_list && lreem.soli_reem_auth_egr == lreem.soli_reem_list">
-                          {{lreem.fecha_respuesta_autorizacion_vhegr}}</td>
-                        <td
-                          *ngIf="lreem.soli_reem_auth_vhm != lreem.soli_reem_list || lreem.soli_reem_auth_egr != lreem.soli_reem_list">
-                          {{lreem.fecha_respuesta_autorizacion_vhegr+" "+lreem.time_respuesta_autorizacion_vhegr}}</td>
-                        <td *ngIf="lreem.fecha_respuesta_pago_ord_auth != null">{{lreem.fecha_respuesta_pago_ord_auth}}
-                        </td>
+                        <td *ngIf="lreem.nombreRecPersEGR != null" [style]="lreem.reem_soli_auth_egr_style">{{lreem.soli_reem_auth_egr+"/"+lreem.soli_reem_list+" ("+lreem.nombreRecPersEGR+" - "+lreem.name_receptor+")"}}</td>
+                        <td *ngIf="lreem.soli_reem_auth_vhm == lreem.soli_reem_list && lreem.soli_reem_auth_egr == lreem.soli_reem_list">{{lreem.fecha_respuesta_autorizacion_vhegr}}</td>
+                        <td *ngIf="lreem.soli_reem_auth_vhm != lreem.soli_reem_list || lreem.soli_reem_auth_egr != lreem.soli_reem_list">{{lreem.fecha_respuesta_autorizacion_vhegr+" "+lreem.time_respuesta_autorizacion_vhegr}}</td>
+                        <td *ngIf="lreem.fecha_respuesta_pago_ord_auth != null">{{lreem.fecha_respuesta_pago_ord_auth}}</td>
                         <td *ngIf="lreem.fecha_respuesta_pago_ord_auth == null">{{'undefined' | translate}}</td>
-                        <td
-                          *ngIf="lreem.fecha_respuesta_pago_tentativa == null && lreem.time_respuesta_pago_tentativa == null">
-                          {{'undefined' | translate}}</td>
-                        <td
-                          *ngIf="lreem.fecha_respuesta_pago_tentativa != null && lreem.time_respuesta_pago_tentativa != null && lreem.respuesta_pago_done_fecha != null">
-                          {{lreem.fecha_respuesta_pago_tentativa}}</td>
-                        <td
-                          *ngIf="lreem.fecha_respuesta_pago_tentativa != null && lreem.time_respuesta_pago_tentativa != null && lreem.respuesta_pago_done_fecha == null">
-                          {{lreem.fecha_respuesta_pago_tentativa+" "+lreem.time_respuesta_pago_tentativa}}</td>
+                        <td *ngIf="lreem.fecha_respuesta_pago_tentativa == null && lreem.time_respuesta_pago_tentativa == null">{{'undefined' | translate}}</td>
+                        <td *ngIf="lreem.fecha_respuesta_pago_tentativa != null && lreem.time_respuesta_pago_tentativa != null && lreem.respuesta_pago_done_fecha != null">{{lreem.fecha_respuesta_pago_tentativa}}</td>
+                        <td *ngIf="lreem.fecha_respuesta_pago_tentativa != null && lreem.time_respuesta_pago_tentativa != null && lreem.respuesta_pago_done_fecha == null">{{lreem.fecha_respuesta_pago_tentativa+" "+lreem.time_respuesta_pago_tentativa}}</td>
                         <td *ngIf="lreem.respuesta_pago_done_fecha != null">{{lreem.respuesta_pago_done_fecha}}</td>
                         <td *ngIf="lreem.respuesta_pago_done_fecha == null">{{'undefined' | translate}}</td>
                         <td>{{lreem.fecha_delete}}</td>
@@ -349,18 +334,14 @@
                 </div>
                 <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
                   <h6 class="title">{{'comi' | translate}}</h6>
-                  <h6 class="content contentMayus" *ngFor="let vCom of detreem.comisiones">{{vCom.folio_comision+"
-                    "+vCom.comision_proyecto}}</h6>
+                  <h6 class="content contentMayus" *ngFor="let vCom of detreem.comisiones">{{vCom.folio_comision+" "+vCom.comision_proyecto}}</h6>
                 </div>
                 <div class="col-12" style="margin: 5px;display: flex;margin-left: 0;">
-                  <a class="btn btn_caract text-bg-danger rounded-3" style="margin-left: 3px; margin-right: 3px;"
-                    target="_blank" href="https://downloads.sos-mexico.com.mx/reembolso_pdf/{{detreem.token_reem}}">
-                    <i class="fa-solid fa-file-pdf"
-                      style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>
+                  <a class="btn btn_caract text-bg-danger rounded-3" style="margin-left: 3px; margin-right: 3px;" target="_blank" href="https://downloads.sos-mexico.com.mx/reembolso_pdf/{{detreem.token_reem}}">
+                    <i class="fa-solid fa-file-pdf" style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>
                   </a>
 
-                  <a class="btn btn_extend"
-                    [ngClass]="detreem.status_reem_bool == 'habilitado' ? 'text-bg-danger rounded-3' : 'text-bg-success rounded-3'"
+                  <a class="btn btn_extend" [ngClass]="detreem.status_reem_bool == 'habilitado' ? 'text-bg-danger rounded-3' : 'text-bg-success rounded-3'"
                     style="margin-right: 3px;width: auto;border-radius: 25px;padding-left: 5px;padding-right: 5px;text-transform: math-auto;"
                     (click)="detreem.status_reem_bool == 'habilitado' ? deshabilitarReembolso(detreem.token_reem) : rehabilitarReembolso(detreem.token_reem);">
                     <i class="fa-solid"
@@ -369,9 +350,7 @@
                     {{detreem.status_reem_bool}}
                   </a>
 
-                  <p *ngIf="detreem.pagado_bool == true"
-                    style="margin: 0;margin-right: 3px;width: auto;border-radius: 25px;padding-left: 5px;padding-right: 5px;text-transform: math-auto;"
-                    class="btn bg-indigo-600">Pagado</p>
+                  <p *ngIf="detreem.pagado_bool == true" style="margin: 0;margin-right: 3px;width: auto;border-radius: 25px;padding-left: 5px;padding-right: 5px;text-transform: math-auto;" class="btn bg-indigo-600">Pagado</p>
 
                   <a class="btn btn_extend bg-indigo-600"
                     [ngClass]="detreem.pagosRegistrados.length == 0 ? 'disabled' : ''"
@@ -379,8 +358,7 @@
                     [attr.disabled]="detreem.pagosRegistrados.length == 0 ? true : null"
                     [attr.aria-disabled]="detreem.pagosRegistrados.length == 0 ? true : null"
                     (click)="detreem.pagosRegistrados.length > 0 && recarga_seccion_pagos();"><!-- data-bs-toggle="modal" data-bs-target="#windowViewPagos"-->
-                    <i class="fa-solid fa-money-bill-1-wave"
-                      style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>
+                    <i class="fa-solid fa-money-bill-1-wave" style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>
                     Pagos realizados
                   </a>
                 </div>
@@ -388,8 +366,7 @@
 
               <div class="card card_main col-12 row">
                 <h6 class="header-black">{{'reem' | translate}}</h6>
-                <p-table #detReemSoli [value]="reembolsoDetallePartidas" [globalFilterFields]="[searchReemSoli]"
-                  dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+                <p-table #detReemSoli [value]="reembolsoDetallePartidas" [globalFilterFields]="searchReemSoli" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
                     <div class="flex">
                       <p-iconfield iconPosition="left" class="ml-auto">
@@ -402,29 +379,18 @@
                   </ng-template>
                   <ng-template #header>
                     <tr>
-                      <th pSortableColumn="folio_solicitud">folio de solicitud&nbsp;<p-sortIcon
-                          field="folio_solicitud" /></th>
-                      <th pSortableColumn="fecha_solicitud">fecha de solicitud&nbsp;<p-sortIcon
-                          field="fecha_solicitud" /></th>
-                      <th pSortableColumn="fecha_gasto">{{'date_gasto' | translate}}&nbsp;<p-sortIcon
-                          field="fecha_gasto" /></th>
-                      <th pSortableColumn="ticket_gasto">{{'ticket_gasto' | translate}}&nbsp;<p-sortIcon
-                          field="ticket_gasto" /></th>
+                      <th pSortableColumn="folio_solicitud">folio de solicitud&nbsp;<p-sortIcon field="folio_solicitud" /></th>
+                      <th pSortableColumn="fecha_solicitud">fecha de solicitud&nbsp;<p-sortIcon field="fecha_solicitud" /></th>
+                      <th pSortableColumn="fecha_gasto">{{'date_gasto' | translate}}&nbsp;<p-sortIcon field="fecha_gasto" /></th>
+                      <th pSortableColumn="ticket_gasto">{{'ticket_gasto' | translate}}&nbsp;<p-sortIcon field="ticket_gasto" /></th>
                       <th pSortableColumn="pagado_a">{{'pay_to' | translate}}&nbsp;<p-sortIcon field="pagado_a" /></th>
-                      <th pSortableColumn="fpago_forma">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="fpago_forma" />
-                      </th>
-                      <th pSortableColumn="importe_requerido_info">{{'total_refund' | translate}}&nbsp;<p-sortIcon
-                          field="importe_requerido_info" /></th>
-                      <th pSortableColumn="tipo_cambio_format">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon
-                          field="tipo_cambio_format" /></th>
-                      <th pSortableColumn="reem_importe_resultante">{{'total_refund_converse' |
-                        translate}}&nbsp;<p-sortIcon field="reem_importe_resultante" /></th>
-                      <th pSortableColumn="observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon
-                          field="observaciones" /></th>
-                      <th pSortableColumn="autorizacion_vh">{{'auth_by' | translate}} {{'ssic_menu_vhn' |
-                        translate}}&nbsp;<p-sortIcon field="autorizacion_vh" /></th>
-                      <th pSortableColumn="autorizacion_egr">{{'auth_by' | translate}} {{'ssic_menu_egr' |
-                        translate}}&nbsp;<p-sortIcon field="autorizacion_egr" /></th>
+                      <th pSortableColumn="fpago_forma">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="fpago_forma" /></th>
+                      <th pSortableColumn="importe_requerido_info">{{'total_refund' | translate}}&nbsp;<p-sortIcon field="importe_requerido_info" /></th>
+                      <th pSortableColumn="tipo_cambio_format">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="tipo_cambio_format" /></th>
+                      <th pSortableColumn="reem_importe_resultante">{{'total_refund_converse' | translate}}&nbsp;<p-sortIcon field="reem_importe_resultante" /></th>
+                      <th pSortableColumn="observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="observaciones" /></th>
+                      <th pSortableColumn="autorizacion_vh">{{'auth_by' | translate}} {{'ssic_menu_vhn' | translate}}&nbsp;<p-sortIcon field="autorizacion_vh" /></th>
+                      <th pSortableColumn="autorizacion_egr">{{'auth_by' | translate}} {{'ssic_menu_egr' | translate}}&nbsp;<p-sortIcon field="autorizacion_egr" /></th>
                       <th class="ultimo"></th>
                       <th colspan="3">{{'files_uploaded' | translate}}</th>
                     </tr>
@@ -435,28 +401,21 @@
                       <td>{{rSoli.fecha_solicitud}}</td>
                       <td>{{rSoli.fecha_gasto}}</td>
                       <td>{{rSoli.ticket_gasto}}</td>
-                      <td>{{rSoli.pagado_a == 'pubgeneral' ? ['gen_pub' | translate] : ['provs' | translate]+"
-                        "+rSoli.rfc_prov+" "+rSoli.proveedor}}</td>
+                      <td>{{rSoli.pagado_a == 'pubgeneral' ? ['gen_pub' | translate] : ['provs' | translate]+" "+rSoli.rfc_prov+" "+rSoli.proveedor}}</td>
                       <td>{{rSoli.fpago_clave+" "+rSoli.fpago_forma}}</td>
                       <td>{{rSoli.importe_requerido_info+" "+rSoli.moneda_origen_codigo}}</td>
                       <td>{{rSoli.tipo_cambio_format}}</td>
                       <td>{{rSoli.reem_importe_resultante+" "+rSoli.moneda_origen_codigo}}</td>
                       <td>{{rSoli.observaciones}}</td>
-                      <td *ngIf="rSoli.autorizacion_vh == 'A'">{{'yes' | translate}} ({{rSoli.fecha_registro_auth_vh+" -
-                        "+rSoli.hora_registro_auth_vh}} {{'observ' | translate}}: {{rSoli.comments_auth_vh}})</td>
-                      <td *ngIf="rSoli.autorizacion_vh == 'D'">No {{'observ' | translate}}: {{rSoli.comments_auth_egr}}
-                      </td>
+                      <td *ngIf="rSoli.autorizacion_vh == 'A'">{{'yes' | translate}} ({{rSoli.fecha_registro_auth_vh+" - "+rSoli.hora_registro_auth_vh}} {{'observ' | translate}}: {{rSoli.comments_auth_vh}})</td>
+                      <td *ngIf="rSoli.autorizacion_vh == 'D'">No {{'observ' | translate}}: {{rSoli.comments_auth_egr}}</td>
                       <td *ngIf="rSoli.autorizacion_vh == 'N'">N/A</td>
                       <td *ngIf="rSoli.autorizacion_vh == null">-</td>
-                      <td *ngIf="rSoli.autorizacion_egr == true">{{'yes' | translate}}
-                        ({{rSoli.fecha_registro_auth_egr+" - "+rSoli.hora_registro_auth_egr}} {{'observ' | translate}}:
-                        {{rSoli.comments_auth_egr}})</td>
-                      <td *ngIf="rSoli.autorizacion_egr == false">No {{'observ' | translate}}:
-                        {{rSoli.comments_auth_egr}}</td>
+                      <td *ngIf="rSoli.autorizacion_egr == true">{{'yes' | translate}} ({{rSoli.fecha_registro_auth_egr+" - "+rSoli.hora_registro_auth_egr}} {{'observ' | translate}}: {{rSoli.comments_auth_egr}})</td>
+                      <td *ngIf="rSoli.autorizacion_egr == false">No {{'observ' | translate}}: {{rSoli.comments_auth_egr}}</td>
                       <td *ngIf="rSoli.autorizacion_egr == null">-</td>
                       <td class="ultimo">
-                        <a class="btn btn_extend bg-green-300"
-                          (click)="selectDataCargarDocs(detreem.token_reem,rSoli.token_solicitud_reem,rSoli.num_lista)">
+                        <a class="btn btn_extend bg-green-300" (click)="selectDataCargarDocs(detreem.token_reem,rSoli.token_solicitud_reem,rSoli.num_lista)">
                           <i class="fa-solid fa-file-arrow-up"></i> {{'load_files' | translate}}
                         </a>
                         <p-dialog header="{{'doc_an' | translate}} {{rSoli.folio_solicitud}}"

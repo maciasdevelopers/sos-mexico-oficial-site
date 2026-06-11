@@ -118,13 +118,9 @@ export class DeudoresService {
   }
 
   verDetalleDeudorPagos(token_cat_deudores:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_deudores":token_cat_deudores});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_detalle_pagos',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"token_cat_deudores":token_cat_deudores};
+    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_detalle_pagos',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   actualizaDeudor(token_cat_deudores:any,deudor_data:any):Observable<any>{

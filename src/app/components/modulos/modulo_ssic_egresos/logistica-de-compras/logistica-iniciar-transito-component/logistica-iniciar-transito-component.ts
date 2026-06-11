@@ -114,6 +114,15 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     //data para xml
     cfdi_xml_url: [null],
       resultXml: '',
+      //cfdi_registrado
+      
+      //cfdi_comprobante_registrado_token
+      //cfdi_comprobante_registrado_tipo
+      //cfdi_comprobante_registrado_uuid
+      //cfdi_comprobante_registrado_carta_porte_id_ccp
+      //token_compras
+      //folio_compra
+
       //cfdi:Comprobante
       dataCFDI_comprobante_obj: {},
       dataCFDI_comprobante_TipoComprobante: '',
@@ -155,6 +164,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
       dataCFDIComplemento_carta_porte_obj: {},
       dataCFDI_complemento_UUID: '',
       dataCFDI_complemento_SelloCFD: '',
+      dataCFDI_complemento_id_ccp: '',
     //data para pdf
     cfdi_pdf_url: [null],
     articulos: [],
@@ -467,6 +477,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     transporte.dataCFDIComplemento_carta_porte_obj = {};
     transporte.dataCFDI_complemento_UUID = '';
     transporte.dataCFDI_complemento_SelloCFD = '';
+    transporte.dataCFDI_complemento_id_ccp = '';
   }
 
   async lecturaInternaXML(objeto:any,transporte:any) {
@@ -498,6 +509,8 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
       transporte.dataCFDI_receptor_Rfc = this.cfdiServ.obtenReceptor(childNodes.getNodesByName("cfdi:Receptor")).toString();
       transporte.dataCFDI_complemento_UUID = this.cfdiServ.obtenComplementoUUID(childNodes.getNodesByName("cfdi:Complemento")).toString();
       transporte.dataCFDI_complemento_SelloCFD = this.cfdiServ.obtenComplementoSelloCFD(childNodes.getNodesByName("cfdi:Complemento")).toString();
+      transporte.dataCFDI_complemento_id_ccp = this.cfdiServ.obtenComplementoCartaPorte(childNodes.getNodesByName("cfdi:Complemento")).toString();
+      const tipo_comprobante = transporte.dataCFDI_comprobante_TipoComprobante;
 
       const generales_cfdi_validacion = transporte.dataCFDI_complemento_UUID && transporte.dataCFDI_emisor_Rfc && transporte.dataCFDI_receptor_Rfc && transporte.dataCFDI_comprobante_Total;
       if (!generales_cfdi_validacion) {
@@ -506,30 +519,64 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
       }
       const total = parseFloat(transporte.dataCFDI_comprobante_Total).toFixed(6);
 
-      this.cfdiServ.visorCfdiEstadoXmlIngresos(transporte.dataCFDI_complemento_UUID,transporte.dataCFDI_emisor_Rfc,transporte.dataCFDI_receptor_Rfc, total).subscribe(
-        response => {
-          const valida_resp_estado = response.status == 'success' && response.estado == 'Vigente' && (transporte.dataCFDI_comprobante_TipoComprobante == "I" || transporte.dataCFDI_comprobante_TipoComprobante == "E");
-          if (!valida_resp_estado) {
-            this.disparaErrorLocal(objeto, 'Faltan datos para validar el CFDI en el SAT.',transporte);
-            return;
+      if (tipo_comprobante != "T") {
+        this.logisticaService.logisticaCompraObtenerCartaPorte(tipo_comprobante,transporte.dataCFDI_complemento_UUID,transporte.dataCFDI_complemento_id_ccp).subscribe({
+          next: (response) => {    
+            let translate_response = this.translate.instant(response.message);        
+            if (response.status === 'success') {
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response });
+              //cfdi_comprobante_registrado_token
+              //cfdi_comprobante_registrado_tipo
+              //cfdi_comprobante_registrado_uuid
+              //cfdi_comprobante_registrado_carta_porte_id_ccp
+              //token_compras
+              //folio_compra
+              
+              this.procesaCuerpoCFDI(xmlNode,childNodes,transporte);
+              this.validator.correctoInputRow(objeto);
+              //this.comprobarVinculacionArticulos();
+              //this.abrirPaginaSAT();
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: 'CFDI es correcto.' });
+              transporte.resultXml = 'validoXml';
+            } else {
+              this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: translate_response });
+            }
+          },
+          error: (error) => {
+            this.primeAlerts.add({
+              severity: 'error', 
+              summary: 'Fallo en Servidor', 
+              detail: error.error?.message || 'Ocurrió un problema al procesar la transacción.'
+            });
           }
+        });
 
-          if (response.encontrado) {
-            this.disparaErrorLocal(objeto, 'El documento CFDI ya se encuentra vinculado a otros procesos de compras',transporte);
-            return;
+      } else {
+        this.cfdiServ.visorCfdiEstadoXmlIngresos(transporte.dataCFDI_complemento_UUID,transporte.dataCFDI_emisor_Rfc,transporte.dataCFDI_receptor_Rfc, total).subscribe(
+          response => {
+            const valida_resp_estado = response.status == 'success' && response.estado == 'Vigente' && transporte.dataCFDI_comprobante_TipoComprobante == "T";
+            if (!valida_resp_estado) {
+              this.disparaErrorLocal(objeto, 'Faltan datos para validar el CFDI en el SAT.',transporte);
+              return;
+            }
+  
+            if (response.encontrado) {
+              this.disparaErrorLocal(objeto, 'El documento CFDI ya se encuentra vinculado a otros procesos de logística',transporte);
+              return;
+            }
+  
+            this.procesaCuerpoCFDI(xmlNode,childNodes,transporte);
+            this.validator.correctoInputRow(objeto);
+            //this.comprobarVinculacionArticulos();
+            //this.abrirPaginaSAT();
+            this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: 'CFDI es correcto.' });
+            transporte.resultXml = 'validoXml';
+          },
+          error => {
+            console.log(error);
           }
-
-          this.procesaCuerpoCFDI(xmlNode,childNodes,transporte);
-          this.validator.correctoInputRow(objeto);
-          //this.comprobarVinculacionArticulos();
-          //this.abrirPaginaSAT();
-          this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: 'CFDI es correcto.' });
-          transporte.resultXml = 'validoXml';
-        },
-        error => {
-          console.log(error);
-        }
-      );
+        );
+      }
     } catch (error: any) {
       this.disparaErrorLocal(objeto, error.message || 'Error crítico al procesar el CFDI.',transporte);
     }
@@ -1387,6 +1434,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
         dataCFDIComplemento_carta_porte_obj: {},
         dataCFDI_complemento_UUID: '',
         dataCFDI_complemento_SelloCFD: '',
+        dataCFDI_complemento_id_ccp: '',
       //data para pdf
       cfdi_pdf_url: [null],
       articulos: articulosIndependientes,

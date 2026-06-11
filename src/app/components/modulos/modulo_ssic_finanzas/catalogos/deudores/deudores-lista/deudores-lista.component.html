@@ -37,7 +37,7 @@
             <p-tabpanels>
               <p-tabpanel value="0">
                 <p-table #deuGralList id="listDeuGral" [value]="list_deudores_general"
-                  [globalFilterFields]="[search_deu_filtro]" showGridlines [resizableColumns]="true" [paginator]="true"
+                  [globalFilterFields]="search_deu_filtro" showGridlines [resizableColumns]="true" [paginator]="true"
                   [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
@@ -132,7 +132,7 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="1">
-                <p-table #deuMxList [value]="list_deudores_mx" [globalFilterFields]="[search_deu_filtro]" showGridlines
+                <p-table #deuMxList [value]="list_deudores_mx" [globalFilterFields]="search_deu_filtro" showGridlines
                   [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
@@ -226,7 +226,7 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="2">
-                <p-table #deuExtList [value]="list_deudores_ext" [globalFilterFields]="[search_deu_filtro]"
+                <p-table #deuExtList [value]="list_deudores_ext" [globalFilterFields]="search_deu_filtro"
                   showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
                   [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                   <ng-template #caption>
@@ -703,7 +703,7 @@
           style="background-color: transparent !important;"></button>
       </div>
       <div class="modal-body" style="display: block!important;padding: 10px!important;">
-        <p-table #deuDeletedList [value]="arrayCatdeuDeleted" [globalFilterFields]="[search_deu_filtro]"
+        <p-table #deuDeletedList [value]="arrayCatdeuDeleted" [globalFilterFields]="search_deu_filtro"
           [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
           [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>

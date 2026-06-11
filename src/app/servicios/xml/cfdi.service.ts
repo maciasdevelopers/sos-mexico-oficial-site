@@ -91,6 +91,19 @@ export class CFDIService {
     return complemento_SelloCFD;
   }
 
+  obtenComplementoCartaPorte(nodo_complemento:any):String{
+    let carta_porte_IdCCP = '';
+    nodo_complemento.forEach((child:any) => {
+      const raiz_complemento = child.children();
+      const nodo_carta_aporte = raiz_complemento.getNodesByName("cartaporte31:CartaPorte");
+      nodo_carta_aporte.forEach((rcp:any) => {
+        console.log(rcp.getAttribute("IdCCP"));
+        carta_porte_IdCCP = rcp.getAttribute("IdCCP");
+      });
+    });
+    return carta_porte_IdCCP;
+  }
+
   obtenComplementoFechaInicialPago(nodo_complemento:any):String{
     let complemento_FechaInicialPago = '';
     nodo_complemento.forEach((child:any) => {

@@ -1,7 +1,7 @@
 @if (!permiso_consulta) {
   <h6 class="access_denied">{{'perm_denied' | translate}}</h6>
 } @else {
-  <p-table #listComisionesDeshabilitadas [value]="array_comisiones_deshabilitadas" [globalFilterFields]="[comi_disabled_search]" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+  <p-table #listComisionesDeshabilitadas [value]="array_comisiones_deshabilitadas" [globalFilterFields]="comi_disabled_search" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
     <ng-template #caption>
       <div class="flex">
         <p-iconfield iconPosition="left" class="ml-auto">

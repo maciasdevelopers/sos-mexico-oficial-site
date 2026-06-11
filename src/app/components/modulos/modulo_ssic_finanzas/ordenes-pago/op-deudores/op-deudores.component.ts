@@ -130,8 +130,23 @@ export class OpDeudoresComponent implements OnInit {
     this.getRespuestaOrdSeccionModule();
     this.getRespuestaDeudores();
     this.getRespuestaAnticipos();
-    this.search_deudor_estado_de_cuenta = ['tipo_registro_e_cuenta', 'pago_folio', 'movimiento_folio', 'fecha_contabilizacion', 'documento_anterior',
-      'forma_pago_vinculada', 'observacionesPago', 'monto_pago', 'tipo_cambio_movimiento', 'estado_cuenta_debe_format', 'estado_cuenta_haber_format', 'estado_cuenta_saldo_format'];
+    this.search_deudor_estado_de_cuenta = [
+      'tipo_registro_e_cuenta', 
+      'folio_e_cuenta', 
+      'cancelacion_doc_anterior', 
+      'fecha_contabilizacion',
+      'tipo_cambio_movimiento', 
+      'forma_pago_vinculada', 
+      'forma_pago_cfdi', 
+      'metodo_pago_cfdi',
+      'f_m_pago_cfdi',
+      'observacionesPago',
+      'pago_moneda',
+      'monto_pago', 
+      'estado_cuenta_debe_format', 
+      'estado_cuenta_haber_format',
+      'estado_cuenta_saldo_format'
+    ];
     this.search_cajas_registradas = ['caja_folio', 'caja_alias', 'establecimiento', 'salDoCaja', 'select_for_pagos', 'token_caja'];
     this.search_cuentas_bancarias = ['select_for_pagos', 'folio_cuenta', 'banco_clave', 'banco_nombre_comercial', 'token_cuenta', 'cuenta_bancaria', 'cuenta_view', 'cuenta_time', 'saldo_cuenta_format'];
     this.search_cuentas_monedero_electronico = ['select_for_pagos', 'token_cuentaMon', 'folio_cuenta', 'monedero', 'cuenta_frontend', 'saldo_cuenta_format'];

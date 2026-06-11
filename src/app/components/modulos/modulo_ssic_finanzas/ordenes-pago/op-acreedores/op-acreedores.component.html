@@ -127,7 +127,7 @@
           </p-tablist>
           <p-tabpanels>
             <p-tabpanel value="0">
-              <p-table #acrEstCuenta [value]="acrInfo.estado_de_cuenta" showGridlines [resizableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }" [globalFilterFields]="[search_acreedor_estado_de_cuenta]">
+              <p-table #acrEstCuenta [value]="acrInfo.estado_de_cuenta" showGridlines [resizableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }" [globalFilterFields]="search_acreedor_estado_de_cuenta">
                 <ng-template #caption>
                   <div class="flex"
                     style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
@@ -314,7 +314,7 @@
                         </div>
                       </div>
                     </div>
-                    <p-table #acrCuentasBancarias [value]="listaCuentasBancarias" [globalFilterFields]="[search_cuentas_bancarias]" dataKey="id" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
+                    <p-table #acrCuentasBancarias [value]="listaCuentasBancarias" [globalFilterFields]="search_cuentas_bancarias" dataKey="id" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
                       [rowsPerPageOptions]="[10,20,30,50,100]">
                       <ng-template #caption>
                         <div class="flex">

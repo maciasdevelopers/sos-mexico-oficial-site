@@ -1,5 +1,5 @@
 <p-table #imssAportList [value]="catalogo_aportaciones_de_imss" showGridlines [resizableColumns]="true" [paginator]="true"
-  [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10, 20, 30, 50, 100]" [globalFilterFields]="[search_aportaciones_de_imss]">
+  [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10, 20, 30, 50, 100]" [globalFilterFields]="search_aportaciones_de_imss">
   <ng-template #caption>
     <div class="flex" style="display: flex !important;justify-content: start;align-items: center;flex-wrap: wrap;flex-direction: row !important;align-content: center;" ngbDropdown>
       <a class="btn btn_extend bg-indigo-600" (click)="listando_imss_aportaciones(); listando_imss_deleted_declaraciones()">
@@ -858,7 +858,7 @@
 <p-dialog header="Reportes de Aportaciones de Seguridad Social eliminados" [(visible)]="modal_deleted_aportaciones_seguridad_social" 
   [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   <p-table #isnDeleted [value]="catalogo_deleted_aportaciones_de_imss" showGridlines [resizableColumns]="true" [paginator]="true"
-    [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10, 20, 30, 50, 100]" [globalFilterFields]="[search_aportaciones_de_imss]">
+    [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10, 20, 30, 50, 100]" [globalFilterFields]="search_aportaciones_de_imss">
     <ng-template #caption>
       <div class="flex">
         <p-iconfield iconPosition="left" class="ml-auto">

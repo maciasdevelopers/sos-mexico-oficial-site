@@ -125,7 +125,7 @@
       <th pResizableColumn pSortableColumn="pagado">Monto dispersado&nbsp;<p-sortIcon field="pagado"/></th>
       <th pResizableColumn pSortableColumn="deuda">Monto por dispersar&nbsp;<p-sortIcon field="deuda"/></th>-->
     <p-table #acrEstCuenta [value]="trab_info.estado_de_cuenta" [tableStyle]="{ 'min-width': '50rem' }"
-      [globalFilterFields]="[search_acreedor_estado_de_cuenta]">
+      [globalFilterFields]="search_acreedor_estado_de_cuenta">
       <ng-template #caption>
         <div class="flex"
           style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">

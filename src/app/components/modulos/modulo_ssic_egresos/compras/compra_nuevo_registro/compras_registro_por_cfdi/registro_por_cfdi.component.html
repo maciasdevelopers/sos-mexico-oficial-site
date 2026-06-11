@@ -738,7 +738,7 @@
                                     <ng-template #expandedrow let-tras let-i="rowIndex">
                                       <tr>
                                         <td colspan="7">
-                                          <p-table #impTrasCat [value]="impTrasladosCatalogo" [globalFilterFields]="[dataCFDIBuscarTraslados]"
+                                          <p-table #impTrasCat [value]="impTrasladosCatalogo" [globalFilterFields]="dataCFDIBuscarTraslados"
                                             dataKey="id" [resizableColumns]="true" [paginator]="true" [rows]="10"
                                             [rowsPerPageOptions]="[10,20,30,50,100]" responsiveLayout="stack">
                                             <ng-template #caption>
