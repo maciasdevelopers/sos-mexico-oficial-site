@@ -50,6 +50,20 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
   indicadorDisperNomOrdGral: 'hoy' | 'esta_semana' | 'este_mes' | 'mes_anterior' | 'otras_fechas' | 'all_partidas' = 'hoy';
   rangoPeriodoNomGralOrd: Date[] | undefined;
 
+  public orden_dispers_efectivo_window_cancelacion:boolean = false;
+  public viewNewCancelacionDispersEfectivoForm:boolean = false;
+  public cancelacion_orden_dispers_efectivo_token: string = "";
+  public cancelacion_orden_dispers_efectivo_folio: string = "";
+  public cancelacion_dispers_efectivo_fecha_contabilizacion: string = "";
+  public cancelacion_dispers_efectivo_observaciones: string = "";
+
+  public orden_dispers_especie_window_cancelacion:boolean = false;
+  public viewNewCancelacionDispersEspecieForm:boolean = false;
+  public cancelacion_orden_dispers_especie_token: string = "";
+  public cancelacion_orden_dispers_especie_folio: string = "";
+  public cancelacion_dispers_especie_fecha_contabilizacion: string = "";
+  public cancelacion_dispers_especie_observaciones: string = "";
+
   private destruir$ = new Subject<void>();
 
   constructor(
@@ -270,6 +284,164 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
         );
       }
     })
+  }
+
+  //efectivo
+  orden_dispersion_efectivo_realizado_openform_cancelacion(lPay: any) {
+    this.orden_dispers_efectivo_window_cancelacion = true;
+    this.cancelacion_orden_dispers_efectivo_token = lPay.token_ordenPago;
+    this.cancelacion_orden_dispers_efectivo_folio = lPay.folio_ordenPago;
+    this.limpia_form_cancelacion_efectivo();
+  }
+
+  limpia_form_cancelacion_efectivo() {
+    this.viewNewCancelacionDispersEfectivoForm = true;
+    this.cancelacion_dispers_efectivo_fecha_contabilizacion = "";
+    this.cancelacion_dispers_efectivo_observaciones = "";
+  }
+
+  cancel_fecha_contabilizacion_efectivo(event:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
+    this.cancelacion_dispers_efectivo_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(this.cancelacion_dispers_efectivo_fecha_contabilizacion);
+  }
+
+  keyupObservacionCancelacion_efectivo(event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    this.cancelacion_dispers_efectivo_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaRegistroCancelacionDispersionEfectivo():Boolean{
+    const OKFechaCont = this.cancelacion_dispers_efectivo_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_dispers_efectivo_fecha_contabilizacion);
+    const OKObservaciones = this.cancelacion_dispers_efectivo_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_dispers_efectivo_observaciones);
+
+    return this.cancelacion_orden_dispers_efectivo_token != '' && OKFechaCont && OKObservaciones;
+  }
+
+  orden_dispersion_efectivo_solicitar_cancelacion(form: { reset: () => void; }):void{
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.viewNewCancelacionDispersEfectivoForm = false;
+        this.ordenDisper.ordenDispersionEfectivoSolicitarCancelacion(this.cancelacion_orden_dispers_efectivo_token,this.cancelacion_dispers_efectivo_fecha_contabilizacion,this.cancelacion_dispers_efectivo_observaciones).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position:'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              });
+              form.reset();
+              this.orden_dispers_efectivo_window_cancelacion = false;
+              this.limpia_form_cancelacion_efectivo();
+              this.recargar_lista_gral_dispersion();
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => { console.log(error); }
+        );
+      }
+    });
+  }
+
+  //especie
+  orden_dispersion_especie_realizado_openform_cancelacion(lPay: any) {
+    this.orden_dispers_especie_window_cancelacion = true;
+    this.cancelacion_orden_dispers_especie_token = lPay.token_ordenPago;
+    this.cancelacion_orden_dispers_especie_folio = lPay.folio_ordenPago;
+    this.limpia_form_cancelacion_especie();
+  }
+
+  limpia_form_cancelacion_especie() {
+    this.viewNewCancelacionDispersEspecieForm = true;
+    this.cancelacion_dispers_especie_fecha_contabilizacion = "";
+    this.cancelacion_dispers_especie_observaciones = "";
+  }
+
+  cancel_fecha_contabilizacion_especie(event:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
+    this.cancelacion_dispers_especie_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(this.cancelacion_dispers_especie_fecha_contabilizacion);
+  }
+
+  keyupObservacionCancelacion_especie(event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    this.cancelacion_dispers_especie_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaRegistroCancelacionDispersionEspecie():Boolean{
+    const OKFechaCont = this.cancelacion_dispers_especie_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_dispers_especie_fecha_contabilizacion);
+    const OKObservaciones = this.cancelacion_dispers_especie_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_dispers_especie_observaciones);
+
+    return this.cancelacion_orden_dispers_especie_token != '' && OKFechaCont && OKObservaciones;
+  }
+
+  orden_dispersion_especie_solicitar_cancelacion(form: { reset: () => void; }):void{
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.viewNewCancelacionDispersEspecieForm = false;
+        this.ordenDisper.ordenDispersionEspecieSolicitarCancelacion(this.cancelacion_orden_dispers_especie_token,this.cancelacion_dispers_especie_fecha_contabilizacion,this.cancelacion_dispers_especie_observaciones).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position:'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              });
+              form.reset();
+              this.orden_dispers_especie_window_cancelacion = false;
+              this.limpia_form_cancelacion_especie();
+              this.recargar_lista_gral_dispersion();
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => { console.log(error); }
+        );
+      }
+    });
   }
 
   ngOnDestroy() {

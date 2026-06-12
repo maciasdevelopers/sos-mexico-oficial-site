@@ -54,6 +54,8 @@
       <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_inicial_format">{{'total_refund_auth' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_inicial_format" /></th>
       <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_final">{{'total_refund_auth_converse' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_final" /></th>
       <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="debe_format">DEBE&nbsp;<p-sortIcon field="debe_format" /></th>
+      <!--cancelacion cancel_buy-->
+      <th colspan="4">Cancelaci&oacute;n de orden de pago</th>
     </tr>
     <tr>
       <th pResizableColumn pSortableColumn="pago_anticipado">{{'prepayment' | translate}}&nbsp;<p-sortIcon field="pago_anticipado" /></th>
@@ -68,6 +70,11 @@
       <th pResizableColumn pSortableColumn="pago_realizado_monto">{{'total_import' | translate}}&nbsp;<p-sortIcon field="pago_realizado_monto" /></th>
       <th pResizableColumn pSortableColumn="pago_realizado_tipo_cambio">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="pago_realizado_tipo_cambio" /></th>
       <th pResizableColumn pSortableColumn="pago_realizado_observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_realizado_observaciones" /></th>
+      <!--cancelacion cancel_buy-->
+      <th class="ultimo"></th>
+      <th pSortableColumn="pago_orden_cancel_fecha_cont">fecha de cancelaci&oacute;n&nbsp;<p-sortIcon field="pago_orden_cancel_fecha_cont" /></th>
+      <th pSortableColumn="pago_orden_cancel_user">cancela&nbsp;<p-sortIcon field="pago_orden_cancel_user" /></th>
+      <th pSortableColumn="pago_orden_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_orden_cancel_comentarios" /></th>
     </tr>
   </ng-template>
   <ng-template #body let-lPay>
@@ -110,7 +117,6 @@
       <td>{{lPay.fecha_autorizacion_pay}}</td>
       <td class="td_importes">{{lPay.pago_anticipado}}</td>
       <td class="noneView">{{lPay.status_pago_date}}</td>
-
       <td class="ultimo">
         <p class="btn text-bg-success rounded-3" [ngClass]="lPay.status_pago == true ? 'disabled' : ''"
           [attr.disabled]="lPay.status_pago == true ? true : null"
@@ -133,6 +139,27 @@
       <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
       <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
       <td class="td_importes">{{lPay.debe_format}}</td>
+
+      <td class="ultimo">
+        @if (lPay.op_cancel) {
+          <a class="btn btn_extend text-bg-danger rounded-3 disabled" disabled aria-disabled="true">
+            <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Orden de pago cancelada
+          </a>
+        } @else {
+          @if (lPay.factura_relacionada_typo == 'nominas') {
+            <a class="btn btn_extend text-bg-danger rounded-3" (click)="orden_dispersion_efectivo_realizado_openform_cancelacion(lPay);">
+              <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
+            </a>
+          } @else {
+            <a class="btn btn_extend text-bg-danger rounded-3" (click)="orden_dispersion_especie_realizado_openform_cancelacion(lPay);">
+              <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
+            </a>
+          }
+        }
+      </td>
+      <td>{{lPay.pago_orden_cancel_fecha_cont}}</td>
+      <td>{{lPay.pago_orden_cancel_user}}</td>
+      <td>{{lPay.pago_orden_cancel_comentarios}}</td>
     </tr>
   </ng-template>
   <ng-template pTemplate="emptymessage">
@@ -146,3 +173,47 @@
     </tr>
   </ng-template>
 </p-table>
+
+<p-dialog header="Cancelaci&oacute;n de dispersión de nomina en efectivo {{cancelacion_orden_dispers_efectivo_folio}}" class="window_cancelacion" 
+  [(visible)]="orden_dispers_efectivo_window_cancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (viewNewCancelacionDispersEfectivoForm) {
+    <form class="formCancelPago" #formCancelPago="ngForm" name="formCancelPago" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelacionDispersionEfectivo && orden_dispersion_efectivo_solicitar_cancelacion(formCancelPago);">
+      <div class="col-12 input-group">
+        <label class="activeInput" for="cancelPayFechaCont">{{'fecha_cont' | translate}}</label>
+        <input id="cancelPayFechaCont" name="cancelPayFechaCont" type="date" (change)="cancel_fecha_contabilizacion_efectivo($event.target);">
+      </div>
+      <div class="col-12 input-group" style="margin-bottom: 10px!important;">
+        <label class="activeInput" for="cancelPayObservaciones">{{'observ' | translate}}</label>
+        <textarea id="cancelPayObservaciones" name="cancelPayObservaciones" class="validate" (keyup)="keyupObservacionCancelacion_efectivo($event.target);"></textarea>
+      </div>
+      <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegistroCancelacionDispersionEfectivo ? 'disabled' : ''" 
+          [attr.disabled]="!validaRegistroCancelacionDispersionEfectivo ? true : null" [attr.aria-disabled]="!validaRegistroCancelacionDispersionEfectivo ? true : null">
+          <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+        </button>
+      </div>
+    </form>
+  }
+</p-dialog>
+
+<p-dialog header="Cancelaci&oacute;n de dispersión de nomina en especie {{cancelacion_orden_dispers_especie_folio}}" class="window_cancelacion" 
+  [(visible)]="orden_dispers_especie_window_cancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (viewNewCancelacionDispersEspecieForm) {
+    <form class="formCancelPago" #formCancelPago="ngForm" name="formCancelPago" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelacionDispersionEspecie && orden_dispersion_especie_solicitar_cancelacion(formCancelPago);">
+      <div class="col-12 input-group">
+        <label class="activeInput" for="cancelPayFechaCont">{{'fecha_cont' | translate}}</label>
+        <input id="cancelPayFechaCont" name="cancelPayFechaCont" type="date" (change)="cancel_fecha_contabilizacion_especie($event.target);">
+      </div>
+      <div class="col-12 input-group" style="margin-bottom: 10px!important;">
+        <label class="activeInput" for="cancelPayObservaciones">{{'observ' | translate}}</label>
+        <textarea id="cancelPayObservaciones" name="cancelPayObservaciones" class="validate" (keyup)="keyupObservacionCancelacion_especie($event.target);"></textarea>
+      </div>
+      <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegistroCancelacionDispersionEspecie ? 'disabled' : ''" 
+          [attr.disabled]="!validaRegistroCancelacionDispersionEspecie ? true : null" [attr.aria-disabled]="!validaRegistroCancelacionDispersionEspecie ? true : null">
+          <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+        </button>
+      </div>
+    </form>
+  }
+</p-dialog>

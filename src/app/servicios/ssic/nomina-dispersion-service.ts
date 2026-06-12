@@ -29,6 +29,20 @@ export class NominaDispersionService {
     );
   }
 
+  ordenDispersionEfectivoSolicitarCancelacion(orden_dispersion:any,contabilizacion:any,observaciones:any):Observable<any>{
+    let data = {"orden_dispersion":orden_dispersion,"solicitud_fecha_contabilizacion":contabilizacion,"solicitud_observaciones":observaciones};
+    console.log(data);
+    return this.httpClient.post(this.url+'finanzas_orden_dispersion_nomina_efectivo_solicitar_cancelacion',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  ordenDispersionEspecieSolicitarCancelacion(orden_dispersion:any,contabilizacion:any,observaciones:any):Observable<any>{
+    let data = {"orden_dispersion":orden_dispersion,"solicitud_fecha_contabilizacion":contabilizacion,"solicitud_observaciones":observaciones};
+    console.log(data);
+    return this.httpClient.post(this.url+'finanzas_orden_dispersion_nomina_especie_solicitar_cancelacion',data)
+    .pipe(catchError(this.handlerError));
+  }
+
 //pendientes
   lista_pendientes_ordenes_dispersion(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
