@@ -36,10 +36,40 @@ export class NominaDispersionService {
     .pipe(catchError(this.handlerError));
   }
 
+  solicitud_cancelacion_orden_dispersion_nomina_efectivo(token_cancel_soliordp:any,token_orden_pago:any):Observable<any>{
+    let data = {"token_cancel_soliordp":token_cancel_soliordp,"token_orden_pago":token_orden_pago};
+    console.log(data);
+    return this.httpClient.post(this.url+'finanzas_orden_dispersion_nomina_efectivo_solicitud_cancelacion',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  confirmar_cancelacion_orden_dispersion_nomina_efectivo(token_cancel_soliordp:any,fecha_contabilizacion:any,comentarios_confirma_cancelacion:any):Observable<any>{
+    let json = JSON.stringify({"token_cancel_soliordp":token_cancel_soliordp,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
+    console.log(json);
+    let data = {"token_cancel_soliordp":token_cancel_soliordp,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
+    return this.httpClient.post(this.url+'finanzas_orden_dispersion_nomina_efectivo_confirmar_cancelacion',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   ordenDispersionEspecieSolicitarCancelacion(orden_dispersion:any,contabilizacion:any,observaciones:any):Observable<any>{
     let data = {"orden_dispersion":orden_dispersion,"solicitud_fecha_contabilizacion":contabilizacion,"solicitud_observaciones":observaciones};
     console.log(data);
     return this.httpClient.post(this.url+'finanzas_orden_dispersion_nomina_especie_solicitar_cancelacion',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  solicitud_cancelacion_orden_dispersion_nomina_especie(token_cancel_soliordp:any,token_orden_pago:any):Observable<any>{
+    let data = {"token_cancel_soliordp":token_cancel_soliordp,"token_orden_pago":token_orden_pago};
+    console.log(data);
+    return this.httpClient.post(this.url+'finanzas_orden_dispersion_nomina_especie_solicitud_cancelacion',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  confirmar_cancelacion_orden_dispersion_nomina_especie(token_cancel_soliordp:any,fecha_contabilizacion:any,comentarios_confirma_cancelacion:any):Observable<any>{
+    let json = JSON.stringify({"token_cancel_soliordp":token_cancel_soliordp,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
+    console.log(json);
+    let data = {"token_cancel_soliordp":token_cancel_soliordp,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
+    return this.httpClient.post(this.url+'finanzas_orden_dispersion_nomina_especie_confirmar_cancelacion',data)
     .pipe(catchError(this.handlerError));
   }
 

@@ -7,6 +7,7 @@ import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
 import { DescargaExcel } from '../../../../servicios/descarga-excel';
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
+import { NominaDispersionService } from '../../../../servicios/ssic/nomina-dispersion-service';
 
 @Component({
   selector: 'fnzs_op_pagos_cancelaciones',
@@ -69,8 +70,15 @@ export class FinanzasSolicitudesDeCancelacion {
   windowSoliCancelacionMCPInfo:boolean = false;
   desgloseSoliCancelacionMCP: any = [];
 
+  windowSoliCancelacionOrdenDispersionEfectivoInfo:boolean = false;
+  desgloseSoliCancelacionDispersionEfectivo: any = [];
+  
+  windowSoliCancelacionOrdenDispersionEspecieInfo:boolean = false;
+  desgloseSoliCancelacionDispersionEspecie: any = [];
+
   constructor(
     private ordenPago: OrdenPagoService,
+    private ordenDisper: NominaDispersionService,
     private validator: ValidatorServService,
     private translate: TranslateService,
     private sentinela: SentinelArkManager,
@@ -157,6 +165,12 @@ export class FinanzasSolicitudesDeCancelacion {
         break;
       case 'ORDEN DE PAGO':
         this.solicitud_de_cancelacion_orden_de_pago(canc);
+        break;
+      case 'ORDEN DE DISPERSION DE NOMINA EN EFECTIVO':
+        this.solicitud_de_cancelacion_nomina_efectivo(canc);
+        break;
+      case 'ORDEN DE DISPERSION DE NOMINA EN ESPECIE':
+        this.solicitud_de_cancelacion_nomina_especie(canc);
         break;
       case 'REEMBOLSO':
         this.solicitud_de_cancelacion_reembolso(canc);
@@ -423,6 +437,136 @@ export class FinanzasSolicitudesDeCancelacion {
               this.lista_solicitudes_cancelacion();
               this.detalle_solicitud_de_cancelacion(cancel_soli_token);
               this.windowSoliCancelacionMCPInfo = false;
+              setTimeout(function () {
+                Swal.fire({
+                  position: 'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    })
+  }
+
+  solicitud_de_cancelacion_nomina_efectivo(canc_soli: any) {
+    this.desglose_solicitud_cancelacion = [];
+    this.desglose_solicitud_cancelacion.push(canc_soli);
+
+    this.ordenDisper.solicitud_cancelacion_orden_dispersion_nomina_efectivo(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.windowSoliCancelacionOrdenDispersionEfectivoInfo = true;
+          this.desgloseSoliCancelacionDispersionEfectivo = response.orden_pago;
+          console.log(this.desgloseSoliCancelacionDispersionEfectivo);
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
+  }
+
+  confirmaCancelacionOrdenDispersionNominaEfectivo(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonText: this.translate.instant("swal_cancel"),
+      cancelButtonColor: '#D32F2F',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.ordenDisper.confirmar_cancelacion_orden_dispersion_nomina_efectivo(cancel_soli_token, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              this.lista_solicitudes_cancelacion();
+              this.detalle_solicitud_de_cancelacion(cancel_soli_token);
+              this.windowSoliCancelacionOrdenDispersionEfectivoInfo = false;
+              setTimeout(function () {
+                Swal.fire({
+                  position: 'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    })
+  }
+
+  solicitud_de_cancelacion_nomina_especie(canc_soli: any) {
+    this.desglose_solicitud_cancelacion = [];
+    this.desglose_solicitud_cancelacion.push(canc_soli);
+
+    this.ordenDisper.solicitud_cancelacion_orden_dispersion_nomina_especie(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.windowSoliCancelacionOrdenDispersionEspecieInfo = true;
+          this.desgloseSoliCancelacionDispersionEspecie = response.orden_pago;
+          console.log(this.desgloseSoliCancelacionDispersionEspecie);
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
+  }
+
+  confirmaCancelacionOrdenDispersionNominaEspecie(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonText: this.translate.instant("swal_cancel"),
+      cancelButtonColor: '#D32F2F',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.ordenDisper.confirmar_cancelacion_orden_dispersion_nomina_especie(cancel_soli_token, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              this.lista_solicitudes_cancelacion();
+              this.detalle_solicitud_de_cancelacion(cancel_soli_token);
+              this.windowSoliCancelacionOrdenDispersionEspecieInfo = false;
               setTimeout(function () {
                 Swal.fire({
                   position: 'center',
