@@ -114,6 +114,7 @@ export class NominaDispersionService {
 
   dispersion_pagos_trabajador(token_empleado_vhum:any): Observable<any>{
     let data = {"token_empleado_vhum":token_empleado_vhum};
+    console.log(data);
     return this.httpClient.post(this.url+'finanzas_orden_dispersion_lista_pagos_trabajador',data)
     .pipe(catchError(this.handlerError));
   }

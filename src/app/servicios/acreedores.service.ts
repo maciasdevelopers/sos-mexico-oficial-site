@@ -30,9 +30,7 @@ export class AcreedoresService {
       return this.cache.get(cacheKlave)!;
     }
 
-    const headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-
-    const peticion$ = this._httpClient.post(link, {headers}).pipe(
+    const peticion$ = this._httpClient.post(link,null).pipe(
       shareReplay(1),
       catchError(err => {
         console.error('Error en la petición:', err);

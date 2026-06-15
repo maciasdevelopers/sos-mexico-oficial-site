@@ -43,22 +43,14 @@
   <ng-template #header>
     <tr>
       <th class="ultimo"></th>
-      <th pResizableColumn pSortableColumn="folio_empleado">folio&nbsp;<p-sortIcon
-          field="folio_empleado" /></th>
-      <th pResizableColumn pSortableColumn="paterno">{{'surname' | translate}}&nbsp;<p-sortIcon
-          field="paterno" /></th>
-      <th pResizableColumn pSortableColumn="materno">{{'maternal_surname' | translate}}&nbsp;<p-sortIcon
-          field="materno" /></th>
-      <th pResizableColumn pSortableColumn="nombres">{{'personal_name' | translate}}&nbsp;<p-sortIcon
-          field="nombres" /></th>
-      <th pResizableColumn pSortableColumn="rfc">{{'rfc_company' | translate}}&nbsp;<p-sortIcon
-          field="rfc" /></th>
-      <th pResizableColumn pSortableColumn="nomina">N&oacute;mina acumulada&nbsp;<p-sortIcon
-          field="nomina" /></th>
-      <th pResizableColumn pSortableColumn="pagado">Monto dispersado&nbsp;<p-sortIcon field="pagado" />
-      </th>
-      <th pResizableColumn pSortableColumn="deuda">Monto por dispersar&nbsp;<p-sortIcon field="deuda" />
-      </th>
+      <th pResizableColumn pSortableColumn="folio_empleado">folio&nbsp;<p-sortIcon field="folio_empleado" /></th>
+      <th pResizableColumn pSortableColumn="paterno">{{'surname' | translate}}&nbsp;<p-sortIcon field="paterno" /></th>
+      <th pResizableColumn pSortableColumn="materno">{{'maternal_surname' | translate}}&nbsp;<p-sortIcon field="materno" /></th>
+      <th pResizableColumn pSortableColumn="nombres">{{'personal_name' | translate}}&nbsp;<p-sortIcon field="nombres" /></th>
+      <th pResizableColumn pSortableColumn="rfc">{{'rfc_company' | translate}}&nbsp;<p-sortIcon field="rfc" /></th>
+      <th pResizableColumn pSortableColumn="nomina">N&oacute;mina acumulada&nbsp;<p-sortIcon field="nomina" /></th>
+      <th pResizableColumn pSortableColumn="pagado">Monto dispersado&nbsp;<p-sortIcon field="pagado" /></th>
+      <th pResizableColumn pSortableColumn="deuda">Monto por dispersar&nbsp;<p-sortIcon field="deuda" /></th>
     </tr>
   </ng-template>
   <ng-template #body let-worker>
@@ -93,119 +85,107 @@
 <p-dialog header="Informaci&oacute;n del trabajador" [(visible)]="trabajador_detail_ver" [modal]="true"
   [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (trab_info of trabajador_detail; track trab_info.id; let i = $index) {
-  <div class="col-12 explain">
-    <h6 class="title">Folio</h6>
-    <h6 class="content">{{trab_info.folio_empleado}}</h6>
-  </div>
-  @if (trab_info.rfc != '') {
-  <div class="col-12 explain">
-    <h6 class="title">RFC con Homoclave</h6>
-    <h6 class="content">{{trab_info.rfc}}</h6>
-  </div>
-  }
-  <div class="col-12 explain">
-    <h6 class="title">Nombre</h6>
-    <h6 class="content">{{trab_info.nombre_completo}}</h6>
-  </div>
-  @if (trab_info.cuenta_contable) {
-  <div class="col-12 explain">
-    <h6 class="title">Cuenta contable</h6>
-    <h6 class="content">{{trab_info.cuenta_contable}}</h6>
-  </div>
-  }
-  <div class="col-12 explain">
-    <h6 class="title">Monto por dispersar</h6>
-    <h6 class="content">{{trab_info.acr_total_saldo}}</h6>
-  </div>
-  <div class="col-12" style="padding: 0!important;margin-top: 5px!important;">
     <div class="col-12 explain">
-      <h6 class="title">Desglose de pagos</h6>
+      <h6 class="title">Folio</h6>
+      <h6 class="content">{{trab_info.folio_empleado}}</h6>
     </div>
-    <!--<th pResizableColumn pSortableColumn="nomina">N&oacute;mina acumulada&nbsp;<p-sortIcon field="nomina"/></th>
-      <th pResizableColumn pSortableColumn="pagado">Monto dispersado&nbsp;<p-sortIcon field="pagado"/></th>
-      <th pResizableColumn pSortableColumn="deuda">Monto por dispersar&nbsp;<p-sortIcon field="deuda"/></th>-->
-    <p-table #acrEstCuenta [value]="trab_info.estado_de_cuenta" [tableStyle]="{ 'min-width': '50rem' }"
-      [globalFilterFields]="search_acreedor_estado_de_cuenta">
-      <ng-template #caption>
-        <div class="flex"
-          style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
-          <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="margin-right:5px!important;"
-            (click)="descarga_excel_trab_estado_cuenta(trab_info.estado_de_cuenta);">descargar
-            <i class="fa-solid fa-file-excel"></i>
-          </a>
-          <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
-            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-            <input pInputText type="text" (input)="acrEstCuenta.filterGlobal($event.target.value, 'contains')"
-              placeholder="{{'bus_car' | translate}}" />
-          </p-iconfield>
-        </div>
-      </ng-template>
-      <ng-template #header>
-        <tr>
-          <th pResizableColumn pSortableColumn="folio_pagos">folio&nbsp;<p-sortIcon field="folio_pagos" /></th>
-          <th pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon
-              field="fecha_contabilizacion" /></th>
-          <th pResizableColumn pSortableColumn="cancelacion_doc_anterior">{{'doc_ant' | translate}}&nbsp;<p-sortIcon
-              field="cancelacion_doc_anterior" /></th>
-          <th pResizableColumn pSortableColumn="forma_pago_vinculada">{{'f_pago' | translate}}&nbsp;<p-sortIcon
-              field="forma_pago_vinculada" /></th>
-          <th pResizableColumn pSortableColumn="forma_pago_cfdi">{{'f_m_pago_cfdi' | translate}}&nbsp;<p-sortIcon
-              field="forma_pago_cfdi" /></th>
-          <th pResizableColumn pSortableColumn="observacionesPago">{{'observ' | translate}}&nbsp;<p-sortIcon
-              field="observacionesPago" /></th>
-          <th pResizableColumn pSortableColumn="monto_pago">{{'total_import' | translate}}&nbsp;<p-sortIcon
-              field="monto_pago" /></th>
-          <th pResizableColumn pSortableColumn="tipo_cambio_movimiento">{{'mon_tipo_cambio' |
-            translate}}&nbsp;<p-sortIcon field="tipo_cambio_movimiento" /></th>
-          <th pResizableColumn pSortableColumn="estado_cuenta_debe_format">debe&nbsp;(+)&nbsp;<p-sortIcon
-              field="estado_cuenta_debe_format" /></th>
-          <th pResizableColumn pSortableColumn="estado_cuenta_haber_format">haber&nbsp;(-)&nbsp;<p-sortIcon
-              field="estado_cuenta_haber_format" /></th>
-          <th pResizableColumn pSortableColumn="estado_cuenta_saldo_format">saldo&nbsp;(=)&nbsp;<p-sortIcon
-              field="estado_cuenta_saldo_format" /></th>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="body" let-payDone let-i="rowIndex">
-        <tr>
-          <td>{{payDone.tipo_registro_e_cuenta == 'PAGO' ? payDone.pago_folio : (payDone.tipo_registro_e_cuenta ==
-            'CANCELACION' ? payDone.cancelacion_folio : (payDone.tipo_registro_e_cuenta == 'NOMINA' ?
-            payDone.nomina_folio : payDone.especie_folio))}}</td>
-          <td>{{payDone.fecha_contabilizacion}}</td>
-          <td>{{payDone.cancelacion_doc_anterior}}</td>
-          <td>{{payDone.forma_pago_vinculada}}</td>
-          <td>{{payDone.forma_pago_cfdi+" / "+payDone.metodo_pago_cfdi}}</td>
-          <td>{{payDone.observacionesPago}}</td>
-          <td class="td_importes">{{payDone.monto_pago}}</td>
-          <td class="td_importes">{{payDone.tipo_cambio_movimiento}}</td>
-          <td class="td_importes">{{payDone.estado_cuenta_debe_format}}</td>
-          <td class="td_importes">{{payDone.estado_cuenta_haber_format}}</td>
-          <td class="td_importes">{{payDone.estado_cuenta_saldo_format}}</td>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="emptymessage">
-        <tr>
-          <td colspan="11" class="text-center py-4">
-            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-              {{'no_rows' | translate}}
-            </p>
-          </td>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="footer">
-        <tr>
-          <td class="td_importes" colspan="8"><strong>Totales</strong></td>
-          <td class="td_importes"><strong>{{trab_info.acr_total_debe}} <!--{{ totalDebe | currency:'MXN':'symbol' }}-->
-            </strong></td>
-          <td class="td_importes"><strong>{{trab_info.acr_total_haber}}
-              <!--{{ totalHaber | currency:'MXN':'symbol' }}--> </strong></td>
-          <td class="td_importes"><strong>{{trab_info.acr_total_saldo}}
-              <!--{{ totalSaldo | currency:'MXN':'symbol' }}--> </strong></td>
-        </tr>
-      </ng-template>
-    </p-table>
-  </div>
+    @if (trab_info.rfc != '') {
+    <div class="col-12 explain">
+      <h6 class="title">RFC con Homoclave</h6>
+      <h6 class="content">{{trab_info.rfc}}</h6>
+    </div>
+    }
+    <div class="col-12 explain">
+      <h6 class="title">Nombre</h6>
+      <h6 class="content">{{trab_info.nombre_completo}}</h6>
+    </div>
+    @if (trab_info.cuenta_contable) {
+      <div class="col-12 explain">
+        <h6 class="title">Cuenta contable</h6>
+        <h6 class="content">{{trab_info.cuenta_contable}}</h6>
+      </div>
+    }
+    <div class="col-12 explain">
+      <h6 class="title">Monto por dispersar</h6>
+      <h6 class="content">{{trab_info.acr_total_saldo}}</h6>
+    </div>
+    <div class="col-12" style="padding: 0!important;margin-top: 5px!important;">
+      <div class="col-12 explain">
+        <h6 class="title">Desglose de pagos</h6>
+      </div>
+      <p-table #acrEstCuenta [value]="trab_info.estado_de_cuenta" [tableStyle]="{ 'min-width': '50rem' }"
+        [globalFilterFields]="search_acreedor_estado_de_cuenta">
+        <ng-template #caption>
+          <div class="flex"
+            style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
+            <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="margin-right:5px!important;"
+              (click)="descarga_excel_trab_estado_cuenta(trab_info.estado_de_cuenta);">descargar
+              <i class="fa-solid fa-file-excel"></i>
+            </a>
+            <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="acrEstCuenta.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th pResizableColumn pSortableColumn="folio_e_cuenta">folio&nbsp;<p-sortIcon field="folio_e_cuenta" /></th>
+            <th pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
+            <th pResizableColumn pSortableColumn="cancelacion_doc_anterior">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="cancelacion_doc_anterior" /></th>
+            <th pResizableColumn pSortableColumn="forma_pago_vinculada">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="forma_pago_vinculada" /></th>
+            <th pResizableColumn pSortableColumn="f_m_pago_cfdi">{{'f_m_pago_cfdi' | translate}}&nbsp;<p-sortIcon field="f_m_pago_cfdi" /></th>
+            <th pResizableColumn pSortableColumn="observacionesPago">{{'observ' | translate}}&nbsp;<p-sortIcon field="observacionesPago" /></th>
+            <th pResizableColumn pSortableColumn="monto_pago">{{'total_import' | translate}}&nbsp;<p-sortIcon field="monto_pago" /></th>
+            <th pResizableColumn pSortableColumn="tipo_cambio_movimiento">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="tipo_cambio_movimiento" /></th>
+            <th pResizableColumn pSortableColumn="estado_cuenta_debe_format">debe&nbsp;(+)&nbsp;<p-sortIcon field="estado_cuenta_debe_format" /></th>
+            <th pResizableColumn pSortableColumn="estado_cuenta_haber_format">haber&nbsp;(-)&nbsp;<p-sortIcon field="estado_cuenta_haber_format" /></th>
+            <th pResizableColumn pSortableColumn="estado_cuenta_saldo_format">saldo&nbsp;(=)&nbsp;<p-sortIcon field="estado_cuenta_saldo_format" /></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-payDone let-i="rowIndex">
+          <tr>
+            <td class="name">{{payDone.folio_e_cuenta}}</td>
+            <td>{{payDone.fecha_contabilizacion}}</td>
+            <td>{{payDone.cancelacion_doc_anterior}}</td>
+            <td>{{payDone.forma_pago_vinculada}}</td>
+            <td>{{payDone.f_m_pago_cfdi}}</td>
+            <td>{{payDone.observacionesPago}}</td>
+            <td class="td_importes">{{payDone.monto_pago}}</td>
+            <td class="td_importes">{{payDone.tipo_cambio_movimiento}}</td>
+            <td class="td_importes">{{payDone.estado_cuenta_debe_format}}</td>
+            <td class="td_importes">{{payDone.estado_cuenta_haber_format}}</td>
+            <td class="td_importes">{{payDone.estado_cuenta_saldo_format}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="11" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <tr>
+            <td class="td_importes" colspan="8"><strong>Totales</strong></td>
+            <td class="td_importes">
+              <strong>{{trab_info.acr_total_debe}}</strong>
+            </td>
+            <td class="td_importes">
+              <strong>{{trab_info.acr_total_haber}}</strong>
+            </td>
+            <td class="td_importes">
+              <strong>{{trab_info.acr_total_saldo}}</strong>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
   } @empty {
-  <div>No hay elementos</div>
+    <div>No hay elementos</div>
   }
 </p-dialog>

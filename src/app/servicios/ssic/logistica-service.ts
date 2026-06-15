@@ -34,6 +34,11 @@ export class LogisticaService {
     .pipe(catchError(this.handlerError));
   }
 
+  logisticaCompraCartasPorte(): Observable<any> {
+    return this._httpClient.post(this.url + 'egresos_logistica_compras_lista_carta_porte',null)
+    .pipe(catchError(this.handlerError));
+  }
+
   logisticaCompraObtenerCartaPorte(cfdi_comprobante_tipo:string,cfdi_complemento_uuid:string,cfdi_carta_porte_id:string): Observable<any> {
     let data = {"cfdi_comprobante_tipo":cfdi_comprobante_tipo,"cfdi_complemento_uuid":cfdi_complemento_uuid,"cfdi_carta_porte_id":cfdi_carta_porte_id};
     return this._httpClient.post(this.url + 'egresos_logistica_compras_obtener_carta_porte',data)

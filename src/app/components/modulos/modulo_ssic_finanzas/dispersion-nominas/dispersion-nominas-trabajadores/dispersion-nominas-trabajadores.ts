@@ -71,7 +71,7 @@ export class DispersionNominasTrabajadores {
 
   ngOnInit(): void {
     this.getRespuestaOrdSeccionModule();
-    this.search_acreedor_estado_de_cuenta = ['tipo_registro_e_cuenta', 'pago_folio', 'cancelacion_folio', 'movimiento_folio', 'fecha_contabilizacion', 'cancelacion_doc_anterior',
+    this.search_acreedor_estado_de_cuenta = ['tipo_registro_e_cuenta', 'folio_e_cuenta', 'cancelacion_folio', 'movimiento_folio', 'fecha_contabilizacion', 'cancelacion_doc_anterior',
       'forma_pago_vinculada', 'forma_pago_cfdi', 'metodo_pago_cfdi', 'observacionesPago', 'monto_pago', 'tipo_cambio_movimiento', 'estado_cuenta_debe_format', 'estado_cuenta_haber_format',
       'estado_cuenta_saldo_format'];
   }

@@ -24,18 +24,13 @@ export class DeudoresService {
 
   deudoresNombresRelacionados():Observable<any>{
     const link = this.url + 'finanzas_catalogos_deudores_nombres_relacionados';
-    const token = sessionStorage.getItem('inside_session_code');
-    const body = 'json=' + JSON.stringify({ user_token: token });
-    const cacheKlave = link+'|'+token;
-    this.cache.delete(link + '|' + token);
-
+    const cacheKlave = link;
+    this.cache.delete(link);
     if (this.cache.has(cacheKlave)) {
       return this.cache.get(cacheKlave)!;
     }
 
-    const headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-
-    const peticion$ = this._httpClient.post(link,body, {headers}).pipe(
+    const peticion$ = this._httpClient.post(link,null).pipe(
       shareReplay(1),
       catchError(err => {
         console.error('Error en la petición:', err);
@@ -108,13 +103,9 @@ export class DeudoresService {
   }
 
   verDetalleDeudorGenerales(token_cat_deudores:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_deudores":token_cat_deudores});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_detalle_generales',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"token_cat_deudores":token_cat_deudores};
+    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_detalle_generales',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   verDetalleDeudorPagos(token_cat_deudores:any):Observable<any>{
@@ -126,10 +117,7 @@ export class DeudoresService {
   actualizaDeudor(token_cat_deudores:any,deudor_data:any):Observable<any>{
     const nombre = deudor_data.nombre;
     const correo_electronico = deudor_data.correo_electronico;
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "token_cat_deudores":token_cat_deudores,
       "tipo":deudor_data.tipoDeudor,
       "subtipo":deudor_data.subtipoDeudor,
@@ -144,62 +132,38 @@ export class DeudoresService {
       "trabajador_vinculado":deudor_data.trabajador_vinculado,
       "proveedor_vinculado":deudor_data.proveedor_vinculado,
       "acreedor_vinculado":deudor_data.acreedor_vinculado,
-    });
-
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_actualiza',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    };
+    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_actualiza',data)
+    .pipe(catchError(this.handlerError));
   }
 
   deudoresEliminados():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_eliminados',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_eliminados',null)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
-  moverAPapeleraDeudor(token_deudor:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_deudores":token_deudor});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_elimina_papelera',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+  moverAPapeleraDeudor(token_cat_deudores:any):Observable<any>{
+    let data = {"token_cat_deudores":token_cat_deudores};
+    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_elimina_papelera',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
-  restaurarDeudor(token_deudor:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_deudores":token_deudor});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_restaurar',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+  restaurarDeudor(token_cat_deudores:any):Observable<any>{
+    let data = {"token_cat_deudores":token_cat_deudores};
+    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_restaurar',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
-  eliminarDeudor(token_deudor:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_deudores":token_deudor});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_elimina_permanente',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+  eliminarDeudor(token_cat_deudores:any):Observable<any>{
+    let data = {"token_cat_deudores":token_cat_deudores};
+    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_elimina_permanente',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   registraDeudor(deudor_data:any,access_code:any,password_code:any):Observable<any>{
     const nombre = deudor_data.nombre;
     const correo_electronico = deudor_data.correo_electronico;
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "tipo":deudor_data.tipoDeudor,
       "subtipo":deudor_data.subtipoDeudor,
       "rfc":deudor_data.rfc,
@@ -216,13 +180,9 @@ export class DeudoresService {
       "habilita_reembolsos":deudor_data.habilita_reembolsos,
       "cuenta_contable":deudor_data.cuenta_contable,
       "regimen_fiscal":deudor_data.regimen_fiscal,
-    });
-
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_registra',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    };
+    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_registra',data)
+    .pipe(catchError(this.handlerError));
   }
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){
