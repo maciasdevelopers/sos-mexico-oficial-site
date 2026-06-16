@@ -78,6 +78,7 @@ export class LogisticaService {
 
   logisticaCompraArribosNoAutorizados(token_compras:string): Observable<any> {
     let data = {"token_compras":token_compras};
+    console.log(data);
     return this._httpClient.post(this.url + 'egresos_logistica_compras_arribos_no_autorizados', data)
     .pipe(catchError(this.handlerError));
   }
@@ -126,6 +127,16 @@ export class LogisticaService {
   }
 
   logisticaCompraIniciaTransito(logisticBuyModel:logisticaCompraModelo,transito_anexos: any): Observable<any> {
+    let data = {
+      "compra_relacionada_token": logisticBuyModel.compra_relacionada_token,
+      "estado_alcanzado": logisticBuyModel.estado_alcanzado,
+      "fecha_real_salida": logisticBuyModel.fecha_real_salida,
+      "tentativaLlegadaLugarDestino": logisticBuyModel.tentativaLlegadaLugarDestino,
+      "observaciones": logisticBuyModel.observaciones,
+      "transportes": JSON.stringify(logisticBuyModel.transportes)
+    }
+    console.log(data);
+
     const formLogistica = new FormData();
     formLogistica.append("compra_relacionada_token", logisticBuyModel.compra_relacionada_token);
     formLogistica.append("estado_alcanzado", logisticBuyModel.estado_alcanzado);

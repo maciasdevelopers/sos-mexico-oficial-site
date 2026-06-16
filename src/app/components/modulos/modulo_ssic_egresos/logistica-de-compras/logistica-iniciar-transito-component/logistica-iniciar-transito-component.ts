@@ -114,6 +114,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     direccion_destino_especifica: this.direccionDestinoMisAlmacenes,
     //data para xml
     carta_porte_relacionada: '',
+    dataCFDIComplemento_carta_porte_obj: [],
     articulos: [],
     articulos_seleccionados: []  
   }];
@@ -153,7 +154,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
       this.logisticBuyModel.compra_relacionada_token = value;
       this.monedasCatalogoApi();
       this.verfInfoCompra();
-      this.logisticaCompraCartasPorte();
+      this.listaCartasPorteLogistica();
     }
   }
 
@@ -184,11 +185,11 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     )
   }
 
-  logisticaCompraCartasPorte() {
+  listaCartasPorteLogistica() {
     this.logisticaService.logisticaCompraCartasPorte().subscribe(
       response => {
         if (response.status == 'success') {
-          this.listaCFDICartaPorteUUID = response.monedas;
+          this.listaCFDICartaPorteUUID = response.cartas_porte;
           console.log(this.listaCFDICartaPorteUUID);
         }
       }
@@ -367,7 +368,66 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
+  select_carta_porte_transporte(carta_porte_id_ccp: any,transporte:any) {
+    var cartaPorteTransporte = document.getElementById("cartaPorteTransporte");
+    let cPorte = this.listaCFDICartaPorteUUID.find((row: any) => row.cfdi_comprobante_registrado_carta_porte_id_ccp === carta_porte_id_ccp);
+    const validacion = carta_porte_id_ccp != "" && this.validator.filtroAlfaNumerico(carta_porte_id_ccp) && typeof cPorte !== 'undefined';
+    
+    if (validacion) {
+      this.logisticaService.logisticaCompraObtenerCartaPorte(cPorte.cfdi_comprobante_registrado_tipo,cPorte.cfdi_comprobante_registrado_uuid,cPorte.cfdi_comprobante_registrado_carta_porte_id_ccp).subscribe(
+        response => {
+          if (response.status == 'success') {
+            transporte.carta_porte_relacionada = validacion ? cPorte.cfdi_comprobante_registrado_carta_porte_id_ccp : '';
+            transporte.dataCFDIComplemento_carta_porte_obj = response.carta_porte;
+            console.log(transporte.dataCFDIComplemento_carta_porte_obj);
+          }
+        }
+      );
+    }
+    validacion ? this.validator.correctoSelectBrowser(cartaPorteTransporte) : this.validator.errorSelectBrowser(cartaPorteTransporte);
+  }
 
+  keepOrder = (a: any, b: any): number => {
+    return 0;
+  }
+
+  formatLabel(key: string): string {
+    return key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+  }
+
+  verATIDVehConcepto(atidveh:any,transporte:any) {
+    transporte.ver_atidveh = transporte.ver_atidveh === atidveh ? null : atidveh;
+    transporte.ver_seguros = null;
+    transporte.ver_remolques = null;
+  }
+
+  verSegurosTranspConcepto(seguros:any,transporte:any) {
+    transporte.ver_atidveh = null;
+    transporte.ver_seguros = transporte.ver_seguros === seguros ? null : seguros;
+    transporte.ver_remolques = null;
+  }
+
+  verRemolquesTranspConcepto(remolques:any,transporte:any) {
+    transporte.ver_atidveh = null;
+    transporte.ver_seguros = null;
+    transporte.ver_remolques = transporte.ver_remolques === remolques ? null : remolques;
+  }
+
+  verTranspMarContenedorM(contenedor:any,transporte:any) {
+    transporte.ver_contenedor_m = transporte.ver_contenedor_m === contenedor ? null : contenedor;
+  }
+
+  verTranspFerroDerechosDePaso(DerechosDePaso:any,transporte:any) {
+    transporte.ver_derechos_de_paso = transporte.ver_derechos_de_paso === DerechosDePaso ? null : DerechosDePaso;
+  }
+
+  verTranspFerroCarro(Carro:any,transporte:any) {
+    transporte.ver_carro = transporte.ver_carro === Carro ? null : Carro;
+  }
+
+  verTranspCarroConten(Contenedor:any,ferroviario:any) {
+    ferroviario.ver_contenedor = ferroviario.ver_contenedor === Contenedor ? null : Contenedor;
+  }
 
   // Añade esta función en tu archivo logistica-iniciar-transito-component.ts
   public tieneArticulosIncompletos(articulos: any[]): boolean {
@@ -445,6 +505,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
       direccion_destino_especifica: this.direccionDestinoMisAlmacenes,
       //data para xml
       carta_porte_relacionada: '',
+      dataCFDIComplemento_carta_porte_obj: [],
       articulos: articulosIndependientes,
       articulos_seleccionados: []  
     };
