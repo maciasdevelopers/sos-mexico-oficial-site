@@ -416,7 +416,7 @@
                       <td *ngIf="rSoli.autorizacion_egr == null">-</td>
                       <td class="ultimo">
                         <a class="btn btn_extend bg-green-300" (click)="selectDataCargarDocs(detreem.token_reem,rSoli.token_solicitud_reem,rSoli.num_lista)">
-                          <i class="fa-solid fa-file-arrow-up"></i> {{'load_files' | translate}}
+                          <i class="fa-solid fa-file-arrow-up"></i> {{'load_files' | translate}} / {{'browse_files' | translate}}
                         </a>
                         <p-dialog header="{{'doc_an' | translate}} {{rSoli.folio_solicitud}}"
                           [(visible)]="rSoli.carga_docs_modal" [modal]="true"
@@ -470,14 +470,11 @@
                             <div class="col-12 explain">
                               <h6 class="title"><i class="fa-solid fa-file"></i>&nbsp;Anexos</h6>
                             </div>
-                            <ngx-file-drop dropZoneLabel="Drop files here"
-                              (onFileDrop)="droppedReem($event,load_docs_num_lista)"
-                              (onFileOver)="fileOverReem($event,load_docs_num_lista)"
-                              (onFileLeave)="fileLeaveReem($event,load_docs_num_lista)">
-                              <ng-template ngx-file-drop-content-tmp
-                                let-openFileSelector="openFileSelector">{{'load_files' | translate}}
-                                <button class="btn bg-indigo-600" style="width: auto;font-size: small;" type="button"
-                                  (click)="openFileSelector()">{{'browse_files' | translate}}</button>
+                            <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedReem($event,load_docs_num_lista)" (onFileOver)="fileOverReem($event,load_docs_num_lista)" (onFileLeave)="fileLeaveReem($event,load_docs_num_lista)">
+                              <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">                                
+                                <a class="btn btn_load_file" type="button" style="color: #0782d0 !important;" (click)="openFileSelector()">
+                                  {{'load_files' | translate}} / {{'browse_files' | translate}}
+                                </a>
                               </ng-template>
                             </ngx-file-drop>
                             <table class="white centered" style="margin-top:5px!important;width: 100% !important;">

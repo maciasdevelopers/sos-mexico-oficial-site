@@ -233,7 +233,7 @@ if ($insertCompra) {
         }
         
         @if (partida.tipo_articulo === 'servicio' || partida.tipo_articulo === 'Activo diferido') {
-          <ngx-file-drop dropZoneLabel="PDF/XML" (onFileDrop)="droppedDevenFiles($event, partida.token_activof_unidad)">
+          <ngx-fi-le-drop dropZoneLabel="PDF/XML" (onFileDrop)="droppedDevenFiles($event, partida.token_activof_unidad)">
             <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
               <button class="btn btn-sm bg-indigo-600 text-white p-1" type="button" (click)="openFileSelector()"><i class="fa-solid fa-upload"></i></button>
               <span class="small ms-1 text-muted">({{partida.archivos_cargados_files?.length || 0}})</span>
@@ -1614,10 +1614,10 @@ export class ComprasProrrateosInfoComponent implements OnInit {
             (keyup)="observacionesKeyup($event.target,artList.token_articulo,artList.token_detcompra);"></textarea>
         </div>
 
-        <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedDevenFiles($event)"
+        <ngx-fi-le-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedDevenFiles($event)"
           (onFileOver)="fileOverDevenFiles($event)" (onFileLeave)="fileLeaveDevenFiles($event)">
-          <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">{{'load_files' | translate}}
-            <button class="btn bg-indigo-600" style="width: auto;font-size: small;" type="button"
+          <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">{{'load_files' | translate}} / {{'browse_files' | translate}}
+            <but_ton class="btn bg-indigo-600" style="width: auto;font-size: small;" type="button"
               (click)="openFileSelector()">{{'browse_files' | translate}}</button>
           </ng-template>
         </ngx-file-drop>

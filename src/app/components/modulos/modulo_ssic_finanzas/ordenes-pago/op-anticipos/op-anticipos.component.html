@@ -390,14 +390,10 @@
                 </div>
 
                 <div class="col-12 field_file_drop">
-                  <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedDocsAnticipo($event)"
-                    (onFileOver)="fileOverDocsAnticipo($event)" (onFileLeave)="fileLeaveDocsAnticipo($event)">
-                    <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector"
-                      style="display: flex;flex-wrap: wrap;flex-direction: column;align-items: center;align-content: center;justify-content: center;">
-                      {{'load_files' | translate}}
-                      <a type="btn btn_file_carga button btn_load_file" (click)="openFileSelector()"
-                        style="width: auto !important;height: 25px !important;color: #0782d0 !important;font-family: Arial, FontAwesome;background-color: transparent !important;border-radius: 25px !important;text-decoration: none !important;line-height: 20px;border: 1px solid;">
-                        {{'browse_files' | translate}}
+                  <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedDocsAnticipo($event)" (onFileOver)="fileOverDocsAnticipo($event)" (onFileLeave)="fileLeaveDocsAnticipo($event)">
+                    <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                      <a class="btn btn_load_file" type="button" style="color: #0782d0 !important;" (click)="openFileSelector()">
+                        {{'load_files' | translate}} / {{'browse_files' | translate}}
                       </a>
                     </ng-template>
                   </ngx-file-drop>

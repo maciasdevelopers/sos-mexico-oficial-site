@@ -139,8 +139,10 @@
                           <div class="modal-body">
                             <div class="col-12">
                               <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedPartida($event)" (onFileOver)="fileOverPartida($event)" (onFileLeave)="fileLeavePartida($event)">
-                                <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">{{'load_files' | translate}}
-                                  <button class="btn bg-indigo-600" style="width: auto;font-size: small;" type="button" (click)="openFileSelector()">{{'browse_files' | translate}}</button>
+                                <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                                  <a class="btn btn_load_file" type="button" style="color: #0782d0 !important;" (click)="openFileSelector()">
+                                    {{'load_files' | translate}} / {{'browse_files' | translate}}
+                                  </a>
                                 </ng-template>
                               </ngx-file-drop>
                             </div>
@@ -302,7 +304,7 @@
                         <td>{{reqrow.requi_marca}}</td>
                         <td class="ultimo">
                           <a class="btn btn_extend btn_color_brown" data-bs-toggle="modal" data-bs-target="#windowLoadDocs" (click)="selectDataCargarDocs(reqrow.token_detalle_requisicion)">
-                            <i class="fa-solid fa-file-arrow-up"></i> {{'load_files' | translate}}
+                            <i class="fa-solid fa-file-arrow-up"></i> {{'load_files' | translate}} / {{'browse_files' | translate}}
                           </a>
                         </td>
                         <td class="ultimo">
@@ -341,8 +343,10 @@
                   </div>
                   <div class="col-12 docRequisicion center evidenciaReg" style="padding: 10px;">
                     <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)">
-                      <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">{{'load_files' | translate}}
-                        <button type="button" (click)="openFileSelector()">{{'browse_files' | translate}}</button>
+                      <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                        <a class="btn btn_load_file" type="button" style="color: #0782d0 !important;" (click)="openFileSelector()">
+                          {{'load_files' | translate}} / {{'browse_files' | translate}}
+                        </a>
                       </ng-template>
                     </ngx-file-drop>
                     <div class="upload-table">
@@ -499,8 +503,10 @@
                                                     <div class="modal-body">
                                                       <div class="col-12">
                                                         <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedPartida($event)" (onFileOver)="fileOverPartida($event)" (onFileLeave)="fileLeavePartida($event)">
-                                                          <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">{{'load_files' | translate}}
-                                                            <button class="btn bg-indigo-600" style="width: auto;font-size: small;" type="button" (click)="openFileSelector()">{{'browse_files' | translate}}</button>
+                                                          <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                                                            <a class="btn btn_load_file" type="button" style="color: #0782d0 !important;" (click)="openFileSelector()">
+                                                              {{'load_files' | translate}} / {{'browse_files' | translate}}
+                                                            </a>
                                                           </ng-template>
                                                         </ngx-file-drop>
                                                       </div>
@@ -662,7 +668,7 @@
                                                   <td>{{reqrow.requi_marca}}</td>
                                                   <td class="ultimo">
                                                     <a class="btn btn_extend btn_color_brown" data-bs-toggle="modal" data-bs-target="#windowLoadDocs" (click)="selectDataCargarDocs(reqrow.token_detalle_requisicion)">
-                                                      <i class="fa-solid fa-file-arrow-up"></i> {{'load_files' | translate}}
+                                                      <i class="fa-solid fa-file-arrow-up"></i> {{'load_files' | translate}} / {{'browse_files' | translate}}
                                                     </a>
                                                   </td>
                                                   <td class="ultimo">
@@ -701,8 +707,10 @@
                                             </div>
                                             <div class="col-12 docRequisicion center evidenciaReg" style="padding: 10px;">
                                               <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)">
-                                                <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">{{'load_files' | translate}}
-                                                  <button type="button" (click)="openFileSelector()">{{'browse_files' | translate}}</button>
+                                                <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                                                  <a class="btn btn_load_file" type="button" style="color: #0782d0 !important;" (click)="openFileSelector()">
+                                                    {{'load_files' | translate}} / {{'browse_files' | translate}}
+                                                  </a>
                                                 </ng-template>
                                               </ngx-file-drop>
                                               <div class="upload-table">
@@ -911,8 +919,10 @@
 																	<div class="modal-body">
 																		<div class="col-12">
 																			<ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedPartida($event)" (onFileOver)="fileOverPartida($event)" (onFileLeave)="fileLeavePartida($event)">
-																				<ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">{{'load_files' | translate}}
-																					<button class="btn bg-indigo-600" style="width: auto;font-size: small;" type="button" (click)="openFileSelector()">{{'browse_files' | translate}}</button>
+																				<ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                                          <a class="btn btn_load_file" type="button" style="color: #0782d0 !important;" (click)="openFileSelector()">
+                                            {{'load_files' | translate}} / {{'browse_files' | translate}}
+                                          </a>
 																				</ng-template>
 																			</ngx-file-drop>
 																		</div>
@@ -1074,7 +1084,7 @@
 																<td>{{reqrow.requi_marca}}</td>
 																<td class="ultimo">
 																	<a class="btn btn_extend btn_color_brown" data-bs-toggle="modal" data-bs-target="#windowLoadDocs" (click)="selectDataCargarDocs(reqrow.token_detalle_requisicion)">
-																		<i class="fa-solid fa-file-arrow-up"></i> {{'load_files' | translate}}
+																		<i class="fa-solid fa-file-arrow-up"></i> {{'load_files' | translate}} / {{'browse_files' | translate}}
 																	</a>
 																</td>
 																<td class="ultimo">
@@ -1113,8 +1123,10 @@
 													</div>
 													<div class="col-12 docRequisicion center evidenciaReg" style="padding: 10px;">
 														<ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="dropped($event)" (onFileOver)="fileOver($event)" (onFileLeave)="fileLeave($event)">
-															<ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">{{'load_files' | translate}}
-																<button type="button" (click)="openFileSelector()">{{'browse_files' | translate}}</button>
+															<ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                                <a class="btn btn_load_file" type="button" style="color: #0782d0 !important;" (click)="openFileSelector()">
+                                  {{'load_files' | translate}} / {{'browse_files' | translate}}
+                                </a>
 															</ng-template>
 														</ngx-file-drop>
 														<div class="upload-table">

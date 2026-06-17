@@ -537,11 +537,11 @@
                               </div>
       
                               <div class="col-12">
-                                <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedEmision($event,vLst.tkn_cliente)"
-                                  (onFileOver)="fileOverEmision($event)" (onFileLeave)="fileLeaveEmision($event)">
-                                  <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
-                                    {{'load_files' | translate}}
-                                    <button type="button" (click)="openFileSelector()">{{'browse_files' | translate}}</button>
+                                <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedEmision($event,vLst.tkn_cliente)" (onFileOver)="fileOverEmision($event)" (onFileLeave)="fileLeaveEmision($event)">
+                                  <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">                                    
+                                    <a class="btn btn_load_file" type="button" style="color: #0782d0 !important;" (click)="openFileSelector()">
+                                      {{'load_files' | translate}} / {{'browse_files' | translate}}
+                                    </a>
                                   </ng-template>
                                 </ngx-file-drop>
                               </div>

@@ -47,6 +47,22 @@ import { NgForm } from '@angular/forms';
 })
 export class ProductosInventariosRegistroComponent implements OnInit {
   public modelProd: productoAngularModelo;
+  public familiasProducto: any = [
+    { clave: 'u_i', valor: 'Uso interno' },
+    { clave: 'i_i', valor: 'Inventarios (uso interno)' },
+    { clave: 'i_v', valor: 'Inventarios para ventas' },
+    { clave: 'a_f', valor: 'Activos fijos' },
+    { clave: 'a_i', valor: 'Activos intangibles' }
+  ];
+  public controlDeInventarios: any = [
+    { clave: 'UEPS', valor: 'UEPS' },
+    { clave: 'PEPS', valor: 'PEPS' }
+  ];
+  public costeoMetodos: any = [
+    { clave: 'UEPS', valor: 'UEPS' },
+    { clave: 'PEPS', valor: 'PEPS' },
+    { clave: 'Promedio', valor: 'Promedio' }
+  ];
   unidadMedidaCatalogoApi: any = [];
   catalogoMonedasApi: any = [];
   buscarCatProv: any = [];
@@ -68,7 +84,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
   public new_clave_registro: string = "";
   public new_clave_valor: string = "";
 
-  public filesProd: NgxFileDropEntry[] = [];
+  public productosFiles: NgxFileDropEntry[] = [];
   public docsProdAnexos: any[] = [];
   public prodAnexosNames: any = [];
 
@@ -156,9 +172,12 @@ export class ProductosInventariosRegistroComponent implements OnInit {
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  selectFamiliaProd(event: any) {
-    this.modelProd.familia = event.value != "" ? event.value : '';
-    event.value != "" ? this.validator.correctoSelectBrowser(event) : this.validator.errorSelectBrowser(event);
+  selectFamiliaProd(clave: any) {
+    var familiaProducto = document.getElementById("familiaProducto");
+    let fam = this.familiasProducto.find((row: any) => row.clave == clave);
+    const validacion = clave != '' && typeof fam !== 'undefined'; 
+    this.modelProd.familia = validacion ? fam.clave : '';
+    validacion ? this.validator.correctoSelectBrowser(familiaProducto) : this.validator.errorSelectBrowser(familiaProducto);
   }
 
   selectClassProd(opcion: any) {
@@ -215,38 +234,44 @@ export class ProductosInventariosRegistroComponent implements OnInit {
     validacion ? this.validator.correctoInputRow(textStockmax) : this.validator.errorInputRow(textStockmax);
   }
 
-  selectControlInventariosProd(event: any) {
-    const valicacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    this.modelProd.control_inventarios = valicacion ? event.value : '';
-    valicacion ? this.validator.correctoSelectBrowser(event) : this.validator.errorSelectBrowser(event);
+  selectControlInventariosProd(clave: any) {
+    var inventariosControlDe = document.getElementById("inventariosControlDe");
+    let cti = this.controlDeInventarios.find((row: any) => row.clave == clave);
+    const validacion = clave != '' && typeof cti !== 'undefined'; 
+    this.modelProd.control_inventarios = validacion ? cti.clave : '';
+    validacion ? this.validator.correctoSelectBrowser(inventariosControlDe) : this.validator.errorSelectBrowser(inventariosControlDe);
   }
 
-  selectCosteoProd(event: any) {
-    const valicacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    this.modelProd.costeo = valicacion ? event.value : '';
-    valicacion ? this.validator.correctoSelectBrowser(event) : this.validator.errorSelectBrowser(event);
+  selectCosteoProd(clave: any) {
+    var metodosDeCosteoList = document.getElementById("metodosDeCosteoList");
+    let cost = this.costeoMetodos.find((row: any) => row.clave == clave);
+    const validacion = clave != '' && typeof cost !== 'undefined'; 
+    this.modelProd.costeo = validacion ? cost.clave : '';
+    validacion ? this.validator.correctoSelectBrowser(metodosDeCosteoList) : this.validator.errorSelectBrowser(metodosDeCosteoList);
   }
 
-  keyupUnidadMedidaEntradaApiProd(event: any) {
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    const medUni = this.unidadMedidaCatalogoApi.find((row: any) => row.nombre === event.value);
+  keyupUnidadMedidaEntradaApiProd(simbolo: any) {
+    var unidadDeMedidaDeEntrada = document.getElementById("unidadDeMedidaDeEntrada");
+    const medUni = this.unidadMedidaCatalogoApi.find((row: any) => row.simbolo === simbolo);//Unidad
+    const validacion = simbolo != '' && typeof medUni !== 'undefined'; 
     this.modelProd.unidad_entrada_clave = validacion && medUni ? medUni.nombre : "";
-    validacion && medUni ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    validacion ? this.validator.correctoSelectBrowser(unidadDeMedidaDeEntrada) : this.validator.errorSelectBrowser(unidadDeMedidaDeEntrada);
   }
 
-  keyupUnidadMedidaSalidaApiProd(event: any) {
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    const medUni = this.unidadMedidaCatalogoApi.find((row: any) => row.nombre === event.value);
+  keyupUnidadMedidaSalidaApiProd(simbolo: any) {
+    var unidadDeMedidaDeSalida = document.getElementById("unidadDeMedidaDeSalida");
+    const medUni = this.unidadMedidaCatalogoApi.find((row: any) => row.simbolo === simbolo);//Unidad
+    const validacion = simbolo != '' && typeof medUni !== 'undefined'; 
     this.modelProd.unidad_salida_clave = validacion && medUni ? medUni.nombre : "";
-    validacion && medUni ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    validacion ? this.validator.correctoSelectBrowser(unidadDeMedidaDeSalida) : this.validator.errorSelectBrowser(unidadDeMedidaDeSalida);
   }
 
-  keyupValidateMonedaApi(event: any) {
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    const monData = this.catalogoMonedasApi.find((row: any) => row.langEN === event.value || row.code === event.value);
-    this.modelProd.moneda_codigo = validacion && monData ? monData.code : "";
-    validacion && monData ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelProd.moneda_codigo);
+  keyupValidateMonedaApi(code:any){
+    var monedasProducto = document.getElementById("monedasProducto");
+    const mnd = this.catalogoMonedasApi.find((row: any) => row.code === code);
+    const validacion = code != '' && this.validator.filtroAlfaNumerico(code) && typeof mnd !== 'undefined';
+    this.modelProd.moneda_codigo = validacion ? mnd.code : '';
+    validacion ? this.validator.correctoSelectBrowser(monedasProducto) : this.validator.errorSelectBrowser(monedasProducto);
   }
 
   keyupValidateCuentaContable(event: any) {
@@ -413,7 +438,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
   }
 
   public droppedProd(files: NgxFileDropEntry[]) {
-    this.filesProd = files;
+    this.productosFiles = files;
     this.docsProdAnexos = [];
     this.prodAnexosNames = [];
     for (let i = 0; i < files.length; i++) {
@@ -443,7 +468,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
               showConfirmButton: false,
               timer: 3000
             })
-            this.filesProd.splice(i, 1);
+            this.productosFiles.splice(i, 1);
             return;
           }
         });
@@ -478,7 +503,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
       (result) => {
         if (result.isConfirmed) {
           this.docsProdAnexos.splice(posicion, 1);
-          this.filesProd.splice(posicion, 1);
+          this.productosFiles.splice(posicion, 1);
           console.log(this.docsProdAnexos.length);
         }
       }

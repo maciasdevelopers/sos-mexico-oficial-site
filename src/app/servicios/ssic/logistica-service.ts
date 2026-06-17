@@ -56,15 +56,15 @@ export class LogisticaService {
     token_seguimiento_transito:string,
     new_fecha_real_arribo:string,
     new_observaciones_arribo:string,
-    transito_anexos:any
+    anexos_llegada:any
   ): Observable<any> {
     const formLogistica = new FormData();
     formLogistica.append("token_compras",token_compras);
     formLogistica.append("token_seguimiento_transito",token_seguimiento_transito);
     formLogistica.append("fecha_real_arribo",new_fecha_real_arribo);
     formLogistica.append("observaciones_arribo",new_observaciones_arribo);
-    for (var i = 0; i < transito_anexos.length; i++) {
-      formLogistica.append("transito_anexos[]", transito_anexos[i]);
+    for (var i = 0; i < anexos_llegada.length; i++) {
+      formLogistica.append("anexos_llegada[]", anexos_llegada[i]);
     }
     //let data = {
     //  "token_compras":token_compras,
@@ -92,7 +92,7 @@ export class LogisticaService {
     auth_arribo_origen:string,
     auth_arribo_autorizador:string,
     auth_arribo_observaciones:string,
-    transito_anexos:any
+    autorizacion_anexos:any
   ): Observable<any> {
     const formLogistica = new FormData();
     formLogistica.append("token_compras",token_compras);
@@ -103,8 +103,8 @@ export class LogisticaService {
     formLogistica.append("auth_arribo_origen",auth_arribo_origen);
     formLogistica.append("auth_arribo_autorizador",auth_arribo_autorizador);
     formLogistica.append("auth_arribo_observaciones",auth_arribo_observaciones);
-    for (var i = 0; i < transito_anexos.length; i++) {
-      formLogistica.append("transito_anexos[]", transito_anexos[i]);
+    for (var i = 0; i < autorizacion_anexos.length; i++) {
+      formLogistica.append("autorizacion_anexos[]", autorizacion_anexos[i]);
     }
     //let data = {
     //  "token_compras":token_compras,

@@ -47,11 +47,11 @@
 										<div class="col-12">
 											<h6 class="title">{{'file' | translate}}</h6>
 											<div class="col-12 field_file_drop">
-												<ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedPolitUPDT($event)"
-													(onFileOver)="fileOverPolitUPDT($event)" (onFileLeave)="fileLeavePolitUPDT($event)">
+												<ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedPolitUPDT($event)" (onFileOver)="fileOverPolitUPDT($event)" (onFileLeave)="fileLeavePolitUPDT($event)">
 													<ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
-														{{'load_files' | translate}}
-														<button type="button" (click)="openFileSelector()">{{'browse_files' | translate}}</button>
+														<a class="btn btn_load_file" type="button" style="color: #0782d0 !important;" (click)="openFileSelector()">
+															{{'load_files' | translate}} / {{'browse_files' | translate}}
+														</a>
 													</ng-template>
 												</ngx-file-drop>
 												<table class="white centered" style="margin-top: 5px!important; width: 100% !important;">
