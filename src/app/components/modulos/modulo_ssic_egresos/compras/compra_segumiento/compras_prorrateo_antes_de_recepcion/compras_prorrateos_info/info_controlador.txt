@@ -243,8 +243,8 @@ class EGRE_ProrrateosController extends Controller{
           "token_prorrateo" => $value->token_prorrateo,
           "folio_prorrateo" => "PRT-".$JwtAuth->generarFolio($value->folio_prorrateo),
           "folio_compra" => "COMP-".$JwtAuth->generarFolio($value->folio_compra),
-          "fecha_prorrateo" => date('d-m-Y', $value->fecha_prorrateo),
-          "fecha_sistema_prorrateo" => date('d-m-Y', $value->fecha_sistema_prorrateo),
+          "fecha_prorrateo" => gmdate('Y-m-d H:i:s', $value->fecha_prorrateo),
+          "fecha_sistema_prorrateo" => gmdate('Y-m-d H:i:s', $value->fecha_sistema_prorrateo),
         );
         $arrayProrrateo[] = $arrayForeach;
       }
@@ -403,7 +403,7 @@ class EGRE_ProrrateosController extends Controller{
           "token_prorrateo" => $vPrt->token_prorrateo,
           "folio_prorrateo" => $JwtAuth->generar($vPrt->folio_prorrateo),
           "folio_compra" => $JwtAuth->generar($vPrt->folio_compra),
-          "fecha_sistema_prorrateo" => date('d-m-Y', $vPrt->fecha_sistema_prorrateo),
+          "fecha_sistema_prorrateo" => gmdate('Y-m-d H:i:s', $vPrt->fecha_sistema_prorrateo),
           "detcompra" => $detcompra,
         );
         $arrayProrrateo[] = $arrayForeach;

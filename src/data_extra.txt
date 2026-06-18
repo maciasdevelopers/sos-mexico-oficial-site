@@ -452,3 +452,78 @@ CREATE TABLE eegr_compras_logistica_bitacora (
   FOREIGN KEY (empresa_vinculada) REFERENCES main_empresas (id) ON DELETE CASCADE,
   FOREIGN KEY (usuario_registra) REFERENCES teci_usuarios_catalogo (id)
 );
+
+
+alberdy@prodigy.net.mx  Bakshi56
+
+CREATE TABLE fnzs_nomina_efectivo_soli_cancelacion (
+  id int(10) NOT NULL,
+  token_cancel_soli_nomina_efectivo text DEFAULT NULL,
+  folio_cancel_soli_nomina_efectivo int(5) NOT NULL,
+  fecha_cancel_soli_nomina_efectivo int(10) UNSIGNED DEFAULT NULL,
+  fecha_cont_cancel_nomina_efectivo int(10) UNSIGNED NOT NULL,
+  nomina_efectivo_cancel int(10) NOT NULL,
+  nomina_efectivo_cancel_observaciones_mov text DEFAULT NULL,
+  nomina_efectivo_cancel_realizada boolean DEFAULT 0,
+  nomina_efectivo_cancel_empresa int(10) DEFAULT NULL,
+  nomina_efectivo_cancel_status boolean NOT NULL,
+  nomina_efectivo_cancel_fecha_delete text DEFAULT NULL,
+  foreign key (nomina_efectivo_cancel) references vhum_nominas_main (id),
+  foreign key (nomina_efectivo_cancel_empresa) references main_empresas (id)
+);
+
+ALTER TABLE `vhum_nominas_main` 
+ADD `nomina_cancelada` BOOLEAN NOT NULL DEFAULT FALSE AFTER `nomina_observaciones`, 
+ADD `nomina_cancelado_user` INT(10) NULL AFTER `nomina_cancelada`, 
+ADD `nomina_cancelacion_folio` INT(5) NULL AFTER `nomina_cancelado_user`, 
+ADD `nomina_fecha_contabilizacion_cancelacion` VARCHAR(10) NULL AFTER `nomina_cancelacion_folio`;
+
+CREATE TABLE fnzs_nomina_especie_soli_cancelacion (
+  id int(10) NOT NULL,
+  token_cancel_soli_nomina_especie text DEFAULT NULL,
+  folio_cancel_soli_nomina_especie int(5) NOT NULL,
+  fecha_cancel_soli_nomina_especie int(10) UNSIGNED DEFAULT NULL,
+  fecha_cont_cancel_nomina_especie int(10) UNSIGNED NOT NULL,
+  nomina_especie_cancel int(10) NOT NULL,
+  nomina_especie_cancel_observaciones_mov text DEFAULT NULL,
+  nomina_especie_cancel_realizada boolean DEFAULT 0,
+  nomina_especie_cancel_empresa int(10) DEFAULT NULL,
+  nomina_especie_cancel_status boolean NOT NULL,
+  nomina_especie_cancel_fecha_delete text DEFAULT NULL,
+  foreign key (nomina_especie_cancel) references vhum_nominas_especie (id),
+  foreign key (nomina_especie_cancel_empresa) references main_empresas (id)
+);
+
+ALTER TABLE `vhum_nominas_especie` ADD `nomina_esp_cancelada` BOOLEAN NOT NULL DEFAULT FALSE AFTER `nomina_esp_fecha_contabilizacion`, 
+ADD `nomina_esp_cancelado_user` INT(10) NULL AFTER `nomina_esp_cancelada`, 
+ADD `nomina_esp_cancelacion_folio` INT(5) NULL AFTER `nomina_esp_cancelado_user`, 
+ADD `nomina_esp_fecha_contabilizacion_cancelacion` VARCHAR(10) NULL AFTER `nomina_esp_cancelacion_folio`;
+
+
+  public static function convierteFechaEpoc($fecha){
+    $resultado = "";
+    $resultado = strtotime($fecha);
+    return $resultado;
+  }
+
+  public static function convierteFechaEpoc($fecha){
+    if (empty($fecha)) {
+      return null;
+    }
+
+    // Fuerza a que la medianoche calculada sea la de México
+    return Carbon::createFromFormat('Y-m-d', $fecha, 'America/Mexico_City')
+    ->startOfDay()
+    ->timestamp;
+  }
+
+  ALTER TABLE `eegr_compras` CHANGE `fecha_vencimiento` `fecha_vencimiento_old` VARCHAR(10) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL, CHANGE `fecha_vencimiento_` `fecha_vencimiento` DATE NULL DEFAULT NULL;
+
+ALTER TABLE `eegr_compras` CHANGE `fecha_tentativa_salida` `fecha_tentativa_salida` DATE NULL DEFAULT NULL, CHANGE `fecha_real_salida` `fecha_real_salida` DATE NULL DEFAULT NULL, CHANGE `fecha_tentativa_recepcion` `fecha_tentativa_recepcion` DATE NULL DEFAULT NULL, CHANGE `fecha_real_recepcion` `fecha_real_recepcion` DATE NULL DEFAULT NULL, CHANGE `fecha_cont_autorizacion` `fecha_cont_autorizacion` DATE NULL DEFAULT NULL;
+
+
+ALTER TABLE `eegr_compras` CHANGE `fecha_contabilizacion_old` `fecha_contabilizacion` VARCHAR(10) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL, CHANGE `fecha_contabilizacion` `fecha_contabilizacion_date` DATE NULL, CHANGE `fecha_vencimiento_old` `fecha_vencimiento` VARCHAR(10) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL, CHANGE `fecha_vencimiento` `fecha_vencimiento_date` DATE NULL DEFAULT NULL, CHANGE `fecha_tentativa_salida` `fecha_tentativa_salida` INT(10) UNSIGNED NULL DEFAULT NULL, CHANGE `fecha_real_salida` `fecha_real_salida` INT(10) UNSIGNED NULL DEFAULT NULL, CHANGE `fecha_tentativa_recepcion` `fecha_tentativa_recepcion` INT(10) UNSIGNED NULL DEFAULT NULL, CHANGE `fecha_real_recepcion` `fecha_real_recepcion` INT(10) UNSIGNED NULL DEFAULT NULL, CHANGE `fecha_cont_autorizacion` `fecha_cont_autorizacion` INT(10) UNSIGNED NULL DEFAULT NULL, CHANGE `fecha_cont_cancelacion_old` `fecha_cont_cancelacion` INT(10) UNSIGNED NULL DEFAULT NULL, CHANGE `fecha_cont_cancelacion` `fecha_cont_cancelacion_date` DATE NULL DEFAULT NULL;
+
+date('d-m-Y'
+date('d-m-Y H:i:s', 
+gmdate('Y-m-d H:i:s'
