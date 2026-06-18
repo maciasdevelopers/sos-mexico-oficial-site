@@ -526,4 +526,4 @@ ALTER TABLE `eegr_compras` CHANGE `fecha_contabilizacion_old` `fecha_contabiliza
 
 date('d-m-Y'
 date('d-m-Y H:i:s', 
-gmdate('Y-m-d H:i:s'
+gmdate('Y-m-d H:i:s',
