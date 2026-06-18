@@ -78,9 +78,15 @@
         </a>
       </td>
       <td class="ultimo">
-        <a class="btn btn_extend text-bg-danger rounded-3" (click)="pago_realizado_openform_cancelacion(payDone);">
-          <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
-        </a>
+        @if (payDone.pago_cancelado) {
+          <a class="btn btn_extend bg-gray-700">
+            <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Pago cancelado
+          </a>
+        } @else {
+          <a class="btn btn_extend text-bg-danger rounded-3" (click)="pago_realizado_openform_cancelacion(payDone);">
+            <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
+          </a>
+        }
       </td>
       <td>{{payDone.folio_pagos}}</td>
       <td>{{payDone.fecha_contabilizacion}}</td>

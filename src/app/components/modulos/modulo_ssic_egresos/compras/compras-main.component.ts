@@ -58,10 +58,6 @@ export class ComprasMainComponent implements OnInit{
   }
 
   listarBarraMenu() {
-
-//translations['comi_list']
-//translations['comi_soli']
-
     this.translate.get(['ssic_menu_ger','ssic_menu_ing','ssic_menu_egr','ssic_menu_inven','ssic_menu_prod','ssic_menu_fnzs','fnzs_ind_eco','ssic_menu_vhn','ssic_menu_con','ssic_menu_tec','comi_list','comi_soli','prov',
       'prov_cat','prov_reg','comi','comi_list','comi_soli','prov','prov_cat','prov_reg','comi','comi_list','comi_soli','reem','reem_list','reem_soli','comi','comi_list','comi_soli','proy_list','proy_list','proy_new',
       'cal_act_proy','gantt_diagram']).subscribe(translations => {
@@ -84,7 +80,8 @@ export class ComprasMainComponent implements OnInit{
                   {label: 'Solicitudes de devoluci&oacute;n',icon: 'pi pi-reply',command: (event:any) => this.onMenuItemClick('solicitudes_de_devolucion')},
                   {label: 'Notas de cr&eacute;dito',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('notas_de_credito')},
                   {label: 'Notas de d&eacute;bito',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('notas_de_debito')},
-                  {label: 'Anticipos a proveedor',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('anticipos_a_proveedor')}
+                  {label: 'Anticipos a proveedor',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('anticipos_a_proveedor')},
+                  {label: 'Carga de CFDI de Traslado',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('carga_cfdis_traslado')}
                 ]
               },
               {

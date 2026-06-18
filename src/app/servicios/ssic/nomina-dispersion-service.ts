@@ -105,6 +105,27 @@ export class NominaDispersionService {
     );
   }
 
+  pagoRealizadoSolicitarCancelacion(pago_realizado:any,contabilizacion:any,observaciones:any):Observable<any>{
+    let data = {"pago_realizado":pago_realizado,"solicitud_fecha_contabilizacion":contabilizacion,"solicitud_observaciones":observaciones};
+    return this.httpClient.post(this.url+'finanzas_orden_dispersion_nomina_pago_solicitar_cancelacion',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  solicitud_cancelacion_pago_nomina(token_cancel_solip:string,token_pagos:string):Observable<any>{
+    let data = {"token_cancel_solip":token_cancel_solip,"token_pagos":token_pagos};
+    console.log(data);
+    return this.httpClient.post(this.url+'finanzas_orden_dispersion_nomina_pago_solicitud_cancelacion',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  confirmar_cancelacion_pago_nomina(cancel_soli_token:string,fecha_contabilizacion:string,comentarios_confirma_cancelacion:string):Observable<any>{
+    let json = JSON.stringify({"cancel_soli_token":cancel_soli_token,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
+    console.log(json);
+    let data = {"cancel_soli_token":cancel_soli_token,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
+    return this.httpClient.post(this.url+'finanzas_orden_dispersion_nomina_pago_confirmar_cancelacion',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   catalogoNominaTrabajadores(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''): Observable<any>{
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
     return this.httpClient.post(this.url+'finanzas_orden_dispersion_catalogo_trabajadores',data).pipe(

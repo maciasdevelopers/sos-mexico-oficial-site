@@ -70,7 +70,7 @@ export class DispersionNominasComponent implements OnInit {
             global.url_denegado_name = "ordenes de pago (Finanzas)";
             global.url_denegado_link = "sos_inside/finanzas/catalogodeordenesdepago";
             global.home_link = "/sos_inside/home";
-            this.routerr.navigate(['./sos_inside/permission_denied']);
+            this.routerr.navigate(['./plataformas/permission_denied']);
           }
         }
       },

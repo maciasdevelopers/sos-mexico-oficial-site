@@ -89,20 +89,20 @@ export class ProductosVmostradorRegistroComponent implements OnInit{
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupUnidadMedidaSalidaApiProd(event:any){
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value); 
-    const medida = this.unidadMedidaCatalogoApi.find((row:any) => row.nombre === event.value);
-    //console.log(medida);
-    this.modelProd.unidad_salida_clave = validacion && typeof medida !== 'undefined' ? medida.nombre : '';
-    //console.log(this.modelProd.unidad_salida_clave);
-    validacion && typeof medida !== 'undefined' ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  keyupUnidadMedidaSalidaApiProd(simbolo: any) {
+    var unidadDeMedidaDeSalida = document.getElementById("unidadDeMedidaDeSalida");
+    const medUni = this.unidadMedidaCatalogoApi.find((row: any) => row.simbolo === simbolo);//Unidad
+    const validacion = simbolo != '' && typeof medUni !== 'undefined'; 
+    this.modelProd.unidad_salida_clave = validacion && medUni ? medUni.nombre : "";
+    validacion ? this.validator.correctoSelectBrowser(unidadDeMedidaDeSalida) : this.validator.errorSelectBrowser(unidadDeMedidaDeSalida);
   }
 
-  keyupValidateMonedaApi(event:any){
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    const moneda = this.catalogoMonedasApi.find((row:any) => row.langEN === event.value);
-    this.modelProd.moneda_codigo = validacion && typeof moneda !== 'undefined' ? moneda.code : '';
-    validacion && typeof moneda !== 'undefined' ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  keyupValidateMonedaApi(code:any){
+    var monedasProducto = document.getElementById("monedasProducto");
+    const mnd = this.catalogoMonedasApi.find((row: any) => row.code === code);
+    const validacion = code != '' && this.validator.filtroAlfaNumerico(code) && typeof mnd !== 'undefined';
+    this.modelProd.moneda_codigo = validacion ? mnd.code : '';
+    validacion ? this.validator.correctoSelectBrowser(monedasProducto) : this.validator.errorSelectBrowser(monedasProducto);
   }
 
   keyupListaClaveInternaClaveNew(objetoTextClave:any){

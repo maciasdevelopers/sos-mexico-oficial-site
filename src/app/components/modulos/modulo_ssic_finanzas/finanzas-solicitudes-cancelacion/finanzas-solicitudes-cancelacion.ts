@@ -70,6 +70,9 @@ export class FinanzasSolicitudesDeCancelacion {
   windowSoliCancelacionMCPInfo:boolean = false;
   desgloseSoliCancelacionMCP: any = [];
 
+  windowSoliCancelacionPagoDispersionInfo:boolean = false;
+  desgloseSoliCancelacionDispersionPago: any = [];
+
   windowSoliCancelacionOrdenDispersionEfectivoInfo:boolean = false;
   desgloseSoliCancelacionDispersionEfectivo: any = [];
   
@@ -162,6 +165,9 @@ export class FinanzasSolicitudesDeCancelacion {
     switch (canc.tipo_solicitud) {
       case 'PAGO':
         this.solicitud_de_cancelacion_pago(canc);
+        break;
+      case 'PAGO-NOMINA':
+        this.solicitud_de_cancelacion_pago_nomina(canc);
         break;
       case 'ORDEN DE PAGO':
         this.solicitud_de_cancelacion_orden_de_pago(canc);
@@ -437,6 +443,86 @@ export class FinanzasSolicitudesDeCancelacion {
               this.lista_solicitudes_cancelacion();
               this.detalle_solicitud_de_cancelacion(cancel_soli_token);
               this.windowSoliCancelacionMCPInfo = false;
+              setTimeout(function () {
+                Swal.fire({
+                  position: 'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    })
+  }
+
+  solicitud_de_cancelacion_pago_nomina(canc_soli: any) {
+    this.desglose_solicitud_cancelacion = [];
+    this.desglose_solicitud_cancelacion.push(canc_soli);
+
+    this.ordenDisper.solicitud_cancelacion_pago_nomina(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
+      response => {
+        console.log(response)
+        if (response.status == 'success') {
+          this.windowSoliCancelacionPagoDispersionInfo = true;
+          this.desgloseSoliCancelacionDispersionPago = response.pagos_realizados;
+          //this.desglose_solicitud_cancel_mov_acreedor = response.info_compras;
+          //this.desglose_solicitud_cancel_activ_movim = response.info_orden_pago;
+
+          console.log(this.desglose_solicitud_cancel_pago);
+          //console.log(this.desglose_solicitud_cancel_mov_acreedor);
+          //console.log(this.desglose_solicitud_cancel_activ_movim);
+        } else {
+          let translate_response = this.translate.instant(response.message);
+          Swal.fire({
+            position: 'top-end',
+            icon: 'warning',
+            title: translate_response,
+            showConfirmButton: false,
+            timer: 3000
+          })
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
+  }
+
+  confirmaCancelPagoNomina(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonText: this.translate.instant("swal_cancel"),
+      cancelButtonColor: '#D32F2F',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.ordenDisper.confirmar_cancelacion_pago_nomina(cancel_soli_token, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              this.lista_solicitudes_cancelacion();
+              this.detalle_solicitud_de_cancelacion(cancel_soli_token);
+              this.desgloseSoliCancelacionDispersionPago = false;
               setTimeout(function () {
                 Swal.fire({
                   position: 'center',

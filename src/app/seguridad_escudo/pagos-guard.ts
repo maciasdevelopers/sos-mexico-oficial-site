@@ -13,13 +13,13 @@ export const pagosGuard: CanActivateFn = (route, state) => {
       } else {
         // ❌ NO TIENE PERMISO: Redirigimos a la página de error
         // En los Guards modernos, retornar un UrlTree redirige automáticamente
-        return router.createUrlTree(['/sos_inside/permission_denied']);
+        return router.createUrlTree(['/plataformas/permission_denied']);
       }
     }),
     catchError((error) => {
       console.error('Error verificando permisos de pagos:', error);
       // Si falla el servidor o la red, por seguridad bloqueamos y redirigimos
-      return of(router.createUrlTree(['/sos_inside/permission_denied']));
+      return of(router.createUrlTree(['/plataformas/permission_denied']));
     })
   );
 };

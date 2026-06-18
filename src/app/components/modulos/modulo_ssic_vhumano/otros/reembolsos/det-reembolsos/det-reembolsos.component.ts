@@ -145,7 +145,7 @@ export class VHumReemDetComponent implements OnInit {
               global.url_denegado_name = "reembolsos (valor humano)";
               global.url_denegado_link = "sos_inside/valor_humano/reembolsos";
               global.home_link = "/sos_inside/home";
-              this.routerr.navigate(['./sos_inside/permission_denied']);
+              this.routerr.navigate(['./plataformas/permission_denied']);
             }
           }
         },

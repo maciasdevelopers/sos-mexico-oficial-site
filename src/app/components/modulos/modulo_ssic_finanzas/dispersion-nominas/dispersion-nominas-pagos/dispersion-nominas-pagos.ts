@@ -55,6 +55,13 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
   pago_desglose_info: any = [];
   public pago_desglose_ver: boolean = false;
 
+  public pago_window_cancelacion:boolean = false;
+  public viewNewCancelacionForm:boolean = false;
+  public cancelacion_pago_token: string = "";
+  public cancelacion_pago_folio: string = "";
+  public cancelacion_fecha_contabilizacion: string = "";
+  public cancelacion_observaciones: string = "";
+
   private destruir$ = new Subject<void>();
 
   constructor(
@@ -90,6 +97,11 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
         }
       }
     );
+  }
+
+  ver_nomina_pagos_realizados(){
+    this.lista_nomina_pagos_realizados(this.indicadorDisperNomOrdPagos);
+
   }
 
   lista_nomina_pagos_realizados(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
@@ -167,6 +179,85 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
       error => { console.log(error); }
     );
   }
+
+  pago_realizado_openform_cancelacion(payDone: any) {
+    this.pago_window_cancelacion = true;
+    this.cancelacion_pago_token = payDone.token_pagos;
+    this.cancelacion_pago_folio = payDone.folio_pagos;
+    this.limpia_form_cancelacion();
+  }
+
+  limpia_form_cancelacion() {
+    this.viewNewCancelacionForm = true;
+    this.cancelacion_fecha_contabilizacion = "";
+    this.cancelacion_observaciones = "";
+  }
+
+  cancel_fecha_contabilizacion(event:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
+    this.cancelacion_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(this.cancelacion_fecha_contabilizacion);
+  }
+
+  keyupObservacionCancelacion(event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    this.cancelacion_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaRegistroCancelacionPago():Boolean{
+    const OKFechaCont = this.cancelacion_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_fecha_contabilizacion);
+    const OKObservaciones = this.cancelacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_observaciones);
+
+    return this.cancelacion_pago_token != '' && OKFechaCont && OKObservaciones;
+  }
+  
+    pagos_realizados_solicitar_cancelacion(form: { reset: () => void; }):void{
+      Swal.fire({
+        title: this.translate.instant("swal_attenc"),
+        text: this.translate.instant("swal_insert"),
+        icon: 'warning',
+        confirmButtonColor: '#388E3C',
+        confirmButtonText: this.translate.instant("swal_yes_insert"),
+        showCancelButton: true,
+        cancelButtonColor: '#D32F2F',
+        cancelButtonText: this.translate.instant("swal_cancel"),
+      }).then((result) => {
+        if (result.isConfirmed) {
+          this.viewNewCancelacionForm = false;
+          this.ordenDisper.pagoRealizadoSolicitarCancelacion(this.cancelacion_pago_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
+            response => {
+              let translate_response = this.translate.instant(response.message);
+              if (response.status == 'success') {
+                Swal.fire({
+                  position:'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                });
+                form.reset();
+                this.pago_window_cancelacion = false;
+                this.limpia_form_cancelacion();
+                this.ver_nomina_pagos_realizados();
+              }
+              if (response.status == 'error') {
+                this.pago_desglose_ver = false;
+                Swal.fire({
+                  position: 'top-end',
+                  icon: 'warning',
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }
+            },
+            error => { console.log(error); }
+          );
+        }
+      });
+    }
 
   ngOnDestroy() {
     this.destruir$.next();

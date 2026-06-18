@@ -91,6 +91,13 @@
             </div>
             <app_compras_proveedores_anticipo></app_compras_proveedores_anticipo>
           </div>
+          <div class="col-12" *ngIf="seccion_compras == 'carga_cfdis_traslado'">
+            <div class="col-12 explain">
+              <h6 class="title">Carga de CFDI de Traslado</h6>
+            </div>
+            <egresos_compras_carga_cfdis_traslado></egresos_compras_carga_cfdis_traslado>
+          </div>
+          
 
           <div class="col-12" *ngIf="seccion_compras == 'compras_registro_directo'">
             <div class="col-12 explain">

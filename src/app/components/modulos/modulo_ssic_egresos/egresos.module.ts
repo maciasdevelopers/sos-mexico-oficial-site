@@ -147,6 +147,7 @@ import { LogisticaRegistraLlegadaFechaComponent } from './logistica-de-compras/l
 import { LogisticaAutorizaLlegadaComponent } from './logistica-de-compras/logistica-autoriza-llegada-component/logistica-autoriza-llegada-component';
 import { EstablecimientosModule } from '../modulo_establecimientos/establecimientos.module';
 import { A11yModule } from "@angular/cdk/a11y";
+import { CargaCfdisTraslado } from './compras/compra_segumiento/carga-cfdis-traslado/carga-cfdis-traslado';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader();
@@ -211,6 +212,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     LogisticaIniciarTransitoComponent,
     LogisticaRegistraLlegadaFechaComponent,
     LogisticaAutorizaLlegadaComponent,
+    CargaCfdisTraslado,
     //CompraPeriodicaComponent,
     //ComprasDescuentosComponent,
   ],

@@ -9,16 +9,32 @@
       <input id="textStockmax" class="validate" name="stockmax_regCat" type="number" (keyup)="keyupPrecioAplicableProd($event.target);">
     </div>
     <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
-      <label for="fechaAltaProd" class="activeInput">Unidad de medida de salida</label>
-      <datalist id="dataListUmedidaSal">
-        <option *ngFor="let medU of unidadMedidaCatalogoApi" value="{{medU.nombre}}">{{"("+medU.simbolo+") "+medU.descripcion+" ("+medU.categoria+")"}}</option>
-      </datalist>
-      <input class="req_uMedida validate" name="req_uMedida" type="text" id="req_uMedida" list="dataListUmedidaSal" (change)="keyupUnidadMedidaSalidaApiProd($event.target);">
+      <label for="unidadDeMedidaDeSalida" class="activeInput">Unidad de medida de salida</label>
+      <p-select [options]="unidadMedidaCatalogoApi" id="unidadDeMedidaDeSalida" name="unidadDeMedidaDeSalida"optionLabel="categoria" [filter]="true" filterBy="categoria" 
+        [showClear]="true" optionValue="simbolo" appendTo="body" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="keyupUnidadMedidaSalidaApiProd($event.value);">
+        <ng-template #selectedItem let-selectedmedU>
+          <div class="flex items-center gap-2">
+            <div>{{selectedmedU.simbolo+" ("+selectedmedU.categoria+")"}}</div>
+          </div>
+        </ng-template>
+        <ng-template let-medU #item>
+          <div class="flex items-center gap-2">
+            <div>{{medU.simbolo+" ("+medU.categoria+")"}}</div>
+          </div>
+        </ng-template>
+      </p-select>
     </div>
     <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
-      <label class="activeInput">{{'mon_name' | translate}}</label><!-- {{reem_moneda_entrante_nombre}}-->
-      <datalist id="inputListMonProd"><option *ngFor="let arraMon of catalogoMonedasApi" [value]="arraMon.langEN">{{"código "+arraMon.code+", "+arraMon.decimales+" decimales"}}</option></datalist>
-      <input class="validate" list="inputListMonProd" type="text" id="reem_moneda_entrante" (change)="keyupValidateMonedaApi($event.target);">
+      <label for="monedasProducto" class="activeInput">{{'mon_name' | translate}}</label>
+      <p-select [options]="catalogoMonedasApi" id="monedasProducto" name="monedasProducto" optionLabel="_filtro_busqueda" [filter]="true" filterBy="_filtro_busqueda" 
+        [showClear]="true" optionValue="code" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="keyupValidateMonedaApi($event.value);">
+        <ng-template #selectedItem let-selectedOption>
+          <div class="flex items-center gap-2"><div>{{selectedOption.code+" "+selectedOption.langEN}}</div></div>
+        </ng-template>
+        <ng-template let-mon #item>
+          <div class="flex items-center gap-2"><div>{{mon.code+" "+mon.langEN}}</div></div>
+        </ng-template>
+      </p-select>
     </div>
     <p-divider/>
     <div class="col-12 explain">

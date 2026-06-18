@@ -143,11 +143,11 @@
                       appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="select_carta_porte_transporte($event.value,transporte);">
                       <ng-template #selectedItem let-selectedOption>
                         <div class="flex items-center gap-2">
-                          <div>{{selectedOption.cfdi_comprobante_registrado_carta_porte_id_ccp}}</div>
+                          <div>{{selectedOption.cfdi_comprobante_registrado_carta_porte_id_ccp+" compra "+selectedOption.folio_compra}}</div>
                         </div>
                       </ng-template>
                       <ng-template let-cfdi #item>
-                        <div class="flex items-center gap-2"><div>{{cfdi.cfdi_comprobante_registrado_carta_porte_id_ccp}}</div></div>
+                        <div class="flex items-center gap-2"><div>{{cfdi.cfdi_comprobante_registrado_carta_porte_id_ccp+" compra "+cfdi.folio_compra}}</div></div>
                       </ng-template>
                     </p-select>
                   </div>

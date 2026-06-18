@@ -600,14 +600,14 @@ export class OrdenPagoService {
     return peticion$;
   }
 
-  solicitud_cancelacion_pago(token_cancel_solip:any,token_pagos:any):Observable<any>{
+  solicitud_cancelacion_pago(token_cancel_solip:string,token_pagos:string):Observable<any>{
     let data = {"token_cancel_solip":token_cancel_solip,"token_pagos":token_pagos};
     console.log(data);
     return this.httpClient.post(this.url+'finanzas_orden_pago_solicitud_cancelacion_pago',data)
     .pipe(catchError(this.handlerError));
   }
 
-  confirma_cancelacion_pago(cancel_soli_token:any,fecha_contabilizacion:any,comentarios_confirma_cancelacion:any):Observable<any>{
+  confirma_cancelacion_pago(cancel_soli_token:string,fecha_contabilizacion:string,comentarios_confirma_cancelacion:string):Observable<any>{
     let json = JSON.stringify({"cancel_soli_token":cancel_soli_token,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
     console.log(json);
     let data = {"cancel_soli_token":cancel_soli_token,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
