@@ -527,3 +527,36 @@ ALTER TABLE `eegr_compras` CHANGE `fecha_contabilizacion_old` `fecha_contabiliza
 date('d-m-Y'
 date('d-m-Y H:i:s', 
 gmdate('Y-m-d H:i:s',
+
+use Illuminate\Support\Carbon;
+
+/**
+ * Corrige un timestamp Unix histórico que fue registrado con desfase de horas.
+ *
+ * @param int|null $unixInput El timestamp Unix actual guardado en la BD (ej. 1744178400)
+ * @return int|null Timestamp Unix corregido a la medianoche exacta de México
+ */
+function corregirTimestampUnixHistorico(?int $unixInput): ?int
+{
+    if (empty($unixInput)) {
+        return null;
+    }
+
+    // 1. Creamos la fecha leyendo el timestamp desde UTC
+    $fecha = Carbon::createFromTimestamp($unixInput, 'UTC');
+
+    // 2. Si la hora es las 06:00:00, significa que se le sumó el desfase de la CDMX (UTC-6)
+    if ($fecha->hour == 6) {
+        // Extraemos solo el día (Y-m-d) ignorando esas 6 horas sobrantes,
+        // y generamos el timestamp Unix real de la medianoche de México
+        return Carbon::parse($fecha->toDateString(), 'America/Mexico_City')
+            ->startOfDay()
+            ->timestamp;
+    }
+
+    // 3. Si la hora es 00:00:00 (u otra), garantizamos que se convierta 
+    // al equivalente exacto de la medianoche en la fecha local de México
+    return Carbon::parse($fecha->toDateString(), 'America/Mexico_City')
+        ->startOfDay()
+        ->timestamp;
+}
