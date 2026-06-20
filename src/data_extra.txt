@@ -147,7 +147,7 @@
 					foreach ($list_reem as $vReem) {
             //echo $fecha_contabilizacion;
 						if ($vReem->autorizacion_vh == "N" || $vReem->autorizacion_vh == "A") {
-							date_default_timezone_set($vReem->zona_horaria);
+							da_te_default_timezone_set($vReem->zona_horaria);
               $folio_reem = 'REEM-' . $JwtAuth->generarFolio($vReem->folio_reem).(!is_null($vReem->post_folio_reem) ? '-'.$vReem->post_folio_reem : '');
 							$folio_soli_reem = $JwtAuth->generarFolio($vReem->folio_solicitud);
 

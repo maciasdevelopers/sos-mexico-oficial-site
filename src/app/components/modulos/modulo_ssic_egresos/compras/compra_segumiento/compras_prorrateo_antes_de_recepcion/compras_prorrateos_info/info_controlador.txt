@@ -33,7 +33,7 @@ class EGRE_ProrrateosController extends Controller{
     //$loteList = DB::table("eegr_compras AS buy")
 
     foreach ($loteList as $value) {
-      date_default_timezone_set($value->zona_horaria);
+      da_te_default_timezone_set($value->zona_horaria);
 
       if ($value->denominacion_rs != '') {
         $nombreProv = $JwtAuth->desencriptar($value->denominacion_rs);
@@ -238,7 +238,7 @@ class EGRE_ProrrateosController extends Controller{
       $arrayProrrateo = array();
 
       foreach ($queryProrrat as $value) {
-        date_default_timezone_set($value->zona_horaria);
+        da_te_default_timezone_set($value->zona_horaria);
         $arrayForeach = array(
           "token_prorrateo" => $value->token_prorrateo,
           "folio_prorrateo" => "PRT-".$JwtAuth->generarFolio($value->folio_prorrateo),
@@ -299,7 +299,7 @@ class EGRE_ProrrateosController extends Controller{
 
       foreach ($detPrort as $vPrt) {
         //emp.e_moneda_code,emp.e_moneda_decimales
-        date_default_timezone_set($vPrt->zona_horaria);
+        da_te_default_timezone_set($vPrt->zona_horaria);
 
         $detcompra = array();
         $selectdetalleCompra = DB::table('eegr_compras as comp')
@@ -472,7 +472,7 @@ class EGRE_ProrrateosController extends Controller{
         $JwtAuth = new \App\Helpers\JwtAuth();
         $arrayProrrateo = array();
         foreach ($histPrort as $value) {
-          date_default_timezone_set($value->zona_horaria);
+          da_te_default_timezone_set($value->zona_horaria);
           $selectdetalleCompra = DB::table("eegr_compras AS comp")
           ->join("eegr_compras_detalle AS detcomp","comp.id","=","detcomp.numero_compra")
           ->join("main_empresas AS emp","detcomp.empresa","=","emp.id")
@@ -829,7 +829,7 @@ class EGRE_ProrrateosController extends Controller{
 			);
     } else {
       $JwtAuth = new \App\Helpers\JwtAuth();
-      date_default_timezone_set('America/Mexico_City');
+      da_te_default_timezone_set('America/Mexico_City');
       $cant_art_prorrateo = $request->input('cant_art_prorrateo');
       $listaProductosTrue = array();
       
@@ -934,7 +934,7 @@ class EGRE_ProrrateosController extends Controller{
 			);
     } else {
       $jwtAuth = new \App\Helpers\JwtAuth();
-      date_default_timezone_set('America/Mexico_City');
+      da_te_default_timezone_set('America/Mexico_City');
       $cant_art_prorrateo = $request->input('cant_art_prorrateo');
       $arrayActivosFVig = [];
       
@@ -1049,7 +1049,7 @@ class EGRE_ProrrateosController extends Controller{
 			);
     } else {
       $jwtAuth = new \App\Helpers\JwtAuth();
-      date_default_timezone_set('America/Mexico_City');
+      da_te_default_timezone_set('America/Mexico_City');
       $cant_art_prorrateo = $request->input('cant_art_prorrateo');
       $arrayActivosFVig = [];
       
@@ -1668,7 +1668,7 @@ class EGRE_ProrrateosController extends Controller{
 			);
     } else {
       $JwtAuth = new \App\Helpers\JwtAuth();
-      date_default_timezone_set('America/Mexico_City');
+      da_te_default_timezone_set('America/Mexico_City');
       //exit;
       $fecha_contabilizacion = $request->input('fecha_contabilizacion');
       $prorrateo_moneda_code = $request->input('prorrateo_moneda');
@@ -1755,7 +1755,7 @@ class EGRE_ProrrateosController extends Controller{
         $JwtAuth = new \App\Helpers\JwtAuth();
         $productoRegistrado = array();
         foreach ($queryProductos as $vProd) {
-          date_default_timezone_set($vProd->zona_horaria);
+          da_te_default_timezone_set($vProd->zona_horaria);
           $moneda_decimales = "";
           $response = Http::get('https://insideapis.sos-mexico.com.mx/api/listaMonedas');
           if ($response->successful()) {
