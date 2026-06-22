@@ -57,7 +57,7 @@ const sosRutas: Routes = [
   //Instrucción para la orden de compra
   { path: 'compras/instruccion_compra', component: InstruccionCompraComponent, canActivate: [AuthGuardService] },
   //orden de compra
-  { path: 'orden_de_compra', component: ComprasMainComponent, canActivate: [AuthGuardService] },
+  { path: 'ordenes_de_compra', component: ComprasMainComponent, canActivate: [AuthGuardService] },
   //Logistica de compras
   { path: 'logistica_de_compras', component: EgresosLogisticaDeCompras, canActivate: [AuthGuardService] },
   //{path:'catalogode_erogacionesygastos',component: AltaComprasComponent,canActivate:[AuthGuardService]},

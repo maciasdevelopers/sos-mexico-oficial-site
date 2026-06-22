@@ -41,6 +41,7 @@ import { NgxFileDropEntry } from 'ngx-file-drop';
     './logistica-autoriza-llegada-component.css'
   ]
 })
+
 export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
   public compra_relacionada_token:string = "";
   listado_hitos: any = [];
@@ -211,17 +212,27 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
     const arribo_fecha = hito.new_auth_arribo_fecha != "" && this.validator.filtroFecha(hito.new_auth_arribo_fecha);
     const arribo_tipo = hito.new_auth_arribo_tipo != "" && this.validator.filtroAlfaNumerico(hito.new_auth_arribo_tipo);
     const arribo_origen = hito.new_auth_arribo_origen != "" && this.validator.filtroAlfaNumerico(hito.new_auth_arribo_origen);
+    const arribo_autorizador = hito.new_auth_arribo_origen !== 'externo' || (hito.new_auth_arribo_autorizador != "" && this.validator.filtroAlfaNumerico(hito.new_auth_arribo_autorizador));
     const arribo_observaciones = hito.new_auth_arribo_observaciones != "" && this.validator.filtroAlfaNumerico(hito.new_auth_arribo_observaciones);
   
-    return arribo_fecha && arribo_tipo && arribo_origen && arribo_observaciones;
+    return arribo_fecha && arribo_tipo && arribo_origen && arribo_autorizador && arribo_observaciones;
   }
 
   public registrarHitoAutorizacion(hito:any): void {
-    if (hito.new_fecha_real_arribo == '' || hito.new_observaciones_arribo == '') {
+    if (!hito.fecha_real_arribo_reg || !hito.observaciones_arribo_reg) {
       this.primeAlerts.add({ 
         severity: 'warn', 
-        summary: 'Campos Incompletos', 
-        detail: 'Por favor complete todos los campos requeridos.' 
+        summary: 'Arribo pendiente', 
+        detail: 'Primero registre la llegada de los artículos al destino indicado.' 
+      });
+      return;
+    }
+    
+    if (!this.validate_autorizacion(hito)) {
+      this.primeAlerts.add({
+        severity: 'warn',
+        summary: 'Campos Incompletos',
+        detail: 'Por favor complete todos los datos de autorización.'
       });
       return;
     }

@@ -284,7 +284,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
       {
         key: '2', label: 'ssic_menu_egr', data: 'folder_monitoreo',
         children: [
-          { key: '2-0', label: 'Compras', link: './plataformas/ssic/egresos/orden_de_compra' },
+          { key: '2-0', label: 'Compras', link: './plataformas/ssic/egresos/ordenes_de_compra' },
           { key: '2-1', label: 'Logistica de compras', link: './plataformas/ssic/egresos/logistica_de_compras' },
           { key: '2-2', label: 'Comisiones y reembolsos', link: './plataformas/ssic/egresos/comisiones_y_reembolsos' },
           { key: '2-3', label: 'Solicitudes de cancelación', link: './plataformas/ssic/egresos/solicitudes_de_cancelacion' },
