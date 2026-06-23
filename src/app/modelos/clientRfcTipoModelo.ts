@@ -9,5 +9,6 @@ export class clientRfcTipoModelo{
         public id_tax_back:string,
         public name_client:string,
         public name_client_back:string,
+        public cuenta_contable:string,
     ){}
 }

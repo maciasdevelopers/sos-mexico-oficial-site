@@ -370,6 +370,7 @@ export class ClientesService {
     data_tipoClient:any,
     data_subtipoClient:any,
     data_name_cliente:any,
+    data_cuenta_contable:any,
 
     data_nombre_comercial:any,
     data_curp:any,
@@ -435,6 +436,7 @@ export class ClientesService {
       "radioClient":data_tipoClient,
       "subtipoClient":data_subtipoClient,
       "name_cliente":data_name_cliente,
+      "cuenta_contable":data_cuenta_contable,
       "comercial_nombre":data_nombre_comercial,
       "curp":data_curp,
       "paistoken":data_pais,

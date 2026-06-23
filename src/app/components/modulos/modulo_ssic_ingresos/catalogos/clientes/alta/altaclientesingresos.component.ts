@@ -182,8 +182,10 @@ export class AltaClientesIngresosComponent implements OnInit {
     private sanitizer: DomSanitizer,
     private fb: FormBuilder) {
     this.translate.setDefaultLang('en');
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
-    this.clientModelo = new clientRfcTipoModelo("","","","","","","","","");
+    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","",
+      "");
+    this.clientModelo = new clientRfcTipoModelo("","","","","","","","","",
+      "");
     this.phoneForm = this.fb.group({
       phone: ['', Validators.required]
     });
@@ -746,7 +748,7 @@ export class AltaClientesIngresosComponent implements OnInit {
     }
 
     funtcBuscaClientDBExt(){
-      let verif_rfcClient:any = document.getElementById("verif_rfcClient");
+      let verif_rfcClient:any = document.getElementById("verif_rfcClientExt");
       let verifNameClienteExt_reg:any = document.getElementById("verifNameClienteExt_reg");
       let verif_idTaxClient:any = document.getElementById("verif_idTaxClient");
       var cdna1ClientFis = this.clientModelo.rfc.substring(0,4);
@@ -1014,6 +1016,7 @@ export class AltaClientesIngresosComponent implements OnInit {
       this.clientModelo.rfc = "";
       this.clientModelo.id_tax = "";
       this.clientModelo.name_client = "";
+      this.clientModelo.cuenta_contable = "";
       this.validateFoundClient = false;
       this.vClasificacionClient = "";
       this.vSubClasificacionClient = "";
@@ -1132,12 +1135,20 @@ export class AltaClientesIngresosComponent implements OnInit {
       this.validateAllPersonales();
     }
 
+    keyupValidateCuentaContableClient(event:any){
+      const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+      this.clientModelo.cuenta_contable = validacion ? event.value : "";
+      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+      this.validateAllPersonales();
+    }
+
     validateAllPersonales(){
       var txtComercial_name:any = document.getElementById("txtComercial_name");
       var txt_curp:any = document.getElementById("txt_curp");
       var sel_pais:any = document.getElementById("sel_pais");
       var txt_sitio_web:any = document.getElementById("txt_sitio_web");
       var selRegimenFiscal:any = document.getElementById("selRegimenFiscal");
+      var txtCuentaContable:any = document.getElementById("cuentaContableClient");
 
       if (this.tknRegimenFiscal != "") {
         if (this.clientModelo.subtipoClient == "clientFisica") {
@@ -2499,6 +2510,7 @@ export class AltaClientesIngresosComponent implements OnInit {
               this.vClasificacionClient,
               this.vSubClasificacionClient,
               this.clientModelo.name_client,
+              this.clientModelo.cuenta_contable,
 
               this.comercial_nombre,
               this.curp,

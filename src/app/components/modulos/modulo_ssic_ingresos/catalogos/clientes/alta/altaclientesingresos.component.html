@@ -53,11 +53,16 @@
 											</div>
 											<div class="col-12 row" style="padding:0!important;">
 												<div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
-												<div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="margin-top: 3px!important;margin-bottom: 3px!important;padding:0!important;">
-													<a class="btn btn_extend bg-blue-300" style="width: 100%!important;"
-														*ngIf="clientModelo.tipoClient == '' || clientModelo.tipoClient == 'extranjero' || clientModelo.subtipoClient == '' || clientModelo.rfc == '' || clientModelo.name_client == ''" disabled>Verificar RFC</a>
-													<a class="btn btn_extend bg-blue-300" style="width: 100%!important;"
-														*ngIf="clientModelo.tipoClient != '' && clientModelo.tipoClient == 'nacional' && clientModelo.subtipoClient != '' && clientModelo.name_client != '' && clientModelo.rfc != ''" (click)="funtcBuscaClientDBNac();" id="btnBuscaClientDB">Verificar RFC</a>
+										<div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="margin-top: 3px!important;margin-bottom: 3px!important;padding:0!important;display:flex;justify-content:end;">
+											<a class="btn btn_extend bg-blue-300"
+												id="btnBuscaClientDB"
+												style="width: 100%!important;"
+												[ngClass]="clientModelo.tipoClient == '' || clientModelo.tipoClient == 'extranjero' || clientModelo.subtipoClient == '' || clientModelo.rfc == '' || clientModelo.name_client == '' ? 'disabled' : ''"
+												[attr.disabled]="clientModelo.tipoClient == '' || clientModelo.tipoClient == 'extranjero' || clientModelo.subtipoClient == '' || clientModelo.rfc == '' || clientModelo.name_client == '' ? true : null"
+												[attr.aria-disabled]="clientModelo.tipoClient == '' || clientModelo.tipoClient == 'extranjero' || clientModelo.subtipoClient == '' || clientModelo.rfc == '' || clientModelo.name_client == '' ? true : null"
+												(click)="clientModelo.tipoClient != '' && clientModelo.tipoClient == 'nacional' && clientModelo.subtipoClient != '' && clientModelo.name_client != '' && clientModelo.rfc != '' ? funtcBuscaClientDBNac() : null">
+											Verificar RFC
+											</a>
 												</div>
 											</div>
 										</div>
@@ -79,7 +84,12 @@
 											<div class="col-12" style="padding:0!important;">
 												<div class="input-group rfcMayus"> <!-- *ngIf="clientModelo.tipoClient != '' && clientModelo.tipoClient == 'extranjero' && clientModelo.subtipoClient != '' && clientModelo.subtipoClient == 'clientMoral'"-->
 													<label for="first_name" class="activeInput">Escriba su rfc con Homoclave</label>
-													<input id="verif_rfcClient" class="verif_rfc validate" [ngClass]="validaExtseleccion() ? 'disabled' : ''" [attr.disabled]="validaExtseleccion() ? true : null" [attr.aria-disabled]="validaExtseleccion() ? true : null" 
+										<datalist id="listaRfcModelo">
+											<option value="xaxx010101000"></option>
+											<option value="xax010101000"></option>
+											<option value="xexx010101000"></option>
+										</datalist>
+										<input id="verif_rfcClientExt" list="listaRfcModelo" class="verif_rfc validate" [ngClass]="validaExtseleccion() ? 'disabled' : ''" [attr.disabled]="validaExtseleccion() ? true : null" [attr.aria-disabled]="validaExtseleccion() ? true : null" 
 														name="verif_rfcClientExt" autocomplete="off" type="text" [placeholder]="clientModelo.subtipoClient == 'clientFisica' ? 'Ej. ABCD000000XXX' : 'Ej. ABC000000XXX'" [attr.data-length]="clientModelo.subtipoClient == 'clientFisica' ? 13 : 12" 
 														[attr.maxlength]="clientModelo.subtipoClient == 'clientFisica' ? 13 : 12" (keyup)="!validaExtseleccion() && keyupverif_rfcExtClient($event.target);">
 												</div>
@@ -97,11 +107,14 @@
 											</div>
 											<div class="col-12 row" style="padding:0!important;">
 												<div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
-												<div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="margin-top: 3px!important;margin-bottom: 3px!important;padding:0!important;">
-													<a class="btn btn_extend bg-blue-300" style="width: 100%!important;"
-														*ngIf="clientModelo.tipoClient == '' || clientModelo.tipoClient == 'nacional' || clientModelo.subtipoClient == '' || clientModelo.rfc == '' || clientModelo.name_client == ''" disabled>Verificar RFC</a>
-													<a class="btn btn_extend bg-blue-300" style="width: 100%!important;"
-														*ngIf="clientModelo.tipoClient != '' && clientModelo.tipoClient == 'extranjero' && clientModelo.subtipoClient != '' && clientModelo.name_client != '' && clientModelo.rfc != ''" (click)="funtcBuscaClientDBExt();" id="btnBuscaClientDB">Verificar RFC</a>
+												<div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="display:flex;justify-content:end;margin-top: 3px!important;margin-bottom: 3px!important;padding:0!important;">
+										<a class="btn btn_extend bg-blue-300" id="btnBuscaClientDBExt" style="width: 100%!important;"
+											[ngClass]="clientModelo.tipoClient == '' || clientModelo.tipoClient == 'nacional' || clientModelo.subtipoClient == '' || clientModelo.rfc == '' || clientModelo.name_client == '' ? 'disabled' : ''"
+											[attr.disabled]="clientModelo.tipoClient == '' || clientModelo.tipoClient == 'nacional' || clientModelo.subtipoClient == '' || clientModelo.rfc == '' || clientModelo.name_client == '' ? true : null"
+											[attr.aria-disabled]="clientModelo.tipoClient == '' || clientModelo.tipoClient == 'nacional' || clientModelo.subtipoClient == '' || clientModelo.rfc == '' || clientModelo.name_client == '' ? true : null"
+											(click)="clientModelo.tipoClient != '' && clientModelo.tipoClient == 'extranjero' && clientModelo.subtipoClient != '' && clientModelo.name_client != '' && clientModelo.rfc != '' ? funtcBuscaClientDBExt() : null">
+										Verificar RFC
+										</a>
 												</div>
 											</div>
 										</div>
@@ -218,169 +231,162 @@
 												<option *ngFor="let ltrfis of PmAllRegFisArray" value="{{ltrfis.token_regimen_fiscal}}">{{ltrfis.regimen}}</option>
 											</select>
 										</div>
-	
-									</div>
-									<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-										<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain"><h6 class="title">Utiliza informaci&oacute;n de contacto</h6></div>
-										<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-											<label class="form-check-label" for="flexSwitchCheckReverse">No</label>
-											<input class="form-check-input" type="checkbox" (click)="decideocupaContacto($event.target);">
-											<label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+										<div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+											<label for="cuentaContableClient" class="activeInput">Cuenta contable</label>
+											<input id="cuentaContableClient" name="cuentaContableClient" class="validate" type="text" maxlength="50" autocomplete="off" (keyup)="keyupValidateCuentaContableClient($event.target);">
 										</div>
-										<div id="decideinfocontacto" class="col-12 noneView" style="padding: 0;">
-	
-											<div class="modal fade bd-example-modal-lg" id="emailTelModalPersMain" tabindex="-1" role="dialog" aria-labelledby="emailTelModalPersMainLabel" aria-hidden="true">
-												<div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
-													<div class="modal-content">
-														<div class="modal-header">
-															<h1 class="modal-title fs-5 bg-blue-ModalTitle" id="emailTelModalPersMainLabel">Email / Telefono</h1>
-															<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
-														</div>
-														<div class="modal-body">
-															<div class="col-12" style="margin-bottom: 5px;">
-																<div class="card">
-																	<div class="card-header">{{'email' | translate}}</div>
-																	<div class="card-body">
-																		<ol class="list-group list-group-numbered">
-																			<li class="list-group-item">
-																				<div class="col-12 row">
-																					<div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
-																						<label for="fechaAltaProd" class="activeInput">{{'email' | translate}}</label>
-																						<input id="contPersClientEmail" class="validate" type="email" style="text-transform: lowercase!important;" (keyup)="keyupPersContEmail($event.target);">
-																					</div>
-																					<div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="display: flex;margin-top: 5px;justify-content: end;">
-																						<a class="btn btn_extend text-bg-success rounded-3" [ngClass]="txtMailPersonalClient_reg == '' ? 'disabled' : ''" [attr.disabled]="txtMailPersonalClient_reg == '' ? true : null" [attr.aria-disabled]="txtMailPersonalClient_reg == '' ? true : null"
-																							(click)="txtMailPersonalClient_reg != '' && addMailContacto();">
-																							<i class="fa-solid fa-plus"></i>&nbsp;{{'btn_add' | translate}}
-																						</a>
-																					</div>
-																				</div>
-																			</li>
-																			<li class="list-group-item d-flex justify-content-between align-items-start" *ngFor="let mailPers of contPersMailList;index as i">
-																				<div class="ms-2 me-auto">
-																					<div class="fw-bold">{{mailPers}}</div>
-																				</div>
-																				<a (click)="deleteMailContacto(i); enableBtnContacto();" class="btn btn_extend deleteRegCont text-bg-danger rounded-3 badge"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
-																			</li>
-																		</ol>
-																	</div>
-																</div>
-															</div>
-															<div class="col-12">
-																<div class="card">
-																	<div class="card-header">tel&eacute;fonos</div>
-																	<div class="card-body">
-																		<ol class="list-group list-group-numbered">
-																			<li class="list-group-item">
-																				<div class="col-12 row">
-																					<div class="input-group col-12">
-																						<form #f="ngForm" [formGroup]="phoneForm">
-																							<ngx-material-intl-tel-input [fieldControl]="phoneForm.get('phone')" [preferredCountries]="preferredCountries" [enablePlaceholder]="true" maxLength="15" name="phone"
-																								(keyup)="probarTextPhone();telefonoKeyupNumeroCont_reg($event.target);enableBtnContacto();">
-																							</ngx-material-intl-tel-input>
-																						</form>
-																					</div>
-																					<div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
-																						<label for="fechaAltaProd" class="activeInput">Tipo de tel&eacute;fono</label>
-																						<select class="browser-default" name="txtEtiquetaFiscal" id="etiquetaCont_regClient" (change)="telefonoTipoCont_regChange($event.target);">
-																							<option value="" disabled selected>{{'opt_select' | translate}}</option>
-																							<option value="casa">casa</option>
-																							<option value="movil">movil</option>
-																							<option value="trabajo">Trabajo</option>
-																							<option value="fax">fax</option>
-																							<option value="otro">otro</option>
-																						</select>
-																					</div>
-																					<div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
-																						<label for="fechaAltaProd" class="activeInput">Extensi&oacute;n</label>
-																						<input class="validate" type="number" (keyup)="telefonoKeyupExtension_reg($event.target);" (keyup)="enableBtnContacto();" id="txtExtension_regClient">
-																					</div>
-																				</div>
-																				<div class="col-12 row">
-																					<div class="input-group col-12 col-sm-12 col-md-8 col-lg-8 col-xl-9 col-xxl-9"></div>
-																					<div class="input-group col-12 col-sm-12 col-md-4 col-lg-4 col-xl-3 col-xxl-3" style="display: flex;margin-top: 5px;justify-content: end;">
-																						<a class="btn btn_extend text-bg-success rounded-3" [ngClass]="txtEtiquetaPersonal == '' || txtPhonePersonalAll == '' ? 'disabled' : ''" 
-																							[attr.disabled]="txtEtiquetaPersonal == '' || txtPhonePersonalAll == '' ? true : null" 
-																							[attr.aria-disabled]="txtEtiquetaPersonal == '' || txtPhonePersonalAll == '' ? true : null"
-																							(click)="(txtEtiquetaPersonal != '' && txtPhonePersonalAll != '') && addPhoneContacto();">
-																							<i class="fa-solid fa-plus"></i>&nbsp;{{'btn_add' | translate}}</a>
-																					</div>
-																				</div>
-																			</li>
-																			<li class="list-group-item d-flex justify-content-between align-items-start" *ngFor="let telPers of contPersTelefonoList;index as position">
-																				<div class="ms-2 me-auto">
-																					<div class="fw-bold">{{telPers.telefono_complete}}</div>
-																					{{telPers.etiqueta+" Ext."+telPers.extension}}
-																				</div>
-																				<a (click)="deletePhoneContacto(position); enableBtnContacto();" class="btn btn_extend deleteRegCont text-bg-danger rounded-3 badge"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
-																			</li>
-																		</ol>
-																	</div>
-																</div>
-															</div>
-														</div>
-														<div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+										
+										<div class="modal fade bd-example-modal-lg" id="emailTelModalPersMain" tabindex="-1" role="dialog" aria-labelledby="emailTelModalPersMainLabel" aria-hidden="true">
+											<div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
+												<div class="modal-content">
+													<div class="modal-header">
+														<h1 class="modal-title fs-5 bg-blue-ModalTitle" id="emailTelModalPersMainLabel">Email / Telefono</h1>
+														<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
 													</div>
+													<div class="modal-body">
+														<div class="col-12" style="margin-bottom: 5px;">
+															<div class="card">
+																<div class="card-header">{{'email' | translate}}</div>
+																<div class="card-body">
+																	<ol class="list-group list-group-numbered">
+																		<li class="list-group-item">
+																			<div class="col-12 row">
+																				<div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
+																					<label for="fechaAltaProd" class="activeInput">{{'email' | translate}}</label>
+																					<input id="contPersClientEmail" class="validate" type="email" style="text-transform: lowercase!important;" (keyup)="keyupPersContEmail($event.target);">
+																				</div>
+																				<div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="display: flex;margin-top: 5px;justify-content: end;">
+																					<a class="btn btn_extend text-bg-success rounded-3" [ngClass]="txtMailPersonalClient_reg == '' ? 'disabled' : ''" [attr.disabled]="txtMailPersonalClient_reg == '' ? true : null" [attr.aria-disabled]="txtMailPersonalClient_reg == '' ? true : null"
+																						(click)="txtMailPersonalClient_reg != '' && addMailContacto();">
+																						<i class="fa-solid fa-plus"></i>&nbsp;{{'btn_add' | translate}}
+																					</a>
+																				</div>
+																			</div>
+																		</li>
+																		<li class="list-group-item d-flex justify-content-between align-items-start" *ngFor="let mailPers of contPersMailList;index as i">
+																			<div class="ms-2 me-auto">
+																				<div class="fw-bold">{{mailPers}}</div>
+																			</div>
+																			<a (click)="deleteMailContacto(i); enableBtnContacto();" class="btn btn_extend deleteRegCont text-bg-danger rounded-3 badge"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
+																		</li>
+																	</ol>
+																</div>
+															</div>
+														</div>
+														<div class="col-12">
+															<div class="card">
+																<div class="card-header">tel&eacute;fonos</div>
+																<div class="card-body">
+																	<ol class="list-group list-group-numbered">
+																		<li class="list-group-item">
+																			<div class="col-12 row">
+																				<div class="input-group col-12">
+																					<form #f="ngForm" [formGroup]="phoneForm">
+																						<ngx-material-intl-tel-input [fieldControl]="phoneForm.get('phone')" [preferredCountries]="preferredCountries" [enablePlaceholder]="true" maxLength="15" name="phone"
+																							(keyup)="probarTextPhone();telefonoKeyupNumeroCont_reg($event.target);enableBtnContacto();">
+																						</ngx-material-intl-tel-input>
+																					</form>
+																				</div>
+																				<div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
+																					<label for="fechaAltaProd" class="activeInput">Tipo de tel&eacute;fono</label>
+																					<select class="browser-default" name="txtEtiquetaFiscal" id="etiquetaCont_regClient" (change)="telefonoTipoCont_regChange($event.target);">
+																						<option value="" disabled selected>{{'opt_select' | translate}}</option>
+																						<option value="casa">casa</option>
+																						<option value="movil">movil</option>
+																						<option value="trabajo">Trabajo</option>
+																						<option value="fax">fax</option>
+																						<option value="otro">otro</option>
+																					</select>
+																				</div>
+																				<div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
+																					<label for="fechaAltaProd" class="activeInput">Extensi&oacute;n</label>
+																					<input class="validate" type="number" (keyup)="telefonoKeyupExtension_reg($event.target);" (keyup)="enableBtnContacto();" id="txtExtension_regClient">
+																				</div>
+																			</div>
+																			<div class="col-12 row">
+																				<div class="input-group col-12 col-sm-12 col-md-8 col-lg-8 col-xl-9 col-xxl-9"></div>
+																				<div class="input-group col-12 col-sm-12 col-md-4 col-lg-4 col-xl-3 col-xxl-3" style="display: flex;margin-top: 5px;justify-content: end;">
+																					<a class="btn btn_extend text-bg-success rounded-3" [ngClass]="txtEtiquetaPersonal == '' || txtPhonePersonalAll == '' ? 'disabled' : ''" 
+																						[attr.disabled]="txtEtiquetaPersonal == '' || txtPhonePersonalAll == '' ? true : null" 
+																						[attr.aria-disabled]="txtEtiquetaPersonal == '' || txtPhonePersonalAll == '' ? true : null"
+																						(click)="(txtEtiquetaPersonal != '' && txtPhonePersonalAll != '') && addPhoneContacto();">
+																						<i class="fa-solid fa-plus"></i>&nbsp;{{'btn_add' | translate}}</a>
+																				</div>
+																			</div>
+																		</li>
+																		<li class="list-group-item d-flex justify-content-between align-items-start" *ngFor="let telPers of contPersTelefonoList;index as position">
+																			<div class="ms-2 me-auto">
+																				<div class="fw-bold">{{telPers.telefono_complete}}</div>
+																				{{telPers.etiqueta+" Ext."+telPers.extension}}
+																			</div>
+																			<a (click)="deletePhoneContacto(position); enableBtnContacto();" class="btn btn_extend deleteRegCont text-bg-danger rounded-3 badge"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
+																		</li>
+																	</ol>
+																</div>
+															</div>
+														</div>
+													</div>
+													<div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
 												</div>
 											</div>
-	
-											<table class="centered white">
-												<thead>
-													<tr>
-														<th>Apellido Paterno</th>
-														<th>Apellido Materno</th>
-														<th>Nombre(s)</th>
-														<th>Area</th>
-														<th>Cargo</th>
-														<th class="ultimo"><i class="fa-solid fa-at"></i></th>
-														<th class="ultimo"><i class="fa-solid fa-phone"></i></th>
-														<th class="ultimo"></th>
-													</tr>
-												</thead>
-												<tbody>
-													<tr>
-														<td><input id="contPersClientPaterno" class="validate" type="text" (keyup)="keyupPersContPaterno($event.target);"></td>
-														<td><input id="contPersClientMaterno" class="validate" type="text" (keyup)="keyupPersContMaterno($event.target);"></td>
-														<td><input id="contPersClientNombres" class="validate" type="text" (keyup)="keyupPersContNombres($event.target);"></td>
-														<td><input id="contPersClientArea" class="validate" type="text" (keyup)="keyupPersContArea($event.target);"></td>
-														<td><input id="contPersClientCargo" class="validate" type="text" (keyup)="keyupPersContCargo($event.target);"></td>
-														<td class="ultimo" colspan="2">
-															<a id="btnModalPersMailTelMain" class="btn btn_extend text-bg-primary" data-bs-toggle="modal" data-bs-target="#emailTelModalPersMain"><i class="fa-solid fa-info"></i></a>
-														</td>
-														<td class="ultimo">
-															<a id="addInfoContactoP" class="btn btn_extend text-bg-success rounded-3" (click)="clickfunctionaddInfoContacto();"disabled><i class="fa-solid fa-plus"></i>&nbsp;{{'btn_add' | translate}}</a>
-														</td>
-													</tr>
-													<tr *ngFor="let contClient of listaContactoPersonal;index as position">
-														<td>{{contClient.paterno}}</td>
-														<td>{{contClient.materno}}</td>
-														<td>{{contClient.nombre}}</td>
-														<td>{{contClient.area}}</td>
-														<td>{{contClient.cargo}}</td>
-														<td>
-															<select class="browser-default">
-																<option *ngFor="let mailPers of contClient.emails;index as positionCont" [value]="positionCont" style="text-transform: lowercase!important;">{{mailPers}}</option>
-															</select>
-														</td>
-														<td>
-															<select class="browser-default">
-																<option *ngFor="let telPers of contClient.telefonos;index as positionCont" [value]="positionCont" style="text-transform: lowercase!important;">
-																	<p *ngIf="telPers.etiqueta == 'casa'"><i class="fa-solid fa-house"></i>{{" "+telPers.telefono_complete+(telPers.extension != "" ? " ext: "+telPers.extension : "")}}</p>
-																	<p *ngIf="telPers.etiqueta == 'movil'"><i class="fa-solid fa-mobile"></i>{{" "+telPers.telefono_complete+(telPers.extension != "" ? " ext: "+telPers.extension : "")}}</p>
-																	<p *ngIf="telPers.etiqueta == 'trabajo'"><i class="fa-solid fa-square-phone"></i>{{" "+telPers.telefono_complete+(telPers.extension != "" ? " ext: "+telPers.extension : "")}}</p>
-																	<p *ngIf="telPers.etiqueta == 'fax'"><i class="fa-solid fa-fax"></i>{{" "+telPers.telefono_complete+(telPers.extension != "" ? " ext: "+telPers.extension : "")}}</p>
-																	<p *ngIf="telPers.etiqueta == 'otro'"><i class="fa-solid fa-circle-question"></i>{{" "+telPers.telefono_complete+(telPers.extension != "" ? " ext: "+telPers.extension : "")}}</p>
-																</option>
-															</select>
-														</td>
-														<td class="ultimo">
-															<a (click)="clickfunctiondeleteRegCont(contClient.num_lista)"
-															class="btn btn_extend text-bg-danger rounded-3"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
-														</td>
-													</tr>
-												</tbody>
-											</table>
 										</div>
+
+										<table class="centered white">
+											<thead>
+												<tr>
+													<th>Apellido Paterno</th>
+													<th>Apellido Materno</th>
+													<th>Nombre(s)</th>
+													<th>Area</th>
+													<th>Cargo</th>
+													<th class="ultimo"><i class="fa-solid fa-at"></i></th>
+													<th class="ultimo"><i class="fa-solid fa-phone"></i></th>
+													<th class="ultimo"></th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><input id="contPersClientPaterno" class="validate" type="text" (keyup)="keyupPersContPaterno($event.target);"></td>
+													<td><input id="contPersClientMaterno" class="validate" type="text" (keyup)="keyupPersContMaterno($event.target);"></td>
+													<td><input id="contPersClientNombres" class="validate" type="text" (keyup)="keyupPersContNombres($event.target);"></td>
+													<td><input id="contPersClientArea" class="validate" type="text" (keyup)="keyupPersContArea($event.target);"></td>
+													<td><input id="contPersClientCargo" class="validate" type="text" (keyup)="keyupPersContCargo($event.target);"></td>
+													<td class="ultimo" colspan="2">
+														<a id="btnModalPersMailTelMain" class="btn btn_extend text-bg-primary" data-bs-toggle="modal" data-bs-target="#emailTelModalPersMain"><i class="fa-solid fa-info"></i></a>
+													</td>
+													<td class="ultimo">
+														<a id="addInfoContactoP" class="btn btn_extend text-bg-success rounded-3" (click)="clickfunctionaddInfoContacto();"disabled><i class="fa-solid fa-plus"></i>&nbsp;{{'btn_add' | translate}}</a>
+													</td>
+												</tr>
+												<tr *ngFor="let contClient of listaContactoPersonal;index as position">
+													<td>{{contClient.paterno}}</td>
+													<td>{{contClient.materno}}</td>
+													<td>{{contClient.nombre}}</td>
+													<td>{{contClient.area}}</td>
+													<td>{{contClient.cargo}}</td>
+													<td>
+														<select class="browser-default">
+															<option *ngFor="let mailPers of contClient.emails;index as positionCont" [value]="positionCont" style="text-transform: lowercase!important;">{{mailPers}}</option>
+														</select>
+													</td>
+													<td>
+														<select class="browser-default">
+															<option *ngFor="let telPers of contClient.telefonos;index as positionCont" [value]="positionCont" style="text-transform: lowercase!important;">
+																<p *ngIf="telPers.etiqueta == 'casa'"><i class="fa-solid fa-house"></i>{{" "+telPers.telefono_complete+(telPers.extension != "" ? " ext: "+telPers.extension : "")}}</p>
+																<p *ngIf="telPers.etiqueta == 'movil'"><i class="fa-solid fa-mobile"></i>{{" "+telPers.telefono_complete+(telPers.extension != "" ? " ext: "+telPers.extension : "")}}</p>
+																<p *ngIf="telPers.etiqueta == 'trabajo'"><i class="fa-solid fa-square-phone"></i>{{" "+telPers.telefono_complete+(telPers.extension != "" ? " ext: "+telPers.extension : "")}}</p>
+																<p *ngIf="telPers.etiqueta == 'fax'"><i class="fa-solid fa-fax"></i>{{" "+telPers.telefono_complete+(telPers.extension != "" ? " ext: "+telPers.extension : "")}}</p>
+																<p *ngIf="telPers.etiqueta == 'otro'"><i class="fa-solid fa-circle-question"></i>{{" "+telPers.telefono_complete+(telPers.extension != "" ? " ext: "+telPers.extension : "")}}</p>
+															</option>
+														</select>
+													</td>
+													<td class="ultimo">
+														<a (click)="clickfunctiondeleteRegCont(contClient.num_lista)"
+														class="btn btn_extend text-bg-danger rounded-3"><i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
+													</td>
+												</tr>
+											</tbody>
+										</table>
 									</div>
 									<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
 										<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain"><h6 class="title">¿Cuenta con documentaci&oacute;n fiscal?</h6></div>
