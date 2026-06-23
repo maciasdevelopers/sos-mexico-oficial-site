@@ -107,7 +107,7 @@
         <ng-template #body let-estCuent>
           <tr>
             <td class="name">{{estCuent.folio_e_cuenta}}</td>
-            <td>{{ estCuent.fecha_contabilizacion | date: 'dd/MM/yyyy' }}</td>
+            <td>{{ estCuent.fecha_contabilizacion | date: 'yyyy-MM-dd' }}</td>
             <td>{{estCuent.cancelacion_doc_anterior}}</td>
             <td>{{estCuent.f_m_pago_cfdi}}</td>
             <td>{{estCuent.observacionesPago}}</td>

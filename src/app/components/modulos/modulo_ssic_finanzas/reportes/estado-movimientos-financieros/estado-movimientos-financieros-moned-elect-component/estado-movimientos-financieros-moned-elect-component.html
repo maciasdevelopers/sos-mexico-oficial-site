@@ -97,7 +97,7 @@
         <ng-template #body let-estCuent>
           <tr>
             <td>{{estCuent.folio_movimiento}}</td>
-            <td>{{ estCuent.fecha_movimiento | date: 'dd/MM/yyyy' }}</td>
+            <td>{{ estCuent.fecha_movimiento | date: 'yyyy-MM-dd' }}</td>
             <td class="name">{{estCuent.concepto_movimiento}}</td>
             <td class="name">{{estCuent.documento_anterior_asociado}}</td>
             <td class="name">{{estCuent.parte_relacionada}}</td>
