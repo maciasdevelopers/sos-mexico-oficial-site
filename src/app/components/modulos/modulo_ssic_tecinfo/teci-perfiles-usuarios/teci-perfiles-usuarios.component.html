@@ -1534,80 +1534,126 @@
         </p-table>
         </p-tabpanel>
         <p-tabpanel value="1">
-          <div class="col-12 row">
-            <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
-              <label for="tipo_origen" class="activeInput">Apellido Paterno</label>
-              <input id="user_paterno" class="validate" type="text" name="user_paterno"
-                (keyup)="creaPaternoUsuario($event.target);">
-            </div>
-            <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
-              <label for="tipo_origen" class="activeInput">Apellido Materno</label>
-              <input id="user_materno" class="validate" type="text" name="user_materno"
-                (keyup)="creaMaternoUsuario($event.target);">
-            </div>
-            <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
-              <label for="tipo_origen" class="activeInput">Nombre(s)</label>
-              <input id="user_nombres" class="validate" type="text" name="user_nombres"
-                (keyup)="creaNombresUsuario($event.target);">
+          <div class="row g-4 mt-2">
+            <!-- Sección: Datos Personales -->
+            <div class="col-12 col-xl-6">
+              <div class="card shadow-sm border-0 h-100 bg-light-subtle">
+                <div class="card-body p-4">
+                  <h5 class="card-title mb-4 d-flex align-items-center gap-2 text-primary font-bold">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>Datos Personales</span>
+                  </h5>
+                  
+                  <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                      <div class="form-group mb-3">
+                        <label for="user_paterno" class="form-label activeInput font-semibold mb-1">
+                          Apellido Paterno <span class="obligatorio">*</span>
+                        </label>
+                        <input pInputText type="text" id="user_paterno" name="user_paterno"
+                          [(ngModel)]="new_user_paterno"
+                          [ngClass]="new_user_paterno ? (isPaternoValid ? 'correcto' : 'error') : ''"
+                          placeholder="Mínimo 4 caracteres" class="w-full" />
+                      </div>
+                    </div>
+                    
+                    <div class="col-12 col-md-6">
+                      <div class="form-group mb-3">
+                        <label for="user_materno" class="form-label activeInput font-semibold mb-1">
+                          Apellido Materno <span class="obligatorio">*</span>
+                        </label>
+                        <input pInputText type="text" id="user_materno" name="user_materno"
+                          [(ngModel)]="new_user_materno"
+                          [ngClass]="new_user_materno ? (isMaternoValid ? 'correcto' : 'error') : ''"
+                          placeholder="Mínimo 4 caracteres" class="w-full" />
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <div class="form-group mb-3">
+                        <label for="user_nombres" class="form-label activeInput font-semibold mb-1">
+                          Nombre(s) <span class="obligatorio">*</span>
+                        </label>
+                        <input pInputText type="text" id="user_nombres" name="user_nombres"
+                          [(ngModel)]="new_user_nombres"
+                          [ngClass]="new_user_nombres ? (isNombresValid ? 'correcto' : 'error') : ''"
+                          placeholder="Mínimo 3 caracteres" class="w-full" />
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <div class="form-group mb-3">
+                        <label for="user_email" class="form-label activeInput font-semibold mb-1">
+                          {{'email' | translate}} <span class="obligatorio">*</span>
+                        </label>
+                        <input pInputText type="email" id="user_email" name="user_email"
+                          [(ngModel)]="new_user_email"
+                          [ngClass]="new_user_email ? (isEmailValid ? 'correcto' : 'error') : ''"
+                          placeholder="correo@ejemplo.com" style="text-transform: lowercase!important;" class="w-full" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
-              <label for="tipo_origen" class="activeInput">{{'email' | translate}}</label>
-              <input id="user_email" class="validate" type="email" style="text-transform: lowercase!important;"
-                (keyup)="creaEmailUsuario($event.target);">
-            </div>
-            <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
-              <label for="tipo_origen" class="activeInput">{{'company_name' | translate}}</label>
-              <!--<input id="user_email" class="validate" type="email" style="text-transform: lowercase!important;" (keyup)="creaEmailUsuario($event.target);">-->
-              <p-multiselect [options]="catalogo_general_empresas" [(ngModel)]="new_user_empresas_vinculadas"
-                optionLabel="company_name" placeholder="{{'opt_select' | translate}}" [maxSelectedLabels]="3"
-                class="w-full md:w-80" />
-            </div>
-            <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
-              <label for="tipo_origen" class="activeInput">Area</label>
-              <p-select [options]="list_areas_user" id="selectedAreaUser" optionLabel="areaemp" [filter]="true"
-                filterBy="areaemp" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56"
-                (onChange)="selectAreasUsuario($event.value);">
-                <ng-template #selectedItem let-areaSelected>
-                  <div class="flex items-center gap-2">
-                    <div>{{areaSelected.areaemp}}</div>
+            <!-- Sección: Asignación Laboral y Empresas -->
+            <div class="col-12 col-xl-6">
+              <div class="card shadow-sm border-0 h-100 bg-light-subtle">
+                <div class="card-body p-4">
+                  <h5 class="card-title mb-4 d-flex align-items-center gap-2 text-primary font-bold">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Asignación Laboral y Empresas</span>
+                  </h5>
+
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <div class="form-group mb-4">
+                        <label class="form-label activeInput font-semibold mb-1">
+                          {{'company_name' | translate}} <span class="obligatorio">*</span>
+                        </label>
+                        <p-multiselect [options]="catalogo_general_empresas" [(ngModel)]="new_user_empresas_vinculadas"
+                          optionLabel="company_name" placeholder="{{'opt_select' | translate}}" [maxSelectedLabels]="3"
+                          styleClass="w-full" [invalid]="new_user_empresas_vinculadas && new_user_empresas_vinculadas.length === 0" />
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                      <div class="form-group mb-4">
+                        <label class="form-label activeInput font-semibold mb-1">
+                          Área <span class="obligatorio">*</span>
+                        </label>
+                        <p-select [options]="list_areas_user" id="selectedAreaUser" optionLabel="areaemp" [filter]="true"
+                          filterBy="areaemp" [showClear]="true" [placeholder]="'opt_select' | translate" styleClass="w-full"
+                          (onChange)="selectAreasUsuario($event.value);" [invalid]="new_user_area === ''" />
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                      <div class="form-group mb-4">
+                        <label class="form-label activeInput font-semibold mb-1">
+                          Cargo <span class="obligatorio">*</span>
+                        </label>
+                        <p-select [options]="list_cargos_user" id="selectedCargoUser" optionLabel="cargo_nombre" [filter]="true"
+                          filterBy="cargo_nombre" [showClear]="true" [placeholder]="'opt_select' | translate" styleClass="w-full"
+                          (onChange)="selectCargoUsuario($event.value);" [invalid]="new_user_cargo === ''" />
+                      </div>
+                    </div>
                   </div>
-                </ng-template>
-                <ng-template let-area #item>
-                  <div class="flex items-center gap-2">
-                    <div>{{area.areaemp}}</div>
-                  </div>
-                </ng-template>
-              </p-select>
+                </div>
+              </div>
             </div>
-            <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
-              <label for="tipo_origen" class="activeInput">Cargo</label>
-              <p-select [options]="list_cargos_user" id="selectedCargoUser" optionLabel="cargo_nombre" [filter]="true"
-                filterBy="cargo_nombre" [showClear]="true" [placeholder]="'opt_select' | translate"
-                class="w-full md:w-56" (onChange)="selectCargoUsuario($event.value);">
-                <ng-template #selectedItem let-cargoSelected>
-                  <div class="flex items-center gap-2">
-                    <div>{{cargoSelected.cargo_nombre}}</div>
-                  </div>
-                </ng-template>
-                <ng-template let-cargo #item>
-                  <div class="flex items-center gap-2">
-                    <div>{{cargo.cargo_nombre}}</div>
-                  </div>
-                </ng-template>
-              </p-select>
-            </div>
-            <p-divider />
-            <div class="col-12 row">
-              <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-9"></div>
-              <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-3"
-                style="display: flex !important;justify-content: end!important;">
-                <a class="btn btn_extend text-bg-success rounded-3" name="btnAltausero2"
+
+            <!-- Botones de Acción -->
+            <div class="col-12 mt-4">
+              <p-divider />
+              <div class="d-flex justify-content-end gap-2 mt-3">
+                <a class="btn btn_extend text-bg-success rounded-3 px-4 py-2" name="btnAltausero2"
                   [ngClass]="!valida_registro_usuario ? 'disabled' : ''"
                   [attr.disabled]="!valida_registro_usuario ? true : null"
                   [attr.aria-disabled]="!valida_registro_usuario ? true : null"
                   (click)="valida_registro_usuario && registraUsuario();">
-                  <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                  <i class="fa-solid fa-floppy-disk me-2"></i>{{'sav_cam' | translate}}
                 </a>
               </div>
             </div>
