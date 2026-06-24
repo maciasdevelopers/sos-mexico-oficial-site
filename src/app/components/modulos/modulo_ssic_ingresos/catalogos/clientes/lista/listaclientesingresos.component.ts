@@ -27,6 +27,7 @@ import { PhoneNumberUtil, PhoneNumberFormat } from 'google-libphonenumber';
 //import { parsePhoneNumber } from 'libphonenumber-js';
 import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal.service';
 import { Subject, takeUntil } from 'rxjs';
+import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 
 @Component({
   selector: 'app-interno-ingresos-catalogos',
@@ -268,6 +269,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     if (response.status === 'success') {
       response.clientes.sort((a: any, b: any) => a.nombre.localeCompare(b.nombre));
       this.list_clientes_general = response.clientes;
+      console.log(this.list_clientes_general)
       this.cd.detectChanges();
     } else {
       this.list_clientes_general = [];
@@ -2289,7 +2291,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     });
   }
 
-  savePapeleraCliente(token_cat_clientes:any){1
+  savePapeleraCliente(token_cat_clientes:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_delete"),
@@ -2444,6 +2446,78 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
 
   viewDocumentoLink(event:any){
     window.open(event, '_blank');
+  }
+
+  matarCliente(token_cat_clientes: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_delete"),
+      icon: "warning",
+      confirmButtonColor: "#388E3C",
+      confirmButtonText: this.translate.instant("swal_yes_delete"),
+      showCancelButton: true,
+      cancelButtonColor: "#D32F2F",
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this._clientServ.eliminaCliente(token_cat_clientes).subscribe(
+          (response: any) => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              Swal.fire({
+                position: "center",
+                icon: "success",
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              });
+              this.listaGeneralClientes();
+              this.listaMXClientes();
+              this.listaEXTClientes();
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position: "top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          (error: any) => {
+            console.log(error);
+          }
+        );
+      }
+    })
+  }
+
+  verClientesEliminados(){
+    this.view_bool_deleted_catalogos = true;
+    this.listaClientesEliminados();
+  }
+
+  verBitacoraCliente(){
+    // TODO: Implementar vista de bitácora de cliente
+    console.log("Ver bitácora de cliente");
+  }
+
+  descarga_excel_clientes_general() {
+    const columnas: ExcelColumnas[] = [
+      { label: "folio", field: "folio", align: "center" },
+      { label: this.translate.instant("client"), field: "nombre", align: "left" },
+      { label: this.translate.instant("comercial_name"), field: "nombre_comercial", align: "left" },
+      { label: "pais", field: "pais", align: "center" },
+      { label: "rfc generico", field: "rfc_generico", align: "center" },
+      { label: "rfc", field: "rfc_client", align: "center" },
+      { label: "idTax", field: "tax_id_client", align: "center" },
+      { label: "Cuenta contable", field: "cuenta_contable", align: "center" },
+      { label: this.translate.instant("yes_auth"), field: "autorizado_translate", align: "center", translate: true },
+      { label: "fecha de autorización", field: "auth_fecha", align: "center" }
+    ];
+    // TODO: Implementar servicio de descarga de Excel para clientes
+    // this.servXlsx.descarga_xlsx_documento(this.list_clientes_general, columnas, 'clientes', 'Catálogo de clientes.xlsx');
   }
 
   ngOnDestroy() {

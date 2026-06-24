@@ -75,6 +75,7 @@ import { ButtonModule } from 'primeng/button';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { Popover } from "primeng/popover";
+import { DatePickerModule } from 'primeng/datepicker';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -144,6 +145,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ButtonModule,
     IconFieldModule,
     InputIconModule,
+    DatePickerModule,
     TranslateModule.forRoot({
         loader: {
             provide: TranslateLoader,

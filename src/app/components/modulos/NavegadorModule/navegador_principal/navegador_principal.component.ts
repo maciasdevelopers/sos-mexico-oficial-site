@@ -504,11 +504,12 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
           {
             key: '7-0', label: 'Registros contables',
             children: [
-              { key: '7-0-0', label: 'Registros para autorizar', link: './plataformas/ssic/contabilidad/registros_contables_para_autorizar' },
-              { key: '7-0-1', label: 'Registro diario', link: './plataformas/ssic/contabilidad/registro_diario' },
-              { key: '7-0-2', label: 'Ejecución de depreciaciones contables', link: './plataformas/ssic/contabilidad/ejecucion_de_depreciaciones_contables' },
-              { key: '7-0-3', label: 'Ejecución de amortizaciones contables', link: './plataformas/ssic/contabilidad/ejecucion_de_amortizaciones_contables' },
-              { key: '7-0-4', label: 'Reconciliación interna contables', link: './plataformas/ssic/contabilidad/reconciliacion_interna_contables' }
+              { key: '7-0-0', label: 'Asientos contables', link: './plataformas/ssic/contabilidad/asientos_contables' },
+              { key: '7-0-1', label: 'Registros para autorizar', link: './plataformas/ssic/contabilidad/registros_contables_para_autorizar' },
+              { key: '7-0-2', label: 'Registro diario', link: './plataformas/ssic/contabilidad/registro_diario' },
+              { key: '7-0-3', label: 'Ejecución de depreciaciones contables', link: './plataformas/ssic/contabilidad/ejecucion_de_depreciaciones_contables' },
+              { key: '7-0-4', label: 'Ejecución de amortizaciones contables', link: './plataformas/ssic/contabilidad/ejecucion_de_amortizaciones_contables' },
+              { key: '7-0-5', label: 'Reconciliación interna contables', link: './plataformas/ssic/contabilidad/reconciliacion_interna_contables' }
             ]
           },
           {
@@ -584,13 +585,43 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
       {
         key: '8', label: 'ssic_menu_tec', data: 'folder_monitoreo',
         children: [
-          { key: '8-0', label: 'Apps complementarias', link: './plataformas/ssic/tecnologias_de_la_informacion/apps_complementarias' },
-          { key: '8-1', label: 'Perfiles de empresas', link: './plataformas/ssic/tecnologias_de_la_informacion/empresas' },
-          { key: '8-1', label: 'Perfiles de usuarios', link: './plataformas/ssic/tecnologias_de_la_informacion/usuarios' },
-          { key: '8-1', label: 'Soporte y asistencia virtual', link: './plataformas/ssic/tecnologias_de_la_informacion/soporte_sos' },
-          { key: '8-2', label: 'Comunicación', link: './plataformas/ssic/tecnologias_de_la_informacion/comunicacion' },
+          {
+            key: '8-0', label: 'Gestión de empresas',
+            children: [
+              { key: '8-0-0', label: 'Perfiles de empresas', link: './plataformas/ssic/tecnologias_de_la_informacion/empresas' }
+            ]
+          },
+          {
+            key: '8-1', label: 'Gestión de usuarios',
+            children: [
+              { key: '8-1-0', label: 'Perfiles de usuarios', link: './plataformas/ssic/tecnologias_de_la_informacion/usuarios' }
+            ]
+          },
+          {
+            key: '8-2', label: 'Soporte y asistencia',
+            children: [
+              { key: '8-2-0', label: 'Soporte y asistencia virtual', link: './plataformas/ssic/tecnologias_de_la_informacion/soporte_sos' }
+            ]
+          },
+          {
+            key: '8-3', label: 'Comunicación interna',
+            children: [
+              { key: '8-3-0', label: 'Comunicación', link: './plataformas/ssic/tecnologias_de_la_informacion/comunicacion' }
+            ]
+          },
+          {
+            key: '8-4', label: 'Apps complementarias',
+            children: [
+              { key: '8-4-0', label: 'Apps complementarias', link: './plataformas/ssic/tecnologias_de_la_informacion/apps_complementarias' }
+            ]
+          },
           ... (es_admin_emp ? [
-            { key: '8-3', label: 'Publicaciones', link: './plataformas/ssic/tecnologias_de_la_informacion/publicaciones' }
+            {
+              key: '8-5', label: 'Publicaciones',
+              children: [
+                { key: '8-5-0', label: 'Publicaciones', link: './plataformas/ssic/tecnologias_de_la_informacion/publicaciones' }
+              ]
+            }
           ] : [])
         ]
       }

@@ -10,17 +10,15 @@
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
               <a class="btn btn_extend bg-indigo-600 disabled" disabled aria-disabled="true" (click)="buscarScannRfcCliente();">buscar por codigo QR</a>
-              <a class="btn btn_extend bg-indigo-600"
-                (click)="listaGeneralClientes();listaMXClientes();listaEXTClientes();listaClientesEliminados();">
+              <a class="btn btn_extend bg-indigo-600" (click)="listaGeneralClientes();listaMXClientes();listaEXTClientes();listaClientesEliminados();">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
-              <a class="btn btn_extend bg-indigo-600" data-bs-toggle="modal" data-bs-target="#modalClientesEliminados">
-                <i class="fa-solid fa-trash"></i>&nbsp;Clientes eliminados
-              </a>
+              <a class="btn btn_extend bg-indigo-600" (click)="listaClientesEliminados();"><i class="fa-solid fa-trash"></i>&nbsp;Clientes eliminados</a>
+              <a class="btn btn_extend bg-indigo-600" (click)="verBitacoraCliente();"><i class="fa-solid fa-timeline"></i>&nbsp;bitacora de actividad</a>
               <a class="btn btn_extend bg-green-600 descarga_lista_excel"
                 [ngClass]="list_clientes_general.length == 0 ? 'disabled' : ''"
                 [attr.disabled]="list_clientes_general.length == 0 ? true : null"
-                [attr.aria-disabled]="list_clientes_general.length == 0 ? true : null"><!--(click)="list_clientes_general.length > 0 && descarga_excel_provs_general();"-->
+                [attr.aria-disabled]="list_clientes_general.length == 0 ? true : null">
                 <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
               </a>
             </div>
@@ -37,34 +35,34 @@
               <p-tabpanel value="0">
                 <p-table #prvGralList [value]="list_clientes_general" showGridlines [resizableColumns]="true"
                   columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
-                  [globalFilterFields]="['token_cat_proveedores','folio','nombre','nombre_comercial','pais','rfc_generico','rfc_prov','tax_id_prov','cuenta_contable','autorizado','auth_fecha']">
+                  [globalFilterFields]="['token_cat_clientes','folio','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','autorizado','auth_fecha']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <!--<a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCatGeneralClientes('hoy');">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCatGeneralClientes('esta_semana');">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCatGeneralClientes('este_mes');">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCatGeneralClientes('mes_anterior');">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                       </a>
-                      <a id="menuDropProvGralRangos" class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropClientGralRangos" class="btn btn_extend" [ngClass]="indicador_clientes_general == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
                         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                       </a>
-                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropProvGralRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropClientGralRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="prov_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
-                          <p-datepicker id="prov_gral_otras_fechas" name="prov_gral_otras_fechas" [(ngModel)]="rangoPeriodoProveedoresGeneral" appendTo="body" dateFormat="dd/mm/yy" 
-                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_proveedores('otras_fechas');" />
+                          <label for="client_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="client_gral_otras_fechas" name="client_gral_otras_fechas" [(ngModel)]="rangoPeriodoClientesGeneral" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verCatGeneralClientes('otras_fechas');" />
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_general == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCatGeneralClientes('all_partidas');">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
-                      </a>-->
+                      </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
                         <input pInputText type="text" (input)="prvGralList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
@@ -75,12 +73,12 @@
                     <tr>
                       <th class="ultimo"></th>
                       <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
-                      <th pResizableColumn pSortableColumn="nombre">{{'prov' | translate}} &nbsp;<p-sortIcon field="nombre" /></th>
+                      <th pResizableColumn pSortableColumn="nombre">{{'client' | translate}} &nbsp;<p-sortIcon field="nombre" /></th>
                       <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
                       <th pResizableColumn pSortableColumn="pais">pais&nbsp;<p-sortIcon field="pais" /></th>
                       <th pResizableColumn pSortableColumn="rfc_generico">rfc generico&nbsp;<p-sortIcon field="rfc_generico" /></th>
-                      <th pResizableColumn pSortableColumn="rfc_prov">rfc&nbsp;<p-sortIcon field="rfc_prov" /></th>
-                      <th pResizableColumn pSortableColumn="tax_id_prov">idTax&nbsp;<p-sortIcon field="tax_id_prov" /></th>
+                      <th pResizableColumn pSortableColumn="rfc_client">rfc&nbsp;<p-sortIcon field="rfc_client" /></th>
+                      <th pResizableColumn pSortableColumn="tax_id_client">idTax&nbsp;<p-sortIcon field="tax_id_client" /></th>
                       <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
                       <th pResizableColumn pSortableColumn="autorizado">{{'yes_auth' | translate}} &nbsp;<p-sortIcon field="autorizado" /></th>
                       <th class="ultimo"></th>
@@ -93,13 +91,13 @@
                           <i class="fa-solid fa-info"></i>
                         </a>
                       </td>
-                      <td>{{clientGen.folio}}</td>
+                      <td>{{clientGen.folio_client}}</td>
                       <td class="name">{{clientGen.nombre}}</td>
                       <td class="name">{{clientGen.nombre_comercial}}</td>
                       <td>{{clientGen.pais}}</td>
                       <td>{{clientGen.rfc_generico}}</td>
-                      <td>{{clientGen.rfc_prov}}</td>
-                      <td>{{clientGen.tax_id_prov}}</td>
+                      <td>{{clientGen.rfc}}</td>
+                      <td>{{clientGen.tax_id_client}}</td>
                       <td>{{clientGen.cuenta_contable}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend"
@@ -113,9 +111,9 @@
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-danger rounded-3" [class.disabled]="clientGen.utilizado"
                           [attr.disabled]="clientGen.utilizado ? true : null"
-                          [attr.aria-disabled]="clientGen.utilizado ? 'true' : null">
-                          <!--(click)="!clientGen.utilizado && matarProveedor(clientGen.token_cat_proveedores);"-->
-                          <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                          [attr.aria-disabled]="clientGen.utilizado ? 'true' : null"
+                          (click)="!clientGen.utilizado && matarCliente(clientGen.token_cat_clientes);"><i
+                            class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
                         </a>
                       </td>
                     </tr>
@@ -133,78 +131,37 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="1">
-                <!--<table id="table_ing_client_row_mx" class="display nowrap mdl-data-table white centered"
-                  style="width:100%!important;margin:0!important;">
-                  <thead>
-                    <tr>
-                      <th class="ultimo"></th>
-                      <th>Folio</th>
-                      <th>rfc / idTax</th>
-                      <th>Cliente</th>
-                      <th>{{'yes_auth' | translate}}</th>
-                      <th class="ultimo"></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr *ngFor="let clientNac of list_clientes_mx">
-                      <td class="ultimo">
-                        <a class="btn bg-blue-600" (click)="functViewClienteData(clientNac.token);"
-                          data-bs-toggle="modal" data-bs-target="#windowClienteInfo"><i
-                            class="fa-solid fa-info"></i></a>
-                      </td>
-                      <td>{{clientNac.folio}}</td>
-                      <td>{{clientNac.rfc}}</td>
-                      <td>{{clientNac.nombre}}</td>
-                      <td class="ultimo">
-                        <a class="btn btn_extend"
-                          [ngClass]="clientNac.authorized == true ? 'text-bg-success rounded-3 disabled' : 'text-bg-primary rounded-3'"
-                          [attr.disabled]="clientNac.authorized == true ? true : null"
-                          [attr.aria-disabled]="clientNac.authorized == true ? true : null"
-                          (click)="clientNac.authorized == false && solicitarValidacionCliente(clientNac.token_cat_clientes);">
-                          <i class="fa-solid"
-                            [ngClass]="clientNac.authorized == true ? 'fa-check-double' : 'fa-check'"></i>
-                          {{clientNac.authorized == true ? clientNac.auth_fecha : ['auth_solicita' | translate]}}
-                        </a>
-                      </td>
-                      <td class="ultimo">
-                        <a class="btn btn_extend text-bg-danger rounded-3"><i
-                            class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>-->
-
                 <p-table #mxListProvs [value]="list_clientes_mx" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
-                  [globalFilterFields]="['token_cat_proveedores','folio','nombre','nombre_comercial','rfc_generico','rfc_prov','cuenta_contable','autorizado','auth_fecha']">
+                  [globalFilterFields]="['token_cat_clientes','folio','nombre','nombre_comercial','rfc_generico','rfc_client','cuenta_contable','autorizado','auth_fecha']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <!--<a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMXClientes('hoy');">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMXClientes('esta_semana');">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMXClientes('este_mes');">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMXClientes('mes_anterior');">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                       </a>
-                      <a id="menuDropMXProvRangos" class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropClientMXRangos" class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
                         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                       </a>
-                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropMXProvRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropClientMXRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="mx_prov_otras_fechas" class="activeInput">Periodo de fechas</label>
-                          <p-datepicker id="mx_prov_otras_fechas" name="mx_prov_otras_fechas" [(ngModel)]="rangoPeriodoProveedoresMX" appendTo="body" dateFormat="dd/mm/yy" 
-                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_proveedores_mx('otras_fechas');" />
+                          <label for="mx_client_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="mx_client_otras_fechas" name="mx_client_otras_fechas" [(ngModel)]="rangoPeriodoClientesMX" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verMXClientes('otras_fechas');" />
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_mx == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_mx('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMXClientes('all_partidas');">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
-                      </a>-->
+                      </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
                         <input pInputText type="text" (input)="mxListProvs.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
@@ -215,10 +172,10 @@
                     <tr>
                       <th class="ultimo"></th>
                       <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
-                      <th pResizableColumn pSortableColumn="nombre">{{'prov' | translate}} &nbsp;<p-sortIcon field="nombre" /></th>
+                      <th pResizableColumn pSortableColumn="nombre">{{'client' | translate}} &nbsp;<p-sortIcon field="nombre" /></th>
                       <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
                       <th pResizableColumn pSortableColumn="rfc_generico">rfc generico&nbsp;<p-sortIcon field="rfc_generico" /></th>
-                      <th pResizableColumn pSortableColumn="rfc_prov">rfc&nbsp;<p-sortIcon field="rfc_prov" /></th>
+                      <th pResizableColumn pSortableColumn="rfc_client">rfc&nbsp;<p-sortIcon field="rfc_client" /></th>
                       <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
                       <th pResizableColumn pSortableColumn="autorizado">{{'yes_auth' | translate}} &nbsp;<p-sortIcon field="autorizado" /></th>
                       <th class="ultimo"></th>
@@ -235,7 +192,7 @@
                       <td class="name">{{clientMx.nombre}}</td>
                       <td class="name">{{clientMx.nombre_comercial}}</td>
                       <td>{{clientMx.rfc_generico}}</td>
-                      <td>{{clientMx.rfc_prov}}</td>
+                      <td>{{clientMx.rfc_client}}</td>
                       <td>{{clientMx.cuenta_contable}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend"
@@ -249,9 +206,9 @@
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-danger rounded-3" [class.disabled]="clientMx.utilizado"
                           [attr.disabled]="clientMx.utilizado ? true : null"
-                          [attr.aria-disabled]="clientMx.utilizado ? 'true' : null">
-                          <!--(click)="!clientMx.utilizado && matarProveedor(clientMx.token_cat_proveedores);"-->
-                          <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                          [attr.aria-disabled]="clientMx.utilizado ? 'true' : null"
+                          (click)="!clientMx.utilizado && matarCliente(clientMx.token_cat_clientes);"><i
+                            class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
                         </a>
                       </td>
                     </tr>
@@ -269,80 +226,37 @@
                 </p-table>
               </p-tabpanel>
               <p-tabpanel value="2">
-                <!--<table id="table_ing_client_row_ext" class="display nowrap mdl-data-table white centered"
-                  style="width:100%!important;margin:0!important;">
-                  <thead>
-                    <tr>
-                      <th class="ultimo"></th>
-                      <th>Folio</th>
-                      <th>pais</th>
-                      <th>rfc / idTax</th>
-                      <th>Cliente</th>
-                      <th>{{'yes_auth' | translate}}</th>
-                      <th class="ultimo"></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr *ngFor="let clientExt of list_clientes_ext">
-                      <td class="ultimo">
-                        <a class="btn bg-blue-600" (click)="functViewClienteData(clientExt.token);"
-                          data-bs-toggle="modal" data-bs-target="#windowClienteInfo"><i
-                            class="fa-solid fa-info"></i></a>
-                      </td>
-                      <td>{{clientExt.folio}}</td>
-                      <td>{{clientExt.pais}}</td>
-                      <td>{{clientExt.rfc}}</td>
-                      <td>{{clientExt.nombre}}</td>
-                      <td class="ultimo">
-                        <a class="btn btn_extend"
-                          [ngClass]="clientExt.authorized == true ? 'text-bg-success rounded-3 disabled' : 'text-bg-primary rounded-3'"
-                          [attr.disabled]="clientExt.authorized == true ? true : null"
-                          [attr.aria-disabled]="clientExt.authorized == true ? true : null"
-                          (click)="clientExt.authorized == false && solicitarValidacionCliente(clientExt.token_cat_clientes);">
-                          <i class="fa-solid"
-                            [ngClass]="clientExt.authorized == true ? 'fa-check-double' : 'fa-check'"></i>
-                          {{clientExt.authorized == true ? clientExt.auth_fecha : ['auth_solicita' | translate]}}
-                        </a>
-                      </td>
-                      <td class="ultimo">
-                        <a class="btn btn_extend text-bg-danger rounded-3"><i
-                            class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>-->
-                
                 <p-table #extListProvs [value]="list_clientes_ext" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
-                  [globalFilterFields]="['token_cat_proveedores','folio','nombre','nombre_comercial','pais','rfc_generico','rfc_prov','tax_id_prov','cuenta_contable','autorizado','auth_fecha']">
+                  [globalFilterFields]="['token_cat_clientes','folio','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','autorizado','auth_fecha']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <!--<a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verEXTClientes('hoy');">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verEXTClientes('esta_semana');">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verEXTClientes('este_mes');">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verEXTClientes('mes_anterior');">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                       </a>
-                      <a id="menuDropEXTPRVRangos" class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropClientEXTRangos" class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
                         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                       </a>
-                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropEXTPRVRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropClientEXTRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="ext_prv_otras_fechas" class="activeInput">Periodo de fechas</label>
-                          <p-datepicker id="ext_prv_otras_fechas" name="ext_prv_otras_fechas" [(ngModel)]="rangoPeriodoProveedoresEXT" appendTo="body" dateFormat="dd/mm/yy" 
-                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_proveedores_ext('otras_fechas');" />
+                          <label for="ext_client_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="ext_client_otras_fechas" name="ext_client_otras_fechas" [(ngModel)]="rangoPeriodoClientesEXT" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verEXTClientes('otras_fechas');" />
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicador_proveedores_ext == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_proveedores_ext('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verEXTClientes('all_partidas');">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
-                      </a>-->
+                      </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
                         <input pInputText type="text" (input)="extListProvs.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
@@ -353,47 +267,47 @@
                     <tr>
                       <th class="ultimo"></th>
                       <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
-                      <th pResizableColumn pSortableColumn="nombre">{{'prov' | translate}} &nbsp;<p-sortIcon field="nombre" /></th>
+                      <th pResizableColumn pSortableColumn="nombre">{{'client' | translate}} &nbsp;<p-sortIcon field="nombre" /></th>
                       <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
                       <th pResizableColumn pSortableColumn="pais">pais&nbsp;<p-sortIcon field="pais" /></th>
                       <th pResizableColumn pSortableColumn="rfc_generico">rfc generico&nbsp;<p-sortIcon field="rfc_generico" /></th>
-                      <th pResizableColumn pSortableColumn="rfc_prov">rfc&nbsp;<p-sortIcon field="rfc_prov" /></th>
-                      <th pResizableColumn pSortableColumn="tax_id_prov">idTax&nbsp;<p-sortIcon field="tax_id_prov" /></th>
+                      <th pResizableColumn pSortableColumn="rfc_client">rfc&nbsp;<p-sortIcon field="rfc_client" /></th>
+                      <th pResizableColumn pSortableColumn="tax_id_client">idTax&nbsp;<p-sortIcon field="tax_id_client" /></th>
                       <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
                       <th pResizableColumn pSortableColumn="autorizado">{{'yes_auth' | translate}} &nbsp;<p-sortIcon field="autorizado" /></th>
                       <th class="ultimo"></th>
                     </tr>
                   </ng-template>
-                  <ng-template #body let-clientMx>
+                  <ng-template #body let-clientExt>
                     <tr>
                       <td class="ultimo">
-                        <a class="btn bg-blue-600" (click)="functViewClienteData(clientMx.token_cat_clientes)">
+                        <a class="btn bg-blue-600" (click)="functViewClienteData(clientExt.token_cat_clientes)">
                           <i class="fa-solid fa-info"></i>
                         </a>
                       </td>
-                      <td>{{clientMx.folio}}</td>
-                      <td class="name">{{clientMx.nombre}}</td>
-                      <td class="name">{{clientMx.nombre_comercial}}</td>
-                      <td>{{clientMx.pais}}</td>
-                      <td>{{clientMx.rfc_generico}}</td>
-                      <td>{{clientMx.rfc_prov}}</td>
-                      <td>{{clientMx.tax_id_prov}}</td>
-                      <td>{{clientMx.cuenta_contable}}</td>
+                      <td>{{clientExt.folio}}</td>
+                      <td class="name">{{clientExt.nombre}}</td>
+                      <td class="name">{{clientExt.nombre_comercial}}</td>
+                      <td>{{clientExt.pais}}</td>
+                      <td>{{clientExt.rfc_generico}}</td>
+                      <td>{{clientExt.rfc_client}}</td>
+                      <td>{{clientExt.tax_id_client}}</td>
+                      <td>{{clientExt.cuenta_contable}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend"
-                          [ngClass]="clientMx.autorizado == true ? 'text-bg-success rounded-3' : 'bg-blue-300'"
-                          (click)="clientMx.autorizado == false && solicitarValidacionCliente(clientMx.token_cat_proveedores);">
+                          [ngClass]="clientExt.autorizado == true ? 'text-bg-success rounded-3' : 'bg-blue-300'"
+                          (click)="clientExt.autorizado == false && solicitarValidacionCliente(clientExt.token_cat_clientes);">
                           <i class="fa-solid"
-                            [ngClass]="clientMx.autorizado == true ? 'fa-check-double' : 'fa-check'"></i>
-                          {{clientMx.autorizado == true ? clientMx.auth_fecha : ['auth_solicita' | translate]}}
+                            [ngClass]="clientExt.autorizado == true ? 'fa-check-double' : 'fa-check'"></i>
+                          {{clientExt.autorizado == true ? clientExt.auth_fecha : ['auth_solicita' | translate]}}
                         </a>
                       </td>
                       <td class="ultimo">
-                        <a class="btn btn_extend text-bg-danger rounded-3" [class.disabled]="clientMx.utilizado"
-                          [attr.disabled]="clientMx.utilizado ? true : null"
-                          [attr.aria-disabled]="clientMx.utilizado ? 'true' : null">
-                          <!--(click)="!clientMx.utilizado && matarProveedor(clientMx.token_cat_proveedores);"-->
-                          <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                        <a class="btn btn_extend text-bg-danger rounded-3" [class.disabled]="clientExt.utilizado"
+                          [attr.disabled]="clientExt.utilizado ? true : null"
+                          [attr.aria-disabled]="clientExt.utilizado ? 'true' : null"
+                          (click)="!clientExt.utilizado && matarCliente(clientExt.token_cat_clientes);"><i
+                            class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
                         </a>
                       </td>
                     </tr>

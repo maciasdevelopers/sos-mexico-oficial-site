@@ -25,6 +25,11 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
   import { DeclaracionesListaComponent } from "./registros_fiscales/declaraciones/declaraciones_lista/declaraciones-component";
   import { ContActFijosComponent } from './catalogos/cont-act-fijos/cont-act-fijos-component';
   import { ContActDiferidosComponent } from './catalogos/cont-act-diferidos/cont-act-diferidos-component';
+  
+  // Asientos contables
+  import { AsientosContablesListaComponent } from './registros_contables/asientos_contables/lista/asientos_contables_lista.component';
+  import { AsientosContablesRegistroComponent } from './registros_contables/asientos_contables/registro/asientos_contables_registro.component';
+  import { AsientosContablesConsultaComponent } from './registros_contables/asientos_contables/consulta/asientos_contables_consulta.component';
 
 //console.log(sessionStorage.length);//sessionStorage.length
 console.log(localStorage.length);
@@ -34,7 +39,10 @@ const sosRutas: Routes = [
   //{path:'politicas_info/:tknPolit',component:ContabPoliticDetalleComponent,canActivate:[AuthGuardService]},
   //Registros contables
     {path:'registros_contables_para_autorizar',component:RegistrosParaAutorizarComponent,canActivate:[AuthGuardService]}, 
-    {path:'registro_diario',component:ComingSoonComponent,canActivate:[AuthGuardService]}, 
+    {path:'asientos_contables',component:AsientosContablesListaComponent,canActivate:[AuthGuardService]},
+    //{path:'asientos_contables_registro',component:AsientosContablesRegistroComponent,canActivate:[AuthGuardService]},
+    //{path:'asientos_contables_registro/:token_asiento',component:AsientosContablesRegistroComponent,canActivate:[AuthGuardService]},
+    //{path:'asientos_contables_consulta/:token_asiento',component:AsientosContablesConsultaComponent,canActivate:[AuthGuardService]},
     {path:'ejecucion_de_depreciaciones_contables',component:ComingSoonComponent,canActivate:[AuthGuardService]}, 
     {path:'ejecucion_de_amortizaciones_contables',component:ComingSoonComponent,canActivate:[AuthGuardService]}, 
     {path:'reconciliacion_interna_contables',component:ComingSoonComponent,canActivate:[AuthGuardService]},

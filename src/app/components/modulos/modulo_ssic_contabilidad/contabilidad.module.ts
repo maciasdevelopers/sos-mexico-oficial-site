@@ -77,6 +77,17 @@ import { DatePickerModule } from 'primeng/datepicker';
 import { Toast } from 'primeng/toast';
 import { ContActFijosComponent } from './catalogos/cont-act-fijos/cont-act-fijos-component';
 import { ContActDiferidosComponent } from './catalogos/cont-act-diferidos/cont-act-diferidos-component';
+
+// Asientos contables
+import { AsientosContablesListaComponent } from './registros_contables/asientos_contables/lista/asientos_contables_lista.component';
+import { AsientosContablesRegistroComponent } from './registros_contables/asientos_contables/registro/asientos_contables_registro.component';
+import { AsientosContablesConsultaComponent } from './registros_contables/asientos_contables/consulta/asientos_contables_consulta.component';
+
+// PrimeNG modules adicionales
+// import { CalendarModule } from 'primeng/calendar';
+// import { DropdownModule } from 'primeng/dropdown';
+// import { InputTextareaModule } from 'primeng/inputtextarea';
+// import { AutoCompleteModule } from 'primeng/autocomplete';
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -102,6 +113,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     DeclaracionesRegistroComponent,
     ContActFijosComponent,
     ContActDiferidosComponent,
+    AsientosContablesListaComponent,
+    AsientosContablesRegistroComponent,
+    AsientosContablesConsultaComponent,
   ],
   imports: [
     CommonModule,
@@ -152,17 +166,20 @@ export function HttpLoaderFactory(http: HttpClient) {
     })
     //SocketIoModule.forRoot(configSocket)
   ],
+  ///  InputTextareaModule,
+  ///  AutoCompleteModule
+  ///  //SocketIoModule.forRoot(configSocket)
+  ///],
   exports:[
     FormsModule,
   ],
   providers: [
-    TableModule,
-    TreeTableModule,
     appRoutingProviders,
     AuthGuardService,
     DisAuthGuardService,
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptorInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: LoadInterceptorInterceptor, multi: true },
+
     /*{
       provide:LOCALE_ID,
       deps:[LenguajesService],
