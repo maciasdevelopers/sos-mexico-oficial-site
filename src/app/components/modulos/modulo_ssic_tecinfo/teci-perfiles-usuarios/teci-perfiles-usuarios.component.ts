@@ -3162,65 +3162,77 @@ export class TeciPerfilesUsuariosComponent implements OnInit {
   //tec_info
 
   //registro de usuarios
+  get isPaternoValid(): boolean {
+    return this.new_user_paterno != '' && this.validator.strFilter(this.new_user_paterno) && this.new_user_paterno.length >= 4;
+  }
+
+  get isMaternoValid(): boolean {
+    return this.new_user_materno != '' && this.validator.strFilter(this.new_user_materno) && this.new_user_materno.length >= 4;
+  }
+
+  get isNombresValid(): boolean {
+    return this.new_user_nombres != '' && this.validator.strFilter(this.new_user_nombres) && this.new_user_nombres.length >= 3;
+  }
+
+  get isEmailValid(): boolean {
+    return this.new_user_email != '' && this.validator.filtroCorreo(this.new_user_email) == true;
+  }
+
+  get isAreaValid(): boolean {
+    const area_r = this.list_areas_user.find((a: any) => a.token_area === this.new_user_area);
+    return this.new_user_area != "" && typeof area_r !== 'undefined';
+  }
+
+  get isCargoValid(): boolean {
+    const cargo_r = this.list_cargos_user.find((c: any) => c.cargo_tkn === this.new_user_cargo);
+    return this.new_user_cargo != "" && typeof cargo_r !== 'undefined';
+  }
+
+  get isEmpresasValid(): boolean {
+    return this.new_user_empresas_vinculadas && this.new_user_empresas_vinculadas.length > 0;
+  }
+
   creaPaternoUsuario(event: any) {
     const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4;
     this.new_user_paterno = validacion ? event.value : "";
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   creaMaternoUsuario(event: any) {
     const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4;
     this.new_user_materno = validacion ? event.value : "";
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   creaNombresUsuario(event: any) {
     const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 3;
     this.new_user_nombres = validacion ? event.value : "";
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   creaEmailUsuario(event: any) {
     const validacion = event.value != '' && this.validator.filtroCorreo(event.value);
     this.new_user_email = validacion ? event.value : "";
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   selectEmpresaUsuario(event: any) {
     const validacion = event.value != '' && this.validator.filtroCorreo(event.value);
     this.new_user_email = validacion ? event.value : "";
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   selectAreasUsuario(opcion: any) {
     console.log(opcion);
-    var selectedAreaUser = document.getElementById("selectedAreaUser");
     const area_r = this.list_areas_user.find((a: any) => a.token_area === opcion.token_area);
     this.list_cargos_user = typeof area_r !== 'undefined' ? area_r.cargos : [];
     console.log(this.list_cargos_user);
     this.new_user_area = typeof area_r !== 'undefined' ? area_r.token_area : '';
-    typeof area_r !== 'undefined' ? this.validator.correctoSelectBrowser(selectedAreaUser) : this.validator.errorSelectBrowser(selectedAreaUser);
   }
 
   selectCargoUsuario(opcion: any) {
     console.log(opcion);
-    var selectedCargoUser = document.getElementById("selectedCargoUser");
     const cargo_r = this.list_cargos_user.find((a: any) => a.cargo_tkn === opcion.cargo_tkn);
     this.new_user_cargo = typeof cargo_r !== 'undefined' ? cargo_r.cargo_tkn : '';
-    typeof cargo_r !== 'undefined' ? this.validator.correctoSelectBrowser(selectedCargoUser) : this.validator.errorSelectBrowser(selectedCargoUser);
   }
 
   get valida_registro_usuario(): Boolean {
-    const valida_paterno = this.new_user_paterno != '' && this.validator.strFilter(this.new_user_paterno) && this.new_user_paterno.length >= 4;
-    const valida_materno = this.new_user_materno != '' && this.validator.strFilter(this.new_user_materno) && this.new_user_materno.length >= 4;
-    const valida_nombres = this.new_user_nombres != '' && this.validator.strFilter(this.new_user_nombres) && this.new_user_nombres.length >= 3;
-    const valida_email = this.new_user_email != '' && this.validator.filtroCorreo(this.new_user_email) == true;
-    const area_r = this.list_areas_user.find((a: any) => a.token_area === this.new_user_area);
-    const valida_area = this.new_user_area != "" && typeof area_r !== 'undefined';
-    const cargo_r = this.list_cargos_user.find((c: any) => c.cargo_tkn === this.new_user_cargo);
-    const valida_cargo = this.new_user_cargo != "" && typeof cargo_r !== 'undefined';
-
-    return valida_paterno && valida_materno && valida_nombres && valida_email && this.new_user_empresas_vinculadas.length > 0 && valida_area && valida_cargo;
+    return this.isPaternoValid && this.isMaternoValid && this.isNombresValid && this.isEmailValid && this.isEmpresasValid && this.isAreaValid && this.isCargoValid;
   }
 
   registraUsuario() {
