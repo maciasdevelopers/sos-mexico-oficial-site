@@ -22,7 +22,6 @@ import { ValidatorServService } from "../../../../../servicios/validator-serv.se
 import { ServEncryptService } from "../../../../../servicios/ssic/serv-encrypt.service";
 import { TranslateService } from "@ngx-translate/core";
 
-import { clientRfcTipoModelo } from "../../../../../modelos/clientRfcTipoModelo";
 import { passwordsAngularModelo } from "../../../../../modelos/passwordsAngularModelo";
 
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from "ngx-file-drop";

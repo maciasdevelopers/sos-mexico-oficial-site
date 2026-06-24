@@ -1033,35 +1033,35 @@ export class AltaProvEgresosComponent implements OnInit {
   }
 
   keyupPersContPaterno(event: any) {
-    const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4;
     this.txtContactoPaternoProvv_reg = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   keyupPersContMaterno(event: any) {
-    const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4;
     this.txtContactoMaternoProvv_reg = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   keyupPersContNombres(event: any) {
-    const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 3;
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 3;
     this.txtContactoNombresProvv_reg = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   keyupPersContArea(event: any) {
-    const validacion = event.value != '' && this.validator.strFilEmp(event.value) == true;
+    const validacion = event.value != '' && this.validator.strFilEmp(event.value);
     this.txtContactoAreaProvv_reg = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   keyupPersContCargo(event: any) {
-    const validacion = event.value != '' && this.validator.strFilEmp(event.value) == true;
+    const validacion = event.value != '' && this.validator.strFilEmp(event.value);
     this.txtContactoCargoProvv_reg = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
@@ -1491,7 +1491,6 @@ export class AltaProvEgresosComponent implements OnInit {
   }
 
   onScanErrorContratos(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
-
 
   public dropped(files: NgxFileDropEntry[]) {
     this.files = files;

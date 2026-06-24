@@ -70,6 +70,11 @@ import { Toast } from 'primeng/toast';
 import { MegaMenuModule } from 'primeng/megamenu';
 import { InputTextModule } from 'primeng/inputtext';
 import { AsociadosModule } from '../modulo_terceros_asociados/asociados.module';
+import { ConfirmPopupModule } from 'primeng/confirmpopup';
+import { ButtonModule } from 'primeng/button';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
+import { Popover } from "primeng/popover";
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -115,7 +120,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgxFileDropModule,
     //RouterModule.forChild(routing),
     BienvenidoModule,
-    LoaderModule, 
+    LoaderModule,
     DashboardModule,
     NavegadorPrincipalModule,
     FooterModule,
@@ -135,15 +140,21 @@ export function HttpLoaderFactory(http: HttpClient) {
     Toast,
     MegaMenuModule,
     AsociadosModule,
+    ConfirmPopupModule,
+    ButtonModule,
+    IconFieldModule,
+    InputIconModule,
     TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: HttpLoaderFactory,
-        deps: [ HttpClient ]
-      }
+        loader: {
+            provide: TranslateLoader,
+            useFactory: HttpLoaderFactory,
+            deps: [HttpClient]
+        }
     })
     //SocketIoModule.forRoot(configSocket)
-  ],
+    ,
+    Popover
+],
   exports:[
     FormsModule,
   ],
