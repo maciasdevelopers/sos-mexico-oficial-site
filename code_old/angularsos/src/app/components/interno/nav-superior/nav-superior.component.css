@@ -1,0 +1,510 @@
+.sidenav-overlay{
+    opacity: 0!important;
+}
+
+div.menuSuperior {
+    height: 50px;
+    /*height: auto;*/
+}
+
+div.menuSuperior nav.superior{
+    height: 50px;
+    width: 100%;
+    right: 0;
+    background-color: #353535!important;
+    transition: padding-top .3s,padding-bottom .3s;
+    border: none;
+    display: inline-flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: center;
+    align-content: flex-end;
+    /* box-shadow: 1px 1px 10px 1px rgba(0,0,0,.7)!important; */
+    box-shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15)!important;
+    -webkit-transition: all 350ms cubic-bezier(0.6, 0.05, 0.28, 0.91);
+    transition: all 350ms cubic-bezier(0.6, 0.05, 0.28, 0.91);
+}
+
+div.menuSuperior nav.superior div.nav-wrapper{
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-between;
+    justify-items: center;
+    align-items: center;
+}
+
+div.menuSuperior nav.superior div.nav-wrapper ul{
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+div.menuSuperior nav.superior div.nav-wrapper ul li.item-titulo{
+    /* width: 100%; */
+    height: 50px;
+    padding: 0;
+    background-image: url("/assets/images/lgSOS.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+div.menuSuperior nav.superior div.nav-wrapper ul li.item-titulo div.logo{
+    background-color: rgba(0,0,0,0.5);
+    padding: 1%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+}
+
+div.menuSuperior nav.superior div.nav-wrapper ul li.item-titulo div.logo img.image-head{
+    height: 50px;
+}
+
+div.menuSuperior nav.superior div.nav-wrapper ul li.busqueda{
+    display: flex;
+    align-items: center;
+}
+
+div.menuSuperior nav.superior div.nav-wrapper ul li.busqueda div.input-field{
+    height: 30px;
+    width: 100%;
+}
+
+div.menuSuperior nav.superior div.nav-wrapper ul li.busqueda div.input-field input.txt_busqueda{
+    height: 30px;
+    left: 5px;
+    background-color: #fff;
+    color: #303030!important;
+    border-radius: 8px;
+    margin: 0;
+}
+
+div.menuSuperior nav.superior div.nav-wrapper ul li.busqueda div.input-field label,
+div.menuSuperior nav.superior div.nav-wrapper ul li.busqueda div.input-field i{
+    height: 30px;
+    width: 30px;
+    top: 0;
+    font-weight: bold;
+    justify-content: center;
+    font-family: Arial, FontAwesome;
+    -webkit-transform: translateY(0px)!important;
+    transform: translateY(0px);
+    font-size: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+}
+
+div.menuSuperior nav.superior div.nav-wrapper ul li.busqueda div.input-field label{
+    background: #2962ff;
+    left: 0;
+    color: #fff;
+    border-radius: 8px 0 0 8px;
+}
+
+div.menuSuperior nav.superior div.nav-wrapper ul li.busqueda div.input-field input[type=search]:focus ~ .material-icons{
+    background: red;
+    right: 0;
+    color: #fff;
+    border-radius: 0 8px 8px 0;
+}
+
+div.menuSuperior nav.superior div.nav-wrapper ul li.husohora div.husohora{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1%;
+    height: 50px;
+}
+
+div.menuSuperior nav.superior div.nav-wrapper ul li.husohora div.husohora div.horaest{
+    width: 47%;
+    background: linear-gradient(0deg, rgba(255,238,203,1) 10%, rgba(254,226,163,1) 55%, rgba(249,192,68,1) 100%);
+    border-radius: 8px; 
+    color: #353535;
+    padding:0; 
+    display:flex; 
+    flex-direction:column; 
+    align-items:center;
+    margin-bottom:3px;
+    height: 100%;
+}
+
+div.menuSuperior nav.superior div.nav-wrapper ul li.husohora div.husohora div.horaest h6.cabFecha{
+    font-size:12px; margin:0; text-align:center;font-weight: bold;
+}
+
+div.menuSuperior ul.sidenav{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    -webkit-transition: all 350ms cubic-bezier(0.6, 0.05, 0.28, 0.91);
+    transition: all 350ms cubic-bezier(0.6, 0.05, 0.28, 0.91);
+}
+
+div.menuSuperior nav.superior ul li.item-sup{
+    color: #5a5c69!important;
+    position: relative;
+}
+
+div.menuSuperior nav.superior ul li.usuario{
+    justify-content: center;
+}
+
+div.menuSuperior nav.superior ul li.usuario{
+    width: 100%;
+}
+
+div.menuSuperior nav.superior ul li.usuario div.container{
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: right;
+    align-content: center;
+    align-items: center;
+}
+
+div.menuSuperior nav.superior ul li.usuario div.container div.data-user{
+    margin-right: 1%;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 25px;
+    font-weight: bold;
+    height: 40px;
+}
+
+div.menuSuperior nav.superior ul li.usuario div.container div.data-user-Administracióngeneral{
+    background-color: #C700FF;
+}
+
+div.menuSuperior nav.superior ul li.usuario div.container div.data-user-ingresos{
+    background-color: #45ac29;
+}
+
+div.menuSuperior nav.superior ul li.usuario div.container div.data-user-egresos{
+    background-color: #6d1300;
+}
+div.menuSuperior nav.superior ul li.usuario div.container div.data-user-tesoreria{
+    background-color: #353535;
+}
+div.menuSuperior nav.superior ul li.usuario div.container div.data-user-vHumano{
+    background-color: #f1d600;
+}
+div.menuSuperior nav.superior ul li.usuario div.container div.data-user-contabilidad{
+    background-color: #0044FF;
+}
+div.menuSuperior nav.superior ul li.usuario div.container div.data-user-tecInformación{
+    background-color: #C700FF;
+}   
+
+div.menuSuperior nav.superior ul li.usuario div.container div.data-user h6{
+    color: #fff;
+    width: 100%;
+    text-align: right;
+    text-transform: initial;
+    margin: 0;
+    font-size: 10px;
+    height: 20px;
+}
+
+div.menuSuperior nav.superior ul li.usuario div.container div.data-user h6.nombre{
+    line-height: 30px;
+}
+
+div.menuSuperior nav.superior ul li.usuario div.container div.data-user h6.area-cargo{
+    line-height: 10px;
+}
+
+div.menuSuperior nav.superior ul li.usuario div.container div.logo-user{
+    background-color: transparent;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+}
+
+div.menuSuperior nav.superior ul li.usuario div.container div.logo-user img.circle{
+    width: 100px;
+    height: 100px;
+    border: 2px solid transparent;
+}
+
+div.menuSuperior nav.superior ul li.usuario div.container h4,
+div.menuSuperior nav.superior ul li.usuario div.container h6,
+div.menuSuperior nav.superior ul li.usuario div.container h5{
+    color: #E7E7EA;
+    width: 100%;
+    text-align: center;
+    text-transform: initial;
+    margin-top: 0;
+    margin-bottom: 3px;
+    font-size: 15px;
+}
+
+div.menuSuperior nav.superior ul li.usuario div.container h4.temp{
+    font-weight: bold;
+}
+
+div.menuSuperior nav.superior ul li span.contorno-name{
+    height: 40px;
+    background-color: transparent;
+    padding: 2px;
+    border-radius: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    border: outset 3px #000;
+}
+
+div.menuSuperior nav.superior ul li span.contorno-name div.content-name{
+    height: 30px;
+    width: 100%;
+    background-color: #e4e6eb;
+    padding: 9px;
+    border-radius: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+}
+
+div.menuSuperior nav.superior ul li span.contorno-name img{
+    font-family: Arial, FontAwesome;
+    text-align: center;
+    margin: 0;
+    margin-left: 15px;
+    margin-right: 1px;
+    width: 30px;
+    color: #fff;
+    background-color: black;
+    height: 30px;
+    line-height: 30px;
+    border-radius: 50%;
+    padding: 0;
+}
+
+div.menuSuperior nav.superior ul li span.contorno-name p{
+    margin-right: 20px;
+    margin-left: 5px;
+}
+
+div.menuSuperior nav.superior ul li span.contorno-name p:hover{
+    color:#FF5722!important;
+}
+
+div.menuSuperior nav.superior ul li a.lgout{
+    font-family: Arial, FontAwesome;
+    text-align: center;
+    margin: 0;
+    width: 30px;
+    background-color: transparent!important;
+    color: #fff;
+    height: 30px;
+    line-height: 30px;
+    border-radius: 50%;
+    padding: 0;
+}
+
+div.menuSuperior nav.superior ul a.lgout:hover{
+    background-color: #2962ff!important;
+    color: #2962ff;
+    color: #fff;
+}
+
+div.menuSuperior nav.superior ul li span.notificacion{
+    display: flex;
+    flex-direction: column;
+    padding-left: 0;
+    margin-bottom: 0;
+    list-style: none;
+
+    position: absolute;
+    transform: scale(.7);
+    transform-origin: top right;
+    right: .25rem;
+    margin-top: -.25rem;    color: #fff;
+    background-color: #e74a3b;
+
+    display: inline-block;
+    padding: .25em .4em;
+    font-size: 75%;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: .35rem;
+    transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+
+div.menuSuperior nav.superior ul li ul.dropdown-content{
+    width: 300px!important;
+    position: absolute;
+    top: 41px!important;
+    right: -79px!important;
+    left: -200px!important;
+    opacity: 1;
+    display: block;
+    background-color: #353535;
+    border-radius: 0 0 0 8px;
+}
+
+div.menuSuperior nav.superior ul li ul.dropdown-content li{
+    height: 30px!important;
+    line-height: 30px!important;
+}
+
+div.menuSuperior nav.superior ul li ul.dropdown-content li.ingresos:hover{
+    background-color: #45ac29;   
+}
+
+div.menuSuperior nav.superior ul li ul.dropdown-content li.egresos:hover{
+    background-color: #6d1300;
+}
+div.menuSuperior nav.superior ul li ul.dropdown-content li.tesoreria:hover{
+    background-color: #353535;
+}
+div.menuSuperior nav.superior ul li ul.dropdown-content li.vHumano:hover{
+    background-color: #f1d600;
+}
+div.menuSuperior nav.superior ul li ul.dropdown-content li.contabilidad:hover{
+    background-color: #0044FF;
+}
+div.menuSuperior nav.superior ul li ul.dropdown-content li.tecInformación:hover{
+    background-color: #C700FF;
+}   
+
+div.menuSuperior nav.superior ul li ul.dropdown-content li a{
+    display: flex;
+    justify-content: space-between;
+}
+
+div.menuSuperior nav.superior ul li ul.dropdown-content li.ingresos a,
+div.menuSuperior nav.superior ul li ul.dropdown-content li.ingresos a span{
+    color: #C0FFAF;
+}
+
+div.menuSuperior nav.superior ul li ul.dropdown-content li.egresos a,
+div.menuSuperior nav.superior ul li ul.dropdown-content li.egresos a span{
+    color: #FFC7BC;
+}
+
+div.menuSuperior nav.superior ul li ul.dropdown-content li.tesoreria a,
+div.menuSuperior nav.superior ul li ul.dropdown-content li.tesoreria a span{
+    color: #DCDCDC;
+}
+
+div.menuSuperior nav.superior ul li ul.dropdown-content li.vHumano a,
+div.menuSuperior nav.superior ul li ul.dropdown-content li.vHumano a span{
+    color: #FFF8C2; 
+}
+
+div.menuSuperior nav.superior ul li ul.dropdown-content li.vHumano:hover a{
+    color: #353535;
+}
+
+div.menuSuperior nav.superior ul li ul.dropdown-content li.contabilidad a,
+div.menuSuperior nav.superior ul li ul.dropdown-content li.contabilidad a span{
+    color: #C4D4FF;
+}
+
+div.menuSuperior nav.superior ul li ul.dropdown-content li.tecInformación a,
+div.menuSuperior nav.superior ul li ul.dropdown-content li.tecInformación a span{
+    color: #F2C4FF;
+}
+
+div.menuSuperior nav.superior ul li ul.dropdown-content li a span.new{
+    background-color: #6D1300!important;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    border-radius: 8px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: ubuntu, FontAwesome;
+    z-index: 0; 
+}
+
+
+div.open{
+    background-color: rgba(121, 65, 65, 0.3);
+    top: 0!important;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    position: fixed;
+    display: flex!important;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+div.open div.contenido-lgout{
+    overflow-y: auto;
+    width: 500px;
+    border-radius: 13px;
+    outline: 0;
+    box-shadow: 0px 1px 10px;
+    position: fixed;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    background-color: #e4e6eb;
+    justify-content: center;
+}
+
+div.open div.contenido-lgout div.modal-content{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+div.open div.contenido-lgout div.modal-content h4{
+    color: #f8bb86;
+    background-color: red;
+    border: #facea8 2px solid;
+    font-size: 60px;
+    line-height: 80px;
+    text-align: center;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+div.open div.contenido-lgout div.modal-content p{
+    font-family: ubuntu;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+div.open div.contenido-lgout div.modal-footer{
+    display: flex;
+    justify-content: space-around;
+}
+
+div.open div.contenido-lgout div.modal-footer a{
+    font-family: ubuntu, FontAwesome;
+    color: #fff;
+}
+
+div.menuSuperior nav.superior a.btn-menu-dashboard{
+    display: none;
+}

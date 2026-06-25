@@ -1,0 +1,282 @@
+<div id="loadingpagePrincipal" class="progress loadingpage loadingpagePrincipal" #loadingpagePrincipal>
+    <h6 class="h6CargaPrincipal" #h6CargaPrincipal>cargando...</h6>
+    <div id="progressbar" class="determinate progress-bar progressbarPrincipal" #progressbarPrincipal></div>
+</div>
+<div id="vContent" class="marco" #vContent>
+    <!--Menu principal-->
+    <app-nav-superior></app-nav-superior>
+    <!--pagina principal-->
+
+
+    <nav class="navMenuPrincipal">
+        <ul class="tabsMenuPrincipal row">
+            <li class="liOpcion col s6 m4 l2">
+                <a class="ingresos">Ingresos</a>
+                <ul class="SubMenu subMenuIngresos">
+                    <li>
+                        <a href="#">Catalogos</a>
+                        <ul class="SubMenuLateral subMenuIngresos SubMenuLateralIzq">
+                            <li *ngFor="let iMenu of arraYMenuCatlIng">
+                                <a href="#">{{iMenu.submenu}}</a>
+                                <ul class="SubMenuInterno subMenuIngresos SubMenuInternoIzq">
+                                    <li *ngFor="let iBoton of iMenu.botones">
+                                        <a id="{{iBoton.id}}" (click)="abreMenus(iBoton.id)"><i class="{{iBoton.icon}}"></i>{{iBoton.letrero}}</a> 
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">Ventas</a>
+                        <ul class="SubMenuLateral subMenuIngresos SubMenuLateralIzq">
+                            <li *ngFor="let vntsMenu of arraYMenuVentas">
+                                <a href="#" (click)="abreIngresosCatalogos()">{{vntsMenu.submenu}}</a>
+                                <ul class="SubMenuInterno subMenuIngresos SubMenuInternoIzq">
+                                    <li *ngFor="let vBoton of vntsMenu.botones">
+                                        <a id="{{vBoton.id}}"><i class="{{vBoton.icon}}"></i>{{vBoton.letrero}}</a> 
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><a href="#" (click)="abreIngresosReportes()">Reportes</a></li>
+                </ul>
+            </li>
+            <li class="liOpcion col s6 m4 l2">
+                <a class="egresos">Egresos</a>
+                <ul class="SubMenu subMenuEgresos">
+                    <li>
+                        <a href="#" (click)="abreIngresosCatalogos()">Catalogos</a>
+
+                        <ul class="SubMenuLateral subMenuEgresos SubMenuLateralIzq">
+                            <li *ngFor="let egMenu of arraYCatEgresos">
+                                <a href="#" (click)="abreIngresosCatalogos()">{{egMenu.submenu}}</a>
+                                <ul class="SubMenuInterno subMenuEgresos SubMenuInternoIzq">
+                                    <li id="li{{egMenu.btn1.id}}">
+                                        <a id="{{egMenu.btn1.id}}"><i :class="{{egMenu.btn1.icon}}"></i>{{egMenu.btn1.letrero}}</a>
+                                    </li>
+                                    <li id="li{{egMenu.btn2.id}}">
+                                        <a id="{{egMenu.btn2.id}}"><i :class="{{egMenu.btn2.icon}}"></i>{{egMenu.btn2.letrero}}</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    </li>
+                    <li>
+                        <a href="#" (click)="abreIngresosVentas()">Compras</a>
+                    
+                        <ul class="SubMenuLateral subMenuEgresos SubMenuLateralIzq">
+                            <li *ngFor="let mcompra of arrayCompras">
+                                <a href="#" (click)="abreIngresosCatalogos()">{{mcompra.submenu}}</a>
+                                <ul class="SubMenuInterno subMenuEgresos SubMenuInternoIzq">
+                                    <li id="li{{mcompra.btn1.id}}">
+                                        <a id="{{mcompra.btn1.id}}"><i :class="{{mcompra.btn1.icon}}"></i>{{mcompra.btn1.letrero}}</a>
+                                    </li>
+                                    <li id="li{{mcompra.btn2.id}}">
+                                        <a id="{{mcompra.btn2.id}}"><i :class="{{mcompra.btn2.icon}}"></i>{{mcompra.btn2.letrero}}</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    </li>
+                    <li><a href="#" (click)="abreIngresosReportes()">Reportes</a></li>
+                </ul>
+            </li>
+            <li class="liOpcion col s6 m4 l2">
+                <a class="tesoreria">Tesoreria</a>
+                <ul class="SubMenu subMenuTesoreria">
+                    <li>
+                        <a href="#" (click)="abreIngresosCatalogos()">Catalogos</a>
+                        <!--<ul class="SubMenuLateral subMenuIngresos SubMenuLateralIzq">
+                            <li *ngFor="let vntsMenu of arraYMenuVentas">
+                                <a href="#" (click)="abreIngresosCatalogos()">{{vntsMenu.submenu}}</a>
+                                <ul class="SubMenuInterno subMenuIngresos SubMenuInternoIzq">
+                                    <li *ngFor="let vBoton of vntsMenu.botones">
+                                        <a id="{{vBoton.id}}"><i class="{{vBoton.icon}}"></i>{{vBoton.letrero}}</a> 
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>-->
+                    </li>
+                    <li>
+                        <a href="#" (click)="abreIngresosVentas()">Control de movimientos bancarios</a>
+                    </li>
+                    <li>
+                        <a href="#" (click)="abreIngresosReportes()">Control de movimientos en efectivo</a>
+                    </li>
+                    <li>
+                        <a href="#" (click)="abreIngresosCatalogos()">Ordenes de pago</a>
+                    </li>
+                    <li>
+                        <a href="#" (click)="abreIngresosVentas()">Ajustes y cuentas propias</a>
+                    </li>
+                    <li>
+                        <a href="#" (click)="abreIngresosReportes()">Información bancaria</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="liOpcion col s6 m4 l2">
+                <a class="valor">Valor Humano</a>
+                <ul class="SubMenu subMenuValor">
+                    <li>
+                        <a href="#" (click)="abreIngresosCatalogos()">Catalogos</a>
+                    </li>
+                    <li>
+                        <a href="#" (click)="abreIngresosVentas()">Asistencias</a>
+                    </li>
+                    <li>
+                        <a href="#" (click)="abreIngresosReportes()">Cálculo de nominas</a>
+                    </li>
+                    <li>
+                        <a href="#" (click)="abreIngresosCatalogos()">Cálculo de aportaciones</a>
+                    </li>
+                    <li>
+                        <a href="#" (click)="abreIngresosCatalogos()">Reportes</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="liOpcion col s6 m4 l2">
+                <a class="contabilidad">Contabilidad</a>
+                <ul class="SubMenu subMenuContabilidad">
+                    <li>
+                        <a href="#" (click)="abreIngresosCatalogos()">Estados Financieros</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="liOpcion col s6 m4 l2">
+                <a class="informacion">Tecnologias de la informcion</a>
+                <ul class="SubMenu subMenuInformacion">
+                    <li>
+                        <a href="#" (click)="abreIngresosCatalogos()">Apps complementarias</a>
+                    </li>
+                    <li>
+                        <a href="#" (click)="abreIngresosVentas()">soporte y asistencia virtual</a>
+                    </li>
+                    <li>
+                        <a href="#" (click)="abreIngresosReportes()">comunicación</a>
+                    </li>
+                    <li>
+                        <a href="#" (click)="abreIngresosCatalogos()">Publicaciones</a>
+                    </li>
+                </ul>
+            </li>
+
+        </ul>
+    </nav>
+
+    <div class="contenido">
+    
+        <div class="contenidoPagina row">
+            <div class="tarjetas s12 row" id="areaPrincipal">
+                <div class="col s12">
+                    <div class="card">
+                        <a href="clientessos-egresos-catalogos" class="lempresas">
+                            <div class="card-image">
+                                <img class="img-card" src="/assets/images/sos-mexico.png">
+                            </div>
+                            <div class="card-content">
+                                <p>catalogo de productos y servicios</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col s12 m6 l4">
+                    <div class="card">
+                        <a href="clientessos-egresos-catalogos" class="lempresas">
+                            <div class="card-image">
+                                <img class="img-card" src="/assets/images/sos-mexico.png">
+                            </div>
+                            <div class="card-content">
+                                <p>catalogo de productos y servicios</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col s12 m6 l4">
+                    <div class="card">
+                        <a href="clientessos-egresos-catalogos" class="lempresas">
+                            <div class="card-image">
+                                <img class="img-card" src="/assets/images/sos-mexico.png">
+                            </div>
+                            <div class="card-content">
+                                <p>compras</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col s12 m6 l4">
+                    <div class="card">
+                        <a href="clientessos-ingresosycpc" class="lempresas">
+                            <div class="card-image">
+                                <img class="img-card" src="/assets/images/sos-mexico.png">
+                            </div>
+                            <div class="card-content">
+                                <p>control de almacen</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col s12 m6 l4">
+                    <div class="card">
+                        <a href="clientessos-ingresosycpc" class="lempresas">
+                            <div class="card-image">
+                                <img class="img-card" src="/assets/images/sos-mexico.png">
+                            </div>
+                            <div class="card-content">
+                                <p>ventas</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col s12 m6 l4">
+                    <div class="card">
+                        <a href="clientessos-ingresosycpc" class="lempresas">
+                            <div class="card-image">
+                                <img class="img-card" src="/assets/images/sos-mexico.png">
+                            </div>
+                            <div class="card-content">
+                                <p>control de bancos</p>
+                            </div>
+                        </a>
+                    </div>                
+                </div>
+                <div class="col s12 m6 l4">
+                    <div class="card">
+                        <a href="clientessos-egresos-catalogos" class="lempresas">
+                            <div class="card-image">
+                                <img class="img-card" src="/assets/images/sos-mexico.png">
+                            </div>
+                            <div class="card-content">
+                                <p>asistencias</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <app-interno-ingresos-catalogos #ingresoCatalogos></app-interno-ingresos-catalogos>
+            <app-interno-ingresos-ventas></app-interno-ingresos-ventas>
+            <!--<app-interno-ingresos-reportes></app-interno-ingresos-reportes>-->
+            <app-interno-egresos-catalogos></app-interno-egresos-catalogos>
+            <app-interno-egresos-compras></app-interno-egresos-compras>
+            <!--<app-interno-egresos-reportes></app-interno-egresos-reportes>-->
+            <app-interno-tesoreria-catalogos></app-interno-tesoreria-catalogos>
+            <app-control-mov-banc></app-control-mov-banc>
+            <app-control-mov-efect></app-control-mov-efect>
+            <app-ordenes-pago></app-ordenes-pago>
+            <app-ajy-cp></app-ajy-cp>
+            <app-info-bancaria></app-info-bancaria>
+            <app-vhumano-catalogos></app-vhumano-catalogos>
+            <app-asistencias></app-asistencias>
+            <app-calc-nominas></app-calc-nominas>
+            <app-calc-aportaciones></app-calc-aportaciones>
+            <app-vhumano-reportes></app-vhumano-reportes>
+            <app-interno-contabilidad></app-interno-contabilidad>
+            <app-apps-com></app-apps-com>
+            <app-soporte></app-soporte>
+            <app-comunicacion></app-comunicacion>
+            <app-publicaciones></app-publicaciones>
+        </div>
+    </div>
+</div>

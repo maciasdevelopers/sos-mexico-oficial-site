@@ -1,0 +1,657 @@
+<div class="contenido-landing row" *ngIf="!identif">
+    <div class="logotipo col s12 m4 l3" id="logotipo">
+        <img class="image-puntos" src="/assets/images/sos-mexico.png"> 
+    </div>
+    <div class="titulosPagina col s12 m8 l9">
+        <div class="col s12 headtitulosPagina noneView" #divHeadTNosotros>
+            <h5>NOSOTROS</h5>
+            <a class="btn waves-effect waves-light tooltipped"
+            data-position="top" data-tooltip="iBoton.letrero" (click)="cierraNosotros()">regresar al Menu principal</a>
+        </div>
+
+        <div class="col s12 headtitulosPagina noneView" #divHeadTSoluciones>
+            <h5>NUESTRAS SOLUCIONES</h5>
+            <a class="btn waves-effect waves-light" (click)="cierraSoluciones()">regresar al Menu principal</a>
+        </div>
+       
+        <div class="col s12 headtitulosPagina noneView" #divHeadTContactanos>
+            <h5>CONTACTANOS</h5>
+            <a class="btn waves-effect waves-light" (click)="cierraContacto()">regresar al Menu principal</a>
+        </div>
+   
+       <div class="col s12 headtitulosPagina noneView" #divHeadTDescargas>
+            <h5>DESCARGABLES</h5>
+            <a class="btn waves-effect waves-light" (click)="cierraDescargas()">regresar al Menu principal</a>
+        </div>
+       
+       <div class="col s12 headtitulosPagina noneView" #divHeadTClientAccess>
+            <h5>ACCESO A CLIENTES</h5>
+            <a class="btn waves-effect waves-light" (click)="cierraLogRegClientes()">regresar al Menu principal</a>
+        </div>
+
+       <div class="col s12 headtitulosPagina noneView" #divHeadTProvvAccess>
+            <h5>ACCESO A PROVEEDORES</h5>
+            <a class="btn waves-effect waves-light" (click)="cierraNosotros()">regresar al Menu principal</a>
+        </div>
+    </div>
+    <div class="contenidoCuerpo row" id="contenidoCuerpo"  style="overflow:overlay;" #contenidoCuerpo>
+        <div class="clasificaciones publicaciones col s12 m6 l6 row" style="overflow:overlay;">
+            <!--<a class="modal-trigger" href="#modalNoticias">&#xf07a; Nuevo servicio</a>-->
+            <div class="slider slider-publicaciones col s12">
+                <ul class="slides">
+                    <li>
+                        <div class="card modal-trigger" href="#modalNoticias">
+                            <div class="card-image">
+                                <img src="/assets/images/lgSOS.jpg">
+                                <h5 class="card-title">This is our big Tagline!</h5>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="card modal-trigger" href="#modalNoticias">
+                            <div class="card-image">
+                                <img src="/assets/images/sos-mexico.png">
+                                <h5 class="card-title">sos!</h5>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="card-mini-noticia col s12 m6 l4">
+                <div class="card modal-trigger" href="#modalNoticias">
+                    <div class="card-image">
+                        <img src="/assets/images/lgSOS.jpg">
+                    </div>
+                    <div class="card-content">
+                        <h5 class="card-title">This is our big Tagline!</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="card-mini-noticia col s12 m6 l4">
+                <div class="card modal-trigger" href="#modalNoticias">
+                    <div class="card-image">
+                        <img src="/assets/images/lgSOS.jpg">
+                    </div>
+                    <div class="card-content">
+                        <h5 class="card-title">This is our big Tagline!</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="card-mini-noticia col s12 m6 l4">
+                <div class="card modal-trigger" href="#modalNoticias">
+                    <div class="card-image">
+                        <img src="/assets/images/lgSOS.jpg">
+                    </div>
+                    <div class="card-content">
+                        <h5 class="card-title">This is our big Tagline!</h5>
+                    </div>
+                </div>
+            </div>
+            <div id="modalNoticias" class="modal modalDialog">
+                <div class="contenido">
+                    <div class="header">
+                        <h4 id="headerModalNoticias">noticia prueba</h4>
+                        <a id="cierraModalNoticias" href="#!"class="modal-close btn btn-floating waves-effect waves-light red darken-2">&#xf011;</a>
+                    </div>
+                    <div id="dataModalInfoNoticia" class="modal-content">
+                        <div class="form">
+                            <div class="contenedor" style="background-image: url('/assets/images/lgSOS.jpg');">
+                                <div class="contenido-noticia row">
+                                    <div class="col s12 m3 l2 imgNotifLinea">
+                                        <img class="circle responsive-img" src="/assets/images/lgSOS.jpg" alt="">
+                                    </div>
+                                    <div class="col s12 m9 l10 infoNotifLinea">
+                                        <p>Lorem ipsum dolor sit amet, consectetur adipisci elit, sed eiusmod tempor incidunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis aute     iure reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint obcaecat cupiditat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum</p>
+                                    </div>
+                                </div>
+
+                                <div class="contenido-noticia row">
+                                    <div class="col s12 m3 l2 imgNotifLinea">
+                                        <img class="circle responsive-img" src="/assets/images/lgSOS.jpg" alt="">
+                                    </div>
+                                    <div class="col s12 m9 l10 infoNotifLinea">
+                                        <p>Lorem ipsum dolor sit amet, consectetur adipisci elit, sed eiusmod tempor incidunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis aute     iure reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint obcaecat cupiditat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum</p>
+                                    </div>
+                                </div>
+
+                                <div class="contenido-noticia row">
+                                    <div class="col s12 m3 l2 imgNotifLinea">
+                                        <img class="circle responsive-img" src="/assets/images/lgSOS.jpg" alt="">
+                                    </div>
+                                    <div class="col s12 m9 l10 infoNotifLinea">
+                                        <p>Lorem ipsum dolor sit amet, consectetur adipisci elit, sed eiusmod tempor incidunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis aute     iure reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint obcaecat cupiditat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum</p>
+                                    </div>
+                                </div>
+
+                                <div class="contenido-noticia row">
+                                    <div class="col s12 m3 l2 imgNotifLinea">
+                                        <img class="circle responsive-img" src="/assets/images/lgSOS.jpg" alt="">
+                                    </div>
+                                    <div class="col s12 m9 l10 infoNotifLinea">
+                                        <p>Lorem ipsum dolor sit amet, consectetur adipisci elit, sed eiusmod tempor incidunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis aute     iure reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint obcaecat cupiditat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col s12 m1 l1 separador"></div>
+        <div class="clasificaciones col s12 m5 l5 row accesos">
+            <h5>Accesos r&aacute;pidos</h5>
+
+            <div class="card card-menuPage col s4 m4 l4">
+                <a id="btnMenuNosotros" (click)="verNosotros()" #btnMenuNosotros>
+                    <div class="card-content">
+                        <div class="icon-page"> 
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons,    Inc. --><path d="M319.9 320c57.41 0 103.1-46.56 103.1-104c0-57.44-46.54-104-103.1-104c-57.41 0-103.1 46.56-103.1 104C215.9 273.4 262.5 320 319.9 320zM369.9 352H270.1C191.6 352 128 411.7 128 485.3C128 500.1 140.7 512 156.4 512h327.2C499.3 512 512 500.1 512 485.3C512 411.7 448.4 352 369.9 352zM512 160c44.18 0 80-35.82 80-80S556.2 0 512 0c-44.18 0-80 35.82-80 80S467.8 160 512 160zM183.9 216c0-5.449 .9824-10.63 1.609-15.91C174.6 194.1 162.6 192 149.9 192H88.08C39.44 192 0 233.8 0 285.3C0 295.6 7.887 304 17.62 304h199.5C196.7 280.2 183.9 249.7 183.9 216zM128 160c44.18 0 80-35.82 80-80S172.2 0 128 0C83.82 0 48 35.82 48 80S83.82 160 128 160zM551.9 192h-61.84c-12.8 0-24.88 3.037-35.86 8.24C454.8 205.5 455.8 210.6 455.8 216c0 33.71-12.78 64.21-33.16 88h199.7C632.1 304 640 295.6 640 285.3C640 233.8 600.6 192 551.9 192z"/></svg>
+                        </div>
+                        <p>Nosotros</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="card card-menuPage col s4 m4 l4">
+                <a id="btnMenuNueSoluciones" (click)="verSoluciones()">
+                    <div class="card-content">
+                        <div class="icon-page"> 
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M559.7 392.2l-135.1 99.51C406.9 504.8 385 512 362.1 512H15.1c-8.749 0-15.1-7.246-15.1-15.99l0-95.99c0-8.748 7.25-16.02 15.1-16.02l55.37 .0238l46.5-37.74c20.1-16.1 47.12-26.25 74.12-26.25h159.1c19.5 0 34.87 17.37 31.62 37.37c-2.625 15.75-17.37 26.62-33.37 26.62H271.1c-8.749 0-15.1 7.249-15.1 15.1s7.25 15.1 15.1 15.1h120.6l119.7-88.17c17.8-13.19 42.81-9.342 55.93 8.467C581.3 354.1 577.5 379.1 559.7 392.2z"/></svg>
+                        </div>
+                        <p>Nuestras soluciones</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="card card-menuPage col s4 m4 l4">
+                <a id="btnMenuContactanos" (click)="verContacto()">
+                    <div class="card-content">
+                        <div class="icon-page"> 
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 0h-224c-35.35 0-64 28.65-64 64v384c0 35.35 28.65 64 64 64h224c35.35 0 64-28.65 64-64V64C368 28.65 339.3 0 304 0zM192 480c-17.75 0-32-14.25-32-32s14.25-32 32-32s32 14.25 32 32S209.8 480 192 480zM304 64v320h-224V64H304z"/></svg>
+                        </div>
+                        <p>Contactanos</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="card card-menuPage col s4 m4 l4">
+                <a id="btnMenuDescargas" (click)="verDescargas()">
+                    <div class="card-content">
+                        <div class="icon-page"> 
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M480 352h-133.5l-45.25 45.25C289.2 409.3 273.1 416 256 416s-33.16-6.656-45.25-18.75L165.5 352H32c-17.67 0-32 14.33-32 32v96c0 17.67 14.33 32 32 32h448c17.67 0 32-14.33 32-32v-96C512 366.3 497.7 352 480 352zM432 456c-13.2 0-24-10.8-24-24c0-13.2 10.8-24 24-24s24 10.8 24 24C456 445.2 445.2 456 432 456zM233.4 374.6C239.6 380.9 247.8 384 256 384s16.38-3.125 22.62-9.375l128-128c12.49-12.5 12.49-32.75 0-45.25c-12.5-12.5-32.76-12.5-45.25 0L288 274.8V32c0-17.67-14.33-32-32-32C238.3 0 224 14.33 224 32v242.8L150.6 201.4c-12.49-12.5-32.75-12.5-45.25 0c-12.49 12.5-12.49 32.75 0 45.25L233.4 374.6z"/></svg>
+                        </div>
+                        <p>Descargables</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="card card-menuPage col s4 m4 l4">
+                <a id="btnMenuClientAccess" (click)="verLogRegClientes()">
+                    <div class="card-content">
+                        <div class="icon-page"> 
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M592 288H576V212.7c0-41.84-30.03-80.04-71.66-84.27C456.5 123.6 416 161.1 416 208V288h-16C373.6 288 352 309.6 352 336v128c0 26.4 21.6 48 48 48h192c26.4 0 48-21.6 48-48v-128C640 309.6 618.4 288 592 288zM496 432c-17.62 0-32-14.38-32-32s14.38-32 32-32s32 14.38 32 32S513.6 432 496 432zM528 288h-64V208c0-17.62 14.38-32 32-32s32 14.38 32 32V288zM224 256c70.7 0 128-57.31 128-128S294.7 0 224 0C153.3 0 96 57.31 96 128S153.3 256 224 256zM320 336c0-8.672 1.738-16.87 4.303-24.7C308.6 306.6 291.9 304 274.7 304H173.3C77.61 304 0 381.7 0 477.4C0 496.5 15.52 512 34.66 512h301.7C326.3 498.6 320 482.1 320 464V336z"/></svg>
+                        </div>
+                        <p>Acceso a clientes</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="card card-menuPage col s4 m4 l4">
+                <a id="btnMenuProvvAccess" (click)="verLogRegProveedores()">
+                    <div class="card-content">
+                        <div class="icon-page"> 
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 95.1c26.5 0 47.1-21.5 47.1-47.1S154.5 0 128 0S80.01 21.5 80.01 47.1S101.5 95.1 128 95.1zM511.1 95.1c26.5 0 47.1-21.5 47.1-47.1S538.5 0 511.1 0c-26.5 0-48 21.5-48 47.1S485.5 95.1 511.1 95.1zM603.5 258.3l-18.5-80.13c-4.625-20-18.62-36.88-37.5-44.88c-18.5-8-38.1-6.75-56.12 3.25c-22.62 13.38-39.62 34.5-48.12 59.38l-11.25 33.88l-15.1 10.25L415.1 144c0-8.75-7.25-16-16-16H240c-8.75 0-16 7.25-16 16L224 239.1l-16.12-10.25l-11.25-33.88c-8.375-25-25.38-46-48.12-59.38c-17.25-10-37.63-11.25-56.12-3.25c-18.88 8-32.88 24.88-37.5 44.88l-18.37 80.13c-4.625 20 .7506 41.25 14.37 56.75l67.25 75.88l10.12 92.63C130 499.8 143.8 512 160 512c1.25 0 2.25-.125 3.5-.25c17.62-1.875 30.25-17.62 28.25-35.25l-10-92.75c-1.5-13-7-25.12-15.62-35l-43.37-49l17.62-70.38l6.876 20.38c4 12.5 11.87 23.5 24.5 32.63l51 32.5c4.623 2.875 12.12 4.625 17.25 5h159.1c5.125-.375 12.62-2.125 17.25-5l51-32.5c12.62-9.125 20.5-20 24.5-32.63l6.875-20.38l17.63 70.38l-43.37 49c-8.625 9.875-14.12 22-15.62 35l-10 92.75c-2 17.62 10.75 33.38 28.25 35.25C477.7 511.9 478.7 512 479.1 512c16.12 0 29.1-12.12 31.75-28.5l10.12-92.63L589.1 315C602.7 299.5 608.1 278.3 603.5 258.3zM46.26 358.1l-44 110c-6.5 16.38 1.5 35 17.88 41.63c16.75 6.5 35.12-1.75 41.62-17.88l27.62-69.13l-2-18.25L46.26 358.1zM637.7 468.1l-43.1-110l-41.13 46.38l-2 18.25l27.62 69.13C583.2 504.4 595.2 512 607.1 512c3.998 0 7.998-.75 11.87-2.25C636.2 503.1 644.2 484.5 637.7 468.1z"/></svg>
+                        </div>
+                        <p>Acceso a proveedoresj</p>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+        <div class="col s12 separador"></div>
+        <div class="footer col s12"><p class="tlog">&#xf16d;</p> <p class="tlog">&#xf09a;</p><p class="tlog">&#xf099;</p></div>
+    </div>
+
+    <!--contenido nosotros -->
+    <div class="contenidoCuerpo contenidoMenu divnosotros noneView" id="divNosotros" #divNosotros>
+        <div class="section section-nosotros scrollspy">
+            <!--<h1>SOS-M&Eacute;XICO</h1>-->
+            <p>Somos una empresa que busca crear sinergia administrativa de manera externa con los emprendedores, 
+                micros, pequeñass y medianas empresas de M&eacute;xico.
+            </p>
+            <p>Ayudamos a los negocios a planear, organizar, dirigir y controlar sus recursos,con el objeto de maximizarlos y que 
+                puedan alcanzar sus objetivos.
+            </p>
+            <p>SOS-M&eacute;xico surge con la finalidad de fortalecer procesos administrativos de emprendedores, micro, pequeñas y 
+                hasta medianas empresas (MIPyME), toda vez que muchos de los negocios carecen de especializaci&oacute;n en esta 
+                materia. La falta de especializaci&oacute;n y control administrativo puede derivar o desencadenar limitantes en el 
+                crecimiento y la direcci&oacute;n del negocio hasta su extinsi&oacute;n. Como ejemplo de estos errores son los 
+                siguientes:
+            </p>
+            <div class="errores">
+                <div class="parallax-container container-errores">
+                    <div class="container">
+                        <div class="error-cards">
+                            <div class="card">
+                                <img class="materialboxed imag2" src="/assets/images/nosotros/pyme.jpg" alt="">
+                                <!--<p>Errores de formalidad de la emisi&oacute;n de los comprobantes fiscales digitales por internet (CFDI), 
+                                ocasionando cancelaci&oacute;n y emisi&oacute;n de nuevos recibos y/o retardos en los pagos 
+                                (falta de liquidez).</p>-->
+                            </div>
+                            <div class="card">
+                                <img class="materialboxed imag2" src="/assets/images/nosotros/registro_egresos.jpg" alt="">
+                                <!--<p>Errores en registros de egresos (gastos y/o compras), lo que puede generar en materia fiscal mayor pago de 
+                                impuestos y en el  &aacute;mbito contable mala toma de decisiones para el crecimiento de la empresa.</p>-->
+                            </div>
+                            <div class="card">
+                                <img class="materialboxed imag2" src="/assets/images/nosotros/control_inventarios.jpg" alt="">
+                                <!--<p>Desconocer el comportamiento y registro de la mercanc&iacute;a (inventarios y control de almacenes), es 
+                                decir <strong>PERDIDAS Y/O MERMAS</strong>.</p>-->
+                            </div>
+                            <div class="card">
+                                <img class="materialboxed imag2" src="/assets/images/nosotros/mala-gestion.jpg" alt="">
+                                <!--<p>La mala selecci&oacute;n y reclutamiento del personal, aunado a expedientes incompletos y falta de 
+                                c&aacute;lculo del costo total de la n&oacute;mina, entre otros.</p>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+                SOS-M&eacute;xico 
+                ayuda a los emprendedores y empresarios (MIPyMEs) a que esas debilidades se conviertan en fortalezas. 
+                Llevando sus proyectos y negocios a crecer de manera adecuada y controlada, somos una entidad pro-activa 
+                que creemos en la econom&iacute;a mexicana.
+            </p>
+        
+            <div class="mvv">
+                <div class="parallax-container container-mvv">
+                    <div class="container">
+                        <div class="vmv uno">
+                            <div class="card mision">
+                                <div class="card-image">
+                                    <img class="materialboxed imag2" src="/assets/images/nosotros/mision.jpg">
+                                    <span class="card-title"><h4>Misi&oacute;n</h4></span>
+                                </div>
+                                <div class="card-content">
+                                    <p>
+                                        Ser un aliado estrat&eacute;gico para los emprendedores, micro, pequeñas y medianas empresas de M&eacute;xico, 
+                                        construyendo una alianza eficaz y eficiente, con la finalidad de desarrollar todas las etapas de la 
+                                        administraci&oacute;n de forma correcta (planeaci&oacute;n, organizaci&oacute;n,direcci&oacute;n y control), con 
+                                        el prop&oacute;sito de controlar y dirigir futuros proyectos y/o negocios a nuevos y mejores caminos. 
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="card vision">
+                                <div class="card-image">
+                                    <img class="materialboxed imag2" src="/assets/images/nosotros/vision.jpg">
+                                    <span class="card-title"><h4>Visi&oacute;n</h4></span>
+                                </div>
+                                <div class="card-content">
+                                    <p>Ser una entidad confiable, responsable, destacada y reconocida por los emprendedores y los empresarios (MIPyME) a 
+                                        nivel nacional, por brindar servicios administrativos estrat&eacute;gicos en sus proyectos y/o negocios.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="card valores">
+                                <div class="card-image">
+                                    <img class="materialboxed imag2" src="/assets/images/nosotros/valores.jpg">
+                                    <span class="card-title"><h4>Nuestros valores</h4></span>
+                                </div>
+                                <div class="card-content col-val">
+                                    <ul>
+                                        <li class="tooltipped" data-position="left" data-tooltip="
+                                            Actuamos de forma clara y transparente, adem&aacute;s, 
+                                            asumimos las consecuencias con verdad, justicia y humildad." >
+                                            Honestidad
+                                        </li>
+                                        <li class="tooltipped" data-position="left" data-tooltip="
+                                            Cumplimos nuestras tareas y obligacione en tiempo y forma." >
+                                            Responsabilidad
+                                        </li>
+                                        <li class="tooltipped" data-position="left" data-tooltip="
+                                            Sumamos esfuerzos para un bien com&uacute;n, en un ambiente 
+                                            de confianza, comunicaci&oacute;n y respeto.">
+                                            Trabajo
+                                        </li>
+                                        <li class="tooltipped" data-position="left" data-tooltip="
+                                            Somos una gran familia, nos identificamos con SOS-M&eacute;xico 
+                                            y nuestros clientes.">
+                                            Pertenencia
+                                        </li>
+                                        <li class="tooltipped" data-position="left" data-tooltip="
+                                            Admitimos y aceptamos opiniones, ideas o actitudes de las dem&aacute;s
+                                            personas aunque no coincidan con las nuestras." >
+                                            Tolerancia
+                                        </li>
+                                        <li class="tooltipped" data-position="left" data-tooltip="
+                                            Entendemos y comprendemos el pensamiento y sentimientos 
+                                            de los dem&aacute;s." >
+                                            Empat&iacute;a
+                                        </li>
+                                        <li class="tooltipped" data-position="left" data-tooltip="
+                                            Tratamos a todos de una manera digna, esperando siempre 
+                                            la reciprocidad." >
+                                            Respeto
+                                        </li>
+                                        <li class="tooltipped" data-position="left" data-tooltip="
+                                            Brindamos nuestros servicios con una disposici&oacute;n
+                                            superi&oacute;r a lo esperado, buscamos soluciones a nuevos retos." >
+                                            Compromiso
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="contenidoCuerpo contenidoMenu divNueSoluciones noneView" id="divNueSoluciones" #divNueSoluciones>
+       <app-soluciones></app-soluciones>
+    </div>
+
+    <div class="contenidoCuerpo contenidoMenu divContactanos noneView" id="divContactanos" #divContactanos>
+        <div class="section contacto col s12 row" id="serv">
+            <div class="col s12 m6 l3">
+                <div class="card">
+                    <div class="card-front">
+                        <p>&#xf095;</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-head">
+                            <h6>Telefonos de contacto</h6>
+                        </div>
+                        <div class="card-content">
+                            <p>&#xf095; 597 115 4152</p>
+                            <p>&#xf095; 597 115 4158</p>
+                            <p>&#xf095; (55) 3720 3430</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="col s12 m6 l3">
+                <div class="card">
+                    <div class="card-front">
+                        <p>&#xf0e0;</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-head">
+                            <h6>Correos de contacto</h6>
+                        </div>
+                        <div class="card-content">
+                            <p>&#xf0e0; <a id="abre-modal-sos">administrador@sos-mexico.com</a></p>
+                            <p>&#xf1a0; <a id="abre-modal-gmail">sos.mexico@gmail.com</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="col s12 m6 l3">
+                <div class="card">
+                    <div class="card-front">
+                        <p>&#xf095;</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-head">
+                            <h6>Nuestra ubicaci&Oacute;n</h6>
+                        </div>
+                        <div class="card-content card-ubicacion">
+                            <p>Av. 20 de Noviembre 53b, Int 101 Amecameca, C.P. 56903, Estado de M&eacute;xico, M&eacute;xico</p>
+                            <div id="map"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="col s12 m6 l3">
+                <div class="card">
+                    <div class="card-front">
+                        <p>&#xf095;</p>
+                    </div>
+                    <div class="card-back">
+                        <p>&#xf095; 597 115 4152</p>
+                        <p>&#xf095; 597 115 4158</p>
+                        <p>&#xf095; (55) 3720 3430</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>        
+    </div>
+
+    <div class="contenidoCuerpo contenidoMenu divDescargas noneView" id="divDescargas" #divDescargas>
+        <div class="section descargas col s12 row" id="serv">
+            <div class="col s6 m4 l2">
+                <div class="card">
+                    <div class="card-front">
+                        <p>&#xf17b;</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-head">
+                            <h6>Descarga nuestra app</h6>
+                        </div>
+                        <div class="card-content">
+                            <a class="btnDescStore"><img src="/assets/images/descargas/google-play-badge.png" alt="" srcset=""></a>
+                            <a class="btn btnGuardar btnDescHere">app.apk</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="col s6 m4 l2">
+                <div class="card">
+                    <div class="card-front">
+                        <p>&#xf179;</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-head">
+                            <h6>Telefonos de contacto</h6>
+                        </div>
+                        <div class="card-content">
+                            <p>&#xf095; 597 115 4152</p>
+                            <p>&#xf095; 597 115 4158</p>
+                            <p>&#xf095; (55) 3720 3430</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="col s6 m4 l2">
+                <div class="card">
+                    <div class="card-front">
+                        <p>&#xf17a;</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-head">
+                            <h6>Telefonos de contacto</h6>
+                        </div>
+                        <div class="card-content">
+                            <p>&#xf095; 597 115 4152</p>
+                            <p>&#xf095; 597 115 4158</p>
+                            <p>&#xf095; (55) 3720 3430</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="col s6 m4 l2">
+                <div class="card">
+                    <div class="card-front">
+                        <p>&#xf095;</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-head">
+                            <h6>Telefonos de contacto</h6>
+                        </div>
+                        <div class="card-content">
+                            <p>&#xf095; 597 115 4152</p>
+                            <p>&#xf095; 597 115 4158</p>
+                            <p>&#xf095; (55) 3720 3430</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="col s6 m4 l2">
+                <div class="card">
+                    <div class="card-front">
+                        <p>&#xf095;</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-head">
+                            <h6>Telefonos de contacto</h6>
+                        </div>
+                        <div class="card-content">
+                            <p>&#xf095; 597 115 4152</p>
+                            <p>&#xf095; 597 115 4158</p>
+                            <p>&#xf095; (55) 3720 3430</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="col s6 m4 l2">
+                <div class="card">
+                    <div class="card-front">
+                        <p>&#xf095;</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-head">
+                            <h6>Telefonos de contacto</h6>
+                        </div>
+                        <div class="card-content">
+                            <p>&#xf095; 597 115 4152</p>
+                            <p>&#xf095; 597 115 4158</p>
+                            <p>&#xf095; (55) 3720 3430</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="col s6 m4 l2">
+                <div class="card">
+                    <div class="card-front">
+                        <p>&#xf095;</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-head">
+                            <h6>Telefonos de contacto</h6>
+                        </div>
+                        <div class="card-content">
+                            <p>&#xf095; 597 115 4152</p>
+                            <p>&#xf095; 597 115 4158</p>
+                            <p>&#xf095; (55) 3720 3430</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="col s6 m4 l2">
+                <div class="card">
+                    <div class="card-front">
+                        <p>&#xf095;</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-head">
+                            <h6>Telefonos de contacto</h6>
+                        </div>
+                        <div class="card-content">
+                            <p>&#xf095; 597 115 4152</p>
+                            <p>&#xf095; 597 115 4158</p>
+                            <p>&#xf095; (55) 3720 3430</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="col s6 m4 l2">
+                <div class="card">
+                    <div class="card-front">
+                        <p>&#xf095;</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-head">
+                            <h6>Telefonos de contacto</h6>
+                        </div>
+                        <div class="card-content">
+                            <p>&#xf095; 597 115 4152</p>
+                            <p>&#xf095; 597 115 4158</p>
+                            <p>&#xf095; (55) 3720 3430</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="col s6 m4 l2">
+                <div class="card">
+                    <div class="card-front">
+                        <p>&#xf095;</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-head">
+                            <h6>Telefonos de contacto</h6>
+                        </div>
+                        <div class="card-content">
+                            <p>&#xf095; 597 115 4152</p>
+                            <p>&#xf095; 597 115 4158</p>
+                            <p>&#xf095; (55) 3720 3430</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="col s6 m4 l2">
+                <div class="card">
+                    <div class="card-front">
+                        <p>&#xf095;</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-head">
+                            <h6>Telefonos de contacto</h6>
+                        </div>
+                        <div class="card-content">
+                            <p>&#xf095; 597 115 4152</p>
+                            <p>&#xf095; 597 115 4158</p>
+                            <p>&#xf095; (55) 3720 3430</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="col s6 m4 l2">
+                <div class="card">
+                    <div class="card-front">
+                        <p>&#xf095;</p>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-head">
+                            <h6>Telefonos de contacto</h6>
+                        </div>
+                        <div class="card-content">
+                            <p>&#xf095; 597 115 4152</p>
+                            <p>&#xf095; 597 115 4158</p>
+                            <p>&#xf095; (55) 3720 3430</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+        </div>
+        
+    </div>
+
+    <div class="contenidoCuerpo contenidoMenu loginClientes row noneView" id="divClientAccess" #divClientAccess>
+        <app-clientesLanding style="height: 100%;"></app-clientesLanding>
+    </div>
+
+    <div class="contenidoCuerpo contenidoMenu divnosotros noneView" id="divProvvAccess" #divProvvAccess>
+        @include('contact')
+    </div>
+
+</div>
+<app-Principal *ngIf="identif"></app-Principal>

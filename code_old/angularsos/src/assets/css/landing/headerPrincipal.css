@@ -1,0 +1,985 @@
+.noneView{
+    display: none!important;
+}
+
+a.btn,
+button.btn{
+    height: 25px;
+    line-height: 25px;
+    border-radius: 8px;
+    background-color: #0985ec!important;
+}
+
+::-webkit-scrollbar,
+::-webkit-ms-scrollbar{
+    width: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-ms-scrollbar-track{
+    background-color: transparent;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb,
+::-webkit-ms-scrollbar-thumb{
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+}
+
+/*pagina inicio*/
+div.contenido-landing{
+    width: 100%;
+    height: 100vh;
+    padding-left: 1%;
+    padding-right: 1%;
+    padding-bottom: 1%;
+
+    flex-wrap: wrap;
+    display: flex;
+    margin: 0;
+
+    background-image: url("/assets/images/foundPage.png");
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+	background-size: cover;
+    justify-content: space-around;
+    font-family: Ubuntu;
+
+}
+
+div.contenido-landing div.logotipo{
+    height: 25%;
+    align-content: center;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+}
+
+div.contenido-landing div.logotipo img.image-puntos{
+    width: 100%;
+    /*animation-duration: 3s !important;
+    animation-delay: 2s;
+    animation-iteration-count: infinite !important;*/
+}
+
+div.contenido-landing div.titulosPagina div.headtitulosPagina{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    height: 100%;
+}
+
+div.contenido-landing div.titulosPagina div.headtitulosPagina h5{
+    font-size: 5vh;
+    text-align: center;
+    color: #e7e7ea;
+}
+
+div.contenido-landing div.titulosPagina div.headtitulosPagina a{
+    width: auto;
+}
+
+div.contenido-landing div.contenidoCuerpo{
+    width: 100%;
+    height: 75%;
+    padding: 2%;
+    border-radius: 4px;
+    background-image: url("/assets/images/lgSOS.jpg");
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-between;
+    /*align-content: center;*/
+}
+.separador{
+    height: 10px;
+}
+div.contenido-landing div.contenidoCuerpo div.headarea,
+div.contenido-landing div.contenidoCuerpo div.clasificaciones,
+div.contenido-landing div.contenidoCuerpo div.footer{
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.4);
+    background-color: rgba(58, 41, 142, 0.4);
+    background-color: rgba(55, 50, 78, 0.7);
+}
+
+div.contenido-landing div.contenidoCuerpo div.clasificaciones{
+    /*width: 49%;
+    max-height: 90%;
+    height: 90%;*/
+    /* width: 49%; */
+    min-height: 55vh;
+    height: 90%;
+}
+
+div.contenido-landing div.contenidoCuerpo div.publicaciones{
+    padding: 1%;
+    margin: 0;
+}
+
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.slider-publicaciones{
+    height: 75%!important;
+}
+
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.slider-publicaciones ul.slides{
+    height: 100%!important;
+    border-radius: 8px;
+}
+
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.slider-publicaciones ul.slides li{
+    border-radius: 8px;
+}
+
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.slider-publicaciones ul.slides li div.card{
+    height: 100%;
+    margin: 0;
+    border-radius: 8px;
+}
+
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.card-mini-noticia div.card div.card-image,
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.slider-publicaciones ul.slides li div.card div.card-image{
+    height: 100%;
+}
+
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.card-mini-noticia div.card div.card-image img,
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.slider-publicaciones ul.slides li div.card .card-image img{
+    border-radius: 8px;
+    width: 100%;
+    height: 100%;
+}
+
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.card-mini-noticia div.card .card-image h5.card-title,
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.slider-publicaciones ul.slides li div.card .card-image h5.card-title{
+    padding: 0;
+    margin: 0;
+    font-size: 1.3rem;
+    min-height: 30px;
+    line-height: 30px;
+    width: 100%;
+    padding-left: 1%;
+    background-color:rgba(53,53,53,0.5);
+    border-radius: 0 0 8px 8px;
+}
+
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.card-mini-noticia{
+    height: 25%!important;
+}
+
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.card-mini-noticia div.card{
+    height: 100%;
+    margin-bottom: 0;
+    border-radius: 8px;
+    display: flex;
+}
+
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.card-mini-noticia div.card .card-image,
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.card-mini-noticia div.card .card-content{
+    width: 50%;
+}
+
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.card-mini-noticia div.card .card-image img{
+    border-radius: 8px 0 0 8px!important;
+}
+
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.card-mini-noticia div.card .card-content{
+    padding: 0;
+}
+
+div.contenido-landing div.contenidoCuerpo div.publicaciones div.card-mini-noticia div.card .card-content h5.card-title{
+    height: 100%;
+    margin: 0;
+    font-size: 2vh;
+    text-align: center;
+    padding: 2%;
+    justify-content: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    line-height: 100%;
+}
+
+div.open{
+    background-color: rgba(121, 65, 65, 0.3);
+    top: 0!important;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    position: fixed;
+    display: flex!important;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+div.open div.contenido{
+    width: 95%;
+    overflow-y: overlay;
+    height: 90%;
+    max-height: 90%;
+    border-radius: 13px;
+    outline: 0;
+    position: fixed;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    background-color: #fff;
+    padding: 0;
+}
+
+div.open div.contenido div.header{
+    height: 50px;
+    background-color: #fff;
+    width: inherit;
+    box-shadow: 1px 1px 10px 1px rgba(0,0,0,0.3)!important;
+    border-radius: 8px 8px 0 0;
+    position: fixed;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-content: center;
+    justify-content: space-between;
+    padding: 0.3%;
+}
+
+div.open div.contenido div.header h4{
+    width: 100%;
+    height: 30px;
+    line-height: 32px;
+    background-color: transparent!important;
+    color: #353535;
+    text-transform: uppercase;
+    font-size: 3vh;
+    text-align: center;
+    margin: 0;
+    font-weight: bold;
+}
+
+div.open div.contenido div.header a.modal-close{
+    font-family: ubuntu, FontAwesome;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    border-radius: 50%;
+    background-color: #FF0000;
+    color: #fff;
+    position: absolute;
+    right: 1%;
+}
+
+div.open div.contenido div.modal-content{
+    background-color: #d3d3d3;
+    margin-top: 50px;
+    padding: 0!important;
+    width: 100%;
+    /* min-height: 490px; */
+    /* height: 100%; */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+div.open div.contenido div.modal-content div.form{
+    width: 100%;
+    padding: 3%;
+    display: flex;
+    flex-wrap: wrap;
+    /*flex-direction: column;/*row;*/
+    margin-bottom: 10px;
+    align-content: center;
+    justify-content: flex-start;
+    flex-direction: column;
+}
+
+div.open div.contenido div.modal-content div.form div.contenedor{
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 2%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+
+div.open div.contenido div.modal-content div.form div.contenedor .contenido-noticia{
+    width: 95%;
+    background-color: #fff;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    min-height: 100px;
+    height: fit-content;
+    padding: 1%;
+}
+
+div.open div.contenido div.modal-content div.form div.contenedor .contenido-noticia .imgNotifLinea{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+div.open div.contenido div.modal-content div.form div.contenedor .contenido-noticia .imgNotifLinea img{
+    height: 15vh;
+    width: 15vh;
+}
+
+div.open div.contenido div.modal-content div.form div.contenedor .contenido-noticia .infoNotifLinea p{
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    text-align: justify;
+}
+
+div.contenido-landing div.contenidoCuerpo div.accesos{
+    margin: 0;
+    padding-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-content: space-between;
+}
+
+div.contenido-landing div.contenidoCuerpo div.accesos h5{
+    width: 100%;
+    margin: 0;
+    height: 30px;
+    line-height: unset;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #e7e7ea;
+    font-size: 3vh;
+    font-weight: bold;
+}
+
+div.contenido-landing div.contenidoCuerpo .card-menuPage{
+    /*width: 30%;
+    height: 39%;*/
+    height: 45%;
+    text-decoration: none;
+    background-color: transparent;
+    color: #e7e7ea;
+    margin: 0;
+    box-shadow: none;
+}
+
+div.contenido-landing div.contenidoCuerpo div.accesos div.card-menuPage div.card-content{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    padding: 0;
+    /*background-color: black;
+    height: 100%;*/
+}
+
+div.contenido-landing div.contenidoCuerpo div.accesos div.card-menuPage div.card-content div.icon-page,
+div.contenido-landing div.contenidoCuerpo div.accesos div.card-menuPage div.card-content p{
+    color: #e7e7ea;
+}
+
+div.contenido-landing div.contenidoCuerpo div.accesos div.card-menuPage div.card-content div.icon-page{
+    font-family: 'FontAwesome';
+    font-size: 8vh;
+    text-align: center;
+    display: flex;
+    width: 70%;
+    height: 70%;
+    justify-content: center;
+}
+
+div.contenido-landing div.contenidoCuerpo div.accesos div.card-menuPage div.card-content div.icon-page svg{
+    width: 10vh;
+}
+
+div.contenido-landing div.contenidoCuerpo div.accesos div.card-menuPage div.card-content div.icon-page svg path{
+    fill: #fff;
+}
+
+div.contenido-landing div.contenidoCuerpo div.accesos div.card-menuPage div.card-content p{
+    color: #e7e7ea;
+    width: 100%;
+    text-align: center;
+}
+
+div.contenido-landing div.contenidoCuerpo div.accesos div.card-menuPage:hover{
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+}
+
+div.contenido-landing div.contenidoCuerpo div.headarea,
+div.contenido-landing div.contenidoCuerpo div.footer{
+    height: 30px;
+    width: 100%;
+    border-radius: 4px;
+}
+
+div.contenido-landing div.contenidoCuerpo div.headarea{
+    display: flex;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+div.contenido-landing div.contenidoCuerpo div.headarea a{
+    height: 30px;
+    line-height: 30px;
+}
+
+div.contenido-landing div.contenidoCuerpo div.footer{
+    display: flex;
+    justify-content: center;
+}
+
+div.contenido-landing div.contenidoCuerpo div.footer p{
+    margin: 0;
+    height: 30px;
+    line-height: 30px;
+    width: 10%;
+    text-align: center;
+    color: #fff;
+    font-family: fontAwesome;
+}
+
+div.contenido-landing  div.contenidoMenu{
+    justify-content: center!important;
+    overflow: overlay;
+}
+
+div.contenido-landing  div.contenidoMenu div.section{
+    width: 100%;
+    padding: 1%;
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 4px;
+    text-align: justify;
+    margin-bottom: 1%;
+    color: #fff;
+}
+
+/*nosotros*/
+    div.contenido-landing  div.divnosotros{
+        background-image: url("/assets/images/nosotros/nosotros.jpg")!important;
+    }
+
+/*soluciones*/
+    div.contenido-landing  div.divNueSoluciones{
+        background-image: url("/assets/images/nosotros/nosotros.jpg")!important;
+    }
+
+    .divNueSoluciones .section .serv .card{
+        border-radius: 8px;
+        margin: 0;
+    }
+    
+    .divNueSoluciones .section .serv .card .card-image img{
+        height: 250px;
+        border-radius: 8px 8px 0 0;
+    }
+
+    .divNueSoluciones .section .serv .card .card-action{
+        height: 50px;
+        background-color: #f4ff81;
+        background-color: #14C5C8;
+        text-align: center;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 0 0 8px 8px;
+    }
+    
+    .divNueSoluciones .section .serv .card .card-action p{
+        margin: 0;
+        color: #e7e7ea!important;
+        /* font-weight: bold; */
+        padding: 1%;
+    }
+
+/*contactanos*/
+    div.contenido-landing  div.divContactanos{
+        background-image: url("/assets/images/nosotros/nosotros.jpg")!important;
+    }
+
+    div.contenido-landing  div.divContactanos .section .card{
+        height: 250px;
+        background-color: #d3d3d3;
+        border-radius: 8px;
+        border: solid #9B9B9B;
+    }
+
+    div.contenido-landing  div.divContactanos .section .card .card-front{
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    div.contenido-landing  div.divContactanos .section .card .card-front p{
+        font-family: fontAwesome;
+        color: #CB6D51;
+        margin: 0;
+        font-size: 8vh;
+        color: #9B9B9B;
+    }
+
+    div.contenido-landing  div.divContactanos .section .card .card-back{
+        display: none;
+    }
+
+    div.contenido-landing  div.divContactanos .section .card:hover .card-front{
+        display: none;
+    }
+
+    div.contenido-landing  div.divContactanos .section .card:hover .card-back{
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+
+    div.contenido-landing  div.divContactanos .section .card:hover .card-back .card-head,
+    div.contenido-landing  div.divContactanos .section .card:hover .card-back .card-content{
+        width: 100%;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        flex-direction: column;
+        align-content: center;
+    }
+
+    div.contenido-landing  div.divContactanos .section .card:hover .card-back .card-head{
+        height: 30%;
+    }
+
+    div.contenido-landing  div.divContactanos .section .card:hover .card-back .card-head h6{
+        font-size: 2.5vh;
+    }
+
+    div.contenido-landing  div.divContactanos .section .card:hover .card-back .card-content{
+        height: 70%;
+    }
+
+    div.contenido-landing  div.divContactanos .section .card:hover .card-back .card-content p{
+        font-size: 1.7vh;
+    }
+
+    div.contenido-landing  div.divContactanos .section .card:hover .card-back .card-content p a,
+    div.contenido-landing  div.divContactanos .section .card:hover .card-back .card-ubicacion p{
+        font-family: Ubuntu;
+        color: #9B9B9B;
+        text-transform: lowercase;
+    }
+    
+    div.contenido-landing  div.divContactanos .section .card:hover .card-back h6,
+    div.contenido-landing  div.divContactanos .section .card:hover .card-back p{
+        font-family: fontAwesome;
+        color: #CB6D51;
+        margin: 0;
+        color: #9B9B9B;
+    }
+
+/*contactanos*/
+div.contenido-landing  div.divDescargas{
+    background-image: url("/assets/images/nosotros/nosotros.jpg")!important;
+}
+
+div.contenido-landing  div.divDescargas .section .card{
+    height: 250px;
+    background-color: #d3d3d3;
+    border-radius: 8px;
+    border: solid #2962ff;
+}
+
+div.contenido-landing  div.divDescargas .section .card .card-front{
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+div.contenido-landing  div.divDescargas .section .card .card-front p{
+    font-family: fontAwesome;
+    color: #CB6D51;
+    margin: 0;
+    font-size: 8vh;
+    color: #2962ff;
+}
+
+div.contenido-landing  div.divDescargas .section .card .card-back{
+    display: none;
+}
+
+div.contenido-landing  div.divDescargas .section .card:hover .card-front{
+    display: none;
+}
+
+div.contenido-landing  div.divDescargas .section .card:hover .card-back{
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+div.contenido-landing  div.divDescargas .section .card:hover .card-back .card-head,
+div.contenido-landing  div.divDescargas .section .card:hover .card-back .card-content{
+    width: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-content: center;
+}
+
+div.contenido-landing  div.divDescargas .section .card:hover .card-back .card-head{
+    height: 30%;
+}
+
+div.contenido-landing  div.divDescargas .section .card:hover .card-back .card-head h6{
+    font-size: 1.5vh;
+}
+
+div.contenido-landing  div.divDescargas .section .card:hover .card-back .card-content{
+    height: 70%;
+    display: flex;
+    flex-wrap: unset;
+}
+
+div.contenido-landing  div.divDescargas .section .card:hover .card-back .card-content a{
+    width: 100%;
+}
+
+div.contenido-landing  div.divDescargas .section .card:hover .card-back .card-content a img{
+    width: 100%;
+}
+
+div.contenido-landing  div.divDescargas .section .card:hover .card-back .card-content a.btnDescHere{
+    background-color: #2962ff!important;
+    height: 25px;
+    line-height: 25px;
+    border-radius: 8px;
+    box-shadow: 1px 2px 5px #9B9B9B;
+}
+
+div.contenido-landing  div.divDescargas .section .card:hover .card-back h6,
+div.contenido-landing  div.divDescargas .section .card:hover .card-back p{
+    font-family: fontAwesome;
+    color: #CB6D51;
+    margin: 0;
+    color: #2962ff;
+}
+
+/*login de Clientes*/
+    div.contenido-landing .loginClientes{ 
+        background-image: url("/assets/images/accessclientlogin.jpg")!important;
+    }
+
+    div.contenido-landing .loginClientes .app-clientesLanding{ 
+        justify-content: space-between!important;
+        text-align: center;
+    }
+
+    .loginClientes .row-field{
+        display: flex;
+        /* display: contents; */
+        justify-content: center;
+    }
+    
+    .loginClientes .row-field .input-field{
+        width: 70%;
+        height: 30px;
+        margin-bottom: 10px;
+    }
+
+    .loginClientes .input-field{
+        height: 30px;
+    }
+    
+    .loginClientes .input-field input{
+        background: #e7e7ea!important;
+        border-radius: 8px!important;
+        text-align: center!important;
+        display: flex!important;
+        flex-wrap: wrap!important;
+        flex-direction: column!important;
+        height: 30px!important;
+    }
+    
+    .loginClientes .input-field label{
+        font-family: ubuntu, FontAwesome;
+        font-size: .8rem;
+        height: 30px;
+        line-height: 30px;
+        border-radius: 5px;
+        color: #303030;
+        margin-left: 5px;
+        -webkit-transform: translateY(0px);
+        transform: translateY(0px);
+    }
+    
+    .loginClientes .input-field label.active,
+    .loginClientes .input-field label.activeInput{
+        right: 0;
+        height: 20px!important;
+        line-height: 20px!important;
+        border-radius: 5px;
+        background-color: #2962ff;
+        color: #fff!important;
+        padding-left: 2%;
+        padding-right: 2%;
+        -webkit-transform: translateY(-14px) scale(0.8);
+        transform: translateY(-14px) scale(0.8);
+        -webkit-transform-origin: 0 0;
+        transform-origin: 0 0;
+    }
+
+    .loginClientes .input-field label.disabled{
+        background-color: #686868!important;
+        color: #fff!important;
+    }
+    
+     .loginClientes .input-field label.errorlabel{
+        background-color: #6d1300;
+    }
+    
+     .loginClientes .input-field label.correcto{
+        background-color: #388E3C;
+    }
+    
+    .loginClientes form a,
+    .loginClientes form button{
+        width: auto;
+        font-family: Arial, FontAwesome;
+        color: #fff!important;
+    }
+    
+    .loginClientes form button{
+        background-color: #2962ff!important;
+        color: #fff!important;
+    }
+
+    .loginClientes div.card-login,
+    .loginClientes div.envia-registro{
+        height: 100%!important;
+    }
+
+    .loginClientes div.card-login form,
+    .loginClientes div.envia-registro{
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        justify-content: center;
+        padding-top: 2%;
+        padding-bottom: 2%;
+        border-radius: 8px;
+    }
+
+    /*login*/
+        .loginClientes div.card-login{
+            margin: 0!important;
+        }
+
+        .loginClientes div.card-login form{
+            width: 100%;
+            height: 100%;
+            align-content: center;
+        }
+
+        .loginClientes div.card-login form p.tlog,
+        .loginClientes div.card-login form h6.tlog{
+            width: 100%;
+            text-align: center;
+            color: #fff;
+        }
+
+        .loginClientes div.card-login form p.tlog{
+            width: 100%;
+            font-family: Arial, FontAwesome;
+            font-size: 15vh;
+            margin: 0;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .loginClientes div.card-login form h6.tlog{
+            font-family: ubuntu;
+            font-weight: bold;
+        }
+
+        .loginClientes div.card-login form div.row-field div.input-field{
+            width: 90%;
+            height: 30px;
+            margin-bottom: 10px;
+        }
+
+        .loginClientes div.card-login form div.bajoLogin{
+            display: flex;
+            justify-content: center;
+        }
+
+    /*registro*/
+        .loginClientes div.envia-registro{
+            /*width: 65%!important;*/
+            margin: 0!important;
+            display: flex;
+            flex-wrap: wrap;
+            flex-direction: row;
+            justify-content: space-between;
+        }
+
+        .loginClientes div.envia-registro div.logo{
+            justify-content: center;
+            align-items: center;
+            display: flex;
+        }
+
+        .loginClientes div.envia-registro div.logo p.tlog{
+            width: 15vh;
+            height: 15vh;
+            line-height: 15vh;
+            font-family: Arial, FontAwesome;
+            font-size: 10vh;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-color: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        .loginClientes div.envia-registro div.form-registro{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            align-content: center;
+        }
+
+        .loginClientes div.envia-registro div.form-registro p{
+            width: 100%;
+            text-align: center;
+            color: #fff;
+            margin: 0;
+            height: 20px;
+            line-height: 20px;
+        }
+
+        .loginClientes div.envia-registro div.form-registro div.verifica_rfc_anc{
+            margin: 0;
+            min-width: 70%;
+            /*width: 70%;*/
+            max-width: 95%;
+            height: 70%;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .loginClientes div.envia-registro div.form-registro div.verifica_rfc_anc div.col{ 
+            height: 45%;
+        }
+
+        .loginClientes div.envia-registro div.form-registro div.verifica_rfc_anc div.col div.card-menuPage{ 
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .loginClientes div.envia-registro div.form-registro div.verifica_rfc_anc div.col div.card-menuPage .card-content{
+            height: 100%;
+            padding: 0;
+            justify-content: center;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: center;
+        }
+
+        .loginClientes div.envia-registro div.form-registro div.verifica_rfc_anc div.col div.card-menuPage div.icon-page{
+            font-family: 'FontAwesome';
+            color: #fff;
+            font-size: 7vh;
+        }
+
+        .loginClientes div.envia-registro div.form-registro div.verifica_rfc_anc div.col-btnext{ 
+            height: 5%!important;
+        }
+
+        .loginClientes div.envia-registro div.form-registro div.verifica_rfc_anc div.col-btnext a{
+            width: 100%;
+            height: 30px;
+            line-height: 30px;
+            font-family: Arial, FontAwesome;
+            background-color: rgba(255,255,255,0.9)!important;
+            border-radius: 4px;
+            color: rgba(0, 0, 0, 0.7);
+            text-transform: inherit;
+        }
+
+        .loginClientes div.envia-registro div.form-registro div.inform-registro{
+            margin: 0;
+            width: 90%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            flex-wrap: wrap;
+            flex-direction: row;
+            justify-content: center;
+            align-content: center;
+        }
+
+        .loginClientes div.envia-registro div.form-registro div.inform-registro h6{
+            margin: 0;
+            width: 100%;
+            color: #e7e7ea;
+            font-weight: bold;
+        }
+
+        .loginClientes div.envia-registro div.form-registro div.inform-registro div.input-field{
+            width: 100%;
+        }
+
+        .loginClientes div.envia-registro div.form-registro div.inform-registro button{
+            width: 50%;
+            margin-top: 15px;
+            border-radius: 5px;
+            color: #fff!important;
+            padding-left: 2%;
+            padding-right: 2%;
+        }
+
+
+/*/////////////////////////////////////////////////////////////////////////////////////////*/
+/*TAMAÑO MEDIANO*/
+/* Por debajo de 800px */
+@media screen and (max-width: 800px){
+   
+}
+
+/*/////////////////////////////////////////////////////////////////////////////////////////*/
+/*TAMAÑO PEQUEÑO*/
+/* Por debajo de 400px */
+@media screen and (max-width: 400px){
+    
+}

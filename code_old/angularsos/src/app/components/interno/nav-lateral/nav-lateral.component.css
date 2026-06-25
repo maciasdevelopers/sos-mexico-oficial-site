@@ -1,0 +1,103 @@
+div.menuLateral nav ul.side-lateral{
+    transform: translateX(0px) !important;
+    /*width: 100%;*/
+    min-height: 100%;
+    background: linear-gradient(-1deg, #021863, #383593, #0985ec);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+div.menuLateral nav ul li.item-titulo{
+    width: 100%;
+    padding: 0;
+    background-image: url("/assets/images/lgSOS.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+div.menuLateral nav ul li.item-titulo div.titulo{
+    background-color: rgba(0,0,0,0.5);
+    margin: 0;
+    padding: 5%;
+    border-bottom: 1px solid #fff;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    flex-direction: row;
+}
+
+div.menuLateral nav ul li.item-titulo div.titulo img.image-head{
+    width: 100%;
+}
+
+div.menuLateral nav ul li.item{
+    width: 100%;
+    justify-content: center;
+    display: flex;
+}
+
+div.menuLateral nav ul li.item div.husohora{
+    width: 95%; display: flex; flex-direction: column; 
+    justify-content: center; margin-top: 5px;
+}
+
+div.menuLateral nav ul li.item div.husohora div.horaest{
+    background: linear-gradient(0deg, rgba(255,238,203,1) 10%, rgba(254,226,163,1) 55%, rgba(249,192,68,1) 100%);
+    border-radius: 8px; 
+    color: #353535;
+    padding:0; 
+    display:flex; 
+    flex-direction:column; 
+    align-items:center;
+    margin-bottom:3px;
+}
+
+div.menuLateral nav ul li.item div.husohora div.horaest h6.cabFecha{
+    font-size:12px; margin:0; text-align:center;font-weight: bold;
+}
+
+div.menuLateral nav ul li.item i.material-icons{
+    height: 30px;
+    line-height: 30px;
+    width: 30px;
+    text-align: center;
+    margin: 0;
+}
+
+div.menuLateral nav ul li.principal i.material-icons{
+    color: #fff;
+}
+
+div.menuLateral nav ul li.item a.link{
+    width: 100%;
+    padding: 0;
+    height: 30px;
+    line-height: 30px;
+    text-align: justify;
+    font-family: ubuntu;
+}
+
+div.menuLateral nav ul li.principal a.link{
+    color: #fff;
+    border: 1px outset #fff;
+    border-radius: 8px;
+    display: flex;
+}
+
+div.menuLateral nav ul li.item ul.collapsible{
+    width: 95%;
+    display: block;
+    border: none;
+    background-color: rgba(55, 50, 78, 0.7);
+    padding: 2%;
+    margin: 0;
+    border-radius: 8px;
+}
+
+div.menuLateral nav ul li.item ul.collapsible li.item_collapsible{
+    margin-bottom: 5px;
+    border-radius: 8px;
+}     

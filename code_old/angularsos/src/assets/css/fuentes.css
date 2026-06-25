@@ -1,0 +1,71 @@
+@font-face {
+    font-family: 'Cocogoose';
+    src: url('./fonts/Cocogoose/Cocogoose.eot');
+    src: url('./fonts/Cocogoose/Cocogoose.eot?#iefix') format('embedded-opentype'),
+         url('./fonts/Cocogoose/Cocogoose.woff') format('woff'),
+         url('./fonts/Cocogoose/Cocogoose.ttf') format('truetype'),
+         url('./fonts/Cocogoose/Cocogoose.svg#Cocogoose') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Mont';
+    src: url('/assets/css/fonts/Mont/Mont-HeavyDEMO.eot');
+    src: url('/assets/css/fonts/Mont/Mont-HeavyDEMO.eot?#iefix') format('embedded-opentype'),
+         url('/assets/css/fonts/Mont/Mont-HeavyDEMO.woff') format('woff'),
+         url('/assets/css/fonts/Mont/Mont-HeavyDEMO.ttf') format('truetype'),
+         url('/assets/css/fonts/Mont/Mont-HeavyDEMO.svg#Mont') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'PrimeTime';
+    src: url('/assets/css/fonts/primetime/PRIMETIME-Regular.eot');
+    src: url('/assets/css/fonts/primetime/PRIMETIME-Regular.eot?#iefix') format('embedded-opentype'),
+         url('/assets/css/fonts/primetime/PRIMETIME-Regular.woff') format('woff'),
+         url('/assets/css/fonts/primetime/PRIMETIME-Regular.ttf') format('truetype'),
+         url('/assets/css/fonts/primetime/PRIMETIME-Regular.svg#PrimeTime') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Provicali';
+    src: url('/assets/css/fonts/provicali/Provicali.eot');
+    src: url('/assets/css/fonts/provicali/Provicali.eot?#iefix') format('embedded-opentype'),
+         url('/assets/css/fonts/provicali/Provicali.woff') format('woff'),
+         url('/assets/css/fonts/provicali/Provicali.ttf') format('truetype'),
+         url('/assets/css/fonts/provicali/Provicali.svg#Provicali') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Punch';
+    src: url('/assets/css/fonts/punch/Punch.eot');
+    src: url('/assets/css/fonts/punch/Punch.eot?#iefix') format('embedded-opentype'),
+         url('/assets/css/fonts/punch/Punch.woff') format('woff'),
+         url('/assets/css/fonts/punch/Punch.ttf') format('truetype'),
+         url('/assets/css/fonts/punch/Punch.svg#Punch') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Ubuntu';
+    src: url('/assets/css/fonts/ubuntu/Ubuntu-Light.eot');
+    src: url('/assets/css/fonts/ubuntu/Ubuntu-Light.eot?#iefix') format('embedded-opentype'),
+         url('/assets/css/fonts/ubuntu/Ubuntu-Light.woff') format('woff'),
+         url('/assets/css/fonts/ubuntu/Ubuntu-Light.ttf') format('truetype'),
+         url('/assets/css/fonts/ubuntu/Ubuntu-Light.svg#Punch') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'halter';
+    src: url('/assets/css/fonts/hater/HALTER__.eot');
+    src: url('/assets/css/fonts/hater/HALTER__.eot?#iefix') format('embedded-opentype'),
+         url('/assets/css/fonts/hater/HALTER__.woff') format('woff'),
+         url('/assets/css/fonts/hater/HALTER__.ttf') format('truetype'),
+         url('/assets/css/fonts/hater/HALTER__.svg#Punch') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
