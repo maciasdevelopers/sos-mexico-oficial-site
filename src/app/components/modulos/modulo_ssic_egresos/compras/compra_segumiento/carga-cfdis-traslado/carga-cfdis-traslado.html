@@ -2,7 +2,7 @@
   <form class="row formDataLogistica" #formDataLogistica="ngForm" name="formDataLogistica" autocomplete="off"><!-- (ngSubmit)="registrarHitoLogistico(formDataLogistica)"-->
     
     <p-table #gralBuyList [value]="arrayComprasGeneral" [globalFilterFields]="searchComprasGeneral" showGridlines [resizableColumns]="true" 
-      [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]" selectionMode="multiple" [(selection)]="selectedCompras">
+      [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]" selectionMode="multiple" [(selection)]="selectedCompras" [metaKeySelection]="metaKey" dataKey="folio_compra">
       <ng-template #caption>
         <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
           <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_general_compras('hoy');">
@@ -99,8 +99,8 @@
           <th pSortableColumn="compra_comentarios_cancelacion">{{'observ' | translate}}&nbsp;<p-sortIcon field="compra_comentarios_cancelacion" /></th>
         </tr>
       </ng-template>
-      <ng-template #body let-cBuy>
-        <tr>
+      <ng-template #body let-cBuy let-rowIndex="rowIndex">
+        <tr [pSelectableRow]="cBuy" [pSelectableRowIndex]="rowIndex">
           <td class="ultimo">
             <!--<a class="btn bg-blue-600"
               (click)="showCompraSeleccionadaDesglose(cBuy.token_compras,cBuy.folio_compra);">

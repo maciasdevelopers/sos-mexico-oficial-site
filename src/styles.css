@@ -457,6 +457,11 @@ button.last:hover{color:#020a5e!important;color: white!important;border-radius: 
   padding: 10px;
 }
 
+.p-datatable-selectable-row{
+  background-color: blue!important;
+  color: white!important;
+}
+
 ::ng-deep .p-datatable-tbody > tr > td {
   text-align: left;
   padding: 10px;

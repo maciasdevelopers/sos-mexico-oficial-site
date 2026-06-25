@@ -90,6 +90,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
   rangoPeriodoCompras: Date[] | undefined;
   loading = false;
   selectedCompras!:any;
+  metaKey: boolean = true;
 
   constructor(
     private sentinela: SentinelArkManager,
