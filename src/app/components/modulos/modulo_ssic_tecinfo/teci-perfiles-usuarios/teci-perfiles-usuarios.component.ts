@@ -3109,6 +3109,246 @@ export class TeciPerfilesUsuariosComponent implements OnInit {
     })
   }
 
+  userTecInfoPermAppsComplementarias(usuario_empresa: any, usuario_user: any, perm_apps: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: "warning",
+      confirmButtonColor: "#388E3C",
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: "#D32F2F",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.users.user_permisos_teci_info_apps_complementarias(usuario_empresa, usuario_user, perm_apps).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              setTimeout(function () {
+                Swal.fire({
+                  position: "center",
+                  icon: "success",
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+
+              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
+                const user = this.usuarios_catalogo[i];
+                if (user["user_token"] == usuario_user) {
+                  console.log(response.new_apps);
+                  user["conf_tec_info"][0]["bool_teci_apps_complement"] = response.new_apps;
+                  if (user["permisos_solicitud"].length > 0) {
+                    for (let b = 0; b < user["permisos_solicitud"].length; b++) {
+                      const soli_user = user["permisos_solicitud"][b];
+                      if (soli_user["modulo"] == "teci" && soli_user["permiso"] == "apps_complementarias") {
+                        user["permisos_solicitud"].splice(b);
+                        if (user["permisos_solicitud"].length == 0) {
+                          user["class_perm"] = "col-12 noneView";
+                          user["class_user"] = "col-12";
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position: "top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          }, error => { console.log(error); }
+        );
+      }
+    })
+  }
+
+  userTecInfoPermSoporte(usuario_empresa: any, usuario_user: any, perm_soporte: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: "warning",
+      confirmButtonColor: "#388E3C",
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: "#D32F2F",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.users.user_permisos_teci_info_soporte(usuario_empresa, usuario_user, perm_soporte).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              setTimeout(function () {
+                Swal.fire({
+                  position: "center",
+                  icon: "success",
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+
+              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
+                const user = this.usuarios_catalogo[i];
+                if (user["user_token"] == usuario_user) {
+                  console.log(response.new_soporte);
+                  user["conf_tec_info"][0]["bool_teci_soporte"] = response.new_soporte;
+                  if (user["permisos_solicitud"].length > 0) {
+                    for (let b = 0; b < user["permisos_solicitud"].length; b++) {
+                      const soli_user = user["permisos_solicitud"][b];
+                      if (soli_user["modulo"] == "teci" && soli_user["permiso"] == "soporte") {
+                        user["permisos_solicitud"].splice(b);
+                        if (user["permisos_solicitud"].length == 0) {
+                          user["class_perm"] = "col-12 noneView";
+                          user["class_user"] = "col-12";
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position: "top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          }, error => { console.log(error); }
+        );
+      }
+    })
+  }
+
+  userTecInfoPermComunicacion(usuario_empresa: any, usuario_user: any, perm_comunicacion: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: "warning",
+      confirmButtonColor: "#388E3C",
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: "#D32F2F",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.users.user_permisos_teci_info_comunicacion(usuario_empresa, usuario_user, perm_comunicacion).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              setTimeout(function () {
+                Swal.fire({
+                  position: "center",
+                  icon: "success",
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+
+              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
+                const user = this.usuarios_catalogo[i];
+                if (user["user_token"] == usuario_user) {
+                  console.log(response.new_comunicacion);
+                  user["conf_tec_info"][0]["bool_teci_comunicacion"] = response.new_comunicacion;
+                  if (user["permisos_solicitud"].length > 0) {
+                    for (let b = 0; b < user["permisos_solicitud"].length; b++) {
+                      const soli_user = user["permisos_solicitud"][b];
+                      if (soli_user["modulo"] == "teci" && soli_user["permiso"] == "comunicacion") {
+                        user["permisos_solicitud"].splice(b);
+                        if (user["permisos_solicitud"].length == 0) {
+                          user["class_perm"] = "col-12 noneView";
+                          user["class_user"] = "col-12";
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position: "top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          }, error => { console.log(error); }
+        );
+      }
+    })
+  }
+
+  userTecInfoPermPublicaciones(usuario_empresa: any, usuario_user: any, perm_publicaciones: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: "warning",
+      confirmButtonColor: "#388E3C",
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: "#D32F2F",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.users.user_permisos_teci_info_publicaciones(usuario_empresa, usuario_user, perm_publicaciones).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              setTimeout(function () {
+                Swal.fire({
+                  position: "center",
+                  icon: "success",
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+
+              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
+                const user = this.usuarios_catalogo[i];
+                if (user["user_token"] == usuario_user) {
+                  console.log(response.new_publicaciones);
+                  user["conf_tec_info"][0]["bool_teci_publicaciones"] = response.new_publicaciones;
+                  if (user["permisos_solicitud"].length > 0) {
+                    for (let b = 0; b < user["permisos_solicitud"].length; b++) {
+                      const soli_user = user["permisos_solicitud"][b];
+                      if (soli_user["modulo"] == "teci" && soli_user["permiso"] == "publicaciones") {
+                        user["permisos_solicitud"].splice(b);
+                        if (user["permisos_solicitud"].length == 0) {
+                          user["class_perm"] = "col-12 noneView";
+                          user["class_user"] = "col-12";
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position: "top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          }, error => { console.log(error); }
+        );
+      }
+    })
+  }
+
   //Route::post("user_permisos_teci_info_apps_complementarias",[MAIN_UsuarioController::class,"userPermisosTeciInfoAppsComplementarias"]);
   //Route::post("user_permisos_teci_info_soporte",[MAIN_UsuarioController::class,"userPermisosTeciInfoSoporte"]);
   //Route::post("user_permisos_teci_info_comunicacion",[MAIN_UsuarioController::class,"userPermisosTeciInfoComunicacion"]);
