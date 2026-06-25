@@ -560,3 +560,22 @@ function corregirTimestampUnixHistorico(?int $unixInput): ?int
         ->startOfDay()
         ->timestamp;
 }
+
+use Carbon\Carbon;
+
+/**
+ * Toma el timestamp corregido de la BD, lo interpreta y lo convierte 
+ * al string de fecha correspondiente en la Zona Horaria de México.
+ */
+	public static function mostrarUnixAFechaMexico(?string $unixInput): string{
+	  if (empty($unixInput)) {
+	    return '';
+	  }
+	
+	  // Leemos el entero y le aplicamos explícitamente la zona horaria de CDMX antes de formatear
+	  return Carbon::createFromTimestamp((int)$unixInput)
+	    ->setTimezone('America/Mexico_City')
+	    ->format('Y-m-d'); // Te devolverá "2025-04-09"
+	}
+
+modulo_ssic_ingresos/catalogos/clientes/lista/listaclientesingresos.component.html y el de egresos es modulo_ssic_egresos/proveedores/lista/listaprovegresos.component.html

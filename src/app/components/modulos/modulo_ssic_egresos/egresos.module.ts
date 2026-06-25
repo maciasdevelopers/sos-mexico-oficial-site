@@ -42,7 +42,7 @@ import { RegistroCompraInstruccionComponent } from './compras/compra_nuevo_regis
 import { RegistroCompraProductosComponent } from './compras/compra_nuevo_registro/compras_registro_por_productos/registro_por_productos.component';
 import { PagoOrdenForCompraComponent } from './compras/compra_nuevo_registro/pago_orden_for_compra/pago_orden_for_compra.component';
 import { ProveedoresAnticipoComponent } from './compras/compra_nuevo_registro/compras_anticipo_proveedor/proveedores-anticipo.component';
-import { SeguimientoComprasComponent } from './compras/compra_segumiento/segcompra.component';
+//import { SeguimientoComprasComponent } from './compras/compra_segumiento/segcompra.component';
 import { ComprasListaProrrateanComponent } from './compras/compra_segumiento/compras_prorrateo_antes_de_recepcion/compras_lista_prorratean/compras_lista_prorratean.component';
 import { ComprasProrrateosInfoComponent } from './compras/compra_segumiento/compras_prorrateo_antes_de_recepcion/compras_prorrateos_info/compras_prorrateos_info.component';
 import { CompraDevolucionSolicitarComponent } from './compras/compra_nuevo_registro/compras_solicitar_devolucion/compras_solicitar_devolucion.component';
@@ -171,7 +171,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     RegistroCompraInstruccionComponent,
     RegistroCompraProductosComponent,
     PagoOrdenForCompraComponent,
-    SeguimientoComprasComponent,
+    //SeguimientoComprasComponent,
     ComprasListaProrrateanComponent,
     ComprasProrrateosInfoComponent,
     ReportesComponent,
