@@ -1,0 +1,55 @@
+<cfdi:Comprobante Version="4.0" Serie="CCP0" Folio="7957" Fecha="2024-11-12T16:18:41" Sello="mHwGTt+GhEokPw/BL2jPY8oqO9LDKhitAp0MDu8BwSsBoWYpChwYf7XuUBQFUnIVO64CXIlbiBsLxulcHXkQTMD+8lFToE+BgHhpl4nl4LAHRqup5TeCccSF7m3pJK2wwXelaMtxuPKuvpIcWniTMgUhCudoq/24mWa6B6D6j/CkQEn21EcqvjBj1T3/4EdIUnMT/a1B2uE5bMFus4P8+rNiVGBhZ6In7OH/DAifPXsv3FLvBshXpRjXjhgjFXPQG48vaUwGmJ4QjBG1okDqLvPWoA8PrJ+oosTjoagyJ0WYTL4RH79AZgeJAQQoD+RMvqmXvGUw+XMLyvpM71h9EQ==" FormaPago="03" MetodoPago="PUE" NoCertificado="00001000000513380287" Certificado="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" CondicionesDePago="CREDITO 10 DIAS" SubTotal="15750.00" Moneda="MXN" TipoCambio="1" Total="15750.00" TipoDeComprobante="I" LugarExpedicion="22465" Exportacion="01" xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:cartaporte31="http://www.sat.gob.mx/CartaPorte31" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd  http://www.sat.gob.mx/CartaPorte31 http://www.sat.gob.mx/sitio_internet/cfd/CartaPorte/CartaPorte31.xsd">
+  <cfdi:Emisor Rfc="SAMJ700601FJ7" Nombre="JUAN GRACIANO SANCHOTENA MEDRANO" RegimenFiscal="612" />
+  <cfdi:Receptor Rfc="VLO220610LG2" Nombre="VAYU LOGISTICS" DomicilioFiscalReceptor="22710" RegimenFiscalReceptor="601" UsoCFDI="G03" />
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="78101806" NoIdentificacion="10002" Cantidad="1.00" ClaveUnidad="E48" Unidad="Unidad de servicio" Descripcion="Flete de  - CORONA Fecha mov. 12/11/2024  Ref: TEXRT07314 Contenedor: SA5399" ValorUnitario="15750.00" Importe="15750.00" ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="15750.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0.00" />
+        </cfdi:Traslados>
+        <cfdi:Retenciones>
+          <cfdi:Retencion Base="15750.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0.00" />
+        </cfdi:Retenciones>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosRetenidos="0.00" TotalImpuestosTrasladados="0.00">
+    <cfdi:Retenciones>
+      <cfdi:Retencion Impuesto="002" Importe="0.00" />
+    </cfdi:Retenciones>
+    <cfdi:Traslados>
+      <cfdi:Traslado Base="15750.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0.00" />
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+  <cfdi:Complemento>
+    <cartaporte31:CartaPorte Version="3.1" TranspInternac="Sí" EntradaSalidaMerc="Salida" PaisOrigenDestino="USA" ViaEntradaSalida="01" TotalDistRec="189.9000" IdCCP="CCC55702-38BA-4477-BECE-F1842EE25122">
+      <cartaporte31:RegimenesAduaneros>
+        <cartaporte31:RegimenAduaneroCCP RegimenAduanero="EXD" />
+      </cartaporte31:RegimenesAduaneros>
+      <cartaporte31:Ubicaciones>
+        <cartaporte31:Ubicacion TipoUbicacion="Origen" RFCRemitenteDestinatario="VLO220610LG2" NombreRemitenteDestinatario="STUDIOS FOX" FechaHoraSalidaLlegada="2024-11-12T18:00:00">
+          <cartaporte31:Domicilio Calle="POPOTLA, INT W1-W2" NumeroExterior="15640" Colonia="1297" Localidad="05" Municipio="005" Estado="BCN" Pais="MEX" CodigoPostal="22710" />
+        </cartaporte31:Ubicacion>
+        <cartaporte31:Ubicacion TipoUbicacion="Destino" RFCRemitenteDestinatario="XEXX010101000" NombreRemitenteDestinatario="AMRAPUR OVERSEAS INC" NumRegIdTrib="XAXX010101000" ResidenciaFiscal="USA" FechaHoraSalidaLlegada="2024-11-12T21:20:00" DistanciaRecorrida="189.9000">
+          <cartaporte31:Domicilio Calle="EAST SIXTH STREET" NumeroExterior="1560" Colonia="CORONA" Localidad="CORONA" Municipio="CORONA" Estado="CA" Pais="USA" CodigoPostal="92879" />
+        </cartaporte31:Ubicacion>
+      </cartaporte31:Ubicaciones>
+      <cartaporte31:Mercancias PesoBrutoTotal="1152.000" UnidadPeso="KGM" NumTotalMercancias="1">
+        <cartaporte31:Mercancia BienesTransp="10131508" Descripcion="CAMA PARA MASCOTAS" Cantidad="1152.000" ClaveUnidad="XBX" Unidad="Caja" PesoEnKg="1152.000" FraccionArancelaria="6307909999" TipoMateria="03">
+          <cartaporte31:DocumentacionAduanera TipoDocumento="20" IdentDocAduanero="24  40  3875  4015364" />
+        </cartaporte31:Mercancia>
+        <cartaporte31:Autotransporte PermSCT="TPAF01" NumPermisoSCT="0204TME24042019133904015">
+          <cartaporte31:IdentificacionVehicular ConfigVehicular="C3R2" PesoBrutoVehicular="44.5" PlacaVM="91EP8X" AnioModeloVM="2016" />
+          <cartaporte31:Seguros AseguraRespCivil="HDI" PolizaRespCivil="0543580000259366" />
+          <cartaporte31:Remolques>
+            <cartaporte31:Remolque SubTipoRem="CTR007" Placa="4RP8850" />
+          </cartaporte31:Remolques>
+        </cartaporte31:Autotransporte>
+      </cartaporte31:Mercancias>
+      <cartaporte31:FiguraTransporte>
+        <cartaporte31:TiposFigura TipoFigura="01" RFCFigura="DIGP890622HT3" NumLicencia="BCN0220952" NombreFigura="Paulino Diaz Guzman" />
+      </cartaporte31:FiguraTransporte>
+    </cartaporte31:CartaPorte>
+    <tfd:TimbreFiscalDigital xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd" Version="1.1" UUID="D675225E-A154-11EF-ADCB-00155D014009" FechaTimbrado="2024-11-12T18:18:41" RfcProvCertif="TBN040609RKA" SelloCFD="mHwGTt+GhEokPw/BL2jPY8oqO9LDKhitAp0MDu8BwSsBoWYpChwYf7XuUBQFUnIVO64CXIlbiBsLxulcHXkQTMD+8lFToE+BgHhpl4nl4LAHRqup5TeCccSF7m3pJK2wwXelaMtxuPKuvpIcWniTMgUhCudoq/24mWa6B6D6j/CkQEn21EcqvjBj1T3/4EdIUnMT/a1B2uE5bMFus4P8+rNiVGBhZ6In7OH/DAifPXsv3FLvBshXpRjXjhgjFXPQG48vaUwGmJ4QjBG1okDqLvPWoA8PrJ+oosTjoagyJ0WYTL4RH79AZgeJAQQoD+RMvqmXvGUw+XMLyvpM71h9EQ==" NoCertificadoSAT="00001000000708361114" SelloSAT="GShg278sxsveEfNtiekh2Hl6wxmMpF7h75L7XG63PsaFJg02SrrVk5164z/wuWnTt5oVs+ArsfIXxEnuiDk5rgsEPxngJM4xs84z3wsY1QiQDLgDAISw3zyr56/4C6Bebe37sosSh7aA3CjjbZsi0mawHvi65ej8J2hBkYgjdIauTOIzqQFSUIQQuKYtERVg4GDPyoHyzjqR059/LvZ48vzmX/lKYkR+gyJ52vluvEupvAgCd5pwXOicjXcio/+t4TlGTt+aC3YA/6rqTyrD0JoBQM/hF+wHjZXKXl7A1rzzKvy6W0aTbd2ufqUKj6L5kVGkU1h8P5AZAGK0QsviOg==" />
+  </cfdi:Complemento>
+</cfdi:Comprobante>

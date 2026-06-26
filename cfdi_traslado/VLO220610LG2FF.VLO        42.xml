@@ -1,0 +1,868 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/ComercioExterior20 http://www.sat.gob.mx/sitio_internet/cfd/ComercioExterior20/ComercioExterior20.xsd" Version="4.0" Serie="F.VLO" Folio="42" Fecha="2026-01-07T14:07:39" FormaPago="99" NoCertificado="00001000000514122599" Certificado="MIIF6zCCA9OgAwIBAgIUMDAwMDEwMDAwMDA1MTQxMjI1OTkwDQYJKoZIhvcNAQELBQAwggGEMSAwHgYDVQQDDBdBVVRPUklEQUQgQ0VSVElGSUNBRE9SQTEuMCwGA1UECgwlU0VSVklDSU8gREUgQURNSU5JU1RSQUNJT04gVFJJQlVUQVJJQTEaMBgGA1UECwwRU0FULUlFUyBBdXRob3JpdHkxKjAoBgkqhkiG9w0BCQEWG2NvbnRhY3RvLnRlY25pY29Ac2F0LmdvYi5teDEmMCQGA1UECQwdQVYuIEhJREFMR08gNzcsIENPTC4gR1VFUlJFUk8xDjAMBgNVBBEMBTA2MzAwMQswCQYDVQQGEwJNWDEZMBcGA1UECAwQQ0lVREFEIERFIE1FWElDTzETMBEGA1UEBwwKQ1VBVUhURU1PQzEVMBMGA1UELRMMU0FUOTcwNzAxTk4zMVwwWgYJKoZIhvcNAQkCE01yZXNwb25zYWJsZTogQURNSU5JU1RSQUNJT04gQ0VOVFJBTCBERSBTRVJWSUNJT1MgVFJJQlVUQVJJT1MgQUwgQ09OVFJJQlVZRU5URTAeFw0yMjA3MjUxNTQzMTlaFw0yNjA3MjUxNTQzMTlaMIG5MSAwHgYDVQQDExdWQVlVIExPR0lTVElDUyBTQSBERSBDVjEgMB4GA1UEKRMXVkFZVSBMT0dJU1RJQ1MgU0EgREUgQ1YxIDAeBgNVBAoTF1ZBWVUgTE9HSVNUSUNTIFNBIERFIENWMSUwIwYDVQQtExxWTE8yMjA2MTBMRzIgLyBHVUFKODQwNjAxSlc4MR4wHAYDVQQFExUgLyBHVUFKODQwNjAxSE1DUk1OMDIxCjAIBgNVBAsTAWEwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCX357WdG2Frv77n6vuY+IeimXd4ElVwN8244Q5n/UCd8sK0EFMek9nhhTprOrpmKvRInrzfTovzSqhzozhypXyGqKcQYDxryz7udMtRvBs6ttMwoSVeSAIJmGbOU9V9jakFz05HMHPkPh7eQQAAX7PJWQBOwH7Fwo27W5yFkOCs8FgW1HUWevvbUl0tZz9/h/HMtHJ8rnpmiMYLqq5Bkl4gl1SrNB3nT3zBhrX8NkcVhOB7cpvodyVe1iDlKOvCSqGpeCSThHjdKmGsQBmmcqgQ/0sBVJKwoEPbxnNka8mOCa16Sl6+4bsH6JxdEygnz4qSlC7O4jRw1gFn6lrE2y1AgMBAAGjHTAbMAwGA1UdEwEB/wQCMAAwCwYDVR0PBAQDAgbAMA0GCSqGSIb3DQEBCwUAA4ICAQCrbb/Ze4mqD/Tm0rmIky4f78Zk89JOJzDivzRuhe3tRM4sHTqPF2xArTWTQfVHi1b1+qYi76/Lnp34ebDqtG92svvoC+Py7o5fu3rFWw1ioyRc5IiiBSLR/I2Vjwv+s/iE8D8fOr+4TTzUPaQnBrWpHYFMy9TYNfcs0aRQDLgdFKpeOhaQUcj6DkCofuSM/P904H+4in5bL6lGRZfrAPLkLpm65M/wI1GusFklMFR1XAfR5aECHmEJalmthRi3CNno2U+KB/R5z+t++bETvmlysq4H0Ul+H/RZVLwP6W69tk0ITEM7MPfV2JwuSt6I6jApCPYhdM/m009M6cLe0cCsGhbUxfk01pchpKTf8XJpQ4uZrBN2qDA3KlPafJwhGUho5cSqwDSNRzU5lzC6UChBnIa3FnWoKwb2/qbEr+A2Kj6yBfO45VDAhnE1K0G6NerOEHNvASibNXqM//mPHno1NDzcitFWLxiLCERSEkP86UrQ8d96wFKoDhRm/vQwCFdJu08sruYDI4SrADNu5bkrsKDwdeTCLmfDND2WrUdDtlfwRyHPPWMOZTVhgqc2xz/n4CyQLo+1Y15FIXuPd4gjMsoTPXoMTN6EnYfztfpUalfrgFMpkpzOHLwqxa1FakpjAuQc8ktObsn7uoAGI9HTLGC/vGW2hSQFa8Pryl7FpA==" SubTotal="7335.84" Moneda="USD" TipoCambio="17.890500" Exportacion="02" Total="7335.84" TipoDeComprobante="I" MetodoPago="PPD" LugarExpedicion="22710" xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:cce20="http://www.sat.gob.mx/ComercioExterior20" Sello="HZxT67SQJeKqhFlzFiBWGi6++U9Y7G/c9hzA6B0/Hd4en41R4Fg3cwkUsFwr+Z/ZcCZPi8JEluiB1yXTKvm7+KjUSxK6o081pXXexImDhYeUY5dFHwkgbVFGY/ArOSF92m1TXz0FoLCXtF+7q6Fw7ZmbzD6NZia6OLhBshxalmV2FgEBlrFqRN8nJ8Ae/0WNTCuIcpMmG2FKI6KJWRMk1XzzXFt3BOkxm4SkY7PUxjRB6WRYESE9hYqLYDjA+ReisKzOawWCo/X0TC/IsApnMc0KCoWhH32daeBV3eOuEmCAnRqGF8ATEXbXWBwq0jZW47RZCGryLfBDQwLFLfmhlg==">
+  <cfdi:Emisor Rfc="VLO220610LG2" Nombre="VAYU LOGISTICS" RegimenFiscal="601"></cfdi:Emisor>
+  <cfdi:Receptor Rfc="XEXX010101000" Nombre="AMRAPUR OVERSEAS INC" DomicilioFiscalReceptor="22710" RegimenFiscalReceptor="616" ResidenciaFiscal="USA" NumRegIdTrib="953865486" UsoCFDI="S01"></cfdi:Receptor>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43201503" NoIdentificacion="0300-0200-0005" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - CPU Dell" ValorUnitario="120.00" Importe="120.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="120.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43201503" NoIdentificacion="0300-0200-0006" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - CPU Dell" ValorUnitario="120.00" Importe="120.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="120.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43201503" NoIdentificacion="0300-0200-0007" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - CPU Dell" ValorUnitario="120.00" Importe="120.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="120.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43201503" NoIdentificacion="0300-0200-0008" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - CPU Dell" ValorUnitario="120.00" Importe="120.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="120.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43201503" NoIdentificacion="0300-0200-0009" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - CPU Dell" ValorUnitario="120.00" Importe="120.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="120.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43201503" NoIdentificacion="0300-0200-0010" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - Tower HP" ValorUnitario="135.00" Importe="135.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="135.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43211900" NoIdentificacion="0300-0200-0011" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - Monitor ACER" ValorUnitario="35.00" Importe="35.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="35.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43211900" NoIdentificacion="0300-0200-0028" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - Monitor ACER" ValorUnitario="35.00" Importe="35.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="35.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43211900" NoIdentificacion="0300-0200-0029" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - Monitor ACER" ValorUnitario="35.00" Importe="35.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="35.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43211900" NoIdentificacion="0300-0200-0030" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - Monitor ACER" ValorUnitario="35.00" Importe="35.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="35.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43211900" NoIdentificacion="0300-0200-0012" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - Monitor HP" ValorUnitario="45.00" Importe="45.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="45.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43211900" NoIdentificacion="0300-0200-0031" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - Monitor HP" ValorUnitario="45.00" Importe="45.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="45.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43211900" NoIdentificacion="0300-0200-0013" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - Monitor DELL" ValorUnitario="45.00" Importe="45.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="45.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43211900" NoIdentificacion="0300-0200-0032" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - Monitor DELL" ValorUnitario="45.00" Importe="45.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="45.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43211900" NoIdentificacion="0300-0200-0014" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - Monitor AOC" ValorUnitario="35.00" Importe="35.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="35.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43212100" NoIdentificacion="0300-0200-0001" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO -Impresora de Toner Brother" ValorUnitario="81.00" Importe="81.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="81.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43212108" NoIdentificacion="0300-0200-0002" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - Impresora térmica Zebra" ValorUnitario="186.00" Importe="186.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="186.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43212100" NoIdentificacion="0300-0200-0003" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - Impresora HP" ValorUnitario="170.00" Importe="170.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="170.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43212100" NoIdentificacion="0300-0200-0004" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="EQUIPO USADO - Impresora HP" ValorUnitario="170.00" Importe="170.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="170.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171621" NoIdentificacion="0300-0200-0015" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="Equipo Usado -NVR 8 Megapixel (4K)/32Can" ValorUnitario="120.00" Importe="120.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="120.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0019" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-Fisheye IP 4 Megapixel/Panorámica180" ValorUnitario="79.20" Importe="79.20">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="79.20" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0033" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-Fisheye IP 4 Megapixel/Panorámica180" ValorUnitario="79.20" Importe="79.20">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="79.20" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0034" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-Fisheye IP 4 Megapixel/Panorámica180" ValorUnitario="79.20" Importe="79.20">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="79.20" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0017" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0049" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0050" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0051" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0052" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0053" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0054" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0055" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0056" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0057" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0058" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0059" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0060" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0061" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0062" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0063" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0064" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0065" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0066" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0067" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0068" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0069" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0070" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0071" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0072" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0073" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0074" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0075" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0076" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0077" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0078" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0079" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0080" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0081" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0082" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0083" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0084" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0085" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0086" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U -Bala IP 4 Megapixel/Lente 4mm/80mt" ValorUnitario="46.80" Importe="46.80">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="46.80" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0020" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-Turret IP 4 Megapixel / Lente 2.8 mm" ValorUnitario="87.60" Importe="87.60">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="87.60" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="46171610" NoIdentificacion="0300-0200-0035" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-Turret IP 4 Megapixel / Lente 2.8 mm" ValorUnitario="87.60" Importe="87.60">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="87.60" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0021" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-Switches 16 puertos" ValorUnitario="168.00" Importe="168.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="168.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0045" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-Switches 16 puertos" ValorUnitario="168.00" Importe="168.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="168.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0046" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-Switches 16 puertos" ValorUnitario="168.00" Importe="168.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="168.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0047" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-Switches 16 puertos" ValorUnitario="168.00" Importe="168.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="168.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0048" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-Switches 16 puertos" ValorUnitario="168.00" Importe="168.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="168.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0025" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-Switches 24 puertos" ValorUnitario="308.00" Importe="308.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="308.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0026" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-Switches 48 puertos" ValorUnitario="500.00" Importe="500.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="500.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0027" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-Switches 8 puertos" ValorUnitario="147.00" Importe="147.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="147.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0022" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="WiFi6 access point for outdoor Sectorial" ValorUnitario="121.20" Importe="121.20">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="121.20" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0038" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="WiFi6 access point for outdoor Sectorial" ValorUnitario="121.20" Importe="121.20">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="121.20" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0039" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="WiFi6 access point for outdoor Sectorial" ValorUnitario="121.20" Importe="121.20">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="121.20" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0040" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="WiFi6 access point for outdoor Sectorial" ValorUnitario="121.20" Importe="121.20">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="121.20" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0041" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="WiFi6 access point for outdoor Sectorial" ValorUnitario="121.20" Importe="121.20">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="121.20" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0042" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="WiFi6 access point for outdoor Sectorial" ValorUnitario="121.20" Importe="121.20">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="121.20" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0043" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="WiFi6 access point for outdoor Sectorial" ValorUnitario="121.20" Importe="121.20">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="121.20" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0044" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="WiFi6 access point for outdoor Sectorial" ValorUnitario="121.20" Importe="121.20">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="121.20" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0023" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-Indoor Access Point, 802.11ax (Wi-Fi" ValorUnitario="102.60" Importe="102.60">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="102.60" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0024" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-UPS corriente" ValorUnitario="137.88" Importe="137.88">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="137.88" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0036" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-UPS corriente" ValorUnitario="137.88" Importe="137.88">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="137.88" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ObjetoImp="02" ClaveProdServ="43221700" NoIdentificacion="0300-0200-0037" Cantidad="1" ClaveUnidad="H87" Unidad="Pieza" Descripcion="E.U-UPS corriente" ValorUnitario="137.88" Importe="137.88">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="137.88" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0"></cfdi:Traslado>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="0.00">
+    <cfdi:Traslados>
+      <cfdi:Traslado Base="7335.84" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0.00"></cfdi:Traslado>
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+  <cfdi:Complemento>
+    <tfd:TimbreFiscalDigital SelloSAT="E+XVfor0CdWSeZWcFYQpRB6zrPjgZPEJplHFrUdS5HJK2qQg42VSwzPb/mblydt/uBE0yD2BSYaDid8odfDWThwx+VCM8rnDlTKsQ7yk4rVI5sBaGclWZwcIfNFFJM0LYOpeAdptjeigeUH6LVrHw4kt0QAj5bgMggKGtxLQK84IOegz3pnXZwz2VpAuf9nkh4mZUItPfT/SIIsijy5fP5Wao1AqAR7ZHTShHoZ0+gvg0Ar2DqYol8suk042gDwQcI1DT4ed90Nv6NuzhDsS8sUnXhC+vqOg6ZwQ4f7Jd4ZCIQtdzoFUdC+QsElJ6AUl47ikTUg2qsGjRFla7NlBcw==" NoCertificadoSAT="00001000000702693654" SelloCFD="HZxT67SQJeKqhFlzFiBWGi6++U9Y7G/c9hzA6B0/Hd4en41R4Fg3cwkUsFwr+Z/ZcCZPi8JEluiB1yXTKvm7+KjUSxK6o081pXXexImDhYeUY5dFHwkgbVFGY/ArOSF92m1TXz0FoLCXtF+7q6Fw7ZmbzD6NZia6OLhBshxalmV2FgEBlrFqRN8nJ8Ae/0WNTCuIcpMmG2FKI6KJWRMk1XzzXFt3BOkxm4SkY7PUxjRB6WRYESE9hYqLYDjA+ReisKzOawWCo/X0TC/IsApnMc0KCoWhH32daeBV3eOuEmCAnRqGF8ATEXbXWBwq0jZW47RZCGryLfBDQwLFLfmhlg==" FechaTimbrado="2026-01-07T17:08:39" UUID="CDFC6CA1-C83E-4227-BA56-2E7D39F33227" Version="1.1" RfcProvCertif="TSP080724QW6" xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd" xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+    <cce20:ComercioExterior Version="2.0" ClaveDePedimento="A1" CertificadoOrigen="0" Incoterm="DAP" TipoCambioUSD="17.890500" TotalUSD="7335.84">
+      <cce20:Emisor>
+        <cce20:Domicilio Calle="POPOTLA" NumeroExterior="15640" NumeroInterior="W1 Y W2" Colonia="1297" Localidad="05" Municipio="005" Estado="BCN" Pais="MEX" CodigoPostal="22710"></cce20:Domicilio>
+      </cce20:Emisor>
+      <cce20:Receptor NumRegIdTrib="953865486">
+        <cce20:Domicilio Calle="East Sixth" NumeroExterior="1690" Estado="CA" Pais="USA" CodigoPostal="92879"></cce20:Domicilio>
+      </cce20:Receptor>
+      <cce20:Destinatario Nombre="AMRAPUR OVERSEAS INC">
+        <cce20:Domicilio Calle="East Sixth" NumeroExterior="1690" Estado="CA" Pais="USA" CodigoPostal="92879"></cce20:Domicilio>
+      </cce20:Destinatario>
+      <cce20:Mercancias>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0005" FraccionArancelaria="8471410100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="120.000000" ValorDolares="120.0000">
+          <cce20:DescripcionesEspecificas Marca="Dell&amp;#xA;" Modelo="7070" SubModelo="CX67HA00"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0006" FraccionArancelaria="8471410100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="120.000000" ValorDolares="120.0000">
+          <cce20:DescripcionesEspecificas Marca="Dell&amp;#xA;" Modelo="-" SubModelo="D10U003"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0007" FraccionArancelaria="8471410100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="120.000000" ValorDolares="120.0000">
+          <cce20:DescripcionesEspecificas Marca="Dell&amp;#xA;" Modelo="D011S" SubModelo="R-RMM-E2K-D11S004 96BLH63"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0008" FraccionArancelaria="8471410100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="120.000000" ValorDolares="120.0000">
+          <cce20:DescripcionesEspecificas Marca="Dell" Modelo="D03S&amp;#xA;" SubModelo="sin serie"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0009" FraccionArancelaria="8471410100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="120.000000" ValorDolares="120.0000">
+          <cce20:DescripcionesEspecificas Marca="Dell" Modelo="CBT44AV&amp;#xA;" SubModelo="sin serie"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0010" FraccionArancelaria="8471410100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="135.000000" ValorDolares="135.0000">
+          <cce20:DescripcionesEspecificas Marca="HP&amp;#xA;" Modelo="G5R58UT#ABA&amp;#xA;" SubModelo="MXL5322TNV&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0011" FraccionArancelaria="8528520299" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="35.000000" ValorDolares="35.0000">
+          <cce20:DescripcionesEspecificas Marca="ACER&amp;#xA;" Modelo="K273" SubModelo="MMTN7AA003311025C485SJ"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0028" FraccionArancelaria="8528520299" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="35.000000" ValorDolares="35.0000">
+          <cce20:DescripcionesEspecificas Marca="ACER" Modelo="K273&amp;#xA;" SubModelo="MMTN7AA003311022FD85SJ"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0029" FraccionArancelaria="8528520299" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="35.000000" ValorDolares="35.0000">
+          <cce20:DescripcionesEspecificas Marca="ACER" Modelo="K273&amp;#xA;" SubModelo="MMTN7AA003311025BB85SJ"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0030" FraccionArancelaria="8528520299" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="35.000000" ValorDolares="35.0000">
+          <cce20:DescripcionesEspecificas Marca="ACER" Modelo="K273&amp;#xA;" SubModelo="MMTN7AA003311022F685SJ"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0012" FraccionArancelaria="8528520299" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="45.000000" ValorDolares="45.0000">
+          <cce20:DescripcionesEspecificas Marca="HP" Modelo="27er" SubModelo="3CM61506RT"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0031" FraccionArancelaria="8528520299" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="45.000000" ValorDolares="45.0000">
+          <cce20:DescripcionesEspecificas Marca="HP" Modelo="HSTND-9621-A" SubModelo="CNC90113Y7"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0013" FraccionArancelaria="8528520299" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="45.000000" ValorDolares="45.0000">
+          <cce20:DescripcionesEspecificas Marca="DELL" Modelo="FTMK6K3" SubModelo="CN-02XG66-FCC00-1AR-EEAI-A04"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0032" FraccionArancelaria="8528520299" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="45.000000" ValorDolares="45.0000">
+          <cce20:DescripcionesEspecificas Marca="DELL" Modelo="FTPJ6K3" SubModelo="CN-02XG66-FCC00-1AR-EEGI-A04"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0014" FraccionArancelaria="8528520299" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="35.000000" ValorDolares="35.0000">
+          <cce20:DescripcionesEspecificas Marca="AOC" Modelo="I2757FH&amp;#xA;" SubModelo="8PLDB9A000297&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0001" FraccionArancelaria="8443310100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="81.000000" ValorDolares="81.0000">
+          <cce20:DescripcionesEspecificas Marca="BROTHER&amp;#xA;" Modelo="DCP-L2540DW&amp;#xA;" SubModelo="U63885E3N738938&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0002" FraccionArancelaria="8443329104" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="186.000000" ValorDolares="186.0000">
+          <cce20:DescripcionesEspecificas Marca="ZEBRA&amp;#xA;" Modelo="ZD421&amp;#xA;" SubModelo="D8N225102362&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0003" FraccionArancelaria="8443310100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="170.000000" ValorDolares="170.0000">
+          <cce20:DescripcionesEspecificas Marca="HP&amp;#xA;" Modelo="SHNGC-2101-01&amp;#xA;" SubModelo="VND3K03191&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0004" FraccionArancelaria="8443310100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="170.000000" ValorDolares="170.0000">
+          <cce20:DescripcionesEspecificas Marca="HP&amp;#xA;" Modelo="SHNGC-2101-01&amp;#xA;" SubModelo="WND3X00214&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0015" FraccionArancelaria="8521900500" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="120.000000" ValorDolares="120.0000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision" Modelo="DS-7632NI-K2&amp;#xA;" SubModelo="J96318072&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0019" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="79.200000" ValorDolares="79.2000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2945FWD&amp;#xA;" SubModelo="AG9180823"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0033" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="79.200000" ValorDolares="79.2000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2945FWD&amp;#xA;" SubModelo="AG9180886"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0034" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="79.200000" ValorDolares="79.2000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2945FWD&amp;#xA;" SubModelo="AG9180858"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0017" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K88635436"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0049" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4842152&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0050" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K88635440&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0051" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K88635385&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0052" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K88635530&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0053" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K67846665&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0054" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K67846863&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0055" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K67845941&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0056" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4841720&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0057" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K67846602&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0058" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K67846705&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0059" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K88635375&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0060" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4842078&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0061" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4841680&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0062" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K88635390&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0063" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4841677&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0064" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K67846861&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0065" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K67846579&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0066" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4841973&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0067" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4842359&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0068" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K67846752&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0069" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4841979&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0070" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4841923&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0071" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4841821&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0072" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4841685&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0073" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4841971&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0074" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K67846098&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0075" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4842070&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0076" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4842119&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0077" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4841936&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0078" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4841650&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0079" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4842118&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0080" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4841690&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0081" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4842089&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0082" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4842104&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0083" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K67846552&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0084" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4841872&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0085" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="AH4842055&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0086" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="46.800000" ValorDolares="46.8000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T43G2-4I&amp;#xA;" SubModelo="K88635421&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0020" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="87.600000" ValorDolares="87.6000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T45G0P-I&amp;#xA;" SubModelo="FK1761287"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0035" FraccionArancelaria="8525899903" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="87.600000" ValorDolares="87.6000">
+          <cce20:DescripcionesEspecificas Marca="Hikvision&amp;#xA;" Modelo="DS-2CD2T45G0P-I&amp;#xA;" SubModelo="FK1761298"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0021" FraccionArancelaria="8517621704" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="168.000000" ValorDolares="168.0000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie&amp;#xA;" Modelo="RG-ES218GC-P&amp;#xA;" SubModelo="CAR806200437C&amp;#xA;&amp;#xA;&amp;#xA;&amp;#xA;&quot;&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0045" FraccionArancelaria="8517621704" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="168.000000" ValorDolares="168.0000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie&amp;#xA;" Modelo="RG-ES218GC-P&amp;#xA;&quot;&amp;#xA;" SubModelo="CAR8062006189&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0046" FraccionArancelaria="8517621704" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="168.000000" ValorDolares="168.0000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie&amp;#xA;" Modelo="RG-ES218GC-P&amp;#xA;" SubModelo="CAR8062005260&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0047" FraccionArancelaria="8517621704" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="168.000000" ValorDolares="168.0000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie&amp;#xA;" Modelo="RG-ES218GC-P&amp;#xA;" SubModelo="CAR8062007401&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0048" FraccionArancelaria="8517621704" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="168.000000" ValorDolares="168.0000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie&amp;#xA;" Modelo="RG-ES218GC-P&amp;#xA;&quot;" SubModelo="CAR8062006202&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0025" FraccionArancelaria="8517621704" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="308.000000" ValorDolares="308.0000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie&amp;#xA;" Modelo="RG-NBS3200-24GT4XS-P&amp;#xA;" SubModelo="G1SP3B800408B&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0026" FraccionArancelaria="8517621704" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="500.000000" ValorDolares="500.0000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie&amp;#xA;" Modelo="RG-NBS3200-48GT4XS-P&amp;#xA;" SubModelo="G1RQ5SB005236&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0027" FraccionArancelaria="8517621704" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="147.000000" ValorDolares="147.0000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie&amp;#xA;" Modelo="RG-NBS3100-8GT2SFP-P&amp;#xA;" SubModelo="CAR60G9019765&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0022" FraccionArancelaria="8517710100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="121.200000" ValorDolares="121.2000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie&amp;#xA;" Modelo="RG-AP680(CD)&amp;#xA;" SubModelo="G1RU98G00265A"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0038" FraccionArancelaria="8517710100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="121.200000" ValorDolares="121.2000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie&amp;#xA;" Modelo="RG-AP680(CD)&amp;#xA;" SubModelo="G1RU98G002453&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0039" FraccionArancelaria="8517710100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="121.200000" ValorDolares="121.2000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie&amp;#xA;" Modelo="RG-AP680(CD)&amp;#xA;" SubModelo="G1RU88G065412&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0040" FraccionArancelaria="8517710100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="121.200000" ValorDolares="121.2000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie&amp;#xA;" Modelo="RG-AP680(CD)&amp;#xA;" SubModelo="G1RU98G002432&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0041" FraccionArancelaria="8517710100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="121.200000" ValorDolares="121.2000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie&amp;#xA;" Modelo="RG-AP680(CD)&amp;#xA;" SubModelo="G1RU88G064348&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0042" FraccionArancelaria="8517710100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="121.200000" ValorDolares="121.2000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie&amp;#xA;" Modelo="RG-AP680(CD)&amp;#xA;" SubModelo="G1RU98G008913&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0043" FraccionArancelaria="8517710100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="121.200000" ValorDolares="121.2000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie&amp;#xA;" Modelo="RG-AP680(CD)&amp;#xA;" SubModelo="G1RU98G002740&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0044" FraccionArancelaria="8517710100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="121.200000" ValorDolares="121.2000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie&amp;#xA;" Modelo="RG-AP680(CD)&amp;#xA;" SubModelo="G1RU88G06457A&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0023" FraccionArancelaria="8517710100" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="102.600000" ValorDolares="102.6000">
+          <cce20:DescripcionesEspecificas Marca="Ruijie" Modelo="RG-RAP2260(E)&amp;#xA;" SubModelo="G1RP60S00840C&amp;#xA;"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0024" FraccionArancelaria="8504401600" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="137.880000" ValorDolares="137.8800">
+          <cce20:DescripcionesEspecificas Marca="Cyberpower" Modelo="OR500LCDRM1Ua&amp;#xA;" SubModelo="GCBNS2000104"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0036" FraccionArancelaria="8504401600" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="137.880000" ValorDolares="137.8800">
+          <cce20:DescripcionesEspecificas Marca="CyberPower&amp;#xA;" Modelo="OR500LCDRM1Ua&amp;#xA;" SubModelo="GCBNS2000081"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+        <cce20:Mercancia NoIdentificacion="0300-0200-0037" FraccionArancelaria="8504401600" CantidadAduana="1.000" UnidadAduana="06" ValorUnitarioAduana="137.880000" ValorDolares="137.8800">
+          <cce20:DescripcionesEspecificas Marca="CyberPower&amp;#xA;" Modelo="OR500LCDRM1Ua&amp;#xA;" SubModelo="GCBNS2000092"></cce20:DescripcionesEspecificas>
+        </cce20:Mercancia>
+      </cce20:Mercancias>
+    </cce20:ComercioExterior>
+  </cfdi:Complemento>
+</cfdi:Comprobante>

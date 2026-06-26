@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:cartaporte31="http://www.sat.gob.mx/CartaPorte31" Version="4.0" Serie="A" Folio="2609" Fecha="2026-01-16T18:30:14" FormaPago="99" NoCertificado="00001000000518569737" SubTotal="17500.00" Moneda="MXN" Total="19600.00" TipoDeComprobante="I" Exportacion="01" MetodoPago="PPD" LugarExpedicion="31124" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/CartaPorte31 http://www.sat.gob.mx/sitio_internet/cfd/CartaPorte/CartaPorte31.xsd" Certificado="MIIF8zCCA9ugAwIBAgIUMDAwMDEwMDAwMDA1MTg1Njk3MzcwDQYJKoZIhvcNAQELBQAwggGEMSAwHgYDVQQDDBdBVVRPUklEQUQgQ0VSVElGSUNBRE9SQTEuMCwGA1UECgwlU0VSVklDSU8gREUgQURNSU5JU1RSQUNJT04gVFJJQlVUQVJJQTEaMBgGA1UECwwRU0FULUlFUyBBdXRob3JpdHkxKjAoBgkqhkiG9w0BCQEWG2NvbnRhY3RvLnRlY25pY29Ac2F0LmdvYi5teDEmMCQGA1UECQwdQVYuIEhJREFMR08gNzcsIENPTC4gR1VFUlJFUk8xDjAMBgNVBBEMBTA2MzAwMQswCQYDVQQGEwJNWDEZMBcGA1UECAwQQ0lVREFEIERFIE1FWElDTzETMBEGA1UEBwwKQ1VBVUhURU1PQzEVMBMGA1UELRMMU0FUOTcwNzAxTk4zMVwwWgYJKoZIhvcNAQkCE01yZXNwb25zYWJsZTogQURNSU5JU1RSQUNJT04gQ0VOVFJBTCBERSBTRVJWSUNJT1MgVFJJQlVUQVJJT1MgQUwgQ09OVFJJQlVZRU5URTAeFw0yMzAzMTkyMjU0MDhaFw0yNzAzMTkyMjU0MDhaMIHBMSEwHwYDVQQDExhMVVogTUFSSUEgU0FOQ0hFWiBDSEFDT04xITAfBgNVBCkTGExVWiBNQVJJQSBTQU5DSEVaIENIQUNPTjEhMB8GA1UEChMYTFVaIE1BUklBIFNBTkNIRVogQ0hBQ09OMRYwFAYDVQQtEw1TQUNMNjkwOTEwSU45MRswGQYDVQQFExJTQUNMNjkwOTEwTUNITkhaMDgxITAfBgNVBAsTGExVWiBNQVJJQSBTQU5DSEVaIENIQUNPTjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAIceIoTE83olUhHff/R87r8EXBTPPiaIpjP9GT9B9A+5woyKzWSsR8M4xoOKGi75znkfKlho7oEgNM0NdX8DdxvVn4Dg8n6IwqXzKQzwpEfg1ej/MeeJEWdWNhPNBI9H6ZV3bZzNr4kw7csyGq9R88iV9pKn8yzeU3SbYWctitDT9f+ydRaOM0Gbm4G2TISQaDBDJxd2HAQEWqy+tcAHfr3E8PRg1t5YRGxo8QR5xL7c1d7e+wRjKqDMCEDlXPu/jvY857dtLIqdBDOvYCR5XSNle9VyACQP1ctKp6RJ2cfxaDR/s0RnzFZ5LC+3Jw+sCDsaOJpBENnsgQDCISAjT60CAwEAAaMdMBswDAYDVR0TAQH/BAIwADALBgNVHQ8EBAMCBsAwDQYJKoZIhvcNAQELBQADggIBAHICHdVXjJgMbulJnPLpYA3/JcMMiVS089mp01kipIEzE/TAP+maAI+VcQempJf2vFz4EQ2qSHwkGZMDYd2MoX01Ba2AWiYxEojLkke8pGslGavGWXCVrIeeunV/Amdyb9blzC2aUYS5JDzOwXtDzhlLiKu9aSuU9mKVgWp4Uf3DRriSsmnXGo/vftdGJK25H/njST4uWrhuI2uKvkn0l/AJf05ttwibA5rB3w7klj+hYWtkJ4YkKOsW8M8nAweFeuyvPjsxLk4H+5puKgAn8qHbWI/0Vv6DOokiD5T7+3nASCikzG5EDKNpxdp08mR9/9Y5gRpNyyc8qERJPoStddQt4bTHESGzfqii3PkGiNSVfWeidfJF9ztAm/vwzV8ZCoxWBaQz0diuqis/PWEIwLzCJtH8WjerGoaiaM0qfU6YOCRzUa4E2GrIDMLMhsMg7CjkAsgiofdG02EtFeMPFOX78aSkJCNHao2gjU9KsXvT0KeuDv/idIjRndfm6+wAOl6fiNV/2+Yjg/t5jASOjwEbUyyLyMNVqc9lCc22NyNV3w8Y8iYyHp8GfQ2zB8Xpw7jSj6bJtenYuvmKTxdaYwgMDAY9zhuxkS0Ad8FC9tUCUf715ZK89ZbkMIwGpsIQ/Q/5Q3FOx8kNZov0bGo43c97jRF2N26z6p+M7JLSbJFD" Sello="dZHBiensDY4uD+fzmk7wzMVTGgntw+UtzaGytdGB2z/pSJXkrSbVxd2eu1hkI49W0PFL+oKqPg+4FET6fDeXcnPocXZ7c1O+v6QmrcppQMX+SsLXqNRK3cy2ObnasF593zEtUPg54T8q0EGJp2gbNKIyvBT7HOWQkSyyd8WJxWP3yrL6fYUpmczJOJPlHmFqJUM6GlqrzoI8toIKbV8+E4M+9dx3aWuTUAQfM3aDDpjeBzxbK/kG627k7ybSBhG0NLOTaE7TTtIyJov6eJnGTLGF1kwvw/xE7tB0p1UnjQd/fzgzLguu4SHUnazLUqgzE+nCAId7cIkakbnKvNJasQ==">
+  <cfdi:Emisor Nombre="LUZ MARIA SANCHEZ CHACON" Rfc="SACL690910IN9" RegimenFiscal="621" />
+  <cfdi:Receptor Rfc="VPO061123UW7" Nombre="empresa invalida 2" DomicilioFiscalReceptor="03810" RegimenFiscalReceptor="601" UsoCFDI="G03" />
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="78101802" NoIdentificacion="GEN001" Cantidad="1" ClaveUnidad="E48" Unidad="PZA" Descripcion="SERVICIIO DE FLETE TERRESTRE DE SOPA INSTANTANEA REEVA A FRANCISCO I. MADERO COAH" ValorUnitario="17500.00" Importe="17500.00" ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="17500.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="2800.00" />
+        </cfdi:Traslados>
+        <cfdi:Retenciones>
+          <cfdi:Retencion Base="17500.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.040000" Importe="700.00" />
+        </cfdi:Retenciones>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosRetenidos="700.00" TotalImpuestosTrasladados="2800.00">
+    <cfdi:Retenciones>
+      <cfdi:Retencion Impuesto="002" Importe="700.00" />
+    </cfdi:Retenciones>
+    <cfdi:Traslados>
+      <cfdi:Traslado Base="17500.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="2800.00" />
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+  <cfdi:Complemento>
+    <cartaporte31:CartaPorte Version="3.1" IdCCP="CCCC1D3D-530C-4302-B221-D012D51C5CA7" TranspInternac="No" TotalDistRec="467">
+      <cartaporte31:Ubicaciones>
+        <cartaporte31:Ubicacion TipoUbicacion="Origen" RFCRemitenteDestinatario="VPO061123UW7" NombreRemitenteDestinatario="VALUE POINT" FechaHoraSalidaLlegada="2026-01-16T13:00:00">
+          <cartaporte31:Domicilio Colonia="3681" Localidad="02" Municipio="019" Estado="CHH" Pais="MEX" CodigoPostal="31183" />
+        </cartaporte31:Ubicacion>
+        <cartaporte31:Ubicacion TipoUbicacion="Destino" RFCRemitenteDestinatario="GUSD920625HL2" NombreRemitenteDestinatario="CINTHIA MARRUFO" FechaHoraSalidaLlegada="2026-01-23T17:00:00" DistanciaRecorrida="467">
+          <cartaporte31:Domicilio Calle="FRANCISCO I. MADERO, COAH" Colonia="1033" Localidad="11" Municipio="035" Estado="COA" Pais="MEX" CodigoPostal="27000" />
+        </cartaporte31:Ubicacion>
+      </cartaporte31:Ubicaciones>
+      <cartaporte31:Mercancias PesoBrutoTotal="3936.000" UnidadPeso="KGM" NumTotalMercancias="1">
+        <cartaporte31:Mercancia BienesTransp="50191500" Descripcion="SOPA INSTANTANEA" Cantidad="2400" ClaveUnidad="H87" PesoEnKg="3936.000" />
+        <cartaporte31:Autotransporte PermSCT="TPAF01" NumPermisoSCT="0812SACL15082014230301003">
+          <cartaporte31:IdentificacionVehicular ConfigVehicular="C2R2" PesoBrutoVehicular="15000" PlacaVM="13BD3G" AnioModeloVM="2015" />
+          <cartaporte31:Seguros AseguraRespCivil="GENERAL DE. SEGUROS" PolizaRespCivil="221721327" />
+          <cartaporte31:Remolques>
+            <cartaporte31:Remolque SubTipoRem="CTR007" Placa="71UP2C" />
+          </cartaporte31:Remolques>
+        </cartaporte31:Autotransporte>
+      </cartaporte31:Mercancias>
+      <cartaporte31:FiguraTransporte>
+        <cartaporte31:TiposFigura TipoFigura="01" RFCFigura="PICJ741010L18" NumLicencia="LF00063722" NombreFigura="JAVIER ORLANDO PRIETO" />
+      </cartaporte31:FiguraTransporte>
+    </cartaporte31:CartaPorte>
+    <tfd:TimbreFiscalDigital xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd" Version="1.1" UUID="9b709f54-1b2d-4e13-9d23-62800277e979" FechaTimbrado="2026-01-16T18:30:14" RfcProvCertif="LSO1306189R5" SelloCFD="dZHBiensDY4uD+fzmk7wzMVTGgntw+UtzaGytdGB2z/pSJXkrSbVxd2eu1hkI49W0PFL+oKqPg+4FET6fDeXcnPocXZ7c1O+v6QmrcppQMX+SsLXqNRK3cy2ObnasF593zEtUPg54T8q0EGJp2gbNKIyvBT7HOWQkSyyd8WJxWP3yrL6fYUpmczJOJPlHmFqJUM6GlqrzoI8toIKbV8+E4M+9dx3aWuTUAQfM3aDDpjeBzxbK/kG627k7ybSBhG0NLOTaE7TTtIyJov6eJnGTLGF1kwvw/xE7tB0p1UnjQd/fzgzLguu4SHUnazLUqgzE+nCAId7cIkakbnKvNJasQ==" NoCertificadoSAT="00001000000719545303" SelloSAT="LRC44DH0hLm0VwpMT3izJA6zfHJ+rOmrOGAl42Syqs8UAB/2G8uW3s6ygN4LUamjilVQ8yAur4lGHtzHGuj7SZg0W+MdH7hsjDmyuEkxme4tMVqftgovwiHlXO++E26DPOFY5IVhCN8FYCi35EKbLsHZ8WgLCuewJl/r706W2zO06v3BxcmUkYzn/pXhJnlygwv1qviNNlgRzWq82JuYLPQGRnVJfRI4Penqm3LKAzHCdvoDEQfiPWNEGMIGZvagZEO5vIwivT7oG4SAyRhbRkUU+R9ci9JviR/MINzK0Mpo/gVsQRShp5bUQf6vvQzWnL7z6VJMMIDlH/IZMb48IQ==" xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+  </cfdi:Complemento>
+</cfdi:Comprobante>
