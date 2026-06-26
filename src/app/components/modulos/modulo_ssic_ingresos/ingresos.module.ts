@@ -30,10 +30,11 @@ import { ListaClientesIngresosComponent } from './catalogos/clientes/lista/lista
 import { AltaClientesIngresosComponent } from './catalogos/clientes/alta/altaclientesingresos.component';
 
 import { VentasMainComponent } from './ventas/ventas-main/ventas-main.component';
-import { ListaPedidosIngresosComponent } from './ventas/pedidos_lista/listapedidosingresos.component';
-import { AltaPedidosIngresosComponent } from './ventas/pedidos_alta/altapedidosingresos.component';
-import { AltaVentasIngresosComponent } from './ventas/alta/altaventasingresos.component';
-import { SeguimientoVentasComponent } from './ventas/seguimiento/seguimiento.component';
+import { ListaPedidosIngresosComponent } from './ventas/seguimiento_venta/venta_pedidos_lista/listapedidosingresos.component'; 
+import { AltaPedidosIngresosComponent } from './ventas/nuevo_registro_venta/venta_pedidos_alta/altapedidosingresos.component';
+import { AltaVentasIngresosComponent } from './ventas/nuevo_registro_venta/venta_orden_alta/venta_orden_alta.component';
+import { ListaGeneralVentasIngresosComponent } from './ventas/seguimiento_venta/venta_orden_lista_general/venta_orden_lista_general.component';
+import { SeguimientoVentasComponent } from './ventas/seguimiento_venta/seguimiento/seguimiento.component';
 
 import { ReportesIngresosComponent } from './reportes/reportes.component';
 
@@ -95,6 +96,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ListaPedidosIngresosComponent,
     AltaPedidosIngresosComponent,
     AltaVentasIngresosComponent,
+    ListaGeneralVentasIngresosComponent,
     SeguimientoVentasComponent,
 
     ReportesIngresosComponent,

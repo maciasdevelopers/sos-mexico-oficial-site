@@ -457,8 +457,8 @@ button.last:hover{color:#020a5e!important;color: white!important;border-radius: 
   padding: 10px;
 }
 
-.p-datatable-selectable-row{
-  background-color: blue!important;
+.p-datatable-tbody > tr.p-datatable-row-selected td{
+  background-color: #1976d2!important;
   color: white!important;
 }
 

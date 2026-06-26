@@ -1,11 +1,9 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Subject, Subscription, takeUntil } from 'rxjs';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { comprasModeloFContabilizacion } from '../../../../../../modelos/compras/compra/comprasModeloFContabilizacion';
 import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { ActFijosService } from '../../../../../../servicios/ssic/act-fijos.service';
-import { ActIntangiblesService } from '../../../../../../servicios/ssic/act-intangibles.service';
 import { MonedasService } from '../../../../../../servicios/monedas.service';
 import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
 import { ComprasServService } from '../../../../../../servicios/ssic/compras-serv.service';
@@ -17,6 +15,8 @@ import { MessageService } from 'primeng/api';
 import { cfdiTrasladoModelo } from '../../../../../../modelos/cfdiTrasladoModelo.';
 import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
 import numeral from 'numeral';
+import { NgForm } from '@angular/forms';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'egresos_compras_carga_cfdis_traslado',
@@ -89,23 +89,23 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
   indicadorComprasGeneral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoCompras: Date[] | undefined;
   loading = false;
-  selectedCompras!:any;
+  comprasSeleccionadas!:any;
   metaKey: boolean = true;
+
+  public carga_traslado_fecha_contabilizacion: string = '';
+  public carga_traslado_cfdi_observaciones: string = '';
+  @ViewChild('formCargaCFDITraslado') formCargaCFDITraslado!: NgForm;
 
   constructor(
     private sentinela: SentinelArkManager,
     private validator: ValidatorServService,
-    //private _actFijo: ActFijosService,
-    //private _intanServ: ActIntangiblesService,
     private _monedasServ: MonedasService,
     private _provServ: ProveedoresService,
     private cfdiServ: CFDIService,
-    private _comprServ: ComprasServService,
+    private compraServ: ComprasServService,
     private translate: TranslateService,
     private sessionContext: SessionContextService,
     private relInterna: ComunicacionInternaService,
-    //private _catImp: ImpuestosServService,
-    //private estabServ: EstablecimientosService,
     private cd: ChangeDetectorRef, 
     private primeAlerts: MessageService
   ) {
@@ -115,7 +115,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
     this.modeloTrasladoCFDI = new cfdiTrasladoModelo(
       //cfdi:Comprobante
       {},'','1.00','',2,'','','',
-      //dataCFDIRelacionados:any = [];
+      //dataCFDIRelacionados
       {},
       //cfdi:Comprobante//cfdi:Emisor
       {},[],'','',false,false,"No",0,"",0,"",false,
@@ -126,7 +126,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
       //impuestos //cfdi:Comprobante/cfdi:Impuestos
       0,[],0,[],
       //cfdi:Comprobante//cfdi:Complemento//t:TimbreFiscalDigital
-      //dataCFDIComplemento:any = [];
+      //dataCFDIComplemento
       {},{},'',''
     );
     //this.modelLote = new loteAngularModelo('','','','');
@@ -179,6 +179,12 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
     return key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
   }
 
+  select_fecha_contabilizacion(event: any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value);
+    this.carga_traslado_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
   async cargaXmlCompra(e: any, objeto: any): Promise<void> {
     const doc_xml = objeto.files[0];
 
@@ -202,7 +208,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
     this.modeloTrasladoCFDI = new cfdiTrasladoModelo(
       //cfdi:Comprobante
       {},'','1.00','',2,'','','',
-      //dataCFDIRelacionados:any = [];
+      //dataCFDIRelacionados
       {},
       //cfdi:Comprobante//cfdi:Emisor
       {},[],'','',false,false,"No",0,"",0,"",false,
@@ -213,7 +219,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
       //impuestos //cfdi:Comprobante/cfdi:Impuestos
       0,[],0,[],
       //cfdi:Comprobante//cfdi:Complemento//t:TimbreFiscalDigital
-      //dataCFDIComplemento:any = [];
+      //dataCFDIComplemento
       {},{},'',''
     );
   }
@@ -248,28 +254,42 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
       this.modeloTrasladoCFDI.dataCFDI_complemento_UUID = this.cfdiServ.obtenComplementoUUID(childNodes.getNodesByName("cfdi:Complemento")).toString();
       this.modeloTrasladoCFDI.dataCFDI_complemento_SelloCFD = this.cfdiServ.obtenComplementoSelloCFD(childNodes.getNodesByName("cfdi:Complemento")).toString();
 
-      const rfc_emp_user_receptor = this.sessionContext.empresa_data?.rfc_emp || "";
-      const company_emp_user_receptor = this.sessionContext.empresa_data?.company_name_large || "";
+      const rfcEmpresaLocal = (this.sessionContext.empresa_data?.rfc_emp || "").toLowerCase();
+      const nombreEmpresaLocal = this.sessionContext.empresa_data?.company_name_large || "";
+      const esTraslado = this.modeloTrasladoCFDI.dataCFDI_comprobante_TipoComprobante === 'T';
+      
+      // 2. Validación flexible de RFC para operaciones de Traslado
+      const rfcEmisorXml = this.modeloTrasladoCFDI.dataCFDI_emisor_Rfc.toLowerCase();
+      const rfcReceptorXml = this.modeloTrasladoCFDI.dataCFDI_receptor_Rfc.toLowerCase();
+      
+      // Si es traslado, permitimos que nuestra empresa sea emisor OR receptor. 
+      // Si no es ninguno de los dos, se activa el flujo de resguardo/terceros (puedes flexibilizarlo aún más aquí si lo requieres).
+      const esRfcValido = esTraslado 
+        ? (rfcEmpresaLocal === rfcEmisorXml || rfcEmpresaLocal === rfcReceptorXml || rfcReceptorXml.includes('xaxx010101'))
+        : (rfcEmpresaLocal === rfcReceptorXml);
 
-      const valida_cion_emisor_rfc = rfc_emp_user_receptor.toLowerCase() === this.modeloTrasladoCFDI.dataCFDI_receptor_Rfc.toLowerCase();
-      if (!valida_cion_emisor_rfc) {
-        this.disparaErrorLocal(objeto, 'El rfc del receptor no coincide con el rfc de ' + company_emp_user_receptor + '.');
+      if (!esRfcValido) {
+        this.disparaErrorLocal(objeto, `El RFC del XML no corresponde a las operaciones autorizadas para ${nombreEmpresaLocal}.`);
         return;
       }
 
-      const generales_cfdi_validacion = this.modeloTrasladoCFDI.dataCFDI_complemento_UUID && this.modeloTrasladoCFDI.dataCFDI_emisor_Rfc && this.modeloTrasladoCFDI.dataCFDI_receptor_Rfc && this.modeloTrasladoCFDI.dataCFDI_comprobante_Total;
+      const generales_cfdi_validacion = this.modeloTrasladoCFDI.dataCFDI_complemento_UUID && 
+                                        this.modeloTrasladoCFDI.dataCFDI_emisor_Rfc && 
+                                        this.modeloTrasladoCFDI.dataCFDI_receptor_Rfc && 
+                                        this.modeloTrasladoCFDI.dataCFDI_comprobante_Total;
+
       if (!generales_cfdi_validacion) {
-        this.disparaErrorLocal(objeto, 'Faltan datos para validar el CFDI en el SAT1.');
+        this.disparaErrorLocal(objeto, 'Faltan datos requeridos (UUID/RFCs) para validar el CFDI ante el SAT.');
         return;
       }
-      const total = parseFloat(this.modeloTrasladoCFDI.dataCFDI_comprobante_Total).toFixed(6);
+      const total = parseFloat(this.modeloTrasladoCFDI.dataCFDI_comprobante_Total || '0').toFixed(6);
 
-      this.revisa_emisor_proveedor_registrado();
+      //this.revisa_emisor_proveedor_registrado();
 
       this.cfdiServ.validaEstadoCFDICompras(this.modeloTrasladoCFDI.dataCFDI_complemento_UUID, this.modeloTrasladoCFDI.dataCFDI_emisor_Rfc, this.modeloTrasladoCFDI.dataCFDI_receptor_Rfc, total).subscribe(
         response => {
           console.log(response);
-          const valida_resp_estado = response.status == 'success' && response.estado == 'Vigente' && this.modeloTrasladoCFDI.dataCFDI_comprobante_TipoComprobante == "T";
+          const valida_resp_estado = response.status == 'success' && response.estado == 'Cancelado'/*Vigente*/ && this.modeloTrasladoCFDI.dataCFDI_comprobante_TipoComprobante == "T";
           if (!valida_resp_estado) {
             this.disparaErrorLocal(objeto, 'Faltan datos para validar el CFDI en el SAT.');
             return;
@@ -375,7 +395,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
   }
 
   listar_articulos_proveedor(token_cat_proveedores: any) {
-    this._comprServ.listaProdServComprasProv(token_cat_proveedores).subscribe(
+    this.compraServ.listaProdServComprasProv(token_cat_proveedores).subscribe(
       response => {
         if (response.status == 'success') {
           //this.productosVincLista = response.listaArticulos;
@@ -1258,7 +1278,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
       }
     }
  
-    this._comprServ.listaGeneralCompras(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+    this.compraServ.listaGeneralCompras(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
       next: (response) => this.procesarRespuesta(response),
       error: (err) => this.manejarError(err)
     });
@@ -1278,6 +1298,77 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
     this.loading = false;
     console.error('Error al cargar compras:', error);
     this.arrayComprasGeneral = [];
+  }
+
+  keyupObservacionCargaCFDI(event: any) {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    this.carga_traslado_cfdi_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get habilitaBtnRegistro(): Boolean {
+    const valida_fecha_cont = this.carga_traslado_fecha_contabilizacion != "" && this.validator.filtroFecha(this.carga_traslado_fecha_contabilizacion);
+    const valida_observ = this.carga_traslado_cfdi_observaciones != "" && this.validator.filtroAlfaNumerico(this.carga_traslado_cfdi_observaciones) && this.carga_traslado_cfdi_observaciones.length >= 4;
+    const validacion = valida_fecha_cont && this.imagenEvidenciaXml && this.imagenEvidenciaPdf && this.imagenEvidenciaVerificacion && this.comprasSeleccionadas.length > 0 && valida_observ;
+    return validacion;
+  }
+
+  onSaveCFDITraslado(form: NgForm): void {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.view_form_traslado_cfdi = false;
+        this.compraServ.registraCargaCFDITraslado(
+          this.carga_traslado_fecha_contabilizacion,
+          this.imagenEvidenciaXml,
+          this.imagenEvidenciaPdf,
+          this.imagenEvidenciaVerificacion,
+          this.modeloTrasladoCFDI,
+          this.comprasSeleccionadas,
+          this.carga_traslado_cfdi_observaciones
+        ).subscribe(
+            response => {
+              let translate_response = this.translate.instant(response.message);
+              if (response.status == 'success') {
+                setTimeout(function () {
+                  Swal.fire({
+                    position: 'center',
+                    icon: 'success',
+                    title: translate_response,
+                    showConfirmButton: false,
+                    timer: 3000
+                  })
+                }, 1000);
+                this.view_form_traslado_cfdi = false;
+                this.relInterna.mensajePagoRealizado("carga_traslado_realizada");
+                form.reset();
+                form.resetForm();
+                this.formCargaCFDITraslado.resetForm();
+              }
+              if (response.status == 'error') {
+                Swal.fire({
+                  position: 'top-end',
+                  icon: 'warning',
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }
+            },
+            error => {
+              //console.log(error);
+            }
+          );
+      }
+    });
   }
 
   ngOnDestroy(): void {

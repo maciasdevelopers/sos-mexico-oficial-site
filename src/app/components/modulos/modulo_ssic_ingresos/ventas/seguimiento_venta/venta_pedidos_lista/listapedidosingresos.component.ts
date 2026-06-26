@@ -1,27 +1,54 @@
-import { Component, OnInit, ViewChild, ElementRef, Renderer2} from '@angular/core';
-import { global } from 'src/app/components/configServices/global';
-import { InterfMonedas } from 'src/app/components/interfaces/interf-monedas';
-import { MonedasService } from 'src/app/components/configServices/monedas.service';
-import { VentasServService } from 'src/app/components/configServices/ventas-serv.service';
-import { Usuarios } from 'src/app/modelos/usuarios';
-import { MatIzeServiceService } from 'src/app/components/configServices/mat-ize-service.service';
-import { UbicacionServService } from 'src/app/components/configServices/ubicacion-serv.service';
-import { CajaServService } from 'src/app/components/configServices/caja-serv.service'; 
-import { ValidatorServService } from 'src/app/components/configServices/validator-serv.service'; 
-import { ClientesServService } from 'src/app/components/configServices/clientes-serv.service';
-import { BancosServService } from 'src/app/components/configServices/bancos-serv.service';
-import { NumeralPipe } from 'ngx-numeral';
+import { Component, OnInit, ViewChild, ElementRef, Renderer2, Input } from '@angular/core';
+import { global } from '../../../../../../servicios/global_ssic';
+import { InterfMonedas } from '../../../../../../interfaces/interf-monedas';
+import { MonedasService } from '../../../../../../servicios/monedas.service';
+import { VentasServService } from '../../../../../../servicios/ssic/ventas-serv.service';
+import { Usuarios } from '../../../../../../modelos/Usuarios';
+import { UbicacionServService } from '../../../../../../servicios/ssic/ubicacion-serv.service';
+import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ClientesService } from '../../../../../../servicios/ssic/clientes.service';
+import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
+import numeral from 'numeral';
 import Swal from 'sweetalert2';
-import { position } from 'html2canvas/dist/types/css/property-descriptors/position';
+import { TranslateService } from '@ngx-translate/core';
 //import * as JSpdf from 'jspdf';
-//import html2canvas from 'html2canvas';
 
 @Component({
   selector: 'app-interno-ingresos-ventas',
-  templateUrl: './ventas.component.html',
-  styleUrls: ['../../principal/principal.component.css','../ingresos.css','./ventas.component.css'],
+  templateUrl: './listapedidosingresos.component.html',
+  standalone:false,
+  styleUrls: [
+    '../../../../../../styles/listas_ps.css',
+    '../../../../../../styles/datatable.css',
+    '../../../../../../styles/dropdown.css',
+    '../../../../../../styles/tabs.css',
+    '../../../../../../styles/input_group.css',
+    '../../../../../../styles/file_input.css',
+    '../../../../../../styles/buttons.css',
+    '../../../../../../styles/modals.css',
+    '../../../../../../styles/cabecera.css',
+    '../../../../../../styles/cards.css',
+    '../../../../../../styles/clientes.css',
+    '../../../../../../styles/collapsible.css',
+    '../../../../../../styles/row.css',
+    '../../../../../../styles/encabezados.css',
+    '../../../../../../styles/buscador.css',
+    '../../../../../../styles/radioButtons.css',
+    '../../../../../../styles/paginador.css',
+    '../../../../../../styles/landing.css',
+    '../../../ingresos.css',
+    './listapedidosingresos.component.css'],
 })
-export class VentasComponent implements OnInit {
+export class ListaPedidosIngresosComponent implements OnInit {
+   @Input() getlistaPedido:boolean = false;
+   @Input() getformPedido:boolean = false;
+   @Input() getformDataVentas:boolean = false;
+   @Input() getformAltaVenta:boolean = false;
+   @Input() getlistaDevol:boolean = false;
+   @Input() getformDevol:boolean = false;
+   @Input() getlistaSeg:boolean = false;
+   @Input() getformSeg:boolean = false;
   arrayMonedasVent: InterfMonedas[] = [];
   arrayDesgloseVenta:any = [];
   arrayvClientes:any = [];
@@ -37,14 +64,14 @@ export class VentasComponent implements OnInit {
   datosCaja:any = [];
   datosCajaAlmacenDir:any = [];
   listaBancosVent:any = [];
-  
+
   arrayFormaPago:any = [];
   arrayEfectVent:any = [];
   arrayCheque:any = [];
   arrayValDesp:any = [];
   listFpagoCheque:any = [];
   listFpagoValeDesp:any = [];
-  
+
   public txtFolioClientV:string;
   public txtHiddenclienteToken:string;
   public txtNombreClientV:string;
@@ -71,7 +98,7 @@ export class VentasComponent implements OnInit {
   arrayLatLong:any = [];
   public latude:string;
   public longude:string;
-  
+
   @ViewChild('vpgeneral') vpgeneral: ElementRef = {} as ElementRef;
   @ViewChild('divAltaVenta') divAltaVenta: ElementRef = {} as ElementRef;
   @ViewChild('divTipoUsuario') divTipoUsuario: ElementRef = {} as ElementRef;
@@ -89,16 +116,17 @@ export class VentasComponent implements OnInit {
   public newFolioVenta:string;
   public usuario: Usuarios;
   public isDisabled: boolean;
-  constructor(private renderer:Renderer2,
-    public monedasServ:MonedasService,
-    public _ventServ: VentasServService,
-    public matIzeServ: MatIzeServiceService,
-    public ubicaServ: UbicacionServService,
-    public _cajServ: CajaServService,
-    public bancos:BancosServService,
-    public validator:ValidatorServService,
-    public _clientServ: ClientesServService) { 
-
+  constructor(
+    private renderer:Renderer2,
+    private monedasServ:MonedasService,
+    private _ventServ: VentasServService,
+    private ubicaServ: UbicacionServService,
+    private _cajServ: CajaServService,
+    private bancos:BancosServService,
+    private validator:ValidatorServService,
+    private translate:TranslateService,
+    private _clientServ: ClientesService) {
+    this.translate.setDefaultLang('en');
     this.txtHiddenclienteToken = '---';
     this.txtFolioClientV = '---';
     this.txtNombreClientV = '---';
@@ -108,7 +136,7 @@ export class VentasComponent implements OnInit {
     this.txtTipoCambioClientV = '$1.00';
 
     this.newFolioVenta = '';
-    this.usuario = new Usuarios(1,'','','','','','','',1,1,'','');
+    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.isDisabled = false;
     this.txtsubtotalVenta = '$0.00';
     this.txttotalDescuentoVenta = '$0.00';
@@ -119,7 +147,7 @@ export class VentasComponent implements OnInit {
     this.txtotrosImpuFed = '$0.00';
     this.txtotrosImpuLocal = '$0.00';
     this.txttotal = '$0.00';
-    this.listFpagoCheque[0] = '1'; 
+    this.listFpagoCheque[0] = '1';
     this.listFpagoValeDesp[0] = '1';
     this.latude = '';
     this.longude = '';
@@ -135,26 +163,28 @@ export class VentasComponent implements OnInit {
 
   ngOnInit(): void {
     //this.geolocalizar();
-    $('.tooltipped').tooltip();
+    this.cargaMenuVentas();
+    setInterval(this.cargaMenuVentas.bind(this),5000);
+    //$('.tooltipped').tooltip();
     let elems = document.querySelectorAll('.tooltipped');
-    let instances = M.Tooltip.init(elems, global.options);
+    //let instances = M.Tooltip.init(elems, global.options);
 
     this.monedasServ.getMonedas().subscribe((data:InterfMonedas[]) => {
       this.arrayMonedasVent = data;
     })
 
-    this._clientServ.listaclientes(this.usuario).subscribe(
+    this._clientServ.catalogoClientesGeneral('all_partidas','','').subscribe(
       response => {
         if (response.status == 'success') {
           this.arrayvClientes = response.clientes;
         }
-      }, 
+      },
       error => {
         console.log(error);
       }
     );
 
-    this._ventServ.folioNewVenta(this.usuario).subscribe(
+    this._ventServ.folioNewVenta().subscribe(
       response => {
         if (response.status == 'success') {
           this.newFolioVenta = response.folioNV;
@@ -165,13 +195,11 @@ export class VentasComponent implements OnInit {
       }
     )
 
-    this._ventServ.listaArticulos(this.usuario).subscribe(
+    this._ventServ.listaArticulos().subscribe(
       response => {
         if (response.status == 'success') {
           this.arrayListaPVentas = response.listaArticulos;
-          this.matIzeServ.cargaModal();
-          this.matIzeServ.cargaSelect();
-          $('.tooltipped').tooltip();
+          //$('.tooltipped').tooltip();
         }
       },
       error => {
@@ -183,7 +211,7 @@ export class VentasComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           this.datosCaja = response.caja;
-          this.datosCajaAlmacenDir = response.caja[0].token_direccion;
+          this.datosCajaAlmacenDir = response.caja[0].token_almacen;
           this.responsableEntrega = response.caja[0].pers_token;
         }
       },
@@ -197,11 +225,15 @@ export class VentasComponent implements OnInit {
          if (response.status == 'success') {
            this.listaBancosVent = response.banco;
         }
-      }, 
+      },
       error => {
         console.log(error);
       }
     )
+  }
+
+  cargaMenuVentas(){
+    
   }
 
   geolocalizar(){
@@ -211,7 +243,7 @@ export class VentasComponent implements OnInit {
       enableHighAccuracy:true,
       timeout:100,
       maximumAge:0,
-    } 
+    }
 
     const success = (position:any) => {
       //this.latude = position.coords.latitude;
@@ -239,13 +271,14 @@ export class VentasComponent implements OnInit {
 
   btnVentaPubGeneral(){
     Swal.fire({
-      title: "Alerta",
+      title: this.translate.instant("swal_attenc"),
       text: "¿Desea seleccionar venta para público general?",
       icon: 'warning',
       confirmButtonColor: '#388E3C',
       confirmButtonText: 'aceptar',
       showCancelButton: true,
       cancelButtonColor: '#D32F2F',
+        cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
         this.renderer.removeClass(this.divAltaVenta.nativeElement,"noneView");
@@ -259,13 +292,14 @@ export class VentasComponent implements OnInit {
 
   selectCliente(event:any){
     Swal.fire({
-      title: "Alerta",
+      title: this.translate.instant("swal_attenc"),
       text: "¿Desea seleccionar venta para este cliente?",
       icon: 'warning',
       confirmButtonColor: '#388E3C',
       confirmButtonText: 'aceptar',
       showCancelButton: true,
       cancelButtonColor: '#D32F2F',
+        cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
         let trIndex = $(event).parents('td').parent('tr');
@@ -279,7 +313,7 @@ export class VentasComponent implements OnInit {
         this.txtRfcClientV = tdRfcClient;
         let tdListaPrecClient:any = $(trIndex).find('td').eq(4).html();
         this.txtListaPrecV = tdListaPrecClient;
-        $("#modalVentaclientList").modal('close');
+        //$("#modalVentaclientList").modal('close');
         this.renderer.removeClass(this.divAltaVenta.nativeElement,"noneView");
         this.renderer.addClass(this.divTipoUsuario.nativeElement,"noneView");
       } else {
@@ -310,11 +344,11 @@ export class VentasComponent implements OnInit {
             this.operacionVentaPartida(event);
           } else {
             event.classList.add("error");
-          } 
+          }
         }
     } else {
         event.classList.add("error");
-    } 
+    }
   }
 
   checkDescuentoInp(event:any){
@@ -325,13 +359,14 @@ export class VentasComponent implements OnInit {
     //arrayTokenDescuento = tdTokenDescuentoP1.val();
     //console.log(arrayTokenDescuento[0]);
     Swal.fire({
-      title: "Alerta",
+      title: this.translate.instant("swal_attenc"),
       text: "¿Desea agregar este descuento?",
       icon: 'warning',
       confirmButtonColor: '#388E3C',
       confirmButtonText: 'si, agregar',
       showCancelButton: true,
       cancelButtonColor: '#D32F2F',
+        cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
         this.operacionVentaPartida(event);
@@ -388,10 +423,10 @@ export class VentasComponent implements OnInit {
                     descuento = parseFloat(valorDesc) / 100;
                     descuento = parseFloat(subTotal) * parseFloat(descuento);
                 }
-        
+
                 totalDescuentosPartidav = totalDescuentosPartidav + descuento;
                 //alert(totalDescuentosPartidav);
-                let nuDesc = new NumeralPipe(descuento);
+                let nuDesc = numeral(descuento);
                 txtTotalDescuento.html(nuDesc.format('$0,0.00'));
                 importeDescuento.html(nuDesc.format('$0,0.00'));
                 this.arrayTokenDescuento[0] = tdInput.val();
@@ -426,7 +461,7 @@ export class VentasComponent implements OnInit {
                     }
                     totalDescuentosPartidav = parseFloat(totalDescuentosPartidav) + parseFloat(descuento);
                     //alert("totalDescuentosPartidav1 "+totalDescuentosPartidav);
-                    let nuDesc = new NumeralPipe(descuento);
+                    let nuDesc = numeral(descuento);
                     txtTotalDescuento.html(nuDesc.format('$0,0.00'));
                     importeDescuento.html(nuDesc.format('$0,0.00'));
                   }
@@ -446,7 +481,7 @@ export class VentasComponent implements OnInit {
                     }
                     totalDescuentosPartidav = parseFloat(totalDescuentosPartidav) + parseFloat(descuento);
                     //alert("totalDescuentosPartidav2 "+totalDescuentosPartidav);
-                    let nuDesc = new NumeralPipe(totalDescuentosPartidav);
+                    let nuDesc = numeral(totalDescuentosPartidav);
                     txtTotalDescuento.html(nuDesc.format('$0,0.00'));
                     importeDescuento.html(nuDesc.format('$0,0.00'));
                   }
@@ -460,14 +495,14 @@ export class VentasComponent implements OnInit {
 
     //Promociones
       let totalPromocionesPartidav:any = 0;
-      
-    
+
+
     //Resultados de operaciones (descuentos,promociones e impuestos)
       let conteoPartida:any = 0;
       subTotal = subTotal - parseFloat(totalDescuentosPartidav);
       subTotal = subTotal - parseFloat(totalPromocionesPartidav);
       subTotal = subTotal.toFixed(2);
-      conteoPartida = new NumeralPipe(subTotal);
+      conteoPartida = numeral(subTotal);
       importePartida.html(conteoPartida.format('$0,0.00'));
   }
 
@@ -486,13 +521,13 @@ export class VentasComponent implements OnInit {
       } else {
         valdescuento = txtTotalDescuento;
       }
-    
+
     //importe total de promocion
       let valpromocion:any = '$0.00';
-    
+
     //importe de partida
       let importePartida:any = $(event).parents("#trDataVentas").find(".tdImportePartida").html();
-      
+
       let btnselectArtuloSell:any = $(event).parents("#trDataVentas").find("a.btnselectArtuloSell");
 
     //recorrer array de articulos
@@ -503,13 +538,13 @@ export class VentasComponent implements OnInit {
         //comoarar identificadoes
         if (this.arrayListaPVentas[i1]['identificador'] == 'Producto') {
           let txtExistenciaKardex:any = $(event).parents("#trDataVentas").find(".txtExistenciaKardex").html();
-          //alert('$0.00 '+txtExistenciaKardex); validar arrays de serie lote y pedimento 
+          //alert('$0.00 '+txtExistenciaKardex); validar arrays de serie lote y pedimento
           if (this.arrayListaPVentas[i1]['arraySerieLoteImport']['serie'].length != 0 ||
             this.arrayListaPVentas[i1]['arraySerieLoteImport']['lote'].length != 0 ||
             this.arrayListaPVentas[i1]['arraySerieLoteImport']['pedimento'].length != 0) {
 
-            let selectLotSerAdu:any = $(event).parents("#trDataVentas").find('#tdModalexistKardex input[name="selectLotSerAdu"]:checked'); 
-  
+            let selectLotSerAdu:any = $(event).parents("#trDataVentas").find('#tdModalexistKardex input[name="selectLotSerAdu"]:checked');
+
             if (selectLotSerAdu.length != 0) {
               let arrayselectLotSerAdu = [];
               let cantSelection:any = 0;
@@ -529,9 +564,7 @@ export class VentasComponent implements OnInit {
                       this.renderer.removeClass(this.divOperProdServ.nativeElement,"noneView");
                       this.arrayDesgloseVenta[this.arrayDesgloseVenta.length] = response.listaArticulos[0];
                       console.log(this.arrayDesgloseVenta);
-                      this.matIzeServ.cargaModal();
-                      this.matIzeServ.cargaSelect();
-                      $('.tooltipped').tooltip();
+                      //$('.tooltipped').tooltip();
                       this.sumaImporteFunct();
                       this.renderer.removeClass(this.divFormPagoGnral.nativeElement,"noneView");
                       this.renderer.removeClass(this.divLugarEntrega.nativeElement,"noneView");
@@ -558,9 +591,7 @@ export class VentasComponent implements OnInit {
                     this.renderer.removeClass(this.divOperProdServ.nativeElement,"noneView");
                     this.arrayDesgloseVenta[this.arrayDesgloseVenta.length] = response.listaArticulos[0];
                     console.log(this.arrayDesgloseVenta);
-                    this.matIzeServ.cargaModal();
-                    this.matIzeServ.cargaSelect();
-                    $('.tooltipped').tooltip();
+                    //$('.tooltipped').tooltip();
                     this.sumaImporteFunct();
                     this.renderer.removeClass(this.divFormPagoGnral.nativeElement,"noneView");
                     this.renderer.removeClass(this.divLugarEntrega.nativeElement,"noneView");
@@ -572,7 +603,7 @@ export class VentasComponent implements OnInit {
               )
             } else {
               infoSerieLoteImport.addClass("btnError");
-        
+
             }
           }
         } else {
@@ -583,9 +614,7 @@ export class VentasComponent implements OnInit {
                 this.renderer.removeClass(this.divOperProdServ.nativeElement,"noneView");
                 this.arrayDesgloseVenta[this.arrayDesgloseVenta.length] = response.listaArticulos[0];
                 console.log(this.arrayDesgloseVenta);
-                this.matIzeServ.cargaModal();
-                this.matIzeServ.cargaSelect();
-                $('.tooltipped').tooltip();
+                //$('.tooltipped').tooltip();
                 this.sumaImporteFunct();
                 this.renderer.removeClass(this.divFormPagoGnral.nativeElement,"noneView");
               }
@@ -601,7 +630,7 @@ export class VentasComponent implements OnInit {
 
   eliminaArticulo(event:any){
     let tokenarticulo:any = $(event).parent("td").parent("tr").find("td").eq(0).html();
-    for (let i = 0; i < this.arrayDesgloseVenta.length; i++) {  
+    for (let i = 0; i < this.arrayDesgloseVenta.length; i++) {
       if (this.arrayDesgloseVenta[i]['token_articulo'] == tokenarticulo) {
         this.arrayDesgloseVenta.splice(i,1);
         //alert(tokenarticulo);
@@ -616,7 +645,7 @@ export class VentasComponent implements OnInit {
 
   sumaImporteFunct(){
     //alert("holaaaaaasumaImporteFunct")
-    let sumaSubtotal:any = 0; 
+    let sumaSubtotal:any = 0;
     let sumaDescuento:any = 0;
     let sumaIva:any = 0;
     let sumaIsRetenido:any = 0;
@@ -631,7 +660,7 @@ export class VentasComponent implements OnInit {
       let descuentoVenta = this.arrayDesgloseVenta[i]['paramDescuento'];
       let promocionVenta = this.arrayDesgloseVenta[i]['totalPromociones'];
       let impuestoRetVenta = this.arrayDesgloseVenta[i]['totalImpretenido'];
-      let impuestoTrasVenta = this.arrayDesgloseVenta[i]['totalImptrasladado'];  
+      let impuestoTrasVenta = this.arrayDesgloseVenta[i]['totalImptrasladado'];
 
       let valorIva = this.arrayDesgloseVenta[i]['clasificacionImpIva'];//$(this).find("td.impIva").html();
       let valorIsRet = this.arrayDesgloseVenta[i]['clasificacionImpIsRet'];//$(this).find("td.impIsRet").html();
@@ -669,172 +698,178 @@ export class VentasComponent implements OnInit {
 
         var valOtroImpLoc = valorOtroImpLoc.replace(",","");
         sumatrosImpuLocal = parseFloat(sumatrosImpuLocal) + parseFloat(valOtroImpLoc);
-        
-        subImporte = parseFloat(sumaSubtotal) - parseFloat(sumaDescuento) + parseFloat(sumaIva) - parseFloat(sumaIsRetenido) - parseFloat(sumaIvaRetenido);   
+
+        subImporte = parseFloat(sumaSubtotal) - parseFloat(sumaDescuento) + parseFloat(sumaIva) - parseFloat(sumaIsRetenido) - parseFloat(sumaIvaRetenido);
 
     }
 
-    var nutot = new NumeralPipe(sumaSubtotal);
+    var nutot = numeral(sumaSubtotal);
     sumaSubtotal = nutot.format('$0,0.00');
     this.txtsubtotalVenta = sumaSubtotal;
 
-    var nutot = new NumeralPipe(sumaDescuento);
+    var nutot = numeral(sumaDescuento);
     sumaDescuento = nutot.format('$0,0.00');
     this.txttotalDescuentoVenta = sumaDescuento;
 
-    var nutot = new NumeralPipe(sumaIva);
+    var nutot = numeral(sumaIva);
     sumaIva = nutot.format('$0,0.00');
     this.txtiva = sumaIva;
 
-    var nutot = new NumeralPipe(sumaIsRetenido);
+    var nutot = numeral(sumaIsRetenido);
     sumaIsRetenido = nutot.format('$0,0.00');
     this.txtisRetenido = sumaIsRetenido;
 
-    var nutot = new NumeralPipe(sumaIvaRetenido);
+    var nutot = numeral(sumaIvaRetenido);
     sumaIvaRetenido = nutot.format('$0,0.00');
     this.txtivaRetenido = sumaIvaRetenido;
 
-    var nutot = new NumeralPipe(sumaIeps);
+    var nutot = numeral(sumaIeps);
     sumaIeps = nutot.format('$0,0.00');
     this.txtieps = sumaIeps;
 
-    var nutot = new NumeralPipe(sumaOtrosImpuFed);
+    var nutot = numeral(sumaOtrosImpuFed);
     sumaOtrosImpuFed = nutot.format('$0,0.00');
     this.txtotrosImpuFed = sumaOtrosImpuFed;
 
-    var nutot = new NumeralPipe(sumatrosImpuLocal);
+    var nutot = numeral(sumatrosImpuLocal);
     sumatrosImpuLocal = nutot.format('$0,0.00');
     this.txtotrosImpuLocal = sumatrosImpuLocal;
 
-    var nutot = new NumeralPipe(subImporte);
+    var nutot = numeral(subImporte);
     subImporte = nutot.format('$0,0.00');
     this.txttotal = subImporte;
   }
 
   abreFormaPagoChequeFrom(event:any){
     Swal.fire({
-      title: "Alerta",
+      title: this.translate.instant("swal_attenc"),
       text: "¿Desea habilitar la forma de pago con cheque?",
       icon: 'warning',
       confirmButtonColor: '#388E3C',
       confirmButtonText: 'si, agregar',
       //showCancelButton: true,
       cancelButtonColor: '#D32F2F',
+        cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.renderer.removeClass(this.divPagoChque.nativeElement,"noneView"); 
-      } 
+        this.renderer.removeClass(this.divPagoChque.nativeElement,"noneView");
+      }
     });
   }
 
   abreFormaPagoValeDespFrom(event:any){
     Swal.fire({
-      title: "Alerta",
+      title: this.translate.instant("swal_attenc"),
       text: "¿Desea habilitar la forma de pago con vales de despensa?",
       icon: 'warning',
       confirmButtonColor: '#388E3C',
       confirmButtonText: 'si, agregar',
       //showCancelButton: true,
       cancelButtonColor: '#D32F2F',
+        cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.renderer.removeClass(this.divPagoValeDespensa.nativeElement,"noneView"); 
-      } 
+        this.renderer.removeClass(this.divPagoValeDespensa.nativeElement,"noneView");
+      }
     });
   }
 
   btnDeletePagoCheque(event:any){
     let divIndex = $(event).parent("a").parent("div").parent("div");
     Swal.fire({
-      title: "Alerta",
+      title: this.translate.instant("swal_attenc"),
       text: "¿Desea eliminar este apartado para pago con cheques?",
       icon: 'warning',
       confirmButtonColor: '#388E3C',
       confirmButtonText: 'si, agregar',
       //showCancelButton: true,
       cancelButtonColor: '#D32F2F',
+        cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
         this.listFpagoCheque.splice(divIndex.index(),1);
         divIndex.remove();
         this. sumaFormasPago();
-      } 
+      }
     });
   }
 
   btnAddPagoCheque(event:any){
     Swal.fire({
-      title: "Alerta",
+      title: this.translate.instant("swal_attenc"),
       text: "¿Desea habilitar otro apartado para pago con cheques?",
       icon: 'warning',
       confirmButtonColor: '#388E3C',
       confirmButtonText: 'si, agregar',
       //showCancelButton: true,
       cancelButtonColor: '#D32F2F',
+        cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
         this.listFpagoCheque.push(this.listFpagoCheque.length+1);
         console.log("this.listFpagoCheque "+this.listFpagoCheque);
-      } 
+      }
     });
   }
 
   btnDeletePagoValeDesp(event:any){
     let divIndex = $(event).parent("a").parent("div").parent("div");
     Swal.fire({
-      title: "Alerta",
+      title: this.translate.instant("swal_attenc"),
       text: "¿Desea eliminar este apartado para pago con cheques?",
       icon: 'warning',
       confirmButtonColor: '#388E3C',
       confirmButtonText: 'si, agregar',
       //showCancelButton: true,
       cancelButtonColor: '#D32F2F',
+        cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
         this.listFpagoCheque.splice(divIndex.index(),1);
         divIndex.remove();
         this.sumaFormasPago();
-      } 
+      }
     });
   }
 
   btnAddPagoValeDesp(event:any){
     Swal.fire({
-      title: "Alerta",
+      title: this.translate.instant("swal_attenc"),
       text: "¿Desea habilitar otro apartado para pago con vales de despensa?",
       icon: 'warning',
       confirmButtonColor: '#388E3C',
       confirmButtonText: 'si, agregar',
       //showCancelButton: true,
       cancelButtonColor: '#D32F2F',
+        cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
         this.listFpagoValeDesp.push(this.listFpagoValeDesp.length+1);
-      } 
+      }
     });
   }
 
   btnCierraPago(event:any){
     var header = $(event).parents("div.header");
-    $(header).find(".btnAbrePago").removeClass("noneView");  
-    $(header).parent("div.divEfectivo").find("div.content").addClass("noneView"); 
-    $(header).parent("div.divChqueNominativo").find("div.content").addClass("noneView"); 
-    $(header).parent("div.diValeDespensa").find("div.content").addClass("noneView"); 
-    $(header).parent("div.divCreditDebit").find("div.content").addClass("noneView"); 
-    $(header).parent("div.divTransfer").find("div.content").addClass("noneView"); 
-    $(header).parent("div.divMonElect").find("div.content").addClass("noneView"); 
+    $(header).find(".btnAbrePago").removeClass("noneView");
+    $(header).parent("div.divEfectivo").find("div.content").addClass("noneView");
+    $(header).parent("div.divChqueNominativo").find("div.content").addClass("noneView");
+    $(header).parent("div.diValeDespensa").find("div.content").addClass("noneView");
+    $(header).parent("div.divCreditDebit").find("div.content").addClass("noneView");
+    $(header).parent("div.divTransfer").find("div.content").addClass("noneView");
+    $(header).parent("div.divMonElect").find("div.content").addClass("noneView");
     $(header).find(".btnCierraPago").addClass("noneView");
   }
 
   btnAbrePago(event:any){
     var header = $(event).parents("div.header");
-    $(header).find(".btnCierraPago").removeClass("noneView");  
-    $(header).parent("div.divEfectivo").find("div.content").removeClass("noneView");   
-    $(header).parent("div.divChqueNominativo").find("div.content").removeClass("noneView");   
-    $(header).parent("div.diValeDespensa").find("div.content").removeClass("noneView");  
-    $(header).parent("div.divCreditDebit").find("div.content").removeClass("noneView");   
-    $(header).parent("div.divTransfer").find("div.content").removeClass("noneView");   
-    $(header).parent("div.divMonElect").find("div.content").removeClass("noneView");   
+    $(header).find(".btnCierraPago").removeClass("noneView");
+    $(header).parent("div.divEfectivo").find("div.content").removeClass("noneView");
+    $(header).parent("div.divChqueNominativo").find("div.content").removeClass("noneView");
+    $(header).parent("div.diValeDespensa").find("div.content").removeClass("noneView");
+    $(header).parent("div.divCreditDebit").find("div.content").removeClass("noneView");
+    $(header).parent("div.divTransfer").find("div.content").removeClass("noneView");
+    $(header).parent("div.divMonElect").find("div.content").removeClass("noneView");
     $(header).find(".btnAbrePago").addClass("noneView");
   }
 
@@ -842,7 +877,7 @@ export class VentasComponent implements OnInit {
     if (event.value != '' && this.validator.filtroCosto(event.value) == true) {
       this.arrayEfectVent[0] = event.value;
 
-      this.arrayEfectVent[0] = new NumeralPipe(this.arrayEfectVent[0]);
+      this.arrayEfectVent[0] = numeral(this.arrayEfectVent[0]);
       this.arrayEfectVent[0] = (this.arrayEfectVent[0].format('$0,0.00'));
 
       console.log(this.arrayEfectVent);
@@ -886,7 +921,7 @@ export class VentasComponent implements OnInit {
 
   validaBancoCheque(event:any){
     let txtTitularCheque = $(event).parent("div").parent("div.content").find("input.txtTitularCheque");
-    if (event.value == '' || !this.validator.filtroletras(event.value) == true) {
+    if (event.value == '' || !this.validator.filtroAlfaNumerico(event.value)) {
       this.validator.errorInput(event,"Banco invalido");
       $(txtTitularCheque).attr("disabled","disabled");
     } else {
@@ -897,7 +932,7 @@ export class VentasComponent implements OnInit {
 
   validaTitularCheque(event:any){
     let txtMontoCheque = $(event).parent("div").parent("div.content").find("input.txtMontoCheque");
-    if (event.value == '' || !this.validator.filtroletras(event.value) == true || event.value.length < 4) {
+    if (event.value == '' || !this.validator.filtroAlfaNumerico(event.value) || event.value.length < 4) {
       this.validator.errorInput(event,"Titular invalido");
       $(txtMontoCheque).attr("disabled","disabled");
     } else {
@@ -908,7 +943,7 @@ export class VentasComponent implements OnInit {
 
   llenaPagoCheques(event:any){
     let divIndex = $(event).parent("div").parent("div").parent("div");
-    let btnAddPagoCheque = $(event).parent("div").parent("div.content").parent("div.divChqueNominativo").find("btnAddPagoCheque");   
+    let btnAddPagoCheque = $(event).parent("div").parent("div.content").parent("div.divChqueNominativo").find("btnAddPagoCheque");
     let txtDateCheque = $(event).parent("div").parent("div.content").find("input.txtDateCheque");
     let txtNumRefCheque = $(event).parent("div").parent("div.content").find("input.txtNumRefCheque");
     let txtBancoCheque = $(event).parent("div").parent("div.content").find("input.txtBancoCheque");
@@ -918,7 +953,7 @@ export class VentasComponent implements OnInit {
       //alert(divIndex.index());(keyup)="sumaFormasPago();"
       this.sumaFormasPago();
       let datPcheque = event.value;
-      datPcheque = new NumeralPipe(datPcheque);
+      datPcheque = numeral(datPcheque);
       datPcheque = (datPcheque.format('$0,0.00'));
       this.arrayCheque[divIndex.index()] = [{
         "txtDateCheque":txtDateCheque.val(),
@@ -932,7 +967,7 @@ export class VentasComponent implements OnInit {
     } else {
       this.validator.errorInput(event,"Monto a pagar invalido");
       $(btnAddPagoCheque).attr("disabled","disabled");
-    } 
+    }
   }
 
   llenaPagoValeDesp(event:any){
@@ -941,13 +976,13 @@ export class VentasComponent implements OnInit {
     if (event.value != '' && /^[0-9.,$]*$/.test(event.value)) {
       //alert(divIndex.index());
       let datPvale = event.value;
-      datPvale = new NumeralPipe(datPvale);
+      datPvale = numeral(datPvale);
       datPvale = (datPvale.format('$0,0.00'));
       this.arrayValDesp[divIndex.index()] = [{
         "txtNumRefValDesp":txtNumRefValDesp.val(),
         "montoVale":datPvale
       }];
-    } 
+    }
   }
 
   sumaFormasPago(){
@@ -958,11 +993,11 @@ export class VentasComponent implements OnInit {
     let totalPago:any = 0;
     let miontoformPago:any = $("#divFormPagoGnral").find(".miontoformPago");
     let txtMontoCheque:any = $("#divFormPagoGnral").find(".txtMontoCheque");
-    let txtMontoValDesp:any = $("#divFormPagoGnral").find(".txtMontoValDesp"); 
+    let txtMontoValDesp:any = $("#divFormPagoGnral").find(".txtMontoValDesp");
 
     //dinRecibido:any = $("#divFormPagoGnral").find("#pRecibido");
-    //dinResta:any = $("#divFormPagoGnral").find("#pResta");  
-    //dinCambio:any = $("#divFormPagoGnral").find("#pCambio");   
+    //dinResta:any = $("#divFormPagoGnral").find("#pResta");
+    //dinCambio:any = $("#divFormPagoGnral").find("#pCambio");
     let valorTotalVenta:any = this.txttotal.replace("$","");
     valorTotalVenta = valorTotalVenta.replace(",","");
     for (let i = 0; i < miontoformPago.length; i++) {
@@ -974,7 +1009,7 @@ export class VentasComponent implements OnInit {
           totalPago = parseFloat(totalPago) + parseFloat('0.00');
         }
     }
-    
+
     for (let i = 0; i < txtMontoCheque.length; i++) {
       if (txtMontoCheque[i].value != '') {
         let sumaPagoCheque = txtMontoCheque[i].value.replace("$","");
@@ -983,7 +1018,7 @@ export class VentasComponent implements OnInit {
       } else {
         calcpagoCheque = parseFloat(calcpagoCheque) + parseFloat('0.00');
       }
-      calcpagoCheque = new NumeralPipe(calcpagoCheque);
+      calcpagoCheque = numeral(calcpagoCheque);
       calcpagoCheque = (calcpagoCheque.format('$0,0.00'));
     }
     this.totalFpagoCheque = calcpagoCheque;
@@ -995,7 +1030,7 @@ export class VentasComponent implements OnInit {
       } else {
         calcpagoVale = parseFloat(calcpagoVale) + parseFloat('0.00');
       }
-      calcpagoVale = new NumeralPipe(calcpagoVale);
+      calcpagoVale = numeral(calcpagoVale);
       calcpagoVale = (calcpagoVale.format('$0,0.00'));
     }
     this.totalFpagoValeDesp = calcpagoVale;
@@ -1033,16 +1068,16 @@ export class VentasComponent implements OnInit {
       }
     }
 
-    var nutot = new NumeralPipe(totalPago);
+    var nutot = numeral(totalPago);
     totalPago = nutot.format('$0,0.00');
     this.dinRecibido = totalPago;
 
-    var nutot = new NumeralPipe(sumaResta);
+    var nutot = numeral(sumaResta);
     sumaResta = nutot.format('$0,0.00');
     sumaResta = sumaResta.replace("-","");
     this.dinResta = sumaResta;
 
-    var nutot = new NumeralPipe(sumaCambio);
+    var nutot = numeral(sumaCambio);
     sumaCambio = nutot.format('$0,0.00');
     this.dinCambio = sumaCambio;
   }
@@ -1067,33 +1102,21 @@ export class VentasComponent implements OnInit {
   //this.datosCaja
   //this.datosCajaAlmacenDir
 
-  /*saveprintVenta(){
-    let ticketVenta:any = document.getElementById("ticketVenta");
-    html2canvas(ticketVenta).then(canvas => {
-      var imgWidth = 208;
-      var imgHeight = canvas.height * imgWidth / canvas.width;
-      const contentDataURL = canvas.toDataURL('image/png');
-      var pdf = new pdfJs.jsPDF('p','mm','a4');
-      var position = 0;
-      pdf.addImage(contentDataURL,'PNG',0,position,imgWidth,imgHeight);
-      pdf.save('venta.pdf');
-    });
-  }*/
-
   saveVenta(){
     //this.txtFolioClientV
     //this.txtNombreClientV
     //this.txtRfcClientV
-    
+
     this._ventServ.registraVenta(this.txtHiddenclienteToken,this.txtListaPrecV,this.txtMonedaClientV,
       this.txtTipoCambioClientV,this.arrayDesgloseVenta,this.datosCaja,this.datosCajaAlmacenDir,
       this.responsableEntrega,this.arrayFormaPago).subscribe(
         response => {
+          let translate_response = this.translate.instant(response.message);
           if (response.status == 'success') {
             Swal.fire({
               position:'center',
               icon: 'success',
-              title: response.message,
+              title: translate_response,
               showConfirmButton:false,
               timer: 3000
             })
@@ -1102,7 +1125,7 @@ export class VentasComponent implements OnInit {
             Swal.fire({
               position:'top-end',
               icon: 'warning',
-              title: response.message,
+              title: translate_response,
               showConfirmButton:false,
               timer: 3000
             })
@@ -1117,4 +1140,3 @@ export class VentasComponent implements OnInit {
   }
 
 }
-

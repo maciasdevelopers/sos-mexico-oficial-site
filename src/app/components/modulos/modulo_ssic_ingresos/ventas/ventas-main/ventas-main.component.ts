@@ -142,6 +142,7 @@ export class VentasMainComponent implements OnInit {
   }
 
   onMenuItemClick(opcion: string) {
+    this.seccion_ventas = opcion;
     //$('#modalventasProrrateos').modal('show');
     /*switch (opcion) {
       //Ordenes de venta

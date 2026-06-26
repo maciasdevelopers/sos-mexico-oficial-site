@@ -1,24 +1,45 @@
 import { Component, OnInit, ViewChild, ElementRef, Renderer2} from '@angular/core';
-import { global } from "../../../../../servicios/global_ssic"; 
-import { InterfMonedas } from '../../../../../interfaces/interf-monedas';
-import { MonedasService } from '../../../../../servicios/monedas.service';
-import { VentasServService } from '../../../../../servicios/ssic/ventas-serv.service';
-import { Usuarios } from '../../../../../modelos/Usuarios';
-import { UbicacionServService } from '../../../../../servicios/ssic/ubicacion-serv.service';
-import { CajaServService } from '../../../../../servicios/ssic/caja-serv.service'; 
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service'; 
-import { ClientesService } from '../../../../../servicios/ssic/clientes.service';
-import { BancosServService } from '../../../../../servicios/ssic/bancos-serv.service';
+import { global } from "../../../../../../servicios/global_ssic"; 
+import { InterfMonedas } from '../../../../../../interfaces/interf-monedas';
+import { MonedasService } from '../../../../../../servicios/monedas.service';
+import { VentasServService } from '../../../../../../servicios/ssic/ventas-serv.service';
+import { Usuarios } from '../../../../../../modelos/Usuarios';
+import { UbicacionServService } from '../../../../../../servicios/ssic/ubicacion-serv.service';
+import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service'; 
+import { ValidatorServService } from '../../../../../../servicios/validator-serv.service'; 
+import { ClientesService } from '../../../../../../servicios/ssic/clientes.service';
+import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
 import { NumeralPipe } from 'ngx-numeral';
 import Swal from 'sweetalert2';
 
 @Component({
-  selector: 'app-interno-ingresos-ventas',
-  templateUrl: './altaventasingresos.component.html',
-  styleUrls: ['../../principal/principal.component.css','../ingresos.css','./altaventasingresos.component.css'],
+  selector: 'app_interno_ingresos_orden_de_venta_registro',
+  templateUrl: './venta_orden_alta.component.html',
+  standalone:false,
+  styleUrls: [
+    '../../../../../../styles/datatable.css',
+    '../../../../../../styles/input_group.css',
+    '../../../../../../styles/buttons.css',
+    '../../../../../../styles/modals.css',
+    '../../../../../../styles/clientes.css',
+    '../../../../../../styles/collapsible.css',
+    '../../../../../../styles/row.css',
+    '../../../../../../styles/encabezados.css',
+    '../../../../../../styles/div_busqueda.css',
+    '../../../../../../styles/radioButtons.css',
+    '../../../../../../styles/switches.css',
+    '../../../../../../styles/loading.css',
+    '../../../../../../styles/listas_ps.css',
+    '../../../../../../styles/landing.css',
+    '../../../../../../styles/colores.css',
+    '../../../../../../styles/ubicaciones.css',
+    '../../../ingresos.css',
+    './venta_orden_alta.component.css'
+  ],
 })
 export class AltaVentasIngresosComponent implements OnInit {
-  arrayMonedasVent: InterfMonedas[] = [];
+  catalogo_monedas_api: any = [];
+  catalogo_monedas_filtro_busqueda: any;
   arrayDesgloseVenta:any = [];
   arrayvClientes:any = [];
   arrayListaPVentas:any = [];
@@ -73,16 +94,9 @@ export class AltaVentasIngresosComponent implements OnInit {
   modalDescuentosVisible: boolean = false;
   modalPromocionesVisible: boolean = false;
 
-  tiposCliente: any[] = [];
-  tiposPersona: any[] = [];
-  opcionesBusqueda: any[] = [];
   tiposBusqueda: any[] = [];
   
-  tipoClienteSeleccionado: any;
-  tipoPersonaSeleccionado: any;
-  opcionBusquedaSeleccionada: any;
   tipoBusquedaSeleccionado: any;
-  textoBusquedaCliente: string = '';
   textoBusquedaProducto: string = '';
   clienteSeleccionado: any;
   direccionSeleccionada: any;
@@ -172,18 +186,6 @@ export class AltaVentasIngresosComponent implements OnInit {
     this.dinCambio = '$0.00';
     this.responsableEntrega = '';
 
-    this.tiposCliente = [
-      {label: 'Nacional', value: 'nacional'},
-      {label: 'Extranjero', value: 'extranjero'}
-    ];
-    this.tiposPersona = [
-      {label: 'Física', value: 'fisica'},
-      {label: 'Moral', value: 'moral'}
-    ];
-    this.opcionesBusqueda = [
-      {label: 'ID-TAX/RFC', value: 'idTaxRfc'},
-      {label: 'Nombre', value: 'nombre'}
-    ];
     this.tiposBusqueda = [
       {label: 'Clasificación', value: 'clasificacion'},
       {label: 'Unidad de Medida-SAT', value: 'unidadSat'},
@@ -196,9 +198,15 @@ export class AltaVentasIngresosComponent implements OnInit {
   ngOnInit(): void {
     $('.tooltipped').tooltip();
 
-    this.monedasServ.getMonedas().subscribe((data:InterfMonedas[]) => {
-      this.arrayMonedasVent = data;
-    });
+    this.monedasServ.getApiMonedasCatalogo().subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.catalogo_monedas_api = response.monedas;
+          this.catalogo_monedas_filtro_busqueda = response.monedas.map((item: any) => ({ searchField: `${item.code} ${item.langEN}` }));
+          console.log(this.catalogo_monedas_api);
+        }
+      }
+    )
 
     this._clientServ.catalogoClientesGeneral('all_partidas','','').subscribe(
       (response: any) => {

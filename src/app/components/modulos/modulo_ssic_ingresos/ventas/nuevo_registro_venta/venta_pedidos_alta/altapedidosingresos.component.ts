@@ -1,14 +1,13 @@
 import { Component, OnInit, ViewChild, ElementRef, Renderer2, Input } from '@angular/core';
-import { global } from '../../../../../servicios/global_ssic';
-import { InterfMonedas } from '../../../../../interfaces/interf-monedas';
-import { MonedasService } from '../../../../../servicios/monedas.service';
-import { VentasServService } from '../../../../../servicios/ssic/ventas-serv.service';
-import { Usuarios } from '../../../../../modelos/Usuarios';
-import { UbicacionServService } from '../../../../../servicios/ssic/ubicacion-serv.service';
-import { CajaServService } from '../../../../../servicios/ssic/caja-serv.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ClientesService } from '../../../../../servicios/ssic/clientes.service';
-import { BancosServService } from '../../../../../servicios/ssic/bancos-serv.service';
+import { InterfMonedas } from '../../../../../../interfaces/interf-monedas';
+import { MonedasService } from '../../../../../../servicios/monedas.service';
+import { VentasServService } from '../../../../../../servicios/ssic/ventas-serv.service';
+import { Usuarios } from '../../../../../../modelos/Usuarios';
+import { UbicacionServService } from '../../../../../../servicios/ssic/ubicacion-serv.service';
+import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
+import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ClientesService } from '../../../../../../servicios/ssic/clientes.service';
+import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
 import numeral from 'numeral';
 import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
@@ -16,31 +15,31 @@ import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-interno-ingresos-ventas',
-  templateUrl: './listapedidosingresos.component.html',
+  templateUrl: './altapedidosingresos.component.html',
   standalone:false,
   styleUrls: [
-    '../../../../../styles/listas_ps.css',
-    '../../../../../styles/datatable.css',
-    '../../../../../styles/dropdown.css',
-    '../../../../../styles/tabs.css',
-    '../../../../../styles/input_group.css',
-    '../../../../../styles/file_input.css',
-    '../../../../../styles/buttons.css',
-    '../../../../../styles/modals.css',
-    '../../../../../styles/cabecera.css',
-    '../../../../../styles/cards.css',
-    '../../../../../styles/clientes.css',
-    '../../../../../styles/collapsible.css',
-    '../../../../../styles/row.css',
-    '../../../../../styles/encabezados.css',
-    '../../../../../styles/buscador.css',
-    '../../../../../styles/radioButtons.css',
-    '../../../../../styles/paginador.css',
-    '../../../../../styles/landing.css',
-    '../../ingresos.css',
-    './listapedidosingresos.component.css'],
+    '../../../../../../styles/listas_ps.css',
+    '../../../../../../styles/datatable.css',
+    '../../../../../../styles/dropdown.css',
+    '../../../../../../styles/tabs.css',
+    '../../../../../../styles/input_group.css',
+    '../../../../../../styles/file_input.css',
+    '../../../../../../styles/buttons.css',
+    '../../../../../../styles/modals.css',
+    '../../../../../../styles/cabecera.css',
+    '../../../../../../styles/cards.css',
+    '../../../../../../styles/clientes.css',
+    '../../../../../../styles/collapsible.css',
+    '../../../../../../styles/row.css',
+    '../../../../../../styles/encabezados.css',
+    '../../../../../../styles/buscador.css',
+    '../../../../../../styles/radioButtons.css',
+    '../../../../../../styles/paginador.css',
+    '../../../../../../styles/landing.css',
+    '../../../ingresos.css',
+    './altapedidosingresos.component.css'],
 })
-export class ListaPedidosIngresosComponent implements OnInit {
+export class AltaPedidosIngresosComponent implements OnInit {
    @Input() getlistaPedido:boolean = false;
    @Input() getformPedido:boolean = false;
    @Input() getformDataVentas:boolean = false;
@@ -163,6 +162,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
 
   ngOnInit(): void {
     //this.geolocalizar();
+    
     this.cargaMenuVentas();
     setInterval(this.cargaMenuVentas.bind(this),5000);
     //$('.tooltipped').tooltip();
