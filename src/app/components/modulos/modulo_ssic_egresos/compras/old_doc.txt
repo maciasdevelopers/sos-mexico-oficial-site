@@ -138,7 +138,7 @@
       let prdLt = this.productosVincLista.find((row:any) => row.listado == listado);
       console.log(prdLt.identificador); 
       prdLt.articulo_homologado_activoFijo = prdLt.articulo_homologado_uso == 'activo_fijo' ? token_activo : '';
-      prdLt.articulo_homologado_activoIntangible = prdLt.articulo_homologado_uso == 'activo_intangible' ? token_activo : '';
+      prdLt.articulo_homologado_activoDiferido = prdLt.articulo_homologado_uso == 'activo_intangible' ? token_activo : '';
       this.functionConceptoListContentArticulos(listado);
     }
 
@@ -190,7 +190,7 @@
           return false;
         }
     
-        if (concepto.articulo_homologado_uso === 'activo_intangible' && !concepto.articulo_homologado_activoIntangible) {
+        if (concepto.articulo_homologado_uso === 'activo_intangible' && !concepto.articulo_homologado_activoDiferido) {
           //throw new Error('Falta información de activo intangible.');
           this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Falta información de activo intangible.'});
           return false;
@@ -205,7 +205,7 @@
           return false;
         }
     
-        if (concepto.articulo_homologado_uso === 'activo_intangible' && !concepto.articulo_homologado_activoIntangible) {
+        if (concepto.articulo_homologado_uso === 'activo_intangible' && !concepto.articulo_homologado_activoDiferido) {
           //throw new Error('Falta información de activo intangible.');
           this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Falta información de activo intangible.'});
           return false;

@@ -548,9 +548,9 @@
           @if (conceptList.articulo_homologado_uso == '' || (conceptList.articulo_homologado_uso != 'activo_intangible' && conceptList.articulo_homologado_uso != 'activo_fijo')) {
             {{'---'}}
           } @else if (conceptList.articulo_homologado_uso != '' && (conceptList.articulo_homologado_uso == 'activo_intangible' || conceptList.articulo_homologado_uso == 'activo_fijo')) {
-            <a class="btn" [ngClass]="conceptList.articulo_homologado_activoFijo == '' && conceptList.articulo_homologado_activoIntangible == '' ? 'bg-blue-600' : 'text-bg-success rounded-3'"
+            <a class="btn" [ngClass]="conceptList.articulo_homologado_activoFijo == '' && conceptList.articulo_homologado_activoDiferido == '' ? 'bg-blue-600' : 'text-bg-success rounded-3'"
               (click)="verConceptoINSTActivosLista(conceptList);">
-              <i class="fa-solid" [ngClass]="conceptList.articulo_homologado_activoFijo == '' && conceptList.articulo_homologado_activoIntangible == '' ? 'fa-info' : 'fa-check-double'"></i>
+              <i class="fa-solid" [ngClass]="conceptList.articulo_homologado_activoFijo == '' && conceptList.articulo_homologado_activoDiferido == '' ? 'fa-info' : 'fa-check-double'"></i>
             </a>
             <p-dialog [header]="conceptList.articulo_homologado_identificador == 'ActivoFijo' ? 'ACTIVOS FIJOS' : 'ACTIVOS INTANGIBLES'" [(visible)]="conceptList.articulo_homologado_view_activos" [style]="{ width: '50rem' }"
               [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">

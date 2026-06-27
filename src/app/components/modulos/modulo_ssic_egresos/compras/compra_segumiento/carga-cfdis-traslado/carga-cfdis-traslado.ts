@@ -89,7 +89,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
   indicadorComprasGeneral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoCompras: Date[] | undefined;
   loading = false;
-  comprasSeleccionadas!:any;
+  comprasSeleccionadas:any = [];
   metaKey: boolean = true;
 
   public carga_traslado_fecha_contabilizacion: string = '';
@@ -1325,6 +1325,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
+        console.log(this.comprasSeleccionadas);
         this.view_form_traslado_cfdi = false;
         this.compraServ.registraCargaCFDITraslado(
           this.carga_traslado_fecha_contabilizacion,
@@ -1347,7 +1348,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
                     timer: 3000
                   })
                 }, 1000);
-                this.view_form_traslado_cfdi = false;
+                this.view_form_traslado_cfdi = true;
                 this.relInterna.mensajePagoRealizado("carga_traslado_realizada");
                 form.reset();
                 form.resetForm();

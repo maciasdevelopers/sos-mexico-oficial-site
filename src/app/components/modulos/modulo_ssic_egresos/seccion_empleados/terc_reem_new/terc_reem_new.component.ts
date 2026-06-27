@@ -759,7 +759,7 @@ export class TercReemRegistrarComponent implements OnInit {
                             //Articulo a homologar uso
                             "articulo_homologado_view_activos": false,
                             "articulo_homologado_activoFijo": "",
-                            "articulo_homologado_activoIntangible": "",
+                            "articulo_homologado_activoDiferido": "",
                             //prorrateos
                             "articulo_homologado_prorratea": false,
                             //gastos relacionados

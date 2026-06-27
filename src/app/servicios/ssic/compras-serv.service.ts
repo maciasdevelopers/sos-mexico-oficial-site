@@ -1048,21 +1048,34 @@ export class ComprasServService {
     comprasSeleccionadas: any,
     observaciones: any
   ): Observable<any> {
-    const formdataCompra = new FormData();
+    let json = JSON.stringify({
+      "fecha_contabilizacion":fecha_contabilizacion,
+      "cfdi_comprobante":modeloTrasladoCFDI.dataCFDI_comprobante_obj,
+      "cfdi_relacionados":modeloTrasladoCFDI.dataCFDIRelacionados_obj,
+      "cfdi_emisor":modeloTrasladoCFDI.dataCFDIEmisor_obj,
+      "cfdi_receptor":modeloTrasladoCFDI.dataCFDIReceptor_obj,
+      "cfdi_conceptos":modeloTrasladoCFDI.dataCFDI_conceptos,
+      "cfdi_complemento":modeloTrasladoCFDI.dataCFDIComplemento_obj,
+      "cfdi_complemento_carta_porte":modeloTrasladoCFDI.dataCFDIComplemento_carta_porte_obj,
+      "compras_seleccionadas":comprasSeleccionadas,
+      "observaciones":observaciones
+    });
+    console.log(json);
+    const formdataCompra = new FormData(); 
     formdataCompra.append("fecha_contabilizacion", fecha_contabilizacion);
-    imagenEvidenciaXMl ? formdataCompra.append('imagenEvidenciaXMl', imagenEvidenciaXMl, imagenEvidenciaXMl.name) : formdataCompra.append('imagenEvidenciaXMl', '');
-    imagenEvidenciaPdf ? formdataCompra.append('imagenEvidenciaPdf', imagenEvidenciaPdf, imagenEvidenciaPdf.name) : formdataCompra.append('imagenEvidenciaPdf', '');
-    imagenEvidenciaVerificacion ? formdataCompra.append('imagenEvidenciaVerificacion', imagenEvidenciaVerificacion, imagenEvidenciaVerificacion.name) : formdataCompra.append('imagenEvidenciaVerificacion', '');
     formdataCompra.append("cfdi_comprobante", JSON.stringify(modeloTrasladoCFDI.dataCFDI_comprobante_obj));
     formdataCompra.append("cfdi_relacionados", JSON.stringify(modeloTrasladoCFDI.dataCFDIRelacionados_obj));
     formdataCompra.append("cfdi_emisor", JSON.stringify(modeloTrasladoCFDI.dataCFDIEmisor_obj));
     formdataCompra.append("cfdi_receptor", JSON.stringify(modeloTrasladoCFDI.dataCFDIReceptor_obj));
     formdataCompra.append("cfdi_conceptos", JSON.stringify(modeloTrasladoCFDI.dataCFDI_conceptos));
-
     formdataCompra.append("cfdi_complemento", JSON.stringify(modeloTrasladoCFDI.dataCFDIComplemento_obj));
     formdataCompra.append("cfdi_complemento_carta_porte", JSON.stringify(modeloTrasladoCFDI.dataCFDIComplemento_carta_porte_obj));
     formdataCompra.append("compras_seleccionadas", JSON.stringify(comprasSeleccionadas));
     formdataCompra.append("observaciones", observaciones);
+
+    imagenEvidenciaXMl ? formdataCompra.append('imagenEvidenciaXMl', imagenEvidenciaXMl, imagenEvidenciaXMl.name) : formdataCompra.append('imagenEvidenciaXMl', '');
+    imagenEvidenciaPdf ? formdataCompra.append('imagenEvidenciaPdf', imagenEvidenciaPdf, imagenEvidenciaPdf.name) : formdataCompra.append('imagenEvidenciaPdf', '');
+    imagenEvidenciaVerificacion ? formdataCompra.append('imagenEvidenciaVerificacion', imagenEvidenciaVerificacion, imagenEvidenciaVerificacion.name) : formdataCompra.append('imagenEvidenciaVerificacion', '');
 
     return this._httpClient.post(this.url + 'egresos_compras_carga_cfdi_traslado', formdataCompra).pipe(
       catchError(this.handlerError)

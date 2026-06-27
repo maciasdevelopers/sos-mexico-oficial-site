@@ -445,7 +445,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
         "temp_activo_fijo": "",
         "articulo_homologado_activoFijo": "",
         "temp_activo_diferido": "",
-        "articulo_homologado_activoIntangible": "",
+        "articulo_homologado_activoDiferido": "",
         "temp_activo_diferido_foliado": [],
         "articulo_homologado_activo_diferido_foliado": [],
         "articulo_homologado_info": "",
@@ -702,7 +702,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
   //selectActivoXml(inst_concept:any,token_activo:any){
   //  console.log(inst_concept.articulo_homologado_identificador); 
   //  inst_concept.articulo_homologado_activoFijo = inst_concept.articulo_homologado_uso == 'activo_fijo' ? token_activo : '';
-  //  inst_concept.articulo_homologado_activoIntangible = inst_concept.articulo_homologado_uso == 'activo_intangible' ? token_activo : '';
+  //  inst_concept.articulo_homologado_activoDiferido = inst_concept.articulo_homologado_uso == 'activo_intangible' ? token_activo : '';
   //  this.functionValidaXmlContentArticulos(inst_concept);
   //}
 
@@ -773,7 +773,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
   }
 
   isActivoSeleccionado(conceptList: any, filaActual: any): boolean {
-    const tokenSeleccionado = conceptList.articulo_homologado_activoIntangible != filaActual.token_act_intang && conceptList.temp_activo_diferido != filaActual.token_act_intang;
+    const tokenSeleccionado = conceptList.articulo_homologado_activoDiferido != filaActual.token_act_intang && conceptList.temp_activo_diferido != filaActual.token_act_intang;
     return tokenSeleccionado;
   }
 
@@ -852,13 +852,13 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
   }
 
   artActivoDiferidoCancelar(row_man_concept:any) {
-    row_man_concept.articulo_homologado_activoIntangible = "";
+    row_man_concept.articulo_homologado_activoDiferido = "";
     row_man_concept.temp_activo_diferido = "";
     row_man_concept.articulo_homologado_view_activos = false;
   }
 
   guardartActivoDiferido(row_man_concept:any) {
-    row_man_concept.articulo_homologado_activoIntangible = row_man_concept.articulo_homologado_uso == 'activo_intangible' ? row_man_concept.temp_activo_diferido : '';
+    row_man_concept.articulo_homologado_activoDiferido = row_man_concept.articulo_homologado_uso == 'activo_intangible' ? row_man_concept.temp_activo_diferido : '';
     if (row_man_concept.articulo_homologado_uso == 'activo_fijo') {
       row_man_concept.articulo_homologado_activo_diferido_foliado = [...row_man_concept.temp_activo_diferido_foliado];
     }
@@ -914,7 +914,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
         return false;
       }
 
-      if (concepto.articulo_homologado_uso === 'activo_intangible' && !concepto.articulo_homologado_activoIntangible) {
+      if (concepto.articulo_homologado_uso === 'activo_intangible' && !concepto.articulo_homologado_activoDiferido) {
         //throw new Error('Falta información de activo intangible.');
         this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Falta información de activo intangible.'});
         return false;
@@ -929,7 +929,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
         return false;
       }
 
-      if (concepto.articulo_homologado_uso === 'activo_intangible' && !concepto.articulo_homologado_activoIntangible) {
+      if (concepto.articulo_homologado_uso === 'activo_intangible' && !concepto.articulo_homologado_activoDiferido) {
         //throw new Error('Falta información de activo intangible.');
         this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Falta información de activo intangible.'});
         return false;
