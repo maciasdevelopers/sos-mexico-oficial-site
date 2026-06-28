@@ -122,130 +122,135 @@
                   <div class="card-content">
                     <span class="card-title">Acceso a m&oacute;dulos</span>
                     <div class="inside">
-                      <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                        <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                           <h6 class="title">SSIC</h6>
                         </div>
-                        <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                          style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                          <label>No<input type="checkbox"
-                              (click)="userAccesoModuloSsic(info_usuario.emp_token,info_usuario.user_token,info_usuario.inside_ssic);"
-                              [checked]="info_usuario.inside_ssic == true"><span class="lever"
-                              style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                          <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                          <input class="form-check-input" type="checkbox"
+                            (click)="userAccesoModuloSsic(info_usuario.emp_token,info_usuario.user_token,info_usuario.inside_ssic);"
+                            [checked]="info_usuario.inside_ssic == true">
+                          <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                         </div>
                       </div>
-                      <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                        <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                           <h6 class="title">Descarga de xml</h6>
                         </div>
-                        <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                          style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                          <label>No<input type="checkbox"
-                              (click)="userAccesoModuloDescargaXml(info_usuario.emp_token,info_usuario.user_token,info_usuario.outside_descarga_xml);"
-                              [checked]="info_usuario.outside_descarga_xml == true"><span class="lever"
-                              style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                          <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                          <input class="form-check-input" type="checkbox"
+                            (click)="userAccesoModuloDescargaXml(info_usuario.emp_token,info_usuario.user_token,info_usuario.outside_descarga_xml);"
+                            [checked]="info_usuario.outside_descarga_xml == true">
+                          <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                         </div>
                       </div>
-                      <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                        <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                           <h6 class="title">Log&iacute;stica</h6>
                         </div>
-                        <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                          style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                          <label>No<input type="checkbox"
-                              (click)="userAccesoModuloLogistica(info_usuario.emp_token,info_usuario.user_token,info_usuario.outside_logistica);"
-                              [checked]="info_usuario.outside_logistica == true"><span class="lever"
-                              style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                          <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                          <input class="form-check-input" type="checkbox"
+                            (click)="userAccesoModuloLogistica(info_usuario.emp_token,info_usuario.user_token,info_usuario.outside_logistica);"
+                            [checked]="info_usuario.outside_logistica == true">
+                          <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                         </div>
                       </div>
-                      <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                        <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                           <h6 class="title">Compras</h6>
                         </div>
-                        <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                          style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                          <label>No<input type="checkbox"
-                              (click)="userAccesoModuloCompras(info_usuario.emp_token,info_usuario.user_token,info_usuario.outside_compras);"
-                              [checked]="info_usuario.outside_compras == true"><span class="lever"
-                              style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                          <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                          <input class="form-check-input" type="checkbox"
+                            (click)="userAccesoModuloCompras(info_usuario.emp_token,info_usuario.user_token,info_usuario.outside_compras);"
+                            [checked]="info_usuario.outside_compras == true">
+                          <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                         </div>
                       </div>
-                      <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                        <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                           <h6 class="title">Proyectos</h6>
                         </div>
-                        <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                          style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                          <label>No<input type="checkbox"
-                              (click)="userAccesoModuloProyectos(info_usuario.emp_token,info_usuario.user_token,info_usuario.outside_proyectos);"
-                              [checked]="info_usuario.outside_proyectos == true"><span class="lever"
-                              style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                          <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                          <input class="form-check-input" type="checkbox"
+                            (click)="userAccesoModuloProyectos(info_usuario.emp_token,info_usuario.user_token,info_usuario.outside_proyectos);"
+                            [checked]="info_usuario.outside_proyectos == true">
+                          <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                         </div>
                       </div>
-                      <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                        <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                           <h6 class="title">Terceros</h6>
                         </div>
-                        <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                          style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                          <label>No<input type="checkbox"
-                              (click)="userAccesoModuloTerceros(info_usuario.emp_token,info_usuario.user_token,info_usuario.outside_terceros);"
-                              [checked]="info_usuario.outside_terceros == true"><span class="lever"
-                              style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                          <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                          <input class="form-check-input" type="checkbox"
+                            (click)="userAccesoModuloTerceros(info_usuario.emp_token,info_usuario.user_token,info_usuario.outside_terceros);"
+                            [checked]="info_usuario.outside_terceros == true">
+                          <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                         </div>
                       </div>
                       <div class="col-12 row" style="padding: 0 !important;"
                         *ngIf="info_usuario.outside_terceros == true">
+                        <p-divider />
                         <div class="col-12 row" style="padding: 0 !important;">
-                          <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain"
-                            style="padding-left: 20px!important;">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;padding-left: 20px!important;">
                             <h6 class="title">Asociados</h6>
                           </div>
-                          <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                            style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                            <label>No<input type="checkbox"
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox"
                                 (click)="userAccesoModuloTercerosAssociates(info_usuario.emp_token,info_usuario.user_token,info_usuario.outside_terceros_associates);"
-                                [checked]="info_usuario.outside_terceros_associates == true"><span class="lever"
-                                style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                                [checked]="info_usuario.outside_terceros_associates == true">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
+                        <p-divider />
                         <div class="col-12 row" style="padding: 0 !important;">
-                          <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain"
-                            style="padding-left: 20px!important;">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;padding-left: 20px!important;">
                             <h6 class="title">Clientes</h6>
                           </div>
-                          <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                            style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                            <label>No<input type="checkbox"
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox"
                                 (click)="userAccesoModuloTercerosClientes(info_usuario.emp_token,info_usuario.user_token,info_usuario.outside_terceros_clientes);"
-                                [checked]="info_usuario.outside_terceros_clientes == true"><span class="lever"
-                                style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                                [checked]="info_usuario.outside_terceros_clientes == true">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
+                        <p-divider />
                         <div class="col-12 row" style="padding: 0 !important;">
-                          <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain"
-                            style="padding-left: 20px!important;">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;padding-left: 20px!important;">
                             <h6 class="title">Proveedores</h6>
                           </div>
-                          <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                            style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                            <label>No<input type="checkbox"
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox"
                                 (click)="userAccesoModuloTercerosProveedores(info_usuario.emp_token,info_usuario.user_token,info_usuario.outside_terceros_proveedores);"
-                                [checked]="info_usuario.outside_terceros_proveedores == true"><span class="lever"
-                                style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                                [checked]="info_usuario.outside_terceros_proveedores == true">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
+                        <p-divider />
                         <div class="col-12 row" style="padding: 0 !important;">
-                          <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain"
-                            style="padding-left: 20px!important;">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;padding-left: 20px!important;">
                             <h6 class="title">Empleados</h6>
                           </div>
-                          <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                            style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                            <label>No<input type="checkbox"
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox"
                                 (click)="userAccesoModuloTercerosEmpleados(info_usuario.emp_token,info_usuario.user_token,info_usuario.outside_terceros_empleados);"
-                                [checked]="info_usuario.outside_terceros_empleados == true"><span class="lever"
-                                style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                                [checked]="info_usuario.outside_terceros_empleados == true">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                       </div>
@@ -854,48 +859,52 @@
                       </li>
 
                       <li class="list-group-item">
-                        <div class="col s6">
-                          <h6 class="title">Requisiciones</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [disabled]="cfegr.bool_eegr_compras == 'denegado'"
-                                [checked]="cfegr.bool_eegr_compras == 'permitido' && cfegr.bool_eegr_comp_req == 'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Requisiciones</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [disabled]="cfegr.bool_eegr_compras == 'denegado'"
+                              [checked]="cfegr.bool_eegr_compras == 'permitido' && cfegr.bool_eegr_comp_req == 'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                         <p-divider />
-                        <div class="col s6">
-                          <h6 class="title">Cotizaciones</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [disabled]="cfegr.bool_eegr_compras == 'denegado'"
-                                [checked]="cfegr.bool_eegr_compras == 'permitido' && cfegr.bool_eegr_comp_cot == 'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Cotizaciones</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [disabled]="cfegr.bool_eegr_compras == 'denegado'"
+                              [checked]="cfegr.bool_eegr_compras == 'permitido' && cfegr.bool_eegr_comp_cot == 'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                       </li>
                       <li class="list-group-item">
-                        <div class="col s6">
-                          <h6 class="title">Compra directa</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [disabled]="cfegr.bool_eegr_compras == 'denegado'"
-                                [checked]="cfegr.bool_eegr_compras == 'permitido' && cfegr.bool_eegr_comp_dir == 'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Compra directa</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [disabled]="cfegr.bool_eegr_compras == 'denegado'"
+                              [checked]="cfegr.bool_eegr_compras == 'permitido' && cfegr.bool_eegr_comp_dir == 'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                         <p-divider />
-                        <div class="col s6">
-                          <h6 class="title">Seguimiento de compra</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [disabled]="cfegr.bool_eegr_compras == 'denegado'"
-                                [checked]="cfegr.bool_eegr_compras == 'permitido' && cfegr.bool_eegr_comp_seg == 'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Seguimiento de compra</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [disabled]="cfegr.bool_eegr_compras == 'denegado'"
+                              [checked]="cfegr.bool_eegr_compras == 'permitido' && cfegr.bool_eegr_comp_seg == 'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                       </li>
@@ -906,140 +915,160 @@
               </p-tabpanel>
               <p-tabpanel value="4">
                 <div class="col-12 row" style="padding: 0;" *ngFor="let cfnzs of info_usuario.conf_finanzas">
-                  <div class="col-12">
-                    <h6 class="title"
-                      style="display: flex;justify-content: space-between;padding-left: 15px;padding-right: 15px;height: 25px;align-items: center;">
-                      Permisos para finanzas
-                      <div class="switch" style="display: flex;justify-content: center;">
-                        <label>acceso {{'no' | translate}}<input type="checkbox"
-                            (click)="userFinanzasPermAcceso(info_usuario.emp_token,info_usuario.user_token,cfnzs.acceso_fnzs);"
-                            [checked]="cfnzs.acceso_fnzs == true"><span class="lever"></span>{{'yes' |
-                          translate}}</label>
-                      </div>
-                    </h6>
+                  <div class="col-12 explain">
+                    <h6 class="title">Permisos para finanzas</h6>
                   </div>
-                  <div class="col s2">
-                    <h6 class="title">Jerarquía</h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>D<input type="checkbox"
-                          (click)="userFinanzasPermJerarquia(info_usuario.emp_token,info_usuario.user_token,cfnzs.jerarquia);"
-                          [checked]="cfnzs.jerarquia == 'P'"><span class="lever"></span>P</label>
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Acceso</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox" [checked]="cfnzs.acceso_fnzs"
+                        (click)="userFinanzasPermAcceso(info_usuario.emp_token,info_usuario.user_token,cfnzs.acceso_fnzs);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                     </div>
                   </div>
-                  <div class="col s2">
-                    <h6 class="title">CREAR</h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>{{'no' | translate}}
-                        <input type="checkbox"
-                          (click)="userFinanzasPermCrear(info_usuario.emp_token,info_usuario.user_token,cfnzs.bool_fnzs_perm_crear);"
-                          [checked]="cfnzs.bool_fnzs_perm_crear == 'permitido'">
-                        <span class="lever"></span>
-                        {{'yes' | translate}}</label>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Jerarqu&iacute;a</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">D</label>
+                      <input class="form-check-input" type="checkbox" [checked]="cfnzs.jerarquia == 'P'"
+                        (click)="userFinanzasPermJerarquia(info_usuario.emp_token,info_usuario.user_token,cfnzs.jerarquia);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">P</label>
                     </div>
                   </div>
-                  <div class="col s2">
-                    <h6 class="title">Editar/actualizar</h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>{{'no' | translate}}
-                        <input type="checkbox"
-                          (click)="userFinanzasPermEditar(info_usuario.emp_token,info_usuario.user_token,cfnzs.bool_fnzs_perm_editar);"
-                          [checked]="cfnzs.bool_fnzs_perm_editar == 'permitido'">
-                        <span class="lever"></span>
-                        {{'yes' | translate}}</label>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">CREAR</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox"
+                        [checked]="cfnzs.bool_fnzs_perm_crear == 'permitido'"
+                        (click)="userFinanzasPermCrear(info_usuario.emp_token,info_usuario.user_token,cfnzs.bool_fnzs_perm_crear);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                     </div>
                   </div>
-
-                  <div class="col s2">
-                    <h6 class="title">Consulta</h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>{{'no' | translate}}
-                        <input type="checkbox"
-                          (click)="userFinanzasPermConsultar(info_usuario.emp_token,info_usuario.user_token,cfnzs.bool_fnzs_perm_consulta);"
-                          [checked]="cfnzs.bool_fnzs_perm_consulta == 'permitido'">
-                        <span class="lever"></span>
-                        {{'yes' | translate}}</label>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Editar/actualizar</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox"
+                        [checked]="cfnzs.bool_fnzs_perm_editar == 'permitido'"
+                        (click)="userFinanzasPermEditar(info_usuario.emp_token,info_usuario.user_token,cfnzs.bool_fnzs_perm_editar);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                     </div>
                   </div>
-                  <div class="col s2">
-                    <h6 class="title">Eliminaci&oacute;n</h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>{{'no' | translate}}
-                        <input type="checkbox"
-                          (click)="userFinanzasPermEliminar(info_usuario.emp_token,info_usuario.user_token,cfnzs.bool_fnzs_perm_elimina);"
-                          [checked]="cfnzs.bool_fnzs_perm_elimina == 'permitido'">
-                        <span class="lever"></span>
-                        {{'yes' | translate}}</label>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Consulta</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox"
+                        [checked]="cfnzs.bool_fnzs_perm_consulta == 'permitido'"
+                        (click)="userFinanzasPermConsultar(info_usuario.emp_token,info_usuario.user_token,cfnzs.bool_fnzs_perm_consulta);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                     </div>
                   </div>
-                  <div class="col s2">
-                    <h6 class="title tooltipped" data-position="top" data-tooltip="Ver / descargar / eliminar">
-                      documentos
-                    </h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>{{'no' | translate}}
-                        <input type="checkbox"
-                          (click)="userFinanzasPermVerDocs(info_usuario.emp_token,info_usuario.user_token,cfnzs.bool_fnzs_perm_ver_docs);"
-                          [checked]="cfnzs.bool_fnzs_perm_ver_docs == 'permitido'">
-                        <span class="lever"></span>
-                        {{'yes' | translate}}</label>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Eliminaci&oacute;n</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox"
+                        [checked]="cfnzs.bool_fnzs_perm_elimina == 'permitido'"
+                        (click)="userFinanzasPermEliminar(info_usuario.emp_token,info_usuario.user_token,cfnzs.bool_fnzs_perm_elimina);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                     </div>
                   </div>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Ver / descargar / eliminar documentos</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox"
+                        [checked]="cfnzs.bool_fnzs_perm_ver_docs == 'permitido'"
+                        (click)="userFinanzasPermVerDocs(info_usuario.emp_token,info_usuario.user_token,cfnzs.bool_fnzs_perm_ver_docs);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+                    </div>
+                  </div>
+                  <p-divider />
 
                   <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
                     <ul class="list-group">
-                      <li class="list-group-item" style="display: flex;justify-content: space-between;">
-                        Catalogos
-                        <div class="switch"><label>{{'no' | translate}}
-                            <input type="checkbox" [checked]="cfnzs.bool_fnzs_catalogos == 'permitido'">
-                            <span class="lever"></span>
-                            {{'yes' | translate}}</label>
+                      <li class="list-group-item">
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Cat&aacute;logos</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [checked]="cfnzs.bool_fnzs_catalogos == 'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+                          </div>
                         </div>
                       </li>
 
                       <li class="list-group-item">
-                        <div class="col s3">
-                          <h6 class="title">Cuentas bancarias</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [disabled]="cfnzs.bool_fnzs_catalogos == 'denegado'"
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Cuentas bancarias</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [disabled]="cfnzs.bool_fnzs_catalogos == 'denegado'"
                                 [checked]="cfnzs.bool_fnzs_catalogos == 'permitido' && cfnzs.bool_fnzs_cat_cban == 'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                         <p-divider />
-                        <div class="col s3">
-                          <h6 class="title">Caja</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [disabled]="cfnzs.bool_fnzs_catalogos == 'denegado'"
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Caja</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [disabled]="cfnzs.bool_fnzs_catalogos == 'denegado'"
                                 [checked]="cfnzs.bool_fnzs_catalogos == 'permitido' && cfnzs.bool_fnzs_cat_caja == 'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                         <p-divider />
-                        <div class="col s3">
-                          <h6 class="title">Monederos electr&oacute;nicos
-                          </h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [disabled]="cfnzs.bool_fnzs_catalogos == 'denegado'"
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Monederos electr&oacute;nicos</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [disabled]="cfnzs.bool_fnzs_catalogos == 'denegado'"
                                 [checked]="cfnzs.bool_fnzs_catalogos == 'permitido' && cfnzs.bool_fnzs_cat_moel == 'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                         <p-divider />
-                        <div class="col s3">
-                          <h6 class="title">Dispositivos
-                            electr&oacute;nicos</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [disabled]="cfnzs.bool_fnzs_catalogos == 'denegado'"
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Dispositivos electr&oacute;nicos</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [disabled]="cfnzs.bool_fnzs_catalogos == 'denegado'"
                                 [checked]="cfnzs.bool_fnzs_catalogos == 'permitido' && cfnzs.bool_fnzs_cat_disp == 'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                       </li>
@@ -1049,56 +1078,59 @@
                   <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
                     <ul class="list-group">
                       <li class="list-group-item">
-                        <div class="col s4">
-                          <h6 class="title">Control de movimientos
-                            bancarios</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [checked]="cfnzs.bool_fnzs_cmov_ban ==  'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Control de movimientos bancarios</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [checked]="cfnzs.bool_fnzs_cmov_ban ==  'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                         <p-divider />
-                        <div class="col s4">
-                          <h6 class="title">Control de movimientos en
-                            efectivo</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [checked]="cfnzs.bool_fnzs_cmov_efe ==  'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Control de movimientos en efectivo</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [checked]="cfnzs.bool_fnzs_cmov_efe ==  'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                         <p-divider />
-                        <div class="col s4">
-                          <h6 class="title">Ordenes de pago</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [checked]="cfnzs.bool_fnzs_paym_ord ==  'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Ordenes de pago</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [checked]="cfnzs.bool_fnzs_paym_ord ==  'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                       </li>
                       <li class="list-group-item">
-                        <div class="col s6">
-                          <h6 class="title">Ajustes y cuentas propias</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [checked]="cfnzs.bool_fnzs_cuen_aju ==  'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Ajustes y cuentas propias</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [checked]="cfnzs.bool_fnzs_cuen_aju ==  'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                         <p-divider />
-                        <div class="col s6">
-                          <h6 class="title">Información bancaria</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [checked]="cfnzs.bool_fnzs_info_ban ==  'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Información bancaria</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [checked]="cfnzs.bool_fnzs_info_ban ==  'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                       </li>
@@ -1108,128 +1140,148 @@
               </p-tabpanel>
               <p-tabpanel value="5">
                 <div class="col-12 row" style="padding: 0;" *ngFor="let cvhum of info_usuario.conf_valor_humano">
-                  <div class="col-12">
-                    <h6 class="title"
-                      style="display: flex;justify-content: space-between;padding-left: 15px;padding-right: 15px;height: 25px;align-items: center;">
-                      Permisos para valor humano
-                      <div class="switch" style="display: flex;justify-content: center;">
-                        <label>acceso {{'no' | translate}}<input type="checkbox"
-                            (click)="userValorHumanoPermAcceso(info_usuario.emp_token,info_usuario.user_token,cvhum.acceso_vhum);"
-                            [checked]="cvhum.acceso_vhum == true"><span class="lever"></span>{{'yes' |
-                          translate}}</label>
-                      </div>
-                    </h6>
+                  <div class="col-12 explain">
+                    <h6 class="title">Permisos para valor humano</h6>
                   </div>
-                  <div class="col s2">
-                    <h6 class="title">Jerarquía</h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>D<input type="checkbox"
-                          (click)="userValorHumanoPermJerarquia(info_usuario.emp_token,info_usuario.user_token,cvhum.jerarquia);"
-                          [checked]="cvhum.jerarquia == 'P'"><span class="lever"></span>P</label>
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Acceso</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox" [checked]="cvhum.acceso_vhum"
+                        (click)="userValorHumanoPermAcceso(info_usuario.emp_token,info_usuario.user_token,cvhum.acceso_vhum);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                     </div>
                   </div>
-                  <div class="col s2">
-                    <h6 class="title">CREAR</h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>{{'no' | translate}}
-                        <input type="checkbox"
-                          (click)="userValorHumanoPermCrear(info_usuario.emp_token,info_usuario.user_token,cvhum.bool_vhum_perm_crear);"
-                          [checked]="cvhum.bool_vhum_perm_crear == 'permitido'">
-                        <span class="lever"></span>
-                        {{'yes' | translate}}</label>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Jerarqu&iacute;a</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">D</label>
+                      <input class="form-check-input" type="checkbox" [checked]="cvhum.jerarquia == 'P'"
+                        (click)="userValorHumanoPermJerarquia(info_usuario.emp_token,info_usuario.user_token,cvhum.jerarquia);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">P</label>
                     </div>
                   </div>
-                  <div class="col s2">
-                    <h6 class="title">Editar/actualizar</h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>{{'no' | translate}}
-                        <input type="checkbox"
-                          (click)="userValorHumanoPermEditar(info_usuario.emp_token,info_usuario.user_token,cvhum.bool_vhum_perm_editar);"
-                          [checked]="cvhum.bool_vhum_perm_editar == 'permitido'">
-                        <span class="lever"></span>
-                        {{'yes' | translate}}</label>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">CREAR</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox"
+                        [checked]="cvhum.bool_vhum_perm_crear == 'permitido'"
+                        (click)="userValorHumanoPermCrear(info_usuario.emp_token,info_usuario.user_token,cvhum.bool_vhum_perm_crear);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                     </div>
                   </div>
-
-                  <div class="col s2">
-                    <h6 class="title">Consulta</h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>{{'no' | translate}}
-                        <input type="checkbox"
-                          (click)="userValorHumanoPermConsultar(info_usuario.emp_token,info_usuario.user_token,cvhum.bool_vhum_perm_consulta);"
-                          [checked]="cvhum.bool_vhum_perm_consulta == 'permitido'">
-                        <span class="lever"></span>
-                        {{'yes' | translate}}</label>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Editar/actualizar</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox"
+                        [checked]="cvhum.bool_vhum_perm_editar == 'permitido'"
+                        (click)="userValorHumanoPermEditar(info_usuario.emp_token,info_usuario.user_token,cvhum.bool_vhum_perm_editar);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                     </div>
                   </div>
-                  <div class="col s2">
-                    <h6 class="title">Eliminaci&oacute;n</h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>{{'no' | translate}}
-                        <input type="checkbox"
-                          (click)="userValorHumanoPermEliminar(info_usuario.emp_token,info_usuario.user_token,cvhum.bool_vhum_perm_elimina);"
-                          [checked]="cvhum.bool_vhum_perm_elimina == 'permitido'">
-                        <span class="lever"></span>
-                        {{'yes' | translate}}</label>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Consulta</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox"
+                        [checked]="cvhum.bool_vhum_perm_consulta == 'permitido'"
+                        (click)="userValorHumanoPermConsultar(info_usuario.emp_token,info_usuario.user_token,cvhum.bool_vhum_perm_consulta);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                     </div>
                   </div>
-                  <div class="col s2">
-                    <h6 class="title tooltipped" data-position="top" data-tooltip="Ver / descargar / eliminar">
-                      documentos
-                    </h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>{{'no' | translate}}
-                        <input type="checkbox"
-                          (click)="userValorHumanoPermVerDocs(info_usuario.emp_token,info_usuario.user_token,cvhum.bool_vhum_perm_ver_docs);"
-                          [checked]="cvhum.bool_vhum_perm_ver_docs == 'permitido'">
-                        <span class="lever"></span>
-                        {{'yes' | translate}}</label>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Eliminaci&oacute;n</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox"
+                        [checked]="cvhum.bool_vhum_perm_elimina == 'permitido'"
+                        (click)="userValorHumanoPermEliminar(info_usuario.emp_token,info_usuario.user_token,cvhum.bool_vhum_perm_elimina);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                     </div>
                   </div>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Ver / descargar / eliminar documentos</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox"
+                        [checked]="cvhum.bool_vhum_perm_ver_docs == 'permitido'"
+                        (click)="userValorHumanoPermVerDocs(info_usuario.emp_token,info_usuario.user_token,cvhum.bool_vhum_perm_ver_docs);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+                    </div>
+                  </div>
+                  <p-divider />
 
                   <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
                     <ul class="list-group">
-                      <li class="list-group-item" style="display: flex;justify-content: space-between;">
-                        Catalogos
-                        <div class="switch"><label>{{'no' | translate}}
-                            <input type="checkbox" [checked]="cvhum.bool_vhum_reembolsos ==  'permitido'">
-                            <span class="lever"></span>
-                            {{'yes' | translate}}</label>
+                      <li class="list-group-item">
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Cat&aacute;logos</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [checked]="cvhum.bool_vhum_reembolsos ==  'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+                          </div>
                         </div>
                       </li>
 
                       <li class="list-group-item">
-                        <div class="col s4">
-                          <h6 class="title">Reembolsos</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [disabled]="cvhum.bool_vhum_catalogos == 'denegado'"
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Reembolsos</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [disabled]="cvhum.bool_vhum_catalogos == 'denegado'"
                                 [checked]="cvhum.bool_vhum_reembolsos ==  'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                         <p-divider />
-                        <div class="col s4">
-                          <h6 class="title">Justificaci&oacute;n de gastos
-                          </h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [disabled]="cvhum.bool_cont_catalogos == 'denegado'"
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Justificaci&oacute;n de gastos</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [disabled]="cvhum.bool_cont_catalogos == 'denegado'"
                                 [checked]="cvhum.bool_vhum_justificaciones ==  'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                         <p-divider />
-                        <div class="col s4">
-                          <h6 class="title">Reportes</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [disabled]="cvhum.bool_cont_catalogos == 'denegado'"
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Reportes</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [disabled]="cvhum.bool_cont_catalogos == 'denegado'"
                                 [checked]="cvhum.bool_vhum_reportes ==  'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                       </li>
@@ -1239,127 +1291,148 @@
               </p-tabpanel>
               <p-tabpanel value="6">
                 <div class="col-12 row" style="padding: 0;" *ngFor="let ccont of info_usuario.conf_contabilidad">
-                  <div class="col-12">
-                    <h6 class="title"
-                      style="display: flex;justify-content: space-between;padding-left: 15px;padding-right: 15px;height: 25px;align-items: center;">
-                      Permisos para contabilidad
-                      <div class="switch" style="display: flex;justify-content: center;">
-                        <label>acceso {{'no' | translate}}<input type="checkbox"
-                            (click)="userContabilidadPermAcceso(info_usuario.emp_token,info_usuario.user_token,ccont.acceso_cont);"
-                            [checked]="ccont.acceso_cont == true"><span class="lever"></span>{{'yes' |
-                          translate}}</label>
-                      </div>
-                    </h6>
+                  <div class="col-12 explain">
+                    <h6 class="title">Permisos para contabilidad</h6>
                   </div>
-                  <div class="col s2">
-                    <h6 class="title">Jerarquía</h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>D<input type="checkbox"
-                          (click)="userContabilidadPermJerarquia(info_usuario.emp_token,info_usuario.user_token,ccont.jerarquia);"
-                          [checked]="ccont.jerarquia == 'P'"><span class="lever"></span>P</label>
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Acceso</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox" [checked]="ccont.acceso_cont"
+                        (click)="userContabilidadPermAcceso(info_usuario.emp_token,info_usuario.user_token,ccont.acceso_cont);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                     </div>
                   </div>
-                  <div class="col s2">
-                    <h6 class="title">CREAR</h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>{{'no' | translate}}
-                        <input type="checkbox"
-                          (click)="userContabilidadPermCrear(info_usuario.emp_token,info_usuario.user_token,ccont.bool_cont_perm_crear);"
-                          [checked]="ccont.bool_cont_perm_crear == 'permitido'">
-                        <span class="lever"></span>
-                        {{'yes' | translate}}</label>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Jerarqu&iacute;a</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">D</label>
+                      <input class="form-check-input" type="checkbox" [checked]="ccont.jerarquia == 'P'"
+                        (click)="userContabilidadPermJerarquia(info_usuario.emp_token,info_usuario.user_token,ccont.jerarquia);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">P</label>
                     </div>
                   </div>
-                  <div class="col s2">
-                    <h6 class="title">Editar/actualizar</h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>{{'no' | translate}}
-                        <input type="checkbox"
-                          (click)="userContabilidadPermEditar(info_usuario.emp_token,info_usuario.user_token,ccont.bool_cont_perm_editar);"
-                          [checked]="ccont.bool_cont_perm_editar == 'permitido'">
-                        <span class="lever"></span>
-                        {{'yes' | translate}}</label>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">CREAR</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox"
+                        [checked]="ccont.bool_cont_perm_crear == 'permitido'"
+                        (click)="userContabilidadPermCrear(info_usuario.emp_token,info_usuario.user_token,ccont.bool_cont_perm_crear);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                     </div>
                   </div>
-
-                  <div class="col s2">
-                    <h6 class="title">Consulta</h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>{{'no' | translate}}
-                        <input type="checkbox"
-                          (click)="userContabilidadPermConsultar(info_usuario.emp_token,info_usuario.user_token,ccont.bool_cont_perm_consulta);"
-                          [checked]="ccont.bool_cont_perm_consulta == 'permitido'">
-                        <span class="lever"></span>
-                        {{'yes' | translate}}</label>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Editar/actualizar</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox"
+                        [checked]="ccont.bool_cont_perm_editar == 'permitido'"
+                        (click)="userContabilidadPermEditar(info_usuario.emp_token,info_usuario.user_token,ccont.bool_cont_perm_editar);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                     </div>
                   </div>
-                  <div class="col s2">
-                    <h6 class="title">Eliminaci&oacute;n</h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>{{'no' | translate}}
-                        <input type="checkbox"
-                          (click)="userContabilidadPermEliminar(info_usuario.emp_token,info_usuario.user_token,ccont.bool_cont_perm_elimina);"
-                          [checked]="ccont.bool_cont_perm_elimina == 'permitido'">
-                        <span class="lever"></span>
-                        {{'yes' | translate}}</label>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Consulta</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox"
+                        [checked]="ccont.bool_cont_perm_consulta == 'permitido'"
+                        (click)="userContabilidadPermConsultar(info_usuario.emp_token,info_usuario.user_token,ccont.bool_cont_perm_consulta);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                     </div>
                   </div>
-                  <div class="col s2">
-                    <h6 class="title tooltipped" data-position="top" data-tooltip="Ver / descargar / eliminar">
-                      documentos
-                    </h6>
-                    <div class="switch" style="display: flex;justify-content: center;">
-                      <label>{{'no' | translate}}
-                        <input type="checkbox"
-                          (click)="userContabilidadPermVerDocs(info_usuario.emp_token,info_usuario.user_token,ccont.bool_cont_perm_ver_docs);"
-                          [checked]="ccont.bool_cont_perm_ver_docs == 'permitido'">
-                        <span class="lever"></span>
-                        {{'yes' | translate}}</label>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Eliminaci&oacute;n</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox"
+                        [checked]="ccont.bool_cont_perm_elimina == 'permitido'"
+                        (click)="userContabilidadPermEliminar(info_usuario.emp_token,info_usuario.user_token,ccont.bool_cont_perm_elimina);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                     </div>
                   </div>
+                  <p-divider />
+                  <div class="col-12 row">
+                    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                      <h6 class="title">Ver / descargar / eliminar documentos</h6>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                      <input class="form-check-input" type="checkbox"
+                        [checked]="ccont.bool_cont_perm_ver_docs == 'permitido'"
+                        (click)="userContabilidadPermVerDocs(info_usuario.emp_token,info_usuario.user_token,ccont.bool_cont_perm_ver_docs);">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+                    </div>
+                  </div>
+                  <p-divider />
 
                   <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
                     <ul class="list-group">
-                      <li class="list-group-item" style="display: flex;justify-content: space-between;">
-                        Catalogos
-                        <div class="switch"><label>{{'no' | translate}}
-                            <input type="checkbox" [checked]="ccont.bool_cont_catalogos ==  'permitido'">
-                            <span class="lever"></span>
-                            {{'yes' | translate}}</label>
+                      <li class="list-group-item">
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Cat&aacute;logos</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [checked]="ccont.bool_cont_catalogos ==  'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+                          </div>
                         </div>
                       </li>
 
                       <li class="list-group-item">
-                        <div class="col s4">
-                          <h6 class="title">Catalogo de cuentas</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [disabled]="ccont.bool_cont_catalogos == 'denegado'"
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Catalogo de cuentas</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [disabled]="ccont.bool_cont_catalogos == 'denegado'"
                                 [checked]="ccont.bool_cont_catalogos == 'permitido' && ccont.bool_cont_cat_cuentas ==  'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                         <p-divider />
-                        <div class="col s4">
-                          <h6 class="title">Estados Financieros</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [disabled]="ccont.bool_cont_catalogos == 'denegado'"
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Estados Financieros</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [disabled]="ccont.bool_cont_catalogos == 'denegado'"
                                 [checked]="ccont.bool_cont_catalogos == 'permitido' && ccont.bool_cont_estados_fin ==  'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                         <p-divider />
-                        <div class="col s4">
-                          <h6 class="title">Reportes</h6>
-                          <div class="switch" style="display: flex;justify-content: center;">
-                            <label>{{'no' | translate}}
-                              <input type="checkbox" [disabled]="ccont.bool_cont_catalogos == 'denegado'"
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                            <h6 class="title">Reportes</h6>
+                          </div>
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox" [disabled]="ccont.bool_cont_catalogos == 'denegado'"
                                 [checked]="ccont.bool_cont_catalogos == 'permitido' && ccont.bool_cont_reportes ==  'permitido'">
-                              <span class="lever"></span>
-                              {{'yes' | translate}}</label>
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                       </li>
@@ -1374,148 +1447,148 @@
                       <span class="card-title">Permisos para tecnolog&iacute;as de la informaci&oacute;n</span>
                       <div class="inside">
                         <!-- Acceso y Jerarquía -->
-                        <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                          <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                             <h6 class="title">Acceso</h6>
                           </div>
-                          <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                            style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                            <label>No<input type="checkbox"
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox"
                                 (click)="userTecInfoPermAcceso(info_usuario.emp_token,info_usuario.user_token,cteci.acceso_teci);"
-                                [checked]="cteci.acceso_teci == true"><span class="lever"
-                                style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                                [checked]="cteci.acceso_teci == true">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
-
-                        <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                          <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                        <p-divider />
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                             <h6 class="title">Jerarqu&iacute;a</h6>
                           </div>
-                          <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                            style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                            <label>D<input type="checkbox"
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">D</label>
+                            <input class="form-check-input" type="checkbox"
                                 (click)="userTecInfoPermJerarquia(info_usuario.emp_token,info_usuario.user_token,cteci.jerarquia);"
-                                [checked]="cteci.jerarquia == 'P'"><span class="lever"
-                                style="margin: 5px!important;"></span>P</label>
+                                [checked]="cteci.jerarquia == 'P'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">P</label>
                           </div>
                         </div>
-
+                        <p-divider />
                         <!-- Permisos CRUD -->
-                        <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                          <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                             <h6 class="title">CREAR</h6>
                           </div>
-                          <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                            style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                            <label>No<input type="checkbox"
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox"
                                 (click)="userTecInfoPermCrear(info_usuario.emp_token,info_usuario.user_token,cteci.bool_teci_perm_crear);"
-                                [checked]="cteci.bool_teci_perm_crear == 'permitido'"><span class="lever"
-                                style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                                [checked]="cteci.bool_teci_perm_crear == 'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
-
-                        <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                          <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                        <p-divider />
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                             <h6 class="title">Editar/actualizar</h6>
                           </div>
-                          <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                            style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                            <label>No<input type="checkbox"
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox"
                                 (click)="userTecInfoPermEditar(info_usuario.emp_token,info_usuario.user_token,cteci.bool_teci_perm_editar);"
-                                [checked]="cteci.bool_teci_perm_editar == 'permitido'"><span class="lever"
-                                style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                                [checked]="cteci.bool_teci_perm_editar == 'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
-
-                        <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                          <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                        <p-divider />
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                             <h6 class="title">Consulta</h6>
                           </div>
-                          <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                            style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                            <label>No<input type="checkbox"
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox"
                                 (click)="userTecInfoPermConsultar(info_usuario.emp_token,info_usuario.user_token,cteci.bool_teci_perm_consulta);"
-                                [checked]="cteci.bool_teci_perm_consulta == 'permitido'"><span class="lever"
-                                style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                                [checked]="cteci.bool_teci_perm_consulta == 'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
-
-                        <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                          <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                        <p-divider />
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                             <h6 class="title">Eliminaci&oacute;n</h6>
                           </div>
-                          <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                            style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                            <label>No<input type="checkbox"
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox"
                                 (click)="userTecInfoPermEliminar(info_usuario.emp_token,info_usuario.user_token,cteci.bool_teci_perm_elimina);"
-                                [checked]="cteci.bool_teci_perm_elimina == 'permitido'"><span class="lever"
-                                style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                                [checked]="cteci.bool_teci_perm_elimina == 'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
-
-                        <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                          <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                        <p-divider />
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                             <h6 class="title">Ver / descargar / eliminar documentos</h6>
                           </div>
-                          <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                            style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                            <label>No<input type="checkbox"
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox"
                                 (click)="userTecInfoPermVerDocs(info_usuario.emp_token,info_usuario.user_token,cteci.bool_teci_perm_ver_docs);"
-                                [checked]="cteci.bool_teci_perm_ver_docs == 'permitido'"><span class="lever"
-                                style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                                [checked]="cteci.bool_teci_perm_ver_docs == 'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
-
+                        <p-divider />
                         <!-- Funcionalidades adicionales -->
-                        <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                          <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                             <h6 class="title">Apps complementarias</h6>
                           </div>
-                          <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                            style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                            <label>No<input type="checkbox"
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox"
                                 (click)="userTecInfoPermAppsComplementarias(info_usuario.emp_token,info_usuario.user_token,cteci.bool_teci_apps_complement);"
-                                [checked]="cteci.bool_teci_apps_complement == 'permitido'"><span class="lever"
-                                style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                                [checked]="cteci.bool_teci_apps_complement == 'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
-
-                        <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                          <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                        <p-divider />
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                             <h6 class="title">Soporte</h6>
                           </div>
-                          <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                            style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                            <label>No<input type="checkbox"
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox"
                                 (click)="userTecInfoPermSoporte(info_usuario.emp_token,info_usuario.user_token,cteci.bool_teci_soporte);"
-                                [checked]="cteci.bool_teci_soporte == 'permitido'"><span class="lever"
-                                style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                                [checked]="cteci.bool_teci_soporte == 'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
-
-                        <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                          <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                        <p-divider />
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                             <h6 class="title">Comunicaci&oacute;n</h6>
                           </div>
-                          <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                            style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                            <label>No<input type="checkbox"
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox"
                                 (click)="userTecInfoPermComunicacion(info_usuario.emp_token,info_usuario.user_token,cteci.bool_teci_comunicacion);"
-                                [checked]="cteci.bool_teci_comunicacion == 'permitido'"><span class="lever"
-                                style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                                [checked]="cteci.bool_teci_comunicacion == 'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
-
-                        <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                          <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                        <p-divider />
+                        <div class="col-12 row">
+                          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
                             <h6 class="title">Publicaciones</h6>
                           </div>
-                          <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch"
-                            style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
-                            <label>No<input type="checkbox"
+                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+                            <input class="form-check-input" type="checkbox"
                                 (click)="userTecInfoPermPublicaciones(info_usuario.emp_token,info_usuario.user_token,cteci.bool_teci_publicaciones);"
-                                [checked]="cteci.bool_teci_publicaciones == 'permitido'"><span class="lever"
-                                style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
+                                [checked]="cteci.bool_teci_publicaciones == 'permitido'">
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                           </div>
                         </div>
                       </div>
