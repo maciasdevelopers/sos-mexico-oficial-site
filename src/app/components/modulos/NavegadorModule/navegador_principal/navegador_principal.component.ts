@@ -509,7 +509,8 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               { key: '7-0-2', label: 'Registro diario', link: './plataformas/ssic/contabilidad/registro_diario' },
               { key: '7-0-3', label: 'Ejecución de depreciaciones contables', link: './plataformas/ssic/contabilidad/ejecucion_de_depreciaciones_contables' },
               { key: '7-0-4', label: 'Ejecución de amortizaciones contables', link: './plataformas/ssic/contabilidad/ejecucion_de_amortizaciones_contables' },
-              { key: '7-0-5', label: 'Reconciliación interna contables', link: './plataformas/ssic/contabilidad/reconciliacion_interna_contables' }
+              { key: '7-0-5', label: 'Reconciliación interna contables', link: './plataformas/ssic/contabilidad/reconciliacion_interna_contables' },
+              { key: '7-0-6', label: 'Ordenes de devengación de servicios', link: './plataformas/ssic/contabilidad/catalogos/devengacion_de_servicios' }
             ]
           },
           {
@@ -555,7 +556,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               { key: '7-2-7', label: 'Catálogo de registros fiscales', link: './plataformas/ssic/contabilidad/catalogo_de_registros_fiscales' },
               { key: '7-2-8', label: 'Indicadores fiscales', link: './plataformas/ssic/contabilidad/indicadores_fiscales' },
               { key: '7-2-9', label: 'Activos fijos', link: './plataformas/ssic/contabilidad/catalogos/activos_fijos' },
-              { key: '7-2-10', label: 'Activos diferidos', link: './plataformas/ssic/contabilidad/catalogos/activos_diferidos' }
+              { key: '7-2-10', label: 'Activos diferidos', link: './plataformas/ssic/contabilidad/catalogos/activos_diferidos' },
             ]
           },
           {
