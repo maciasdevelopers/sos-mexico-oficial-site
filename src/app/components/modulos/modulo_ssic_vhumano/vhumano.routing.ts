@@ -48,7 +48,7 @@ const sosRutas: Routes = [
     {path:'analisis_de_asimilados',component: VHReportesAsimiladosAnalisisComponent,canActivate:[AuthGuardService]},
 ];
 
-@NgModule({
+NgModule({
   imports:[RouterModule.forRoot(sosRutas,{useHash:true}),],
   exports:[RouterModule],
   providers: [
@@ -56,7 +56,6 @@ const sosRutas: Routes = [
     DisAuthGuardService
   ]
 })
-export class VhumanoRoutingModule { }
 
 //exportar rutas
 export const appRoutingProviders: any[] = [];
