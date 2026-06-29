@@ -65,6 +65,16 @@
                 <td class="name">{{ordDev.proveedor_folio+" "+ordDev.proveedor_nombre}}</td>
               </tr>
             </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="5" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
           </p-table>
         </div>
       </div>
@@ -79,28 +89,50 @@
     <div class="col-12 explain">
       <h6 class="title">Datos generales de la compra</h6>
     </div>
-    <div class="row">
-        <div class="col-4 explain"><h6 class="title">Folio</h6><h6 class="content">{{detBuy.folio}}</h6></div>
-        <div class="col-8 explain"><h6 class="title">proveedor</h6><h6 class="content">{{detBuy.proveedor_folio+" "+detBuy.proveedor_nombre}}</h6></div>
+    <div class="col-12 explain">
+      <h6 class="title">Folio</h6>
+      <h6 class="content">{{detBuy.folio}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">proveedor</h6>
+      <h6 class="content">{{detBuy.proveedor_folio+" "+detBuy.proveedor_nombre}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">personal que realizó la compra</h6>
+      <h6 class="content">{{detBuy.persCompra}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">fecha de registro</h6>
+      <h6 class="content">{{detBuy.fecha_altaCompra}}</h6>
     </div>
 
     <p-accordion>
       <p-accordion-panel value="1" [disabled]="servicios_lista.length == 0 ? true : false">
-        <p-accordion-header><span class="flex items-center gap-2 w-full">Servicios</span></p-accordion-header>
+        <p-accordion-header>
+          <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
+          <span class="flex items-center gap-2 w-full">Servicios</span>
+        </p-accordion-header>
         <p-accordion-content>
           <p-table [value]="servicios_lista" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }">
             <ng-template #header>
               <tr>
-                <th>articulo</th>
-                <th>cantidad</th>
+                <th class="ultimo"></th>
+                <th pSortableColumn="folio_articulo">folio de articulo&nbsp;<p-sortIcon field="folio_articulo" /></th>
+                <th pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
+                <th pSortableColumn="cantidad">cantidad&nbsp;<p-sortIcon field="cantidad" /></th>
                 <th>fecha de devengaci&oacute;n</th>
                 <th>{{'observ' | translate}}</th>
+                <th>{{'load_files' | translate}}</th>
                 <th>{{'doc_an' | translate}}</th>
                 <th class="ultimo"></th>
               </tr>
             </ng-template>
             <ng-template #body let-serv>
               <tr>
+                <td class="img_dat">
+                  <div class="col-12"><img class="circle optimizedImage" fill ngSrc="./assets/images/catalogos/default_servicio.jpg" alt=""></div>
+                </td>
+                <td>{{serv.folio_articulo}}</td>
                 <td>{{serv.articulo}}</td>
                 <td>{{serv.cantidad}}</td>
                 <td>
@@ -115,13 +147,23 @@
                       <a class="btn btn_load_file" (click)="openFileSelector()">{{'load_files' | translate}}</a>
                     </ng-template>
                   </ngx-file-drop>
-                  <span>{{serv.archivos_cargados_files?.length || 0}} archivos</span>
                 </td>
+                <td>{{serv.archivos_cargados_files?.length || 0}} archivos</td>
                 <td class="ultimo">
-                  <a class="btn text-bg-success" [ngClass]="!validateRegistroDevengar(serv.token_activof_unidad,serv.token_detcompra, true) ? 'disabled' : ''"
+                  <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validateRegistroDevengar(serv.token_activof_unidad,serv.token_detcompra, true) ? 'disabled' : ''"
                     (click)="validateRegistroDevengar(serv.token_activof_unidad,serv.token_detcompra, true) && guardaDevengacion(detBuy.uuid_orden_recepcion,detBuy.token_compras,serv.token_detcompra,serv.token_activof_unidad, true);">
-                    <i class="fa-solid fa-floppy-disk"></i>
+                    <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
                   </a>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="9" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
                 </td>
               </tr>
             </ng-template>
@@ -130,21 +172,31 @@
       </p-accordion-panel>
 
       <p-accordion-panel value="2" [disabled]="activos_diferidos_lista.length == 0 ? true : false">
-        <p-accordion-header><span class="flex items-center gap-2 w-full">Activos diferidos</span></p-accordion-header>
+        <p-accordion-header>
+          <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
+          <span class="flex items-center gap-2 w-full">Activos diferidos</span>
+        </p-accordion-header>
         <p-accordion-content>
           <p-table [value]="activos_diferidos_lista" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }">
             <ng-template #header>
               <tr>
-                <th>articulo</th>
-                <th>cantidad</th>
+                <th class="ultimo"></th>
+                <th pSortableColumn="folio_articulo">folio de articulo&nbsp;<p-sortIcon field="folio_articulo" /></th>
+                <th pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
+                <th pSortableColumn="cantidad">cantidad&nbsp;<p-sortIcon field="cantidad" /></th>
                 <th>fecha de devengaci&oacute;n</th>
                 <th>{{'observ' | translate}}</th>
+                <th>{{'load_files' | translate}}</th>
                 <th>{{'doc_an' | translate}}</th>
                 <th class="ultimo"></th>
               </tr>
             </ng-template>
             <ng-template #body let-dif>
               <tr>
+                <td class="img_dat">
+                  <div class="col-12"><img class="circle optimizedImage" fill ngSrc="./assets/images/catalogos/default_servicio.jpg" alt=""></div>
+                </td>
+                <td>{{dif.folio_articulo}}</td>
                 <td>{{dif.articulo}}</td>
                 <td>{{dif.cantidad}}</td>
                 <td>
@@ -159,13 +211,23 @@
                       <a class="btn btn_load_file" (click)="openFileSelector()">{{'load_files' | translate}}</a>
                     </ng-template>
                   </ngx-file-drop>
-                  <span>{{dif.archivos_cargados_files?.length || 0}} archivos</span>
                 </td>
+                <td>{{dif.archivos_cargados_files?.length || 0}} archivos</td>
                 <td class="ultimo">
-                  <a class="btn text-bg-success" [ngClass]="!validateRegistroDevengar(dif.token_activof_unidad,dif.token_detcompra, false) ? 'disabled' : ''"
+                  <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validateRegistroDevengar(dif.token_activof_unidad,dif.token_detcompra, false) ? 'disabled' : ''"
                     (click)="validateRegistroDevengar(dif.token_activof_unidad,dif.token_detcompra, false) && guardaDevengacion(detBuy.uuid_orden_recepcion,detBuy.token_compras,dif.token_detcompra,dif.token_activof_unidad, false);">
-                    <i class="fa-solid fa-floppy-disk"></i>
+                    <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
                   </a>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="9" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
                 </td>
               </tr>
             </ng-template>
