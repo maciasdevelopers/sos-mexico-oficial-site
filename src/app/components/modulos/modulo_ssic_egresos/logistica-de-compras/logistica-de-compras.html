@@ -119,12 +119,12 @@
                 </td>
                 <td>
                   @if (cBuy.transitos_llegada_sin_auth == 0) {
-                    <a class="btn btn_extend bg-blue-600 disabled position-relative" disabled disabled style="display: inline-flex;align-items: center;justify-content: center;">
+                    <a class="btn btn_extend bg-blue-600 disabled position-relative" disabled style="display: inline-flex;align-items: center;justify-content: center;">
                       <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar arribo
                       <span class="badge_list">{{cBuy.transitos_llegada_sin_auth}}</span>
                     </a>
                   } @else {
-                    <a class="btn btn_extend bg-blue-600 position-relative" disabled style="display: inline-flex;align-items: center;justify-content: center;" (click)="showCompraWindowIniciaLlegadaAutorizar(cBuy);">
+                    <a class="btn btn_extend bg-blue-600 position-relative" style="display: inline-flex;align-items: center;justify-content: center;" (click)="showCompraWindowIniciaLlegadaAutorizar(cBuy);">
                       <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar arribo
                       <span class="badge_list">{{cBuy.transitos_llegada_sin_auth}}</span>
                     </a>
