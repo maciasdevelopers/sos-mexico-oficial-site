@@ -15,6 +15,7 @@ import { VHumReemDetComponent } from './otros/reembolsos/det-reembolsos/det-reem
 import { ContribucionesEIsnComponent } from './registros_vinculados_a_valor_humano/contribuciones-e-isn/contribuciones-e-isn.component';
 import { VHReportesNominaAnalisisComponent } from "./reportes/analisis_de_nomina/analisis_de_nomina.component";
 import { VHReportesAsimiladosAnalisisComponent } from './reportes/analisis_de_asimilados/analisis_de_asimilados';
+import { VhumanoSolicitudesCancelacionComponent } from "./vhumano-solicitudes-cancelacion.component";
 
 console.log(localStorage.length);
 const sosRutas: Routes = [
@@ -28,6 +29,7 @@ const sosRutas: Routes = [
 	  {path:'incidencia_laboral',component: ComingSoonComponent,canActivate:[AuthGuardService]},
 	  {path:'acta_administrativa_laboral',component: ComingSoonComponent,canActivate:[AuthGuardService]},
 	  {path:'descuentos_a_la_nomina',component: ComingSoonComponent,canActivate:[AuthGuardService]},
+	  {path:'solicitudes_de_cancelacion',component: VhumanoSolicitudesCancelacionComponent,canActivate:[AuthGuardService]},
     //reembolsos
     {path:'reembolsos',component: VHumReembolsosComponent,canActivate:[AuthGuardService]},
     {path:'reembolso_detalle/:tknReem',component: VHumReemDetComponent,canActivate:[AuthGuardService]},
@@ -46,7 +48,7 @@ const sosRutas: Routes = [
     {path:'analisis_de_asimilados',component: VHReportesAsimiladosAnalisisComponent,canActivate:[AuthGuardService]},
 ];
 
-NgModule({
+@NgModule({
   imports:[RouterModule.forRoot(sosRutas,{useHash:true}),],
   exports:[RouterModule],
   providers: [
@@ -54,6 +56,7 @@ NgModule({
     DisAuthGuardService
   ]
 })
+export class VhumanoRoutingModule { }
 
 //exportar rutas
 export const appRoutingProviders: any[] = [];
