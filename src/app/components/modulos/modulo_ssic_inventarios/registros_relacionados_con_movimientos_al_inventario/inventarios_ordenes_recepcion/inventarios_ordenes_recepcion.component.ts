@@ -544,25 +544,25 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
 
 //activos diferidos
   activoDiferidoFechaDevengado(event:any,token_activof_unidad:any,token_detcompra:any){
-    const serv = this.servicios_lista.find((row:any) => row.token_activof_unidad === token_activof_unidad && row.token_detcompra === token_detcompra);
-    const validacion = event.value != "" && this.validator.filtroFecha(event.value) == true && typeof serv !== 'undefined'; 
-    serv.fecha_devengado = validacion ? event.value : '';
+    const dif = this.activos_diferidos_lista.find((row:any) => row.token_activof_unidad === token_activof_unidad && row.token_detcompra === token_detcompra);
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value) == true && typeof dif !== 'undefined';
+    dif.fecha_devengado = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   activoDiferidoObservaciones(event:any,token_activof_unidad:any,token_detcompra:any){
     const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
-    const serv = this.servicios_lista.find((row:any) => row.token_activof_unidad === token_activof_unidad && row.token_detcompra === token_detcompra);
-    serv.observaciones = validacion ? event.value : '';
+    const dif = this.activos_diferidos_lista.find((row:any) => row.token_activof_unidad === token_activof_unidad && row.token_detcompra === token_detcompra);
+    dif.observaciones = validacion ? event.value : '';
   }
 
   activoDiferidoValidateRegistroDevengar(token_activof_unidad:any,token_detcompra:any): boolean {
-    const serv = this.servicios_lista.find((row:any) => row.token_activof_unidad === token_activof_unidad && row.token_detcompra === token_detcompra);
-    return serv.fecha_devengado != '' && serv.observaciones != '';
+    const dif = this.activos_diferidos_lista.find((row:any) => row.token_activof_unidad === token_activof_unidad && row.token_detcompra === token_detcompra);
+    return dif.fecha_devengado != '' && dif.observaciones != '';
   }
 
   public activoDiferidoDroppedDevenFiles(files: NgxFileDropEntry[],token_activof_unidad:any) {
-    const art = this.servicios_lista.find((row:any) => row.token_activof_unidad === token_activof_unidad);
+    const art = this.activos_diferidos_lista.find((row:any) => row.token_activof_unidad === token_activof_unidad);
     let archivosPendientes = 0;
     art.archivos_cargados_names = [];
     art.archivos_cargados_files = [];
@@ -610,7 +610,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
   }
 
   activoDiferidoDeleteAnexosFiles(posicion:any,token_activof_unidad:any) {
-    const art = this.servicios_lista.find((row:any) => row.token_activof_unidad === token_activof_unidad);
+    const art = this.activos_diferidos_lista.find((row:any) => row.token_activof_unidad === token_activof_unidad);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: "¿Desea eliminar el archivo Seleccionedo?",
@@ -644,24 +644,24 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        const serv = this.servicios_lista.filter((row:any) => row.token_activof_unidad === token_activof_unidad && row.token_detcompra === token_detcompra);
+        const dif = this.activos_diferidos_lista.filter((row:any) => row.token_activof_unidad === token_activof_unidad && row.token_detcompra === token_detcompra);
 
         // Acumuladores de archivos
         let archivos_files: File[] = [];
         let archivos_names: any[] = [];
 
         // Recolectar todos los archivos
-        serv.forEach((serv:any) => {
-          if (Array.isArray(serv.archivos_cargados_files)) {
-            archivos_files.push(...serv.archivos_cargados_files);
+        dif.forEach((dif:any) => {
+          if (Array.isArray(dif.archivos_cargados_files)) {
+            archivos_files.push(...dif.archivos_cargados_files);
           }
 
-          if (Array.isArray(serv.archivos_cargados_names)) {
-            archivos_names.push(...serv.archivos_cargados_names);
+          if (Array.isArray(dif.archivos_cargados_names)) {
+            archivos_names.push(...dif.archivos_cargados_names);
           }
         });
 
-        this._comprServ.guardarDevengacionServicio(token_compras,serv,archivos_files,archivos_names).subscribe(
+        this._comprServ.guardarDevengacionServicio(token_compras,dif,archivos_files,archivos_names).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -673,11 +673,11 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
                 timer: 3000
               })
               this.listGeneralReceptCompras(this.indicadorRecepcionOrdenes);
-              if (this.servicios_lista.length > 1) {
+              if (this.activos_diferidos_lista.length > 1) {
                 this.compraDesgloseRecepcionYDevengacion(uuid_orden_recepcion);
               } else {
                 this.arrayDetalleCompra = [];
-                this.servicios_lista = [];
+                this.activos_diferidos_lista = [];
               }
               this.filesDevengacion = [];
               this.docsDevengacionAnexos = [];

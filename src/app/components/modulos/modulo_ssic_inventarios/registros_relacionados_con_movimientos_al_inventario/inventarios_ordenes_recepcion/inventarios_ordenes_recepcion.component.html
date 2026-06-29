@@ -642,13 +642,13 @@
                   <td>{{actfList.articulo}}</td>
                   <td>{{actfList.cantidad}}</td>
                   <td>
-                    <input class="validate" type="date" (change)="validaFechaDevengado($event.target,actfList.token_activof_unidad,actfList.token_detcompra);">
+                    <input class="validate" type="date" (change)="activoDiferidoFechaDevengado($event.target,actfList.token_activof_unidad,actfList.token_detcompra);">
                   </td>
                   <td>
-                    <textarea id="reem_large_observ" class="validate" (keyup)="observacionesServKeyup($event.target,actfList.token_activof_unidad,actfList.token_detcompra);"></textarea>
+                    <textarea id="reem_large_observ" class="validate" (keyup)="activoDiferidoObservaciones($event.target,actfList.token_activof_unidad,actfList.token_detcompra);"></textarea>
                   </td>
                   <td>
-                    <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedDevenFiles($event,actfList.token_activof_unidad)" (onFileOver)="fileOverDevenFiles($event)" (onFileLeave)="fileLeaveDevenFiles($event)">
+                    <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="activoDiferidoDroppedDevenFiles($event,actfList.token_activof_unidad)" (onFileOver)="activoDiferidoFileOverDevenFiles($event)" (onFileLeave)="activoDiferidoFileLeaveDevenFiles($event)">
                       <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
                         <a class="btn btn_load_file" type="button" style="color: #0782d0 !important;" (click)="openFileSelector()">
                           {{'load_files' | translate}} / {{'browse_files' | translate}}
@@ -659,10 +659,10 @@
                   <td>{{actfList.archivos_cargados_files.length}}</td>
                   <td class="ultimo">
                     <a class="btn btn_extend text-bg-success rounded-3"
-                      [ngClass]="!validateRegistroDevengar(actfList.token_activof_unidad,actfList.token_detcompra) ? 'disabled' : ''"
-                      [attr.disabled]="!validateRegistroDevengar(actfList.token_activof_unidad,actfList.token_detcompra) ? true : null"
-                      [attr.aria-disabled]="!validateRegistroDevengar(actfList.token_activof_unidad,actfList.token_detcompra) ? true : null"
-                      (click)="validateRegistroDevengar(actfList.token_activof_unidad,actfList.token_detcompra) && guardaDevengacionServicio(detBuy.uuid_orden_recepcion,detBuy.token_compras,actfList.token_detcompra,actfList.token_activof_unidad);">
+                      [ngClass]="!activoDiferidoValidateRegistroDevengar(actfList.token_activof_unidad,actfList.token_detcompra) ? 'disabled' : ''"
+                      [attr.disabled]="!activoDiferidoValidateRegistroDevengar(actfList.token_activof_unidad,actfList.token_detcompra) ? true : null"
+                      [attr.aria-disabled]="!activoDiferidoValidateRegistroDevengar(actfList.token_activof_unidad,actfList.token_detcompra) ? true : null"
+                      (click)="activoDiferidoValidateRegistroDevengar(actfList.token_activof_unidad,actfList.token_detcompra) && activoDiferidoGuardaDevengacion(detBuy.uuid_orden_recepcion,detBuy.token_compras,actfList.token_detcompra,actfList.token_activof_unidad);">
                       <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
                     </a>
                   </td>
