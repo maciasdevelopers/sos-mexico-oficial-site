@@ -42,16 +42,6 @@ export class ComprasServService {
       .pipe(catchError(this.handlerError));
   }
 
-  listaComprasRecepcionProds(): Observable<any> {
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code') });
-    //console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'egresos_compras_lista_ProdSinRecibir', parametros, { headers: headers }).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
-  }
-
   listaComprasDevengacionServ(): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code') });
@@ -531,6 +521,34 @@ export class ComprasServService {
     ); // enviar las peticiones ajax
   }
 
+  registraOrdenDevengacionCompra(token_compra: any, token_cat_proveedores: any): Observable<any> {
+    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
+    let json = JSON.stringify({
+      "user_token": sessionStorage.getItem('inside_session_code'),
+      "token_compras": token_compra,
+      "token_cat_proveedores": token_cat_proveedores
+    });
+    console.log(json);
+    let parametros = 'json=' + json;
+    return this._httpClient.post(this.url + 'egresos_compras_registra_orden_devengacion', parametros, { headers: headers }).pipe(
+      catchError(this.handlerError)
+    ); // enviar las peticiones ajax
+  }
+
+  activaOrdenDevengacionCompra(token_compra: any, uuid_orden_devengacion: any): Observable<any> {
+    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
+    let json = JSON.stringify({
+      "user_token": sessionStorage.getItem('inside_session_code'),
+      "token_compras": token_compra,
+      "uuid_orden_devengacion": uuid_orden_devengacion
+    });
+    console.log(json);
+    let parametros = 'json=' + json;
+    return this._httpClient.post(this.url + 'egresos_compras_activa_orden_devengacion', parametros, { headers: headers }).pipe(
+      catchError(this.handlerError)
+    ); // enviar las peticiones ajax
+  }
+
   registraOrdenPagoCompra(token_compra: any, token_cat_proveedores: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({
@@ -612,13 +630,6 @@ export class ComprasServService {
     ); // enviar las peticiones ajax
   }
 
-  detalleComprasRecepcionYDevengacion(orden_recepcion: any): Observable<any> {
-    console.log(orden_recepcion)
-    let data = {"orden_recepcion": orden_recepcion};
-    return this._httpClient.post(this.url + 'egresos_compras_detallecompras_recep_deveng', data)
-    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
-  }
-
   detalleComprasDevengServ(token_compra: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compra });
@@ -692,23 +703,6 @@ export class ComprasServService {
     ); // enviar las peticiones ajax
   }
 
-  //recepcion de compras
-  listaComprasRecepcionOrden(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
-    let data = { "periodo": filtro, "periodo_inicio": periodo_inicio, "periodo_fin": periodo_fin };
-    return this._httpClient.post(this.url + 'egresos_compras_lista_ordenes_recepcion', data)
-      .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
-  }
-
-  establecePeriodoEspera(token_compras: any): Observable<any> {
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compras });
-    console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'egresos_compras_trueperiodoespera24hrs', parametros, { headers: headers }).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
-  }
-
   rechazosComprasAutorizadas(token_compra: any, token_detcompra: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compra, "token_detcompra": token_detcompra });
@@ -772,79 +766,6 @@ export class ComprasServService {
     return this._httpClient.post(this.url + 'egresos_compras_recibefacturacompras', formdataCompra).pipe(
       catchError(this.handlerError)
     );
-  }
-
-  guardarRecepcionProductos(token_compras: any, arrayProductos: any): Observable<any> {
-    let data = {"token_compra": token_compras, "productList": arrayProductos};
-    return this._httpClient.post(this.url + 'egresos_compras_recibeprodutocompras', data)
-    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
-  }
-
-  guardarDevengacionServicio(token_compras: any, arrayProductos: any, docsDevengacionAnexos: any, docsDevengacionNames: any): Observable<any> {
-    console.log(docsDevengacionAnexos);
-    let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compras, "productList": arrayProductos, "docsDevengacionNames": docsDevengacionNames });
-    console.log(json);
-
-    const formData = new FormData();
-    for (var i = 0; i < docsDevengacionAnexos.length; i++) {
-      formData.append("docsDevengacionAnexos[]", docsDevengacionAnexos[i]);
-    }
-    formData.append('json', json);
-    console.log(formData);
-    return this._httpClient.post(this.url + 'egresos_compras_devengaserviciocompras', formData).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  guardarRecepcionProds(token_compras: any, arrayProductos: any, imagenEvidenciaXMl: File, imagenEvidenciaPdf: File): Observable<any> {
-    const formdataCompra = new FormData();
-    if (imagenEvidenciaXMl) {
-      formdataCompra.append('imagenEvidenciaXMl', imagenEvidenciaXMl, imagenEvidenciaXMl.name);
-    } else {
-      formdataCompra.append('imagenEvidenciaXMl', '');
-    }
-    if (imagenEvidenciaPdf) {
-      formdataCompra.append('imagenEvidenciaPdf', imagenEvidenciaPdf, imagenEvidenciaPdf.name);
-    } else {
-      formdataCompra.append('imagenEvidenciaPdf', '');
-    }
-
-    formdataCompra.append('dataCompra', JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compras, "productList": arrayProductos }));
-
-    return this._httpClient.post(this.url + 'egresos_compras_recibeproductos', formdataCompra).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
-  }
-
-  guardarRecepcionActIntang(token_compras: any, arrayActIntang: any, imagenEvidenciaXMl: File, imagenEvidenciaPdf: File): Observable<any> {
-    const formdataCompra = new FormData();
-    if (imagenEvidenciaXMl) {
-      formdataCompra.append('imagenEvidenciaXMl', imagenEvidenciaXMl, imagenEvidenciaXMl.name);
-    } else {
-      formdataCompra.append('imagenEvidenciaXMl', '');
-    }
-    if (imagenEvidenciaPdf) {
-      formdataCompra.append('imagenEvidenciaPdf', imagenEvidenciaPdf, imagenEvidenciaPdf.name);
-    } else {
-      formdataCompra.append('imagenEvidenciaPdf', '');
-    }
-
-    formdataCompra.append('dataCompra', JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compras, "arrayActIntang": arrayActIntang }));
-
-    return this._httpClient.post(this.url + 'egresos_compras_recibeactintangbuy', formdataCompra).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
-  }
-
-  guardarRecepcionServicios(token_compras: any, arrayServicios: any): Observable<any> {
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compras, "arrayServicios": arrayServicios });
-
-    console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'egresos_compras_recibeserviciosbuy', parametros, { headers: headers }).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
   }
 
   //descuentos

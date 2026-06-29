@@ -7,7 +7,7 @@
         <div id="listaDevengacion" class="lista-div lista-divNoFlex row">
           <h4 class="col-12">DEVENGACI&Oacute;N DE SERVICIOS</h4>
           <p-table #orderDevTrue [value]="arrayOrdenesDevengacion"
-            [globalFilterFields]="['folio_recepcion','folio_compra','fecha_registro','proveedor_folio','proveedor_nombre']"
+            [globalFilterFields]="['folio_devengacion','folio_compra','fecha_registro','proveedor_folio','proveedor_nombre']"
             showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
             [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
             <ng-template #caption>
@@ -46,7 +46,7 @@
             <ng-template #header>
               <tr>
                 <th class="ultimo"></th>
-                <th pSortableColumn="folio_recepcion">folio de recepci&oacute;n&nbsp;<p-sortIcon field="folio_recepcion" /></th>
+                <th pSortableColumn="folio_devengacion">folio de recepci&oacute;n&nbsp;<p-sortIcon field="folio_devengacion" /></th>
                 <th pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
                 <th pSortableColumn="fecha_registro">{{'fecha_reg' | translate}}&nbsp;<p-sortIcon field="fecha_registro" /></th>
                 <th pSortableColumn="proveedor_folio">{{'prov' | translate}}&nbsp;<p-sortIcon field="proveedor_folio" /></th>
@@ -55,11 +55,11 @@
             <ng-template #body let-ordDev>
               <tr>
                 <td>
-                  <a class="btn bg-blue-600" (click)="verDesgloseDevengacion(ordDev.uuid_orden_recepcion,ordDev.folio_recepcion);">
+                  <a class="btn bg-blue-600" (click)="verDesgloseDevengacion(ordDev.uuid_orden_devengacion,ordDev.folio_devengacion);">
                     <i class="fa-solid fa-info"></i>
                   </a>
                 </td>
-                <td>{{ordDev.folio_recepcion}}</td>
+                <td>{{ordDev.folio_devengacion}}</td>
                 <td>{{ordDev.folio_compra}}</td>
                 <td>{{ordDev.fecha_registro}}</td>
                 <td class="name">{{ordDev.proveedor_folio+" "+ordDev.proveedor_nombre}}</td>
@@ -113,61 +113,63 @@
           <span class="flex items-center gap-2 w-full">Servicios</span>
         </p-accordion-header>
         <p-accordion-content>
-          <p-table [value]="servicios_lista" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }">
-            <ng-template #header>
-              <tr>
-                <th class="ultimo"></th>
-                <th pSortableColumn="folio_articulo">folio de articulo&nbsp;<p-sortIcon field="folio_articulo" /></th>
-                <th pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
-                <th pSortableColumn="cantidad">cantidad&nbsp;<p-sortIcon field="cantidad" /></th>
-                <th>fecha de devengaci&oacute;n</th>
-                <th>{{'observ' | translate}}</th>
-                <th>{{'load_files' | translate}}</th>
-                <th>{{'doc_an' | translate}}</th>
-                <th class="ultimo"></th>
-              </tr>
-            </ng-template>
-            <ng-template #body let-serv>
-              <tr>
-                <td class="img_dat">
-                  <div class="col-12"><img class="circle optimizedImage" fill ngSrc="./assets/images/catalogos/default_servicio.jpg" alt=""></div>
-                </td>
-                <td>{{serv.folio_articulo}}</td>
-                <td>{{serv.articulo}}</td>
-                <td>{{serv.cantidad}}</td>
-                <td>
-                  <input class="validate" type="date" (change)="validaFechaDevengado($event.target,serv.token_activof_unidad,serv.token_detcompra, true);">
-                </td>
-                <td>
-                  <textarea class="validate" (keyup)="observacionesKeyup($event.target,serv.token_activof_unidad,serv.token_detcompra, true);"></textarea>
-                </td>
-                <td>
-                  <ngx-file-drop (onFileDrop)="droppedFiles($event,serv.token_activof_unidad, true)">
-                    <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
-                      <a class="btn btn_load_file" (click)="openFileSelector()">{{'load_files' | translate}}</a>
-                    </ng-template>
-                  </ngx-file-drop>
-                </td>
-                <td>{{serv.archivos_cargados_files?.length || 0}} archivos</td>
-                <td class="ultimo">
-                  <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validateRegistroDevengar(serv.token_activof_unidad,serv.token_detcompra, true) ? 'disabled' : ''"
-                    (click)="validateRegistroDevengar(serv.token_activof_unidad,serv.token_detcompra, true) && guardaDevengacion(detBuy.uuid_orden_recepcion,detBuy.token_compras,serv.token_detcompra,serv.token_activof_unidad, true);">
-                    <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
-                  </a>
-                </td>
-              </tr>
-            </ng-template>
-            <ng-template pTemplate="emptymessage">
-              <tr>
-                <td colspan="9" class="text-center py-4">
-                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                    {{'no_rows' | translate}}
-                  </p>
-                </td>
-              </tr>
-            </ng-template>
-          </p-table>
+          <div class="col-12 row">
+            <p-table [value]="servicios_lista" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }">
+              <ng-template #header>
+                <tr>
+                  <th class="ultimo"></th>
+                  <th pSortableColumn="folio_articulo">folio de articulo&nbsp;<p-sortIcon field="folio_articulo" /></th>
+                  <th pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
+                  <th pSortableColumn="cantidad">cantidad&nbsp;<p-sortIcon field="cantidad" /></th>
+                  <th>fecha de devengaci&oacute;n</th>
+                  <th>{{'observ' | translate}}</th>
+                  <th>{{'load_files' | translate}}</th>
+                  <th>{{'doc_an' | translate}}</th>
+                  <th class="ultimo"></th>
+                </tr>
+              </ng-template>
+              <ng-template #body let-serv>
+                <tr>
+                  <td class="img_dat">
+                    <div class="col-12"><img class="circle optimizedImage" fill ngSrc="./assets/images/catalogos/default_servicio.jpg" alt=""></div>
+                  </td>
+                  <td>{{serv.folio_articulo}}</td>
+                  <td>{{serv.articulo}}</td>
+                  <td>{{serv.cantidad}}</td>
+                  <td>
+                    <input class="validate" type="date" (change)="validaFechaDevengado($event.target,serv.token_activof_unidad,serv.token_detcompra, true);">
+                  </td>
+                  <td>
+                    <textarea class="validate" (keyup)="observacionesKeyup($event.target,serv.token_activof_unidad,serv.token_detcompra, true);"></textarea>
+                  </td>
+                  <td>
+                    <ngx-file-drop (onFileDrop)="droppedFiles($event,serv.token_activof_unidad, true)">
+                      <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                        <a class="btn btn_load_file" (click)="openFileSelector()">{{'load_files' | translate}}</a>
+                      </ng-template>
+                    </ngx-file-drop>
+                  </td>
+                  <td>{{serv.archivos_cargados_files?.length || 0}} archivos</td>
+                  <td class="ultimo">
+                    <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validateRegistroDevengar(serv.token_activof_unidad,serv.token_detcompra, true) ? 'disabled' : ''"
+                      (click)="validateRegistroDevengar(serv.token_activof_unidad,serv.token_detcompra, true) && guardaDevengacion(detBuy.uuid_orden_devengacion,detBuy.token_compras,serv.token_detcompra,serv.token_activof_unidad, true);">
+                      <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                    </a>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="9" class="text-center py-4">
+                    <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                    <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                      {{'no_rows' | translate}}
+                    </p>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
         </p-accordion-content>
       </p-accordion-panel>
 
@@ -177,61 +179,63 @@
           <span class="flex items-center gap-2 w-full">Activos diferidos</span>
         </p-accordion-header>
         <p-accordion-content>
-          <p-table [value]="activos_diferidos_lista" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }">
-            <ng-template #header>
-              <tr>
-                <th class="ultimo"></th>
-                <th pSortableColumn="folio_articulo">folio de articulo&nbsp;<p-sortIcon field="folio_articulo" /></th>
-                <th pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
-                <th pSortableColumn="cantidad">cantidad&nbsp;<p-sortIcon field="cantidad" /></th>
-                <th>fecha de devengaci&oacute;n</th>
-                <th>{{'observ' | translate}}</th>
-                <th>{{'load_files' | translate}}</th>
-                <th>{{'doc_an' | translate}}</th>
-                <th class="ultimo"></th>
-              </tr>
-            </ng-template>
-            <ng-template #body let-dif>
-              <tr>
-                <td class="img_dat">
-                  <div class="col-12"><img class="circle optimizedImage" fill ngSrc="./assets/images/catalogos/default_servicio.jpg" alt=""></div>
-                </td>
-                <td>{{dif.folio_articulo}}</td>
-                <td>{{dif.articulo}}</td>
-                <td>{{dif.cantidad}}</td>
-                <td>
-                  <input class="validate" type="date" (change)="validaFechaDevengado($event.target,dif.token_activof_unidad,dif.token_detcompra, false);">
-                </td>
-                <td>
-                  <textarea class="validate" (keyup)="observacionesKeyup($event.target,dif.token_activof_unidad,dif.token_detcompra, false);"></textarea>
-                </td>
-                <td>
-                  <ngx-file-drop (onFileDrop)="droppedFiles($event,dif.token_activof_unidad, false)">
-                    <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
-                      <a class="btn btn_load_file" (click)="openFileSelector()">{{'load_files' | translate}}</a>
-                    </ng-template>
-                  </ngx-file-drop>
-                </td>
-                <td>{{dif.archivos_cargados_files?.length || 0}} archivos</td>
-                <td class="ultimo">
-                  <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validateRegistroDevengar(dif.token_activof_unidad,dif.token_detcompra, false) ? 'disabled' : ''"
-                    (click)="validateRegistroDevengar(dif.token_activof_unidad,dif.token_detcompra, false) && guardaDevengacion(detBuy.uuid_orden_recepcion,detBuy.token_compras,dif.token_detcompra,dif.token_activof_unidad, false);">
-                    <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
-                  </a>
-                </td>
-              </tr>
-            </ng-template>
-            <ng-template pTemplate="emptymessage">
-              <tr>
-                <td colspan="9" class="text-center py-4">
-                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                    {{'no_rows' | translate}}
-                  </p>
-                </td>
-              </tr>
-            </ng-template>
-          </p-table>
+          <div class="col-12 row">
+            <p-table [value]="activos_diferidos_lista" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }">
+              <ng-template #header>
+                <tr>
+                  <th class="ultimo"></th>
+                  <th pSortableColumn="folio_articulo">folio de articulo&nbsp;<p-sortIcon field="folio_articulo" /></th>
+                  <th pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
+                  <th pSortableColumn="cantidad">cantidad&nbsp;<p-sortIcon field="cantidad" /></th>
+                  <th>fecha de devengaci&oacute;n</th>
+                  <th>{{'observ' | translate}}</th>
+                  <th>{{'load_files' | translate}}</th>
+                  <th>{{'doc_an' | translate}}</th>
+                  <th class="ultimo"></th>
+                </tr>
+              </ng-template>
+              <ng-template #body let-dif>
+                <tr>
+                  <td class="img_dat">
+                    <div class="col-12"><img class="circle optimizedImage" fill ngSrc="./assets/images/catalogos/default_servicio.jpg" alt=""></div>
+                  </td>
+                  <td>{{dif.folio_articulo}}</td>
+                  <td>{{dif.articulo}}</td>
+                  <td>{{dif.cantidad}}</td>
+                  <td>
+                    <input class="validate" type="date" (change)="validaFechaDevengado($event.target,dif.token_activof_unidad,dif.token_detcompra, false);">
+                  </td>
+                  <td>
+                    <textarea class="validate" (keyup)="observacionesKeyup($event.target,dif.token_activof_unidad,dif.token_detcompra, false);"></textarea>
+                  </td>
+                  <td>
+                    <ngx-file-drop (onFileDrop)="droppedFiles($event,dif.token_activof_unidad, false)">
+                      <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                        <a class="btn btn_load_file" (click)="openFileSelector()">{{'load_files' | translate}}</a>
+                      </ng-template>
+                    </ngx-file-drop>
+                  </td>
+                  <td>{{dif.archivos_cargados_files?.length || 0}} archivos</td>
+                  <td class="ultimo">
+                    <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validateRegistroDevengar(dif.token_activof_unidad,dif.token_detcompra, false) ? 'disabled' : ''"
+                      (click)="validateRegistroDevengar(dif.token_activof_unidad,dif.token_detcompra, false) && guardaDevengacion(detBuy.uuid_orden_devengacion,detBuy.token_compras,dif.token_detcompra,dif.token_activof_unidad, false);">
+                      <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                    </a>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="9" class="text-center py-4">
+                    <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                    <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                      {{'no_rows' | translate}}
+                    </p>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
         </p-accordion-content>
       </p-accordion-panel>
     </p-accordion>

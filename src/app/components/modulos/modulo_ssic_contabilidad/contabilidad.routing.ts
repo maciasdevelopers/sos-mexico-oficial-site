@@ -30,7 +30,7 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
   import { AsientosContablesListaComponent } from './registros_contables/asientos_contables/lista/asientos_contables_lista.component';
   import { AsientosContablesRegistroComponent } from './registros_contables/asientos_contables/registro/asientos_contables_registro.component';
   import { AsientosContablesConsultaComponent } from './registros_contables/asientos_contables/consulta/asientos_contables_consulta.component';
-  import { ContabilidadDevengacionServiciosComponent } from "./registros_contables/devengacion_servicios/devengacion_servicios.component";
+  import { ContabilidadOrdenesDevengacionComponent } from "./registros_contables/contabilidad_ordenes_devengacion/contabilidad_ordenes_devengacion.component";
 
 //console.log(sessionStorage.length);//sessionStorage.length
 console.log(localStorage.length);
@@ -41,7 +41,7 @@ const sosRutas: Routes = [
   //Registros contables
     {path:'registros_contables_para_autorizar',component:RegistrosParaAutorizarComponent,canActivate:[AuthGuardService]}, 
     {path:'asientos_contables',component:AsientosContablesListaComponent,canActivate:[AuthGuardService]},
-    {path:'devengacion_de_servicios',component:ContabilidadDevengacionServiciosComponent,canActivate:[AuthGuardService]},
+    {path:'devengacion_de_servicios',component:ContabilidadOrdenesDevengacionComponent,canActivate:[AuthGuardService]},
     //{path:'asientos_contables_registro',component:AsientosContablesRegistroComponent,canActivate:[AuthGuardService]},
     //{path:'asientos_contables_registro/:token_asiento',component:AsientosContablesRegistroComponent,canActivate:[AuthGuardService]},
     //{path:'asientos_contables_consulta/:token_asiento',component:AsientosContablesConsultaComponent,canActivate:[AuthGuardService]},

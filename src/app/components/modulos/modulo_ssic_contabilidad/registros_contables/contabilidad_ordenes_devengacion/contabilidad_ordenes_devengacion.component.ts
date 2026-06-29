@@ -5,11 +5,12 @@ import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import { Subject, takeUntil } from 'rxjs';
+import { OrdenesDevengacionService } from '../../../../../servicios/ssic/ordenes-devengacion-service';
 
 @Component({
   selector: 'app-contabilidad-devengacion-servicios',
   standalone: false,
-  templateUrl: './devengacion_servicios.component.html',
+  templateUrl: './contabilidad_ordenes_devengacion.component.html',
   styleUrls: [
     '../../../../../styles/datatable.css',
     '../../../../../styles/input_group.css',
@@ -28,10 +29,10 @@ import { Subject, takeUntil } from 'rxjs';
     '../../../../../styles/switches.css',
     '../../../../../styles/navegador.css',
     '../../contabilidad.css',
-    './devengacion_servicios.component.css'
+    './contabilidad_ordenes_devengacion.component.css'
   ]
 })
-export class ContabilidadDevengacionServiciosComponent implements OnInit, OnDestroy {
+export class ContabilidadOrdenesDevengacionComponent implements OnInit, OnDestroy {
   indicadorDevengacion:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoDevengacion: Date[] | undefined;
   arrayOrdenesDevengacion:any = [];
@@ -50,6 +51,7 @@ export class ContabilidadDevengacionServiciosComponent implements OnInit, OnDest
 
   constructor(
     private _comprServ: ComprasServService,
+    private devengacionServ: OrdenesDevengacionService,
     private validator:ValidatorServService,
     private translate:TranslateService,
     private cd: ChangeDetectorRef
@@ -85,32 +87,36 @@ export class ContabilidadDevengacionServiciosComponent implements OnInit, OnDest
       }
     }
 
-    this._comprServ.listaComprasRecepcionOrden(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
-      next: (response) => {
-        if (response.status === 'success') {
-          this.arrayOrdenesDevengacion = response.ordenes;
-          this.cd.detectChanges();
-        } else {
-          this.arrayOrdenesDevengacion = [];
-        }
-      },
-      error: (err) => {
-        console.error('Error al cargar órdenes de devengación:', err);
-        this.arrayOrdenesDevengacion = [];
-      }
+    this.devengacionServ.listaDevengacionOrden(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesar_respuesta_deveng(response),
+      error: (err) => this.error_alerta_deveng(err)
     });
   }
 
-  verDesgloseDevengacion(uuid_orden_recepcion:any,folio_recepcion:any){
-    this.ver_seccion_desglose = true;
-    this.desglose_orden_folio = folio_recepcion;
-    this.arrayDetalleCompra = [];
-    this.compraDesgloseDevengacion(uuid_orden_recepcion);
+  procesar_respuesta_deveng(response: any){
+    if (response.status === 'success') {
+      this.arrayOrdenesDevengacion = response.ordenes;
+      this.cd.detectChanges();
+    } else {
+      this.arrayOrdenesDevengacion = [];
+    }
   }
 
-  compraDesgloseDevengacion(uuid_orden_recepcion:any){
+  error_alerta_deveng(error: any){
+    console.error('Error al cargar órdenes de devengación:', error);
+    this.arrayOrdenesDevengacion = [];
+  }
+
+  verDesgloseDevengacion(uuid_orden_devengacion:any,folio_devengacion:any){
+    this.ver_seccion_desglose = true;
+    this.desglose_orden_folio = folio_devengacion;
     this.arrayDetalleCompra = [];
-    this._comprServ.detalleComprasRecepcionYDevengacion(uuid_orden_recepcion).subscribe({
+    this.compraDesgloseDevengacion(uuid_orden_devengacion);
+  }
+
+  compraDesgloseDevengacion(uuid_orden_devengacion:any){
+    this.arrayDetalleCompra = [];
+    this.devengacionServ.detalleDevengacion(uuid_orden_devengacion).subscribe({
       next: (response) => {
         if (response.status == 'success') {
           this.arrayDetalleCompra = response.compras;
@@ -168,7 +174,7 @@ export class ContabilidadDevengacionServiciosComponent implements OnInit, OnDest
     }
   }
 
-  guardaDevengacion(uuid_orden_recepcion:any,token_compras:any,token_detcompra:any,token_activof_unidad:any, es_servicio:boolean){
+  guardaDevengacion(uuid_orden_devengacion:any,token_compras:any,token_detcompra:any,token_activof_unidad:any, es_servicio:boolean){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
@@ -191,13 +197,13 @@ export class ContabilidadDevengacionServiciosComponent implements OnInit, OnDest
           if (Array.isArray(item.archivos_cargados_names)) { archivos_names.push(...item.archivos_cargados_names); }
         });
 
-        this._comprServ.guardarDevengacionServicio(token_compras,filtered,archivos_files,archivos_names).subscribe({
+        this.devengacionServ.guardarDevengacionServicio(token_compras,filtered,archivos_files,archivos_names).subscribe({
           next: (response) => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               Swal.fire({ position:'center', icon: 'success', title: translate_response, showConfirmButton:false, timer: 3000 });
               this.listGeneralDevengacion(this.indicadorDevengacion);
-              this.compraDesgloseDevengacion(uuid_orden_recepcion);
+              this.compraDesgloseDevengacion(uuid_orden_devengacion);
             } else {
               Swal.fire({ position:'top-end', icon: 'warning', title: translate_response, showConfirmButton:false, timer: 3000 });
             }

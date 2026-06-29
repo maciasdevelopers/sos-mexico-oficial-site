@@ -510,7 +510,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               { key: '7-0-3', label: 'Ejecución de depreciaciones contables', link: './plataformas/ssic/contabilidad/ejecucion_de_depreciaciones_contables' },
               { key: '7-0-4', label: 'Ejecución de amortizaciones contables', link: './plataformas/ssic/contabilidad/ejecucion_de_amortizaciones_contables' },
               { key: '7-0-5', label: 'Reconciliación interna contables', link: './plataformas/ssic/contabilidad/reconciliacion_interna_contables' },
-              { key: '7-0-6', label: 'Ordenes de devengación de servicios', link: './plataformas/ssic/contabilidad/catalogos/devengacion_de_servicios' }
+              { key: '7-0-6', label: 'Ordenes de devengación de servicios', link: './plataformas/ssic/contabilidad/devengacion_de_servicios' }
             ]
           },
           {
