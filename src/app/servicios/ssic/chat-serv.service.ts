@@ -21,12 +21,8 @@ export class ChatServService {
   }
 
   getChats(user_chat_recept:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"user_chat_recept":user_chat_recept});
-    //console.log(json);
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'listachats',params,{headers: headers})
-    .pipe(catchError(this.handlerError))
+    let data = {"user_chat_recept":user_chat_recept}
+    return this._httpClient.post(this.url+'listachats',data).pipe(catchError(this.handlerError))
   }
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){

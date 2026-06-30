@@ -9,7 +9,7 @@ import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.serv
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service'; 
 import { ClientesService } from '../../../../../../servicios/ssic/clientes.service';
 import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
-import { NumeralPipe } from 'ngx-numeral';
+import numeral from 'numeral';
 import Swal from 'sweetalert2';
 
 @Component({

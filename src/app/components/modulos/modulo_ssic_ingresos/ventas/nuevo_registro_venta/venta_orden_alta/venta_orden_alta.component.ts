@@ -9,7 +9,7 @@ import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.serv
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service'; 
 import { ClientesService } from '../../../../../../servicios/ssic/clientes.service';
 import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
-import { NumeralPipe } from 'ngx-numeral';
+import numeral from 'numeral';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -499,39 +499,39 @@ export class AltaVentasIngresosComponent implements OnInit {
       subImporte = parseFloat(sumaSubtotal) - parseFloat(sumaDescuento) + parseFloat(sumaIva) - parseFloat(sumaIsRetenido) - parseFloat(sumaIvaRetenido);   
     }
 
-    var nutot = new NumeralPipe(sumaSubtotal);
+    var nutot = numeral(sumaSubtotal);
     sumaSubtotal = nutot.format('$0,0.00');
     this.txtsubtotalVenta = sumaSubtotal;
 
-    var nutot = new NumeralPipe(sumaDescuento);
+    var nutot = numeral(sumaDescuento);
     sumaDescuento = nutot.format('$0,0.00');
     this.txttotalDescuentoVenta = sumaDescuento;
 
-    var nutot = new NumeralPipe(sumaIva);
+    var nutot = numeral(sumaIva);
     sumaIva = nutot.format('$0,0.00');
     this.txtiva = sumaIva;
 
-    var nutot = new NumeralPipe(sumaIsRetenido);
+    var nutot = numeral(sumaIsRetenido);
     sumaIsRetenido = nutot.format('$0,0.00');
     this.txtisRetenido = sumaIsRetenido;
 
-    var nutot = new NumeralPipe(sumaIvaRetenido);
+    var nutot = numeral(sumaIvaRetenido);
     sumaIvaRetenido = nutot.format('$0,0.00');
     this.txtivaRetenido = sumaIvaRetenido;
 
-    var nutot = new NumeralPipe(sumaIeps);
+    var nutot = numeral(sumaIeps);
     sumaIeps = nutot.format('$0,0.00');
     this.txtieps = sumaIeps;
 
-    var nutot = new NumeralPipe(sumaOtrosImpuFed);
+    var nutot = numeral(sumaOtrosImpuFed);
     sumaOtrosImpuFed = nutot.format('$0,0.00');
     this.txtotrosImpuFed = sumaOtrosImpuFed;
 
-    var nutot = new NumeralPipe(sumatrosImpuLocal);
+    var nutot = numeral(sumatrosImpuLocal);
     sumatrosImpuLocal = nutot.format('$0,0.00');
     this.txtotrosImpuLocal = sumatrosImpuLocal;
 
-    var nutot = new NumeralPipe(subImporte);
+    var nutot = numeral(subImporte);
     subImporte = nutot.format('$0,0.00');
     this.txttotal = subImporte;
   }
@@ -637,7 +637,7 @@ export class AltaVentasIngresosComponent implements OnInit {
   llenaPagoEfect(event:any){
     if (event.value != '' && this.validator.filtroCosto(event.value) == true) {
       this.arrayEfectVent[0] = event.value;
-      this.arrayEfectVent[0] = new NumeralPipe(this.arrayEfectVent[0]);
+      this.arrayEfectVent[0] = numeral(this.arrayEfectVent[0]);
       this.arrayEfectVent[0] = (this.arrayEfectVent[0].format('$0,0.00'));
       this.validator.correctoInput(event,"Monto a pagar "+this.arrayEfectVent[0]);
       this.sumaFormasPago();
@@ -701,7 +701,7 @@ export class AltaVentasIngresosComponent implements OnInit {
       $(btnAddPagoCheque).removeAttr("disabled");
       this.sumaFormasPago();
       let datPcheque = event.value;
-      datPcheque = new NumeralPipe(datPcheque);
+      datPcheque = numeral(datPcheque);
       datPcheque = (datPcheque.format('$0,0.00'));
       this.arrayCheque[divIndex.index()] = [{
         "txtDateCheque":txtDateCheque.val(),
@@ -723,7 +723,7 @@ export class AltaVentasIngresosComponent implements OnInit {
     let txtNumRefValDesp = $(event).parent("div").parent("div.content").find("input.txtNumRefValDesp");
     if (event.value != '' && /^[0-9.,$]*$/.test(event.value)) {
       let datPvale = event.value;
-      datPvale = new NumeralPipe(datPvale);
+      datPvale = numeral(datPvale);
       datPvale = (datPvale.format('$0,0.00'));
       this.arrayValDesp[divIndex.index()] = [{
         "txtNumRefValDesp":txtNumRefValDesp.val(),
@@ -762,7 +762,7 @@ export class AltaVentasIngresosComponent implements OnInit {
       } else {
         calcpagoCheque = parseFloat(calcpagoCheque) + parseFloat('0.00');
       }
-      calcpagoCheque = new NumeralPipe(calcpagoCheque);
+      calcpagoCheque = numeral(calcpagoCheque);
       calcpagoCheque = (calcpagoCheque.format('$0,0.00'));
     }
     this.totalFpagoCheque = calcpagoCheque;
@@ -774,7 +774,7 @@ export class AltaVentasIngresosComponent implements OnInit {
       } else {
         calcpagoVale = parseFloat(calcpagoVale) + parseFloat('0.00');
       }
-      calcpagoVale = new NumeralPipe(calcpagoVale);
+      calcpagoVale = numeral(calcpagoVale);
       calcpagoVale = (calcpagoVale.format('$0,0.00'));
     }
     this.totalFpagoValeDesp = calcpagoVale;
@@ -796,16 +796,16 @@ export class AltaVentasIngresosComponent implements OnInit {
       }
     }
 
-    var nutot = new NumeralPipe(totalPago);
+    var nutot = numeral(totalPago);
     totalPago = nutot.format('$0,0.00');
     this.dinRecibido = totalPago;
 
-    var nutot = new NumeralPipe(sumaResta);
+    var nutot = numeral(sumaResta);
     sumaResta = nutot.format('$0,0.00');
     sumaResta = sumaResta.replace("-","");
     this.dinResta = sumaResta;
 
-    var nutot = new NumeralPipe(sumaCambio);
+    var nutot = numeral(sumaCambio);
     sumaCambio = nutot.format('$0,0.00');
     this.dinCambio = sumaCambio;
   }
