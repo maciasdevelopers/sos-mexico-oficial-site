@@ -32,6 +32,7 @@ import Swal from 'sweetalert2';
     '../../../../../styles/paginador.css',
     '../../../../../styles/landing.css',
     '../../../../../styles/colores.css',
+    '../../contabilidad.css',
     './registros_para_autorizar.component.css',
   ]
 })

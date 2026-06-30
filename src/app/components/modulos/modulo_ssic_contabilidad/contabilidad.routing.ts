@@ -31,6 +31,7 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
   import { AsientosContablesRegistroComponent } from './registros_contables/asientos_contables/registro/asientos_contables_registro.component';
   import { AsientosContablesConsultaComponent } from './registros_contables/asientos_contables/consulta/asientos_contables_consulta.component';
   import { ContabilidadOrdenesDevengacionComponent } from "./registros_contables/contabilidad_ordenes_devengacion/contabilidad_ordenes_devengacion.component";
+  import { CruceXmlinternosVsXmlsat } from './registros_fiscales/cruce-xmlinternos-vs-xmlsat/cruce-xmlinternos-vs-xmlsat';
 
 //console.log(sessionStorage.length);//sessionStorage.length
 console.log(localStorage.length);
@@ -49,7 +50,7 @@ const sosRutas: Routes = [
     {path:'ejecucion_de_amortizaciones_contables',component:ComingSoonComponent,canActivate:[AuthGuardService]}, 
     {path:'reconciliacion_interna_contables',component:ComingSoonComponent,canActivate:[AuthGuardService]},
   //Registros fiscales
-	  {path:'cruce_de_xml_internos_vs_xml_sat',component:ComingSoonComponent,canActivate:[AuthGuardService]},
+	  {path:'cruce_de_xml_internos_vs_xml_sat',component:CruceXmlinternosVsXmlsat,canActivate:[AuthGuardService]},
 	  {path:'ingresos_acumulables',component:ComingSoonComponent,canActivate:[AuthGuardService]},
 	  {path:'deducciones_autorizadas',component:ComingSoonComponent,canActivate:[AuthGuardService]},
 	  {path:'declaraciones_anuales',component:ComingSoonComponent,canActivate:[AuthGuardService]},

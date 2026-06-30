@@ -39,6 +39,7 @@ import { ComunicacionInternaService } from '../../../../../../servicios/comunica
     '../../../../../../styles/switches.css',
     '../../../../../../styles/navegador.css',
     '../../../../../../styles/explain.css',
+    '../../../contabilidad.css',
     './declaraciones-component.css'
   ],
 })

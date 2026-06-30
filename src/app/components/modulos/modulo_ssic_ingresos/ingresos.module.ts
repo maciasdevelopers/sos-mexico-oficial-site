@@ -77,6 +77,7 @@ import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { Popover } from "primeng/popover";
 import { DatePickerModule } from 'primeng/datepicker';
+import { IngresosSolicitudesCancelacion } from './ingresos-solicitudes-cancelacion/ingresos-solicitudes-cancelacion';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -103,6 +104,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     CatSoliFactComponent,
     NewFactComponent,
     DetalleFacturaComponent,
+    IngresosSolicitudesCancelacion,
   ],
   imports: [
     //BrowserModule,

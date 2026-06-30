@@ -1,18 +1,3 @@
-<!--<div class="container-fluid">
-  <div class="row">
-    <div class="col-md-12">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="card-title">
-            {{ esEdicion ? 'Editar Asiento Contable' : 'Nuevo Asiento Contable' }}
-          </h5>
-        </div>
-        <div class="card-body">
-        </div>
-      </div>
-    </div>
-  </div>
-</div>-->
 <form #asientoForm="ngForm">
   <!-- Datos generales del asiento -->
   <div class="row mb-3">
@@ -53,20 +38,13 @@
     </div>
   </div>
 
-  <!-- Concepto -->
-  <div class="row mb-3">
-    <div class="col-md-12">
-      <label for="familiaProducto" class="activeInput">Concepto <span class="text-danger">*</span></label>
-      <textarea pInputTextarea [(ngModel)]="concepto" name="concepto" rows="2" class="form-control" placeholder="Ingrese el concepto del asiento"></textarea>
-    </div>
+  <div class="col-12 input-group">
+    <label for="familiaProducto" class="activeInput">Concepto <span class="text-danger">*</span></label>
+    <textarea pInputTextarea [(ngModel)]="concepto" name="concepto" rows="2" class="form-control" placeholder="Ingrese el concepto del asiento"></textarea>
   </div>
-
-  <!-- Observaciones -->
-  <div class="row mb-3">
-    <div class="col-md-12">
-      <label for="familiaProducto" class="activeInput">Observaciones</label>
-      <textarea pInputTextarea [(ngModel)]="observaciones" name="observaciones" rows="2" class="form-control" placeholder="Observaciones adicionales (opcional)"></textarea>
-    </div>
+  <div class="col-12 input-group">
+    <label for="familiaProducto" class="activeInput">Observaciones</label>
+    <textarea pInputTextarea [(ngModel)]="observaciones" name="observaciones" rows="2" class="form-control" placeholder="Observaciones adicionales (opcional)"></textarea>
   </div>
 
   <!-- Totales -->
@@ -74,17 +52,17 @@
     <div class="col-md-12">
       <div class="alert alert-info">
         <div class="row">
-          <div class="col-md-3">
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
             <strong>Total Débito:</strong> {{ totalDebe | number:'1.2-2' }}
           </div>
-          <div class="col-md-3">
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
             <strong>Total Crédito:</strong> {{ totalHaber | number:'1.2-2' }}
           </div>
-          <div class="col-md-3">
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
             <strong>Diferencia:</strong> 
             <span [class]="tieneDiferencia ? 'text-danger' : 'text-success'">{{ diferencia | number:'1.2-2' }}</span>
           </div>
-          <div class="col-md-3">
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
             <strong>Movimientos:</strong> {{ movimientos.length }}
           </div>
         </div>

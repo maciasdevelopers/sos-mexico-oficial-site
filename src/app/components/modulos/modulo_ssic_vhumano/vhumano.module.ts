@@ -70,6 +70,7 @@ import { NgxIndexedDBModule, DBConfig } from 'ngx-indexed-db';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { VHReportesAsimiladosAnalisisComponent } from './reportes/analisis_de_asimilados/analisis_de_asimilados';
 import { NuevoReporteAsimilados } from './reportes/analisis_de_asimilados/nuevo-reporte-asimilados/nuevo-reporte-asimilados';
+import { VHumanoSolicitudesCancelacion } from './vhumano-solicitudes-cancelacion/vhumano-solicitudes-cancelacion';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -112,6 +113,7 @@ const dbConfig: DBConfig = {
     NuevoReporteNomina,
     VHReportesAsimiladosAnalisisComponent,
     NuevoReporteAsimilados,
+    VHumanoSolicitudesCancelacion,
   ],
   imports: [
     //BrowserModule,
