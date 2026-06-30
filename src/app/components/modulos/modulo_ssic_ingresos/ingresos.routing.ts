@@ -29,12 +29,14 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 	import { CatSoliFactComponent } from "./facturacion/cat-soli-fact-component/cat-soli-fact.component";
 	import { DetalleFacturaComponent } from './facturacion/detalle-factura/detalle-factura.component';
 	import { NewFactComponent } from "./facturacion/new-fact-component/new-fact.component";
+	import { IngresosSolicitudesCancelacionComponent } from "./ingresos-solicitudes-cancelacion.component";
 	//AltaVentasIngresosComponent
 
 console.log(localStorage.length);
 const sosRutas: Routes = [
 		//ventas
 		{path:'registro_de_ventas',component: VentasMainComponent,canActivate:[AuthGuardService]},
+		{path:'solicitudes_de_cancelacion',component: IngresosSolicitudesCancelacionComponent,canActivate:[AuthGuardService]},
   	//catalogos
 		//clientes
 		{path:'catalogodeclientes',component: ListaClientesIngresosComponent,canActivate:[AuthGuardService]},

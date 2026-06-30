@@ -587,3 +587,23 @@
   font-weight: 600;
   font-size: 0.9rem;
 }
+
+.shortcut-card {
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+}
+
+.shortcut-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border-color: #3E5C76;
+}
+
+.section-title-left {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  color: #1e293b;
+  font-size: 1.5rem;
+}

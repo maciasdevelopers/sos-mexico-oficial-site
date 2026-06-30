@@ -54,6 +54,7 @@ import { cajaAngularModelo } from '../../../modelos/cajaAngularModelo';
 import { CatSoliFactComponent } from './facturacion/cat-soli-fact-component/cat-soli-fact.component';
 import { NewFactComponent } from './facturacion/new-fact-component/new-fact.component';
 import { DetalleFacturaComponent } from './facturacion/detalle-factura/detalle-factura.component';
+import { IngresosSolicitudesCancelacionComponent } from './ingresos-solicitudes-cancelacion.component';
 import { NavegadorPrincipalModule } from '../NavegadorModule/NavegadorPrincipal.module';
 import { FooterModule } from '../footerModule/footer.module';
 import { BienvenidoModule } from '../bienvenidoModule/bienvenido.module';

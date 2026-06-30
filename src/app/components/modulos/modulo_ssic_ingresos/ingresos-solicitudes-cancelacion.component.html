@@ -1,0 +1,127 @@
+<bienvenido-component></bienvenido-component>
+<div id="vContent" class="marco" #vContent>
+  <div class="contenido"><app-loader></app-loader>
+    <nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
+    <main class="contenidoPagina">
+      <div class="listas_ps revanecer">
+        <div id="listaProveedores" class="lista-div lista-divNoFlex">
+          <h4 class="col-12">SOLICITUDES DE CANCELACI&Oacute;N (INGRESOS)</h4>
+
+          <p-table #tsoliCancelacion [value]="list_cancel_soli" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+            [globalFilterFields]="['cancel_soli_folio','doc_anterior_folio','cancel_soli_observaciones']">
+            <ng-template #caption>
+              <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                <a class="btn btn_extend" [ngClass]="indicador_cancel_soli == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion('hoy');">
+                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                </a>
+                <a class="btn btn_extend" [ngClass]="indicador_cancel_soli == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion('esta_semana');">
+                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                </a>
+                <a class="btn btn_extend" [ngClass]="indicador_cancel_soli == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion('este_mes');">
+                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                </a>
+                <a class="btn btn_extend" [ngClass]="indicador_cancel_soli == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion('mes_anterior');">
+                  <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                </a>
+                <a id="menuDropOPCancelaciones" class="btn btn_extend" [ngClass]="indicador_cancel_soli == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                  <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                </a>
+                <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropOPCancelaciones" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                  <div class="col-12 input-group">
+                    <label for="ing_cancelaciones_otras_fechas" class="activeInput">Periodo de fechas</label>
+                    <p-datepicker id="ing_cancelaciones_otras_fechas" name="ing_cancelaciones_otras_fechas" [(ngModel)]="rangoPeriodoCancelSoli" appendTo="body" dateFormat="dd/mm/yy"
+                      placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_solicitudes_cancelacion('otras_fechas')" />
+                  </div>
+                </div>
+                <a class="btn btn_extend" [ngClass]="indicador_cancel_soli == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion('all_partidas');">
+                  <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                </a>
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="tsoliCancelacion.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}"/>
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pResizableColumn pSortableColumn="cancel_soli_folio">folio&nbsp;<p-sortIcon field="cancel_soli_folio"/></th>
+                <th pResizableColumn pSortableColumn="doc_anterior_folio">Documento vinculado&nbsp;<p-sortIcon field="doc_anterior_folio"/></th>
+                <th pResizableColumn pSortableColumn="cancel_soli_observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="cancel_soli_observaciones"/></th>
+                <th pResizableColumn pSortableColumn="cancel_soli_cancel_realizada">cancelaci&oacute;n realizada&nbsp;<p-sortIcon field="cancel_soli_cancel_realizada"/></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-canc>
+              <tr>
+                <td class="ultimo">
+                  <a class="btn bg-blue-600" (click)="detalle_solicitud_de_cancelacion(canc);">
+                    <i class="fa-solid fa-info"></i>
+                  </a>
+                </td>
+                <td>{{canc.cancel_soli_folio}}</td>
+                <td>{{canc.doc_anterior_folio}}</td>
+                <td>{{canc.cancel_soli_observaciones}}</td>
+                <td>{{canc.cancel_soli_cancel_realizada ? ['yes_auth' | translate] : ['not_auth' | translate]}}
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="5" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </main>
+    <app-footer-inside></app-footer-inside>
+  </div>
+</div>
+
+<p-dialog header="Solicitud de cancelaci&oacute;n" [(visible)]="windowSoliCancelacionInfo" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @for (cancd of desglose_solicitud_cancelacion; track $index) {
+    <div class="col-12 explain">
+      <h6 class="title">folio</h6>
+      <h6 class="content">{{cancd.cancel_soli_folio}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">Documento</h6>
+      <h6 class="content">{{cancd.doc_anterior_folio}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">{{'observ' | translate}}</h6>
+      <h6 class="content">{{cancd.cancel_soli_observaciones}}</h6>
+    </div>
+    <div class="col-12 explain">
+      <h6 class="title">cancelaci&oacute;n realizada</h6>
+      <h6 class="content">{{cancd.cancel_soli_cancel_realizada ? ['yes_auth' | translate] : ['not_auth' | translate]}}</h6>
+    </div>
+
+    @if (!cancd.cancel_soli_cancel_realizada) {
+      <p-divider />
+      <div class="col-12 explain">
+        <h6 class="title">confirmar cancelación</h6>
+      </div>
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+        <label class="activeInput">{{'fecha_cont' | translate}}</label>
+        <input class="validate datepicker" id="fechaContabilizacionPago" name="fechaContabilizacionCompra" type="date" (change)="confirmaCancelacionFechaCont($event.target,cancd.cancel_soli_token);">
+      </div>
+      <div class="col-12 input-group" style="margin-bottom: 10px!important;">
+        <label class="activeInput">{{'observ' | translate}}</label>
+        <textarea class="validate" name="large_descript" (keyup)="confirmaCancelacionObserva($event.target,cancd.cancel_soli_token);"></textarea>
+      </div>
+      <div class="col-12" style="display: flex !important;justify-content: end!important;">
+        <a class="btn btn_extend text-bg-success rounded-3" type="submit"
+          [ngClass]="cancd.f_contab_confirma_cancelacion == '' || cancd.comentarios_confirma_cancelacion == '' ? 'disabled' : ''"
+          (click)="(cancd.f_contab_confirma_cancelacion != '' && cancd.comentarios_confirma_cancelacion != '') && confirmaCancelacion(cancd.cancel_soli_token,cancd.f_contab_confirma_cancelacion,cancd.comentarios_confirma_cancelacion);">
+          <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+        </a>
+      </div>
+    }
+  }
+</p-dialog>

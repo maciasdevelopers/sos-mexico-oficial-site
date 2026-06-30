@@ -1,13 +1,13 @@
-import { Component, OnInit, ViewChild, ElementRef, Renderer2, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { EmpresasServService } from '../../../servicios/ssic/empresas-serv.service';
-import { PublicacionesService } from '../../../servicios/ssic/publicaciones.service';
 import { ChatServService } from '../../../servicios/ssic/chat-serv.service';
 import { SentinelArkManager } from '../../../servicios/sentinel-ark-manager';
 import { TranslateService } from '@ngx-translate/core';
 import { FnzsIndicadoresService } from '../../../servicios/ssic/fnzs-indicadores.service';
 import "bootstrap";
-import $ from 'jquery';
 import { SessionContextService } from '../../../servicios/session-context';
+import { Subject, takeUntil } from 'rxjs';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'modulo_inside_home_englobe',
@@ -19,7 +19,6 @@ import { SessionContextService } from '../../../servicios/session-context';
     '../../../styles/landing.css',
     '../../../styles/datatable.css',
     '../../../styles/colores.css',
-    //'../../../styles/input_group.css',
     '../../../styles/images.css',
     '../../../styles/buttons.css',
     '../../../styles/loading.css',
@@ -35,13 +34,8 @@ import { SessionContextService } from '../../../servicios/session-context';
     '../../../styles/page_landing_index.css',
   ]
 })
-export class DashboardComponent implements OnInit {
-  accesosDirectos: any = [
-    { link: '/btnAbreCatMerc', letrero: 'cat_merc', icon: 'fas fa-user-tag' },
-    { link: '/btnAbreAltaMerc', letrero: 'list_prec', icon: 'fas fa-file-signature' },
-    { link: '/btnAbreAltaProm', letrero: 'prom_list', icon: 'fas fa-gifts' },
-    { link: '/sos_inside/bitacora_proyectos', letrero: 'proy_list', icon: 'fas fa-list-check' }
-  ];
+export class DashboardComponent implements OnInit, OnDestroy {
+  accesosDirectos: any = [];
 
   public inpc: string = "---";
   public tasa_recargos: string = "---";
@@ -52,55 +46,67 @@ export class DashboardComponent implements OnInit {
   public udi: string = "---";
   public tiie: string = "---";
 
-  arrayPublicaciones: any = [];
-  arrayDetallePublicaciones: any = [];
-  listado_empresas: any = [];
-
-  //public boolChatIngresos: boolean = false;
-  //public boolChatEgresos: boolean = false;
-  //public boolChatTesoreria: boolean = false;
-  //public boolChatVHumano: boolean = false;
-  //public boolChatContabilidad: boolean = false;
-  //public boolChatTecInfo: boolean = false;
-  //public boolChatSoporteSOS: boolean = false;
   arrayConversacionChat: any = [];
   listEmpresasVinc: any = [];
+  private destroy$ = new Subject<void>();
 
   constructor(private sentinela: SentinelArkManager,
     private chatServ: ChatServService,
     private indicadores_serv: FnzsIndicadoresService,
-    private publicacionServ: PublicacionesService,
     private cd: ChangeDetectorRef,
-    //private notifica_serv:NotificacionesServService,
     private sessionContext: SessionContextService,
     private empService: EmpresasServService,
+    public router: Router,
     private translate: TranslateService) {
     this.translate.use('es');
   }
 
   ngOnInit(): void {
-    this.sessionContext.loadModulosList();
-    this.sessionContext.loadSettingsList();
     this.listaEmpresasVinculadasUser();
-    this.lista_publicaciones_max();
-    this.lista_indicadores();
-    this.listaChats();
+
+    this.empresa$.pipe(takeUntil(this.destroy$)).subscribe(empresa => {
+      if (empresa) {
+        this.sessionContext.loadModulosList();
+        this.sessionContext.loadSettingsList();
+        this.lista_indicadores();
+        this.listaChats();
+      }
+    });
+
+    this.sessionContext.modulos$.pipe(takeUntil(this.destroy$)).subscribe(modulos => {
+      this.generarAccesosDirectos(modulos);
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   get empresa$() {
     return this.sessionContext.empresa$();
   }
 
-  lista_publicaciones_max() {
-    this.publicacionServ.verPublicacionesMin().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.arrayPublicaciones = response.arrayPublicaciones;
-          this.cd.detectChanges();
-          //console.log(this.arrayPublicaciones);
+  generarAccesosDirectos(modulos: any[]) {
+    this.accesosDirectos = [];
+    const shortcuts_pool = [
+      { link: './plataformas/ssic/egresos/ordenes_de_compra', letrero: 'Compras', icon: 'fas fa-shopping-cart', modulo: 'ssic' },
+      { link: './plataformas/ssic/finanzas/ordenes_de_pago', letrero: 'Ordenes de pago', icon: 'fas fa-money-bill-wave', modulo: 'ssic' },
+      { link: './plataformas/ssic/ingresos/registro_de_ventas', letrero: 'Ventas', icon: 'fas fa-cash-register', modulo: 'ssic' },
+      { link: './plataformas/ssic/inventarios/ordenes_de_recepcion', letrero: 'Inventarios', icon: 'fas fa-boxes', modulo: 'ssic' },
+      { link: './plataformas/gestion_de_proyectos/catalogo_proyectos', letrero: 'Proyectos', icon: 'fas fa-project-diagram', modulo: 'gestion_proyectos' },
+      { link: './plataformas/logistica/dashboard_principal', letrero: 'Logística', icon: 'fas fa-truck', modulo: 'logistica' }
+    ];
+
+    if (modulos && modulos.length > 0) {
+      for (const item of shortcuts_pool) {
+        const hasAccess = modulos.find(m => m.modulo_nombre === item.modulo && m.modulo_acceso && !m.modulo_mantenimiento);
+        if (hasAccess && this.accesosDirectos.length < 4) {
+          this.accesosDirectos.push(item);
         }
-      }, error => { console.log(error); }
-    )
+      }
+    }
+    this.cd.detectChanges();
   }
 
   lista_indicadores() {
@@ -121,18 +127,6 @@ export class DashboardComponent implements OnInit {
     );
   }
 
-  verPublicacion(event: any, token_publicacion: any) {
-    this.publicacionServ.detallePublicacion(token_publicacion).subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.arrayDetallePublicaciones = response.arrayPublicaciones;
-          var elems = document.querySelectorAll('.parallax');
-        }
-      }, error => { console.log(error); }
-    );
-  }
-
-  //empresas
   listaEmpresasVinculadasUser() {
     this.empService.listaEmpresasVinc().subscribe(
       response => {

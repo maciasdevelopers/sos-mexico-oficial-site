@@ -679,5 +679,15 @@
   "menu_template_new": "Nueva plantilla predeterminada",
   "menu_template_catalog": "Catálogo de plantillas predeterminadas",
   "menu_view_comp_profile": "ver perfil de empresa",
-  "menu_view_user_profile": "ver perfil de usuario"
+  "menu_view_user_profile": "ver perfil de usuario",
+  "chatbot_title": "Asistente Virtual",
+  "nombre": "Nombre",
+  "escribe_tu_nombre": "Escribe tu nombre",
+  "escribe_tu_email": "Escribe tu correo electrónico",
+  "area_comunicacion": "Área de comunicación",
+  "selecciona_area": "Selecciona un área",
+  "como_podemos_ayudarte": "¿En qué podemos ayudarte?",
+  "enviar": "Enviar mensaje",
+  "accesos_directos": "Accesos directos",
+  "no_shortcuts_available": "No hay accesos directos disponibles para tu perfil."
 }

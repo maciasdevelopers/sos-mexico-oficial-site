@@ -258,19 +258,22 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
             ]
           },
           {
-            key: '1-2', label: 'Reportes',
+            key: '1-2', label: 'cancel_soli', link: './plataformas/ssic/ingresos/solicitudes_de_cancelacion'
+          },
+          {
+            key: '1-3', label: 'Reportes',
             children: [
-              { key: '1-2-0', label: 'Lista general de partidas', link: './plataformas/ssic/ingresos/lista_general_de_partidas' },
-              { key: '1-2-1', label: 'Lista de partidas abiertas', link: './plataformas/ssic/ingresos/lista_de_partidas_abiertas' },
-              { key: '1-2-2', label: 'Lista de partidas cerradas', link: './plataformas/ssic/ingresos/lista_de_partidas_cerradas' },
-              { key: '1-2-3', label: 'Reporte de ventas brutas', link: './plataformas/ssic/ingresos/ventas_brutas' },
-              { key: '1-2-4', label: 'Reporte de ventas después de descuentos', link: './plataformas/ssic/ingresos/ventas_despues_de_descuentos' },
-              { key: '1-2-5', label: 'Reporte de devoluciones', link: './plataformas/ssic/ingresos/reporte_de_devoluciones' },
-              { key: '1-2-6', label: 'Costo de ventas', link: './plataformas/ssic/ingresos/costo_de_ventas' },
-              { key: '1-2-7', label: 'Reporte de ventas netas', link: './plataformas/ssic/ingresos/reporte_de_ventas_netas' },
-              { key: '1-2-8', label: 'Antigüedad de saldos por cobrar', link: './plataformas/ssic/ingresos/antigüedad_de_saldos_por_cobrar' },
-              { key: '1-2-9', label: 'Consulta de algún reporte espeifico sobre ventas', link: './plataformas/ssic/ingresos/reporte_especifico_sobre_ventas' },
-              { key: '1-2-10', label: 'Conciliación fiscal-contable relacionada con ventas', link: './plataformas/ssic/ingresos/conciliacion_fiscal-contable_relacionada_con_ventas' },
+              { key: '1-3-0', label: 'Lista general de partidas', link: './plataformas/ssic/ingresos/lista_general_de_partidas' },
+              { key: '1-3-1', label: 'Lista de partidas abiertas', link: './plataformas/ssic/ingresos/lista_de_partidas_abiertas' },
+              { key: '1-3-2', label: 'Lista de partidas cerradas', link: './plataformas/ssic/ingresos/lista_de_partidas_cerradas' },
+              { key: '1-3-3', label: 'Reporte de ventas brutas', link: './plataformas/ssic/ingresos/ventas_brutas' },
+              { key: '1-3-4', label: 'Reporte de ventas después de descuentos', link: './plataformas/ssic/ingresos/ventas_despues_de_descuentos' },
+              { key: '1-3-5', label: 'Reporte de devoluciones', link: './plataformas/ssic/ingresos/reporte_de_devoluciones' },
+              { key: '1-3-6', label: 'Costo de ventas', link: './plataformas/ssic/ingresos/costo_de_ventas' },
+              { key: '1-3-7', label: 'Reporte de ventas netas', link: './plataformas/ssic/ingresos/reporte_de_ventas_netas' },
+              { key: '1-3-8', label: 'Antigüedad de saldos por cobrar', link: './plataformas/ssic/ingresos/antigüedad_de_saldos_por_cobrar' },
+              { key: '1-3-9', label: 'Consulta de algún reporte espeifico sobre ventas', link: './plataformas/ssic/ingresos/reporte_especifico_sobre_ventas' },
+              { key: '1-3-10', label: 'Conciliación fiscal-contable relacionada con ventas', link: './plataformas/ssic/ingresos/conciliacion_fiscal-contable_relacionada_con_ventas' },
             ]
           }
           /*
@@ -468,6 +471,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               { key: '6-0-7', label: 'Acta administrativa laboral', link: './plataformas/ssic/valor_humano/acta_administrativa_laboral' },
               { key: '6-0-8', label: 'Descuentos a la nomina', link: './plataformas/ssic/valor_humano/descuentos_a_la_nomina' },
               { key: '6-0-9', label: 'Reembolsos', link: './plataformas/ssic/valor_humano/reembolsos' },
+              { key: '6-0-10', label: 'cancel_soli', link: './plataformas/ssic/valor_humano/solicitudes_de_cancelacion' },
             ]
           },
           {
