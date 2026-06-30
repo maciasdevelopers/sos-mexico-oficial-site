@@ -24,6 +24,7 @@ import { NgxFileDropModule } from 'ngx-file-drop';
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 import { App } from '../../app';
 import { DashboardComponent } from './dashboard/dashboard.component';
+import { ChatbotComponent } from './dashboard/chatbot/chatbot.component';
 import { CompleteRegistroComponent } from './complete-registro/complete-registro.component';
 import { NavegadorPrincipalModule } from './NavegadorModule/NavegadorPrincipal.module';
 import { FooterModule } from './footerModule/footer.module';
@@ -31,6 +32,7 @@ import { CardModule } from 'primeng/card';
 import { BienvenidoModule } from './bienvenidoModule/bienvenido.module';
 import { DialogModule } from 'primeng/dialog';
 import { ImageModule } from 'primeng/image';
+import { SelectModule } from 'primeng/select';
 
 //import { AuthInterceptor } from '../../interceptores/auth-interceptor';
 
@@ -42,6 +44,7 @@ export function HttpLoaderFactory(http: HttpClient) {
 @NgModule({
   declarations: [
     DashboardComponent,
+    ChatbotComponent,
     CompleteRegistroComponent,
   ],
   imports: [
@@ -63,6 +66,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     BienvenidoModule,
     DialogModule,
     ImageModule,
+    SelectModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
