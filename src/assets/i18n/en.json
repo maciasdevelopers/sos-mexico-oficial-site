@@ -679,5 +679,15 @@
   "menu_template_new": "Create Master Template",
   "menu_template_catalog": "Template Library",
   "menu_view_comp_profile": "Access Company Profile",
-  "menu_view_user_profile": "Access User Profile"
+  "menu_view_user_profile": "Access User Profile",
+  "chatbot_title": "Virtual Assistant",
+  "nombre": "Name",
+  "escribe_tu_nombre": "Enter your name",
+  "escribe_tu_email": "Enter your email",
+  "area_comunicacion": "Communication Area",
+  "selecciona_area": "Select an area",
+  "como_podemos_ayudarte": "How can we help you?",
+  "enviar": "Send message",
+  "accesos_directos": "Quick Access",
+  "no_shortcuts_available": "No shortcuts available for your profile."
 }

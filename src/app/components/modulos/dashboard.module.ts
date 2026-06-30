@@ -14,7 +14,7 @@ import { NgOptimizedImage } from '@angular/common';
 //import { ServLandCSSService } from './serv-land-css.service';
 import { NgxCaptureModule } from 'ngx-capture';
 import { NgbModule, NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';//import { NgxPaginationModule } from 'ngx-pagination';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { registerLocaleData } from '@angular/common';
 import localeMX from '@angular/common/locales/es-MX';
 import { cajaAngularModelo } from '../../modelos/cajaAngularModelo';
@@ -53,6 +53,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     routing,
     HttpClientModule,
     FormsModule,
+    ReactiveFormsModule,
     NgbPaginationModule,//NgxPaginationModule,
     NgxCaptureModule,
     NgSelectModule,//NgxFilterPipeModule,
