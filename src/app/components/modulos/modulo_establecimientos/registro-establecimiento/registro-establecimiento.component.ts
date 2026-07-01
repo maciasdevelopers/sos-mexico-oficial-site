@@ -79,7 +79,7 @@ export class RegistroEstablecimientoComponent implements OnInit {
     private fb: FormBuilder
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
-    this.estabModel = new establecimientoModelo("","","","",false,false,false,false,"","","","","","","","","");
+    this.estabModel = new establecimientoModelo("","","","",false,false,false,false,"","","","","","","","","",null,null);
     this.phoneForm = this.fb.group({
       telefono: ['', Validators.required]
     });
@@ -332,7 +332,7 @@ export class RegistroEstablecimientoComponent implements OnInit {
               },3000);
               form.reset();
               this.viewFormulario = true;
-              this.estabModel = new establecimientoModelo("","","","",false,false,false,false,"","","","","","","","","");
+              this.estabModel = new establecimientoModelo("","","","",false,false,false,false,"","","","","","","","","",null,null);
               this.relInterna.mensajeInsertEstablecimiento("establecimiento_registrado");
             }
             if (response.status == 'error') {

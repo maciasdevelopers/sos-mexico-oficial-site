@@ -29,7 +29,7 @@ const sosRutas: Routes = [
   //{path:'plataformas_digitales_alta',component: ContAltaDigitalPlataformComponent,canActivate:[AuthGuardService]},
   //{path:'plataformas_digitales_lista',component: ContListaDigitalPlataformComponent,canActivate:[AuthGuardService]},
   
-  {path:'apps_complementarias',component: ComingSoonComponent,canActivate:[AuthGuardService]},//AppsComplementariasComponent
+  {path:'apps_complementarias',component: AppsComplementariasComponent,canActivate:[AuthGuardService]},
   {path:'empresas',component: TeciEmpresasCatalogosComponent,canActivate:[AuthGuardService]},
   {path:'usuarios',component: TeciPerfilesUsuariosComponent,canActivate:[AuthGuardService]},
   {path:'soporte_sos',component: ComingSoonComponent,canActivate:[AuthGuardService]},//SoporteComponent

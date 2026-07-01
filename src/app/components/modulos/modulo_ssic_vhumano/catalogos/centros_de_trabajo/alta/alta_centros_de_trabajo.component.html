@@ -18,6 +18,16 @@
     <input id="cenTrabRPImss" class="validate" type="text" name="cenTrabRPImss"
       (keyup)="keyupCenTrabRPatronalIMSS($event.target);">
   </div>
+  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+    <label for="cenTrabLat" class="activeInput">Latitud (GPS)</label>
+    <input id="cenTrabLat" class="validate" type="number" name="cenTrabLat" step="any"
+      (keyup)="keyupCenTrabLatitude($event.target);">
+  </div>
+  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+    <label for="cenTrabLong" class="activeInput">Longitud (GPS)</label>
+    <input id="cenTrabLong" class="validate" type="number" name="cenTrabLong" step="any"
+      (keyup)="keyupCenTrabLongitude($event.target);">
+  </div>
   <div class="col-12 row">
     <div class="col-12 explain">
       <h6 class="title">Cat&aacute;logo de actividades para la clasificaci&oacute;n de las empresas en el seguro de

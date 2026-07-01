@@ -97,7 +97,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
     private fb: FormBuilder
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
-    this.estabModel = new establecimientoModelo("","","","",false,false,false,false,"","","","","","","","","");
+    this.estabModel = new establecimientoModelo("","","","",false,false,false,false,"","","","","","","","","",null,null);
     this.dataForm = this.fb.group({
       telefono: ['', Validators.required],
       tipo_estab: [this.estabModel.tipo || null],
@@ -239,7 +239,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
         if (response.status == 'success') {
           this.establecimientoModal = true;
           this.establecimientoDetalle = response.status == 'success' ? response.arrayAlmacen : [];
-          this.estabModel = new establecimientoModelo("","","","",false,false,false,false,"","","","","","","","","");
+          this.estabModel = new establecimientoModelo("","","","",false,false,false,false,"","","","","","","","","",null,null);
           this.dipomex_cod_postal_colonias = [];
           this.establecimientoDetalle.forEach((row:any) => {
             this.establecimientoFolioAlias = row.estab_folio+" "+row.estab_alias;
@@ -502,7 +502,7 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
                 });
               },3000);
               this.viewFormulario = true;
-              this.estabModel = new establecimientoModelo("","","","",false,false,false,false,"","","","","","","","","");
+              this.estabModel = new establecimientoModelo("","","","",false,false,false,false,"","","","","","","","","",null,null);
               form.reset();
               this.infEstabView(token_establecimiento);
             }
