@@ -1,8 +1,7 @@
 <p-toast key="toastIgnorarNotif"/>
 <nav class="col-12 navbar navbar-expand-lg bg-body-tertiary inside_navbar"><!-- fixed-top-->
   <div class="container-fluid">
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" 
-      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation" (click)="isCollapsedNavegador = !isCollapsedNavegador">
+    <button class="navbar-toggler" type="button" (click)="sidebarVisible = true">
       <i class="fa-solid fa-bars" style="color: #ffffff;"></i>
     </button>
     <div class="navbar-toggler" style="padding: 0!important;">
@@ -338,6 +337,45 @@
     </div>
   </div>
 </nav>
+
+<p-drawer [(visible)]="sidebarVisible" [header]="'menu' | translate" styleClass="drawer-dark">
+  <div class="drawer-content">
+    <ul class="navbar-nav">
+      @for (mdl of listaModulos; track $index) {
+        <li class="nav-item mb-2">
+          <button class="btn btn_drawer_menu w-full text-left"
+            [ngClass]="empresa_to_access && mdl.modulo_acceso && !mdl.modulo_mantenimiento ? '' : 'disabled'"
+            (click)="mdl.expanded = !mdl.expanded">
+            {{mdl.modulo_nombre | translate}}
+            <i class="fa-solid float-right" [ngClass]="mdl.expanded ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+          </button>
+
+          @if (mdl.expanded) {
+            <div class="drawer-submenu mt-2">
+              @let menuValue = getMenuForModule(mdl.modulo_nombre);
+
+              @if (menuValue) {
+                <p-tree
+                  [value]="menuValue"
+                  selectionMode="single"
+                  (onNodeSelect)="onNodeSelected($event); sidebarVisible = false"
+                >
+                  <ng-template let-node pTemplate="url">
+                    <a [href]="node.data" target="_blank" rel="noopener noreferrer" style="color: white;">{{ node.label | translate}}</a>
+                  </ng-template>
+                  <ng-template let-node pTemplate="default">
+                    <b>{{ node.label | translate}}</b>
+                  </ng-template>
+                </p-tree>
+              }
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  </div>
+</p-drawer>
+
 <p-dialog header="{{'company_vinc' | translate}}" [(visible)]="modalEmpresasVinculadasAlUsuarioVisible" [modal]="true" [dismissableMask]="true" [style]="{ width: '30vw' }" 
   [contentStyle]="{ 'background-color': '#37526c', color: '#fff' }" [styleClass]="'modal_empresas_vinculadas'" [closable]="true">
   <div class="col-12 row">

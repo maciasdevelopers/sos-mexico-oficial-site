@@ -116,4 +116,55 @@ div.horaestSistemaMax h6.local_date_time span.span_time{
   li.item_usuario{
     display: none!important;
   }
+  .inside_navbar .navbar-collapse {
+    display: none !important;
+  }
+}
+
+:host ::ng-deep .drawer-dark {
+  background-color: #1f2937 !important;
+  color: white !important;
+}
+
+:host ::ng-deep .drawer-dark .p-drawer-header {
+  background-color: #1f2937 !important;
+  color: white !important;
+}
+
+:host ::ng-deep .drawer-dark .p-drawer-content {
+  background-color: #1f2937 !important;
+  color: white !important;
+}
+
+.btn_drawer_menu {
+  background-color: transparent;
+  color: white;
+  border: none;
+  border-bottom: 1px solid #374151;
+  padding: 10px;
+  text-align: left;
+  width: 100%;
+}
+
+.btn_drawer_menu:hover {
+  background-color: #374151;
+  color: #c0a16b;
+}
+
+.drawer-submenu {
+  padding-left: 10px;
+}
+
+:host ::ng-deep .drawer-dark .p-tree {
+  background-color: transparent !important;
+  border: none !important;
+  color: white !important;
+}
+
+:host ::ng-deep .drawer-dark .p-tree .p-treenode-label {
+  color: white !important;
+}
+
+:host ::ng-deep .drawer-dark .p-tree .p-treenode-content:hover {
+  background-color: #374151 !important;
 }
