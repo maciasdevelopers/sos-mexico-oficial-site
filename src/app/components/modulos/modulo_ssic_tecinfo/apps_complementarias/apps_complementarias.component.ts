@@ -183,4 +183,10 @@ export class AppsComplementariasComponent implements OnInit, OnDestroy {
   deg2rad(deg: number): number {
     return deg * (Math.PI / 180);
   }
+
+  downloadChecadorApp() {
+    // Assuming the APK is hosted on the backend's download folder
+    const apkUrl = this.relojService.url + '../downloads/apps/reloj_checador_sos.apk';
+    window.open(apkUrl, '_blank');
+  }
 }

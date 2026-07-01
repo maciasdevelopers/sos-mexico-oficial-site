@@ -10,6 +10,7 @@
         <p-tab value="0"><i class="fa-solid fa-clock"></i>&nbsp;Checador</p-tab>
         <p-tab value="1"><i class="fa-solid fa-calendar-check"></i>&nbsp;Asistencias</p-tab>
         <p-tab value="2"><i class="fa-solid fa-file-signature"></i>&nbsp;Permisos</p-tab>
+        <p-tab value="3"><i class="fa-solid fa-mobile-screen-button"></i>&nbsp;Descarga de Apps</p-tab>
       </p-tablist>
       <p-tabpanels>
         <p-tabpanel value="0">
@@ -97,6 +98,24 @@
                 </div>
               </div>
             </form>
+          </div>
+        </p-tabpanel>
+        <p-tabpanel value="3">
+          <div class="row">
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4">
+              <div class="card h-100 p-3 text-center">
+                <div class="mb-3">
+                  <i class="fa-solid fa-clock-rotate-left" style="font-size: 3rem; color: #1e40af;"></i>
+                </div>
+                <h5>Reloj Checador (Android)</h5>
+                <p class="text-muted small">Registra tu asistencia, solicita permisos y adjunta evidencias desde tu celular.</p>
+                <div class="mt-auto">
+                  <button pButton type="button" label="Descargar APK" icon="pi pi-download"
+                    class="p-button-outlined p-button-info w-100" (click)="downloadChecadorApp()"></button>
+                </div>
+              </div>
+            </div>
+            <!-- Future apps can be added here -->
           </div>
         </p-tabpanel>
       </p-tabpanels>
