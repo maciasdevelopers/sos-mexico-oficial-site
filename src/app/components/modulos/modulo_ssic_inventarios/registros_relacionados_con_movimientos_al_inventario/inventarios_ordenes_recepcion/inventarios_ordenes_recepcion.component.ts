@@ -12,7 +12,6 @@ import { OrdenesRecepcionService } from '../../../../../servicios/ssic/ordenes-r
 @Component({
   selector: 'app_interno_egresos_compras_ordenes_recepcion',
   standalone: false,
-  
   templateUrl: './inventarios_ordenes_recepcion.component.html',
   styleUrls: [
     '../../../../../styles/datatable.css',

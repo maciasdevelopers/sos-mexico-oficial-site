@@ -50,7 +50,8 @@
                 <th pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
                 <th pSortableColumn="fecha_registro">{{'fecha_reg' | translate}}&nbsp;<p-sortIcon field="fecha_registro" /></th>
                 <th pSortableColumn="proveedor_folio">{{'prov' | translate}}&nbsp;<p-sortIcon field="proveedor_folio" /></th>
-                <th pResizableColumn pSortableColumn="articulos_pendientes_recibir">articulos en espera de recepci&oacute;n&nbsp;<p-sortIcon field="articulos_pendientes_recibir" /></th>
+                <th pResizableColumn pSortableColumn="articulos_pendientes">articulos entregados por log&iacute;stica&nbsp;<p-sortIcon field="articulos_pendientes" /></th>
+                <th pResizableColumn pSortableColumn="articulos_pendientes">articulos en espera de recepci&oacute;n&nbsp;<p-sortIcon field="articulos_pendientes" /></th>
               </tr>
             </ng-template>
             <ng-template #body let-ordRecept>
@@ -65,12 +66,13 @@
                 <td>{{ordRecept.folio_compra}}</td>
                 <td>{{ordRecept.fecha_registro}}</td>
                 <td class="name">{{ordRecept.proveedor_folio+" "+ordRecept.proveedor_nombre}}</td>
-                <td [ngClass]="ordRecept.clase_recibidos" class="text-center transition-colors">{{ordRecept.articulos_pendientes_recibir}}</td>
+                <td [ngClass]="ordRecept.clase_recibidos" class="text-center transition-colors">{{ordRecept.articulos_pendientes}}</td>
+                <td [ngClass]="ordRecept.clase_recibidos" class="text-center transition-colors">{{ordRecept.articulos_pendientes}}</td>
               </tr>
             </ng-template>
             <ng-template pTemplate="emptymessage">
               <tr>
-                <td colspan="6" class="text-center py-4">
+                <td colspan="7" class="text-center py-4">
                   <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                   <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                     {{'no_rows' | translate}}
