@@ -747,7 +747,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
       'cal_act_proy', 'gantt_diagram']).pipe(takeUntil(this.destruiyeNavBar$)).subscribe(translations => {
 
 
-      });
+    });
   }
 
   get empresa$() {
