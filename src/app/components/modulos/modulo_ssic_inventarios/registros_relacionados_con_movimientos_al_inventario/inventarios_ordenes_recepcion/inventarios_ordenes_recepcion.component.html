@@ -66,7 +66,7 @@
                 <td>{{ordRecept.folio_compra}}</td>
                 <td>{{ordRecept.fecha_registro}}</td>
                 <td class="name">{{ordRecept.proveedor_folio+" "+ordRecept.proveedor_nombre}}</td>
-                <td [ngClass]="ordRecept.clase_recibidos" class="text-center transition-colors">{{ordRecept.articulos_pendientes}}</td>
+                <td [ngClass]="ordRecept.clase_entregados" class="text-center transition-colors">{{ordRecept.articulos_entregados}}</td>
                 <td [ngClass]="ordRecept.clase_recibidos" class="text-center transition-colors">{{ordRecept.articulos_pendientes}}</td>
               </tr>
             </ng-template>
@@ -120,9 +120,15 @@
     </div>
     <div class="col-12 explain">
       <h6 class="title">Recibi&oacute; factura</h6>
-      <h6 class="content">{{detBuy.recibeFactura}}</h6>
+      <h6 class="content">
+        @if (detBuy.recibeFactura) {
+          {{'yes' | translate}}
+        } @else {
+          No
+        }
+      </h6>
     </div>
-  
+    <p-divider />
     <p-accordion>
       <p-accordion-panel value="0" [disabled]="productos_lista.length == 0 ? true : false">
         <p-accordion-header>

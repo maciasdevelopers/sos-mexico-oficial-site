@@ -133,6 +133,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
   private procesarRespuestaGralDispersion(response: any) {
     if (response.status === 'success') {
       this.ordenes_disper_general = response.ordenes;//.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
+      console.log(this.ordenes_disper_general);
       this.cd.detectChanges();
     } else {
       this.ordenes_disper_general = [];

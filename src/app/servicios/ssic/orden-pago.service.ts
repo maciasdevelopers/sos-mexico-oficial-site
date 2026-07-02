@@ -270,6 +270,7 @@ export class OrdenPagoService {
     order_moneda:any,
     order_tipo_cambio:any,
     order_forma_pago:any,
+    trabajadores_relacionados:any,
     trabajadores_dispersados:any,
     order_observacion:any,
     evidencias_pagos:any):Observable<any>{
@@ -308,6 +309,16 @@ export class OrdenPagoService {
       order_monedero_electronico.forEach((moned:any, i:any) => {
         formDataPago.append(`order_monedero_electronico[${i}][token_cuentaMon]`, moned.token_cuentaMon);
         formDataPago.append(`order_monedero_electronico[${i}][monto_aplicar]`, moned.monto_aplicar);
+      });
+    }
+
+    if (trabajadores_relacionados) {
+      trabajadores_relacionados.forEach((trb_disp:any, i:any) => {
+        formDataPago.append(`trabajadores_relacionados[${i}][token_nomina_recibo]`, trb_disp.token_nomina_recibo);
+        formDataPago.append(`trabajadores_relacionados[${i}][nomina_moneda_name]`, trb_disp.nomina_moneda_name);
+        formDataPago.append(`trabajadores_relacionados[${i}][nomina_empleado_token]`, trb_disp.nomina_empleado_token);
+        formDataPago.append(`trabajadores_relacionados[${i}][importe_por_pagar]`, trb_disp.importe_por_pagar);
+        formDataPago.append(`trabajadores_relacionados[${i}][debe_simple]`, trb_disp.debe_simple);
       });
     }
 

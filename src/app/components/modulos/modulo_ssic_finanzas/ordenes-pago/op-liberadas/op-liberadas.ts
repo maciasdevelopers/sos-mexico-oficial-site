@@ -1147,6 +1147,7 @@ export class OpLiberadas implements OnInit {
         const caja_list = this.listaCajasRegistradas.filter((row: any) => row.select_for_pagos === true);
         const cuent_list = this.listaCuentasBancarias.filter((row: any) => row.select_for_pagos === true);
         const moned_list = this.listaCuentasMonederoElectronico.filter((row: any) => row.select_for_pagos === true);
+        const trabajadores_pagar = this.ordenes_pago_listaProceso.filter((row: any) => row.importe_por_pagar != "0.00");
         //const sald_list = this.ordenes_pago_listaProceso_prv_saldos_a_favor.filter((row:any) => row.select_for_pagos === true);
         this.ordenPago.confirmaDispersionNomina(
           this.orden_pago_nomina_op_token,
@@ -1156,18 +1157,17 @@ export class OpLiberadas implements OnInit {
           caja_list,
           cuent_list,
           moned_list,
-
           //this.proveedorAnticipoaplicado,
           //sald_list,
           //proveedor
           //this.ordenes_pago_listaProceso_prv_token,
           //calculo_total
-
           this.calculaTotalSaldo(),
           this.pay_order_moneda_code,
           this.pay_order_tipo_cambio,
           this.pay_order_forma_pago,
           this.ordenes_pago_listaProceso,
+          trabajadores_pagar,
           this.pay_order_observacion,
           this.docsOrdPayAnexos).subscribe(
             response => {

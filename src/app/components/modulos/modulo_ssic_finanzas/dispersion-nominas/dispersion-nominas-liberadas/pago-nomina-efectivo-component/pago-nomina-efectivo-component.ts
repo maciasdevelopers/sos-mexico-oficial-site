@@ -333,7 +333,7 @@ calculaTotalNominaSaldo(): string {
       let ord = this.ordenes_pago_listaProceso[0];
       ord.importe_por_pagar = this.pay_order_importe > ord.importe_restante ? ord.importe_restante : this.pay_order_importe;
       ord.debe_simple = parseFloat(ord.importe_restante) - parseFloat(ord.importe_por_pagar);
-      ord.debe_format = numeral(ord.debe_simple).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())));
+      ord.debe_format = numeral(ord.debe_simple).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())))+" "+this.pay_order_moneda_code;
     }
   }
 
@@ -487,12 +487,14 @@ calculaTotalNominaSaldo(): string {
     console.log(moned);
   }
 
-  keyupOrdenPImportePorPagar(event: any, token_nomina_recibo: any) {
-    let ord = this.ordenes_pago_listaProceso.find((row: any) => row.token_nomina_recibo === token_nomina_recibo);
-    const validacion = event.value != '' && this.validator.filtroNum(event.value) && parseFloat(event.value) <= parseFloat(ord.importe_restante) && typeof ord !== 'undefined';
-    ord.importe_por_pagar = validacion ? event.value : '0.00';
-    ord.debe_simple = validacion ? parseFloat(ord.importe_restante) - parseFloat(ord.importe_por_pagar) : ord.importe_restante;
-    ord.debe_format = validacion ? numeral(ord.debe_simple).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString()))) : numeral(ord.importe_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())));
+  keyupOrdenPImportePorPagar(event: any, lista_proceso: any) {/*token_nomina_recibo: any*/
+    //let ord = this.ordenes_pago_listaProceso.find((row: any) => row.token_nomina_recibo === token_nomina_recibo);
+    const validacion = event.value != '' && this.validator.filtroNum(event.value) && parseFloat(event.value) <= parseFloat(lista_proceso.importe_restante) && typeof lista_proceso !== 'undefined';
+    lista_proceso.importe_por_pagar = validacion ? event.value : '0.00';
+    lista_proceso.debe_simple = validacion ? parseFloat(lista_proceso.importe_restante) - parseFloat(lista_proceso.importe_por_pagar) : lista_proceso.importe_restante;
+    const new_format_debe = numeral(lista_proceso.debe_simple).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())))+" "+this.pay_order_moneda_code;
+    const rest_format_debe = numeral(lista_proceso.importe_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())))+" "+this.pay_order_moneda_code;
+    lista_proceso.debe_format = validacion ? new_format_debe : rest_format_debe;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -605,12 +607,16 @@ calculaTotalNominaSaldo(): string {
 
     var importe_registrado_por_pagar = 0;
     const pagar_list = this.ordenes_pago_listaProceso.filter((row: any) => row.importe_por_pagar != "0.00");
-    if (pagar_list.length == this.ordenes_pago_listaProceso.length) {
+    //if (pagar_list.length == this.ordenes_pago_listaProceso.length) {
+    if (pagar_list.length > 0) {
       this.ordenes_pago_listaProceso.forEach((row: any) => {
         importe_registrado_por_pagar += parseFloat(row.importe_por_pagar);
       });
     }
-    const validacion_pagando = pagar_list.length == this.ordenes_pago_listaProceso.length && importe_registrado_por_pagar > 0 && this.pay_order_importe >= importe_registrado_por_pagar;
+    var importe_actualizado_por_pagar = parseFloat(numeral(importe_registrado_por_pagar).format('0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString()))));//+" "+this.pay_order_moneda_code
+    //console.log(this.pay_order_importe+" "+importe_actualizado_por_pagar);//32096.72 32096.720000000005
+    //const validacion_pagando = pagar_list.length == this.ordenes_pago_listaProceso.length && importe_actualizado_por_pagar > 0 && this.pay_order_importe >= importe_actualizado_por_pagar;
+    const validacion_pagando = pagar_list.length > 0 && importe_actualizado_por_pagar > 0 && this.pay_order_importe >= importe_actualizado_por_pagar;
 
     const validacion_observacion = this.pay_order_observacion != "" && this.validator.strFilter(this.pay_order_observacion) == true && this.pay_order_observacion.length >= 4;
     const validacion_documents = this.ordPayAnexosNames.length > 0;
@@ -635,6 +641,7 @@ calculaTotalNominaSaldo(): string {
         const caja_list = this.listaCajasRegistradas.filter((row: any) => row.select_for_pagos === true);
         const cuent_list = this.listaCuentasBancarias.filter((row: any) => row.select_for_pagos === true);
         const moned_list = this.listaCuentasMonederoElectronico.filter((row: any) => row.select_for_pagos === true);
+        const trabajadores_pagar = this.ordenes_pago_listaProceso.filter((row: any) => row.importe_por_pagar != "0.00");
         //const sald_list = this.ordenes_pago_listaProceso_prv_saldos_a_favor.filter((row:any) => row.select_for_pagos === true);
         this.ordenPago.confirmaDispersionNomina(
           this.orden_de_pago,
@@ -656,6 +663,7 @@ calculaTotalNominaSaldo(): string {
           this.pay_order_tipo_cambio,
           this.pay_order_forma_pago,
           this.ordenes_pago_listaProceso,
+          trabajadores_pagar,
           this.pay_order_observacion,
           this.docsOrdPayAnexos).subscribe(
             response => {
@@ -671,7 +679,7 @@ calculaTotalNominaSaldo(): string {
                     timer: 3000
                   })
                 }, 1000);
-                this.orden_pago_nomina_efectivo_form = false;
+                this.orden_pago_nomina_efectivo_form = true;
 
                 this.calculaTotalSaldo();
                 //this.recargar_lista_gral_dispersion();

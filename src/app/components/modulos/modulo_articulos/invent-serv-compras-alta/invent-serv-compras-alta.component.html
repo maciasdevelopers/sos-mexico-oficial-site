@@ -1,6 +1,5 @@
 <div class="col-12 row">
-  <form class="formAddServCat" #formAddServCat="ngForm" autocomplete="off" name="formAddServCat"
-    enctype="multipart/form-data" (ngSubmit)="registraServ(formAddServCat);">
+  <form class="formAddServCat" #formAddServCat="ngForm" autocomplete="off" name="formAddServCat" enctype="multipart/form-data" (ngSubmit)="registraServ(formAddServCat);">
     <div class="col-12 row" *ngIf="vista_formulario">
       <div class="col-12 input-group conceptoServ">
         <label class="activeInput">Concepto / Descripci&oacute;n</label>
@@ -10,8 +9,7 @@
         <label class="activeInput">Clasificaci&oacute;n</label>
         <select name="txtGeneroAltaServ" required class="browser-default" (change)="selectGeneroServ($event.target);">
           <option value="" disabled selected>{{'opt_select' | translate}}</option>
-          <option *ngFor="let arrayClasifServ of arrayClasifServicios" [value]="arrayClasifServ.token_genero">
-            {{arrayClasifServ.concepto}}</option>
+          <option *ngFor="let arrayClasifServ of arrayClasifServicios" [value]="arrayClasifServ.token_genero">{{arrayClasifServ.concepto}}</option>
         </select>
       </div>
       <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
@@ -19,10 +17,8 @@
         <!--<datalist id="dtListUnidadMedidaSAT"><option *ngFor="let medU of catalogoUnidadesMedINVENT" value="{{medU.nombre}}">{{medU.simbolo+" ("+medU.categoria+")"}}</option></datalist>
         <input class="validate" list="dtListUnidadMedidaSAT" type="text" id="reem_moneda_entrante" (change)="keyupUnidadMedidaSalidaApiServ($event.target);">-->
 
-        <p-select [options]="catalogoUnidadesMedINVENT" id="selectedUnidadMedidaSAT" optionLabel="concepto"
-          [filter]="true" filterBy="nombre,simbolo,categoria" [showClear]="true"
-          [placeholder]="'opt_select' | translate" class="w-full md:w-56"
-          (onChange)="keyupUnidadMedidaSalidaApiServ($event.value);">
+        <p-select [options]="catalogoUnidadesMedINVENT" id="selectedUnidadMedidaSAT" optionLabel="concepto" [filter]="true" filterBy="nombre,simbolo,categoria" [showClear]="true"
+          [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="keyupUnidadMedidaSalidaApiServ($event.value);">
           <ng-template #selectedItem let-selectedOption>
             <div class="flex items-center gap-2">
               <div>{{ selectedOption.nombre }}</div>
@@ -40,14 +36,12 @@
         <input class="validate" type="text" (keyup)="keyupValidateCuentaContable($event.target);">
       </div>
       <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
-        <label for="Servicio_regCat" id="lblServicio" class="activeInput" style="display:  flex;">C&oacute;digo de
-          vinculaci&oacute;n al catalogo del SAT
-          <a class="btn btn_extend bg-blue-600" href="http://pys.sat.gob.mx/PyS/catPyS.aspx" target="_blank"
-            style="margin-left: 3px;height: 15px !important;"><i class="fa-solid fa-globe" style="font-size: 10px;"></i>
-            Sitio web del sat</a>
+        <label for="Servicio_regCat" id="lblServicio" class="activeInput" style="display:flex;">C&oacute;digo de vinculaci&oacute;n al catalogo del SAT
+          <a class="btn btn_extend bg-blue-600" href="http://pys.sat.gob.mx/PyS/catPyS.aspx" target="_blank" style="margin-left: 3px;height: 15px !important;">
+            <i class="fa-solid fa-globe" style="font-size: 10px;"></i>Sitio web del sat
+          </a>
         </label>
-        <input class="validate" name="Servicio_regCat" type="text" (keypress)="keyPressNumerico($event)" required
-          (keyup)="keyupSat($event.target);">
+        <input class="validate" name="Servicio_regCat" type="text" (keypress)="keyPressNumerico($event)" required (keyup)="keyupSat($event.target);">
       </div>
       <p-divider />
       <h6 style="height: 30px;font-weight: bold;">Vinculaci&oacute;n a proveedores</h6>

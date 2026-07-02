@@ -56,8 +56,7 @@
             <option value="" disabled selected>{{'bus_car_por' | translate}}</option>
             <option value="por-caja" *ngIf="listaCajasRegistradas.length > 0">por caja</option>
             <option value="por-cuenta-bancaria" *ngIf="listaCuentasBancarias.length > 0">por cuenta bancaria</option>
-            <option value="por-monedero-electronico" *ngIf="listaCuentasMonederoElectronico.length > 0">por monedero
-              electr&oacute;nico</option>
+            <option value="por-monedero-electronico" *ngIf="listaCuentasMonederoElectronico.length > 0">por monedero electr&oacute;nico</option>
           </select>
         </div>
       </div>
@@ -65,8 +64,7 @@
       <div class="col-12" *ngIf="pay_order_forma_pago == 'por-caja'" style="margin-top: 5px!important;">
         <div class="buscador row" style="margin-top: 10px!important">
           <div class="content">
-            <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador btn-group lista_botones col" role="group"
-              aria-label="ejemplo">
+            <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador btn-group lista_botones col" role="group" aria-label="ejemplo">
               <a class="btn btn_extend bg-indigo-600" (click)="showCajasRegistradas();">
                 <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
               </a>
@@ -89,8 +87,7 @@
             <tr>
               <th class="ultimo"></th>
               <th pResizableColumn pSortableColumn="caja_folio">Caja&nbsp;<p-sortIcon field="caja_folio" /></th>
-              <th pResizableColumn pSortableColumn="establecimiento">Establecimiento&nbsp;<p-sortIcon
-                  field="establecimiento" /></th>
+              <th pResizableColumn pSortableColumn="establecimiento">Establecimiento&nbsp;<p-sortIcon field="establecimiento" /></th>
               <th pResizableColumn pSortableColumn="salDoCaja">Saldo&nbsp;<p-sortIcon field="salDoCaja" /></th>
               <th style="width: 200px!important;">Monto a aplicar</th>
             </tr>
@@ -154,8 +151,7 @@
             <tr>
               <th class="ultimo"></th>
               <th pResizableColumn pSortableColumn="folio_cuenta">folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
-              <th pResizableColumn pSortableColumn="banco_nombre_comercial">banco&nbsp;<p-sortIcon
-                  field="banco_nombre_comercial" /></th>
+              <th pResizableColumn pSortableColumn="banco_nombre_comercial">banco&nbsp;<p-sortIcon field="banco_nombre_comercial" /></th>
               <th class="ultimo" pResizableColumn pSortableColumn="cuenta_bancaria">cuenta&nbsp;<p-sortIcon
                   field="cuenta_bancaria" /></th>
               <th pResizableColumn pSortableColumn="saldo_cuenta_format">Saldo&nbsp;<p-sortIcon
@@ -309,7 +305,7 @@
                   [ngClass]="pay_order_importe == 0 ? 'disabled' : ''" min="0" [max]="lNomRec.importe_restante"
                   step="0.01" [attr.disabled]="pay_order_importe == 0 ? true : null"
                   [attr.aria-disabled]="pay_order_importe == 0 ? true : null"
-                  (keyup)="pay_order_importe > 0 && keyupOrdenPImportePorPagar($event.target,lNomRec.token_nomina_recibo);">
+                  (keyup)="pay_order_importe > 0 && keyupOrdenPImportePorPagar($event.target,lNomRec);"><!--6,599.39-->
               </td>
               <td>{{lNomRec.debe_format}}</td>
             </tr>
