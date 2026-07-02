@@ -21,6 +21,9 @@ export class establecimientoModelo{
     //telefonos
     public phoneAll:string,
     //cuentas contables
-    public cuenta_contable:string
+    public cuenta_contable:string,
+    //ubicacion gps
+    public latitude: number | null = null,
+    public longitude: number | null = null
   ){}
 }

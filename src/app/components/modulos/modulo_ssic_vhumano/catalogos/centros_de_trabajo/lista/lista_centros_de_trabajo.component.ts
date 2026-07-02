@@ -86,7 +86,7 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
   ) {
     this.translate.setDefaultLang('en');
     this.cTrabBajaModel = new ctraBajaModelo('', '', '');
-    this.centTrabModel = new centroTrabajoModelo('', '', '', '---', '', '---', '', '---', '---', '', '', false, '', '');
+    this.centTrabModel = new centroTrabajoModelo('', '', '', '---', '', '---', '', '---', '---', '', '', false, '', '', null, null);
     this.info_form = this.fb.group({
       riesgo_division: [this.centTrabModel.riesgo_division_label || null],
       riesgo_grupo: [this.centTrabModel.riesgo_grupo_label || null],
@@ -343,7 +343,7 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
               this.descarga_establecimientos();
               //this.limpia_campos();
               this.viewFormulario = true;
-              this.centTrabModel = new centroTrabajoModelo('', '', '', '---', '', '---', '', '---', '---', '', '', false, '', '');
+              this.centTrabModel = new centroTrabajoModelo('', '', '', '---', '', '---', '', '---', '---', '', '', false, '', '', null, null);
               this.verDetalleCentroTrabajo(centrotrab_uuid);
               this.descarga_centros_de_trabajo();
               this.descarga_centros_de_trabajo_activos();
