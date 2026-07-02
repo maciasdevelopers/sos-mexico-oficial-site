@@ -13,6 +13,8 @@ export class centroTrabajoModelo {
     public centrotrab_ubicacion: string,
     public centrotrab_baja: boolean,
     public centrotrab_causa_baja: string,
-    public centrotrab_fecha_baja:string
+    public centrotrab_fecha_baja:string,
+    public latitude: number | null = null,
+    public longitude: number | null = null
   ) { }
 }

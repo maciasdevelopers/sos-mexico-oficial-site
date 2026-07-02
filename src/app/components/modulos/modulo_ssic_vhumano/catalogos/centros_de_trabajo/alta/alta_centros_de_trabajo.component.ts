@@ -134,6 +134,18 @@ export class VHCentrosTrabajoAltaComponent implements OnInit {
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
+  keyupCenTrabLatitude(event: any) {
+    const validacion = event.value != "" && this.validator.filtroNum(event.value);
+    this.centTrabModel.latitude = validacion ? parseFloat(event.value) : null;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  keyupCenTrabLongitude(event: any) {
+    const validacion = event.value != "" && this.validator.filtroNum(event.value);
+    this.centTrabModel.longitude = validacion ? parseFloat(event.value) : null;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
   onNodeSelected(event: any): void {
     console.log(event.node.link);
   }
@@ -265,6 +277,8 @@ export class VHCentrosTrabajoAltaComponent implements OnInit {
               //this.viewFormulario = true;
               this.centTrabModel = new centroTrabajoModelo('', '', '', '---', '', '---', '', '---', '---', '', '', false, '', '');
               this.validator.limpiaInputRow(document.getElementById("cenTrabRPImss"));
+              this.validator.limpiaInputRow(document.getElementById("cenTrabLat"));
+              this.validator.limpiaInputRow(document.getElementById("cenTrabLong"));
               this.validator.limpiaInputRow(document.getElementById("cenTrabDesc"));
               this.descarga_establecimientos();
               this.relInterna.mensajeTrabajoCentroRegistro("centro_trabajo_registrado");
