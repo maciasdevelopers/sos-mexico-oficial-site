@@ -38,6 +38,7 @@ import { SessionContextService } from '../../../../servicios/session-context';
 })
 export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
   public isCollapsedNavegador: boolean = true;
+  public sidebarVisible: boolean = false;
   public isCollapsedSSIC: boolean = true;
   listaModulos: any[] = [];
   listEmpresasVinc: any = [];
@@ -81,6 +82,21 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
   menuGestionProyectos: any = [];
   menuPerfilEmpresa: any = [];
   menuPerfilUsuario: any = [];
+
+  getMenuForModule(moduloNombre: string) {
+    switch (moduloNombre) {
+      case 'ssic': return this.menuSSIC;
+      case 'ter_asoc': return this.menuTercAssoc;
+      case 'ter_cli': return this.menuTercClientes;
+      case 'cotizaciones': return this.menuUserCotizaciones;
+      case 'ter_prv': return this.menuTercProveedores;
+      case 'logistica': return this.menuLogistica;
+      case 'ter_emp': return this.menuTercEmpleados;
+      case 'descarga_xml': return this.menuDescargaXML;
+      case 'gestion_proyectos': return this.menuGestionProyectos;
+      default: return null;
+    }
+  }
   notificaciones_sin_leer: number = 0;
   notificacionesList: any = [];
   empresa_to_access: any = null;
@@ -111,7 +127,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.sessionContext.modulos$.subscribe(modulos => {
-      this.listaModulos = modulos;
+      this.listaModulos = modulos.map((m: any) => ({ ...m, expanded: false }));
     });
     this.sessionContext.empresa$().subscribe(empresa => {
       this.empresa_to_access = empresa;

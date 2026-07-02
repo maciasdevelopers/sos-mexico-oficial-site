@@ -40,6 +40,7 @@ import { OverlayBadgeModule } from 'primeng/overlaybadge';
 import { TreeSelectModule } from 'primeng/treeselect';
 
 import { TabsModule } from 'primeng/tabs';
+import { DrawerModule } from 'primeng/drawer';
 import { TreeModule } from 'primeng/tree';
 import { Toast } from 'primeng/toast';
 import { DialogModule } from 'primeng/dialog';
@@ -74,6 +75,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     }),
     NgbModule,
     TreeModule,
+    DrawerModule,
     RouterModule,
     MegaMenuModule,
     PanelMenuModule,
