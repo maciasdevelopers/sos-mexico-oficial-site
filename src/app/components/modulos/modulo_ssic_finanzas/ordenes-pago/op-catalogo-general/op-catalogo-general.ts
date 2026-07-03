@@ -286,8 +286,8 @@ export class OpCatalogoGeneral implements OnInit{
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
                 //this.lista_ordenes_pago_general();
-                this.recarga_orden_apgo(pago_ord_item);
                 this.relInterna.mensajeOrdAuthChange("orden_modificada_main_auth");
+                this.recarga_orden_pago(pago_ord_item);
                 Swal.fire({
                   position: 'center',
                   icon: 'success',
@@ -340,7 +340,7 @@ export class OpCatalogoGeneral implements OnInit{
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               //this.lista_ordenes_pago_general();
-              //this.recarga_orden_apgo(pago_ord_item);
+              this.recarga_orden_pago(pago_ord_item);
               this.relInterna.mensajeOrdAuthChange("orden_modificada_main_auth");
               Swal.fire({
                 position: 'center',
@@ -368,13 +368,50 @@ export class OpCatalogoGeneral implements OnInit{
     })
   }
 
-  recarga_orden_apgo(pago_ord_item:any) {
+  recarga_orden_pago(pago_ord_item:any) {
+    console.log(pago_ord_item);
+
     this.ordenPago.actualizar_orden_pago(pago_ord_item.token_ordenPago).subscribe({
       next: (response) => {
         if (response.status === 'success') {
           console.log(response);
-          pago_ord_item = response.orden_de_pago.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
+
+          pago_ord_item.autorizacion_pay = response.autorizacion_pay;
+          pago_ord_item.autorizacion_pay_translate = response.autorizacion_pay_translate;
+          //pago_ord_item.autorizacion_pay_text = response.autorizacion_pay_text;
+          pago_ord_item.fecha_autorizacion_pay = response.fecha_autorizacion_pay;
+
+          pago_ord_item.autorizacion_pay_text = response.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth');
           this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+        } else {
+          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Los datos de la orden de pago no han sido actualizados' });
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar la lista general de ordenes de pago:', err);
+        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error al cargar la lista general de ordenes de pago' });
+      }
+    });
+  }
+
+  recarga_orden_p_ago(pago_ord_item:any) {
+    console.log(pago_ord_item);
+    const ordpIndex = this.ordenes_pago_general_list.findIndex((row:any) => row.token_ordenPago === pago_ord_item.token_ordenPago);
+    if (ordpIndex === -1) return; // Si no lo encuentra, no hace nada
+
+    this.ordenPago.actualizar_orden_pago(pago_ord_item.token_ordenPago).subscribe({
+      next: (response) => {
+        if (response.status === 'success') {
+          console.log(response);
+          const ordenNewData = response.orden_de_pago.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
+
+          if (ordenNewData) {
+            // Actualizamos de manera reactiva reemplazando el elemento en su respectivo índice
+            this.ordenes_pago_general_list[ordpIndex] = ordenNewData;
+            // Forzamos un nuevo path de referencia para que p-table detecte el cambio instantáneamente
+            this.ordenes_pago_general_list = [...this.ordenes_pago_general_list];
+            this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+          }
         } else {
           this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Los datos de la orden de pago no han sido actualizados' });
         }

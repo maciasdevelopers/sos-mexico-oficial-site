@@ -432,7 +432,7 @@ export class OrdenPagoService {
     evidencias_pagos:any):Observable<any>{
     console.log(deu_saldo_aplicar);
     const formDataPago = new FormData();
-    var json_convert = JSON.stringify(
+    /*var json_convert = JSON.stringify(
       {  
         "user_token":sessionStorage.getItem('inside_session_code'),
         "token_cat_acreedores":token_cat_acreedores,
@@ -450,12 +450,51 @@ export class OrdenPagoService {
         "deu_total_saldo_aplicar": typeof deu_saldo_aplicar !== 'undefined' ? deu_saldo_aplicar.deu_total_saldo_aplicar : 0,
         "pay_observacion":pay_observacion
       }
-    );
+    );*/
+
+    formDataPago.append("token_cat_acreedores",token_cat_acreedores);
+    formDataPago.append("fecha_contabilizacion",fecha_contabilizacion);
+    formDataPago.append("pay_moneda",pay_moneda);
+    formDataPago.append("pay_tipo_cambio",pay_tipo_cambio);
+    formDataPago.append("pay_forma_pago",pay_forma_pago);
+    formDataPago.append("deudor_vinculado_token",deudor_vinculado_token);
+    formDataPago.append("movi_debe_haber",movi_debe_haber);
+    formDataPago.append("pay_importe",pay_importe);
+
+    //formDataPago.append("pay_caja",pay_caja);
+    if (pay_caja) {
+      pay_caja.forEach((caja:any, i:any) => {
+        formDataPago.append(`pay_caja[${i}][token_caja]`, caja.token_caja);
+        formDataPago.append(`pay_caja[${i}][monto_aplicar]`, caja.monto_aplicar);
+      });
+    }
+
+    //formDataPago.append("pay_cuenta_bancaria",pay_cuenta_bancaria);
+    if (pay_cuenta_bancaria) {
+      pay_cuenta_bancaria.forEach((cuenta:any, i:any) => {
+        formDataPago.append(`pay_cuenta_bancaria[${i}][token_cuenta]`, cuenta.token_cuenta);
+        formDataPago.append(`pay_cuenta_bancaria[${i}][monto_aplicar]`, cuenta.monto_aplicar);
+      });
+    }
+
+    //formDataPago.append("pay_monedero_electronico",pay_monedero_electronico);
+    if (pay_monedero_electronico) {
+      pay_monedero_electronico.forEach((moned:any, i:any) => {
+        formDataPago.append(`pay_monedero_electronico[${i}][token_cuentaMon]`, moned.token_cuentaMon);
+        formDataPago.append(`pay_monedero_electronico[${i}][monto_aplicar]`, moned.monto_aplicar);
+      });
+    }
+
+    formDataPago.append("lista_movimientos",lista_movimientos);
+    formDataPago.append("deu_total_saldo_aplicar",typeof deu_saldo_aplicar !== 'undefined' ? deu_saldo_aplicar.deu_total_saldo_aplicar : '0');
+    formDataPago.append("pay_observacion",pay_observacion);
+
     for (var i = 0; i < evidencias_pagos.length; i++) {
       formDataPago.append("evidencias_pagos[]", evidencias_pagos[i]);
     }
-    formDataPago.append("json",json_convert);
-    console.log(json_convert);
+    
+    //formDataPago.append("json",json_convert);
+    //console.log(json_convert);
     //let parametros = 'json='+json;
     return this.httpClient.post(this.url+'finanzas_orden_pago_ordenpago_registra_movimiento_acreedor',formDataPago).pipe(
       catchError(this.handlerError)
