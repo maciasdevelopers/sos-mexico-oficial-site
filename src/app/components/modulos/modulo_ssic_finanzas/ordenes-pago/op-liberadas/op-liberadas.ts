@@ -189,7 +189,7 @@ export class OpLiberadas implements OnInit {
   getRespuestaOrdAuthChange() {
     this.relInterna.mensajeOrdAuthChange$.subscribe(
       (mensaje: any) => {
-        if (mensaje == "orden_modificada_auth") {
+        if (mensaje == "orden_modificada_main_auth" || mensaje == "orden_modificada_pend_auth") {
           this.lista_ordenes_pago_liberadas();
         }
       }

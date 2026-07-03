@@ -80,99 +80,99 @@
       <th pSortableColumn="pago_orden_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_orden_cancel_comentarios" /></th>
     </tr>
   </ng-template>
-  <ng-template #body let-lPay>
+  <ng-template #body let-pago_ord_item>
     <tr>
       <td class="ultimo">
-        <a class="btn bg-blue-600" [ngSwitch]="lPay.factura_relacionada_typo"
-          [class.disabled]="lPay.factura_relacionada_typo === '---'"
-          [attr.disabled]="lPay.factura_relacionada_typo === '---' ? true : null"
-          [attr.aria-disabled]="lPay.factura_relacionada_typo === '---' ? 'true' : null"
-          (click)="desglose_facturaSeleccionada(lPay)">
+        <a class="btn bg-blue-600" [ngSwitch]="pago_ord_item.factura_relacionada_typo"
+          [class.disabled]="pago_ord_item.factura_relacionada_typo === '---'"
+          [attr.disabled]="pago_ord_item.factura_relacionada_typo === '---' ? true : null"
+          [attr.aria-disabled]="pago_ord_item.factura_relacionada_typo === '---' ? 'true' : null"
+          (click)="desglose_facturaSeleccionada(pago_ord_item)">
           <i class="fa-solid fa-info"></i>
         </a>
       </td>
       <td class="ultimo">
-        <a class="btn bg-red-700" [ngClass]="lPay.factura_relacionada_typo == '---' ? 'disabled' : ''"
-          [attr.disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
-          [attr.aria-disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
-          [attr.target]="lPay.factura_relacionada_typo != '---' ? '_blank' : null"
-          [attr.href]="lPay.factura_relacionada_typo != '---' ? lPay.factura_relacionada_link : null">
+        <a class="btn bg-red-700" [ngClass]="pago_ord_item.factura_relacionada_typo == '---' ? 'disabled' : ''"
+          [attr.disabled]="pago_ord_item.factura_relacionada_typo == '---' ? true : null"
+          [attr.aria-disabled]="pago_ord_item.factura_relacionada_typo == '---' ? true : null"
+          [attr.target]="pago_ord_item.factura_relacionada_typo != '---' ? '_blank' : null"
+          [attr.href]="pago_ord_item.factura_relacionada_typo != '---' ? pago_ord_item.factura_relacionada_link : null">
           <i class="fa-solid fa-file-pdf"></i>
         </a>
       </td>
       <td class="ultimo">
-        <a class="btn rounded-3" [ngClass]="auth_rechaz_ord_pago(lPay.token_ordenPago)"
-          [attr.disabled]="lPay.orden_bloqueada || lPay.status_pago ? true : null"
-          [attr.aria-disabled]="lPay.orden_bloqueada || lPay.status_pago ? true : null"
-          (click)="!lPay.orden_bloqueada && !lPay.status_pago && (!lPay.autorizacion_pay ? autorizar_orden_pago(lPay.token_ordenPago,lPay.status_pago) : desautorizar_orden_pago(lPay.token_ordenPago));">
-          <i class="fa-solid" [ngClass]="!lPay.autorizacion_pay ? 'fa-file-shield' : 'fa-xmark'"></i>
+        <a class="btn rounded-3" [ngClass]="auth_rechaz_ord_pago(pago_ord_item.token_ordenPago)"
+          [attr.disabled]="pago_ord_item.orden_bloqueada || pago_ord_item.status_pago ? true : null"
+          [attr.aria-disabled]="pago_ord_item.orden_bloqueada || pago_ord_item.status_pago ? true : null"
+          (click)="!pago_ord_item.orden_bloqueada && !pago_ord_item.status_pago && (!pago_ord_item.autorizacion_pay ? autorizar_orden_pago(pago_ord_item) : desautorizar_orden_pago(pago_ord_item));">
+          <i class="fa-solid" [ngClass]="!pago_ord_item.autorizacion_pay ? 'fa-file-shield' : 'fa-xmark'"></i>
         </a>
       </td>
-      <td>{{lPay.folio_ordenPago}}</td>
+      <td>{{pago_ord_item.folio_ordenPago}}</td>
       <td>
-        @if (lPay.fecha_contabilizacion_orden_pago != '') {
-          {{lPay.fecha_contabilizacion_orden_pago}}<!--{{lPay.fecha_contabilizacion_orden_pago | date: 'dd/MM/yyyy'}}-->
+        @if (pago_ord_item.fecha_contabilizacion_orden_pago != '') {
+          {{pago_ord_item.fecha_contabilizacion_orden_pago}}<!--{{pago_ord_item.fecha_contabilizacion_orden_pago | date: 'dd/MM/yyyy'}}-->
         }
       </td>
-      <td class="name">{{lPay.factura_relacionada_string}}</td>
+      <td class="name">{{pago_ord_item.factura_relacionada_string}}</td>
       <td>
-        @if (lPay.fecha_contabilizacion_doc_anterior != '') {
-          {{lPay.fecha_contabilizacion_doc_anterior}}<!--{{lPay.fecha_contabilizacion_doc_anterior | date: 'dd/MM/yyyy'}}-->
+        @if (pago_ord_item.fecha_contabilizacion_doc_anterior != '') {
+          {{pago_ord_item.fecha_contabilizacion_doc_anterior}}<!--{{pago_ord_item.fecha_contabilizacion_doc_anterior | date: 'dd/MM/yyyy'}}-->
         }
       </td>
-      <td class="name">{{lPay.orden_emisor_personal_folio}}</td>
-      <td class="name">{{lPay.orden_emisor_personal_nombre}}</td>
-      <td class="name">{{lPay.orden_emisor_personal_nombre_comercial}}</td>
-      <td>{{lPay.orden_emisor_emp}}</td>
-      <td>{{lPay.autorizacion_pay_text}}</td>
+      <td class="name">{{pago_ord_item.orden_emisor_personal_folio}}</td>
+      <td class="name">{{pago_ord_item.orden_emisor_personal_nombre}}</td>
+      <td class="name">{{pago_ord_item.orden_emisor_personal_nombre_comercial}}</td>
+      <td>{{pago_ord_item.orden_emisor_emp}}</td>
+      <td>{{pago_ord_item.autorizacion_pay_text}}</td>
       <td>
-        @if (lPay.fecha_autorizacion_pay != '') {
-          {{lPay.fecha_autorizacion_pay}}
+        @if (pago_ord_item.fecha_autorizacion_pay != '') {
+          {{pago_ord_item.fecha_autorizacion_pay}}
         } @else {
           ---
         }
       </td>
-      <td class="td_importes">{{lPay.pago_anticipado}}</td>
-      <td class="noneView">{{lPay.status_pago_date}}</td>
+      <td class="td_importes">{{pago_ord_item.pago_anticipado}}</td>
+      <td class="noneView">{{pago_ord_item.status_pago_date}}</td>
       <td class="ultimo">
-        <p class="btn text-bg-success rounded-3" [ngClass]="lPay.status_pago == true ? 'disabled' : ''"
-          [attr.disabled]="lPay.status_pago == true ? true : null"
-          [attr.aria-disabled]="lPay.status_pago == true ? true : null"
+        <p class="btn text-bg-success rounded-3" [ngClass]="pago_ord_item.status_pago == true ? 'disabled' : ''"
+          [attr.disabled]="pago_ord_item.status_pago == true ? true : null"
+          [attr.aria-disabled]="pago_ord_item.status_pago == true ? true : null"
           style="width: 100%!important;border-radius: 25px!important;padding: 3px;">
-          <i class="fa-solid fa-check-double"></i>{{lPay.status_pago_date}}
+          <i class="fa-solid fa-check-double"></i>{{pago_ord_item.status_pago_date}}
         </p>
       </td>
-      <td>{{lPay.pago_realizado_folio}}</td>
+      <td>{{pago_ord_item.pago_realizado_folio}}</td>
       <td>
-        @if (lPay.pago_realizado_fecha_contabilizacion != '') {
-          {{lPay.pago_realizado_fecha_contabilizacion | date: 'dd/MM/yyyy'}}
+        @if (pago_ord_item.pago_realizado_fecha_contabilizacion != '') {
+          {{pago_ord_item.pago_realizado_fecha_contabilizacion | date: 'dd/MM/yyyy'}}
         }
       </td>
-      <td class="name">{{lPay.pago_realizado_proveedor_name}}</td>
-      <td class="name">{{lPay.pago_realizado_acreedor_name}}</td>
-      <td class="name">{{lPay.pago_realizado_forma_pago_vinculada}}</td>
-      <td class="name">{{lPay.pago_realizado_forma_metodo_pago_cfdi}}</td>
-      <td class="td_importes">{{lPay.pago_realizado_monto}}</td>
-      <td class="td_importes">{{lPay.pago_realizado_tipo_cambio}}</td>
-      <td class="name">{{lPay.pago_realizado_observaciones}}</td>
-      <td class="td_importes">{{lPay.importe_total_inicial}}</td>
-      <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
-      <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
-      <td class="td_importes">{{lPay.debe_format}}</td>
+      <td class="name">{{pago_ord_item.pago_realizado_proveedor_name}}</td>
+      <td class="name">{{pago_ord_item.pago_realizado_acreedor_name}}</td>
+      <td class="name">{{pago_ord_item.pago_realizado_forma_pago_vinculada}}</td>
+      <td class="name">{{pago_ord_item.pago_realizado_forma_metodo_pago_cfdi}}</td>
+      <td class="td_importes">{{pago_ord_item.pago_realizado_monto}}</td>
+      <td class="td_importes">{{pago_ord_item.pago_realizado_tipo_cambio}}</td>
+      <td class="name">{{pago_ord_item.pago_realizado_observaciones}}</td>
+      <td class="td_importes">{{pago_ord_item.importe_total_inicial}}</td>
+      <td class="td_importes">{{pago_ord_item.importe_autorizado_inicial_format}}</td>
+      <td class="td_importes">{{pago_ord_item.importe_autorizado_final}}</td>
+      <td class="td_importes">{{pago_ord_item.debe_format}}</td>
       <td class="ultimo">
-        @if (lPay.op_cancel) {
+        @if (pago_ord_item.op_cancel) {
           <a class="btn btn_extend bg-gray-700" disabled aria-disabled="true">
             <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Orden de pago cancelada
           </a>
         } @else {
-          <a class="btn btn_extend text-bg-danger rounded-3" (click)="orden_pago_realizado_openform_cancelacion(lPay);">
+          <a class="btn btn_extend text-bg-danger rounded-3" (click)="orden_pago_realizado_openform_cancelacion(pago_ord_item);">
             <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
           </a>
         }
       </td>
-      <td>{{lPay.pago_orden_cancel_fecha_cont}}</td>
-      <td>{{lPay.pago_orden_cancel_user}}</td>
-      <td>{{lPay.pago_orden_cancel_comentarios}}</td>
+      <td>{{pago_ord_item.pago_orden_cancel_fecha_cont}}</td>
+      <td>{{pago_ord_item.pago_orden_cancel_user}}</td>
+      <td>{{pago_ord_item.pago_orden_cancel_comentarios}}</td>
     </tr>
   </ng-template>
   <ng-template pTemplate="emptymessage">

@@ -235,7 +235,7 @@ export class InventKardexComponent implements OnInit, OnDestroy {
       response => {
         console.log(response);
         if (response.status == 'success') {
-          this.infoProductoKardex = response.producto;
+          this.infoProductoKardex = response.producto_kardex;
           this.modal_producto_kardex_detalle = true;
         }
       },

@@ -371,7 +371,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               //  {key:'3-2-0-3',label:'Alta de pedimentos aduanales',link:'./plataformas/ssic/inventarios/altadepedimentos'},
               //]
               { key: '3-2-0', label: 'Lista general de productos y servicios', link: './plataformas/ssic/inventarios/lista_general_de_productos_y_servicios' },
-              { key: '3-2-1', label: 'Kardex', link: './plataformas/ssic/inventarios/inventarios_kardex' },
+              { key: '3-2-1', label: 'Kardex', link: './plataformas/ssic/inventarios/kardex_de_inventarios' },
               { key: '3-2-2', label: 'Reporte de stock', link: './plataformas/ssic/inventarios/reporte_de_stock' },
               { key: '3-2-3', label: 'Reporte de productos comprometidos', link: './plataformas/ssic/inventarios/reporte_de_productos_comprometidos' },
               { key: '3-2-4', label: 'Reporte de productos en tránsito por compra', link: './plataformas/ssic/inventarios/reporte_de_productos_transito_por_compra' },

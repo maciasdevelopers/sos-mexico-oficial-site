@@ -104,6 +104,13 @@ export class OrdenPagoService {
     .pipe(catchError(this.handlerError));
   }
 
+  actualizar_orden_pago(orden_pago:any):Observable<any>{
+    let data = {"orden_pago":orden_pago};
+    console.log(data);
+    return this.httpClient.post(this.url+'finanzas_orden_pago_actualizar_orden_pago',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   listaPagosRealizados(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
     return this.httpClient.post(this.url+'finanzas_orden_pago_catalogo_pagos_done',data).pipe(

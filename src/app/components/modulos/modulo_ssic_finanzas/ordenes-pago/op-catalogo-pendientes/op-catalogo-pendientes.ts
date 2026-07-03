@@ -92,7 +92,7 @@ export class OpCatalogoPendientes implements OnInit{
   getRespuestaOrdAuthChange() {
     this.relInterna.mensajeOrdAuthChange$.subscribe(
       (mensaje: any) => {
-        if (mensaje == "orden_modificada_auth") {
+        if (mensaje == "orden_modificada_main_auth") {
           this.lista_ordenes_pago_pendientes();
         }
       }
@@ -224,7 +224,7 @@ export class OpCatalogoPendientes implements OnInit{
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
                 this.lista_ordenes_pago_pendientes();
-                this.relInterna.mensajeOrdAuthChange("orden_modificada_auth");
+                this.relInterna.mensajeOrdAuthChange("orden_modificada_pend_auth");
                 Swal.fire({
                   position: 'center',
                   icon: 'success',

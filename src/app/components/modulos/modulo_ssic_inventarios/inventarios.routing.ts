@@ -98,7 +98,7 @@ const sosRutas: Routes = [
   //{path:'altadegastos',component:AltaGastoEgresosComponent,canActivate:[AuthGuardService]},
   //reportes
   { path: 'lista_general_de_productos_y_servicios', component: ComingSoonComponent, canActivate: [AuthGuardService] },
-  { path: 'inventarios_kardex', component: InventKardexComponent, canActivate: [AuthGuardService] },
+  { path: 'kardex_de_inventarios', component: InventKardexComponent, canActivate: [AuthGuardService] },
   { path: 'reporte_de_stock', component: ComingSoonComponent, canActivate: [AuthGuardService] },
   { path: 'reporte_de_productos_comprometidos', component: ComingSoonComponent, canActivate: [AuthGuardService] },
   { path: 'reporte_de_productos_transito_por_compra', component: ComingSoonComponent, canActivate: [AuthGuardService] },

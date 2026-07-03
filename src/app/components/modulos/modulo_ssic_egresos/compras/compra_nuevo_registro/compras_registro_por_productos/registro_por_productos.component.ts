@@ -2622,8 +2622,8 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
 
   limpia_sigue_registrando() {
     this.mostrarSelectsCompra = false;
-    this.validator.limpiaInputRow(document.getElementById("fechaContabilizacionCompra"));
-    this.validator.limpiaInputRow(document.getElementById("fechaVencimientoCompra"));
+    //this.validator.limpiaInputRow(document.getElementById("fechaContabilizacionCompra"));
+    //this.validator.limpiaInputRow(document.getElementById("fechaVencimientoCompra"));
     this.fcontab_compra_modelo = new comprasModeloFContabilizacion('', false);
     this.compra_fecha_vencimiento = '';
     this.ver_compras_folio();

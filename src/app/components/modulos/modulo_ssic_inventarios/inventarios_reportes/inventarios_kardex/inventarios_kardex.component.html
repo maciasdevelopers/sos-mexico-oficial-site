@@ -270,84 +270,92 @@
 </p-dialog>
 
 <p-dialog header="Kardex de productos" [(visible)]="modal_producto_kardex_detalle" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  @for (prd of infoProductoKardex; track $index) {
-		<p-table #productosTrueList id="tabla_productos_list_general" [value]="prd.desglose"
-			[globalFilterFields]="buscarProductosKardex" dataKey="id" [paginator]="true" [rows]="10"
-			[rowsPerPageOptions]="[10,20,30,50,100]">
-			<ng-template #caption>
-				<div class="flex">
-					<p-iconfield iconPosition="left" class="ml-auto">
-						<p-inputicon><i class="pi pi-search"></i></p-inputicon>
-						<input pInputText type="text"
-							(input)="productosTrueList.filterGlobal($event.target.value, 'contains')"
-							placeholder="{{'bus_car' | translate}}" />
-					</p-iconfield>
-				</div>
-			</ng-template>
-			<ng-template #header>
-				<tr>
-					<th rowspan="2" pSortableColumn="folio_prod">Fecha&nbsp;<p-sortIcon field="Folio"/></th>
-					<th rowspan="2" pSortableColumn="producto" class="name">Descripci&oacute;n&nbsp;<p-sortIcon field="Producto"/></th>
-					<th rowspan="2" pSortableColumn="familia">Compra&nbsp;<p-sortIcon field="familia"/></th>
-					<th rowspan="2" pSortableColumn="clasificacion" class="name">Venta&nbsp;<p-sortIcon field="clasificacion"/></th>
-					<th rowspan="2" pSortableColumn="marca">Valor unitario&nbsp;<p-sortIcon field="marca"/></th>
-					<th colspan="2">Por recibir</th>
-					<th colspan="2">Entradas</th>
-					<th colspan="2">Por entregar</th>
-					<th colspan="2">Salidas</th>
-					<th colspan="2">Saldos</th>
-					<!--<th rowspan="2" class="ultimo"></th>-->
-				</tr>
-				<tr>
-					<!--POR RECIBIR-->
-					<th pSortableColumn="folio_prod">Cantidad&nbsp;<p-sortIcon field="Folio"/></th>
-					<th pSortableColumn="producto">Valor&nbsp;<p-sortIcon field="Producto"/></th>
-					<!--ENTRADAS-->
-					<th pSortableColumn="folio_prod">Cantidad&nbsp;<p-sortIcon field="Folio"/></th>
-					<th pSortableColumn="producto">Valor&nbsp;<p-sortIcon field="Producto"/></th>
-				 <!--POR ENTREGAR-->
-					<th pSortableColumn="folio_prod">Cantidad&nbsp;<p-sortIcon field="Folio"/></th>
-					<th pSortableColumn="producto">Valor&nbsp;<p-sortIcon field="Producto"/></th>
-					<!--SALIDAS-->
-					<th pSortableColumn="folio_prod">Cantidad&nbsp;<p-sortIcon field="Folio"/></th>
-					<th pSortableColumn="producto">Valor&nbsp;<p-sortIcon field="Producto"/></th>
-					<!--SALDOS-->
-					<th pSortableColumn="folio_prod">Cantidad&nbsp;<p-sortIcon field="Folio"/></th>
-					<th pSortableColumn="producto">Valor&nbsp;<p-sortIcon field="Producto"/></th>
-				</tr>
-	
-			</ng-template>
-			<ng-template #body let-forkdx>
-				<tr>
-					<!--<td class="noneView">{{forkdx.token_kardex}}</td>-->
-					<td class="name">{{forkdx.fecha}}</td>
-					<td class="name">{{forkdx.concepto}}</td>
-					<td class="name">{{forkdx.factura_compra}}</td>
-					<td class="name">{{forkdx.factura_venta}}</td>
-					<td class="td_importes">{{forkdx.valor_unitario}}</td>
-					<td>{{forkdx.recibir_cantidad}}</td>
-					<td class="td_importes">{{forkdx.recibir_valor}}</td>
-					<td>{{forkdx.entrada_cantidad}}</td>
-					<td class="td_importes">{{forkdx.entrada_valor}}</td>
-					<td>{{forkdx.entregar_cantidad}}</td>
-					<td class="td_importes">{{forkdx.entregar_valor}}</td>
-					<td>{{forkdx.salida_cantidad}}</td>
-					<td class="td_importes">{{forkdx.salida_valor}}</td>
-					<td>{{forkdx.saldo_cantidad}}</td>
-					<td class="td_importes">{{forkdx.saldo_valor}}</td>
-					<!--<td><button type="submit" class="btn text-bg-success rounded-3"><i class="fa-solid fa-pen-to-square"></i></button></td>-->
-				</tr>
-			</ng-template>
-			<ng-template pTemplate="emptymessage">
-				<tr>
-					<td colspan="16" class="text-center py-4">
-						<i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-						<p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-							{{'no_rows' | translate}}
-						</p>
-					</td>
-				</tr>
-			</ng-template>
-		</p-table>
-	}
+  <p-table #productosTrueList id="tabla_productos_list_general" [value]="infoProductoKardex"
+    [globalFilterFields]="buscarProductosKardex" dataKey="id" [paginator]="true" [rows]="10"
+    [rowsPerPageOptions]="[10,20,30,50,100]">
+    <ng-template #caption>
+      <div class="flex">
+        <p-iconfield iconPosition="left" class="ml-auto">
+          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+          <input pInputText type="text" (input)="productosTrueList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+        </p-iconfield>
+      </div>
+    </ng-template>
+    <ng-template #header>
+      <tr>
+        <th rowspan="2" pSortableColumn="folio_prod">Fecha&nbsp;<p-sortIcon field="Folio"/></th>
+        <th rowspan="2" pSortableColumn="producto" class="name">Descripci&oacute;n&nbsp;<p-sortIcon field="Producto"/></th>
+        <th rowspan="2" pSortableColumn="familia">Compra&nbsp;<p-sortIcon field="familia"/></th>
+        <th rowspan="2" pSortableColumn="clasificacion" class="name">Venta&nbsp;<p-sortIcon field="clasificacion"/></th>
+        <th rowspan="2" pSortableColumn="marca">Valor unitario&nbsp;<p-sortIcon field="marca"/></th>
+        <th colspan="2">Por recibir</th>
+        <th colspan="2">En transito</th>
+        <th colspan="2">Entradas</th>
+        <th colspan="2">Por entregar</th>
+        <th colspan="2">Salidas</th>
+        <th colspan="2">Saldos</th>
+        <!--<th rowspan="2" class="ultimo"></th>-->
+      </tr>
+      <tr>
+        <!--POR RECIBIR-->
+        <th pSortableColumn="recibir_cantidad">Cantidad&nbsp;<p-sortIcon field="recibir_cantidad"/></th>
+        <th pSortableColumn="recibir_valor">Valor&nbsp;<p-sortIcon field="recibir_valor"/></th>
+        <!--EN TRANSITO-->
+        <th pSortableColumn="transito_cantidad">Cantidad&nbsp;<p-sortIcon field="transito_cantidad"/></th>
+        <th pSortableColumn="transito_valor">Valor&nbsp;<p-sortIcon field="transito_valor"/></th>
+        <!--ENTRADAS-->
+        <th pSortableColumn="entrada_cantidad">Cantidad&nbsp;<p-sortIcon field="entrada_cantidad"/></th>
+        <th pSortableColumn="entrada_valor">Valor&nbsp;<p-sortIcon field="entrada_valor"/></th>
+       <!--POR ENTREGAR-->
+        <th pSortableColumn="entregar_cantidad">Cantidad&nbsp;<p-sortIcon field="entregar_cantidad"/></th>
+        <th pSortableColumn="entregar_valor">Valor&nbsp;<p-sortIcon field="entregar_valor"/></th>
+        <!--SALIDAS-->
+        <th pSortableColumn="salida_cantidad">Cantidad&nbsp;<p-sortIcon field="salida_cantidad"/></th>
+        <th pSortableColumn="salida_valor">Valor&nbsp;<p-sortIcon field="salida_valor"/></th>
+        <!--SALDOS-->
+        <th pSortableColumn="saldo_cantidad">Cantidad&nbsp;<p-sortIcon field="saldo_cantidad"/></th>
+        <th pSortableColumn="saldo_valor">Valor&nbsp;<p-sortIcon field="saldo_valor"/></th>
+      </tr>
+
+    </ng-template>
+    <ng-template #body let-forkdx>
+      <tr>
+        <!--<td class="noneView">{{forkdx.token_kardex}}</td>-->
+        <td class="name">{{forkdx.fecha}}</td>
+        <td class="name">{{forkdx.concepto}}</td>
+        <td class="name">{{forkdx.factura_compra}}</td>
+        <td class="name">{{forkdx.factura_venta}}</td>
+        <td class="td_importes">{{forkdx.valor_unitario}}</td>
+        <!--POR RECIBIR-->
+        <td>{{forkdx.recibir_cantidad}}</td>
+        <td class="td_importes">{{forkdx.recibir_valor}}</td>
+        <!--EN TRANSITO-->
+        <td>{{forkdx.transito_cantidad}}</td>
+        <td class="td_importes">{{forkdx.transito_valor}}</td>
+        <!--ENTRADAS-->
+        <td>{{forkdx.entrada_cantidad}}</td>
+        <td class="td_importes">{{forkdx.entrada_valor}}</td>
+        <!--POR ENTREGAR-->
+        <td>{{forkdx.entregar_cantidad}}</td>
+        <td class="td_importes">{{forkdx.entregar_valor}}</td>
+        <!--SALIDAS-->
+        <td>{{forkdx.salida_cantidad}}</td>
+        <td class="td_importes">{{forkdx.salida_valor}}</td>
+        <!--SALDOS-->
+        <td>{{forkdx.saldo_cantidad}}</td>
+        <td class="td_importes">{{forkdx.saldo_valor}}</td>
+        <!--<td><button type="submit" class="btn text-bg-success rounded-3"><i class="fa-solid fa-pen-to-square"></i></button></td>-->
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="16" class="text-center py-4">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+            {{'no_rows' | translate}}
+          </p>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
 </p-dialog>

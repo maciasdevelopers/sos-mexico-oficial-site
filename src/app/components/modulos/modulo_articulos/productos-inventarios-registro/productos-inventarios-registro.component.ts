@@ -517,8 +517,8 @@ export class ProductosInventariosRegistroComponent implements OnInit {
       this.modelProd.familia != '' &&
       this.modelProd.clasificacion != '' &&
       this.modelProd.genero != '' &&
-      this.modelProd.stock_min != 0 &&
-      this.modelProd.stock_max != 0 &&
+      //this.modelProd.stock_min != 0 &&
+      //this.modelProd.stock_max != 0 &&
       this.modelProd.control_inventarios != '' &&
       this.modelProd.costeo != '' &&
       this.modelProd.unidad_entrada_clave != '' &&

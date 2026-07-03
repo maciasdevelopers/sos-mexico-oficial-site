@@ -61,13 +61,15 @@
               </a>
             </div>
           </li>
-          <li class="list-group-item" *ngFor="let cpa of listaClaveProd;index as position">
-            <div style="display: flex;justify-content: space-between;align-items: center;">{{cpa.clave_name}}
-              <p style="margin:0!important;margin-left:10px!important;margin-right:10px!important;font-family:roboto_cr,FontAwesome;" 
-                id="pClaveCaract{{position}}">{{cpa.valor_name}}</p>
-              <a class="btn btn_extend text-bg-danger rounded-3 secondary-content" (click)="eliminaClave(position);"><i class="fa-solid fa-eraser" style="font-size: small!important;"></i></a>
-            </div>
-          </li>
+          @for (cpa of listaClaveProd; track $index; let position = $index) {
+            <li class="list-group-item">
+              <div style="display: flex;justify-content: space-between;align-items: center;">{{cpa.clave_name}}
+                <p style="margin:0!important;margin-left:10px!important;margin-right:10px!important;font-family:roboto_cr,FontAwesome;" 
+                  id="pClaveCaract{{position}}">{{cpa.valor_name}}</p>
+                <a class="btn btn_extend text-bg-danger rounded-3 secondary-content" (click)="eliminaClave(position);"><i class="fa-solid fa-eraser" style="font-size: small!important;"></i></a>
+              </div>
+            </li>
+          }
         </ul>
       </div>
     </div>
@@ -77,13 +79,15 @@
 			<div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-3" style="display: flex !important;justify-content: end!important;">
         <button class="btn btn_extend text-bg-success rounded-3" type="submit" name="btnAltaProducto2" [ngClass]="!validaRegistroProd ? 'disabled' : ''" [attr.disabled]="!validaRegistroProd ? true : null" 
           [attr.aria-disabled]="!validaRegistroProd ? true : null">
-          <i class="fa-solid fa-floppy-disk" style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;{{'sav_cam' | translate}}</button>
-        <div class="demo-container" *ngIf="progressBarRegistro == true">
-          <div class="progress-bar">
-            <div class="progress-bar-value"></div>
+          <i class="fa-solid fa-floppy-disk" style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;{{'sav_cam' | translate}}
+        </button>
+        @if (progressBarRegistro) {
+          <div class="demo-container">
+            <div class="progress-bar">
+              <div class="progress-bar-value"></div>
+            </div>
           </div>
-        </div>
-
+        }
       </div>
     </div>
   </form>

@@ -2210,25 +2210,28 @@
   
   <div class="col-12 row" style="margin-top: 5px!important;">
     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6"></div>
-    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6"
-      style="display: flex !important;justify-content: end!important;padding: 0!important;">
-      <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBtnRegistro ? 'disabled' : ''"
-        [attr.disabled]="!habilitaBtnRegistro ? true : null" [attr.aria-disabled]="!habilitaBtnRegistro ? true : null"
-        name="btnAltaCompra3" style="margin-right: 3px!important;"
-        (click)="habilitaBtnRegistro && validateRegistraCompraCFDI('pagar');">
-        <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam_pay' | translate}}</a>
-  
-      <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBtnRegistro ? 'disabled' : ''"
-        [attr.disabled]="!habilitaBtnRegistro ? true : null" [attr.aria-disabled]="!habilitaBtnRegistro ? true : null"
-        name="btnAltaCompra2" style="margin-right: 3px!important;"
-        (click)="habilitaBtnRegistro && validateRegistraCompraCFDI('listado');">
-        <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam_purchase_list' | translate}}</a>
-  
-      <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBtnRegistro ? 'disabled' : ''"
-        [attr.disabled]="!habilitaBtnRegistro ? true : null" [attr.aria-disabled]="!habilitaBtnRegistro ? true : null"
-        name="btnAltaCompra1" (click)="habilitaBtnRegistro && validateRegistraCompraCFDI('registrando');">
-        <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam_continue_registering' | translate}}</a>
-    </div>
+  </div>
+
+  <div class="col-12" style="display: flex !important;justify-content: end!important;padding: 0!important;margin-top: 5px!important; ">
+    <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBtnRegistro ? 'disabled' : ''"
+      [attr.disabled]="!habilitaBtnRegistro ? true : null" [attr.aria-disabled]="!habilitaBtnRegistro ? true : null"
+      name="btnAltaCompra3" style="margin-right: 3px!important;"
+      (click)="habilitaBtnRegistro && validateRegistraCompraCFDI('pagar');">
+      <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam_pay' | translate}}
+    </a>
+
+    <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBtnRegistro ? 'disabled' : ''"
+      [attr.disabled]="!habilitaBtnRegistro ? true : null" [attr.aria-disabled]="!habilitaBtnRegistro ? true : null"
+      name="btnAltaCompra2" style="margin-right: 3px!important;"
+      (click)="habilitaBtnRegistro && validateRegistraCompraCFDI('listado');">
+      <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam_purchase_list' | translate}}
+    </a>
+
+    <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBtnRegistro ? 'disabled' : ''"
+      [attr.disabled]="!habilitaBtnRegistro ? true : null" [attr.aria-disabled]="!habilitaBtnRegistro ? true : null"
+      name="btnAltaCompra1" (click)="habilitaBtnRegistro && validateRegistraCompraCFDI('registrando');">
+      <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam_continue_registering' | translate}}
+    </a>
   </div>
 }
 
