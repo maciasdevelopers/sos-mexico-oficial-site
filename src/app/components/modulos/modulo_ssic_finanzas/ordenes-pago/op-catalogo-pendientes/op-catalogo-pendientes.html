@@ -60,48 +60,48 @@
       <th pResizableColumn pSortableColumn="orden_emisor_personal_nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="orden_emisor_personal_nombre_comercial" /></th>
     </tr>
   </ng-template>
-  <ng-template #body let-lPay>
+  <ng-template #body let-pago_ord_item>
     <tr>
       <td class="td_selector">
         <div class="form-check radio_check">
-          <input class="form-check-input" type="checkbox" [ngClass]="lPay.orden_bloqueada ? 'disabled' : ''" [attr.disabled]="lPay.orden_bloqueada ? true : null"
-            [attr.aria-disabled]="lPay.orden_bloqueada ? true : null" name="op_pend_folio" [checked]="lPay.autorizacion_proceso" (click)="seleccionMasivaAuth(lPay.token_ordenPago,$event.target);">
+          <input class="form-check-input" type="checkbox" [ngClass]="pago_ord_item.orden_bloqueada ? 'disabled' : ''" [attr.disabled]="pago_ord_item.orden_bloqueada ? true : null"
+            [attr.aria-disabled]="pago_ord_item.orden_bloqueada ? true : null" name="op_pend_folio" [checked]="pago_ord_item.autorizacion_proceso" (click)="seleccionMasivaAuth(pago_ord_item.token_ordenPago,$event.target);">
         </div>
       </td>
       <td class="ultimo">
-        <a class="btn" [ngClass]="!lPay.orden_bloqueada ? (lPay.autorizacion_pay ? 'text-bg-danger rounded-3' : 'text-bg-success rounded-3') : 'disabled'"
-          [attr.disabled]="lPay.orden_bloqueada ? true : null" [attr.aria-disabled]="lPay.orden_bloqueada ? true : null" (click)="autorizar_orden_pago(lPay.token_ordenPago,lPay.status_pago)">
+        <a class="btn" [ngClass]="!pago_ord_item.orden_bloqueada ? (pago_ord_item.autorizacion_pay ? 'text-bg-danger rounded-3' : 'text-bg-success rounded-3') : 'disabled'"
+          [attr.disabled]="pago_ord_item.orden_bloqueada ? true : null" [attr.aria-disabled]="pago_ord_item.orden_bloqueada ? true : null" (click)="autorizar_orden_pago(pago_ord_item)">
           <i class="fa-solid"
-            [ngClass]="lPay.autorizacion_pay ? 'fa-file-circle-xmark' : 'fa-file-shield'"></i>
+            [ngClass]="pago_ord_item.autorizacion_pay ? 'fa-file-circle-xmark' : 'fa-file-shield'"></i>
         </a>
       </td>
       <td class="ultimo">
-        <a class="btn bg-blue-600" [ngSwitch]="lPay.factura_relacionada_typo" [class.disabled]="lPay.factura_relacionada_typo === '---'" [attr.disabled]="lPay.factura_relacionada_typo === '---' ? true : null"
-          [attr.aria-disabled]="lPay.factura_relacionada_typo === '---' ? 'true' : null" (click)="desglose_facturaSeleccionada(lPay)">
+        <a class="btn bg-blue-600" [ngSwitch]="pago_ord_item.factura_relacionada_typo" [class.disabled]="pago_ord_item.factura_relacionada_typo === '---'" [attr.disabled]="pago_ord_item.factura_relacionada_typo === '---' ? true : null"
+          [attr.aria-disabled]="pago_ord_item.factura_relacionada_typo === '---' ? 'true' : null" (click)="desglose_facturaSeleccionada(pago_ord_item)">
           <i class="fa-solid fa-info"></i>
         </a>
       </td>
-      <td>{{lPay.folio_ordenPago}}</td>
+      <td>{{pago_ord_item.folio_ordenPago}}</td>
       <td>
-        @if (lPay.fecha_contabilizacion_orden_pago != '') {
-          {{lPay.fecha_contabilizacion_orden_pago | date: 'dd/MM/yyyy'}}
+        @if (pago_ord_item.fecha_contabilizacion_orden_pago != '') {
+          {{pago_ord_item.fecha_contabilizacion_orden_pago | date: 'dd/MM/yyyy'}}
         }
       </td>
-      <td>{{lPay.factura_relacionada_string}}</td>
+      <td>{{pago_ord_item.factura_relacionada_string}}</td>
       <td>
-        @if (lPay.fecha_contabilizacion_doc_anterior != '') {
-          {{lPay.fecha_contabilizacion_doc_anterior | date: 'dd/MM/yyyy'}}
+        @if (pago_ord_item.fecha_contabilizacion_doc_anterior != '') {
+          {{pago_ord_item.fecha_contabilizacion_doc_anterior | date: 'dd/MM/yyyy'}}
         }
       </td>
-      <td class="name">{{lPay.orden_emisor_personal_folio}}</td>
-      <td class="name">{{lPay.orden_emisor_personal_nombre}}</td>
-      <td class="name">{{lPay.orden_emisor_personal_nombre_comercial}}</td>
-      <td>{{lPay.orden_emisor_emp}}</td>
-      <td class="td_importes">{{lPay.pago_anticipado}}</td>
-      <td class="td_importes">{{lPay.importe_total_inicial}}</td>
-      <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
-      <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
-      <td class="td_importes">{{lPay.debe_format}}</td>
+      <td class="name">{{pago_ord_item.orden_emisor_personal_folio}}</td>
+      <td class="name">{{pago_ord_item.orden_emisor_personal_nombre}}</td>
+      <td class="name">{{pago_ord_item.orden_emisor_personal_nombre_comercial}}</td>
+      <td>{{pago_ord_item.orden_emisor_emp}}</td>
+      <td class="td_importes">{{pago_ord_item.pago_anticipado}}</td>
+      <td class="td_importes">{{pago_ord_item.importe_total_inicial}}</td>
+      <td class="td_importes">{{pago_ord_item.importe_autorizado_inicial_format}}</td>
+      <td class="td_importes">{{pago_ord_item.importe_autorizado_final}}</td>
+      <td class="td_importes">{{pago_ord_item.debe_format}}</td>
     </tr>
   </ng-template>
   <ng-template pTemplate="emptymessage">

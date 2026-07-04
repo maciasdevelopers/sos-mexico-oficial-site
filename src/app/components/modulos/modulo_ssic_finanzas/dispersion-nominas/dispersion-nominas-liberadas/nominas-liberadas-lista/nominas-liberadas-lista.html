@@ -6,19 +6,19 @@
       style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;"
       ngbDropdown>
       <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdLib == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'"
-        style="margin-right:5px!important;" (click)="lista_dispersion_liberadas('hoy');">
+        style="margin-right:5px!important;" (click)="ver_ordenes_dispersion_liberadas('hoy');">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
       </a>
       <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdLib == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'"
-        style="margin-right:5px!important;" (click)="lista_dispersion_liberadas('esta_semana');">
+        style="margin-right:5px!important;" (click)="ver_ordenes_dispersion_liberadas('esta_semana');">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
       </a>
       <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdLib == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'"
-        style="margin-right:5px!important;" (click)="lista_dispersion_liberadas('este_mes');">
+        style="margin-right:5px!important;" (click)="ver_ordenes_dispersion_liberadas('este_mes');">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
       </a>
       <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdLib == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'"
-        style="margin-right:5px!important;" (click)="lista_dispersion_liberadas('mes_anterior');">
+        style="margin-right:5px!important;" (click)="ver_ordenes_dispersion_liberadas('mes_anterior');">
         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
       </a>
       <a id="menuDropDispNominaLiberadas" class="btn btn_extend"
@@ -32,11 +32,11 @@
           <label for="disper_lib_otras_fechas" class="activeInput">Periodo de fechas</label>
           <p-datepicker id="disper_lib_otras_fechas" name="disper_lib_otras_fechas" [(ngModel)]="rangoPeriodoNomLibOrd"
             appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range"
-            (onSelect)="lista_dispersion_liberadas('otras_fechas');" />
+            (onSelect)="ver_ordenes_dispersion_liberadas('otras_fechas');" />
         </div>
       </div>
       <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdLib == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'"
-        style="margin-right:5px!important;" (click)="lista_dispersion_liberadas('all_partidas');">
+        style="margin-right:5px!important;" (click)="ver_ordenes_dispersion_liberadas('all_partidas');">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
       <p-iconfield iconPosition="left" class="ml-auto">

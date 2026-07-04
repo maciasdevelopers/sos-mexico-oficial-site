@@ -289,9 +289,10 @@
         <th rowspan="2" pSortableColumn="clasificacion" class="name">Venta&nbsp;<p-sortIcon field="clasificacion"/></th>
         <th rowspan="2" pSortableColumn="marca">Valor unitario&nbsp;<p-sortIcon field="marca"/></th>
         <th colspan="2">Por recibir</th>
-        <th colspan="2">En transito</th>
+        <th colspan="2">En transito (entradas)</th>
         <th colspan="2">Entradas</th>
         <th colspan="2">Por entregar</th>
+        <th colspan="2">En transito (salidas)</th>
         <th colspan="2">Salidas</th>
         <th colspan="2">Saldos</th>
         <!--<th rowspan="2" class="ultimo"></th>-->
@@ -300,15 +301,18 @@
         <!--POR RECIBIR-->
         <th pSortableColumn="recibir_cantidad">Cantidad&nbsp;<p-sortIcon field="recibir_cantidad"/></th>
         <th pSortableColumn="recibir_valor">Valor&nbsp;<p-sortIcon field="recibir_valor"/></th>
-        <!--EN TRANSITO-->
-        <th pSortableColumn="transito_cantidad">Cantidad&nbsp;<p-sortIcon field="transito_cantidad"/></th>
-        <th pSortableColumn="transito_valor">Valor&nbsp;<p-sortIcon field="transito_valor"/></th>
+        <!--EN TRANSITO ENTRADA-->
+        <th pSortableColumn="transito_entrada_cantidad">Cantidad&nbsp;<p-sortIcon field="transito_entrada_cantidad"/></th>
+        <th pSortableColumn="transito_entrada_valor">Valor&nbsp;<p-sortIcon field="transito_entrada_valor"/></th>
         <!--ENTRADAS-->
         <th pSortableColumn="entrada_cantidad">Cantidad&nbsp;<p-sortIcon field="entrada_cantidad"/></th>
         <th pSortableColumn="entrada_valor">Valor&nbsp;<p-sortIcon field="entrada_valor"/></th>
        <!--POR ENTREGAR-->
         <th pSortableColumn="entregar_cantidad">Cantidad&nbsp;<p-sortIcon field="entregar_cantidad"/></th>
         <th pSortableColumn="entregar_valor">Valor&nbsp;<p-sortIcon field="entregar_valor"/></th>
+        <!--EN TRANSITO SALIDA-->
+        <th pSortableColumn="transito_salida_cantidad">Cantidad&nbsp;<p-sortIcon field="transito_salida_cantidad"/></th>
+        <th pSortableColumn="transito_salida_valor">Valor&nbsp;<p-sortIcon field="transito_salida_valor"/></th>
         <!--SALIDAS-->
         <th pSortableColumn="salida_cantidad">Cantidad&nbsp;<p-sortIcon field="salida_cantidad"/></th>
         <th pSortableColumn="salida_valor">Valor&nbsp;<p-sortIcon field="salida_valor"/></th>
@@ -329,15 +333,18 @@
         <!--POR RECIBIR-->
         <td>{{forkdx.recibir_cantidad}}</td>
         <td class="td_importes">{{forkdx.recibir_valor}}</td>
-        <!--EN TRANSITO-->
-        <td>{{forkdx.transito_cantidad}}</td>
-        <td class="td_importes">{{forkdx.transito_valor}}</td>
+        <!--EN TRANSITO ENTRADA-->
+        <td>{{forkdx.transito_entrada_cantidad}}</td>
+        <td class="td_importes">{{forkdx.transito_entrada_valor}}</td>
         <!--ENTRADAS-->
         <td>{{forkdx.entrada_cantidad}}</td>
         <td class="td_importes">{{forkdx.entrada_valor}}</td>
         <!--POR ENTREGAR-->
         <td>{{forkdx.entregar_cantidad}}</td>
         <td class="td_importes">{{forkdx.entregar_valor}}</td>
+        <!--EN TRANSITO SALIDA-->
+        <td>{{forkdx.transito_salida_cantidad}}</td>
+        <td class="td_importes">{{forkdx.transito_salida_valor}}</td>
         <!--SALIDAS-->
         <td>{{forkdx.salida_cantidad}}</td>
         <td class="td_importes">{{forkdx.salida_valor}}</td>

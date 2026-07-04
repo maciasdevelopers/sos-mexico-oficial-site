@@ -8,6 +8,8 @@ import { Usuarios } from '../../../../../modelos/Usuarios';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import Swal from 'sweetalert2';
 import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
+import { MessageService } from 'primeng/api';
+import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'fnzs_dispersion_nominas_general',
@@ -73,7 +75,9 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
     private translate: TranslateService,
     private sentinela: SentinelArkManager,
     private servXlsx: DescargaExcel,
-    private cd: ChangeDetectorRef
+    private cd: ChangeDetectorRef,
+    private relInterna: ComunicacionInternaService,
+    private primeAlerts: MessageService
   ) {
     translate.setDefaultLang('en');
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
@@ -81,19 +85,30 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.getRespuestaOrdAuthChange();
     this.searchPagoGeneral = ['folio_ordenPago', 'fecha_contabilizacion_orden_pago', 'factura_relacionada_string', 'orden_bloqueada', 'fecha_contabilizacion_doc_anterior', 'orden_emisor_personal_folio', 'orden_emisor_personal_nombre',
       'orden_emisor_personal_nombre_comercial', 'orden_emisor_emp', 'autorizacion_pay_text', 'fecha_autorizacion_pay', 'pago_anticipado', 'status_pago', 'status_pago_date', 'pago_realizado_folio', 'pago_realizado_fecha_contabilizacion',
       'pago_realizado_proveedor_name', 'pago_realizado_acreedor_name', 'pago_realizado_forma_pago_vinculada', 'pago_realizado_forma_metodo_pago_cfdi', 'pago_realizado_monto', 'pago_realizado_tipo_cambio', 'pago_realizado_observaciones',
       'importe_total_inicial', 'importe_autorizado_inicial_format', 'importe_autorizado_final', 'debe_format'];
 
-    this.lista_gral_dispersion('hoy');
+    this.ver_ord_gral_dispersion('hoy');
   }
 
-  recargar_lista_gral_dispersion() {
-    this.lista_gral_dispersion(this.indicadorDisperNomOrdGral);
+  getRespuestaOrdAuthChange() {
+    this.relInterna.mensajeOrdAuthChange$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "orden_dispersion_modificada_pend_auth" && this.ordenes_disper_general.length > 0) {
+          this.lista_gral_dispersion();
+        }
+      }
+    );
   }
 
-  lista_gral_dispersion(filtro: 'hoy' | 'esta_semana' | 'este_mes' | 'mes_anterior' | 'otras_fechas' | 'all_partidas') {
+  lista_gral_dispersion() {
+    this.ver_ord_gral_dispersion(this.indicadorDisperNomOrdGral);
+  }
+
+  ver_ord_gral_dispersion(filtro: 'hoy' | 'esta_semana' | 'este_mes' | 'mes_anterior' | 'otras_fechas' | 'all_partidas') {
     this.indicadorDisperNomOrdGral = filtro;
     let periodo_inicio = '';
     let periodo_fin = '';
@@ -185,7 +200,8 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
     return !ordp.autorizacion_pay ? class_disabled + ' text-bg-success' : class_disabled + ' text-bg-danger';
   }
 
-  autorizar_orden_pago(token_ordenPago: any, status_pago: any) {
+  autorizar_orden_pago(disp_ord_item: any) {
+    //disp_ord_item.token_ordenPago,disp_ord_item.status_pago
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
@@ -197,12 +213,14 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        if (status_pago == false) {
-          this.ordenPago.autorizar_ordenpago(token_ordenPago).subscribe(
+        if (!disp_ord_item.status_pago) {
+          this.ordenPago.autorizar_ordenpago(disp_ord_item.token_ordenPago).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
-                this.recargar_lista_gral_dispersion();
+                //this.lista_gral_dispersion();
+                this.relInterna.mensajeOrdAuthChange("orden_dispersion_modificada_main_auth");
+                this.recarga_orden_pago(disp_ord_item);
                 //this.recargar_lista_dispersion_pend();
                 //this.recargar_lista_dispersion_liberadas();
                 //this.recargar_lista_dispersion_concluidas();
@@ -241,7 +259,8 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
     })
   }
 
-  desautorizar_orden_pago(token_ordenPago: any, status_pago: any) {
+  desautorizar_orden_pago(disp_ord_item: any) {
+    //disp_ord_item.token_ordenPago,disp_ord_item.status_pago
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: "¿Desea desautorizar esta orden de pago?",
@@ -253,11 +272,13 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.ordenPago.desautorizar_ordenespago(token_ordenPago).subscribe(
+        this.ordenPago.desautorizar_ordenespago(disp_ord_item.token_ordenPago).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
-              this.recargar_lista_gral_dispersion();
+              //this.lista_gral_dispersion();
+              this.relInterna.mensajeOrdAuthChange("orden_dispersion_modificada_main_auth");
+              this.recarga_orden_pago(disp_ord_item);
               //this.recargar_lista_dispersion_pend();
               //this.recargar_lista_dispersion_liberadas();
               //this.recargar_lista_dispersion_concluidas();
@@ -285,6 +306,32 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
         );
       }
     })
+  }
+
+  recarga_orden_pago(disp_ord_item:any) {
+    console.log(disp_ord_item);
+
+    this.ordenPago.actualizar_orden_pago(disp_ord_item.token_ordenPago).subscribe({
+      next: (response) => {
+        if (response.status === 'success') {
+          console.log(response);
+
+          disp_ord_item.autorizacion_pay = response.autorizacion_pay;
+          disp_ord_item.autorizacion_pay_translate = response.autorizacion_pay_translate;
+          //disp_ord_item.autorizacion_pay_text = response.autorizacion_pay_text;
+          disp_ord_item.fecha_autorizacion_pay = response.fecha_autorizacion_pay;
+
+          disp_ord_item.autorizacion_pay_text = response.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth');
+          this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+        } else {
+          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Los datos de la orden de pago no han sido actualizados' });
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar la lista general de ordenes de pago:', err);
+        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error al cargar la lista general de ordenes de pago' });
+      }
+    });
   }
 
   //efectivo
@@ -348,7 +395,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
               form.reset();
               this.orden_dispers_efectivo_window_cancelacion = false;
               this.limpia_form_cancelacion_efectivo();
-              this.recargar_lista_gral_dispersion();
+              this.lista_gral_dispersion();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -427,7 +474,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
               form.reset();
               this.orden_dispers_especie_window_cancelacion = false;
               this.limpia_form_cancelacion_especie();
-              this.recargar_lista_gral_dispersion();
+              this.lista_gral_dispersion();
             }
             if (response.status == 'error') {
               Swal.fire({

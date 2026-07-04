@@ -9,6 +9,7 @@ import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manage
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'fnzs_dispersion_nominas_pendientes',
@@ -61,7 +62,8 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
     private sentinela: SentinelArkManager,
     private servXlsx: DescargaExcel,
     private relInterna: ComunicacionInternaService,
-    private cd: ChangeDetectorRef
+    private cd: ChangeDetectorRef, 
+    private primeAlerts: MessageService
   ) {
     translate.setDefaultLang('en');
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
@@ -70,6 +72,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.getRespuestaOrdSeccionModule();
+    this.getRespuestaOrdAuthChange();
     this.searchPagoPendientes = ['id', 'token_ordenPago', 'folio_ordenPago', 'fecha_contabilizacion_doc_anterior', 'fecha_contabilizacion_orden_pago', 'fecha_registro', 'orden_bloqueada', 'autorizacion_pay', 'fecha_autorizacion_pay',
       'factura_relacionada_typo', 'factura_relacionada_token', 'factura_relacionada_string', 'orden_emisor_emp', 'orden_emisor_personal_token', 'orden_emisor_personal_folio', 'orden_emisor_personal_nombre',
       'orden_emisor_personal_nombre_comercial', 'importe_total_inicial_simple', 'orden_moneda_inicial_name', 'importe_total_inicial', 'importe_autorizado_inicial_simple', 'orden_moneda_inicial_autorizada_tkn',
@@ -91,7 +94,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
   getRespuestaOrdAuthChange() {
     this.relInterna.mensajeOrdAuthChange$.subscribe(
       (mensaje: any) => {
-        if (mensaje == "orden_modificada_auth") {
+        if (mensaje == "orden_dispersion_modificada_main_auth") {
           this.recargar_lista_dispersion_pend();
         }
       }
@@ -203,7 +206,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
     return !ordp.autorizacion_pay ? class_disabled + ' text-bg-success' : class_disabled + ' text-bg-danger';
   }
 
-  autorizar_orden_pago(token_ordenPago: any, status_pago: any) {
+  autorizar_orden_pago(disp_ord_item: any) {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
@@ -215,13 +218,15 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        if (status_pago == false) {
-          this.ordenPago.autorizar_ordenpago(token_ordenPago).subscribe(
+        if (!disp_ord_item.status_pago) {
+          this.ordenPago.autorizar_ordenpago(disp_ord_item.token_ordenPago).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
                 //this.recargar_lista_gral_dispersion();
-                this.recargar_lista_dispersion_pend();
+                //this.recargar_lista_dispersion_pend();
+                this.relInterna.mensajeOrdAuthChange("orden_dispersion_modificada_pend_auth");
+                this.recarga_orden_pago(disp_ord_item);
                 //this.recargar_lista_dispersion_liberadas();
                 //this.recargar_lista_dispersion_concluidas();
                 Swal.fire({
@@ -259,50 +264,34 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
     })
   }
 
-  desautorizar_orden_pago(token_ordenPago: any, status_pago: any) {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: "¿Desea desautorizar esta orden de pago?",
-      icon: 'warning',
-      confirmButtonColor: '#388E3C',
-      confirmButtonText: this.translate.instant("desauth"),
-      showCancelButton: true,
-      cancelButtonColor: '#D32F2F',
-      cancelButtonText: this.translate.instant("swal_cancel"),
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.ordenPago.desautorizar_ordenespago(token_ordenPago).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == 'success') {
-              //this.recargar_lista_gral_dispersion();
-              this.recargar_lista_dispersion_pend();
-              //this.recargar_lista_dispersion_liberadas();
-              //this.recargar_lista_dispersion_concluidas();
-              Swal.fire({
-                position: 'center',
-                icon: 'success',
-                title: translate_response,
-                showConfirmButton: false,
-                timer: 3000
-              })
-            }
-            if (response.status == 'error') {
-              Swal.fire({
-                position: 'top-end',
-                icon: 'warning',
-                title: translate_response,
-                showConfirmButton: false,
-                timer: 3000
-              })
-            }
-          },
-          error => {
-            console.log(error);
-          }
-        );
+  recarga_orden_pago(disp_ord_item:any) {
+    console.log(disp_ord_item);
+
+    this.ordenes_disper_pendientes = this.ordenes_disper_pendientes.filter(
+      (row: any) => row.token_ordenPago !== disp_ord_item.token_ordenPago
+    );
+
+    /*this.ordenPago.actualizar_orden_pago(disp_ord_item.token_ordenPago).subscribe({
+      next: (response) => {
+        if (response.status === 'success') {
+          console.log(response);
+
+          disp_ord_item.autorizacion_pay = response.autorizacion_pay;
+          disp_ord_item.autorizacion_pay_translate = response.autorizacion_pay_translate;
+          //disp_ord_item.autorizacion_pay_text = response.autorizacion_pay_text;
+          disp_ord_item.fecha_autorizacion_pay = response.fecha_autorizacion_pay;
+
+          disp_ord_item.autorizacion_pay_text = response.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth');
+          this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+        } else {
+          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Los datos de la orden de pago no han sido actualizados' });
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar la lista general de ordenes de pago:', err);
+        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error al cargar la lista general de ordenes de pago' });
       }
-    })
+    });*/
   }
 
   ngOnDestroy() {

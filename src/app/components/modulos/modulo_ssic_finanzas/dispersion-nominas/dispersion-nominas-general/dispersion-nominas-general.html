@@ -3,18 +3,18 @@
   [rowsPerPageOptions]="[10,20,30,50,100]">
   <ng-template #caption>
     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_gral_dispersion('hoy');">
+      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ord_gral_dispersion('hoy');">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
       </a>
       <a class="btn btn_extend"
-        [ngClass]="indicadorDisperNomOrdGral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_gral_dispersion('esta_semana');">
+        [ngClass]="indicadorDisperNomOrdGral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ord_gral_dispersion('esta_semana');">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
       </a>
-      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_gral_dispersion('este_mes');">
+      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ord_gral_dispersion('este_mes');">
         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
       </a>
       <a class="btn btn_extend"
-        [ngClass]="indicadorDisperNomOrdGral == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_gral_dispersion('mes_anterior');">
+        [ngClass]="indicadorDisperNomOrdGral == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ord_gral_dispersion('mes_anterior');">
         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
       </a>
       <a id="menuDropDispNominaGral" class="btn btn_extend"
@@ -24,10 +24,10 @@
       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDispNominaGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
         <div class="col-12 input-group">
           <label for="disper_otras_fechas" class="activeInput">Periodo de fechas</label>
-          <p-datepicker id="disper_otras_fechas" name="disper_otras_fechas" [(ngModel)]="rangoPeriodoNomGralOrd" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_gral_dispersion('otras_fechas');" />
+          <p-datepicker id="disper_otras_fechas" name="disper_otras_fechas" [(ngModel)]="rangoPeriodoNomGralOrd" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_ord_gral_dispersion('otras_fechas');" />
         </div>
       </div>
-      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_gral_dispersion('all_partidas');">
+      <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ord_gral_dispersion('all_partidas');">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
       <p-iconfield iconPosition="left" class="ml-auto">
@@ -77,89 +77,89 @@
       <th pSortableColumn="pago_orden_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_orden_cancel_comentarios" /></th>
     </tr>
   </ng-template>
-  <ng-template #body let-lPay>
+  <ng-template #body let-disp_ord_item>
     <tr>
       <td class="ultimo">
-        <a class="btn bg-blue-600" [ngSwitch]="lPay.factura_relacionada_typo"
-          [class.disabled]="lPay.factura_relacionada_typo === '---'"
-          [attr.disabled]="lPay.factura_relacionada_typo === '---' ? true : null"
-          [attr.aria-disabled]="lPay.factura_relacionada_typo === '---' ? 'true' : null"
-          [attr.data-bs-toggle]="getModalToggle(lPay.factura_relacionada_typo)"
-          [attr.data-bs-target]="getModalTarget(lPay.factura_relacionada_typo)" (click)="handleClick(lPay)">
+        <a class="btn bg-blue-600" [ngSwitch]="disp_ord_item.factura_relacionada_typo"
+          [class.disabled]="disp_ord_item.factura_relacionada_typo === '---'"
+          [attr.disabled]="disp_ord_item.factura_relacionada_typo === '---' ? true : null"
+          [attr.aria-disabled]="disp_ord_item.factura_relacionada_typo === '---' ? 'true' : null"
+          [attr.data-bs-toggle]="getModalToggle(disp_ord_item.factura_relacionada_typo)"
+          [attr.data-bs-target]="getModalTarget(disp_ord_item.factura_relacionada_typo)" (click)="handleClick(disp_ord_item)">
           <i class="fa-solid fa-info"></i>
         </a>
       </td>
       <td class="ultimo">
-        <a class="btn bg-red-700" [ngClass]="lPay.factura_relacionada_typo == '---' ? 'disabled' : ''"
-          [attr.disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
-          [attr.aria-disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
-          [attr.target]="lPay.factura_relacionada_typo != '---' ? '_blank' : null"
-          [attr.href]="lPay.factura_relacionada_typo != '---' ? (lPay.factura_relacionada_typo == 'compras' ? 'https://downloads.sos-mexico.com.mx/compras_pdf/'+lPay.factura_relacionada_token : 
-            (lPay.factura_relacionada_typo == 'ventas' ? 'https://downloads.sos-mexico.com.mx/ventas_pdf/'+lPay.factura_relacionada_token : 'https://downloads.sos-mexico.com.mx/reembolso_pdf/'+lPay.factura_relacionada_token)) : null">
+        <a class="btn bg-red-700" [ngClass]="disp_ord_item.factura_relacionada_typo == '---' ? 'disabled' : ''"
+          [attr.disabled]="disp_ord_item.factura_relacionada_typo == '---' ? true : null"
+          [attr.aria-disabled]="disp_ord_item.factura_relacionada_typo == '---' ? true : null"
+          [attr.target]="disp_ord_item.factura_relacionada_typo != '---' ? '_blank' : null"
+          [attr.href]="disp_ord_item.factura_relacionada_typo != '---' ? (disp_ord_item.factura_relacionada_typo == 'compras' ? 'https://downloads.sos-mexico.com.mx/compras_pdf/'+disp_ord_item.factura_relacionada_token : 
+            (disp_ord_item.factura_relacionada_typo == 'ventas' ? 'https://downloads.sos-mexico.com.mx/ventas_pdf/'+disp_ord_item.factura_relacionada_token : 'https://downloads.sos-mexico.com.mx/reembolso_pdf/'+disp_ord_item.factura_relacionada_token)) : null">
           <i class="fa-solid fa-file-pdf"></i>
         </a>
       </td>
       <td class="ultimo">
-        <a class="btn rounded-3" [ngClass]="auth_rechaz_ord_pago(lPay.token_ordenPago)"
-          [attr.disabled]="lPay.orden_bloqueada || lPay.status_pago ? true : null"
-          [attr.aria-disabled]="lPay.orden_bloqueada || lPay.status_pago ? true : null"
-          (click)="!lPay.orden_bloqueada && !lPay.status_pago && (!lPay.autorizacion_pay ? autorizar_orden_pago(lPay.token_ordenPago,lPay.status_pago) : desautorizar_orden_pago(lPay.token_ordenPago,lPay.status_pago));">
-          <i class="fa-solid" [ngClass]="!lPay.autorizacion_pay ? 'fa-file-shield' : 'fa-xmark'"></i>
+        <a class="btn rounded-3" [ngClass]="auth_rechaz_ord_pago(disp_ord_item.token_ordenPago)"
+          [attr.disabled]="disp_ord_item.orden_bloqueada || disp_ord_item.status_pago ? true : null"
+          [attr.aria-disabled]="disp_ord_item.orden_bloqueada || disp_ord_item.status_pago ? true : null"
+          (click)="!disp_ord_item.orden_bloqueada && !disp_ord_item.status_pago && (!disp_ord_item.autorizacion_pay ? autorizar_orden_pago(disp_ord_item) : desautorizar_orden_pago(disp_ord_item));">
+          <i class="fa-solid" [ngClass]="!disp_ord_item.autorizacion_pay ? 'fa-file-shield' : 'fa-xmark'"></i>
         </a>
       </td>
-      <td>{{lPay.folio_ordenPago}}</td>
-      <td>{{lPay.fecha_contabilizacion_orden_pago}}</td>
-      <td class="name">{{lPay.factura_relacionada_string}}</td>
-      <td>{{lPay.fecha_contabilizacion_doc_anterior}}</td>
-      <td>{{lPay.orden_emisor_emp}}</td>
-      <!--<td>{{lPay.autorizacion__pay == true ? ['yes_auth' | translate] : ['not_auth' | translate]}}</td>-->
-      <td>{{lPay.autorizacion_pay_text}}</td>
-      <td>{{lPay.fecha_autorizacion_pay}}</td>
-      <td class="td_importes">{{lPay.pago_anticipado}}</td>
-      <td class="noneView">{{lPay.status_pago_date}}</td>
+      <td>{{disp_ord_item.folio_ordenPago}}</td>
+      <td>{{disp_ord_item.fecha_contabilizacion_orden_pago}}</td>
+      <td class="name">{{disp_ord_item.factura_relacionada_string}}</td>
+      <td>{{disp_ord_item.fecha_contabilizacion_doc_anterior}}</td>
+      <td>{{disp_ord_item.orden_emisor_emp}}</td>
+      <!--<td>{{disp_ord_item.autorizacion__pay == true ? ['yes_auth' | translate] : ['not_auth' | translate]}}</td>-->
+      <td>{{disp_ord_item.autorizacion_pay_text}}</td>
+      <td>{{disp_ord_item.fecha_autorizacion_pay}}</td>
+      <td class="td_importes">{{disp_ord_item.pago_anticipado}}</td>
+      <td class="noneView">{{disp_ord_item.status_pago_date}}</td>
       <td class="ultimo">
-        <p class="btn text-bg-success rounded-3" [ngClass]="lPay.status_pago == true ? 'disabled' : ''"
-          [attr.disabled]="lPay.status_pago == true ? true : null"
-          [attr.aria-disabled]="lPay.status_pago == true ? true : null"
+        <p class="btn text-bg-success rounded-3" [ngClass]="disp_ord_item.status_pago == true ? 'disabled' : ''"
+          [attr.disabled]="disp_ord_item.status_pago == true ? true : null"
+          [attr.aria-disabled]="disp_ord_item.status_pago == true ? true : null"
           style="width: 100%!important;border-radius: 25px!important;padding: 3px;">
-          <i class="fa-solid fa-check-double"></i>{{lPay.status_pago_date}}
+          <i class="fa-solid fa-check-double"></i>{{disp_ord_item.status_pago_date}}
         </p>
       </td>
-      <td>{{lPay.pago_realizado_folio}}</td>
-      <td>{{lPay.pago_realizado_fecha_contabilizacion}}</td>
-      <td class="name">{{lPay.pago_realizado_proveedor_name}}</td>
-      <td class="name">{{lPay.pago_realizado_acreedor_name}}</td>
-      <td class="name">{{lPay.pago_realizado_forma_pago_vinculada}}</td>
-      <td class="name">{{lPay.pago_realizado_forma_metodo_pago_cfdi}}</td>
-      <td class="td_importes">{{lPay.pago_realizado_monto}}</td>
-      <td class="td_importes">{{lPay.pago_realizado_tipo_cambio}}</td>
-      <td class="name">{{lPay.pago_realizado_observaciones}}</td>
+      <td>{{disp_ord_item.pago_realizado_folio}}</td>
+      <td>{{disp_ord_item.pago_realizado_fecha_contabilizacion}}</td>
+      <td class="name">{{disp_ord_item.pago_realizado_proveedor_name}}</td>
+      <td class="name">{{disp_ord_item.pago_realizado_acreedor_name}}</td>
+      <td class="name">{{disp_ord_item.pago_realizado_forma_pago_vinculada}}</td>
+      <td class="name">{{disp_ord_item.pago_realizado_forma_metodo_pago_cfdi}}</td>
+      <td class="td_importes">{{disp_ord_item.pago_realizado_monto}}</td>
+      <td class="td_importes">{{disp_ord_item.pago_realizado_tipo_cambio}}</td>
+      <td class="name">{{disp_ord_item.pago_realizado_observaciones}}</td>
 
-      <td class="td_importes">{{lPay.importe_total_inicial}}</td>
-      <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
-      <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
-      <td class="td_importes">{{lPay.debe_format}}</td>
+      <td class="td_importes">{{disp_ord_item.importe_total_inicial}}</td>
+      <td class="td_importes">{{disp_ord_item.importe_autorizado_inicial_format}}</td>
+      <td class="td_importes">{{disp_ord_item.importe_autorizado_final}}</td>
+      <td class="td_importes">{{disp_ord_item.debe_format}}</td>
 
       <td class="ultimo">
-        @if (lPay.op_cancel) {
+        @if (disp_ord_item.op_cancel) {
           <a class="btn btn_extend bg-gray-700" disabled aria-disabled="true">
             <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Orden de pago cancelada
           </a>
         } @else {
-          @if (lPay.factura_relacionada_typo == 'nominas') {
-            <a class="btn btn_extend text-bg-danger rounded-3" (click)="orden_dispersion_efectivo_realizado_openform_cancelacion(lPay);">
+          @if (disp_ord_item.factura_relacionada_typo == 'nominas') {
+            <a class="btn btn_extend text-bg-danger rounded-3" (click)="orden_dispersion_efectivo_realizado_openform_cancelacion(disp_ord_item);">
               <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
             </a>
           } @else {
-            <a class="btn btn_extend text-bg-danger rounded-3" (click)="orden_dispersion_especie_realizado_openform_cancelacion(lPay);">
+            <a class="btn btn_extend text-bg-danger rounded-3" (click)="orden_dispersion_especie_realizado_openform_cancelacion(disp_ord_item);">
               <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
             </a>
           }
         }
       </td>
-      <td>{{lPay.pago_orden_cancel_fecha_cont}}</td>
-      <td>{{lPay.pago_orden_cancel_user}}</td>
-      <td>{{lPay.pago_orden_cancel_comentarios}}</td>
+      <td>{{disp_ord_item.pago_orden_cancel_fecha_cont}}</td>
+      <td>{{disp_ord_item.pago_orden_cancel_user}}</td>
+      <td>{{disp_ord_item.pago_orden_cancel_comentarios}}</td>
     </tr>
   </ng-template>
   <ng-template pTemplate="emptymessage">

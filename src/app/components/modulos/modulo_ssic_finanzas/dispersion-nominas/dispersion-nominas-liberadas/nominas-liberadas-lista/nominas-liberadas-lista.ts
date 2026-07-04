@@ -131,6 +131,7 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.getRespuestaOrdSeccionModule();
+    this.getRespuestaOrdAuthChange();
 
     /*this.search_cajas_registradas = ['caja_folio', 'caja_alias', 'establecimiento', 'salDoCaja', 'select_for_pagos', 'token_caja'];
     this.search_cuentas_bancarias = ['select_for_pagos', 'folio_cuenta', 'banco_clave', 'banco_nombre_comercial', 'token_cuenta', 'cuenta_bancaria', 'cuenta_view', 'cuenta_time', 'saldo_cuenta_format'];
@@ -152,7 +153,17 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
       (mensaje: any) => {
         if (mensaje == "seccion_orden_disper_liberadas") {
           console.log(mensaje);
-          if (this.ordenes_disper_liberadas.length === 0) this.lista_dispersion_liberadas('hoy');
+          if (this.ordenes_disper_liberadas.length === 0) this.ver_ordenes_dispersion_liberadas('hoy');
+        }
+      }
+    );
+  }
+
+  getRespuestaOrdAuthChange() {
+    this.relInterna.mensajeOrdAuthChange$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "orden_dispersion_modificada_main_auth" || mensaje == "orden_dispersion_modificada_pend_auth") {
+          this.lista_ordenes_dispersion_liberadas();
         }
       }
     );
@@ -210,11 +221,11 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
     )
   }*/
 
-  recargar_lista_dispersion_liberadas() {
-    this.lista_dispersion_liberadas(this.indicadorDisperNomOrdLib);
+  lista_ordenes_dispersion_liberadas() {
+    this.ver_ordenes_dispersion_liberadas(this.indicadorDisperNomOrdLib);
   }
 
-  lista_dispersion_liberadas(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  ver_ordenes_dispersion_liberadas(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorDisperNomOrdLib = filtro;
     let periodo_inicio = '';
     let periodo_fin = '';

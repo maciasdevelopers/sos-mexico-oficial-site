@@ -8,6 +8,7 @@ import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'fnzs_op_catalogo_pendientes',
@@ -59,7 +60,8 @@ export class OpCatalogoPendientes implements OnInit{
     private sentinela: SentinelArkManager,
     private servXlsx: DescargaExcel,
     private relInterna: ComunicacionInternaService,
-    private cd: ChangeDetectorRef
+    private cd: ChangeDetectorRef, 
+    private primeAlerts: MessageService
   ) {
     translate.setDefaultLang('en');
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
@@ -206,7 +208,7 @@ export class OpCatalogoPendientes implements OnInit{
     return validacion;
   }
 
-  autorizar_orden_pago(token_ordenPago: any, status_pago: any) {
+  autorizar_orden_pago(pago_ord_item: any) {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -218,13 +220,14 @@ export class OpCatalogoPendientes implements OnInit{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        if (status_pago == false) {
-          this.ordenPago.autorizar_ordenpago(token_ordenPago).subscribe(
+        if (!pago_ord_item.status_pago) {
+          this.ordenPago.autorizar_ordenpago(pago_ord_item.token_ordenPago).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
-                this.lista_ordenes_pago_pendientes();
+                //this.lista_ordenes_pago_pendientes();
                 this.relInterna.mensajeOrdAuthChange("orden_modificada_pend_auth");
+                this.recarga_orden_pago(pago_ord_item);
                 Swal.fire({
                   position: 'center',
                   icon: 'success',
@@ -258,6 +261,36 @@ export class OpCatalogoPendientes implements OnInit{
         }
       }
     })
+  }
+
+  recarga_orden_pago(pago_ord_item:any) {
+    console.log(pago_ord_item);
+
+    this.ordenes_pago_lista_pendientes = this.ordenes_pago_lista_pendientes.filter(
+      (row: any) => row.token_ordenPago !== pago_ord_item.token_ordenPago
+    );
+
+    /*this.ordenPago.actualizar_orden_pago(pago_ord_item.token_ordenPago).subscribe({
+      next: (response) => {
+        if (response.status === 'success') {
+          console.log(response);
+
+          pago_ord_item.autorizacion_pay = response.autorizacion_pay;
+          pago_ord_item.autorizacion_pay_translate = response.autorizacion_pay_translate;
+          //pago_ord_item.autorizacion_pay_text = response.autorizacion_pay_text;
+          pago_ord_item.fecha_autorizacion_pay = response.fecha_autorizacion_pay;
+
+          pago_ord_item.autorizacion_pay_text = response.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth');
+          this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+        } else {
+          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Los datos de la orden de pago no han sido actualizados' });
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar la lista general de ordenes de pago:', err);
+        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error al cargar la lista general de ordenes de pago' });
+      }
+    });*/
   }
 
   autorizacion_masiva_orden_pago() {
