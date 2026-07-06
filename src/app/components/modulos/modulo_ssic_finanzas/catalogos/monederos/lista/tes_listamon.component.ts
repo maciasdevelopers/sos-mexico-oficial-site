@@ -91,7 +91,7 @@ export class ListaMonederoTesoreriaComponent implements OnInit {
     private encryptor:ServEncryptService,
     private cd: ChangeDetectorRef,
     private fb: FormBuilder) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.monderoElect = new monderoElectAngularModelo('','','','','','','',false,false,false,[],'','','');;
     this.infoForm = this.fb.group({

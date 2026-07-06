@@ -102,7 +102,7 @@ export class AcreedoresListaComponent implements OnInit{
     private fb: FormBuilder,
     private cd: ChangeDetectorRef
   ){
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.acreeModelo = new acreedoresModelo("","","","","","","",false,"","","","","","");
     this.formAcreedor = this.fb.group({
       regimen_fiscal: [this.acreeModelo.regimen_fiscal_desc || null],

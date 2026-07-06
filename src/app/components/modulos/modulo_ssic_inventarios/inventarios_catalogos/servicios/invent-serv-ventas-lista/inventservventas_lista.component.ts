@@ -42,7 +42,7 @@ export class InventServVentasListaComponent implements OnInit {
   listaServTrueVentas:any = [];
 
   constructor(private translate:TranslateService,private relInterna:ComunicacionInternaService,public _servicioServ:ServiciosService) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 

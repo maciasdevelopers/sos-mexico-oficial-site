@@ -49,7 +49,7 @@ export class AltaPromocionesIngresosComponent implements OnInit {
     private validator:ValidatorServService,
     private translate:TranslateService,
     private _promoServ: PromocionesService) {
-      this.translate.setDefaultLang('en');
+      //this.translate.setDefaultLang('en');
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
       this.promocionesModelo = new promocionesAngularModelo('','','','','','','');
     }

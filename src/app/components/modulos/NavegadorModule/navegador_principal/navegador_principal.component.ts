@@ -465,8 +465,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
           //{key:'0-0',label: 'Comisiones',link:'./plataformas/ssic/finanzas/comisiones'},   
           //{key:'0-0',label: 'Ajustes y cuentas propias'},
           //{key:'0-0',label: 'Información bancaria'},
-          //{key:'0-0',label: 'Indicadores económicos',link:'./plataformas/ssic/finanzas/indicadores_economicos'},    
-          //this.translate.instant("fnzs_ind_eco']
+          //{key:'0-0',label: 'Indicadores económicos',link:'./plataformas/ssic/finanzas/indicadores_economicos'},
           //{key:'0-0',label: 'Reembolsos',link:'./plataformas/ssic/finanzas/reembolsos'},
           //{key:'0-0',label: 'Justificación de gastos',link:'./plataformas/ssic/finanzas/justificacion_de_gastos'},
         ]

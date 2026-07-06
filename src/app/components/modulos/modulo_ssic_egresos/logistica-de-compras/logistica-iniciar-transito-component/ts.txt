@@ -85,7 +85,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     private primeAlerts: MessageService,
     private fb: FormBuilder
   ) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.phoneForm = this.fb.group({
       telefono: ['', [Validators.required]]
     });

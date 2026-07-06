@@ -131,7 +131,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
     );
     //this.modelLote = new loteAngularModelo('','','','');
     //this.modelPedim = new pedimentoAngularModelo('','','','','');
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

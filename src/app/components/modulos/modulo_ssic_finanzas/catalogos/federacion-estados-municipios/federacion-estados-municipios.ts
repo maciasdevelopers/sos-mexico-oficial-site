@@ -65,7 +65,7 @@ export class FederacionEstadosMunicipios implements OnInit {
     private translate:TranslateService,
     private servXlsx:DescargaExcel,
     private fb: FormBuilder) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modelFedEstMun = new estadosMunicipiosModelo('','','','');
     this.modelDetFedEstMun = new estadosMunicipiosModelo('','','','');

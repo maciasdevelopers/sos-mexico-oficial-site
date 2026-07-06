@@ -45,7 +45,7 @@ export class GerenciaComisionesDetalleComponent implements OnInit {
     private translate: TranslateService,
     private act_rute: ActivatedRoute
   ) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
   }

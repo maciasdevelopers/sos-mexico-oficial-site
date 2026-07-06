@@ -58,7 +58,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     private empService: EmpresasServService,
     public router: Router,
     private translate: TranslateService) {
-    this.translate.use('es');
+    //this.trans_late.use('es');
   }
 
   ngOnInit(): void {

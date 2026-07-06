@@ -47,7 +47,7 @@ export class AltaDescuentosIngresosComponent implements OnInit {
     private validator:ValidatorServService,
     private translate:TranslateService,
     private _descServ: DescuentosService) {
-      this.translate.setDefaultLang('en');
+      //this.translate.setDefaultLang('en');
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
       this.descuentosModelo = new descuentosAngularModelo('','','','','','','');
     }

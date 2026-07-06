@@ -90,7 +90,7 @@ export class DeudoresListaComponent implements OnInit{
     private fb: FormBuilder,
     private cd: ChangeDetectorRef
   ){
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.deudorModelo = new deudoresModelo("","","","","","","",false,"","","","","");
     this.formDeudor = this.fb.group({
       regimen_fiscal: [this.deudorModelo.regimen_fiscal || null],

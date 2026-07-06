@@ -57,7 +57,7 @@ export class ComprasProgramadas implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef, 
     private fb: FormBuilder
   ) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

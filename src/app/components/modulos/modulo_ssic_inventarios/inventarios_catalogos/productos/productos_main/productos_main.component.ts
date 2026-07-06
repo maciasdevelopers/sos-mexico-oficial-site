@@ -122,7 +122,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
     private servXlsx:DescargaExcel,
     private cd: ChangeDetectorRef,
     private renderer: Renderer2) {
-      this.translate.setDefaultLang('en');
+      //this.translate.setDefaultLang('en');
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
       this.modelProd = new productoAngularModelo('','','','','','','','','',0,0,'','','','','','','',false,false,false,'',0,'','','','',[]);
   }

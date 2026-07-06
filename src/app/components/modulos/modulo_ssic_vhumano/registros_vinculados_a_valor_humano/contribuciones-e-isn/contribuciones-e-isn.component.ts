@@ -42,7 +42,7 @@ export class ContribucionesEIsnComponent implements OnInit{
   constructor(
     private translate:TranslateService
   ) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {}

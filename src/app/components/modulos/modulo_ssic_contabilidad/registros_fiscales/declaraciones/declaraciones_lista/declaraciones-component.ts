@@ -90,7 +90,7 @@ export class DeclaracionesListaComponent implements OnInit{
     private cd: ChangeDetectorRef,
     private relInterna: ComunicacionInternaService,
   ){
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.modelDeclaraciones = new declaracionesModelo('','','','','','','','','','0','','','MXN',2,[],[],'',[]);
     this.modelDeclaracionPagar = new declaracionPagarModelo('','',0,0,0,0,0,0,0);

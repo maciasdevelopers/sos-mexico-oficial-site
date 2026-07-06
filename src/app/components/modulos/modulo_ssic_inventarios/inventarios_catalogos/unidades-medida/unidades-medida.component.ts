@@ -67,7 +67,7 @@ export class UnidadesMedidaComponent implements OnInit {
     public loteServ:LotesServService,
     public uni_med:UniMedServService,
     private translate:TranslateService) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 

@@ -99,7 +99,7 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
     private relInterna:ComunicacionInternaService,
     private translate:TranslateService,
     public encryptor:ServEncryptService) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.cuentaBanc = new cuentasModelo('','','','','','','','','','','',false,false,false,'');
     this.txtMonedaCuenta = 'bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4';

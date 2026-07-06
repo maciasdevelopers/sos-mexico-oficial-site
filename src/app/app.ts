@@ -36,14 +36,14 @@ export class App implements OnInit {
     private primeAlerts: MessageService,
     @Inject(PLATFORM_ID) private platformId: Object
   ){
-    translate.setDefaultLang('en');
+    this.translate.setDefaultLang('en');
+    this.translate.use('es');
     this.chargeJs.cargaArchJs(["zxcvbn"]);
     this.cssService.cargaArchCss(["fuentes"]);
     this.loadUser();
   }
 
   ngOnInit(): void {
-    this.translate.use('es');
     this.requestPermissionNotificaciones();
     this.getRamdonNotificaciones();
 

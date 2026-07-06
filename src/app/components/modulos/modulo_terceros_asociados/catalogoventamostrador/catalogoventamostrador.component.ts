@@ -97,7 +97,7 @@ export class CatalogoVentasMostradorComponent implements OnInit {
     private translate:TranslateService,
     private sentinela: SentinelArkManager
   ) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }

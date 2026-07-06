@@ -72,7 +72,7 @@ export class ComprasDevengacionServiciosComponent implements OnInit{
     private translate:TranslateService,
     private estabServ:EstablecimientosService,
   ){
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

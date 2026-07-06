@@ -15,7 +15,7 @@ export class CompleteRegistroComponent implements OnInit {
     public empService:EmpresasServService,
     private translate:TranslateService
   ) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

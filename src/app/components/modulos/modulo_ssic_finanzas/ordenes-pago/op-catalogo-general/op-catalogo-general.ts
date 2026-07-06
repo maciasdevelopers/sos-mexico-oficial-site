@@ -71,7 +71,7 @@ export class OpCatalogoGeneral implements OnInit{
     private cd: ChangeDetectorRef, 
     private primeAlerts: MessageService
   ) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.identidad = this.sentinela.getIdentifUsuario();
   }

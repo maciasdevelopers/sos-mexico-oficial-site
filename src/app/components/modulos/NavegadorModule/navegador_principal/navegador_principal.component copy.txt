@@ -118,7 +118,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     this.zona_horaria_utc = 'UTC-6';
     this.settings_lenguaje_string = "" + localStorage.getItem('system_lenguaje');
     console.log(this.sessionContext.lenguaje);
-    this.translate.use(this.sessionContext.lenguaje/*this.settings_lenguaje_string*/);
+    //this.trans_late.use(this.sessionContext.lenguaje/*this.settings_lenguaje_string*/);
   }
 
   ngOnInit(): void {

@@ -86,7 +86,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
     private validator:ValidatorServService,
     private encryptor:ServEncryptService,
     private translate:TranslateService) {
-      this.translate.setDefaultLang('en');
+      //this.translate.setDefaultLang('en');
       this.descuentosModelo = new descuentosAngularModelo('','','','','','','');
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }

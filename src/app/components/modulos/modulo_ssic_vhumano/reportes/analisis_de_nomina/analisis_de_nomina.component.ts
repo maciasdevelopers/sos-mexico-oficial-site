@@ -104,7 +104,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit {
     private _monedasServ: MonedasService,
     private servXlsx: DescargaExcel
   ) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.nomina_totales = new nominaTotalesModelo('0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00');
     //,'0.00'

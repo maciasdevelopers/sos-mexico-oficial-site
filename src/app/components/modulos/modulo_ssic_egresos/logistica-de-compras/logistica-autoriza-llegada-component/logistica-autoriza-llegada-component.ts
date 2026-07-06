@@ -66,7 +66,7 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
     private cd: ChangeDetectorRef,
     private primeAlerts: MessageService,
   ) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

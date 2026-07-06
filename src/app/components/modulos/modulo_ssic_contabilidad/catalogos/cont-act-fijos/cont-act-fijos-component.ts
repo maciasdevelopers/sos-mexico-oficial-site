@@ -77,7 +77,7 @@ export class ContActFijosComponent implements OnInit,OnDestroy{
     private primeAlerts: MessageService,
     private cd: ChangeDetectorRef
   ){
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
   }
   
   ngOnInit(): void {

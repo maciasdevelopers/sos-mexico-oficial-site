@@ -73,7 +73,7 @@ export class AltaMonederoTesoreriaComponent implements OnInit {
     private translate:TranslateService,
     private cd: ChangeDetectorRef,
     private encryptor:ServEncryptService) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.monderoElect = new monderoElectAngularModelo('','','','','','','',false,false,false,[],'','','');
     this.txtMonedaMonedero = 'bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4';

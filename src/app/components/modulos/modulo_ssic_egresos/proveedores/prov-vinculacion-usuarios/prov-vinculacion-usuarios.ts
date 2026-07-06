@@ -47,7 +47,7 @@ export class ProvVinculacionUsuarios implements OnInit{
     public encryptor:ServEncryptService,
     private servXlsx:DescargaExcel,
     private relInterna:ComunicacionInternaService) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

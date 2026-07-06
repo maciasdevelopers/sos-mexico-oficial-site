@@ -53,7 +53,7 @@ export class ListaPreciosComponent implements OnInit {
     private _catImp: ImpuestosServService,
     private translate:TranslateService,
     private _servicioServ:ServiciosService) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

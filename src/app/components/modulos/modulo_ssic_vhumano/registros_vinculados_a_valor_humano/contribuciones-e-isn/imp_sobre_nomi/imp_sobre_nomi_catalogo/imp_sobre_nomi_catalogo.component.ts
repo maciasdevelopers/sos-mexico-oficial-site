@@ -97,7 +97,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef,
     private fb: FormBuilder
   ) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.modelNominaImp = new nominaImpuestoModelo('', '', '', '', '', '', '', '', '', '', '', 2, 0, 0, 0, 0, 0, 0, '0.00', 0, 0, 0, 0, 0, 0, 0, 0, '');
     this.isnForm = this.fb.group({

@@ -101,7 +101,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
     private _prodService: ProductosService,
     private _monedasServ: MonedasService,
     private _clasifServ: ClasificacionService) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.modelProd = new productoAngularModelo('', '', '', '', '', '', '', '', '', 0, 0, '', '', '', '', '', '', '', false, false, false, '', 0, '', '', '', '', []);
   }
 

@@ -127,7 +127,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit {
     public _usoCFDI:CFDIService,
     private translate:TranslateService,
     public _provServ: ProveedoresService) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.arrayClassFullClass = '####-####-####';
     this.h6SatDesc = 'Descripción de código de SAT:';

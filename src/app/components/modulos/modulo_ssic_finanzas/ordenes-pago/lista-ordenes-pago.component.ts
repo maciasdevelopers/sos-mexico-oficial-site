@@ -62,7 +62,7 @@ export class ListaOrdenesPagoComponent implements OnInit, AfterViewInit {
     private sessionContext: SessionContextService,
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
   }
 

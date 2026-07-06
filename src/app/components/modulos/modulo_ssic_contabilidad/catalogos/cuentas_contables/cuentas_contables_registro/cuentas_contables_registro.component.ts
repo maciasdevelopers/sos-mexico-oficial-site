@@ -78,7 +78,7 @@ export class CuentasContablesRegistroComponent implements OnInit {
     private cuentaBan:CuentbancService,
     private fb: FormBuilder
   ) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

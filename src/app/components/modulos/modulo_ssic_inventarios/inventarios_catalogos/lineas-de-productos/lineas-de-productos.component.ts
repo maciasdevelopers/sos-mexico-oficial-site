@@ -50,7 +50,7 @@ export class LineasDeProductosComponent implements OnInit {
     public validator:ValidatorServService,
     public loteServ:LotesServService,
     private translate:TranslateService) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 

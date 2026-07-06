@@ -172,7 +172,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     private servXlsx: DescargaExcel,
     private fb: FormBuilder
   ){
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.modelAsimilados = new asimiladosModelo('','','','',2,'',0.00,false,'',0.00,false,'');
     this.asimiladoForm = this.fb.group({

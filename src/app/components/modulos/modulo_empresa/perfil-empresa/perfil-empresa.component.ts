@@ -48,7 +48,7 @@ export class PerfilEmpresaComponent implements OnInit {
     private translate: TranslateService,
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

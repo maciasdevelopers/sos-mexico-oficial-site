@@ -114,7 +114,7 @@ export class DetalleFacturaComponent implements OnInit {
     private translate: TranslateService,
     private sanitizer: DomSanitizer
   ) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.tokenCFDI = "";
     this.tkn_solicitud_cfdi = "";

@@ -104,7 +104,7 @@ export class VisorDeCfdi implements OnInit {
     private translate: TranslateService,
     private primeAlerts: MessageService
   ) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

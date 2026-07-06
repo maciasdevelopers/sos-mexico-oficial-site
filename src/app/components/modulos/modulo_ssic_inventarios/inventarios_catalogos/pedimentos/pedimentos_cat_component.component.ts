@@ -68,7 +68,7 @@ export class ListaPedimentoEgresosComponent implements OnInit {
     public validator:ValidatorServService,
     public pedimServ:PedimentosService,
     private translate:TranslateService) {
-      this.translate.setDefaultLang('en');
+      //this.translate.setDefaultLang('en');
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
       this.modelPedim = new pedimentoAngularModelo('','','','','');
       this.modelDetailPedim = new pedimentoDetailAngularModelo('','','','','',[]);

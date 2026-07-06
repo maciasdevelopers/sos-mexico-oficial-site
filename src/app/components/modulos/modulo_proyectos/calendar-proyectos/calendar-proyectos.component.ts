@@ -120,7 +120,7 @@ export class CalendarProyectosComponent implements OnInit,OnDestroy{
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     //calendars
     this.boolean_permiso_proyectos = false;
     this.boolean_permiso_tareas = false;

@@ -102,7 +102,7 @@ export class ListaActivoDiferidoInventariosComponent implements OnInit, OnDestro
     private primeAlerts: MessageService,
     private fb: FormBuilder
   ) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.modeloActIntangible = new activoIntangibleAngularModelo('','','','','','','','','','','');
     this.actInfoForm = this.fb.group({

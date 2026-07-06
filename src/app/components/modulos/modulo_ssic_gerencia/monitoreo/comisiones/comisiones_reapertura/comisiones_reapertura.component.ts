@@ -55,7 +55,7 @@ export class GerenciaComisionesReaperturaComponent implements OnInit {
     public comi_serv: SsicComisionesService,
     private translate: TranslateService
   ) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
   }

@@ -65,7 +65,7 @@ export class InventKardexComponent implements OnInit, OnDestroy {
     private productoServ: ProductosService,
     private cd: ChangeDetectorRef
   ) { 
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 

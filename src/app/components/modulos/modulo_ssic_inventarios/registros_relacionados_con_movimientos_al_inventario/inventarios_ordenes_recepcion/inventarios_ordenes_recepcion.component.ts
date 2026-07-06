@@ -71,7 +71,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
     private estabServ:EstablecimientosService,
     private cd: ChangeDetectorRef
   ){
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

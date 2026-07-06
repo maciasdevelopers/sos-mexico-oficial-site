@@ -127,7 +127,7 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
     private primeAlerts: MessageService
   ) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 

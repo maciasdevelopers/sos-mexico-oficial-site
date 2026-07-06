@@ -50,7 +50,7 @@ export class TECIListaDeviceComponent implements OnInit {
     private dispositivo:DispositivosServService,
     private validator:ValidatorServService,
     private translate:TranslateService) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.dispositiv = new dispositivosAngularModelo('','','','','','','','');
     this.perfDispositiv = new dispositivosAngularModelo('','','','','','','','');

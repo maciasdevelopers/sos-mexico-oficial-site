@@ -191,7 +191,7 @@ export class AltaVentasMostradorComponent implements OnInit {
     private sentinela: SentinelArkManager,
     private encryptor:ServEncryptService,
     private pvServ:PuntoVentaService) {
-    this.translate.setDefaultLang('en');
+    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
     this.listener = this.renderer.listen('window', 'keydown', (event: KeyboardEvent) => {
