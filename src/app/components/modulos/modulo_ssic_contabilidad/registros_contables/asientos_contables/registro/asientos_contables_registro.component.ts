@@ -95,7 +95,6 @@ export class AsientosContablesRegistroComponent implements OnInit {
     private translate:TranslateService,
     private router: Router
   ) {
-    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

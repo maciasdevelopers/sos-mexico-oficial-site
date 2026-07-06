@@ -135,7 +135,6 @@ export class VHTrabajadoresListaComponent implements OnInit {
     private sessionContext: SessionContextService,
     private fb: FormBuilder
   ) {
-    translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.modeloTrab = new trabajadoresModelo('', '', '', 0, '', '', [], '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', [], [], '', '', '', [], [], '', false, '', '', '', '', '', 0, false, [], [], '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 2, '', '', '', '');

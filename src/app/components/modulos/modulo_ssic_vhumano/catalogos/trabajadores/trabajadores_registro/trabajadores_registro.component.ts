@@ -103,7 +103,6 @@ export class VHTrabajadoresRegistroComponent implements OnInit {
     private confirmationService: ConfirmationService,
     private fb: FormBuilder
   ) {
-    translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.modeloTrab = new trabajadoresModelo('','','',0,'','',[],'','','','','','','','','','','','','','','','','','','',[],[],'','','',[],[],'',false,'','','','','',0,false,[],[],'','','','','','','','','','','','','','','',2,'','','','');
     this.phoneForm = this.fb.group({

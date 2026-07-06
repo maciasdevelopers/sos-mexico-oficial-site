@@ -105,7 +105,6 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef
   ) {
-    translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

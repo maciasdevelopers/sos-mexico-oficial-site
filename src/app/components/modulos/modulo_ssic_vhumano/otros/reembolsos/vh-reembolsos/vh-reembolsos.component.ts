@@ -63,7 +63,6 @@ export class VHumReembolsosComponent implements OnInit {
     private userServ: UsuariosService
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
-    translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

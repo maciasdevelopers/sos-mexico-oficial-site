@@ -86,7 +86,6 @@ export class EgresosComisionesRegistrarComponent implements OnInit {
     private relInterna: ComunicacionInternaService,
     private _monedasServ: MonedasService
   ) {
-    translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
   }

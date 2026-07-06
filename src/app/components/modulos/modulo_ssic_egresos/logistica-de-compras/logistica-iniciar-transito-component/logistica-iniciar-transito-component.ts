@@ -141,7 +141,6 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     private cfdiServ: CFDIService,
     private fb: FormBuilder
   ) {
-    //this.translate.setDefaultLang('en');
     this.phoneForm[0] = this.fb.group({
       telefono: ['', [Validators.required]]
     });

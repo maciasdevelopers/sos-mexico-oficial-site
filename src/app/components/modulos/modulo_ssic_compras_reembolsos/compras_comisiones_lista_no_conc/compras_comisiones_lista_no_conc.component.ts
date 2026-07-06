@@ -118,7 +118,6 @@ export class EgresosComisionesListaNoConcluidasComponent implements OnInit, OnDe
     private fb: FormBuilder,
     private cd: ChangeDetectorRef
   ) {
-    translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.formInfoRecibida = this.fb.group({

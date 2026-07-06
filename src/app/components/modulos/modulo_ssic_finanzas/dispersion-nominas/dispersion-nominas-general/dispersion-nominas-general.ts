@@ -79,7 +79,6 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
     private relInterna: ComunicacionInternaService,
     private primeAlerts: MessageService
   ) {
-    translate.setDefaultLang('en');
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.identidad = this.sentinela.getIdentifUsuario();
   }

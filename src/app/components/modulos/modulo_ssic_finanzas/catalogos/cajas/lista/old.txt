@@ -776,7 +776,6 @@ export class ListaCajasTesoreriaComponent implements OnInit {
     public validator:ValidatorServService,
     private translate:TranslateService,
     public encryptor:ServEncryptService) {
-    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.perfCaja = new perfilCajaAngularModelo('','',false,false,false);
     this.tokenEstablecimiento = '';

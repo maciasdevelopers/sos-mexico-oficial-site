@@ -142,7 +142,6 @@ export class PortalParaTercerosComponent implements OnInit {
     private routerr:Router,
     public encryptor:ServEncryptService) {
     this.token_firebase_web = "";
-    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.contras = new passwordsAngularModelo("","","");
     this.status = "";

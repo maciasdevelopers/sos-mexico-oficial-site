@@ -82,7 +82,6 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
     public proveedorServ: ProveedoresService,
     private cd: ChangeDetectorRef
   ) {
-    translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }

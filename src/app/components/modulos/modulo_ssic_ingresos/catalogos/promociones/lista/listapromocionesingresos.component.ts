@@ -92,7 +92,6 @@ export class ListaPromocionesIngresosComponent implements OnInit {
     private sentinela:SentinelArkManager,
     private encryptor:ServEncryptService,
     private translate:TranslateService) {
-      //this.translate.setDefaultLang('en');
       this.promocionesModelo = new promocionesAngularModelo('','','','','','','');
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
       this.tknPromocion = '';

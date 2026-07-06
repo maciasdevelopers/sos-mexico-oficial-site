@@ -8,6 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { AngularFireMessaging } from '@angular/fire/compat/messaging';
 import { NotificacionesService } from './servicios/notificaciones.service';
 import { MessageService } from 'primeng/api';
+import { SessionContextService } from './servicios/session-context';
 //import { getMessaging, getToken } from 'firebase/messaging';
 import { environment } from '../environments/environment';
 
@@ -34,16 +35,22 @@ export class App implements OnInit {
     private afMessaging: AngularFireMessaging,
     private notifServ:NotificacionesService,
     private primeAlerts: MessageService,
+    private sessionContext: SessionContextService,
     @Inject(PLATFORM_ID) private platformId: Object
   ){
     this.translate.setDefaultLang('en');
-    this.translate.use('es');
+    this.translate.use(this.sessionContext.lenguaje);
     this.chargeJs.cargaArchJs(["zxcvbn"]);
     this.cssService.cargaArchCss(["fuentes"]);
     this.loadUser();
   }
 
   ngOnInit(): void {
+    this.sessionContext.lenguaje$.pipe(takeUntil(this.destroy$)).subscribe(lang => {
+      if (lang) {
+        this.translate.use(lang);
+      }
+    });
     this.requestPermissionNotificaciones();
     this.getRamdonNotificaciones();
 

@@ -105,7 +105,6 @@ export class ListaCajasTesoreriaComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private cd: ChangeDetectorRef
   ) {
-    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.caja = new cajaAngularModelo('','','','','','','',false,false,false,false,false,false,'');
     this.formCaja = this.fb.group({

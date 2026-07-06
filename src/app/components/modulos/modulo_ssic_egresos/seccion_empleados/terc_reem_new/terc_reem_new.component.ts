@@ -94,7 +94,6 @@ export class TercReemRegistrarComponent implements OnInit {
     private sessionContext: SessionContextService,
     private cfdiServ: CFDIService
   ) {
-    translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.newFaseUNO = new reemNewFaseUnoModelo('', '', [], 0, '', false, null, false, null);

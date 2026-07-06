@@ -72,7 +72,6 @@ export class AltaCajasTesoreriaComponent implements OnInit {
     private translate:TranslateService,
     private estabServ:EstablecimientosService,
     private encryptor:ServEncryptService) {
-      //this.translate.setDefaultLang('en');
       this.caja = new cajaAngularModelo('','','','','','','',false,false,false,false,false,false,'');
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
       this.txtMonedaCaja = 'bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4';

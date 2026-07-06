@@ -58,7 +58,6 @@ export class VentasMainComponent implements OnInit {
     private validator:ValidatorServService,
     private translate:TranslateService,
     public _clientServ: ClientesService) {
-    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
   ngOnInit(): void {

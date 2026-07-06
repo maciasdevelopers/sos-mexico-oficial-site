@@ -106,7 +106,6 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
     private fb: FormBuilder,
     private cd: ChangeDetectorRef,
   ) {
-    //this.translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.modelIMSSAport = new aportacionesIMSSModelo('','','','','','','','','','','','','','0','0','0','0','');
     this.aportacionImssForm = this.fb.group({

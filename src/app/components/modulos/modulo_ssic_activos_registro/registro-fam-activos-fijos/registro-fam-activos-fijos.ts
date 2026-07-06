@@ -63,7 +63,6 @@ export class RegistroFamActivosFijosComponent implements OnInit{
     private primeAlerts: MessageService,
     private translate:TranslateService
   ){
-    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modeloActFijo = new activoFijoAngularModelo('','','','','','','','','','','','','');
   }

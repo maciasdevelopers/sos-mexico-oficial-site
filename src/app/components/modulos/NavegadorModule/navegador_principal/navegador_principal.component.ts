@@ -121,11 +121,16 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     this.pipe = new DatePipe(this.sessionContext.empresa_data?.codigo_pais);//'es_MX'
     this.zona_horaria_utc = 'UTC-6';
     this.settings_lenguaje_string = "" + localStorage.getItem('system_lenguaje');
-    console.log(this.sessionContext.lenguaje);
-    this.translate.use(this.sessionContext.lenguaje/*this.settings_lenguaje_string*/);
+    // console.log(this.sessionContext.lenguaje);
+    // this.translate.use(this.sessionContext.lenguaje/*this.settings_lenguaje_string*/);
   }
 
   ngOnInit(): void {
+    this.sessionContext.lenguaje$.pipe(takeUntil(this.destruiyeNavBar$)).subscribe(lang => {
+      if (lang) {
+        this.translate.use(lang);
+      }
+    });
     this.sessionContext.modulos$.subscribe(modulos => {
       this.listaModulos = modulos.map((m: any) => ({ ...m, expanded: false }));
     });

@@ -31,7 +31,6 @@ export class ProductosVmostradorRegistroComponent implements OnInit{
     private _monedasServ: MonedasService,
     private relInterna:ComunicacionInternaService
   ){
-    //this.translate.setDefaultLang('en');
     this.modelProd = new productoAngularModelo('','','','','','','','','',0,0,'','','','','','','',false,false,false,'',0,'','','','',[]);
   }
 

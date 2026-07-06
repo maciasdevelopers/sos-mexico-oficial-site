@@ -126,7 +126,6 @@ export class ListaPedidosIngresosComponent implements OnInit {
     private validator:ValidatorServService,
     private translate:TranslateService,
     private _clientServ: ClientesService) {
-    //this.translate.setDefaultLang('en');
     this.txtHiddenclienteToken = '---';
     this.txtFolioClientV = '---';
     this.txtNombreClientV = '---';

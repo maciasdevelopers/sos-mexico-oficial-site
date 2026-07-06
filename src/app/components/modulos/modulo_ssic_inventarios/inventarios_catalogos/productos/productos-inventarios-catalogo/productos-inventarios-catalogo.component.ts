@@ -32,7 +32,6 @@ export class ProductosInventariosCatalogoComponent implements OnInit, OnDestroy 
     private productoServ: ProductosService,
     private renderer: Renderer2
   ){
-    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

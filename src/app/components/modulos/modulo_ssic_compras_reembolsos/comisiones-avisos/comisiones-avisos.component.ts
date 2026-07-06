@@ -46,7 +46,6 @@ export class EEGRComisionesAvisosComponent implements OnInit {
     private act_rute:ActivatedRoute,
     private comi_serv: SsicComisionesService,
   ) {
-    translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 

@@ -48,7 +48,6 @@ export class PassActualizaComponent implements OnInit {
     private encryptor:ServEncryptService,
     private translate:TranslateService,
     private routerr:Router) {
-    //this.translate.setDefaultLang('en');
     chargeJs.cargaArchJs(["zxcvbn"]);
     this.contras = new passwordsAngularModelo('','','');
     this.imgFondo = '';

@@ -185,7 +185,6 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private cd: ChangeDetectorRef
   ) {
-    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.formPhone = this.fb.group({
       phone: ['', [Validators.required]]

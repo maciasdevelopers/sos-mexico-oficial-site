@@ -227,7 +227,6 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
-    //this.translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.fcontab_compra_modelo = new comprasModeloFContabilizacion('', false);
     this.modelLote = new loteAngularModelo('', '', '', '');

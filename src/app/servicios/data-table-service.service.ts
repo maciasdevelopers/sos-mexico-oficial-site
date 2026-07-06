@@ -13,7 +13,6 @@ export class DataTableService {
 
   dtOptions: Config = {};
   constructor(private translate:TranslateService) {
-    translate.setDefaultLang('en');
     this.dtOptions = {
       pagingType: 'full_numbers'
     };

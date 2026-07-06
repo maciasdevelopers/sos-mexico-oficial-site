@@ -91,7 +91,6 @@ export class OpDetalleFacturaInformative implements OnChanges{
     private sentinela: SentinelArkManager,
     private cdRef: ChangeDetectorRef
   ) {
-    translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
   }
 

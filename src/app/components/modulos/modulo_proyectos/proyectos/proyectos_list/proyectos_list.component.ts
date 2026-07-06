@@ -141,7 +141,6 @@ export class CatalogoProyectosComponent implements OnInit, OnDestroy {
     this.tareasModelo = new tareasModelo("", "", "", "", [], []);
     this.tareasUpdateModelo = new tareasUpdateModelo("", "", "", "", "", [], [], "");
     this.informesModelo = new informesModelo("", "", 0, [], [], false);
-    translate.setDefaultLang('en');
     this.boolean_permiso_proyectos = false;
     this.boolean_permiso_tareas = false;
     this.boolean_permiso_informes = false;

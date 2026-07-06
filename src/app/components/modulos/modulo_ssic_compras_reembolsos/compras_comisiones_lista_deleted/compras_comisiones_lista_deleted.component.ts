@@ -63,7 +63,6 @@ export class EgresosComisionesListasDeletedComponent implements OnInit {
     private sessionContext: SessionContextService,
     private relInterna: ComunicacionInternaService
   ) {
-    translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
   }

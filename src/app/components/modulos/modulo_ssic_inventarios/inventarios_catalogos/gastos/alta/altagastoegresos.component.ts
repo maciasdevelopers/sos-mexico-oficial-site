@@ -57,7 +57,6 @@ export class AltaGastoEgresosComponent implements OnInit {
     public validator:ValidatorServService,
     private translate:TranslateService,
     public loteServ:LotesServService) {
-    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modelLote = new loteAngularModelo('','','','');
   }

@@ -56,7 +56,6 @@ export class ContabilidadOrdenesDevengacionComponent implements OnInit, OnDestro
     private translate:TranslateService,
     private cd: ChangeDetectorRef
   ){
-    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

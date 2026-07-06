@@ -107,7 +107,6 @@ export class TercProvRegistroComponent implements OnInit {
     private _regimen: RegimenFiscalService,
     private dirServ: DireccionesService
   ) {
-    translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.provModelo = new provRfcTipoModelo("", "", "", "", "", "", "", "", "");

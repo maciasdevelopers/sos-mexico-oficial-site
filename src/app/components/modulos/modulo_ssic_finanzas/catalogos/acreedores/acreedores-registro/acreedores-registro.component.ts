@@ -75,7 +75,6 @@ export class AcreedoresRegistroComponent implements OnInit{
     private _regimen:RegimenFiscalService,
     private fb: FormBuilder
   ){
-    //this.translate.setDefaultLang('en');
     this.acreeModelo = new acreedoresModelo("","","","","","","",false,"","","","","","");
   }
 

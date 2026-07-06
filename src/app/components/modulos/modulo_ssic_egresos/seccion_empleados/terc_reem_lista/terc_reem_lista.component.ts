@@ -146,7 +146,6 @@ export class TercReemListasComponent implements OnInit {
     private cfdiServ: CFDIService,
     private sanitizer: DomSanitizer
   ) {
-    translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
 

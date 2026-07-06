@@ -68,7 +68,6 @@ export class CatalogoLoteInventComponent implements OnInit {
     public validator:ValidatorServService,
     public loteServ:LotesServService,
     private translate:TranslateService) {
-    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modelLote = new loteAngularModelo('','','','');
     this.modelLoteDetail = new loteDetailAngularModelo('','','','',[]);

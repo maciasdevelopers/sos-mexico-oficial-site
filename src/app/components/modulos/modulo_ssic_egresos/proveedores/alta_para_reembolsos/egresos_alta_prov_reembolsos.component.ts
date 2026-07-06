@@ -204,7 +204,6 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
     private encryptor:ServEncryptService,
     private relInterna:ComunicacionInternaService,
     private fb: FormBuilder) {
-    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.provModelo = new provRfcTipoModelo("","","","","","","","","");
     this.phoneForm = this.fb.group({

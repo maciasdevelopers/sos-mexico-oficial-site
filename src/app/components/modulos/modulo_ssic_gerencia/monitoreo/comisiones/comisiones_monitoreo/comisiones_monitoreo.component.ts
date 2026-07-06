@@ -74,7 +74,6 @@ export class GerenciaComisionesMonitoreoComponent implements OnInit {
     public comi_serv: SsicComisionesService,
     private translate: TranslateService
   ) {
-    translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
   }
