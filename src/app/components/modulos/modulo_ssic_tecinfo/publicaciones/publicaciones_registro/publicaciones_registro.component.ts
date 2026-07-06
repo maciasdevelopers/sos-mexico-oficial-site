@@ -60,7 +60,6 @@ export class PublicacionesRegistroComponent implements OnInit {
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef,
   ) { 
-    //this.translate.setDefaultLang('en');
     this.newsModel = new publicacionesModelo("","",[],[]);
   }
 

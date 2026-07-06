@@ -87,7 +87,6 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
     private fb: FormBuilder,
     private cd: ChangeDetectorRef
   ) {
-      //this.translate.setDefaultLang('en');
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
       this.cuentaBanc = new cuentasModelo('','','','','','','','','','','',false,false,false,'');
       this.formCuentaBank = this.fb.group({

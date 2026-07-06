@@ -60,7 +60,6 @@ export class RegistroFamActivosDiferidosComponent implements OnInit {
     public _usoCFDI:CFDIService,
     private translate:TranslateService,
     public _provServ: ProveedoresService) {
-    //this.translate.setDefaultLang('en');
     this.modeloActIntangible = new activoIntangibleAngularModelo('','','','','','','','','','','');
   }
 

@@ -473,7 +473,6 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     public dispositivo:DispositivosServService,
     public validator:ValidatorServService,
     private translate:TranslateService) {
-    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.dispositiv = new dispositivosAngularModelo('','','','','','','','');
     this.perfDispositiv = new dispositivosAngularModelo('','','','','','','','');

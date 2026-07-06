@@ -69,7 +69,6 @@ export class ValidacionProvEgresosComponent implements OnInit {
     public _provServ: ProveedoresService,
     private translate:TranslateService,
     public encryptor:ServEncryptService) {
-    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

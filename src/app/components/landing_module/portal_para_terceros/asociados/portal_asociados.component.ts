@@ -106,7 +106,6 @@ export class PortalAsociadosComponent implements OnInit {
     private routerr:Router,
     private fb: FormBuilder
   ) {
-    //this.translate.setDefaultLang('en');
     this.dirModelo = new direccionesDipoModelo("","","",[],"");
     this.phoneForm = new FormGroup({
       telefono: new FormControl('', [Validators.required]),

@@ -84,7 +84,6 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
     private confirmationService: ConfirmationService,
     private fb: FormBuilder
   ) {
-    //this.translate.setDefaultLang('en');
     this.cTrabBajaModel = new ctraBajaModelo('', '', '');
     this.centTrabModel = new centroTrabajoModelo('', '', '', '---', '', '---', '', '---', '---', '', '', false, '', '', null, null);
     this.info_form = this.fb.group({

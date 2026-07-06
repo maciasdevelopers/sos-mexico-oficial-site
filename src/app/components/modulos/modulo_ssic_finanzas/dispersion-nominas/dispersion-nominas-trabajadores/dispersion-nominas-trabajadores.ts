@@ -64,7 +64,6 @@ export class DispersionNominasTrabajadores {
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef
   ) {
-    translate.setDefaultLang('en');
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.identidad = this.sentinela.getIdentifUsuario();
   }

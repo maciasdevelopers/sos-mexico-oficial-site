@@ -87,7 +87,6 @@ export class ComprasProrrateosInfoComponent implements OnInit, OnDestroy {
     private translate: TranslateService,
     private cd: ChangeDetectorRef
   ) {
-    //this.translate.setDefaultLang('en');
     this.prorratModelo = new prorrateoModelo("", 0, "", 0, 0, "", "", "", "", "", "", "", "", 0);
   }
 

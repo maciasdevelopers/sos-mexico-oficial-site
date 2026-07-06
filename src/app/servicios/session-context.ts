@@ -12,12 +12,14 @@ export class SessionContextService {
   private empresaSubject = new BehaviorSubject<any>(null);
   private modulosSubject = new BehaviorSubject<any[]>([]);
   private jerarquiaSubject = new BehaviorSubject<any>(null);
-  private lenguajeSubject = new BehaviorSubject<any>(null);
+  private lenguajeSubject = new BehaviorSubject<any>(localStorage.getItem('system_lenguaje') || 'es');
   private privilegio_crearSubject = new BehaviorSubject<any>(null);
   private privilegio_editarSubject = new BehaviorSubject<any>(null);
   private privilegio_consultaSubject = new BehaviorSubject<any>(null);
   private privilegio_eliminaSubject = new BehaviorSubject<any>(null);
   private privilegio_ver_docsSubject = new BehaviorSubject<any>(null);
+
+  public lenguaje$ = this.lenguajeSubject.asObservable();
 
   constructor(private http: HttpClient) {
     this.url = global.urlApi;
@@ -83,6 +85,13 @@ export class SessionContextService {
 
   get lenguaje(): any {
     return this.lenguajeSubject.value;
+  }
+
+  setLenguaje(lang: string): void {
+    if (lang) {
+      localStorage.setItem('system_lenguaje', lang);
+      this.lenguajeSubject.next(lang);
+    }
   }
 
   get privilegio_crear(): any {

@@ -72,7 +72,6 @@ export class DeclaracionesRegistroComponent {
     private decla_serv: DeclaracionesService,
     private cd: ChangeDetectorRef
   ) {
-    translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.modelDeclaraciones = new declaracionesModelo('','','','','','','','','','0','','','MXN',2,[],[],'',[]);
     this.modelDeclaracionPagar = new declaracionPagarModelo('','',0,0,0,0,0,0,0);

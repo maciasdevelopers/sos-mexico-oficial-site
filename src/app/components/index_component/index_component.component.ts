@@ -6,6 +6,7 @@ import { VisitasService } from '../../servicios/ssic/visitas.service';
 import { TranslateService } from '@ngx-translate/core';
 import { FnzsIndicadoresService } from '../../servicios/ssic/fnzs-indicadores.service';
 import { ComunicacionInternaService } from '../../servicios/comunicacion-interna.service.js';
+import { SessionContextService } from '../../servicios/session-context';
 import { forkJoin } from 'rxjs';
 
 @Component({
@@ -88,14 +89,13 @@ export class RaizComponent implements OnInit{
     public publicacionServ:PublicacionesService,
     public vis_serv:VisitasService,
     private translate:TranslateService,
+    private sessionContext:SessionContextService,
     public imgService: ImagesServiceService,
     private cd: ChangeDetectorRef,
     private relInterna:ComunicacionInternaService) {
     this.token_firebase_web = "";
     this.cssService.cargaArchCss(["fuentes"]);
     this.fondoLoginSistemas = "background-image: url('../assets/images/modals/modal_login.png')!important;";
-    translate.setDefaultLang('en');
-    translate.use('es');
     this.header_login_window = "access_ssic";
   }
 
@@ -233,7 +233,7 @@ export class RaizComponent implements OnInit{
     $(botones).removeClass("active_lang");
     $(event).addClass("active_lang");
     console.log(lenguaje);
-    this.translate.use(lenguaje);
+    this.sessionContext.setLenguaje(lenguaje);
   }
 
   fixedMenu(){

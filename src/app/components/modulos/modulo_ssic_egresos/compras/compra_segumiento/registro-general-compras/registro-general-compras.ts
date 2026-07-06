@@ -72,7 +72,6 @@ export class RegistroGeneralCompras implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef, 
     private fb: FormBuilder
   ) {
-    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

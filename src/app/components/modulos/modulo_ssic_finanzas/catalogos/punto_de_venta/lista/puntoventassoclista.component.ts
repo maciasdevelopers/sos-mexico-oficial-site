@@ -55,7 +55,6 @@ export class PuntoVentaListaComponent implements OnInit {
     private translate:TranslateService,
     private servXlsx:DescargaExcel,
     private encryptor:ServEncryptService) {
-    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 

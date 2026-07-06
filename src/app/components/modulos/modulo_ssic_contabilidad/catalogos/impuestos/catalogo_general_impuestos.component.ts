@@ -100,7 +100,6 @@ export class CatalogoGeneralImpuestosComponent implements OnInit {
     private servXlsx:DescargaExcel,
     private cd: ChangeDetectorRef
   ) {
-    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.identidad = this.sentinela.getIdentifUsuario();
   }

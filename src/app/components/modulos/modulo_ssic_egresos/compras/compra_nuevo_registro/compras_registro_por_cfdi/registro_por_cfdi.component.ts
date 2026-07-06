@@ -223,7 +223,6 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     this.fcontab_compra_modelo = new comprasModeloFContabilizacion('', false);
     //this.modelLote = new loteAngularModelo('','','','');
     //this.modelPedim = new pedimentoAngularModelo('','','','','');
-    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

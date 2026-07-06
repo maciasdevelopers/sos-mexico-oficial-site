@@ -66,7 +66,6 @@ export class VHCentrosTrabajoAltaComponent implements OnInit {
     private imssRiesgAct: CatalogoActividadesRiesgoIMSS,
     private estabServ: EstablecimientosService,
   ) {
-    //this.translate.setDefaultLang('en');
     this.centTrabModel = new centroTrabajoModelo('', '', '', '---', '', '---', '', '---', '---', '', '', false, '', '');
   }
 

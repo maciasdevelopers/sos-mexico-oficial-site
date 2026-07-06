@@ -152,7 +152,6 @@ export class NuevoReporteAsimilados implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef,
     private fb: FormBuilder
   ){
-    //this.translate.setDefaultLang('en');
     this.modelAsimilados = new asimiladosModelo('','','','',2,'',0.00,false,'',0.00,false,'');
     this.nominaForm = this.fb.group({
       periodo_de_pago: [null],

@@ -60,7 +60,6 @@ export class EgresosSolicitudesDeCancelacion implements OnInit, OnDestroy {
     private servXlsx: DescargaExcel,
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef) {
-    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.identidad = this.sentinela.getIdentifUsuario();
   }

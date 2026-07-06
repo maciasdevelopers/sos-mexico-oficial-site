@@ -173,7 +173,6 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
     private sanitizer:DomSanitizer,
     private loadPageServ: CargaPaginaService,
     public provServ: ProveedoresService) {
-    translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.provModelo = new provRfcTipoModelo("","","","","","","","","");

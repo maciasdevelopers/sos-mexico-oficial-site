@@ -145,7 +145,6 @@ export class AltaClientesIngresosComponent implements OnInit {
     private confirmationService: ConfirmationService,
     private messageService: MessageService
   ) {
-    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modeloCliente = new clienteModelo(
       "",//tipoProv

@@ -61,7 +61,6 @@ export class ListaGastoEgresosComponent implements OnInit {
     private validator:ValidatorServService,
     private gastoServ:GastosService,
     private translate:TranslateService) {
-    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.modelLote = new loteDetailAngularModelo('','','','',[]);
   }

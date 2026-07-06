@@ -75,7 +75,6 @@ export class DeudoresRegistroComponent implements OnInit{
     private _regimen:RegimenFiscalService,
     private fb: FormBuilder
   ){
-    //this.translate.setDefaultLang('en');
     this.deudorModelo = new deudoresModelo("","","","","","","",false,"","","","","");
   }
 

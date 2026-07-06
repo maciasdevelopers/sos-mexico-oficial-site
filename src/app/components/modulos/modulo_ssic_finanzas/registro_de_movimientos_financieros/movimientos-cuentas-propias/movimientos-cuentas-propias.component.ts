@@ -109,7 +109,6 @@ export class MovimientosCuentasPropiasComponent implements OnInit, OnDestroy {
     private validator:ValidatorServService,
     private cd: ChangeDetectorRef
   ){
-    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

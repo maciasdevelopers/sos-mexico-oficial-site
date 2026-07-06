@@ -62,7 +62,6 @@ export class ContAltaDigitalPlataformComponent implements OnInit {
     private validator:ValidatorServService,
     private translate:TranslateService,
     private encryptor:ServEncryptService) {
-    //this.translate.setDefaultLang('en');
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.monderoElect = new monderoElectAngularModelo('','','','','','','',false,false,false,[],'','','');;
     this.txtMonedaMonedero = 'bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4';

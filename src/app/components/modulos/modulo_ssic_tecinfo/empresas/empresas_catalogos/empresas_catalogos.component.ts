@@ -54,7 +54,6 @@ export class TeciEmpresasCatalogosComponent implements OnInit {
     private users: UsuariosService,
     private translate: TranslateService,
   ) {
-    //this.translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {

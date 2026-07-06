@@ -107,7 +107,6 @@ export class GerenciaComisionesListaComponent implements OnInit {
     private trab_serv: EmpleadosService,
     private _monedasServ: MonedasService
   ) {
-    translate.setDefaultLang('en');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
   }

@@ -81,7 +81,6 @@ constructor(
   private translate:TranslateService,
   private cd: ChangeDetectorRef
 ){
-  translate.setDefaultLang('en');
 }
 
 ngOnInit(): void {

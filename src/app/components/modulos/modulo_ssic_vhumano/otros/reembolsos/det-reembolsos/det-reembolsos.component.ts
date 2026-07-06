@@ -103,7 +103,6 @@ export class VHumReemDetComponent implements OnInit {
     private userServ: UsuariosService,
     private sanitizer: DomSanitizer
   ) {
-    translate.setDefaultLang('en');
     this.tokenReembolso = "";
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
 

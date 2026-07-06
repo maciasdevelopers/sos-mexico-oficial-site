@@ -65,7 +65,6 @@ export class PuntoVentaAltaComponent implements OnInit {
     public pvserv:PuntoVentaService,
     public _pais:PaisService,
     public _personal:EmpleadosService) {
-      //this.translate.setDefaultLang('en');
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
