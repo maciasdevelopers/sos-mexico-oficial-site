@@ -27,10 +27,10 @@ export class OrdenesRecepcionService {
       .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
-  detalleComprasRecepcionYDevengacion(orden_recepcion: any): Observable<any> {
+  detalleOrdenRecepcion(orden_recepcion: any): Observable<any> {
     console.log(orden_recepcion)
     let data = {"orden_recepcion": orden_recepcion};
-    return this._httpClient.post(this.url + 'egresos_compras_detallecompras_recep_deveng', data)
+    return this._httpClient.post(this.url + 'egresos_compras_detallecompras_recep', data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -54,8 +54,8 @@ export class OrdenesRecepcionService {
     ); // enviar las peticiones ajax
   }
 
-  guardarRecepcionProductos(token_compras: any, arrayProductos: any): Observable<any> {
-    let data = {"token_compra": token_compras, "productList": arrayProductos};
+  guardarRecepcionProductos(uuid_orden_recepcion:any,token_compras:any,arrayProductos:any): Observable<any> {
+    let data = {"uuid_orden_recepcion": uuid_orden_recepcion, "token_compras": token_compras, "productList": arrayProductos};
     return this._httpClient.post(this.url + 'egresos_compras_recibeprodutocompras', data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }

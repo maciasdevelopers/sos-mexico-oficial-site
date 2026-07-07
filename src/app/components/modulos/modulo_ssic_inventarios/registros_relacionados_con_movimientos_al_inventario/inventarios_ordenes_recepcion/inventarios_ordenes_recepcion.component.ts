@@ -148,12 +148,12 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
     this.ver_seccion_orden_recept_desglose = true;
     this.desglose_orden_recept_folio = folio_recepcion;
     this.arrayDetalleCompra = [];
-    this.compraDesgloseRecepcionYDevengacion(uuid_orden_recepcion);
+    this.compraDesgloseRecepcion(uuid_orden_recepcion);
   }
 
-  compraDesgloseRecepcionYDevengacion(uuid_orden_recepcion:any){
+  compraDesgloseRecepcion(uuid_orden_recepcion:any){
     this.arrayDetalleCompra = [];
-    this.recepcionServ.detalleComprasRecepcionYDevengacion(uuid_orden_recepcion).subscribe(
+    this.recepcionServ.detalleOrdenRecepcion(uuid_orden_recepcion).subscribe(
       response => {
         if (response.status == 'success') {
           this.arrayDetalleCompra = response.compras;
@@ -237,7 +237,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.recepcionServ.guardarRecepcionProductos(token_compras,prodList).subscribe(
+        this.recepcionServ.guardarRecepcionProductos(uuid_orden_recepcion,token_compras,prodList).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -248,7 +248,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
                 showConfirmButton:false,
                 timer: 3000
               })
-              this.compraDesgloseRecepcionYDevengacion(uuid_orden_recepcion);
+              this.compraDesgloseRecepcion(uuid_orden_recepcion);
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -361,7 +361,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
                 showConfirmButton:false,
                 timer: 3000
               })
-              this.compraDesgloseRecepcionYDevengacion(uuid_orden_recepcion);
+              this.compraDesgloseRecepcion(uuid_orden_recepcion);
             }
             if (response.status == 'error') {
               Swal.fire({
