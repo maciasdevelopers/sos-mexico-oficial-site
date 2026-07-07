@@ -122,6 +122,7 @@ export class LogisticaService {
 
   logisticaCompraObtenUltimoParadero(token_compras:string): Observable<any> {
     let data = {"token_compras":token_compras};
+    console.log(data);
     return this._httpClient.post(this.url + 'egresos_logistica_compras_ultimo_paradero', data)
     .pipe(catchError(this.handlerError));
   }
