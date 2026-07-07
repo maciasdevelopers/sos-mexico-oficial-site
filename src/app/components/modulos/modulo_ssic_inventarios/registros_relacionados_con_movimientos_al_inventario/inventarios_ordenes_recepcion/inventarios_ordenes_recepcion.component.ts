@@ -237,7 +237,7 @@ export class InventariosOrdenesRecepcionComponent implements OnInit, OnDestroy {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.recepcionServ.guardarRecepcionProductos(token_compras,prodList).subscribe(
+        this.recepcionServ.guardarRecepcionProductos(uuid_orden_recepcion, token_compras, prodList).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {

@@ -54,10 +54,14 @@ export class OrdenesRecepcionService {
     ); // enviar las peticiones ajax
   }
 
-  guardarRecepcionProductos(token_compras: any, arrayProductos: any): Observable<any> {
-    let data = {"token_compra": token_compras, "productList": arrayProductos};
+  guardarRecepcionProductos(uuid_orden_recepcion: any, token_compras: any, productList: any): Observable<any> {
+    let data = {
+      "uuid_orden_recepcion": uuid_orden_recepcion,
+      "token_compras": token_compras,
+      "productList": Array.isArray(productList) ? productList : [productList]
+    };
     return this._httpClient.post(this.url + 'egresos_compras_recibeprodutocompras', data)
-    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
+      .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   guardarRecepcionProds(token_compras: any, arrayProductos: any, imagenEvidenciaXMl: File, imagenEvidenciaPdf: File): Observable<any> {
