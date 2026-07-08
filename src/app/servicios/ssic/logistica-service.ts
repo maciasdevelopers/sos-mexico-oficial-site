@@ -94,6 +94,11 @@ export class LogisticaService {
     auth_arribo_observaciones:string,
     autorizacion_anexos:any
   ): Observable<any> {
+    let data = {
+      "token_compras":token_compras,"token_seguimiento_transito":token_seguimiento_transito,"etapa_anterior":etapa_anterior,"auth_arribo_fecha":auth_arribo_fecha,
+      "auth_arribo_tipo":auth_arribo_tipo,"auth_arribo_origen":auth_arribo_origen,"auth_arribo_autorizador":auth_arribo_autorizador,"auth_arribo_observaciones":auth_arribo_observaciones
+    };
+    console.log(data);
     const formLogistica = new FormData();
     formLogistica.append("token_compras",token_compras);
     formLogistica.append("token_seguimiento_transito",token_seguimiento_transito);
@@ -117,6 +122,13 @@ export class LogisticaService {
     //  "auth_arribo_observaciones":auth_arribo_observaciones,
     //};
     return this._httpClient.post(this.url + 'egresos_logistica_compras_llegada_autorizar',formLogistica)
+    .pipe(catchError(this.handlerError));
+  }
+
+  obtenerUbicacionesSinEntrega(token_compras:string): Observable<any> {
+    let data = {"token_compras":token_compras};
+    console.log(data);
+    return this._httpClient.post(this.url + 'egresos_logistica_compras_ubicaciones_sin_entrega', data)
     .pipe(catchError(this.handlerError));
   }
 
