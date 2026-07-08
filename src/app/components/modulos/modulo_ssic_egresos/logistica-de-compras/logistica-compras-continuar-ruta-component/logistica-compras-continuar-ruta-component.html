@@ -4,5 +4,47 @@
 </div>
 
 @if (view_form_inicio_logistica) {
+  <p-table #gralBuyList [value]="ubicaciones_compra_sin_entrega" [globalFilterFields]="searchUbicaciones" showGridlines [resizableColumns]="true" 
+    [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+    <ng-template #caption>
+      <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+        <p-iconfield iconPosition="left" class="ml-auto">
+          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+          <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+        </p-iconfield>
+      </div>
+    </ng-template>
+    <ng-template #header>
+      <tr>
+        <th class="ultimo"></th>
+        <th pResizableColumn pSortableColumn="folio_hito">folio&nbsp;<p-sortIcon field="folio_hito" /></th>
+        <th pResizableColumn pSortableColumn="etapa_anterior">etapa anterior&nbsp;<p-sortIcon field="etapa_anterior" /></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-cBuy>
+      <tr>
+        <td class="ultimo">
+          <a class="btn btn_extend bg-blue-600" (click)="showCompraWindowIniciaTransito(cBuy);">
+            <i class="fa-solid fa-truck-ramp-box"></i>&nbsp;Liberar para tr&aacute;nsito
+          </a>
+        </td>
+        <td>{{cBuy.folio_hito}}</td>
+        <td>{{cBuy.etapa_anterior}}</td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="3" class="text-center py-4">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+            {{'no_rows' | translate}}
+          </p>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
   
+  <div class="col-12 row">
+    
+  </div>
 }

@@ -119,6 +119,7 @@ export class LogisticaComprasContinuarRutaComponent implements OnInit, OnDestroy
   //public resultXml: string = '';
   ////Factura CFDI (PDF)
   //public imagenEvidenciaPdf: any;
+  searchUbicaciones: any = [];
   dataCFDIBuscarConcepto: any = [];
   public anexosTransitoFiles: NgxFileDropEntry[] = [];
   public anexosTransitoDocs: any[] = [];
