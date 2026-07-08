@@ -187,6 +187,11 @@ export class AppsComplementariasComponent implements OnInit, OnDestroy {
   downloadChecadorApp() {
     // Assuming the APK is hosted on the backend's download folder
     const apkUrl = this.relojService.url + '../downloads/apps/reloj_checador_sos.apk';
-    window.open(apkUrl, '_blank');
+    const link = document.createElement('a');
+    link.href = apkUrl;
+    link.setAttribute('download', 'reloj_checador_sos.apk');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   }
 }
