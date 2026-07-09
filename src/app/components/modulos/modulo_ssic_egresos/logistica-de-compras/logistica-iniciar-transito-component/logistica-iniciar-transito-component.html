@@ -63,7 +63,7 @@
               }
               <div class="inside">
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
                     <label for="medioDeTransporte" class="activeInput"><span class="obligatorio">Medio de transporte</span></label>
                     <p-select [options]="listaTipoTransporte" id="medioDeTransporte" name="medioDeTransporte" optionLabel="valor" [filter]="true" filterBy="valor" optionValue="clave" 
                       appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="select_tipo_transporte($event.value,transporte);">
@@ -77,17 +77,23 @@
                       </ng-template>
                     </p-select>
                   </div>
-                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
                     <label for="nombreDelOperadorLinea" class="activeInput"><span class="obligatorio">Nombre del Operador / L&iacute;nea</span></label>
                     <input id="nombreDelOperadorLinea" name="nombreDelOperadorLinea" class="validate" type="text" required (keyup)="salida_nombre_operador($event.target,transporte);">
                   </div>
         
-                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group" [formGroup]="phoneForm[idx]">
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group" [formGroup]="phoneForm[idx]">
                     <label for="telefonoDelOperador" class="activeInput">Tel&eacute;fono del Operador</label>
                     <ngx-material-intl-tel-input id="telefonoDelOperador" name="telefonoDelOperador" [fieldControl]="phoneForm[idx].get('telefono')" [preferredCountries]="preferredCountries" 
                       enablePlaceholder]="true" maxLength="15" (input)="probarTextPhone(idx);keyupTrabContTelefonoNumero($event,transporte,idx);">
                     </ngx-material-intl-tel-input>
                   </div>
+
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+                    <label for="fechaTentativaLlegada" class="activeInput"><span class="obligatorio">Fecha tentativa de arribo al destino</span></label>
+                    <input class="validate datepicker" id="fechaTentativaLlegada" name="fechaTentativaLlegada" type="date" required (change)="fecha_tentativa_llegada_destino($event.target,transporte);">
+                  </div>
+
                   <p-divider [attr.style]="'margin-top: 15px!important; margin-bottom: 5px!important;'" />
                   @if (transporte.tipo_transporte === 'terrestre') {
                     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group mt-2">

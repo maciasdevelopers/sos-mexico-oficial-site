@@ -22,6 +22,12 @@ export class LogisticaService {
     this.url = global.urlApi;
   }
 
+  logisticaTrasitosIniciadosLista(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
+    let data = {"periodo": filtro,"periodo_inicio": periodo_inicio,"periodo_fin": periodo_fin};
+    return this._httpClient.post(this.url + 'egresos_logistica_trasitos_iniciados', data)
+    .pipe(catchError(this.handlerError));
+  }
+
   logisticaComprasLista(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
     let data = {"periodo": filtro,"periodo_inicio": periodo_inicio,"periodo_fin": periodo_fin};
     return this._httpClient.post(this.url + 'egresos_logistica_compras_lista', data)

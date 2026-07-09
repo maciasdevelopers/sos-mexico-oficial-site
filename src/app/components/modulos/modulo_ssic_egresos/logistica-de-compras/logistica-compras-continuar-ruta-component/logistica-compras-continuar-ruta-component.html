@@ -5,7 +5,7 @@
 
 @if (view_form_inicio_logistica) {
   <p-table #gralBuyList [value]="ubicaciones_compra_sin_entrega" [globalFilterFields]="searchUbicaciones" showGridlines [resizableColumns]="true" 
-    [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+    [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]" dataKey="folio_hito">
     <ng-template #caption>
       <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
         <p-iconfield iconPosition="left" class="ml-auto">
@@ -21,15 +21,28 @@
         <th pResizableColumn pSortableColumn="etapa_anterior">etapa anterior&nbsp;<p-sortIcon field="etapa_anterior" /></th>
       </tr>
     </ng-template>
-    <ng-template #body let-cBuy>
+    <ng-template #body let-lUbi let-expandedPag="expanded">
       <tr>
         <td class="ultimo">
-          <a class="btn btn_extend bg-blue-600" (click)="showCompraWindowIniciaTransito(cBuy);">
-            <i class="fa-solid fa-truck-ramp-box"></i>&nbsp;Liberar para tr&aacute;nsito
+          <a class="btn btn_extend bg-blue-600" [pRowToggler]="lUbi" (click)="continuarRuta(lUbi);">
+            <!--<i class="fa-solid fa-truck-ramp-box"></i>&nbsp;continuar ruta-->
+            <i class="fa-solid" [ngClass]="expandedPag ? 'fa-angle-up' : 'fa-angle-down'"></i>&nbsp;continuar ruta
           </a>
+          <!--<p-button type="button" pButton [pRowToggler]="lUbi" class="btn btn_extend bg-blue-600" (click)="continuarRuta(lUbi);">
+            <i class="fa-solid" [ngClass]="expandedPag ? 'fa-angle-up' : 'fa-angle-down'"></i>&nbsp;continuar ruta
+          </p-button>-->
         </td>
-        <td>{{cBuy.folio_hito}}</td>
-        <td>{{cBuy.etapa_anterior}}</td>
+        <td>{{lUbi.folio_hito}}</td>
+        <td>{{lUbi.etapa_anterior}}</td>
+      </tr>
+    </ng-template>
+    <ng-template #expandedrow let-lUbi>
+      <tr>
+        <td colspan="3">
+          <div class="col-12 explain">
+            <h6 class="title">movimientos relacionados al acreedor</h6>
+          </div>
+        </td>
       </tr>
     </ng-template>
     <ng-template pTemplate="emptymessage">

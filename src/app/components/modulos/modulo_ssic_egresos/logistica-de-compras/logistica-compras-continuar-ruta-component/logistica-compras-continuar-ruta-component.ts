@@ -30,27 +30,27 @@ interface Hito {
   styleUrls: [
     '../../../../../styles/listas_ps.css',
     '../../../../../styles/datatable.css',
-    '../../../../../styles/dropdown.css',
     '../../../../../styles/tabs.css',
     '../../../../../styles/input_group.css',
-    '../../../../../styles/file_input.css',
     '../../../../../styles/buttons.css',
     '../../../../../styles/modals.css',
     '../../../../../styles/cabecera.css',
-    '../../../../../styles/cards.css',
     '../../../../../styles/clientes.css',
     '../../../../../styles/collapsible.css',
-    '../../../../../styles/row.css',
     '../../../../../styles/encabezados.css',
     '../../../../../styles/buscador.css',
     '../../../../../styles/radioButtons.css',
     '../../../../../styles/paginador.css',
+    '../../../../../styles/breadcrumb.css',
+    '../../../../../styles/dropdown.css',
+    '../../../../../styles/canvas.css',
+    '../../../../../styles/loading.css',
+    '../../../../../styles/navegador.css',
+    '../../../../../styles/listas_ps.css',
     '../../../../../styles/landing.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/div_explain.css',
     '../../../../../styles/explain.css',
     '../../../../../styles/switches.css',
-    '../../../../../styles/navegador.css',
     '../../egresos.css',
     './logistica-compras-continuar-ruta-component.css'
   ]
@@ -212,6 +212,10 @@ export class LogisticaComprasContinuarRutaComponent implements OnInit, OnDestroy
         console.error("Fallo en la comunicación con el servidor contable", err);
       },
     });
+  }
+
+  continuarRuta(lUbi:any) {
+    //compra.token_compras,compra.folio_compra
   }
 
   ngOnDestroy(): void {

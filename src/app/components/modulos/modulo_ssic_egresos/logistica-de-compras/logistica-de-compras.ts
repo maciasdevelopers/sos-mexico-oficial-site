@@ -46,10 +46,16 @@ import { LogisticaService } from '../../../../servicios/ssic/logistica-service';
   ]
 })
 export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
+  searchTrasitosIniciados:any = [];
+  arrayTrasitosIniciados:any = [];
+  indicadorTrasitosIniciados:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoTrasitosIniciados: Date[] | undefined;
+
   searchComprasGeneral:any = [];
   arrayComprasGeneral:any = [];
   indicadorComprasGeneral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoCompras: Date[] | undefined;
+
   loading = false;
   private destruir$ = new Subject<void>();
   //informacion desglose de compra
@@ -95,6 +101,64 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
     );
   }
 
+  cargar_lista_trasitos_iniciados() {
+    this.lista_trasitos_iniciados(this.indicadorTrasitosIniciados);
+  }
+
+  lista_trasitos_iniciados(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
+    this.indicadorTrasitosIniciados = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+    this.loading = true;
+    
+    if (filtro == 'otras_fechas') {
+      var transitos_otras_fechas = document.getElementById("transitos_otras_fechas");
+      if (this.rangoTrasitosIniciados && this.rangoTrasitosIniciados.length === 2) {
+        const dateInicio = this.rangoTrasitosIniciados[0];
+        const dateFin = this.rangoTrasitosIniciados[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(transitos_otras_fechas);
+          } else {
+            this.validator.errorInputRow(transitos_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(transitos_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(transitos_otras_fechas);
+        return;
+      }
+    }
+ 
+    this.logisticServ.logisticaTrasitosIniciadosLista(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarTrasitosRespuesta(response),
+      error: (err) => this.manejarTrasitosError(err)
+    });
+  }
+
+  private procesarTrasitosRespuesta(response: any) {
+    this.loading = false;
+    if (response.status === 'success') {
+      this.arrayTrasitosIniciados = response.compras;
+      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+    } else {
+      this.arrayTrasitosIniciados = []; // O manejar mensaje de "sin datos"
+    }
+  }
+
+  private manejarTrasitosError(error: any) {
+    this.loading = false;
+    console.error('Error al cargar compras:', error);
+    this.arrayTrasitosIniciados = [];
+  }
+
   cargar_lista_compras() {
     this.lista_general_compras(this.indicadorComprasGeneral);
   }
@@ -132,12 +196,12 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
     }
  
     this.logisticServ.logisticaComprasLista(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
-      next: (response) => this.procesarRespuesta(response),
-      error: (err) => this.manejarError(err)
+      next: (response) => this.procesarComprasRespuesta(response),
+      error: (err) => this.manejarComprasError(err)
     });
   }
 
-  private procesarRespuesta(response: any) {
+  private procesarComprasRespuesta(response: any) {
     this.loading = false;
     if (response.status === 'success') {
       this.arrayComprasGeneral = response.compras;
@@ -147,7 +211,7 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
     }
   }
 
-  private manejarError(error: any) {
+  private manejarComprasError(error: any) {
     this.loading = false;
     console.error('Error al cargar compras:', error);
     this.arrayComprasGeneral = [];

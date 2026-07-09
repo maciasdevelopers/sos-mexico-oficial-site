@@ -106,6 +106,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
   listaTransportes: any = [{ 
     tipo_transporte: 'terrestre',
     operador_nombre: '',
+    tentativa_llegada_destino: '',
     operador_telefono: '',
     identificador_principal: '', // Placas / Contenedor / Guía
     identificador_secundario: '',                        // Remolque / Booking / Vuelo
@@ -337,6 +338,12 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     validacion ? this.validator.correctoTelefonos(telefonoDelOperador) : this.validator.errorTelefonos(telefonoDelOperador);
   }
 
+  fecha_tentativa_llegada_destino(event:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value);
+    transporte.tentativa_llegada_destino = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
   salida_identificador_principal(event:any,transporte:any): void {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
     transporte.identificador_principal = validacion ? event.value : '';
@@ -496,6 +503,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     const nuevoTransporte = { 
       tipo_transporte: 'terrestre',
       operador_nombre: '',
+      tentativa_llegada_destino: '',
       operador_telefono: '',
       identificador_principal: '', // Placas / Contenedor / Guía
       identificador_secundario: '',                        // Remolque / Booking / Vuelo
@@ -628,6 +636,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
       let camposUnidadOk = transp.tipo_transporte != "" && this.validator.filtroAlfaNumerico(transp.tipo_transporte) && typeof t_transp !== 'undefined' &&
       transp.operador_nombre != "" && this.validator.filtroAlfaNumerico(transp.operador_nombre) &&
       transp.operador_telefono.length >= 5 && this.validator.filtroPhone(transp.operador_telefono) &&
+      transp.tentativa_llegada_destino != "" && this.validator.filtroFecha(transp.tentativa_llegada_destino) &&
       transp.identificador_principal != "" && this.validator.filtroAlfaNumerico(transp.identificador_principal) &&
       transp.identificador_secundario != "" && this.validator.filtroAlfaNumerico(transp.identificador_secundario) &&
       transp.direccion_origen != "" && this.validator.filtroAlfaNumerico(transp.direccion_origen) &&
