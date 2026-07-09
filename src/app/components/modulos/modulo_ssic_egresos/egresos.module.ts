@@ -142,13 +142,14 @@ import { NotasDeCreditoRegistradas } from './compras/compra_segumiento/notas-de-
 import { ComprasPagadas } from './compras/compra_segumiento/compras-pagadas/compras-pagadas';
 import { NotasDeDebitoRegistradas } from './compras/compra_segumiento/notas-de-debito-registradas/notas-de-debito-registradas';
 import { EgresosLogisticaDeCompras } from './logistica-de-compras/logistica-de-compras';
-import { LogisticaIniciarTransitoComponent } from './logistica-de-compras/logistica-iniciar-transito-component/logistica-iniciar-transito-component';
+import { LogisticaIniciarRutaComponent } from './logistica-de-compras/logistica-iniciar-ruta-component/logistica-iniciar-ruta-component';
 import { LogisticaRegistraLlegadaFechaComponent } from './logistica-de-compras/logistica-registra-llegada-fecha-component/logistica-registra-llegada-fecha-component';
 import { LogisticaAutorizaLlegadaComponent } from './logistica-de-compras/logistica-autoriza-llegada-component/logistica-autoriza-llegada-component';
 import { EstablecimientosModule } from '../modulo_establecimientos/establecimientos.module';
 import { A11yModule } from "@angular/cdk/a11y";
 import { CargaCfdisTraslado } from './compras/compra_segumiento/carga-cfdis-traslado/carga-cfdis-traslado';
-import { LogisticaComprasContinuarRutaComponent } from './logistica-de-compras/logistica-compras-continuar-ruta-component/logistica-compras-continuar-ruta-component';
+import { LogisticaContinuarRutaComponent } from './logistica-de-compras/logistica-continuar-ruta-component/logistica-continuar-ruta-component';
+import { LogisticaAgregarNuevaRutaComponent } from './logistica-de-compras/logistica-agregar-nueva-ruta-component/logistica-agregar-nueva-ruta-component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader();
@@ -210,11 +211,12 @@ export function HttpLoaderFactory(http: HttpClient) {
     ComprasPagadas,
     NotasDeDebitoRegistradas,
     EgresosLogisticaDeCompras,
-    LogisticaIniciarTransitoComponent,
+    LogisticaIniciarRutaComponent,
     LogisticaRegistraLlegadaFechaComponent,
     LogisticaAutorizaLlegadaComponent,
     CargaCfdisTraslado,
-    LogisticaComprasContinuarRutaComponent,
+    LogisticaContinuarRutaComponent,
+    LogisticaAgregarNuevaRutaComponent,
     //CompraPeriodicaComponent,
     //ComprasDescuentosComponent,
   ],

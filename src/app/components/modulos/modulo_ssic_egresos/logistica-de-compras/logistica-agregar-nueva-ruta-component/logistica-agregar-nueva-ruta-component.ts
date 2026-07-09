@@ -25,7 +25,7 @@ interface Hito {
 @Component({
   selector: 'logistica_compras_iniciar_transito_component',
   standalone: false,
-  templateUrl: './logistica-iniciar-transito-component.html',
+  templateUrl: './logistica-agregar-nueva-ruta-component.html',
   styleUrls: [
     '../../../../../styles/listas_ps.css',
     '../../../../../styles/datatable.css',
@@ -51,10 +51,10 @@ interface Hito {
     '../../../../../styles/switches.css',
     '../../../../../styles/navegador.css',
     '../../egresos.css',
-    './logistica-iniciar-transito-component.css'
+    './logistica-agregar-nueva-ruta-component.css'
   ]
 })
-export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
+export class LogisticaAgregarNuevaRutaComponent implements OnInit, OnDestroy{
   listaCFDICartaPorteUUID: any = [];
   //monedas
   catalogo_monedas_api: any = [];

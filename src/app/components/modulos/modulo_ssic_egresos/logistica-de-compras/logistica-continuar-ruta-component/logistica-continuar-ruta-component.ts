@@ -26,7 +26,7 @@ interface Hito {
 @Component({
   selector: 'logistica_compras_continuar_ruta_component',
   standalone: false,
-  templateUrl: './logistica-compras-continuar-ruta-component.html',
+  templateUrl: './logistica-continuar-ruta-component.html',
   styleUrls: [
     '../../../../../styles/listas_ps.css',
     '../../../../../styles/datatable.css',
@@ -52,10 +52,10 @@ interface Hito {
     '../../../../../styles/explain.css',
     '../../../../../styles/switches.css',
     '../../egresos.css',
-    './logistica-compras-continuar-ruta-component.css'
+    './logistica-continuar-ruta-component.css'
   ]
 })
-export class LogisticaComprasContinuarRutaComponent implements OnInit, OnDestroy{
+export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   listaCFDICartaPorteUUID: any = [];
   //monedas
   catalogo_monedas_api: any = [];
