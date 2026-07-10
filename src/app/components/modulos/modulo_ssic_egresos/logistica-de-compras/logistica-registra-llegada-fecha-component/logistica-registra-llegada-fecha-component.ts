@@ -10,7 +10,7 @@ import Swal from 'sweetalert2';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 
 @Component({
-  selector: 'logistica_compras_registra_llegada_fecha_component',
+  selector: 'logistica_registra_llegada_fecha',
   standalone: false,
   templateUrl: './logistica-registra-llegada-fecha-component.html',
   styleUrls: [

@@ -24,7 +24,7 @@ export class LogisticaService {
 
   logisticaTrasitosIniciadosLista(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
     let data = {"periodo": filtro,"periodo_inicio": periodo_inicio,"periodo_fin": periodo_fin};
-    return this._httpClient.post(this.url + 'egresos_logistica_trasitos_iniciados', data)
+    return this._httpClient.post(this.url + 'egresos_logistica_transitos_iniciados', data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -34,8 +34,8 @@ export class LogisticaService {
     .pipe(catchError(this.handlerError));
   }
 
-  logisticaCompraDesglosePartidas(token_compras:string): Observable<any> {
-    let data = {"token_compras":token_compras};
+  logisticaCompraDesglosePartidas(compras_vinculadas:any): Observable<any> {
+    let data = {"compras_vinculadas":compras_vinculadas};
     return this._httpClient.post(this.url + 'egresos_logistica_compras_desglose_partidas', data)
     .pipe(catchError(this.handlerError));
   }
@@ -145,8 +145,9 @@ export class LogisticaService {
     .pipe(catchError(this.handlerError));
   }
 
-  logisticaCompraIniciaTransito(logisticBuyModel:logisticaCompraModelo,transito_anexos: any): Observable<any> {
+  logisticaCompraIniciaTransito(logisticBuyModel:logisticaCompraModelo,compras_vinculadas:any,transito_anexos:any): Observable<any> {
     let data = {
+      "compras_vinculadas":compras_vinculadas,
       "compra_relacionada_token": logisticBuyModel.compra_relacionada_token,
       "estado_alcanzado": logisticBuyModel.estado_alcanzado,
       "fecha_real_salida": logisticBuyModel.fecha_real_salida,
@@ -158,13 +159,20 @@ export class LogisticaService {
 
     const formLogistica = new FormData();
     formLogistica.append("compra_relacionada_token", logisticBuyModel.compra_relacionada_token);
+
+    if (compras_vinculadas) {
+      compras_vinculadas.forEach((buy:any, cv:any) => {
+        formLogistica.append(`compras_vinculadas[${cv}][token_compras]`, buy.token_compras);
+      });
+    }
+
     formLogistica.append("estado_alcanzado", logisticBuyModel.estado_alcanzado);
     formLogistica.append("fecha_real_salida", logisticBuyModel.fecha_real_salida);
     formLogistica.append("tentativaLlegadaLugarDestino", logisticBuyModel.tentativaLlegadaLugarDestino);
     formLogistica.append("observaciones", logisticBuyModel.observaciones);
     formLogistica.append("transportes", JSON.stringify(logisticBuyModel.transportes));
-    for (var i = 0; i < transito_anexos.length; i++) {
-      formLogistica.append("transito_anexos[]", transito_anexos[i]);
+    for (var doc = 0; doc < transito_anexos.length; doc++) {
+      formLogistica.append("transito_anexos[]", transito_anexos[doc]);
     }
     return this._httpClient.post(this.url + 'egresos_logistica_compras_guardar_transito', formLogistica)
     .pipe(catchError(this.handlerError));

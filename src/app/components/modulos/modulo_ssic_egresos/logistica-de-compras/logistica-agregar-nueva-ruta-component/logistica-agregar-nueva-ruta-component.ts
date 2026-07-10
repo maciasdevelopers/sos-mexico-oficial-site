@@ -23,7 +23,7 @@ interface Hito {
 }
 
 @Component({
-  selector: 'logistica_compras_iniciar_transito_component',
+  selector: 'logistica_agregar_nueva_ruta',
   standalone: false,
   templateUrl: './logistica-agregar-nueva-ruta-component.html',
   styleUrls: [
@@ -197,7 +197,7 @@ export class LogisticaAgregarNuevaRutaComponent implements OnInit, OnDestroy{
   }
 
   verfInfoCompra() {
-    this.subs.add(
+    /*this.subs.add(
       this.logisticaService.logisticaCompraDesglosePartidas(this.logisticBuyModel.compra_relacionada_token).subscribe(response => {
         if (response.status === 'success') {
           this.detalleCompra = response.compra;
@@ -224,7 +224,7 @@ export class LogisticaAgregarNuevaRutaComponent implements OnInit, OnDestroy{
           this.cd.detectChanges();
         }
       })
-    );
+    );*/
   }
 
   public onHitoChange(etapa_seleccionada: string): void {
@@ -685,7 +685,7 @@ export class LogisticaAgregarNuevaRutaComponent implements OnInit, OnDestroy{
     }).then((result) => {
       if (result.isConfirmed) {
         this.view_form_inicio_logistica = false;
-        this.logisticaService.logisticaCompraIniciaTransito(this.logisticBuyModel,this.anexosTransitoDocs).subscribe({
+        this.logisticaService.logisticaCompraIniciaTransito(this.logisticBuyModel,[],this.anexosTransitoDocs).subscribe({
           next: (response) => {    
             let translate_response = this.translate.instant(response.message);        
             if (response.status === 'success') {

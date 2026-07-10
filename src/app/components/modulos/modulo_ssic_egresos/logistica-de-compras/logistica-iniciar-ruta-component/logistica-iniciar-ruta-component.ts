@@ -8,7 +8,7 @@ import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { logisticaCompraModelo } from '../../../../../modelos/logistica/logisticaCompraModelo';
 import Swal from 'sweetalert2';
 import { NgxFileDropEntry, FileSystemFileEntry } from 'ngx-file-drop';
-import { ConnectableObservable, Subscription } from 'rxjs';
+import { ConnectableObservable, Subject, Subscription, takeUntil } from 'rxjs';
 import { MessageService } from 'primeng/api';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CountryISO } from 'ngx-material-intl-tel-input';
@@ -23,7 +23,7 @@ interface Hito {
 }
 
 @Component({
-  selector: 'logistica_compras_iniciar_transito_component',
+  selector: 'logistica_compras_iniciar_ruta',
   standalone: false,
   templateUrl: './logistica-iniciar-ruta-component.html',
   styleUrls: [
@@ -55,7 +55,12 @@ interface Hito {
   ]
 })
 export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
-  listaCFDICartaPorteUUID: any = [];
+  arrayComprasGeneral:any = [];
+  compras_seleccionadas: string[] = [];
+  compras_tokens:any = [];
+  loading = false;
+
+  listaCFDICartaPorteUUID:any = [];
   //monedas
   catalogo_monedas_api: any = [];
   // Variables de control de la vista (similares a tu entorno actual)
@@ -63,6 +68,7 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
   public esSalidaInicial: boolean = true;
   //Subscription
   private subs: Subscription = new Subscription();
+  private destruir$ = new Subject<void>();
   //modelo de datos
   public logisticBuyModel:logisticaCompraModelo;
   //compras
@@ -149,7 +155,7 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
     this.logisticBuyModel = new logisticaCompraModelo('','','','','',this.listaTransportes);
   }
 
-  @Input() set tokenCompra(value: string) {
+  @Input() set transito_orden(value: string) {
     if (value) {
       this.logisticBuyModel.compra_relacionada_token = value;
       this.monedasCatalogoApi();
@@ -198,33 +204,64 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
 
   verfInfoCompra() {
     this.subs.add(
-      this.logisticaService.logisticaCompraDesglosePartidas(this.logisticBuyModel.compra_relacionada_token).subscribe(response => {
-        if (response.status === 'success') {
-          this.detalleCompra = response.compra;
-          this.listado_original_articulos = [];
-          this.listado_articulos_procesos = [];
-          this.unidadesAnterioresReferencia = [];
-          response.compra.forEach((buy: any) => {
-            this.compra_fecha_tentativa_salida = buy.fecha_tentativa_salida;
-            this.direccionDestinoMisAlmacenes = buy.recepcion_estab_direccion;
-            this.listado_original_articulos = buy.compra_partidas;
-            this.listado_articulos_procesos = buy.compra_partidas;
-
-            if (this.logisticBuyModel.transportes && this.logisticBuyModel.transportes[0]) {
-              this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(this.listado_original_articulos));
-
-              // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y GS1 de la unidad 1:
-              this.logisticBuyModel.transportes[0].articulos.forEach((art: any) => {
-                art.new_sku = '';
-                art.new_tipo_llave_gs1 = '';
-                art.new_codigo_gs1 = '';
-              });
-            }
-          });
-          this.cd.detectChanges();
+      this.logisticaService.logisticaComprasLista('all_partidas','','').pipe(takeUntil(this.destruir$)).subscribe({
+        next: (response) => {
+          this.loading = false;
+          if (response.status === 'success') {
+            this.arrayComprasGeneral = response.compras;
+            this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+          } else {
+            this.arrayComprasGeneral = []; // O manejar mensaje de "sin datos"
+          }
+        },
+        error: (err) => {
+          this.loading = false;
+          console.error('Error al cargar compras:', err);
+          this.arrayComprasGeneral = [];
         }
       })
     );
+  }
+
+  descargarInfoComprasSeleccionadas() {
+    this.logisticBuyModel.transportes.forEach((transp:any) => {
+      transp.articulos = [];
+    });
+
+    this.compras_tokens = this.compras_seleccionadas.map(token => ({token_compras: token}));
+    console.log(this.compras_tokens);
+    console.log(this.compras_tokens);
+    if (this.compras_tokens.length > 0) {
+      this.subs.add(
+        this.logisticaService.logisticaCompraDesglosePartidas(this.compras_tokens).subscribe(response => {//tokensFormateados
+          if (response.status === 'success') {
+            this.detalleCompra = response.compra;
+            this.listado_original_articulos = [];
+            this.listado_articulos_procesos = [];
+            this.unidadesAnterioresReferencia = [];
+            response.compra.forEach((buy: any) => {
+              this.compra_fecha_tentativa_salida = buy.fecha_tentativa_salida;
+              this.direccionDestinoMisAlmacenes = buy.recepcion_estab_direccion;
+              console.log(buy.compra_partidas);
+              this.listado_original_articulos = buy.compra_partidas;
+              this.listado_articulos_procesos = buy.compra_partidas;
+  
+              if (this.logisticBuyModel.transportes && this.logisticBuyModel.transportes[0]) {
+                this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(this.listado_original_articulos));
+  
+                // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y GS1 de la unidad 1:
+                this.logisticBuyModel.transportes[0].articulos.forEach((art: any) => {
+                  art.new_sku = '';
+                  art.new_tipo_llave_gs1 = '';
+                  art.new_codigo_gs1 = '';
+                });
+              }
+            });
+            this.cd.detectChanges();
+          }
+        })
+      );
+    }
   }
 
   public onHitoChange(etapa_seleccionada: string): void {
@@ -684,8 +721,8 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.view_form_inicio_logistica = false;
-        this.logisticaService.logisticaCompraIniciaTransito(this.logisticBuyModel,this.anexosTransitoDocs).subscribe({
+        //this.view_form_inicio_logistica = false;
+        this.logisticaService.logisticaCompraIniciaTransito(this.logisticBuyModel,this.compras_tokens,this.anexosTransitoDocs).subscribe({
           next: (response) => {    
             let translate_response = this.translate.instant(response.message);        
             if (response.status === 'success') {

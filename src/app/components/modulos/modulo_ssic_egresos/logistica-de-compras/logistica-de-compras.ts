@@ -51,18 +51,13 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
   indicadorTrasitosIniciados:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoTrasitosIniciados: Date[] | undefined;
 
-  searchComprasGeneral:any = [];
-  arrayComprasGeneral:any = [];
-  indicadorComprasGeneral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
-  rangoPeriodoCompras: Date[] | undefined;
-
   loading = false;
   private destruir$ = new Subject<void>();
   //informacion desglose de compra
-  public ver_compra_inicio_logistica_transito:boolean = false;
   public ver_compra_continuar_ruta_bifurcada: boolean = false;
   public ver_compra_registra_llegada_fecha:boolean = false;
   public ver_compra_autoriza_llegada:boolean = false;
+  public orden_iniciar_transito:string = "desactivada";
   public desglose_compra_token:string = "";
   public desglose_compra_folio:string = "";
 
@@ -79,10 +74,10 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.lista_general_compras('hoy');
+    this.lista_trasitos_iniciados('hoy');
     this.getRespuestaRegistroBuy();
 
-    this.searchComprasGeneral = ['folio_compra','fecha_contabilizacion','proveedor_folio','proveedor_nombre','proveedor_nombre_comercial','compra_a_credito',
+    this.searchTrasitosIniciados = ['folio_compra','fecha_contabilizacion','proveedor_folio','proveedor_nombre','proveedor_nombre_comercial','compra_a_credito',
       'fecha_vencimiento','compra_moneda','compra_subtotal','compra_descuento','compra_retenciones','compra_traslados','importe_total_compra','aplica_recepcion_facturas',
       'recibeFactura','cfdi_comprobante_version','cfdi_comprobante_serie','cfdi_comprobante_folio','cfdi_comprobante_fecha','cfdi_comprobante_forma_de_pago','cfdi_comprobante_metodo_de_pago',
       'cfdi_comprobante_subtotal','cfdi_comprobante_moneda','cfdi_comprobante_tipo_de_cambio','cfdi_comprobante_total','cfdi_comprobante_confirmacion','cfdi_comprobante_tipo_de_comprobante',
@@ -95,7 +90,7 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
     this.relInterna.mensajeCompraRegistro$.subscribe(
       (mensaje:any) => {
         if (mensaje == "nuevo_registro") {
-          this.lista_general_compras('hoy');
+          this.lista_trasitos_iniciados('hoy');
         }
       }
     );
@@ -159,70 +154,8 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
     this.arrayTrasitosIniciados = [];
   }
 
-  cargar_lista_compras() {
-    this.lista_general_compras(this.indicadorComprasGeneral);
-  }
-
-  lista_general_compras(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
-    this.indicadorComprasGeneral = filtro;
-    let periodo_inicio = '';
-    let periodo_fin = '';
-    this.loading = true;
-    
-    if (filtro == 'otras_fechas') {
-      var buy_otras_fechas = document.getElementById("buy_otras_fechas");
-      if (this.rangoPeriodoCompras && this.rangoPeriodoCompras.length === 2) {
-        const dateInicio = this.rangoPeriodoCompras[0];
-        const dateFin = this.rangoPeriodoCompras[1];
-        if (dateInicio && dateFin) {
-          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
-          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
-          if (validacionInicio && validacionFin) {
-            periodo_inicio = dateInicio.toISOString().split('T')[0];
-            periodo_fin = dateFin.toISOString().split('T')[0];
-            this.validator.correctoInputRow(buy_otras_fechas);
-          } else {
-            this.validator.errorInputRow(buy_otras_fechas);
-            return;
-          }
-        } else {
-          this.validator.errorInputRow(buy_otras_fechas);
-          return;
-        }
-      } else {
-        this.validator.errorInputRow(buy_otras_fechas);
-        return;
-      }
-    }
- 
-    this.logisticServ.logisticaComprasLista(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
-      next: (response) => this.procesarComprasRespuesta(response),
-      error: (err) => this.manejarComprasError(err)
-    });
-  }
-
-  private procesarComprasRespuesta(response: any) {
-    this.loading = false;
-    if (response.status === 'success') {
-      this.arrayComprasGeneral = response.compras;
-      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
-    } else {
-      this.arrayComprasGeneral = []; // O manejar mensaje de "sin datos"
-    }
-  }
-
-  private manejarComprasError(error: any) {
-    this.loading = false;
-    console.error('Error al cargar compras:', error);
-    this.arrayComprasGeneral = [];
-  }
-
-  showCompraWindowIniciaTransito(compra:any) {
-    //compra.token_compras,compra.folio_compra
-    this.ver_compra_inicio_logistica_transito = true;
-    this.desglose_compra_token = compra.token_compras;
-    this.desglose_compra_folio = compra.folio_compra;
-    //this.relInterna.mensajeComprasDesglose("ver_desglose_compra",token_compras);
+  showCompraWindowIniciaTransito() {
+    this.orden_iniciar_transito = this.orden_iniciar_transito == "desactivada" ? "activada" : "desactivada";
   }
   
   showWindowContinuarRutaBifurcada(compra: any) {

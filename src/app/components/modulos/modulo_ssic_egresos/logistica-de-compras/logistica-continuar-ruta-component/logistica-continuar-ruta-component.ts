@@ -24,7 +24,7 @@ interface Hito {
 }
 
 @Component({
-  selector: 'logistica_compras_continuar_ruta_component',
+  selector: 'logistica_continuar_ruta',
   standalone: false,
   templateUrl: './logistica-continuar-ruta-component.html',
   styleUrls: [
@@ -190,7 +190,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   }
 
   verfInfoCompra() {
-    forkJoin({
+    /*forkJoin({
       compra_generales: this.logisticaService.logisticaCompraDesglosePartidas(this.logisticBuyModel.compra_relacionada_token),
       ubicaciones_sin_entrega: this.logisticaService.obtenerUbicacionesSinEntrega(this.logisticBuyModel.compra_relacionada_token)
     }).subscribe({
@@ -211,7 +211,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
       error: (err) => {
         console.error("Fallo en la comunicación con el servidor contable", err);
       },
-    });
+    });*/
   }
 
   continuarRuta(lUbi:any) {

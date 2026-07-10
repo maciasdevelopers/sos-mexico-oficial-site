@@ -10,7 +10,7 @@ import Swal from 'sweetalert2';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 
 @Component({
-  selector: 'logistica_compras_autoriza_llegada_component',
+  selector: 'logistica_autoriza_llegada',
   standalone: false,
   templateUrl: './logistica-autoriza-llegada-component.html',
   styleUrls: [

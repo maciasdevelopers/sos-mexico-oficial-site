@@ -7,288 +7,128 @@
         <div id="listaProveedores" class="lista-div lista-divNoFlex">
           <h4 class="col-12">Logistica de compras</h4>
 
-          <p-table #gralBuyList [value]="arrayTrasitosIniciados" [globalFilterFields]="searchComprasGeneral" showGridlines [resizableColumns]="true" 
-            [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
-            <ng-template #caption>
-              <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_trasitos_iniciados('hoy');">
-                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
-                </a>
-                <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_trasitos_iniciados('esta_semana');">
-                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
-                </a>
-                <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_trasitos_iniciados('este_mes');">
-                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
-                </a>
-                <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_trasitos_iniciados('mes_anterior');">
-                  <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
-                </a>
-                <a id="menuDropBuyRangos" class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
-                  <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
-                </a>
-                <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropBuyRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
-                  <div class="col-12 input-group">
-                    <label for="transitos_otras_fechas" class="activeInput">Periodo de fechas</label>
-                    <p-datepicker id="transitos_otras_fechas" name="transitos_otras_fechas" [(ngModel)]="rangoTrasitosIniciados" appendTo="body" dateFormat="dd/mm/yy" 
-                      placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_trasitos_iniciados('otras_fechas');" />
-                  </div>
-                </div>
-                <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_trasitos_iniciados('all_partidas');">
-                  <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
-                </a>
-                <p-iconfield iconPosition="left" class="ml-auto">
-                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                  <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
-                </p-iconfield>
-              </div>
-            </ng-template>
-            <ng-template #header>
-              <tr>
-                <th class="ultimo"></th>
-                <th pResizableColumn pSortableColumn="folio_seguimiento_transito">folio de compra&nbsp;<p-sortIcon field="folio_seguimiento_transito" /></th>
-                <th pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
-                <th class="ultimo"></th>
-                <th class="ultimo"></th>
-
-                <th pResizableColumn pSortableColumn="articulos_en_espera">Art&iacute;culos en espera&nbsp;<p-sortIcon field="articulos_en_espera" /></th>
-                <th pResizableColumn pSortableColumn="articulos_en_transito">Art&iacute;culos en tr&aacute;nsito&nbsp;<p-sortIcon field="articulos_en_transito" /></th>
-                <th pResizableColumn pSortableColumn="articulos_entregados">Art&iacute;culos entregados&nbsp;<p-sortIcon field="articulos_entregados" /></th>
-                <th pResizableColumn pSortableColumn="transitos_sin_fecha_llegada" class="ultimo"><p-sortIcon field="transitos_sin_fecha_llegada" /></th>
-                <th pResizableColumn pSortableColumn="transitos_llegada_sin_auth" class="ultimo"><p-sortIcon field="transitos_llegada_sin_auth" /></th>
-              </tr>
-            </ng-template>
-            <ng-template #body let-cBuy>
-              <tr>
-                <td class="ultimo">
-                  <div class="flex flex-column gap-1" style="min-width: 100px;">
-                    <p-progressbar [value]="cBuy.avance_entrega" [showValue]="true" unit="%" [style]="{ height: '18px', 'font-size': '11px', 'border-radius': '4px' }" />
-                  </div>
-                </td>
-                <td>{{cBuy.folio_seguimiento_transito}}</td>
-                <td>{{cBuy.fecha_contabilizacion}}</td>
-                <td class="ultimo">
-                  @if (!cBuy.habilita_reg_new_salidas) {
-                    <a class="btn btn_extend bg-blue-600 disabled" disabled>
-                      <i class="fa-solid fa-truck-ramp-box"></i>&nbsp;Liberar para tr&aacute;nsito
-                    </a>
-                  } @else {
-                    <a class="btn btn_extend bg-blue-600" (click)="showCompraWindowIniciaTransito(cBuy);">
-                      <i class="fa-solid fa-truck-ramp-box"></i>&nbsp;Liberar para tr&aacute;nsito
-                    </a>
-                  }
-                </td>
-                <td class="ultimo">
-                  @if (!cBuy.habiltar_continua_rutas) {
-                    <a class="btn btn_extend bg-blue-600 disabled" disabled>
-                      <i class="fa-solid fa-route"></i>&nbsp;Continuar Rutas
-                    </a>
-                  } @else {
-                    <a class="btn btn_extend bg-blue-600" (click)="showWindowContinuarRutaBifurcada(cBuy);">
-                      <i class="fa-solid fa-route"></i>&nbsp;Continuar Ruta
-                    </a>
-                  }
-                </td>
-                <td [ngClass]="cBuy.clase_espera" class="text-center transition-colors">{{cBuy.articulos_en_espera}}</td>
-                <td [ngClass]="cBuy.clase_transito" class="text-center transition-colors">{{cBuy.articulos_en_transito}}</td>
-                <td [ngClass]="cBuy.clase_entregados" class="text-center transition-colors">{{cBuy.articulos_entregados}}</td>
-                <td>
-                  @if (cBuy.transitos_sin_fecha_llegada == 0) {
-                    <a class="btn btn_extend bg-blue-600 disabled position-relative" disabled style="display: inline-flex;align-items: center;justify-content: center;">
-                      <i class="fa-solid fa-calendar-check"></i>&nbsp;Registrar arribo
-                      <span class="badge_list">{{cBuy.transitos_sin_fecha_llegada}}</span>
-                    </a>
-                  } @else {
-                    <a class="btn btn_extend bg-blue-600 position-relative" style="display: inline-flex;align-items: center;justify-content: center;" (click)="showCompraWindowRegistraFechaLlegada(cBuy);">
-                      <i class="fa-solid fa-calendar-check"></i>&nbsp;Registrar arribo
-                      <span class="badge_list">{{cBuy.transitos_sin_fecha_llegada}}</span>
-                    </a>
-                  }
-                </td>
-                <td>
-                  @if (cBuy.transitos_llegada_sin_auth == 0) {
-                    <a class="btn btn_extend bg-blue-600 disabled position-relative" disabled style="display: inline-flex;align-items: center;justify-content: center;">
-                      <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar arribo
-                      <span class="badge_list">{{cBuy.transitos_llegada_sin_auth}}</span>
-                    </a>
-                  } @else {
-                    <a class="btn btn_extend bg-blue-600 position-relative" style="display: inline-flex;align-items: center;justify-content: center;" (click)="showCompraWindowIniciaLlegadaAutorizar(cBuy);">
-                      <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar arribo
-                      <span class="badge_list">{{cBuy.transitos_llegada_sin_auth}}</span>
-                    </a>
-                  }
-                </td>
-              </tr>
-            </ng-template>
-            <ng-template pTemplate="emptymessage">
-              <tr>
-                <td colspan="19" class="text-center py-4">
-                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                    {{'no_rows' | translate}}
-                  </p>
-                </td>
-              </tr>
-            </ng-template>
-          </p-table>
-
-          <!--<p-table #gralBuyList [value]="arrayComprasGeneral" [globalFilterFields]="searchComprasGeneral" showGridlines [resizableColumns]="true" 
-            [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
-            <ng-template #caption>
-              <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_general_compras('hoy');">
-                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
-                </a>
-                <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_general_compras('esta_semana');">
-                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
-                </a>
-                <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_general_compras('este_mes');">
-                  <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
-                </a>
-                <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_general_compras('mes_anterior');">
-                  <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
-                </a>
-                <a id="menuDropBuyRangos" class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
-                  <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
-                </a>
-                <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropBuyRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
-                  <div class="col-12 input-group">
-                    <label for="buy_otras_fechas" class="activeInput">Periodo de fechas</label>
-                    <p-datepicker id="buy_otras_fechas" name="buy_otras_fechas" [(ngModel)]="rangoPeriodoCompras" appendTo="body" dateFormat="dd/mm/yy" 
-                      placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_general_compras('otras_fechas');" />
-                  </div>
-                </div>
-                <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_general_compras('all_partidas');">
-                  <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
-                </a>
-                <p-iconfield iconPosition="left" class="ml-auto">
-                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                  <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
-                </p-iconfield>
-              </div>
-            </ng-template>
-            <ng-template #header>
-              <tr>
-                <th rowspan="2" class="ultimo"></th>
-                <th rowspan="2" pResizableColumn pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
-                <th rowspan="2" class="ultimo"></th>
-                <th rowspan="2" class="ultimo"></th>
-                <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
-                <th colspan="3" pResizableColumn>{{'prov' | translate}}</th>
-                <th colspan="2">Facturas (CFDI)</th>
-                <th colspan="5"><i class="fa-solid fa-dolly"></i>&nbsp;Logistica para recepci&oacute;n</th>
-                <th colspan="5"><i class="fa-solid fa-dolly"></i>&nbsp;Orden de recepci&oacute;n</th>
-              </tr>
-              <tr>
-                <th pResizableColumn pSortableColumn="proveedor_folio">folio&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
-                <th pResizableColumn pSortableColumn="proveedor_nombre">{{'prov' | translate}}&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
-                <th pResizableColumn pSortableColumn="proveedor_nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
-                <!-_-facturas CFDI-_->
-                <th pSortableColumn="aplica_recepcion_facturas">Aplica recepci&oacute;n de facturas&nbsp;<p-sortIcon field="aplica_recepcion_facturas" /></th>
-                <th pSortableColumn="recibeFactura">recibi&oacute; Factura&nbsp;<p-sortIcon field="recibeFactura" /></th>
-                <!-_-ordenes de recepción-_->
-                <th pResizableColumn pSortableColumn="articulos_en_espera">Art&iacute;culos en espera&nbsp;<p-sortIcon field="articulos_en_espera" /></th>
-                <th pResizableColumn pSortableColumn="articulos_en_transito">Art&iacute;culos en tr&aacute;nsito&nbsp;<p-sortIcon field="articulos_en_transito" /></th>
-                <th pResizableColumn pSortableColumn="articulos_entregados">Art&iacute;culos entregados&nbsp;<p-sortIcon field="articulos_entregados" /></th>
-                <th pResizableColumn pSortableColumn="transitos_sin_fecha_llegada" class="ultimo"><p-sortIcon field="transitos_sin_fecha_llegada" /></th>
-                <th pResizableColumn pSortableColumn="transitos_llegada_sin_auth" class="ultimo"><p-sortIcon field="transitos_llegada_sin_auth" /></th>
-                <!-_-ordenes de recepción-_->
-                <th rowspan="2" class="ultimo"></th>
-                <th pResizableColumn pSortableColumn="articulos_recibidos">articulos recibidos&nbsp;<p-sortIcon field="articulos_recibidos" /></th>
-                <th pResizableColumn pSortableColumn="lugarRecepcionTipo">lugar de recepci&oacute;n&nbsp;<p-sortIcon field="lugarRecepcionTipo" /></th>
-                <th pResizableColumn pSortableColumn="fecha_tentativa_recepcion">Fecha tentativa de recepci&oacute;n&nbsp;<p-sortIcon field="fecha_tentativa_recepcion" /></th>
-                <th pResizableColumn pSortableColumn="fecha_real_recepcion">Fecha real de recepci&oacute;n&nbsp;<p-sortIcon field="fecha_real_recepcion" /></th>
-              </tr>
-            </ng-template>
-            <ng-template #body let-cBuy>
-              <tr>
-                <td class="ultimo">
-                  <div class="flex flex-column gap-1" style="min-width: 100px;">
-                    <p-progressbar [value]="cBuy.avance_entrega" [showValue]="true" unit="%" [style]="{ height: '18px', 'font-size': '11px', 'border-radius': '4px' }" />
-                  </div>
-                </td>
-                <td>{{cBuy.folio_compra}}</td>
-                <td class="ultimo">
-                  @if (!cBuy.habilita_reg_new_salidas) {
-                    <a class="btn btn_extend bg-blue-600 disabled" disabled>
-                      <i class="fa-solid fa-truck-ramp-box"></i>&nbsp;Liberar para tr&aacute;nsito
-                    </a>
-                  } @else {
-                    <a class="btn btn_extend bg-blue-600" (click)="showCompraWindowIniciaTransito(cBuy);">
-                      <i class="fa-solid fa-truck-ramp-box"></i>&nbsp;Liberar para tr&aacute;nsito
-                    </a>
-                  }
-                </td>
-                <td class="ultimo">
-                  @if (!cBuy.habiltar_continua_rutas) {
-                    <a class="btn btn_extend bg-blue-600 disabled" disabled>
-                      <i class="fa-solid fa-route"></i>&nbsp;Continuar Rutas
-                    </a>
-                  } @else {
-                    <a class="btn btn_extend bg-blue-600" (click)="showWindowContinuarRutaBifurcada(cBuy);">
-                      <i class="fa-solid fa-route"></i>&nbsp;Continuar Ruta
-                    </a>
-                  }
-                </td>
-                <td>{{cBuy.fecha_contabilizacion}}</td>
-                <td>{{cBuy.proveedor_folio}}</td>
-                <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre}}</td>
-                <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre_comercial}}</td>
-                <!-_-facturas CFDI-_->
-                <td>{{cBuy.aplica_recepcion_facturas}}</td>
-                <td>{{cBuy.recibeFactura === true ? 'Antes' : 'Despues'}}</td>
-                <!-_-ordenes de recepción-_->
-                <td [ngClass]="cBuy.clase_espera" class="text-center transition-colors">{{cBuy.articulos_en_espera}}</td>
-                <td [ngClass]="cBuy.clase_transito" class="text-center transition-colors">{{cBuy.articulos_en_transito}}</td>
-                <td [ngClass]="cBuy.clase_entregados" class="text-center transition-colors">{{cBuy.articulos_entregados}}</td>
-                <td>
-                  @if (cBuy.transitos_sin_fecha_llegada == 0) {
-                    <a class="btn btn_extend bg-blue-600 disabled position-relative" disabled style="display: inline-flex;align-items: center;justify-content: center;">
-                      <i class="fa-solid fa-calendar-check"></i>&nbsp;Registrar arribo
-                      <span class="badge_list">{{cBuy.transitos_sin_fecha_llegada}}</span>
-                    </a>
-                  } @else {
-                    <a class="btn btn_extend bg-blue-600 position-relative" style="display: inline-flex;align-items: center;justify-content: center;" (click)="showCompraWindowRegistraFechaLlegada(cBuy);">
-                      <i class="fa-solid fa-calendar-check"></i>&nbsp;Registrar arribo
-                      <span class="badge_list">{{cBuy.transitos_sin_fecha_llegada}}</span>
-                    </a>
-                  }
-                </td>
-                <td>
-                  @if (cBuy.transitos_llegada_sin_auth == 0) {
-                    <a class="btn btn_extend bg-blue-600 disabled position-relative" disabled style="display: inline-flex;align-items: center;justify-content: center;">
-                      <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar arribo
-                      <span class="badge_list">{{cBuy.transitos_llegada_sin_auth}}</span>
-                    </a>
-                  } @else {
-                    <a class="btn btn_extend bg-blue-600 position-relative" style="display: inline-flex;align-items: center;justify-content: center;" (click)="showCompraWindowIniciaLlegadaAutorizar(cBuy);">
-                      <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar arribo
-                      <span class="badge_list">{{cBuy.transitos_llegada_sin_auth}}</span>
-                    </a>
-                  }
-                </td>
-                <!-_-ordenes de recepción-_->
-                <td class="ultimo">
-                  <div class="flex flex-column gap-1" style="min-width: 100px;">
-                    <p-progressbar [value]="cBuy.avance_recepcion" [showValue]="true" unit="%" [style]="{ height: '18px', 'font-size': '11px', 'border-radius': '4px' }" />
-                  </div>
-                </td>
-                <td [ngClass]="cBuy.clase_recibidos" class="text-center transition-colors">{{cBuy.articulos_recibidos}}</td>
-                <td>{{cBuy.lugarRecepcionTipo == 'N/A' ? cBuy.lugarRecepcionTipo : cBuy.lugarRecepcionTipo+" "+cBuy.recepcion_estab_direccion}}</td>
-                <td>{{cBuy.fecha_tentativa_recepcion}}</td>
-                <td>{{cBuy.fecha_real_recepcion}}</td>
-              </tr>
-            </ng-template>
-            <ng-template pTemplate="emptymessage">
-              <tr>
-                <td colspan="19" class="text-center py-4">
-                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                    {{'no_rows' | translate}}
-                  </p>
-                </td>
-              </tr>
-            </ng-template>
-          </p-table>-->
+          <p-tabs value="0">
+            <p-tablist>
+              <p-tab value="0">Registro general de salidas</p-tab>
+              <p-tab value="1" (click)="showCompraWindowIniciaTransito();">Liberar para tr&aacute;nsito</p-tab>
+            </p-tablist>
+            <p-tabpanels>
+              <p-tabpanel value="0">
+                <p-table #gralBuyList [value]="arrayTrasitosIniciados" [globalFilterFields]="searchTrasitosIniciados" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+                  <ng-template #caption>
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_trasitos_iniciados('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_trasitos_iniciados('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_trasitos_iniciados('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_trasitos_iniciados('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropBuyRangos" class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropBuyRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="transitos_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="transitos_otras_fechas" name="transitos_otras_fechas" [(ngModel)]="rangoTrasitosIniciados" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_trasitos_iniciados('otras_fechas');" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_trasitos_iniciados('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th class="ultimo"></th>
+                      <th class="ultimo"></th>
+                      <th pResizableColumn pSortableColumn="folio_seguimiento_transito">folio de compra&nbsp;<p-sortIcon field="folio_seguimiento_transito" /></th>
+                      <th pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
+                      <th pResizableColumn pSortableColumn="articulos_en_espera">Art&iacute;culos en espera&nbsp;<p-sortIcon field="articulos_en_espera" /></th>
+                      <th pResizableColumn pSortableColumn="articulos_en_transito">Art&iacute;culos en tr&aacute;nsito&nbsp;<p-sortIcon field="articulos_en_transito" /></th>
+                      <th pResizableColumn pSortableColumn="articulos_entregados">Art&iacute;culos entregados&nbsp;<p-sortIcon field="articulos_entregados" /></th>
+                      <th pResizableColumn pSortableColumn="transitos_sin_fecha_llegada" class="ultimo"><p-sortIcon field="transitos_sin_fecha_llegada" /></th>
+                      <th pResizableColumn pSortableColumn="transitos_llegada_sin_auth" class="ultimo"><p-sortIcon field="transitos_llegada_sin_auth" /></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-cBuy>
+                    <tr>
+                      <td class="ultimo">
+                        <div class="flex flex-column gap-1" style="min-width: 100px;">
+                          <p-progressbar [value]="cBuy.avance_entrega" [showValue]="true" unit="%" [style]="{ height: '18px', 'font-size': '11px', 'border-radius': '4px' }" />
+                        </div>
+                      </td>
+                      <td class="ultimo">
+                        @if (!cBuy.habiltar_continua_rutas) {
+                          <a class="btn btn_extend bg-blue-600 disabled" disabled>
+                            <i class="fa-solid fa-route"></i>&nbsp;Continuar Ruta
+                          </a>
+                        } @else {
+                          <a class="btn btn_extend bg-blue-600" (click)="showWindowContinuarRutaBifurcada(cBuy);">
+                            <i class="fa-solid fa-route"></i>&nbsp;Continuar Ruta
+                          </a>
+                        }
+                      </td>
+                      <td>{{cBuy.folio_seguimiento_transito}}</td>
+                      <td>{{cBuy.fecha_contabilizacion}}</td>
+                      <td [ngClass]="cBuy.clase_espera" class="text-center transition-colors">{{cBuy.articulos_en_espera}}</td>
+                      <td [ngClass]="cBuy.clase_transito" class="text-center transition-colors">{{cBuy.articulos_en_transito}}</td>
+                      <td [ngClass]="cBuy.clase_entregados" class="text-center transition-colors">{{cBuy.articulos_entregados}}</td>
+                      <td>
+                        @if (cBuy.transitos_sin_fecha_llegada == 0) {
+                          <a class="btn btn_extend bg-blue-600 disabled position-relative" disabled style="display: inline-flex;align-items: center;justify-content: center;">
+                            <i class="fa-solid fa-calendar-check"></i>&nbsp;Registrar arribo
+                            <span class="badge_list">{{cBuy.transitos_sin_fecha_llegada}}</span>
+                          </a>
+                        } @else {
+                          <a class="btn btn_extend bg-blue-600 position-relative" style="display: inline-flex;align-items: center;justify-content: center;" (click)="showCompraWindowRegistraFechaLlegada(cBuy);">
+                            <i class="fa-solid fa-calendar-check"></i>&nbsp;Registrar arribo
+                            <span class="badge_list">{{cBuy.transitos_sin_fecha_llegada}}</span>
+                          </a>
+                        }
+                      </td>
+                      <td>
+                        @if (cBuy.transitos_llegada_sin_auth == 0) {
+                          <a class="btn btn_extend bg-blue-600 disabled position-relative" disabled style="display: inline-flex;align-items: center;justify-content: center;">
+                            <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar arribo
+                            <span class="badge_list">{{cBuy.transitos_llegada_sin_auth}}</span>
+                          </a>
+                        } @else {
+                          <a class="btn btn_extend bg-blue-600 position-relative" style="display: inline-flex;align-items: center;justify-content: center;" (click)="showCompraWindowIniciaLlegadaAutorizar(cBuy);">
+                            <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar arribo
+                            <span class="badge_list">{{cBuy.transitos_llegada_sin_auth}}</span>
+                          </a>
+                        }
+                      </td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="19" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </p-tabpanel>
+              <p-tabpanel value="1">
+                <logistica_compras_iniciar_ruta [transito_orden]="orden_iniciar_transito"></logistica_compras_iniciar_ruta>
+              </p-tabpanel>
+            </p-tabpanels>
+          </p-tabs>
         </div>
       </div>
     </main>
@@ -297,18 +137,10 @@
 </div>
 
 <p-dialog 
-  [header]="'Logistica de compras (Liberar para tr&aacute;nsito) '+desglose_compra_folio" [(visible)]="ver_compra_inicio_logistica_transito" 
-  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true">
-  @if (ver_compra_inicio_logistica_transito) {
-    <logistica_compras_iniciar_transito_component [tokenCompra]="desglose_compra_token"></logistica_compras_iniciar_transito_component>
-  }
-</p-dialog>
-
-<p-dialog 
   [header]="'Logística de compras (Continuaci&oacute;n de Ruta / Transbordo) '+desglose_compra_folio" [(visible)]="ver_compra_continuar_ruta_bifurcada" 
   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [modal]="true" [style]="{ width: '55rem' }" [maximizable]="true">
   @if (ver_compra_continuar_ruta_bifurcada) {
-    <logistica_compras_continuar_ruta_component [tokenCompra]="desglose_compra_token"></logistica_compras_continuar_ruta_component>
+    <logistica_continuar_ruta [tokenCompra]="desglose_compra_token"></logistica_continuar_ruta>
   }
 </p-dialog>
 
@@ -316,7 +148,7 @@
   [header]="'Logistica de compras (Registrar arribo) '+desglose_compra_folio" [(visible)]="ver_compra_registra_llegada_fecha" 
   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true">
   @if (ver_compra_registra_llegada_fecha) {
-    <logistica_compras_registra_llegada_fecha_component [tokenCompra]="desglose_compra_token"></logistica_compras_registra_llegada_fecha_component>
+    <logistica_registra_llegada_fecha [tokenCompra]="desglose_compra_token"></logistica_registra_llegada_fecha>
   }
 </p-dialog>
 
@@ -324,6 +156,6 @@
   [header]="'Logistica de compras (Autorizar arribo) '+desglose_compra_folio" [(visible)]="ver_compra_autoriza_llegada" 
   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true">
   @if (ver_compra_autoriza_llegada) {
-    <logistica_compras_autoriza_llegada_component [tokenCompra]="desglose_compra_token"></logistica_compras_autoriza_llegada_component>
+    <logistica_autoriza_llegada [tokenCompra]="desglose_compra_token"></logistica_autoriza_llegada>
   }
 </p-dialog>

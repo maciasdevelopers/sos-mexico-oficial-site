@@ -1003,7 +1003,8 @@ label.swal2-input-label{
 .p-select-overlay,
 .p-autocomplete-overlay,
 .input-group p-select .p-overlay .p-select-overlay,
-.input-group p-multiselect .p-overlay .p-multiselect-overlay{
+.input-group p-multiselect .p-overlay .p-multiselect-overlay,
+.p-overlay-content .p-multiselect-overlay{
   background-color: white!important;
   box-shadow: 0 10px 15px rgba(92, 99, 105, .2)!important;
   border: none !important;
@@ -1013,6 +1014,7 @@ label.swal2-input-label{
 
 .p-select-overlay .p-inputtext,
 .input-group p-select .p-overlay .p-select-overlay .p-inputtext,
+.p-overlay-content .p-multiselect-overlay .p-inputtext,
 .input-group p-multiselect .p-overlay .p-multiselect-overlay .p-multiselect-header p-iconfield .p-inputtext{
   height: 30px;
   line-height: 30px;
@@ -1025,6 +1027,7 @@ label.swal2-input-label{
 .p-select-overlay .p-select-header,
 .input-group p-select .p-overlay .p-select-overlay .p-select-header,
 .input-group p-multiselect .p-overlay .p-select-overlay .p-select-header,
+.p-overlay-content .p-multiselect-overlay .p-multiselect-header,
 .input-group p-multiselect .p-overlay .p-multiselect-overlay .p-multiselect-header{
   padding: 0!important;
 }
@@ -1044,9 +1047,14 @@ p-checkbox input .p-checkbox-box{
   background: white!important;
 }
 
+.p-overlay-content .p-multiselect-overlay .p-multiselect-header p-checkbox.p-checkbox {
+	margin-right: 3px;
+}
+
 .p-select-overlay .p-select-header p-iconfield,
 .input-group p-select .p-overlay .p-select-overlay .p-select-header p-iconfield,
 .input-group p-multiselect .p-overlay .p-select-overlay .p-select-header p-iconfield,
+.p-overlay-content .p-multiselect-overlay .p-multiselect-header p-iconfield,
 .input-group p-multiselect .p-overlay .p-multiselect-overlay .p-multiselect-header p-iconfield{
   display: flex;
   justify-content: end;
@@ -1069,13 +1077,24 @@ p-checkbox input .p-checkbox-box{
 .p-select-option-selected,
 .p-multiselect-option-selected,
 .p-autocomplete-option:not(.p-autocomplete-option-selected):not(.p-disabled).p-focus{
-  background: #94FFDC!important;
-  /*color: white!important;*/
+  background: #2E7EFF!important;/*#94FFDC!important;*/
+  color: white!important;
 }
 /*.input-group p-select .p-overlay .p-select-overlay .p-select-header p-iconfield .p-inputicon,
 .input-group p-multiselect .p-overlay .p-select-overlay .p-select-header p-iconfield .p-inputicon{
   top: 30%!important;
 }*/
+
+.p-overlay-content .p-multiselect-overlay div.p-multiselect-list-container ul {
+	padding: 0;
+	margin-top: 5px;
+}
+
+.p-overlay-content .p-multiselect-overlay div.p-multiselect-list-container ul li {
+	display: flex;
+	justify-content: start;
+	padding-left: 5px;
+}
 
 .p-select-overlay div.p-select-list-container ul p-selectitem,
 .input-group p-select .p-overlay .p-select-overlay div.p-select-list-container ul p-selectitem,
@@ -1083,6 +1102,7 @@ p-checkbox input .p-checkbox-box{
 .p-select-overlay div.p-select-list-container ul li,
 .input-group p-select .p-overlay .p-select-overlay div.p-select-list-container ul li,
 .input-group p-multiselect .p-overlay .p-select-overlay div.p-select-list-container ul li,
+.p-overlay-content .p-multiselect-overlay div.p-multiselect-list-container ul li,
 .input-group p-multiselect .p-overlay .p-multiselect-overlay div.p-multiselect-list-container ul li{
   height: 20px!important;
 }

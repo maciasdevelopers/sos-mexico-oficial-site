@@ -14,7 +14,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CountryISO } from 'ngx-material-intl-tel-input';
 
 @Component({
-  selector: 'logistica_compras_iniciar_transito_component',
+  selector: 'logistica_compras_iniciar_tran_sito',
   standalone: false,
   templateUrl: './logistica-iniciar-transito-component.html',
   styleUrls: [
@@ -102,7 +102,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
 
   verfInfoCompra() {
     this.subs.add(
-      this.logisticServ.logisticaCompraDesglosePartidas(this.logisticBuyModel.compra_relacionada_token).subscribe(response => {
+      this.logisticServ.logistica_CompraDesglosePartidas(this.logisticBuyModel.compra_relacionada_token).subscribe(response => {
         if (response.status === 'success') {
           this.detalleCompra = response.compra;
           this.listado_articulos = [];
