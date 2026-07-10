@@ -51,8 +51,9 @@ export class LogisticaService {
     .pipe(catchError(this.handlerError));
   }
 
-  logisticaCompraArribosSinFechaRegistrada(token_compras:string): Observable<any> {
-    let data = {"token_compras":token_compras};
+  logisticaCompraArribosSinFechaRegistrada(logistica_seguimiento_token:string): Observable<any> {
+    let data = {"logistica_seguimiento_token":logistica_seguimiento_token};
+    console.log(data)
     return this._httpClient.post(this.url + 'egresos_logistica_compras_arribos_sin_fecha_registrada', data)
     .pipe(catchError(this.handlerError));
   }

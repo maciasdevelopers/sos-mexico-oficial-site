@@ -42,7 +42,7 @@ import { NgxFileDropEntry } from 'ngx-file-drop';
   ]
 })
 export class LogisticaRegistraLlegadaFechaComponent implements OnInit, OnDestroy{
-  public compra_relacionada_token:string = "";
+  public logistica_seguimiento_token:string = "";
   listado_hitos: any = [];
   public anexosTransitoFiles: NgxFileDropEntry[] = [];
   public anexosTransitoDocs: any[] = [];
@@ -64,16 +64,16 @@ export class LogisticaRegistraLlegadaFechaComponent implements OnInit, OnDestroy
   ngOnInit(): void {
   }
 
-  @Input() set tokenCompra(value: string) {
+  @Input() set seguimiento_token(value: string) {
     if (value) {
-      this.compra_relacionada_token = value;
+      this.logistica_seguimiento_token = value;
       this.verfInfoCompra();
     }
   }
 
   verfInfoCompra() {
     this.subs.add(
-      this.logisticaService.logisticaCompraArribosSinFechaRegistrada(this.compra_relacionada_token).subscribe(response => {
+      this.logisticaService.logisticaCompraArribosSinFechaRegistrada(this.logistica_seguimiento_token).subscribe(response => {
         if (response.status === 'success') {
           this.listado_hitos = response.hitosRegistrados;
           this.cd.detectChanges();
@@ -207,7 +207,7 @@ export class LogisticaRegistraLlegadaFechaComponent implements OnInit, OnDestroy
     }).then((result) => {
       if (result.isConfirmed) {
         this.logisticaService.logisticaCompraRegistrarLlegada(
-          this.compra_relacionada_token,
+          this.logistica_seguimiento_token,
           hito.token_seguimiento_transito,
           hito.new_fecha_real_arribo,
           hito.new_observaciones_arribo,

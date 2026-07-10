@@ -76,14 +76,7 @@ export class LogisticaAgregarNuevaRutaComponent implements OnInit, OnDestroy{
   // Formulario Maestro
   // Catálogo estandarizado de hitos estilo Marketplace
   public listaEtapasTraslado: Hito[] = [
-    { clave: 'recolectado', valor: '📦 EN TRÁNSITO (Salida inicial del proveedor)' },
-    //{ clave: 'entransito', valor: '🚚 🚢 ✈️ EN TRÁNSITO (Ruta intermedia)' },
-    //{ clave: 'entregado',   valor: '🏁 ENTREGADO (Arribo final a almacén)' }
-
-    //{ clave: 'recolectado', valor: '📦 RECOLECTADO (Salida inicial del proveedor)' },
-    //{ clave: 'entransito', valor: '🚚 EN TRÁNSITO (Ruta intermedia)' },
-    //{ clave: 'transbordo',  valor: '✈️ TRANSBORDO (Cambio de medio/unidad)' },
-    //{ clave: 'entregado',   valor: '🏁 ENTREGADO (Arribo final a almacén)' }
+    { clave: 'recolectado', valor: '📦 EN TRÁNSITO (Salida inicial del proveedor)' }
   ];
   // Variables de control de la vista (similares a tu entorno actual)
   public listaTipoTransporte: any = [

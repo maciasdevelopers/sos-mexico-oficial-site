@@ -144,7 +144,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     this.logisticBuyModel = new logisticaCompraModelo('','','','','',this.listaTransportes);
   }
 
-  @Input() set tokenCompra(value: string) {
+  @Input() set seguimiento_token(value: string) {
     if (value) {
       this.logisticBuyModel.compra_relacionada_token = value;
       this.monedasCatalogoApi();

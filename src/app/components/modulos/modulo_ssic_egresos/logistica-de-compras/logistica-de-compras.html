@@ -61,52 +61,52 @@
                       <th pResizableColumn pSortableColumn="transitos_llegada_sin_auth" class="ultimo"><p-sortIcon field="transitos_llegada_sin_auth" /></th>
                     </tr>
                   </ng-template>
-                  <ng-template #body let-cBuy>
+                  <ng-template #body let-cLog>
                     <tr>
                       <td class="ultimo">
                         <div class="flex flex-column gap-1" style="min-width: 100px;">
-                          <p-progressbar [value]="cBuy.avance_entrega" [showValue]="true" unit="%" [style]="{ height: '18px', 'font-size': '11px', 'border-radius': '4px' }" />
+                          <p-progressbar [value]="cLog.avance_entrega" [showValue]="true" unit="%" [style]="{ height: '18px', 'font-size': '11px', 'border-radius': '4px' }" />
                         </div>
                       </td>
                       <td class="ultimo">
-                        @if (!cBuy.habiltar_continua_rutas) {
+                        @if (!cLog.habiltar_continua_rutas) {
                           <a class="btn btn_extend bg-blue-600 disabled" disabled>
                             <i class="fa-solid fa-route"></i>&nbsp;Continuar Ruta
                           </a>
                         } @else {
-                          <a class="btn btn_extend bg-blue-600" (click)="showWindowContinuarRutaBifurcada(cBuy);">
+                          <a class="btn btn_extend bg-blue-600" (click)="showWindowContinuarRutaBifurcada(cLog);">
                             <i class="fa-solid fa-route"></i>&nbsp;Continuar Ruta
                           </a>
                         }
                       </td>
-                      <td>{{cBuy.folio_seguimiento_transito}}</td>
-                      <td>{{cBuy.fecha_contabilizacion}}</td>
-                      <td [ngClass]="cBuy.clase_espera" class="text-center transition-colors">{{cBuy.articulos_en_espera}}</td>
-                      <td [ngClass]="cBuy.clase_transito" class="text-center transition-colors">{{cBuy.articulos_en_transito}}</td>
-                      <td [ngClass]="cBuy.clase_entregados" class="text-center transition-colors">{{cBuy.articulos_entregados}}</td>
+                      <td>{{cLog.folio_seguimiento_transito}}</td>
+                      <td>{{cLog.fecha_contabilizacion}}</td>
+                      <td [ngClass]="cLog.clase_espera" class="text-center transition-colors">{{cLog.articulos_en_espera}}</td>
+                      <td [ngClass]="cLog.clase_transito" class="text-center transition-colors">{{cLog.articulos_en_transito}}</td>
+                      <td [ngClass]="cLog.clase_entregados" class="text-center transition-colors">{{cLog.articulos_entregados}}</td>
                       <td>
-                        @if (cBuy.transitos_sin_fecha_llegada == 0) {
+                        @if (cLog.transitos_sin_fecha_llegada == 0) {
                           <a class="btn btn_extend bg-blue-600 disabled position-relative" disabled style="display: inline-flex;align-items: center;justify-content: center;">
                             <i class="fa-solid fa-calendar-check"></i>&nbsp;Registrar arribo
-                            <span class="badge_list">{{cBuy.transitos_sin_fecha_llegada}}</span>
+                            <span class="badge_list">{{cLog.transitos_sin_fecha_llegada}}</span>
                           </a>
                         } @else {
-                          <a class="btn btn_extend bg-blue-600 position-relative" style="display: inline-flex;align-items: center;justify-content: center;" (click)="showCompraWindowRegistraFechaLlegada(cBuy);">
+                          <a class="btn btn_extend bg-blue-600 position-relative" style="display: inline-flex;align-items: center;justify-content: center;" (click)="showLogisticaWindowRegistraFechaLlegada(cLog);">
                             <i class="fa-solid fa-calendar-check"></i>&nbsp;Registrar arribo
-                            <span class="badge_list">{{cBuy.transitos_sin_fecha_llegada}}</span>
+                            <span class="badge_list">{{cLog.transitos_sin_fecha_llegada}}</span>
                           </a>
                         }
                       </td>
                       <td>
-                        @if (cBuy.transitos_llegada_sin_auth == 0) {
+                        @if (cLog.transitos_llegada_sin_auth == 0) {
                           <a class="btn btn_extend bg-blue-600 disabled position-relative" disabled style="display: inline-flex;align-items: center;justify-content: center;">
                             <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar arribo
-                            <span class="badge_list">{{cBuy.transitos_llegada_sin_auth}}</span>
+                            <span class="badge_list">{{cLog.transitos_llegada_sin_auth}}</span>
                           </a>
                         } @else {
-                          <a class="btn btn_extend bg-blue-600 position-relative" style="display: inline-flex;align-items: center;justify-content: center;" (click)="showCompraWindowIniciaLlegadaAutorizar(cBuy);">
+                          <a class="btn btn_extend bg-blue-600 position-relative" style="display: inline-flex;align-items: center;justify-content: center;" (click)="showLogisticaWindowIniciaLlegadaAutorizar(cLog);">
                             <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar arribo
-                            <span class="badge_list">{{cBuy.transitos_llegada_sin_auth}}</span>
+                            <span class="badge_list">{{cLog.transitos_llegada_sin_auth}}</span>
                           </a>
                         }
                       </td>
@@ -137,25 +137,25 @@
 </div>
 
 <p-dialog 
-  [header]="'Logística de compras (Continuaci&oacute;n de Ruta / Transbordo) '+desglose_compra_folio" [(visible)]="ver_compra_continuar_ruta_bifurcada" 
+  [header]="'Logística de compras (Continuaci&oacute;n de Ruta / Transbordo) '+logistica_seguimiento_folio" [(visible)]="ver_logistica_continuar_ruta_bifurcada" 
   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [modal]="true" [style]="{ width: '55rem' }" [maximizable]="true">
-  @if (ver_compra_continuar_ruta_bifurcada) {
-    <logistica_continuar_ruta [tokenCompra]="desglose_compra_token"></logistica_continuar_ruta>
+  @if (ver_logistica_continuar_ruta_bifurcada) {
+    <logistica_continuar_ruta [seguimiento_token]="logistica_seguimiento_token"></logistica_continuar_ruta>
   }
 </p-dialog>
 
 <p-dialog 
-  [header]="'Logistica de compras (Registrar arribo) '+desglose_compra_folio" [(visible)]="ver_compra_registra_llegada_fecha" 
+  [header]="'Logistica de compras (Registrar arribo) '+logistica_seguimiento_folio" [(visible)]="ver_logistica_registra_llegada_fecha" 
   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true">
-  @if (ver_compra_registra_llegada_fecha) {
-    <logistica_registra_llegada_fecha [tokenCompra]="desglose_compra_token"></logistica_registra_llegada_fecha>
+  @if (ver_logistica_registra_llegada_fecha) {
+    <logistica_registra_llegada_fecha [seguimiento_token]="logistica_seguimiento_token"></logistica_registra_llegada_fecha>
   }
 </p-dialog>
 
 <p-dialog 
-  [header]="'Logistica de compras (Autorizar arribo) '+desglose_compra_folio" [(visible)]="ver_compra_autoriza_llegada" 
+  [header]="'Logistica de compras (Autorizar arribo) '+logistica_seguimiento_folio" [(visible)]="ver_logistica_autoriza_llegada" 
   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true">
-  @if (ver_compra_autoriza_llegada) {
-    <logistica_autoriza_llegada [tokenCompra]="desglose_compra_token"></logistica_autoriza_llegada>
+  @if (ver_logistica_autoriza_llegada) {
+    <logistica_autoriza_llegada [seguimiento_token]="logistica_seguimiento_token"></logistica_autoriza_llegada>
   }
 </p-dialog>

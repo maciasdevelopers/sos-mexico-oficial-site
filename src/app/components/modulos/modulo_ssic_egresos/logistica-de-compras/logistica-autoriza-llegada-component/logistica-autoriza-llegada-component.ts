@@ -43,7 +43,7 @@ import { NgxFileDropEntry } from 'ngx-file-drop';
 })
 
 export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
-  public compra_relacionada_token:string = "";
+  public logistica_seguimiento_token:string = "";
   listado_hitos: any = [];
 
   public tiposAutorizaciones: any = [
@@ -71,16 +71,16 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
   ngOnInit(): void {
   }
 
-  @Input() set tokenCompra(value: string) {
+  @Input() set seguimiento_token(value: string) {
     if (value) {
-      this.compra_relacionada_token = value;
+      this.logistica_seguimiento_token = value;
       this.verfInfoCompra();
     }
   }
 
   verfInfoCompra() {
     this.subs.add(
-      this.logisticaService.logisticaCompraArribosNoAutorizados(this.compra_relacionada_token).subscribe(response => {
+      this.logisticaService.logisticaCompraArribosNoAutorizados(this.logistica_seguimiento_token).subscribe(response => {
         if (response.status === 'success') {
           this.listado_hitos = response.hitosRegistrados;
           this.cd.detectChanges();
@@ -248,7 +248,7 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
     }).then((result) => {
       if (result.isConfirmed) {
         this.logisticaService.logisticaCompraRegistrarAutorizacion(
-          this.compra_relacionada_token,
+          this.logistica_seguimiento_token,
           hito.token_seguimiento_transito,
           hito.etapa_anterior,
           hito.new_auth_arribo_fecha,

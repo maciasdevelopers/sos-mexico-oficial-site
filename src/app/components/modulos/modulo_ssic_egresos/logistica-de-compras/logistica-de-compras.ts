@@ -54,12 +54,12 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
   loading = false;
   private destruir$ = new Subject<void>();
   //informacion desglose de compra
-  public ver_compra_continuar_ruta_bifurcada: boolean = false;
-  public ver_compra_registra_llegada_fecha:boolean = false;
-  public ver_compra_autoriza_llegada:boolean = false;
+  public ver_logistica_continuar_ruta_bifurcada: boolean = false;
+  public ver_logistica_registra_llegada_fecha:boolean = false;
+  public ver_logistica_autoriza_llegada:boolean = false;
   public orden_iniciar_transito:string = "desactivada";
-  public desglose_compra_token:string = "";
-  public desglose_compra_folio:string = "";
+  public logistica_seguimiento_token:string = "";
+  public logistica_seguimiento_folio:string = "";
 
   constructor(
     private validator:ValidatorServService,
@@ -159,27 +159,23 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
   }
   
   showWindowContinuarRutaBifurcada(compra: any) {
-    this.ver_compra_continuar_ruta_bifurcada = true;
-    this.desglose_compra_token = compra.token_compras;
-    this.desglose_compra_folio = compra.folio_compra;
+    this.ver_logistica_continuar_ruta_bifurcada = true;
+    this.logistica_seguimiento_token = compra.token_compras;
+    this.logistica_seguimiento_folio = compra.folio_compra;
     // Opcional: Notificar a través de tu servicio de comunicación interna si requieres precargar datos
     //this.relInterna.mensajeComprasDesglose("continuar_bifurcacion", compra.token_compras);
   }
 
-  showCompraWindowRegistraFechaLlegada(compra:any) {
-    //compra.token_compras,compra.folio_compra
-    this.ver_compra_registra_llegada_fecha = true;
-    this.desglose_compra_token = compra.token_compras;
-    this.desglose_compra_folio = compra.folio_compra;
-    //this.relInterna.mensajeComprasDesglose("ver_desglose_compra",token_compras);
+  showLogisticaWindowRegistraFechaLlegada(logistica:any) {
+    this.ver_logistica_registra_llegada_fecha = true;
+    this.logistica_seguimiento_token = logistica.token_seguimiento_transito;
+    this.logistica_seguimiento_folio = logistica.folio_seguimiento_transito;
   }
 
-  showCompraWindowIniciaLlegadaAutorizar(compra:any) {
-    //compra.token_compras,compra.folio_compra
-    this.ver_compra_autoriza_llegada = true;
-    this.desglose_compra_token = compra.token_compras;
-    this.desglose_compra_folio = compra.folio_compra;
-    //this.relInterna.mensajeComprasDesglose("ver_desglose_compra",token_compras);
+  showLogisticaWindowIniciaLlegadaAutorizar(logistica:any) {
+    this.ver_logistica_autoriza_llegada = true;
+    this.logistica_seguimiento_token = logistica.token_seguimiento_transito;
+    this.logistica_seguimiento_folio = logistica.folio_seguimiento_transito;
   }
 
   ngOnDestroy() {
