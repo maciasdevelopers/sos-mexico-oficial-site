@@ -44,7 +44,7 @@ import { NgxFileDropEntry } from 'ngx-file-drop';
 
 export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
   public logistica_seguimiento_token:string = "";
-  listado_hitos: any = [];
+  listado_unidades: any = [];
 
   public tiposAutorizaciones: any = [
     { clave: 'liberacionaduana', valor: 'Llegada a aduana / punto intermedio' },
@@ -82,37 +82,37 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
     this.subs.add(
       this.logisticaService.logisticaCompraArribosNoAutorizados(this.logistica_seguimiento_token).subscribe(response => {
         if (response.status === 'success') {
-          this.listado_hitos = response.hitosRegistrados;
+          this.listado_unidades = response.unidadesRegistradas;
           this.cd.detectChanges();
         }
       })
     );
   }
 
-  select_fecha_auth(event:any,hito:any): void {
+  select_fecha_auth(event:any,vUnidad:any): void {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value);
-    hito.new_auth_arribo_fecha = validacion ? event.value : '';
+    vUnidad.new_auth_arribo_fecha = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  public onAuthTipoChange(clave: string,hito:any): void {
+  public onAuthTipoChange(clave: string,vUnidad:any): void {
     var tipo_auto_rizacion_l = document.getElementById("tipo_auto_rizacion_l");
     let option = this.tiposAutorizaciones.find((row: any) => row.clave === clave);
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof option !== 'undefined';
-    hito.new_auth_arribo_tipo = validacion ? option.clave : '';
-    hito.new_auth_arribo_origen = hito.new_auth_arribo_tipo == 'liberacionaduana' ? 'externo' : 'interno';
+    vUnidad.new_auth_arribo_tipo = validacion ? option.clave : '';
+    vUnidad.new_auth_arribo_origen = vUnidad.new_auth_arribo_tipo == 'liberacionaduana' ? 'externo' : 'interno';
     validacion ? this.validator.correctoSelectBrowser(tipo_auto_rizacion_l) : this.validator.errorSelectBrowser(tipo_auto_rizacion_l);
   }
 
-  autoriza_nombre_persona(event:any,hito:any): void {
+  autoriza_nombre_persona(event:any,vUnidad:any): void {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    hito.new_auth_arribo_autorizador = validacion ? event.value : '';
+    vUnidad.new_auth_arribo_autorizador = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  observaciones_autorizacion(event:any,hito:any): void {
+  observaciones_autorizacion(event:any,vUnidad:any): void {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    hito.new_auth_arribo_observaciones = validacion ? event.value : '';
+    vUnidad.new_auth_arribo_observaciones = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
   
@@ -207,18 +207,18 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
     });
   }
 
-  validate_autorizacion(hito:any):boolean {
-    const arribo_fecha = hito.new_auth_arribo_fecha != "" && this.validator.filtroFecha(hito.new_auth_arribo_fecha);
-    const arribo_tipo = hito.new_auth_arribo_tipo != "" && this.validator.filtroAlfaNumerico(hito.new_auth_arribo_tipo);
-    const arribo_origen = hito.new_auth_arribo_origen != "" && this.validator.filtroAlfaNumerico(hito.new_auth_arribo_origen);
-    const arribo_autorizador = hito.new_auth_arribo_origen !== 'externo' || (hito.new_auth_arribo_autorizador != "" && this.validator.filtroAlfaNumerico(hito.new_auth_arribo_autorizador));
-    const arribo_observaciones = hito.new_auth_arribo_observaciones != "" && this.validator.filtroAlfaNumerico(hito.new_auth_arribo_observaciones);
+  validate_autorizacion(vUnidad:any):boolean {
+    const arribo_fecha = vUnidad.new_auth_arribo_fecha != "" && this.validator.filtroFecha(vUnidad.new_auth_arribo_fecha);
+    const arribo_tipo = vUnidad.new_auth_arribo_tipo != "" && this.validator.filtroAlfaNumerico(vUnidad.new_auth_arribo_tipo);
+    const arribo_origen = vUnidad.new_auth_arribo_origen != "" && this.validator.filtroAlfaNumerico(vUnidad.new_auth_arribo_origen);
+    const arribo_autorizador = vUnidad.new_auth_arribo_origen !== 'externo' || (vUnidad.new_auth_arribo_autorizador != "" && this.validator.filtroAlfaNumerico(vUnidad.new_auth_arribo_autorizador));
+    const arribo_observaciones = vUnidad.new_auth_arribo_observaciones != "" && this.validator.filtroAlfaNumerico(vUnidad.new_auth_arribo_observaciones);
   
     return arribo_fecha && arribo_tipo && arribo_origen && arribo_autorizador && arribo_observaciones;
   }
 
-  public registrarHitoAutorizacion(hito:any): void {
-    if (!hito.fecha_real_arribo_reg || !hito.observaciones_arribo_reg) {
+  public registrarUnidadAutorizacion(vUnidad:any): void {
+    if (!vUnidad.unidad_fecha_real_arribo_reg || !vUnidad.observaciones_arribo_reg) {
       this.primeAlerts.add({ 
         severity: 'warn', 
         summary: 'Arribo pendiente', 
@@ -227,7 +227,7 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
       return;
     }
     
-    if (!this.validate_autorizacion(hito)) {
+    if (!this.validate_autorizacion(vUnidad)) {
       this.primeAlerts.add({
         severity: 'warn',
         summary: 'Campos Incompletos',
@@ -249,13 +249,13 @@ export class LogisticaAutorizaLlegadaComponent implements OnInit, OnDestroy{
       if (result.isConfirmed) {
         this.logisticaService.logisticaCompraRegistrarAutorizacion(
           this.logistica_seguimiento_token,
-          hito.token_seguimiento_transito,
-          hito.etapa_anterior,
-          hito.new_auth_arribo_fecha,
-          hito.new_auth_arribo_tipo,
-          hito.new_auth_arribo_origen,
-          hito.new_auth_arribo_autorizador,
-          hito.new_auth_arribo_observaciones,
+          vUnidad.token_seguimiento_unidad,
+          vUnidad.etapa_anterior,
+          vUnidad.new_auth_arribo_fecha,
+          vUnidad.new_auth_arribo_tipo,
+          vUnidad.new_auth_arribo_origen,
+          vUnidad.new_auth_arribo_autorizador,
+          vUnidad.new_auth_arribo_observaciones,
           this.anexosTransitoDocs
         ).subscribe({
           next: (response) => {    

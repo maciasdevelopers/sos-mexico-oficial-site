@@ -4,8 +4,9 @@
 </div>
 
 @if (view_form_inicio_logistica) {
-  <p-table #gralBuyList [value]="ubicaciones_compra_sin_entrega" [globalFilterFields]="searchUbicaciones" showGridlines [resizableColumns]="true" 
-    [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]" dataKey="folio_hito">
+  <!--#gralBuyList [value]="transito_unidades" dataKey="folio_seguimiento_unidad" [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" responsiveLayout="stack" 
+    [globalFilterFields]="searchUbicaciones" [expandedRowKeys]="expandRowsProductos" rowExpandMode="single"-->
+  <p-table #gralBuyList [value]="transito_unidades" dataKey="folio_seguimiento_unidad" [tableStyle]="{ 'min-width': '50rem' }">
     <ng-template #caption>
       <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
         <p-iconfield iconPosition="left" class="ml-auto">
@@ -17,30 +18,141 @@
     <ng-template #header>
       <tr>
         <th class="ultimo"></th>
-        <th pResizableColumn pSortableColumn="folio_hito">folio&nbsp;<p-sortIcon field="folio_hito" /></th>
-        <th pResizableColumn pSortableColumn="etapa_anterior">etapa anterior&nbsp;<p-sortIcon field="etapa_anterior" /></th>
+        <th pResizableColumn pSortableColumn="folio_seguimiento_unidad">folio de seguimiento a unidad&nbsp;<p-sortIcon field="folio_seguimiento_unidad" /></th>
+        <th pResizableColumn pSortableColumn="tipo_transporte_extend">📍 Direcci&oacute;n de Origen (Despacho)&nbsp;<p-sortIcon field="tipo_transporte_extend" /></th>
+        <th pResizableColumn pSortableColumn="operador_nombre">📍 Direcci&oacute;n de Destino (Paradero)&nbsp;<p-sortIcon field="unidad_fecha_tentativa_arribo" /></th>
       </tr>
     </ng-template>
     <ng-template #body let-lUbi let-expandedPag="expanded">
       <tr>
         <td class="ultimo">
           <a class="btn btn_extend bg-blue-600" [pRowToggler]="lUbi" (click)="continuarRuta(lUbi);">
-            <!--<i class="fa-solid fa-truck-ramp-box"></i>&nbsp;continuar ruta-->
             <i class="fa-solid" [ngClass]="expandedPag ? 'fa-angle-up' : 'fa-angle-down'"></i>&nbsp;continuar ruta
           </a>
-          <!--<p-button type="button" pButton [pRowToggler]="lUbi" class="btn btn_extend bg-blue-600" (click)="continuarRuta(lUbi);">
-            <i class="fa-solid" [ngClass]="expandedPag ? 'fa-angle-up' : 'fa-angle-down'"></i>&nbsp;continuar ruta
-          </p-button>-->
         </td>
-        <td>{{lUbi.folio_hito}}</td>
-        <td>{{lUbi.etapa_anterior}}</td>
+        <td>{{lUbi.folio_seguimiento_unidad}}</td>
+        <td>{{lUbi.direccion_origen}}</td>
+        <td>{{lUbi.direccion_destino_especifica}}</td>
       </tr>
     </ng-template>
     <ng-template #expandedrow let-lUbi>
       <tr>
-        <td colspan="3">
-          <div class="col-12 explain">
-            <h6 class="title">movimientos relacionados al acreedor</h6>
+        <td colspan="4">
+          <div class="col-12 row" style="overflow-x: auto;">
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">Medio de transporte</h6>
+              <h6 class="content">{{lUbi.tipo_transporte_extend}}</h6>
+            </div>
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">Nombre del Operador / L&iacute;nea</h6>
+              <h6 class="content">{{lUbi.operador_nombre}}</h6>
+            </div>
+  
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">Tel&eacute;fono del Operador</h6>
+              <h6 class="content">{{lUbi.operador_telefono}}</h6>
+            </div>
+
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">Fecha tentativa de arribo al destino</h6>
+              <h6 class="content">{{lUbi.unidad_fecha_tentativa_arribo}}</h6>
+            </div>
+
+            <p-divider [attr.style]="'margin-top: 15px!important; margin-bottom: 5px!important;'" />
+            @if (lUbi.tipo_transporte === 'terrestre') {
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">Placas del Camion / Tractor</h6>
+                <h6 class="content">{{lUbi.identificador_principal}}</h6>
+              </div>
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">Placas del Remolque / Caja</h6>
+                <h6 class="content">{{lUbi.identificador_secundario}}</h6>
+              </div>
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">Permiso SCT / SICT</h6>
+                <h6 class="content">{{lUbi.permiso_autorizacion}}</h6>
+              </div>
+            }
+  
+            @if (lUbi.tipo_transporte === 'maritimo') {
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">No. Contenedor (Container No.)</h6>
+                <h6 class="content">{{lUbi.identificador_principal}}</h6>
+              </div>
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">Booking Number / Reserva</h6>
+                <h6 class="content">{{lUbi.identificador_secundario}}</h6>
+              </div>
+            }
+  
+            @if (lUbi.tipo_transporte === 'aereo') {
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">N&uacute;mero de Gu&iacute;a A&eacute;rea (AWB)</h6>
+                <h6 class="content">{{lUbi.identificador_principal}}</h6>
+              </div>
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">C&oacute;digo de Vuelo</h6>
+                <h6 class="content">{{lUbi.identificador_secundario}}</h6>
+              </div>
+            }
+  
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">📍 Direcci&oacute;n de Origen (Despacho)</h6>
+              <h6 class="content">{{lUbi.direccion_origen}}</h6>
+            </div>
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">📍 Direcci&oacute;n de Destino (Paradero)</h6>
+              <h6 class="content">{{lUbi.direccion_destino_especifica}}</h6>
+            </div>
+            
+            <!--<span class="fw-bold text-secondary">📋 Distribuci&oacute;n de Mercanc&iacute;a para esta Unidad:</span>-->
+            <p-table #gralBuyList [value]="lUbi.articulos" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+              [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+              <ng-template #caption>
+                <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                  <p-iconfield iconPosition="left" class="ml-auto">
+                    <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                    <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                  </p-iconfield>
+                </div>
+              </ng-template>
+              <ng-template #header>
+                <tr>
+                  <th pResizableColumn pSortableColumn="compra_relacionada_folio">folio de compra&nbsp;<p-sortIcon field="compra_relacionada_folio" /></th>
+                  <th pResizableColumn pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
+                  <th pResizableColumn pSortableColumn="cantidad_comprada">cantidad comprada&nbsp;<p-sortIcon field="cantidad_comprada" /></th>
+                  <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">cantidad pendiente de env&iacute;o&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
+                  <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
+                  <th pSortableColumn="efecto_fiscal">{{'fisc_effect' | translate}}&nbsp;<p-sortIcon field="efecto_fiscal" /></th>
+                  <th>sku</th>
+                  <th>tipo de c&oacute;digo</th>
+                  <th>identificador gs1</th>
+                </tr>
+              </ng-template>
+              <ng-template #body let-cBuy let-rowIndex="rowIndex">
+                <tr>
+                  <td>{{cBuy.compra_relacionada_folio}}</td>
+                  <td>{{cBuy.articulo}}</td>
+                  <td>{{cBuy.cantidad_comprada}}</td>
+                  <td>{{cBuy.cantidad_pendiente_transito}}</td>
+                  <td>{{cBuy.unidad_medida}}</td>
+                  <td>{{cBuy.efecto_fiscal}}</td>
+                  <td>{{cBuy.reg_sku}}</td>
+                  <td>{{cBuy.reg_tipo_llave_gs1}}</td>
+                  <td>{{cBuy.reg_codigo_gs1}}</td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="10" class="text-center py-4">
+                    <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                    <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                      {{'no_rows' | translate}}
+                    </p>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
           </div>
         </td>
       </tr>
@@ -57,6 +169,341 @@
     </ng-template>
   </p-table>
   
+  <p-table [value]="transito_unidades" sortField="folio_seguimiento_unidad" sortMode="single" dataKey="folio_seguimiento_unidad" rowGroupMode="subheader" groupRowsBy="folio_seguimiento_unidad" [tableStyle]="{ 'min-width': '70rem' }">
+    <ng-template #header>
+      <tr>
+        <th style="width:20%">Name</th>
+        <th style="width:80%">Country</th>
+      </tr>
+    </ng-template>
+    <ng-template #groupheader let-lUbi let-rowIndex="rowIndex" let-expanded="expanded">
+      <tr>
+        <td class="ultimo">
+          <a class="btn btn_extend bg-blue-600" [pRowToggler]="lUbi">
+            @if (!expanded) {
+              <i class="fa-solid fa-angle-down"></i>&nbsp;continuar ruta
+            } @else {
+              <i class="fa-solid fa-angle-up"></i>&nbsp;continuar ruta
+            }
+          </a>
+        </td>
+        <td class="name">{{lUbi.folio_seguimiento_unidad}}</td>
+      </tr>
+    </ng-template>
+    <ng-template #expandedrow let-lUbi>
+      <tr>
+        <td colspan="2">
+          <div class="col-12 row">
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">Medio de transporte</h6>
+              <h6 class="content">{{lUbi.tipo_transporte_extend}}</h6>
+            </div>
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">Nombre del Operador / L&iacute;nea</h6>
+              <h6 class="content">{{lUbi.operador_nombre}}</h6>
+            </div>
+  
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">Tel&eacute;fono del Operador</h6>
+              <h6 class="content">{{lUbi.operador_telefono}}</h6>
+            </div>
+  
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">Fecha tentativa de arribo al destino</h6>
+              <h6 class="content">{{lUbi.unidad_fecha_tentativa_arribo}}</h6>
+            </div>
+  
+            <p-divider [attr.style]="'margin-top: 15px!important; margin-bottom: 5px!important;'" />
+            @if (lUbi.tipo_transporte === 'terrestre') {
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">Placas del Camion / Tractor</h6>
+                <h6 class="content">{{lUbi.identificador_principal}}</h6>
+              </div>
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">Placas del Remolque / Caja</h6>
+                <h6 class="content">{{lUbi.identificador_secundario}}</h6>
+              </div>
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">Permiso SCT / SICT</h6>
+                <h6 class="content">{{lUbi.permiso_autorizacion}}</h6>
+              </div>
+            }
+  
+            @if (lUbi.tipo_transporte === 'maritimo') {
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">No. Contenedor (Container No.)</h6>
+                <h6 class="content">{{lUbi.identificador_principal}}</h6>
+              </div>
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">Booking Number / Reserva</h6>
+                <h6 class="content">{{lUbi.identificador_secundario}}</h6>
+              </div>
+            }
+  
+            @if (lUbi.tipo_transporte === 'aereo') {
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">N&uacute;mero de Gu&iacute;a A&eacute;rea (AWB)</h6>
+                <h6 class="content">{{lUbi.identificador_principal}}</h6>
+              </div>
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">C&oacute;digo de Vuelo</h6>
+                <h6 class="content">{{lUbi.identificador_secundario}}</h6>
+              </div>
+            }
+  
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">📍 Direcci&oacute;n de Origen (Despacho)</h6>
+              <h6 class="content">{{lUbi.direccion_origen}}</h6>
+            </div>
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">📍 Direcci&oacute;n de Destino (Paradero)</h6>
+              <h6 class="content">{{lUbi.direccion_destino_especifica}}</h6>
+            </div>
+          </div>
+          
+          <div style="overflow-x: auto;">
+            <!--<span class="fw-bold text-secondary">📋 Distribuci&oacute;n de Mercanc&iacute;a para esta Unidad:</span>-->
+            <p-table #gralBuyList [value]="lUbi.articulos" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+              [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+              <ng-template #caption>
+                <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                  <p-iconfield iconPosition="left" class="ml-auto">
+                    <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                    <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                  </p-iconfield>
+                </div>
+              </ng-template>
+              <ng-template #header>
+                <tr>
+                  <th pResizableColumn pSortableColumn="compra_relacionada_folio">folio de compra&nbsp;<p-sortIcon field="compra_relacionada_folio" /></th>
+                  <th pResizableColumn pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
+                  <th pResizableColumn pSortableColumn="cantidad_comprada">cantidad comprada&nbsp;<p-sortIcon field="cantidad_comprada" /></th>
+                  <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">cantidad pendiente de env&iacute;o&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
+                  <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
+                  <th pSortableColumn="efecto_fiscal">{{'fisc_effect' | translate}}&nbsp;<p-sortIcon field="efecto_fiscal" /></th>
+                  <th>sku</th>
+                  <th>tipo de c&oacute;digo</th>
+                  <th>identificador gs1</th>
+                </tr>
+              </ng-template>
+              <ng-template #body let-cBuy let-rowIndex="rowIndex">
+                <tr>
+                  <td>{{cBuy.compra_relacionada_folio}}</td>
+                  <td>{{cBuy.articulo}}</td>
+                  <td>{{cBuy.cantidad_comprada}}</td>
+                  <td>{{cBuy.cantidad_pendiente_transito}}</td>
+                  <td>{{cBuy.unidad_medida}}</td>
+                  <td>{{cBuy.efecto_fiscal}}</td>
+                  <td>{{cBuy.reg_sku}}</td>
+                  <td>{{cBuy.reg_tipo_llave_gs1}}</td>
+                  <td>{{cBuy.reg_codigo_gs1}}</td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="10" class="text-center py-4">
+                    <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                    <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                      {{'no_rows' | translate}}
+                    </p>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <p-table [value]="transito_unidades" sortField="folio_seguimiento_unidad" sortMode="single" dataKey="folio_seguimiento_unidad" rowGroupMode="subheader" groupRowsBy="folio_seguimiento_unidad" [tableStyle]="{ 'min-width': '70rem' }">  
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 20%">Acciones</th>
+        <th style="width: 80%">Folio de Seguimiento</th>
+      </tr>
+    </ng-template>
+    
+    <ng-template #groupheader let-lUbi let-rowIndex="rowIndex" let-expanded="expanded">
+      <tr>
+        <td class="ultimo">
+          <a class="btn btn_extend bg-blue-600" [pRowToggler]="lUbi">
+            @if (!expanded) {
+              <i class="fa-solid fa-angle-down"></i>&nbsp;continuar ruta
+            } @else {
+              <i class="fa-solid fa-angle-up"></i>&nbsp;continuar ruta
+            }
+          </a>
+        </td>
+        <td class="name" style="font-weight: bold;">
+          {{lUbi.folio_seguimiento_unidad}}
+        </td>
+      </tr>
+    </ng-template>
+    
+    <ng-template #expandedrow let-lUbi>
+      <tr>
+        <td colspan="2">
+          <div class="col-12 row">
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">Medio de transporte</h6>
+              <h6 class="content">{{lUbi.tipo_transporte_extend}}</h6>
+            </div>
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">Nombre del Operador / L&iacute;nea</h6>
+              <h6 class="content">{{lUbi.operador_nombre}}</h6>
+            </div>
+  
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">Tel&eacute;fono del Operador</h6>
+              <h6 class="content">{{lUbi.operador_telefono}}</h6>
+            </div>
+  
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">Fecha tentativa de arribo al destino</h6>
+              <h6 class="content">{{lUbi.unidad_fecha_tentativa_arribo}}</h6>
+            </div>
+  
+            <p-divider [attr.style]="'margin-top: 15px!important; margin-bottom: 5px!important;'" />
+            
+            @if (lUbi.tipo_transporte === 'terrestre') {
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">Placas del Camion / Tractor</h6>
+                <h6 class="content">{{lUbi.identificador_principal}}</h6>
+              </div>
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">Placas del Remolque / Caja</h6>
+                <h6 class="content">{{lUbi.identificador_secundario}}</h6>
+              </div>
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">Permiso SCT / SICT</h6>
+                <h6 class="content">{{lUbi.permiso_autorizacion}}</h6>
+              </div>
+            }
+  
+            @if (lUbi.tipo_transporte === 'maritimo') {
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">No. Contenedor (Container No.)</h6>
+                <h6 class="content">{{lUbi.identificador_principal}}</h6>
+              </div>
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">Booking Number / Reserva</h6>
+                <h6 class="content">{{lUbi.identificador_secundario}}</h6>
+              </div>
+            }
+  
+            @if (lUbi.tipo_transporte === 'aereo') {
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">N&uacute;mero de Gu&iacute;a A&eacute;rea (AWB)</h6>
+                <h6 class="content">{{lUbi.identificador_principal}}</h6>
+              </div>
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+                <h6 class="title">C&oacute;digo de Vuelo</h6>
+                <h6 class="content">{{lUbi.identificador_secundario}}</h6>
+              </div>
+            }
+  
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">📍 Direcci&oacute;n de Origen (Despacho)</h6>
+              <h6 class="content">{{lUbi.direccion_origen}}</h6>
+            </div>
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
+              <h6 class="title">📍 Direcci&oacute;n de Destino (Paradero)</h6>
+              <h6 class="content">{{lUbi.direccion_destino_especifica}}</h6>
+            </div>
+          </div>
+          
+          <div style="overflow-x: auto; margin-top: 15px;">
+            <p-table #gralBuyList [value]="lUbi.articulos" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+              [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+              
+              <ng-template pTemplate="caption">
+                <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                  <p-iconfield iconPosition="left" class="ml-auto">
+                    <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                    <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                  </p-iconfield>
+                </div>
+              </ng-template>
+              
+              <ng-template pTemplate="header">
+                <tr>
+                  <th pResizableColumn pSortableColumn="compra_relacionada_folio">folio de compra&nbsp;<p-sortIcon field="compra_relacionada_folio" /></th>
+                  <th pResizableColumn pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
+                  <th pResizableColumn pSortableColumn="cantidad_comprada">cantidad comprada&nbsp;<p-sortIcon field="cantidad_comprada" /></th>
+                  <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">cantidad pendiente de env&iacute;o&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
+                  <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
+                  <th pSortableColumn="efecto_fiscal">{{'fisc_effect' | translate}}&nbsp;<p-sortIcon field="efecto_fiscal" /></th>
+                  <th>sku</th>
+                  <th>tipo de c&oacute;digo</th>
+                  <th>identificador gs1</th>
+                </tr>
+              </ng-template>
+              
+              <ng-template pTemplate="body" let-cBuy>
+                <tr>
+                  <td>{{cBuy.compra_relacionada_folio}}</td>
+                  <td>{{cBuy.articulo}}</td>
+                  <td>{{cBuy.cantidad_comprada}}</td>
+                  <td>{{cBuy.cantidad_pendiente_transito}}</td>
+                  <td>{{cBuy.unidad_medida}}</td>
+                  <td>{{cBuy.efecto_fiscal}}</td>
+                  <td>{{cBuy.reg_sku}}</td>
+                  <td>{{cBuy.reg_tipo_llave_gs1}}</td>
+                  <td>{{cBuy.reg_codigo_gs1}}</td>
+                </tr>
+              </ng-template>
+              
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="9" class="text-center py-4">
+                    <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                    <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                      {{'no_rows' | translate}}
+                    </p>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+  
+            <p-panel header="Order Summary" [toggleable]="true" [collapsed]="true" class="max-w-xs w-full">
+<ng-template pTemplate="header">
+        <div class="flex align-items-center gap-3 w-full">
+          <!--[(ngModel)]="unidadSeleccionada" 
+                [binary]="true"-->
+            <p-checkbox (click)="$event.stopPropagation()"> </p-checkbox>
+            
+            <span class="font-bold text-lg">
+                Folio: 9869898
+            </span>
+        </div>
+    </ng-template>
+                <div class="flex flex-col text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-muted-color">Wireless Headphones</span>
+                        <span class="text-color font-medium">$79.00</span>
+                    </div>
+                    <div class="flex justify-between mt-3">
+                        <span class="text-muted-color">Phone Case</span>
+                        <span class="text-color font-medium">$15.00</span>
+                    </div>
+                    <div class="flex justify-between mt-3">
+                        <span class="text-muted-color">Shipping</span>
+                        <span class="text-color font-medium">$5.99</span>
+                    </div>
+                    <p-divider />
+                    <div class="flex justify-between">
+                        <span class="text-color font-semibold">Total</span>
+                        <span class="text-color font-semibold">$99.99</span>
+                    </div>
+                </div>
+            </p-panel>
+
   <div class="col-12 row">
     
   </div>

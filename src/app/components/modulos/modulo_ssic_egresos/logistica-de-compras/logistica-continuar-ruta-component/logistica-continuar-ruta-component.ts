@@ -56,31 +56,26 @@ interface Hito {
   ]
 })
 export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
+  public logistica_seguimiento_token:string = "";
   listaCFDICartaPorteUUID: any = [];
-  //monedas
-  catalogo_monedas_api: any = [];
   // Variables de control de la vista (similares a tu entorno actual)
   public view_form_inicio_logistica: boolean = true;
-  //public esSalidaInicial: boolean = true;
   //Subscription
   private subs: Subscription = new Subscription();
   //modelo de datos
   public logisticBuyModel:logisticaCompraModelo;
-  //compras
-  detalleCompra: any = [];
-  ubicaciones_compra_sin_entrega: any = [];
+  //transito
+  transito_detalle: any = [];
+  transito_unidades: any = [];
+  expandRowsProductos: { [s: string]: boolean } = {};
+
   listado_original_articulos: any = [];
   listado_articulos_procesos: any = [];
   unidadesAnterioresReferencia: any = [];
+
   public compra_fecha_tentativa_salida:string = '';
   //direcciones
   public direccionDestinoMisAlmacenes: string = '';
-  // Formulario Maestro
-  // Catálogo estandarizado de hitos estilo Marketplace
-  public listaEtapasTraslado: Hito[] = [
-    { clave: 'entransito', valor: '🚚 🚢 ✈️ EN TRÁNSITO (Ruta intermedia)' },
-    { clave: 'entregado',   valor: '🏁 ENTREGADO (Arribo final a almacén)' }
-  ];
   // Variables de control de la vista (similares a tu entorno actual)
   public listaTipoTransporte: any = [
     { clave: 'terrestre', valor: 'Terrestre (Camión/Tráiler)' },
@@ -114,11 +109,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     articulos: [],
     articulos_seleccionados: []  
   }];
-  //Factura CFDI (XML)
-  //public imagenEvidenciaXml: any;
-  //public resultXml: string = '';
-  ////Factura CFDI (PDF)
-  //public imagenEvidenciaPdf: any;
+  
   searchUbicaciones: any = [];
   dataCFDIBuscarConcepto: any = [];
   public anexosTransitoFiles: NgxFileDropEntry[] = [];
@@ -146,10 +137,9 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
 
   @Input() set seguimiento_token(value: string) {
     if (value) {
-      this.logisticBuyModel.compra_relacionada_token = value;
-      this.monedasCatalogoApi();
+      this.logistica_seguimiento_token = value;
       this.listaCartasPorteLogistica();
-      this.verfInfoCompra();
+      this.verInfoCompra();
     }
   }
 
@@ -167,17 +157,6 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
       'articulo_homologado_monedaVi', 'articulo_homologado_monedaDecimalesVi', 'articulo_homologado_importeMinVi', 'articulo_homologado_importeMaxVi', 'articulo_homologado_periodicidad_reg', 'activa_desglose'];
   }
 
-  monedasCatalogoApi() {
-    this._monedasServ.getApiMonedasCatalogo().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.catalogo_monedas_api = response.monedas;
-          console.log(this.catalogo_monedas_api);
-        }
-      }
-    )
-  }
-
   listaCartasPorteLogistica() {
     this.logisticaService.logisticaCompraCartasPorte().subscribe(
       response => {
@@ -189,29 +168,16 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     )
   }
 
-  verfInfoCompra() {
-    /*forkJoin({
-      compra_generales: this.logisticaService.logisticaCompraDesglosePartidas(this.logisticBuyModel.compra_relacionada_token),
-      ubicaciones_sin_entrega: this.logisticaService.obtenerUbicacionesSinEntrega(this.logisticBuyModel.compra_relacionada_token)
-    }).subscribe({
-      next: (res:any) => {
-        console.log(res.indicadores_list)
-        if (res.compra_generales.status === 'success' && res.ubicaciones_sin_entrega.status === 'success') {
-          //compra_generales
-          this.detalleCompra = res.compra_generales.compra;
-          res.compra_generales.compra.forEach((buy: any) => {
-            this.compra_fecha_tentativa_salida = buy.fecha_tentativa_salida;
-            this.direccionDestinoMisAlmacenes = buy.recepcion_estab_direccion;
-          });
-          //ubicaciones_sin_entrega
-          this.ubicaciones_compra_sin_entrega = res.ubicaciones_sin_entrega.hitosNoConsumidos;
+  verInfoCompra() {
+    this.logisticaService.obtenerUbicacionesSinEntrega(this.logistica_seguimiento_token).subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.transito_detalle = response.logisticaTransito;
+          this.transito_unidades = response.unidadesRegistradas;
           this.cd.detectChanges();
         }
-      },
-      error: (err) => {
-        console.error("Fallo en la comunicación con el servidor contable", err);
-      },
-    });*/
+      }
+    )
   }
 
   continuarRuta(lUbi:any) {

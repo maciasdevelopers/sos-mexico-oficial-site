@@ -158,24 +158,24 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
     this.orden_iniciar_transito = this.orden_iniciar_transito == "desactivada" ? "activada" : "desactivada";
   }
   
-  showWindowContinuarRutaBifurcada(compra: any) {
+  showWindowContinuarRutaBifurcada(cLog: any) {
     this.ver_logistica_continuar_ruta_bifurcada = true;
-    this.logistica_seguimiento_token = compra.token_compras;
-    this.logistica_seguimiento_folio = compra.folio_compra;
+    this.logistica_seguimiento_token = cLog.token_seguimiento_transito;
+    this.logistica_seguimiento_folio = cLog.folio_seguimiento_transito;
     // Opcional: Notificar a través de tu servicio de comunicación interna si requieres precargar datos
     //this.relInterna.mensajeComprasDesglose("continuar_bifurcacion", compra.token_compras);
   }
 
-  showLogisticaWindowRegistraFechaLlegada(logistica:any) {
+  showLogisticaWindowRegistraFechaLlegada(cLog:any) {
     this.ver_logistica_registra_llegada_fecha = true;
-    this.logistica_seguimiento_token = logistica.token_seguimiento_transito;
-    this.logistica_seguimiento_folio = logistica.folio_seguimiento_transito;
+    this.logistica_seguimiento_token = cLog.token_seguimiento_transito;
+    this.logistica_seguimiento_folio = cLog.folio_seguimiento_transito;
   }
 
-  showLogisticaWindowIniciaLlegadaAutorizar(logistica:any) {
+  showLogisticaWindowIniciaLlegadaAutorizar(cLog:any) {
     this.ver_logistica_autoriza_llegada = true;
-    this.logistica_seguimiento_token = logistica.token_seguimiento_transito;
-    this.logistica_seguimiento_folio = logistica.folio_seguimiento_transito;
+    this.logistica_seguimiento_token = cLog.token_seguimiento_transito;
+    this.logistica_seguimiento_folio = cLog.folio_seguimiento_transito;
   }
 
   ngOnDestroy() {

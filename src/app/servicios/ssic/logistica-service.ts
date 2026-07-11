@@ -59,40 +59,41 @@ export class LogisticaService {
   }
 
   logisticaCompraRegistrarLlegada(
-    token_compras:string,
-    token_seguimiento_transito:string,
+    logistica_seguimiento_token:string,
+    token_seguimiento_unidad:string,
     new_fecha_real_arribo:string,
     new_observaciones_arribo:string,
     anexos_llegada:any
   ): Observable<any> {
     const formLogistica = new FormData();
-    formLogistica.append("token_compras",token_compras);
-    formLogistica.append("token_seguimiento_transito",token_seguimiento_transito);
+    formLogistica.append("logistica_seguimiento_token",logistica_seguimiento_token);
+    formLogistica.append("token_seguimiento_unidad",token_seguimiento_unidad);
     formLogistica.append("fecha_real_arribo",new_fecha_real_arribo);
     formLogistica.append("observaciones_arribo",new_observaciones_arribo);
     for (var i = 0; i < anexos_llegada.length; i++) {
       formLogistica.append("anexos_llegada[]", anexos_llegada[i]);
     }
-    //let data = {
-    //  "token_compras":token_compras,
-    //  "token_seguimiento_transito":token_seguimiento_transito,
-    //  "fecha_real_arribo":new_fecha_real_arribo,
-    //  "observaciones_arribo":new_observaciones_arribo
-    //};
+    let data = {
+      "logistica_seguimiento_token":logistica_seguimiento_token,
+      "token_seguimiento_unidad":token_seguimiento_unidad,
+      "fecha_real_arribo":new_fecha_real_arribo,
+      "observaciones_arribo":new_observaciones_arribo
+    };
+    console.log(data)
     return this._httpClient.post(this.url + 'egresos_logistica_compras_llegada_registrar', formLogistica)
     .pipe(catchError(this.handlerError));
   }
 
-  logisticaCompraArribosNoAutorizados(token_compras:string): Observable<any> {
-    let data = {"token_compras":token_compras};
-    console.log(data);
+  logisticaCompraArribosNoAutorizados(logistica_seguimiento_token:string): Observable<any> {
+    let data = {"logistica_seguimiento_token":logistica_seguimiento_token};
+    console.log(data)
     return this._httpClient.post(this.url + 'egresos_logistica_compras_arribos_no_autorizados', data)
     .pipe(catchError(this.handlerError));
   }
 
   logisticaCompraRegistrarAutorizacion(
-    token_compras:string,
-    token_seguimiento_transito:string,
+    logistica_seguimiento_token:string,
+    token_seguimiento_unidad:string,
     etapa_anterior:string,
     auth_arribo_fecha:string,
     auth_arribo_tipo:string,
@@ -102,13 +103,19 @@ export class LogisticaService {
     autorizacion_anexos:any
   ): Observable<any> {
     let data = {
-      "token_compras":token_compras,"token_seguimiento_transito":token_seguimiento_transito,"etapa_anterior":etapa_anterior,"auth_arribo_fecha":auth_arribo_fecha,
-      "auth_arribo_tipo":auth_arribo_tipo,"auth_arribo_origen":auth_arribo_origen,"auth_arribo_autorizador":auth_arribo_autorizador,"auth_arribo_observaciones":auth_arribo_observaciones
+      "logistica_seguimiento_token":logistica_seguimiento_token,
+      "token_seguimiento_unidad":token_seguimiento_unidad,
+      "etapa_anterior":etapa_anterior,
+      "auth_arribo_fecha":auth_arribo_fecha,
+      "auth_arribo_tipo":auth_arribo_tipo,
+      "auth_arribo_origen":auth_arribo_origen,
+      "auth_arribo_autorizador":auth_arribo_autorizador,
+      "auth_arribo_observaciones":auth_arribo_observaciones
     };
     console.log(data);
     const formLogistica = new FormData();
-    formLogistica.append("token_compras",token_compras);
-    formLogistica.append("token_seguimiento_transito",token_seguimiento_transito);
+    formLogistica.append("logistica_seguimiento_token",logistica_seguimiento_token);
+    formLogistica.append("token_seguimiento_unidad",token_seguimiento_unidad);
     formLogistica.append("etapa_anterior",etapa_anterior);
     formLogistica.append("auth_arribo_fecha",auth_arribo_fecha);
     formLogistica.append("auth_arribo_tipo",auth_arribo_tipo);
@@ -132,8 +139,8 @@ export class LogisticaService {
     .pipe(catchError(this.handlerError));
   }
 
-  obtenerUbicacionesSinEntrega(token_compras:string): Observable<any> {
-    let data = {"token_compras":token_compras};
+  obtenerUbicacionesSinEntrega(logistica_seguimiento_token:string): Observable<any> {
+    let data = {"logistica_seguimiento_token":logistica_seguimiento_token};
     console.log(data);
     return this._httpClient.post(this.url + 'egresos_logistica_compras_ubicaciones_sin_entrega', data)
     .pipe(catchError(this.handlerError));

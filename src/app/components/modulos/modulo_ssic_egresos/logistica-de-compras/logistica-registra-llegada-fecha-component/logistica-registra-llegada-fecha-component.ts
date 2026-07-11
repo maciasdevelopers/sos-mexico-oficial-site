@@ -43,7 +43,7 @@ import { NgxFileDropEntry } from 'ngx-file-drop';
 })
 export class LogisticaRegistraLlegadaFechaComponent implements OnInit, OnDestroy{
   public logistica_seguimiento_token:string = "";
-  listado_hitos: any = [];
+  listado_unidades: any = [];
   public anexosTransitoFiles: NgxFileDropEntry[] = [];
   public anexosTransitoDocs: any[] = [];
   public anexosTransitoNames: any = [];
@@ -75,22 +75,22 @@ export class LogisticaRegistraLlegadaFechaComponent implements OnInit, OnDestroy
     this.subs.add(
       this.logisticaService.logisticaCompraArribosSinFechaRegistrada(this.logistica_seguimiento_token).subscribe(response => {
         if (response.status === 'success') {
-          this.listado_hitos = response.hitosRegistrados;
+          this.listado_unidades = response.unidadesRegistradas;
           this.cd.detectChanges();
         }
       })
     );
   }
 
-  select_fecha_real_llegada(event:any,hito:any): void {
+  select_fecha_real_llegada(event:any,vUnidad:any): void {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value);
-    hito.new_fecha_real_arribo = validacion ? event.value : '';
+    vUnidad.new_fecha_real_arribo = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  observaciones_llegada(event:any,hito:any): void {
+  observaciones_llegada(event:any,vUnidad:any): void {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    hito.new_observaciones_arribo = validacion ? event.value : '';
+    vUnidad.new_observaciones_arribo = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -185,8 +185,8 @@ export class LogisticaRegistraLlegadaFechaComponent implements OnInit, OnDestroy
     });
   }
 
-  public registrarHitoLlegada(hito:any): void {
-    if (hito.new_fecha_real_arribo == '' || hito.new_observaciones_arribo == '') {
+  public registrarUnidadLlegada(vUnidad:any): void {
+    if (vUnidad.new_fecha_real_arribo == '' || vUnidad.new_observaciones_arribo == '') {
       this.primeAlerts.add({ 
         severity: 'warn', 
         summary: 'Campos Incompletos', 
@@ -208,9 +208,9 @@ export class LogisticaRegistraLlegadaFechaComponent implements OnInit, OnDestroy
       if (result.isConfirmed) {
         this.logisticaService.logisticaCompraRegistrarLlegada(
           this.logistica_seguimiento_token,
-          hito.token_seguimiento_transito,
-          hito.new_fecha_real_arribo,
-          hito.new_observaciones_arribo,
+          vUnidad.token_seguimiento_unidad,
+          vUnidad.new_fecha_real_arribo,
+          vUnidad.new_observaciones_arribo,
           this.anexosTransitoDocs
         ).subscribe({
           next: (response) => {    
