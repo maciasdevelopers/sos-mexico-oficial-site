@@ -186,6 +186,35 @@ export class LogisticaService {
     .pipe(catchError(this.handlerError));
   }
 
+  logisticaCompraContinuarRuta(logisticBuyModel:logisticaCompraModelo,transito_anexos:any): Observable<any> {//compras_vinculadas:any,
+    let data = {
+      //"compras_vinculadas":compras_vinculadas,
+      "observaciones": logisticBuyModel.observaciones,
+      "transportes": JSON.stringify(logisticBuyModel.transportes)
+    }
+    console.log(data);
+
+    const formLogistica = new FormData();
+    formLogistica.append("compra_relacionada_token", logisticBuyModel.compra_relacionada_token);
+
+    //if (compras_vinculadas) {
+    //  compras_vinculadas.forEach((buy:any, cv:any) => {
+    //    formLogistica.append(`compras_vinculadas[${cv}][token_compras]`, buy.token_compras);
+    //  });
+    //}
+
+    //formLogistica.append("estado_alcanzado", logisticBuyModel.estado_alcanzado);
+    //formLogistica.append("fecha_real_salida", logisticBuyModel.fecha_real_salida);
+    //formLogistica.append("tentativaLlegadaLugarDestino", logisticBuyModel.tentativaLlegadaLugarDestino);
+    formLogistica.append("observaciones", logisticBuyModel.observaciones);
+    formLogistica.append("transportes", JSON.stringify(logisticBuyModel.transportes));
+    for (var doc = 0; doc < transito_anexos.length; doc++) {
+      formLogistica.append("transito_anexos[]", transito_anexos[doc]);
+    }
+    return this._httpClient.post(this.url + 'egresos_logistica_compras_guardar_transito', formLogistica)
+    .pipe(catchError(this.handlerError));
+  }
+
   handlerError(error: { error: { message: string; }; status: any; message: any; }) {
     let errorMessage = 'Ocurrió un error inesperado. Intente más tarde.';
     if (error.error instanceof ErrorEvent) {

@@ -556,17 +556,46 @@ p-accordion p-accordion-panel p-accordion-content .p-accordioncontent-content{
 
 p-divider{margin: 5px 0!important;}
 
-div.p-panel-header{background-color: #e7e7ea!important;height: 30px;}
-div.p-panel-header span{font-size: larger;}
+p-panel {
+  background-color: white!important;
+}
+
+p-dialog p-panel div.ng-trigger,
+div.p-panel-content-container{
+  width: 100% !important;
+  height: 95%;
+}
+
+/*div.p-panel-header{background-color: #e7e7ea!important;height: 30px;}*/
+div.p-panel-header {
+	background-color: #e7e7ea !important;
+	height: auto!important;
+	padding: 0 !important;
+	padding-left: 5px !important;
+	padding-right: 5px !important;
+}
+
+p-panel div.p-panel-header span,
+div.p-panel-header span{
+  font-size: larger;
+  font-size: smaller!important;
+  color: #353535!important;
+}
 
 div.lista_panels{margin: 0;margin-bottom: 10px;}
-p-panel div.p-panel-header span{font-size: smaller!important;}
 div.lista_panels .p-ripple{width: 25px!important;height: 25px!important;}
 p-panel:first-child div.p-panel-header{border-radius: 8px 8px 0 0;} 
 p-panel:last-child{border-radius: 0 0 8px 8px;} 
 p-panel:last-child div.p-panel{border-radius: 0 0 8px 8px;} 
 p-panel:last-child .p-panel-expanded div.p-panel-header{border-radius: 0!important;}
 p-panel:last-child .p-panel-content-container{border-radius: 0 0 8px 8px;}
+
+p-dialog p-panel div.ng-trigger div.p-panel-content,
+div.p-panel-content-container div.p-panel-content{
+	display: flex!important;
+	justify-content: center!important;
+	padding: 10px!important;
+}
 
 p-table th,p-treetable th{
   padding: 2px!important;
