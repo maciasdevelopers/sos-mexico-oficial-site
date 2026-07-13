@@ -2,4 +2,53 @@
 > sos-angular-v20@0.0.0 start
 > ng serve
 
-sh: 1: ng: not found
+❯ Building...
+✔ Building...
+Initial chunk files | Names                |  Raw size
+styles.css          | styles               |   5.39 MB |
+main.js             | main                 |   1.61 MB |
+scripts.js          | scripts              | 844.61 kB |
+chunk-IEV4RADM.js   | -                    | 834.22 kB |
+chunk-J6OUDSVK.js   | -                    |  49.05 kB |
+chunk-VED6SZRV.js   | -                    |  22.31 kB |
+chunk-EKJTHXCQ.js   | -                    |  19.32 kB |
+chunk-3IVDFXEO.js   | -                    |  16.36 kB |
+chunk-6ANNCSSE.js   | -                    |  15.32 kB |
+chunk-UZYNFDVX.js   | -                    |  15.00 kB |
+chunk-PXADUOJV.js   | -                    |  12.43 kB |
+chunk-QOHL6JZ7.js   | -                    |   5.24 kB |
+chunk-KHJ7TYHR.js   | -                    |   4.66 kB |
+chunk-6IJMCXJD.js   | -                    |   4.44 kB |
+chunk-AOJ7C5HW.js   | -                    |   3.97 kB |
+chunk-G56ZF654.js   | -                    |   3.65 kB |
+chunk-MM3NATDT.js   | -                    |   3.01 kB |
+chunk-RD7MBNQL.js   | -                    |   2.69 kB |
+chunk-4VONUJAJ.js   | -                    |   2.12 kB |
+chunk-LHHCX4DG.js   | -                    |   2.04 kB |
+
+                    | Initial total        |   8.86 MB
+
+Lazy chunk files    | Names                |  Raw size
+chunk-CE4P7DH3.js   | egresos-module       |  17.57 MB |
+chunk-KD34CHQA.js   | finanzas-module      |  12.69 MB |
+chunk-BHKEUFKM.js   | vhumano-module       |   6.50 MB |
+chunk-JWSUPD5M.js   | inventarios-module   |   5.11 MB |
+chunk-U4D462GG.js   | contabilidad-module  |   4.96 MB |
+chunk-MGAAX6RH.js   | ingresos-module      |   3.96 MB |
+chunk-XKITPXLR.js   | tecinfo-module       |   3.17 MB |
+chunk-HRDKRFN4.js   | proyectos-module     |   1.98 MB |
+chunk-AGWDEH7T.js   | gerencia-module      | 955.92 kB |
+chunk-HVVQQ6BA.js   | -                    | 926.81 kB |
+chunk-MTVLWS6E.js   | -                    | 787.10 kB |
+chunk-GEWVMDGE.js   | -                    | 599.00 kB |
+chunk-UDKHEBHR.js   | logistica-module     | 561.67 kB |
+chunk-V46FYA6F.js   | -                    | 469.78 kB |
+chunk-MZY5HGMD.js   | EmpresaModule-module | 219.85 kB |
+...and 30 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [99.679 seconds]
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+9:54:24 AM [vite] (ssr) Re-optimizing dependencies because lockfile has changed
+  ➜  Local:   http://localhost:4200/

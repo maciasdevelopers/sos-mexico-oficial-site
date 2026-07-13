@@ -224,7 +224,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   guardar_unidades_to_continuar_ruta(){
     //transito_unidades_to_anteriores transito_unidades_productos this.transito_unidades
     const unidades_seleccionadas = this.transito_unidades.filter((unidad:any) => unidad.unidad_seleccionada === true);
-    this.direccionOrigenSalida = unidades_seleccionadas[0].direccion_origen;
+    this.direccionOrigenSalida = unidades_seleccionadas[0].direccion_destino_especifica;
     unidades_seleccionadas.forEach((uni_sel:any) => {
 
       console.log(uni_sel);

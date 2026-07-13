@@ -1,0 +1,115 @@
+/**
+ * Archivo: logistica-continuar-ruta-funcion.txt
+ * Propósito: Función Laravel para registrar la continuidad de una ruta logística.
+ * Ubicación sugerida: EGRE_LogisticaController.php en el repositorio backend_sos_laravel.
+ */
+
+/**
+ * IDEA DE CORRECCIÓN PARA $queryUnidades EN obtenerUbicacionesSinEntrega:
+ * Agrupar por el destino permite consolidar los artículos que llegaron a un mismo punto
+ * desde diferentes unidades, facilitando la creación de una nueva ruta de salida (continuidad).
+ *
+ * Se recomienda centrarse en la cantidad de artículos disponibles en ese punto ("listos para salir")
+ * más que en las unidades físicas que llegaron, ya que una nueva salida puede usar transportes distintos.
+ */
+/*
+$queryUnidades = DB::table('logistica_seguimiento_unidades as lsu')
+    ->select(
+        'lsu.direccion_destino_especifica',
+        DB::raw('COUNT(lsu.id) as unidades_que_llegaron'),
+        DB::raw('GROUP_CONCAT(lsu.folio_seguimiento_unidad) as folios_anteriores')
+    )
+    ->where('lsu.logistica_seguimiento_token', $logistica_seguimiento_token)
+    ->whereNotNull('lsu.fecha_real_arribo') // Llegada registrada
+    ->whereNotNull('lsu.fecha_autorizacion_arribo') // Llegada autorizada
+    ->where('lsu.estado_unidad', 'arribado') // Estado que confirma la permanencia en ese punto
+    ->groupBy('lsu.direccion_destino_especifica')
+    ->get();
+*/
+
+/**
+ * FUNCIÓN PARA REGISTRAR LA CONTINUIDAD DE LA RUTA:
+ * Registra una nueva salida en tránsito tomando como origen el paradero final del tramo anterior.
+ */
+public function guardarContinuidadRuta(Request $request)
+{
+    $v = Validator::make($request->all(), [
+        'compra_relacionada_token' => 'required',
+        'transportes'              => 'required', // JSON con la nueva configuración de transporte
+    ]);
+
+    if ($v->fails()) {
+        return response()->json(['status' => 'error', 'message' => 'Faltan datos obligatorios para la continuidad']);
+    }
+
+    DB::beginTransaction();
+    try {
+        $logistica_token = $request->input('compra_relacionada_token');
+        $transportes = json_decode($request->input('transportes'), true);
+        $observaciones_globales = $request->input('observaciones');
+
+        foreach ($transportes as $unidad) {
+            // Creamos el nuevo registro de seguimiento para el nuevo tramo (continuidad)
+            $nuevaUnidad = new LogisticaSeguimientoUnidad();
+            $nuevaUnidad->logistica_seguimiento_token = $logistica_token;
+            $nuevaUnidad->token_seguimiento_unidad    = Str::uuid();
+            $nuevaUnidad->folio_seguimiento_unidad    = 'CONT-'.strtoupper(Str::random(6));
+
+            $nuevaUnidad->tipo_transporte             = $unidad['tipo_transporte'];
+            $nuevaUnidad->operador_nombre             = $unidad['operador_nombre'];
+            $nuevaUnidad->operador_telefono           = $unidad['operador_telefono'];
+
+            // LÓGICA CLAVE: El destino de la última unidad ahora es el origen de esta nueva salida.
+            // Esto ya viene procesado desde el frontend en el campo 'direccion_origen'.
+            $nuevaUnidad->direccion_origen            = $unidad['direccion_origen'];
+            $nuevaUnidad->direccion_destino_especifica = $unidad['direccion_destino_especifica'];
+
+            $nuevaUnidad->fecha_tentativa_arribo      = $unidad['tentativa_llegada_destino'];
+            $nuevaUnidad->identificador_principal      = $unidad['identificador_principal'];
+            $nuevaUnidad->identificador_secundario    = $unidad['identificador_secundario'];
+            $nuevaUnidad->permiso_autorizacion        = $unidad['permiso_autorizacion'];
+
+            $nuevaUnidad->estado_unidad               = 'en_transito';
+            $nuevaUnidad->observaciones_salida        = $observaciones_globales;
+            $nuevaUnidad->fecha_real_salida           = now();
+            $nuevaUnidad->save();
+
+            // Registramos los artículos que han sido re-asignados a esta nueva unidad para continuar su ruta
+            if (isset($unidad['articulos_seleccionados']) && is_array($unidad['articulos_seleccionados'])) {
+                foreach ($unidad['articulos_seleccionados'] as $art) {
+                    $partida = new LogisticaSeguimientoPartida();
+                    $partida->token_seguimiento_unidad = $nuevaUnidad->token_seguimiento_unidad;
+                    $partida->compra_partida_token    = $art['compra_partida_token'];
+                    $partida->cantidad_transito       = $art['cantidad_transitar'];
+
+                    // Priorizamos datos nuevos si se capturaron, de lo contrario mantenemos los registros anteriores
+                    $partida->sku_registro            = !empty($art['new_sku']) ? $art['new_sku'] : $art['reg_sku'];
+                    $partida->gs1_tipo_llave          = !empty($art['new_tipo_llave_gs1']) ? $art['new_tipo_llave_gs1'] : $art['reg_tipo_llave_gs1'];
+                    $partida->gs1_codigo              = !empty($art['new_codigo_gs1']) ? $art['new_codigo_gs1'] : $art['reg_codigo_gs1'];
+
+                    $partida->save();
+                }
+            }
+        }
+
+        // Procesamiento de documentos anexos de la nueva salida (Guías, Fotos de carga, etc.)
+        if ($request->hasFile('transito_anexos')) {
+            foreach ($request->file('transito_anexos') as $file) {
+                // Lógica de almacenamiento físico y registro en BD de anexos...
+            }
+        }
+
+        DB::commit();
+        return response()->json([
+            'status' => 'success',
+            'message' => 'La continuidad de la ruta ha sido registrada exitosamente. Los productos están de nuevo en tránsito.'
+        ]);
+
+    } catch (\Exception $e) {
+        DB::rollBack();
+        return response()->json([
+            'status' => 'error',
+            'message' => 'Fallo al registrar la continuidad de ruta: ' . $e->getMessage()
+        ]);
+    }
+}

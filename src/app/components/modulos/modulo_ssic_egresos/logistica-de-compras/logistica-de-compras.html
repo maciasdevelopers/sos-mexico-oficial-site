@@ -5,12 +5,12 @@
     <main class="contenidoPagina">
       <div class="listas_ps revanecer">
         <div id="listaProveedores" class="lista-div lista-divNoFlex">
-          <h4 class="col-12">Logistica de compras</h4>
+          <h4 class="col-12">{{'logistics' | translate}} de compras</h4>
 
           <p-tabs value="0">
             <p-tablist>
-              <p-tab value="0">Registro general de salidas</p-tab>
-              <p-tab value="1" (click)="showCompraWindowIniciaTransito();">Liberar para tr&aacute;nsito</p-tab>
+              <p-tab value="0">{{'general_exit_registry' | translate}}</p-tab>
+              <p-tab value="1" (click)="showCompraWindowIniciaTransito();">{{'release_for_transit' | translate}}</p-tab>
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
@@ -18,29 +18,29 @@
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
                       <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_trasitos_iniciados('hoy');">
-                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'today' | translate}}
                       </a>
                       <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_trasitos_iniciados('esta_semana');">
-                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_week' | translate}}
                       </a>
                       <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_trasitos_iniciados('este_mes');">
-                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_month' | translate}}
                       </a>
                       <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_trasitos_iniciados('mes_anterior');">
-                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;{{'previous_month' | translate}}
                       </a>
                       <a id="menuDropBuyRangos" class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
-                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;{{'other_dates' | translate}}
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropBuyRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="transitos_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <label for="transitos_otras_fechas" class="activeInput">{{'date_period' | translate}}</label>
                           <p-datepicker id="transitos_otras_fechas" name="transitos_otras_fechas" [(ngModel)]="rangoTrasitosIniciados" appendTo="body" dateFormat="dd/mm/yy" 
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_trasitos_iniciados('otras_fechas');" />
                         </div>
                       </div>
                       <a class="btn btn_extend" [ngClass]="indicadorTrasitosIniciados == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_trasitos_iniciados('all_partidas');">
-                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;{{'all_records' | translate}}
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
@@ -52,11 +52,11 @@
                     <tr>
                       <th class="ultimo"></th>
                       <th class="ultimo"></th>
-                      <th pResizableColumn pSortableColumn="folio_seguimiento_transito">folio de compra&nbsp;<p-sortIcon field="folio_seguimiento_transito" /></th>
+                      <th pResizableColumn pSortableColumn="folio_seguimiento_transito">{{'purchase_folio' | translate}}&nbsp;<p-sortIcon field="folio_seguimiento_transito" /></th>
                       <th pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
-                      <th pResizableColumn pSortableColumn="articulos_en_espera">Art&iacute;culos en espera&nbsp;<p-sortIcon field="articulos_en_espera" /></th>
-                      <th pResizableColumn pSortableColumn="articulos_en_transito">Art&iacute;culos en tr&aacute;nsito&nbsp;<p-sortIcon field="articulos_en_transito" /></th>
-                      <th pResizableColumn pSortableColumn="articulos_entregados">Art&iacute;culos entregados&nbsp;<p-sortIcon field="articulos_entregados" /></th>
+                      <th pResizableColumn pSortableColumn="articulos_en_espera">{{'waiting_articles' | translate}}&nbsp;<p-sortIcon field="articulos_en_espera" /></th>
+                      <th pResizableColumn pSortableColumn="articulos_en_transito">{{'in_transit_articles' | translate}}&nbsp;<p-sortIcon field="articulos_en_transito" /></th>
+                      <th pResizableColumn pSortableColumn="articulos_entregados">{{'delivered_articles' | translate}}&nbsp;<p-sortIcon field="articulos_entregados" /></th>
                       <th pResizableColumn pSortableColumn="transitos_sin_fecha_llegada" class="ultimo"><p-sortIcon field="transitos_sin_fecha_llegada" /></th>
                       <th pResizableColumn pSortableColumn="transitos_llegada_sin_auth" class="ultimo"><p-sortIcon field="transitos_llegada_sin_auth" /></th>
                     </tr>
@@ -71,11 +71,11 @@
                       <td class="ultimo">
                         @if (!cLog.habiltar_continua_rutas) {
                           <a class="btn btn_extend bg-blue-600 disabled" disabled>
-                            <i class="fa-solid fa-route"></i>&nbsp;Continuar Ruta
+                            <i class="fa-solid fa-route"></i>&nbsp;{{'continue_route' | translate}}
                           </a>
                         } @else {
                           <a class="btn btn_extend bg-blue-600" (click)="showWindowContinuarRutaBifurcada(cLog);">
-                            <i class="fa-solid fa-route"></i>&nbsp;Continuar Ruta
+                            <i class="fa-solid fa-route"></i>&nbsp;{{'continue_route' | translate}}
                           </a>
                         }
                       </td>
@@ -87,12 +87,12 @@
                       <td>
                         @if (cLog.transitos_sin_fecha_llegada == 0) {
                           <a class="btn btn_extend bg-blue-600 disabled position-relative" disabled style="display: inline-flex;align-items: center;justify-content: center;">
-                            <i class="fa-solid fa-calendar-check"></i>&nbsp;Registrar arribo
+                            <i class="fa-solid fa-calendar-check"></i>&nbsp;{{'register_arrival' | translate}}
                             <span class="badge_list">{{cLog.transitos_sin_fecha_llegada}}</span>
                           </a>
                         } @else {
                           <a class="btn btn_extend bg-blue-600 position-relative" style="display: inline-flex;align-items: center;justify-content: center;" (click)="showLogisticaWindowRegistraFechaLlegada(cLog);">
-                            <i class="fa-solid fa-calendar-check"></i>&nbsp;Registrar arribo
+                            <i class="fa-solid fa-calendar-check"></i>&nbsp;{{'register_arrival' | translate}}
                             <span class="badge_list">{{cLog.transitos_sin_fecha_llegada}}</span>
                           </a>
                         }
@@ -100,12 +100,12 @@
                       <td>
                         @if (cLog.transitos_llegada_sin_auth == 0) {
                           <a class="btn btn_extend bg-blue-600 disabled position-relative" disabled style="display: inline-flex;align-items: center;justify-content: center;">
-                            <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar arribo
+                            <i class="fa-solid fa-check-double"></i>&nbsp;{{'authorize_arrival' | translate}}
                             <span class="badge_list">{{cLog.transitos_llegada_sin_auth}}</span>
                           </a>
                         } @else {
                           <a class="btn btn_extend bg-blue-600 position-relative" style="display: inline-flex;align-items: center;justify-content: center;" (click)="showLogisticaWindowIniciaLlegadaAutorizar(cLog);">
-                            <i class="fa-solid fa-check-double"></i>&nbsp;Autorizar arribo
+                            <i class="fa-solid fa-check-double"></i>&nbsp;{{'authorize_arrival' | translate}}
                             <span class="badge_list">{{cLog.transitos_llegada_sin_auth}}</span>
                           </a>
                         }
@@ -137,7 +137,7 @@
 </div>
 
 <p-dialog 
-  [header]="'Logística de compras (Continuaci&oacute;n de Ruta / Transbordo) '+logistica_seguimiento_folio" [(visible)]="ver_logistica_continuar_ruta_bifurcada" 
+  [header]="('logistics' | translate)+' de compras ('+('continue_route' | translate)+' / Transbordo) '+logistica_seguimiento_folio" [(visible)]="ver_logistica_continuar_ruta_bifurcada"
   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [modal]="true" [style]="{ width: '55rem' }" [maximizable]="true">
   @if (ver_logistica_continuar_ruta_bifurcada) {
     <logistica_continuar_ruta [seguimiento_token]="logistica_seguimiento_token"></logistica_continuar_ruta>
@@ -145,7 +145,7 @@
 </p-dialog>
 
 <p-dialog 
-  [header]="'Logistica de compras (Registrar arribo) '+logistica_seguimiento_folio" [(visible)]="ver_logistica_registra_llegada_fecha" 
+  [header]="('logistics' | translate)+' de compras ('+('register_arrival' | translate)+') '+logistica_seguimiento_folio" [(visible)]="ver_logistica_registra_llegada_fecha"
   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true">
   @if (ver_logistica_registra_llegada_fecha) {
     <logistica_registra_llegada_fecha [seguimiento_token]="logistica_seguimiento_token"></logistica_registra_llegada_fecha>
@@ -153,7 +153,7 @@
 </p-dialog>
 
 <p-dialog 
-  [header]="'Logistica de compras (Autorizar arribo) '+logistica_seguimiento_folio" [(visible)]="ver_logistica_autoriza_llegada" 
+  [header]="('logistics' | translate)+' de compras ('+('authorize_arrival' | translate)+') '+logistica_seguimiento_folio" [(visible)]="ver_logistica_autoriza_llegada"
   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true">
   @if (ver_logistica_autoriza_llegada) {
     <logistica_autoriza_llegada [seguimiento_token]="logistica_seguimiento_token"></logistica_autoriza_llegada>

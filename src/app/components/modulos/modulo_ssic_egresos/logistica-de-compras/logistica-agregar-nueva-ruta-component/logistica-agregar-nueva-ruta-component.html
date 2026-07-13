@@ -34,14 +34,14 @@
         <p-divider/>
         <div class="alert alert-info col-12 mb-3 shadow-sm rounded-3">
           <div class="fw-bold mb-1">
-            <i class="fa-solid fa-circle-info"></i> Resumen del Tramo Anterior (Historial de Ubicaciones):
+            <i class="fa-solid fa-circle-info"></i> {{'prev_leg_summary' | translate}}
           </div>
           <div class="row">
             @for (uniAnt of unidadesAnterioresReferencia; track uniAnt.id_unidad_anterior) {
               <div class="col-12 col-md-6 styleMeasures" style="font-size: 0.85rem;">
-                <strong>📍 Unidad {{ $index + 1 }} ({{ uniAnt.tipo_transporte | uppercase }}):</strong> 
-                Llegó a: <span class="text-success fw-bold">{{ uniAnt.direccion_destino_especifica }}</span> <br>
-                <small class="text-muted">Operador: {{ uniAnt.operador_nombre }} | Placas/Guía: {{ uniAnt.identificador_principal }}</small>
+                <strong>📍 {{'unit_box' | translate}} {{ $index + 1 }} ({{ uniAnt.tipo_transporte | uppercase }}):</strong>
+                {{'arrived_at' | translate}}: <span class="text-success fw-bold">{{ uniAnt.direccion_destino_especifica }}</span> <br>
+                <small class="text-muted">{{'operator' | translate}}: {{ uniAnt.operador_nombre }} | {{'plates_guide' | translate}}: {{ uniAnt.identificador_principal }}</small>
               </div>
             }
           </div>
@@ -991,7 +991,7 @@
                   }
 
                   <div class="col-12">
-                    <span class="fw-bold text-secondary">📋 Distribuci&oacute;n de Mercanc&iacute;a para esta Unidad:</span>
+                    <span class="fw-bold text-secondary">📋 {{'merchandise_dist_unit' | translate}}</span>
                     <p-table #gralBuyList [value]="transporte.articulos" [(selection)]="transporte.articulos_seleccionados" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
                       [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                       <ng-template #caption>
@@ -1005,14 +1005,14 @@
                       <ng-template #header>
                         <tr>
                           <th style="width: 4rem"><p-tableHeaderCheckbox [disabled]="tieneArticulosIncompletos(transporte.articulos)"/></th>
-                          <th pResizableColumn pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
-                          <th pResizableColumn pSortableColumn="cantidad_comprada">cantidad comprada&nbsp;<p-sortIcon field="cantidad_comprada" /></th>
-                          <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">cantidad pendiente de env&iacute;o&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
+                          <th pResizableColumn pSortableColumn="articulo">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo" /></th>
+                          <th pResizableColumn pSortableColumn="cantidad_comprada">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_comprada" /></th>
+                          <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">{{'pending_shipping_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
                           <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
                           <th pSortableColumn="efecto_fiscal">{{'fisc_effect' | translate}}&nbsp;<p-sortIcon field="efecto_fiscal" /></th>
-                          <th>sku</th>
-                          <th>tipo de c&oacute;digo</th>
-                          <th>identificador gs1</th>
+                          <th>{{'sku' | translate}}</th>
+                          <th>{{'code_type' | translate}}</th>
+                          <th>{{'gs1_identifier' | translate}}</th>
                         </tr>
                       </ng-template>
                       <ng-template #body let-cBuy let-rowIndex="rowIndex">
