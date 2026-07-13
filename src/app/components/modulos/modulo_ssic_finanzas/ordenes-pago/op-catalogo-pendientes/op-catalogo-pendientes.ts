@@ -1,4 +1,5 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { Subject, takeUntil } from 'rxjs';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
@@ -42,7 +43,7 @@ import { MessageService } from 'primeng/api';
     './op-catalogo-pendientes.css',
   ]
 })
-export class OpCatalogoPendientes implements OnInit{
+export class OpCatalogoPendientes implements OnInit, OnDestroy {
   public usuario: Usuarios;
   public identidad: any;
   searchPagoPendientes: any = [];
@@ -52,6 +53,7 @@ export class OpCatalogoPendientes implements OnInit{
 
   public factura_relacionada_token:string = '';
   public factura_relacionada_typo:string = '';
+  private destruir$ = new Subject<void>();
 
   constructor(
     private ordenPago: OrdenPagoService,
@@ -80,7 +82,7 @@ export class OpCatalogoPendientes implements OnInit{
   }
 
   getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+    this.relInterna.mensajeOrdSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_op_pendientes") {
           console.log(mensaje);
@@ -91,7 +93,7 @@ export class OpCatalogoPendientes implements OnInit{
   }
 
   getRespuestaOrdAuthChange() {
-    this.relInterna.mensajeOrdAuthChange$.subscribe(
+    this.relInterna.mensajeOrdAuthChange$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "orden_modificada_main_auth") {
           this.lista_ordenes_pago_pendientes();
@@ -101,7 +103,7 @@ export class OpCatalogoPendientes implements OnInit{
   }
 
   getRespuestaAcreedoresMovimientos() {
-    this.relInterna.mensajeAcreedorMovRegistrado$.subscribe(
+    this.relInterna.mensajeAcreedorMovRegistrado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "acr_mov_registrado") {
           this.lista_ordenes_pago_pendientes();
@@ -111,7 +113,7 @@ export class OpCatalogoPendientes implements OnInit{
   }
 
   getRespuestaDeudoresMovimientos() {
-    this.relInterna.mensajeDeudorMovRegistrado$.subscribe(
+    this.relInterna.mensajeDeudorMovRegistrado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "deu_mov_registrado") {
           this.lista_ordenes_pago_pendientes();
@@ -338,6 +340,21 @@ export class OpCatalogoPendientes implements OnInit{
         );
       }
     })
+  }
+
+  getRespuestaPagoRealizado() {
+    this.relInterna.mensajePagoRealizado$.pipe(takeUntil(this.destruir$)).subscribe(
+      (mensaje: any) => {
+        if (mensaje == "orden_pago_realizado") {
+          this.lista_ordenes_pago_pendientes();
+        }
+      }
+    );
+  }
+
+  ngOnDestroy(): void {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 
   desglose_facturaSeleccionada(lPay: any): void {

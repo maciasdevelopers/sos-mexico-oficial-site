@@ -1,4 +1,5 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { Subject, takeUntil } from 'rxjs';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -43,7 +44,7 @@ import { MessageService } from 'primeng/api';
     './op-catalogo-general.css',
   ]
 })
-export class OpCatalogoGeneral implements OnInit{
+export class OpCatalogoGeneral implements OnInit, OnDestroy {
   public usuario: Usuarios;
   public identidad: any;
   searchPagoGeneral: any = [];
@@ -60,6 +61,7 @@ export class OpCatalogoGeneral implements OnInit{
   public cancelacion_orden_pago_folio: string = "";
   public cancelacion_fecha_contabilizacion: string = "";
   public cancelacion_observaciones: string = "";
+  private destruir$ = new Subject<void>();
 
   constructor(
     private ordenPago: OrdenPagoService,
@@ -89,7 +91,7 @@ export class OpCatalogoGeneral implements OnInit{
   }
 
   getRespuestaOrdAuthChange() {
-    this.relInterna.mensajeOrdAuthChange$.subscribe(
+    this.relInterna.mensajeOrdAuthChange$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "orden_modificada_pend_auth" && this.ordenes_pago_general_list.length > 0) {
           this.lista_ordenes_pago_general();
@@ -99,7 +101,7 @@ export class OpCatalogoGeneral implements OnInit{
   }
 
   getRespuestaAnticipos() {
-    this.relInterna.mensajeAnticipoDeudorInsert$.subscribe(
+    this.relInterna.mensajeAnticipoDeudorInsert$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "anticipo_autorizado") {
           this.lista_ordenes_pago_general();
@@ -109,7 +111,7 @@ export class OpCatalogoGeneral implements OnInit{
   }
 
   getRespuestaPagoRealizado() {
-    this.relInterna.mensajePagoRealizado$.subscribe(
+    this.relInterna.mensajePagoRealizado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "orden_pago_realizado") {
           this.lista_ordenes_pago_general();
@@ -119,7 +121,7 @@ export class OpCatalogoGeneral implements OnInit{
   }
 
   getRespuestaAcreedoresMovimientos() {
-    this.relInterna.mensajeAcreedorMovRegistrado$.subscribe(
+    this.relInterna.mensajeAcreedorMovRegistrado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "acr_mov_registrado") {
           this.lista_ordenes_pago_general();
@@ -129,7 +131,7 @@ export class OpCatalogoGeneral implements OnInit{
   }
 
   getRespuestaDeudoresMovimientos() {
-    this.relInterna.mensajeDeudorMovRegistrado$.subscribe(
+    this.relInterna.mensajeDeudorMovRegistrado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "deu_mov_registrado") {
           this.lista_ordenes_pago_general();
@@ -453,6 +455,11 @@ export class OpCatalogoGeneral implements OnInit{
     const OKObservaciones = this.cancelacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_observaciones);
 
     return this.cancelacion_orden_pago_token != '' && OKFechaCont && OKObservaciones;
+  }
+
+  ngOnDestroy(): void {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 
   orden_pago_solicitar_cancelacion(form: { reset: () => void; }):void{
