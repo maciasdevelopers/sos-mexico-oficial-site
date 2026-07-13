@@ -1,4 +1,5 @@
-import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Subject, takeUntil } from 'rxjs';
 import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
 import { CajaServService } from '../../../../../servicios/ssic/caja-serv.service';
 import { CuentbancService } from '../../../../../servicios/ssic/cuentbanc.service';
@@ -50,7 +51,7 @@ import { SessionContextService } from '../../../../../servicios/session-context'
     './op-liberadas.css',
   ]
 })
-export class OpLiberadas implements OnInit {
+export class OpLiberadas implements OnInit, OnDestroy {
   public usuario: Usuarios;
   public identidad: any;
 
@@ -108,6 +109,7 @@ export class OpLiberadas implements OnInit {
   ordenes_pago_listaProceso: any = [];
   public orden_pago_simple_ver: boolean = false;
   public orden_pago_simple_form: boolean = false;
+  private destruir$ = new Subject<void>();
   ordenes_pago_listaProceso_prv_token: string = "";
   ordenes_pago_listaProceso_prv_name: string = "";
 
@@ -145,6 +147,7 @@ export class OpLiberadas implements OnInit {
   ngOnInit(): void {
     this.getRespuestaAcreedoresMovimientos();
     this.getRespuestaOrdAuthChange();
+    this.getRespuestaPagoRealizado();
     this.getRespuestaDeudoresMovimientos();
     this.getRespuestaOrdSeccionModule();
     this.emp_moneda_code = this.sessionContext.empresa_data?.e_moneda_code;
@@ -166,7 +169,7 @@ export class OpLiberadas implements OnInit {
   }
 
   getRespuestaAcreedoresMovimientos() {
-    this.relInterna.mensajeAcreedorMovRegistrado$.subscribe(
+    this.relInterna.mensajeAcreedorMovRegistrado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "acr_mov_registrado") {
           this.lista_ordenes_pago_liberadas();
@@ -175,8 +178,18 @@ export class OpLiberadas implements OnInit {
     );
   }
 
+  getRespuestaPagoRealizado() {
+    this.relInterna.mensajePagoRealizado$.pipe(takeUntil(this.destruir$)).subscribe(
+      (mensaje: any) => {
+        if (mensaje == "orden_pago_realizado") {
+          this.lista_ordenes_pago_liberadas();
+        }
+      }
+    );
+  }
+
   getRespuestaDeudoresMovimientos() {
-    this.relInterna.mensajeDeudorMovRegistrado$.subscribe(
+    this.relInterna.mensajeDeudorMovRegistrado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "deu_mov_registrado") {
           this.lista_ordenes_pago_liberadas();
@@ -186,7 +199,7 @@ export class OpLiberadas implements OnInit {
   }
 
   getRespuestaOrdAuthChange() {
-    this.relInterna.mensajeOrdAuthChange$.subscribe(
+    this.relInterna.mensajeOrdAuthChange$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "orden_modificada_main_auth" || mensaje == "orden_modificada_pend_auth") {
           this.lista_ordenes_pago_liberadas();
@@ -196,7 +209,7 @@ export class OpLiberadas implements OnInit {
   }
 
   getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+    this.relInterna.mensajeOrdSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_op_liberadas") {
           console.log(mensaje);
@@ -966,16 +979,41 @@ export class OpLiberadas implements OnInit {
                 //setTimeout(function(e:any){e.reembolsosLista();},3000);
                 this.calculaTotalSaldo();
                 this.relInterna.mensajePagoRealizado("orden_pago_realizado");
-                this.lista_ordenes_pago_liberadas();
-                this.showCajasRegistradas();
-                this.getCuentasBancarias();
-                this.getMonederosElectronicos();
-                form.reset();
-                form.resetForm();
-                this.limpiaSeccionPagos();
-                //this.formAddPagoNuevo.resetForm();
-                this.orden_pago_simple_ver = false;
-                this.orden_pago_simple_form = false;
+
+                // Actualizar la información de las órdenes en proceso en lugar de cerrar
+                const currentOrdersTokens = this.ordenes_pago_listaProceso.map((o: any) => o.token_ordenPago);
+                this.ordenPago.listaordenespagoliberadas(this.indicadorOrdLib, '', '').subscribe(res => {
+                  if (res.status === 'success') {
+                    const allLiberadas = res.ordenes;
+                    const updatedProcessOrders = allLiberadas.filter((o: any) => currentOrdersTokens.includes(o.token_ordenPago));
+
+                    if (updatedProcessOrders.length > 0) {
+                      // Quedan órdenes con saldo o autorizadas
+                      this.ordenes_pago_listaProceso = updatedProcessOrders;
+
+                      // Resetear campos de pago para permitir siguiente pago
+                      this.pay_order_fecha_contabilizacion = "";
+                      this.pay_order_importe = 0;
+                      this.pay_importe = 0;
+                      this.pay_order_forma_pago = "";
+                      this.pay_order_observacion = "";
+                      this.ordPayAnexosNames = [];
+                      this.docsOrdPayAnexos = [];
+                      this.filespayOrder = [];
+
+                      this.showCajasRegistradas();
+                      this.getCuentasBancarias();
+                      this.getMonederosElectronicos();
+                    } else {
+                      // Todas las órdenes del proceso se concluyeron
+                      this.orden_pago_simple_ver = false;
+                      this.orden_pago_simple_form = false;
+                    }
+                  } else {
+                    this.orden_pago_simple_ver = false;
+                    this.orden_pago_simple_form = false;
+                  }
+                });
               }
               if (response.status == 'error') {
                 Swal.fire({
@@ -1181,19 +1219,29 @@ export class OpLiberadas implements OnInit {
                     timer: 3000
                   })
                 }, 1000);
-                this.orden_pago_nomina_efectivo_ver = false;
-                this.orden_pago_nomina_efectivo_form = false;
-
-                this.calculaTotalSaldo();
                 this.relInterna.mensajePagoRealizado("orden_pago_realizado");
-                this.lista_ordenes_pago_liberadas();
-                this.showCajasRegistradas();
-                this.getCuentasBancarias();
-                this.getMonederosElectronicos();
-                form.reset();
-                form.resetForm();
-                this.limpiaNominasSeccionPagos();
-                this.formRegistroPagoNominaEF.resetForm();
+                // Recargar el desglose para ver saldos restantes
+                this.ordenPago.pagoNominaDesglose(this.orden_pago_nomina_op_token, this.orden_pago_nomina_periodo_token).subscribe(
+                  res => {
+                    if (res.status == 'success' && res.desglose && res.desglose.length > 0) {
+                      this.ordenes_pago_listaProceso = res.desglose;
+                      // Resetear campos de pago
+                      this.pay_order_importe = 0;
+                      this.pay_importe = 0;
+                      this.pay_order_forma_pago = "";
+                      this.pay_order_observacion = "";
+                      this.ordPayAnexosNames = [];
+                      this.docsOrdPayAnexos = [];
+                      this.filespayOrder = [];
+                      this.showCajasRegistradas();
+                      this.getCuentasBancarias();
+                      this.getMonederosElectronicos();
+                    } else {
+                      this.orden_pago_nomina_efectivo_ver = false;
+                      this.orden_pago_nomina_efectivo_form = false;
+                    }
+                  }
+                );
               }
               if (response.status == 'error') {
                 Swal.fire({
@@ -1368,19 +1416,29 @@ export class OpLiberadas implements OnInit {
                     timer: 3000
                   })
                 }, 1000);
-                this.orden_pago_nomina_especie_ver = false;
-                this.orden_pago_nomina_especie_form = false;
-
-                this.calculaTotalSaldo();
                 this.relInterna.mensajePagoRealizado("orden_pago_realizado");
-                this.lista_ordenes_pago_liberadas();
-                this.showCajasRegistradas();
-                this.getCuentasBancarias();
-                this.getMonederosElectronicos();
-                form.reset();
-                form.resetForm();
-                this.limpiaNominasSeccionPagos();
-                this.formRegistroPagoNominaEF.resetForm();
+                // Recargar el desglose para ver saldos restantes
+                this.ordenPago.pagoNominaEspecieDesglose(this.orden_pago_nomina_op_token, this.orden_pago_nomina_especie_token).subscribe(
+                  res => {
+                    if (res.status == 'success' && res.desglose && res.desglose.length > 0) {
+                      this.ordenes_pago_listaProceso = res.desglose;
+                      // Resetear campos de pago
+                      this.pay_order_importe = 0;
+                      this.pay_importe = 0;
+                      this.pay_order_forma_pago = "";
+                      this.pay_order_observacion = "";
+                      this.ordPayAnexosNames = [];
+                      this.docsOrdPayAnexos = [];
+                      this.filespayOrder = [];
+                      this.showCajasRegistradas();
+                      this.getCuentasBancarias();
+                      this.getMonederosElectronicos();
+                    } else {
+                      this.orden_pago_nomina_especie_ver = false;
+                      this.orden_pago_nomina_especie_form = false;
+                    }
+                  }
+                );
               }
               if (response.status == 'error') {
                 Swal.fire({
@@ -1398,5 +1456,10 @@ export class OpLiberadas implements OnInit {
           );
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

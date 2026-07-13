@@ -1,4 +1,5 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { Subject, takeUntil } from 'rxjs';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
@@ -41,7 +42,7 @@ import { ComunicacionInternaService } from '../../../../../servicios/comunicacio
     './op-pagos-catalogo-general.css',
   ]
 })
-export class OpPagosCatalogoGeneral implements OnInit{
+export class OpPagosCatalogoGeneral implements OnInit, OnDestroy {
   public usuario: Usuarios;
   public identidad: any;
   search_pagos_done: any = [];
@@ -57,6 +58,7 @@ export class OpPagosCatalogoGeneral implements OnInit{
   public cancelacion_pago_folio: string = "";
   public cancelacion_fecha_contabilizacion: string = "";
   public cancelacion_observaciones: string = "";
+  private destruir$ = new Subject<void>();
 
   constructor(
     private ordenPago: OrdenPagoService,
@@ -82,7 +84,7 @@ export class OpPagosCatalogoGeneral implements OnInit{
   }
 
   getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+    this.relInterna.mensajeOrdSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_op_pagos_done") {
           console.log(mensaje);
@@ -93,7 +95,7 @@ export class OpPagosCatalogoGeneral implements OnInit{
   }
 
   getRespuestaPagoRealizado() {
-    this.relInterna.mensajePagoRealizado$.subscribe(
+    this.relInterna.mensajePagoRealizado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "orden_pago_realizado") {
           this.ver_pagos_realizados();
@@ -259,6 +261,11 @@ export class OpPagosCatalogoGeneral implements OnInit{
     const OKObservaciones = this.cancelacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_observaciones);
 
     return this.cancelacion_pago_token != '' && OKFechaCont && OKObservaciones;
+  }
+
+  ngOnDestroy(): void {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 
   pagos_realizados_solicitar_cancelacion(form: { reset: () => void; }):void{

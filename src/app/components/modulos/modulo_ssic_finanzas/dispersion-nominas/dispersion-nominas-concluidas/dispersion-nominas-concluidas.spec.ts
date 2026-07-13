@@ -1,4 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideZonelessChangeDetection } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { TranslateModule } from '@ngx-translate/core';
+import { TableModule } from 'primeng/table';
+import { DialogModule } from 'primeng/dialog';
+import { DatePickerModule } from 'primeng/datepicker';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
+import { InputTextModule } from 'primeng/inputtext';
+import { FormsModule } from '@angular/forms';
+import { MessageService } from 'primeng/api';
 
 import { DispersionNominasConcluidas } from './dispersion-nominas-concluidas';
 
@@ -8,7 +20,23 @@ describe('DispersionNominasConcluidas', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [DispersionNominasConcluidas]
+      declarations: [DispersionNominasConcluidas],
+      imports: [
+        TranslateModule.forRoot(),
+        TableModule,
+        DialogModule,
+        DatePickerModule,
+        IconFieldModule,
+        InputIconModule,
+        InputTextModule,
+        FormsModule
+      ],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        MessageService
+      ]
     })
     .compileComponents();
 

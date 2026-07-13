@@ -80,7 +80,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
   }
 
   getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+    this.relInterna.mensajeOrdSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_orden_disper_pendientes") {
           console.log(mensaje);
@@ -91,7 +91,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
   }
 
   getRespuestaOrdAuthChange() {
-    this.relInterna.mensajeOrdAuthChange$.subscribe(
+    this.relInterna.mensajeOrdAuthChange$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "orden_dispersion_modificada_main_auth") {
           this.recargar_lista_dispersion_pend();
@@ -101,7 +101,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
   }
 
   getRespuestaAcreedoresMovimientos() {
-    this.relInterna.mensajeVHNominaRegistro$.subscribe(
+    this.relInterna.mensajeVHNominaRegistro$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "nomina_registrada") {
           this.recargar_lista_dispersion_pend();
@@ -261,6 +261,16 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
         }
       }
     })
+  }
+
+  getRespuestaPagoRealizado() {
+    this.relInterna.mensajePagoRealizado$.pipe(takeUntil(this.destruir$)).subscribe(
+      (mensaje: any) => {
+        if (mensaje == "orden_pago_realizado") {
+          this.recargar_lista_dispersion_pend();
+        }
+      }
+    );
   }
 
   recarga_orden_pago(disp_ord_item:any) {

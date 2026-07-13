@@ -1,4 +1,5 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { Subject, takeUntil } from 'rxjs';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
@@ -41,7 +42,7 @@ import { ComunicacionInternaService } from '../../../../../servicios/comunicacio
     './op-catalogo-concluidas.css',
   ]
 })
-export class OpCatalogoConcluidas implements OnInit{
+export class OpCatalogoConcluidas implements OnInit, OnDestroy {
   public usuario: Usuarios;
   public identidad: any;
   searchPagoConcluidas: any = [];
@@ -52,6 +53,7 @@ export class OpCatalogoConcluidas implements OnInit{
   public pagos_realizados_view:boolean = false;
   pagos_realizadosSeleccionadaDocs: string = "";
   pagos_realizados_anexos: any = [];
+  private destruir$ = new Subject<void>();
 
   public factura_relacionada_token:string = '';
   public factura_relacionada_typo:string = '';
@@ -80,7 +82,7 @@ export class OpCatalogoConcluidas implements OnInit{
   }
 
   getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+    this.relInterna.mensajeOrdSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_op_concluidas") {
           console.log(mensaje);
@@ -91,7 +93,7 @@ export class OpCatalogoConcluidas implements OnInit{
   }
 
   getRespuestaPagoRealizado() {
-    this.relInterna.mensajePagoRealizado$.subscribe(
+    this.relInterna.mensajePagoRealizado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "orden_pago_realizado") {
           this.lista_ordenes_pago_concluidas();
@@ -212,4 +214,9 @@ export class OpCatalogoConcluidas implements OnInit{
   }
 
   viewDocumentoLink(url: any) { window.open(url, '_blank'); }
+
+  ngOnDestroy(): void {
+    this.destruir$.next();
+    this.destruir$.complete();
+  }
 }
