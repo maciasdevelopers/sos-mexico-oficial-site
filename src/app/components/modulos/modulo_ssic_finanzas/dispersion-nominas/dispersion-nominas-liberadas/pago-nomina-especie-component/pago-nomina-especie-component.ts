@@ -1,4 +1,5 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
+import { Subject, takeUntil } from 'rxjs';
 import { NominaDispersionService } from '../../../../../../servicios/ssic/nomina-dispersion-service';
 import { OrdenPagoService } from '../../../../../../servicios/ssic/orden-pago.service';
 import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
@@ -70,6 +71,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
   @Input() nominas_especie!: string;
   @ViewChild('formRegistroPagoESNomina') formRegistroPagoESNomina!: NgForm;
   public orden_pago_nomina_especie_form: boolean = false;
+  private destruir$ = new Subject<void>();
   pay_order_moneda_opcion = null;
   
   ordenes_pago_listaProceso: any = [];
@@ -170,24 +172,28 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
 
   ngOnChanges(changes: SimpleChanges): void {
     if (this.orden_de_pago && this.nominas_especie) {
-      this.ordenPago.pagoNominaEspecieDesglose(this.orden_de_pago, this.nominas_especie).subscribe(
-        response => {
-          if (response.status == 'success') {
-            console.log(response);
-            this.orden_pago_nomina_especie_form = true;
-            this.limpiaSeccionPagos();
-            this.ordenes_pago_listaProceso = response.desglose;
-            this.showCajasRegistradas();
-            this.getCuentasBancarias();
-            this.getMonederosElectronicos();
-            this.monedas_lista();
-          }
-        },
-        error => {
-          console.log(error);
-        }
-      );
+      this.refreshData();
     }
+  }
+
+  refreshData() {
+    this.ordenPago.pagoNominaEspecieDesglose(this.orden_de_pago, this.nominas_especie).pipe(takeUntil(this.destruir$)).subscribe(
+      response => {
+        if (response.status == 'success') {
+          console.log(response);
+          this.orden_pago_nomina_especie_form = true;
+          this.limpiaSeccionPagos();
+          this.ordenes_pago_listaProceso = response.desglose;
+          this.showCajasRegistradas();
+          this.getCuentasBancarias();
+          this.getMonederosElectronicos();
+          this.monedas_lista();
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 
   limpiaSeccionPagos() {
@@ -640,22 +646,8 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
                     timer: 3000
                   })
                 }, 1000);
-                this.orden_pago_nomina_especie_form = false;
-                this.calculaTotalSaldo();
-                //this.recargar_lista_gral_dispersion();
-                //this.recargar_lista_dispersion_pend();
-
-                //this.recargar_lista_dispersion_liberadas();
-                
-                //this.recargar_lista_dispersion_concluidas();
-
-                this.showCajasRegistradas();
-                this.getCuentasBancarias();
-                this.getMonederosElectronicos();
-                form.reset();
-                form.resetForm();
-                this.limpiaSeccionPagos();
-                this.formRegistroPagoESNomina.resetForm();
+                this.relInterna.mensajePagoRealizado("orden_pago_realizado");
+                this.refreshData();
               }
               if (response.status == 'error') {
                 Swal.fire({
@@ -676,6 +668,7 @@ export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
   }
 
   ngOnDestroy(): void {
-    
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

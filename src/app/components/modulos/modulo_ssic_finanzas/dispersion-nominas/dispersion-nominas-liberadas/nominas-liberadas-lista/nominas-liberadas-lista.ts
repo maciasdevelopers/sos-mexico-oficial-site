@@ -148,7 +148,7 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
   }
 
   getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+    this.relInterna.mensajeOrdSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_orden_disper_liberadas") {
           console.log(mensaje);
@@ -158,8 +158,18 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
     );
   }
 
+  getRespuestaPagoRealizado() {
+    this.relInterna.mensajePagoRealizado$.pipe(takeUntil(this.destruir$)).subscribe(
+      (mensaje: any) => {
+        if (mensaje == "orden_pago_realizado") {
+          this.lista_ordenes_dispersion_liberadas();
+        }
+      }
+    );
+  }
+
   getRespuestaOrdAuthChange() {
-    this.relInterna.mensajeOrdAuthChange$.subscribe(
+    this.relInterna.mensajeOrdAuthChange$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "orden_dispersion_modificada_main_auth" || mensaje == "orden_dispersion_modificada_pend_auth") {
           this.lista_ordenes_dispersion_liberadas();

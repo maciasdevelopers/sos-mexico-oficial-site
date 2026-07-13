@@ -73,6 +73,7 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.getRespuestaOrdSeccionModule();
+    this.getRespuestaPagoRealizado();
 
     this.searchPagoConcluidas = ['id', 'token_ordenPago', 'folio_ordenPago', 'fecha_contabilizacion_doc_anterior', 'fecha_contabilizacion_orden_pago', 'fecha_registro', 'orden_bloqueada', 'autorizacion_pay', 'fecha_autorizacion_pay',
       'factura_relacionada_typo', 'factura_relacionada_token', 'factura_relacionada_string', 'orden_emisor_emp', 'orden_emisor_personal_token', 'orden_emisor_personal_folio', 'orden_emisor_personal_nombre', 'orden_emisor_personal_nombre_comercial',
@@ -82,11 +83,21 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
   }
 
   getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+    this.relInterna.mensajeOrdSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_orden_disper_concluidas") {
           console.log(mensaje);
           if (this.ordenes_disper_concluidas.length === 0) this.lista_dispersion_concluidas('hoy');
+        }
+      }
+    );
+  }
+
+  getRespuestaPagoRealizado() {
+    this.relInterna.mensajePagoRealizado$.pipe(takeUntil(this.destruir$)).subscribe(
+      (mensaje: any) => {
+        if (mensaje == "orden_pago_realizado") {
+          this.recargar_lista_dispersion_concluidas();
         }
       }
     );

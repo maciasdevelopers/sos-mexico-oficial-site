@@ -1,4 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideZonelessChangeDetection } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { TranslateModule } from '@ngx-translate/core';
+import { TableModule } from 'primeng/table';
+import { DialogModule } from 'primeng/dialog';
+import { DatePickerModule } from 'primeng/datepicker';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
+import { InputTextModule } from 'primeng/inputtext';
+import { ButtonModule } from 'primeng/button';
+import { FormsModule } from '@angular/forms';
+import { MessageService } from 'primeng/api';
 
 import { OpCatalogoGeneral } from './op-catalogo-general';
 
@@ -8,7 +21,24 @@ describe('OpCatalogoGeneral', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [OpCatalogoGeneral]
+      declarations: [OpCatalogoGeneral],
+      imports: [
+        TranslateModule.forRoot(),
+        TableModule,
+        DatePickerModule,
+        IconFieldModule,
+        InputIconModule,
+        InputTextModule,
+        DialogModule,
+        ButtonModule,
+        FormsModule
+      ],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        MessageService
+      ]
     })
     .compileComponents();
 

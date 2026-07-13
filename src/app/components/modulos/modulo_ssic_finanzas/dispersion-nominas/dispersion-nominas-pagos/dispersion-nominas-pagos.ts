@@ -6,7 +6,7 @@ import Swal from 'sweetalert2';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { Subject } from 'rxjs';
+import { Subject, takeUntil } from 'rxjs';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 
@@ -80,6 +80,7 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.getRespuestaOrdSeccionModule();
+    this.getRespuestaPagoRealizado();
     this.search_pagos_done = ['token_pagos', 'folio_pagos', 'fecha_contabilizacion', 'pago_cancelado', 'pago_folio_cancelacion', 'pago_fecha_cancelacion', 'pago_fecha_contabilizacion_cancelacion', 'monto_pago',
       'monto_pago_format', 'monto_pago_resultant', 'observacionesPago', 'tipo_cambio', 'tipo_cambio_format', 'p_moneda', 'forma_pago_pago', 'forma_metodo_pago_cfdi', 'destino', 'tercero_token', 'tercero_folio', 'tercero_name',
       'tercero_comercial_name', 'financeadoa_token', 'financeadoa_folio', 'financeadoa_name', 'financeadoa_comercial_name', 'concepto', 'personal_pago_token', 'personal_pago_folio', 'personal_pago_name', 'pago_autorizado',
@@ -88,11 +89,21 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
   }
 
   getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+    this.relInterna.mensajeOrdSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_orden_disper_pagos_done") {
           console.log(mensaje);
           if (this.list_pagos_done_general.length === 0) this.lista_nomina_pagos_realizados('hoy');
+        }
+      }
+    );
+  }
+
+  getRespuestaPagoRealizado() {
+    this.relInterna.mensajePagoRealizado$.pipe(takeUntil(this.destruir$)).subscribe(
+      (mensaje: any) => {
+        if (mensaje == "orden_pago_realizado") {
+          this.ver_nomina_pagos_realizados();
         }
       }
     );
