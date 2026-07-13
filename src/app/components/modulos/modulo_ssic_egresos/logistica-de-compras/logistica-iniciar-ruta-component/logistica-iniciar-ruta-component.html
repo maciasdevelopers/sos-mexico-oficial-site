@@ -6,14 +6,14 @@
 @if (view_form_inicio_logistica) {
   <form class="col-12 row formDataLogistica" #formDataLogistica="ngForm" name="formDataLogistica" autocomplete="off" (ngSubmit)="registrarHitoLogistico(formDataLogistica)">
     <div class="col-12 input-group">
-      <label for="ordenes_de_compra" class="activeInput"><span class="obligatorio">Ordenes de compra</span></label>
+      <label for="ordenes_de_compra" class="activeInput"><span class="obligatorio">{{'purchase_orders' | translate}}</span></label>
       <p-multiSelect id="ordenes_de_compra" [options]="arrayComprasGeneral" [(ngModel)]="compras_seleccionadas" name="ordenes_de_compra" appendTo="body" optionLabel="folio_compra" optionValue="token_compras" [filter]="true"
         filterBy="folio_compra" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="descargarInfoComprasSeleccionadas();"><!---->
         <ng-template #selectedItem let-selectedBuy>
-          <div class="flex items-center gap-2"><div>{{selectedBuy.folio_compra+", Art&iacute;culos en espera: "+selectedBuy.articulos_en_espera}}</div></div>
+          <div class="flex items-center gap-2"><div>{{selectedBuy.folio_compra+", "+('waiting_articles' | translate)+": "+selectedBuy.articulos_en_espera}}</div></div>
         </ng-template>
         <ng-template let-cBuy #item>
-          <div class="flex items-center gap-2"><div>{{cBuy.folio_compra+", Art&iacute;culos en espera: "+cBuy.articulos_en_espera}}</div></div>
+          <div class="flex items-center gap-2"><div>{{cBuy.folio_compra+", "+('waiting_articles' | translate)+": "+cBuy.articulos_en_espera}}</div></div>
         </ng-template>
       </p-multiSelect>
 
@@ -33,9 +33,9 @@
     </div>
 
     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
-      <label for="etapa_del_traslado" class="activeInput"><span class="obligatorio">Etapa del Traslado</span></label>
+      <label for="etapa_del_traslado" class="activeInput"><span class="obligatorio">{{'transfer_stage' | translate}}</span></label>
       <p-select id="etapa_del_traslado" [options]="listaEtapasTraslado" name="etapa_del_traslado" optionLabel="valor" optionValue="clave" appendTo="body" 
-        [placeholder]="'Selecciona el estatus actual' | translate" class="w-full" (onChange)="onHitoChange($event.value)">
+        [placeholder]="'select_current_status' | translate" class="w-full" (onChange)="onHitoChange($event.value)">
 
         <ng-template #selectedItem let-selectedOption>
           <div class="flex items-center gap-2"><div>{{selectedOption.valor}}</div></div>
@@ -47,12 +47,12 @@
     </div>
 
     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
-      <label for="fechaSalidaCompra" class="activeInput"><span class="obligatorio">Fecha de salida</span></label>
+      <label for="fechaSalidaCompra" class="activeInput"><span class="obligatorio">{{'departure_date' | translate}}</span></label>
       <input class="validate datepicker" id="fechaSalidaCompra" name="fechaSalidaCompra" type="date" required (change)="select_fecha_real_salida($event.target);">
     </div>
 
     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
-      <label for="fechaTentativaLlegada" class="activeInput"><span class="obligatorio">Fecha tentativa de arribo final</span></label>
+      <label for="fechaTentativaLlegada" class="activeInput"><span class="obligatorio">{{'tentative_final_arrival_date' | translate}}</span></label>
       <input class="validate datepicker" id="fechaTentativaLlegada" name="fechaTentativaLlegada" type="date" required (change)="select_fecha_tentativa_llegada($event.target);">
     </div>
     
@@ -60,14 +60,14 @@
       <p-divider/>
       <div class="alert alert-info col-12 mb-3 shadow-sm rounded-3">
         <div class="fw-bold mb-1">
-          <i class="fa-solid fa-circle-info"></i> Resumen del Tramo Anterior (Historial de Ubicaciones):
+          <i class="fa-solid fa-circle-info"></i> {{'prev_leg_summary' | translate}}
         </div>
         <div class="row">
           @for (uniAnt of unidadesAnterioresReferencia; track uniAnt.id_unidad_anterior) {
             <div class="col-12 col-md-6 styleMeasures" style="font-size: 0.85rem;">
-              <strong>📍 Unidad {{ $index + 1 }} ({{ uniAnt.tipo_transporte | uppercase }}):</strong> 
-              Llegó a: <span class="text-success fw-bold">{{ uniAnt.direccion_destino_especifica }}</span> <br>
-              <small class="text-muted">Operador: {{ uniAnt.operador_nombre }} | Placas/Guía: {{ uniAnt.identificador_principal }}</small>
+              <strong>📍 {{'unit_box' | translate}} {{ $index + 1 }} ({{ uniAnt.tipo_transporte | uppercase }}):</strong>
+              {{'arrived_at' | translate}}: <span class="text-success fw-bold">{{ uniAnt.direccion_destino_especifica }}</span> <br>
+              <small class="text-muted">{{'operator' | translate}}: {{ uniAnt.operador_nombre }} | {{'plates_guide' | translate}}: {{ uniAnt.identificador_principal }}</small>
             </div>
           }
         </div>
@@ -76,21 +76,21 @@
     <p-divider/>
 
     <div class="col-12 explain">
-      <h6 class="title">Unidades / Medios de Transporte Despachados:</h6>
+      <h6 class="title">{{'dispatched_units_transport' | translate}}</h6>
     </div>
 
     <div class="col-12">
       @for (transporte of logisticBuyModel.transportes; track $index; let idx = $index) {
         <div class="card card_main col-12" style="padding: 0!important;">
           <div class="card-body" style="padding: 10px!important;">
-            <h5 class="card-title">📦 Unidad {{ idx + 1 }}</h5>
+            <h5 class="card-title">📦 {{'unit_box' | translate}} {{ idx + 1 }}</h5>
             @if (logisticBuyModel.transportes.length > 1) {
-              <button type="button" class="btn btn-sm btn-danger" (click)="removerTransporte(idx)"><i class="fa-solid fa-trash"></i> Quitar Unidad</button>
+              <button type="button" class="btn btn-sm btn-danger" (click)="removerTransporte(idx)"><i class="fa-solid fa-trash"></i> {{'remove_unit' | translate}}</button>
             }
             <div class="inside">
               <div class="col-12 row">
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
-                  <label for="medioDeTransporte" class="activeInput"><span class="obligatorio">Medio de transporte</span></label>
+                  <label for="medioDeTransporte" class="activeInput"><span class="obligatorio">{{'med_trans' | translate}}</span></label>
                   <p-select [options]="listaTipoTransporte" id="medioDeTransporte" name="medioDeTransporte" optionLabel="valor" [filter]="true" filterBy="valor" optionValue="clave" 
                     appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="select_tipo_transporte($event.value,transporte);">
                     <ng-template #selectedItem let-selectedOption>
@@ -104,71 +104,71 @@
                   </p-select>
                 </div>
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
-                  <label for="nombreDelOperadorLinea" class="activeInput"><span class="obligatorio">Nombre del Operador / L&iacute;nea</span></label>
+                  <label for="nombreDelOperadorLinea" class="activeInput"><span class="obligatorio">{{'operator_name_line' | translate}}</span></label>
                   <input id="nombreDelOperadorLinea" name="nombreDelOperadorLinea" class="validate" type="text" required (keyup)="salida_nombre_operador($event.target,transporte);">
                 </div>
       
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group" [formGroup]="phoneForm[idx]">
-                  <label for="telefonoDelOperador" class="activeInput">Tel&eacute;fono del Operador</label>
+                  <label for="telefonoDelOperador" class="activeInput">{{'operator_phone' | translate}}</label>
                   <ngx-material-intl-tel-input id="telefonoDelOperador" name="telefonoDelOperador" [fieldControl]="phoneForm[idx].get('telefono')" [preferredCountries]="preferredCountries" 
                     enablePlaceholder]="true" maxLength="15" (input)="probarTextPhone(idx);keyupTrabContTelefonoNumero($event,transporte,idx);">
                   </ngx-material-intl-tel-input>
                 </div>
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
-                  <label for="fechaTentativaLlegada" class="activeInput"><span class="obligatorio">Fecha tentativa de arribo al destino</span></label>
+                  <label for="fechaTentativaLlegada" class="activeInput"><span class="obligatorio">{{'tentative_arrival_date_dest' | translate}}</span></label>
                   <input class="validate datepicker" id="fechaTentativaLlegada" name="fechaTentativaLlegada" type="date" required (change)="fecha_tentativa_llegada_destino($event.target,transporte);">
                 </div>
 
                 <p-divider [attr.style]="'margin-top: 15px!important; margin-bottom: 5px!important;'" />
                 @if (transporte.tipo_transporte === 'terrestre') {
                   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group mt-2">
-                    <label for="transpIdentificadorPrincipal" class="activeInput"><span class="obligatorio">Placas del Camion / Tractor</span></label>
+                    <label for="transpIdentificadorPrincipal" class="activeInput"><span class="obligatorio">{{'truck_tractor_plates' | translate}}</span></label>
                     <input class="validate" id="transpIdentificadorPrincipal" name="transpIdentificadorPrincipal" type="text" required (keyup)="salida_identificador_principal($event.target,transporte);">
                   </div>
                   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group mt-2">
-                    <label for="transpIdentificadorSecundario" class="activeInput">Placas del Remolque / Caja</label>
+                    <label for="transpIdentificadorSecundario" class="activeInput">{{'trailer_box_plates' | translate}}</label>
                     <input class="validate" id="transpIdentificadorSecundario" name="transpIdentificadorSecundario" type="text" (keyup)="salida_identificador_secundario($event.target,transporte);">
                   </div>
                   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group mt-2">
-                    <label for="permisoSCT_SICT" class="activeInput">Permiso SCT / SICT</label>
+                    <label for="permisoSCT_SICT" class="activeInput">{{'sct_sict_permit' | translate}}</label>
                     <input class="validate" id="permisoSCT_SICT" name="permisoSCT_SICT" type="text" (keyup)="salida_permiso_autorizacion($event.target,transporte);">
                   </div>
                 }
       
                 @if (transporte.tipo_transporte === 'maritimo') {
                   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group mt-2">
-                    <label for="transpIdentificadorPrincipal" class="activeInput"><span class="obligatorio">No. Contenedor (Container No.)</span></label>
+                    <label for="transpIdentificadorPrincipal" class="activeInput"><span class="obligatorio">{{'container_no' | translate}}</span></label>
                     <input class="validate" id="transpIdentificadorPrincipal" name="transpIdentificadorPrincipal" type="text" required placeholder="Ej. CSNU1234567" (keyup)="salida_identificador_principal($event.target,transporte);">
                   </div>
                   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group mt-2">
-                    <label for="transpIdentificadorSecundario" class="activeInput"><span class="obligatorio">Booking Number / Reserva</span></label>
+                    <label for="transpIdentificadorSecundario" class="activeInput"><span class="obligatorio">{{'booking_number_res' | translate}}</span></label>
                     <input class="validate" id="transpIdentificadorSecundario" name="transpIdentificadorSecundario" type="text" required (keyup)="salida_identificador_secundario($event.target,transporte);">
                   </div>
                 }
       
                 @if (transporte.tipo_transporte === 'aereo') {
                   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group mt-2">
-                    <label for="transpIdentificadorPrincipal" class="activeInput"><span class="obligatorio">N&uacute;mero de Gu&iacute;a A&eacute;rea (AWB)</span></label>
+                    <label for="transpIdentificadorPrincipal" class="activeInput"><span class="obligatorio">{{'awb_number' | translate}}</span></label>
                     <input class="validate" id="transpIdentificadorPrincipal" name="transpIdentificadorPrincipal" type="text" required placeholder="000-00000000" (keyup)="salida_identificador_principal($event.target,transporte);">
                   </div>
                   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group mt-2">
-                    <label for="transpIdentificadorSecundario" class="activeInput">C&oacute;digo de Vuelo</label>
+                    <label for="transpIdentificadorSecundario" class="activeInput">{{'flight_code' | translate}}</label>
                     <input class="validate" id="transpIdentificadorSecundario" name="transpIdentificadorSecundario" type="text" (keyup)="salida_identificador_secundario($event.target,transporte);">
                   </div>
                 }
       
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group mt-2">
-                  <label for="direccionDeOrigen" class="activeInput"><span class="obligatorio">📍 Direcci&oacute;n de Origen (Despacho)</span></label>
+                  <label for="direccionDeOrigen" class="activeInput"><span class="obligatorio">📍 {{'origin_address_dispatch' | translate}}</span></label>
                   <input class="validate" id="direccionDeOrigen" name="direccionDeOrigen" type="text" required (keyup)="salida_direccion_origen($event.target,transporte);">
                 </div>
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group mt-2">
-                  <label for="direccionDeDestino" class="activeInput"><span class="obligatorio">📍 Direcci&oacute;n de Destino (Paradero)</span></label>
+                  <label for="direccionDeDestino" class="activeInput"><span class="obligatorio">📍 {{'destination_address_stop' | translate}}</span></label>
                   <input class="validate" id="direccionDeDestino" name="direccionDeDestino" type="text" required (keyup)="salida_direccion_destino_especifica($event.target,transporte);">
                 </div>
       
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group mt-2">
-                  <label for="cartaPorteTransporte" class="activeInput">XML Carta Porte / Traslado</label>
+                  <label for="cartaPorteTransporte" class="activeInput">{{'xml_bill_of_lading' | translate}}</label>
                   <p-select [options]="listaCFDICartaPorteUUID" id="cartaPorteTransporte" name="cartaPorteTransporte" optionLabel="cfdi_comprobante_registrado_carta_porte_id_ccp" 
                     [filter]="true" filterBy="cfdi_comprobante_registrado_carta_porte_id_ccp" optionValue="cfdi_comprobante_registrado_carta_porte_id_ccp" 
                     appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="select_carta_porte_transporte($event.value,transporte);">
@@ -185,7 +185,7 @@
 
                 @if (transporte.dataCFDIComplemento_carta_porte_obj.length == 1) {
                   <div class="col-12 explain">
-                    <h6 class="title">Carta porte</h6>
+                    <h6 class="title">{{'bill_of_lading' | translate}}</h6>
                   </div>
                   @for (cporte of transporte.dataCFDIComplemento_carta_porte_obj; track $index) {
                     <!--Version-->
@@ -246,7 +246,7 @@
                     
                     <p-divider/>
                     <div class="col-12 explain">
-                      <h6 class="title">Ubicaciones</h6>
+                      <h6 class="title">{{'locations' | translate}}</h6>
                     </div>
                     <p-table #conceptUbicaciones [value]="cporte.ubicaciones" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
                       [globalFilterFields]="['TipoUbicacion','Calle','NumeroExterior','NumeroInterior','Colonia','Localidad','Referencia','Municipio','Estado','Pais','CodigoPostal','RFCRemitenteDestinatario','NombreRemitenteDestinatario','FechaHoraSalidaLlegada','DistanciaRecorrida']">
@@ -309,20 +309,20 @@
                     </p-table>
                     <p-divider/>
                     <div class="col-12 explain">
-                      <h6 class="title">Mercancias</h6>
+                      <h6 class="title">{{'merchandise_pl' | translate}}</h6>
                     </div>
                     @let datosMercancia = cporte.mercancias;
                     @for (merc of datosMercancia; track $index) {
                       <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
-                        <h6 class="title">Peso Bruto Total</h6>
+                        <h6 class="title">{{'total_gross_weight' | translate}}</h6>
                         <h6 class="content">{{ merc.PesoBrutoTotal }}</h6>
                       </div>
                       <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
-                        <h6 class="title">Unidad Peso</h6>
+                        <h6 class="title">{{'weight_unit' | translate}}</h6>
                         <h6 class="content">{{ merc.UnidadPeso }}</h6>
                       </div>
                       <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
-                        <h6 class="title">Núm. Total Mercancías</h6>
+                        <h6 class="title">{{'total_merchandise_num' | translate}}</h6>
                         <h6 class="content">{{ merc.NumTotalMercancias }}</h6>
                       </div>
                       <p-table #conceptMercancia [value]="merc.Mercancia" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -367,7 +367,7 @@
                     }
                     <p-divider/>
                     <div class="col-12 explain">
-                      <h6 class="title">AutoTransporte</h6>
+                      <h6 class="title">{{'autotransport' | translate}}</h6>
                     </div>
                     <p-table #conceptAutoTr [value]="cporte.Autotransporte" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
                       [globalFilterFields]="['PermSCT','NumPermisoSCT']">
@@ -394,17 +394,17 @@
                           <td>{{transpAuto.NumPermisoSCT}}</td>
                           <td class="ultimo">
                             <a class="btn btn_extend bg-blue-600" (click)="verATIDVehConcepto(transpAuto,transporte);">
-                              <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;Identificaci&oacute;n Vehicular
+                              <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;{{'vehicular_id' | translate}}
                             </a>
                           </td>
                           <td class="ultimo">
                             <a class="btn btn_extend bg-blue-600" (click)="verSegurosTranspConcepto(transpAuto,transporte);">
-                              <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;Seguros
+                              <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;{{'insurance' | translate}}
                             </a>
                           </td>
                           <td class="ultimo">
                             <a class="btn btn_extend bg-blue-600" (click)="verRemolquesTranspConcepto(transpAuto,transporte);">
-                              <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;Remolques
+                              <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;{{'trailers' | translate}}
                             </a>
                           </td>
                         </tr>
@@ -544,7 +544,7 @@
                     </p-table>
                     <p-divider/>
                     <div class="col-12 explain">
-                      <h6 class="title">Transporte Maritimo</h6>
+                      <h6 class="title">{{'maritime_transport' | translate}}</h6>
                     </div>
                     <p-table #conceptTranspMar [value]="cporte.TransporteMaritimo" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
                       [globalFilterFields]="[
@@ -610,7 +610,7 @@
                         <tr>
                           <td class="ultimo">
                             <a class="btn btn_extend bg-blue-600" (click)="verTranspMarContenedorM(mariTimo,transporte);">
-                              <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;Contenedor
+                              <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;{{'container' | translate}}
                             </a>
                           </td>
                           <td>{{mariTimo.PermSCT}}</td>
@@ -697,7 +697,7 @@
                     </p-table>
                     <p-divider/>
                     <div class="col-12 explain">
-                      <h6 class="title">Transporte Aereo</h6>
+                      <h6 class="title">{{'air_transport' | translate}}</h6>
                     </div>
                     <p-table #conceptTranspAereo [value]="cporte.TransporteAereo" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
                       [globalFilterFields]="['PermSCT','NumPermisoSCT','MatriculaAeronave','NombreAseg','NumPolizaSeguro','NumeroGuia','LugarContrato','CodigoTransportista','RFCEmbarcador','NumRegIdTribEmbarc','ResidenciaFiscalEmbarc','NombreEmbarcador']">
@@ -754,7 +754,7 @@
                     </p-table>
                     <p-divider/>
                     <div class="col-12 explain">
-                      <h6 class="title">Transporte Ferroviario</h6>
+                      <h6 class="title">{{'rail_transport' | translate}}</h6>
                     </div>
                     <p-table #conceptTranspFerro [value]="cporte.TransporteFerroviario" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
                       [globalFilterFields]="['TipoDeServicio','TipoDeTrafico','NombreAseg','NumPolizaSeguro']">
@@ -780,13 +780,13 @@
                         <tr>
                           <td class="ultimo">
                             <a class="btn btn_extend bg-blue-600" (click)="verTranspFerroDerechosDePaso(rrofe,transporte);">
-                              <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;DerechosDePaso
+                              <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;{{'rights_of_way' | translate}}
                             </a>
                           </td>
                           
                           <td class="ultimo">
                             <a class="btn btn_extend bg-blue-600" (click)="verTranspFerroCarro(rrofe,transporte);">
-                              <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;Carro
+                              <i class="fa-solid fa-eye" style="color: white!important;"></i>&nbsp;{{'car' | translate}}
                             </a>
                           </td>
                           <td>{{rrofe.TipoDeServicio}}</td>
@@ -937,7 +937,7 @@
                     </p-table>
                     <p-divider/>
                     <div class="col-12 explain">
-                      <h6 class="title">PartesTransporte</h6>
+                      <h6 class="title">{{'transport_parts' | translate}}</h6>
                     </div>
                     <p-table #conceptTranspAereo [value]="cporte.PartesTransporte" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
                       [globalFilterFields]="['ParteTransporte','IdPartesTransporte']">
@@ -974,7 +974,7 @@
                     </p-table>
                     <p-divider/>
                     <div class="col-12 explain">
-                      <h6 class="title">FiguraTransporte</h6>
+                      <h6 class="title">{{'transport_figure' | translate}}</h6>
                     </div>
                     <p-table #conceptMercancia [value]="cporte.FiguraTransporte" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
                       [globalFilterFields]="['TipoFigura','RFCFigura','NumLicencia','NombreFigura']">
@@ -1017,7 +1017,7 @@
                 }
 
                 <div class="col-12">
-                  <span class="fw-bold text-secondary">📋 Distribuci&oacute;n de Mercanc&iacute;a para esta Unidad:</span>
+                  <span class="fw-bold text-secondary">📋 {{'merchandise_dist_unit' | translate}}</span>
                   <p-table #gralBuyList [value]="transporte.articulos" [(selection)]="transporte.articulos_seleccionados" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
                     [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                     <ng-template #caption>
@@ -1031,15 +1031,15 @@
                     <ng-template #header>
                       <tr>
                         <th style="width: 4rem"><p-tableHeaderCheckbox [disabled]="tieneArticulosIncompletos(transporte.articulos)"/></th>
-                        <th pResizableColumn pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
-                        <th pResizableColumn pSortableColumn="articulo">articulo&nbsp;<p-sortIcon field="articulo" /></th>
-                        <th pResizableColumn pSortableColumn="cantidad_comprada">cantidad comprada&nbsp;<p-sortIcon field="cantidad_comprada" /></th>
-                        <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">cantidad pendiente de env&iacute;o&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
+                        <th pResizableColumn pSortableColumn="folio_compra">{{'purchase_folio' | translate}}&nbsp;<p-sortIcon field="folio_compra" /></th>
+                        <th pResizableColumn pSortableColumn="articulo">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo" /></th>
+                        <th pResizableColumn pSortableColumn="cantidad_comprada">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_comprada" /></th>
+                        <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">{{'pending_shipping_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
                         <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
-                        <th pSortableColumn="efecto_fiscal">{{'fisc_effect' | translate}}&nbsp;<p-sortIcon field="efecto_fiscal" /></th>
-                        <th>sku</th>
-                        <th>tipo de c&oacute;digo</th>
-                        <th>identificador gs1</th>
+                        <th pSortableColumn="efecto_fiscal">{{'fisc_effect' | translate}}&nbsp;<p-sortIcon field="fisc_effect" /></th>
+                        <th>{{'sku' | translate}}</th>
+                        <th>{{'code_type' | translate}}</th>
+                        <th>{{'gs1_identifier' | translate}}</th>
                       </tr>
                     </ng-template>
                     <ng-template #body let-cBuy let-rowIndex="rowIndex">
@@ -1111,13 +1111,13 @@
     </div>
 
     <div class="col-12 mb-3">
-      <button type="button" class="btn btn-outline-primary" (click)="anadirTransporte()"><i class="fa-solid fa-plus"></i> Añadir Otro Cami&oacute;n / Medio de Transporte</button>
+      <button type="button" class="btn btn-outline-primary" (click)="anadirTransporte()"><i class="fa-solid fa-plus"></i> {{'add_another_transport' | translate}}</button>
     </div>
 
     <p-divider/>
 
     <div class="col-12 input-group">
-      <label for="especificacionesTransporte" class="activeInput">Especificaciones globales / Notas del movimiento de ruta</label>
+      <label for="especificacionesTransporte" class="activeInput">{{'global_specs_route_notes' | translate}}</label>
       <textarea class="validate" id="especificacionesTransporte" name="especificacionesTransporte" (keyup)="especificaciones_transporte($event.target);" minlength="5" style="max-height: 80px!important;"></textarea>
     </div>
     
@@ -1172,7 +1172,7 @@
       <div class="col-12 flex justify-content-end">
         <button class="btn text-bg-success rounded-3" type="submit" [ngClass]="!validaFormInicioTransitoCompra ? 'disabled' : ''" 
           [attr.disabled]="!validaFormInicioTransitoCompra ? true : null" [attr.aria-disabled]="!validaFormInicioTransitoCompra ? true : null">
-          <i class="fa-solid fa-floppy-disk"></i>&nbsp;Asentar Evento en L&iacute;nea de Tiempo
+          <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'settle_event_timeline' | translate}}
         </button>
       </div>
     </div>
