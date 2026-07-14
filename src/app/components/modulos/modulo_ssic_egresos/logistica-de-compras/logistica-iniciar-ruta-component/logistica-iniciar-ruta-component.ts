@@ -224,7 +224,10 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
       transp.articulos = [];
     });
 
-    this.compras_tokens = this.compras_seleccionadas.map(token => ({token_compras: token}));
+    //this.compras_tokens = this.compras_seleccionadas.map(token => ({token_compras: token}));
+    this.compras_tokens = this.compras_seleccionadas.map((compra: any) => ({
+      token_compras: compra.token_compras // 📍 Extraemos solo el string encriptado
+    }));
     console.log(this.compras_tokens);
     console.log(this.compras_tokens);
     if (this.compras_tokens.length > 0) {

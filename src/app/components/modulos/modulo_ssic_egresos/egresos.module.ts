@@ -151,6 +151,7 @@ import { CargaCfdisTraslado } from './compras/compra_segumiento/carga-cfdis-tras
 import { LogisticaContinuarRutaComponent } from './logistica-de-compras/logistica-continuar-ruta-component/logistica-continuar-ruta-component';
 import { LogisticaAgregarNuevaRutaComponent } from './logistica-de-compras/logistica-agregar-nueva-ruta-component/logistica-agregar-nueva-ruta-component';
 import { CheckboxModule } from 'primeng/checkbox';
+import { DrawerModule } from 'primeng/drawer';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader();
@@ -283,6 +284,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ActivosFamRegistroModule,
     FloatLabelModule,
     CheckboxModule,
+    DrawerModule,
     TranslateModule.forRoot({
         loader: {
             provide: TranslateLoader,

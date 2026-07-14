@@ -66,9 +66,8 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   public logisticBuyModel:logisticaCompraModelo;
   //transito
   transito_detalle: any = [];
-  transito_unidades: any = [];
-  transito_unidades_to_anteriores: any = [];
-  transito_unidades_productos: any = [];
+  transito_puntos: any = [];
+  transito_puntos_productos: any = [];
   expandRowsProductos: { [s: string]: boolean } = {};
 
   listado_original_articulos: any = [];
@@ -178,11 +177,11 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
       response => {
         if (response.status == 'success') {
           this.transito_detalle = response.logisticaTransito;
-          this.transito_unidades = response.unidadesRegistradas;
+          this.transito_puntos = response.puntosRegistrados;
           //this.transito_unidades.push(response.unidadesRegistradas);
           //this.transito_unidades.push(response.unidadesRegistradas);
-          if (this.transito_unidades.length === 1 && this.logisticBuyModel.transportes && this.logisticBuyModel.transportes[0]) {
-            this.transito_unidades.forEach((uni:any) => {              
+          if (this.transito_puntos.length === 1 && this.logisticBuyModel.transportes && this.logisticBuyModel.transportes[0]) {
+            this.transito_puntos.forEach((uni:any) => {              
               this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(uni.articulos));
   
               // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y GS1 de la unidad 1:
@@ -200,42 +199,37 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   }
 
   seleccionar_unidad(lUbi:any){
-    lUbi.unidad_seleccionada = !lUbi.unidad_seleccionada ? true : false; 
+    lUbi.punto_seleccionado = !lUbi.punto_seleccionado ? true : false; 
   }
 
   get validar_seleccionadas_unidades():boolean{
-    //transito_unidades_to_anteriores transito_unidades_productos this.transito_unidades
-    const unidades_seleccionadas = this.transito_unidades.filter((unidad: any) => unidad.unidad_seleccionada === true);
-
+    //transito_unidades_to_anteriores transito_puntos_productos this.transito_unidades
+    const puntos_seleccionados = this.transito_puntos.filter((punto: any) => punto.punto_seleccionado === true);
     // Si no hay ninguna seleccionada, la validación falla de inmediato
-    if (unidades_seleccionadas.length === 0) {
+    if (puntos_seleccionados.length === 0) {
       return false;
     }
-
     // 2. Tomamos el origen de la primera unidad como referencia
-    const primerOrigen = unidades_seleccionadas[0].direccion_origen;
-
+    const primerOrigen = puntos_seleccionados[0].lugar_transbordo;
     // 3. Verificamos que 'every' (todas) las demás tengan ese mismo origen
-    const todosIguales = unidades_seleccionadas.every((unidad: any) => unidad.direccion_origen === primerOrigen);
+    const todosIguales = puntos_seleccionados.every((punto: any) => punto.lugar_transbordo === primerOrigen);
 
     return todosIguales;
   }
 
   guardar_unidades_to_continuar_ruta(){
-    //transito_unidades_to_anteriores transito_unidades_productos this.transito_unidades
-    const unidades_seleccionadas = this.transito_unidades.filter((unidad:any) => unidad.unidad_seleccionada === true);
-    this.direccionOrigenSalida = unidades_seleccionadas[0].direccion_destino_especifica;
-    unidades_seleccionadas.forEach((uni_sel:any) => {
-
+    //transito_unidades_to_anteriores transito_puntos_productos this.transito_unidades
+    const puntos_seleccionados = this.transito_puntos.filter((punto:any) => punto.punto_seleccionado === true);
+    this.direccionOrigenSalida = puntos_seleccionados[0].lugar_transbordo;
+    puntos_seleccionados.forEach((uni_sel:any) => {
       console.log(uni_sel);
       console.log(uni_sel.articulos);
       uni_sel.articulos.forEach((prod:any) => {
-        this.transito_unidades_productos.push(prod);
+        this.transito_puntos_productos.push(prod);
       });
     });
-    this.transito_unidades_to_anteriores = unidades_seleccionadas.map((unidad:any) => ({token_seguimiento_unidad: unidad}));
     
-    this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(this.transito_unidades_productos));
+    this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(this.transito_puntos_productos));
     this.logisticBuyModel.transportes[0].direccion_origen = this.direccionOrigenSalida; 
 
     // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y GS1 de la unidad 1:
@@ -288,6 +282,12 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     const validacion = this.phoneForm[idx].valid && phone.length >= 5 && this.validator.filtroPhone(phone);
     transporte.operador_telefono = validacion ? phone : '';
     validacion ? this.validator.correctoTelefonos(telefonoDelOperador) : this.validator.errorTelefonos(telefonoDelOperador);
+  }
+
+  fecha_salida_a_ruta(event:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value);
+    transporte.salida_destino = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   fecha_tentativa_llegada_destino(event:any,transporte:any): void {
@@ -635,7 +635,10 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     }).then((result) => {
       if (result.isConfirmed) {
         //this.view_form_inicio_logistica = false;
-        this.logisticaService.logisticaCompraContinuarRuta(this.logisticBuyModel,this.anexosTransitoDocs).subscribe({
+        const puntos_seleccionados = this.transito_puntos.filter((punto:any) => punto.punto_seleccionado === true);//.map((punto:any) => ({token_transito_transbordo: punto.token_transito_transbordo}));
+        const puntos_vincular = puntos_seleccionados.map((punto: any) => ({token_transito_transbordo: punto.token_transito_transbordo}));
+
+        this.logisticaService.logisticaCompraContinuarRuta(this.logistica_seguimiento_token,puntos_vincular,this.logisticBuyModel,this.anexosTransitoDocs).subscribe({
           next: (response) => {    
             let translate_response = this.translate.instant(response.message);        
             if (response.status === 'success') {

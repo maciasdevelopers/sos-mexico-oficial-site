@@ -6,90 +6,22 @@
 <div class="col-12 explain">
   <h6 class="title"><i class="fa-solid fa-circle-info"></i> {{'prev_leg_summary' | translate}}</h6>
 </div>
-@for (lUbi of transito_unidades; track $index) {
+@for (punto of transito_puntos; track $index) {
   <p-panel [toggleable]="true" [collapsed]="true" class="max-w-xs w-full">
     <ng-template pTemplate="header">
       <div class="flex align-items-center gap-3 w-full">
         <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
-          <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" style="width: 10%!important;" (click)="seleccionar_unidad(lUbi);">
+          <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" style="width: 10%!important;" (click)="seleccionar_unidad(punto);">
         </div>
 
         <div class="col" style="width: 100%;display: flex;justify-content: start;flex-direction: column;">
-          <span class="font-bold text-lg">{{'unit_tracking_folio' | translate}} {{lUbi.folio_seguimiento_unidad}}</span>
-          <span class="font-bold text-lg">📍 {{'origin_address_dispatch' | translate}} {{lUbi.direccion_origen}}</span>
-          <span class="font-bold text-lg">📍 {{'destination_address_stop' | translate}} {{lUbi.direccion_destino_especifica}}</span>
+          <span class="font-bold text-lg">{{'unit_tracking_folio' | translate}} {{punto.folio_transito_transbordo}}</span>
+          <span class="font-bold text-lg">📍 {{'origin_address_dispatch' | translate}} {{punto.lugar_transbordo}}</span>
         </div>
       </div>
     </ng-template>
     <div class="col-12 row">
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-        <h6 class="title">{{'med_trans' | translate}}</h6>
-        <h6 class="content">{{lUbi.tipo_transporte_extend}}</h6>
-      </div>
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-        <h6 class="title">{{'operator_name_line' | translate}}</h6>
-        <h6 class="content">{{lUbi.operador_nombre}}</h6>
-      </div>
-
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-        <h6 class="title">{{'operator_phone' | translate}}</h6>
-        <h6 class="content">{{lUbi.operador_telefono}}</h6>
-      </div>
-
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-        <h6 class="title">{{'tentative_arrival_date_dest' | translate}}</h6>
-        <h6 class="content">{{lUbi.unidad_fecha_tentativa_arribo}}</h6>
-      </div>
-
-      <p-divider [attr.style]="'margin-top: 15px!important; margin-bottom: 5px!important;'" />
-      @if (lUbi.tipo_transporte === 'terrestre') {
-        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
-          <h6 class="title">{{'truck_tractor_plates' | translate}}</h6>
-          <h6 class="content">{{lUbi.identificador_principal}}</h6>
-        </div>
-        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
-          <h6 class="title">{{'trailer_box_plates' | translate}}</h6>
-          <h6 class="content">{{lUbi.identificador_secundario}}</h6>
-        </div>
-        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
-          <h6 class="title">{{'sct_sict_permit' | translate}}</h6>
-          <h6 class="content">{{lUbi.permiso_autorizacion}}</h6>
-        </div>
-      }
-
-      @if (lUbi.tipo_transporte === 'maritimo') {
-        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
-          <h6 class="title">{{'container_no' | translate}}</h6>
-          <h6 class="content">{{lUbi.identificador_principal}}</h6>
-        </div>
-        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
-          <h6 class="title">{{'booking_number_res' | translate}}</h6>
-          <h6 class="content">{{lUbi.identificador_secundario}}</h6>
-        </div>
-      }
-
-      @if (lUbi.tipo_transporte === 'aereo') {
-        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
-          <h6 class="title">{{'awb_number' | translate}}</h6>
-          <h6 class="content">{{lUbi.identificador_principal}}</h6>
-        </div>
-        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
-          <h6 class="title">{{'flight_code' | translate}}</h6>
-          <h6 class="content">{{lUbi.identificador_secundario}}</h6>
-        </div>
-      }
-
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
-        <h6 class="title">📍 {{'origin_address_dispatch' | translate}}</h6>
-        <h6 class="content">{{lUbi.direccion_origen}}</h6>
-      </div>
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column" style="margin: 0!important;">
-        <h6 class="title">📍 {{'destination_address_stop' | translate}}</h6>
-        <h6 class="content">{{lUbi.direccion_destino_especifica}}</h6>
-      </div>
-      
-      <!--<span class="fw-bold text-secondary">📋 {{'merchandise_dist_unit' | translate}}</span>-->
-      <p-table #gralBuyList [value]="lUbi.articulos" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+      <p-table #gralBuyList [value]="punto.articulos" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
         [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
         <ng-template #caption>
           <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
@@ -101,9 +33,10 @@
         </ng-template>
         <ng-template #header>
           <tr>
+            <th class="ultimo"></th>
             <th pResizableColumn pSortableColumn="compra_relacionada_folio">{{'purchase_folio' | translate}}&nbsp;<p-sortIcon field="compra_relacionada_folio" /></th>
             <th pResizableColumn pSortableColumn="articulo">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo" /></th>
-            <th pResizableColumn pSortableColumn="cantidad_comprada">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_comprada" /></th>
+            <th pResizableColumn pSortableColumn="cantidad_llego">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_llego" /></th>
             <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">{{'pending_shipping_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
             <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
             <th pSortableColumn="efecto_fiscal">{{'fisc_effect' | translate}}&nbsp;<p-sortIcon field="efecto_fiscal" /></th>
@@ -114,9 +47,85 @@
         </ng-template>
         <ng-template #body let-cBuy let-rowIndex="rowIndex">
           <tr>
+            <td class="ultimo">
+              <a class="btn btn_extend bg-blue-600" variant="outlined" (click)="cBuy.ver_articulo_unidad = true"><!--(click)="op.toggle($event)"-->
+                <i class="fa-solid fa-truck-moving"></i>&nbsp;unidad de transporte
+              </a>
+
+              <p-drawer [(visible)]="cBuy.ver_articulo_unidad" header="Unidad de transporte" styleClass="w-full! md:w-80!">
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title"><i class="fa-solid fa-truck-moving"></i>&nbsp;{{cBuy.folio_seguimiento_unidad}}</h6>
+                </div>
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">{{'med_trans' | translate}}</h6>
+                  <h6 class="content">{{cBuy.tipo_transporte_extend}}</h6>
+                </div>
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">{{'operator_name_line' | translate}}</h6>
+                  <h6 class="content">{{cBuy.operador_nombre}}</h6>
+                </div>
+          
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">{{'operator_phone' | translate}}</h6>
+                  <h6 class="content">{{cBuy.operador_telefono}}</h6>
+                </div>
+          
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">{{'tentative_arrival_date_dest' | translate}}</h6>
+                  <h6 class="content">{{cBuy.unidad_fecha_tentativa_arribo}}</h6>
+                </div>
+          
+                <p-divider/>
+                @if (cBuy.tipo_transporte === 'terrestre') {
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'truck_tractor_plates' | translate}}</h6>
+                    <h6 class="content">{{cBuy.identificador_principal}}</h6>
+                  </div>
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'trailer_box_plates' | translate}}</h6>
+                    <h6 class="content">{{cBuy.identificador_secundario}}</h6>
+                  </div>
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'sct_sict_permit' | translate}}</h6>
+                    <h6 class="content">{{cBuy.permiso_autorizacion}}</h6>
+                  </div>
+                }
+          
+                @if (cBuy.tipo_transporte === 'maritimo') {
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'container_no' | translate}}</h6>
+                    <h6 class="content">{{cBuy.identificador_principal}}</h6>
+                  </div>
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'booking_number_res' | translate}}</h6>
+                    <h6 class="content">{{cBuy.identificador_secundario}}</h6>
+                  </div>
+                }
+          
+                @if (cBuy.tipo_transporte === 'aereo') {
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'awb_number' | translate}}</h6>
+                    <h6 class="content">{{cBuy.identificador_principal}}</h6>
+                  </div>
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'flight_code' | translate}}</h6>
+                    <h6 class="content">{{cBuy.identificador_secundario}}</h6>
+                  </div>
+                }
+          
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">📍 {{'origin_address_dispatch' | translate}}</h6>
+                  <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{cBuy.direccion_origen}}</h6>
+                </div>
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">📍 {{'destination_address_stop' | translate}}</h6>
+                  <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{cBuy.direccion_destino_especifica}}</h6>
+                </div>
+              </p-drawer>
+            </td>
             <td>{{cBuy.compra_relacionada_folio}}</td>
             <td>{{cBuy.articulo}}</td>
-            <td>{{cBuy.cantidad_comprada}}</td>
+            <td>{{cBuy.cantidad_llego}}</td>
             <td>{{cBuy.cantidad_pendiente_transito}}</td>
             <td>{{cBuy.unidad_medida}}</td>
             <td>{{cBuy.efecto_fiscal}}</td>
@@ -186,7 +195,7 @@
                     </ng-template>
                   </p-select>
                 </div>
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6 input-group">
                   <label for="nombreDelOperadorLinea" class="activeInput"><span class="obligatorio">{{'operator_name_line' | translate}}</span></label>
                   <input id="nombreDelOperadorLinea" name="nombreDelOperadorLinea" class="validate" type="text" required (keyup)="salida_nombre_operador($event.target,transporte);">
                 </div>
@@ -196,6 +205,11 @@
                   <ngx-material-intl-tel-input id="telefonoDelOperador" name="telefonoDelOperador" [fieldControl]="phoneForm[idx].get('telefono')" [preferredCountries]="preferredCountries" 
                     enablePlaceholder]="true" maxLength="15" (input)="probarTextPhone(idx);keyupTrabContTelefonoNumero($event,transporte,idx);">
                   </ngx-material-intl-tel-input>
+                </div>
+                
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+                  <label for="fechaSalidaCompra" class="activeInput"><span class="obligatorio">{{'departure_date' | translate}}</span></label>
+                  <input class="validate datepicker" id="fechaSalidaCompra" name="fechaSalidaCompra" type="date" required (change)="fecha_salida_a_ruta($event.target,transporte);">
                 </div>
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
@@ -1117,7 +1131,7 @@
                         <th style="width: 4rem"><p-tableHeaderCheckbox [disabled]="tieneArticulosIncompletos(transporte.articulos)"/></th>
                         <th pResizableColumn pSortableColumn="compra_relacionada_folio">{{'purchase_folio' | translate}}&nbsp;<p-sortIcon field="compra_relacionada_folio" /></th>
                         <th pResizableColumn pSortableColumn="articulo">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo" /></th>
-                        <th pResizableColumn pSortableColumn="cantidad_comprada">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_comprada" /></th>
+                        <th pResizableColumn pSortableColumn="cantidad_llego">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_llego" /></th>
                         <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">{{'pending_shipping_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
                         <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
                         <th pSortableColumn="efecto_fiscal">{{'fisc_effect' | translate}}&nbsp;<p-sortIcon field="efecto_fiscal" /></th>
@@ -1135,7 +1149,7 @@
                         </td>
                         <td>{{cBuy.compra_relacionada_folio}}</td>
                         <td>{{cBuy.articulo}}</td>
-                        <td>{{cBuy.cantidad_comprada}}</td>
+                        <td>{{cBuy.cantidad_llego}}</td>
                         <td><input class="validate" name="articuloCantidad_{{rowIndex}}" type="number" [value]="cBuy.cantidad_pendiente_transito" (keyup)="articulo_cantidad($event.target,cBuy);"></td>
                         <td>{{cBuy.unidad_medida}}</td>
                         <td>{{cBuy.efecto_fiscal}}</td>

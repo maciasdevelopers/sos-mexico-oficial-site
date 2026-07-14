@@ -169,11 +169,11 @@ export class LogisticaService {
     formLogistica.append("compra_relacionada_token", logisticBuyModel.compra_relacionada_token);
 
     if (compras_vinculadas) {
-      compras_vinculadas.forEach((buy:any, cv:any) => {
-        formLogistica.append(`compras_vinculadas[${cv}][token_compras]`, buy.token_compras);
-      });
+      //compras_vinculadas.forEach((buy:any, cv:any) => {
+      //  formLogistica.append(`compras_vinculadas[${cv}][token_compras]`, buy.token_compras);
+      //});
+      formLogistica.append("compras_vinculadas", JSON.stringify(compras_vinculadas));
     }
-
     formLogistica.append("estado_alcanzado", logisticBuyModel.estado_alcanzado);
     formLogistica.append("fecha_real_salida", logisticBuyModel.fecha_real_salida);
     formLogistica.append("tentativaLlegadaLugarDestino", logisticBuyModel.tentativaLlegadaLugarDestino);
@@ -186,32 +186,29 @@ export class LogisticaService {
     .pipe(catchError(this.handlerError));
   }
 
-  logisticaCompraContinuarRuta(logisticBuyModel:logisticaCompraModelo,transito_anexos:any): Observable<any> {//compras_vinculadas:any,
+  logisticaCompraContinuarRuta(logistica_seguimiento_token:string,puntos_seleccionados:any,logisticBuyModel:logisticaCompraModelo,transito_anexos:any): Observable<any> {//compras_vinculadas:any,
     let data = {
-      //"compras_vinculadas":compras_vinculadas,
-      "observaciones": logisticBuyModel.observaciones,
-      "transportes": JSON.stringify(logisticBuyModel.transportes)
+      "logistica_seguimiento_token":logistica_seguimiento_token,
+      "puntos_seleccionados":puntos_seleccionados,
+      "transportes": JSON.stringify(logisticBuyModel.transportes),
+      "observaciones": logisticBuyModel.observaciones
     }
     console.log(data);
 
     const formLogistica = new FormData();
-    formLogistica.append("compra_relacionada_token", logisticBuyModel.compra_relacionada_token);
-
-    //if (compras_vinculadas) {
-    //  compras_vinculadas.forEach((buy:any, cv:any) => {
-    //    formLogistica.append(`compras_vinculadas[${cv}][token_compras]`, buy.token_compras);
-    //  });
-    //}
-
-    //formLogistica.append("estado_alcanzado", logisticBuyModel.estado_alcanzado);
-    //formLogistica.append("fecha_real_salida", logisticBuyModel.fecha_real_salida);
-    //formLogistica.append("tentativaLlegadaLugarDestino", logisticBuyModel.tentativaLlegadaLugarDestino);
-    formLogistica.append("observaciones", logisticBuyModel.observaciones);
+    formLogistica.append("logistica_seguimiento_token", logistica_seguimiento_token);
+    if (puntos_seleccionados) {
+      //puntos_seleccionados.forEach((transb:any, pt:any) => {
+      //  formLogistica.append(`puntos_seleccionados[${pt}][token_transito_transbordo]`, transb.token_transito_transbordo);
+      //});
+      formLogistica.append("puntos_seleccionados", JSON.stringify(puntos_seleccionados));
+    }
     formLogistica.append("transportes", JSON.stringify(logisticBuyModel.transportes));
+    formLogistica.append("observaciones", logisticBuyModel.observaciones);
     for (var doc = 0; doc < transito_anexos.length; doc++) {
       formLogistica.append("transito_anexos[]", transito_anexos[doc]);
     }
-    return this._httpClient.post(this.url + 'egresos_logistica_compras_guardar_transito', formLogistica)
+    return this._httpClient.post(this.url + 'egresos_logistica_compras_continuar_ruta', formLogistica)
     .pipe(catchError(this.handlerError));
   }
 

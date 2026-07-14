@@ -2143,3 +2143,12 @@ p-autocomplete div.p-overlay div.ng-trigger{
   color: #353535 !important;
   padding: 0!important;
 }
+
+.p-drawer{
+  background-color: #e7e7ea!important;
+  color: #353535!important;
+}
+
+.p-drawer-left {
+	width: 35%!important;
+}
