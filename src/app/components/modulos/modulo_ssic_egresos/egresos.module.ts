@@ -149,9 +149,12 @@ import { EstablecimientosModule } from '../modulo_establecimientos/establecimien
 import { A11yModule } from "@angular/cdk/a11y";
 import { CargaCfdisTraslado } from './compras/compra_segumiento/carga-cfdis-traslado/carga-cfdis-traslado';
 import { LogisticaContinuarRutaComponent } from './logistica-de-compras/logistica-continuar-ruta-component/logistica-continuar-ruta-component';
-import { LogisticaAgregarNuevaRutaComponent } from './logistica-de-compras/logistica-agregar-nueva-ruta-component/logistica-agregar-nueva-ruta-component';
+import { LogisticaMonitorComponent } from './logistica-de-compras/logistica-monitor-component/logistica-monitor-component';
 import { CheckboxModule } from 'primeng/checkbox';
 import { DrawerModule } from 'primeng/drawer';
+import { TimelineModule } from 'primeng/timeline';
+import { TextTruncatePipe } from '../../../pipes/text-truncate-pipe';
+import { AvatarModule } from 'primeng/avatar';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader();
@@ -218,9 +221,10 @@ export function HttpLoaderFactory(http: HttpClient) {
     LogisticaAutorizaLlegadaComponent,
     CargaCfdisTraslado,
     LogisticaContinuarRutaComponent,
-    LogisticaAgregarNuevaRutaComponent,
+    LogisticaMonitorComponent,
     //CompraPeriodicaComponent,
     //ComprasDescuentosComponent,
+    TextTruncatePipe
   ],
   imports: [
     //BrowserModule,
@@ -285,6 +289,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     FloatLabelModule,
     CheckboxModule,
     DrawerModule,
+    TimelineModule,
+    AvatarModule,
     TranslateModule.forRoot({
         loader: {
             provide: TranslateLoader,

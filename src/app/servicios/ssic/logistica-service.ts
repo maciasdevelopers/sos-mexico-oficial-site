@@ -212,6 +212,13 @@ export class LogisticaService {
     .pipe(catchError(this.handlerError));
   }
 
+  monitorRutasLogistica(logistica_seguimiento_token:string): Observable<any> {
+    let data = {"logistica_seguimiento_token":logistica_seguimiento_token};
+    console.log(data);
+    return this._httpClient.post(this.url + 'egresos_logistica_compras_monitor', data)
+    .pipe(catchError(this.handlerError));
+  }
+
   handlerError(error: { error: { message: string; }; status: any; message: any; }) {
     let errorMessage = 'Ocurrió un error inesperado. Intente más tarde.';
     if (error.error instanceof ErrorEvent) {

@@ -54,6 +54,7 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
   loading = false;
   private destruir$ = new Subject<void>();
   //informacion desglose de compra
+  public ver_logistica_monitor: boolean = false;
   public ver_logistica_continuar_ruta_bifurcada: boolean = false;
   public ver_logistica_registra_llegada_fecha:boolean = false;
   public ver_logistica_autoriza_llegada:boolean = false;
@@ -158,12 +159,16 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
     this.orden_iniciar_transito = this.orden_iniciar_transito == "desactivada" ? "activada" : "desactivada";
   }
   
+  showWindowMonitor(cLog: any) {
+    this.ver_logistica_monitor = true;
+    this.logistica_seguimiento_token = cLog.token_seguimiento_transito;
+    this.logistica_seguimiento_folio = cLog.folio_seguimiento_transito;
+  }
+  
   showWindowContinuarRutaBifurcada(cLog: any) {
     this.ver_logistica_continuar_ruta_bifurcada = true;
     this.logistica_seguimiento_token = cLog.token_seguimiento_transito;
     this.logistica_seguimiento_folio = cLog.folio_seguimiento_transito;
-    // Opcional: Notificar a través de tu servicio de comunicación interna si requieres precargar datos
-    //this.relInterna.mensajeComprasDesglose("continuar_bifurcacion", compra.token_compras);
   }
 
   showLogisticaWindowRegistraFechaLlegada(cLog:any) {
