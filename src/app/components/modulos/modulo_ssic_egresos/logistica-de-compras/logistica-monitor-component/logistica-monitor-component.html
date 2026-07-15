@@ -40,7 +40,7 @@
             {{ nodo.folio_seguimiento_timeline }}
           </span>
         } @else {
-          <span class="font-medium text-surface-900 dark:text-surface-0"> 
+          <span class="font-medium text-surface-900 dark:text-surface-0" (click)="verDetalleTransbordo(nodo)"> 
             {{ nodo.folio_seguimiento_timeline }}
           </span>
           <span class="font-medium text-surface-900 dark:text-surface-0" [ngClass]="nodo.autorizado ? 'bg-success-subtle text-success-emphasis' : 'bg-warning-subtle text-warning-emphasis'">
@@ -74,7 +74,7 @@
   </ng-template>
 </p-timeline>
 
-<p-drawer [(visible)]="drawerVisible" header="Unidad de transporte" styleClass="w-full! md:w-80!">
+<p-drawer [(visible)]="verLateralUnidad" header="Unidad de transporte" styleClass="w-full! md:w-80!">
   @if (unidadSeleccionada) {
     <div class="col-12 explain explain_column" style="margin: 0!important;">
       <h6 class="title"><i class="fa-solid fa-truck-moving"></i>&nbsp;{{unidadSeleccionada.folio_seguimiento_unidad}}</h6>
@@ -144,5 +144,83 @@
       <h6 class="title">📍 {{'destination_address_stop' | translate}}</h6>
       <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{unidadSeleccionada.direccion_destino_especifica}}</h6>
     </div>
+    
+    <p-table #gralBuyList [value]="unidadSeleccionada.articulos_unidad" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+      [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+      <ng-template #caption>
+        <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+          <p-iconfield iconPosition="left" class="ml-auto">
+            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+            <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+          </p-iconfield>
+        </div>
+      </ng-template>
+      <ng-template #header>
+        <tr>
+          <th pResizableColumn pSortableColumn="articulo">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo" /></th>
+          <th pResizableColumn pSortableColumn="cantidad">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad" /></th>
+          <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-cBuy let-rowIndex="rowIndex">
+        <tr>
+          <td>{{cBuy.articulo}}</td>
+          <td>{{cBuy.cantidad}}</td>
+          <td>{{cBuy.unidad_medida}}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="3" class="text-center py-4">
+            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+              {{'no_rows' | translate}}
+            </p>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  }
+</p-drawer>
+
+<p-drawer [(visible)]="verLateralTransbordo" header="Unidad de transporte" styleClass="w-full! md:w-80!">
+  @if (transbordoSeleccionado) {
+    <p-table #gralBuyList [value]="transbordoSeleccionado.articulos_transbordo" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+      [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+      <ng-template #caption>
+        <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+          <p-iconfield iconPosition="left" class="ml-auto">
+            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+            <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+          </p-iconfield>
+        </div>
+      </ng-template>
+      <ng-template #header>
+        <tr>
+          <th pResizableColumn pSortableColumn="articulo">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo" /></th>
+          <th pResizableColumn pSortableColumn="cantidad_llego">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_llego" /></th>
+          <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">{{'pending_shipping_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
+          <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-cBuy let-rowIndex="rowIndex">
+        <tr>
+          <td>{{cBuy.articulo}}</td>
+          <td>{{cBuy.cantidad_llego}}</td>
+          <td>{{cBuy.cantidad_pendiente_transito}}</td>
+          <td>{{cBuy.unidad_medida}}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="4" class="text-center py-4">
+            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+              {{'no_rows' | translate}}
+            </p>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
   }
 </p-drawer>

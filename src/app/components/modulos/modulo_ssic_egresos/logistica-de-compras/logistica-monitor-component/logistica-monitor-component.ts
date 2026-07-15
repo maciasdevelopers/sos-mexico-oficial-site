@@ -51,8 +51,10 @@ export class LogisticaMonitorComponent implements OnInit, OnDestroy{
   private subs: Subscription = new Subscription();
   public logistica_seguimiento_token:string = "";
   caminoRecorrido: any = [];
-  drawerVisible: boolean = false;
+  verLateralUnidad: boolean = false;
   unidadSeleccionada: any = [];
+  verLateralTransbordo: boolean = false;
+  transbordoSeleccionado: any = [];
 
   constructor(
     private logisticaService: LogisticaService,
@@ -93,8 +95,13 @@ export class LogisticaMonitorComponent implements OnInit, OnDestroy{
   }
 
   verDetalleUnidad(nodo:any){
-    this.drawerVisible = true;
+    this.verLateralUnidad = true;
     this.unidadSeleccionada = nodo;
+  }
+
+  verDetalleTransbordo(nodo:any){
+    this.verLateralTransbordo = true;
+    this.transbordoSeleccionado = nodo;
   }
 
   ngOnDestroy(): void {
