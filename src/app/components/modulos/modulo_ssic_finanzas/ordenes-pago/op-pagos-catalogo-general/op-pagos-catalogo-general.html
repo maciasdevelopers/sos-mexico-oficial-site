@@ -257,16 +257,16 @@
           <ng-template #header>
             <tr>
               <th class="ultimo"></th>
-              <th>folio</th>
+              <th>{{'folio' | translate}}</th>
               <th>{{'fecha_cont' | translate}}</th>
               <!--<th>{{'company_name' | translate}}</th>-->
               <th>{{'doc_ant' | translate}}</th>
               <th>{{'autho_riza' | translate}}</th>
               <th>{{'date_autho_riza' | translate}}</th>
-              <th style="padding-left: 5px;padding-right: 5px;">Monto Total</th>
-              <th style="padding-left: 5px;padding-right: 5px;">Monto total autorizado</th>
-              <th style="padding-left: 5px;padding-right: 5px;">Monto total convertido</th>
-              <th style="padding-left: 5px;padding-right: 5px;">DEBE</th>
+              <th style="padding-left: 5px;padding-right: 5px;">{{'monto_total' | translate}}</th>
+              <th style="padding-left: 5px;padding-right: 5px;">{{'monto_total_autorizado' | translate}}</th>
+              <th style="padding-left: 5px;padding-right: 5px;">{{'monto_total_convertido' | translate}}</th>
+              <th style="padding-left: 5px;padding-right: 5px;">{{'debe' | translate}}</th>
             </tr>
           </ng-template>
           <ng-template #body let-lPay>
