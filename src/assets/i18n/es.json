@@ -761,5 +761,11 @@
   "como_podemos_ayudarte": "¿En qué podemos ayudarte?",
   "enviar": "Enviar mensaje",
   "accesos_directos": "Accesos directos",
-  "no_shortcuts_available": "No hay accesos directos disponibles para tu perfil."
+  "no_shortcuts_available": "No hay accesos directos disponibles para tu perfil.",
+  "folio": "folio",
+  "monto_total": "Monto Total",
+  "monto_total_autorizado": "Monto total autorizado",
+  "monto_total_convertido": "Monto total convertido",
+  "debe": "DEBE",
+  "cancel_pay_order": "Cancelación de orden de pago"
 }

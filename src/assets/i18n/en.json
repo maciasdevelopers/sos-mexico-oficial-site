@@ -140,9 +140,9 @@
   "viudo": "Widower",
   "union_lib": "Free union",
   "list_general": "General list",
-  "list_pend": "Pending approval",
-  "list_lib": "Approved list",
-  "list_conc": "Completed list",
+  "list_pend": "Pending",
+  "list_lib": "Released",
+  "list_conc": "Completed",
   "lock_deprec": "Lock depreciation",
   "unlock_deprec": "Unlock depreciation",
   "save_deprec": "Save depreciation",
@@ -761,5 +761,11 @@
   "como_podemos_ayudarte": "How can we help you?",
   "enviar": "Send message",
   "accesos_directos": "Quick Access",
-  "no_shortcuts_available": "No shortcuts available for your profile."
+  "no_shortcuts_available": "No shortcuts available for your profile.",
+  "folio": "Folio",
+  "monto_total": "Total Amount",
+  "monto_total_autorizado": "Total Authorized Amount",
+  "monto_total_convertido": "Total Converted Amount",
+  "debe": "DEBIT",
+  "cancel_pay_order": "Payment order cancellation"
 }
