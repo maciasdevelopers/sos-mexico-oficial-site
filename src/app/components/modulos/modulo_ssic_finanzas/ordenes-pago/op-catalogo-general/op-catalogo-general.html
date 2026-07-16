@@ -83,7 +83,8 @@
   <ng-template #body let-pago_ord_item>
     <tr>
       <td class="ultimo">
-        <a class="btn bg-blue-600" [ngSwitch]="pago_ord_item.factura_relacionada_typo"
+        <a class="btn bg-blue-600" 
+          [ngSwitch]="pago_ord_item.factura_relacionada_typo"
           [class.disabled]="pago_ord_item.factura_relacionada_typo === '---'"
           [attr.disabled]="pago_ord_item.factura_relacionada_typo === '---' ? true : null"
           [attr.aria-disabled]="pago_ord_item.factura_relacionada_typo === '---' ? 'true' : null"
@@ -165,7 +166,7 @@
             <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Orden de pago cancelada
           </a>
         } @else {
-          <a class="btn btn_extend text-bg-danger rounded-3" (click)="orden_pago_realizado_openform_cancelacion(pago_ord_item);">
+          <a class="btn btn_extend text-bg-danger rounded-3" (click)="orden_pago_solicitar_cancelacion(pago_ord_item);">
             <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
           </a>
         }
@@ -189,7 +190,7 @@
 
 <p-dialog header="Cancelaci&oacute;n de pago {{cancelacion_orden_pago_folio}}" class="window_cancelacion" [(visible)]="orden_pago_window_cancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (viewNewCancelacionForm) {
-    <form class="formCancelPago" #formCancelPago="ngForm" name="formCancelPago" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelacionPago && orden_pago_solicitar_cancelacion(formCancelPago);">
+    <form class="formCancelPago" #formCancelPago="ngForm" name="formCancelPago" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelacionPago && orden_pago_enviar_solicitud_cancelacion(formCancelPago);">
       <div class="col-12 input-group">
         <label class="activeInput" for="cancelPayFechaCont">{{'fecha_cont' | translate}}</label>
         <input id="cancelPayFechaCont" name="cancelPayFechaCont" type="date" (change)="cancel_fecha_contabilizacion($event.target);">

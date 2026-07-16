@@ -102,7 +102,7 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
   getRespuestaPagoRealizado() {
     this.relInterna.mensajePagoRealizado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
-        if (mensaje == "orden_pago_realizado") {
+        if (mensaje == "dispersion_nomina_realizada") {
           this.ver_nomina_pagos_realizados();
         }
       }

@@ -285,12 +285,10 @@
           </ng-template>
           <ng-template #header>
             <tr>
-              <th pSortableColumn="nomina_empleado_nombre">trabajador&nbsp;<p-sortIcon field="nomina_empleado_nombre" />
-              </th>
-              <th pSortableColumn="nomina_empleado_cbankCuenta">No. de cuenta&nbsp;<p-sortIcon
-                  field="nomina_empleado_cbankCuenta" /></th>
-              <th pSortableColumn="nomina_total_efectivo">total efectivo&nbsp;<p-sortIcon
-                  field="nomina_total_efectivo" /></th>
+              <th pSortableColumn="nomina_empleado_nombre">trabajador&nbsp;<p-sortIcon field="nomina_empleado_nombre" /></th>
+              <th pSortableColumn="nomina_empleado_cbankCuenta">No. de cuenta&nbsp;<p-sortIcon field="nomina_empleado_cbankCuenta" /></th>
+              <th pSortableColumn="nomina_total_efectivo">total en efectivo&nbsp;<p-sortIcon field="nomina_total_efectivo" /></th>
+              <th pSortableColumn="pagos_realizados_format">pagos realizados&nbsp;<p-sortIcon field="pagos_realizados_format" /></th>
               <th><i class="tiny material-icons">credit_card</i></th>
               <th pResizableColumn pSortableColumn="debe_format">debe&nbsp;<p-sortIcon field="debe_format" /></th>
             </tr>
@@ -300,6 +298,7 @@
               <td>{{lNomRec.nomina_empleado_nombre}}</td>
               <td>{{lNomRec.nomina_empleado_cbankBancoNombre+" "+lNomRec.nomina_empleado_cbankCuenta}}</td>
               <td class="td_importes">{{lNomRec.nomina_total_efectivo}}</td>
+              <td class="td_importes">{{lNomRec.pagos_realizados_format}}</td>
               <td>
                 <input class="validate" name="importeOrdenPago" type="number"
                   [ngClass]="pay_order_importe == 0 ? 'disabled' : ''" min="0" [max]="lNomRec.importe_restante"
@@ -312,7 +311,7 @@
           </ng-template>
           <ng-template pTemplate="emptymessage">
             <tr>
-              <td colspan="5" class="text-center py-4">
+              <td colspan="6" class="text-center py-4">
                 <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                 <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                   {{'no_rows' | translate}}
@@ -322,7 +321,7 @@
           </ng-template>
           <ng-template pTemplate="footer">
             <tr>
-              <td class="td_importes" colspan="4"><strong>Total:</strong></td>
+              <td class="td_importes" colspan="5"><strong>Total:</strong></td>
               <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalPagandoNomina() : '0.00'}}</strong></td>
             </tr>
           </ng-template>

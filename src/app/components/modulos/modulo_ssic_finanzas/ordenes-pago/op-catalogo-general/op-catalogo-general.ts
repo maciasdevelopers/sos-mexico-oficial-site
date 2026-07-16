@@ -113,7 +113,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
   getRespuestaPagoRealizado() {
     this.relInterna.mensajePagoRealizado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
-        if (mensaje == "orden_pago_realizado") {
+        if (mensaje == "pago_orden_general_realizado") {
           this.lista_ordenes_pago_general();
         }
       }
@@ -370,8 +370,6 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
   }
 
   recarga_orden_pago(pago_ord_item:any) {
-    console.log(pago_ord_item);
-
     this.ordenPago.actualizar_orden_pago(pago_ord_item.token_ordenPago).subscribe({
       next: (response) => {
         if (response.status === 'success') {
@@ -424,7 +422,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
     });
   }
 
-  orden_pago_realizado_openform_cancelacion(lPay: any) {
+  orden_pago_solicitar_cancelacion(lPay: any) {
     this.orden_pago_window_cancelacion = true;
     this.cancelacion_orden_pago_token = lPay.token_ordenPago;
     this.cancelacion_orden_pago_folio = lPay.folio_ordenPago;
@@ -462,7 +460,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
     this.destruir$.complete();
   }
 
-  orden_pago_solicitar_cancelacion(form: { reset: () => void; }):void{
+  orden_pago_enviar_solicitud_cancelacion(form: { reset: () => void; }):void{
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),

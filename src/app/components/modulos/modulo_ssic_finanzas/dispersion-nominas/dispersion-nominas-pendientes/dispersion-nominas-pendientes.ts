@@ -52,6 +52,9 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
   indicadorDisperNomOrdPend:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoNomPendOrd: Date[] | undefined;
 
+  public factura_relacionada_token:string = '';
+  public factura_relacionada_typo:string = '';
+
   private destruir$ = new Subject<void>();
 
   constructor(
@@ -165,38 +168,9 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
     this.ordenes_disper_pendientes = [];
   }
 
-  getModalToggle(tipo: string): string | null {
-    return tipo === 'compras' || tipo === 'ventas' || tipo === 'reembolsos' ? 'modal' : null;
-  }
-
-  getModalTarget(tipo: string): string | null {
-    switch (tipo) {
-      case 'compras':
-        return '#modalInformativeCompras';
-      case 'ventas':
-        return '#modalInformativeVentas';
-      case 'reembolsos':
-        return '#modalInformativeReembolsos';
-      default:
-        return null;
-    }
-  }
-
-  handleClick(lPay: any): void {
-    switch (lPay.factura_relacionada_typo) {
-      case 'compras':
-        //this.ver_detalle_compra(lPay.factura_relacionada_token);
-        break;
-      case 'ventas':
-        //this.ver_detalle_venta(lPay.factura_relacionada_token);
-        break;
-      case 'reembolsos':
-        //this.ver_detalle_reembolso(lPay.factura_relacionada_token);
-        break;
-      default:
-        null
-        break;
-    }
+  desglose_facturaSeleccionada(lPay: any): void {
+    this.factura_relacionada_token = lPay.factura_relacionada_token;
+    this.factura_relacionada_typo = lPay.factura_relacionada_typo;
   }
 
   auth_rechaz_ord_pago(token_ordenPago: any) {
@@ -266,7 +240,7 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
   getRespuestaPagoRealizado() {
     this.relInterna.mensajePagoRealizado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
-        if (mensaje == "orden_pago_realizado") {
+        if (mensaje == "dispersion_nomina_realizada") {
           this.recargar_lista_dispersion_pend();
         }
       }
@@ -279,28 +253,6 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
     this.ordenes_disper_pendientes = this.ordenes_disper_pendientes.filter(
       (row: any) => row.token_ordenPago !== disp_ord_item.token_ordenPago
     );
-
-    /*this.ordenPago.actualizar_orden_pago(disp_ord_item.token_ordenPago).subscribe({
-      next: (response) => {
-        if (response.status === 'success') {
-          console.log(response);
-
-          disp_ord_item.autorizacion_pay = response.autorizacion_pay;
-          disp_ord_item.autorizacion_pay_translate = response.autorizacion_pay_translate;
-          //disp_ord_item.autorizacion_pay_text = response.autorizacion_pay_text;
-          disp_ord_item.fecha_autorizacion_pay = response.fecha_autorizacion_pay;
-
-          disp_ord_item.autorizacion_pay_text = response.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth');
-          this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
-        } else {
-          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Los datos de la orden de pago no han sido actualizados' });
-        }
-      },
-      error: (err) => {
-        console.error('Error al cargar la lista general de ordenes de pago:', err);
-        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error al cargar la lista general de ordenes de pago' });
-      }
-    });*/
   }
 
   ngOnDestroy() {

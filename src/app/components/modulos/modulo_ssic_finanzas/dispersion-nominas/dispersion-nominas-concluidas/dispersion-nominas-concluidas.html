@@ -71,8 +71,7 @@
           [class.disabled]="lPay.factura_relacionada_typo === '---'"
           [attr.disabled]="lPay.factura_relacionada_typo === '---' ? true : null"
           [attr.aria-disabled]="lPay.factura_relacionada_typo === '---' ? 'true' : null"
-          [attr.data-bs-toggle]="getModalToggle(lPay.factura_relacionada_typo)"
-          [attr.data-bs-target]="getModalTarget(lPay.factura_relacionada_typo)" (click)="handleClick(lPay)">
+          (click)="desglose_facturaSeleccionada(lPay)">
           <i class="fa-solid fa-info"></i>
         </a>
       </td>
@@ -134,13 +133,11 @@
   </ng-template>
 </p-table>
 
-<div class="modal fade bd-example-modal-lg" id="modalPagosRealizados" tabindex="-1"
-  aria-labelledby="modalPagosRealizadosLabel" aria-hidden="true">
+<div class="modal fade bd-example-modal-lg" id="modalPagosRealizados" tabindex="-1" aria-labelledby="modalPagosRealizadosLabel" aria-hidden="true">
   <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-5 bg-blue-ModalTitle" id="modalPagosRealizadosLabel">Confirmaci&oacute;n de pago de
-          orden</h1>
+        <h1 class="modal-title fs-5 bg-blue-ModalTitle" id="modalPagosRealizadosLabel">Confirmaci&oacute;n de pago de orden</h1>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
           style="background-color: transparent !important;"></button>
       </div>
@@ -256,3 +253,7 @@
     </div>
   </div>
 </div>
+
+@if (factura_relacionada_token != '' && factura_relacionada_typo != '') {
+  <fnzs_op_detalle_factura_informative [factura_token]="factura_relacionada_token" [factura_typo]="factura_relacionada_typo"></fnzs_op_detalle_factura_informative>
+}

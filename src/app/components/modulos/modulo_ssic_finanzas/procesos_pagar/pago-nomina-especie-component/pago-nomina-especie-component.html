@@ -88,8 +88,7 @@
             <tr>
               <th class="ultimo"></th>
               <th pResizableColumn pSortableColumn="caja_folio">Caja&nbsp;<p-sortIcon field="caja_folio" /></th>
-              <th pResizableColumn pSortableColumn="establecimiento">Establecimiento&nbsp;<p-sortIcon
-                  field="establecimiento" /></th>
+              <th pResizableColumn pSortableColumn="establecimiento">Establecimiento&nbsp;<p-sortIcon field="establecimiento" /></th>
               <th pResizableColumn pSortableColumn="salDoCaja">Saldo&nbsp;<p-sortIcon field="salDoCaja" /></th>
               <th style="width: 200px!important;">Monto a aplicar</th>
             </tr>
@@ -153,12 +152,9 @@
             <tr>
               <th class="ultimo"></th>
               <th pResizableColumn pSortableColumn="folio_cuenta">folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
-              <th pResizableColumn pSortableColumn="banco_nombre_comercial">banco&nbsp;<p-sortIcon
-                  field="banco_nombre_comercial" /></th>
-              <th class="ultimo" pResizableColumn pSortableColumn="cuenta_bancaria">cuenta&nbsp;<p-sortIcon
-                  field="cuenta_bancaria" /></th>
-              <th pResizableColumn pSortableColumn="saldo_cuenta_format">Saldo&nbsp;<p-sortIcon
-                  field="saldo_cuenta_format" /></th>
+              <th pResizableColumn pSortableColumn="banco_nombre_comercial">banco&nbsp;<p-sortIcon field="banco_nombre_comercial" /></th>
+              <th class="ultimo" pResizableColumn pSortableColumn="cuenta_bancaria">cuenta&nbsp;<p-sortIcon field="cuenta_bancaria" /></th>
+              <th pResizableColumn pSortableColumn="saldo_cuenta_format">Saldo&nbsp;<p-sortIcon field="saldo_cuenta_format" /></th>
               <th style="width: 200px!important;">Monto a aplicar</th>
             </tr>
           </ng-template>
@@ -229,10 +225,8 @@
               <th class="ultimo"></th>
               <th pResizableColumn pSortableColumn="folio_cuenta">Folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
               <th pResizableColumn pSortableColumn="monedero">Monedero&nbsp;<p-sortIcon field="monedero" /></th>
-              <th pResizableColumn pSortableColumn="cuenta_frontend">Cuenta&nbsp;<p-sortIcon field="cuenta_frontend" />
-              </th>
-              <th pResizableColumn pSortableColumn="saldo_cuenta_format">Saldo&nbsp;<p-sortIcon
-                  field="saldo_cuenta_format" /></th>
+              <th pResizableColumn pSortableColumn="cuenta_frontend">Cuenta&nbsp;<p-sortIcon field="cuenta_frontend" /></th>
+              <th pResizableColumn pSortableColumn="saldo_cuenta_format">Saldo&nbsp;<p-sortIcon field="saldo_cuenta_format" /></th>
               <th style="width: 200px!important;">Monto a aplicar</th>
             </tr>
           </ng-template>
@@ -285,34 +279,33 @@
           </ng-template>
           <ng-template #header>
             <tr>
-              <th pSortableColumn="nomina_empleado_nombre">trabajador&nbsp;<p-sortIcon field="nomina_empleado_nombre" />
-              </th>
-              <th pSortableColumn="nomina_empleado_cbankCuenta">No. de cuenta&nbsp;<p-sortIcon
-                  field="nomina_empleado_cbankCuenta" /></th>
-              <th pSortableColumn="nomina_total_en_especie">total en especie&nbsp;<p-sortIcon
-                  field="nomina_total_en_especie" /></th>
+              <th pSortableColumn="nomina_empleado_nombre">trabajador&nbsp;<p-sortIcon field="nomina_empleado_nombre" /></th>
+              <th pSortableColumn="nomina_empleado_cbankCuenta">No. de cuenta&nbsp;<p-sortIcon field="nomina_empleado_cbankCuenta" /></th>
+              <th pSortableColumn="nomina_total_en_especie">total en especie&nbsp;<p-sortIcon field="nomina_total_en_especie" /></th>
+              <th pSortableColumn="pagos_realizados_format">pagos realizados&nbsp;<p-sortIcon field="pagos_realizados_format" /></th>
               <th><i class="tiny material-icons">credit_card</i></th>
               <th pResizableColumn pSortableColumn="debe_format">debe&nbsp;<p-sortIcon field="debe_format" /></th>
             </tr>
           </ng-template>
-          <ng-template #body let-lPay>
+          <ng-template #body let-lNomEsp>
             <tr>
-              <td>{{lPay.nomina_empleado_nombre}}</td>
-              <td>{{lPay.nomina_empleado_cbankBancoNombre+" "+lPay.nomina_empleado_cbankCuenta}}</td>
-              <td class="td_importes">{{lPay.nomina_total_en_especie}}</td>
+              <td>{{lNomEsp.nomina_empleado_nombre}}</td>
+              <td>{{lNomEsp.nomina_empleado_cbankBancoNombre+" "+lNomEsp.nomina_empleado_cbankCuenta}}</td>
+              <td class="td_importes">{{lNomEsp.nomina_total_en_especie}}</td>
+              <td class="td_importes">{{lNomEsp.pagos_realizados_format}}</td>
               <td>
                 <input class="validate" name="importeOrdenPago" type="number"
-                  [ngClass]="pay_order_importe == 0 ? 'disabled' : ''" min="0" [max]="lPay.importe_restante" step="0.01"
+                  [ngClass]="pay_order_importe == 0 ? 'disabled' : ''" min="0" [max]="lNomEsp.importe_restante" step="0.01"
                   [attr.disabled]="pay_order_importe == 0 ? true : null"
                   [attr.aria-disabled]="pay_order_importe == 0 ? true : null"
-                  (keyup)="pay_order_importe > 0 && keyupOrdenPImporteEspeciePorPagar($event.target,lPay.token_especie_desglose);">
+                  (keyup)="pay_order_importe > 0 && keyupOrdenPImporteEspeciePorPagar($event.target,lNomEsp.token_especie_desglose);">
               </td>
-              <td>{{lPay.debe_format}}</td>
+              <td>{{lNomEsp.debe_format}}</td>
             </tr>
           </ng-template>
           <ng-template pTemplate="emptymessage">
             <tr>
-              <td colspan="5" class="text-center py-4">
+              <td colspan="6" class="text-center py-4">
                 <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                 <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                   {{'no_rows' | translate}}
@@ -322,7 +315,7 @@
           </ng-template>
           <ng-template pTemplate="footer">
             <tr>
-              <td class="td_importes" colspan="4"><strong>Total:</strong></td>
+              <td class="td_importes" colspan="5"><strong>Total:</strong></td>
               <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalPagandoEspecieNomina() : '0.00'}}</strong></td>
             </tr>
           </ng-template>

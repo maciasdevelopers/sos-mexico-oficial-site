@@ -97,7 +97,7 @@ export class OpPagosCatalogoGeneral implements OnInit, OnDestroy {
   getRespuestaPagoRealizado() {
     this.relInterna.mensajePagoRealizado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
-        if (mensaje == "orden_pago_realizado") {
+        if (mensaje == "pago_orden_general_realizado") {
           this.ver_pagos_realizados();
         }
       }

@@ -101,11 +101,8 @@
         }
       </td>
       <td class="ultimo">
-        <a class="btn bg-blue-600" [class.disabled]="lPay.factura_relacionada_typo === '---'"
-          [attr.disabled]="lPay.factura_relacionada_typo === '---' ? true : null"
-          [attr.aria-disabled]="lPay.factura_relacionada_typo === '---' ? 'true' : null"
-          [attr.data-bs-toggle]="getModalToggle(lPay.factura_relacionada_typo)"
-          [attr.data-bs-target]="getModalTarget(lPay.factura_relacionada_typo)" (click)="handleClick(lPay)">
+        <a class="btn bg-blue-600" [class.disabled]="lPay.factura_relacionada_typo === '---'" [attr.disabled]="lPay.factura_relacionada_typo === '---' ? true : null"
+          [attr.aria-disabled]="lPay.factura_relacionada_typo === '---' ? 'true' : null" (click)="desglose_facturaSeleccionada(lPay)">
           <i class="fa-solid fa-info"></i>
         </a>
       </td>
@@ -136,14 +133,18 @@
   </ng-template>
 </p-table>
 
+@if (factura_relacionada_token != '' && factura_relacionada_typo != '') {
+  <fnzs_op_detalle_factura_informative [factura_token]="factura_relacionada_token" [factura_typo]="factura_relacionada_typo"></fnzs_op_detalle_factura_informative>
+}
+
 <p-dialog header="Confirmaci&oacute;n de pago de n&oacute;minas en efectivo" [(visible)]="orden_pago_nomina_efectivo_ver" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  @if (orden_pago_nomina_op_token != '' && orden_pago_nomina_periodo_token != '') {
+  @if (orden_pago_nomina_efectivo_ver && orden_pago_nomina_op_token != '' && orden_pago_nomina_periodo_token != '') {
     <fnzs_pago_nomina_efectivo_form_component [orden_de_pago]="orden_pago_nomina_op_token" [nominas_periodos]="orden_pago_nomina_periodo_token"></fnzs_pago_nomina_efectivo_form_component>
   }
 </p-dialog>
 
 <p-dialog header="Confirmaci&oacute;n de pago de n&oacute;minas en especie" [(visible)]="orden_pago_nomina_especie_ver" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  @if (orden_pago_nomina_op_token != '' && orden_pago_nomina_especie_token != '') {
+  @if (orden_pago_nomina_especie_ver && orden_pago_nomina_op_token != '' && orden_pago_nomina_especie_token != '') {
     <fnzs_pago_nomina_especie_form_component [orden_de_pago]="orden_pago_nomina_op_token" [nominas_especie]="orden_pago_nomina_especie_token"></fnzs_pago_nomina_especie_form_component>
   }
 </p-dialog>

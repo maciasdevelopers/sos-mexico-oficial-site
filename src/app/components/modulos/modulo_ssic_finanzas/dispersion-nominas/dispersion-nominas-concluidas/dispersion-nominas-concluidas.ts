@@ -55,6 +55,9 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
   pagos_realizadosSeleccionadaDocs: string = "";
   pagos_realizados_anexos: any = [];
 
+  public factura_relacionada_token:string = '';
+  public factura_relacionada_typo:string = '';
+
   private destruir$ = new Subject<void>();
 
   constructor(
@@ -96,7 +99,7 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
   getRespuestaPagoRealizado() {
     this.relInterna.mensajePagoRealizado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
-        if (mensaje == "orden_pago_realizado") {
+        if (mensaje == "dispersion_nomina_realizada") {
           this.recargar_lista_dispersion_concluidas();
         }
       }
@@ -158,38 +161,9 @@ export class DispersionNominasConcluidas implements OnInit, OnDestroy {
     this.ordenes_disper_concluidas = [];
   }
 
-  getModalToggle(tipo: string): string | null {
-    return tipo === 'compras' || tipo === 'ventas' || tipo === 'reembolsos' ? 'modal' : null;
-  }
-
-  getModalTarget(tipo: string): string | null {
-    switch (tipo) {
-      case 'compras':
-        return '#modalInformativeCompras';
-      case 'ventas':
-        return '#modalInformativeVentas';
-      case 'reembolsos':
-        return '#modalInformativeReembolsos';
-      default:
-        return null;
-    }
-  }
-
-  handleClick(lPay: any): void {
-    switch (lPay.factura_relacionada_typo) {
-      case 'compras':
-        //this.ver_detalle_compra(lPay.factura_relacionada_token);
-        break;
-      case 'ventas':
-        //this.ver_detalle_venta(lPay.factura_relacionada_token);
-        break;
-      case 'reembolsos':
-        //this.ver_detalle_reembolso(lPay.factura_relacionada_token);
-        break;
-      default:
-        null
-        break;
-    }
+  desglose_facturaSeleccionada(lPay: any): void {
+    this.factura_relacionada_token = lPay.factura_relacionada_token;
+    this.factura_relacionada_typo = lPay.factura_relacionada_typo;
   }
 
   orden_pago_pagos_realizados(token_pagos: any) {

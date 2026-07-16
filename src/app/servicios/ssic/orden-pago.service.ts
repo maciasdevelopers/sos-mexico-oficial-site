@@ -175,6 +175,7 @@ export class OrdenPagoService {
 
   pagoNominaEspecieDesglose(token_ordenPago:string,token_nominas_especie:string):Observable<any>{
     let data = {"token_ordenPago":token_ordenPago,"token_nominas_especie":token_nominas_especie};
+    console.log(data);
     return this.httpClient.post(this.url+'finanzas_orden_pago_nomina_especie_desglose',data).pipe(
       catchError(this.handlerError)
     );

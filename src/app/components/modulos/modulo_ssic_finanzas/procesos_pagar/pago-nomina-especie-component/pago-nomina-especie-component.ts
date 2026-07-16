@@ -1,53 +1,54 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
-import { NominaDispersionService } from '../../../../../../servicios/ssic/nomina-dispersion-service';
-import { OrdenPagoService } from '../../../../../../servicios/ssic/orden-pago.service';
-import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
-import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
-import { MonederoElectService } from '../../../../../../servicios/ssic/monedero-elect.service';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { Subject, takeUntil } from 'rxjs';
+import { NominaDispersionService } from '../../../../../servicios/ssic/nomina-dispersion-service';
+import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
+import { CajaServService } from '../../../../../servicios/ssic/caja-serv.service';
+import { CuentbancService } from '../../../../../servicios/ssic/cuentbanc.service';
+import { MonederoElectService } from '../../../../../servicios/ssic/monedero-elect.service';
+import { MonedasService } from '../../../../../servicios/monedas.service';
+import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
-import { SessionContextService } from '../../../../../../servicios/session-context';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
+import { SessionContextService } from '../../../../../servicios/session-context';
+import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import Swal from 'sweetalert2';
 import { NgForm } from '@angular/forms';
 import numeral from 'numeral';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 
 @Component({
-  selector: 'fnzs_pago_nomina_efectivo_form_component',
+  selector: 'fnzs_pago_nomina_especie_form_component',
   standalone: false,
-  templateUrl: './pago-nomina-efectivo-component.html',
+  templateUrl: './pago-nomina-especie-component.html',
   styleUrls: [
-    '../../../../../../styles/listas_ps.css',
-    '../../../../../../styles/datatable.css',
-    '../../../../../../styles/tabs.css',
-    '../../../../../../styles/input_group.css',
-    '../../../../../../styles/buttons.css',
-    '../../../../../../styles/modals.css',
-    '../../../../../../styles/cabecera.css',
-    '../../../../../../styles/clientes.css',
-    '../../../../../../styles/collapsible.css',
-    '../../../../../../styles/encabezados.css',
-    '../../../../../../styles/buscador.css',
-    '../../../../../../styles/radioButtons.css',
-    '../../../../../../styles/paginador.css',
-    '../../../../../../styles/breadcrumb.css',
-    '../../../../../../styles/dropdown.css',
-    '../../../../../../styles/canvas.css',
-    '../../../../../../styles/loading.css',
-    '../../../../../../styles/navegador.css',
-    '../../../../../../styles/listas_ps.css',
-    '../../../../../../styles/landing.css',
-    '../../../../../../styles/colores.css',
-    '../../../../../../styles/explain.css',
-    '../../../../../../styles/switches.css',
-    '../../../finanzas.css',
-    './pago-nomina-efectivo-component.css',
+    '../../../../../styles/listas_ps.css',
+    '../../../../../styles/datatable.css',
+    '../../../../../styles/tabs.css',
+    '../../../../../styles/input_group.css',
+    '../../../../../styles/buttons.css',
+    '../../../../../styles/modals.css',
+    '../../../../../styles/cabecera.css',
+    '../../../../../styles/clientes.css',
+    '../../../../../styles/collapsible.css',
+    '../../../../../styles/encabezados.css',
+    '../../../../../styles/buscador.css',
+    '../../../../../styles/radioButtons.css',
+    '../../../../../styles/paginador.css',
+    '../../../../../styles/breadcrumb.css',
+    '../../../../../styles/dropdown.css',
+    '../../../../../styles/canvas.css',
+    '../../../../../styles/loading.css',
+    '../../../../../styles/navegador.css',
+    '../../../../../styles/listas_ps.css',
+    '../../../../../styles/landing.css',
+    '../../../../../styles/colores.css',
+    '../../../../../styles/explain.css',
+    '../../../../../styles/switches.css',
+    '../../finanzas.css',
+    './pago-nomina-especie-component.css',
   ]
 })
-export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy{
+export class PagoNominaEspecieComponent implements OnInit, OnChanges, OnDestroy{
   //lista cajas registradas
   search_cajas_registradas: any = [];
   listaCajasRegistradas: any = [];
@@ -67,11 +68,10 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
   public emp_moneda_decimales: string = "";
 
   @Input() orden_de_pago!: string;
-  @Input() nominas_periodos!: string;
-  @ViewChild('formRegistroPagoNominaEF') formRegistroPagoNominaEF!: NgForm;
-  //orden_pago_nomina_periodo_token: string = "";
-  //orden_pago_nomina_op_token: string = "";
-  public orden_pago_nomina_efectivo_form: boolean = false;
+  @Input() nominas_especie!: string;
+  @ViewChild('formRegistroPagoESNomina') formRegistroPagoESNomina!: NgForm;
+  public orden_pago_nomina_especie_form: boolean = false;
+  private destruir$ = new Subject<void>();
   pay_order_moneda_opcion = null;
   
   ordenes_pago_listaProceso: any = [];
@@ -171,25 +171,29 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (this.orden_de_pago && this.nominas_periodos) {
-      this.ordenPago.pagoNominaDesglose(this.orden_de_pago, this.nominas_periodos).subscribe(
-        response => {
-          if (response.status == 'success') {
-            console.log(response);
-            this.orden_pago_nomina_efectivo_form = true;
-            this.limpiaSeccionPagos();
-            this.ordenes_pago_listaProceso = response.desglose;
-            console.log(response.desglose)
-            this.showCajasRegistradas();
-            this.getCuentasBancarias();
-            this.getMonederosElectronicos();
-            this.monedas_lista();
+    const cambioOrden = changes['orden_de_pago'];
+    const cambioEspecie = changes['nominas_especie'];
+    if (cambioOrden || cambioEspecie) {      
+      if (this.orden_de_pago && this.nominas_especie) {
+        this.orden_pago_nomina_especie_form = false;
+        this.ordenPago.pagoNominaEspecieDesglose(this.orden_de_pago, this.nominas_especie).pipe(takeUntil(this.destruir$)).subscribe(
+          response => {
+            if (response.status == 'success') {
+              console.log(response);
+              this.orden_pago_nomina_especie_form = true;
+              this.limpiaSeccionPagos();
+              this.ordenes_pago_listaProceso = response.desglose;
+              this.showCajasRegistradas();
+              this.getCuentasBancarias();
+              this.getMonederosElectronicos();
+              this.monedas_lista();
+            }
+          },
+          error => {
+            console.log(error);
           }
-        },
-        error => {
-          console.log(error);
-        }
-      );
+        );
+      }
     }
   }
 
@@ -224,24 +228,24 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
     //$('.modal-backdrop').remove();
   }
 
-  ordenPagoAdeudoNominaFormat() {
+  ordenPagoAdeudoNomiEspecieFormat() {
     var importe_autorizado = 0;
     var moneda_autorizada = "";
     var moneda_autorizada_decimales = "";
     this.ordenes_pago_listaProceso.forEach((row: any) => {
-      importe_autorizado += parseFloat(row.nomina_total_efectivo_simple);
-      moneda_autorizada = row.nomina_moneda_name;
-      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.nomina_moneda_name);
+      importe_autorizado += parseFloat(row.nomina_total_en_especie_simple);
+      moneda_autorizada = row.nomina_esp_moneda_name;
+      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.nomina_esp_moneda_name);
       moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
     });
     return "$" + numeral(importe_autorizado).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
-  calculaTotalPagandoNomina() {
+  calculaTotalPagandoEspecieNomina() {
     var importe_autorizado = 0;
     var moneda_autorizada = "";
     var moneda_autorizada_decimales = "";
-    //console.log(this.ordenes_pago_listaProceso);
+    console.log(this.ordenes_pago_listaProceso);
     this.ordenes_pago_listaProceso.forEach((row: any) => {
       var importe_pagado = 0;
       const lpag = row.lista_pagos_realizados;
@@ -258,38 +262,20 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
     return numeral(importe_autorizado).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
-calculaTotalNominaSaldo(): string {
-  // 1. Esto ya comprobamos que da 2, está perfecto
-  const decimalesConfig = typeof this.pay_order_moneda_decimales !== 'undefined' 
-    ? parseInt(this.pay_order_moneda_decimales.toString(), 10) 
-    : 2;
+  calculaTotalEspecieNominaSaldo() {
+    var total_por_pagar = 0;
+    var moneda_autorizada = "";
+    var moneda_autorizada_decimales = "";
+    this.ordenes_pago_listaProceso.forEach((row: any) => {
+      total_por_pagar += parseFloat(row.importe_por_pagar);
+      moneda_autorizada = row.nomina_moneda_name;
+      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.nomina_moneda_name);
+      moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
+    });
 
-  const numeroDecimales = isNaN(decimalesConfig) || decimalesConfig < 0 ? 0 : decimalesConfig;
-
-  let total_por_pagar = 0;
-  
-  this.ordenes_pago_listaProceso.forEach((row: any) => {
-    const importeRow = parseFloat(row.importe_por_pagar);
-    const importeValido = isNaN(importeRow) ? 0 : importeRow;
-    
-    // CAMBIO AQUÍ: Primero sumamos los números flotantes ordinarios, y al resultado de la suma le aplicamos el toFixed(2)
-    total_por_pagar = parseFloat((total_por_pagar + importeValido).toFixed(numeroDecimales));
-  });
-  
-  // 2. Validar y parsear el importe principal de la orden de pago
-  const payOrderImporte = parseFloat(this.pay_order_importe?.toString() || '0');
-  const payOrderImporteValido = isNaN(payOrderImporte) ? 0 : payOrderImporte;
-
-  // CAMBIO AQUÍ TAMBIÉN: A la resta final le aplicamos el toFixed(2) para limpiar el saldo definitivo
-  const saldo_restante = parseFloat((payOrderImporteValido - total_por_pagar).toFixed(numeroDecimales));
-  
-  // Este log ahora sí te va a pintar 0 en lugar de -3.63e-12
-  console.log('Saldo Restante Corregido:', saldo_restante);
-  
-  // 4. Construir el formato de Numeral
-  const formatoNumeral = numeroDecimales > 0 ? `0,0.${'0'.repeat(numeroDecimales)}` : '0,0';
-  return `${numeral(saldo_restante).format(formatoNumeral)} ${this.pay_order_moneda_code}`;
-}
+    var saldo_restante = parseFloat(this.pay_order_importe.toString()) - total_por_pagar;
+    return numeral(saldo_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
+  }
 
   ordenes_pago_adeudo() {
     var importe_autorizado = 0;
@@ -332,7 +318,7 @@ calculaTotalNominaSaldo(): string {
       let ord = this.ordenes_pago_listaProceso[0];
       ord.importe_por_pagar = this.pay_order_importe > ord.importe_restante ? ord.importe_restante : this.pay_order_importe;
       ord.debe_simple = parseFloat(ord.importe_restante) - parseFloat(ord.importe_por_pagar);
-      ord.debe_format = numeral(ord.debe_simple).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())))+" "+this.pay_order_moneda_code;
+      ord.debe_format = numeral(ord.debe_simple).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())));
     }
   }
 
@@ -485,15 +471,13 @@ calculaTotalNominaSaldo(): string {
     validacion ? this.aumentaImporteAll() : null;
     console.log(moned);
   }
-
-  keyupOrdenPImportePorPagar(event: any, lista_proceso: any) {/*token_nomina_recibo: any*/
-    //let ord = this.ordenes_pago_listaProceso.find((row: any) => row.token_nomina_recibo === token_nomina_recibo);
-    const validacion = event.value != '' && this.validator.filtroNum(event.value) && parseFloat(event.value) <= parseFloat(lista_proceso.importe_restante) && typeof lista_proceso !== 'undefined';
-    lista_proceso.importe_por_pagar = validacion ? event.value : '0.00';
-    lista_proceso.debe_simple = validacion ? parseFloat(lista_proceso.importe_restante) - parseFloat(lista_proceso.importe_por_pagar) : lista_proceso.importe_restante;
-    const new_format_debe = numeral(lista_proceso.debe_simple).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())))+" "+this.pay_order_moneda_code;
-    const rest_format_debe = numeral(lista_proceso.importe_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())))+" "+this.pay_order_moneda_code;
-    lista_proceso.debe_format = validacion ? new_format_debe : rest_format_debe;
+  
+  keyupOrdenPImporteEspeciePorPagar(event: any, token_especie_desglose: any) {
+    let ord = this.ordenes_pago_listaProceso.find((row: any) => row.token_especie_desglose === token_especie_desglose);
+    const validacion = event.value != '' && this.validator.filtroNum(event.value) && parseFloat(event.value) <= parseFloat(ord.importe_restante) && typeof ord !== 'undefined';
+    ord.importe_por_pagar = validacion ? event.value : '0.00';
+    ord.debe_simple = validacion ? parseFloat(ord.importe_restante) - parseFloat(ord.importe_por_pagar) : ord.importe_restante;
+    ord.debe_format = validacion ? numeral(ord.debe_simple).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString()))) : numeral(ord.importe_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())));
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -588,8 +572,8 @@ calculaTotalNominaSaldo(): string {
       }
     );
   }
-  
-  get validate_pago_for_nomina_efectivo(): Boolean {
+
+  get validate_pago_for_nomina_especie(): Boolean {
     const validacion_importe = this.pay_order_importe > 0 && this.validator.filtroNum(this.pay_order_importe) == true;
     const validacion_fecha_contabilizacion = this.pay_order_fecha_contabilizacion != "" && this.validator.filtroFecha(this.pay_order_fecha_contabilizacion);
 
@@ -606,16 +590,12 @@ calculaTotalNominaSaldo(): string {
 
     var importe_registrado_por_pagar = 0;
     const pagar_list = this.ordenes_pago_listaProceso.filter((row: any) => row.importe_por_pagar != "0.00");
-    //if (pagar_list.length == this.ordenes_pago_listaProceso.length) {
-    if (pagar_list.length > 0) {
+    if (pagar_list.length == this.ordenes_pago_listaProceso.length) {
       this.ordenes_pago_listaProceso.forEach((row: any) => {
         importe_registrado_por_pagar += parseFloat(row.importe_por_pagar);
       });
     }
-    var importe_actualizado_por_pagar = parseFloat(numeral(importe_registrado_por_pagar).format('0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString()))));//+" "+this.pay_order_moneda_code
-    //console.log(this.pay_order_importe+" "+importe_actualizado_por_pagar);//32096.72 32096.720000000005
-    //const validacion_pagando = pagar_list.length == this.ordenes_pago_listaProceso.length && importe_actualizado_por_pagar > 0 && this.pay_order_importe >= importe_actualizado_por_pagar;
-    const validacion_pagando = pagar_list.length > 0 && importe_actualizado_por_pagar > 0 && this.pay_order_importe >= importe_actualizado_por_pagar;
+    const validacion_pagando = pagar_list.length == this.ordenes_pago_listaProceso.length && importe_registrado_por_pagar > 0 && this.pay_order_importe >= importe_registrado_por_pagar;
 
     const validacion_observacion = this.pay_order_observacion != "" && this.validator.strFilter(this.pay_order_observacion) == true && this.pay_order_observacion.length >= 4;
     const validacion_documents = this.ordPayAnexosNames.length > 0;
@@ -624,7 +604,7 @@ calculaTotalNominaSaldo(): string {
     //this.ordPay_validate_to_save = true;
   }
 
-  onSavePagoNominaEfectivo(form: NgForm): void {
+  onSavePagoNominaEspecie(form: NgForm): void {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
@@ -636,37 +616,27 @@ calculaTotalNominaSaldo(): string {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.orden_pago_nomina_efectivo_form = false;
+        this.orden_pago_nomina_especie_form = false;
         const caja_list = this.listaCajasRegistradas.filter((row: any) => row.select_for_pagos === true);
         const cuent_list = this.listaCuentasBancarias.filter((row: any) => row.select_for_pagos === true);
         const moned_list = this.listaCuentasMonederoElectronico.filter((row: any) => row.select_for_pagos === true);
-        const trabajadores_pagar = this.ordenes_pago_listaProceso.filter((row: any) => row.importe_por_pagar != "0.00");
         //const sald_list = this.ordenes_pago_listaProceso_prv_saldos_a_favor.filter((row:any) => row.select_for_pagos === true);
-        this.ordenPago.confirmaDispersionNomina(
+        this.ordenPago.confirmaPagoEspecieNomina(
           this.orden_de_pago,
-          this.nominas_periodos,
+          this.nominas_especie,
           this.pay_order_importe,
           this.pay_order_fecha_contabilizacion,
           caja_list,
           cuent_list,
           moned_list,
-
-          //this.proveedorAnticipoaplicado,
-          //sald_list,
-          //proveedor
-          //this.ordenes_pago_listaProceso_prv_token,
-          //calculo_total
-
           this.calculaTotalSaldo(),
           this.pay_order_moneda_code,
           this.pay_order_tipo_cambio,
           this.pay_order_forma_pago,
           this.ordenes_pago_listaProceso,
-          trabajadores_pagar,
           this.pay_order_observacion,
           this.docsOrdPayAnexos).subscribe(
             response => {
-              console.log(response);
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
                 setTimeout(function () {
@@ -678,23 +648,17 @@ calculaTotalNominaSaldo(): string {
                     timer: 3000
                   })
                 }, 1000);
-                this.orden_pago_nomina_efectivo_form = true;
-
+                this.orden_pago_nomina_especie_form = true;
                 this.calculaTotalSaldo();
-                //this.recargar_lista_gral_dispersion();
-                //this.recargar_lista_dispersion_pend();
-                
-                //this.recargar_lista_dispersion_liberadas();
-
-                //this.recargar_lista_dispersion_concluidas();
-
                 this.showCajasRegistradas();
                 this.getCuentasBancarias();
                 this.getMonederosElectronicos();
                 form.reset();
                 form.resetForm();
                 this.limpiaSeccionPagos();
-                this.formRegistroPagoNominaEF.resetForm();
+                this.formRegistroPagoESNomina.resetForm();
+                this.relInterna.mensajePagoRealizado("dispersion_nomina_realizada");
+                //this.refreshData();
               }
               if (response.status == 'error') {
                 Swal.fire({
@@ -715,6 +679,7 @@ calculaTotalNominaSaldo(): string {
   }
 
   ngOnDestroy(): void {
-    
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

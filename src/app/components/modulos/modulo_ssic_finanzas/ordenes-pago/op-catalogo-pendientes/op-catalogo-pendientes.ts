@@ -270,28 +270,6 @@ export class OpCatalogoPendientes implements OnInit, OnDestroy {
     this.ordenes_pago_lista_pendientes = this.ordenes_pago_lista_pendientes.filter(
       (row: any) => row.token_ordenPago !== pago_ord_item.token_ordenPago
     );
-
-    /*this.ordenPago.actualizar_orden_pago(pago_ord_item.token_ordenPago).subscribe({
-      next: (response) => {
-        if (response.status === 'success') {
-          console.log(response);
-
-          pago_ord_item.autorizacion_pay = response.autorizacion_pay;
-          pago_ord_item.autorizacion_pay_translate = response.autorizacion_pay_translate;
-          //pago_ord_item.autorizacion_pay_text = response.autorizacion_pay_text;
-          pago_ord_item.fecha_autorizacion_pay = response.fecha_autorizacion_pay;
-
-          pago_ord_item.autorizacion_pay_text = response.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth');
-          this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
-        } else {
-          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Los datos de la orden de pago no han sido actualizados' });
-        }
-      },
-      error: (err) => {
-        console.error('Error al cargar la lista general de ordenes de pago:', err);
-        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error al cargar la lista general de ordenes de pago' });
-      }
-    });*/
   }
 
   autorizacion_masiva_orden_pago() {
@@ -345,7 +323,7 @@ export class OpCatalogoPendientes implements OnInit, OnDestroy {
   getRespuestaPagoRealizado() {
     this.relInterna.mensajePagoRealizado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
-        if (mensaje == "orden_pago_realizado") {
+        if (mensaje == "pago_orden_general_realizado") {
           this.lista_ordenes_pago_pendientes();
         }
       }

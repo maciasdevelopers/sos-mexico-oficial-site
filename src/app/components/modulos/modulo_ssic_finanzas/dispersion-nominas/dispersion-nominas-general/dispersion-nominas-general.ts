@@ -66,6 +66,9 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
   public cancelacion_dispers_especie_fecha_contabilizacion: string = "";
   public cancelacion_dispers_especie_observaciones: string = "";
 
+  public factura_relacionada_token:string = '';
+  public factura_relacionada_typo:string = '';
+
   private destruir$ = new Subject<void>();
 
   constructor(
@@ -159,38 +162,9 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
     this.ordenes_disper_general = [];
   }
 
-  getModalToggle(tipo: string): string | null {
-    return tipo === 'compras' || tipo === 'ventas' || tipo === 'reembolsos' ? 'modal' : null;
-  }
-
-  getModalTarget(tipo: string): string | null {
-    switch (tipo) {
-      case 'compras':
-        return '#modalInformativeCompras';
-      case 'ventas':
-        return '#modalInformativeVentas';
-      case 'reembolsos':
-        return '#modalInformativeReembolsos';
-      default:
-        return null;
-    }
-  }
-
-  handleClick(lPay: any): void {
-    switch (lPay.factura_relacionada_typo) {
-      case 'compras':
-        //this.ver_detalle_compra(lPay.factura_relacionada_token);
-        break;
-      case 'ventas':
-        //this.ver_detalle_venta(lPay.factura_relacionada_token);
-        break;
-      case 'reembolsos':
-        //this.ver_detalle_reembolso(lPay.factura_relacionada_token);
-        break;
-      default:
-        null
-        break;
-    }
+  desglose_facturaSeleccionada(lPay: any): void {
+    this.factura_relacionada_token = lPay.factura_relacionada_token;
+    this.factura_relacionada_typo = lPay.factura_relacionada_typo;
   }
 
   auth_rechaz_ord_pago(token_ordenPago: any) {
@@ -308,8 +282,6 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
   }
 
   recarga_orden_pago(disp_ord_item:any) {
-    console.log(disp_ord_item);
-
     this.ordenPago.actualizar_orden_pago(disp_ord_item.token_ordenPago).subscribe({
       next: (response) => {
         if (response.status === 'success') {

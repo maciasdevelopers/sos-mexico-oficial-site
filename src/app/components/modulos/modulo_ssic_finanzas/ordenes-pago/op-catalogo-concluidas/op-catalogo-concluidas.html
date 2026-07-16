@@ -67,8 +67,12 @@
   <ng-template #body let-lPay>
     <tr>
       <td class="ultimo">
-        <a class="btn bg-blue-600" [class.disabled]="lPay.factura_relacionada_typo === '---'" [attr.disabled]="lPay.factura_relacionada_typo === '---' ? true : null" 
-          [attr.aria-disabled]="lPay.factura_relacionada_typo === '---' ? 'true' : null" (click)="desglose_facturaSeleccionada(lPay)">
+        <a class="btn bg-blue-600" 
+          [ngSwitch]="lPay.factura_relacionada_typo" 
+          [class.disabled]="lPay.factura_relacionada_typo === '---'" 
+          [attr.disabled]="lPay.factura_relacionada_typo === '---' ? true : null" 
+          [attr.aria-disabled]="lPay.factura_relacionada_typo === '---' ? 'true' : null" 
+          (click)="desglose_facturaSeleccionada(lPay)">
           <i class="fa-solid fa-info"></i>
         </a>
       </td>

@@ -12,7 +12,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { FormsModule } from '@angular/forms';
 import { MessageService } from 'primeng/api';
 
-import { DispersionNominasLiberadas } from './nominas-liberadas-lista';
+import { DispersionNominasLiberadas } from './dispersion-nominas-liberadas';
 
 describe('DispersionNominasLiberadas', () => {
   let component: DispersionNominasLiberadas;

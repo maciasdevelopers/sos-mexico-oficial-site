@@ -84,8 +84,7 @@
           [class.disabled]="disp_ord_item.factura_relacionada_typo === '---'"
           [attr.disabled]="disp_ord_item.factura_relacionada_typo === '---' ? true : null"
           [attr.aria-disabled]="disp_ord_item.factura_relacionada_typo === '---' ? 'true' : null"
-          [attr.data-bs-toggle]="getModalToggle(disp_ord_item.factura_relacionada_typo)"
-          [attr.data-bs-target]="getModalTarget(disp_ord_item.factura_relacionada_typo)" (click)="handleClick(disp_ord_item)">
+          (click)="desglose_facturaSeleccionada(disp_ord_item)">
           <i class="fa-solid fa-info"></i>
         </a>
       </td>
@@ -153,3 +152,7 @@
     </tr>
   </ng-template>
 </p-table>
+
+@if (factura_relacionada_token != '' && factura_relacionada_typo != '') {
+  <fnzs_op_detalle_factura_informative [factura_token]="factura_relacionada_token" [factura_typo]="factura_relacionada_typo"></fnzs_op_detalle_factura_informative>
+}

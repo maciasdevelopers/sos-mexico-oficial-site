@@ -665,7 +665,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
 
       const generales_cfdi_validacion = this.dataCFDI_complemento_UUID && this.dataCFDI_emisor_Rfc && this.dataCFDI_receptor_Rfc && this.dataCFDI_comprobante_Total;
       if (!generales_cfdi_validacion) {
-        this.disparaErrorLocal(objeto, 'Faltan datos para validar el CFDI en el SAT1.');
+        this.disparaErrorLocal(objeto, 'Faltan datos para validar el CFDI en el SAT.');
         return;
       }
       const total = parseFloat(this.dataCFDI_comprobante_Total).toFixed(6);
