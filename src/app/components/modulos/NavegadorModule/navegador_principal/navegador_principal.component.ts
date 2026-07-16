@@ -969,6 +969,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               //Fuente: https://www.iteramos.com/pregunta/90317/como-cancelaranular-todas-las-peticiones-http-pendientes-angular-4
               const contunlog = timer(3000);
               contunlog.pipe(takeUntil(this.destruiyeNavBar$)).subscribe((a: any) => {
+                this.sessionContext.setLenguaje('es');
                 this.sessionContext.clear();
                 localStorage.clear();
                 sessionStorage.clear();

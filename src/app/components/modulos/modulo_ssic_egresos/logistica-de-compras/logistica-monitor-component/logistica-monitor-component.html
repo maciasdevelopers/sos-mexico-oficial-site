@@ -29,7 +29,7 @@
     <div class="pb-6">
       <div class="flex items-center gap-2 flex-wrap">
         @if (nodo.tipo_nodo === 'TRANSPORTE') {
-          <span class="font-medium text-surface-900 dark:text-surface-0" (click)="verDetalleUnidad(nodo)"> 
+          <span class="font-medium text-surface-900 dark:text-surface-0" (click)="verDetalleUnidad(nodo)" style="cursor: pointer;"> 
             @if (nodo.estatus === 'arribado_pendiente_auth') {
               <i class="fa-solid fa-file-contract" style="color: rgb(254, 138, 0);"></i>
             } @else if (nodo.estatus === 'en_transito') {
@@ -40,7 +40,7 @@
             {{ nodo.folio_seguimiento_timeline }}
           </span>
         } @else {
-          <span class="font-medium text-surface-900 dark:text-surface-0" (click)="verDetalleTransbordo(nodo)"> 
+          <span class="font-medium text-surface-900 dark:text-surface-0" (click)="verDetalleTransbordo(nodo)" style="cursor: pointer;"> 
             {{ nodo.folio_seguimiento_timeline }}
           </span>
           <span class="font-medium text-surface-900 dark:text-surface-0" [ngClass]="nodo.autorizado ? 'bg-success-subtle text-success-emphasis' : 'bg-warning-subtle text-warning-emphasis'">

@@ -1050,7 +1050,7 @@
                           />
                         </td>
                         <td>{{cBuy.folio_compra}}</td>
-                        <td>{{cBuy.articulo}}</td>
+                        <td>{{cBuy.articulo_folio+" "+cBuy.articulo_nombre}}</td>
                         <td>{{cBuy.cantidad_comprada}}</td>
                         <td><input class="validate" name="articuloCantidad_{{rowIndex}}" type="number" [value]="cBuy.cantidad_pendiente_transito" (keyup)="articulo_cantidad($event.target,cBuy);"></td>
                         <td>{{cBuy.unidad_medida}}</td>
