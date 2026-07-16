@@ -10,6 +10,15 @@
         <h6 class="content">{{ordenes_pago_adeudoFormat()}}</h6>
       </div>
       <div class="col-12 explain">
+        <h6 class="title">Pagos anteriormente registrados</h6>
+        <h6 class="content">{{pagos_anteriores()}}</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">Deuda actualizada</h6>
+        <h6 class="content">{{deuda_menos_pagos()}}</h6>
+      </div>
+      <p-divider />
+      <div class="col-12 explain">
         <h6 class="title">Pago cubierto</h6>
         <h6 class="content">${{pay_order_importe != 0 ? calculaTotalPagando() : '0.00'}}</h6>
       </div>
@@ -349,6 +358,7 @@
             <th style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_total_inicial">{{'total_refund' | translate}}&nbsp;<p-sortIcon field="importe_total_inicial" /></th>
             <th style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_inicial_format">{{'total_refund_auth' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_inicial_format" /></th>
             <th style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_final">{{'total_refund_auth_converse' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_final" /></th>
+            <th style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="pagos_realizados_format">SALDO PAGADO&nbsp;<p-sortIcon field="pagos_realizados_format" /></th>
             <th pResizableColumn pSortableColumn="importe_restante_format">importe restante&nbsp;<p-sortIcon field="importe_restante_format" /></th>
             <th><i class="tiny material-icons">credit_card</i></th>
             <th pResizableColumn pSortableColumn="debe_format">debe&nbsp;<p-sortIcon field="debe_format" /></th>
@@ -364,6 +374,7 @@
             <td class="td_importes">{{lPay.importe_total_inicial}}</td>
             <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
             <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
+            <td class="td_importes">{{lPay.pagos_realizados_format}}</td>
             <td class="td_importes">{{lPay.importe_restante_format}}</td>
             <td>
               <input class="validate" name="importeOrdenPago" type="number" [ngClass]="pay_order_importe == 0 ? 'disabled' : ''" min="0" [max]="lPay.importe_restante" step="0.01"
@@ -375,7 +386,7 @@
         </ng-template>
         <ng-template pTemplate="footer" class="footer_importes">
           <tr>
-            <td class="td_importes" colspan="9">Total:</td>
+            <td class="td_importes" colspan="10">Total:</td>
             <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalPagando() : '0.00'}}</strong></td>
             <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalSaldo() : '0.00'}}</strong></td>
           </tr>
