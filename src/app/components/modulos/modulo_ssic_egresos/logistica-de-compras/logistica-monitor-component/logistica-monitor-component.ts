@@ -6,7 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { ConnectableObservable, Subscription } from 'rxjs';
-import { MessageService } from 'primeng/api';
+import { MessageService, TreeNode } from 'primeng/api';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 interface Hito {
@@ -51,6 +51,7 @@ export class LogisticaMonitorComponent implements OnInit, OnDestroy{
   private subs: Subscription = new Subscription();
   public logistica_seguimiento_token:string = "";
   caminoRecorrido: any = [];
+  caminoRecorridoTree: TreeNode[] = [];
   verLateralUnidad: boolean = false;
   unidadSeleccionada: any = [];
   verLateralTransbordo: boolean = false;
@@ -82,12 +83,45 @@ export class LogisticaMonitorComponent implements OnInit, OnDestroy{
     //this.anadirTransporte();
   }
 
+
+
   verfInfoCompra() {
     this.subs.add(
       this.logisticaService.monitorRutasLogistica(this.logistica_seguimiento_token).subscribe({
         next: (res: any) => {
           if (res.status === 'success') {
             this.caminoRecorrido = res.camino_recorrido;
+            
+            this.caminoRecorridoTree = res.camino_recorrido.map((nodo: any) => {
+            
+            // 1. Ramas Finales (Unidades Salientes / Derecha)
+            const ramasSalientes = (nodo.unidades_salientes_adelante || []).map((u: any) => ({
+              label: u.folio_seguimiento_timeline,
+              type: 'saliente',
+              data: u
+            }));
+
+            // 2. Ramas Iniciales (Unidades Entrantes / Izquierda)
+            // Para simular que entran al Hub, el Hub será el padre de las unidades en la jerarquía del componente,
+            // pero visualmente fluirá de izquierda a derecha de forma excelente.
+            const ramasEntrantes = (nodo.unidades_entrantes_atras || []).map((u: any) => ({
+              label: u.folio_seguimiento_timeline,
+              type: 'entrante',
+              expanded: true,
+              data: u,
+              // Enganchamos las salidas después de la llegada
+              children: ramasSalientes 
+            }));
+
+            // 3. Nodo Raíz Central (El Punto de Transbordo / Hub)
+            return {
+              label: nodo.folio_seguimiento_timeline,
+              type: 'hub',
+              expanded: true,
+              data: nodo,
+              children: ramasEntrantes
+            };
+          });
           }
         }
       })

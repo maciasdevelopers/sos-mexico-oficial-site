@@ -155,6 +155,8 @@ import { DrawerModule } from 'primeng/drawer';
 import { TimelineModule } from 'primeng/timeline';
 import { TextTruncatePipe } from '../../../pipes/text-truncate-pipe';
 import { AvatarModule } from 'primeng/avatar';
+import { TreeModule } from 'primeng/tree';
+import { OrganizationChartModule } from 'primeng/organizationchart';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader();
@@ -291,6 +293,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     DrawerModule,
     TimelineModule,
     AvatarModule,
+    TreeModule,
+    OrganizationChartModule,
     TranslateModule.forRoot({
         loader: {
             provide: TranslateLoader,
