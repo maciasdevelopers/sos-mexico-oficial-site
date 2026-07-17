@@ -1,13 +1,7 @@
-import { ChangeDetectorRef, Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ComprasServService } from '../../../../../servicios/ssic/compras-serv.service';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { LogisticaService } from '../../../../../servicios/ssic/logistica-service';
-import { TranslateService } from '@ngx-translate/core';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
-import { ConnectableObservable, Subscription } from 'rxjs';
-import { MessageService, TreeNode } from 'primeng/api';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Subscription } from 'rxjs';
+import { TreeNode } from 'primeng/api';
 
 interface Hito {
   clave: string;
@@ -59,14 +53,6 @@ export class LogisticaMonitorComponent implements OnInit, OnDestroy{
 
   constructor(
     private logisticaService: LogisticaService,
-    private validator: ValidatorServService,
-    private _comprServ: ComprasServService,
-    private translate: TranslateService,
-    private relInterna: ComunicacionInternaService,
-    private servXlsx: DescargaExcel,
-    private cd: ChangeDetectorRef,
-    private primeAlerts: MessageService,
-    private fb: FormBuilder
   ) {
 
   }
