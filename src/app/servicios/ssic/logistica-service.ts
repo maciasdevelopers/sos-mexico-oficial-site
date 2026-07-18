@@ -28,6 +28,13 @@ export class LogisticaService {
     .pipe(catchError(this.handlerError));
   }
 
+  actualizarLogisticaTransito(logistica_seguimiento_token:string): Observable<any> {
+    let data = {"logistica_seguimiento_token":logistica_seguimiento_token};
+    console.log(data)
+    return this._httpClient.post(this.url + 'egresos_logistica_transito_actualizar', data)
+    .pipe(catchError(this.handlerError));
+  }
+
   logisticaComprasLista(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
     let data = {"periodo": filtro,"periodo_inicio": periodo_inicio,"periodo_fin": periodo_fin};
     return this._httpClient.post(this.url + 'egresos_logistica_compras_lista', data)
@@ -186,10 +193,10 @@ export class LogisticaService {
     .pipe(catchError(this.handlerError));
   }
 
-  logisticaCompraContinuarRuta(logistica_seguimiento_token:string,puntos_seleccionados:any,logisticBuyModel:logisticaCompraModelo,transito_anexos:any): Observable<any> {//compras_vinculadas:any,
+  logisticaCompraContinuarRuta(logistica_seguimiento_token:string,punto_seleccionado:string,logisticBuyModel:logisticaCompraModelo,transito_anexos:any): Observable<any> {//compras_vinculadas:any,
     let data = {
       "logistica_seguimiento_token":logistica_seguimiento_token,
-      "puntos_seleccionados":puntos_seleccionados,
+      "punto_seleccionado":punto_seleccionado,
       "transportes": JSON.stringify(logisticBuyModel.transportes),
       "observaciones": logisticBuyModel.observaciones
     }
@@ -197,12 +204,7 @@ export class LogisticaService {
 
     const formLogistica = new FormData();
     formLogistica.append("logistica_seguimiento_token", logistica_seguimiento_token);
-    if (puntos_seleccionados) {
-      //puntos_seleccionados.forEach((transb:any, pt:any) => {
-      //  formLogistica.append(`puntos_seleccionados[${pt}][token_transito_transbordo]`, transb.token_transito_transbordo);
-      //});
-      formLogistica.append("puntos_seleccionados", JSON.stringify(puntos_seleccionados));
-    }
+    formLogistica.append("punto_seleccionado", punto_seleccionado);
     formLogistica.append("transportes", JSON.stringify(logisticBuyModel.transportes));
     formLogistica.append("observaciones", logisticBuyModel.observaciones);
     for (var doc = 0; doc < transito_anexos.length; doc++) {

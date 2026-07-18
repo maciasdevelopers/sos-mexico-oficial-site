@@ -218,7 +218,7 @@ export class LogisticaRegistraLlegadaFechaComponent implements OnInit, OnDestroy
             if (response.status === 'success') {
               this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response });
               this.verfInfoCompra();
-              this.relInterna.mensajeCAJAInsert("registro aprobado");
+              this.relInterna.mensajeLogisticaSeguimiento("seguimiento_logistico",this.logistica_seguimiento_token);
             } else {
               this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: translate_response });
             }

@@ -729,7 +729,7 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
               this.view_form_inicio_logistica = true; // Cerramos o limpiamos el modal/formulario
               form.reset();
               this.logisticBuyModel = new logisticaCompraModelo('','','','','',this.listaTransportes);
-              this.relInterna.mensajeCAJAInsert("registro aprobado");
+              this.relInterna.mensajeLogisticaRegistro("ruta_iniciada");
             } else {
               this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: translate_response });
             }

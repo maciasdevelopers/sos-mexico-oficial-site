@@ -69,8 +69,6 @@ export class LogisticaMonitorComponent implements OnInit, OnDestroy{
     //this.anadirTransporte();
   }
 
-
-
   verfInfoCompra() {
     this.subs.add(
       this.logisticaService.monitorRutasLogistica(this.logistica_seguimiento_token).subscribe({
@@ -102,7 +100,7 @@ export class LogisticaMonitorComponent implements OnInit, OnDestroy{
             // 3. Nodo Raíz Central (El Punto de Transbordo / Hub)
             return {
               label: nodo.folio_seguimiento_timeline,
-              type: 'hub',
+              type: 'entrante',
               expanded: true,
               data: nodo,
               children: ramasEntrantes

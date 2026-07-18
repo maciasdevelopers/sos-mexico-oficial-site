@@ -108,9 +108,16 @@ export class ComunicacionInternaService {
   mensajeAnticipoDeudorInsert$ = this.respuestaAnticipoDeudorInsert.asObservable();
 
   //sector egresos
+  //logistica
+  private respuestaLogisticaRegistro = new Subject<string>();
+  mensajeLogisticaRegistro$ = this.respuestaLogisticaRegistro.asObservable();
+  private respuestaLogisticaSeguimiento = new Subject<string>();
+  mensajeLogisticaSeguimiento$ = this.respuestaLogisticaSeguimiento.asObservable();
+  private respuestaLogisticaTokenSeguimiento = new Subject<string>();
+  logisticaSeguimientoToken$ = this.respuestaLogisticaTokenSeguimiento.asObservable();
   //proveedores egresos
-  private respuestaRegistroPrveedorEgresos = new Subject<string>();
-  mensajeProveedorEgresos$ = this.respuestaRegistroPrveedorEgresos.asObservable();
+  private respuestaRegistroProveedorEgresos = new Subject<string>();
+  mensajeProveedorEgresos$ = this.respuestaRegistroProveedorEgresos.asObservable();
   //registro de compra
   private respuestaRegistroCompraEgresos = new Subject<string>();
   mensajeCompraRegistro$ = this.respuestaRegistroCompraEgresos.asObservable();
@@ -322,11 +329,28 @@ export class ComunicacionInternaService {
   //private respuestaAnticipoDeudorInsert = new Subject<string>();
   //mensajeAnticipoDeudorInsert$ = this.respuestaAnticipoDeudorInsert.asObservable();
 
-
   //sector egresos
+  mensajeLogisticaRegistro(mensaje: any) {
+    this.respuestaLogisticaRegistro.next(mensaje);
+    //private respuestaLogisticaRegistro = new Subject<string>();
+    //mensajeLogisticaRegistro$ = this.respuestaLogisticaRegistro.asObservable();
+  }
+  mensajeLogisticaSeguimiento(mensaje: any,logistica_seguimiento_token:string) {
+    this.respuestaLogisticaSeguimiento.next(mensaje);
+    this.respuestaLogisticaTokenSeguimiento.next(logistica_seguimiento_token);
+    //logisticaSeguimientoToken$ = this.respuestaLogisticaTokenSeguimiento.asObservable();
+    //private respuestaLogisticaRegistro = new Subject<string>();
+    //mensajeLogisticaRegistro$ = this.respuestaLogisticaRegistro.asObservable();
+  }
+
+  //mensajeComprasPagarRegistro(mensaje: any, token_compras: any, token_proveedor: any, token_ordenPago: any) {
+  //  this.respuestaPagarCompraEgresos.next(mensaje);
+  //  this.respuestaPagarCompraToken.next(JSON.stringify({ token_compras: token_compras, token_proveedor: token_proveedor, token_ordenPago: token_ordenPago }));
+  //  this.respuestaPagarCompraOrdenPagoToken.next(token_ordenPago);
+  //}
   //recepcion de compra
   mensajeProveedorRegistro(mensaje: any) {
-    this.respuestaRegistroPrveedorEgresos.next(mensaje);
+    this.respuestaRegistroProveedorEgresos.next(mensaje);
   }
   //registro de compra
   mensajeComprasRegistro(mensaje: any) {

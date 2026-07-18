@@ -77,6 +77,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   public compra_fecha_tentativa_salida:string = '';
   //direcciones
   public direccionOrigenSalida: string = '';
+  public token_punto_transbordo: string = '';
   public direccionDestinoMisAlmacenes: string = '';
   // Variables de control de la vista (similares a tu entorno actual)
   public listaTipoTransporte: any = [
@@ -199,7 +200,29 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   }
 
   seleccionar_unidad(lUbi:any){
-    lUbi.punto_seleccionado = !lUbi.punto_seleccionado ? true : false; 
+    this.view_form_inicio_logistica = false;
+    this.transito_puntos_productos = [];
+    this.direccionOrigenSalida = "";
+    this.token_punto_transbordo = "";
+    //lUbi.punto_seleccionado = !lUbi.punto_seleccionado ? true : false; 
+
+    if (!lUbi.punto_seleccionado) {
+      lUbi.punto_seleccionado = true; 
+      this.direccionOrigenSalida = lUbi.lugar_transbordo;
+      this.token_punto_transbordo = lUbi.token_transito_transbordo;
+      lUbi.articulos.forEach((prod:any) => {
+        this.transito_puntos_productos.push(prod);
+      });
+      //lUbi.forEach((uni_sel:any) => {
+      //  console.log(uni_sel);
+      //  console.log(uni_sel.articulos);
+      //});
+      this.view_form_inicio_logistica = true;
+    } else {
+      lUbi.punto_seleccionado = false; 
+    }    
+    this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(this.transito_puntos_productos));
+    this.logisticBuyModel.transportes[0].direccion_origen = this.direccionOrigenSalida;
   }
 
   get validar_seleccionadas_unidades():boolean{
@@ -638,7 +661,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
         const puntos_seleccionados = this.transito_puntos.filter((punto:any) => punto.punto_seleccionado === true);//.map((punto:any) => ({token_transito_transbordo: punto.token_transito_transbordo}));
         const puntos_vincular = puntos_seleccionados.map((punto: any) => ({token_transito_transbordo: punto.token_transito_transbordo}));
 
-        this.logisticaService.logisticaCompraContinuarRuta(this.logistica_seguimiento_token,puntos_vincular,this.logisticBuyModel,this.anexosTransitoDocs).subscribe({
+        this.logisticaService.logisticaCompraContinuarRuta(this.logistica_seguimiento_token,this.token_punto_transbordo,this.logisticBuyModel,this.anexosTransitoDocs).subscribe({
           next: (response) => {    
             let translate_response = this.translate.instant(response.message);        
             if (response.status === 'success') {
@@ -646,7 +669,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
               this.view_form_inicio_logistica = true; // Cerramos o limpiamos el modal/formulario
               form.reset();
               this.logisticBuyModel = new logisticaCompraModelo('','','','','',this.listaTransportes);
-              this.relInterna.mensajeCAJAInsert("registro aprobado");
+              this.relInterna.mensajeLogisticaSeguimiento("seguimiento_logistico",this.logistica_seguimiento_token);
             } else {
               this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: translate_response });
             }

@@ -76,7 +76,8 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.lista_trasitos_iniciados('hoy');
-    this.getRespuestaRegistroBuy();
+    this.getRespuestaRegistroLogistica();
+    this.getRespuestaSeguimientoLogistica();
 
     this.searchTrasitosIniciados = ['folio_compra','fecha_contabilizacion','proveedor_folio','proveedor_nombre','proveedor_nombre_comercial','compra_a_credito',
       'fecha_vencimiento','compra_moneda','compra_subtotal','compra_descuento','compra_retenciones','compra_traslados','importe_total_compra','aplica_recepcion_facturas',
@@ -87,10 +88,10 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
       'pagos_realizados_fecha_contabilizacion','existe_orden_pago'];
   }
 
-  getRespuestaRegistroBuy(){
-    this.relInterna.mensajeCompraRegistro$.subscribe(
+  getRespuestaRegistroLogistica(){
+    this.relInterna.mensajeLogisticaRegistro$.subscribe(
       (mensaje:any) => {
-        if (mensaje == "nuevo_registro") {
+        if (mensaje == "ruta_iniciada") {
           this.lista_trasitos_iniciados('hoy');
         }
       }
@@ -153,6 +154,59 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
     this.loading = false;
     console.error('Error al cargar compras:', error);
     this.arrayTrasitosIniciados = [];
+  }
+
+  getRespuestaSeguimientoLogistica(){
+    this.relInterna.mensajeLogisticaSeguimiento$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "seguimiento_logistico") {
+          console.log(mensaje)
+          this.relInterna.logisticaSeguimientoToken$.subscribe(
+            (token: any) => {
+              console.log(token);
+            }
+          );
+        }
+      }
+    );
+  }
+
+  actualizar_partida(token_seguimiento_transito: any) {
+    const cLog = this.arrayTrasitosIniciados.find((logis:any) => logis.token_seguimiento_transito === token_seguimiento_transito);
+    //token_seguimiento_transito
+    this.logisticServ.actualizarLogisticaTransito(token_seguimiento_transito).subscribe(
+      response => {
+        console.log(response);
+        if (response.status == 'success') {
+          cLog.estado_alcanzado = response.estado_alcanzado;
+          cLog.fecha_real_salida = response.fecha_real_salida;
+          cLog.observaciones_salida = response.observaciones_salida;
+          cLog.arribo_final_fecha_tentativa = response.arribo_final_fecha_tentativa;
+          cLog.arribo_final_fecha_real = response.arribo_final_fecha_real;
+          cLog.arribo_final_observaciones = response.arribo_final_observaciones;
+          cLog.arribo_final_autorizado = response.arribo_final_autorizado;
+          cLog.arribo_final_fecha_auth = response.arribo_final_fecha_auth;
+          cLog.usuario_registra = response.usuario_registra;
+          cLog.clase_espera = response.clase_espera;
+          cLog.clase_transito = response.clase_transito;
+          cLog.clase_entregados = response.clase_entregados;
+          cLog.avance_entrega = response.avance_entrega;
+          cLog.clase_recibidos = response.clase_recibidos;
+          cLog.avance_recepcion = response.avance_recepcion;
+          cLog.articulos_en_espera = response.articulos_en_espera;
+          cLog.habilita_reg_new_salidas = response.habilita_reg_new_salidas;
+          cLog.articulos_en_transito = response.articulos_en_transito;
+          cLog.habiltar_continua_rutas = response.habiltar_continua_rutas;
+          cLog.articulos_entregados = response.articulos_entregados;
+          cLog.transitos_sin_fecha_llegada = response.transitos_sin_fecha_llegada;
+          cLog.transitos_llegada_sin_auth = response.transitos_llegada_sin_auth;
+          cLog.articulos_recibidos = response.articulos_recibidos;
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 
   showCompraWindowIniciaTransito() {

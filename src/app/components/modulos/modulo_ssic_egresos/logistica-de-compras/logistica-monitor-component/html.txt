@@ -224,3 +224,94 @@
     </p-table>
   }
 </p-drawer>
+
+<p-timeline [value]="caminoRecorrido">
+  <ng-template #opposite let-nodo>
+    <span class="text-xs text-surface-400 dark:text-surface-500 whitespace-nowrap">
+      {{ nodo.fecha_arribo || 'Pendiente' }}
+    </span>
+  </ng-template>
+
+  <ng-template #marker let-nodo>
+    <!-- El marcador del Timeline actúa como el eje central (Hub) -->
+    <p-avatar [label]="nodo.abrev_nodo" shape="circle" class="punto_transbordo text-white! text-xs! font-semibold!"/>
+  </ng-template>
+
+  <ng-template #content let-nodo>
+    <div class="pb-8 flex flex-col gap-3">
+      
+      <!-- ─── 1. ARRIBA: UNIDADES ENTRANTES (HACIA ATRÁS) ─── -->
+      @if (nodo.unidades_entrantes_atras && nodo.unidades_entrantes_atras.length > 0) {
+        <div class="w-full pl-3 border-l-2 border-orange-400 border-dashed">
+          <span class="text-[11px] uppercase tracking-wider font-bold text-orange-500 block mb-1.5">
+            <i class="fa-solid fa-arrow-right-to-bracket mr-1"></i> Unidades Entrantes / Arribos
+          </span>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            @for (unidad of nodo.unidades_entrantes_atras; track unidad.id_unidad) {
+              <div class="p-2 rounded-lg border border-surface-200 dark:border-surface-700 bg-surface-50/50 dark:bg-surface-800/50 text-xs">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-semibold text-surface-900 dark:text-surface-0 underline decoration-dotted" (click)="verDetalleUnidad(unidad)" style="cursor: pointer;">
+                    <i class="fa-solid fa-truck mr-1 text-orange-400"></i>{{ unidad.folio_seguimiento_timeline }}
+                  </span>
+                  <span class="text-[10px] text-surface-400 font-mono">{{ unidad.unidad_fecha_salida }}</span>
+                </div>
+                <p class="text-surface-600 dark:text-surface-400 m-0 truncate"><strong>Origen:</strong> {{ unidad.direccion_origen }}</p>
+                <p class="text-surface-500 m-0 text-[11px]">Op: {{ unidad.operador_nombre }} ({{ unidad.operador_telefono }})</p>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- ─── 2. CENTRO: EL PUNTO DE TRANSBORDO ACTUAL ─── -->
+      <div class="p-3.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-0 dark:bg-surface-900 shadow-xs relative overflow-hidden">
+        <!-- Indicador lateral estético -->
+        <div class="absolute left-0 top-0 bottom-0 w-1 bg-amber-500"></div>
+
+        <div class="flex items-center gap-2 flex-wrap mb-1.5">
+          <span class="font-bold text-surface-900 dark:text-surface-0 text-base" (click)="verDetalleTransbordo(nodo)" style="cursor: pointer;"> 
+            {{ nodo.folio_seguimiento_timeline }}
+          </span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase" [ngClass]="nodo.autorizado ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400'">
+            {{ nodo.autorizado ? 'Liberado' : 'Retenido en Punto' }}
+          </span>
+        </div>
+
+        <p class="text-sm text-surface-700 dark:text-surface-300 font-medium m-0">📍 Hub: {{ nodo.lugar }}</p>
+        
+        <div class="mt-1.5 flex flex-col gap-0.5 text-xs text-surface-500">
+          <span><i class="fa-regular fa-calendar-check mr-1"></i> Arribo Registrado: <strong class="text-surface-700 dark:text-surface-300">{{ nodo.fecha_arribo || 'Pendiente de Escala' }}</strong></span>
+          @if (nodo.observaciones) {
+            <p class="text-xs italic text-surface-400 border-t border-surface-100 dark:border-surface-800 mt-1.5 pt-1 mb-0">"{{ nodo.observaciones }}"</p>
+          }
+        </div>
+      </div>
+
+      <!-- ─── 3. ABAJO: UNIDADES SALIENTES (HACIA ADELANTE) ─── -->
+      @if (nodo.unidades_salientes_adelante && nodo.unidades_salientes_adelante.length > 0) {
+        <div class="w-full pl-3 border-l-2 border-emerald-400 border-dashed">
+          <span class="text-[11px] uppercase tracking-wider font-bold text-emerald-500 block mb-1.5">
+            <i class="fa-solid fa-arrow-right-from-bracket mr-1"></i> Unidades Salientes / Siguiente Tramo
+          </span>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            @for (unidad of nodo.unidades_salientes_adelante; track unidad.id_unidad) {
+              <div class="p-2 rounded-lg border border-surface-200 dark:border-surface-700 bg-surface-50/50 dark:bg-surface-800/50 text-xs">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-semibold text-surface-900 dark:text-surface-0 underline decoration-dotted" (click)="verDetalleUnidad(unidad)" style="cursor: pointer;">
+                    <i class="fa-solid fa-truck-ramp-box mr-1 text-emerald-500"></i>{{ unidad.folio_seguimiento_timeline }}
+                  </span>
+                  <span class="text-[10px] bg-surface-200 dark:bg-surface-700 px-1.5 py-0.2 rounded text-surface-600 dark:text-surface-300 uppercase font-mono">{{ unidad.estatus }}</span>
+                </div>
+                <p class="text-surface-600 dark:text-surface-400 m-0 truncate"><strong>Destino:</strong> {{ unidad.direccion_destino_especifica }}</p>
+                <p class="text-surface-500 m-0 text-[11px]">Transporte: {{ unidad.tipo_transporte_extend }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+    </div>
+  </ng-template>
+</p-timeline>
