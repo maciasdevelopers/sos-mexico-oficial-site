@@ -108,6 +108,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     permiso_autorizacion: '',
     direccion_origen: this.direccionOrigenSalida,
     direccion_destino_especifica: this.direccionDestinoMisAlmacenes,
+    destino_es_entrega_final: false,
     //data para xml
     carta_porte_relacionada: '',
     dataCFDIComplemento_carta_porte_obj: [],
@@ -349,6 +350,14 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
+  estableceDestinoComoEntregaFinal(transporte:any): void {
+    if (!transporte.destino_es_entrega_final) {
+      transporte.destino_es_entrega_final = true;
+    } else {
+      transporte.destino_es_entrega_final = false;
+    }
+  }
+
   select_carta_porte_transporte(carta_porte_id_ccp: any,transporte:any) {
     var cartaPorteTransporte = document.getElementById("cartaPorteTransporte");
     let cPorte = this.listaCFDICartaPorteUUID.find((row: any) => row.cfdi_comprobante_registrado_carta_porte_id_ccp === carta_porte_id_ccp);
@@ -487,6 +496,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
       permiso_autorizacion: '',
       direccion_origen: this.direccionOrigenSalida,
       direccion_destino_especifica: this.direccionDestinoMisAlmacenes,
+      destino_es_entrega_final: false,
       //data para xml
       carta_porte_relacionada: '',
       dataCFDIComplemento_carta_porte_obj: [],

@@ -166,6 +166,16 @@
                   <label for="direccionDeDestino" class="activeInput"><span class="obligatorio">📍 {{'destination_address_stop' | translate}}</span></label>
                   <input class="validate" id="direccionDeDestino" name="direccionDeDestino" type="text" required (keyup)="salida_direccion_destino_especifica($event.target,transporte);">
                 </div>
+                <div class="col-12 row" style="padding:0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+                    <h6 class="title">Establecer dirección de destino como punto de entrega final</h6>
+                  </div>
+                  <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                    <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                    <input class="form-check-input" type="checkbox" (click)="estableceDestinoComoEntregaFinal(transporte);">
+                    <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+                  </div>
+                </div>
       
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group mt-2">
                   <label for="cartaPorteTransporte" class="activeInput">{{'xml_bill_of_lading' | translate}}</label>
