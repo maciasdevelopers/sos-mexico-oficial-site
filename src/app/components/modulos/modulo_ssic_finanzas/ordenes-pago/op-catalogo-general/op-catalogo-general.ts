@@ -455,11 +455,6 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
     return this.cancelacion_orden_pago_token != '' && OKFechaCont && OKObservaciones;
   }
 
-  ngOnDestroy(): void {
-    this.destruir$.next();
-    this.destruir$.complete();
-  }
-
   orden_pago_enviar_solicitud_cancelacion(form: { reset: () => void; }):void{
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
@@ -503,5 +498,10 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
         );
       }
     });
+  }
+
+  ngOnDestroy(): void {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

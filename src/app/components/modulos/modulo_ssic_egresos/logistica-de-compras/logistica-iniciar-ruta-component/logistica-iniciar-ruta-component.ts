@@ -115,7 +115,7 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
     permiso_autorizacion: '',
     direccion_origen: '',
     direccion_destino_especifica: this.direccionDestinoMisAlmacenes,
-    destino_es_entrega_final: false,
+    unidad_destinada_entrega_final: false,
     //data para xml
     carta_porte_relacionada: '',
     dataCFDIComplemento_carta_porte_obj: [],
@@ -412,10 +412,10 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
   }
 
   estableceDestinoComoEntregaFinal(transporte:any): void {
-    if (!transporte.destino_es_entrega_final) {
-      transporte.destino_es_entrega_final = true;
+    if (!transporte.unidad_destinada_entrega_final) {
+      transporte.unidad_destinada_entrega_final = true;
     } else {
-      transporte.destino_es_entrega_final = false;
+      transporte.unidad_destinada_entrega_final = false;
     }
   }
 
@@ -555,7 +555,7 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
       permiso_autorizacion: '',
       direccion_origen: '',
       direccion_destino_especifica: this.direccionDestinoMisAlmacenes,
-      destino_es_entrega_final: false,
+      unidad_destinada_entrega_final: false,
       //data para xml
       carta_porte_relacionada: '',
       dataCFDIComplemento_carta_porte_obj: [],

@@ -46,6 +46,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
   public udi: string = "---";
   public tiie: string = "---";
 
+  // Variable para el binding [(ngModel)]
+  busqueda_empresa: string = '';
+
   arrayConversacionChat: any = [];
   listEmpresasVinc: any = [];
   private destroy$ = new Subject<void>();
@@ -137,6 +140,16 @@ export class DashboardComponent implements OnInit, OnDestroy {
       }, error => { console.log(error); }
     );
   }
+
+get empresasFiltradas() {
+  const termino = this.busqueda_empresa.toLowerCase().trim();
+  if (!termino) return this.listEmpresasVinc;
+
+  return this.listEmpresasVinc.filter((emp:any) =>
+    emp.name_abrev?.toLowerCase().includes(termino) ||
+    emp.company_name?.toLowerCase().includes(termino)
+  );
+}
 
   cambiarEmpresa(empresa_token: any) {
     this.sessionContext.selectEmpresaVinc(empresa_token)

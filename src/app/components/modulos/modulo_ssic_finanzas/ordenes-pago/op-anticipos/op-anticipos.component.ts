@@ -10,6 +10,7 @@ import numeral from 'numeral';
 import { TranslateService } from '@ngx-translate/core';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'finanzas_op_anticipos',
@@ -58,10 +59,15 @@ export class OpAnticiposComponent implements OnInit{
   listaCuentasMonederoElectronico:any = [];
 
   info_anticipo_auth:any = [];
-  search_anticipos_catgral_list:string = "";
-  anticipos_catgral_list:any = [];
-  indicadorAnticipos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
-  rangoPeriodoAnticipos: Date[] | undefined;
+  search_anticipos_list:any = [];
+
+  anticipos_autorizar_list:any = [];
+  indicadorAutorizarAnticipos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoAutorizarAnticipos: Date[] | undefined;
+
+  anticipos_cat_autorizados:any = [];
+  indicadorAnticiposAutorizados:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoAnticiposAutorizados: Date[] | undefined;
 
   desglose_anticipo_folio:string = '';
   info_anticipo_desglose:any = [];
@@ -69,33 +75,44 @@ export class OpAnticiposComponent implements OnInit{
   public filesAnticipo: NgxFileDropEntry[] = [];
   public docsAnticipoAnexos:any [] = [];
   public docsAnticipoAnexosNames:any = [];
+  public ver_antitipos_autorizar:boolean = false;
+  private destruir$ = new Subject<void>();
 
-constructor(
-  private provSer:ProveedoresService,
-  private validator:ValidatorServService,
-  private relInterna:ComunicacionInternaService,
-  private _cajServ: CajaServService,
-  private _monedasServ: MonedasService,
-  private cuentaBan:CuentbancService,
-  private monedero:MonederoElectService,
-  private translate:TranslateService,
-  private cd: ChangeDetectorRef
-){
-}
+  public anticipo_window_cancelacion:boolean = false;
+  public viewNewCancelacionForm:boolean = false;
+  public cancelacion_anticipo_uuid: string = "";
+  public cancelacion_anticipo_folio: string = "";
+  public cancelacion_fecha_contabilizacion: string = "";
+  public cancelacion_observaciones: string = "";
 
-ngOnInit(): void {
-  this.getRespuestaOrdSeccionModule();
-  this.search_cajas_registradas = ['caja_folio','caja_alias','establecimiento','salDoCaja','select_for_pagos','token_caja'];
-  this.search_cuentas_bancarias = ['select_for_pagos','folio_cuenta','banco_clave','banco_nombre_comercial','token_cuenta','cuenta_bancaria','cuenta_view','cuenta_time','saldo_cuenta_format'];
-  this.search_cuentas_monedero_electronico = ['select_for_pagos','token_cuentaMon','folio_cuenta','monedero','cuenta_frontend','saldo_cuenta_format'];
-}
+  constructor(
+    private provSer:ProveedoresService,
+    private validator:ValidatorServService,
+    private relInterna:ComunicacionInternaService,
+    private _cajServ: CajaServService,
+    private _monedasServ: MonedasService,
+    private cuentaBan:CuentbancService,
+    private monedero:MonederoElectService,
+    private translate:TranslateService,
+    private cd: ChangeDetectorRef
+  ){
+  }
+
+  ngOnInit(): void {
+    this.getRespuestaOrdSeccionModule();
+    this.search_anticipos_list = ['anticipo_uuid','anticipo_folio','proveedor_folio','proveedor_nombre','proveedor_nombre_comercial','anticipo_fecha_contabilizacion','anticipo_forma_pago',
+      'anticipo_cantidad_anticipo_format','anticipo_tipo_cambio_format','anticipo_cantidad_anticipo_real_format','anticipo_observaciones'];
+    this.search_cajas_registradas = ['caja_folio','caja_alias','establecimiento','salDoCaja','select_for_pagos','token_caja'];
+    this.search_cuentas_bancarias = ['select_for_pagos','folio_cuenta','banco_clave','banco_nombre_comercial','token_cuenta','cuenta_bancaria','cuenta_view','cuenta_time','saldo_cuenta_format'];
+    this.search_cuentas_monedero_electronico = ['select_for_pagos','token_cuentaMon','folio_cuenta','monedero','cuenta_frontend','saldo_cuenta_format'];
+  }
 
   getRespuestaOrdSeccionModule() {
     this.relInterna.mensajeOrdSeccionModule$.subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_op_anticipos") {
           console.log(mensaje);
-          if (this.anticipos_catgral_list.length === 0) this.ver_anticipos_catalogo_general('hoy');
+          if (this.anticipos_cat_autorizados.length === 0) this.ver_anticipos_catalogo_autorizados('hoy');
         }
       }
     );
@@ -153,139 +170,135 @@ ngOnInit(): void {
     );
   }
 
-//solicitudes de anticipos
-  lista_anticipos_catalogo_general(){
-    this.ver_anticipos_catalogo_general(this.indicadorAnticipos);
+  open_window_anticipos_autorizar(){
+    this.ver_antitipos_autorizar = true;
   }
 
-  ver_anticipos_catalogo_general(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
-    this.indicadorAnticipos = filtro;
+  lista_anticipos_para_autorizar(){
+    this.ver_anticipos_para_autorizar(this.indicadorAutorizarAnticipos);
+  }
+
+  ver_anticipos_para_autorizar(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorAutorizarAnticipos = filtro;
     let periodo_inicio = '';
     let periodo_fin = '';
 
     if (filtro == 'otras_fechas') {
-      var pag_anticipos_otras_fechas = document.getElementById("pag_anticipos_otras_fechas");
-      if (this.rangoPeriodoAnticipos && this.rangoPeriodoAnticipos[1]) {
-        const dateInicio = this.rangoPeriodoAnticipos[0];
-        const dateFin = this.rangoPeriodoAnticipos[1];
+      var pag_soli_anticipos_otras_fechas = document.getElementById("pag_soli_anticipos_otras_fechas");
+      if (this.rangoPeriodoAutorizarAnticipos && this.rangoPeriodoAutorizarAnticipos[1]) {
+        const dateInicio = this.rangoPeriodoAutorizarAnticipos[0];
+        const dateFin = this.rangoPeriodoAutorizarAnticipos[1];
         if (dateInicio && dateFin) {
           const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
           const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
           if (validacionInicio && validacionFin) {
             periodo_inicio = dateInicio.toISOString().split('T')[0];
             periodo_fin = dateFin.toISOString().split('T')[0];
-            this.validator.correctoInputRow(pag_anticipos_otras_fechas);
+            this.validator.correctoInputRow(pag_soli_anticipos_otras_fechas);
           } else {
-            this.validator.errorInputRow(pag_anticipos_otras_fechas);
+            this.validator.errorInputRow(pag_soli_anticipos_otras_fechas);
           }
         } else {
-          this.validator.errorInputRow(pag_anticipos_otras_fechas);
+          this.validator.errorInputRow(pag_soli_anticipos_otras_fechas);
           return;
         }
       } else {
-        this.validator.errorInputRow(pag_anticipos_otras_fechas);
+        this.validator.errorInputRow(pag_soli_anticipos_otras_fechas);
       }
     }
 
-    this.provSer.listarAnticiposProvCatalogoGeneral(filtro,periodo_inicio,periodo_fin).subscribe({
-      next: (response) => this.procesarRespuestaAnticipos(response),
-      error: (err) => this.manejarErrorAnticipos(err)
+    this.provSer.listarAnticiposProvSolicitudes(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => {
+        if (response.status === 'success') {
+          this.anticipos_autorizar_list = response.anticipos_registrados;
+          this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+        } else {
+          this.anticipos_autorizar_list = []; // O manejar mensaje de "sin datos"
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar anticipos:', err);
+        this.anticipos_autorizar_list = [];
+      }
     });
   }
 
-  private procesarRespuestaAnticipos(response: any) {
-    if (response.status === 'success') {
-      this.anticipos_catgral_list = response.anticipos_registrados;
-      this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
-    } else {
-      this.anticipos_catgral_list = []; // O manejar mensaje de "sin datos"
-    }
-  }
-
-  private manejarErrorAnticipos(error: any) {
-    console.error('Error al cargar anticipos:', error);
-    this.anticipos_catgral_list = [];
-  }
-
-  anticipo_autorizacion_ventana(anticipo_uuid:any){
+  anticipo_autorizacion_ventana(ant:any){
     if (this.catalogo_monedas_api.length === 0) this.monedas_lista();
     if (this.listaCajasRegistradas.length === 0) this.getCajasRegistradas();
     if (this.listaCuentasBancarias.length === 0) this.getCuentasBancarias();
     if (this.listaCuentasMonederoElectronico.length === 0) this.getMonederosElectronicos();
 
     this.info_anticipo_auth = [];
-    const ant_soli = this.anticipos_catgral_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
-    console.log("autorizar "+ant_soli.anticipo_folio);
-    ant_soli.visible_for_autorizar = true;
-    this.info_anticipo_auth.push(ant_soli);
+    //const ant_soli = this.anticipos_autorizar_list.find((ant:any) => ant.anticipo_uuid === anticipo.anticipo_uuid);
+    console.log("autorizar "+ant.anticipo_folio);
+    ant.visible_for_autorizar = true;
+    this.info_anticipo_auth.push(ant);
   }
 
-  anticipo_autorizacion_fecha_contab(anticipo_uuid:any,event:any){
-    const ant_soli = this.anticipos_catgral_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
-    const validacion = event.value != "" && this.validator.filtroFecha(event.value) && typeof ant_soli !== 'undefined' && ant_soli.visible_for_autorizar; 
-    ant_soli.anticipo_procesos_fecha_contabilizacion = validacion ? event.value : '';
+  anticipo_autorizacion_fecha_contab(ant:any,event:any){
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value) && typeof ant !== 'undefined' && ant.visible_for_autorizar; 
+    ant.anticipo_procesos_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  anticipo_autorizacion_moneda(anticipo_uuid:any,opcion:any){
+  anticipo_autorizacion_moneda(ant:any,opcion:any){
     console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("selectedAntMonedaCode");
-    const ant_soli = this.anticipos_catgral_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
+    //const ant_soli = this.anticipos_cat_autorizados.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
-    ant_soli.anticipo_procesos_moneda = typeof mnd !== 'undefined' ? mnd.code : '';
-    ant_soli.anticipo_procesos_moneda_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
-    ant_soli.anticipo_procesos_tipo_cambio_number = typeof mnd !== 'undefined' && mnd.code == "MXN" ? 1 : 0;
-    ant_soli.anticipo_procesos_tipo_cambio_string = typeof mnd !== 'undefined' && mnd.code == "MXN" ? "1.00" : "";
+    ant.anticipo_procesos_moneda = typeof mnd !== 'undefined' ? mnd.code : '';
+    ant.anticipo_procesos_moneda_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
+    ant.anticipo_procesos_tipo_cambio_number = typeof mnd !== 'undefined' && mnd.code == "MXN" ? 1 : 0;
+    ant.anticipo_procesos_tipo_cambio_string = typeof mnd !== 'undefined' && mnd.code == "MXN" ? "1.00" : "";
     typeof mnd !== 'undefined'  ? this.validator.correctoSelectBrowser(selectedMonedaCode) : this.validator.errorSelectBrowser(selectedMonedaCode);
   }
 
-  anticipo_autorizacion_importe(anticipo_uuid:any,event:any){
-    const ant_soli = this.anticipos_catgral_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
-    if (!ant_soli) return;
-    console.log(ant_soli);
+  anticipo_autorizacion_importe(ant:any,event:any){
+    //const ant_soli = this.anticipos_cat_autorizados.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
+    if (!ant) return;
+    console.log(ant);
 
     const valorIngresado = Number(event.value);
-    const valorReferencia = Number(ant_soli.anticipo_cantidad_anticipo);
-    const tipoCambio = Number(ant_soli.anticipo_procesos_tipo_cambio_number || 1);
+    const valorReferencia = Number(ant.anticipo_cantidad_anticipo);
+    const tipoCambio = Number(ant.anticipo_procesos_tipo_cambio_number || 1);
 
     const esNumeroValido = !isNaN(valorIngresado) && event.value !== '';
-    const esImporteCorrecto = valorIngresado.toFixed(ant_soli.anticipo_procesos_moneda_decimales) === valorReferencia.toFixed(ant_soli.anticipo_procesos_moneda_decimales);
+    const esImporteCorrecto = valorIngresado.toFixed(ant.anticipo_procesos_moneda_decimales) === valorReferencia.toFixed(ant.anticipo_procesos_moneda_decimales);
 
-    //const validacion = event.value != '' && this.validator.filtroNum(event.value) && event.value == ant_soli.anticipo_cantidad_anticipo && parseFloat(event.value) * parseFloat(ant_soli.anticipo_procesos_tipo_cambio_number) == ant_soli.anticipo_cantidad_anticipo_real;
+    //const validacion = event.value != '' && this.validator.filtroNum(event.value) && event.value == ant.anticipo_cantidad_anticipo && parseFloat(event.value) * parseFloat(ant.anticipo_procesos_tipo_cambio_number) == ant.anticipo_cantidad_anticipo_real;
     const validacion = event.value != '' && this.validator.filtroNum(event.value) && esNumeroValido && esImporteCorrecto;
-    ant_soli.anticipo_procesos_importe = validacion ? event.value : 0;
+    ant.anticipo_procesos_importe = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    this.anticipo_autorizacion_importe_resultante_text(anticipo_uuid);
+    this.anticipo_autorizacion_importe_resultante_text(ant);
   }
 
-  anticipo_autorizacion_tipo_cambio(anticipo_uuid:any,event:any){
-    const ant_soli = this.anticipos_catgral_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
-    const validacion = event.value != '' && this.validator.filtroNum(event.value) == true && parseFloat(ant_soli.anticipo_procesos_importe) * parseFloat(event.value) == ant_soli.anticipo_cantidad_anticipo_real;
-    ant_soli.anticipo_procesos_tipo_cambio_number = validacion ? event.value : 0;
-    ant_soli.anticipo_procesos_tipo_cambio_string = validacion ? event.value : '0.00';
+  anticipo_autorizacion_tipo_cambio(ant:any,event:any){
+    //const ant_soli = this.anticipos_cat_autorizados.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
+    const validacion = event.value != '' && this.validator.filtroNum(event.value) == true && parseFloat(ant.anticipo_procesos_importe) * parseFloat(event.value) == ant.anticipo_cantidad_anticipo_real;
+    ant.anticipo_procesos_tipo_cambio_number = validacion ? event.value : 0;
+    ant.anticipo_procesos_tipo_cambio_string = validacion ? event.value : '0.00';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    this.anticipo_autorizacion_importe_resultante_text(anticipo_uuid);
+    this.anticipo_autorizacion_importe_resultante_text(ant);
   }
 
-  anticipo_autorizacion_importe_resultante_text(anticipo_uuid:any){
-    const ant_soli = this.anticipos_catgral_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
-    ant_soli.anticipo_procesos_importe_resultante = parseFloat(ant_soli.anticipo_procesos_importe) * parseFloat(ant_soli.anticipo_procesos_tipo_cambio_number);
-    ant_soli.anticipo_procesos_importe_resultante_string = numeral(ant_soli.anticipo_procesos_importe_resultante).format('0,0.'+'0'.repeat(parseInt(ant_soli.anticipo_procesos_moneda_decimales)))+" "+ant_soli.anticipo_procesos_moneda;
+  anticipo_autorizacion_importe_resultante_text(ant:any){
+    //const ant_soli = this.anticipos_cat_autorizados.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
+    ant.anticipo_procesos_importe_resultante = parseFloat(ant.anticipo_procesos_importe) * parseFloat(ant.anticipo_procesos_tipo_cambio_number);
+    ant.anticipo_procesos_importe_resultante_string = numeral(ant.anticipo_procesos_importe_resultante).format('0,0.'+'0'.repeat(parseInt(ant.anticipo_procesos_moneda_decimales)))+" "+ant.anticipo_procesos_moneda;
   }
 
-  anticipo_autorizacion_forma_pago(anticipo_uuid:any,event:any){
-    const ant_soli = this.anticipos_catgral_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
+  anticipo_autorizacion_forma_pago(ant:any,event:any){
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    ant_soli.anticipo_procesos_f_pago = validacion ? event.value : '';
+    ant.anticipo_procesos_f_pago = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  select_anticipo_autorizacion_caja(anticipo_uuid:any,event:any,token_caja:string){
-    const ant_soli = this.anticipos_catgral_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
+  select_anticipo_autorizacion_caja(ant:any,event:any,token_caja:string){
     let caja = this.listaCajasRegistradas.find((row:any) => row.token_caja === token_caja);
     const validacion = token_caja != "" && typeof caja !== 'undefined';
     caja.select_for_pagos = validacion ? event.checked : false;
-    caja.monto_aplicar = validacion && caja.saldofloat < ant_soli.anticipo_monto_real ? caja.saldofloat : 0;
+    caja.monto_aplicar = validacion && caja.saldofloat < ant.anticipo_monto_real ? caja.saldofloat : 0;
     console.log(caja);
     this.aumenta_importe_acree();
   }
@@ -299,12 +312,11 @@ ngOnInit(): void {
     console.log(caja_list);
   }
 
-  select_anticipo_autorizacion_cuenta(anticipo_uuid:any,event:any,token_cuenta:any){
-    const ant_soli = this.anticipos_catgral_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
+  select_anticipo_autorizacion_cuenta(ant:any,event:any,token_cuenta:any){
     const cuent = this.listaCuentasBancarias.find((row:any) => row.token_cuenta === token_cuenta);
     const validacion = token_cuenta != "" && typeof cuent !== 'undefined';
     cuent.select_for_pagos = validacion ? event.checked : false;
-    cuent.monto_aplicar = validacion && cuent.saldofloat < ant_soli.anticipo_monto_real ? cuent.saldofloat : 0;
+    cuent.monto_aplicar = validacion && cuent.saldofloat < ant.anticipo_monto_real ? cuent.saldofloat : 0;
     console.log(cuent);
     this.aumenta_importe_acree();
   }
@@ -367,12 +379,11 @@ ngOnInit(): void {
     console.log(cuent_list);
   }
 
-  select_anticipo_autorizacion_electronico(anticipo_uuid:any,event:any,token_cuentaMon:any){
-    const ant_soli = this.anticipos_catgral_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
+  select_anticipo_autorizacion_electronico(ant:any,event:any,token_cuentaMon:any){
     const cuent = this.listaCuentasMonederoElectronico.find((row:any) => row.token_cuentaMon === token_cuentaMon);
     const validacion = token_cuentaMon != "" && typeof cuent !== 'undefined';
     cuent.select_for_pagos = validacion ? event.checked : false;
-    cuent.monto_aplicar = validacion && cuent.saldofloat < ant_soli.anticipo_monto_real ? cuent.saldofloat : 0;
+    cuent.monto_aplicar = validacion && cuent.saldofloat < ant.anticipo_monto_real ? cuent.saldofloat : 0;
     console.log(cuent);
     this.aumenta_importe_acree();
   }
@@ -408,10 +419,9 @@ ngOnInit(): void {
     });
   }
 
-  anticipo_autorizacion_observacion(anticipo_uuid:any,event:any){
-    const ant_soli = this.anticipos_catgral_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4 && typeof ant_soli !== 'undefined' && ant_soli.visible_for_autorizar;
-    ant_soli.anticipo_procesos_comentarios = validacion ? event.value : "";
+  anticipo_autorizacion_observacion(ant:any,event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4 && typeof ant !== 'undefined' && ant.visible_for_autorizar;
+    ant.anticipo_procesos_comentarios = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -501,23 +511,24 @@ ngOnInit(): void {
     );
   }
 
-  anticipo_autorizacion_validate(anticipo_uuid:any):Boolean {
-    const ant_soli = this.anticipos_catgral_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
-    if (!ant_soli) return false;
+  anticipo_autorizacion_validate(ant:any):Boolean {
+    //const ant_soli = this.anticipos_cat_autorizados.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
+    if (!ant) return false;
+    if (!ant.visible_for_autorizar) return false;
     
-    const numDecimals = Number(ant_soli.anticipo_procesos_moneda_decimales) || 2;
-    const valorReferencia = Number(ant_soli.anticipo_cantidad_anticipo).toFixed(numDecimals);
+    const numDecimals = Number(ant.anticipo_procesos_moneda_decimales) || 2;
+    const valorReferencia = Number(ant.anticipo_cantidad_anticipo).toFixed(numDecimals);
 
     const compararMonto = (monto: any) => {
       if (monto === undefined || monto === null) return false;
       return Number(monto).toFixed(numDecimals) === valorReferencia;
     };
 
-    const validacion_fecha_contabilizacion = ant_soli.anticipo_procesos_fecha_contabilizacion != "" && this.validator.filtroFecha(ant_soli.anticipo_procesos_fecha_contabilizacion);
+    const validacion_fecha_contabilizacion = ant.anticipo_procesos_fecha_contabilizacion != "" && this.validator.filtroFecha(ant.anticipo_procesos_fecha_contabilizacion);
 
-    const mnd = this.catalogo_monedas_api.find((row: any) => row.code === ant_soli.anticipo_procesos_moneda);
-    const validacion_moneda = ant_soli.anticipo_procesos_moneda != '' && this.validator.filtroAlfaNumerico(ant_soli.anticipo_procesos_moneda) == true && typeof mnd !== 'undefined';
-    const validacion_tipo_cambio = ant_soli.anticipo_procesos_tipo_cambio_number > 0 && this.validator.filtroNum(ant_soli.anticipo_procesos_tipo_cambio_number);
+    const mnd = this.catalogo_monedas_api.find((row: any) => row.code === ant.anticipo_procesos_moneda);
+    const validacion_moneda = ant.anticipo_procesos_moneda != '' && this.validator.filtroAlfaNumerico(ant.anticipo_procesos_moneda) == true && typeof mnd !== 'undefined';
+    const validacion_tipo_cambio = ant.anticipo_procesos_tipo_cambio_number > 0 && this.validator.filtroNum(ant.anticipo_procesos_tipo_cambio_number);
 
     const caja_list = this.listaCajasRegistradas.filter((row:any) => 
       row.select_for_pagos === true && Number(row.monto_aplicar) > 0 && compararMonto(row.monto_aplicar)
@@ -531,15 +542,15 @@ ngOnInit(): void {
     const validacion_salida_dinero = (typeof caja_list !== 'undefined' && caja_list.length > 0) || (typeof cuent_list !== 'undefined' && cuent_list.length > 0) || 
       (typeof moned_list !== 'undefined' && moned_list.length > 0);// || (typeof ant_list !== 'undefined' && ant_list.length > 0) || (sald_list !== 'undefined' && sald_list.length > 0);
 
-    const validacion_pagando = ant_soli.anticipo_cantidad_anticipo > 0;
+    const validacion_pagando = ant.anticipo_cantidad_anticipo > 0;
 
-    const validacion_observacion = ant_soli.anticipo_procesos_comentarios != "" && this.validator.strFilter(ant_soli.anticipo_procesos_comentarios) == true && ant_soli.anticipo_procesos_comentarios.length >= 4;
+    const validacion_observacion = ant.anticipo_procesos_comentarios != "" && this.validator.strFilter(ant.anticipo_procesos_comentarios) == true && ant.anticipo_procesos_comentarios.length >= 4;
     const validacion_documents = this.docsAnticipoAnexosNames.length > 0; 
 
     return validacion_fecha_contabilizacion && validacion_moneda && validacion_tipo_cambio && validacion_salida_dinero && validacion_pagando && validacion_observacion;// && validacion_documents;
   }
 
-  anticipo_autorizar(anticipo_uuid:any){
+  anticipo_autorizar(ant:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -552,12 +563,12 @@ ngOnInit(): void {
     }).then(
       (result) => {
         if (result.isConfirmed) {
-          const ant_soli = this.anticipos_catgral_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
-          const caja_list = this.listaCajasRegistradas.filter((row:any) => row.select_for_pagos && row.monto_aplicar > 0 && row.monto_aplicar <= ant_soli.anticipo_cantidad_anticipo);
-          const cuent_list = this.listaCuentasBancarias.filter((row:any) => row.select_for_pagos && row.monto_aplicar > 0 && row.monto_aplicar <= ant_soli.anticipo_cantidad_anticipo);
-          const moned_list = this.listaCuentasMonederoElectronico.filter((row:any) => row.select_for_pagos && row.monto_aplicar > 0 && row.monto_aplicar <= ant_soli.anticipo_cantidad_anticipo);
+          //const ant_soli = this.anticipos_cat_autorizados.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
+          const caja_list = this.listaCajasRegistradas.filter((row:any) => row.select_for_pagos && row.monto_aplicar > 0 && row.monto_aplicar <= ant.anticipo_cantidad_anticipo);
+          const cuent_list = this.listaCuentasBancarias.filter((row:any) => row.select_for_pagos && row.monto_aplicar > 0 && row.monto_aplicar <= ant.anticipo_cantidad_anticipo);
+          const moned_list = this.listaCuentasMonederoElectronico.filter((row:any) => row.select_for_pagos && row.monto_aplicar > 0 && row.monto_aplicar <= ant.anticipo_cantidad_anticipo);
           this.provSer.autorizarAnticipo(
-            ant_soli,
+            ant,
             caja_list,
             cuent_list,
             moned_list,
@@ -577,11 +588,12 @@ ngOnInit(): void {
                 this.getCajasRegistradas();
                 this.getCuentasBancarias();
                 this.getMonederosElectronicos();
-                this.lista_anticipos_catalogo_general();
+                this.lista_anticipos_catalogo_autorizados();
                 this.relInterna.mensajeAnticipoDeudorInsert("anticipo_autorizado");
                 this.filesAnticipo = [];
                 this.docsAnticipoAnexos = [];
                 this.docsAnticipoAnexosNames = [];
+                ant.visible_for_autorizar = false;
               }
               if (response.status == 'error') {
                 Swal.fire({
@@ -602,16 +614,149 @@ ngOnInit(): void {
     );
   }
 
-  anticipo_desglose(anticipo_uuid:any){
-    this.provSer.desgloseAnticipo(anticipo_uuid).subscribe(
+//solicitudes de anticipos
+  lista_anticipos_catalogo_autorizados(){
+    this.ver_anticipos_catalogo_autorizados(this.indicadorAnticiposAutorizados);
+  }
+
+  ver_anticipos_catalogo_autorizados(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorAnticiposAutorizados = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var pag_anticipos_otras_fechas = document.getElementById("pag_anticipos_otras_fechas");
+      if (this.rangoPeriodoAnticiposAutorizados && this.rangoPeriodoAnticiposAutorizados[1]) {
+        const dateInicio = this.rangoPeriodoAnticiposAutorizados[0];
+        const dateFin = this.rangoPeriodoAnticiposAutorizados[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(pag_anticipos_otras_fechas);
+          } else {
+            this.validator.errorInputRow(pag_anticipos_otras_fechas);
+          }
+        } else {
+          this.validator.errorInputRow(pag_anticipos_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(pag_anticipos_otras_fechas);
+      }
+    }
+
+    this.provSer.listarAnticiposAutorizadosProvCatalogo(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => {
+        if (response.status === 'success') {
+          this.anticipos_cat_autorizados = response.anticipos_registrados;
+          this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+        } else {
+          this.anticipos_cat_autorizados = []; // O manejar mensaje de "sin datos"
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar anticipos:', err);
+        this.anticipos_cat_autorizados = [];
+      }
+    });
+  }
+
+  anticipo_desglose(ant:any){
+    this.provSer.desgloseAnticipo(ant.anticipo_uuid).subscribe(
       response => {
         if (response.status == "success") {
           console.log(response);
-          const folio_ant = this.anticipos_catgral_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
-          this.desglose_anticipo_folio = typeof folio_ant !== 'undefined' ? folio_ant.anticipo_folio : '';
+          //const folio_ant = this.anticipos_cat_autorizados.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
+          this.desglose_anticipo_folio = typeof ant !== 'undefined' ? ant.anticipo_folio : '';
           this.info_anticipo_desglose = response.anticipos_registrados;
         }
       }
     );
+  }
+
+  anticipo_solicitar_cancelacion(ant: any) {
+    this.anticipo_window_cancelacion = true;
+    this.cancelacion_anticipo_uuid = ant.anticipo_uuid;
+    this.cancelacion_anticipo_folio = ant.anticipo_folio;
+    this.limpia_form_cancelacion();
+  }
+
+  limpia_form_cancelacion() {
+    this.viewNewCancelacionForm = true;
+    this.cancelacion_fecha_contabilizacion = "";
+    this.cancelacion_observaciones = "";
+  }
+
+  cancel_fecha_contabilizacion(event:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
+    this.cancelacion_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(this.cancelacion_fecha_contabilizacion);
+  }
+
+  keyupObservacionCancelacion(event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    this.cancelacion_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaRegistroCancelacionAnticipo():Boolean{
+    const OKFechaCont = this.cancelacion_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_fecha_contabilizacion);
+    const OKObservaciones = this.cancelacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_observaciones);
+
+    return this.cancelacion_anticipo_uuid != '' && OKFechaCont && OKObservaciones;
+  }
+
+  anticipo_enviar_solicitud_cancelacion(form: { reset: () => void; }):void{
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.viewNewCancelacionForm = false;
+        this.provSer.anticipoSolicitarCancelacion(this.cancelacion_anticipo_uuid,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position:'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              });
+              form.reset();
+              this.anticipo_window_cancelacion = false;
+              this.limpia_form_cancelacion();
+              //this.lista_ordenes_pago_general();
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => { console.log(error); }
+        );
+      }
+    });
+  }
+  
+  ngOnDestroy(): void {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

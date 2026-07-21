@@ -22,7 +22,7 @@ export class ProveedoresService {
   }
 
   constructor(
-    private _httpClient: HttpClient,
+    private httpClient: HttpClient,
     private encryptor:ServEncryptService
   ) {
     this.url = global.urlApi;
@@ -30,7 +30,7 @@ export class ProveedoresService {
 
   catalogoProveedoresGeneral(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_general',data).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_general',data).pipe(
       catchError(this.handlerError)
     ); // enviar las peticiones ajax
   }
@@ -49,7 +49,7 @@ export class ProveedoresService {
       return this.cache.get(cacheKlave)!;
     }
 
-    const peticion$ = this._httpClient.post(link,data).pipe(
+    const peticion$ = this.httpClient.post(link,data).pipe(
       shareReplay(1),
       catchError(err => {
         console.error('Error en la petición:', err);
@@ -62,7 +62,7 @@ export class ProveedoresService {
 
   catalogoProveedoresMX(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_mx',data).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_mx',data).pipe(
       catchError(this.handlerError)
     ); //
     /*const link = this.url + 'egresos_catalogos_proveedores_mx';
@@ -76,7 +76,7 @@ export class ProveedoresService {
 
     const headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
 
-    const peticion$ = this._httpClient.post(link,body, {headers}).pipe(
+    const peticion$ = this.httpClient.post(link,body, {headers}).pipe(
       shareReplay(1),
       catchError(err => {
         console.error('Error en la petición:', err);
@@ -95,7 +95,7 @@ export class ProveedoresService {
       "periodo_inicio":periodo_inicio,
       "periodo_fin":periodo_fin
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_extranjeros',data).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_extranjeros',data).pipe(
       catchError(this.handlerError)
     );
     /*const link = this.url + 'egresos_catalogos_proveedores_extranjeros';
@@ -109,7 +109,7 @@ export class ProveedoresService {
 
     const headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
 
-    const peticion$ = this._httpClient.post(link,body, {headers}).pipe(
+    const peticion$ = this.httpClient.post(link,body, {headers}).pipe(
       shareReplay(1),
       catchError(err => {
         console.error('Error en la petición:', err);
@@ -122,20 +122,20 @@ export class ProveedoresService {
 
   catalogoProveedoresPersFísicas(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_personas_fisicas',data).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_personas_fisicas',data).pipe(
       catchError(this.handlerError)
     ); // enviar las peticiones ajax
   }
 
   catalogoProveedoresPersMorales(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_personas_morales',data).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_personas_morales',data).pipe(
       catchError(this.handlerError)
     ); // enviar las peticiones ajax
   }
 
   catalogoProveedoresBitacora():Observable<any>{
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_bitacora',null)
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_bitacora',null)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -147,7 +147,7 @@ export class ProveedoresService {
       return this.cache.get(cacheKlave)!;
     }
 
-    const peticion$ = this._httpClient.post(link,null)
+    const peticion$ = this.httpClient.post(link,null)
     .pipe(shareReplay(1),catchError(this.handlerError));
     this.cache.set(cacheKlave,peticion$);
     return peticion$;
@@ -155,19 +155,19 @@ export class ProveedoresService {
 
   verDetalleProveedor(token_proveedor:any):Observable<any>{
     let data = {"token_proveedor":token_proveedor};
-    return this._httpClient.post(this.url+'egresos_catalogos_detalle_proveedores',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_detalle_proveedores',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   habilitaProvForReembolsos(token_cat_proveedores:any,email_para_reembolsos:any):Observable<any>{
     let data = {"token_cat_proveedores":token_cat_proveedores,"email_para_reembolsos":email_para_reembolsos};
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_habilita_para_reembolsos',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_habilita_para_reembolsos',data)
     .pipe(catchError(this.handlerError));
   }
 
   deshabilitaProvForReembolsos(token_cat_proveedores:any):Observable<any>{
     let data = {"token_cat_proveedores":token_cat_proveedores};
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_cancela_para_reembolsos',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_cancela_para_reembolsos',data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -195,7 +195,7 @@ export class ProveedoresService {
       "regimen_fiscal":regimen_fiscal,
       "cuenta_contable":cuenta_contable
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_two',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_two',data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -214,7 +214,7 @@ export class ProveedoresService {
     });
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'ingresos_catalogos_proveedor_registra_contacto',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'ingresos_catalogos_proveedor_registra_contacto',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -225,7 +225,7 @@ export class ProveedoresService {
       "nombre":nombre_edit,"area_contacto":area_contacto_edit,"cargo_contacto":cargo_contacto_edit});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'ingresos_catalogos_update_contacto_generales',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'ingresos_catalogos_update_contacto_generales',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -235,7 +235,7 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"token_contacto":token_contacto,"etiqueta":etiqueta,"numero_telefono":numero_telefono,"extension":extension});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_contacto_telefono_agregar',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_contacto_telefono_agregar',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -246,7 +246,7 @@ export class ProveedoresService {
       "token_telefono":token_telefono,"etiqueta":etiqueta,"numero_telefono":numero_telefono,"extension":extension});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_contacto_telefono_update',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_contacto_telefono_update',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -256,7 +256,7 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"token_contacto":token_contacto,"token_telefono":token_telefono});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_contacto_telefono_delete',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_contacto_telefono_delete',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -266,7 +266,7 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"token_contacto":token_contacto,"correo":correo});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_contacto_email_agregar',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_contacto_email_agregar',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -276,7 +276,7 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"token_contacto":token_contacto,"token_correo":token_correo,"correo":correo});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_contacto_email_update',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_contacto_email_update',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -286,7 +286,7 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"token_contacto":token_contacto,"token_correo":token_correo});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_contacto_correo_delete',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_contacto_correo_delete',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -311,7 +311,7 @@ export class ProveedoresService {
       "txtdiasCobroCredit":data_dias_cobro_credito,
       "selectComienzaCobroClient":data_comienzacomputo_credito
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_creditos_update',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_creditos_update',data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -336,7 +336,7 @@ export class ProveedoresService {
     });
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_creditos_registro',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_creditos_registro',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -346,7 +346,7 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"token_creditos":token_creditos});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_creditos_delete',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_creditos_delete',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -356,7 +356,7 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"tiene_forma_pago":data_tiene_forma_pago,"formaCobroAltaClient":data_token_forma_pago});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_fcobro_update',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_fcobro_update',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -366,7 +366,7 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"formaCobroAltaClient":data_token_forma_pago});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_fcobro_registro',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_fcobro_registro',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -376,7 +376,7 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_habilita_emitir_fact_antes_cobro',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_habilita_emitir_fact_antes_cobro',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -386,7 +386,7 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_cancela_emitir_fact_antes_cobro',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_cancela_emitir_fact_antes_cobro',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -396,7 +396,7 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_entrega_de_prod_antes_cobro',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_entrega_de_prod_antes_cobro',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -406,7 +406,7 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_cancela_entrega_de_prod_antes_cobro',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_cancela_entrega_de_prod_antes_cobro',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -428,7 +428,7 @@ export class ProveedoresService {
       "colonia":colonia,
       "api":"api"
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_update_ubicacion_dipomex',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_update_ubicacion_dipomex',data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -437,41 +437,41 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"token_direccion":token_direccion,"estado":estado,"municipio":municipio,"codigo_postal":codigo_postal,"colonia":colonia,"api":"no_api_found"});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_update_ubicacion_no_api',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_update_ubicacion_no_api',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
 
   catalogo_prov_autorizados():Observable<any>{
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_autorizados',null)
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_autorizados',null)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   catalogo_prov_no_autorizados():Observable<any>{
-    return this._httpClient.post(this.url+'egresos_catalogos_catalogo_prov_no_autorizados',null)
+    return this.httpClient.post(this.url+'egresos_catalogos_catalogo_prov_no_autorizados',null)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   solicitarValidateProveedor(token_proveedor:any):Observable<any>{
     let data = {"token_proveedor":token_proveedor};
-    return this._httpClient.post(this.url+'egresos_catalogos_solicitar_validacion_proveedores',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_solicitar_validacion_proveedores',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   validarProveedor(token_proveedor:any):Observable<any>{
     let data = {"token_proveedor":token_proveedor};
-    return this._httpClient.post(this.url+'egresos_catalogos_validacion_proceso_proveedores',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_validacion_proceso_proveedores',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   provNotVincUser():Observable<any>{
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_prov_not_vinc_user',null)
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_prov_not_vinc_user',null)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   proveedorVincularExistenteUser(soli_vinculo_token:any,token_proveedor:any):Observable<any>{
     let data = {"soli_vinculo_token":soli_vinculo_token,"token_proveedor":token_proveedor};
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_prov_vincular_existente_usuario',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_prov_vincular_existente_usuario',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -482,7 +482,7 @@ export class ProveedoresService {
       "access_code":access_code,
       "password_code":password_code
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_prov_vincular_nuevo_usuario',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_prov_vincular_nuevo_usuario',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -492,7 +492,7 @@ export class ProveedoresService {
       "rfc_generico":rfc_generico,
       "rfc_prov":rfc_prov
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_actualizarfcproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_actualizarfcproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -501,7 +501,7 @@ export class ProveedoresService {
       "token_proveedor":token_proveedor,
       "tax_id_prov":tax_id_prov
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_actualizaidtaxproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_actualizaidtaxproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -526,7 +526,7 @@ export class ProveedoresService {
       "sitWebPersonales":sitWebPersonales
     };
 
-    return this._httpClient.post(this.url+'egresos_catalogos_actualizageneralespfproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_actualizageneralespfproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -547,25 +547,25 @@ export class ProveedoresService {
       "sitWebPersonales":sitWebPersonales
     };
 
-    return this._httpClient.post(this.url+'egresos_catalogos_actualizageneralespmproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_actualizageneralespmproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   actualizaRedes(token_proveedor:any,redes_sociales:any):Observable<any>{
     let data = {"token_proveedor":token_proveedor,"redes_sociales":redes_sociales};
-    return this._httpClient.post(this.url+'egresos_catalogos_actualizaredesproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_actualizaredesproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   deletePersonalProv(token_proveedor:any,token_personal:any):Observable<any>{
     let data = {"token_proveedor":token_proveedor,"token_personal":token_personal};
-    return this._httpClient.post(this.url+'egresos_catalogos_eliminapersonalproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_eliminapersonalproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   nuevoPersonalProv(token_proveedor:any,arrayContactoPersonalProvv_reg:any):Observable<any>{
     let data = {"token_proveedor":token_proveedor,"list_contacto":arrayContactoPersonalProvv_reg};
-    return this._httpClient.post(this.url+'egresos_catalogos_ingresapersonalproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_ingresapersonalproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -587,7 +587,7 @@ export class ProveedoresService {
       "personal_cont_area":personal_cont_area,
       "personal_cont_cargo":personal_cont_cargo
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_actualizapersonalgeneralesproveedor',data).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_actualizapersonalgeneralesproveedor',data).pipe(
       catchError(this.handlerError)
     ); // enviar las peticiones ajax
   }
@@ -608,7 +608,7 @@ export class ProveedoresService {
       "personal_telefono":personal_telefono,
       "personal_extension":personal_extension
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_agregapersonaltelefonoproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_agregapersonaltelefonoproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -630,7 +630,7 @@ export class ProveedoresService {
       "personal_telefono":personal_telefono,
       "personal_extension":personal_extension
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_actualizapersonaltelefonoproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_actualizapersonaltelefonoproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -640,7 +640,7 @@ export class ProveedoresService {
       "token_personal":token_personal,
       "token_telefono":token_telefono
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_eliminapersonaltelefonoproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_eliminapersonaltelefonoproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -650,7 +650,7 @@ export class ProveedoresService {
       "token_personal":token_personal,
       "token_telefono":token_telefono
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_restartpersonaltelefonoproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_restartpersonaltelefonoproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -660,7 +660,7 @@ export class ProveedoresService {
       "token_personal":token_personal,
       "token_telefono":token_telefono
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_eliminapermpersonaltelefonoproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_eliminapermpersonaltelefonoproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -670,7 +670,7 @@ export class ProveedoresService {
       "token_personal":token_personal,
       "personal_correo":personal_correo
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_agregapersonalemailproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_agregapersonalemailproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -681,7 +681,7 @@ export class ProveedoresService {
       "token_correo":token_correo,
       "personal_correo":personal_correo
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_actualizapersonalemailproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_actualizapersonalemailproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -691,7 +691,7 @@ export class ProveedoresService {
       "token_personal":token_personal,
       "token_correo":token_correo
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_eliminapersonalemailproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_eliminapersonalemailproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -701,7 +701,7 @@ export class ProveedoresService {
       "token_personal":token_personal,
       "token_correo":token_correo
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_restartpersonalemailproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_restartpersonalemailproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -711,7 +711,7 @@ export class ProveedoresService {
       "token_personal":token_personal,
       "token_correo":token_correo
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_eliminapermpersonalemailproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_eliminapermpersonalemailproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -720,7 +720,7 @@ export class ProveedoresService {
       "token_proveedor":token_proveedor,
       "token_personal":token_personal
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_eliminapersonalproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_eliminapersonalproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -729,7 +729,7 @@ export class ProveedoresService {
       "token_proveedor":token_proveedor,
       "token_personal":token_personal
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_restartpersonalproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_restartpersonalproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -738,7 +738,7 @@ export class ProveedoresService {
       "token_proveedor":token_proveedor,
       "token_personal":token_personal
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_deletepermanentepersonalproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_deletepermanentepersonalproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -747,7 +747,7 @@ export class ProveedoresService {
     formData.append('token_cat_proveedores',token_proveedor);
     formData.append('imagenAltaPdfFiscal',imagenAltaPdfFiscal,imagenAltaPdfFiscal.name);
     console.log(formData);
-    return this._httpClient.post(this.url+'egresos_catalogos_updatecontanciafiscalsitload',formData).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_updatecontanciafiscalsitload',formData).pipe(
       catchError(this.handlerError)
     );
   }
@@ -757,7 +757,7 @@ export class ProveedoresService {
       "token_cat_proveedores":token_proveedor,
       "base64AltaPdfFiscal":base64AltaPdfFiscal
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_updatecontanciafiscalsitbase64',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_updatecontanciafiscalsitbase64',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -766,7 +766,7 @@ export class ProveedoresService {
     formData.append('token_cat_proveedores',token_proveedor);
     formData.append('imagenAltaPdfCumplimientoObFiscales',imagenAltaPdfCumplimientoObFiscales,imagenAltaPdfCumplimientoObFiscales.name);
     console.log(formData);
-    return this._httpClient.post(this.url+'egresos_catalogos_updatecumplimientoload',formData).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_updatecumplimientoload',formData).pipe(
       catchError(this.handlerError)
     );
   }
@@ -776,7 +776,7 @@ export class ProveedoresService {
       "token_cat_proveedores":token_proveedor,
       "base64AltaPdfCumplimientoObFiscales":base64AltaPdfCumplimientoObFiscales
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_updatecumplimientobase64',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_updatecumplimientobase64',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -785,7 +785,7 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"creditos":creditos,"decideaceptcredito":decideaceptcredito});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_updatecreditosproveedor',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_updatecreditosproveedor',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     ); // enviar las peticiones ajax
   }
@@ -795,7 +795,7 @@ export class ProveedoresService {
       "token_cat_proveedores":token_cat_proveedores,
       "formaPago":formaPago
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_updateformapagoproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_updateformapagoproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -808,7 +808,7 @@ export class ProveedoresService {
     }
     formData.append('base64AltaPdfEstCuenta',base64AltaPdfEstCuenta);
     console.log(formData);
-    return this._httpClient.post(this.url+'egresos_catalogos_updatefpagoproveedorestcuenta',formData).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_updatefpagoproveedorestcuenta',formData).pipe(
       catchError(this.handlerError)
     );
   }
@@ -818,7 +818,7 @@ export class ProveedoresService {
       "token_cat_proveedores":token_cat_proveedores,
       "formaPago":formaPago
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_updateclabeinterbpagoproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_updateclabeinterbpagoproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -828,7 +828,7 @@ export class ProveedoresService {
       "arrayubicacionNacionalProvv_reg":arrayubicacionNacionalProvv_reg});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_registranuevaubicacionnacionalproveedor',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_registranuevaubicacionnacionalproveedor',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     ); // enviar las peticiones ajax
   }
@@ -843,7 +843,7 @@ export class ProveedoresService {
       "pais":pais,
       "arrayubicacionExtranjeroProvv_reg":arrayubicacionExtranjeroProvv_reg
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_registranuevaubicacionextranjeroproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_registranuevaubicacionextranjeroproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -852,7 +852,7 @@ export class ProveedoresService {
       "token_cat_proveedores":token_cat_proveedores,
       "token_direccion":token_direccion
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_deleteubicacionproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_deleteubicacionproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -861,7 +861,7 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_proveedores":token_cat_proveedores,"dirUbicacion":dirUbicacion});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_updateubicacionnacionalproveedor',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_updateubicacionnacionalproveedor',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     ); // enviar las peticiones ajax
   }
@@ -871,7 +871,7 @@ export class ProveedoresService {
       "token_cat_proveedores":token_cat_proveedores,
       "dirUbicacion":dirUbicacion
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_updateubicacionextranjeroproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_updateubicacionextranjeroproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -880,7 +880,7 @@ export class ProveedoresService {
       "token_cat_proveedores":token_cat_proveedores,
       "token_direccion":token_direccion
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_restaurarubicacionproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_restaurarubicacionproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -889,30 +889,30 @@ export class ProveedoresService {
       "token_cat_proveedores":token_cat_proveedores,
       "token_direccion":token_direccion
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_deletepermubicacionproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_deletepermubicacionproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   provEliminados():Observable<any>{
-    return this._httpClient.post(this.url+'egresos_catalogos_catalogoprovdel',null)
+    return this.httpClient.post(this.url+'egresos_catalogos_catalogoprovdel',null)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   movetorecycleprov(token_proveedor:any):Observable<any>{
     let data = {"token_cat_proveedores":token_proveedor};
-    return this._httpClient.post(this.url+'egresos_catalogos_deleteproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_deleteproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   reviveProveedor(token_proveedor:any):Observable<any>{
     let data = {"token_cat_proveedores":token_proveedor};
-    return this._httpClient.post(this.url+'egresos_catalogos_restaurarproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_restaurarproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   remataProveedor(token_proveedor:any):Observable<any>{
     let data = {"token_cat_proveedores":token_proveedor};
-    return this._httpClient.post(this.url+'egresos_catalogos_deletepermproveedor',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_deletepermproveedor',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
@@ -925,13 +925,13 @@ export class ProveedoresService {
       "id_tax":id_tax,
       "nombre":nombre
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_one',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_one',data)
     .pipe(catchError(this.handlerError));
   }
 
   verificaExistProveedorByRFC(prov_rfc:any):Observable<any>{
     let data = {"prov_rfc":prov_rfc};
-    return this._httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_rfc',data).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_rfc',data).pipe(
       catchError(this.handlerError)
     );
   }
@@ -941,7 +941,7 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"proveedorrfc":proveedorrfc});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_egresos_busquedaextproveedor',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_egresos_busquedaextproveedor',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -951,7 +951,7 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"rfcPaterno":rfcPaterno,"rfcMaterno":rfcMaterno,"rfcNombre":rfcNombre});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_egresos_busquedapfextproveedor',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_egresos_busquedapfextproveedor',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
@@ -1062,7 +1062,7 @@ export class ProveedoresService {
       //"tkn_cod_postal":tkn_cod_postal
     }));
     console.log(formData);
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedor_solicitud_registro_compras',formData).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedor_solicitud_registro_compras',formData).pipe(
       catchError(this.handlerError)
     );
   }
@@ -1169,7 +1169,7 @@ export class ProveedoresService {
       "arrayubicacionNacionalProvv_reg":arrayubicacionNacionalProvv_reg,
     }));
     console.log(formData);
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedor_solicitud_registro',formData).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedor_solicitud_registro',formData).pipe(
       catchError(this.handlerError)
     );
   }
@@ -1215,7 +1215,7 @@ export class ProveedoresService {
       "dipomex_cod_postal_colonia_vinculada":data_dipomex_cod_postal_colonia_vinculada,
       "listnewdireccionNac":data_listnewdireccionNac
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedor_registro_modulos_externos',data).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedor_registro_modulos_externos',data).pipe(
       catchError(this.handlerError)
     );
   }
@@ -1335,28 +1335,35 @@ export class ProveedoresService {
 
     console.log(data_name_prov)
     console.log(formData);
-    return this._httpClient.post(this.url+'egresos_catalogos_egresos_registraproveedor',formData).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_egresos_registraproveedor',formData).pipe(
       catchError(this.handlerError)
     );
   }
 
   listarAnticiposProvSolicitudes(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_solicitudes',data).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_solicitudes',data).pipe(
       catchError(this.handlerError)
     );
   }
 
   listarAnticiposProvCatalogoGeneral(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_catalogo',data).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_catalogo',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
+  listarAnticiposAutorizadosProvCatalogo(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
+    let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_autorizados',data).pipe(
       catchError(this.handlerError)
     );
   }
 
   listarAnticiposProveedor(token_cat_proveedores:any):Observable<any>{
     let data = {"token_cat_proveedores":token_cat_proveedores};
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_by_prov',data).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_by_prov',data).pipe(
       catchError(this.handlerError)
     );
   }
@@ -1401,7 +1408,7 @@ export class ProveedoresService {
       formDataAnticipo.append("evidencias_anticipo[]", evidencias_anticipo[i]);
     }
     //let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_autorizar',formDataAnticipo).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_autorizar',formDataAnticipo).pipe(
       catchError(this.handlerError)
     );
   }
@@ -1411,21 +1418,28 @@ export class ProveedoresService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),anticipo_uuid:anticipo_uuid,comentarios:comentarios_por_soli});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_rechazar',parametros, {headers: headers}).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_rechazar',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
   }
 
   desgloseAnticipo(anticipo_uuid:any):Observable<any>{
     let data = {"anticipo_uuid":anticipo_uuid};
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_catalogo',data).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_catalogo',data).pipe(
       catchError(this.handlerError)
     );
   }
 
+  anticipoSolicitarCancelacion(anticipo_uuid:any,contabilizacion:any,observaciones:any):Observable<any>{
+    let data = {"anticipo_uuid":anticipo_uuid,"solicitud_fecha_contabilizacion":contabilizacion,"solicitud_observaciones":observaciones};
+    console.log(data);
+    return this.httpClient.post(this.url+'finanzas_orden_pago_solicitar_cancelacion_anticipo',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   listarAnticiposDisponiblesProveedor(token_cat_proveedores:any):Observable<any>{
     let data = {"token_cat_proveedores":token_cat_proveedores};
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_disponibles',data).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_disponibles',data).pipe(
       catchError(this.handlerError)
     );
   }
@@ -1441,20 +1455,20 @@ export class ProveedoresService {
       "cantidad_anticipo":cantidad_anticipo,
       "observaciones":observaciones
     };
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_registro',data).pipe(
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_registro',data).pipe(
       catchError(this.handlerError)
     );
   }
 
   listarSaldosProveedor(token_cat_proveedores:any):Observable<any>{
     let data = {"token_cat_proveedores":token_cat_proveedores};
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_saldos_catalogo',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_saldos_catalogo',data)
     .pipe(catchError(this.handlerError));
   }
 
   listarSaldosDisponiblesProveedor(token_cat_proveedores:any):Observable<any>{
     let data = {"token_cat_proveedores":token_cat_proveedores};
-    return this._httpClient.post(this.url+'egresos_catalogos_proveedores_saldos_disponible',data)
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_saldos_disponible',data)
     .pipe(catchError(this.handlerError));
   }
 
