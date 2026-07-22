@@ -5,7 +5,7 @@
 </div>
 
 <p-table #antListCatGral [value]="anticipos_cat_autorizados" showGridlines [resizableColumns]="true" [paginator]="true"
-  [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="[search_anticipos_list]">
+  [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="search_anticipos_list">
   <ng-template #caption>
     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
       <a class="btn btn_extend" [ngClass]="indicadorAnticiposAutorizados == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_anticipos_catalogo_autorizados('hoy');">
@@ -46,7 +46,7 @@
   <ng-template #header>
     <tr>
       <th rowspan="2" class="ultimo"></th>
-      <th pResizableColumn rowspan="2" pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
+      <th pResizableColumn rowspan="2" pSortableColumn="anticipo_folio">folio&nbsp;<p-sortIcon field="anticipo_folio" /></th>
       <th colspan="3">{{'prov' | translate}}</th>
       <th pResizableColumn rowspan="2" pSortableColumn="anticipo_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="anticipo_fecha_contabilizacion" /></th>
       <th pResizableColumn rowspan="2" pSortableColumn="anticipo_forma_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="anticipo_forma_pago" /></th>
@@ -99,7 +99,7 @@
       </td>
 
       <td class="ultimo">
-        @if (ant.op_cancel) {
+        @if (ant.anticipo_cancelado) {
           <a class="btn btn_extend bg-gray-700" disabled aria-disabled="true">
             <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Anticipo cancelado
           </a>
@@ -109,9 +109,9 @@
           </a>
         }
       </td>
-      <td>{{ant.pago_orden_cancel_fecha_cont}}</td>
-      <td>{{ant.pago_orden_cancel_user}}</td>
-      <td>{{ant.pago_orden_cancel_comentarios}}</td>
+      <td>{{ant.anticipo_cancel_fecha_cont}}</td>
+      <td>{{ant.anticipo_cancel_user}}</td>
+      <td>{{ant.anticipo_cancel_comentarios}}</td>
     </tr>
   </ng-template>
   <ng-template pTemplate="emptymessage">

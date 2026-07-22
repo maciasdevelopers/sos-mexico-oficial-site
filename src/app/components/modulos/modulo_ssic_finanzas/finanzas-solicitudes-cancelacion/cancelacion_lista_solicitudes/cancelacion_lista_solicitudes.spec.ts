@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FinanzasSolicitudesDeCancelacion } from './finanzas-solicitudes-cancelacion';
+import { FinanzasSolicitudesDeCancelacion } from './cancelacion_lista_solicitudes';
 
 describe('FinanzasSolicitudesDeCancelacion', () => {
   let component: FinanzasSolicitudesDeCancelacion;

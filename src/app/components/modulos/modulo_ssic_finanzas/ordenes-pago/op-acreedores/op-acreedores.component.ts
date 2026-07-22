@@ -154,7 +154,7 @@ export class OpAcreedoresComponent implements OnInit {
   }
 
   getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+    this.relInterna.mensajeOrdPagoSeccionModule$.subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_op_acreedores") {
           console.log(mensaje);

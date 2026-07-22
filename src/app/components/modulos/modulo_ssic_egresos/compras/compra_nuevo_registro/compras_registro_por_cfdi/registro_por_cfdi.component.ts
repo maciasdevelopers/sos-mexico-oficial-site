@@ -865,7 +865,6 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       var list_traslados: any = [];
       var total_traslados = 0;
 
-
       const impuestos = cChild.children().find((n: any) => n.name() === "cfdi:Impuestos");
       if (impuestos) {
         impuestos.children().forEach((tipo: any) => {
@@ -884,14 +883,23 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
               impuesto_relacion_nombre: "",
             };
             if (tipo.name() === "cfdi:Retenciones") {
+              console.log("retenciones item");
               list_retenciones.push(row_imp);
-              total_retenciones += row_imp.Importe;
+              total_retenciones += parseFloat(row_imp.Importe);
             } else {
               list_traslados.push(row_imp);
-              if (row_imp.TipoFactor !== "Exento") total_traslados += row_imp.Importe;
+              if (row_imp.TipoFactor !== "Exento") total_traslados += parseFloat(row_imp.Importe);
             }
             list_impuestos.push(row_imp);
           });
+        });
+      }
+
+      console.log("total_retenciones: "+total_retenciones )
+      if (total_retenciones == 0) {
+        console.log("retenciones data importes");
+        list_retenciones.forEach((calc_reten:any) => {
+          total_retenciones += calc_reten.Importe;
         });
       }
 

@@ -286,7 +286,6 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
-                //this.lista_ordenes_pago_general();
                 this.relInterna.mensajeOrdAuthChange("orden_modificada_main_auth");
                 this.recarga_orden_pago(pago_ord_item);
                 Swal.fire({
@@ -340,7 +339,6 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
-              //this.lista_ordenes_pago_general();
               this.recarga_orden_pago(pago_ord_item);
               this.relInterna.mensajeOrdAuthChange("orden_modificada_main_auth");
               Swal.fire({
@@ -451,7 +449,6 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
   get validaRegistroCancelacionPago():Boolean{
     const OKFechaCont = this.cancelacion_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_fecha_contabilizacion);
     const OKObservaciones = this.cancelacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_observaciones);
-
     return this.cancelacion_orden_pago_token != '' && OKFechaCont && OKObservaciones;
   }
 
@@ -483,6 +480,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
               this.orden_pago_window_cancelacion = false;
               this.limpia_form_cancelacion();
               this.lista_ordenes_pago_general();
+              this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
             }
             if (response.status == 'error') {
               Swal.fire({

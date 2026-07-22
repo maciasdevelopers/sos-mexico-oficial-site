@@ -69,9 +69,9 @@ export class EgresosSolicitudesDeCancelacion implements OnInit, OnDestroy {
   }
 
   getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+    this.relInterna.mensajeSoliCancelEEGR$.subscribe(
       (mensaje: any) => {
-        if (mensaje == "seccion_op_soli_cancelacion") {
+        if (mensaje == "seccion_eegr_soli_cancelacion") {
           console.log(mensaje);
           if (this.list_cancel_soli.length === 0) this.ver_solicitudes_cancelacion('hoy');
         }

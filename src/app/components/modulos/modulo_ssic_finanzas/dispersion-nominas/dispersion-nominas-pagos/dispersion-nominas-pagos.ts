@@ -89,7 +89,7 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
   }
 
   getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
+    this.relInterna.mensajeOrdDisperSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_orden_disper_pagos_done") {
           console.log(mensaje);
@@ -251,6 +251,7 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
                 this.pago_window_cancelacion = false;
                 this.limpia_form_cancelacion();
                 this.ver_nomina_pagos_realizados();
+                this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
               }
               if (response.status == 'error') {
                 this.pago_desglose_ver = false;

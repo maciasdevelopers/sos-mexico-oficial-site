@@ -92,7 +92,7 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
   }
 
   getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
+    this.relInterna.mensajeOrdDisperSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_orden_disper_liberadas") {
           console.log(mensaje);

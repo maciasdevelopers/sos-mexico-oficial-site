@@ -43,7 +43,7 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 	//reportes
 		import { EstadoMovimientosFinancierosComponent } from "./reportes/estado-movimientos-financieros/estado-movimientos-financieros.component";
 	//cancelaciones
-		import { FinanzasSolicitudesDeCancelacion } from "./finanzas-solicitudes-cancelacion/finanzas-solicitudes-cancelacion";
+		import { FinanzasSolicitudesDeCancelacion } from "./finanzas-solicitudes-cancelacion/cancelacion_lista_solicitudes/cancelacion_lista_solicitudes";
 import { pagosGuard } from "../../../seguridad_escudo/pagos-guard";
 
 

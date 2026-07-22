@@ -60,9 +60,15 @@ export class ComunicacionInternaService {
   mensajeInsertEstablecimiento$ = this.respuestaInsertEstablecimiento.asObservable();
 
   //sector finanzas
+  //ordenes de dispersión de nómina
+  private respuestaOrdDisperSeccionModule = new Subject<string>();
+  mensajeOrdDisperSeccionModule$ = this.respuestaOrdDisperSeccionModule.asObservable();
+  //solicitudes de cancelación
+  private respuestaFNZSSoliCancelacion = new Subject<string>();
+  mensajeFNZSSoliCancelacion$ = this.respuestaFNZSSoliCancelacion.asObservable();
   //ordenes de pago
-  private respuestaOrdSeccionModule = new Subject<string>();
-  mensajeOrdSeccionModule$ = this.respuestaOrdSeccionModule.asObservable();
+  private respuestaOrdPagoSeccionModule = new Subject<string>();
+  mensajeOrdPagoSeccionModule$ = this.respuestaOrdPagoSeccionModule.asObservable();
 
   private respuestaOrdAuthChange = new Subject<string>();
   mensajeOrdAuthChange$ = this.respuestaOrdAuthChange.asObservable();
@@ -108,6 +114,8 @@ export class ComunicacionInternaService {
   mensajeAnticipoDeudorInsert$ = this.respuestaAnticipoDeudorInsert.asObservable();
 
   //sector egresos
+  private respuestaSoliCancelEEGR = new Subject<string>();
+  mensajeSoliCancelEEGR$ = this.respuestaSoliCancelEEGR.asObservable();
   //logistica
   private respuestaLogisticaRegistro = new Subject<string>();
   mensajeLogisticaRegistro$ = this.respuestaLogisticaRegistro.asObservable();
@@ -164,6 +172,8 @@ export class ComunicacionInternaService {
   private respuestaEgresosComisionDeshabilitada = new Subject<string>();
   mensajeEgresosComisionDeshabilitada$ = this.respuestaEgresosComisionDeshabilitada.asObservable();
   //valor humano
+  private respuestaSoliCancelVHUM = new Subject<string>();
+  mensajeSoliCancelVHUM$ = this.respuestaSoliCancelVHUM.asObservable();
   private respuestaVHTrabajoCentroRegistro = new Subject<string>();
   mensajeVHTrabajoCentroRegistro$ = this.respuestaVHTrabajoCentroRegistro.asObservable();
   private respuestaVHTrabajadorRegistro = new Subject<string>();
@@ -263,9 +273,19 @@ export class ComunicacionInternaService {
 
 
   //sector finanzas
+  //ordenes de dispersión de nómina
+    mensajeOrdDisperSeccionModule(mensaje: any) {
+      this.respuestaOrdDisperSeccionModule.next(mensaje);
+    }
+
   //ordenes de pago
-    mensajeOrdSeccionModule(mensaje: any) {
-      this.respuestaOrdSeccionModule.next(mensaje);
+    mensajeFNZSSoliCancelacion(mensaje: any) {
+      this.respuestaFNZSSoliCancelacion.next(mensaje);
+    }
+    
+  //ordenes de pago
+    mensajeOrdPagoSeccionModule(mensaje: any) {
+      this.respuestaOrdPagoSeccionModule.next(mensaje);
     }
 
     mensajeOrdAuthChange(mensaje: any) {
@@ -330,6 +350,10 @@ export class ComunicacionInternaService {
   //mensajeAnticipoDeudorInsert$ = this.respuestaAnticipoDeudorInsert.asObservable();
 
   //sector egresos
+  mensajeSoliCancelEEGR(mensaje: any) {
+    this.respuestaSoliCancelEEGR.next(mensaje);
+  }
+
   mensajeLogisticaRegistro(mensaje: any) {
     this.respuestaLogisticaRegistro.next(mensaje);
     //private respuestaLogisticaRegistro = new Subject<string>();
@@ -418,7 +442,12 @@ export class ComunicacionInternaService {
   mensajeEgresosComisionDeshabilitada(mensaje: any) {
     this.respuestaEgresosComisionDeshabilitada.next(mensaje);
   }
+
   //valor humano
+  mensajeSoliCancelVHUM(mensaje: any) {
+    this.respuestaSoliCancelVHUM.next(mensaje);
+  }
+
   mensajeTrabajoCentroRegistro(mensaje: any) {
     this.respuestaVHTrabajoCentroRegistro.next(mensaje);
     //private respuestaVHTrabajoCentroRegistro = new Subject<string>();

@@ -108,15 +108,13 @@ export class ListaOrdenesPagoComponent implements OnInit, AfterViewInit {
   cambioDeSeccion(tabIndex: string | number){
     const index_tabla = tabIndex.toString();
     switch (index_tabla) {
-      //case '0': this.relInterna.mensajeOrdSeccionModule('seccion_op_general'); break;
-      case '1': this.relInterna.mensajeOrdSeccionModule('seccion_op_pendientes'); break;
-      case '2': this.relInterna.mensajeOrdSeccionModule('seccion_op_liberadas'); break;
-      case '3': this.relInterna.mensajeOrdSeccionModule('seccion_op_concluidas'); break;
-      case '4': this.relInterna.mensajeOrdSeccionModule('seccion_op_pagos_done'); break;
-      case '5': this.relInterna.mensajeOrdSeccionModule('seccion_op_acreedores'); break;
-      case '6': this.relInterna.mensajeOrdSeccionModule('seccion_op_deudores'); break;
-      case '7': this.relInterna.mensajeOrdSeccionModule('seccion_op_soli_cancelacion'); break;
-      case '8': this.relInterna.mensajeOrdSeccionModule('seccion_op_anticipos'); break;
+      case '1': this.relInterna.mensajeOrdPagoSeccionModule('seccion_op_pendientes'); break;
+      case '2': this.relInterna.mensajeOrdPagoSeccionModule('seccion_op_liberadas'); break;
+      case '3': this.relInterna.mensajeOrdPagoSeccionModule('seccion_op_concluidas'); break;
+      case '4': this.relInterna.mensajeOrdPagoSeccionModule('seccion_op_pagos_done'); break;
+      case '5': this.relInterna.mensajeOrdPagoSeccionModule('seccion_op_acreedores'); break;
+      case '6': this.relInterna.mensajeOrdPagoSeccionModule('seccion_op_deudores'); break;
+      case '7': this.relInterna.mensajeOrdPagoSeccionModule('seccion_op_anticipos'); break;
       default:
         break;
     }

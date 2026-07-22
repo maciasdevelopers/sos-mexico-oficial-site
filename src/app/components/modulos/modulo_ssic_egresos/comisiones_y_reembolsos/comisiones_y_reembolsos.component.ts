@@ -62,7 +62,6 @@ export class ComisionesYReembolsosComponent implements OnInit {
   cambioDeSeccion(tabIndex: string | number){
     const index_tabla = tabIndex.toString();
     switch (index_tabla) {
-      //case '0': this.relInterna.mensajeOrdSeccionModule('seccion_op_general'); break;
       case '1': this.relInterna.mensajeComiReemSeccionModule('seccion_comi_reem_autorizados'); break;
       case '2': this.relInterna.mensajeComiReemSeccionModule('seccion_comi_lista_general'); break;
       case '3': this.relInterna.mensajeComiReemSeccionModule('seccion_comi_no_concluidas'); break;

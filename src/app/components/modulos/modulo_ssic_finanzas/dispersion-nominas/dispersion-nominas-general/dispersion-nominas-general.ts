@@ -367,6 +367,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
               this.orden_dispers_efectivo_window_cancelacion = false;
               this.limpia_form_cancelacion_efectivo();
               this.lista_gral_dispersion();
+              this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -446,6 +447,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
               this.orden_dispers_especie_window_cancelacion = false;
               this.limpia_form_cancelacion_especie();
               this.lista_gral_dispersion();
+              this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
             }
             if (response.status == 'error') {
               Swal.fire({

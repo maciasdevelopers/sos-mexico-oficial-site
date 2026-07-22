@@ -92,8 +92,7 @@ import { OpCatalogoGeneral } from './ordenes-pago/op-catalogo-general/op-catalog
 import { OpCatalogoPendientes } from './ordenes-pago/op-catalogo-pendientes/op-catalogo-pendientes';
 import { OpCatalogoConcluidas } from './ordenes-pago/op-catalogo-concluidas/op-catalogo-concluidas';
 import { OpPagosCatalogoGeneral } from './ordenes-pago/op-pagos-catalogo-general/op-pagos-catalogo-general';
-import { FinanzasSolicitudesDeCancelacion } from './finanzas-solicitudes-cancelacion/finanzas-solicitudes-cancelacion';
-import { OpSolicitudesAnticipo } from './ordenes-pago/op-solicitudes-anticipo/op-solicitudes-anticipo';
+import { FinanzasSolicitudesDeCancelacion } from './finanzas-solicitudes-cancelacion/cancelacion_lista_solicitudes/cancelacion_lista_solicitudes';
 import { OpGraficaGeneral } from './ordenes-pago/op-grafica-general/op-grafica-general';
 import { OpDetalleFacturaInformative } from './ordenes-pago/op-detalle-factura-informative/op-detalle-factura-informative';
 import { EstadoMovimientosFinancierosCajasComponent } from './reportes/estado-movimientos-financieros/estado-movimientos-financieros-cajas-component/estado-movimientos-financieros-cajas-component';
@@ -113,6 +112,14 @@ import { DispersionNominasTrabajadores } from './dispersion-nominas/dispersion-n
 import { PagoNominaEfectivoComponent } from './procesos_pagar/pago-nomina-efectivo-component/pago-nomina-efectivo-component';
 import { PagoNominaEspecieComponent } from './procesos_pagar/pago-nomina-especie-component/pago-nomina-especie-component';
 import { PagoOrdenGeneralComponent } from './procesos_pagar/pago-orden-general-component/pago-orden-general-component';
+import { SoliCancelacionPago } from './finanzas-solicitudes-cancelacion/soli-cancelacion-pago/soli-cancelacion-pago';
+import { SoliCancelacionOrdenDePago } from './finanzas-solicitudes-cancelacion/soli-cancelacion-orden-de-pago/soli-cancelacion-orden-de-pago';
+import { SoliCancelacionReembolsos } from './finanzas-solicitudes-cancelacion/soli-cancelacion-reembolsos/soli-cancelacion-reembolsos';
+import { SoliCancelacionMovCpropias } from './finanzas-solicitudes-cancelacion/soli-cancelacion-mov-cpropias/soli-cancelacion-mov-cpropias';
+import { SoliCancelacionGralNomina } from './finanzas-solicitudes-cancelacion/soli-cancelacion-gral-nomina/soli-cancelacion-gral-nomina';
+import { SoliCancelacionNominaEfectivo } from './finanzas-solicitudes-cancelacion/soli-cancelacion-nomina-efectivo/soli-cancelacion-nomina-efectivo';
+import { SoliCancelacionNominaEspecie } from './finanzas-solicitudes-cancelacion/soli-cancelacion-nomina-especie/soli-cancelacion-nomina-especie';
+import { SoliCancelacionAnticipos } from './finanzas-solicitudes-cancelacion/soli-cancelacion-anticipos/soli-cancelacion-anticipos';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -163,7 +170,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     OpCatalogoConcluidas,
     OpPagosCatalogoGeneral,
     FinanzasSolicitudesDeCancelacion,
-    OpSolicitudesAnticipo,
     OpGraficaGeneral,
     OpDetalleFacturaInformative,
     EstadoMovimientosFinancierosCajasComponent,
@@ -182,6 +188,14 @@ export function HttpLoaderFactory(http: HttpClient) {
     PagoNominaEfectivoComponent,
     PagoNominaEspecieComponent,
     PagoOrdenGeneralComponent,
+    SoliCancelacionPago,
+    SoliCancelacionOrdenDePago,
+    SoliCancelacionReembolsos,
+    SoliCancelacionMovCpropias,
+    SoliCancelacionGralNomina,
+    SoliCancelacionNominaEfectivo,
+    SoliCancelacionNominaEspecie,
+    SoliCancelacionAnticipos,
   ],
   imports: [
     //BrowserModule,

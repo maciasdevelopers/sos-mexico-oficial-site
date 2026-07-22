@@ -690,7 +690,7 @@ export class OrdenPagoService {
     );
   }
 
-  listando_soli_cancelacion_mov_acreedor(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
+  listando_solicitudes_cancelacion(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
     const link = this.url + 'finanzas_orden_pago_solicitudes_de_cancelacion';
     const cacheKlave = link+'|'+data;
@@ -709,6 +709,13 @@ export class OrdenPagoService {
     );
     this.cache.set(cacheKlave,peticion$);
     return peticion$;
+  }
+
+  actualiza_solicitud_de_cancelacion(cancel_soli_token:string) :Observable<any>{
+    let data = {"cancel_soli_token":cancel_soli_token};
+    console.log(data);
+    return this.httpClient.post(this.url+'finanzas_orden_pago_actualiza_solicitud_de_cancelacion',data)
+    .pipe(catchError(this.handlerError));
   }
 
   solicitud_cancelacion_pago(token_cancel_solip:string,token_pagos:string):Observable<any>{
@@ -780,6 +787,22 @@ export class OrdenPagoService {
       "observaciones":observaciones
     };
     return this.httpClient.post(this.url+'finanzas_orden_pago_confirmar_cancelacion_mcp',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
+  solicitud_cancelacion_anticipo(token_cancel_soliant:string,anticipo_uuid:string):Observable<any>{
+    let data = {"token_cancel_soliant":token_cancel_soliant,"anticipo_uuid":anticipo_uuid};
+    console.log(data);
+    return this.httpClient.post(this.url+'finanzas_orden_pago_solicitud_cancelacion_anticipo',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  confirma_cancelacion_anticipo(token_cancel_soliant:string,fecha_contabilizacion:string,comentarios_confirma_cancelacion:string):Observable<any>{
+    let json = JSON.stringify({"token_cancel_soliant":token_cancel_soliant,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
+    console.log(json);
+    let data = {"token_cancel_soliant":token_cancel_soliant,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
+    return this.httpClient.post(this.url+'finanzas_orden_pago_confirmar_cancelacion_anticipo',data).pipe(
       catchError(this.handlerError)
     );
   }

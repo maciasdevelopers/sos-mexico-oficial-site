@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { OpSolicitudesAnticipo } from './op-solicitudes-anticipo';
+import { SoliCancelacionPago } from './soli-cancelacion-pago';
 
-describe('OpSolicitudesAnticipo', () => {
-  let component: OpSolicitudesAnticipo;
-  let fixture: ComponentFixture<OpSolicitudesAnticipo>;
+describe('SoliCancelacionPago', () => {
+  let component: SoliCancelacionPago;
+  let fixture: ComponentFixture<SoliCancelacionPago>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [OpSolicitudesAnticipo]
+      declarations: [SoliCancelacionPago]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(OpSolicitudesAnticipo);
+    fixture = TestBed.createComponent(SoliCancelacionPago);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -87,9 +87,9 @@ export class VHumanoSolicitudesCancelacion implements OnInit, OnDestroy {
   }
 
   getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+    this.relInterna.mensajeSoliCancelVHUM$.subscribe(
       (mensaje: any) => {
-        if (mensaje == "seccion_op_soli_cancelacion") {
+        if (mensaje == "seccion_vhum_soli_cancelacion") {
           console.log(mensaje);
           if (this.list_cancel_soli.length === 0) this.ver_solicitudes_cancelacion('hoy');
         }

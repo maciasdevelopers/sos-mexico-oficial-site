@@ -76,7 +76,7 @@ export class DispersionNominasTrabajadores {
   }
 
   getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+    this.relInterna.mensajeOrdDisperSeccionModule$.subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_orden_disper_trabajadores") {
           console.log(mensaje);

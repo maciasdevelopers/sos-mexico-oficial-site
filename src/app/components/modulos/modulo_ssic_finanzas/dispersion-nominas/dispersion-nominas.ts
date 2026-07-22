@@ -82,11 +82,11 @@ export class DispersionNominasComponent implements OnInit {
   cambioDeSeccion(tabIndex: string | number){
     const index_tabla = tabIndex.toString();
     switch (index_tabla) {
-      case '1': this.relInterna.mensajeOrdSeccionModule('seccion_orden_disper_pendientes'); break;
-      case '2': this.relInterna.mensajeOrdSeccionModule('seccion_orden_disper_liberadas'); break;
-      case '3': this.relInterna.mensajeOrdSeccionModule('seccion_orden_disper_concluidas'); break;
-      case '4': this.relInterna.mensajeOrdSeccionModule('seccion_orden_disper_pagos_done'); break;
-      case '5': this.relInterna.mensajeOrdSeccionModule('seccion_orden_disper_trabajadores'); break;
+      case '1': this.relInterna.mensajeOrdDisperSeccionModule('seccion_orden_disper_pendientes'); break;
+      case '2': this.relInterna.mensajeOrdDisperSeccionModule('seccion_orden_disper_liberadas'); break;
+      case '3': this.relInterna.mensajeOrdDisperSeccionModule('seccion_orden_disper_concluidas'); break;
+      case '4': this.relInterna.mensajeOrdDisperSeccionModule('seccion_orden_disper_pagos_done'); break;
+      case '5': this.relInterna.mensajeOrdDisperSeccionModule('seccion_orden_disper_trabajadores'); break;
       default:
         break;
     }

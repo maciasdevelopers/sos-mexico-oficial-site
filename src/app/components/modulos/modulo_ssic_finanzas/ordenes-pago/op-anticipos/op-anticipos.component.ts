@@ -108,7 +108,7 @@ export class OpAnticiposComponent implements OnInit{
   }
 
   getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdSeccionModule$.subscribe(
+    this.relInterna.mensajeOrdPagoSeccionModule$.subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_op_anticipos") {
           console.log(mensaje);
@@ -230,7 +230,6 @@ export class OpAnticiposComponent implements OnInit{
     if (this.listaCuentasMonederoElectronico.length === 0) this.getMonederosElectronicos();
 
     this.info_anticipo_auth = [];
-    //const ant_soli = this.anticipos_autorizar_list.find((ant:any) => ant.anticipo_uuid === anticipo.anticipo_uuid);
     console.log("autorizar "+ant.anticipo_folio);
     ant.visible_for_autorizar = true;
     this.info_anticipo_auth.push(ant);
@@ -245,7 +244,6 @@ export class OpAnticiposComponent implements OnInit{
   anticipo_autorizacion_moneda(ant:any,opcion:any){
     console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("selectedAntMonedaCode");
-    //const ant_soli = this.anticipos_cat_autorizados.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
     ant.anticipo_procesos_moneda = typeof mnd !== 'undefined' ? mnd.code : '';
     ant.anticipo_procesos_moneda_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
@@ -255,7 +253,6 @@ export class OpAnticiposComponent implements OnInit{
   }
 
   anticipo_autorizacion_importe(ant:any,event:any){
-    //const ant_soli = this.anticipos_cat_autorizados.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
     if (!ant) return;
     console.log(ant);
 
@@ -274,7 +271,6 @@ export class OpAnticiposComponent implements OnInit{
   }
 
   anticipo_autorizacion_tipo_cambio(ant:any,event:any){
-    //const ant_soli = this.anticipos_cat_autorizados.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
     const validacion = event.value != '' && this.validator.filtroNum(event.value) == true && parseFloat(ant.anticipo_procesos_importe) * parseFloat(event.value) == ant.anticipo_cantidad_anticipo_real;
     ant.anticipo_procesos_tipo_cambio_number = validacion ? event.value : 0;
     ant.anticipo_procesos_tipo_cambio_string = validacion ? event.value : '0.00';
@@ -283,7 +279,6 @@ export class OpAnticiposComponent implements OnInit{
   }
 
   anticipo_autorizacion_importe_resultante_text(ant:any){
-    //const ant_soli = this.anticipos_cat_autorizados.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
     ant.anticipo_procesos_importe_resultante = parseFloat(ant.anticipo_procesos_importe) * parseFloat(ant.anticipo_procesos_tipo_cambio_number);
     ant.anticipo_procesos_importe_resultante_string = numeral(ant.anticipo_procesos_importe_resultante).format('0,0.'+'0'.repeat(parseInt(ant.anticipo_procesos_moneda_decimales)))+" "+ant.anticipo_procesos_moneda;
   }
@@ -512,7 +507,6 @@ export class OpAnticiposComponent implements OnInit{
   }
 
   anticipo_autorizacion_validate(ant:any):Boolean {
-    //const ant_soli = this.anticipos_cat_autorizados.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
     if (!ant) return false;
     if (!ant.visible_for_autorizar) return false;
     
@@ -563,7 +557,6 @@ export class OpAnticiposComponent implements OnInit{
     }).then(
       (result) => {
         if (result.isConfirmed) {
-          //const ant_soli = this.anticipos_cat_autorizados.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
           const caja_list = this.listaCajasRegistradas.filter((row:any) => row.select_for_pagos && row.monto_aplicar > 0 && row.monto_aplicar <= ant.anticipo_cantidad_anticipo);
           const cuent_list = this.listaCuentasBancarias.filter((row:any) => row.select_for_pagos && row.monto_aplicar > 0 && row.monto_aplicar <= ant.anticipo_cantidad_anticipo);
           const moned_list = this.listaCuentasMonederoElectronico.filter((row:any) => row.select_for_pagos && row.monto_aplicar > 0 && row.monto_aplicar <= ant.anticipo_cantidad_anticipo);
@@ -737,7 +730,7 @@ export class OpAnticiposComponent implements OnInit{
               form.reset();
               this.anticipo_window_cancelacion = false;
               this.limpia_form_cancelacion();
-              //this.lista_ordenes_pago_general();
+              this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
             }
             if (response.status == 'error') {
               Swal.fire({

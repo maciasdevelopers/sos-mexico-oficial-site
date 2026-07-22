@@ -84,7 +84,7 @@ export class OpPagosCatalogoGeneral implements OnInit, OnDestroy {
   }
 
   getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
+    this.relInterna.mensajeOrdPagoSeccionModule$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
         if (mensaje == "seccion_op_pagos_done") {
           console.log(mensaje);
@@ -259,7 +259,6 @@ export class OpPagosCatalogoGeneral implements OnInit, OnDestroy {
   get validaRegistroCancelacionPago():Boolean{
     const OKFechaCont = this.cancelacion_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_fecha_contabilizacion);
     const OKObservaciones = this.cancelacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_observaciones);
-
     return this.cancelacion_pago_token != '' && OKFechaCont && OKObservaciones;
   }
 
@@ -296,6 +295,7 @@ export class OpPagosCatalogoGeneral implements OnInit, OnDestroy {
               this.pago_window_cancelacion = false;
               this.limpia_form_cancelacion();
               this.ver_pagos_realizados();
+              this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
             }
             if (response.status == 'error') {
               this.pago_desglose_view = false;
