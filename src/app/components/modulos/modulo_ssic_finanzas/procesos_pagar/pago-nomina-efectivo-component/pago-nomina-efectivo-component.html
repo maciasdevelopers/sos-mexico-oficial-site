@@ -11,20 +11,27 @@
       </div>
       <div class="col-12 explain">
         <h6 class="title">Deuda actualizada</h6>
-        <h6 class="content">{{deuda_menos_pagos()}}</h6>
+        <h6 class="content">${{deuda_menos_pagos()}}</h6>
       </div>
       <p-divider />
       <div class="col-12 explain">
         <h6 class="title">Pago total para aplicar</h6>
-        <h6 class="content">{{calculaTotalParaAplicar()}}</h6>
+        <h6 class="content">${{pay_order_importe != 0 ? calculaTotalParaAplicar() : '0.00'}}
+          @if (pay_order_importe > 0 && pay_order_importe <= importe_total_deuda_restante) {
+            <i class="fa-solid fa-check-double" style="color: rgb(0, 134, 93);"></i>
+          } @else {
+            <i class="fa-solid fa-circle-xmark" style="color: rgb(255, 0, 0);"></i>
+          }
+        </h6>
       </div>
       <div class="col-12 explain">
         <h6 class="title">Pago cubierto</h6>
-        <h6 class="content">$
-          {{pay_order_importe != 0 ? calculaTotalPagandoNomina() : '0.00'}}
-          <!--@if (pay_order_importe != 0 && calculaTotalPagandoNomina() === pay_order_importe) {
+        <h6 class="content">${{pay_order_importe != 0 ? calculaTotalPagandoNominaFormat() : '0.00'}}
+          @if (pay_order_importe != 0 && calculaTotalPagandoNomina() === pay_order_importe) {
             <i class="fa-solid fa-check-double" style="color: rgb(0, 134, 93);"></i>
-          }-->
+          } @else {
+            <i class="fa-solid fa-circle-xmark" style="color: rgb(255, 0, 0);"></i>
+          }
         </h6>
       </div>
       <div class="col-12 explain">
@@ -340,7 +347,7 @@
           <ng-template pTemplate="footer">
             <tr>
               <td class="td_importes" colspan="5"><strong>Total:</strong></td>
-              <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalPagandoNomina() : '0.00'}}</strong></td>
+              <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalPagandoNominaFormat() : '0.00'}}</strong></td>
             </tr>
           </ng-template>
         </p-table>
