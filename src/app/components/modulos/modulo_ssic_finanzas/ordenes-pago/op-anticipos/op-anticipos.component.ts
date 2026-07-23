@@ -509,7 +509,7 @@ export class OpAnticiposComponent implements OnInit{
   anticipo_autorizacion_validate(ant:any):Boolean {
     if (!ant) return false;
     if (!ant.visible_for_autorizar) return false;
-    
+
     const numDecimals = Number(ant.anticipo_procesos_moneda_decimales) || 2;
     const valorReferencia = Number(ant.anticipo_cantidad_anticipo).toFixed(numDecimals);
 
@@ -581,6 +581,7 @@ export class OpAnticiposComponent implements OnInit{
                 this.getCajasRegistradas();
                 this.getCuentasBancarias();
                 this.getMonederosElectronicos();
+                this.lista_anticipos_para_autorizar();
                 this.lista_anticipos_catalogo_autorizados();
                 this.relInterna.mensajeAnticipoDeudorInsert("anticipo_autorizado");
                 this.filesAnticipo = [];

@@ -147,7 +147,7 @@
   }
 </p-dialog>
 
-<p-dialog header="Aanticipos para autorizar" [(visible)]="ver_antitipos_autorizar" [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [style]="{ width: '50vw' }" [draggable]="false" [resizable]="false">
+<p-dialog header="Anticipos para autorizar" [(visible)]="ver_antitipos_autorizar" [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [style]="{ width: '50vw' }" [draggable]="false" [resizable]="false">
   <p-table #antListCatGral [value]="anticipos_autorizar_list" showGridlines [resizableColumns]="true" [paginator]="true"
     [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="[search_anticipos_list]">
     <ng-template #caption>
@@ -226,8 +226,7 @@
           <p-dialog header="Autorizar anticipo {{ant.anticipo_folio}}" [(visible)]="ant.visible_for_autorizar" [modal]="true" 
             [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [style]="{ width: '50vw' }" [draggable]="false" [resizable]="false">
             <div class="col-12 row">
-              <!--onSavePagoAcreedor(acrInfo.token_cat_acreedores,formAddPagoAcreedor) ant_autorizado-->
-              <form class="formAddPagoAcreedor" #formAddPagoAcreedor="ngForm" autocomplete="off" name="formAddPagoAcreedor" enctype="multipart/form-data" (ngSubmit)="anticipo_autorizacion_validate(ant.anticipo_uuid) && anticipo_autorizar(ant);">
+              <form class="formAddPagoAcreedor" #formAddPagoAcreedor="ngForm" autocomplete="off" name="formAddPagoAcreedor" enctype="multipart/form-data" (ngSubmit)="anticipo_autorizacion_validate(ant) && anticipo_autorizar(ant);">
                 <div class="col-12 row" style="margin: 0!important;">
                   <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-2 col-xxl-2 input-group">
                     <label class="activeInput">{{'fecha_cont' | translate}}</label>
@@ -575,9 +574,9 @@
                   </div>
                   <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
                     <button class="btn btn_extend text-bg-success rounded-3"
-                      [ngClass]="!anticipo_autorizacion_validate(ant.anticipo_uuid) ? 'disabled' : ''"
-                      [attr.disabled]="!anticipo_autorizacion_validate(ant.anticipo_uuid) ? true : null"
-                      [attr.aria-disabled]="!anticipo_autorizacion_validate(ant.anticipo_uuid) ? true : null">
+                      [ngClass]="!anticipo_autorizacion_validate(ant) ? 'disabled' : ''"
+                      [attr.disabled]="!anticipo_autorizacion_validate(ant) ? true : null"
+                      [attr.aria-disabled]="!anticipo_autorizacion_validate(ant) ? true : null">
                       <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
                     </button>
                   </div>

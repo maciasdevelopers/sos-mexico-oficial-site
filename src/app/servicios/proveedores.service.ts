@@ -1309,7 +1309,20 @@ export class ProveedoresService {
     formData.append('cuenta_contable',data_cuenta_contable);
 
     formData.append('decideinfocontacto',data_decideinfocontacto ? 'true' : 'false');
-    formData.append('arrayContactoPersonalProvv_reg',data_arrayContactoPersonalProvv_reg);
+
+    //formData.append('arrayContactoPersonalProvv_reg',data_arrayContactoPersonalProvv_reg);
+    if (data_arrayContactoPersonalProvv_reg) {
+      data_arrayContactoPersonalProvv_reg.forEach((cont:any, c:any) => {
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][num_lista]`, cont.num_lista);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][paterno]`, cont.paterno);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][materno]`, cont.materno);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][nombre]`, cont.nombre);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][area]`, cont.area);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][cargo]`, cont.cargo);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][emails]`, cont.emails);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][telefonos]`, cont.telefonos);
+      });
+    }
 
     formData.append('tiene_docs_fiscales',data_tiene_docs_fiscales ? 'true' : 'false');
     formData.append('valnoCargaDocsFiscalesRazon',data_valnoCargaDocsFiscalesRazon);
@@ -1331,7 +1344,16 @@ export class ProveedoresService {
     formData.append('dipomex_cod_postal_municipio',data_dipomex_cod_postal_municipio);
     formData.append('dipomex_cod_postal_cp',data_dipomex_cod_postal_cp);
     formData.append('dipomex_cod_postal_colonia_vinculada',data_dipomex_cod_postal_colonia_vinculada);
-    formData.append('listnewdireccionNac',data_listnewdireccionNac);
+    //formData.append('listnewdireccionNac',data_listnewdireccionNac);
+
+    if (data_listnewdireccionNac) {
+      data_listnewdireccionNac.forEach((nac:any, n:any) => {
+        formData.append(`listnewdireccionNac[${n}][estado]`, nac.estado);
+        formData.append(`listnewdireccionNac[${n}][municipio]`, nac.municipio);
+        formData.append(`listnewdireccionNac[${n}][codigo_postal]`, nac.codigo_postal);
+        formData.append(`listnewdireccionNac[${n}][colonia]`, nac.colonia);
+      });
+    }
 
     console.log(data_name_prov)
     console.log(formData);

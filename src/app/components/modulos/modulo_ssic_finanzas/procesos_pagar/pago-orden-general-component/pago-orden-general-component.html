@@ -20,7 +20,12 @@
       <p-divider />
       <div class="col-12 explain">
         <h6 class="title">Pago cubierto</h6>
-        <h6 class="content">${{pay_order_importe != 0 ? calculaTotalPagando() : '0.00'}}</h6>
+        <h6 class="content">$
+          {{pay_order_importe != 0 ? calculaTotalPagandoFormat() : '0.00'}}
+          @if (pay_order_importe != 0 && calculaTotalPagando() === pay_order_importe) {
+            <i class="fa-solid fa-check-double" style="color: rgb(0, 134, 93);"></i>
+          }
+        </h6>
       </div>
       <div class="col-12 explain">
         <h6 class="title">Saldo</h6>
@@ -377,9 +382,13 @@
             <td class="td_importes">{{lPay.pagos_realizados_format}}</td>
             <td class="td_importes">{{lPay.importe_restante_format}}</td>
             <td>
-              <input class="validate" name="importeOrdenPago" type="number" [ngClass]="pay_order_importe == 0 ? 'disabled' : ''" min="0" [max]="lPay.importe_restante" step="0.01"
-                [attr.disabled]="pay_order_importe == 0 ? true : null" [attr.aria-disabled]="pay_order_importe == 0 ? true : null"
-                (keyup)="pay_order_importe > 0 && keyupOrdenPImportePorPagar($event.target,lPay.token_ordenPago);">
+              @if (ordenes_pago_listaProceso.length > 1) {
+                <input class="validate" name="importeOrdenPago" type="number" [ngClass]="pay_order_importe == 0 ? 'disabled' : ''" min="0" [max]="lPay.importe_restante" step="0.01"
+                  [attr.disabled]="pay_order_importe == 0 ? true : null" [attr.aria-disabled]="pay_order_importe == 0 ? true : null"
+                  (keyup)="pay_order_importe > 0 && keyupOrdenPImportePorPagar($event.target,lPay.token_ordenPago);">
+              } @else {
+                {{lPay.importe_por_pagar_format}}
+              }
             </td>
             <td>{{lPay.debe_format}}</td>
           </tr>

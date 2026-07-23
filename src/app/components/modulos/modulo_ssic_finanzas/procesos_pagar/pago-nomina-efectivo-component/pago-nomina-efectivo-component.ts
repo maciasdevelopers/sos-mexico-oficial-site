@@ -243,7 +243,39 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
     return "$" + numeral(importe_autorizado).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
-  calculaTotalPagandoNomina() {
+  pagos_anteriores() {
+    var pagos_total = 0;
+    var moneda_autorizada = "";
+    var moneda_autorizada_decimales = "";
+    this.ordenes_pago_listaProceso.forEach((row: any) => {
+      pagos_total += parseFloat(row.pagos_realizados);
+      moneda_autorizada = row.nomina_moneda_name;
+      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.nomina_moneda_name);
+      moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
+    });
+    return "$" + numeral(pagos_total).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
+  }
+
+  deuda_menos_pagos() {
+    var deuda_total = 0;
+    var pagos_previos = 0;
+    var total_por_pagar = 0;
+    var moneda_autorizada = "";
+    var moneda_autorizada_decimales = "";
+    this.ordenes_pago_listaProceso.forEach((row: any) => {
+      deuda_total += parseFloat(row.nomina_total_efectivo_simple);
+      pagos_previos += parseFloat(row.pagos_realizados);
+      total_por_pagar += parseFloat(row.importe_por_pagar);
+      moneda_autorizada = row.nomina_moneda_name;
+      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.nomina_moneda_name);
+      moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
+    });
+
+    var deuda_total_actualizada = deuda_total - pagos_previos;
+    return numeral(deuda_total_actualizada).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
+  }
+
+  calculaTotalPagandoNomina_old() {
     var importe_autorizado = 0;
     var moneda_autorizada = "";
     var moneda_autorizada_decimales = "";
@@ -257,6 +289,25 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
       });
       importe_autorizado += parseFloat(row.importe_por_pagar);
       importe_autorizado += importe_pagado;
+      moneda_autorizada = row.nomina_moneda_name;
+      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.nomina_moneda_name);
+      moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
+    });
+    return numeral(importe_autorizado).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
+  }
+
+  calculaTotalParaAplicar() {
+    var importe_autorizado = this.pay_order_importe;
+    return numeral(importe_autorizado).format('0,0.' + '0'.repeat(this.pay_order_moneda_decimales)) + " " + this.pay_order_moneda_code;
+  }
+
+  calculaTotalPagandoNomina() {
+    var importe_autorizado = 0;
+    var moneda_autorizada = "";
+    var moneda_autorizada_decimales = "";
+    //console.log(this.ordenes_pago_listaProceso);
+    this.ordenes_pago_listaProceso.forEach((row: any) => {
+      importe_autorizado += parseFloat(row.importe_por_pagar);
       moneda_autorizada = row.nomina_moneda_name;
       const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.nomina_moneda_name);
       moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
