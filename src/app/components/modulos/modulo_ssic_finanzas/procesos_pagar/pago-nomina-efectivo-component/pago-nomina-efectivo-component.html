@@ -11,12 +11,12 @@
       </div>
       <div class="col-12 explain">
         <h6 class="title">Deuda actualizada</h6>
-        <h6 class="content">${{deuda_menos_pagos()}}</h6>
+        <h6 class="content">{{deuda_menos_pagos()}}</h6>
       </div>
       <p-divider />
       <div class="col-12 explain">
         <h6 class="title">Pago total para aplicar</h6>
-        <h6 class="content">${{pay_order_importe != 0 ? calculaTotalParaAplicar() : '0.00'}}
+        <h6 class="content">{{calculaTotalParaAplicar()}}
           @if (pay_order_importe > 0 && pay_order_importe <= importe_total_deuda_restante) {
             <i class="fa-solid fa-check-double" style="color: rgb(0, 134, 93);"></i>
           } @else {
@@ -42,8 +42,7 @@
       <div class="col-12 row" style="margin: 0!important;">
         <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
           <label class="activeInput">{{'fecha_cont' | translate}}</label>
-          <input id="fechaContabilizacionPago" name="fechaContabilizacionCompra" type="date"
-            (change)="select_fecha_contabilizacion($event.target);">
+          <input id="fechaContabilizacionPago" name="fechaContabilizacionCompra" type="date" (change)="select_fecha_contabilizacion($event.target);">
         </div>
         <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
           <label for="fechaAltaProd" class="activeInput">{{'mon_name' | translate}}</label>
@@ -228,8 +227,7 @@
       <div class="col-12" *ngIf="pay_order_forma_pago == 'por-monedero-electronico'" style="margin-top: 5px!important;">
         <div class="buscador row" style="margin-top: 10px!important">
           <div class="content">
-            <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador btn-group lista_botones col" role="group"
-              aria-label="ejemplo">
+            <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador btn-group lista_botones col" role="group" aria-label="ejemplo">
               <a class="btn btn_extend bg-indigo-600" (click)="getMonederosElectronicos();">
                 <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
               </a>
@@ -329,7 +327,7 @@
                   [ngClass]="pay_order_importe == 0 ? 'disabled' : ''" min="0" [max]="lNomRec.importe_restante"
                   step="0.01" [attr.disabled]="pay_order_importe == 0 ? true : null"
                   [attr.aria-disabled]="pay_order_importe == 0 ? true : null"
-                  (keyup)="pay_order_importe > 0 && keyupOrdenPImportePorPagar($event.target,lNomRec);"><!--6,599.39-->
+                  (input)="pay_order_importe > 0 && keyupOrdenPImportePorPagar($event.target,lNomRec);"><!--6,599.39-->
               </td>
               <td>{{lNomRec.debe_format}}</td>
             </tr>

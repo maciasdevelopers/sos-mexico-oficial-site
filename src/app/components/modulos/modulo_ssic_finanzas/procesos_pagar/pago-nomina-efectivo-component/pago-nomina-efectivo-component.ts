@@ -14,6 +14,11 @@ import Swal from 'sweetalert2';
 import { NgForm } from '@angular/forms';
 import numeral from 'numeral';
 import { NgxFileDropEntry } from 'ngx-file-drop';
+import { Subject } from 'rxjs';
+
+function redondearCentavos(valor: number): number {
+  return Math.round((Number(valor) || 0) * 100) / 100;
+}
 
 @Component({
   selector: 'fnzs_pago_nomina_efectivo_form_component',
@@ -70,9 +75,8 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
   public emp_moneda_decimales: string = "";
 
   @ViewChild('formRegistroPagoNominaEF') formRegistroPagoNominaEF!: NgForm;
-  //orden_pago_nomina_periodo_token: string = "";
-  //orden_pago_nomina_op_token: string = "";
-  public orden_pago_nomina_efectivo_form: boolean = false;
+  public orden_pago_nomina_efectivo_form: boolean = false;  
+  private destruir$ = new Subject<void>();
   pay_order_moneda_opcion = null;
   
   //procesos
@@ -235,88 +239,129 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
     var importe_autorizado = 0;
     var moneda_autorizada = "";
     var moneda_autorizada_decimales = "";
+
+    // 1. Sumar e iterar obteniendo la moneda de las filas
     this.ordenes_pago_listaProceso.forEach((row: any) => {
-      importe_autorizado += parseFloat(row.nomina_total_efectivo_simple);
+      importe_autorizado += parseFloat(row.nomina_total_efectivo_simple) || 0;
       moneda_autorizada = row.nomina_moneda_name;
-      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.nomina_moneda_name);
-      moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
     });
-    this.importe_total_deuda = importe_autorizado;
-    return "$" + numeral(importe_autorizado).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
+    
+    // Redondeo seguro para evitar residuos de punto flotante en JS
+    this.importe_total_deuda = Math.round(importe_autorizado * 100) / 100;
+
+    // 2. Obtener decimales de la moneda (fuera del bucle para no sobrecargar el proceso)
+    if (moneda_autorizada) {
+      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === moneda_autorizada);
+      moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
+    }
+    // 3. Evaluar la cantidad de decimales a aplicar según tu prioridad
+    const numDecimales = parseInt(
+      this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales
+    ) || 2;
+    // 4. Construir la máscara de Numeral y armar el string final
+    const mascaraDecimales = numDecimales > 0 ? '.' + '0'.repeat(numDecimales) : '';
+    const monedaFinal = this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada;
+    return "$" + numeral(this.importe_total_deuda).format('0,0' + mascaraDecimales) + " " + monedaFinal;
+    //return "$" + numeral(importe_autorizado).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
   pagos_anteriores() {
     var pagos_total = 0;
     var moneda_autorizada = "";
     var moneda_autorizada_decimales = "";
+
+    // 1. Sumar e iterar obteniendo la moneda de las filas
     this.ordenes_pago_listaProceso.forEach((row: any) => {
-      pagos_total += parseFloat(row.pagos_realizados);
+      pagos_total += parseFloat(row.pagos_realizados) || 0;
       moneda_autorizada = row.nomina_moneda_name;
-      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.nomina_moneda_name);
-      moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
     });
-    this.importe_total_deuda_restante = pagos_total;
-    return "$" + numeral(pagos_total).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
+
+    // Redondeo seguro para evitar residuos de punto flotante en JS
+    this.importe_total_pagos_realizados = Math.round(pagos_total * 100) / 100;
+
+    // 2. Obtener decimales de la moneda (fuera del bucle para no sobrecargar el proceso)
+    if (moneda_autorizada) {
+      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === moneda_autorizada);
+      moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
+    }
+    // 3. Evaluar la cantidad de decimales a aplicar según tu prioridad
+    const numDecimales = parseInt(
+      this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales
+    ) || 2;
+    // 4. Construir la máscara de Numeral y armar el string final
+    const mascaraDecimales = numDecimales > 0 ? '.' + '0'.repeat(numDecimales) : '';
+    const monedaFinal = this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada;
+    return "$" + numeral(this.importe_total_pagos_realizados).format('0,0' + mascaraDecimales) + " " + monedaFinal;
   }
 
   deuda_menos_pagos() {
     var deuda_total = 0;
     var pagos_previos = 0;
-    var total_por_pagar = 0;
     var moneda_autorizada = "";
     var moneda_autorizada_decimales = "";
+
+    // 1. Sumar e iterar obteniendo la moneda de las filas
     this.ordenes_pago_listaProceso.forEach((row: any) => {
       deuda_total += parseFloat(row.nomina_total_efectivo_simple);
       pagos_previos += parseFloat(row.pagos_realizados);
-      total_por_pagar += parseFloat(row.importe_por_pagar);
       moneda_autorizada = row.nomina_moneda_name;
-      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.nomina_moneda_name);
-      moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
     });
+    
+    // Redondeo seguro para evitar residuos de punto flotante en JS
     var deuda_total_actualizada = deuda_total - pagos_previos;
-    this.importe_total_deuda_restante = deuda_total_actualizada;
-    return numeral(deuda_total_actualizada).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
-  }
+    this.importe_total_deuda_restante = Math.round(deuda_total_actualizada * 100) / 100;
 
-  calculaTotalPagandoNomina_old() {
-    var importe_autorizado = 0;
-    var moneda_autorizada = "";
-    var moneda_autorizada_decimales = "";
-    //console.log(this.ordenes_pago_listaProceso);
-    this.ordenes_pago_listaProceso.forEach((row: any) => {
-      var importe_pagado = 0;
-      const lpag = row.lista_pagos_realizados;
-      lpag.forEach((pr: any) => {
-        const pagado = pr.monto_pago_simple ? parseFloat(pr.monto_pago_simple.toString()) : 0;
-        importe_pagado += pagado;
-      });
-      importe_autorizado += parseFloat(row.importe_por_pagar);
-      importe_autorizado += importe_pagado;
-      moneda_autorizada = row.nomina_moneda_name;
-      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.nomina_moneda_name);
+    // 2. Obtener decimales de la moneda (fuera del bucle para no sobrecargar el proceso)
+    if (moneda_autorizada) {
+      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === moneda_autorizada);
       moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
-    });
-    return numeral(importe_autorizado).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
+    }
+    // 3. Evaluar la cantidad de decimales a aplicar según tu prioridad
+    const numDecimales = parseInt(
+      this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales
+    ) || 2;
+    // 4. Construir la máscara de Numeral y armar el string final
+    const mascaraDecimales = numDecimales > 0 ? '.' + '0'.repeat(numDecimales) : '';
+    const monedaFinal = this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada;
+    return "$" + numeral(this.importe_total_deuda_restante).format('0,0' + mascaraDecimales) + " " + monedaFinal;
   }
 
-  calculaTotalParaAplicar() {
-    var importe_autorizado = this.pay_order_importe;
-    return numeral(importe_autorizado).format('0,0.' + '0'.repeat(this.pay_order_moneda_decimales)) + " " + this.pay_order_moneda_code;
+  calculaTotalParaAplicar():string {
+    var importe_autorizado = this.pay_order_importe || 0;//this.pay_order_importe;
+    // Normalizamos el número de decimales garantizando que sea un entero válido >= 0
+    const numDecimales = Math.max(0, parseInt(this.pay_order_moneda_decimales?.toString() || '2', 10));
+  
+    // Construimos la máscara de Numeral (.00, .000, etc.) de forma segura
+    const mascaraDecimales = numDecimales > 0 ? '.' + '0'.repeat(numDecimales) : '.00';
+
+    // Agregamos la clave de la moneda si existe
+    const codigoMoneda = this.pay_order_moneda_code ? ` ${this.pay_order_moneda_code}` : ' MXN';
+
+    return "$" + numeral(importe_autorizado).format('0,0' + mascaraDecimales) + codigoMoneda;
   }
 
   calculaTotalPagandoNomina():any {
-    var importe_autorizado = 0;
-    this.ordenes_pago_listaProceso.forEach((row: any) => {
-      importe_autorizado += parseFloat(row.importe_por_pagar);
-    });
-    return importe_autorizado;
+    if (!this.ordenes_pago_listaProceso || this.ordenes_pago_listaProceso.length === 0) {
+      return 0;
+    }
+    
+    // 1. Sumar los montos asignados a cada trabajador
+    const total = this.ordenes_pago_listaProceso.reduce((acc: number, row: any) => {
+      // Tomamos el importe ingresado en la fila o 0 si está vacío
+      const montoFila = parseFloat(row.importe_por_pagar || 0) || 0;
+      return acc + montoFila;
+    }, 0);
+    console.log(total);
+
+    // 2. Redondeo seguro a 2 decimales para evitar residuos (ej. 1500.0000000000002)
+    return Math.round(total * 100) / 100;
   }
 
   calculaTotalPagandoNominaFormat() {
     var importe_autorizado = 0;
     var moneda_autorizada = "";
     var moneda_autorizada_decimales = "";
-    //console.log(this.ordenes_pago_listaProceso);
+
     this.ordenes_pago_listaProceso.forEach((row: any) => {
       importe_autorizado += parseFloat(row.importe_por_pagar);
       moneda_autorizada = row.nomina_moneda_name;
@@ -772,5 +817,7 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
 
   ngOnDestroy(): void {
     this.orden_pago_nomina_efectivo_form = true;
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }
