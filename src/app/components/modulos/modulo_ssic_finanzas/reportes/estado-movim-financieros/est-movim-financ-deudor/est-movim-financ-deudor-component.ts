@@ -14,7 +14,7 @@ import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 @Component({
   selector: 'fnzs_reportes_estado_movimientos_financieros_deudor',
   standalone: false,
-  templateUrl: './estado-movimientos-financieros-deudor-component.html',
+  templateUrl: './est-movim-financ-deudor-component.html',
   styleUrls: [
     '../../../../../../styles/listas_ps.css',
     '../../../../../../styles/datatable.css',
@@ -41,7 +41,7 @@ import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
     '../../../../../../styles/switches.css',
     '../../../finanzas.css',
     '../../estado-movimientos-financieros/estado-movimientos-financieros.component.css',
-    './estado-movimientos-financieros-deudor-component.css',
+    './est-movim-financ-deudor-component.css',
   ]
 })
 export class EstadoMovimientosFinancierosDeudorComponent implements OnInit {

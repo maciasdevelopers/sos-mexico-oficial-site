@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EstadoMovimientosFinancierosProveedorComponent } from './estado-movimientos-financieros-proveedor-component';
+import { EstadoMovimientosFinancierosProveedorComponent } from './est-movim-financ-proveedor-component';
 
 describe('EstadoMovimientosFinancierosProveedorComponent', () => {
   let component: EstadoMovimientosFinancierosProveedorComponent;

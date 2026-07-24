@@ -14,7 +14,7 @@ import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 @Component({
   selector: 'fnzs_reportes_estado_movimientos_financieros_moned_elect',
   standalone: false,
-  templateUrl: './estado-movimientos-financieros-moned-elect-component.html',
+  templateUrl: './est-movim-financ-moned-elect-component.html',
   styleUrls: [
     '../../../../../../styles/listas_ps.css',
     '../../../../../../styles/datatable.css',
@@ -41,7 +41,7 @@ import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
     '../../../../../../styles/switches.css',
     '../../../finanzas.css',
     '../../estado-movimientos-financieros/estado-movimientos-financieros.component.css',
-    './estado-movimientos-financieros-moned-elect-component.css',
+    './est-movim-financ-moned-elect-component.css',
   ]
 })
 export class EstadoMovimientosFinancierosMonedElectComponent implements OnInit {
