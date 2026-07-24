@@ -1,6 +1,5 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
-import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import numeral from 'numeral';
@@ -10,11 +9,12 @@ import { MovimientosFinancierosService } from '../../../../../../servicios/ssic/
 import { LoaderServService } from '../../../../../../servicios/ssic/loader-serv.service';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
+import { AcreedoresService } from '../../../../../../servicios/acreedores.service';
 
 @Component({
-  selector: 'fnzs_reportes_estado_movimientos_financieros_cuentas_bank',
+  selector: 'fnzs_reportes_estado_movimientos_financieros_acree',
   standalone: false,
-  templateUrl: './estado-movimientos-financieros-cuentas-bank-component.html',
+  templateUrl: './est-movim-financ-acree-component.html',
   styleUrls: [
     '../../../../../../styles/listas_ps.css',
     '../../../../../../styles/datatable.css',
@@ -41,32 +41,30 @@ import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
     '../../../../../../styles/switches.css',
     '../../../finanzas.css',
     '../../estado-movimientos-financieros/estado-movimientos-financieros.component.css',
-    './estado-movimientos-financieros-cuentas-bank-component.css',
+    './est-movim-financ-acree-component.css',
   ]
-  
 })
-export class EstadoMovimientosFinancierosCuentasBankComponent implements OnInit {
+export class EstadoMovimientosFinancierosAcreeComponent {
   public identidad: any;
-  public name_cuenta_banc:string = "";
-  public name_banc:string = "";
-  objectCuentBanc = null;
+  public name_acreedor:string = "";
+  objectAcreedor = null;
   
-  arrayCuentBanc:any = [];
-  public token_cuenta_banc:string = "";
-  public mov_cuenta_periodo_inicio:string = "";
-  public mov_cuenta_periodo_fin:string = "";
+  list_acreedores_general:any = [];
+  public token_acreedor:string = "";
+  public mov_acreedor_periodo_inicio:string = "";
+  public mov_acreedor_periodo_fin:string = "";
   rangoPeriodoMovimientos: Date[] | undefined;
-  cuentaBancariaMovimientos:any = [];
+  acreedorMovimientos:any = [];
   public movimientos_saldo_inicial:string = numeral("0.00").format('$0,0.00');
-  public movimientos_deposito_cuenta_banc:string = numeral("0.00").format('$0,0.00');
-  public movimientos_retiro_cuenta_banc:string = numeral("0.00").format('$0,0.00');
-  public saldo_cuenta_banc:string = numeral("0.00").format('$0,0.00');
+  public movimientos_deposito_acreedor:string = numeral("0.00").format('$0,0.00');
+  public movimientos_retiro_acreedor:string = numeral("0.00").format('$0,0.00');
+  public saldo_acreedor:string = numeral("0.00").format('$0,0.00');
   public moneda_movimientos:string = "";
-  @ViewChild('reporte_estado_cuenta_cuentBank',{static: false}) el!: ElementRef;
+  @ViewChild('reporte_estado_cuent_acreedor',{static: false}) el!: ElementRef;
 
   constructor(
     private sentinela: SentinelArkManager,
-    private cuentaBan:CuentbancService,
+    public acreedServ:AcreedoresService,
     private validator:ValidatorServService,
     private translate:TranslateService,
     private servXlsx: DescargaExcel,
@@ -77,15 +75,16 @@ export class EstadoMovimientosFinancierosCuentasBankComponent implements OnInit 
   }
 
   ngOnInit(): void {
-    this.recargaListaCuentaBancaria();
+    this.lista_acreedores();
   }
 
-  recargaListaCuentaBancaria(){
-    this.cuentaBan.catCuentasBancariasCompras('all_partidas','','').subscribe(
-      response =>{
-        console.log(response);
+  lista_acreedores(){
+    this.acreedServ.catalogoAcreedoresGeneral('all_partidas','','').subscribe(
+      response => {
         if (response.status == 'success') {
-          this.arrayCuentBanc = response.cuentas;
+          console.log(response)
+          //response.acreedores.sort((a:any,b:any) => a.acr_titular.localeCompare(b.acr_titular));
+          this.list_acreedores_general = response.acreedores;
         }
       },
       error => {
@@ -94,14 +93,14 @@ export class EstadoMovimientosFinancierosCuentasBankComponent implements OnInit 
     );
   }
 
-  selectCuentaBancaria(cuenta_banc:any){
-    var estMovFinanCuenta = document.getElementById("estMovFinanCuenta");
-    const cbank = this.arrayCuentBanc.find((row: any) => row.token_cuenta === cuenta_banc.token_cuenta);
-    this.token_cuenta_banc = typeof cbank !== 'undefined' ? cbank.token_cuenta : '';
-    typeof cbank !== 'undefined' ? this.validator.correctoSelectBrowser(estMovFinanCuenta) : this.validator.errorSelectBrowser(estMovFinanCuenta);
+  selectAcreedor(acree:any){
+    var estMovFinanAcree = document.getElementById("estMovFinanAcree");
+    const dacree = this.list_acreedores_general.find((row: any) => row.token_cat_acreedores === acree.token_cat_acreedores);
+    this.token_acreedor = typeof dacree !== 'undefined' ? dacree.token_cat_acreedores : '';
+    typeof dacree !== 'undefined' ? this.validator.correctoSelectBrowser(estMovFinanAcree) : this.validator.errorSelectBrowser(estMovFinanAcree);
   }
 
-  lista_estado_cuenta_periodo() {
+  seleccion_periodo_movim() {
     var estMovFinanPeriodo = document.getElementById("estMovFinanPeriodo");
     if (this.rangoPeriodoMovimientos && this.rangoPeriodoMovimientos[1]) {
       const dateInicio = this.rangoPeriodoMovimientos[0];
@@ -113,12 +112,12 @@ export class EstadoMovimientosFinancierosCuentasBankComponent implements OnInit 
         const validacionFin = dateFin && this.validator.filtroFecha(periodo_fin);
         if (validacionInicio && validacionFin) {
           this.validator.correctoInputRow(estMovFinanPeriodo);
-          this.mov_cuenta_periodo_inicio = periodo_inicio;
-          this.mov_cuenta_periodo_fin = periodo_fin;
+          this.mov_acreedor_periodo_inicio = periodo_inicio;
+          this.mov_acreedor_periodo_fin = periodo_fin;
         } else {
           this.validator.errorInputRow(estMovFinanPeriodo);
-          this.mov_cuenta_periodo_inicio = "";
-          this.mov_cuenta_periodo_fin = "";
+          this.mov_acreedor_periodo_inicio = "";
+          this.mov_acreedor_periodo_fin = "";
         }
       } else {
         this.validator.errorInputRow(estMovFinanPeriodo);
@@ -126,33 +125,32 @@ export class EstadoMovimientosFinancierosCuentasBankComponent implements OnInit 
       }
     } else {
       this.validator.errorInputRow(estMovFinanPeriodo);
-        this.mov_cuenta_periodo_inicio = "";
-        this.mov_cuenta_periodo_fin = "";
+        this.mov_acreedor_periodo_inicio = "";
+        this.mov_acreedor_periodo_fin = "";
     }
   }
 
-  get validaCuentaMovimPeriod():Boolean{
-    const OKCuenta = this.token_cuenta_banc != '';
-    const OKPeriodoInicio = this.mov_cuenta_periodo_inicio != '';
-    const OKPeriodoFin = this.mov_cuenta_periodo_fin != '';
-    return OKCuenta && OKPeriodoInicio && OKPeriodoFin;
+  get validaAcreMovimPeriod():Boolean{
+    const OKAcree = this.token_acreedor != '';
+    const OKPeriodoInicio = this.mov_acreedor_periodo_inicio != '';
+    const OKPeriodoFin = this.mov_acreedor_periodo_fin != '';
+    return OKAcree && OKPeriodoInicio && OKPeriodoFin;
   }
 
-  verMovimientosCuenta(){
-    this.mov_finan.listMovimFinanCuentaBancaria(this.token_cuenta_banc,this.mov_cuenta_periodo_inicio,this.mov_cuenta_periodo_fin).subscribe(
+  verMovimientosAcreedor(){
+    this.mov_finan.listMovimFinanAcreedor(this.token_acreedor,this.mov_acreedor_periodo_inicio,this.mov_acreedor_periodo_fin).subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {
-          const cuenta_banc = this.arrayCuentBanc.find((row: any) => row.token_cuenta === this.token_cuenta_banc);
-          this.name_cuenta_banc = cuenta_banc.cuenta_bancaria;
-          this.name_banc = cuenta_banc.banco_clave+" "+cuenta_banc.banco_nombre_comercial;
+          const dacree = this.list_acreedores_general.find((row: any) => row.token_cat_acreedores === this.token_acreedor);
+          this.name_acreedor = dacree.nombre_comercial;
           
           this.movimientos_saldo_inicial = response.movimientos_saldo_inicial;
-          this.movimientos_deposito_cuenta_banc = response.movimientos_deposito;
-          this.movimientos_retiro_cuenta_banc = response.movimientos_retiro;
-          this.saldo_cuenta_banc = response.saldo_final;
+          this.movimientos_deposito_acreedor = response.movimientos_deposito;
+          this.movimientos_retiro_acreedor = response.movimientos_retiro;
+          this.saldo_acreedor = response.saldo_final;
           
-          this.cuentaBancariaMovimientos = response.movimientos;
+          this.acreedorMovimientos = response.movimientos;
           this.moneda_movimientos = response.mov_moneda;
         }
       },
@@ -200,7 +198,7 @@ export class EstadoMovimientosFinancierosCuentasBankComponent implements OnInit 
       }
 
       //5. Descarga
-      documento.save('estado_de_cuenta_cbancaria.pdf');
+      documento.save('estado_de_cuenta_acreedor.pdf');
     } catch (error) {
       console.error('Error al generar el PDF:', error);
     } finally {
@@ -219,23 +217,23 @@ export class EstadoMovimientosFinancierosCuentasBankComponent implements OnInit 
       { label: "saldo (=)", field: "mov_monto_saldo_format", align: "right" }
     ];
     this.servXlsx.descarga_xlsx_documento_estado_cuenta(
-      "Número de cuenta",
-      this.name_cuenta_banc,//Número de cuenta bancaria
-      this.name_banc,//Banco
+      "Acreedor",
+      this.name_acreedor,//Número de cuenta bancaria
+      "",//Banco
       //Resumen de Saldo
       this.movimientos_saldo_inicial,//Saldo inicial
-      this.movimientos_deposito_cuenta_banc,//Depósitos y adiciones
-      this.movimientos_retiro_cuenta_banc,//Retiros y deducciones
-      this.saldo_cuenta_banc,//Saldo final
+      this.movimientos_deposito_acreedor,//Depósitos y adiciones
+      this.movimientos_retiro_acreedor,//Retiros y deducciones
+      this.saldo_acreedor,//Saldo final
       //movimientos
-      this.cuentaBancariaMovimientos, 
+      this.acreedorMovimientos, 
       //Totales
-      this.movimientos_deposito_cuenta_banc,//Depósitos y adiciones
-      this.movimientos_retiro_cuenta_banc,//Retiros y deducciones
-      this.saldo_cuenta_banc,//Saldo final
+      this.movimientos_deposito_acreedor,//Depósitos y adiciones
+      this.movimientos_retiro_acreedor,//Retiros y deducciones
+      this.saldo_acreedor,//Saldo final
       columnas, 
       'Estado de cuenta', 
-      'estado_de_cuenta_cbancaria.xlsx'
+      'estado_de_cuenta_acreedor.xlsx'
     );
   }
 }

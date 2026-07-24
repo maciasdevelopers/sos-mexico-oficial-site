@@ -14,7 +14,7 @@ import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.serv
 @Component({
   selector: 'fnzs_reportes_estado_movimientos_financieros_cajas',
   standalone: false,
-  templateUrl: './estado-movimientos-financieros-cajas-component.html',
+  templateUrl: './est-movim-financ-cajas-component.html',
   styleUrls: [
     '../../../../../../styles/listas_ps.css',
     '../../../../../../styles/datatable.css',
@@ -41,7 +41,7 @@ import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.serv
     '../../../../../../styles/switches.css',
     '../../../finanzas.css',
     '../../estado-movimientos-financieros/estado-movimientos-financieros.component.css',
-    './estado-movimientos-financieros-cajas-component.css',
+    './est-movim-financ-cajas-component.css',
   ]
 })
 export class EstadoMovimientosFinancierosCajasComponent implements OnInit {
