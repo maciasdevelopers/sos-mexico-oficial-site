@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { InventServVentasAltaComponent } from './invent-serv-ventas-mostrador-registro.component';
+import { InventServVentasMostradorRegistroComponent } from './invent-serv-ventas-mostrador-registro.component';
 
-describe('InventServVentasAltaComponent', () => {
-  let component: InventServVentasAltaComponent;
-  let fixture: ComponentFixture<InventServVentasAltaComponent>;
+describe('InventServVentasMostradorRegistroComponent', () => {
+  let component: InventServVentasMostradorRegistroComponent;
+  let fixture: ComponentFixture<InventServVentasMostradorRegistroComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ InventServVentasAltaComponent ]
+      declarations: [ InventServVentasMostradorRegistroComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(InventServVentasAltaComponent);
+    fixture = TestBed.createComponent(InventServVentasMostradorRegistroComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

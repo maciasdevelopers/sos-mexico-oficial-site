@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { OpenAIServiceService } from './open-aiservice.service';
+import { OpenAIService } from './open-aiservice.service';
 
-describe('OpenAIServiceService', () => {
-  let service: OpenAIServiceService;
+describe('OpenAIService', () => {
+  let service: OpenAIService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(OpenAIServiceService);
+    service = TestBed.inject(OpenAIService);
   });
 
   it('should be created', () => {

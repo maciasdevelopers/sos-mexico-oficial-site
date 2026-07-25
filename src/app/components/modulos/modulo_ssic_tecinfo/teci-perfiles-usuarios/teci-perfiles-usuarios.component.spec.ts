@@ -1,5 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { TranslateModule } from '@ngx-translate/core';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TeciPerfilesUsuariosComponent } from './teci-perfiles-usuarios.component';
 
 describe('TeciPerfilesUsuariosComponent', () => {
@@ -8,7 +11,15 @@ describe('TeciPerfilesUsuariosComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [TeciPerfilesUsuariosComponent]
+      imports: [
+        TranslateModule.forRoot()
+      ],
+      declarations: [TeciPerfilesUsuariosComponent],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting()
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
     })
     .compileComponents();
 
