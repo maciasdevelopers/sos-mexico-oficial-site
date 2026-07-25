@@ -15,6 +15,7 @@ declare var zxcvbn: any;
 import '../../../assets/js/zxcvbn.js';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { ComunicacionInternaService } from '../../servicios/comunicacion-interna.service';
+import { BehaviorSubject } from 'rxjs';
 
 @Component({
   selector: 'sos_mexico_login_window',
@@ -39,6 +40,9 @@ import { ComunicacionInternaService } from '../../servicios/comunicacion-interna
   providers: [ConfirmationService]
 })
 export class LoginComponent implements OnInit {
+  private currentUserSubject = new BehaviorSubject<any>(null);
+  public currentUser$ = this.currentUserSubject.asObservable();
+
   public show_pass_reset: boolean = false;
 
   //login
@@ -149,6 +153,7 @@ export class LoginComponent implements OnInit {
   }
 
   private procesarSesionExitosa(response: any, form: { reset: () => void; }){
+    //this.currentUserSubject.next(response.dataUsers);
     const userData = response.dataUsers;
     const token = response.large_token_access;
     localStorage.setItem('user_code', token);

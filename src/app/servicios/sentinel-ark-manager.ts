@@ -37,7 +37,8 @@ export class SentinelArkManager {
     console.log(JSON.stringify(usuarioArray));
     const url_completa = `${this.url}usuario_login_main`;
     let headers = new HttpHeaders().set('Content-Type','application/json');
-    return this.http.post(url_completa,usuarioArray, {headers: headers,withCredentials: true}).pipe(catchError(this.handlerError));
+    return this.http.post(url_completa,usuarioArray, {headers: headers,withCredentials: true})
+    .pipe(catchError(this.handlerError));
   }
 
   //actualizacion de constraseñas
