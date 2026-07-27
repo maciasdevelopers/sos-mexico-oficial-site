@@ -40,7 +40,7 @@ import { AcreedoresService } from '../../../../../../servicios/acreedores.servic
     '../../../../../../styles/explain.css',
     '../../../../../../styles/switches.css',
     '../../../finanzas.css',
-    '../../estado-movimientos-financieros/estado-movimientos-financieros.component.css',
+    '../../estado-movim-financieros/estado-movimientos-financieros.component.css',
     './est-movim-financ-acree-component.css',
   ]
 })

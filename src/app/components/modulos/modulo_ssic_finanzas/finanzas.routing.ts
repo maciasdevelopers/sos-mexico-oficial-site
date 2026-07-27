@@ -41,7 +41,7 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 		import { IndicadoresEconomicosComponent } from "./catalogos/indicadores-economicos/indicadores-economicos.component";
 		import { MovimientosCuentasPropiasComponent } from './registro_de_movimientos_financieros/movimientos-cuentas-propias/movimientos-cuentas-propias.component';
 	//reportes
-		import { EstadoMovimientosFinancierosComponent } from "./reportes/estado-movimientos-financieros/estado-movimientos-financieros.component";
+		import { EstadoMovimientosFinancierosComponent } from "./reportes/estado-movim-financieros/estado-movimientos-financieros.component";
 	//cancelaciones
 		import { FinanzasSolicitudesDeCancelacion } from "./finanzas-solicitudes-cancelacion/cancelacion_lista_solicitudes/cancelacion_lista_solicitudes";
 import { pagosGuard } from "../../../seguridad_escudo/pagos-guard";

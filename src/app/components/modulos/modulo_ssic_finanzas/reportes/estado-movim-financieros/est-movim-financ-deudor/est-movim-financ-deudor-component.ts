@@ -40,7 +40,7 @@ import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
     '../../../../../../styles/explain.css',
     '../../../../../../styles/switches.css',
     '../../../finanzas.css',
-    '../../estado-movimientos-financieros/estado-movimientos-financieros.component.css',
+    '../../estado-movim-financieros/estado-movimientos-financieros.component.css',
     './est-movim-financ-deudor-component.css',
   ]
 })

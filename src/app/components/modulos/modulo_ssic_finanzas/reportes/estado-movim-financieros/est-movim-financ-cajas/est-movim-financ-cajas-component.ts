@@ -40,7 +40,7 @@ import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.serv
     '../../../../../../styles/explain.css',
     '../../../../../../styles/switches.css',
     '../../../finanzas.css',
-    '../../estado-movimientos-financieros/estado-movimientos-financieros.component.css',
+    '../../estado-movim-financieros/estado-movimientos-financieros.component.css',
     './est-movim-financ-cajas-component.css',
   ]
 })
