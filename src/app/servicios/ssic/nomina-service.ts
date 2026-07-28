@@ -209,7 +209,7 @@ export class NominaService {
   actualiza_impuesto_sobre_nomina(nomi_imp_token:string,modelNominaImp:nominaImpuestoModelo,docs_eliminar:any,documentos_evidencia:any):Observable<any>{
     const formDataPago = new FormData();
     formDataPago.append("nomi_imp_token",nomi_imp_token);
-    formDataPago.append("fecha_contabilizacion",modelNominaImp.fecha_contabilizacion); 
+    //formDataPago.append("fecha_contabilizacion",modelNominaImp.fecha_contabilizacion); 
     formDataPago.append("fecha_vencimiento",modelNominaImp.fecha_vencimiento);
     formDataPago.append("fecha_presentacion",modelNominaImp.fecha_presentacion);
     formDataPago.append("estado",modelNominaImp.estado);

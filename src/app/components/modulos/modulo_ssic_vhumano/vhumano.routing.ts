@@ -29,7 +29,6 @@ const sosRutas: Routes = [
 	  {path:'incidencia_laboral',component: ComingSoonComponent,canActivate:[AuthGuardService]},
 	  {path:'acta_administrativa_laboral',component: ComingSoonComponent,canActivate:[AuthGuardService]},
 	  {path:'descuentos_a_la_nomina',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-	  {path:'solicitudes_de_cancelacion',component: VHumanoSolicitudesCancelacion,canActivate:[AuthGuardService]},
     //reembolsos
     {path:'reembolsos',component: VHumReembolsosComponent,canActivate:[AuthGuardService]},
     {path:'reembolso_detalle/:tknReem',component: VHumReemDetComponent,canActivate:[AuthGuardService]},
@@ -46,6 +45,8 @@ const sosRutas: Routes = [
     {path:'analisis_de_nomina',component: VHReportesNominaAnalisisComponent,canActivate:[AuthGuardService]},
     //Analisis de asimilados
     {path:'analisis_de_asimilados',component: VHReportesAsimiladosAnalisisComponent,canActivate:[AuthGuardService]},
+    //solicitudes_de_cancelacion
+    {path:'solicitudes_de_cancelacion',component: VHumanoSolicitudesCancelacion,canActivate:[AuthGuardService]},
 ];
 
 NgModule({

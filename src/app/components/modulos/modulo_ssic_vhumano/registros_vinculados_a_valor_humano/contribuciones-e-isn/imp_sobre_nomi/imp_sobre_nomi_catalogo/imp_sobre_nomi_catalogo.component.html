@@ -544,19 +544,24 @@
         <!--.nomi_imp_token-->
         <form class="formNominaImp" #formNominaImp="ngForm" autocomplete="off" [formGroup]="isnForm" name="formNominaImp" enctype="multipart/form-data" (ngSubmit)="validate_isn_update(isninfo) && isn_actualizar(formNominaImp,isninfo);">
           <div class="col-12 row" style="padding: 0!important;">
-            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+            <!--<div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
               <label for="contribNominaFechaPago" class="activeInput">{{'fecha_cont' | translate}}</label>
               <input id="contribNominaFechaPago" type="date" name="contribNominaFechaPago" [value]="isninfo.nomi_imp_fecha_contabilizacion_edit" (change)="select_fecha_contabilizacion($event.target,isninfo);">
+            </div>-->
+            
+            <div class="col-12 explain explain_column">
+              <h6 class="title">{{'fecha_cont' | translate}}</h6>
+              <h6 class="content">{{isninfo.nomi_imp_fecha_contabilizacion}}</h6>
             </div>
-            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+            <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4 input-group">
               <label for="contribNominaFechaPresentacion" class="activeInput">Fecha de presentaci&oacute;n</label>
               <input id="contribNominaFechaPresentacion" type="date" name="contribNominaFechaPresentacion"  [value]="isninfo.nomi_imp_fecha_presentacion_edit" (change)="select_fecha_presentacion($event.target,isninfo);">
             </div>
-            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+            <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4 input-group">
               <label for="contribNominaFechaVencimiento" class="activeInput">Fecha de vencimiento</label>
               <input id="contribNominaFechaVencimiento" type="date" name="contribNominaFechaVencimiento" [value]="isninfo.nomi_imp_fecha_vencimiento_edit" (change)="select_fecha_vencimiento($event.target,isninfo);">
             </div>
-            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+            <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4 input-group">
               <label for="contribNominaEstado" class="activeInput">Estado</label>
               <p-select [options]="entidades_federativas" id="contribNominaEstado" name="contribNominaEstado" formControlName="estado" optionValue="entidad" optionLabel="entidad" [filter]="true" filterBy="entidad"
                 [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="changeEstadoMonina($event.value,isninfo);">

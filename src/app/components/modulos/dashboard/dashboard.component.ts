@@ -176,15 +176,15 @@ get empresasFiltradas() {
 
   //chat
   listaChats() {
-    this.chatServ.getChats('dGEzQVAzZnArRmY3SXpoV0lsTzRkem8xNkdtM1JFRFJOSnlEV1FKNXRreVRGdE9Tb05RVVB1R0QrelZtWkFPSStlVlNVNmpjZWEyQTQzelVpS1AzSFYwanc4cVBrZ1Q3aXZPV1M0ZTJTQW5CUmJhYUlXVHFvS2xzY1pqd1hCZ3RNRjB2c2hSTWsyalpzVDlwNDZqayswZU9mSHRDME5xWGRkbVJRVE9GM2ppQld3S242cnBLVVpJaTF0aGlkSVE5cUhnUlJOaUZYK2FhTmFRUXNjdjZWQzhEbDFhZUsxVks5MDRKMi9FOUlWNGxWVHl1ZDdSeER6N1k3MlBFbktlMCtoS25lMmNWeVlFbmQ5VG9PdVFSejJEOW9JYjVEc01lN3ZPRWRRYXFUT0E9OjoxMjM0NTY3ODEyMzQ1Njc4').subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.arrayConversacionChat = response.datosChat;
-          this.cd.detectChanges();
-          //console.log(this.arrayConversacionChat);
-        }
-      }, error => { console.log(error); }
-    );
+    //this.chatServ.getChats().subscribe(
+    //  response => {
+    //    if (response.status == 'success') {
+    //      this.arrayConversacionChat = response.datosChat;
+    //      this.cd.detectChanges();
+    //      //console.log(this.arrayConversacionChat);
+    //    }
+    //  }, error => { console.log(error); }
+    //);
   }
 
   verChatIngresos(event: any) {

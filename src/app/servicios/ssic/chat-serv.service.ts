@@ -20,10 +20,9 @@ export class ChatServService {
     this.url = global.urlApi;
   }
 
-  getChats(user_chat_recept:any):Observable<any>{
-    let data = {"user_chat_recept":user_chat_recept}
-    return this._httpClient.post(this.url+'listachats',data).pipe(catchError(this.handlerError))
-  }
+  //getChats():Observable<any>{
+  //  return this._httpClient.post(this.url+'listachats',null).pipe(catchError(this.handlerError))
+  //}
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){
 		let errorMessage = 'Ocurrió un error inesperado. Intente más tarde.';

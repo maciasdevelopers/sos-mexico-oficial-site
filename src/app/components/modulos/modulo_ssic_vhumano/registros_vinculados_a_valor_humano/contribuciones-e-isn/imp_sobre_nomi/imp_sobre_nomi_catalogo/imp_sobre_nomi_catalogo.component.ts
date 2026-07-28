@@ -242,7 +242,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
           this.modal_desglose_declaracion_isn = true;
           this.imp_sobre_nomina_form = true;
           this.desglose_impdeclaraciones_nomina.forEach((isn: any) => {
-            this.modelNominaImp.fecha_contabilizacion = isn.nomi_imp_fecha_contabilizacion_edit;
+            //this.modelNominaImp.fecha_contabilizacion = isn.nomi_imp_fecha_contabilizacion_edit;
             this.modelNominaImp.fecha_presentacion = isn.nomi_imp_fecha_presentacion_edit;
             this.modelNominaImp.fecha_vencimiento = isn.nomi_imp_fecha_vencimiento_edit;
 
@@ -290,12 +290,12 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
     );
   }
 
-  select_fecha_contabilizacion(event:any, isninfo:any): void {
-    this.modelNominaImp.fecha_contabilizacion = event.value;
-    const validacion = event.value != "" && this.validator.filtroFecha(event.value) && typeof isninfo !== 'undefined' && this.modelNominaImp.fecha_contabilizacion != isninfo.nomi_imp_fecha_contabilizacion_edit;
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.modelNominaImp.fecha_contabilizacion);
-  }
+  //select_fecha_contabilizacion(event:any, isninfo:any): void {
+  //  this.modelNominaImp.fecha_contabilizacion = event.value;
+  //  const validacion = event.value != "" && this.validator.filtroFecha(event.value) && typeof isninfo !== 'undefined' && this.modelNominaImp.fecha_contabilizacion != isninfo.nomi_imp_fecha_contabilizacion_edit;
+  //  validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  //  console.log(this.modelNominaImp.fecha_contabilizacion);
+  //}
 
   select_fecha_presentacion(event:any, isninfo:any) {
     this.modelNominaImp.fecha_presentacion = event.value;
@@ -605,7 +605,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
 
   validate_isn_update(isn:any): Boolean {
     if (typeof isn !== 'undefined') {
-      const validaFechaContabilizacion = this.modelNominaImp.fecha_contabilizacion != "" && this.validator.filtroFecha(this.modelNominaImp.fecha_contabilizacion) && this.modelNominaImp.fecha_contabilizacion != isn.nomi_imp_fecha_contabilizacion_edit;
+      //const validaFechaContabilizacion = this.modelNominaImp.fecha_contabilizacion != "" && this.validator.filtroFecha(this.modelNominaImp.fecha_contabilizacion) && this.modelNominaImp.fecha_contabilizacion != isn.nomi_imp_fecha_contabilizacion_edit;
 
       const validaFechaVencimiento = this.modelNominaImp.fecha_vencimiento != "" && this.validator.filtroFecha(this.modelNominaImp.fecha_vencimiento) && this.modelNominaImp.fecha_vencimiento != isn.nomi_imp_fecha_vencimiento_edit;
       const validaFechaPresentacion = this.modelNominaImp.fecha_presentacion != "" && this.validator.filtroFecha(this.modelNominaImp.fecha_presentacion) && this.modelNominaImp.fecha_presentacion != isn.nomi_imp_fecha_presentacion_edit;
@@ -677,8 +677,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
 
       const validacion_documents = this.ImpNominaAnexosNames.length > 0;
 
-      return validaFechaContabilizacion ||
-        validaFechaVencimiento ||
+      return  /*validaFechaContabilizacion ||*/ validaFechaVencimiento ||
         validaFechaPresentacion ||
         validaEstado ||
         validaEjercicioPeriodo ||
