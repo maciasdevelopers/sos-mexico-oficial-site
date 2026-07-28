@@ -106,7 +106,7 @@ export class AuthInterceptor implements HttpInterceptor {
           mensajeCuerpo = 'No hay conexión con el servidor. Revise su internet.';
         }
 
-        // Mostrar la alerta automáticamente
+        // Mostrar la alerta automáticamente para errores no 401 públicos
         console.log('Error '+mensajeCuerpo)
         this.primeAlerts.add({ severity: 'error', summary: 'Atención', detail: mensajeCuerpo });
         // Lanzamos el error para que el componente también sepa que falló si es necesario
