@@ -218,13 +218,11 @@ export class CFDIService {
   }
 
   validaEstadoCFDICompras(uuid:any,emisor:any,receptor:any,total:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total});
+    let data = {"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total};
+    let json = JSON.stringify({"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total});
     console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_compras',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_compras',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   validaEstadoCFDIReembolsos(uuid:any,emisor:any,receptor:any,total:any):Observable<any>{

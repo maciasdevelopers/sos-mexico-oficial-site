@@ -606,3 +606,17 @@
     </ng-template>
   </p-table>
 </p-dialog>
+
+<div class="modal fade bd-example-modal-lg" id="windowAnticipoInfo" tabindex="-1" role="dialog" aria-labelledby="windowAnticipoInfoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5 bg-blue-ModalTitle" id="windowAnticipoInfoLabel">Informaci&oacute;n de anticipo&nbsp;{{desglose_anticipo_folio}}</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
+      </div>
+      <div class="modal-body" *ngFor="let prVd of info_anticipo_desglose">
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+    </div>
+  </div>
+</div>

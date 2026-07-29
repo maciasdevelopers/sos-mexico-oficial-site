@@ -621,13 +621,9 @@ export class ComprasServService {
   }
 
   detalleComprasAutorizadas(token_compra: any): Observable<any> {
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compra });
-    console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'egresos_compras_detallecomprasautorizadas', parametros, { headers: headers }).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"token_compra": token_compra};
+    return this._httpClient.post(this.url + 'egresos_compras_detallecomprasautorizadas', data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   detalleComprasDevengServ(token_compra: any): Observable<any> {

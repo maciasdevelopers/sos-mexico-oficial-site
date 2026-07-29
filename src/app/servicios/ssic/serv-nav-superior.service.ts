@@ -110,11 +110,11 @@ export class ServNavSuperiorService {
 
 //finanzas
 acceso_finanzas_acceso_ordenesdepago(): Observable<any>{
-  let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-  let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-  let parametros = 'json='+json;
-  console.log(json);
-  return this._httpClient.post<any>(this.url+'permisos_finanzas_acceso_ordenesdepago',parametros, {headers: headers}).pipe(catchError(this.errorHandler));
+  //let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
+  //let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
+  //let parametros = 'json='+json;
+  //console.log(json);
+  return this._httpClient.post<any>(this.url+'permisos_finanzas_acceso_ordenesdepago',null).pipe(catchError(this.errorHandler));
 }
 
 //valor_humano

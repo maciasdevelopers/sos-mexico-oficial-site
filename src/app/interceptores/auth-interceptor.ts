@@ -57,11 +57,10 @@ export class AuthInterceptor implements HttpInterceptor {
 
           if (refreshedMoriah) {
             console.log('Token de contexto de empresa refrescado automáticamente por el servidor');
-            sessionStorage.setItem('inside_session_code', refreshedMoriah);
-            localStorage.setItem('user_code', refreshedMoriah);
             sessionStorage.setItem('moriah_key', refreshedMoriah);
             localStorage.setItem('moriah_key', refreshedMoriah);
-          } else if (refreshedToken) {
+          }
+          if (refreshedToken) {
             console.log('Token de usuario refrescado automáticamente por el servidor');
             sessionStorage.setItem('inside_session_code', refreshedToken);
             localStorage.setItem('user_code', refreshedToken);
@@ -76,14 +75,23 @@ export class AuthInterceptor implements HttpInterceptor {
 
         // Excluimos las rutas de autenticación pública y recuperación de contraseña de la alerta Swal global
         const esRutaPublicaAuth = req.url.includes('usuario_login_main') ||
-                                  req.url.includes('verif_codigopass_ssic') ||
-                                  req.url.includes('save_codigopass_ssic') ||
-                                  req.url.includes('reset_passwpord_ssic');
+          req.url.includes('verif_codigopass_ssic') ||
+          req.url.includes('save_codigopass_ssic') ||
+          req.url.includes('reset_passwpord_ssic') ||
+          req.url.includes('usuario_recupera_user_empresa') ||
+          req.url.includes('/session/context');
 
         if (error.status === 401) {
+          console.log("error en sesion "+req.url);
           mensajeCuerpo = error.error?.message || error.error?.error || 'Su sesión ha expirado o es inválida. Inicie sesión nuevamente.';
-          sessionStorage.clear();
-          localStorage.clear();
+          
+          if (esRutaPublicaAuth) {
+            // Si es una ruta de autenticación pública, no hacemos clearing de sesión ni mostramos alerts, solo relanzamos el error
+            return throwError(() => error);
+          }
+
+          //sessionStorage.clear();
+          //localStorage.clear();
 
           if (!esRutaPublicaAuth) {
             // Mostrar SweetAlert elegante y redirigir
