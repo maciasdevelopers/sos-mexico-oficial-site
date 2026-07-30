@@ -1452,6 +1452,13 @@ export class ProveedoresService {
     );
   }
 
+  desgloseAnticipoOrdenPago(anticipo_uuid:any):Observable<any>{
+    let data = {"anticipo_uuid":anticipo_uuid};
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_anticipos_desglose',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
   anticipoSolicitarCancelacion(anticipo_uuid:any,contabilizacion:any,observaciones:any):Observable<any>{
     let data = {"anticipo_uuid":anticipo_uuid,"solicitud_fecha_contabilizacion":contabilizacion,"solicitud_observaciones":observaciones};
     console.log(data);

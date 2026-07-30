@@ -212,5 +212,35 @@
 </p-dialog>
 
 @if (factura_relacionada_token != '' && factura_relacionada_typo != '') {
-  <fnzs_op_detalle_factura_informative [factura_token]="factura_relacionada_token" [factura_typo]="factura_relacionada_typo"></fnzs_op_detalle_factura_informative>
+  @if (factura_relacionada_typo == 'anticipos') {
+    <fnzs_op_detalle_factura_anticipo [factura_token]="factura_relacionada_token" [factura_typo]="factura_relacionada_typo"></fnzs_op_detalle_factura_anticipo>
+  }
+  @if (factura_relacionada_typo == 'compras') {
+    <fnzs_op_detalle_factura_compra [factura_token]="factura_relacionada_token"></fnzs_op_detalle_factura_compra>
+  }
+  @if (factura_relacionada_typo == 'declaraciones de impuestos federales') {
+    <fnzs_op_detalle_factura_impfed [factura_token]="factura_relacionada_token" [factura_typo]="factura_relacionada_typo"></fnzs_op_detalle_factura_impfed>
+  }
+  @if (factura_relacionada_typo == 'aportaciones de seguridad social') {
+    <fnzs_op_detalle_factura_imss [factura_token]="factura_relacionada_token" [factura_typo]="factura_relacionada_typo"></fnzs_op_detalle_factura_imss>
+  }
+  @if (factura_relacionada_typo == 'impuestos sobre nómina') {
+    <fnzs_op_detalle_factura_isn [factura_token]="factura_relacionada_token" [factura_typo]="factura_relacionada_typo"></fnzs_op_detalle_factura_isn>
+  }
+  @if (factura_relacionada_typo == 'nominas') {
+    <fnzs_op_detalle_factura_nomina_efectivo [factura_token]="factura_relacionada_token" [factura_typo]="factura_relacionada_typo"></fnzs_op_detalle_factura_nomina_efectivo>
+  }
+  @if (factura_relacionada_typo == 'nominas_especie') {
+    <fnzs_op_detalle_factura_nomina_especie [factura_token]="factura_relacionada_token" [factura_typo]="factura_relacionada_typo"></fnzs_op_detalle_factura_nomina_especie>
+  }
+  @if (factura_relacionada_typo == 'reembolsos') {
+    <fnzs_op_detalle_factura_reembolso [factura_token]="factura_relacionada_token" [factura_typo]="factura_relacionada_typo"></fnzs_op_detalle_factura_reembolso>
+  }
+  @if (factura_relacionada_typo == 'ventas') {
+    <fnzs_op_detalle_factura_venta [factura_token]="factura_relacionada_token" [factura_typo]="factura_relacionada_typo"></fnzs_op_detalle_factura_venta>
+  }
 }
+
+<!--@if (factura_relacionada_token != '' && factura_relacionada_typo != '') {
+  <fnzs_op_detalle_factura_informative [factura_token]="factura_relacionada_token" [factura_typo]="factura_relacionada_typo"></fnzs_op_detalle_factura_informative>
+}-->

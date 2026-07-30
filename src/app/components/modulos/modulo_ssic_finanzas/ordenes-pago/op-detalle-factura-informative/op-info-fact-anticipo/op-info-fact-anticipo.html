@@ -1,0 +1,80 @@
+<p-dialog header="Informaci&oacute;n de anticipos" [(visible)]="anticipo_info_view" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @for (detBuy of data_anticipo_detalle; track $index) {
+    <div class="col-12 row">
+      <div class="col-12 explain">
+        <h6 class="title">Datos generales del anticipo</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">Folio</h6>
+        <h6 class="content">{{detBuy.anticipo_folio}}</h6>
+      </div>
+      
+      <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain">
+        <h6 class="title">{{'prov' | translate}}</h6><label for="fechaAltaProd" class="activeInput"></label>
+        <h6 class="content">{{detBuy.proveedor}}</h6>
+      </div>
+      <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4">
+        <label for="exampleFormControlInput1" class="activeInput">{{'fecha_cont' | translate}}</label>
+        <input class="datepicker" name="fechaAplicacion" type="date"
+          (change)="validar_fecha_anticipo($event.target)">
+      </div>
+      <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4">
+        <label for="exampleFormControlInput1" class="activeInput">{{'f_pago' | translate}}</label>
+        <p-select [options]="listaForma_pago" id="selectedForma_pago" optionLabel="clave,descripcion"
+          [filter]="true" filterBy="clave,descripcion" [showClear]="true" [placeholder]="'opt_select' | translate"
+          class="w-full md:w-56" (onChange)="validaForma_pago($event.value);">
+          <ng-template #selectedItem let-optSelected>
+            <div class="flex items-center gap-2">
+              <div>{{optSelected.clave+" "+optSelected.descripcion}}</div>
+            </div>
+          </ng-template>
+          <ng-template let-fpag #item>
+            <div class="flex items-center gap-2">
+              <div>{{fpag.clave+" "+fpag.descripcion}}</div>
+            </div>
+          </ng-template>
+        </p-select>
+      </div>
+      <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4">
+        <label for="exampleFormControlInput1" class="activeInput">{{'mon_name' | translate}}</label>
+        <p-select *ngIf="catalogo_monedas_api" [options]="catalogo_monedas_api" id="selectedMonedaCode"
+          optionLabel="_filtro_busqueda" [filter]="true" filterBy="_filtro_busqueda" [showClear]="true"
+          [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="valMoned($event.value);">
+          <ng-template #selectedItem let-selectedOption>
+            <div class="flex items-center gap-2">
+              <div>{{selectedOption.code+" "+selectedOption.langEN}}</div>
+            </div>
+          </ng-template>
+          <ng-template let-mon #item>
+            <div class="flex items-center gap-2">
+              <div>{{mon.code+" "+mon.langEN}}</div>
+            </div>
+          </ng-template>
+        </p-select>
+      </div>
+      <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4">
+        <label for="fechaAltaProd" class="activeInput">{{'total_import' | translate}}</label>
+        <input id="ventaNumberPrecioBase" class="validate" type="number"
+          (keyup)="keyupImporteAnticipo($event.target);" (keypress)="onpresNumer($event);">
+      </div>
+      <div class="input-group col-12 col-sm-12 col-md-3 col-lg-3 col-xl-2 col-xxl-2">
+        <label class="activeInput">{{'mon_tipo_cambio' | translate}}</label>
+        <input class="validate" [ngClass]="activaTipoCambio() ? 'disabled' : ''"
+          [attr.disabled]="activaTipoCambio() ? true : null" [attr.aria-disabled]="activaTipoCambio() ? true : null"
+          type="number" min="1" max="100000000000000" [value]="activaTipoCambio() ? tipo_cambio_string : null"
+          (keyup)="!activaTipoCambio() && editTipoCambio($event.target);"
+          (keypress)="!activaTipoCambio() && onpresNumer($event);">
+      </div>
+      <div class="input-group col-12 col-sm-12 col-md-3 col-lg-3 col-xl-2 col-xxl-2">
+        <label for="fechaAltaProd" class="activeInput">{{'total_import_resultant' | translate}}</label>
+        <input id="ventaNumberPrecioBase" class="validate disabled" disabled="true" aria-disabled="true" type="text"
+          [value]="'$'+cantidad_anticipo_resultante">
+      </div>
+      <div class="col-12 input-group">
+        <label for="exampleFormControlTextarea1" class="activeInput">{{'observ' | translate}}</label>
+        <textarea name="large_descript" class="validate" (keyup)="keyupObservaciones($event.target);"
+          (keypress)="onpresAlpha($event);"></textarea>
+      </div>
+    </div>
+  }
+</p-dialog>

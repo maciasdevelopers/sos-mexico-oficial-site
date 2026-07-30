@@ -95,6 +95,16 @@ import { OpPagosCatalogoGeneral } from './ordenes-pago/op-pagos-catalogo-general
 import { FinanzasSolicitudesDeCancelacion } from './finanzas-solicitudes-cancelacion/cancelacion_lista_solicitudes/cancelacion_lista_solicitudes';
 import { OpGraficaGeneral } from './ordenes-pago/op-grafica-general/op-grafica-general';
 import { OpDetalleFacturaInformative } from './ordenes-pago/op-detalle-factura-informative/op-detalle-factura-informative';
+import { OpDetalleFactAnticipo } from './ordenes-pago/op-detalle-factura-informative/op-info-fact-anticipo/op-info-fact-anticipo';
+import { OpDetalleFactCompra } from './ordenes-pago/op-detalle-factura-informative/op-info-fact-compra/op-info-fact-compra';
+import { OpDetalleFactImpFed } from './ordenes-pago/op-detalle-factura-informative/op-info-fact-impfed/op-info-fact-impfed';
+import { OpDetalleFactIMSS } from './ordenes-pago/op-detalle-factura-informative/op-info-fact-imss/op-info-fact-imss';
+import { OpDetalleFactISN } from './ordenes-pago/op-detalle-factura-informative/op-info-fact-isn/op-info-fact-isn';
+import { OpDetalleFactNomiEF } from './ordenes-pago/op-detalle-factura-informative/op-info-fact-nomina-efect/op-info-fact-nomina-efect';
+import { OpDetalleFactNomiESP } from './ordenes-pago/op-detalle-factura-informative/op-info-fact-nomina-esp/op-info-fact-nomina-esp';
+import { OpDetalleFactReembolso } from './ordenes-pago/op-detalle-factura-informative/op-info-fact-reem/op-info-fact-reem';
+import { OpDetalleFactVenta } from './ordenes-pago/op-detalle-factura-informative/op-info-fact-venta/op-info-fact-venta';
+
 import { EstadoMovimientosFinancierosCajasComponent } from './reportes/estado-movim-financieros/est-movim-financ-cajas/est-movim-financ-cajas-component';
 import { EstadoMovimientosFinancierosCuentasBankComponent } from './reportes/estado-movim-financieros/est-movim-financ-cuenta-bank/est-movim-financ-cuenta-bank-component';
 import { EstadoMovimientosFinancierosMonedElectComponent } from './reportes/estado-movim-financieros/est-movim-financ-moned-elect/est-movim-financ-moned-elect-component';
@@ -172,6 +182,16 @@ export function HttpLoaderFactory(http: HttpClient) {
     FinanzasSolicitudesDeCancelacion,
     OpGraficaGeneral,
     OpDetalleFacturaInformative,
+    OpDetalleFactAnticipo,
+    OpDetalleFactCompra,
+    OpDetalleFactImpFed,
+    OpDetalleFactIMSS,
+    OpDetalleFactISN,
+    OpDetalleFactNomiEF,
+    OpDetalleFactNomiESP,
+    OpDetalleFactReembolso,
+    OpDetalleFactVenta,
+
     EstadoMovimientosFinancierosCajasComponent,
     EstadoMovimientosFinancierosCuentasBankComponent,
     EstadoMovimientosFinancierosMonedElectComponent,
