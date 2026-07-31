@@ -317,6 +317,20 @@ export class OpAcreedoresComponent implements OnInit {
     if (this.catalogo_monedas_api.length === 0) this.monedas_lista();
   }
 
+  descarga_excel_acredores() {
+    const columnas: ExcelColumnas[] = [
+      { label: "folio", field: "folio", align: "left" },
+      { label: "acreedor", field: "nombre", align: "left" },
+      { label: this.translate.instant("comercial_name"), field: "nombre_comercial", align: "left" },
+      { label: "pais", field: "pais", align: "left" },
+      { label: "rfc", field: "rfc_acree", align: "left" },
+      { label: "idTax", field: "tax_id_acree", align: "left" },
+      { label: "Cuenta contable", field: "cuenta_contable", align: "left" },
+      { label: "Deuda al acreedor", field: "deuda_al_acreedor", align: "right" }
+    ];
+    this.servXlsx.descarga_xlsx_documento(this.list_acreedores_general, columnas, 'Acreedores', 'acreedores.xlsx');
+  }
+
   descarga_excel_acr_estado_cuenta(estado_de_cuenta: any) {
     const est_cuenta_acr = estado_de_cuenta.map((payDone: any) => ({
       ...payDone,

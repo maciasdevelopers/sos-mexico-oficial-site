@@ -47,10 +47,10 @@ import numeral from 'numeral';
 export class OpDetalleFactNomiEF implements OnChanges{
   public identidad: any;
   @Input() factura_token: string = '';
-  @Input() factura_typo: string = '';
 
   public isLoading: boolean = false;
-  data_nominas_detalle: any = [];  
+  data_nominas: any = [];
+  data_nominas_desglose: any = [];
   nomina_busqueda_filtro: any = [];
   public nomina_totales: nominaTotalesModelo;
   public nominas_info_view: boolean = false;
@@ -101,32 +101,31 @@ export class OpDetalleFactNomiEF implements OnChanges{
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    const { factura_token, factura_typo } = changes;
-    if (this.factura_token && this.factura_typo && (factura_token || factura_typo)) {
-      console.log(this.factura_typo);
-      this.ver_detalle_nominas();
-    }
-  }
-
-  private ver_detalle_nominas() {
-    this.nominas_info_view = false;
-    this.nominaServ.nominaDesgloseDispersion(this.factura_token).subscribe(
-      response => {
-        console.log(response.status);
-        if (response.status == 'success') {
-          //this.nomina_detalle_folio = typeof rep !== 'undefined' ? rep.folio_interior : '';
-          this.nominas_info_view = true;
-          this.data_nominas_detalle = response.desglose;
-          console.log(this.data_nominas_detalle);
-          this.calculaNominaTotales();
-        } else {
-          this.mostrarNotificacion(response.message, 'warning');
-        }
-      },
-      error => {
-        console.log(error);
+    const cambioFactura = changes['factura_token'];
+    if (cambioFactura) {      
+      if (this.factura_token) {
+        console.log(this.factura_token);
+        this.nominas_info_view = false;
+        this.nominaServ.nominaDesgloseCompleto(this.factura_token).subscribe({
+          next: (resp) => {
+            console.log(resp);
+            if (resp.status === 'success') {
+              this.nominas_info_view = true;
+              this.data_nominas = resp.reporte_nomina;
+              console.log(this.data_nominas);
+              this.data_nominas.forEach((row:any) => {
+                this.data_nominas_desglose = row.desglose_completo;
+              });
+              this.calculaNominaTotales();
+            } else {
+              this.mostrarNotificacion(resp.message, 'warning');
+            }
+            this.isLoading = false;
+          },
+          error: () => this.isLoading = false
+        });
       }
-    )
+    }
   }
 
   calculaNominaTotales() {
@@ -166,7 +165,7 @@ export class OpDetalleFactNomiEF implements OnChanges{
     var totales_nomi_horas_por_dia = 0;
     var totales_nomi_u_t_laboradas = 0;
 
-    this.data_nominas_detalle.forEach((nom: any) => {
+    this.data_nominas_desglose.forEach((nom: any) => {
       totales_nomi_salario_diario += parseFloat(nom.nomina_salario_diario) || 0;
       totales_nomi_salario_integrado += parseFloat(nom.nomina_salario_integrado) || 0;
       totales_nomi_dias_trabajados += parseFloat(nom.nomina_dias_trabajados) || 0;

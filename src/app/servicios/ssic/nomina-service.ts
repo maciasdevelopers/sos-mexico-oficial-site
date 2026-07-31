@@ -60,6 +60,18 @@ export class NominaService {
     );
   }
 
+  nominaDesgloseCompleto(token_nominas_periodos:any): Observable<any>{
+    let data = {"token_nominas_periodos":token_nominas_periodos}
+    return this.httpcliente.post(this.url+'valor_humano_nomina_desglose_completo',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  nominaEspecieDesgloseCompleto(token_nominas_especie:any): Observable<any>{
+    let data = {"token_nominas_especie":token_nominas_especie}
+    return this.httpcliente.post(this.url+'valor_humano_nomina_especie_desglose_completo',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   valorHumanoNominaEliminar(token_nominas_periodos:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_nominas_periodos":token_nominas_periodos});

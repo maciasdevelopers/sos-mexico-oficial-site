@@ -47,7 +47,6 @@ import numeral from 'numeral';
 export class OpDetalleFactVenta implements OnChanges{
   public identidad: any;
   @Input() factura_token: string = '';
-  @Input() factura_typo: string = '';
 
   public isLoading: boolean = false;
   data_venta_detalle:any = [];
@@ -71,28 +70,26 @@ export class OpDetalleFactVenta implements OnChanges{
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    const { factura_token, factura_typo } = changes;
-    if (this.factura_token && this.factura_typo && (factura_token || factura_typo)) {
-      console.log(this.factura_typo);
-      this.ver_detalle_venta();
+    const cambioFactura = changes['factura_token'];
+    if (cambioFactura) {
+      if (this.factura_token) {
+        console.log(this.factura_token);
+        this.venta_info_view = false;
+        this.buyServ.detalleComprasAutorizadas(this.factura_token).subscribe({
+          next: (resp) => {
+            if (resp.status === 'success') {
+              console.log(resp.compras);
+              this.data_venta_detalle = resp.compras;
+              this.venta_info_view = true;
+            } else {
+              this.mostrarNotificacion(resp.message, 'warning');
+            }
+            this.isLoading = false;
+          },
+          error: () => this.isLoading = false
+        });
+      }
     }
-  }
-
-  private ver_detalle_venta() {
-    this.venta_info_view = false;
-    this.buyServ.detalleComprasAutorizadas(this.factura_token).subscribe({
-      next: (resp) => {
-        if (resp.status === 'success') {
-          console.log(resp.compras);
-          this.data_venta_detalle = resp.compras;
-          this.venta_info_view = true;
-        } else {
-          this.mostrarNotificacion(resp.message, 'warning');
-        }
-        this.isLoading = false;
-      },
-      error: () => this.isLoading = false
-    });
   }
 
   private mostrarNotificacion(msg: string, icon: any = 'success') {

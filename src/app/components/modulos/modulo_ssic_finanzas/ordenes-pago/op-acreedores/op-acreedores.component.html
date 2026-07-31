@@ -27,9 +27,15 @@
       <a class="btn btn_extend" [ngClass]="indicadorAcree == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="catalogo_acreedores('all_partidas');">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
-      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
-        descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
-      </a>
+      @if (list_acreedores_general.length > 0) {
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" (click)="descarga_excel_acredores();">
+          descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+        </a>
+      } @else {
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel disabled" style="height: 25px !important;">
+          descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+        </a>
+      }
       <p-iconfield iconPosition="left" class="ml-auto">
         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
         <input pInputText type="text" (input)="acrGralList.filterGlobal($event.target.value, 'contains')"
@@ -46,8 +52,8 @@
       <th pResizableColumn pSortableColumn="pais">pais&nbsp;<p-sortIcon field="pais" /></th>
       <th pResizableColumn pSortableColumn="rfc_acree">rfc&nbsp;<p-sortIcon field="rfc_acree" /></th>
       <th pResizableColumn pSortableColumn="tax_id_acree">idTax&nbsp;<p-sortIcon field="tax_id_acree" /></th>
-      <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
-      <th pResizableColumn pSortableColumn="deuda_al_acreedor">Deuda al acreedor &nbsp;<p-sortIcon field="deuda_al_acreedor" /></th>
+      <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable&nbsp;<p-sortIcon field="cuenta_contable" /></th>
+      <th pResizableColumn pSortableColumn="deuda_al_acreedor">Deuda al acreedor&nbsp;<p-sortIcon field="deuda_al_acreedor" /></th>
     </tr>
   </ng-template>
   <ng-template #body let-row_acree>

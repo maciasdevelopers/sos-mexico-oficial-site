@@ -94,7 +94,7 @@ import { OpCatalogoConcluidas } from './ordenes-pago/op-catalogo-concluidas/op-c
 import { OpPagosCatalogoGeneral } from './ordenes-pago/op-pagos-catalogo-general/op-pagos-catalogo-general';
 import { FinanzasSolicitudesDeCancelacion } from './finanzas-solicitudes-cancelacion/cancelacion_lista_solicitudes/cancelacion_lista_solicitudes';
 import { OpGraficaGeneral } from './ordenes-pago/op-grafica-general/op-grafica-general';
-import { OpDetalleFacturaInformative } from './ordenes-pago/op-detalle-factura-informative/op-detalle-factura-informative';
+//import { OpDetalleFacturaInformative } from './ordenes-pago/op-detalle-factura-informative/op-detalle-factura-informative';
 import { OpDetalleFactAnticipo } from './ordenes-pago/op-detalle-factura-informative/op-info-fact-anticipo/op-info-fact-anticipo';
 import { OpDetalleFactCompra } from './ordenes-pago/op-detalle-factura-informative/op-info-fact-compra/op-info-fact-compra';
 import { OpDetalleFactImpFed } from './ordenes-pago/op-detalle-factura-informative/op-info-fact-impfed/op-info-fact-impfed';
@@ -181,7 +181,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     OpPagosCatalogoGeneral,
     FinanzasSolicitudesDeCancelacion,
     OpGraficaGeneral,
-    OpDetalleFacturaInformative,
+    //OpDetalleFacturaInformative,
     OpDetalleFactAnticipo,
     OpDetalleFactCompra,
     OpDetalleFactImpFed,

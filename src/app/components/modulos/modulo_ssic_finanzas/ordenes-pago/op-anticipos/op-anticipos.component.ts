@@ -11,6 +11,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { Subject } from 'rxjs';
+import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
+import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 
 @Component({
   selector: 'finanzas_op_anticipos',
@@ -94,6 +96,7 @@ export class OpAnticiposComponent implements OnInit{
     private cuentaBan:CuentbancService,
     private monedero:MonederoElectService,
     private translate:TranslateService,
+    private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef
   ){
   }
@@ -669,6 +672,28 @@ export class OpAnticiposComponent implements OnInit{
         }
       }
     );
+  }
+
+  descarga_excel_anticipos_autorizados() {
+    const columnas: ExcelColumnas[] = [
+      { label: "folio", field: "anticipo_folio", align: "left" },
+      //proveedor
+      {
+        label: this.translate.instant("prov"), colspan: 3, align: "center", children: [
+          { label: "folio", field: "proveedor_folio", align: "left" },
+          { label: this.translate.instant("name"), field: "proveedor_nombre", align: "left" },
+          { label: this.translate.instant("comercial_name"), field: "proveedor_nombre_comercial", align: "left" },
+        ]
+      },
+      
+      { label: this.translate.instant("fecha_cont"), field: "anticipo_fecha_contabilizacion", align: "center" },
+      { label: this.translate.instant("f_pago"), field: "anticipo_forma_pago", align: "left" },
+      { label: this.translate.instant("total_import"), field: "anticipo_cantidad_anticipo_format", align: "right" },
+      { label: this.translate.instant("mon_tipo_cambio"), field: "anticipo_tipo_cambio_format", align: "right" },
+      { label: this.translate.instant("total_import_resultant"), field: "anticipo_cantidad_anticipo_real_format", align: "right" },
+      { label: this.translate.instant("observ"), field: "anticipo_observaciones", align: "left" }
+    ];
+    this.servXlsx.descarga_xlsx_documento(this.anticipos_cat_autorizados, columnas, 'Anticipos autorizados', 'anticipos_autorizados.xlsx');
   }
 
   anticipo_solicitar_cancelacion(ant: any) {

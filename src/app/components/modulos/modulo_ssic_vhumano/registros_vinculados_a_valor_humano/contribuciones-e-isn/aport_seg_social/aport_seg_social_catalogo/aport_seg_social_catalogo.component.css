@@ -1,3 +1,11 @@
+.bloque_info {
+  border: 1px solid #ccc; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+}
 .bloque {border: 1px solid #ccc; }
 .bloque-header {
   margin: 0;

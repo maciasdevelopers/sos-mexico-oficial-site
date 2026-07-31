@@ -154,5 +154,10 @@
 </p-table>
 
 @if (factura_relacionada_token != '' && factura_relacionada_typo != '') {
-  <fnzs_op_detalle_factura_informative [factura_token]="factura_relacionada_token" [factura_typo]="factura_relacionada_typo"></fnzs_op_detalle_factura_informative>
+  @if (factura_relacionada_typo == 'nominas') {
+    <fnzs_op_detalle_factura_nomina_efectivo [factura_token]="factura_relacionada_token"></fnzs_op_detalle_factura_nomina_efectivo>
+  }
+  @if (factura_relacionada_typo == 'nominas_especie') {
+    <fnzs_op_detalle_factura_nomina_especie [factura_token]="factura_relacionada_token"></fnzs_op_detalle_factura_nomina_especie>
+  }
 }

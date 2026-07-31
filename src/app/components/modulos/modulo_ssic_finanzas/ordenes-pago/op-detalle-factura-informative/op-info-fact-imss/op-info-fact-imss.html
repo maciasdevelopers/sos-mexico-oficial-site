@@ -1,41 +1,207 @@
 <p-dialog header="Informaci&oacute;n de aportaciones de seguridad social" [(visible)]="aportaciones_de_seguridad_social_info_view" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  @for (detBuy of data_aportaciones_de_seguridad_social_detalle; track $index) {
-    <div class="col-12 row">
-      <div class="col-12 explain">
-        <h6 class="title">Datos generales de la compra</h6>
+  @for (aport of data_aportaciones_de_seguridad_social_detalle; track $index) {
+    <div class="col-12 explain">
+      <h6 class="title">Folio</h6>
+      <h6 class="content">{{ aport.aport_ssocial_folio }}</h6>
+    </div>
+    <div class="bloque">
+      <h6 class="bloque-header">Datos del patr&oacute;n o sujeto obligado registrados en el IMSS</h6>
+      <div class="col-12 row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-4 col-xxl-4 explain explain_column">
+          <h6 class="title">{{'fecha_cont' | translate}}</h6>
+          <h6 class="content">{{aport.aport_ssocial_fecha_contabilizacion}}</h6>
+        </div>
+        
+        <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-4 col-xxl-4 explain explain_column">
+          <h6 class="title">Fecha de presentaci&oacute;n</h6>
+          <h6 class="content">{{aport.aport_ssocial_fecha_presentacion}}</h6>
+        </div>
+
+        <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-4 col-xxl-4 explain explain_column">
+          <h6 class="title">Registro Patronal</h6>
+          <h6 class="content">{{aport.aport_ssocial_registro_patronal_serie}}</h6>
+        </div>
+
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column">
+          <h6 class="title">Per&iacute;odo que comprende el pago de seguros imss (Mes-Año)</h6>
+          <h6 class="content">{{aport.periodo_pago_seguros_imss_all}}</h6>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain explain_column">
+          <h6 class="title">Bimestre que comprende el pago rcv e infonavit</h6>
+          <h6 class="content">{{aport.pago_rcv_infonavit_all+"("+aport.pago_rcv_infonavit_inicio+"/"+aport.pago_rcv_infonavit_fin+")"}}</h6>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column">
+          <h6 class="title">Folio sua</h6>
+          <h6 class="content">{{aport.folio_sua}}</h6>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column">
+          <h6 class="title">Clave de recepci&oacute;n de archivo de pago</h6>
+          <h6 class="content">{{aport.clave_recepcion_archivo_pago}}</h6>
+        </div>
       </div>
-      <div class="col-12 explain">
-        <h6 class="title">Folio</h6>
-        <h6 class="content">{{detBuy.folio}}</h6>
+    </div>
+
+    <div class="bloque">
+      <h6 class="bloque-header">Informaci&oacute;n general de la propuesta</h6>
+      <div class="col-12 row">
+        <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column">
+          <h6 class="title">Fecha L&iacute;mite de Pago</h6>
+          <h6 class="content">{{aport.propuesta_fecha_limite_pago}}</h6>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-8 col-xxl-8 explain explain_column">
+          <h6 class="title">Referencia de pago (L&iacute;nea de Captura SIPARE)</h6>
+          <h6 class="content">{{aport.linea_captura_sipare}}</h6>
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-4 col-xxl-4"></div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-8 col-xxl-8 explain explain_column" style="margin-right: 0 !important">
+          <h6>Puedes pagar en tu portal bancario o descargarla desde SIPARE.</h6>
+        </div>
+
+        <p-divider />
+        <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column">
+          <h6 class="title">S.M.G.D.F</h6>
+          <h6 class="content">{{aport.propuesta_s_m_g_d_f_format}}</h6>
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column">
+          <h6 class="title">Fecha SAL. MIN.</h6>
+          <h6 class="content">{{aport.propuesta_fecha_salario_minimo_pago}}</h6>
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column">
+          <h6 class="title">Valor UMA</h6>
+          <h6 class="content">{{aport.propuesta_valor_uma_format}}</h6>
+        </div>
+        <p-divider />
+        <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column">
+          <h6 class="title">No. de cotizantes</h6>
+          <h6 class="content">{{aport.propuesta_num_de_cotizantes}}</h6>
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column">
+          <h6 class="title">No. de d&iacute;as a cotizar</h6>
+          <h6 class="content">{{aport.propuesta_num_dias_a_cotizar}}</h6>
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column">
+          <h6 class="title">No. de acreditados</h6>
+          <h6 class="content">{{aport.propuesta_num_de_acreditados}}</h6>
+        </div>
       </div>
-      <div class="col-12 explain">
-        <h6 class="title">proveedor</h6>
-        <h6 class="content">{{detBuy.proveedor_folio+" "+detBuy.proveedor_nombre}}</h6>
+    </div>
+
+    <div class="bloque">
+      <h6 class="bloque-header">Informaci&oacute;n detallada del importe total de cuotas</h6>
+      <div class="col-12 row">
+        <p-table [value]="desglose_total_cuotas" [responsiveLayout]="'scroll'" style="padding: 0 !important">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Conceptos</th>
+              <th>Cuotas Patronales ($)</th>
+              <th>Cuotas Obreras ($)</th>
+              <th>Suma Total ($)</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-row let-rowIndex="rowIndex">
+            @if (row.type === 'section') {
+              <tr>
+                <td colspan="4" class="section-header name">
+                  <strong>{{ row.label }}</strong>
+                </td>
+              </tr>
+            }
+            @if (row.type === 'label') {
+              <tr>
+                <td class="name">{{ row.label }}</td>
+                <td colspan="3"></td>
+              </tr>
+            }
+            @if (row.type === 'label_aport') {
+              <tr>
+                <td></td>
+                <td class="td_importes">APORTACIONES PATRONALES</td>
+                <td class="td_importes">AMORTIZACI&Oacute;N DE CR&Eacute;DITO</td>
+                <td></td>
+              </tr>
+            }
+            @if (row.type === 'input') {
+              <tr>
+                <td class="name">{{row.label}}</td>
+                <td class="td_importes">{{row.patronal}}</td>
+                <td class="td_importes">{{row.obrera}}</td>
+                <td class="td_importes">{{row.total}}</td>
+              </tr>
+            }
+
+            @if (row.type === 'subtotal') {
+              <tr>
+                <td class="name"><strong>{{ row.label }}</strong></td>
+                <td class="td_importes"><strong>{{ formatNumber(row.patronal) }}</strong></td>
+                <td class="td_importes"><strong>{{ formatNumber(row.obrera) }}</strong></td>
+                <td class="td_importes"><strong>{{ formatNumber(row.total) }}</strong></td>
+              </tr>
+            }
+          </ng-template>
+
+          <ng-template pTemplate="footer">
+            <tr>
+              <td class="name"><strong>TOTAL A PAGAR</strong></td>
+              <td class="td_importes"><strong>{{ formatNumber(totales.patronal) }}</strong></td>
+              <td class="td_importes"><strong>{{ formatNumber(totales.obrera) }}</strong></td>
+              <td class="td_importes"><strong>{{ formatNumber(totales.total) }}</strong></td>
+            </tr>
+          </ng-template>
+        </p-table>
       </div>
-      <div class="col-12 explain">
-        <h6 class="title">personal que realizó la compra</h6>
-        <h6 class="content">{{detBuy.persCompra}}</h6>
+    </div>
+
+    <div class="bloque">
+      <h6 class="bloque-header">{{ 'observ' | translate }}</h6>
+      <div class="col-12">
+        <p>{{aport.observaciones}}</p>
       </div>
-      <div class="col-12 explain">
-        <h6 class="title">fecha de registro</h6>
-        <h6 class="content">{{detBuy.fecha_altaCompra}}</h6>
+    </div>
+
+    <div class="bloque">
+      <h6 class="bloque-header">Documentos adjuntos</h6>
+      <div class="explain">
+        <h6 class="title">Anexos registrados</h6>
       </div>
-      <div class="col-12 explain">
-        <h6 class="title">forma de pago</h6>
-        <h6 class="content">{{detBuy.forma_pago}}</h6>
-      </div>
-      <div class="col-12 explain">
-        <h6 class="title">M&eacute;todo de pago</h6>
-        <h6 class="content">{{detBuy.metodo_pago}}</h6>
-      </div>
-      <div class="col-12 explain">
-        <h6 class="title">Recibi&oacute; factura</h6>
-        <h6 class="content">{{detBuy.recibeFactura}}</h6>
-      </div>
-      <div class="col-12 explain">
-        <h6 class="title">{{'total_import' | translate}}</h6>
-        <h6 class="content">{{detBuy.compra_total}}</h6>
-      </div>
+      <p-table #anexView [value]="aport.docsAnexos" showGridlines [resizableColumns]="true" [paginator]="true" style="width: 100%;"
+        [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10, 20, 30, 50, 100]" [globalFilterFields]="['name_documento']">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="anexView.filterGlobal($event.target.value, 'contains')" placeholder="{{ 'bus_car' | translate }}"/>
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th pResizableColumn pSortableColumn="name_documento">{{ 'file' | translate }}&nbsp;<p-sortIcon field="name_documento" /></th>
+            <th class="ultimo"></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-docs>
+          <tr>
+            <td>{{ docs.name_documento }}</td>
+            <td>
+              <a class="btn" [ngClass]="docs.extension == 'pdf' ? 'text-bg-danger rounded-3' : 'text-bg-primary rounded-4'"
+                target="_blank" [href]="docs.url" style="width: 25px !important; border-radius: 50% !important">
+                <i class="fa-solid" [ngClass]="docs.extension == 'pdf' ? 'fa-file-pdf' : 'fa-globe'"></i>
+              </a>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="2" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151">
+                {{ 'no_rows' | translate }}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
     </div>
   }
 </p-dialog>

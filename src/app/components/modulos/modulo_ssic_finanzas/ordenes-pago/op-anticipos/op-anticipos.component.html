@@ -33,9 +33,15 @@
       <a class="btn btn_extend" [ngClass]="indicadorAnticiposAutorizados == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_anticipos_catalogo_autorizados('all_partidas');">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
-      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_lgeneral();"-->
-        descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
-      </a>
+      @if (anticipos_cat_autorizados.length > 0) {
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" (click)="descarga_excel_anticipos_autorizados();">
+          descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+        </a>
+      } @else {
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel disabled" style="height: 25px !important;">
+          descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+        </a>
+      }
       <p-iconfield iconPosition="left" class="ml-auto">
         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
         <input pInputText type="text" (input)="antListCatGral.filterGlobal($event.target.value, 'contains')"
@@ -53,7 +59,7 @@
       <th pResizableColumn rowspan="2" pSortableColumn="anticipo_cantidad_anticipo_format">{{'total_import' | translate}}&nbsp;<p-sortIcon field="anticipo_cantidad_anticipo_format" /></th>
       <th pResizableColumn rowspan="2" pSortableColumn="anticipo_tipo_cambio_format">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="anticipo_tipo_cambio_format" /></th>
       <th pResizableColumn rowspan="2" pSortableColumn="anticipo_cantidad_anticipo_real_format">{{'total_import_resultant' | translate}}&nbsp;<p-sortIcon field="anticipo_cantidad_anticipo_real_format" /></th>
-      <th pResizableColumn rowspan="2" pSortableColumn="observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="observaciones" /></th>
+      <th pResizableColumn rowspan="2" pSortableColumn="anticipo_observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="anticipo_observaciones" /></th>
       <th rowspan="2" class="ultimo"></th>
       <th colspan="4">{{'cancel_pay_order' | translate}}</th>
     </tr>

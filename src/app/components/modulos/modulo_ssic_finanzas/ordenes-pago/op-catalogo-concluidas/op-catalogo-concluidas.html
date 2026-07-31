@@ -28,10 +28,15 @@
       <a class="btn btn_extend" [ngClass]="indicadorOrdConc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ordenes_pago_concluidas('all_partidas');">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
-      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"
-        (click)="descarga_excel_lconc();">descargar
-        <i class="fa-solid fa-file-excel"></i>
-      </a>
+      @if (ordenes_pago_concluidas_lista.length > 0) {
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" (click)="descarga_excel_lconc();">
+          descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+        </a>
+      } @else {
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel disabled" style="height: 25px !important;">
+          descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+        </a>
+      }
       <p-iconfield iconPosition="left" class="ml-auto">
         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
         <input pInputText type="text" (input)="opconcluidas.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
@@ -142,7 +147,33 @@
 </p-table>
 
 @if (factura_relacionada_token != '' && factura_relacionada_typo != '') {
-  <fnzs_op_detalle_factura_informative [factura_token]="factura_relacionada_token" [factura_typo]="factura_relacionada_typo"></fnzs_op_detalle_factura_informative>
+  @if (factura_relacionada_typo == 'anticipos') {
+    <fnzs_op_detalle_factura_anticipo [factura_token]="factura_relacionada_token"></fnzs_op_detalle_factura_anticipo>
+  }
+  @if (factura_relacionada_typo == 'compras') {
+    <fnzs_op_detalle_factura_compra [factura_token]="factura_relacionada_token"></fnzs_op_detalle_factura_compra>
+  }
+  @if (factura_relacionada_typo == 'declaraciones de impuestos federales') {
+    <fnzs_op_detalle_factura_impfed [factura_token]="factura_relacionada_token"></fnzs_op_detalle_factura_impfed>
+  }
+  @if (factura_relacionada_typo == 'aportaciones de seguridad social') {
+    <fnzs_op_detalle_factura_imss [factura_token]="factura_relacionada_token"></fnzs_op_detalle_factura_imss>
+  }
+  @if (factura_relacionada_typo == 'impuestos sobre nómina') {
+    <fnzs_op_detalle_factura_isn [factura_token]="factura_relacionada_token"></fnzs_op_detalle_factura_isn>
+  }
+  @if (factura_relacionada_typo == 'nominas') {
+    <fnzs_op_detalle_factura_nomina_efectivo [factura_token]="factura_relacionada_token"></fnzs_op_detalle_factura_nomina_efectivo>
+  }
+  @if (factura_relacionada_typo == 'nominas_especie') {
+    <fnzs_op_detalle_factura_nomina_especie [factura_token]="factura_relacionada_token"></fnzs_op_detalle_factura_nomina_especie>
+  }
+  @if (factura_relacionada_typo == 'reembolsos') {
+    <fnzs_op_detalle_factura_reembolso [factura_token]="factura_relacionada_token"></fnzs_op_detalle_factura_reembolso>
+  }
+  @if (factura_relacionada_typo == 'ventas') {
+    <fnzs_op_detalle_factura_venta [factura_token]="factura_relacionada_token"></fnzs_op_detalle_factura_venta>
+  }
 }
 
 <p-dialog header="Confirmaci&oacute;n de pago de orden" [(visible)]="pagos_realizados_view" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">

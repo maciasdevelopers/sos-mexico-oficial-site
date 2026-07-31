@@ -8,9 +8,6 @@ import { SessionContextService } from '../../../../../../servicios/session-conte
 import { DomSanitizer } from '@angular/platform-browser';
 import xmlFormat from 'xml-formatter';
 import { UsuariosService } from '../../../../../../servicios/serv_user.service';
-import { NominaService } from '../../../../../../servicios/ssic/nomina-service';
-import { nominaTotalesModelo } from '../../../../../../modelos/nominas/nominaTotalesModelo';
-import numeral from 'numeral';
 
 @Component({
   selector: 'fnzs_op_detalle_factura_reembolso',
@@ -47,7 +44,6 @@ import numeral from 'numeral';
 export class OpDetalleFactReembolso implements OnChanges{
   public identidad: any;
   @Input() factura_token: string = '';
-  @Input() factura_typo: string = '';
 
   public isLoading: boolean = false;
   data_reembolso_detalle: any = [];
@@ -62,7 +58,6 @@ export class OpDetalleFactReembolso implements OnChanges{
 
   constructor(
     private reem_serv: SSICReembolsosService,
-    private nominaServ: NominaService,
     private translate: TranslateService,
     private buyServ: ComprasServService,
     private sanitizer: DomSanitizer,
@@ -78,28 +73,25 @@ export class OpDetalleFactReembolso implements OnChanges{
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    const { factura_token, factura_typo } = changes;
-    if (this.factura_token && this.factura_typo && (factura_token || factura_typo)) {
-      console.log(this.factura_typo);
-      this.ver_detalle_reembolso();
+    const cambioFactura = changes['factura_token'];
+    if (cambioFactura) {      
+      if (this.factura_token) {
+        console.log(this.factura_token);
+        this.reem_serv.op_reembolso_detalle(this.factura_token).subscribe({
+          next: (resp) => {
+            console.log(resp);
+            if (resp.status === 'success') {
+              this.data_reembolso_detalle = resp.reem_det;
+              this.reembolso_info_view = true;
+            } else {
+              this.mostrarNotificacion(resp.message, 'warning');
+            }
+            this.isLoading = false;
+          },
+          error: () => this.isLoading = false
+        });
+      }
     }
-  }
-
-  private ver_detalle_reembolso() {
-    this.reembolso_info_view = false;
-    this.reem_serv.op_reembolso_detalle(this.factura_token).subscribe({
-      next: (resp) => {
-        console.log(resp);
-        if (resp.status === 'success') {
-          this.data_reembolso_detalle = resp.reem_det;
-          this.reembolso_info_view = true;
-        } else {
-          this.mostrarNotificacion(resp.message, 'warning');
-        }
-        this.isLoading = false;
-      },
-      error: () => this.isLoading = false
-    });
   }
 
   private mostrarNotificacion(msg: string, icon: any = 'success') {

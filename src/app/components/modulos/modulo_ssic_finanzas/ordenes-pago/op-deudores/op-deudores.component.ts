@@ -317,6 +317,20 @@ export class OpDeudoresComponent implements OnInit {
     if (this.catalogo_monedas_api.length === 0) this.monedas_lista();
   }
 
+  descarga_excel_deudores() {
+    const columnas: ExcelColumnas[] = [
+      { label: "folio", field: "folio", align: "left" },
+      { label: "deudor", field: "deu_titular", align: "left" },
+      { label: this.translate.instant("comercial_name"), field: "nombre_comercial", align: "left" },
+      { label: "pais", field: "pais", align: "left" },
+      { label: "rfc", field: "deu_rfc", align: "left" },
+      { label: "idTax", field: "deu_taxId", align: "left" },
+      { label: "Cuenta contable", field: "cuenta", align: "left" },
+      { label: "Deuda al deudor", field: "deuda_al_deudor", align: "right" }
+    ];
+    this.servXlsx.descarga_xlsx_documento(this.list_deudores_general, columnas, 'Deudores', 'deudores.xlsx');
+  }
+
   descarga_excel_deu_estado_cuenta(estado_de_cuenta: any) {
     const est_cuenta_acr = estado_de_cuenta.map((payDone: any) => ({
       ...payDone,

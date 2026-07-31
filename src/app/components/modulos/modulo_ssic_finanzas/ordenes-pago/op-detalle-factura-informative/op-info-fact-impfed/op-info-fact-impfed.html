@@ -1,41 +1,157 @@
 <p-dialog header="Informaci&oacute;n de declaraciones de impuestos federales" [(visible)]="declaraciones_impuestos_federales_info_view" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  @for (detBuy of data_declaraciones_impuestos_federales_detalle; track $index) {
+  @for (dec_row of data_declaraciones_impuestos_federales_detalle; track $index) {
     <div class="col-12 row">
       <div class="col-12 explain">
-        <h6 class="title">Datos generales de la compra</h6>
+        <h6 class="title">{{ 'fecha_cont' | translate }}</h6>
+        <h6 class="content">{{ dec_row.declaracion_fecha_contabilizacion }}</h6>
       </div>
       <div class="col-12 explain">
-        <h6 class="title">Folio</h6>
-        <h6 class="content">{{detBuy.folio}}</h6>
+        <h6 class="title">Tipo de declaraci&oacute;n</h6>
+        <h6 class="content">{{ dec_row.declaracion_tipo == "comple" ? 'Complementaria' : 'Normal' }}</h6>
       </div>
       <div class="col-12 explain">
-        <h6 class="title">proveedor</h6>
-        <h6 class="content">{{detBuy.proveedor_folio+" "+detBuy.proveedor_nombre}}</h6>
+        <h6 class="title">Periodicidad</h6>
+        <h6 class="content">{{ dec_row.declaracion_periodicidad }}</h6>
       </div>
       <div class="col-12 explain">
-        <h6 class="title">personal que realizó la compra</h6>
-        <h6 class="content">{{detBuy.persCompra}}</h6>
+        <h6 class="title">Ejercicio</h6>
+        <h6 class="content">{{ dec_row.declaracion_ejercicio }}</h6>
       </div>
       <div class="col-12 explain">
-        <h6 class="title">fecha de registro</h6>
-        <h6 class="content">{{detBuy.fecha_altaCompra}}</h6>
+        <h6 class="title">Periodo</h6>
+        <h6 class="content">{{ dec_row.declaracion_periodo }}</h6>
       </div>
       <div class="col-12 explain">
-        <h6 class="title">forma de pago</h6>
-        <h6 class="content">{{detBuy.forma_pago}}</h6>
+        <h6 class="title">Fecha de presentaci&oacute;n</h6>
+        <h6 class="content">{{ dec_row.declaracion_fecha_presentacion }}</h6>
       </div>
       <div class="col-12 explain">
-        <h6 class="title">M&eacute;todo de pago</h6>
-        <h6 class="content">{{detBuy.metodo_pago}}</h6>
+        <h6 class="title">Medio de presentaci&oacute;n</h6>
+        <h6 class="content">{{ dec_row.declaracion_medio_presentacion }}</h6>
       </div>
       <div class="col-12 explain">
-        <h6 class="title">Recibi&oacute; factura</h6>
-        <h6 class="content">{{detBuy.recibeFactura}}</h6>
+        <h6 class="title">Vencimiento obligaci&oacute;n</h6>
+        <h6 class="content">{{ dec_row.declaracion_fecha_vencimiento }}</h6>
       </div>
       <div class="col-12 explain">
-        <h6 class="title">{{'total_import' | translate}}</h6>
-        <h6 class="content">{{detBuy.compra_total}}</h6>
+        <h6 class="title">Versi&oacute;n</h6>
+        <h6 class="content">{{ dec_row.declaracion_version }}</h6>
       </div>
+      <div class="col-12 explain">
+        <h6 class="title">Numero de operaci&oacute;n</h6>
+        <h6 class="content">{{ dec_row.declaracion_numero_operacion }}</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">L&iacute;nea de captura</h6>
+        <h6 class="content">{{ dec_row.declaracion_linea_de_captura }}</h6>
+      </div>
+
+      <p-divider />
+      <div class="col-12 explain">
+        <h6 class="title">Impuestos que declara:</h6>
+      </div>
+      <p-table #decDesReg [value]="modelDeclaraciones.declaraciones_lista_registrada" showGridlines [resizableColumns]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10, 20, 30, 50, 100]" 
+        [paginator]="true" [globalFilterFields]="['concepto_pago_name','a_cargo_format','actualizaciones_format','recargos_format','otros_cargos_format','otros_abonos_format','cantidad_a_pagar_format',]">
+        <ng-template #caption>
+          <div class="flex" style="display: flex !important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row !important;align-content: center;" ngbDropdown>
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="decDesReg.filterGlobal($event.target.value, 'contains')" placeholder="{{ 'bus_car' | translate }}"/>
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th class="ultimo"></th>
+            <th pResizableColumn pSortableColumn="concepto_pago_name">concepto de pago&nbsp;<p-sortIcon field="concepto_pago_name" /></th>
+            <th pResizableColumn pSortableColumn="importe_a_favor_format">Importe a favor&nbsp;<p-sortIcon field="importe_a_favor_format" /></th>
+            <th pResizableColumn pSortableColumn="a_cargo_format">A cargo&nbsp;<p-sortIcon field="a_cargo_format" /></th>
+            <th pResizableColumn pSortableColumn="actualizaciones_format">Actualizaciones&nbsp;<p-sortIcon field="actualizaciones_format" /></th>
+            <th pResizableColumn pSortableColumn="recargos_format">Recargos&nbsp;<p-sortIcon field="recargos_format" /></th>
+            <th pResizableColumn pSortableColumn="otros_cargos_format">Otros cargos&nbsp;<p-sortIcon field="otros_cargos_format" /></th>
+            <th pResizableColumn pSortableColumn="otros_abonos_format">Otros abonos&nbsp;<p-sortIcon field="otros_abonos_format" /></th>
+            <th pResizableColumn pSortableColumn="cantidad_a_pagar_format">Cantidad a pagar&nbsp;<p-sortIcon field="cantidad_a_pagar_format" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-ldec let-posicion="rowIndex">
+          <tr>
+            <td>{{ posicion + 1 }}</td>
+            <td class="name">{{ ldec.concepto_pago_name }}</td>
+            <td class="td_importes">{{ ldec.importe_a_favor_format }}</td>
+            <td class="td_importes">{{ ldec.a_cargo_format }}</td>
+            <td class="td_importes">{{ ldec.actualizaciones_format }}</td>
+            <td class="td_importes">{{ ldec.recargos_format }}</td>
+            <td class="td_importes">{{ ldec.otros_cargos_format }}</td>
+            <td class="td_importes">{{ ldec.otros_abonos_format }}</td>
+            <td class="td_importes">{{ ldec.cantidad_a_pagar_format }}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <tr>
+            <td colspan="2" class="td_importes"><strong>TOTAL A PAGAR</strong></td>
+              <td class="td_importes"><strong>{{calculo_registrado_importe_a_favor}}</strong></td>
+              <td class="td_importes"><strong>{{calculo_registrado_total_a_cargo}}</strong></td>
+              <td class="td_importes"><strong>{{calculo_registrado_total_actualizaciones}}</strong></td>
+              <td class="td_importes"><strong>{{calculo_registrado_total_recargos}}</strong></td>
+              <td class="td_importes"><strong>{{calculo_registrado_total_otros_cargos}}</strong></td>
+              <td class="td_importes"><strong>{{calculo_registrado_total_otros_abonos}}</strong></td>
+              <td class="td_importes"><strong>{{calculo_registrado_total_cantidad_a_pagar}}</strong></td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="9" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151">
+                {{ 'no_rows' | translate }}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+
+      <div class="col-12 explain" style="margin-bottom: 10px !important">
+        <h6 class="title">{{ 'observ' | translate }}</h6>
+        <h6 class="content">{{ dec_row.declaracion_observaciones }}</h6>
+      </div>
+
+      <p-divider />
+      <div class="col-12 explain">
+        <h6 class="title">Anexos:</h6>
+      </div>
+      <p-table #decDesReg [value]="modelDeclaraciones.anexos_registrados" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+        [rowsPerPageOptions]="[10, 20, 30, 50, 100]" [globalFilterFields]="['name_documento']">
+        <ng-template #caption>
+          <div class="flex" style="display: flex !important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row !important;align-content: center;" ngbDropdown>
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="decDesReg.filterGlobal($event.target.value, 'contains')" placeholder="{{ 'bus_car' | translate }}"/>
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th pResizableColumn pSortableColumn="name_documento">
+              {{ 'file' | translate }}&nbsp;<p-sortIcon field="name_documento" />
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-anex>
+          <tr>
+            <td class="name">{{ anex.name_documento }}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151">
+                {{ 'no_rows' | translate }}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
     </div>
   }
 </p-dialog>
