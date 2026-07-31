@@ -202,7 +202,7 @@ export class OpPagosCatalogoGeneral implements OnInit, OnDestroy {
       { label: this.translate.instant("mon_tipo_cambio"), field: "tipo_cambio_format", rowspan: 2, align: "right" },
       { label: this.translate.instant("total_import_resultant"), field: "monto_pago_resultant", rowspan: 2, align: "right" },
     ];
-    this.servXlsx.descarga_xlsx_documento(this.list_pagos_done, columnas, 'pagos realizados', 'pagos realizados.xlsx');
+    this.servXlsx.descarga_xlsx_documento(this.list_pagos_done, columnas, 'pagos realizados', 'pagos_realizados_lista_general.xlsx');
   }
 
   pagos_realizados_desglose(token_pagos: any) {

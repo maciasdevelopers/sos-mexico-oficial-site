@@ -2,22 +2,12 @@ import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@ang
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { Subject, takeUntil } from 'rxjs';
 import { NominaDispersionService } from '../../../../../servicios/ssic/nomina-dispersion-service';
-import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
-import { CajaServService } from '../../../../../servicios/ssic/caja-serv.service';
-import { CuentbancService } from '../../../../../servicios/ssic/cuentbanc.service';
-import { MonederoElectService } from '../../../../../servicios/ssic/monedero-elect.service';
-import { MonedasService } from '../../../../../servicios/monedas.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { TranslateService } from '@ngx-translate/core';
-import { SessionContextService } from '../../../../../servicios/session-context';
-import { Router } from 'express';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
-import { NgForm } from '@angular/forms';
-import { NgxFileDropEntry } from 'ngx-file-drop';
-import numeral from 'numeral';
-import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'fnzs_dispersion_nominas_liberadas',
@@ -76,6 +66,8 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
     private validator: ValidatorServService,
     private sentinela: SentinelArkManager,
     private relInterna: ComunicacionInternaService,
+    private translate: TranslateService,
+    private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
@@ -176,6 +168,31 @@ export class DispersionNominasLiberadas implements OnInit, OnDestroy {
   private manejarErrorDispersionLiberadas(error: any) {
     console.error('Error al cargar la lista de ordenes de dispersión de nómina liberadas:', error);
     this.ordenes_disper_liberadas = [];
+  }
+  
+  descarga_excel_llib() {
+    const columnas: ExcelColumnas[] = [
+      { label: "folio", field: "folio_ordenPago", rowspan: 2, align: "center" },
+      { label: this.translate.instant("fecha_cont_pay_order"), field: "fecha_contabilizacion_orden_pago", rowspan: 2, align: "center" },
+      { label: this.translate.instant("doc_ant"), field: "factura_relacionada_string", rowspan: 2, align: "left" },
+      { label: this.translate.instant("fecha_cont_doc_ant"), field: "fecha_contabilizacion_doc_anterior", rowspan: 2, align: "center" },
+      {
+        label: this.translate.instant("ter_cero"), colspan: 3, align: "center", children: [
+          { label: "folio", field: "orden_emisor_personal_folio", align: "left" },
+          { label: this.translate.instant("name"), field: "orden_emisor_personal_nombre", align: "left" },
+          { label: this.translate.instant("comercial_name"), field: "orden_emisor_personal_nombre_comercial", align: "left" },
+        ]
+      },
+      { label: this.translate.instant("company_name"), field: "orden_emisor_emp", rowspan: 2, align: "left" },
+      { label: this.translate.instant("autho_riza"), field: "autorizacion_pay_translate", rowspan: 2, align: "center", translate: true },
+      { label: this.translate.instant("date_autho_riza"), field: "fecha_autorizacion_pay", rowspan: 2, align: "center" },
+      { label: this.translate.instant("prepayment"), field: "pago_anticipado", rowspan: 2, align: "right" },
+      { label: this.translate.instant("total_refund"), field: "importe_total_inicial", rowspan: 2, align: "right" },
+      { label: this.translate.instant("total_refund_auth"), field: "importe_autorizado_inicial_format", rowspan: 2, align: "right" },
+      { label: this.translate.instant("total_refund_auth_converse"), field: "importe_autorizado_final", rowspan: 2, align: "right" },
+      { label: "DEBE", field: "debe_format", rowspan: 2, align: "right" }
+    ];
+    this.servXlsx.descarga_xlsx_documento(this.ordenes_disper_liberadas, columnas, 'Ordenes de dispersión', 'ordenes_dispersion_lista_aprobadas.xlsx');
   }
 
   desglose_facturaSeleccionada(lPay: any): void {

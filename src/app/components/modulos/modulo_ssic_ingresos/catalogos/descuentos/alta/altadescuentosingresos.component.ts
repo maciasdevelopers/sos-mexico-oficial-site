@@ -7,7 +7,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 
 @Component({
-  selector: 'app-interno-ingresos-catalogos',
+  selector: 'ingr_catalogos_descuentos_registro',
   templateUrl: './altadescuentosingresos.component.html',
   standalone:false,
   styleUrls: [

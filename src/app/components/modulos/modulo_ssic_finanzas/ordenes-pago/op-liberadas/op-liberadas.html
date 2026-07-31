@@ -107,13 +107,13 @@
       <td>{{lPay.folio_ordenPago}}</td>
       <td>
         @if (lPay.fecha_contabilizacion_orden_pago != '') {
-          {{lPay.fecha_contabilizacion_orden_pago | date: 'dd/MM/yyyy'}}
+          {{lPay.fecha_contabilizacion_orden_pago | date: 'yyyy-MM-dd'}}
         }
       </td>
       <td>{{lPay.factura_relacionada_string}}</td>
       <td>
         @if (lPay.fecha_contabilizacion_doc_anterior != '') {
-          {{lPay.fecha_contabilizacion_doc_anterior | date: 'dd/MM/yyyy'}}
+          {{lPay.fecha_contabilizacion_doc_anterior | date: 'yyyy-MM-dd'}}
         }
       </td>
       <td class="name">{{lPay.orden_emisor_personal_folio}}</td>

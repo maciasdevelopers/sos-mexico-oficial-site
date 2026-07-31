@@ -37,6 +37,15 @@
         style="margin-right:5px!important;" (click)="lista_dispersion_pend('all_partidas');">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
+      @if (ordenes_disper_pendientes.length > 0) {
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" (click)="descarga_excel_lpend();">
+          descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+        </a>
+      } @else {
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel disabled" style="height: 25px !important;">
+          descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+        </a>
+      }
       <p-iconfield iconPosition="left" class="ml-auto">
         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
         <input pInputText type="text" (input)="odpend.filterGlobal($event.target.value, 'contains')"
@@ -93,8 +102,7 @@
           [attr.disabled]="disp_ord_item.factura_relacionada_typo == '---' ? true : null"
           [attr.aria-disabled]="disp_ord_item.factura_relacionada_typo == '---' ? true : null"
           [attr.target]="disp_ord_item.factura_relacionada_typo != '---' ? '_blank' : null"
-          [attr.href]="disp_ord_item.factura_relacionada_typo != '---' ? (disp_ord_item.factura_relacionada_typo == 'compras' ? 'https://downloads.sos-mexico.com.mx/compras_pdf/'+disp_ord_item.factura_relacionada_token : 
-            (disp_ord_item.factura_relacionada_typo == 'ventas' ? 'https://downloads.sos-mexico.com.mx/ventas_pdf/'+disp_ord_item.factura_relacionada_token : 'https://downloads.sos-mexico.com.mx/reembolso_pdf/'+disp_ord_item.factura_relacionada_token)) : null">
+          [attr.href]="disp_ord_item.factura_relacionada_typo != '---' ? disp_ord_item.factura_relacionada_link : null">
           <i class="fa-solid fa-file-pdf"></i>
         </a>
       </td>

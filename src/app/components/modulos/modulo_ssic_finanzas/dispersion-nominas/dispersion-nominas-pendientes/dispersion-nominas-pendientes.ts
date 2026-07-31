@@ -10,6 +10,7 @@ import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { MessageService } from 'primeng/api';
+import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 
 @Component({
   selector: 'fnzs_dispersion_nominas_pendientes',
@@ -167,6 +168,29 @@ export class DispersionNominasPendientes implements OnInit, OnDestroy {
     console.error('Error al cargar la lista de ordenes de dispersión de nómina pendientes:', error);
     this.ordenes_disper_pendientes = [];
   }
+  
+    descarga_excel_lpend() {
+      const columnas: ExcelColumnas[] = [
+        { label: "folio", field: "folio_ordenPago", rowspan: 2, align: "center" },
+        { label: this.translate.instant("fecha_cont_pay_order"), field: "fecha_contabilizacion_orden_pago", rowspan: 2, align: "center" },
+        { label: this.translate.instant("doc_ant"), field: "factura_relacionada_string", rowspan: 2, align: "left" },
+        { label: this.translate.instant("fecha_cont_doc_ant"), field: "fecha_contabilizacion_doc_anterior", rowspan: 2, align: "center" },
+        {
+          label: this.translate.instant("ter_cero"), colspan: 3, align: "center", children: [
+            { label: "folio", field: "orden_emisor_personal_folio", align: "left" },
+            { label: this.translate.instant("name"), field: "orden_emisor_personal_nombre", align: "left" },
+            { label: this.translate.instant("comercial_name"), field: "orden_emisor_personal_nombre_comercial", align: "left" },
+          ]
+        },
+        { label: this.translate.instant("company_name"), field: "orden_emisor_emp", rowspan: 2, align: "left" },
+        { label: this.translate.instant("prepayment"), field: "pago_anticipado", rowspan: 2, align: "right" },
+        { label: this.translate.instant("total_refund"), field: "importe_total_inicial", rowspan: 2, align: "right" },
+        { label: this.translate.instant("total_refund_auth"), field: "importe_autorizado_inicial_format", rowspan: 2, align: "right" },
+        { label: this.translate.instant("total_refund_auth_converse"), field: "importe_autorizado_final", rowspan: 2, align: "right" },
+        { label: "DEBE", field: "debe_format", rowspan: 2, align: "right" }
+      ];
+      this.servXlsx.descarga_xlsx_documento(this.ordenes_disper_pendientes, columnas, 'Ordenes de dispersión', 'ordenes_dispersion_lista_pendientes.xlsx');
+    }
 
   desglose_facturaSeleccionada(lPay: any): void {
     this.factura_relacionada_token = lPay.factura_relacionada_token;

@@ -30,6 +30,15 @@
       <a class="btn btn_extend" [ngClass]="indicadorDisperNomOrdGral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_ord_gral_dispersion('all_partidas');">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
+      @if (ordenes_disper_general.length > 0) {
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" (click)="descarga_excel_dispersion_general();">
+          descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+        </a>
+      } @else {
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel disabled" style="height: 25px !important;">
+          descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+        </a>
+      }
       <p-iconfield iconPosition="left" class="ml-auto">
         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
         <input pInputText type="text" (input)="odgen.filterGlobal($event.target.value, 'contains')"
@@ -94,8 +103,7 @@
           [attr.disabled]="disp_ord_item.factura_relacionada_typo == '---' ? true : null"
           [attr.aria-disabled]="disp_ord_item.factura_relacionada_typo == '---' ? true : null"
           [attr.target]="disp_ord_item.factura_relacionada_typo != '---' ? '_blank' : null"
-          [attr.href]="disp_ord_item.factura_relacionada_typo != '---' ? (disp_ord_item.factura_relacionada_typo == 'compras' ? 'https://downloads.sos-mexico.com.mx/compras_pdf/'+disp_ord_item.factura_relacionada_token : 
-            (disp_ord_item.factura_relacionada_typo == 'ventas' ? 'https://downloads.sos-mexico.com.mx/ventas_pdf/'+disp_ord_item.factura_relacionada_token : 'https://downloads.sos-mexico.com.mx/reembolso_pdf/'+disp_ord_item.factura_relacionada_token)) : null">
+          [attr.href]="disp_ord_item.factura_relacionada_typo != '---' ? disp_ord_item.factura_relacionada_link : null">
           <i class="fa-solid fa-file-pdf"></i>
         </a>
       </td>
@@ -118,12 +126,82 @@
       <td class="td_importes">{{disp_ord_item.pago_anticipado}}</td>
       <td class="noneView">{{disp_ord_item.status_pago_date}}</td>
       <td class="ultimo">
-        <p class="btn text-bg-success rounded-3" [ngClass]="disp_ord_item.status_pago == true ? 'disabled' : ''"
+        <!--app-federacion-estados-municipios class="btn text-bg-success rounded-3" [ngClass]="disp_ord_item.status_pago == true ? 'disabled' : ''"
           [attr.disabled]="disp_ord_item.status_pago == true ? true : null"
           [attr.aria-disabled]="disp_ord_item.status_pago == true ? true : null"
           style="width: 100%!important;border-radius: 25px!important;padding: 3px;">
           <i class="fa-solid fa-check-double"></i>{{disp_ord_item.status_pago_date}}
-        </p>
+        </p>-->
+
+        @if (!disp_ord_item.status_pago) {
+          <p class="btn text-bg-success rounded-3 disabled" disabled aria-disabled="true" style="width: 100%!important;border-radius: 25px!important;padding: 3px;">
+            <i class="fa-solid fa-check-double"></i>{{disp_ord_item.status_pago_date+" Pagos realizados: "+disp_ord_item.numero_pagos_realizados}}
+          </p>
+        } @else {
+          @if (disp_ord_item.numero_pagos_realizados < 2) {
+            <p class="btn text-bg-success rounded-3 disabled" disabled aria-disabled="true" style="width: 100%!important;border-radius: 25px!important;padding: 3px;">
+              <i class="fa-solid fa-check-double"></i>{{disp_ord_item.status_pago_date+" Pagos realizados: "+disp_ord_item.numero_pagos_realizados}}
+            </p>
+          } @else {
+            <a class="btn text-bg-success rounded-3" style="width: 100%!important;border-radius: 25px!important;padding: 3px;" (click)="habilitar_lista_apgos_realizados(disp_ord_item);">
+              <i class="fa-solid fa-check-double"></i>{{disp_ord_item.status_pago_date+" Pagos realizados: "+disp_ord_item.numero_pagos_realizados}}
+            </a>
+
+            <p-dialog header="PAGOS REALIZADOS" [(visible)]="disp_ord_item.orden_pagos_realizados_view_list" [style]="{ width: '95%' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+              <p-table #lpagos_realizados id="pagos_done_lista_general" [value]="disp_ord_item.lista_pagos_realizados" [globalFilterFields]="search_pagos_done" showGridlines [resizableColumns]="true" [paginator]="true"
+                [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+                <ng-template #caption>
+                  <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                    <p-iconfield iconPosition="left" class="ml-auto">
+                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                      <input pInputText type="text" (input)="lpagos_realizados.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                    </p-iconfield>
+                  </div>
+                </ng-template>
+                <ng-template #header>
+                  <tr>
+                    <th pResizableColumn pSortableColumn="folio_pagos">folio&nbsp;<p-sortIcon field="folio_pagos" /></th>
+                    <th pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
+                    <th pResizableColumn pSortableColumn="proveedor_name">{{'prov' | translate}}&nbsp;<p-sortIcon field="proveedor_name" /></th>
+                    <th pResizableColumn pSortableColumn="acreedor_name">{{'acree_name' | translate}}&nbsp;<p-sortIcon field="acreedor_name" /></th>
+                    <th pResizableColumn pSortableColumn="forma_pago_vinculada">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="forma_pago_vinculada" /></th>
+                    <th pResizableColumn pSortableColumn="forma_pago_cfdi">{{'f_m_pago_cfdi' | translate}}&nbsp;<p-sortIcon field="forma_pago_cfdi" /></th>
+                    <th pResizableColumn pSortableColumn="monto_pago">{{'total_import' | translate}}&nbsp;<p-sortIcon field="monto_pago" /></th>
+                    <th pResizableColumn pSortableColumn="tipo_cambio">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="tipo_cambio" /></th>
+                    <th pResizableColumn pSortableColumn="observacionesPago">{{'observ' | translate}}&nbsp;<p-sortIcon field="observacionesPago" /></th>
+                  </tr>
+                </ng-template>
+                <ng-template #body let-payDone let-i="rowIndex">
+                  <tr>
+                    <td>{{payDone.folio_pagos}}</td>
+                    <td>
+                      @if (payDone.fecha_contabilizacion != '') {
+                        {{payDone.fecha_contabilizacion | date: 'yyyy-MM-dd'}}
+                      }
+                    </td>
+                    <td class="name">{{payDone.proveedor_name}}</td>
+                    <td class="name">{{payDone.acreedor_name}}</td>
+                    <td class="name">{{payDone.acreedor_name == '' ? payDone.forma_pago_vinculada : ''}}</td>
+                    <td class="name">{{pago_realizado_forma_metodo_pago_cfdi(payDone)}}</td>
+                    <td class="td_importes">{{payDone.monto_pago}}</td>
+                    <td class="td_importes">{{payDone.tipo_cambio}}</td>
+                    <td class="name">{{payDone.observacionesPago}}</td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="9" class="text-center py-4">
+                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                        {{'no_rows' | translate}}
+                      </p>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </p-dialog>
+          }
+        }
       </td>
       <td>{{disp_ord_item.pago_realizado_folio}}</td>
       <td>{{disp_ord_item.pago_realizado_fecha_contabilizacion}}</td>

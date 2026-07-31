@@ -1,23 +1,14 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
 import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
-import { CajaServService } from '../../../../../servicios/ssic/caja-serv.service';
-import { CuentbancService } from '../../../../../servicios/ssic/cuentbanc.service';
-import { MonederoElectService } from '../../../../../servicios/ssic/monedero-elect.service';
-import { MonedasService } from '../../../../../servicios/monedas.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { ProveedoresService } from '../../../../../servicios/proveedores.service';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
-import { NgxFileDropEntry } from 'ngx-file-drop';
 import { NgForm } from '@angular/forms';
-import Swal from 'sweetalert2';
-import numeral from 'numeral';
-import { SessionContextService } from '../../../../../servicios/session-context';
 
 @Component({
   selector: 'sos_finanzas_ordenes_de_pago_liberadas',
@@ -134,17 +125,11 @@ export class OpLiberadas implements OnInit, OnDestroy {
 
   constructor(
     private ordenPago: OrdenPagoService,
-    private _cajServ: CajaServService,
-    private cuentaBan: CuentbancService,
-    private monedero: MonederoElectService,
-    private _monedasServ: MonedasService,
     private validator: ValidatorServService,
     private translate: TranslateService,
     private sentinela: SentinelArkManager,
-    private provSer: ProveedoresService,
     private relInterna: ComunicacionInternaService,
     private servXlsx: DescargaExcel,
-    private sessionContext: SessionContextService,
     private cd: ChangeDetectorRef) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.identidad = this.sentinela.getIdentifUsuario();

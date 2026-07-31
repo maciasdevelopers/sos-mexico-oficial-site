@@ -48,6 +48,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
   public usuario: Usuarios;
   public identidad: any;
   searchPagoGeneral: any = [];
+  search_pagos_done: any = [];
   ordenes_pago_general_list: any = [];
   indicadorOrdGral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoGralOrd: Date[] | undefined;
@@ -88,6 +89,12 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
       'orden_emisor_personal_nombre_comercial', 'orden_emisor_emp', 'autorizacion_pay_text', 'fecha_autorizacion_pay', 'pago_anticipado', 'status_pago', 'status_pago_date', 'pago_realizado_folio', 'pago_realizado_fecha_contabilizacion',
       'pago_realizado_proveedor_name', 'pago_realizado_acreedor_name', 'pago_realizado_forma_pago_vinculada', 'pago_realizado_forma_metodo_pago_cfdi', 'pago_realizado_monto', 'pago_realizado_tipo_cambio', 'pago_realizado_observaciones',
       'importe_total_inicial', 'importe_autorizado_inicial_format', 'importe_autorizado_final', 'debe_format'];
+
+    this.search_pagos_done = ['token_pagos', 'folio_pagos', 'fecha_contabilizacion', 'pago_cancelado', 'pago_folio_cancelacion', 'pago_fecha_cancelacion', 'pago_fecha_contabilizacion_cancelacion', 'monto_pago',
+      'monto_pago_format', 'monto_pago_resultant', 'observacionesPago', 'tipo_cambio', 'tipo_cambio_format', 'p_moneda', 'forma_pago_pago', 'forma_metodo_pago_cfdi', 'tercero_token', 'tercero_folio', 'tercero_name',
+      'tercero_comercial_name', 'financeadoa_token', 'financeadoa_folio', 'financeadoa_name', 'financeadoa_comercial_name', 'concepto', 'personal_pago_token', 'personal_pago_folio', 'personal_pago_name', 'pago_autorizado',
+      'fecha_pago_auth', 'personal_autoriza_token', 'personal_autoriza_folio', 'personal_autoriza_name', 'ordenes_relacionadas_lista', 'orden_factura_relacionada_typo', 'orden_factura_relacionada_token',
+      'orden_factura_relacionada_string', 'desglose_pagos_medio', 'medio_pago_vinculado', 'doc_anterior_folio', 'doc_anterior_fecha_contabilizacion'];
   }
 
   getRespuestaOrdAuthChange() {
@@ -391,33 +398,20 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
     });
   }
 
-  recarga_orden_p_ago(pago_ord_item:any) {
-    console.log(pago_ord_item);
-    const ordpIndex = this.ordenes_pago_general_list.findIndex((row:any) => row.token_ordenPago === pago_ord_item.token_ordenPago);
-    if (ordpIndex === -1) return; // Si no lo encuentra, no hace nada
+  habilitar_lista_apgos_realizados(pago_ord_item: any) {
+    pago_ord_item.orden_pagos_realizados_view_list = true;
+  }
 
-    this.ordenPago.actualizar_orden_pago(pago_ord_item.token_ordenPago).subscribe({
-      next: (response) => {
-        if (response.status === 'success') {
-          console.log(response);
-          const ordenNewData = response.orden_de_pago.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
-
-          if (ordenNewData) {
-            // Actualizamos de manera reactiva reemplazando el elemento en su respectivo índice
-            this.ordenes_pago_general_list[ordpIndex] = ordenNewData;
-            // Forzamos un nuevo path de referencia para que p-table detecte el cambio instantáneamente
-            this.ordenes_pago_general_list = [...this.ordenes_pago_general_list];
-            this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
-          }
-        } else {
-          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Los datos de la orden de pago no han sido actualizados' });
-        }
-      },
-      error: (err) => {
-        console.error('Error al cargar la lista general de ordenes de pago:', err);
-        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error al cargar la lista general de ordenes de pago' });
-      }
-    });
+  pago_realizado_forma_metodo_pago_cfdi(payDone:any) {
+    if (payDone.forma_pago_cfdi != '' && payDone.metodo_pago_cfdi != '') {
+      return payDone.forma_pago_cfdi+" / "+payDone.metodo_pago_cfdi;
+    } else if (payDone.forma_pago_cfdi != '' && payDone.metodo_pago_cfdi == '') {
+      return payDone.forma_pago_cfdi;
+    } else if (payDone.forma_pago_cfdi == '' && payDone.metodo_pago_cfdi != '') {
+      return payDone.metodo_pago_cfdi;
+    } else {
+      return '';
+    }
   }
 
   orden_pago_solicitar_cancelacion(lPay: any) {

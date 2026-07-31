@@ -9,6 +9,7 @@ import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manage
 import { Subject, takeUntil } from 'rxjs';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 
 @Component({
   selector: 'fnzs_dispersion_nominas_pagos',
@@ -161,6 +162,54 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
   private manejarErrorPagos(error: any) {
     console.error('Error al cargar pagos realizados:', error);
     this.list_pagos_done_general = [];
+  }
+  
+  descarga_excel_pagos() {
+    const columnas: ExcelColumnas[] = [
+      { label: "folio", field: "folio_pagos", rowspan: 2, align: "center" },
+      { label: this.translate.instant("fecha_cont"), field: "fecha_contabilizacion", rowspan: 2, align: "center" },
+
+      {
+        label: this.translate.instant("doc_ant"), colspan: 2, align: "center", children: [
+          { label: "folio", field: "doc_anterior_folio", align: "center" },
+          { label: this.translate.instant("fecha_cont"), field: "doc_anterior_fecha_contabilizacion", align: "center" },
+        ]
+      },
+
+      {
+        label: "status", colspan: 3, align: "center", children: [
+          { label: "status", field: "pago_cancelado_translate", align: "center", translate: true },
+          { label: "folio", field: "pago_folio_cancelacion", align: "center" },
+          { label: this.translate.instant("fecha_cont"), field: "pago_fecha_contabilizacion_cancelacion", align: "center" },
+        ]
+      },
+
+      {
+        label: this.translate.instant("ter_cero"), colspan: 3, align: "center", children: [
+          { label: "folio", field: "tercero_folio", align: "left" },
+          { label: this.translate.instant("name"), field: "tercero_name", align: "left" },
+          { label: this.translate.instant("comercial_name"), field: "tercero_comercial_name", align: "left" },
+        ]
+      },
+
+      {
+        label: "financeado a", colspan: 3, align: "center", children: [
+          { label: "folio", field: "financeadoa_folio", align: "left" },
+          { label: this.translate.instant("name"), field: "financeadoa_name", align: "left" },
+          { label: this.translate.instant("comercial_name"), field: "financeadoa_comercial_name", align: "left" },
+        ]
+      },
+
+      { label: this.translate.instant("f_pago"), field: "medio_pago_vinculado", rowspan: 2, align: "left" },
+      { label: this.translate.instant("f_m_pago_cfdi"), field: "forma_metodo_pago_cfdi", rowspan: 2, align: "center" },
+      { label: "medio de pago por anticipos", field: "forma_metodo_pago_anticipos", rowspan: 2, align: "center" },
+      { label: this.translate.instant("observ"), field: "observacionesPago", rowspan: 2, align: "right" },
+      { label: this.translate.instant("currency"), field: "p_moneda", rowspan: 2, align: "right" },
+      { label: this.translate.instant("total_import"), field: "monto_pago_format", rowspan: 2, align: "right" },
+      { label: this.translate.instant("mon_tipo_cambio"), field: "tipo_cambio_format", rowspan: 2, align: "right" },
+      { label: this.translate.instant("total_import_resultant"), field: "monto_pago_resultant", rowspan: 2, align: "right" },
+    ];
+    this.servXlsx.descarga_xlsx_documento(this.list_pagos_done_general, columnas, 'pagos realizados', 'pagos_realizados_lista_dispersion.xlsx');
   }
 
   pagos_realizados_desglose(token_pagos: any) {

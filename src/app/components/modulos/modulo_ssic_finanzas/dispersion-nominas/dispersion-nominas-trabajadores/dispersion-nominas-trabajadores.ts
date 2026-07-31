@@ -136,6 +136,20 @@ export class DispersionNominasTrabajadores {
     this.catalogo_trabajadores_list = [];
   }
 
+  descarga_excel_trabajadores() {
+    const columnas: ExcelColumnas[] = [
+      { label: "folio", field: "folio_empleado", rowspan: 2, align: "left" },
+      { label: this.translate.instant("surname"), field: "paterno", rowspan: 2, align: "left" },
+      { label: this.translate.instant("maternal_surname"), field: "materno", rowspan: 2, align: "left" },
+      { label: this.translate.instant("personal_name"), field: "nombres", rowspan: 2, align: "left" },
+      { label: this.translate.instant("rfc_company"), field: "rfc", rowspan: 2, align: "left" },
+      { label: "Nómina acumulada", field: "nomina", rowspan: 2, align: "right" },
+      { label: "Monto dispersado", field: "pagado", rowspan: 2, align: "right" },
+      { label: "Monto por dispersar", field: "deuda", rowspan: 2, align: "right" },
+    ];
+    this.servXlsx.descarga_xlsx_documento(this.catalogo_trabajadores_list, columnas, 'trabajadores', 'dispersión_trabajadores_lista.xlsx');//catalogo_trabajadores_list
+  }
+
   verDetalleEmpleado(token_empleado_vhum: any) {
     this.trabajador_detail = [];
     //console.log(token_empleado_vhum);

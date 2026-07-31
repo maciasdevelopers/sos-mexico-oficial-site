@@ -10,6 +10,7 @@ import Swal from 'sweetalert2';
 import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
 import { MessageService } from 'primeng/api';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 
 @Component({
   selector: 'fnzs_dispersion_nominas_general',
@@ -48,6 +49,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
   public identidad: any;
 
   searchPagoGeneral: any = [];
+  search_pagos_done: any = [];
   ordenes_disper_general: any = [];
   indicadorDisperNomOrdGral: 'hoy' | 'esta_semana' | 'este_mes' | 'mes_anterior' | 'otras_fechas' | 'all_partidas' = 'hoy';
   rangoPeriodoNomGralOrd: Date[] | undefined;
@@ -92,6 +94,12 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
       'orden_emisor_personal_nombre_comercial', 'orden_emisor_emp', 'autorizacion_pay_text', 'fecha_autorizacion_pay', 'pago_anticipado', 'status_pago', 'status_pago_date', 'pago_realizado_folio', 'pago_realizado_fecha_contabilizacion',
       'pago_realizado_proveedor_name', 'pago_realizado_acreedor_name', 'pago_realizado_forma_pago_vinculada', 'pago_realizado_forma_metodo_pago_cfdi', 'pago_realizado_monto', 'pago_realizado_tipo_cambio', 'pago_realizado_observaciones',
       'importe_total_inicial', 'importe_autorizado_inicial_format', 'importe_autorizado_final', 'debe_format'];
+
+    this.search_pagos_done = ['token_pagos', 'folio_pagos', 'fecha_contabilizacion', 'pago_cancelado', 'pago_folio_cancelacion', 'pago_fecha_cancelacion', 'pago_fecha_contabilizacion_cancelacion', 'monto_pago',
+      'monto_pago_format', 'monto_pago_resultant', 'observacionesPago', 'tipo_cambio', 'tipo_cambio_format', 'p_moneda', 'forma_pago_pago', 'forma_metodo_pago_cfdi', 'tercero_token', 'tercero_folio', 'tercero_name',
+      'tercero_comercial_name', 'financeadoa_token', 'financeadoa_folio', 'financeadoa_name', 'financeadoa_comercial_name', 'concepto', 'personal_pago_token', 'personal_pago_folio', 'personal_pago_name', 'pago_autorizado',
+      'fecha_pago_auth', 'personal_autoriza_token', 'personal_autoriza_folio', 'personal_autoriza_name', 'ordenes_relacionadas_lista', 'orden_factura_relacionada_typo', 'orden_factura_relacionada_token',
+      'orden_factura_relacionada_string', 'desglose_pagos_medio', 'medio_pago_vinculado', 'doc_anterior_folio', 'doc_anterior_fecha_contabilizacion'];
 
     this.ver_ord_gral_dispersion('hoy');
   }
@@ -161,6 +169,48 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
     console.error('Error al cargar la lista de ordenes de dispersión de nómina:', error);
     this.ordenes_disper_general = [];
   }
+  
+    descarga_excel_dispersion_general() {
+      const columnas: ExcelColumnas[] = [
+        { label: "folio", field: "folio_ordenPago", rowspan: 2, align: "center" },
+        { label: this.translate.instant("fecha_cont_pay_order"), field: "fecha_contabilizacion_orden_pago", rowspan: 2, align: "center" },
+        { label: this.translate.instant("doc_ant"), field: "factura_relacionada_string", rowspan: 2, align: "left" },
+        { label: this.translate.instant("fecha_cont_doc_ant"), field: "fecha_contabilizacion_doc_anterior", rowspan: 2, align: "center" },
+        {
+          label: this.translate.instant("ter_cero"), colspan: 3, align: "center", children: [
+            { label: "folio", field: "orden_emisor_personal_folio", align: "left" },
+            { label: this.translate.instant("name"), field: "orden_emisor_personal_nombre", align: "left" },
+            { label: this.translate.instant("comercial_name"), field: "orden_emisor_personal_nombre_comercial", align: "left" },
+          ]
+        },
+  
+        { label: this.translate.instant("company_name"), field: "orden_emisor_emp", rowspan: 2, align: "left" },
+        { label: this.translate.instant("autho_riza"), field: "autorizacion_pay_translate", rowspan: 2, align: "center", translate: true },
+        { label: this.translate.instant("date_autho_riza"), field: "fecha_autorizacion_pay", rowspan: 2, align: "center" },
+  
+        {
+          label: this.translate.instant("payed"), colspan: 11, align: "center", children: [
+            { label: this.translate.instant("prepayment"), field: "pago_anticipado", align: "right" },
+            { label: "status de pago", field: "status_pago_date", align: "center" },
+            { label: "folio", field: "pago_realizado_folio", align: "center" },
+            { label: this.translate.instant("fecha_cont"), field: "pago_realizado_fecha_contabilizacion", align: "center" },
+            { label: this.translate.instant("prov"), field: "pago_realizado_proveedor_name", align: "left" },
+            { label: this.translate.instant("acree_name"), field: "pago_realizado_acreedor_name", align: "left" },
+            { label: this.translate.instant("f_pago"), field: "pago_realizado_forma_pago_vinculada", align: "left" },
+            { label: this.translate.instant("f_m_pago_cfdi"), field: "pago_realizado_forma_metodo_pago_cfdi", align: "left" },
+            { label: this.translate.instant("total_import"), field: "pago_realizado_monto", align: "right" },
+            { label: this.translate.instant("mon_tipo_cambio"), field: "pago_realizado_tipo_cambio", align: "right" },
+            { label: this.translate.instant("observ"), field: "pago_realizado_observaciones", align: "left" },
+          ]
+        },
+  
+        { label: this.translate.instant("total_refund"), field: "importe_total_inicial", rowspan: 2, align: "right" },
+        { label: this.translate.instant("total_refund_auth"), field: "importe_autorizado_inicial_format", rowspan: 2, align: "right" },
+        { label: this.translate.instant("total_refund_auth_converse"), field: "importe_autorizado_final", rowspan: 2, align: "right" },
+        { label: "DEBE", field: "debe_format", rowspan: 2, align: "right" }
+      ];
+      this.servXlsx.descarga_xlsx_documento(this.ordenes_disper_general, columnas, 'Ordenes de dispersión', 'ordenes_dispersion_lista_general.xlsx');
+    }
 
   desglose_facturaSeleccionada(lPay: any): void {
     this.factura_relacionada_token = lPay.factura_relacionada_token;
@@ -303,6 +353,22 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
         this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error al cargar la lista general de ordenes de pago' });
       }
     });
+  }
+
+  habilitar_lista_apgos_realizados(disp_ord_item: any) {
+    disp_ord_item.orden_pagos_realizados_view_list = true;
+  }
+
+  pago_realizado_forma_metodo_pago_cfdi(payDone:any) {
+    if (payDone.forma_pago_cfdi != '' && payDone.metodo_pago_cfdi != '') {
+      return payDone.forma_pago_cfdi+" / "+payDone.metodo_pago_cfdi;
+    } else if (payDone.forma_pago_cfdi != '' && payDone.metodo_pago_cfdi == '') {
+      return payDone.forma_pago_cfdi;
+    } else if (payDone.forma_pago_cfdi == '' && payDone.metodo_pago_cfdi != '') {
+      return payDone.metodo_pago_cfdi;
+    } else {
+      return '';
+    }
   }
 
   //efectivo
