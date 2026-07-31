@@ -47,7 +47,7 @@
     <tr>
       <th class="ultimo"></th>
       <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
-      <th pResizableColumn pSortableColumn="nombre">acreedor&nbsp;<p-sortIcon field="nombre" /></th>
+      <th pResizableColumn pSortableColumn="acr_titular">acreedor&nbsp;<p-sortIcon field="acr_titular" /></th>
       <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}} &nbsp;<p-sortIcon field="nombre_comercial" /></th>
       <th pResizableColumn pSortableColumn="pais">pais&nbsp;<p-sortIcon field="pais" /></th>
       <th pResizableColumn pSortableColumn="rfc_acree">rfc&nbsp;<p-sortIcon field="rfc_acree" /></th>
@@ -64,7 +64,7 @@
         </a>
       </td>
       <td class="name">{{row_acree.folio}}</td>
-      <td class="name">{{row_acree.nombre}}</td>
+      <td class="name">{{row_acree.acr_titular}}</td>
       <td class="name">{{row_acree.nombre_comercial ? row_acree.nombre_comercial : 'N/A'}}</td>
       <td>{{row_acree.pais ? row_acree.pais : 'N/A'}}</td>
       <td>{{row_acree.rfc_acree ? row_acree.rfc_acree : 'N/A'}}</td>
