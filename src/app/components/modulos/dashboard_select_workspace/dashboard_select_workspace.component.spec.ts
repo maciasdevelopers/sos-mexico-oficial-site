@@ -4,6 +4,7 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { TranslateModule } from '@ngx-translate/core';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 describe('DashboardSelectWorkspaceComponent', () => {
   let component: DashboardSelectWorkspaceComponent;
@@ -12,7 +13,7 @@ describe('DashboardSelectWorkspaceComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ DashboardSelectWorkspaceComponent ],
-      imports: [ HttpClientTestingModule, TranslateModule.forRoot() ],
+      imports: [ HttpClientTestingModule, TranslateModule.forRoot(), FormsModule ],
       providers: [ provideZonelessChangeDetection() ],
       schemas: [ CUSTOM_ELEMENTS_SCHEMA ]
     })
