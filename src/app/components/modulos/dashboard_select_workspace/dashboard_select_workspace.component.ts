@@ -69,28 +69,29 @@ export class DashboardSelectWorkspaceComponent implements OnInit, OnDestroy {
       }, error => { console.log(error); }
     );
   }
-  
-  get empresasFiltradas() {
-    const termino = this.busqueda_empresa.toLowerCase().trim();
-    if (!termino) return this.listEmpresasVinc;
-  
-    return this.listEmpresasVinc.filter((emp:any) =>
-      emp.name_abrev?.toLowerCase().includes(termino) ||
-      emp.company_name?.toLowerCase().includes(termino)
-    );
-  }
+
+get empresasFiltradas() {
+  const termino = this.busqueda_empresa.toLowerCase().trim();
+  if (!termino) return this.listEmpresasVinc;
+
+  return this.listEmpresasVinc.filter((emp:any) =>
+    emp.name_abrev?.toLowerCase().includes(termino) ||
+    emp.company_name?.toLowerCase().includes(termino)
+  );
+}
 
   cambiarEmpresa(empresa_token: any) {
-    this.sessionContext.selectEmpresaVinc(empresa_token).subscribe({
-      next: (context) => {
-        console.log(context);
-        // Guardar token nuevo
-        localStorage.setItem('user_code', context.large_token_access);
-        sessionStorage.setItem('inside_session_code', context.large_token_access);
-        this.sessionContext.setEmpresa(context);
-        // Opcional: refrescar app
-        window.location.reload();
-      }
-    });
+    this.sessionContext.selectEmpresaVinc(empresa_token)
+      .subscribe({
+        next: (context) => {
+          console.log(context);
+          // Guardar token nuevo
+          localStorage.setItem('user_code', context.large_token_access);
+          sessionStorage.setItem('inside_session_code', context.large_token_access);
+          this.sessionContext.setEmpresa(context);
+          // Redireccionar al panel principal
+          this.router.navigate(['/plataformas/home']);
+        }
+      });
   }
 }
