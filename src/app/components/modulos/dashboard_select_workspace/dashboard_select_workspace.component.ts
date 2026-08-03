@@ -161,7 +161,7 @@ get empresasFiltradas() {
           sessionStorage.setItem('inside_session_code', context.large_token_access);
           this.sessionContext.setEmpresa(context);
           // Opcional: refrescar app
-          //window.location.reload();
+          window.location.reload();
         }
       });
   }
