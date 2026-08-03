@@ -30,7 +30,7 @@ import { Subject, takeUntil } from 'rxjs';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 
 @Component({
-  selector: 'app-interno-ingresos-catalogos',
+  selector: 'ingresos_catalogo_de_clientes',
   templateUrl: './listaclientesingresos.component.html',
   standalone:false,
   styleUrls: [

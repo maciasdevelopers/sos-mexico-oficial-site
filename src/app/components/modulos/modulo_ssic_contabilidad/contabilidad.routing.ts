@@ -11,12 +11,11 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
   import { CatalogoGeneralImpuestosComponent } from "./catalogos/impuestos/catalogo_general_impuestos.component";
 	import { CuentasContablesListaComponent } from "./catalogos/cuentas_contables/cuentas_contables_lista/cuentas_contables_lista.component";
   //Aportaciones
-  import { AportacionesListaComponent } from "./catalogos/contribuciones/aportaciones/lista/aportaciones_lista.component";
-  import { AportacionesAltaComponent } from "./catalogos/contribuciones/aportaciones/alta/aportaciones_alta.component";
+  import { CalculoAportacionesSegSocialComponent } from "./catalogos/calculo_aport_seg_social/calculo_aport_seg_social.component";
 
   //derechos y mejoras
-  import { DerMejorasListaComponent } from "./catalogos/contribuciones/derechos_y_mejoras/lista/dermejoras_lista.component";
-  import { DerMejorasAltaComponent } from "./catalogos/contribuciones/derechos_y_mejoras/alta/dermejoras_alta.component";
+  import { CalculoDeDerechosComponent } from "./catalogos/calculo_de_derechos/calculo_de_derechos.component";
+  import { CalculoDeOtrasContribucionesComponent } from "./catalogos/calculo_de_otras_contribuciones/calculo_de_otras_contribuciones.component";
 
   //Politicas
   import { ContabilidadPoliticasHomeComponent } from './politicas/politicas_home/politicas_home.component';
@@ -61,13 +60,9 @@ const sosRutas: Routes = [
 	  {path:'calculo_de_retenciones_a_terceros',component:ComingSoonComponent,canActivate:[AuthGuardService]},
 	  {path:'calculo_de_retenciones_a_la_nomina',component:ComingSoonComponent,canActivate:[AuthGuardService]},
 	  {path:'calculo_de_isn',component:ComingSoonComponent,canActivate:[AuthGuardService]},
-	  {path:'calculo_de_aportaciones_de_seguridad_social',component:ComingSoonComponent,canActivate:[AuthGuardService]},
-    //{path:'catalogodeaportaciones',component:AportacionesListaComponent,canActivate:[AuthGuardService]},
-    //{path:'altadeaportaciones',component:AportacionesAltaComponent,canActivate:[AuthGuardService]},
-	  {path:'calculo_de_derechos',component:ComingSoonComponent,canActivate:[AuthGuardService]},
-    //{path:'catalogodederechosymejoras',component:DerMejorasListaComponent,canActivate:[AuthGuardService]},
-    //{path:'altadederechosymejoras',component:DerMejorasAltaComponent,canActivate:[AuthGuardService]},
-	  {path:'calculo_de_contribuciones',component:ComingSoonComponent,canActivate:[AuthGuardService]},
+	  {path:'calculo_de_aportaciones_de_seguridad_social',component:CalculoAportacionesSegSocialComponent,canActivate:[AuthGuardService]},
+	  {path:'calculo_de_derechos',component:CalculoDeDerechosComponent,canActivate:[AuthGuardService]},
+	  {path:'calculo_de_otras_contribuciones',component:CalculoDeOtrasContribucionesComponent,canActivate:[AuthGuardService]},
 	  {path:'calculo_de_actualizaciones_y_recargos',component:ComingSoonComponent,canActivate:[AuthGuardService]},
 	  {path:'movimientos_ante_autoridades_fiscales',component:ComingSoonComponent,canActivate:[AuthGuardService]},
 	  {path:'opinion_de_cumplimiento',component:ComingSoonComponent,canActivate:[AuthGuardService]},

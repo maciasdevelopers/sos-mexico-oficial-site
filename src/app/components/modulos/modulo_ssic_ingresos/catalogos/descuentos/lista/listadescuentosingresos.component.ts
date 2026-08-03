@@ -13,7 +13,7 @@ import { ValidatorServService } from '../../../../../../servicios/validator-serv
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-interno-ingresos-catalogos',
+  selector: 'ingr_catalogos_descuentos_catalogo',
   templateUrl: './listadescuentosingresos.component.html',
   standalone:false,
   styleUrls: [

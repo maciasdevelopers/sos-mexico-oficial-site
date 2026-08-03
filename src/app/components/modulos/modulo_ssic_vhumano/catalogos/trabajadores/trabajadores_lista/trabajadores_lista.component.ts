@@ -22,7 +22,7 @@ import { MonedasService } from '../../../../../../servicios/monedas.service';
 import { SessionContextService } from '../../../../../../servicios/session-context';
 
 @Component({
-  selector: 'vhumano_trabajadores_catalogos',
+  selector: 'vhumano_trabajadores_catalogo',
   templateUrl: './trabajadores_lista.component.html',
   standalone: false,
   styleUrls: [

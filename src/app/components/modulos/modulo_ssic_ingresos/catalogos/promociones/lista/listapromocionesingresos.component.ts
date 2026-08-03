@@ -11,7 +11,7 @@ import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encryp
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-interno-ingresos-catalogos',
+  selector: 'ingr_catalogos_promiociones_catalogo',
   templateUrl:
   './listapromocionesingresos.component.html',
   standalone:false,

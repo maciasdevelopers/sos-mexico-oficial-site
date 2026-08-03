@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AportacionesListaComponent } from './aportaciones_lista.component';
+import { CalculoDeOtrasContribucionesComponent } from './calculo_de_otras_contribuciones.component';
 
 describe('CatalogosComponent', () => {
-  let component: AportacionesListaComponent;
-  let fixture: ComponentFixture<AportacionesListaComponent>;
+  let component: CalculoDeOtrasContribucionesComponent;
+  let fixture: ComponentFixture<CalculoDeOtrasContribucionesComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AportacionesListaComponent ]
+      declarations: [ CalculoDeOtrasContribucionesComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(AportacionesListaComponent);
+    fixture = TestBed.createComponent(CalculoDeOtrasContribucionesComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

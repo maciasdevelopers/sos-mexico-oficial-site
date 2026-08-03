@@ -15,7 +15,7 @@ import { CatalogoActividadesRiesgoIMSS } from '../../../../../../servicios/catal
 import { FormBuilder, FormGroup } from '@angular/forms';
 
 @Component({
-  selector: 'vhumano_centros_de_trabajo_catalogos',
+  selector: 'vhumano_centros_de_trabajo_catalogo',
   templateUrl: './lista_centros_de_trabajo.component.html',
   standalone: false,
   styleUrls: [

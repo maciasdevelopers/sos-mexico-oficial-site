@@ -25,12 +25,11 @@ import { DashboardModule } from '../dashboard.module';
     import { CuentasContablesRegistroComponent } from './catalogos/cuentas_contables/cuentas_contables_registro/cuentas_contables_registro.component';
 
   //Aportaciones
-    import { AportacionesAltaComponent } from "./catalogos/contribuciones/aportaciones/alta/aportaciones_alta.component";
-    import { AportacionesListaComponent } from "./catalogos/contribuciones/aportaciones/lista/aportaciones_lista.component";
+    import { CalculoAportacionesSegSocialComponent } from './catalogos/calculo_aport_seg_social/calculo_aport_seg_social.component';
 
   //DerMejoras
-    import { DerMejorasListaComponent } from "./catalogos/contribuciones/derechos_y_mejoras/lista/dermejoras_lista.component";
-    import { DerMejorasAltaComponent } from "./catalogos/contribuciones/derechos_y_mejoras/alta/dermejoras_alta.component";
+    import { CalculoDeDerechosComponent } from './catalogos/calculo_de_derechos/calculo_de_derechos.component';
+    import { CalculoDeOtrasContribucionesComponent } from './catalogos/calculo_de_otras_contribuciones/calculo_de_otras_contribuciones.component';
 
   //DerMejoras
     import { ContabilidadPoliticasHomeComponent } from './politicas/politicas_home/politicas_home.component';
@@ -102,10 +101,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     CatalogoGeneralImpuestosComponent,
     CuentasContablesListaComponent,
     CuentasContablesRegistroComponent,
-    AportacionesAltaComponent,
-    AportacionesListaComponent,
-    DerMejorasListaComponent,
-    DerMejorasAltaComponent,
+    CalculoAportacionesSegSocialComponent,
+    CalculoDeDerechosComponent,
+    CalculoDeOtrasContribucionesComponent,
     ContabilidadPoliticasHomeComponent,
     ContabPoliticComiComponent,
     ContabPoliticReemComponent,

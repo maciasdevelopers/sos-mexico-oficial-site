@@ -555,7 +555,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               { key: '7-1-10', label: 'Cálculo de ISN', link: './plataformas/ssic/contabilidad/calculo_de_isn' },
               { key: '7-1-11', label: 'Cálculo de aportaciones de seguridad social', link: './plataformas/ssic/contabilidad/calculo_de_aportaciones_de_seguridad_social' },
               { key: '7-1-12', label: 'Cálculo de derechos', link: './plataformas/ssic/contabilidad/calculo_de_derechos' },
-              { key: '7-1-13', label: 'Cálculo de otras contribuciones', link: './plataformas/ssic/contabilidad/calculo_de_contribuciones' },
+              { key: '7-1-13', label: 'Cálculo de otras contribuciones', link: './plataformas/ssic/contabilidad/calculo_de_otras_contribuciones' },
               { key: '7-1-14', label: 'Cálculo de actualizaciones y recargos', link: './plataformas/ssic/contabilidad/calculo_de_actualizaciones_y_recargos' },
               { key: '7-1-15', label: 'Movimientos ante autoridades fiscales', link: './plataformas/ssic/contabilidad/movimientos_ante_autoridades_fiscales' },
               { key: '7-1-16', label: 'Opinión de cumplimiento', link: './plataformas/ssic/contabilidad/opinion_de_cumplimiento' },

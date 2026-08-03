@@ -8,7 +8,7 @@ import { ValidatorServService } from '../../../../../../servicios/validator-serv
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 
 @Component({
-  selector: 'app-interno-ingresos-catalogos',
+  selector: 'ingr_catalogos_promiociones_registro',
   templateUrl: './altapromocionesingresos.component.html',
   standalone:false,
   styleUrls: [

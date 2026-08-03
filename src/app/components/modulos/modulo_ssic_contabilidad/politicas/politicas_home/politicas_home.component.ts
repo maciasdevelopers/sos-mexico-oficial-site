@@ -36,7 +36,7 @@ import { Html5QrcodeScanner } from "html5-qrcode";
 import { Html5Qrcode } from "html5-qrcode";
 
 @Component({
-  selector: 'app-interno-ingresos-catalogos',
+  selector: 'contab_seccion_polit_home',
   templateUrl: './politicas_home.component.html',
   standalone:false,
   styleUrls: [

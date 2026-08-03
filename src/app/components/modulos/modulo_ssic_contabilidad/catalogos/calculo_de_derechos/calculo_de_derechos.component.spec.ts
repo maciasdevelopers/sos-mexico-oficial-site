@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DerMejorasListaComponent } from './dermejoras_lista.component';
+import { CalculoDeDerechosComponent } from './calculo_de_derechos.component';
 
 describe('CatalogosComponent', () => {
-  let component: DerMejorasListaComponent;
-  let fixture: ComponentFixture<DerMejorasListaComponent>;
+  let component: CalculoDeDerechosComponent;
+  let fixture: ComponentFixture<CalculoDeDerechosComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DerMejorasListaComponent ]
+      declarations: [ CalculoDeDerechosComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(DerMejorasListaComponent);
+    fixture = TestBed.createComponent(CalculoDeDerechosComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

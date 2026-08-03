@@ -30,7 +30,7 @@ import { ConfirmationService, MessageService } from "primeng/api";
 import { Popover } from 'primeng/popover';
 
 @Component({
-  selector: 'app-interno-ingresos-catalogos-altaclient',
+  selector: 'ingresos_registro_de_clientes',
   templateUrl: './altaclientesingresos.component.html',
   standalone:false,
   styleUrls: [
