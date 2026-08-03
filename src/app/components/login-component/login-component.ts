@@ -148,6 +148,7 @@ export class LoginComponent implements OnInit {
       error:(err) => {
         $("#progress_login").addClass("noneView");
         console.log('Error login:', err);
+        this.manejarErrorLogin(err || 'Error al iniciar sesión');
       }
     });
   }

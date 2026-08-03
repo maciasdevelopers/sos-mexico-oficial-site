@@ -25,24 +25,30 @@ import { ClientesService } from '../../../../../servicios/ssic/clientes.service'
   styleUrls: [
     '../../../../../styles/listas_ps.css',
     '../../../../../styles/datatable.css',
-    '../../../../../styles/dropdown.css',
     '../../../../../styles/tabs.css',
     '../../../../../styles/input_group.css',
-    '../../../../../styles/file_input.css',
     '../../../../../styles/buttons.css',
     '../../../../../styles/modals.css',
     '../../../../../styles/cabecera.css',
-    '../../../../../styles/cards.css',
     '../../../../../styles/clientes.css',
     '../../../../../styles/collapsible.css',
-    '../../../../../styles/row.css',
     '../../../../../styles/encabezados.css',
     '../../../../../styles/buscador.css',
     '../../../../../styles/radioButtons.css',
     '../../../../../styles/paginador.css',
+    '../../../../../styles/breadcrumb.css',
+    '../../../../../styles/dropdown.css',
+    '../../../../../styles/canvas.css',
+    '../../../../../styles/loading.css',
+    '../../../../../styles/navegador.css',
+    '../../../../../styles/listas_ps.css',
     '../../../../../styles/landing.css',
+    '../../../../../styles/colores.css',
+    '../../../../../styles/explain.css',
+    '../../../../../styles/switches.css',
     '../../contabilidad.css',
-    './calculo_aport_seg_social.component.css']
+    './calculo_aport_seg_social.component.css'
+  ]
 })
 
 export class CalculoAportacionesSegSocialComponent implements OnInit {

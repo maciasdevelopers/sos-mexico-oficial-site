@@ -358,8 +358,7 @@
                 <p-tree
                   [value]="menuValue"
                   selectionMode="single"
-                  (onNodeSelect)="onNodeSelected($event); sidebarVisible = false"
-                >
+                  (onNodeSelect)="onNodeSelected($event); sidebarVisible = false">
                   <ng-template let-node pTemplate="url">
                     <a [href]="node.data" target="_blank" rel="noopener noreferrer" style="color: white;">{{ node.label | translate}}</a>
                   </ng-template>

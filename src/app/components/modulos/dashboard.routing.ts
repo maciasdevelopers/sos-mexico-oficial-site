@@ -4,11 +4,13 @@ import {Routes, RouterModule} from '@angular/router';
 import { global } from "../../servicios/global_ssic";
 import { AuthGuardService } from "../../servicios/auth-guard.service";
 import { DisAuthGuardService } from "../../servicios/disauth-guard.service";
-import { DashboardComponent } from './dashboard/dashboard.component';
+import { DashboardSelectWorkspaceComponent } from "./dashboard_select_workspace/dashboard_select_workspace.component";
+import { DashboardHomePanelComponent } from "./dashboard_home_panel/dashboard_home_panel.component";
 
 const sosRutas: Routes = [
   //{path:'',redirectTo:'home',pathMatch:'full',resolve:[AuthGuardService]},
-  {path:'home',component: DashboardComponent,canActivate:[AuthGuardService]},
+  {path:'selecciona_empresa',component: DashboardSelectWorkspaceComponent},//,canActivate:[AuthGuardService]
+  {path:'home',component: DashboardHomePanelComponent,canActivate:[AuthGuardService]},
   //{path:'home',redirectTo:'',pathMatch:'full',resolve:[sessionStorage.length == 0]},
 
   //empresa

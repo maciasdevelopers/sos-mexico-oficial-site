@@ -23,8 +23,9 @@ import { NgxFileDropModule } from 'ngx-file-drop';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 import { App } from '../../app';
-import { DashboardComponent } from './dashboard/dashboard.component';
-import { ChatbotComponent } from './dashboard/chatbot/chatbot.component';
+import { DashboardSelectWorkspaceComponent } from './dashboard_select_workspace/dashboard_select_workspace.component';
+import { DashboardHomePanelComponent } from './dashboard_home_panel/dashboard_home_panel.component';
+import { ChatbotComponent } from './dashboard_home_panel/chatbot/chatbot.component';
 import { CompleteRegistroComponent } from './complete-registro/complete-registro.component';
 import { NavegadorPrincipalModule } from './NavegadorModule/NavegadorPrincipal.module';
 import { FooterModule } from './footerModule/footer.module';
@@ -43,7 +44,8 @@ export function HttpLoaderFactory(http: HttpClient) {
 
 @NgModule({
   declarations: [
-    DashboardComponent,
+    DashboardSelectWorkspaceComponent,
+    DashboardHomePanelComponent,
     ChatbotComponent,
     CompleteRegistroComponent,
   ],

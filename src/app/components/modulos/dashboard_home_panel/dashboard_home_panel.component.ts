@@ -11,10 +11,10 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'modulo_inside_home_englobe',
-  templateUrl: './dashboard.component.html',
+  templateUrl: './dashboard_home_panel.component.html',
   standalone: false,
   styleUrls: [
-    './dashboard.component.css',
+    './dashboard_home_panel.component.css',
     '../../../styles/navegador.css',
     '../../../styles/landing.css',
     '../../../styles/datatable.css',
@@ -34,7 +34,7 @@ import { Router } from '@angular/router';
     '../../../styles/page_landing_index.css',
   ]
 })
-export class DashboardComponent implements OnInit, OnDestroy {
+export class DashboardHomePanelComponent implements OnInit, OnDestroy {
   accesosDirectos: any = [];
 
   public inpc: string = "---";
@@ -79,11 +79,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.sessionContext.modulos$.pipe(takeUntil(this.destroy$)).subscribe(modulos => {
       this.generarAccesosDirectos(modulos);
     });
-  }
-
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
   }
 
   get empresa$() {
@@ -258,5 +253,10 @@ get empresasFiltradas() {
   }
 
   enviaMensaje(event: any) {
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }
