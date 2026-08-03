@@ -3,7 +3,7 @@ import { DashboardHomePanelComponent } from './dashboard_home_panel.component';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { TranslateModule } from '@ngx-translate/core';
 import { provideZonelessChangeDetection } from '@angular/core';
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 describe('DashboardHomePanelComponent', () => {
   let component: DashboardHomePanelComponent;
@@ -14,7 +14,7 @@ describe('DashboardHomePanelComponent', () => {
       declarations: [ DashboardHomePanelComponent ],
       imports: [ HttpClientTestingModule, TranslateModule.forRoot() ],
       providers: [ provideZonelessChangeDetection() ],
-      schemas: [ CUSTOM_ELEMENTS_SCHEMA ]
+      schemas: [ NO_ERRORS_SCHEMA ]
     })
     .compileComponents();
 
