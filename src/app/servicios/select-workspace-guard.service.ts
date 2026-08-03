@@ -14,17 +14,16 @@ export class SelectWorkspaceGuardService implements CanActivate {
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
     const isLoggedIn = localStorage.length > 0;
-    const hasCompany = !!this.sessionContext.empresa_data;
 
     if (!isLoggedIn) {
       this.router.navigate(['/']);
       return false;
     }
 
-    if (hasCompany) {
-      this.router.navigate(['/plataformas/home']);
-      return false;
-    }
+    // Since they are explicitly visiting /plataformas/selecciona_empresa,
+    // we clear any active company in the frontend context so they can perform a clean selection,
+    // and stay on this page even upon reload.
+    this.sessionContext.setEmpresa(null as any);
 
     return true;
   }

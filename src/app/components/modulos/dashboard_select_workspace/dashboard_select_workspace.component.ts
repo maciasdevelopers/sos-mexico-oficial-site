@@ -160,8 +160,8 @@ get empresasFiltradas() {
           localStorage.setItem('user_code', context.large_token_access);
           sessionStorage.setItem('inside_session_code', context.large_token_access);
           this.sessionContext.setEmpresa(context);
-          // Opcional: refrescar app
-          //window.location.reload();
+          // Redireccionar al panel principal
+          this.router.navigate(['/plataformas/home']);
         }
       });
   }

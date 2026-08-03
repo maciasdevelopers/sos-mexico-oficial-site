@@ -44,21 +44,13 @@ describe('SelectWorkspaceGuardService', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/']);
   });
 
-  it('should redirect to "/plataformas/home" if logged in and company is selected', () => {
+  it('should allow access and clear the active company if logged in', () => {
     localStorage.setItem('user_token', 'mock_token');
-    spyOnProperty(sessionContext, 'empresa_data', 'get').and.returnValue({ name_abrev: 'My Company' });
-
-    const result = service.canActivate({} as any, {} as any);
-    expect(result).toBeFalse();
-    expect(router.navigate).toHaveBeenCalledWith(['/plataformas/home']);
-  });
-
-  it('should return true if logged in and no company is selected', () => {
-    localStorage.setItem('user_token', 'mock_token');
-    spyOnProperty(sessionContext, 'empresa_data', 'get').and.returnValue(null);
+    spyOn(sessionContext, 'setEmpresa');
 
     const result = service.canActivate({} as any, {} as any);
     expect(result).toBeTrue();
+    expect(sessionContext.setEmpresa).toHaveBeenCalledWith(null as any);
     expect(router.navigate).not.toHaveBeenCalled();
   });
 });
