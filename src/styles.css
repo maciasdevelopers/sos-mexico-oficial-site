@@ -1136,6 +1136,10 @@ p-checkbox input .p-checkbox-box{
   height: 20px!important;
 }
 
+.p-overlay-content .p-multiselect-overlay div.p-multiselect-list-container ul li.p-multiselect-empty-message {
+	padding: 0!important;
+}
+
 .input-group p-select .p-iconwrapper{
   margin-left: -15px!important;
 }

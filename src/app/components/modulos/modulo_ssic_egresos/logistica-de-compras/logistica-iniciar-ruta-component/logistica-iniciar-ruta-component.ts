@@ -203,6 +203,7 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
     this.subs.add(
       this.logisticaService.logisticaComprasLista('all_partidas','','').pipe(takeUntil(this.destruir$)).subscribe({
         next: (response) => {
+          console.log(response);
           this.loading = false;
           if (response.status === 'success') {
             this.arrayComprasGeneral = response.compras;

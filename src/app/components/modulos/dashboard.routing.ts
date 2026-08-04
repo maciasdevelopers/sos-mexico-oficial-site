@@ -9,8 +9,11 @@ import { DashboardSelectWorkspaceComponent } from "./dashboard_select_workspace/
 import { DashboardHomePanelComponent } from "./dashboard_home_panel/dashboard_home_panel.component";
 
 const sosRutas: Routes = [
-  {path:'',redirectTo:'selecciona_empresa',pathMatch:'full',resolve:[SelectWorkspaceGuardService]},
-  {path:'',redirectTo:'home',pathMatch:'full',resolve:[AuthGuardService]},
+  //{path:'',redirectTo:'selecciona_empresa',pathMatch:'full',resolve:[SelectWorkspaceGuardService]},
+  //{path:'',redirectTo:'home',pathMatch:'full',resolve:[AuthGuardService]},
+  // ESTA ES LA ÚNICA LÍNEA QUE DEBES TENER PARA LA RUTA VACÍA:
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+
   {path:'selecciona_empresa',component: DashboardSelectWorkspaceComponent, canActivate:[SelectWorkspaceGuardService]},
   {path:'home',component: DashboardHomePanelComponent,canActivate:[AuthGuardService]},
   //{path:'home',redirectTo:'',pathMatch:'full',resolve:[sessionStorage.length == 0]},
