@@ -35,7 +35,7 @@
           <tr>
             <th class="ultimo"></th>
             <th pResizableColumn pSortableColumn="compra_relacionada_folio">{{'purchase_folio' | translate}}&nbsp;<p-sortIcon field="compra_relacionada_folio" /></th>
-            <th pResizableColumn pSortableColumn="articulo">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo" /></th>
+            <th pResizableColumn pSortableColumn="articulo_name">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo_name" /></th>
             <th pResizableColumn pSortableColumn="cantidad_llego">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_llego" /></th>
             <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">{{'pending_shipping_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
             <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
@@ -124,7 +124,7 @@
               </p-drawer>
             </td>
             <td>{{cBuy.compra_relacionada_folio}}</td>
-            <td>{{cBuy.articulo}}</td>
+            <td>{{cBuy.articulo_token+" "+cBuy.articulo_name}}</td>
             <td>{{cBuy.cantidad_llego}}</td>
             <td>{{cBuy.cantidad_pendiente_transito}}</td>
             <td>{{cBuy.unidad_medida}}</td>
@@ -171,20 +171,34 @@
     <div class="col-12 explain">
       <h6 class="title">{{'dispatched_units_transport' | translate}}</h6>
     </div>
+
+    <div class="col-12 flex justify-content-end" style="padding-top: 0!important;padding-bottom: 0!important;">
+      <a type="button" class="btn btn_extend btn-outline-primary" [ngClass]="!permiteTransporteAnadir ? 'disabled' : ''" [attr.disabled]="!permiteTransporteAnadir ? true : null" 
+        [attr.aria-disabled]="!permiteTransporteAnadir ? true : null" (click)="permiteTransporteAnadir && anadirTransporte()">
+        <i class="fa-solid fa-plus"></i> {{'add_another_transport' | translate}}
+      </a>
+    </div>
     <div class="col-12">
       @for (transporte of logisticBuyModel.transportes; track $index; let idx = $index) {
-        <div class="card card_main col-12" style="padding: 0!important;">
+        <div class="card card_main col-12" style="padding: 0!important;margin-top: 0!important;">
           <div class="card-body" style="padding: 10px!important;">
-            <h5 class="card-title">📦 {{'unit_box' | translate}} {{ idx + 1 }}</h5>
-            @if (logisticBuyModel.transportes.length > 1) {
-              <button type="button" class="btn btn-sm btn-danger" (click)="removerTransporte(idx)"><i class="fa-solid fa-trash"></i> {{'remove_unit' | translate}}</button>
-            }
+            <div class="col-12 row" style="padding:0!important;">
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9" style="padding: 0;">
+                <h5 class="card-title">📦 {{'unit_box' | translate}} {{ idx + 1 }}</h5>
+              </div>
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 flex justify-content-end" style="padding: 0;">
+                @if (logisticBuyModel.transportes.length > 1) {
+                  <button type="button" class="btn btn-sm btn-danger" (click)="removerTransporte(idx)"><i class="fa-solid fa-trash"></i> {{'remove_unit' | translate}}</button>
+                }
+              </div>
+            </div>
+
             <div class="inside">
               <div class="col-12 row">
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
-                  <label for="medioDeTransporte" class="activeInput"><span class="obligatorio">{{'med_trans' | translate}}</span></label>
-                  <p-select [options]="listaTipoTransporte" id="medioDeTransporte" name="medioDeTransporte" optionLabel="valor" [filter]="true" filterBy="valor" optionValue="clave" 
-                    appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="select_tipo_transporte($event.value,transporte);">
+                  <label [for]="'medioDeTransporte_'+idx" class="activeInput"><span class="obligatorio">{{'med_trans' | translate}}</span></label>
+                  <p-select [options]="listaTipoTransporte" [id]="'medioDeTransporte_'+idx" [name]="'medioDeTransporte_'+idx" optionLabel="valor" [filter]="true" filterBy="valor" optionValue="clave" 
+                    appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="select_tipo_transporte($event.value,transporte,idx);">
                     <ng-template #selectedItem let-selectedOption>
                       <div class="flex items-center gap-2">
                         <div>{{selectedOption.valor}}</div>
@@ -201,8 +215,8 @@
                 </div>
       
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group" [formGroup]="phoneForm[idx]">
-                  <label for="telefonoDelOperador" class="activeInput">{{'operator_phone' | translate}}</label>
-                  <ngx-material-intl-tel-input id="telefonoDelOperador" name="telefonoDelOperador" [fieldControl]="phoneForm[idx].get('telefono')" [preferredCountries]="preferredCountries" 
+                  <label [for]="'telefonoDelOperador_'+idx" class="activeInput">{{'operator_phone' | translate}}</label>
+                  <ngx-material-intl-tel-input [id]="'telefonoDelOperador_'+idx" [attr.name]="'telefonoDelOperador_'+idx" [fieldControl]="phoneForm[idx].get('telefono')" [preferredCountries]="preferredCountries" 
                     enablePlaceholder]="true" maxLength="15" (input)="probarTextPhone(idx);keyupTrabContTelefonoNumero($event,transporte,idx);">
                   </ngx-material-intl-tel-input>
                 </div>
@@ -241,7 +255,6 @@
                   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group mt-2">
                     <label for="transpIdentificadorSecundario" class="activeInput"><span class="obligatorio">{{'booking_number_res' | translate}}</span></label>
                     <input class="validate" id="transpIdentificadorSecundario" name="transpIdentificadorSecundario" type="text" required (keyup)="salida_identificador_secundario($event.target,transporte);">
-                    
                   </div>
                 }
       
@@ -256,17 +269,13 @@
                   </div>
                 }
       
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group mt-2">
+                <div class="col-12 input-group">
                   <label for="direccionDeOrigen" class="activeInput"><span class="obligatorio">📍 {{'origin_address_dispatch' | translate}}</span></label>
-                  <input class="validate" id="direccionDeOrigen" name="direccionDeOrigen" type="text" required disabled [value]="transporte.direccion_origen"><!-- (keyup)="salida_direccion_origen($event.target,transporte);"-->
-                </div>
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group mt-2">
-                  <label for="direccionDeDestino" class="activeInput"><span class="obligatorio">📍 {{'destination_address_stop' | translate}}</span></label>
-                  <input class="validate" id="direccionDeDestino" name="direccionDeDestino" type="text" required (keyup)="salida_direccion_destino_especifica($event.target,transporte);">
+                  <textarea class="validate disabledView" id="direccionDeOrigen" name="direccionDeOrigen" minlength="5" style="max-height: 80px!important;" disabled>{{transporte.direccion_origen}}</textarea>
                 </div>
                 <div class="col-12 row" style="padding:0!important;">
                   <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
-                    <h6 class="title">Establecer dirección de destino como punto de entrega final</h6>
+                    <h6 class="title">¿Es entrega final al cliente?</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                     <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
@@ -274,12 +283,18 @@
                     <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                   </div>
                 </div>
+                <div class="col-12 input-group">
+                  <label for="direccionDeDestino" class="activeInput"><span class="obligatorio">📍 {{'destination_address_stop' | translate}}</span></label>
+                  <textarea id="direccionDeDestino" name="direccionDeDestino" class="validate" [ngClass]="transporte.destino_es_entrega_final ? 'disabled disabledView' : ''" 
+                    [attr.disabled]="transporte.destino_es_entrega_final ? true : null" [attr.aria-disabled]="transporte.destino_es_entrega_final ? true : null"
+                    (keyup)="salida_direccion_destino_especifica($event.target,transporte);" minlength="5" style="max-height: 80px!important;"></textarea>
+                </div>
       
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group mt-2">
-                  <label for="cartaPorteTransporte" class="activeInput">{{'xml_bill_of_lading' | translate}}</label>
-                  <p-select [options]="listaCFDICartaPorteUUID" id="cartaPorteTransporte" name="cartaPorteTransporte" optionLabel="cfdi_comprobante_registrado_carta_porte_id_ccp" 
+                  <label [for]="'cartaPorteTransporte_'+idx" class="activeInput">{{'xml_bill_of_lading' | translate}}</label>
+                  <p-select [options]="listaCFDICartaPorteUUID" [id]="'cartaPorteTransporte_'+idx" [name]="'cartaPorteTransporte_'+idx" optionLabel="cfdi_comprobante_registrado_carta_porte_id_ccp" 
                     [filter]="true" filterBy="cfdi_comprobante_registrado_carta_porte_id_ccp" optionValue="cfdi_comprobante_registrado_carta_porte_id_ccp" 
-                    appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="select_carta_porte_transporte($event.value,transporte);">
+                    appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="select_carta_porte_transporte($event.value,transporte,idx);">
                     <ng-template #selectedItem let-selectedOption>
                       <div class="flex items-center gap-2">
                         <div>{{selectedOption.cfdi_comprobante_registrado_carta_porte_id_ccp+" compra "+selectedOption.folio_compra}}</div>
@@ -1140,14 +1155,18 @@
                       <tr>
                         <th style="width: 4rem"><p-tableHeaderCheckbox [disabled]="tieneArticulosIncompletos(transporte.articulos)"/></th>
                         <th pResizableColumn pSortableColumn="compra_relacionada_folio">{{'purchase_folio' | translate}}&nbsp;<p-sortIcon field="compra_relacionada_folio" /></th>
-                        <th pResizableColumn pSortableColumn="articulo">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo" /></th>
+                        <th pResizableColumn pSortableColumn="articulo_name">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo_name" /></th>
                         <th pResizableColumn pSortableColumn="cantidad_llego">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_llego" /></th>
                         <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">{{'pending_shipping_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
+                        <th>Cantidad asignada a la unidad</th>
                         <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
                         <th pSortableColumn="efecto_fiscal">{{'fisc_effect' | translate}}&nbsp;<p-sortIcon field="efecto_fiscal" /></th>
                         <th>{{'sku' | translate}}</th>
                         <th>{{'code_type' | translate}}</th>
                         <th>{{'gs1_identifier' | translate}}</th>
+                        @if (transporte.destino_es_entrega_final) {
+                          <th>direcci&oacute;n</th>
+                        }
                       </tr>
                     </ng-template>
                     <ng-template #body let-cBuy let-rowIndex="rowIndex">
@@ -1158,9 +1177,10 @@
                           />
                         </td>
                         <td>{{cBuy.compra_relacionada_folio}}</td>
-                        <td>{{cBuy.articulo}}</td>
+                        <td>{{cBuy.articulo_token+" "+cBuy.articulo_name}}</td>
                         <td>{{cBuy.cantidad_llego}}</td>
-                        <td><input class="validate" name="articuloCantidad_{{rowIndex}}" type="number" [value]="cBuy.cantidad_pendiente_transito" (keyup)="articulo_cantidad($event.target,cBuy);"></td>
+                        <td>{{cBuy.cantidad_pendiente_transito}}</td>
+                        <td><input class="validate" name="articuloCantidad_{{rowIndex}}" type="number" (keyup)="articulo_cantidad($event.target,cBuy);"></td>
                         <td>{{cBuy.unidad_medida}}</td>
                         <td>{{cBuy.efecto_fiscal}}</td>
                         <td>
@@ -1197,16 +1217,28 @@
                               [maxLength]="obtenerMaxlength(cBuy.tipo_llave_gs1)" (keyup)="articulo_gs1_key($event.target,cBuy);">
                           }
                         </td>
+                        @if (transporte.destino_es_entrega_final) {
+                          <td>{{cBuy.direccion_de_entrega.direccion_completa}}</td>
+                        }
                       </tr>
                     </ng-template>
                     <ng-template pTemplate="emptymessage">
                       <tr>
-                        <td colspan="10" class="text-center py-4">
-                          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                            {{'no_rows' | translate}}
-                          </p>
-                        </td>
+                        @if (transporte.destino_es_entrega_final) {
+                         <td colspan="11" class="text-center py-4">
+                           <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                           <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                             {{'no_rows' | translate}}
+                           </p>
+                         </td>
+                        }@else {
+                          <td colspan="10" class="text-center py-4">
+                            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                              {{'no_rows' | translate}}
+                            </p>
+                          </td>
+                        }
                       </tr>
                     </ng-template>
                   </p-table>
@@ -1216,10 +1248,6 @@
           </div>
         </div>
       }
-    </div>
-
-    <div class="col-12 mb-3">
-      <button type="button" class="btn btn-outline-primary" (click)="anadirTransporte()"><i class="fa-solid fa-plus"></i> {{'add_another_transport' | translate}}</button>
     </div>
 
     <p-divider/>

@@ -79,20 +79,34 @@
       <h6 class="title">{{'dispatched_units_transport' | translate}}</h6>
     </div>
 
+    <div class="col-12 mb-3 flex justify-content-end" style="padding-top: 0!important;padding-bottom: 0!important;">
+      <a type="button" class="btn btn_extend btn-outline-primary" [ngClass]="!permiteTransporteAnadir ? 'disabled' : ''" [attr.disabled]="!permiteTransporteAnadir ? true : null" 
+        [attr.aria-disabled]="!permiteTransporteAnadir ? true : null" (click)="permiteTransporteAnadir && anadirTransporte()">
+        <i class="fa-solid fa-plus"></i> {{'add_another_transport' | translate}}
+      </a>
+    </div>
+
     <div class="col-12">
       @for (transporte of logisticBuyModel.transportes; track $index; let idx = $index) {
-        <div class="card card_main col-12" style="padding: 0!important;">
+        <div class="card card_main col-12" style="padding: 0!important;margin-top: 0!important;">
           <div class="card-body" style="padding: 10px!important;">
-            <h5 class="card-title">📦 {{'unit_box' | translate}} {{ idx + 1 }}</h5>
-            @if (logisticBuyModel.transportes.length > 1) {
-              <button type="button" class="btn btn-sm btn-danger" (click)="removerTransporte(idx)"><i class="fa-solid fa-trash"></i> {{'remove_unit' | translate}}</button>
-            }
+            <div class="col-12 row" style="padding:0!important;">
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9" style="padding: 0;">
+                <h5 class="card-title">📦 {{'unit_box' | translate}} {{ idx + 1 }}</h5>
+              </div>
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 flex justify-content-end" style="padding: 0;">
+                @if (logisticBuyModel.transportes.length > 1) {
+                  <button type="button" class="btn btn-sm btn-danger" (click)="removerTransporte(idx)"><i class="fa-solid fa-trash"></i> {{'remove_unit' | translate}}</button>
+                }
+              </div>
+            </div>
+
             <div class="inside">
               <div class="col-12 row">
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
-                  <label for="medioDeTransporte" class="activeInput"><span class="obligatorio">{{'med_trans' | translate}}</span></label>
-                  <p-select [options]="listaTipoTransporte" id="medioDeTransporte" name="medioDeTransporte" optionLabel="valor" [filter]="true" filterBy="valor" optionValue="clave" 
-                    appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="select_tipo_transporte($event.value,transporte);">
+                  <label [for]="'medioDeTransporte_'+idx" class="activeInput"><span class="obligatorio">{{'med_trans' | translate}}</span></label>
+                  <p-select [options]="listaTipoTransporte" [id]="'medioDeTransporte_'+idx" [name]="'medioDeTransporte_'+idx" optionLabel="valor" [filter]="true" filterBy="valor" optionValue="clave" 
+                    appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="select_tipo_transporte($event.value,transporte,idx);">
                     <ng-template #selectedItem let-selectedOption>
                       <div class="flex items-center gap-2">
                         <div>{{selectedOption.valor}}</div>
@@ -109,8 +123,8 @@
                 </div>
       
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group" [formGroup]="phoneForm[idx]">
-                  <label for="telefonoDelOperador" class="activeInput">{{'operator_phone' | translate}}</label>
-                  <ngx-material-intl-tel-input id="telefonoDelOperador" name="telefonoDelOperador" [fieldControl]="phoneForm[idx].get('telefono')" [preferredCountries]="preferredCountries" 
+                  <label [for]="'telefonoDelOperador_'+idx" class="activeInput">{{'operator_phone' | translate}}</label>
+                  <ngx-material-intl-tel-input [id]="'telefonoDelOperador_'+idx" [attr.name]="'telefonoDelOperador_'+idx" [fieldControl]="phoneForm[idx].get('telefono')" [preferredCountries]="preferredCountries" 
                     enablePlaceholder]="true" maxLength="15" (input)="probarTextPhone(idx);keyupTrabContTelefonoNumero($event,transporte,idx);">
                   </ngx-material-intl-tel-input>
                 </div>
@@ -164,7 +178,7 @@
                 </div>
                 <div class="col-12 row" style="padding:0!important;">
                   <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
-                    <h6 class="title">Establecer dirección de destino como punto de entrega final</h6>
+                    <h6 class="title">¿Es entrega final al cliente?</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                     <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
@@ -175,16 +189,16 @@
 
                 <div class="col-12 input-group">
                   <label for="direccionDeDestino" class="activeInput"><span class="obligatorio">📍 {{'destination_address_stop' | translate}}</span></label>
-                  <textarea id="direccionDeDestino" name="direccionDeDestino" class="validate" [ngClass]="transporte.unidad_destinada_entrega_final ? 'disabled disabledView' : ''" 
-                    [attr.disabled]="transporte.unidad_destinada_entrega_final ? true : null" [attr.aria-disabled]="transporte.unidad_destinada_entrega_final ? true : null"
+                  <textarea id="direccionDeDestino" name="direccionDeDestino" class="validate" [ngClass]="transporte.destino_es_entrega_final ? 'disabled disabledView' : ''" 
+                    [attr.disabled]="transporte.destino_es_entrega_final ? true : null" [attr.aria-disabled]="transporte.destino_es_entrega_final ? true : null"
                     (keyup)="salida_direccion_destino_especifica($event.target,transporte);" minlength="5" style="max-height: 80px!important;"></textarea>
                 </div>
       
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group mt-2">
-                  <label for="cartaPorteTransporte" class="activeInput">{{'xml_bill_of_lading' | translate}}</label>
-                  <p-select [options]="listaCFDICartaPorteUUID" id="cartaPorteTransporte" name="cartaPorteTransporte" optionLabel="cfdi_comprobante_registrado_carta_porte_id_ccp" 
+                  <label [for]="'cartaPorteTransporte_'+idx" class="activeInput">{{'xml_bill_of_lading' | translate}}</label>
+                  <p-select [options]="listaCFDICartaPorteUUID" [id]="'cartaPorteTransporte_'+idx" [name]="'cartaPorteTransporte_'+idx" optionLabel="cfdi_comprobante_registrado_carta_porte_id_ccp" 
                     [filter]="true" filterBy="cfdi_comprobante_registrado_carta_porte_id_ccp" optionValue="cfdi_comprobante_registrado_carta_porte_id_ccp" 
-                    appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="select_carta_porte_transporte($event.value,transporte);">
+                    appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="select_carta_porte_transporte($event.value,transporte,idx);">
                     <ng-template #selectedItem let-selectedOption>
                       <div class="flex items-center gap-2">
                         <div>{{selectedOption.cfdi_comprobante_registrado_carta_porte_id_ccp+" compra "+selectedOption.folio_compra}}</div>
@@ -1121,10 +1135,6 @@
           </div>
         </div>
       }
-    </div>
-
-    <div class="col-12 mb-3">
-      <button type="button" class="btn btn-outline-primary" (click)="anadirTransporte()"><i class="fa-solid fa-plus"></i> {{'add_another_transport' | translate}}</button>
     </div>
 
     <p-divider/>
