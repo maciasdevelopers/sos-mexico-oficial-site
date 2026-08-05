@@ -528,6 +528,7 @@
   "unit_tracking_folio": "Folio de seguimiento a unidad:",
   "origin_address_dispatch": "Dirección de Origen (Despacho):",
   "destination_address_stop": "Dirección de Destino (Paradero):",
+  "med_trans":"Medio de transporte",
   "operator_name_line": "Nombre del Operador / Línea",
   "operator_phone": "Teléfono del Operador",
   "tentative_arrival_date_dest": "Fecha tentativa de arribo al destino",

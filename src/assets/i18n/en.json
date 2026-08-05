@@ -528,6 +528,7 @@
   "unit_tracking_folio": "Unit tracking folio:",
   "origin_address_dispatch": "Origin Address (Dispatch):",
   "destination_address_stop": "Destination Address (Stop):",
+  "med_trans":"Mode of transport",
   "operator_name_line": "Operator Name / Line",
   "operator_phone": "Operator Phone",
   "tentative_arrival_date_dest": "Tentative arrival date at destination",
