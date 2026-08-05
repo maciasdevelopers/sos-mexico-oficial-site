@@ -162,8 +162,9 @@ export class EgresosLogisticaDeCompras implements OnInit, OnDestroy {
         if (mensaje == "seguimiento_logistico") {
           console.log(mensaje)
           this.relInterna.logisticaSeguimientoToken$.subscribe(
-            (token: any) => {
-              console.log(token);
+            (token_logistica_seguimiento: any) => {
+              console.log(token_logistica_seguimiento);
+              this.actualizar_partida(token_logistica_seguimiento);
             }
           );
         }

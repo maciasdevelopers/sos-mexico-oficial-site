@@ -115,7 +115,7 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
     permiso_autorizacion: '',
     direccion_origen: '',
     direccion_destino_especifica: this.direccionDestinoMisAlmacenes,
-    unidad_destinada_entrega_final: false,
+    destino_es_entrega_final: false,
     //data para xml
     carta_porte_relacionada: '',
     dataCFDIComplemento_carta_porte_obj: [],
@@ -339,8 +339,8 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
     }
   }
 
-  select_tipo_transporte(clave: any,transporte:any) {
-    var medioDeTransporte = document.getElementById("medioDeTransporte");
+  select_tipo_transporte(clave: any,transporte:any,idx:any) {
+    var medioDeTransporte = document.getElementById("medioDeTransporte_"+idx);
     let option = this.listaTipoTransporte.find((row: any) => clave != '' && row.clave === clave);
     const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof option !== 'undefined';
     transporte.tipo_transporte = validacion ? option.clave : '';
@@ -357,19 +357,19 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
     if (this.phoneForm[idx].valid) {
       console.log(this.phoneForm);
       //const phone = this.phoneForm.get('telefono')?.value;
-      console.log(this.phoneForm[idx].value.telefono);
+      //console.log(this.phoneForm[idx].value.telefono);
       const phone = this.phoneForm[idx].value.telefono;
-      if (phone) {
-        console.log('Número internacional:', phone.internationalNumber);
-        console.log('Número nacional:', phone.nationalNumber);
-        console.log('Código de país:', phone.countryCode);
-        console.log('Dial code:', phone.dialCode);
-      }
+      //if (phone) {
+      //  console.log('Número internacional:', phone.internationalNumber);
+      //  console.log('Número nacional:', phone.nationalNumber);
+      //  console.log('Código de país:', phone.countryCode);
+      //  console.log('Dial code:', phone.dialCode);
+      //}
     }
   }
 
   keyupTrabContTelefonoNumero(event:any,transporte:any,idx:any){
-    var telefonoDelOperador = document.getElementById("telefonoDelOperador");
+    var telefonoDelOperador = document.getElementById("telefonoDelOperador_"+idx);
     const phone = this.phoneForm[idx].value.telefono;
     const validacion = this.phoneForm[idx].valid && phone.length >= 5 && this.validator.filtroPhone(phone);
     transporte.operador_telefono = validacion ? phone : '';
@@ -413,15 +413,15 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
   }
 
   estableceDestinoComoEntregaFinal(transporte:any): void {
-    if (!transporte.unidad_destinada_entrega_final) {
-      transporte.unidad_destinada_entrega_final = true;
+    if (!transporte.destino_es_entrega_final) {
+      transporte.destino_es_entrega_final = true;
     } else {
-      transporte.unidad_destinada_entrega_final = false;
+      transporte.destino_es_entrega_final = false;
     }
   }
 
-  select_carta_porte_transporte(carta_porte_id_ccp: any,transporte:any) {
-    var cartaPorteTransporte = document.getElementById("cartaPorteTransporte");
+  select_carta_porte_transporte(carta_porte_id_ccp: any,transporte:any,idx:any) {
+    var cartaPorteTransporte = document.getElementById("cartaPorteTransporte_"+idx);
     let cPorte = this.listaCFDICartaPorteUUID.find((row: any) => row.cfdi_comprobante_registrado_carta_porte_id_ccp === carta_porte_id_ccp);
     const validacion = carta_porte_id_ccp != "" && this.validator.filtroAlfaNumerico(carta_porte_id_ccp) && typeof cPorte !== 'undefined';
     
@@ -490,8 +490,10 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
   }
 
   articulo_cantidad(event:any,cBuy:any): void {
-    const validacion = event.value != "" && this.validator.filtroNum(event.value) && event.value <= cBuy.cantidad_pendiente_transito;
+    const prod_lis_gral = this.listado_articulos_procesos.find((row:any) => row.art_num_lista === cBuy.art_num_lista)
+    const validacion = event.value != "" && event.value > 0 && this.validator.filtroNum(event.value) && event.value <= cBuy.cantidad_pendiente_transito;
     cBuy.cantidad_transitar = validacion ? event.value : 0;
+    prod_lis_gral.cantidad_pendiente_transito = validacion ? prod_lis_gral.cantidad_pendiente_transito - event.value : prod_lis_gral.cantidad_llego;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -538,36 +540,45 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
+  get permiteTransporteAnadir():Boolean {
+    const articulosIndependientes = this.listado_articulos_procesos.filter((art:any) => art.cantidad_pendiente_transito > 0);
+    return articulosIndependientes.length > 0 ? true : false; 
+  }
+
   public anadirTransporte(): void {
-    const articulosIndependientes = JSON.parse(JSON.stringify(this.listado_articulos_procesos));
-    articulosIndependientes.forEach((art: any) => {
-      art.new_sku = '';
-      art.new_tipo_llave_gs1 = '';
-      art.new_codigo_gs1 = '';
-    });
-    
-    const nuevoTransporte = { 
-      tipo_transporte: 'terrestre',
-      operador_nombre: '',
-      tentativa_llegada_destino: '',
-      operador_telefono: '',
-      identificador_principal: '', // Placas / Contenedor / Guía
-      identificador_secundario: '',                        // Remolque / Booking / Vuelo
-      permiso_autorizacion: '',
-      direccion_origen: '',
-      direccion_destino_especifica: this.direccionDestinoMisAlmacenes,
-      unidad_destinada_entrega_final: false,
-      //data para xml
-      carta_porte_relacionada: '',
-      dataCFDIComplemento_carta_porte_obj: [],
-      articulos: articulosIndependientes,
-      articulos_seleccionados: []  
-    };
-    this.logisticBuyModel.transportes.push(nuevoTransporte);//this.listaTransportes
-    const nuevoIdx = this.logisticBuyModel.transportes.length - 1;
-    this.phoneForm[nuevoIdx] = this.fb.group({
-      telefono: ['', [Validators.required]]
-    });
+    const articulosIndependientes = JSON.parse(JSON.stringify( this.listado_articulos_procesos.filter((art:any) => art.cantidad_pendiente_transito > 0) ));
+    if (articulosIndependientes.length > 0) {
+      articulosIndependientes.forEach((art: any) => {
+        art.new_sku = '';
+        art.new_tipo_llave_gs1 = '';
+        art.new_codigo_gs1 = '';
+      });
+      
+      const nuevoTransporte = { 
+        tipo_transporte: 'terrestre',
+        operador_nombre: '',
+        tentativa_llegada_destino: '',
+        operador_telefono: '',
+        identificador_principal: '', // Placas / Contenedor / Guía
+        identificador_secundario: '',                        // Remolque / Booking / Vuelo
+        permiso_autorizacion: '',
+        direccion_origen: '',
+        direccion_destino_especifica: this.direccionDestinoMisAlmacenes,
+        destino_es_entrega_final: false,
+        //data para xml
+        carta_porte_relacionada: '',
+        dataCFDIComplemento_carta_porte_obj: [],
+        articulos: articulosIndependientes,
+        articulos_seleccionados: []  
+      };
+      this.logisticBuyModel.transportes.push(nuevoTransporte);//this.listaTransportes
+      const nuevoIdx = this.logisticBuyModel.transportes.length - 1;
+      this.phoneForm[nuevoIdx] = this.fb.group({
+        telefono: ['', [Validators.required]]
+      });
+    } else {
+      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: "No puedes agregar más unidades ya que no tienes artículos para agregar (revisa las cantidades asignadas)" });
+    }
   }
 
   especificaciones_transporte(event:any): void {
@@ -687,7 +698,10 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
       transp.identificador_principal != "" && this.validator.filtroAlfaNumerico(transp.identificador_principal) &&
       transp.identificador_secundario != "" && this.validator.filtroAlfaNumerico(transp.identificador_secundario) &&
       transp.direccion_origen != "" && this.validator.filtroAlfaNumerico(transp.direccion_origen) &&
-      transp.direccion_destino_especifica != "" && this.validator.filtroAlfaNumerico(transp.direccion_destino_especifica);
+      (
+        transp.destino_es_entrega_final || 
+        (!transp.destino_es_entrega_final && transp.direccion_destino_especifica != "" && this.validator.filtroAlfaNumerico(transp.direccion_destino_especifica))
+      );
 
       // Validación de artículos seleccionados mediante el Checkbox
       // A: Debe tener al menos un artículo seleccionado en esta unidad
