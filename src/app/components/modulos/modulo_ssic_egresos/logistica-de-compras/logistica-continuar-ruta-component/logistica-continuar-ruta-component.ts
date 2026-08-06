@@ -12,15 +12,41 @@ import { ConnectableObservable, Subscription } from 'rxjs';
 import { MessageService } from 'primeng/api';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CountryISO } from 'ngx-material-intl-tel-input';
-import { nodeFromXmlElement } from '@nodecfdi/cfdi-core';
 import { CFDIService } from '../../../../../servicios/xml/cfdi.service';
 import { MonedasService } from '../../../../../servicios/monedas.service';
-import numeral from 'numeral';
-import { forkJoin } from 'rxjs';
 
-interface Hito {
-  clave: string;
-  valor: string;
+export interface ArticuloAsignado {
+  id_transb_art: number;
+  token_detcompra: string;
+  articulo_name: string;
+  cantidad_transitar: number;
+  unidad_medida?: string;
+  direccion_completa?: string;
+}
+
+export interface PaqueteForm {
+  tracking_number: string;     // Número de guía/QR único (ej. PKG-MX-001)
+  tipo_empaque: string;        // 'caja', 'saca', 'pale', 'contenedor', etc.
+  peso_kg?: number;
+  volumen_m3?: number;
+  articulos: ArticuloAsignado[]; // Artículos que se metieron a este paquete
+}
+
+export interface TransporteForm {
+  tipo_transporte: string;
+  operador_nombre: string;
+  operador_telefono: string;
+  identificador_principal: string;
+  identificador_secundario: string;
+  direccion_origen: string;
+  direccion_destino_especifica?: string;
+  destino_es_entrega_final: boolean;
+  
+  // 🟢 Artículos asignados a nivel contable/comercial en la unidad
+  articulos_seleccionados: ArticuloAsignado[]; 
+
+  // 📦 Paquetes/Bultos físicos generados para esta unidad
+  paquetes: PaqueteForm[]; 
 }
 
 @Component({
@@ -113,9 +139,17 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     carta_porte_relacionada: '',
     dataCFDIComplemento_carta_porte_obj: [],
     articulos: [],
-    articulos_seleccionados: []  
+    articulos_seleccionados: [],
+    paquetes: []  
   }];
   
+  listaTiposEmpaque = [
+    { label: 'Caja', value: 'caja' },
+    { label: 'Saca / Bolsa', value: 'saca' },
+    { label: 'Palé / Tarima', value: 'pale' },
+    { label: 'Contenedor', value: 'contenedor' }
+  ];
+
   searchUbicaciones: any = [];
   dataCFDIBuscarConcepto: any = [];
   public anexosTransitoFiles: NgxFileDropEntry[] = [];
@@ -480,6 +514,107 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
+  permitePaqueteAnadir(transporte: any): boolean {
+    // 1. Si no hay artículos seleccionados en la unidad, no tiene sentido armar un paquete
+    if (!transporte.articulos_seleccionados || transporte.articulos_seleccionados.length === 0) {
+      return false;
+    }
+  
+    // 2. Si aún no hay paquetes creados, permitimos crear el primero sin problemas
+    if (!transporte.paquetes || transporte.paquetes.length === 0) {
+      return true;
+    }
+  
+    // 3. Verificamos si existe al menos UN artículo seleccionado que tenga saldo disponible para empaquetar
+    const existeSaldoDisponible = transporte.articulos_seleccionados.some((art: any) => {
+      // Cantidad total asignada a la unidad en la tabla de arriba
+      const cantidadAsignadaUnidad = Number(art.cantidad_transitar) || 0;
+  
+      // Sumamos lo que ya se ha repartido de este artículo en TODOS los paquetes actuales
+      const yaEmpaquetadoEnBultos = transporte.paquetes.reduce((total: number, pkg: any) => {
+        const artEnPkg = pkg.articulos?.find((a: any) => a.token_detcompra === art.token_detcompra);
+        return total + (artEnPkg ? (Number(artEnPkg.cantidad_transitar) || 0) : 0);
+      }, 0);
+  
+      // Queda saldo si la cantidad asignada es mayor a la suma empaquetada
+      return cantidadAsignadaUnidad > yaEmpaquetadoEnBultos;
+    });
+  
+    return existeSaldoDisponible;
+  }
+  
+  // Agregar un paquete a la unidad seleccionada
+  // Al crear un nuevo bulto, inicializamos las cantidades en 0 para que el usuario las digite
+  agregarPaqueteAUnidad(transporte: any) {
+    if (!transporte.paquetes) transporte.paquetes = [];
+  
+    const autoTracking = 'PKG-' + Math.floor(100000 + Math.random() * 900000);
+  
+    // Mapeamos los artículos seleccionados en la tabla superior
+    const articulosBulto = transporte.articulos_seleccionados.map((art: any) => {
+      return {
+        token_detcompra: art.token_detcompra,
+        articulo_name: art.articulo_name,
+        cantidad_transitar: 0, // 👈 Inicia en 0 para que el usuario escriba
+        unidad_medida: art.unidad_medida,
+        error_exceso: false
+      };
+    });
+  
+    transporte.paquetes.push({
+      tracking_number: autoTracking,
+      tipo_empaque: 'caja',
+      peso_kg: 0,
+      articulos: articulosBulto
+    });
+  
+    this.recalcularTopesDisponibles(transporte);
+  }
+  
+  // Recalcula cuánto le queda disponible a cada artículo considerando TODOS los bultos
+  recalcularTopesDisponibles(transporte: any) {
+    for (let artSuper of transporte.articulos_seleccionados) {
+      const totalAsignadoUnidad = artSuper.cantidad_transitar || 0;
+  
+      // Sumamos lo que el usuario ha escrito en todos los bultos
+      const totalEmpaquetadoEnBultos = transporte.paquetes.reduce((total: number, pkg: any) => {
+        const artEnPkg = pkg.articulos.find((a: any) => a.token_detcompra === artSuper.token_detcompra);
+        return total + (artEnPkg ? (Number(artEnPkg.cantidad_transitar) || 0) : 0);
+      }, 0);
+  
+      // Si la suma de los bultos excede lo asignado a la unidad, marcamos error
+      const excede = totalEmpaquetadoEnBultos > totalAsignadoUnidad;
+  
+      transporte.paquetes.forEach((pkg: any) => {
+        const artEnPkg = pkg.articulos.find((a: any) => a.token_detcompra === artSuper.token_detcompra);
+        if (artEnPkg) {
+          artEnPkg.error_exceso = excede;
+          // El máximo que podría llegar a poner en este bulto es lo que resta por empaquetar
+          const yaUsadoEnOtros = totalEmpaquetadoEnBultos - (artEnPkg.cantidad_transitar || 0);
+          artEnPkg.max_permitido = Math.max(0, totalAsignadoUnidad - yaUsadoEnOtros);
+        }
+      });
+    }
+  }
+  
+  validarCantidadBulto(transporte: any, paquete: any, articulo: any) {
+    //transporte.articulos_seleccionados
+    
+    //transporte.paquetes
+    //paquetes.articulos
+    const prod_lis_gral = this.listado_articulos_procesos.find((row:any) => row.art_num_lista === cBuy.art_num_lista)
+    const validacion = event.value != "" && event.value > 0 && this.validator.filtroNum(event.value) && event.value <= cBuy.cantidad_pendiente_transito;
+    cBuy.cantidad_transitar = validacion ? event.value : 0;
+    prod_lis_gral.cantidad_pendiente_transito = validacion ? prod_lis_gral.cantidad_pendiente_transito - event.value : prod_lis_gral.cantidad_llego;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+
+    this.recalcularTopesDisponibles(transporte);
+  }
+    
+  removerPaquete(transporte: any, index: number) {
+    transporte.paquetes.splice(index, 1);
+  }
+
   get permiteTransporteAnadir():Boolean {
     const articulosIndependientes = this.listado_articulos_procesos.filter((art:any) => art.cantidad_pendiente_transito > 0);
     return articulosIndependientes.length > 0 ? true : false; 
@@ -510,7 +645,8 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
         carta_porte_relacionada: '',
         dataCFDIComplemento_carta_porte_obj: [],
         articulos: articulosIndependientes,
-        articulos_seleccionados: []  
+        articulos_seleccionados: [],
+        paquetes: []  
       };
       this.logisticBuyModel.transportes.push(nuevoTransporte);//this.listaTransportes
       const nuevoIdx = this.logisticBuyModel.transportes.length - 1;

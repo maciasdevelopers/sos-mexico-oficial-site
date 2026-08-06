@@ -1138,7 +1138,7 @@
                     </p-table>
                   }
                 }
-
+                
                 <div class="col-12">
                   <span class="fw-bold text-secondary">📋 {{'merchandise_dist_unit' | translate}}</span>
                   <p-table #gralBuyList [value]="transporte.articulos" [(selection)]="transporte.articulos_seleccionados" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
@@ -1218,7 +1218,7 @@
                           }
                         </td>
                         @if (transporte.destino_es_entrega_final) {
-                          <td>{{cBuy.direccion_de_entrega.direccion_completa}}</td>
+                          <td>{{cBuy.direccion_completa}}</td>
                         }
                       </tr>
                     </ng-template>
@@ -1243,6 +1243,90 @@
                     </ng-template>
                   </p-table>
                 </div>
+
+                <!-- 📦 SECCIÓN DE GESTIÓN DE PAQUETES DE LA UNIDAD -->
+                <p-divider align="left" type="dashed">
+                  <span class="p-tag p-tag-info">
+                    <i class="fa-solid fa-boxes-packing"></i>&nbsp;Empaquetado
+                  </span><!-- y Bultos Físicos-->
+                </p-divider>
+                
+                <div class="col-12 flex justify-content-end">
+                  <a type="button" class="btn btn_extend btn-outline-info" [ngClass]="!permitePaqueteAnadir(transporte) ? 'disabled' : ''" [attr.disabled]="!permitePaqueteAnadir(transporte) ? true : null" 
+                    [attr.aria-disabled]="!permitePaqueteAnadir(transporte) ? true : null" (click)="permitePaqueteAnadir(transporte) && agregarPaqueteAUnidad(transporte)">
+                    <i class="fa-solid fa-box"></i> Crear / Escanear Nuevo Bulto
+                </a>
+                </div>
+                
+                @for (paquete of transporte.paquetes; track $index; let idxPkg = $index) {
+                  <div class="card card_sub col-12 mb-3" style="background-color: #f8fafc; border: 1px dashed #cbd5e1;">
+                    <div class="card-body" style="padding: 10px!important;">
+                      <div class="col-12 row align-items-center">
+                        <!-- Número de Rastreo / Código de Barras -->
+                        <div class="col-12 col-md-4 input-group">
+                          <label class="activeInput"><span class="obligatorio">Tracking / QR Bulto</span></label>
+                          <input class="validate" type="text" [(ngModel)]="paquete.tracking_number" [name]="'pkg_tracking_' + idx + '_' + idxPkg" placeholder="Ej. PKG-2026-001" required>
+                        </div>
+                
+                        <!-- Tipo de Empaque -->
+                        <div class="col-12 col-md-3 input-group">
+                          <label class="activeInput"><span class="obligatorio">Tipo de Empaque</span></label>
+                          <p-select [options]="listaTiposEmpaque" [(ngModel)]="paquete.tipo_empaque" [name]="'pkg_tipo_' + idx + '_' + idxPkg" optionLabel="label" optionValue="value" class="w-full">
+                          </p-select>
+                        </div>
+                
+                        <!-- Peso en KG -->
+                        <div class="col-12 col-md-3 input-group">
+                          <label class="activeInput">Peso (kg)</label>
+                          <input class="validate" type="number" [(ngModel)]="paquete.peso_kg" [name]="'pkg_peso_' + idx + '_' + idxPkg">
+                        </div>
+                
+                        <!-- Botón Eliminar Paquete -->
+                        <div class="col-12 col-md-2 flex justify-content-end">
+                          <button type="button" class="btn btn-sm btn-outline-danger" (click)="removerPaquete(transporte, idxPkg)">
+                            <i class="fa-solid fa-xmark"></i>
+                          </button>
+                        </div>
+                      </div>
+                
+                      <!-- Tabla de artículos contenidos dentro de ESTE paquete -->
+                      <div class="col-12 mt-2">
+                        <span class="text-xs font-bold text-secondary">Contenido del Bulto {{ paquete.tracking_number }}</span>
+                        <p-table [value]="paquete.articulos" styleClass="p-datatable-sm p-datatable-gridlines">
+                          <ng-template #header>
+                            <tr>
+                              <th>ARTICLE</th>
+                              <th style="width: 200px;">CANTIDAD EMPAQUETADA</th>
+                              <th style="width: 200px;"></th>
+                            </tr>
+                          </ng-template>
+                          <ng-template #body let-artPkg>
+                            <tr>
+                              <td>{{ artPkg.articulo_name }}</td>
+                              <td>
+                                <input type="number" class="form-control" [ngClass]="{'is-invalid': artPkg.error_exceso}" [(ngModel)]="artPkg.cantidad_transitar" 
+                                  [name]="'cant_pkg_' + paquete.tracking_number + '_' + artPkg.token_detcompra" min="0" [max]="artPkg.max_permitido"
+                                  (input)="validarCantidadBulto(transporte, paquete, artPkg)"
+                                />
+                                @if (artPkg.error_exceso) {
+                                  <small class="text-danger d-block font-bold" style="font-size: 11px;">
+                                    ⚠️ Excede el saldo disponible (Máx: {{ artPkg.max_permitido }})
+                                  </small>
+                                  <!--<tr>
+                                    <td></td>
+                                    <td colspan="2">
+                                    </td>
+                                  </tr>-->
+                                }
+                              </td>
+                              <td class="name">{{ artPkg.unidad_medida }}</td>
+                            </tr>
+                          </ng-template>
+                        </p-table>
+                      </div>
+                    </div>
+                  </div>
+                }
               </div>
             </div>
           </div>
