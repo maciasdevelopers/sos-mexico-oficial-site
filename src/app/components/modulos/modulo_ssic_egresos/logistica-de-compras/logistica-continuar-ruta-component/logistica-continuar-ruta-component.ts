@@ -45,7 +45,7 @@ export interface TransporteForm {
   // 🟢 Artículos asignados a nivel contable/comercial en la unidad
   articulos_seleccionados: ArticuloAsignado[]; 
 
-  // 📦 Paquetes/Bultos físicos generados para esta unidad
+  // 📦 pa_quetes físicos generados para esta unidad
   paquetes: PaqueteForm[]; 
 }
 
@@ -140,6 +140,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     dataCFDIComplemento_carta_porte_obj: [],
     articulos: [],
     articulos_seleccionados: [],
+    habilita_apquetes_add: false,
     paquetes: []  
   }];
   
@@ -453,6 +454,77 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   verTranspCarroConten(Contenedor:any,ferroviario:any) {
     ferroviario.ver_contenedor = ferroviario.ver_contenedor === Contenedor ? null : Contenedor;
   }
+  
+  // Esta función se ejecuta cada vez que el usuario marca o desmarca un artículo en la tabla de arriba
+  __onSeleccionArticuloChange(transporte: any) {
+    if (!transporte.paquetes || transporte.paquetes.length === 0) return;
+  
+    // Obtener la lista actual de tokens de artículos que SÍ están seleccionados
+    const tokensSeleccionados = (transporte.articulos_seleccionados || []).map((art: any) => art.token_detcompra);
+    console.log(tokensSeleccionados)
+  
+    // 1. Recorremos los pa_quetes y filtramos los artículos para conservar solo los que siguen seleccionados
+    transporte.paquetes.forEach((pkg: any) => {
+      if (pkg.articulos) {
+        pkg.articulos = pkg.articulos.filter((artPkg: any) => 
+          tokensSeleccionados.includes(artPkg.token_detcompra)
+        );
+      }
+    });
+  
+    // 2. Limpieza de pa_quetes vacíos: Eliminamos los pa_quetes que se hayan quedado sin ningún artículo
+    transporte.paquetes = transporte.paquetes.filter((pkg: any) => pkg.articulos && pkg.articulos.length > 0);
+  
+    // 3. Recalculamos los topes disponibles para refrescar las validaciones e inputs
+    this.recalcularTopesDisponibles(transporte);
+  }
+  // Recibimos opcionalmente la lista actualizada directamente de PrimeNG
+  onSeleccionArticuloChange(transporte: any, nuevaSeleccion?: any[]) {
+    // 1. Obtenemos la selección de artículos actualizada
+    const seleccionActual = nuevaSeleccion !== undefined ? nuevaSeleccion : (transporte.articulos_seleccionados || []);
+  
+    // 2. CASO A: Si des-seleccionaron TODOS los artículos de la tabla superior
+    if (seleccionActual.length === 0) {
+      transporte.paquetes = [];
+      transporte.habilita_apquetes_add = false;
+      transporte.requiere_reempaque_manual = false; // 👈 Apaga el switch correctamente
+      this.recalcularTopesDisponibles(transporte);
+      return;
+    }
+  
+    // 3. CASO B: Si NO HAY pa_quetes creados aún (o la lista quedó vacía)
+    if (!transporte.paquetes || transporte.paquetes.length === 0) {
+      // Si no hay fraccionamiento de carga, nos aseguramos que el switch esté apagado
+      if (!this.detectaFraccionamiento(transporte)) {
+        transporte.habilita_apquetes_add = false;
+        transporte.requiere_reempaque_manual = false; // 👈 Resetea el switch al re-seleccionar
+      }
+      return;
+    }
+  
+    // 4. CASO C: Si SÍ HAY pa_quetes creados, filtramos los artículos adentro
+    const tokensSeleccionados = seleccionActual.map((art: any) => art.token_detcompra);
+  
+    transporte.paquetes.forEach((pkg: any) => {
+      if (pkg.articulos) {
+        pkg.articulos = pkg.articulos.filter((artPkg: any) => 
+          tokensSeleccionados.includes(artPkg.token_detcompra)
+        );
+      }
+    });
+  
+    // 5. Eliminamos bultos que hayan quedado vacíos tras el filtro
+    transporte.paquetes = transporte.paquetes.filter((pkg: any) => pkg.articulos && pkg.articulos.length > 0);
+  
+    // 6. Si al filtrar nos quedamos sin pa_quetes, reseteamos banderas
+    if (transporte.paquetes.length === 0 && !this.detectaFraccionamiento(transporte)) {
+      transporte.habilita_apquetes_add = false;
+      transporte.requiere_reempaque_manual = false;
+    }
+  
+    // 7. Recalculamos topes
+    this.recalcularTopesDisponibles(transporte);
+  }
 
   // Añade esta función en tu archivo logistica-iniciar-transito-component.ts
   public tieneArticulosIncompletos(articulos: any[]): boolean {
@@ -461,6 +533,16 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     // Devuelve true si encuentra al menos un artículo sin SKU, GS1 o cantidad
     //return articulos.some(art => (art.reg_sku === '' && art.new_sku === '') || (art.reg_codigo_gs1 === '' && art.new_codigo_gs1 === '') || art.cantidad_transitar === 0 || art.cantidad_transitar > art.cantidad_pendiente_transito);
     return articulos.some(art => art.cantidad_transitar === 0 || art.cantidad_transitar > art.cantidad_pendiente_transito);
+  }
+  
+  esArticuloSeleccionado(transporte: any, articulo: any): boolean {
+    if (!transporte.articulos_seleccionados || transporte.articulos_seleccionados.length === 0) {
+      return false;
+    }
+    // Compara por la clave única de tu artículo (token_detcompra, id, etc.)
+    return transporte.articulos_seleccionados.some(
+      (item: any) => item.token_detcompra === articulo.token_detcompra
+    );
   }
 
   articulo_cantidad(event:any,cBuy:any): void {
@@ -513,6 +595,57 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     cBuy.new_codigo_gs1 = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
+  
+  // 🎯 Evalúa si se permite/exige el registro de nuevos pa_quetes en el transbordo
+  permiteRegistroPaquetes(transporte: any): boolean {
+    // REGLA 1: Si hay fraccionamiento de carga (Suma Salida < Suma Llegada)
+    if (this.detectaFraccionamiento(transporte)) {
+      return true;
+    }
+  
+    // REGLA 2: Si el operador decidió manualmente re-empaquetar
+    if (transporte.requiere_reempaque_manual === true) {
+      return true;
+    }
+  
+    // Si la carga va completa y no marcaron re-empaque manual, se oculta/bloquea el registro
+    return false;
+  }
+  
+  // Compara si la sumatoria de la cantidad a salir es menor a la que llegó al transbordo
+  detectaFraccionamiento(transporte: any): boolean {
+    if (!transporte.articulos_seleccionados || transporte.articulos_seleccionados.length === 0) {
+      return false;
+    }
+  
+    const totalLlego = transporte.articulos_seleccionados.reduce((acc: number, art: any) => {
+      return acc + (Number(art.cantidad_llego) || 0);
+    }, 0);
+  
+    const totalSalir = transporte.articulos_seleccionados.reduce((acc: number, art: any) => {
+      return acc + (Number(art.cantidad_transitar) || 0);
+    }, 0);
+
+    if (totalSalir === 0) {
+      return false;
+    }
+  
+    return totalSalir > 0 && totalSalir < totalLlego;
+  }
+  
+  // Limpia los pa_quetes si el operador desactiva el switch de re-empaque manual
+  onToggleReempaqueManual(transporte: any) {
+    transporte.habilita_apquetes_add = !transporte.habilita_apquetes_add ? true : false;
+    if (!this.permiteRegistroPaquetes(transporte)) {
+      transporte.paquetes = [];
+      this.recalcularTopesDisponibles(transporte);
+    } else {
+      // Si activa el switch y la lista está vacía, le sugerimos el primer paquete
+      if (!transporte.paquetes || transporte.paquetes.length === 0) {
+        this.agregarPaqueteAUnidad(transporte);
+      }
+    }
+  }
 
   permitePaqueteAnadir(transporte: any): boolean {
     // 1. Si no hay artículos seleccionados en la unidad, no tiene sentido armar un paquete
@@ -520,7 +653,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
       return false;
     }
   
-    // 2. Si aún no hay paquetes creados, permitimos crear el primero sin problemas
+    // 2. Si aún no hay pa_quetes creados, permitimos crear el primero sin problemas
     if (!transporte.paquetes || transporte.paquetes.length === 0) {
       return true;
     }
@@ -530,7 +663,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
       // Cantidad total asignada a la unidad en la tabla de arriba
       const cantidadAsignadaUnidad = Number(art.cantidad_transitar) || 0;
   
-      // Sumamos lo que ya se ha repartido de este artículo en TODOS los paquetes actuales
+      // Sumamos lo que ya se ha repartido de este artículo en TODOS los pa_quetes actuales
       const yaEmpaquetadoEnBultos = transporte.paquetes.reduce((total: number, pkg: any) => {
         const artEnPkg = pkg.articulos?.find((a: any) => a.token_detcompra === art.token_detcompra);
         return total + (artEnPkg ? (Number(artEnPkg.cantidad_transitar) || 0) : 0);
@@ -555,13 +688,18 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
       return {
         token_detcompra: art.token_detcompra,
         articulo_name: art.articulo_name,
-        cantidad_transitar: 0, // 👈 Inicia en 0 para que el usuario escriba
+        cantidad_transitar: 0, // Inicia en 0 para que el usuario escriba
         unidad_medida: art.unidad_medida,
-        error_exceso: false
+        error_exceso: false,
+        max_permitido: 0
       };
     });
   
+    // ⚠️ Corrección de typo: 'length' en lugar de 'lenght'
+    const num_paquete = transporte.paquetes.length; 
+  
     transporte.paquetes.push({
+      id_paquete: num_paquete + 1,
       tracking_number: autoTracking,
       tipo_empaque: 'caja',
       peso_kg: 0,
@@ -571,49 +709,76 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     this.recalcularTopesDisponibles(transporte);
   }
   
-  // Recalcula cuánto le queda disponible a cada artículo considerando TODOS los bultos
+  // Recalcula cuánto le queda disponible a cada artículo considerando TODOS los bultos en orden FIFO
   recalcularTopesDisponibles(transporte: any) {
+    if (!transporte.articulos_seleccionados || !transporte.paquetes) return;
+  
     for (let artSuper of transporte.articulos_seleccionados) {
-      const totalAsignadoUnidad = artSuper.cantidad_transitar || 0;
+      // 🟢 Usamos totalAsignadoUnidad
+      const totalAsignadoUnidad = Number(artSuper.cantidad_transitar) || 0;
+      let saldoConsumidoAcumulado = 0;
   
-      // Sumamos lo que el usuario ha escrito en todos los bultos
-      const totalEmpaquetadoEnBultos = transporte.paquetes.reduce((total: number, pkg: any) => {
-        const artEnPkg = pkg.articulos.find((a: any) => a.token_detcompra === artSuper.token_detcompra);
-        return total + (artEnPkg ? (Number(artEnPkg.cantidad_transitar) || 0) : 0);
-      }, 0);
-  
-      // Si la suma de los bultos excede lo asignado a la unidad, marcamos error
-      const excede = totalEmpaquetadoEnBultos > totalAsignadoUnidad;
-  
+      // Evaluamos los pa_quetes en orden de creación
       transporte.paquetes.forEach((pkg: any) => {
-        const artEnPkg = pkg.articulos.find((a: any) => a.token_detcompra === artSuper.token_detcompra);
+        const artEnPkg = pkg.articulos?.find((a: any) => a.token_detcompra === artSuper.token_detcompra);
+  
         if (artEnPkg) {
-          artEnPkg.error_exceso = excede;
-          // El máximo que podría llegar a poner en este bulto es lo que resta por empaquetar
-          const yaUsadoEnOtros = totalEmpaquetadoEnBultos - (artEnPkg.cantidad_transitar || 0);
-          artEnPkg.max_permitido = Math.max(0, totalAsignadoUnidad - yaUsadoEnOtros);
+          const cantidadDigitada = Number(artEnPkg.cantidad_transitar) || 0;
+          
+          // 🟢 Corregido: totalAsignadoUnidad - saldoConsumidoAcumulado
+          const disponibleParaEsteBulto = Math.max(0, totalAsignadoUnidad - saldoConsumidoAcumulado);
+          artEnPkg.max_permitido = disponibleParaEsteBulto;
+  
+          // El error ocurre si lo digitado en este bulto excede el disponible que le quedaba
+          artEnPkg.error_exceso = cantidadDigitada > disponibleParaEsteBulto;
+  
+          // Sumamos lo digitado al acumulado para restar al siguiente bulto
+          saldoConsumidoAcumulado += cantidadDigitada;
         }
       });
     }
   }
-  
-  validarCantidadBulto(transporte: any, paquete: any, articulo: any) {
-    //transporte.articulos_seleccionados
-    
-    //transporte.paquetes
-    //paquetes.articulos
-    const prod_lis_gral = this.listado_articulos_procesos.find((row:any) => row.art_num_lista === cBuy.art_num_lista)
-    const validacion = event.value != "" && event.value > 0 && this.validator.filtroNum(event.value) && event.value <= cBuy.cantidad_pendiente_transito;
-    cBuy.cantidad_transitar = validacion ? event.value : 0;
-    prod_lis_gral.cantidad_pendiente_transito = validacion ? prod_lis_gral.cantidad_pendiente_transito - event.value : prod_lis_gral.cantidad_llego;
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
 
+  // Función ejecutada al escribir en el input de la tabla del bulto
+  validarCantidadBulto(event: any, transporte: any, paquete: any, articuloBulto: any) {
+    // 1. Obtenemos el valor crudo del HTML input
+    const valorInput = event.target ? event.target.value : event.value;
+    const cantidadDigitada = Number(valorInput);
+  
+    // 2. Primero recalculamos topes para tener el `max_permitido` actualizado de este bulto
+    this.recalcularTopesDisponibles(transporte);
+  
+    // 3. Evaluamos las 4 reglas de validación:
+    //    a) No vacío y mayor o igual a 0 (se permite 0 si no se empaca nada en este bulto)
+    //    b) Pasa filtro numérico
+    //    c) No excede el máximo permitido para este paquete específico
+    const esNumeroValido = valorInput !== "" && !isNaN(cantidadDigitada) && cantidadDigitada >= 0 && this.validator.filtroNum(valorInput);
+    const esCantidadCorrecta = esNumeroValido && cantidadDigitada <= articuloBulto.max_permitido;
+  
+    if (esCantidadCorrecta) {
+      articuloBulto.cantidad_transitar = cantidadDigitada;
+      articuloBulto.error_exceso = false;
+      
+      // 🟢 Aplica clase CSS / comportamiento correcto al input
+      this.validator.correctoInputRow(event);
+    } else {
+      // Si la cantidad digitada es negativa o excede el máximo permitido
+      articuloBulto.cantidad_transitar = esNumeroValido ? cantidadDigitada : 0;
+      articuloBulto.error_exceso = true;
+  
+      // 🔴 Aplica clase CSS / comportamiento de error al input
+      this.validator.errorInputRow(event);
+    }
+  
+    // 4. Volvemos a recalcular para refrescar estados de los demás pa_quetes si hubiere
     this.recalcularTopesDisponibles(transporte);
   }
-    
+  
   removerPaquete(transporte: any, index: number) {
     transporte.paquetes.splice(index, 1);
+    this.recalcularTopesDisponibles(transporte);
   }
+  
 
   get permiteTransporteAnadir():Boolean {
     const articulosIndependientes = this.listado_articulos_procesos.filter((art:any) => art.cantidad_pendiente_transito > 0);
@@ -787,7 +952,24 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
         const OKCantPend = art.cantidad_transitar &&  art.cantidad_transitar > 0 && art.cantidad_transitar <= art.cantidad_pendiente_transito;
         return OKCantPend;//OKSku && OKGs1 && OKCantPend 
       });
-      return camposUnidadOk && articulosCompletosOk;
+
+      // Validación de artículos seleccionados mediante el Checkbox
+      // A: Debe tener al menos un artículo seleccionado en esta unidad
+      let tienePaquetes = transp.paquetes && transp.paquetes.length > 0;
+    
+      // B: Todos los artículos seleccionados en esta unidad deben tener cantidad, SKU y GS1 completos
+      let paquetesCompletosOk = tienePaquetes && transp.paquetes.every((paq: any) => {
+        let completosPaqArticlesOk = paq.articulos.every((paq_art: any) => {
+          //const OKSku = (art.reg_sku !== '' || (art.new_sku && art.new_sku !== ''));
+          //const OKGs1 = ((art.reg_tipo_llave_gs1 !== '' && art.reg_codigo_gs1 !== '') || (art.new_codigo_gs1 && art.new_codigo_gs1 !== ''));
+          const OKCantPend = paq_art.cantidad_transitar &&  paq_art.cantidad_transitar > 0;
+          return OKCantPend;//OKSku && OKGs1 && OKCantPend 
+        });
+
+        const OKCantPend = paq.id_paquete && paq.tracking_number && paq.tracking_number != '' && paq.tipo_empaque && paq.tipo_empaque != '' && paq.peso_kg && paq.peso_kg != '' && paq.articulos && paq.articulos.length > 0 && completosPaqArticlesOk;
+        return OKCantPend;//OKSku && OKGs1 && OKCantPend 
+      });
+      return camposUnidadOk && articulosCompletosOk;// && pa_quetesCompletosOk;
     });
 
     // 4. Validar que al menos las partidas tengan sus datos completos si es obligatorio

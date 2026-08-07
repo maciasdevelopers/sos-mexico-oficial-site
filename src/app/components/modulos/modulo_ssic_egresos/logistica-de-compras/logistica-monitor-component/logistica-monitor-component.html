@@ -201,7 +201,7 @@
       <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{unidadSeleccionada.direccion_destino_especifica}}</h6>
     </div>
     
-    <p-table #gralBuyList [value]="unidadSeleccionada.articulos_unidad" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+    <p-table #gralBuyList [value]="unidadSeleccionada.articulos_unidad" dataKey="articulo" [globalFilterFields]="['folio_compra','articulo','cantidad','unidad_medida']" showGridlines [resizableColumns]="true" 
       [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
       <ng-template #caption>
         <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
@@ -213,13 +213,15 @@
       </ng-template>
       <ng-template #header>
         <tr>
+          <th pResizableColumn pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
           <th pResizableColumn pSortableColumn="articulo">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo" /></th>
           <th pResizableColumn pSortableColumn="cantidad">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad" /></th>
-          <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
+          <th pResizableColumn pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
         </tr>
       </ng-template>
       <ng-template #body let-cBuy let-rowIndex="rowIndex">
         <tr>
+          <td>{{cBuy.folio_compra}}</td>
           <td>{{cBuy.articulo}}</td>
           <td>{{cBuy.cantidad}}</td>
           <td>{{cBuy.unidad_medida}}</td>
@@ -241,7 +243,7 @@
 
 <p-drawer [(visible)]="verLateralTransbordo" header="Unidad de transporte" styleClass="w-full! md:w-80!">
   @if (transbordoSeleccionado) {
-    <p-table #gralBuyList [value]="transbordoSeleccionado.articulos_transbordo" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+    <p-table #gralBuyList [value]="transbordoSeleccionado.articulos_transbordo" dataKey="articulo" [globalFilterFields]="['folio_compra','articulo','cantidad_llego','cantidad_pendiente_transito','unidad_medida']" showGridlines [resizableColumns]="true" 
       [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
       <ng-template #caption>
         <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
@@ -253,6 +255,7 @@
       </ng-template>
       <ng-template #header>
         <tr>
+          <th pResizableColumn pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
           <th pResizableColumn pSortableColumn="articulo">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo" /></th>
           <th pResizableColumn pSortableColumn="cantidad_llego">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_llego" /></th>
           <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">{{'pending_shipping_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
@@ -261,6 +264,7 @@
       </ng-template>
       <ng-template #body let-cBuy let-rowIndex="rowIndex">
         <tr>
+          <td>{{cBuy.folio_compra}}</td>
           <td>{{cBuy.articulo}}</td>
           <td>{{cBuy.cantidad_llego}}</td>
           <td>{{cBuy.cantidad_pendiente_transito}}</td>

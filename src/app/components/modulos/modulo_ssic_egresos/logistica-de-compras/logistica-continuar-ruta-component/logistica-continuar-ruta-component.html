@@ -188,7 +188,9 @@
               </div>
               <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 flex justify-content-end" style="padding: 0;">
                 @if (logisticBuyModel.transportes.length > 1) {
-                  <button type="button" class="btn btn-sm btn-danger" (click)="removerTransporte(idx)"><i class="fa-solid fa-trash"></i> {{'remove_unit' | translate}}</button>
+                  <a class="btn btn_extend text-bg-danger rounded-3" (click)="removerTransporte(idx)">
+                    <i class="fa-solid fa-eraser"></i>&nbsp;{{'remove_unit' | translate}}
+                  </a>
                 }
               </div>
             </div>
@@ -1142,7 +1144,7 @@
                 <div class="col-12">
                   <span class="fw-bold text-secondary">📋 {{'merchandise_dist_unit' | translate}}</span>
                   <p-table #gralBuyList [value]="transporte.articulos" [(selection)]="transporte.articulos_seleccionados" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
-                    [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+                    [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]" (selectionChange)="onSeleccionArticuloChange(transporte, $event)">
                     <ng-template #caption>
                       <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
                         <p-iconfield iconPosition="left" class="ml-auto">
@@ -1172,7 +1174,7 @@
                     <ng-template #body let-cBuy let-rowIndex="rowIndex">
                       <tr>
                         <td>
-                          <p-tableCheckbox [value]="cBuy" 
+                          <p-tableCheckbox [value]="cBuy"
                             [disabled]="cBuy.cantidad_transitar == 0 || cBuy.cantidad_transitar > cBuy.cantidad_pendiente_transito || cBuy.sku === '' || cBuy.upc === '' || cBuy.cantidad === ''"
                           />
                         </td>
@@ -1180,7 +1182,7 @@
                         <td>{{cBuy.articulo_token+" "+cBuy.articulo_name}}</td>
                         <td>{{cBuy.cantidad_llego}}</td>
                         <td>{{cBuy.cantidad_pendiente_transito}}</td>
-                        <td><input class="validate" name="articuloCantidad_{{rowIndex}}" type="number" (keyup)="articulo_cantidad($event.target,cBuy);"></td>
+                        <td><input class="validate" name="articuloCantidad_{{rowIndex}}" type="number" [disabled]="esArticuloSeleccionado(transporte, cBuy)" (keyup)="articulo_cantidad($event.target,cBuy);"></td>
                         <td>{{cBuy.unidad_medida}}</td>
                         <td>{{cBuy.efecto_fiscal}}</td>
                         <td>
@@ -1244,23 +1246,77 @@
                   </p-table>
                 </div>
 
-                <!-- 📦 SECCIÓN DE GESTIÓN DE PAQUETES DE LA UNIDAD -->
-                <p-divider align="left" type="dashed">
-                  <span class="p-tag p-tag-info">
-                    <i class="fa-solid fa-boxes-packing"></i>&nbsp;Empaquetado
-                  </span><!-- y Bultos Físicos-->
-                </p-divider>
+                <!-- 1. Si la carga VA COMPLETA, le damos la opción opcional del Switch -->
+                @if (!detectaFraccionamiento(transporte)) {
+                  <div class="col-12 row align-items-center my-3 p-2 rounded-2" style="background-color: #f8fafc; border: 1px dashed #cbd5e1;">
+                    <div class="col-12 col-md-8">
+                      <span class="fw-bold text-secondary" style="font-size: 13px;">
+                        <i class="fa-solid fa-boxes-packing me-1"></i> ¿Desea re-empaquetar o crear nuevos paquetes para este transbordo?
+                      </span>
+                      <small class="d-block text-muted" style="font-size: 11px;">La carga viene completa. Si selecciona "No", se conservarán los paquetes generados en la etapa anterior.</small>
+                    </div>
+                    <div class="col-12 col-md-4 form-check form-switch form-check-reverse switch_primario">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                      @if (!permitePaqueteAnadir(transporte)) {
+                        <input class="form-check-input disabled" type="checkbox" id="switchReempaque" 
+                          [name]="'switch_reempaque_' + transporte.id_unidad" disabled aria-disabled="true">
+                      } @else {
+                        <input class="form-check-input" type="checkbox" id="switchReempaque" [(ngModel)]="transporte.requiere_reempaque_manual" [checked]="transporte.habilita_apquetes_add"
+                          [name]="'switch_reempaque_' + transporte.id_unidad" (change)="onToggleReempaqueManual(transporte)">
+                      }
+                      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+                    </div>
+                  </div>
+                }
                 
-                <div class="col-12 flex justify-content-end">
-                  <a type="button" class="btn btn_extend btn-outline-info" [ngClass]="!permitePaqueteAnadir(transporte) ? 'disabled' : ''" [attr.disabled]="!permitePaqueteAnadir(transporte) ? true : null" 
-                    [attr.aria-disabled]="!permitePaqueteAnadir(transporte) ? true : null" (click)="permitePaqueteAnadir(transporte) && agregarPaqueteAUnidad(transporte)">
-                    <i class="fa-solid fa-box"></i> Crear / Escanear Nuevo Bulto
-                </a>
-                </div>
+                <!-- 2. Si la carga SE FRACCIONÓ, mostramos la alerta de requerimiento obligatorio -->
+                @if (detectaFraccionamiento(transporte)) {
+                  <div class="alert alert-warning py-2 my-2 d-flex align-items-center" role="alert" style="font-size: 12px;">
+                    <i class="fa-solid fa-triangle-exclamation me-2 fs-6"></i> 
+                    <div>
+                      <strong>Fraccionamiento de carga detectado:</strong> La cantidad a salir es menor a la que llegó al punto de transbordo. Debe armar los nuevos paquetes de salida.
+                    </div>
+                  </div>
+                }
+                
+                <!-- 📦 3. BLOQUE DE PAQUETES (Se activa si hay fraccionamiento O si activaron el switch) -->
+                @if (permiteRegistroPaquetes(transporte)) {
+                  <div class="col-12 class_bloque_empaquetado animate__animated animate__fadeIn">
+                    
+                    <!-- 📦 SECCIÓN DE GESTIÓN DE PAQUETES DE LA UNIDAD -->
+                    <p-divider align="left" type="dashed">
+                      <span class="p-tag p-tag-info">
+                        <i class="fa-solid fa-boxes-packing"></i>&nbsp;Empaquetado
+                      </span><!-- y paquetes Físicos-->
+                    </p-divider>
+                    
+                    <div class="col-12 flex justify-content-end">
+                      <a type="button" class="btn btn_extend btn-outline-info" [ngClass]="!permitePaqueteAnadir(transporte) ? 'disabled' : ''" [attr.disabled]="!permitePaqueteAnadir(transporte) ? true : null" 
+                        [attr.aria-disabled]="!permitePaqueteAnadir(transporte) ? true : null" (click)="permitePaqueteAnadir(transporte) && agregarPaqueteAUnidad(transporte)">
+                        <i class="fa-solid fa-box"></i> Crear / Escanear Nuevo Bulto
+                      </a>
+                    </div>
+                
+                    <!-- Render de tarjetas de paquetes PKG-XXXX -->
+                    @for (paquete of transporte.paquetes; track paquete.tracking_number; let idx = $index) {
+                      <div class="card mb-3 shadow-sm border-0">
+                        <!-- Aquí va tu p-table de paquetes con la llamada a validarCantidadBulto($event, transporte, paquete, artPkg) -->
+                      </div>
+                    }
+                
+                  </div>
+                }
                 
                 @for (paquete of transporte.paquetes; track $index; let idxPkg = $index) {
-                  <div class="card card_sub col-12 mb-3" style="background-color: #f8fafc; border: 1px dashed #cbd5e1;">
+                  <div class="card card_main col-12" style="padding: 0!important;margin-top: 0!important;"><!-- style="background-color: #f8fafc; border: 1px dashed #cbd5e1;"-->
                     <div class="card-body" style="padding: 10px!important;">
+                      <!-- Botón Eliminar Paquete -->
+                      <div class="col-12 flex justify-content-end">
+                        <a class="btn btn_extend text-bg-danger rounded-3" (click)="removerPaquete(transporte, idxPkg)">
+                          <i class="fa-solid fa-eraser"></i>&nbsp;Remover paquete
+                        </a>
+                      </div>
+                
                       <div class="col-12 row align-items-center">
                         <!-- Número de Rastreo / Código de Barras -->
                         <div class="col-12 col-md-4 input-group">
@@ -1269,23 +1325,16 @@
                         </div>
                 
                         <!-- Tipo de Empaque -->
-                        <div class="col-12 col-md-3 input-group">
+                        <div class="col-12 col-md-4 input-group">
                           <label class="activeInput"><span class="obligatorio">Tipo de Empaque</span></label>
                           <p-select [options]="listaTiposEmpaque" [(ngModel)]="paquete.tipo_empaque" [name]="'pkg_tipo_' + idx + '_' + idxPkg" optionLabel="label" optionValue="value" class="w-full">
                           </p-select>
                         </div>
                 
                         <!-- Peso en KG -->
-                        <div class="col-12 col-md-3 input-group">
+                        <div class="col-12 col-md-4 input-group">
                           <label class="activeInput">Peso (kg)</label>
                           <input class="validate" type="number" [(ngModel)]="paquete.peso_kg" [name]="'pkg_peso_' + idx + '_' + idxPkg">
-                        </div>
-                
-                        <!-- Botón Eliminar Paquete -->
-                        <div class="col-12 col-md-2 flex justify-content-end">
-                          <button type="button" class="btn btn-sm btn-outline-danger" (click)="removerPaquete(transporte, idxPkg)">
-                            <i class="fa-solid fa-xmark"></i>
-                          </button>
                         </div>
                       </div>
                 
@@ -1306,17 +1355,12 @@
                               <td>
                                 <input type="number" class="form-control" [ngClass]="{'is-invalid': artPkg.error_exceso}" [(ngModel)]="artPkg.cantidad_transitar" 
                                   [name]="'cant_pkg_' + paquete.tracking_number + '_' + artPkg.token_detcompra" min="0" [max]="artPkg.max_permitido"
-                                  (input)="validarCantidadBulto(transporte, paquete, artPkg)"
+                                  (input)="validarCantidadBulto($event, transporte, paquete, artPkg)"
                                 />
                                 @if (artPkg.error_exceso) {
                                   <small class="text-danger d-block font-bold" style="font-size: 11px;">
                                     ⚠️ Excede el saldo disponible (Máx: {{ artPkg.max_permitido }})
                                   </small>
-                                  <!--<tr>
-                                    <td></td>
-                                    <td colspan="2">
-                                    </td>
-                                  </tr>-->
                                 }
                               </td>
                               <td class="name">{{ artPkg.unidad_medida }}</td>

@@ -120,8 +120,17 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
     carta_porte_relacionada: '',
     dataCFDIComplemento_carta_porte_obj: [],
     articulos: [],
-    articulos_seleccionados: []  
+    articulos_seleccionados: [],
+    paquetes: []
   }];
+  
+  listaTiposEmpaque = [
+    { label: 'Caja', value: 'caja' },
+    { label: 'Saca / Bolsa', value: 'saca' },
+    { label: 'Palé / Tarima', value: 'pale' },
+    { label: 'Contenedor', value: 'contenedor' }
+  ];
+
   //Factura CFDI (XML)
   //public imagenEvidenciaXml: any;
   //public resultXml: string = '';
@@ -481,12 +490,52 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
     ferroviario.ver_contenedor = ferroviario.ver_contenedor === Contenedor ? null : Contenedor;
   }
 
+  // Recibimos opcionalmente la lista actualizada directamente de PrimeNG
+  onSeleccionArticuloChange(transporte: any, nuevaSeleccion?: any[]) {
+    // Obtenemos la lista de selección (venga de PrimeNG $event o de la propiedad directamente)
+    const seleccionActual = nuevaSeleccion !== undefined ? nuevaSeleccion : (transporte.articulos_seleccionados || []);
+  
+    // Si no hay paquetes creados en esta unidad, recalculamos y salimos
+    if (!transporte.paquetes || transporte.paquetes.length === 0) {
+      this.recalcularTopesDisponibles(transporte);
+      return;
+    }
+  
+    // Obtenemos los tokens de los artículos que SÍ están seleccionados actualmente
+    const tokensSeleccionados = seleccionActual.map((art: any) => art.token_detcompra);
+  
+    // A) Filtramos los artículos en cada paquete para mantener solo los seleccionados
+    transporte.paquetes.forEach((pkg: any) => {
+      if (pkg.articulos) {
+        pkg.articulos = pkg.articulos.filter((artPkg: any) => 
+          tokensSeleccionados.includes(artPkg.token_detcompra)
+        );
+      }
+    });
+  
+    // B) Limpiamos automáticamente cualquier paquete que haya quedado completamente vacío
+    transporte.paquetes = transporte.paquetes.filter((pkg: any) => pkg.articulos && pkg.articulos.length > 0);
+  
+    // C) Recalculamos los topes disponibles
+    this.recalcularTopesDisponibles(transporte);
+  }
+  
   // Añade esta función en tu archivo logistica-iniciar-transito-component.ts
   public tieneArticulosIncompletos(articulos: any[]): boolean {
     if (!articulos || articulos.length === 0) return true;
 
     // Devuelve true si encuentra al menos un artículo sin SKU, GS1 o cantidad
     return articulos.some(art => (art.reg_sku === '' && art.new_sku === '') || (art.reg_codigo_gs1 === '' && art.new_codigo_gs1 === '') || art.cantidad_transitar === 0 || art.cantidad_transitar > art.cantidad_pendiente_transito);
+  }
+  
+  esArticuloSeleccionado(transporte: any, articulo: any): boolean {
+    if (!transporte.articulos_seleccionados || transporte.articulos_seleccionados.length === 0) {
+      return false;
+    }
+    // Compara por la clave única de tu artículo (token_detcompra, id, etc.)
+    return transporte.articulos_seleccionados.some(
+      (item: any) => item.token_detcompra === articulo.token_detcompra
+    );
   }
 
   articulo_cantidad(event:any,cBuy:any): void {
@@ -540,6 +589,128 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
+  permitePaqueteAnadir(transporte: any): boolean {
+    if (!transporte.articulos_seleccionados || transporte.articulos_seleccionados.length === 0) {
+      return false;
+    }
+  
+    // Verifica si queda al menos un artículo seleccionado con saldo por empaquetar
+    return transporte.articulos_seleccionados.some((art: any) => {
+      const asignadoUnidad = Number(art.cantidad_transitar) || 0;
+      
+      // Sumamos lo empaquetado de este artículo en todos los bultos actuales
+      const yaEmpaquetado = (transporte.paquetes || []).reduce((total: number, pkg: any) => {
+        const artEnPkg = pkg.articulos?.find((a: any) => a.token_detcompra === art.token_detcompra);
+        return total + (artEnPkg ? (Number(artEnPkg.cantidad_transitar) || 0) : 0);
+      }, 0);
+  
+      return asignadoUnidad > yaEmpaquetado;
+    });
+  }
+
+  // Agregar un paquete a la unidad seleccionada
+  // Al crear un nuevo bulto, inicializamos las cantidades en 0 para que el usuario las digite
+  agregarPaqueteAUnidad(transporte: any) {
+    if (!transporte.paquetes) transporte.paquetes = [];
+  
+    const autoTracking = 'PKG-' + Math.floor(100000 + Math.random() * 900000);
+  
+    // Mapeamos los artículos seleccionados en la tabla superior
+    const articulosBulto = transporte.articulos_seleccionados.map((art: any) => {
+      return {
+        token_detcompra: art.token_detcompra,
+        articulo_name: art.articulo_name,
+        cantidad_transitar: 0, // Inicia en 0 para que el usuario escriba
+        unidad_medida: art.unidad_medida,
+        error_exceso: false,
+        max_permitido: 0
+      };
+    });
+  
+    // ⚠️ Corrección de typo: 'length' en lugar de 'lenght'
+    const num_paquete = transporte.paquetes.length; 
+  
+    transporte.paquetes.push({
+      id_paquete: num_paquete + 1,
+      tracking_number: autoTracking,
+      tipo_empaque: 'caja',
+      peso_kg: 0,
+      articulos: articulosBulto
+    });
+  
+    this.recalcularTopesDisponibles(transporte);
+  }
+  
+  // Recalcula cuánto le queda disponible a cada artículo considerando TODOS los bultos en orden FIFO
+  recalcularTopesDisponibles(transporte: any) {
+    if (!transporte.articulos_seleccionados || !transporte.paquetes) return;
+  
+    for (let artSuper of transporte.articulos_seleccionados) {
+      // 🟢 Usamos totalAsignadoUnidad
+      const totalAsignadoUnidad = Number(artSuper.cantidad_transitar) || 0;
+      let saldoConsumidoAcumulado = 0;
+  
+      // Evaluamos los paquetes en orden de creación
+      transporte.paquetes.forEach((pkg: any) => {
+        const artEnPkg = pkg.articulos?.find((a: any) => a.token_detcompra === artSuper.token_detcompra);
+  
+        if (artEnPkg) {
+          const cantidadDigitada = Number(artEnPkg.cantidad_transitar) || 0;
+          
+          // 🟢 Corregido: totalAsignadoUnidad - saldoConsumidoAcumulado
+          const disponibleParaEsteBulto = Math.max(0, totalAsignadoUnidad - saldoConsumidoAcumulado);
+          artEnPkg.max_permitido = disponibleParaEsteBulto;
+  
+          // El error ocurre si lo digitado en este bulto excede el disponible que le quedaba
+          artEnPkg.error_exceso = cantidadDigitada > disponibleParaEsteBulto;
+  
+          // Sumamos lo digitado al acumulado para restar al siguiente bulto
+          saldoConsumidoAcumulado += cantidadDigitada;
+        }
+      });
+    }
+  }
+
+  // Función ejecutada al escribir en el input de la tabla del bulto
+  validarCantidadBulto(event: any, transporte: any, paquete: any, articuloBulto: any) {
+    // 1. Obtenemos el valor crudo del HTML input
+    const valorInput = event.target ? event.target.value : event.value;
+    const cantidadDigitada = Number(valorInput);
+  
+    // 2. Primero recalculamos topes para tener el `max_permitido` actualizado de este bulto
+    this.recalcularTopesDisponibles(transporte);
+  
+    // 3. Evaluamos las 4 reglas de validación:
+    //    a) No vacío y mayor o igual a 0 (se permite 0 si no se empaca nada en este bulto)
+    //    b) Pasa filtro numérico
+    //    c) No excede el máximo permitido para este paquete específico
+    const esNumeroValido = valorInput !== "" && !isNaN(cantidadDigitada) && cantidadDigitada >= 0 && this.validator.filtroNum(valorInput);
+    const esCantidadCorrecta = esNumeroValido && cantidadDigitada <= articuloBulto.max_permitido;
+  
+    if (esCantidadCorrecta) {
+      articuloBulto.cantidad_transitar = cantidadDigitada;
+      articuloBulto.error_exceso = false;
+      
+      // 🟢 Aplica clase CSS / comportamiento correcto al input
+      this.validator.correctoInputRow(event);
+    } else {
+      // Si la cantidad digitada es negativa o excede el máximo permitido
+      articuloBulto.cantidad_transitar = esNumeroValido ? cantidadDigitada : 0;
+      articuloBulto.error_exceso = true;
+  
+      // 🔴 Aplica clase CSS / comportamiento de error al input
+      this.validator.errorInputRow(event);
+    }
+  
+    // 4. Volvemos a recalcular para refrescar estados de los demás paquetes si hubiere
+    this.recalcularTopesDisponibles(transporte);
+  }
+  
+  removerPaquete(transporte: any, index: number) {
+    transporte.paquetes.splice(index, 1);
+    this.recalcularTopesDisponibles(transporte);
+  }
+
   get permiteTransporteAnadir():Boolean {
     const articulosIndependientes = this.listado_articulos_procesos.filter((art:any) => art.cantidad_pendiente_transito > 0);
     return articulosIndependientes.length > 0 ? true : false; 
@@ -569,7 +740,8 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
         carta_porte_relacionada: '',
         dataCFDIComplemento_carta_porte_obj: [],
         articulos: articulosIndependientes,
-        articulos_seleccionados: []  
+        articulos_seleccionados: [],
+        paquetes: []
       };
       this.logisticBuyModel.transportes.push(nuevoTransporte);//this.listaTransportes
       const nuevoIdx = this.logisticBuyModel.transportes.length - 1;
@@ -677,6 +849,43 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
       }
     });
   }
+  
+  // 🎯 Retorna TRUE si el empaquetado de la unidad es completamente válido
+  paquetesCompletosOk(transporte: any): boolean {
+    // 1. Si no hay artículos seleccionados en la unidad, no requerimos empaque aún
+    if (!transporte.articulos_seleccionados || transporte.articulos_seleccionados.length === 0) {
+      return true; 
+    }
+  
+    // 2. Si hay artículos seleccionados pero NO ha creado ningún paquete
+    if (!transporte.paquetes || transporte.paquetes.length === 0) {
+      return false; // Exige crear al menos un bulto para despachar
+    }
+  
+    // 3. Regla A: Verificar que NINGÚN artículo en NINGÚN paquete tenga error de exceso
+    const tieneErroresDeExceso = transporte.paquetes.some((pkg: any) =>
+      pkg.articulos?.some((art: any) => art.error_exceso === true)
+    );
+  
+    if (tieneErroresDeExceso) return false;
+  
+    // 4. Regla B: Validar que el total asignado a la unidad coincida exactamente 
+    // con la suma de lo distribuido en todos los bultos
+    const todosLosArticulosTotalmenteEmpacados = transporte.articulos_seleccionados.every((artSuper: any) => {
+      const cantidadAsignadaUnidad = Number(artSuper.cantidad_transitar) || 0;
+  
+      // Sumamos lo que se metió en cada caja de este producto
+      const totalEnCajas = transporte.paquetes.reduce((sum: number, pkg: any) => {
+        const artEnPkg = pkg.articulos?.find((a: any) => a.token_detcompra === artSuper.token_detcompra);
+        return sum + (artEnPkg ? (Number(artEnPkg.cantidad_transitar) || 0) : 0);
+      }, 0);
+  
+      // Debe coincidir exacto la cantidad a transitar con lo empacado
+      return totalEnCajas === cantidadAsignadaUnidad;
+    });
+  
+    return todosLosArticulosTotalmenteEmpacados;
+  }
 
   get validaFormInicioTransitoCompra():boolean{
     const m = this.logisticBuyModel;
@@ -714,7 +923,23 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
         const OKCantPend = art.cantidad_transitar &&  art.cantidad_transitar > 0 && art.cantidad_transitar <= art.cantidad_pendiente_transito;
         return OKSku && OKGs1 && OKCantPend;
       });
-      return camposUnidadOk && articulosCompletosOk;
+
+      // Validación de artículos seleccionados mediante el Checkbox
+      // A: Debe tener al menos un artículo seleccionado en esta unidad
+      let tienePaquetes = transp.paquetes && transp.paquetes.length > 0;
+    
+      // B: Todos los artículos seleccionados en esta unidad deben tener cantidad, SKU y GS1 completos
+      let paquetesCompletosOk = tienePaquetes && transp.paquetes.every((paq: any) => {
+        let completosPaqArticlesOk = paq.articulos.every((paq_art: any) => {
+          const OKCantPend = paq_art.cantidad_transitar &&  paq_art.cantidad_transitar > 0;
+          return OKCantPend;
+        });
+
+        const OKCantPend = paq.id_paquete && paq.tracking_number && paq.tracking_number != '' && paq.tipo_empaque && paq.tipo_empaque != '' && 
+          paq.peso_kg && paq.peso_kg != '' && paq.articulos && paq.articulos.length > 0 && completosPaqArticlesOk;
+        return OKCantPend;//OKSku && OKGs1 && OKCantPend 
+      });
+      return camposUnidadOk && articulosCompletosOk && paquetesCompletosOk;
     });
 
     // 4. Validar que al menos las partidas tengan sus datos completos si es obligatorio

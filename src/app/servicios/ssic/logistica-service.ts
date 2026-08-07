@@ -161,6 +161,7 @@ export class LogisticaService {
   }
 
   logisticaCompraIniciaTransito(logisticBuyModel:logisticaCompraModelo,compras_vinculadas:any,transito_anexos:any): Observable<any> {
+    const transportesLimpios = logisticBuyModel.transportes?.map(({ articulos, ...resto }:any) => resto) || [];
     let data = {
       "compras_vinculadas":compras_vinculadas,
       "compra_relacionada_token": logisticBuyModel.compra_relacionada_token,
@@ -168,7 +169,8 @@ export class LogisticaService {
       "fecha_real_salida": logisticBuyModel.fecha_real_salida,
       "tentativaLlegadaLugarDestino": logisticBuyModel.tentativaLlegadaLugarDestino,
       "observaciones": logisticBuyModel.observaciones,
-      "transportes": JSON.stringify(logisticBuyModel.transportes)
+      //"transportes": JSON.stringify(logisticBuyModel.transportes),
+      "transportes": JSON.stringify(transportesLimpios)
     }
     console.log(data);
 
@@ -184,8 +186,10 @@ export class LogisticaService {
     formLogistica.append("estado_alcanzado", logisticBuyModel.estado_alcanzado);
     formLogistica.append("fecha_real_salida", logisticBuyModel.fecha_real_salida);
     formLogistica.append("tentativaLlegadaLugarDestino", logisticBuyModel.tentativaLlegadaLugarDestino);
+    //formLogistica.append("transportes", JSON.stringify(logisticBuyModel.transportes));
+    formLogistica.append("transportes", JSON.stringify(transportesLimpios));
     formLogistica.append("observaciones", logisticBuyModel.observaciones);
-    formLogistica.append("transportes", JSON.stringify(logisticBuyModel.transportes));
+
     for (var doc = 0; doc < transito_anexos.length; doc++) {
       formLogistica.append("transito_anexos[]", transito_anexos[doc]);
     }
@@ -193,11 +197,12 @@ export class LogisticaService {
     .pipe(catchError(this.handlerError));
   }
 
-  logisticaCompraContinuarRuta(logistica_seguimiento_token:string,punto_seleccionado:string,logisticBuyModel:logisticaCompraModelo,transito_anexos:any): Observable<any> {//compras_vinculadas:any,
+  logisticaCompraContinuarRuta(logistica_seguimiento_token:string,punto_seleccionado:string,logisticBuyModel:logisticaCompraModelo,transito_anexos:any): Observable<any> {
+    const transportesLimpios = logisticBuyModel.transportes?.map(({ articulos, ...resto }:any) => resto) || [];
     let data = {
       "logistica_seguimiento_token":logistica_seguimiento_token,
       "punto_seleccionado":punto_seleccionado,
-      "transportes": JSON.stringify(logisticBuyModel.transportes),
+      "transportes": JSON.stringify(transportesLimpios),
       "observaciones": logisticBuyModel.observaciones
     }
     console.log(data);
@@ -205,8 +210,9 @@ export class LogisticaService {
     const formLogistica = new FormData();
     formLogistica.append("logistica_seguimiento_token", logistica_seguimiento_token);
     formLogistica.append("punto_seleccionado", punto_seleccionado);
-    formLogistica.append("transportes", JSON.stringify(logisticBuyModel.transportes));
+    formLogistica.append("transportes", JSON.stringify(transportesLimpios));
     formLogistica.append("observaciones", logisticBuyModel.observaciones);
+
     for (var doc = 0; doc < transito_anexos.length; doc++) {
       formLogistica.append("transito_anexos[]", transito_anexos[doc]);
     }
