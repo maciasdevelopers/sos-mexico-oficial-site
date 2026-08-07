@@ -1298,7 +1298,7 @@
                     </div>
                 
                     <!-- Render de tarjetas de paquetes PKG-XXXX -->
-                    @for (paquete of transporte.paquetes; track paquete.tracking_number; let idx = $index) {
+                    @for (paquete of transporte.paquetes_nuevos; track paquete.tracking_number; let idx = $index) {
                       <div class="card mb-3 shadow-sm border-0">
                         <!-- Aquí va tu p-table de paquetes con la llamada a validarCantidadBulto($event, transporte, paquete, artPkg) -->
                       </div>
@@ -1307,7 +1307,7 @@
                   </div>
                 }
                 
-                @for (paquete of transporte.paquetes; track $index; let idxPkg = $index) {
+                @for (paquete of transporte.paquetes_nuevos; track $index; let idxPkg = $index) {
                   <div class="card card_main col-12" style="padding: 0!important;margin-top: 0!important;"><!-- style="background-color: #f8fafc; border: 1px dashed #cbd5e1;"-->
                     <div class="card-body" style="padding: 10px!important;">
                       <!-- Botón Eliminar Paquete -->

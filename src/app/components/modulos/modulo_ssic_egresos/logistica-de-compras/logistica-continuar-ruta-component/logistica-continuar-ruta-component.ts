@@ -141,7 +141,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     articulos: [],
     articulos_seleccionados: [],
     habilita_apquetes_add: false,
-    paquetes: []  
+    paquetes_nuevos: []  
   }];
   
   listaTiposEmpaque = [
@@ -457,14 +457,14 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   
   // Esta función se ejecuta cada vez que el usuario marca o desmarca un artículo en la tabla de arriba
   __onSeleccionArticuloChange(transporte: any) {
-    if (!transporte.paquetes || transporte.paquetes.length === 0) return;
+    if (!transporte.paquetes_nuevos || transporte.paquetes_nuevos.length === 0) return;
   
     // Obtener la lista actual de tokens de artículos que SÍ están seleccionados
     const tokensSeleccionados = (transporte.articulos_seleccionados || []).map((art: any) => art.token_detcompra);
     console.log(tokensSeleccionados)
   
     // 1. Recorremos los pa_quetes y filtramos los artículos para conservar solo los que siguen seleccionados
-    transporte.paquetes.forEach((pkg: any) => {
+    transporte.paquetes_nuevos.forEach((pkg: any) => {
       if (pkg.articulos) {
         pkg.articulos = pkg.articulos.filter((artPkg: any) => 
           tokensSeleccionados.includes(artPkg.token_detcompra)
@@ -473,7 +473,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     });
   
     // 2. Limpieza de pa_quetes vacíos: Eliminamos los pa_quetes que se hayan quedado sin ningún artículo
-    transporte.paquetes = transporte.paquetes.filter((pkg: any) => pkg.articulos && pkg.articulos.length > 0);
+    transporte.paquetes_nuevos = transporte.paquetes_nuevos.filter((pkg: any) => pkg.articulos && pkg.articulos.length > 0);
   
     // 3. Recalculamos los topes disponibles para refrescar las validaciones e inputs
     this.recalcularTopesDisponibles(transporte);
@@ -485,7 +485,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   
     // 2. CASO A: Si des-seleccionaron TODOS los artículos de la tabla superior
     if (seleccionActual.length === 0) {
-      transporte.paquetes = [];
+      transporte.paquetes_nuevos = [];
       transporte.habilita_apquetes_add = false;
       transporte.requiere_reempaque_manual = false; // 👈 Apaga el switch correctamente
       this.recalcularTopesDisponibles(transporte);
@@ -493,7 +493,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     }
   
     // 3. CASO B: Si NO HAY pa_quetes creados aún (o la lista quedó vacía)
-    if (!transporte.paquetes || transporte.paquetes.length === 0) {
+    if (!transporte.paquetes_nuevos || transporte.paquetes_nuevos.length === 0) {
       // Si no hay fraccionamiento de carga, nos aseguramos que el switch esté apagado
       if (!this.detectaFraccionamiento(transporte)) {
         transporte.habilita_apquetes_add = false;
@@ -505,7 +505,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     // 4. CASO C: Si SÍ HAY pa_quetes creados, filtramos los artículos adentro
     const tokensSeleccionados = seleccionActual.map((art: any) => art.token_detcompra);
   
-    transporte.paquetes.forEach((pkg: any) => {
+    transporte.paquetes_nuevos.forEach((pkg: any) => {
       if (pkg.articulos) {
         pkg.articulos = pkg.articulos.filter((artPkg: any) => 
           tokensSeleccionados.includes(artPkg.token_detcompra)
@@ -514,10 +514,10 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     });
   
     // 5. Eliminamos bultos que hayan quedado vacíos tras el filtro
-    transporte.paquetes = transporte.paquetes.filter((pkg: any) => pkg.articulos && pkg.articulos.length > 0);
+    transporte.paquetes_nuevos = transporte.paquetes_nuevos.filter((pkg: any) => pkg.articulos && pkg.articulos.length > 0);
   
     // 6. Si al filtrar nos quedamos sin pa_quetes, reseteamos banderas
-    if (transporte.paquetes.length === 0 && !this.detectaFraccionamiento(transporte)) {
+    if (transporte.paquetes_nuevos.length === 0 && !this.detectaFraccionamiento(transporte)) {
       transporte.habilita_apquetes_add = false;
       transporte.requiere_reempaque_manual = false;
     }
@@ -637,11 +637,11 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   onToggleReempaqueManual(transporte: any) {
     transporte.habilita_apquetes_add = !transporte.habilita_apquetes_add ? true : false;
     if (!this.permiteRegistroPaquetes(transporte)) {
-      transporte.paquetes = [];
+      transporte.paquetes_nuevos = [];
       this.recalcularTopesDisponibles(transporte);
     } else {
       // Si activa el switch y la lista está vacía, le sugerimos el primer paquete
-      if (!transporte.paquetes || transporte.paquetes.length === 0) {
+      if (!transporte.paquetes_nuevos || transporte.paquetes_nuevos.length === 0) {
         this.agregarPaqueteAUnidad(transporte);
       }
     }
@@ -654,7 +654,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     }
   
     // 2. Si aún no hay pa_quetes creados, permitimos crear el primero sin problemas
-    if (!transporte.paquetes || transporte.paquetes.length === 0) {
+    if (!transporte.paquetes_nuevos || transporte.paquetes_nuevos.length === 0) {
       return true;
     }
   
@@ -664,7 +664,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
       const cantidadAsignadaUnidad = Number(art.cantidad_transitar) || 0;
   
       // Sumamos lo que ya se ha repartido de este artículo en TODOS los pa_quetes actuales
-      const yaEmpaquetadoEnBultos = transporte.paquetes.reduce((total: number, pkg: any) => {
+      const yaEmpaquetadoEnBultos = transporte.paquetes_nuevos.reduce((total: number, pkg: any) => {
         const artEnPkg = pkg.articulos?.find((a: any) => a.token_detcompra === art.token_detcompra);
         return total + (artEnPkg ? (Number(artEnPkg.cantidad_transitar) || 0) : 0);
       }, 0);
@@ -679,7 +679,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   // Agregar un paquete a la unidad seleccionada
   // Al crear un nuevo bulto, inicializamos las cantidades en 0 para que el usuario las digite
   agregarPaqueteAUnidad(transporte: any) {
-    if (!transporte.paquetes) transporte.paquetes = [];
+    if (!transporte.paquetes_nuevos) transporte.paquetes_nuevos = [];
   
     const autoTracking = 'PKG-' + Math.floor(100000 + Math.random() * 900000);
   
@@ -696,9 +696,9 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     });
   
     // ⚠️ Corrección de typo: 'length' en lugar de 'lenght'
-    const num_paquete = transporte.paquetes.length; 
+    const num_paquete = transporte.paquetes_nuevos.length; 
   
-    transporte.paquetes.push({
+    transporte.paquetes_nuevos.push({
       id_paquete: num_paquete + 1,
       tracking_number: autoTracking,
       tipo_empaque: 'caja',
@@ -711,7 +711,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   
   // Recalcula cuánto le queda disponible a cada artículo considerando TODOS los bultos en orden FIFO
   recalcularTopesDisponibles(transporte: any) {
-    if (!transporte.articulos_seleccionados || !transporte.paquetes) return;
+    if (!transporte.articulos_seleccionados || !transporte.paquetes_nuevos) return;
   
     for (let artSuper of transporte.articulos_seleccionados) {
       // 🟢 Usamos totalAsignadoUnidad
@@ -719,7 +719,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
       let saldoConsumidoAcumulado = 0;
   
       // Evaluamos los pa_quetes en orden de creación
-      transporte.paquetes.forEach((pkg: any) => {
+      transporte.paquetes_nuevos.forEach((pkg: any) => {
         const artEnPkg = pkg.articulos?.find((a: any) => a.token_detcompra === artSuper.token_detcompra);
   
         if (artEnPkg) {
@@ -775,7 +775,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   }
   
   removerPaquete(transporte: any, index: number) {
-    transporte.paquetes.splice(index, 1);
+    transporte.paquetes_nuevos.splice(index, 1);
     this.recalcularTopesDisponibles(transporte);
   }
   
@@ -811,7 +811,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
         dataCFDIComplemento_carta_porte_obj: [],
         articulos: articulosIndependientes,
         articulos_seleccionados: [],
-        paquetes: []  
+        paquetes_nuevos: []  
       };
       this.logisticBuyModel.transportes.push(nuevoTransporte);//this.listaTransportes
       const nuevoIdx = this.logisticBuyModel.transportes.length - 1;
@@ -955,10 +955,10 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
 
       // Validación de artículos seleccionados mediante el Checkbox
       // A: Debe tener al menos un artículo seleccionado en esta unidad
-      let tienePaquetes = transp.paquetes && transp.paquetes.length > 0;
+      let tienePaquetes = transp.paquetes_nuevos && transp.paquetes_nuevos.length > 0;
     
       // B: Todos los artículos seleccionados en esta unidad deben tener cantidad, SKU y GS1 completos
-      let paquetesCompletosOk = tienePaquetes && transp.paquetes.every((paq: any) => {
+      let paquetesCompletosOk = tienePaquetes && transp.paquetes_nuevos.every((paq: any) => {
         let completosPaqArticlesOk = paq.articulos.every((paq_art: any) => {
           //const OKSku = (art.reg_sku !== '' || (art.new_sku && art.new_sku !== ''));
           //const OKGs1 = ((art.reg_tipo_llave_gs1 !== '' && art.reg_codigo_gs1 !== '') || (art.new_codigo_gs1 && art.new_codigo_gs1 !== ''));
