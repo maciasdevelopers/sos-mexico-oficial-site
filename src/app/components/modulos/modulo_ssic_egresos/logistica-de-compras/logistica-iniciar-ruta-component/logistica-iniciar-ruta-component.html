@@ -1,14 +1,9 @@
-<!--<div class="col-12 explain">
-  <h6 class="title">Fecha tentativa de salida original</h6>
-  <h6 class="content">{{compra_fecha_tentativa_salida}}</h6>
-</div>-->
-
 @if (view_form_inicio_logistica) {
-  <form class="col-12 row formDataLogistica" #formDataLogistica="ngForm" name="formDataLogistica" autocomplete="off" (ngSubmit)="registrarHitoLogistico(formDataLogistica)">
+  <form class="col-12 row formDataLogistica" #formDataLogistica="ngForm" name="formDataLogistica" autocomplete="off" (ngSubmit)="registrarHitoLogistico(formDataLogistica)"><!-- (ngSubmit)="registrarHitoLogistico(formDataLogistica)"-->
     <div class="col-12 input-group">
       <label for="ordenes_de_compra" class="activeInput"><span class="obligatorio">{{'purchase_orders' | translate}}</span></label>
       <p-multiSelect id="ordenes_de_compra" [options]="arrayComprasGeneral" [(ngModel)]="compras_seleccionadas" name="ordenes_de_compra" appendTo="body" optionLabel="folio_compra" optionValue="token_compras" [filter]="true"
-        filterBy="folio_compra" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="descargarInfoComprasSeleccionadas();"><!---->
+        filterBy="folio_compra" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="descargarInfoComprasSeleccionadas();">
         <ng-template #selectedItem let-selectedBuy>
           <div class="flex items-center gap-2"><div>{{selectedBuy.folio_compra+", "+('waiting_articles' | translate)+": "+selectedBuy.articulos_en_espera}}</div></div>
         </ng-template>
@@ -16,20 +11,6 @@
           <div class="flex items-center gap-2"><div>{{cBuy.folio_compra+", "+('waiting_articles' | translate)+": "+cBuy.articulos_en_espera}}</div></div>
         </ng-template>
       </p-multiSelect>
-
-      <!--<p-select id="ordenes_de_compra" [options]="arrayComprasGeneral" name="ordenes_de_compra" [(ngModel)]="compras_tokens" [attr.multiple]="true" [checkmark]="true" [filter]="true"
-        appendTo="body" optionLabel="_filtro_busqueda" optionValue="token_compras" [showClear]="true" placeholder="Select Toppings" class="w-full md:w-56">
-        <!-_-<ng-template #selectedItem>
-          <span>{{ getLabel() }}</span>
-        </ng-template>-_->
-
-        <ng-template #selectedItem let-selectedOption>
-          <div class="flex items-center gap-2"><div>{{selectedOption.folio_compra}}</div></div>
-        </ng-template>
-        <ng-template let-buy #item>
-          <div class="flex items-center gap-2"><div>{{buy.folio_compra}}</div></div>
-        </ng-template>
-      </p-select>-->
     </div>
 
     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
@@ -56,30 +37,189 @@
       <input class="validate datepicker" id="fechaTentativaLlegada" name="fechaTentativaLlegada" type="date" required (change)="select_fecha_tentativa_llegada($event.target);">
     </div>
     
-    @if (!esSalidaInicial && unidadesAnterioresReferencia.length > 0) {
-      <p-divider/>
-      <div class="alert alert-info col-12 mb-3 shadow-sm rounded-3">
-        <div class="fw-bold mb-1">
-          <i class="fa-solid fa-circle-info"></i> {{'prev_leg_summary' | translate}}
-        </div>
-        <div class="row">
-          @for (uniAnt of unidadesAnterioresReferencia; track uniAnt.id_unidad_anterior) {
-            <div class="col-12 col-md-6 styleMeasures" style="font-size: 0.85rem;">
-              <strong>📍 {{'unit_box' | translate}} {{ $index + 1 }} ({{ uniAnt.tipo_transporte | uppercase }}):</strong>
-              {{'arrived_at' | translate}}: <span class="text-success fw-bold">{{ uniAnt.direccion_destino_especifica }}</span> <br>
-              <small class="text-muted">{{'operator' | translate}}: {{ uniAnt.operador_nombre }} | {{'plates_guide' | translate}}: {{ uniAnt.identificador_principal }}</small>
-            </div>
-          }
-        </div>
-      </div>
-    }
-    <p-divider/>
-
-    <div class="col-12 explain">
-      <h6 class="title">{{'dispatched_units_transport' | translate}}</h6>
+    <p-divider align="left" type="dashed">
+      <span class="p-tag p-tag-info">
+        📋 {{'merchandise_dist_unit' | translate}}
+      </span><!-- y Paquetes Físicos-->
+    </p-divider>
+    <div class="col-12">
+      <p-table #gralBuyList [value]="listado_articulos_procesos" [(selection)]="listado_articulos_seleccionados" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+        [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]" (selectionChange)="onSeleccionArticuloChange($event)">
+        <ng-template #caption>
+          <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th style="width: 4rem"><p-tableHeaderCheckbox [disabled]="tieneArticulosIncompletos()"/></th>
+            <th pResizableColumn pSortableColumn="folio_compra">{{'purchase_folio' | translate}}&nbsp;<p-sortIcon field="folio_compra" /></th>
+            <th pResizableColumn pSortableColumn="articulo_nombre">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo_nombre" /></th>
+            <th pResizableColumn pSortableColumn="cantidad_comprada">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_comprada" /></th>
+            <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">{{'pending_shipping_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
+            <th>Cantidad asignada a la unidad</th>
+            <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
+            <th pSortableColumn="efecto_fiscal">{{'fisc_effect' | translate}}&nbsp;<p-sortIcon field="fisc_effect" /></th>
+            <th>{{'sku' | translate}}</th>
+            <th>{{'code_type' | translate}}</th>
+            <th>{{'gs1_identifier' | translate}}</th>
+            <th>direcci&oacute;n de entrega</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-cBuy let-rowIndex="rowIndex">
+          <tr>
+            <td>
+              <p-tableCheckbox [value]="cBuy" 
+                [disabled]="cBuy.cantidad_transitar == 0 || cBuy.cantidad_transitar > cBuy.cantidad_pendiente_transito || cBuy.sku === '' || cBuy.upc === '' || cBuy.cantidad === ''"
+              />
+            </td>
+            <td>{{cBuy.folio_compra}}</td>
+            <td>{{cBuy.articulo_folio+" "+cBuy.articulo_nombre}}</td>
+            <td>{{cBuy.cantidad_comprada}}</td>
+            <td>{{cBuy.cantidad_pendiente_transito}}</td>
+            <td><input class="validate" name="articuloCantidad_{{rowIndex}}" type="number" [disabled]="esArticuloSeleccionado(cBuy)" (keyup)="articulo_cantidad($event.target,cBuy);"></td>
+            <td>{{cBuy.unidad_medida}}</td>
+            <td>{{cBuy.efecto_fiscal}}</td>
+            <td>
+              @if (cBuy.reg_sku != '') {
+                {{cBuy.reg_sku}}
+              } @else {
+                <input class="validate" name="articuloSku_{{rowIndex}}" type="text" [value]="cBuy.new_sku" (keyup)="articulo_sku($event.target,cBuy);">
+              }
+            </td>
+            <td>
+              @if (cBuy.reg_tipo_llave_gs1 != '') {
+                {{cBuy.reg_tipo_llave_gs1}}
+              } @else {
+                <div class="col-12 input-group">
+                  <p-select [options]="code_gs1_llaves_tipos" id="articuloGs1tipos_{{rowIndex}}" name="articuloGs1tipos_{{rowIndex}}" optionLabel="valor" [filter]="true" filterBy="valor" optionValue="clave"
+                    appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="articulo_gs1_declara_tipo($event.value,cBuy,rowIndex);">
+                    <ng-template #selectedItem let-selectedOption>
+                      <div class="flex items-center gap-2"><div>{{selectedOption.valor}}</div></div>
+                    </ng-template>
+                    <ng-template let-dep #item>
+                      <div class="flex items-center gap-2"><div>{{dep.valor}}</div></div>
+                    </ng-template>
+                  </p-select>
+                </div>
+              }
+            </td>
+            <td>
+              @if (cBuy.reg_codigo_gs1 != '') {
+                {{cBuy.reg_codigo_gs1}}
+              } @else {
+                <input class="validate" name="articuloUpc_{{rowIndex}}" 
+                  type="text" [value]="cBuy.new_codigo_gs1" 
+                  [placeholder]="obtenerPlaceholder(cBuy.tipo_llave_gs1)" 
+                  [maxLength]="obtenerMaxlength(cBuy.tipo_llave_gs1)" (keyup)="articulo_gs1_key($event.target,cBuy);">
+              }
+            </td>
+            <td>{{cBuy.direccion_completa}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="12" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+    
+    <!-- 📦 SECCIÓN DE GESTIÓN DE PAQUETES DE LA UNIDAD -->
+    <p-divider align="left" type="dashed">
+      <span class="p-tag p-tag-info">
+        <i class="fa-solid fa-boxes-packing"></i>&nbsp;Empaquetado:
+      </span><!-- y Paquetes Físicos-->
+    </p-divider>
+    
+    <div class="col-12 flex justify-content-end" style="padding-top: 0!important; padding-bottom: 0!important;">
+      <a type="button" class="btn btn_extend btn-outline-info" [ngClass]="!permitePaqueteAnadir ? 'disabled' : ''" [attr.disabled]="!permitePaqueteAnadir ? true : null" 
+        [attr.aria-disabled]="!permitePaqueteAnadir ? true : null" (click)="permitePaqueteAnadir && agregarPaqueteAUnidad();">
+        <i class="fa-solid fa-box"></i> Crear / Escanear nuevo paquete
+      </a>
     </div>
 
-    <div class="col-12 mb-3 flex justify-content-end" style="padding-top: 0!important;padding-bottom: 0!important;">
+    <div class="col-12">
+      @for (paquete of listado_paquetes_para_envio; track $index; let idxPkg = $index) {
+        <div class="card card_main col-12" style="padding: 0!important;margin-top: 0!important;"><!-- style="background-color: #f8fafc; border: 1px dashed #cbd5e1;"-->
+          <div class="card-body" style="padding: 10px!important;">
+            <!-- Botón Eliminar Paquete -->
+            <div class="col-12 flex justify-content-end">
+              <a class="btn btn_extend text-bg-danger rounded-3" (click)="removerPaquete(idxPkg)">
+                <i class="fa-solid fa-eraser"></i>&nbsp;Remover paquete
+              </a>
+            </div>
+      
+            <div class="col-12 row align-items-center">
+              <!-- Número de Rastreo / Código de Barras -->
+              <div class="col-12 col-md-4 input-group">
+                <label class="activeInput"><span class="obligatorio">Tracking / QR paquete</span></label>
+                <input class="validate" type="text" [(ngModel)]="paquete.tracking_number" [name]="'pkg_tracking_' + idxPkg" placeholder="Ej. PKG-2026-001" required (input)="paquete_tracking_number($event.target,paquete);">
+              </div>
+      
+              <!-- Tipo de Empaque -->
+              <div class="col-12 col-md-4 input-group">
+                <label class="activeInput"><span class="obligatorio">Tipo de Empaque</span></label>
+                <p-select [options]="listaTiposEmpaque" [(ngModel)]="paquete.tipo_empaque" [id]="'pkg_tipo_' + idxPkg" [name]="'pkg_tipo_' + idxPkg" optionLabel="label" optionValue="value" class="w-full"
+                 (onChange)="paquete_tipo_de_empaque(paquete,idxPkg);">
+                </p-select>
+              </div>
+      
+              <!-- Peso en KG -->
+              <div class="col-12 col-md-4 input-group">
+                <label class="activeInput">Peso (kg)</label>
+                <input class="validate" type="number" [(ngModel)]="paquete.peso_kg" [name]="'pkg_peso_' + idxPkg" (input)="paquete_peso_kg($event.target,paquete);">
+              </div>
+            </div>
+      
+            <!-- Tabla de artículos contenidos dentro de ESTE paquete -->
+            <div class="col-12 mt-2">
+              <span class="text-xs font-bold text-secondary">Contenido del paquete {{ paquete.tracking_number }}</span>
+              <p-table [value]="paquete.articulos" styleClass="p-datatable-sm p-datatable-gridlines">
+                <ng-template #header>
+                  <tr>
+                    <th>ARTICLE</th>
+                    <th style="width: 200px;">CANTIDAD EMPAQUETADA</th>
+                    <th style="width: 200px;"></th>
+                  </tr>
+                </ng-template>
+                <ng-template #body let-artPkg>
+                  <tr>
+                    <td>{{ artPkg.articulo_folio+" "+artPkg.articulo_name }}</td>
+                    <td>
+                      <input type="number" class="form-control" [ngClass]="{'is-invalid': artPkg.error_exceso}" [(ngModel)]="artPkg.cantidad_transitar" 
+                        [name]="'cant_pkg_' + paquete.tracking_number + '_' + artPkg.token_detcompra" min="0" [max]="artPkg.max_permitido"
+                        (input)="validarCantidadBulto($event.target, paquete, artPkg)"
+                      />
+                      @if (artPkg.error_exceso) {
+                        <small class="text-danger d-block font-bold" style="font-size: 11px;">
+                          ⚠️ Excede el saldo disponible (Máx: {{ artPkg.max_permitido }})
+                        </small>
+                      }
+                    </td>
+                    <td class="name">{{ artPkg.unidad_medida }}</td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <p-divider align="left" type="dashed">
+      <span class="p-tag p-tag-info">{{'dispatched_units_transport' | translate}}</span><!-- y Paquetes Físicos-->
+    </p-divider>
+
+    <div class="col-12 flex justify-content-end" style="padding-top: 0!important;padding-bottom: 0!important;">
       <a type="button" class="btn btn_extend btn-outline-primary" [ngClass]="!permiteTransporteAnadir ? 'disabled' : ''" [attr.disabled]="!permiteTransporteAnadir ? true : null" 
         [attr.aria-disabled]="!permiteTransporteAnadir ? true : null" (click)="permiteTransporteAnadir && anadirTransporte()">
         <i class="fa-solid fa-plus"></i> {{'add_another_transport' | translate}}
@@ -1044,11 +1184,41 @@
                     </p-table>
                   }
                 }
-
+                
+                <div class="col-12 input-group">
+                  <label for="paquete_por_unidad_{{ $index }}" class="activeInput"><span class="obligatorio">Paquetes por unidad</span></label>
+                  <!--optionValue="tracking_number" -->
+                  <p-multiSelect 
+                    [id]="'paquete_por_unidad_' + $index" 
+                    [options]="paquetesDisponiblesParaUnidad(transporte)" 
+                    [(ngModel)]="transporte.paquetes_por_unidad" 
+                    [name]="'paquete_por_unidad_' + $index" 
+                    appendTo="body" 
+                    optionLabel="tracking_number" 
+                    dataKey="id_paquete"
+                    [filter]="true"
+                    filterBy="tracking_number" 
+                    [showClear]="true" 
+                    [placeholder]="'opt_select' | translate" 
+                    class="w-full md:w-56" 
+                    (onChange)="descargarInfoPaquetesSeleccionados(transporte, $event.value,$index)">
+                    <ng-template #selectedItem let-selectedPaq>
+                      <div class="flex items-center gap-2"><div>{{selectedPaq.tracking_number+", tipo de paquete: "+selectedPaq.tipo_empaque+", peso : "+selectedPaq.peso_kg+" Kg"}}</div></div>
+                    </ng-template>
+                    <ng-template let-paq #item>
+                      <div class="flex items-center gap-2"><div>{{paq.tracking_number+", tipo de paquete: "+paq.tipo_empaque+", peso : "+paq.peso_kg+" Kg"}}</div></div>
+                    </ng-template>
+                  </p-multiSelect>
+                </div>
+                
+                <p-divider align="left" type="dashed">
+                  <span class="p-tag p-tag-info">
+                    📋 {{'merchandise_dist_unit' | translate}}
+                  </span><!-- y Paquetes Físicos-->
+                </p-divider>
                 <div class="col-12">
-                  <span class="fw-bold text-secondary">📋 {{'merchandise_dist_unit' | translate}}</span>
-                  <p-table #gralBuyList [value]="transporte.articulos" [(selection)]="transporte.articulos_seleccionados" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
-                    [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]" (selectionChange)="onSeleccionArticuloChange(transporte, $event)">
+                  <p-table #gralBuyList [value]="transporte.articulos_por_unidad" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+                    [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                     <ng-template #caption>
                       <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
                         <p-iconfield iconPosition="left" class="ml-auto">
@@ -1059,7 +1229,6 @@
                     </ng-template>
                     <ng-template #header>
                       <tr>
-                        <th style="width: 4rem"><p-tableHeaderCheckbox [disabled]="tieneArticulosIncompletos(transporte.articulos)"/></th>
                         <th pResizableColumn pSortableColumn="folio_compra">{{'purchase_folio' | translate}}&nbsp;<p-sortIcon field="folio_compra" /></th>
                         <th pResizableColumn pSortableColumn="articulo_nombre">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo_nombre" /></th>
                         <th pResizableColumn pSortableColumn="cantidad_comprada">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_comprada" /></th>
@@ -1070,164 +1239,36 @@
                         <th>{{'sku' | translate}}</th>
                         <th>{{'code_type' | translate}}</th>
                         <th>{{'gs1_identifier' | translate}}</th>
-                        @if (transporte.destino_es_entrega_final) {
-                          <th>direcci&oacute;n</th>
-                        }
+                        <th>direcci&oacute;n de entrega</th>
                       </tr>
                     </ng-template>
                     <ng-template #body let-cBuy let-rowIndex="rowIndex">
                       <tr>
-                        <td>
-                          <p-tableCheckbox [value]="cBuy" 
-                            [disabled]="cBuy.cantidad_transitar == 0 || cBuy.cantidad_transitar > cBuy.cantidad_pendiente_transito || cBuy.sku === '' || cBuy.upc === '' || cBuy.cantidad === ''"
-                          />
-                        </td>
                         <td>{{cBuy.folio_compra}}</td>
                         <td>{{cBuy.articulo_folio+" "+cBuy.articulo_nombre}}</td>
                         <td>{{cBuy.cantidad_comprada}}</td>
                         <td>{{cBuy.cantidad_pendiente_transito}}</td>
-                        <td><input class="validate" name="articuloCantidad_{{rowIndex}}" type="number" [disabled]="esArticuloSeleccionado(transporte, cBuy)" (keyup)="articulo_cantidad($event.target,cBuy);"></td>
+                        <td>{{cBuy.cantidad_total_asignada}}</td>
                         <td>{{cBuy.unidad_medida}}</td>
                         <td>{{cBuy.efecto_fiscal}}</td>
-                        <td>
-                          @if (cBuy.reg_sku != '') {
-                            {{cBuy.reg_sku}}
-                          } @else {
-                            <input class="validate" name="articuloSku_{{rowIndex}}" type="text" [value]="cBuy.new_sku" (keyup)="articulo_sku($event.target,cBuy,transporte);">
-                          }
-                        </td>
-                        <td>
-                          @if (cBuy.reg_tipo_llave_gs1 != '') {
-                            {{cBuy.reg_tipo_llave_gs1}}
-                          } @else {
-                            <div class="col-12 input-group">
-                              <p-select [options]="code_gs1_llaves_tipos" id="articuloGs1tipos_{{rowIndex}}" name="articuloGs1tipos_{{rowIndex}}" optionLabel="valor" [filter]="true" filterBy="valor" optionValue="clave"
-                                appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="articulo_gs1_declara_tipo($event.value,cBuy,transporte,rowIndex);">
-                                <ng-template #selectedItem let-selectedOption>
-                                  <div class="flex items-center gap-2"><div>{{selectedOption.valor}}</div></div>
-                                </ng-template>
-                                <ng-template let-dep #item>
-                                  <div class="flex items-center gap-2"><div>{{dep.valor}}</div></div>
-                                </ng-template>
-                              </p-select>
-                            </div>
-                          }
-                        </td>
-                        <td>
-                          @if (cBuy.reg_codigo_gs1 != '') {
-                            {{cBuy.reg_codigo_gs1}}
-                          } @else {
-                            <input class="validate" name="articuloUpc_{{rowIndex}}" 
-                              type="text" [value]="cBuy.new_codigo_gs1" 
-                              [placeholder]="obtenerPlaceholder(cBuy.tipo_llave_gs1)" 
-                              [maxLength]="obtenerMaxlength(cBuy.tipo_llave_gs1)" (keyup)="articulo_gs1_key($event.target,cBuy);">
-                          }
-                        </td>
-                        @if (transporte.destino_es_entrega_final) {
-                          <td>{{cBuy.direccion_completa}}</td>
-                        }
+                        <td>{{cBuy.reg_sku != '' ? cBuy.reg_sku : cBuy.new_sku}}</td>
+                        <td>{{cBuy.reg_tipo_llave_gs1 != '' ? cBuy.reg_tipo_llave_gs1 : cBuy.new_tipo_llave_gs1}}</td>
+                        <td>{{cBuy.reg_codigo_gs1 != '' ? cBuy.reg_codigo_gs1 : cBuy.new_codigo_gs1}}</td>
+                        <td>{{cBuy.direccion_completa}}</td>
                       </tr>
                     </ng-template>
                     <ng-template pTemplate="emptymessage">
                       <tr>
-                        @if (transporte.destino_es_entrega_final) {
-                         <td colspan="11" class="text-center py-4">
-                           <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                           <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                             {{'no_rows' | translate}}
-                           </p>
-                         </td>
-                        }@else {
-                          <td colspan="10" class="text-center py-4">
-                            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                              {{'no_rows' | translate}}
-                            </p>
-                          </td>
-                        }
+                        <td colspan="12" class="text-center py-4">
+                          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                            {{'no_rows' | translate}}
+                          </p>
+                        </td>
                       </tr>
                     </ng-template>
                   </p-table>
                 </div>
-
-                <!-- 📦 SECCIÓN DE GESTIÓN DE PAQUETES DE LA UNIDAD -->
-                <p-divider align="left" type="dashed">
-                  <span class="p-tag p-tag-info">
-                    <i class="fa-solid fa-boxes-packing"></i>&nbsp;Empaquetado
-                  </span><!-- y Paquetes Físicos-->
-                </p-divider>
-                
-                <div class="col-12 flex justify-content-end">
-                  <a type="button" class="btn btn_extend btn-outline-info" [ngClass]="!permitePaqueteAnadir(transporte) ? 'disabled' : ''" [attr.disabled]="!permitePaqueteAnadir(transporte) ? true : null" 
-                    [attr.aria-disabled]="!permitePaqueteAnadir(transporte) ? true : null" (click)="permitePaqueteAnadir(transporte) && agregarPaqueteAUnidad(transporte)">
-                    <i class="fa-solid fa-box"></i> Crear / Escanear nuevo paquete
-                  </a>
-                </div>
-
-                @for (paquete of transporte.paquetes; track $index; let idxPkg = $index) {
-                  <div class="card card_main col-12" style="padding: 0!important;margin-top: 0!important;"><!-- style="background-color: #f8fafc; border: 1px dashed #cbd5e1;"-->
-                    <div class="card-body" style="padding: 10px!important;">
-                      <!-- Botón Eliminar Paquete -->
-                      <div class="col-12 flex justify-content-end">
-                        <a class="btn btn_extend text-bg-danger rounded-3" (click)="removerPaquete(transporte, idxPkg)">
-                          <i class="fa-solid fa-eraser"></i>&nbsp;Remover paquete
-                        </a>
-                      </div>
-                
-                      <div class="col-12 row align-items-center">
-                        <!-- Número de Rastreo / Código de Barras -->
-                        <div class="col-12 col-md-4 input-group">
-                          <label class="activeInput"><span class="obligatorio">Tracking / QR paquete</span></label>
-                          <input class="validate" type="text" [(ngModel)]="paquete.tracking_number" [name]="'pkg_tracking_' + idx + '_' + idxPkg" placeholder="Ej. PKG-2026-001" required>
-                        </div>
-                
-                        <!-- Tipo de Empaque -->
-                        <div class="col-12 col-md-4 input-group">
-                          <label class="activeInput"><span class="obligatorio">Tipo de Empaque</span></label>
-                          <p-select [options]="listaTiposEmpaque" [(ngModel)]="paquete.tipo_empaque" [name]="'pkg_tipo_' + idx + '_' + idxPkg" optionLabel="label" optionValue="value" class="w-full">
-                          </p-select>
-                        </div>
-                
-                        <!-- Peso en KG -->
-                        <div class="col-12 col-md-4 input-group">
-                          <label class="activeInput">Peso (kg)</label>
-                          <input class="validate" type="number" [(ngModel)]="paquete.peso_kg" [name]="'pkg_peso_' + idx + '_' + idxPkg">
-                        </div>
-                      </div>
-                
-                      <!-- Tabla de artículos contenidos dentro de ESTE paquete -->
-                      <div class="col-12 mt-2">
-                        <span class="text-xs font-bold text-secondary">Contenido del paquete {{ paquete.tracking_number }}</span>
-                        <p-table [value]="paquete.articulos" styleClass="p-datatable-sm p-datatable-gridlines">
-                          <ng-template #header>
-                            <tr>
-                              <th>ARTICLE</th>
-                              <th style="width: 200px;">CANTIDAD EMPAQUETADA</th>
-                              <th style="width: 200px;"></th>
-                            </tr>
-                          </ng-template>
-                          <ng-template #body let-artPkg>
-                            <tr>
-                              <td>{{ artPkg.articulo_name }}</td>
-                              <td>
-                                <input type="number" class="form-control" [ngClass]="{'is-invalid': artPkg.error_exceso}" [(ngModel)]="artPkg.cantidad_transitar" 
-                                  [name]="'cant_pkg_' + paquete.tracking_number + '_' + artPkg.token_detcompra" min="0" [max]="artPkg.max_permitido"
-                                  (input)="validarCantidadBulto($event, transporte, paquete, artPkg)"
-                                />
-                                @if (artPkg.error_exceso) {
-                                  <small class="text-danger d-block font-bold" style="font-size: 11px;">
-                                    ⚠️ Excede el saldo disponible (Máx: {{ artPkg.max_permitido }})
-                                  </small>
-                                }
-                              </td>
-                              <td class="name">{{ artPkg.unidad_medida }}</td>
-                            </tr>
-                          </ng-template>
-                        </p-table>
-                      </div>
-                    </div>
-                  </div>
-                }
               </div>
             </div>
           </div>
@@ -1235,7 +1276,7 @@
       }
     </div>
 
-    <p-divider/>
+    <p-divider type="dashed"></p-divider>
 
     <div class="col-12 input-group">
       <label for="especificacionesTransporte" class="activeInput">{{'global_specs_route_notes' | translate}}</label>

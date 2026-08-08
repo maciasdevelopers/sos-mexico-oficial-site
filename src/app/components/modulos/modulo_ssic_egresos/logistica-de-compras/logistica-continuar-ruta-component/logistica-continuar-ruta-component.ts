@@ -141,7 +141,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     articulos: [],
     articulos_seleccionados: [],
     habilita_apquetes_add: false,
-    paquetes_nuevos: []  
+    paquetes_nuevos: []
   }];
   
   listaTiposEmpaque = [
@@ -275,30 +275,6 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     const todosIguales = puntos_seleccionados.every((punto: any) => punto.lugar_transbordo === primerOrigen);
 
     return todosIguales;
-  }
-
-  guardar_unidades_to_continuar_ruta(){
-    //transito_unidades_to_anteriores transito_puntos_productos this.transito_unidades
-    const puntos_seleccionados = this.transito_puntos.filter((punto:any) => punto.punto_seleccionado === true);
-    this.direccionOrigenSalida = puntos_seleccionados[0].lugar_transbordo;
-    puntos_seleccionados.forEach((uni_sel:any) => {
-      console.log(uni_sel);
-      console.log(uni_sel.articulos);
-      uni_sel.articulos.forEach((prod:any) => {
-        this.transito_puntos_productos.push(prod);
-      });
-    });
-    
-    this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(this.transito_puntos_productos));
-    this.logisticBuyModel.transportes[0].direccion_origen = this.direccionOrigenSalida; 
-
-    // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y GS1 de la unidad 1:
-    //this.logisticBuyModel.transportes[0].articulos.forEach((art: any) => {
-    //  art.new_sku = '';
-    //  art.new_tipo_llave_gs1 = '';
-    //  art.new_codigo_gs1 = '';
-    //});
-    this.view_form_inicio_logistica = true;
   }
 
   public removerTransporte(index: number): void {

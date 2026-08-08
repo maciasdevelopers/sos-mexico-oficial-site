@@ -216,7 +216,7 @@ export class LogisticaService {
     for (var doc = 0; doc < transito_anexos.length; doc++) {
       formLogistica.append("transito_anexos[]", transito_anexos[doc]);
     }
-    return this._httpClient.post(this.url + 'egresos_logistica_compras_continuar_ruta', formLogistica)
+    return this._httpClient.post(this.url + '52', formLogistica)
     .pipe(catchError(this.handlerError));
   }
 
