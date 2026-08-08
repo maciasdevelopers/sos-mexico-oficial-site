@@ -1,0 +1,225 @@
+<p-dialog header="Informaci&oacute;n de nominas en especie" [(visible)]="nominas_especie_info_view" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @for (detNomi of data_nominas_especie; track $index) {
+    <div class="col-12 row">
+      <div class="col-12 explain">
+        <h6 class="title">Folio</h6>
+        <h6 class="content">{{detNomi.folio_interior}}</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">N&uacute;mero de n&oacute;mina</h6>
+        <h6 class="content">{{detNomi.nomina_numero}}</h6>
+      </div>
+      <p-divider />
+
+      <div class="col-12 explain">
+        <h6 class="title"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago (Especie)</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">reporte total</h6>
+        <h6 class="content">{{detNomi.nomina_reporte_especie}}</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">pagado</h6>
+        <h6 class="content">{{detNomi.nomina_pago_especie}}</h6>
+      </div>
+      <div class="col-12 explain">
+        <h6 class="title">Saldo</h6>
+        <h6 class="content">{{detNomi.nomina_saldo_especie}}</h6>
+      </div>
+      <p-divider />
+
+      <div class="col-12 explain">
+        <h6 class="title">Desglose completo</h6>
+      </div>
+      <p-table #listNewReporteTrabs [value]="detNomi.desglose_completo" dataKey="id" [paginator]="true" [rows]="10"
+        [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="nomina_busqueda_filtro">
+        <ng-template #caption>
+          <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
+            <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="listNewReporteTrabs.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th pSortableColumn="nomina_clave">CLAVE&nbsp;<p-sortIcon field="nomina_clave" /></th>
+            <th pSortableColumn="centrotrab_registro_patronal_imss">REGISTRO PATRONAL DEL IMSS&nbsp;<p-sortIcon field="centrotrab_registro_patronal_imss" /></th>
+            <th pSortableColumn="nomina_empleado_nombre">NOMBRE DEL TRABAJADOR&nbsp;<p-sortIcon field="nomina_empleado_nombre" /></th>
+            <th pSortableColumn="nomina_periodicidad">PERIODICIDAD&nbsp;<p-sortIcon field="nomina_periodicidad" /></th>
+            <th pSortableColumn="nomina_periodo_pago">PERIODO DE PAGO&nbsp;<p-sortIcon field="nomina_periodo_pago" /></th>
+            <th pSortableColumn="nomina_moneda">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="nomina_moneda" /></th>
+            <th pSortableColumn="nomina_empleado_cbankBancoNombre">No. de cuenta&nbsp;<p-sortIcon field="nomina_empleado_cbankBancoNombre" /></th>
+            <th pSortableColumn="nomina_empleado_nss">NSS&nbsp;<p-sortIcon field="nomina_empleado_nss" /></th>
+            <th pSortableColumn="nomina_empleado_rfc">RFC&nbsp;<p-sortIcon field="nomina_empleado_rfc" /></th>
+            <th pSortableColumn="nomina_empleado_curp">CURP&nbsp;<p-sortIcon field="nomina_empleado_curp" /></th>
+            <th pSortableColumn="nomina_empleado_fecha_alta">FECHA DE ALTA&nbsp;<p-sortIcon field="nomina_empleado_fecha_alta" /></th>
+            <th pSortableColumn="nomina_empleado_departamento">DEPARTAMENTO&nbsp;<p-sortIcon field="nomina_empleado_departamento" /></th>
+            <th pSortableColumn="nomina_empleado_puesto">PUESTO&nbsp;<p-sortIcon field="nomina_empleado_puesto" /></th>
+            <th pSortableColumn="nomina_empleado_tipo_salario">TIPO DE SALARIO&nbsp;<p-sortIcon field="nomina_empleado_tipo_salario" /></th>
+            <th pSortableColumn="nomina_salario_diario_format">SALARIO DIARIO&nbsp;<p-sortIcon field="nomina_salario_diario_format" /></th>
+            <th pSortableColumn="nomina_salario_integrado_format">SDI&nbsp;<p-sortIcon field="nomina_salario_integrado_format" /></th>
+            <th pSortableColumn="nomina_dias_trabajados">DÍAS TRABAJADOS&nbsp;<p-sortIcon field="nomina_dias_trabajados" />
+            </th>
+            <th pSortableColumn="nomina_faltas">FALTAS&nbsp;<p-sortIcon field="nomina_faltas" /></th>
+            <th pSortableColumn="nomina_sueldo_format">SUELDO&nbsp;<p-sortIcon field="nomina_sueldo_format" /></th>
+            <th pSortableColumn="nomina_horas_extras_dobles_format">HORAS EXTRAS DOBLES&nbsp;<p-sortIcon field="nomina_horas_extras_dobles_format" /></th>
+            <th pSortableColumn="nomina_aguinaldo_format">AGUINALDO&nbsp;<p-sortIcon field="nomina_aguinaldo_format" /></th>
+            <th pSortableColumn="nomina_horas_extras_triples_format">HORAS EXTRAS TRIPLES&nbsp;<p-sortIcon field="nomina_horas_extras_triples_format" /></th>
+            <th pSortableColumn="nomina_vacaciones_format">VACACIONES&nbsp;<p-sortIcon field="nomina_vacaciones_format" />
+            </th>
+            <th pSortableColumn="nomina_prima_vacacional_format">PRIMA VACACIONAL&nbsp;<p-sortIcon field="nomina_prima_vacacional_format" /></th>
+            <th pSortableColumn="nomina_reparto_de_utilidades_format">REPARTO DE UTILIDADES&nbsp;<p-sortIcon field="nomina_reparto_de_utilidades_format" /></th>
+            <th pSortableColumn="nomina_despensa_format">DESPENSA*&nbsp;<p-sortIcon field="nomina_despensa_format" /></th>
+            <th pSortableColumn="nomina_premios_de_asistencia_format">PREMIOS DE ASISTENCIA&nbsp;<p-sortIcon field="nomina_premios_de_asistencia_format" /></th>
+            <th pSortableColumn="nomina_premios_de_puntualidad_format">PREMIOS DE PUNTUALIDAD&nbsp;<p-sortIcon field="nomina_premios_de_puntualidad_format" /></th>
+            <th pSortableColumn="nomina_prima_dominical_format">PRIMA DOMINICAL&nbsp;<p-sortIcon field="nomina_prima_dominical_format" /></th>
+            <th pSortableColumn="nomina_bno_extra_x_comision_otro_edo_format">BNO EXTRA X COMISION OTRO EDO&nbsp;<p-sortIcon field="nomina_bno_extra_x_comision_otro_edo_format" /></th>
+            <th pSortableColumn="nomina_indemnizacion_format">INDEMNIZACION&nbsp;<p-sortIcon field="nomina_indemnizacion_format" /></th>
+            <th pSortableColumn="nomina_prima_de_antiguedad_format">PRIMA DE ANTIGUEDAD&nbsp;<p-sortIcon field="nomina_prima_de_antiguedad_format" /></th>
+            <th pSortableColumn="nomina_otras_percepciones_format">OTRAS PERCEPCIONES&nbsp;<p-sortIcon field="nomina_otras_percepciones_format" /></th>
+            <th pSortableColumn="nomina_otros_pagos_format">OTROS PAGOS&nbsp;<p-sortIcon field="nomina_otros_pagos_format" /></th>
+            <th pSortableColumn="nomina_total_percepciones_format">TOTAL PERCEPCIONES&nbsp;<p-sortIcon field="nomina_total_percepciones_format" /></th>
+            <th pSortableColumn="nomina_isr_ajustado_por_subsidio_format">ISR AJUSTADO POR SUBSIDIO&nbsp;<p-sortIcon field="nomina_isr_ajustado_por_subsidio_format" /></th>
+            <th pSortableColumn="nomina_total_isr_format">ISR&nbsp;<p-sortIcon field="nomina_total_isr_format" /></th>
+            <th pSortableColumn="nomina_total_imss_format">IMSS&nbsp;<p-sortIcon field="nomina_total_imss_format" /></th>
+            <th pSortableColumn="nomina_credito_fonacot_format">CREDITO FONACOT&nbsp;<p-sortIcon field="nomina_credito_fonacot_format" /></th>
+            <th pSortableColumn="nomina_credito_infonavit_format">CREDITO INFONAVIT&nbsp;<p-sortIcon field="nomina_credito_infonavit_format" /></th>
+            <th pSortableColumn="nomina_subsidio_empleo_format">SUBSIDIO PARA EL EMPLEO&nbsp;<p-sortIcon field="nomina_subsidio_empleo_format" /></th>
+            <th pSortableColumn="nomina_otras_deducciones_format">OTRAS DEDUCCIONES&nbsp;<p-sortIcon field="nomina_otras_deducciones_format" /></th>
+            <th pSortableColumn="nomina_total_deducciones_format">TOTAL DEDUCCIONES&nbsp;<p-sortIcon field="nomina_total_deducciones_format" /></th>
+            <th pSortableColumn="nomina_total_efectivo_format">TOTAL EFECTIVO&nbsp;<p-sortIcon field="nomina_total_efectivo_format" /></th>
+            <th pSortableColumn="nomina_total_en_especie_format">TOTAL EN ESPECIE&nbsp;<p-sortIcon field="nomina_total_en_especie_format" /></th>
+            <th pSortableColumn="nomina_neto_pagado_format">NETO PAGADO&nbsp;<p-sortIcon field="nomina_neto_pagado_format" /></th>
+            <th pSortableColumn="nomina_horas_por_dia">HORAS POR DIA&nbsp;<p-sortIcon field="nomina_horas_por_dia" /></th>
+            <th pSortableColumn="nomina_salario_por_hora_format">SALARIO POR HORA&nbsp;<p-sortIcon field="nomina_salario_por_hora_format" /></th>
+            <th pSortableColumn="nomina_dias_jornada">JORNADA&nbsp;<p-sortIcon field="nomina_dias_jornada" /></th>
+            <th><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</th>
+            <th><i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-nom_list>
+          <tr>
+            <td>{{nom_list.nomina_clave}}</td>
+            <td class="name">{{nom_list.centrotrab_registro_patronal_imss}}</td>
+            <td class="name">{{nom_list.nomina_empleado_nombre}}</td>
+            <td class="name">{{nom_list.nomina_periodicidad}}</td>
+            <td class="name">{{nom_list.nomina_periodo_pago}}</td>
+            <td class="name">{{nom_list.nomina_moneda}}</td>
+            <td class="name">{{nom_list.nomina_empleado_cbankBancoNombre+" "+nom_list.nomina_empleado_cbankCuenta}}</td>
+            <td class="name">{{nom_list.nomina_empleado_nss}}</td>
+            <td class="name">{{nom_list.nomina_empleado_rfc}}</td>
+            <td class="name">{{nom_list.nomina_empleado_curp}}</td>
+            <td class="name">{{nom_list.nomina_empleado_fecha_alta}}</td>
+            <td class="name">{{nom_list.nomina_empleado_departamento}}</td>
+            <td class="name">{{nom_list.nomina_empleado_puesto}}</td>
+            <td class="name">{{nom_list.nomina_empleado_tipo_salario}}</td>
+            <td class="td_importes">{{nom_list.nomina_salario_diario_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_salario_integrado_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_dias_trabajados}}</td>
+            <td class="td_importes">{{nom_list.nomina_faltas}}</td>
+            <td class="td_importes">{{nom_list.nomina_sueldo_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_horas_extras_dobles_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_aguinaldo_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_horas_extras_triples_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_vacaciones_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_prima_vacacional_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_reparto_de_utilidades_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_despensa_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_premios_de_asistencia_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_premios_de_puntualidad_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_prima_dominical_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_bno_extra_x_comision_otro_edo_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_indemnizacion_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_prima_de_antiguedad_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_otras_percepciones_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_otros_pagos_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_total_percepciones_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_isr_ajustado_por_subsidio_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_total_isr_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_total_imss_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_credito_fonacot_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_credito_infonavit_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_subsidio_empleo_format}}</td>
+            <!--<td class="td_importes">{{nom_list.nomina_subsidio_empleo_aplicado_format}}</td>-->
+            <td class="td_importes">{{nom_list.nomina_otras_deducciones_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_total_deducciones_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_total_efectivo_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_total_en_especie_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_neto_pagado_format}}</td>
+            <td class="td_importes">{{nom_list.nomina_horas_por_dia}}</td>
+            <td class="td_importes">{{nom_list.nomina_salario_por_hora_format}}</td>
+            <td class="name">{{nom_list.nomina_dias_jornada}}</td>
+            <td>
+              @if(nom_list.nomina_factura_doc_xml) {
+                <i class="fa-solid fa-code"></i>&nbsp;{{nom_list.nomina_factura_doc_xml}}
+              } @else {
+                ---
+              }
+            </td>
+            <td>
+              @if(nom_list.nomina_factura_doc_pdf) {
+                <i class="fa-solid fa-code"></i>&nbsp;{{nom_list.nomina_factura_doc_pdf}}
+              } @else {
+                ---
+              }
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="51" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <tr>
+            <td class="td_importes" colspan="14"><strong>Totales</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.salario_diario}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.salario_integrado}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.dias_trabajados}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.faltas}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.sueldo}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.horas_extras_dobles}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.aguinaldo}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.horas_extras_triples}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.vacaciones}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.prima_vacacional}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.reparto_de_utilidades}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.despensa}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.premios_de_asistencia}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.premios_de_puntualidad}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.prima_dominical}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.bno_extra_x_comision_otro_edo}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.indemnizacion}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.prima_de_antiguedad}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.otras_percepciones}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.otros_pagos}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.total_percepciones}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.isr_ajustado_por_subsidio}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.total_isr}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.total_imss}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.credito_fonacot}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.credito_infonavit}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.subsidio_empleo}}</strong></td>
+            <!--<td class="td_importes"><strong>{{nomina_totales.subsidio_empleo_aplicado}}</strong></td>-->
+            <td class="td_importes"><strong>{{nomina_totales.otras_deducciones}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.total_deducciones}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.total_efectivo}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.total_en_especie}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.neto_pagado}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.horas_por_dia}}</strong></td>
+            <td class="td_importes"><strong>{{nomina_totales.salario_por_hora}}</strong></td>
+            <!--<td class="td_importes"><strong>{{nomina_totales.u_t_laboradas}}</strong></td>-->
+            <td class="td_importes" colspan="4"></td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  }
+</p-dialog>
