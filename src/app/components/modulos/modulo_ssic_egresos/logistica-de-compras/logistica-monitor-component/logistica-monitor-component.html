@@ -201,6 +201,12 @@
       <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{unidadSeleccionada.direccion_destino_especifica}}</h6>
     </div>
     
+    <p-divider align="left" type="dashed">
+      <span class="p-tag p-tag-info">
+        📋 {{'merchandise_dist_unit' | translate}}
+      </span><!-- y Paquetes Físicos-->
+    </p-divider>
+    
     <p-table #gralBuyList [value]="unidadSeleccionada.articulos_unidad" dataKey="articulo" [globalFilterFields]="['folio_compra','articulo','cantidad','unidad_medida']" showGridlines [resizableColumns]="true" 
       [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
       <ng-template #caption>
@@ -225,6 +231,49 @@
           <td>{{cBuy.articulo}}</td>
           <td>{{cBuy.cantidad}}</td>
           <td>{{cBuy.unidad_medida}}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="4" class="text-center py-4">
+            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+              {{'no_rows' | translate}}
+            </p>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+    
+    <!-- 📦 SECCIÓN DE GESTIÓN DE PAQUETES DE LA UNIDAD -->
+    <p-divider align="left" type="dashed">
+      <span class="p-tag p-tag-info">
+        <i class="fa-solid fa-boxes-packing"></i>&nbsp;Empaquetado:
+      </span><!-- y Paquetes Físicos-->
+    </p-divider>
+    
+    <p-table #gralBuyList [value]="unidadSeleccionada.paquetes_unidad" dataKey="articulo" [globalFilterFields]="['folio_compra','articulo','cantidad','unidad_medida']" showGridlines [resizableColumns]="true" 
+      [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+      <ng-template #caption>
+        <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+          <p-iconfield iconPosition="left" class="ml-auto">
+            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+            <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+          </p-iconfield>
+        </div>
+      </ng-template>
+      <ng-template #header>
+        <tr>
+          <th pResizableColumn pSortableColumn="tracking_number">Tracking / QR paquete&nbsp;<p-sortIcon field="tracking_number" /></th>
+          <th pResizableColumn pSortableColumn="tipo_empaque">Tipo de Empaque&nbsp;<p-sortIcon field="tipo_empaque" /></th>
+          <th pResizableColumn pSortableColumn="peso_kg">Peso (kg)&nbsp;<p-sortIcon field="peso_kg" /></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-cBuy let-rowIndex="rowIndex">
+        <tr>
+          <td>{{cBuy.tracking_number}}</td>
+          <td>{{cBuy.tipo_empaque}}</td>
+          <td>{{cBuy.peso_kg}}</td>
         </tr>
       </ng-template>
       <ng-template pTemplate="emptymessage">
