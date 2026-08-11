@@ -52,9 +52,34 @@
                 <p-table #nomiReps [value]="list_nomina_reportes" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
-                  [globalFilterFields]="['folio_interior','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">
+                  [globalFilterFields]="['folio_interior','nomina_fecha_contabilizacion','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">
                   <ng-template #caption>
-                    <div class="flex">
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_reportes_de_nomina('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'today' | translate}}
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_reportes_de_nomina('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_week' | translate}}
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_reportes_de_nomina('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_month' | translate}}
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_reportes_de_nomina('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;{{'previous_month' | translate}}
+                      </a>
+                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;{{'other_dates' | translate}}
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropNominaRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="nomina_otras_fechas" class="activeInput">{{'date_period' | translate}}</label>
+                          <p-datepicker id="nomina_otras_fechas" name="nomina_otras_fechas" [(ngModel)]="rangoReportesNomina" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_reportes_de_nomina('otras_fechas');" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicadorReportesNomina == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_reportes_de_nomina('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;{{'all_records' | translate}}
+                      </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
                         <input pInputText type="text" (input)="nomiReps.filterGlobal($event.target.value, 'contains')"
@@ -69,6 +94,7 @@
                       <th rowspan="2" pResizableColumn pSortableColumn="nomina_numero">N&uacute;mero de n&oacute;mina&nbsp;<p-sortIcon field="nomina_numero" /></th>
                       <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago (Efectivo)</th>
                       <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago (Especie)</th>
+                      <th rowspan="2">{{'observ' | translate}}</th>
                       <th rowspan="2" class="ultimo"></th>
                       <th rowspan="2" class="ultimo"></th>
                     </tr>
@@ -89,7 +115,7 @@
                   <ng-template #body let-nom>
                     <tr>
                       <td>{{nom.folio_interior}}</td>
-                      <td>{{nom.nomina_fecha_contabilizacion}}</td>
+                      <td>{{ nom.nomina_fecha_contabilizacion | date: 'yyyy-MM-dd' }}</td>
                       <td>{{nom.nomina_numero}}</td>
                       <td class="td_importes">{{nom.nomina_reporte_efectivo}}</td>
                       <td class="td_importes">{{nom.nomina_pago_efectivo}}</td>
@@ -117,6 +143,7 @@
                           <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
                         </a>
                       </td>
+                      <td>{{nom.nomina_observaciones}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend bg-blue-600" (click)="verNominaDesglose(nom.token_nominas_periodos);">
                           <i class="fa-solid fa-folder-open"></i>&nbsp;desglosar n&oacute;mina
@@ -135,7 +162,7 @@
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
                     <tr>
-                      <td colspan="14" class="text-center py-4">
+                      <td colspan="16" class="text-center py-4">
                         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                           {{'no_rows' | translate}}

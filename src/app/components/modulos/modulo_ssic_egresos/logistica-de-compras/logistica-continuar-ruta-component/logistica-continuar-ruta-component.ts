@@ -157,6 +157,8 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   public anexosTransitoDocs: any[] = [];
   public anexosTransitoNames: any = [];
 
+  expandRowsPaquetes: { [s: string]: boolean } = {};
+
   constructor(
     private logisticaService: LogisticaService,
     private validator: ValidatorServService,

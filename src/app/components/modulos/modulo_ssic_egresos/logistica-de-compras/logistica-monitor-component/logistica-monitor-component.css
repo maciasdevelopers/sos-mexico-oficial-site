@@ -20,6 +20,14 @@
 	border: #f59e0b 2px solid !important;
   border-style: dashed !important;
 	border-radius: 8px;
+  
+  color: #020a5e !important;
+  padding: 8px !important;
+  
+  /* CAMBIOS AQUÍ: */
+  /* height: fit-content; <--- ELIMINAR ESTA LÍNEA */
+  min-height: 110px; /* Le da una altura base homogénea */
+  width: 100% !important;
 	box-shadow: 0 10px 10px rgba(92, 99, 105, .2) !important;
 }
 
@@ -50,12 +58,12 @@
   border-style: dashed !important;
   border-radius: 8px;
   color: #020a5e !important;
-  padding: 5px !important;
-  height: fit-content;
-  /*justify-content: flex-start;
-  display: flex;
-  flex-wrap: wrap;*/
-  width: max-content !important;
+  padding: 8px !important;
+  
+  /* CAMBIOS AQUÍ: */
+  /* height: fit-content; <--- ELIMINAR ESTA LÍNEA */
+  min-height: 110px; /* Le da una altura base homogénea */
+  width: 100% !important;
   box-shadow: 0 10px 10px rgba(92, 99, 105, .2) !important;
 }
 
@@ -63,5 +71,27 @@
 	border: #055900 2px solid !important;
   border-style: dashed !important;
 	border-radius: 8px;
-	box-shadow: 0 10px 10px rgba(92, 99, 105, .2) !important;
+
+  color: #020a5e !important;
+  padding: 8px !important;
+  
+  /* CAMBIOS AQUÍ: */
+  /* height: fit-content; <--- ELIMINAR ESTA LÍNEA */
+  min-height: 110px; /* Le da una altura base homogénea */
+  width: 100% !important;
+  box-shadow: 0 10px 10px rgba(92, 99, 105, .2) !important;
+}
+
+.unidad_saliente_sin_proyectos{
+	border: #055900 2px solid !important;
+  border-style: dashed !important;
+	border-radius: 8px;
+
+  color: #020a5e !important;
+  padding: 8px !important;
+  
+  /* CAMBIOS AQUÍ: */
+  /* height: fit-content; <--- ELIMINAR ESTA LÍNEA */
+  width: 100% !important;
+  box-shadow: 0 10px 10px rgba(92, 99, 105, .2) !important;
 }

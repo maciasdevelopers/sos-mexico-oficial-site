@@ -21,6 +21,362 @@
       </div>
     </ng-template>
     <div class="col-12 row">
+      <p-table #gralBuyList [value]="punto.paquetes" dataKey="tracking_number" [globalFilterFields]="['tracking_number']" showGridlines [resizableColumns]="true" 
+        [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+        <ng-template #caption>
+          <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th pResizableColumn pSortableColumn="tracking_number">Tracking / QR paquete&nbsp;<p-sortIcon field="tracking_number" /></th>
+            <th class="ultimo"><i class="fa-solid fa-truck-moving"></i>&nbsp;unidad de transporte</th>
+            <th pResizableColumn pSortableColumn="tipo_empaque">Tipo de Empaque&nbsp;<p-sortIcon field="tipo_empaque" /></th>
+            <th pResizableColumn pSortableColumn="peso_kg">Peso (kg)&nbsp;<p-sortIcon field="peso_kg" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-lPaq let-rowIndex="rowIndex">
+          <tr>
+            <td>{{lPaq.tracking_number}}</td>
+            <td class="ultimo">
+              <a class="btn btn_extend bg-blue-600" variant="outlined" (click)="lPaq.ver_paquete_unidad = true"><!--(click)="op.toggle($event)"-->
+                <i class="fa-solid fa-truck-moving"></i>&nbsp;ver unidad de transporte
+              </a>
+
+              <p-drawer [(visible)]="lPaq.ver_paquete_unidad" header="Unidad de transporte" styleClass="w-full! md:w-80!">
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title"><i class="fa-solid fa-truck-moving"></i>&nbsp;{{lPaq.folio_seguimiento_unidad}}</h6>
+                </div>
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">{{'med_trans' | translate}}</h6>
+                  <h6 class="content">{{lPaq.tipo_transporte_extend}}</h6>
+                </div>
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">{{'operator_name_line' | translate}}</h6>
+                  <h6 class="content">{{lPaq.operador_nombre}}</h6>
+                </div>
+          
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">{{'operator_phone' | translate}}</h6>
+                  <h6 class="content">{{lPaq.operador_telefono}}</h6>
+                </div>
+          
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">{{'tentative_arrival_date_dest' | translate}}</h6>
+                  <h6 class="content">{{lPaq.unidad_fecha_tentativa_arribo}}</h6>
+                </div>
+          
+                <p-divider/>
+                @if (lPaq.tipo_transporte === 'terrestre') {
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'truck_tractor_plates' | translate}}</h6>
+                    <h6 class="content">{{lPaq.identificador_principal}}</h6>
+                  </div>
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'trailer_box_plates' | translate}}</h6>
+                    <h6 class="content">{{lPaq.identificador_secundario}}</h6>
+                  </div>
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'sct_sict_permit' | translate}}</h6>
+                    <h6 class="content">{{lPaq.permiso_autorizacion}}</h6>
+                  </div>
+                }
+          
+                @if (lPaq.tipo_transporte === 'maritimo') {
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'container_no' | translate}}</h6>
+                    <h6 class="content">{{lPaq.identificador_principal}}</h6>
+                  </div>
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'booking_number_res' | translate}}</h6>
+                    <h6 class="content">{{lPaq.identificador_secundario}}</h6>
+                  </div>
+                }
+          
+                @if (lPaq.tipo_transporte === 'aereo') {
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'awb_number' | translate}}</h6>
+                    <h6 class="content">{{lPaq.identificador_principal}}</h6>
+                  </div>
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'flight_code' | translate}}</h6>
+                    <h6 class="content">{{lPaq.identificador_secundario}}</h6>
+                  </div>
+                }
+          
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">📍 {{'origin_address_dispatch' | translate}}</h6>
+                  <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{lPaq.direccion_origen}}</h6>
+                </div>
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">📍 {{'destination_address_stop' | translate}}</h6>
+                  <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{lPaq.direccion_destino_especifica}}</h6>
+                </div>
+              </p-drawer>
+            </td>
+            <td>{{lPaq.tipo_empaque}}</td>
+            <td>{{lPaq.peso_kg}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="4" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+      
+      <p-table #impRetListOne [value]="punto.paquetes" dataKey="tracking_number" [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" responsiveLayout="stack"
+        [globalFilterFields]="['tracking_number','tipo_empaque','peso_kg']" [expandedRowKeys]="expandRowsPaquetes" rowExpandMode="single"[tableStyle]="{ 'max-width': '100%' }">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="impRetListOne.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th class="ultimo"></th>
+            <th pResizableColumn pSortableColumn="tracking_number">Tracking / QR paquete&nbsp;<p-sortIcon field="tracking_number" /></th>
+            <th pResizableColumn pSortableColumn="tipo_empaque">Tipo de Empaque&nbsp;<p-sortIcon field="tipo_empaque" /></th>
+            <th pResizableColumn pSortableColumn="peso_kg">Peso (kg)&nbsp;<p-sortIcon field="peso_kg" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-lPaq let-i="rowIndex" let-expandUnidad="expanded">
+          <tr>
+            <td class="ultimo">
+              <a class="btn btn_extend bg-blue-600" [pRowToggler]="lPaq">
+                <i class="fa-solid" [ngClass]="expandUnidad ? 'fa-angle-up' : 'fa-angle-down'"></i>
+                <i class="fa-solid fa-truck-moving"></i>&nbsp;ver unidad de transporte
+              </a>
+            </td>
+            <td>{{lPaq.tracking_number}}</td>
+            <td>{{lPaq.tipo_empaque}}</td>
+            <td>{{lPaq.peso_kg}}</td>
+          </tr>
+        </ng-template>
+        <ng-template #expandedrow let-lPaq let-i="rowIndex">
+          <tr>
+            <!--<td colspan="5">
+              <div style="overflow-x: auto;">
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title"><i class="fa-solid fa-truck-moving"></i>&nbsp;{{lPaq.folio_seguimiento_unidad}}</h6>
+                </div>
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">{{'med_trans' | translate}}</h6>
+                  <h6 class="content">{{lPaq.tipo_transporte_extend}}</h6>
+                </div>
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">{{'operator_name_line' | translate}}</h6>
+                  <h6 class="content">{{lPaq.operador_nombre}}</h6>
+                </div>
+          
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">{{'operator_phone' | translate}}</h6>
+                  <h6 class="content">{{lPaq.operador_telefono}}</h6>
+                </div>
+          
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">{{'tentative_arrival_date_dest' | translate}}</h6>
+                  <h6 class="content">{{lPaq.unidad_fecha_tentativa_arribo}}</h6>
+                </div>
+          
+                <p-divider/>
+                @if (lPaq.tipo_transporte === 'terrestre') {
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'truck_tractor_plates' | translate}}</h6>
+                    <h6 class="content">{{lPaq.identificador_principal}}</h6>
+                  </div>
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'trailer_box_plates' | translate}}</h6>
+                    <h6 class="content">{{lPaq.identificador_secundario}}</h6>
+                  </div>
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'sct_sict_permit' | translate}}</h6>
+                    <h6 class="content">{{lPaq.permiso_autorizacion}}</h6>
+                  </div>
+                }
+          
+                @if (lPaq.tipo_transporte === 'maritimo') {
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'container_no' | translate}}</h6>
+                    <h6 class="content">{{lPaq.identificador_principal}}</h6>
+                  </div>
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'booking_number_res' | translate}}</h6>
+                    <h6 class="content">{{lPaq.identificador_secundario}}</h6>
+                  </div>
+                }
+          
+                @if (lPaq.tipo_transporte === 'aereo') {
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'awb_number' | translate}}</h6>
+                    <h6 class="content">{{lPaq.identificador_principal}}</h6>
+                  </div>
+                  <div class="col-12 explain explain_column" style="margin: 0!important;">
+                    <h6 class="title">{{'flight_code' | translate}}</h6>
+                    <h6 class="content">{{lPaq.identificador_secundario}}</h6>
+                  </div>
+                }
+          
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">📍 {{'origin_address_dispatch' | translate}}</h6>
+                  <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{lPaq.direccion_origen}}</h6>
+                </div>
+                <div class="col-12 explain explain_column" style="margin: 0!important;">
+                  <h6 class="title">📍 {{'destination_address_stop' | translate}}</h6>
+                  <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{lPaq.direccion_destino_especifica}}</h6>
+                </div>
+
+                <p-table #gralBuyList [value]="lPaq.articulosPaquete" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+                  [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+                  <ng-template #caption>
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th pResizableColumn pSortableColumn="compra_relacionada_folio">{{'purchase_folio' | translate}}&nbsp;<p-sortIcon field="compra_relacionada_folio" /></th>
+                      <th pResizableColumn pSortableColumn="articulo_name">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo_name" /></th>
+                      <th pResizableColumn pSortableColumn="cantidad_llego">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_llego" /></th>
+                      <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">{{'pending_shipping_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
+                      <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
+                      <th pSortableColumn="efecto_fiscal">{{'fisc_effect' | translate}}&nbsp;<p-sortIcon field="efecto_fiscal" /></th>
+                      <th>{{'sku' | translate}}</th>
+                      <th>{{'code_type' | translate}}</th>
+                      <th>{{'gs1_identifier' | translate}}</th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-cBuy let-rowIndex="rowIndex">
+                    <tr>
+                      <td>{{cBuy.compra_relacionada_folio}}</td>
+                      <td>{{cBuy.articulo_token+" "+cBuy.articulo_name}}</td>
+                      <td>{{cBuy.cantidad_llego}}</td>
+                      <td>{{cBuy.cantidad_pendiente_transito}}</td>
+                      <td>{{cBuy.unidad_medida}}</td>
+                      <td>{{cBuy.efecto_fiscal}}</td>
+                      <td>{{cBuy.reg_sku}}</td>
+                      <td>{{cBuy.reg_tipo_llave_gs1}}</td>
+                      <td>{{cBuy.reg_codigo_gs1}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="9" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </div>
+              
+            </td>-->
+            <td colspan="5">
+              <p-table #gralBuyList [value]="lPaq.articulosPaquete" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
+                [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+                <ng-template #caption>
+                  <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                    <p-iconfield iconPosition="left" class="ml-auto">
+                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                      <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                    </p-iconfield>
+                  </div>
+                </ng-template>
+                <ng-template #header>
+                  <tr>
+                    <th pResizableColumn pSortableColumn="compra_relacionada_folio">{{'purchase_folio' | translate}}&nbsp;<p-sortIcon field="compra_relacionada_folio" /></th>
+                    <th pResizableColumn pSortableColumn="articulo_name">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo_name" /></th>
+                    <th pResizableColumn pSortableColumn="cantidad_llego">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_llego" /></th>
+                    <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">{{'pending_shipping_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
+                    <th pSortableColumn="unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="unidad_medida" /></th>
+                    <th pSortableColumn="efecto_fiscal">{{'fisc_effect' | translate}}&nbsp;<p-sortIcon field="efecto_fiscal" /></th>
+                    <th>{{'sku' | translate}}</th>
+                    <th>{{'code_type' | translate}}</th>
+                    <th>{{'gs1_identifier' | translate}}</th>
+                  </tr>
+                </ng-template>
+                <ng-template #body let-cBuy let-rowIndex="rowIndex">
+                  <tr>
+                    <td>{{cBuy.compra_relacionada_folio}}</td>
+                    <td>{{cBuy.articulo_token+" "+cBuy.articulo_name}}</td>
+                    <td>{{cBuy.cantidad_llego}}</td>
+                    <td>{{cBuy.cantidad_pendiente_transito}}</td>
+                    <td>{{cBuy.unidad_medida}}</td>
+                    <td>{{cBuy.efecto_fiscal}}</td>
+                    <td>{{cBuy.reg_sku}}</td>
+                    <td>{{cBuy.reg_tipo_llave_gs1}}</td>
+                    <td>{{cBuy.reg_codigo_gs1}}</td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="9" class="text-center py-4">
+                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                        {{'no_rows' | translate}}
+                      </p>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+              
+                        <div class="flex gap-4 p-4 bg-surface-50 dark:bg-surface-900">
+                            <img [src]="'https://primefaces.org/cdn/primeng/images/demo/product/' + product.image" [alt]="product.name" width="120" height="120" style="object-fit: cover; flex-shrink: 0" class="rounded-md shadow-md" />
+                            <div class="flex flex-col gap-2 flex-1">
+                                <h4 class="m-0 text-base font-semibold">{{ product.name }}</h4>
+                                <div class="text-xs text-surface-500 dark:text-surface-400">SKU: {{ product.code }}</div>
+                                <div class="flex items-center gap-2">
+                                    <p-rating [(ngModel)]="product.rating" [readonly]="true" class="gap-0!" />
+                                    <span class="text-xs text-surface-500 dark:text-surface-400">({{ product.rating }}/5)</span>
+                                </div>
+                                <div class="flex items-center gap-6 text-sm">
+                                    <div>
+                                        <div class="text-xs text-surface-500 dark:text-surface-400">Category</div>
+                                        <div class="font-medium">{{ product.category }}</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-surface-500 dark:text-surface-400">In stock</div>
+                                        <div class="font-medium">{{ product.quantity }} units</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-surface-500 dark:text-surface-400">Price</div>
+                                        <div class="font-semibold">{{ '$' + product.price }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="7" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+
       <p-table #gralBuyList [value]="punto.articulos" dataKey="articulo" [globalFilterFields]="['folio_compra']" showGridlines [resizableColumns]="true" 
         [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
         <ng-template #caption>
@@ -33,8 +389,9 @@
         </ng-template>
         <ng-template #header>
           <tr>
-            <th class="ultimo"></th>
             <th pResizableColumn pSortableColumn="compra_relacionada_folio">{{'purchase_folio' | translate}}&nbsp;<p-sortIcon field="compra_relacionada_folio" /></th>
+            <th class="ultimo"><i class="fa-solid fa-truck-moving"></i>&nbsp;unidad de transporte</th>
+            <th class="ultimo"><i class="fa-solid fa-boxes-stacked"></i>&nbsp;paquetes relacionados</th>
             <th pResizableColumn pSortableColumn="articulo_name">{{'article' | translate}}&nbsp;<p-sortIcon field="articulo_name" /></th>
             <th pResizableColumn pSortableColumn="cantidad_llego">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_llego" /></th>
             <th pResizableColumn pSortableColumn="cantidad_pendiente_transito">{{'pending_shipping_quantity' | translate}}&nbsp;<p-sortIcon field="cantidad_pendiente_transito" /></th>
@@ -47,9 +404,10 @@
         </ng-template>
         <ng-template #body let-cBuy let-rowIndex="rowIndex">
           <tr>
+            <td>{{cBuy.compra_relacionada_folio}}</td>
             <td class="ultimo">
               <a class="btn btn_extend bg-blue-600" variant="outlined" (click)="cBuy.ver_articulo_unidad = true"><!--(click)="op.toggle($event)"-->
-                <i class="fa-solid fa-truck-moving"></i>&nbsp;unidad de transporte
+                <i class="fa-solid fa-truck-moving"></i>&nbsp;ver unidad de transporte
               </a>
 
               <p-drawer [(visible)]="cBuy.ver_articulo_unidad" header="Unidad de transporte" styleClass="w-full! md:w-80!">
@@ -123,7 +481,49 @@
                 </div>
               </p-drawer>
             </td>
-            <td>{{cBuy.compra_relacionada_folio}}</td>
+            <td class="ultimo">
+              <a class="btn btn_extend bg-blue-600" variant="outlined" (click)="cBuy.ver_paquetes_unidad = true"><!--(click)="op.toggle($event)"-->
+                <i class="fa-solid fa-boxes-stacked"></i>&nbsp;ver paquete
+              </a>
+
+              <p-drawer [(visible)]="cBuy.ver_paquetes_unidad" header="Paquete" styleClass="w-full! md:w-80!">
+                <p-table #gralBuyList [value]="cBuy.paquetes_por_unidad" dataKey="articulo" [globalFilterFields]="['folio_compra','articulo','cantidad','unidad_medida']" showGridlines [resizableColumns]="true" 
+                  [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+                  <ng-template #caption>
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th pResizableColumn pSortableColumn="tracking_number">Tracking / QR paquete&nbsp;<p-sortIcon field="tracking_number" /></th>
+                      <th pResizableColumn pSortableColumn="tipo_empaque">Tipo de Empaque&nbsp;<p-sortIcon field="tipo_empaque" /></th>
+                      <th pResizableColumn pSortableColumn="peso_kg">Peso (kg)&nbsp;<p-sortIcon field="peso_kg" /></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-cBuy let-rowIndex="rowIndex">
+                    <tr>
+                      <td>{{cBuy.tracking_number}}</td>
+                      <td>{{cBuy.tipo_empaque}}</td>
+                      <td>{{cBuy.peso_kg}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="3" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </p-drawer>
+            </td>
             <td>{{cBuy.articulo_token+" "+cBuy.articulo_name}}</td>
             <td>{{cBuy.cantidad_llego}}</td>
             <td>{{cBuy.cantidad_pendiente_transito}}</td>
@@ -136,7 +536,7 @@
         </ng-template>
         <ng-template pTemplate="emptymessage">
           <tr>
-            <td colspan="10" class="text-center py-4">
+            <td colspan="11" class="text-center py-4">
               <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
               <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                 {{'no_rows' | translate}}

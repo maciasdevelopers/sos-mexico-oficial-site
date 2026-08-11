@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
@@ -13,6 +13,7 @@ import Swal from 'sweetalert2';
 import { nominaTotalesModelo } from '../../../../../modelos/nominas/nominaTotalesModelo';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { SessionContextService } from '../../../../../servicios/session-context';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'vhumano_reportes_nomina_analisis',
@@ -48,11 +49,16 @@ import { SessionContextService } from '../../../../../servicios/session-context'
   ],
   providers: [ConfirmationService]
 })
-export class VHReportesNominaAnalisisComponent implements OnInit {
+export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
   public identidad: any;
   public nomina_totales: nominaTotalesModelo;
 
+  loading = false;
+  private destruir$ = new Subject<void>();
   list_nomina_reportes: any = [];
+  indicadorReportesNomina:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoReportesNomina: Date[] | undefined;
+
   searchPagoGeneral: any = [];
   search_pagos_done: any = [];
   public ver_nomina_seguimiento_pagos: boolean = false;
@@ -102,6 +108,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit {
     private cfdiServ: CFDIService,
     private sessionContext: SessionContextService,
     private _monedasServ: MonedasService,
+    private cd: ChangeDetectorRef,
     private servXlsx: DescargaExcel
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
@@ -111,7 +118,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit {
 
   ngOnInit(): void {
     this.getRespuestaNominaRegistro();
-    this.listando_reportes_de_nomina();
+    this.ver_reportes_de_nomina('hoy');
     this.listando_reportes_deleted_de_nomina();
     this.monedasCatalogoApi();
     this.nomina_busqueda_filtro = [
@@ -177,25 +184,65 @@ export class VHReportesNominaAnalisisComponent implements OnInit {
     this.relInterna.mensajeVHNominaRegistro$.subscribe(
       (mensaje: any) => {
         if (mensaje == "nomina_registrada") {
-          this.listando_reportes_de_nomina();
+          this.ver_reportes_de_nomina('hoy');
         }
       }
     );
   }
 
   listando_reportes_de_nomina() {
-    this.nominaServ.catalogo_reportes_nomina().subscribe(
-      response => {
-        console.log(response.status);
-        if (response.status == 'success') {
+    this.ver_reportes_de_nomina(this.indicadorReportesNomina);
+  }
+
+  ver_reportes_de_nomina(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorReportesNomina = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+    this.loading = true;
+    
+    if (filtro == 'otras_fechas') {
+      var nomina_otras_fechas = document.getElementById("nomina_otras_fechas");
+      if (this.rangoReportesNomina && this.rangoReportesNomina.length === 2) {
+        const dateInicio = this.rangoReportesNomina[0];
+        const dateFin = this.rangoReportesNomina[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(nomina_otras_fechas);
+          } else {
+            this.validator.errorInputRow(nomina_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(nomina_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(nomina_otras_fechas);
+        return;
+      }
+    }
+     
+    this.nominaServ.catalogo_reportes_nomina(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => {
+        this.loading = false;
+        if (response.status === 'success') {
           this.list_nomina_reportes = response.nominas;
           console.log(this.list_nomina_reportes);
+          this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+        } else {
+          this.list_nomina_reportes = []; // O manejar mensaje de "sin datos"
         }
       },
-      error => {
-        console.log(error);
+      error: (err) => {
+        this.loading = false;
+        console.error('Error al cargar compras:', err);
+        this.list_nomina_reportes = [];
       }
-    )
+    });
   }
 
   verNominaEfectivoSeguimientoOrdenPago(token_nominas_periodos: any, nomina_efectivo_ord_pago_token: any) {
@@ -919,5 +966,10 @@ export class VHReportesNominaAnalisisComponent implements OnInit {
         );
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

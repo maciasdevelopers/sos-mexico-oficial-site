@@ -73,7 +73,7 @@
               {{ nodo.folio_seguimiento_timeline }}
             </span>
             <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-sm uppercase tracking-wide shrink-0" 
-                  [ngClass]="nodo.autorizado ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'">
+              [ngClass]="nodo.autorizado ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'">
               {{ nodo.autorizado_mansajes }}
             </span>
           </div>
@@ -117,7 +117,7 @@
               }
             </div>
           } @else {
-            <div class="unidad_saliente p-2 rounded-lg border border-dashed border-surface-200 dark:border-surface-800 text-surface-400 text-xs italic bg-surface-50/40 text-center w-full max-w-[200px]">
+            <div class="unidad_saliente_sin_proyectos p-2 rounded-lg border border-dashed border-surface-200 dark:border-surface-800 text-surface-400 text-xs italic bg-surface-50/40 text-center w-full max-w-[200px]">
               Fin de trayecto / Sin despachos
             </div>
           }

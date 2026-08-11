@@ -20,14 +20,10 @@ export class NominaService {
     this.url = global.urlApi;
   }
 
-  catalogo_reportes_nomina(): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_nomina_reportes',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+  catalogo_reportes_nomina(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
+    let data = {"periodo": filtro,"periodo_inicio": periodo_inicio,"periodo_fin": periodo_fin};
+    return this.httpcliente.post(this.url+'valor_humano_nomina_reportes',data)
+    .pipe(catchError(this.handlerError));
   }
 
   nominaEfectivoSeguimientoOrdenPago(token_nominas_periodos:any,nomina_efectivo_ord_pago_token:any): Observable<any>{
@@ -142,9 +138,7 @@ export class NominaService {
   }
 
   registra_reporte_nomina(numero_de_nomina:any,fecha_contabilizacion:any,nomina_observacion:any,nomina_reportada:any,nomina_en_especie:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "numero_de_nomina":numero_de_nomina,
       //"registro_patronal":registro_patronal,
       //"nomina_periodicidad":nomina_periodicidad,
@@ -155,10 +149,8 @@ export class NominaService {
       "nomina_observacion":nomina_observacion,
       "nomina_reportada":nomina_reportada,
       "nomina_en_especie":nomina_en_especie
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_nomina_genera_registro',parametros, {headers: headers}).pipe(
+    };
+    return this.httpcliente.post(this.url+'valor_humano_nomina_genera_registro',data).pipe(
       catchError(this.handlerError)
     );
   }
