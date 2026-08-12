@@ -103,9 +103,6 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   transito_puntos_productos: any = [];
   expandRowsProductos: { [s: string]: boolean } = {};
 
-  listado_original_articulos: any = [];
-  listado_articulos_procesos: any = [];
-
   public compra_fecha_tentativa_salida:string = '';
   //direcciones
   public direccionOrigenSalida: string = '';
@@ -125,6 +122,13 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     { clave: 'GIAI', valor: 'Activo Fijo (GIAI)' }
   ];
 
+  public tipo_lugar_transbordo: any = [
+    { clave: 'first_mile', valor: 'Bodega Principal / Proveedor.' },
+    { clave: 'sorting_center/cross_dock', valor: 'Hub de Transbordo Intermedio (Middle Mile).' },
+    { clave: 'last_mile_hub/estacion_reparto', valor: 'Hub de Última Milla (Last Mile).' },
+    { clave: 'cliente_final', valor: 'Domicilio del cliente.' }
+  ];
+
   CountryISO = CountryISO.Mexico;
   preferredCountries: CountryISO[] = [CountryISO.Mexico, CountryISO.UnitedStates];
   phoneForm: { [key: number]: FormGroup } = {};
@@ -132,21 +136,19 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   listaTransportes: any = [{ 
     tipo_transporte: 'terrestre',
     operador_nombre: '',
-    salida_destino: '',
     tentativa_llegada_destino: '',
     operador_telefono: '',
     identificador_principal: '', // Placas / Contenedor / Guía
     identificador_secundario: '',                        // Remolque / Booking / Vuelo
     permiso_autorizacion: '',
-    direccion_origen: this.direccionOrigenSalida,
-    direccion_destino_especifica: this.direccionDestinoMisAlmacenes,
+    direccion_origen: '',
+    direccion_destino_especifica: '',
     destino_es_entrega_final: false,
     //data para xml
     carta_porte_relacionada: '',
     dataCFDIComplemento_carta_porte_obj: [],
-    articulos: [],
-    articulos_seleccionados: [],
-    paquetes_nuevos: []
+    paquetes_por_unidad: [],
+    articulos_por_unidad: [],
   }];
   
   listaTiposEmpaque = [
@@ -180,7 +182,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     this.phoneForm[0] = this.fb.group({
       telefono: ['', [Validators.required]]
     });
-    this.logisticBuyModel = new logisticaCompraModelo('','','','','',this.listaTransportes);
+    this.logisticBuyModel = new logisticaCompraModelo('','','','','',[]);
   }
 
   @Input() set seguimiento_token(value: string) {
@@ -223,21 +225,6 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
         if (response.status == 'success') {
           this.transito_detalle = response.logisticaTransito;
           this.transito_puntos = response.puntosRegistrados;
-          //this.transito_unidades.push(response.unidadesRegistradas);
-          //this.transito_unidades.push(response.unidadesRegistradas);
-          if (this.transito_puntos.length === 1 && this.logisticBuyModel.transportes && this.logisticBuyModel.transportes[0]) {
-            this.transito_puntos.forEach((uni:any) => {
-              this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(uni.articulos));
-              this.listado_articulos_procesos = uni.articulos;
-  
-              // Opcional: Si quieres que al arrancar inicien vacíos los campos SKU y GS1 de la unidad 1:
-              this.logisticBuyModel.transportes[0].articulos.forEach((art: any) => {
-                art.new_sku = '';
-                art.new_tipo_llave_gs1 = '';
-                art.new_codigo_gs1 = '';
-              });
-            });
-          }
           this.cd.detectChanges();
         }
       }
@@ -261,16 +248,12 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
       lUbi.articulos.forEach((prod:any) => {
         this.transito_puntos_productos.push(prod);
       });
-      //lUbi.forEach((uni_sel:any) => {
-      //  console.log(uni_sel);
-      //  console.log(uni_sel.articulos);
-      //});
       this.view_form_inicio_logistica = true;
     } else {
       lUbi.punto_seleccionado = false; 
     }    
-    this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(this.transito_puntos_productos));
-    this.logisticBuyModel.transportes[0].direccion_origen = this.direccionOrigenSalida;
+    //this.logisticBuyModel.transportes[0].articulos = JSON.parse(JSON.stringify(this.transito_puntos_productos));
+    //this.logisticBuyModel.transportes[0].direccion_origen = this.direccionOrigenSalida;
   }
 
   permitePaqueteAnadir(): boolean {
@@ -278,11 +261,6 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
     if (!this.transito_puntos_productos || this.transito_puntos_productos.length === 0) {
       return false;
     }
-  
-    // 2. Si aún no hay pa_quetes creados, permitimos crear el primero sin problemas
-    //if (!this.listado_nuevos_paquetes_para_envio || this.listado_nuevos_paquetes_para_envio.length === 0) {
-    //  return true;
-    //}
 
     const OKTrackingNumber = this.new_tracking_number != '' && this.validator.filtroAlfaNumerico(this.new_tracking_number); 
     const OKTipoEmpaque = this.new_tipo_empaque != '' && this.validator.filtroAlfaNumerico(this.new_tipo_empaque); 
@@ -313,15 +291,6 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   // Limpia los pa_quetes si el operador desactiva el switch de re-empaque manual
   onToggleReempaqueManual() {
     this.habilita_paquetes_add = !this.habilita_paquetes_add ? true : false;
-    //if (!this.permiteRegistroPaquetes()) {
-    //  this.listado_nuevos_paquetes_para_envio = [];
-    //  this.recalcularTopesDisponibles();
-    //} else {
-    //  // Si activa el switch y la lista está vacía, le sugerimos el primer paquete
-    //  if (!this.listado_nuevos_paquetes_para_envio || this.listado_nuevos_paquetes_para_envio.length === 0) {
-    //    this.agregarPaqueteAUnidad();
-    //  }
-    //}
   }
   
   // 🎯 Evalúa si se permite/exige el registro de nuevos pa_quetes en el transbordo
@@ -384,22 +353,13 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
 
     // Mapeamos los artículos seleccionados en la tabla superior
     const articulosBulto = this.transito_puntos_productos.filter((article:any) => article.cantidad_transitar > 0);
-    //.map((art: any) => {
-    //  return {
-    //    token_detcompra: art.token_detcompra,
-    //    articulo_name: art.articulo_name,
-    //    cantidad_transitar: art.cantidad_transitar, // Inicia en 0 para que el usuario escriba
-    //    unidad_medida: art.unidad_medida,
-    //    error_exceso: false,
-    //    max_permitido: 0
-    //  };
-    //});
   
     // ⚠️ Corrección de typo: 'length' en lugar de 'lenght'
     const num_paquete = this.listado_nuevos_paquetes_para_envio.length; 
   
     this.listado_nuevos_paquetes_para_envio.push({
       id_paquete: num_paquete + 1,
+      seleccionado_visible: true,
       tracking_number: this.new_tracking_number,
       tipo_empaque: this.new_tipo_empaque,
       peso_kg: this.new_peso_kg,
@@ -463,18 +423,416 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
   
     return totalSalir > 0 && totalSalir < totalLlego;
   }
-
-  estableceDestinoComoEntregaFinal(transporte:any): void {
-    if (!transporte.destino_es_entrega_final) {
-      transporte.destino_es_entrega_final = true;
-    } else {
-      transporte.destino_es_entrega_final = false;
-    }
-  }
   
   removerPaquete(index: number) {
     this.listado_nuevos_paquetes_para_envio.splice(index, 1);
     this.recalcularTopesDisponibles();
+  }
+
+  //direcciones
+  get permiteDestinoAnadir():Boolean {
+    const articulosIndependientes = this.transito_puntos_productos.filter((art:any) => art.cantidad_pendiente_transito > 0);
+    
+    if (!this.habilita_paquetes_add) {
+      let tienePaquetes = this.listado_paquetes_recibidos && this.listado_paquetes_recibidos.length > 0;
+      let paquetesCompletosOk = tienePaquetes && this.listado_paquetes_recibidos.every((paq: any) => {
+        let completosPaqArticlesOk = paq.articulosPaquete.every((paq_art: any) => {
+          const OKCantPend = paq_art.cantidad_empaquetada &&  paq_art.cantidad_empaquetada > 0;
+          return OKCantPend;
+        });
+  
+        const OKCantPend = paq.token_paquete && paq.tracking_number && paq.tracking_number != '' && paq.tipo_empaque && paq.tipo_empaque != '' && 
+          paq.peso_kg && paq.peso_kg != '' && paq.articulosPaquete && paq.articulosPaquete.length > 0 && completosPaqArticlesOk;
+        return OKCantPend; 
+      }); //cantidad_transitar
+      return articulosIndependientes.length > 0 && paquetesCompletosOk ? true : false; 
+    } else {
+      let tienePaquetes = this.listado_nuevos_paquetes_para_envio && this.listado_nuevos_paquetes_para_envio.length > 0;
+      let paquetesCompletosOk = tienePaquetes && this.listado_nuevos_paquetes_para_envio.every((paq: any) => {
+        let completosPaqArticlesOk = paq.articulos.every((paq_art: any) => {
+          const OKCantPend = paq_art.cantidad_transitar &&  paq_art.cantidad_transitar > 0;
+          return OKCantPend;
+        });
+  
+        const OKCantPend = paq.id_paquete && paq.tracking_number && paq.tracking_number != '' && paq.tipo_empaque && paq.tipo_empaque != '' && 
+          paq.peso_kg && paq.peso_kg != '' && paq.articulos && paq.articulos.length > 0 && completosPaqArticlesOk;
+        return OKCantPend; 
+      }); //cantidad_transitar
+      return articulosIndependientes.length > 0 && paquetesCompletosOk ? true : false; 
+    }
+  }
+
+  //unidades
+  get permiteTransporteAnadir():Boolean {
+    const articulosIndependientes = this.transito_puntos_productos.filter((art:any) => art.cantidad_pendiente_transito > 0);
+    
+    if (!this.habilita_paquetes_add) {
+      let tienePaquetes = this.listado_paquetes_recibidos && this.listado_paquetes_recibidos.length > 0;
+      let paquetesCompletosOk = tienePaquetes && this.listado_paquetes_recibidos.every((paq: any) => {
+        let completosPaqArticlesOk = paq.articulosPaquete.every((paq_art: any) => {
+          const OKCantPend = paq_art.cantidad_empaquetada &&  paq_art.cantidad_empaquetada > 0;
+          return OKCantPend;
+        });
+  
+        const OKCantPend = paq.token_paquete && paq.tracking_number && paq.tracking_number != '' && paq.tipo_empaque && paq.tipo_empaque != '' && 
+          paq.peso_kg && paq.peso_kg != '' && paq.articulosPaquete && paq.articulosPaquete.length > 0 && completosPaqArticlesOk;
+        return OKCantPend; 
+      }); //cantidad_transitar
+      return articulosIndependientes.length > 0 && paquetesCompletosOk ? true : false; 
+    } else {
+      let tienePaquetes = this.listado_nuevos_paquetes_para_envio && this.listado_nuevos_paquetes_para_envio.length > 0;
+      let paquetesCompletosOk = tienePaquetes && this.listado_nuevos_paquetes_para_envio.every((paq: any) => {
+        let completosPaqArticlesOk = paq.articulos.every((paq_art: any) => {
+          const OKCantPend = paq_art.cantidad_transitar &&  paq_art.cantidad_transitar > 0;
+          return OKCantPend;
+        });
+  
+        const OKCantPend = paq.id_paquete && paq.tracking_number && paq.tracking_number != '' && paq.tipo_empaque && paq.tipo_empaque != '' && 
+          paq.peso_kg && paq.peso_kg != '' && paq.articulos && paq.articulos.length > 0 && completosPaqArticlesOk;
+        return OKCantPend; 
+      }); //cantidad_transitar
+      return articulosIndependientes.length > 0 && paquetesCompletosOk ? true : false; 
+    }
+  }
+
+  public anadirTransporte(): void {
+    const articulosIndependientes = JSON.parse(JSON.stringify( this.transito_puntos_productos.filter((art:any) => art.cantidad_pendiente_transito > 0) ));
+    if (articulosIndependientes.length > 0) {
+      articulosIndependientes.forEach((art: any) => {
+        art.new_sku = '';
+        art.new_tipo_llave_gs1 = '';
+        art.new_codigo_gs1 = '';
+      });
+      
+      const nuevoTransporte = { 
+        tipo_transporte: 'terrestre',
+        operador_nombre: '',
+        salida_destino: '',
+        tentativa_llegada_destino: '',
+        operador_telefono: '',
+        identificador_principal: '', // Placas / Contenedor / Guía
+        identificador_secundario: '',                        // Remolque / Booking / Vuelo
+        permiso_autorizacion: '',
+        direccion_origen: this.direccionOrigenSalida,
+        direccion_destino_especifica: this.direccionDestinoMisAlmacenes,
+        destino_es_entrega_final: false,
+        //data para xml
+        carta_porte_relacionada: '',
+        dataCFDIComplemento_carta_porte_obj: [],
+        paquetes_por_unidad: [],
+        articulos_por_unidad: [],
+      };
+      this.logisticBuyModel.transportes.push(nuevoTransporte);//this.listaTransportes
+      const nuevoIdx = this.logisticBuyModel.transportes.length - 1;
+      this.phoneForm[nuevoIdx] = this.fb.group({
+        telefono: ['', [Validators.required]]
+      });
+    } else {
+      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: "No puedes agregar más unidades ya que no tienes artículos para agregar (revisa las cantidades asignadas)" });
+    }
+  }
+
+  public removerTransporte(index: number): void {
+    if (this.logisticBuyModel.transportes.length > 1) {
+      this.logisticBuyModel.transportes.splice(index, 1);// removeAt(index)
+    }
+  }
+
+  select_tipo_transporte(clave: any,transporte:any,idx:any) {
+    var medioDeTransporte = document.getElementById("medioDeTransporte_"+idx);
+    let option = this.listaTipoTransporte.find((row: any) => clave != '' && row.clave === clave);
+    const validacion = clave != "" && this.validator.filtroAlfaNumerico(clave) && typeof option !== 'undefined';
+    transporte.tipo_transporte = validacion ? option.clave : '';
+    validacion ? this.validator.correctoSelectBrowser(medioDeTransporte) : this.validator.errorSelectBrowser(medioDeTransporte);
+  }
+
+  salida_nombre_operador(event:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    transporte.operador_nombre = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  probarTextPhone(idx:any){
+    if (this.phoneForm[idx].valid) {
+      console.log(this.phoneForm);
+      //const phone = this.phoneForm.get('telefono')?.value;
+      //console.log(this.phoneForm[idx].value.telefono);
+      const phone = this.phoneForm[idx].value.telefono;
+      //if (phone) {
+      //  console.log('Número internacional:', phone.internationalNumber);
+      //  console.log('Número nacional:', phone.nationalNumber);
+      //  console.log('Código de país:', phone.countryCode);
+      //  console.log('Dial code:', phone.dialCode);
+      //}
+    }
+  }
+
+  keyupTrabContTelefonoNumero(event:any,transporte:any,idx:any){
+    var telefonoDelOperador = document.getElementById("telefonoDelOperador_"+idx);
+    const phone = this.phoneForm[idx].value.telefono;
+    const validacion = this.phoneForm[idx].valid && phone.length >= 5 && this.validator.filtroPhone(phone);
+    transporte.operador_telefono = validacion ? phone : '';
+    validacion ? this.validator.correctoTelefonos(telefonoDelOperador) : this.validator.errorTelefonos(telefonoDelOperador);
+  }
+
+  fecha_salida_a_ruta(event:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value);
+    transporte.salida_destino = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  fecha_tentativa_llegada_destino(event:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value);
+    transporte.tentativa_llegada_destino = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  salida_identificador_principal(event:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    transporte.identificador_principal = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  salida_identificador_secundario(event:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    transporte.identificador_secundario = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  salida_permiso_autorizacion(event:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    transporte.permiso_autorizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  salida_direccion_origen(event:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    transporte.direccion_origen = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  salida_direccion_destino_especifica(event:any,transporte:any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    transporte.direccion_destino_especifica = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  select_carta_porte_transporte(carta_porte_id_ccp: any,transporte:any,idx:any) {
+    var cartaPorteTransporte = document.getElementById("cartaPorteTransporte_"+idx);
+    let cPorte = this.listaCFDICartaPorteUUID.find((row: any) => row.cfdi_comprobante_registrado_carta_porte_id_ccp === carta_porte_id_ccp);
+    const validacion = carta_porte_id_ccp != "" && this.validator.filtroAlfaNumerico(carta_porte_id_ccp) && typeof cPorte !== 'undefined';
+    
+    if (validacion) {
+      this.logisticaService.logisticaCompraObtenerCartaPorte(cPorte.cfdi_comprobante_registrado_tipo,cPorte.cfdi_comprobante_registrado_uuid,cPorte.cfdi_comprobante_registrado_carta_porte_id_ccp).subscribe(
+        response => {
+          if (response.status == 'success') {
+            transporte.carta_porte_relacionada = validacion ? cPorte.cfdi_comprobante_registrado_carta_porte_id_ccp : '';
+            transporte.dataCFDIComplemento_carta_porte_obj = response.carta_porte;
+            console.log(transporte.dataCFDIComplemento_carta_porte_obj);
+          }
+        }
+      );
+    }
+    validacion ? this.validator.correctoSelectBrowser(cartaPorteTransporte) : this.validator.errorSelectBrowser(cartaPorteTransporte);
+  }
+
+  keepOrder = (a: any, b: any): number => {
+    return 0;
+  }
+
+  formatLabel(key: string): string {
+    return key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+  }
+
+  verATIDVehConcepto(atidveh:any,transporte:any) {
+    transporte.ver_atidveh = transporte.ver_atidveh === atidveh ? null : atidveh;
+    transporte.ver_seguros = null;
+    transporte.ver_remolques = null;
+  }
+
+  verSegurosTranspConcepto(seguros:any,transporte:any) {
+    transporte.ver_atidveh = null;
+    transporte.ver_seguros = transporte.ver_seguros === seguros ? null : seguros;
+    transporte.ver_remolques = null;
+  }
+
+  verRemolquesTranspConcepto(remolques:any,transporte:any) {
+    transporte.ver_atidveh = null;
+    transporte.ver_seguros = null;
+    transporte.ver_remolques = transporte.ver_remolques === remolques ? null : remolques;
+  }
+
+  verTranspMarContenedorM(contenedor:any,transporte:any) {
+    transporte.ver_contenedor_m = transporte.ver_contenedor_m === contenedor ? null : contenedor;
+  }
+
+  verTranspFerroDerechosDePaso(DerechosDePaso:any,transporte:any) {
+    transporte.ver_derechos_de_paso = transporte.ver_derechos_de_paso === DerechosDePaso ? null : DerechosDePaso;
+  }
+
+  verTranspFerroCarro(Carro:any,transporte:any) {
+    transporte.ver_carro = transporte.ver_carro === Carro ? null : Carro;
+  }
+
+  verTranspCarroConten(Contenedor:any,ferroviario:any) {
+    ferroviario.ver_contenedor = ferroviario.ver_contenedor === Contenedor ? null : Contenedor;
+  }
+
+  paquetes_para_envio_enabled() {
+    if (!this.habilita_paquetes_add) {
+      return this.listado_paquetes_recibidos.filter((paq:any) => paq.seleccionado_visible === true); 
+    } else {
+      return this.listado_nuevos_paquetes_para_envio.filter((paq:any) => paq.seleccionado_visible === true);
+    }
+  }
+
+  paquetesDisponiblesParaUnidad(transporteActual: any): any[] {
+    if (!this.habilita_paquetes_add) {
+      if (!this.listado_paquetes_recibidos) return [];
+    } else {
+      if (!this.listado_nuevos_paquetes_para_envio) return [];
+    }
+  
+    // 1. Recolectamos las IDs de paquetes ocupados en TODAS las unidades EXCEPTO la actual
+    const idsOcupadosOtrasUnidades = new Set<number>();
+  
+    (this.logisticBuyModel?.transportes || []).forEach((t: any) => {
+      // Si es otra unidad diferente a la que está evaluando el dropdown
+      if (t !== transporteActual && t.paquetes_por_unidad) {
+        t.paquetes_por_unidad.forEach((p: any) => {
+          if (p?.id_paquete) {
+            idsOcupadosOtrasUnidades.add(p.id_paquete);
+          }
+        });
+      }
+    });
+  
+    // 2. Filtramos la lista global
+    if (!this.habilita_paquetes_add) {
+      return this.listado_paquetes_recibidos.filter((paqueteGlobal: any) => {
+        return !idsOcupadosOtrasUnidades.has(paqueteGlobal.id_paquete);
+      });
+    } else {
+      return this.listado_nuevos_paquetes_para_envio.filter((paqueteGlobal: any) => {
+        return !idsOcupadosOtrasUnidades.has(paqueteGlobal.id_paquete);
+      });
+    }
+  }
+
+  descargarInfoPaquetesSeleccionados(transporte: any, paquetesSeleccionados: any[],index:any) {
+    transporte.paquetes_por_unidad = paquetesSeleccionados || [];
+    var paquete_por_unidad = document.getElementById('paquete_por_unidad_'+index);
+    if (transporte.paquetes_por_unidad.length > 0) {
+      this.validator.correctoSelectBrowser(paquete_por_unidad);
+    } else {
+      this.validator.errorSelectBrowser(paquete_por_unidad);
+    }
+
+    this.actualizarArticulosProUnidad(transporte);
+  }
+
+  actualizarArticulosProUnidad(transporte:any){
+    const mapaArticulos = new Map<string,any>();
+    (transporte.paquetes_por_unidad || []).forEach((paquete: any) => {
+      console.log(paquete);
+      if (!this.habilita_paquetes_add) {
+        (paquete.articulosPaquete || []).forEach((artPkg: any) => {
+          const clave = artPkg.token_detcompra;
+          const cantidad_paq_tr = Number(artPkg.cantidad_empaquetada) || 0;
+          if (mapaArticulos.has(clave)) {
+            const artExistente = mapaArticulos.get(clave);
+            artExistente.cantidad_total_asignada += cantidad_paq_tr;
+          } else {
+            mapaArticulos.set(clave,{
+              token_compras: artPkg.compra_relacionada_token,
+              folio_compra: artPkg.compra_relacionada_folio,
+              token_detcompra: artPkg.token_detcompra,
+              token_cat_productos: artPkg.token_cat_productos,
+              concepto_cfdi: artPkg.concepto_cfdi,
+              articulo_folio: artPkg.articulo_folio,
+              articulo_nombre: artPkg.articulo_name,
+              moneda_detalle_compra: artPkg.moneda_detalle_compra,
+              tipo_de_cambio_detalle_compra: artPkg.tipo_de_cambio_detalle_compra,
+              precio_unitario: artPkg.precio_unitario,
+              cantidad_comprada: artPkg.cantidad_empaquetada,
+              cantidad_pendiente_transito: artPkg.cantidad_empaquetada,
+              cantidad_total_asignada: cantidad_paq_tr,
+              unidad_medida: artPkg.unidad_medida,
+              descuento: artPkg.descuento,
+              retenciones_total: artPkg.retenciones_total,
+              traslados_total: artPkg.traslados_total,
+              destino: artPkg.destino,
+              efecto_fiscal: artPkg.efecto_fiscal,
+              serie: artPkg.serie,
+              lote: artPkg.lote,
+              pedimento_aduanal: artPkg.pedimento_aduanal,
+              reg_sku: artPkg.reg_sku,
+              new_sku: artPkg.new_sku,
+              reg_tipo_llave_gs1: artPkg.reg_tipo_llave_gs1,
+              reg_codigo_gs1: artPkg.reg_codigo_gs1,
+              new_tipo_llave_gs1: artPkg.new_tipo_llave_gs1,
+              new_codigo_gs1: artPkg.new_codigo_gs1,
+              recepcion_estab: artPkg.recepcion_estab,
+              direccion_completa: artPkg.direccion_completa,
+              direccion_de_entrega: artPkg.direccion_de_entrega
+            });
+          }
+        });
+      } else {
+        (paquete.articulos || []).forEach((artPkg: any) => {
+          const clave = artPkg.token_detcompra;
+          const cantidad_paq_tr = Number(artPkg.cantidad_transitar) || 0;
+          if (mapaArticulos.has(clave)) {
+            const artExistente = mapaArticulos.get(clave);
+            artExistente.cantidad_total_asignada += cantidad_paq_tr;
+          } else {
+            mapaArticulos.set(clave,{
+              token_compras: artPkg.token_compras,
+              folio_compra: artPkg.folio_compra,
+              token_detcompra: artPkg.token_detcompra,
+              token_cat_productos: artPkg.token_cat_productos,
+              concepto_cfdi: artPkg.concepto_cfdi,
+              articulo_folio: artPkg.articulo_folio,
+              articulo_nombre: artPkg.articulo_name,
+              moneda_detalle_compra: artPkg.moneda_detalle_compra,
+              tipo_de_cambio_detalle_compra: artPkg.tipo_de_cambio_detalle_compra,
+              precio_unitario: artPkg.precio_unitario,
+              cantidad_comprada: artPkg.cantidad_comprada,
+              cantidad_pendiente_transito: artPkg.cantidad_pendiente_transito,
+              cantidad_total_asignada: cantidad_paq_tr,
+              unidad_medida: artPkg.unidad_medida,
+              descuento: artPkg.descuento,
+              retenciones_total: artPkg.retenciones_total,
+              traslados_total: artPkg.traslados_total,
+              destino: artPkg.destino,
+              efecto_fiscal: artPkg.efecto_fiscal,
+              serie: artPkg.serie,
+              lote: artPkg.lote,
+              pedimento_aduanal: artPkg.pedimento_aduanal,
+              reg_sku: artPkg.reg_sku,
+              new_sku: artPkg.new_sku,
+              reg_tipo_llave_gs1: artPkg.reg_tipo_llave_gs1,
+              reg_codigo_gs1: artPkg.reg_codigo_gs1,
+              new_tipo_llave_gs1: artPkg.new_tipo_llave_gs1,
+              new_codigo_gs1: artPkg.new_codigo_gs1,
+              recepcion_estab: artPkg.recepcion_estab,
+              direccion_completa: artPkg.direccion_completa,
+              direccion_de_entrega: artPkg.direccion_de_entrega
+            });
+  
+          }
+        });
+      }
+    });
+
+    transporte.articulos_por_unidad = Array.from(mapaArticulos.values());
+    console.log(transporte.articulos_por_unidad);
+  }
+
+  especificaciones_transporte(event:any): void {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    this.logisticBuyModel.observaciones = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   get validaFormInicioTransitoCompra():boolean{
