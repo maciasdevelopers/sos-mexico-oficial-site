@@ -624,7 +624,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
         direccion_destino_abreviada: this.logisticBuyModel.hub_nombre,
         direccion_destino_tipo: this.logisticBuyModel.hub_tipo_nodo,
         direccion_destino_especifica: this.logisticBuyModel.hub_direccion_completa,
-        destino_es_entrega_final: this.logisticBuyModel.hub_ultima_milla,
+        destino_es_entrega_final: this.tipo_punto_transbordo === 'last_mile_hub/estacion_reparto' ? true : false,//this.logisticBuyModel.hub_ultima_milla,
         //data para xml
         carta_porte_relacionada: '',
         dataCFDIComplemento_carta_porte_obj: [],
