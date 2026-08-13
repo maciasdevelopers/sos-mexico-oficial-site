@@ -98,6 +98,13 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
   //public dataCFDI_complemento_UUID: string = '';
   //public dataCFDI_complemento_SelloCFD: string = '';
 
+  public nomina_window_cancelacion:boolean = false;
+  public viewNewCancelacionForm:boolean = false;
+  public cancelacion_nomina_token: string = "";
+  public cancelacion_nomina_folio: string = "";
+  public cancelacion_fecha_contabilizacion: string = "";
+  public cancelacion_observaciones: string = "";
+
   constructor(
     private translate: TranslateService,
     private validator: ValidatorServService,
@@ -816,6 +823,84 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
           error => {
             console.log(error);
           }
+        );
+      }
+    });
+  }
+
+  nomina_solicitar_cancelacion(nomina: any) {
+    this.nomina_window_cancelacion = true;
+    this.cancelacion_nomina_token = nomina.token_nominas_periodos;
+    this.cancelacion_nomina_folio = nomina.folio_interior;
+    this.limpia_form_cancelacion();
+  }
+
+  limpia_form_cancelacion() {
+    this.viewNewCancelacionForm = true;
+    this.cancelacion_fecha_contabilizacion = "";
+    this.cancelacion_observaciones = "";
+  }
+
+  cancel_fecha_contabilizacion(event:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
+    this.cancelacion_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(this.cancelacion_fecha_contabilizacion);
+  }
+
+  keyupObservacionCancelacion(event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    this.cancelacion_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaRegistroCancelacionNomina():Boolean{
+    const OKFechaCont = this.cancelacion_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_fecha_contabilizacion);
+    const OKObservaciones = this.cancelacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_observaciones);
+    return this.cancelacion_nomina_token != '' && OKFechaCont && OKObservaciones;
+  }
+  
+  nomina_enviar_solicitud_cancelacion(form: { reset: () => void; }):void{
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.viewNewCancelacionForm = false;
+        this.nominaServ.nominaSolicitarCancelacion(this.cancelacion_nomina_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position:'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              });
+              form.reset();
+              this.nomina_window_cancelacion = false;
+              this.limpia_form_cancelacion();
+              this.listando_reportes_de_nomina();
+              this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => { console.log(error); }
         );
       }
     });

@@ -68,6 +68,13 @@ export class NominaService {
     .pipe(catchError(this.handlerError));
   }
 
+  nominaSolicitarCancelacion(nomina:any,contabilizacion:any,observaciones:any):Observable<any>{
+    let data = {"nomina":nomina,"solicitud_fecha_contabilizacion":contabilizacion,"solicitud_observaciones":observaciones};
+    console.log(data);
+    return this.httpcliente.post(this.url+'valor_humano_nomina_solicitar_cancelacion',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   valorHumanoNominaEliminar(token_nominas_periodos:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_nominas_periodos":token_nominas_periodos});

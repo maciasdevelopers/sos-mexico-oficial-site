@@ -96,6 +96,12 @@
                       <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago (Especie)</th>
                       <th rowspan="2">{{'observ' | translate}}</th>
                       <th rowspan="2" class="ultimo"></th>
+                      
+                      <!--cancelacion cancel_buy-->
+                      <th rowspan="2" class="ultimo"></th>
+                      <th rowspan="2" pSortableColumn="nomina_cancel_fecha_cont">fecha de cancelaci&oacute;n&nbsp;<p-sortIcon field="nomina_cancel_fecha_cont" /></th>
+                      <th rowspan="2" pSortableColumn="nomina_cancel_user">cancela&nbsp;<p-sortIcon field="nomina_cancel_user" /></th>
+                      <th rowspan="2" pSortableColumn="nomina_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="nomina_cancel_comentarios" /></th>
                       <th rowspan="2" class="ultimo"></th>
                     </tr>
                     <tr>
@@ -149,6 +155,20 @@
                           <i class="fa-solid fa-folder-open"></i>&nbsp;desglosar n&oacute;mina
                         </a>
                       </td>
+                      <td class="ultimo">
+                        @if (nom.nomina_cancel) {
+                          <a class="btn btn_extend bg-gray-700" disabled aria-disabled="true">
+                            <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Orden de pago cancelada
+                          </a>
+                        } @else {
+                          <a class="btn btn_extend text-bg-danger rounded-3" (click)="nomina_solicitar_cancelacion(nom);">
+                            <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
+                          </a>
+                        }
+                      </td>
+                      <td>{{nom.nomina_cancel_fecha_cont}}</td>
+                      <td>{{nom.nomina_cancel_user}}</td>
+                      <td>{{nom.nomina_cancel_comentarios}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-danger rounded-3"
                           [ngClass]="nom.vinculacion_a_pagos ? 'disabled' : ''"
@@ -746,4 +766,25 @@
       <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
     </a>
   </div>
+</p-dialog>
+
+<p-dialog header="Cancelaci&oacute;n de n&oacute;mina {{cancelacion_nomina_folio}}" class="window_cancelacion" [(visible)]="nomina_window_cancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (viewNewCancelacionForm) {
+    <form class="formCancelNomina" #formCancelNomina="ngForm" name="formCancelNomina" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelacionNomina && nomina_enviar_solicitud_cancelacion(formCancelNomina);">
+      <div class="col-12 input-group">
+        <label class="activeInput" for="cancelPayFechaCont">{{'fecha_cont' | translate}}</label>
+        <input id="cancelPayFechaCont" name="cancelPayFechaCont" type="date" (change)="cancel_fecha_contabilizacion($event.target);">
+      </div>
+      <div class="col-12 input-group" style="margin-bottom: 10px!important;">
+        <label class="activeInput" for="cancelPayObservaciones">{{'observ' | translate}}</label>
+        <textarea id="cancelPayObservaciones" name="cancelPayObservaciones" class="validate" (keyup)="keyupObservacionCancelacion($event.target);"></textarea>
+      </div>
+      <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegistroCancelacionNomina ? 'disabled' : ''" 
+          [attr.disabled]="!validaRegistroCancelacionNomina ? true : null" [attr.aria-disabled]="!validaRegistroCancelacionNomina ? true : null">
+          <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+        </button>
+      </div>
+    </form>
+  }
 </p-dialog>
