@@ -151,7 +151,7 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
     private cfdiServ: CFDIService,
     private fb: FormBuilder
   ) {
-    this.logisticBuyModel = new logisticaCompraModelo('','','','','',[]);//this.listaTransportes
+    this.logisticBuyModel = new logisticaCompraModelo('','','','','','',false,[],'');//this.listaTransportes
     this.phoneForm[0] = this.fb.group({
       telefono: ['', [Validators.required]]
     });
@@ -1036,7 +1036,7 @@ export class LogisticaIniciarRutaComponent implements OnInit, OnDestroy{
               this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response });
               this.view_form_inicio_logistica = true; // Cerramos o limpiamos el modal/formulario
               form.reset();
-              this.logisticBuyModel = new logisticaCompraModelo('','','','','',this.listaTransportes);
+              this.logisticBuyModel = new logisticaCompraModelo('','','','','','',false,[],'');//new logisticaCompraModelo('','','','','',this.listaTransportes);
               this.relInterna.mensajeLogisticaRegistro("ruta_iniciada");
             } else {
               this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: translate_response });

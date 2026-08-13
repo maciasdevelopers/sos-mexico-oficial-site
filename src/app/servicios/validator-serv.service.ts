@@ -91,6 +91,15 @@ export class ValidatorServService {
     }
   }
 
+  filtroHubLogistica(valor:any){
+    if (/^[-_'"0-9A-Za-zƒŠŒŽšœžŸÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèé êëìíîïðñòóôõöøùúûüýþÿ.,;:()/#%&$¡!¨*]*$/.test(valor) &&
+      !(valor.includes('  ') || valor.includes('   ') || valor.includes('    ') || valor.includes('    '))) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   filtroAlfaSimbolos(valor:any){
     if (/^[-'"0-9A-Za-zƒŠŒŽšœžŸÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèé êëìíîïðñòóôõöøùúûüýþÿ.,;:()/#%&$¡_!¨*]*$/.test(valor) &&
       !(valor.includes('  ') || valor.includes('   ') || valor.includes('    ') || valor.includes('    '))) {

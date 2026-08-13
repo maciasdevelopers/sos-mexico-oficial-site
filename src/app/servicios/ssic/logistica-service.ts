@@ -164,7 +164,6 @@ export class LogisticaService {
     const transportesLimpios = logisticBuyModel.transportes?.map(({ articulos, ...resto }:any) => resto) || [];
     let data = {
       "compras_vinculadas":compras_vinculadas,
-      "compra_relacionada_token": logisticBuyModel.compra_relacionada_token,
       "estado_alcanzado": logisticBuyModel.estado_alcanzado,
       "fecha_real_salida": logisticBuyModel.fecha_real_salida,
       "tentativaLlegadaLugarDestino": logisticBuyModel.tentativaLlegadaLugarDestino,
@@ -175,7 +174,6 @@ export class LogisticaService {
     console.log(data);
 
     const formLogistica = new FormData();
-    formLogistica.append("compra_relacionada_token", logisticBuyModel.compra_relacionada_token);
 
     if (compras_vinculadas) {
       //compras_vinculadas.forEach((buy:any, cv:any) => {
@@ -197,11 +195,26 @@ export class LogisticaService {
     .pipe(catchError(this.handlerError));
   }
 
-  logisticaCompraContinuarRuta(logistica_seguimiento_token:string,punto_seleccionado:string,logisticBuyModel:logisticaCompraModelo,transito_anexos:any): Observable<any> {
+  logisticaCompraContinuarRuta(
+    logistica_seguimiento_token:string,
+    punto_seleccionado:string,
+    tipo_punto_transbordo:string,
+    habilita_paquetes_add:boolean,
+    listado_paquetes_recibidos:any,
+    logisticBuyModel:logisticaCompraModelo,
+    transito_anexos:any
+  ): Observable<any> {
     const transportesLimpios = logisticBuyModel.transportes?.map(({ articulos, ...resto }:any) => resto) || [];
     let data = {
       "logistica_seguimiento_token":logistica_seguimiento_token,
       "punto_seleccionado":punto_seleccionado,
+      "tipo_punto_transbordo":tipo_punto_transbordo,
+      "habilita_paquetes_add":habilita_paquetes_add,
+      "listado_paquetes_recibidos":listado_paquetes_recibidos,
+      "hub_nombre":logisticBuyModel.hub_nombre,
+      "hub_tipo_nodo":logisticBuyModel.hub_tipo_nodo,
+      "hub_direccion_completa":logisticBuyModel.hub_direccion_completa,
+      "hub_ultima_milla":logisticBuyModel.hub_ultima_milla,
       "transportes": JSON.stringify(transportesLimpios),
       "observaciones": logisticBuyModel.observaciones
     }
@@ -210,13 +223,20 @@ export class LogisticaService {
     const formLogistica = new FormData();
     formLogistica.append("logistica_seguimiento_token", logistica_seguimiento_token);
     formLogistica.append("punto_seleccionado", punto_seleccionado);
+    formLogistica.append("tipo_punto_transbordo", tipo_punto_transbordo);
+    formLogistica.append("habilita_paquetes_add", habilita_paquetes_add ? 'true' : 'false');
+    formLogistica.append("listado_paquetes_recibidos", JSON.stringify(listado_paquetes_recibidos));
+    formLogistica.append("hub_nombre", logisticBuyModel.hub_nombre);
+    formLogistica.append("hub_tipo_nodo", logisticBuyModel.hub_tipo_nodo);
+    formLogistica.append("hub_direccion_completa", logisticBuyModel.hub_direccion_completa);
+    formLogistica.append("hub_ultima_milla", logisticBuyModel.hub_ultima_milla ? 'true' : 'false');
     formLogistica.append("transportes", JSON.stringify(transportesLimpios));
     formLogistica.append("observaciones", logisticBuyModel.observaciones);
 
     for (var doc = 0; doc < transito_anexos.length; doc++) {
       formLogistica.append("transito_anexos[]", transito_anexos[doc]);
     }
-    return this._httpClient.post(this.url + '52', formLogistica)
+    return this._httpClient.post(this.url + 'egresos_logistica_compras_continuar_ruta', formLogistica)
     .pipe(catchError(this.handlerError));
   }
 

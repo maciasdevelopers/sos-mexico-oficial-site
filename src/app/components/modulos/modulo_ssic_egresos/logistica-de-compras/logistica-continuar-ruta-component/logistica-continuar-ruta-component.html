@@ -397,20 +397,22 @@
         </span><!-- y Paquetes Físicos-->
       </p-divider>
       
-      <!-- 1. Si la carga VA COMPLETA, le damos la opción opcional del Switch -->
-      <div class="col-12 row align-items-center my-3 p-2 rounded-2" style="background-color: #f8fafc; border: 1px dashed #cbd5e1;">
-        <div class="col-12 col-md-8">
-          <span class="fw-bold text-secondary" style="font-size: 13px;">
-            <i class="fa-solid fa-boxes-packing me-1"></i> ¿Desea re-empaquetar o crear nuevos paquetes para este transbordo?
-          </span>
-          <small class="d-block text-muted" style="font-size: 11px;">La carga viene completa. Si selecciona "No", se conservarán los paquetes generados en la etapa anterior.</small>
+      @if (tipo_punto_transbordo != 'last_mile_hub/estacion_reparto') {
+        <!-- 1. Si la carga VA COMPLETA, le damos la opción opcional del Switch -->
+        <div class="col-12 row align-items-center my-3 p-2 rounded-2" style="background-color: #f8fafc; border: 1px dashed #cbd5e1;">
+          <div class="col-12 col-md-8">
+            <span class="fw-bold text-secondary" style="font-size: 13px;">
+              <i class="fa-solid fa-boxes-packing me-1"></i> ¿Desea re-empaquetar o crear nuevos paquetes para este transbordo?
+            </span>
+            <small class="d-block text-muted" style="font-size: 11px;">La carga viene completa. Si selecciona "No", se conservarán los paquetes generados en la etapa anterior.</small>
+          </div>
+          <div class="col-12 col-md-4 form-check form-switch form-check-reverse switch_primario">
+            <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+            <input class="form-check-input" type="checkbox" id="switchReempaque" [(ngModel)]="requiere_reempaque_manual" [checked]="habilita_paquetes_add" name="switch_reempaque_" (change)="onToggleReempaqueManual()">
+            <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+          </div>
         </div>
-        <div class="col-12 col-md-4 form-check form-switch form-check-reverse switch_primario">
-          <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
-          <input class="form-check-input" type="checkbox" id="switchReempaque" [(ngModel)]="requiere_reempaque_manual" [checked]="habilita_paquetes_add" name="switch_reempaque_" (change)="onToggleReempaqueManual()">
-          <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
-        </div>
-      </div>
+      }
       
       <!-- 2. Si la carga SE FRACCIONÓ, mostramos la alerta de requerimiento obligatorio -->
       @if (detectaFraccionamiento()) {
@@ -495,9 +497,8 @@
         <div class="card-body" style="padding: 10px!important;">
           <!-- Botón Eliminar Paquete -->
           <div class="col-12 row align-items-center">
-            <!-- Número de Rastreo / Código de Barras -->
             <div class="col-12 col-md-4 explain explain_column">
-              <h6 class="title">Tracking / QR paquete</h6>
+              <h6 class="title">Paquetes recibidos</h6>
             </div>
           </div>
     
@@ -605,6 +606,11 @@
             </ng-template>
           </p-table>
           <p-divider/>
+          <div class="col-12 row align-items-center">
+            <div class="col-12 col-md-4 explain explain_column">
+              <h6 class="title">Paquetes nuevos / reempaquetado</h6>
+            </div>
+          </div>
           <p-table #impRetListOne [value]="listado_nuevos_paquetes_para_envio" dataKey="tracking_number" [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" responsiveLayout="stack"
             [globalFilterFields]="['tracking_number','tipo_empaque','peso_kg']" [expandedRowKeys]="expandRowsPaquetes" rowExpandMode="single"[tableStyle]="{ 'width': '100%' }">
             <ng-template #caption>
@@ -626,9 +632,30 @@
             </ng-template>
             <ng-template #body let-lPaq let-i="rowIndex" let-expandUnidad="expanded">
               <tr>
-                <td>{{lPaq.tracking_number}}</td>
-                <td>{{lPaq.tipo_empaque}}</td>
-                <td>{{lPaq.peso_kg}}</td>
+                <td>
+                  @if (tipo_punto_transbordo === 'last_mile_hub/estacion_reparto') {
+                    <input class="validate" type="text" [(ngModel)]="lPaq.tracking_number" name="pkg_tracking_new" required>
+                  } @else {
+                    {{lPaq.tracking_number}}
+                  }
+                </td>
+                <td>
+                  @if (tipo_punto_transbordo === 'last_mile_hub/estacion_reparto') {
+                    <div class="col-12 input-group">
+                      <p-select [options]="listaTiposEmpaque" [(ngModel)]="lPaq.tipo_empaque" name="pkg_tipo_new" optionLabel="label" optionValue="value" class="w-full" appendTo="body">
+                      </p-select>
+                    </div>
+                  } @else {
+                    {{lPaq.tipo_empaque}}
+                  }
+                </td>
+                <td>
+                  @if (tipo_punto_transbordo === 'last_mile_hub/estacion_reparto') {
+                    <input class="validate" type="number" [(ngModel)]="lPaq.peso_kg" name="pkg_peso_new">
+                  } @else {
+                    {{lPaq.peso_kg}}
+                  }
+                </td>
                 <td class="ultimo">
                   <a class="btn btn_extend bg-blue-600" [pRowToggler]="lPaq">
                     <i class="fa-solid" [ngClass]="expandUnidad ? 'fa-angle-up' : 'fa-angle-down'"></i>&nbsp;📋 {{'merchandise_dist_unit' | translate}}
@@ -717,76 +744,58 @@
       </div>
     </div>
     
-    <p-divider align="left" type="dashed">
-      <span class="p-tag p-tag-info">
-        📍 Dirección / Hub de Destino
-      </span>
-    </p-divider>
+    @if (tipo_punto_transbordo != 'last_mile_hub/estacion_reparto') {
+      <p-divider align="left" type="dashed">
+        <span class="p-tag p-tag-info">
+          📍 Dirección / Hub de Destino
+        </span>
+      </p-divider>
 
-    <div class="col-12 card card_main p-3 mb-3">
-      <div class="row align-items-center">
-        <!-- Seleccionar de la lista de Hubs / Nodos guardados -->
-        <div class="col-12 col-md-6 input-group">
-          <label for="hub_destino_select" class="activeInput">
-            <span class="obligatorio">Hub / Centro de Distribución de Destino</span>
-          </label>
-          <p-select 
-            id="hub_destino_select" 
-            [options]="listaHubsDestino" 
-            [(ngModel)]="hub_destino_seleccionado" 
-            name="hub_destino_select" 
-            optionLabel="nombre_hub" 
-            optionValue="id" 
-            [filter]="true" 
-            filterBy="nombre_hub" 
-            [showClear]="true" 
-            placeholder="Seleccione el Hub de destino" 
-            class="w-full" 
-            (onChange)="onSeleccionarHubDestino($event.value)"
-          >
-            <ng-template #selectedItem let-selectedHub>
-              <div class="flex items-center gap-2">
-                <div><strong>{{ selectedHub.nombre_hub }}</strong> - {{ selectedHub.tipo_nodo_desc }}</div>
-              </div>
-            </ng-template>
-            <ng-template let-hub #item>
-              <div class="flex items-center gap-2">
-                <div><strong>{{ hub.nombre_hub }}</strong> <small class="text-muted">({{ hub.tipo_nodo_desc }})</small></div>
-              </div>
-            </ng-template>
-          </p-select>
-        </div>
-
-        <!-- O Captura/Edición Manual de la Dirección del Hub -->
-        <div class="col-12 col-md-6 input-group">
-          <label for="direccion_hub_destino" class="activeInput">
-            <span class="obligatorio">📍 Dirección del Hub de Destino</span>
-          </label>
-          <textarea 
-            id="direccion_hub_destino" 
-            name="direccion_hub_destino" 
-            class="validate" 
-            [(ngModel)]="direccion_hub_destino_text" 
-            placeholder="Dirección completa del Hub..." 
-            minlength="5" 
-            style="max-height: 80px!important;" 
-            required>
-          </textarea>
-        </div>
-
-        <!-- BANNER DE DETECCIÓN AUTOMÁTICA DE ÚLTIMA MILLA -->
-        @if (es_destino_ultima_milla_auto) {
-          <div class="col-12 mt-3">
-            <div class="alert alert-info py-2 my-0 d-flex align-items-center rounded-3" role="alert" style="font-size: 13px;">
-              <i class="fa-solid fa-wand-magic-sparkles me-2 fs-5 text-primary"></i>
-              <div>
-                <strong>Hub de Última Milla detectado:</strong> El destino seleccionado es una Estación de Reparto Local. Los paquetes consolidados de origen se desintegrarán automáticamente para asignarse al reparto individual.
+      <div class="col-12 card card_main p-3 mb-3">
+        <div class="row align-items-center">
+          <!-- Seleccionar de la lista de Hubs / Nodos guardados -->
+  
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
+            <label for="nombre_hub_input" class="activeInput"><span class="obligatorio">Nombre del Hub / Cedis Destino</span></label>
+            <input id="nombre_hub_input" name="nombre_hub_input" type="text" class="validate" placeholder="Ej. Cedis Guadalajara Sur" required (keyup)="hub_llegada_nombre($event.target);">
+          </div>
+  
+          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
+            <label for="hub_tipo_destino_select" class="activeInput"><span class="obligatorio">Hub / Centro de Distribuci&oacute;n de Destino</span></label>
+            <p-select id="hub_tipo_destino_select" [options]="tipo_lugar_transbordo" name="hub_tipo_destino_select" optionLabel="valor" optionValue="clave" 
+              [filter]="true" filterBy="valor" [showClear]="true" placeholder="Seleccione el Hub de destino" class="w-full" (onChange)="onTipoNodoChange($event.value)">
+      
+              <ng-template #selectedItem let-selectedOption>
+                <div class="flex items-center gap-2"><div>{{selectedOption.valor}}</div></div>
+              </ng-template>
+              <ng-template let-dep #item>
+                <div class="flex items-center gap-2"><div>{{dep.valor}}</div></div>
+              </ng-template>
+            </p-select>
+          </div>
+  
+          <!-- O Captura/Edición Manual de la Dirección del Hub -->
+          <div class="col-12 input-group">
+            <label for="direccion_hub_destino" class="activeInput"><span class="obligatorio">📍 Dirección del Hub de Destino</span></label>
+            <!-- [(ngModel)]="direccion_hub_destino_text"-->
+            <textarea id="direccion_hub_destino" class="validate" name="direccion_hub_destino" placeholder="Dirección completa del Hub..." (keyup)="hub_llena_direccion_completa($event.target);" minlength="5" style="max-height: 80px!important;" required></textarea>
+          </div>
+  
+          <!-- BANNER DE DETECCIÓN AUTOMÁTICA DE ÚLTIMA MILLA -->
+          <!---->
+          @if (logisticBuyModel.hub_ultima_milla) {
+            <div class="col-12 mt-3">
+              <div class="alert alert-info py-2 my-0 d-flex align-items-center rounded-3" role="alert" style="font-size: 13px;">
+                <i class="fa-solid fa-wand-magic-sparkles me-2 fs-5 text-primary"></i>
+                <div>
+                  <strong>Hub de Última Milla detectado:</strong> El destino seleccionado es una Estación de Reparto Local. Los paquetes consolidados de origen se desintegrarán automáticamente para asignarse al reparto individual.
+                </div>
               </div>
             </div>
-          </div>
-        }
+          }
+        </div>
       </div>
-    </div>
+    }
 
     <div class="col-12 flex justify-content-end" style="padding-top: 0!important;padding-bottom: 0!important;">
       <a type="button" class="btn btn_extend btn-outline-primary" [ngClass]="!permiteTransporteAnadir ? 'disabled' : ''" [attr.disabled]="!permiteTransporteAnadir ? true : null" 
@@ -803,11 +812,9 @@
                 <h5 class="card-title">📦 {{'unit_box' | translate}} {{ idx + 1 }}</h5>
               </div>
               <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 flex justify-content-end" style="padding: 0;">
-                @if (logisticBuyModel.transportes.length > 1) {
-                  <a class="btn btn_extend text-bg-danger rounded-3" (click)="removerTransporte(idx)">
-                    <i class="fa-solid fa-eraser"></i>&nbsp;{{'remove_unit' | translate}}
-                  </a>
-                }
+                <a class="btn btn_extend text-bg-danger rounded-3" (click)="removerTransporte(idx)">
+                  <i class="fa-solid fa-eraser"></i>&nbsp;{{'remove_unit' | translate}}
+                </a>
               </div>
             </div>
 
@@ -887,15 +894,13 @@
                   </div>
                 }
       
-                <div class="col-12 input-group">
-                  <label for="direccionDeOrigen" class="activeInput"><span class="obligatorio">📍 {{'origin_address_dispatch' | translate}}</span></label>
-                  <textarea class="validate disabledView" id="direccionDeOrigen" name="direccionDeOrigen" minlength="5" style="max-height: 80px!important;" disabled>{{transporte.direccion_origen}}</textarea>
+                <div class="col-12 explain explain_column">
+                  <h6 class="title">📍 {{'origin_address_dispatch' | translate}}</h6>
+                  <h6 class="content">{{transporte.direccion_origen}}</h6>
                 </div>
-                <div class="col-12 input-group">
-                  <label for="direccionDeDestino" class="activeInput"><span class="obligatorio">📍 {{'destination_address_stop' | translate}}</span></label>
-                  <textarea id="direccionDeDestino" name="direccionDeDestino" class="validate" [ngClass]="transporte.destino_es_entrega_final ? 'disabled disabledView' : ''" 
-                    [attr.disabled]="transporte.destino_es_entrega_final ? true : null" [attr.aria-disabled]="transporte.destino_es_entrega_final ? true : null"
-                    (keyup)="salida_direccion_destino_especifica($event.target,transporte);" minlength="5" style="max-height: 80px!important;"></textarea>
+                <div class="col-12 explain explain_column">
+                  <h6 class="title">📍 {{'destination_address_stop' | translate}}</h6>
+                  <h6 class="content">{{transporte.direccion_destino_especifica}}</h6>
                 </div>
       
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group mt-2">
@@ -1836,6 +1841,69 @@
           </div>
         </div>
       }
+    </div>
+
+    <p-divider/>
+
+    <div class="col-12 input-group">
+      <label for="especificacionesTransporte" class="activeInput">{{'global_specs_route_notes' | translate}}</label>
+      <textarea class="validate" id="especificacionesTransporte" name="especificacionesTransporte" (keyup)="especificaciones_transporte($event.target);" minlength="5" style="max-height: 80px!important;"></textarea>
+    </div>
+    
+    <div class="col-12 field_file_drop">
+      <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedTransito($event)" (onFileOver)="fileOverTransito($event)" (onFileLeave)="fileLeaveTransito($event)">
+        <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">            
+          <a class="btn btn_load_file" type="button" style="color: #0782d0 !important;" (click)="openFileSelector()">
+            {{'load_files' | translate}} / {{'browse_files' | translate}}
+          </a>
+        </ng-template>
+      </ngx-file-drop>
+    
+      <p-table #docsList [value]="anexosTransitoFiles" [globalFilterFields]="['relativePath']" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="docsList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th>{{'file' | translate}}</th>
+            <th class="ultimo"></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-item let-rowIndex="rowIndex">
+          <tr>
+            <td><strong>{{ item.relativePath }}</strong></td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteAnexosTransito(rowIndex);">
+                <i class="fa-solid fa-xmark"></i>
+              </a>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="2" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+
+    <div class="col-12 row mt-3">
+      <div class="col-12 flex justify-content-end">
+        <button class="btn text-bg-success rounded-3" type="submit" [ngClass]="!validaFormInicioTransitoCompra ? 'disabled' : ''" 
+          [attr.disabled]="!validaFormInicioTransitoCompra ? true : null" [attr.aria-disabled]="!validaFormInicioTransitoCompra ? true : null">
+          <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'settle_event_timeline' | translate}}
+        </button>
+      </div>
     </div>
 
     <!--<div class="col-12 flex justify-content-end" style="padding-top: 0!important; padding-bottom: 0!important;">
