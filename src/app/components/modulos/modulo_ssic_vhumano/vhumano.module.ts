@@ -70,7 +70,11 @@ import { NgxIndexedDBModule, DBConfig } from 'ngx-indexed-db';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { VHReportesAsimiladosAnalisisComponent } from './reportes/analisis_de_asimilados/analisis_de_asimilados';
 import { NuevoReporteAsimilados } from './reportes/analisis_de_asimilados/nuevo-reporte-asimilados/nuevo-reporte-asimilados';
-import { VHumanoSolicitudesCancelacion } from './vhumano-solicitudes-cancelacion/vhumano-solicitudes-cancelacion';
+import { VHumanoSolicitudesCancelacion } from './vhumano-solicitudes-cancelacion/vhumano_cancel_solicitudes/vhumano-solicitudes-cancelacion';
+import { NominaSoliCancelacion } from './vhumano-solicitudes-cancelacion/nomina-soli-cancelacion/nomina-soli-cancelacion';
+import { ImssSoliCancelacion } from './vhumano-solicitudes-cancelacion/imss-soli-cancelacion/imss-soli-cancelacion';
+import { IsnSoliCancelacion } from './vhumano-solicitudes-cancelacion/isn-soli-cancelacion/isn-soli-cancelacion';
+import { AsimiladosSoliCancelacion } from './vhumano-solicitudes-cancelacion/asimilados-soli-cancelacion/asimilados-soli-cancelacion';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -114,6 +118,10 @@ const dbConfig: DBConfig = {
     VHReportesAsimiladosAnalisisComponent,
     NuevoReporteAsimilados,
     VHumanoSolicitudesCancelacion,
+    NominaSoliCancelacion,
+    ImssSoliCancelacion,
+    IsnSoliCancelacion,
+    AsimiladosSoliCancelacion,
   ],
   imports: [
     //BrowserModule,

@@ -5,7 +5,6 @@ import { ValidatorServService } from '../../../../../servicios/validator-serv.se
 import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
-import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { NominaDispersionService } from '../../../../../servicios/ssic/nomina-dispersion-service';
 import { Subject } from 'rxjs';

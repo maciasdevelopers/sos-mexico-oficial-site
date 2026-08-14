@@ -42,10 +42,10 @@ export class VhumanoCancelacionesService {
   }
 
   //nomina en efectivo
-  solicitud_cancelacion_nomina_efectivo(token_cancel_nomina_efectivo:any,token_nomina_efectivo:any):Observable<any>{
-    let data = {"token_cancel_nomina_efectivo":token_cancel_nomina_efectivo,"token_nomina_efectivo":token_nomina_efectivo};
+  solicitud_cancelacion_nomina(token_soli_cancel:any,nomina:any):Observable<any>{
+    let data = {"token_soli_cancel":token_soli_cancel,"nomina":nomina};
     console.log(data);
-    return this.httpClient.post(this.url+'vhumano_cancelaciones_solicitud_cancelacion_nomina_efectivo',data)
+    return this.httpClient.post(this.url+'valor_humano_nomina_solicitud_cancelacion',data)
     .pipe(catchError(this.handlerError));
   }
 

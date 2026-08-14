@@ -426,7 +426,7 @@ export class ComprasPorAutorizar implements OnInit, OnDestroy {
     }).then((result) => {
       if (result.isConfirmed) {
         this.viewNewCancelacionForm = false;
-        this._comprServ.compmrasSolicitarCancelacion(this.cancelacion_compra_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
+        this._comprServ.comprasSolicitarCancelacion(this.cancelacion_compra_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {

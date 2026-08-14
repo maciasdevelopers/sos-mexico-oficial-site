@@ -15,7 +15,7 @@ import { VHumReemDetComponent } from './otros/reembolsos/det-reembolsos/det-reem
 import { ContribucionesEIsnComponent } from './registros_vinculados_a_valor_humano/contribuciones-e-isn/contribuciones-e-isn.component';
 import { VHReportesNominaAnalisisComponent } from "./reportes/analisis_de_nomina/analisis_de_nomina.component";
 import { VHReportesAsimiladosAnalisisComponent } from './reportes/analisis_de_asimilados/analisis_de_asimilados';
-import { VHumanoSolicitudesCancelacion } from "./vhumano-solicitudes-cancelacion/vhumano-solicitudes-cancelacion";
+import { VHumanoSolicitudesCancelacion } from "./vhumano-solicitudes-cancelacion/vhumano_cancel_solicitudes/vhumano-solicitudes-cancelacion";
 
 console.log(localStorage.length);
 const sosRutas: Routes = [
