@@ -44,7 +44,7 @@ import numeral from 'numeral';
 export class NominaSoliCancelacion implements OnInit{
   public dataSoliCancelacionNomina:any = [];
   desglose_solicitud_cancelacion: any = [];
-  desglose_soli_cancel_nomina_efectivo:boolean = false;
+  cancelacion_nomina_habilitada:boolean = false;
   solicitud_cancel_nomina_vinculada: any = [];
   solicitud_cancel_nomina_desglose: any = [];
   solicitud_cancel_nomina_ordenes_pago: any = [];
@@ -112,6 +112,7 @@ export class NominaSoliCancelacion implements OnInit{
           this.solicitud_cancel_nomina_vinculada = response.nomina_vinculada;
           this.solicitud_cancel_nomina_desglose = response.desglose_nomina;
           this.solicitud_cancel_nomina_ordenes_pago = response.orden_pago;
+          this.cancelacion_nomina_habilitada = response.cancelacion_habilitada;
           this.calculaNominaTotales();
           console.log(this.solicitud_cancel_nomina_vinculada);
         } else {
@@ -270,7 +271,7 @@ export class NominaSoliCancelacion implements OnInit{
       cancelButtonColor: '#D32F2F',
     }).then((result) => {
       if (result.isConfirmed) {
-        this.vhumCancelServ.confirma_cancelacion_nomina_efectivo(cancel_soli_token, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
+        this.vhumCancelServ.confirma_cancelacion_nomina(cancel_soli_token, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {

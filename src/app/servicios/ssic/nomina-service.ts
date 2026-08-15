@@ -27,33 +27,28 @@ export class NominaService {
   }
 
   nominaEfectivoSeguimientoOrdenPago(token_nominas_periodos:any,nomina_efectivo_ord_pago_token:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_nominas_periodos":token_nominas_periodos,"nomina_efectivo_ord_pago_token":nomina_efectivo_ord_pago_token});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_nomina_efectivo_seguimiento_pagos',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_nominas_periodos":token_nominas_periodos,"nomina_efectivo_ord_pago_token":nomina_efectivo_ord_pago_token};
+    return this.httpcliente.post(this.url+'valor_humano_nomina_efectivo_seguimiento_pagos',data)
+    .pipe(catchError(this.handlerError));
   }
 
   nominaEspecieSeguimientoOrdenPago(token_nominas_periodos:any,nomina_especie_ord_pago_token:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_nominas_periodos":token_nominas_periodos,"nomina_especie_ord_pago_token":nomina_especie_ord_pago_token});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_nomina_especie_seguimiento_pagos',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_nominas_periodos":token_nominas_periodos,"nomina_especie_ord_pago_token":nomina_especie_ord_pago_token};
+    return this.httpcliente.post(this.url+'valor_humano_nomina_especie_seguimiento_pagos',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  activaOrdenPagoNomina(token_nominas_periodos:any): Observable<any>{
+    let data = {"token_nominas_periodos":token_nominas_periodos};
+    console.log(data);
+    return this.httpcliente.post(this.url+'valor_humano_nomina_activa_orden_pago',data)
+    .pipe(catchError(this.handlerError));
   }
 
   nominaDesgloseDispersion(token_nominas_periodos:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_nominas_periodos":token_nominas_periodos});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_nomina_desglose_dispersion',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_nominas_periodos":token_nominas_periodos};
+    return this.httpcliente.post(this.url+'valor_humano_nomina_desglose_dispersion',data)
+    .pipe(catchError(this.handlerError));
   }
 
   nominaDesgloseCompleto(token_nominas_periodos:any): Observable<any>{
@@ -76,48 +71,31 @@ export class NominaService {
   }
 
   valorHumanoNominaEliminar(token_nominas_periodos:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_nominas_periodos":token_nominas_periodos});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_nomina_eliminar',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_nominas_periodos":token_nominas_periodos};
+    return this.httpcliente.post(this.url+'valor_humano_nomina_eliminar',data)
+    .pipe(catchError(this.handlerError));
   }
 
   catalogo_reportes_eliminados_nomina(): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_nomina_reportes_eliminados',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this.httpcliente.post(this.url+'valor_humano_nomina_reportes_eliminados',null)
+    .pipe(catchError(this.handlerError));
   }
 
   valorHumanoNominaRestaurar(token_nominas_periodos:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_nominas_periodos":token_nominas_periodos});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_nomina_restaurar',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_nominas_periodos":token_nominas_periodos};
+    return this.httpcliente.post(this.url+'valor_humano_nomina_restaurar',data)
+    .pipe(catchError(this.handlerError));
   }
 
   valorHumanoNominaEliminacionPermanente(token_nominas_periodos:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_nominas_periodos":token_nominas_periodos});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_nomina_eliminacion_permanente',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"token_nominas_periodos":token_nominas_periodos};
+    return this.httpcliente.post(this.url+'valor_humano_nomina_eliminacion_permanente',data)
+    .pipe(catchError(this.handlerError));
   }
 
   carga_cfdi_nominas(token_nominas_periodos:any,nomina_reportada:any): Observable<any>{
     const formData = new FormData();
-    formData.append("user_token",sessionStorage.getItem('inside_session_code') || '');
+    //formData.append("user_token",sessionStorage.getItem('inside_session_code') || '');
     formData.append("token_nominas_periodos",token_nominas_periodos);
     
     nomina_reportada.forEach((row:any,index:number) => {

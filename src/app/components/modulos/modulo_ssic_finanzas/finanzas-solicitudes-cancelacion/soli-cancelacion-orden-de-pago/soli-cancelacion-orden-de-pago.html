@@ -21,7 +21,7 @@
 </div>
 <p-divider />
 
-<p-table #opListCancel [value]="desgloseSoliCancelacionOrdenPago" dataKey="orden_pago_folio" [expandedRowKeys]="expandedCancelOrdenPago" styleClass="p-datatable-sm p-datatable-gridlines" [globalFilterFields]="['orden_pago_folio','orden_pago_fecha_contabilizacion']">
+<p-table #opListCancel [value]="desgloseSoliCancelacionOrdenPago" dataKey="folio_ordenPago" [expandedRowKeys]="expandedCancelOrdenPago" styleClass="p-datatable-sm p-datatable-gridlines" [globalFilterFields]="['orden_pago_folio','orden_pago_fecha_contabilizacion']">
   <ng-template #caption>
     <div class="flex">
       <p-iconfield iconPosition="left" class="ml-auto">
@@ -65,17 +65,16 @@
   <ng-template #body let-ordPay let-expanded="expanded">
     <tr>
       <td class="ultimo">
-        <p-button type="button" pButton [pRowToggler]="ordPay" class="btn btn_extend bg-blue-600">
+        <a type="button" pButton [pRowToggler]="ordPay" class="btn btn_extend bg-blue-600">
           <i class="fa-solid" [ngClass]="expanded ? 'fa-angle-up' : 'fa-angle-down'"></i>&nbsp;{{'pag_list' | translate}}
-        </p-button>
+        </a>
       </td>
       <td class="ultimo">
         <a class="btn bg-red-700" [ngClass]="ordPay.factura_relacionada_typo == '---' ? 'disabled' : ''"
           [attr.disabled]="ordPay.factura_relacionada_typo == '---' ? true : null"
           [attr.aria-disabled]="ordPay.factura_relacionada_typo == '---' ? true : null"
           [attr.target]="ordPay.factura_relacionada_typo != '---' ? '_blank' : null"
-          [attr.href]="ordPay.factura_relacionada_typo != '---' ? (ordPay.factura_relacionada_typo == 'compras' ? 'https://downloads.sos-mexico.com.mx/compras_pdf/'+ordPay.factura_relacionada_token : 
-            (ordPay.factura_relacionada_typo == 'ventas' ? 'https://downloads.sos-mexico.com.mx/ventas_pdf/'+ordPay.factura_relacionada_token : 'https://downloads.sos-mexico.com.mx/reembolso_pdf/'+ordPay.factura_relacionada_token)) : null">
+          [attr.href]="ordPay.factura_relacionada_typo != '---' ? ordPay.factura_relacionada_link : null">
           <i class="fa-solid fa-file-pdf"></i>
         </a>
       </td>

@@ -42,16 +42,9 @@ export class EmpleadosService {
   }
 
   catalogoGeneralTrabajadoresXRegistroPatronal(registro_patronal:string): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "registro_patronal":registro_patronal
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_catalogo_trabajadores_por_registro_patronal',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"registro_patronal":registro_patronal};
+    return this.httpcliente.post(this.url+'valor_humano_catalogo_trabajadores_por_registro_patronal',data)
+    .pipe(catchError(this.handlerError));
   }
 
   valorHumanoTrabajadoresDetalle(token_empleado_vhum:any): Observable<any>{

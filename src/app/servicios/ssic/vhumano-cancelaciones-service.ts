@@ -49,11 +49,11 @@ export class VhumanoCancelacionesService {
     .pipe(catchError(this.handlerError));
   }
 
-  confirma_cancelacion_nomina_efectivo(token_cancel_nomina_efectivo:any,fecha_contabilizacion:any,comentarios_confirma_cancelacion:any):Observable<any>{
-    let json = JSON.stringify({"token_cancel_nomina_efectivo":token_cancel_nomina_efectivo,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
+  confirma_cancelacion_nomina(token_soli_cancel:any,fecha_contabilizacion:any,comentarios_confirma_cancelacion:any):Observable<any>{
+    let json = JSON.stringify({"token_soli_cancel":token_soli_cancel,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
     console.log(json);
-    let data = {"token_cancel_nomina_efectivo":token_cancel_nomina_efectivo,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
-    return this.httpClient.post(this.url+'egresos_cancelaciones_confirmar_cancelacion_nomina_efectivo',data).pipe(
+    let data = {"token_soli_cancel":token_soli_cancel,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
+    return this.httpClient.post(this.url+'valor_humano_nomina_confirmar_cancelacion',data).pipe(
       catchError(this.handlerError)
     );
   }

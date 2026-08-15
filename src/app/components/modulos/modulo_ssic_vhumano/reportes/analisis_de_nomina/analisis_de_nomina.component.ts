@@ -64,8 +64,11 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
   public ver_nomina_seguimiento_pagos: boolean = false;
   nomina_efectivo_seguimiento_pagos: any = [];
   nomina_efectivo_pagos_historial: any = [];
+
   public ver_nomina_especie_seguimiento_pagos: boolean = false;
   nomina_especie_seguimiento_pagos: any = [];
+  nomina_especie_pagos_historial: any = [];
+
   public ver_nomina_desglose: boolean = false;
   nomina_desglose_dispersion: any = [];
   nomina_busqueda_filtro: any = [];
@@ -279,7 +282,8 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
         if (response.status == 'success') {
           const rep = this.list_nomina_reportes.find((row: any) => row.token_nominas_periodos === token_nominas_periodos);
           this.nomina_detalle_folio = typeof rep !== 'undefined' ? rep.folio_interior : '';
-          this.nomina_especie_seguimiento_pagos = response.nomina.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
+          this.nomina_especie_seguimiento_pagos = response.seguimiento_orden_pago.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
+          this.nomina_especie_pagos_historial = response.pagos_realizados;
           console.log(this.nomina_especie_seguimiento_pagos);
         }
       },
@@ -287,6 +291,59 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
         console.log(error);
       }
     )
+  }
+
+  habilita_boton_activar_orden_pago(nom:any):Boolean {
+    if (!nom || nom.nomina_cancel) {
+      return false;
+    }
+
+    const ordenPagoMainVacia = (nom.nomina_reporte_efectivo_simple ?? 0) > 0 && !nom.nomina_efectivo_ord_pago_token;
+    const ordenPagoEspecieVacia = (nom.nomina_reporte_especie_simple ?? 0) > 0 && !nom.nomina_especie_ord_pago_token;
+    return ordenPagoMainVacia || ordenPagoEspecieVacia;
+  }
+
+  activar_orden_pago(token_nominas_periodos:string){
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.nominaServ.activaOrdenPagoNomina(token_nominas_periodos).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position:'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              });
+              this.listando_reportes_de_nomina();
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position:'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        )
+      }
+    })
   }
 
   verNominaDesglose(token_nominas_periodos: any) {

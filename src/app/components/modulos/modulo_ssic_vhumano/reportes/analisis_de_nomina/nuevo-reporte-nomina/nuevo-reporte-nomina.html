@@ -5,8 +5,7 @@
       <span>{{ message.message }}</span>
       <div class="flex items-center gap-2 mt-4">
         <p-button id="popUpAccept" class="accept" (onClick)="cp.onAccept()" [label]="popUpAccept" size="small" />
-        <p-button id="popUpReject" class="reject" (onClick)="cp.onReject()" [label]="popUpReject" [text]="true"
-          size="small" severity="secondary" />
+        <p-button id="popUpReject" class="reject" (onClick)="cp.onReject()" [label]="popUpReject" [text]="true" size="small" severity="secondary" />
       </div>
     </div>
   </ng-template>
@@ -16,14 +15,12 @@
 <div class="col-12 row">
   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
     <label for="new_nomina_numero" class="activeInput">N&uacute;mero de n&oacute;mina</label>
-    <input id="new_nomina_numero" class="validate" #newNominaNumero name="new_nomina_numero" type="text"
-      (keyup)="keyupNominaNumero($event.target);">
+    <input id="new_nomina_numero" class="validate" #newNominaNumero name="new_nomina_numero" type="text" (keyup)="keyupNominaNumero($event.target);">
   </div>
 
   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
     <label class="activeInput">{{'fecha_cont' | translate}}</label>
-    <input id="fechaContabilizacionNomina" #newNominaFechaCont name="fechaContabilizacionNomina" type="date"
-      (change)="select_fecha_contabilizacion($event.target);">
+    <input id="fechaContabilizacionNomina" #newNominaFechaCont name="fechaContabilizacionNomina" type="date" (change)="select_fecha_contabilizacion($event.target);">
   </div>
 
   <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6 input-group">
@@ -33,8 +30,7 @@
 
   <div class="col-12 input-group" style="margin-bottom: 10px!important;">
     <label for="new_nomina_observaciones" class="activeInput">{{'observ' | translate}}</label>
-    <textarea id="new_nomina_observaciones" #newNominaObservaciones class="validate"
-      (keyup)="keyupObservacionNomina($event.target);"></textarea>
+    <textarea id="new_nomina_observaciones" #newNominaObservaciones class="validate" (keyup)="keyupObservacionNomina($event.target);"></textarea>
   </div>
 
   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
@@ -146,8 +142,9 @@
           <td>{{modelNomina.moneda}}</td>
           <td>{{modelNomina.salario_diario}}</td>
           <td>{{modelNomina.salario_integrado}}</td>
-          <td><input id="new_nomina_dias_trabajados" class="validate" type="number" placeholder="$ 0.00"
-              name="new_nomina_dias_trabajados" (keyup)="keyupNominaDiasTrabajados($event.target);"></td>
+          <td>
+            <input id="new_nomina_dias_trabajados" class="validate" type="number" placeholder="$ 0.00" name="new_nomina_dias_trabajados" (keyup)="keyupNominaDiasTrabajados($event.target);">
+          </td>
           <td><input id="new_nomina_faltas" class="validate" type="number" placeholder="$ 0.00" name="new_nomina_faltas"
               (keyup)="keyupNominaFaltas($event.target);"></td>
 
