@@ -1,47 +1,66 @@
-MODIFICACIONES AL PROCESO LOGÍSTICO DE COMPRAS Y TRÁNSITOS
+ANÁLISIS Y MODIFICACIONES AL PROCESO LOGÍSTICO DE COMPRAS Y TRÁNSITOS
 
-En este documento se detallan las correcciones y mejoras aplicadas al sistema de logística y tránsitos tanto en la API (controlador de PHP) como en el frontend de Angular.
+En este documento se detallan el análisis integral y las correcciones aplicadas al sistema de logística y tránsitos tanto en la API (controlador de PHP) como en los 6 componentes de Angular.
 
-1. EXTRACCIÓN DE FECHAS DE SALIDA Y ARRIBOS
-   - Se habilitó la devolución y visualización correcta del campo `unidad_fecha_salida` (Fecha de salida de la unidad) en el formulario de continuación de ruta, dentro del desglose de los bultos/paquetes recibidos del tramo anterior.
-   - En el frontend (`logistica-continuar-ruta-component.html`), se añadió la tarjeta correspondiente para mostrar este dato junto al nombre, teléfono del operador, placas, etc., facilitando al usuario tener una visibilidad completa de cuándo partió cada unidad en su tramo inmediato anterior.
-   - Se validaron y optimizaron los registros y autorizaciones de llegada correspondientes en los componentes correspondientes de Angular.
+I. ANÁLISIS DE COMPONENTES DE ANGULAR Y FLUJO DE DATOS
 
-2. DETECCIÓN DE ENTREGAS AL CLIENTE FINAL Y SEGURIDAD EN LA CONTINUACIÓN DE RUTAS
-   - En el controlador de PHP (`EGRE_LogisticaComprasController.txt`), se actualizó la función `eachListaComprasGeneral` (utilizada por la lista de compras del primer tab) para que la colección `$transitoEntregadosMap` se calcule con la misma lógica robusta de `eachListaComprasTransito`, basada en `tipo_trayecto = 'entrega'` y `unidad_arribo_autorizado = TRUE`.
-   - Cuando se registran unidades para entrega final a clientes, su campo `tipo_trayecto` en la base de datos se guarda estrictamente como `'entrega'` en lugar de `'recorrido'`.
-   - Esto hace que, en cuanto el total de artículos entregados sea igual al total de artículos comprados, el semáforo y la barra de avance muestren 100% completado, y la variable `habiltar_continua_rutas` (o `habilita_reg_new_salidas`) retorne `false`.
-   - El frontend deshabilita automáticamente el botón "Continuar Ruta" (o "Continue Rute") impidiendo registros de ruta posteriores una vez que la mercancía ya se encuentra en posesión del cliente.
-   - En el Monitor de Recorrido Secuencial se refleja de forma impecable que el estado del último punto de transbordo con entrega final autorizada es "Entregado" y se muestran los iconos correctos de entrega.
+1. `logistica-de-compras` (EgresosLogisticaDeCompras):
+   - Muestra el listado de tránsitos iniciados y compras.
+   - Calcula y muestra las barras de avance de entrega (`avance_entrega`) y semáforos de artículos en espera, en tránsito y entregados.
+   - Habilita/deshabilita dinámicamente el botón "Continuar Ruta" con la propiedad `habiltar_continua_rutas` (`total_articulos_entregados < total_articulos_comprados`). Cuando se completa la entrega al cliente final, el botón se deshabilita automáticamente.
 
-3. RESOLUCIÓN DE INCONSISTENCIAS EN LA CONTINUACIÓN DE RUTAS
-   - Se identificó y resolvió un error crítico de comunicación entre los artículos que se agregan a los paquetes y los hubs de transbordo en `continuarRuta`.
-   - Anteriormente, el controlador de PHP intentaba buscar y descontar la disponibilidad de los artículos en `logistica_transito_transbordo_articulos` utilizando la consulta:
-     `where('transito_paquete_id', $artData['id_paq_art'])`
-     Sin embargo, cuando no había re-empaquetado (`habilita_paquetes_add === false`), la variable `id_paq_art` enviada por el frontend correspondía al ID del registro de relación artículo-paquete (`logistica_transito_paquete_articulos`), mientras que la columna `transito_paquete_id` de la tabla de transbordos guardaba el ID físico del bulto (`logistica_transito_paquetes`). Esta discrepancia hacía que el descuento de disponibilidad fallara silenciosamente y no se encontraran registros.
-   - Para solucionarlo:
-     1. Se modificó el endpoint de la API (`obtenerUbicacionesSinEntrega`) para retornar de forma explícita la clave `"id_paquete" => $vPaqTransb->paquete_id` dentro del objeto del paquete.
-     2. En el frontend de Angular (`logistica-continuar-ruta-component.ts`), se actualizó la función `actualizarArticulosProUnidad` para que, al transitar sin reempaquetado, asigne `id_paq_art: paquete.id_paquete`.
-     3. En la API de PHP (`continuarRuta`), se implementó una consulta condicional inteligente:
-        - Si `$habilita_paquetes_add` es `true`, busca directamente por la clave primaria física del artículo en transbordo (`id = $artData['id_paq_art']`).
-        - Si es `false`, busca combinando de forma segura `transbordo_id`, `transito_paquete_id` (ID del paquete original) y `articulo_detcompra`.
-   - Se añadió la validación automática para que cuando el hub de origen o destino sea de última milla (`last_mile_hub/estacion_reparto`), las unidades que partan hacia el cliente sean marcadas por defecto con `TRUE` en el campo `direccion_destino_es_entrega_final`, y con `tipo_trayecto = 'entrega'`.
-   - Se añadió `'salida_destino' => 'required|string'` a la validación de unidades (`subValidator`) en la función `continuarRuta` de la API, garantizando que no se guarden registros inconsistentes en la base de datos sin fecha de partida.
+2. `logistica-monitor-component` (LogisticaMonitorComponent):
+   - Componente de visualización en línea de tiempo (p-timeline) del recorrido secuencial.
+   - Renderiza las unidades entrantes (arribos) a la izquierda, el punto de transbordo/Hub al centro, y las unidades salientes (despachos) a la derecha.
+   - Muestra el estado del punto de transbordo mediante `autorizado_mansajes`: si `es_entrega_final` es `true`, muestra "Entregado" al autorizarse el arribo o "Por entregar" mientras está en tránsito. Si no es entrega final, muestra "Liberado" o "Retenido".
 
-4. MAPEO DE RUTAS DE LARAVEL VALIDADO
-   - Se verificó la coherencia de todas las rutas POST declaradas en Laravel con sus correspondientes métodos en el controlador `EGRE_LogisticaComprasController.php` y las llamadas del servicio Angular `LogisticaService`:
-     * Route::post("egresos_logistica_transitos_iniciados", [EGRE_LogisticaComprasController::class, "listaLogisticaTransitosIniciados"]);
-     * Route::post("egresos_logistica_transito_actualizar", [EGRE_LogisticaComprasController::class, "actualizarLogisticaTransito"]);
-     * Route::post("egresos_logistica_compras_lista_carta_porte", [EGRE_LogisticaComprasController::class, "listaCFDICartaPorteUUID"]);
-     * Route::post("egresos_logistica_compras_obtener_carta_porte", [EGRE_LogisticaComprasController::class, "obtenerCFDICartaPorteUUID"]);
-     * Route::post("egresos_logistica_compras_lista", [EGRE_LogisticaComprasController::class, "listaLogisticaCompras"]);
-     * Route::post("egresos_logistica_compras_desglose_partidas", [EGRE_LogisticaComprasController::class, "logisticaCompraSeleccionada"]);
-     * Route::post("egresos_logistica_compras_guardar_transito", [EGRE_LogisticaComprasController::class, "guardarTransitoCompra"]);
-     * Route::post("egresos_logistica_compras_arribos_sin_fecha_registrada", [EGRE_LogisticaComprasController::class, "obtenerArribosSinFecha"]);
-     * Route::post("egresos_logistica_compras_llegada_registrar", [EGRE_LogisticaComprasController::class, "registrarArribo"]);
-     * Route::post("egresos_logistica_compras_arribos_no_autorizados", [EGRE_LogisticaComprasController::class, "obtenerArribosNoAutorizados"]);
-     * Route::post("egresos_logistica_compras_llegada_autorizar", [EGRE_LogisticaComprasController::class, "autorizarArribo"]);
-     * Route::post("egresos_logistica_compras_ubicaciones_sin_entrega", [EGRE_LogisticaComprasController::class, "obtenerUbicacionesSinEntrega"]);
-     * Route::post("egresos_logistica_compras_continuar_ruta", [EGRE_LogisticaComprasController::class, "continuarRuta"]);
-     * Route::post("egresos_logistica_compras_monitor", [EGRE_LogisticaComprasController::class, "monitorRutasLogistica"]);
-     * Route::post("egresos_logistica_compras_ultimo_paradero", [EGRE_LogisticaComprasController::class, "obtenerUltimaUbicacion"]);
+3. `logistica-continuar-ruta-component` (LogisticaContinuarRutaComponent):
+   - Permite seleccionar un punto de transbordo previo para continuar la ruta hacia una nueva escala o cliente final.
+   - Muestra la fecha de salida de la unidad del tramo anterior (`unidad_fecha_salida`) en la tarjeta de información del paquete/unidad.
+   - En la función `actualizarArticulosProUnidad`, cuando no hay reempaquetado (`habilita_paquetes_add === false`), asigna `id_paq_art: paquete.id_paquete` para que el backend reconozca la clave del paquete físico al descontar inventario en la tabla de transbordos.
+
+4. `logistica-iniciar-ruta-component` (LogisticaIniciarRutaComponent):
+   - Permite la salida inicial del proveedor hacia Cedis o cliente.
+   - Asigna los artículos, paquetes y medios de transporte para el primer tramo del traslado.
+
+5. `logistica-registra-llegada-fecha-component` (LogisticaRegistraLlegadaFechaComponent):
+   - Registra la fecha real de llegada y observaciones de las unidades despachadas.
+   - Muestra la fecha de salida de la unidad (`unidad_fecha_salida`) para referencia del operador.
+
+6. `logistica-autoriza-llegada-component` (LogisticaAutorizaLlegadaComponent):
+   - Autoriza las llegadas de unidades. Al autorizar una llegada en un hub o punto de entrega final, traspasa las cantidades de artículos al hub correspondiente (`logistica_transito_transbordo_articulos`).
+
+II. MODIFICACIONES EN EL CONTROLADOR DE PHP (`EGRE_LogisticaComprasController.txt`)
+
+1. EXTRACCIÓN DE FECHAS DE SALIDA
+   - Se garantizó la devolución del campo `unidad_fecha_salida` en `obtenerUbicacionesSinEntrega` y en el desglose de paquetes en transbordo.
+   - Se añadió la regla de validación `'salida_destino' => 'required|string'` en la sub-validación de unidades de `continuarRuta`.
+
+2. CÁLCULO DE ENTREGAS Y DESHABILITACIÓN DE CONTINUAR RUTA
+   - Se corrigió la consulta `$transitoEntregadosMap` en `eachListaComprasGeneral` para contar artículos entregados basándose en `tipo_trayecto = 'entrega'` y `unidad_arribo_autorizado = TRUE`, alineándola con `eachListaComprasTransito` y `actualizarLogisticaTransito`.
+   - Cuando las unidades se dirigen al cliente final o parten de un hub de última milla, se guardan con `direccion_destino_es_entrega_final = TRUE` y `tipo_trayecto = 'entrega'`.
+   - Al completarse la entrega total, `habiltar_continua_rutas` pasa a ser `false`, deshabilitando el botón "Continuar Ruta" en la interfaz.
+
+3. CORRECCIÓN EN DESCUENTO DE DISPONIBILIDAD DE ARTÍCULOS EN TRANSBORDO
+   - En `continuarRuta`, se ajustó la consulta a `logistica_transito_transbordo_articulos`:
+     * Si `$habilita_paquetes_add == 'true'`, busca por la clave primaria física del artículo (`id = $artData['id_paq_art']`).
+     * Si `$habilita_paquetes_add == 'false'`, busca por `transbordo_id`, `transito_paquete_id` (ID del paquete) y `articulo_detcompra`.
+   - Se añadió `"id_paquete" => $vPaqTransb->paquete_id` al arreglo `$paquetesRelacionados` en `obtenerUbicacionesSinEntrega`.
+
+III. VALIDACIÓN DE RUTAS LARAVEL
+   - Se verificaron y confirmaron las 15 rutas POST expuestas por Laravel para la comunicación entre el controlador `EGRE_LogisticaComprasController` y el servicio `LogisticaService` de Angular:
+     * `egresos_logistica_transitos_iniciados` -> `listaLogisticaTransitosIniciados`
+     * `egresos_logistica_transito_actualizar` -> `actualizarLogisticaTransito`
+     * `egresos_logistica_compras_lista_carta_porte` -> `listaCFDICartaPorteUUID`
+     * `egresos_logistica_compras_obtener_carta_porte` -> `obtenerCFDICartaPorteUUID`
+     * `egresos_logistica_compras_lista` -> `listaLogisticaCompras`
+     * `egresos_logistica_compras_desglose_partidas` -> `logisticaCompraSeleccionada`
+     * `egresos_logistica_compras_guardar_transito` -> `guardarTransitoCompra`
+     * `egresos_logistica_compras_arribos_sin_fecha_registrada` -> `obtenerArribosSinFecha`
+     * `egresos_logistica_compras_llegada_registrar` -> `registrarArribo`
+     * `egresos_logistica_compras_arribos_no_autorizados` -> `obtenerArribosNoAutorizados`
+     * `egresos_logistica_compras_llegada_autorizar` -> `autorizarArribo`
+     * `egresos_logistica_compras_ubicaciones_sin_entrega` -> `obtenerUbicacionesSinEntrega`
+     * `egresos_logistica_compras_continuar_ruta` -> `continuarRuta`
+     * `egresos_logistica_compras_monitor` -> `monitorRutasLogistica`
+     * `egresos_logistica_compras_ultimo_paradero` -> `obtenerUltimaUbicacion`
