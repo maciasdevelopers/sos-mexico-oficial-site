@@ -1897,6 +1897,43 @@ class EGRE_LogisticaComprasController extends Controller{
             //->update(["buy.fecha_real_recepcion" => $fecha_unix_auth_arribo]);
           }
 
+          // Verificamos si todas las entregas finales de este tránsito han sido autorizadas para cerrar el ciclo
+          $comprasVinculadas = DB::table("logistica_transito_compras_relacionada")
+            ->where("transito_main", $transitoMainData->id)
+            ->pluck("compra_relacionada");
+
+          $totalComprado = DB::table("eegr_compras_detalle")
+            ->whereIn("numero_compra", $comprasVinculadas)
+            ->where(function($q) {
+              $q->whereNotNull('producto')->orWhereNotNull('activo_fijo');
+            })
+            ->sum("cantidad");
+
+          $totalEntregado = DB::table("logistica_transito_articulos AS art")
+            ->join("logistica_transito_unidades AS l_uni", "art.transito_unidad_id", "=", "l_uni.id")
+            ->where("l_uni.transito_main", $transitoMainData->id)
+            ->where("l_uni.direccion_destino_es_entrega_final", TRUE)
+            ->where("l_uni.unidad_arribo_autorizado", TRUE)
+            ->sum("art.cantidad_asignada");
+
+          if ($totalComprado > 0 && $totalEntregado >= $totalComprado) {
+            DB::table("logistica_transito_main")
+              ->where("id", $transitoMainData->id)
+              ->update([
+                "estado_alcanzado" => "entregado",
+                "arribo_final_autorizado" => TRUE,
+                "arribo_final_fecha_real" => $fecha_unix_auth_arribo,
+                "arribo_final_fecha_auth" => $fecha_unix_auth_arribo,
+                "arribo_final_observaciones" => $observaciones_encriptadas
+              ]);
+
+            DB::table("eegr_compras")
+              ->whereIn("id", $comprasVinculadas)
+              ->update([
+                "fecha_real_recepcion" => $fecha_unix_auth_arribo
+              ]);
+          }
+
           DB::commit();
 
           // Modificamos la respuesta final para que devuelva éxito tras guardar
