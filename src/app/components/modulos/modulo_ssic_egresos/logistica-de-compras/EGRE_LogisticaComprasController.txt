@@ -2151,6 +2151,7 @@ class EGRE_LogisticaComprasController extends Controller{
               }
 
               $paquetesRelacionados[] = [
+                "id_paquete" => $vPaqTransb->paquete_id,
                 "token_paquete" => $vPaqTransb->token_paquete,
                 "tracking_number" => $vPaqTransb->tracking_number,
                 "transito_main" => $vPaqTransb->transito_main,
@@ -2448,6 +2449,7 @@ class EGRE_LogisticaComprasController extends Controller{
           'tipo_transporte'                                => 'required|string',
           'operador_nombre'                                => 'required|string',
           'operador_telefono'                              => 'required|string',
+          'salida_destino'                                 => 'required|string',
           'tentativa_llegada_destino'                      => 'required|string',
           'identificador_principal'                        => 'required|string',
           'identificador_secundario'                       => 'required|string', // Estrictamente obligatorio según tus reglas
@@ -2529,7 +2531,7 @@ class EGRE_LogisticaComprasController extends Controller{
             $folioTranUnidad = $maxFolioTranUnidad ? $maxFolioTranUnidad + 1 : 1;
             $cfdi_c_porte = $transpData['carta_porte_relacionada'] != '' ? DB::table("comprobante_carta_porte")->where("id_ccp",$transpData['carta_porte_relacionada'])->value("comprobante_fiscal") : NULL;
 
-            //$destino_es_entrega_final = (bool)$transpData['destino_es_entrega_final'];
+            $destino_es_entrega_final = (bool)$transpData['destino_es_entrega_final'] || ($tipo_punto_transbordo === 'last_mile_hub/estacion_reparto');
             if ($tipo_punto_transbordo != 'last_mile_hub/estacion_reparto') {
               $direccion_destino_abrev_limpia = trim($transpData['direccion_destino_abreviada']);
               $direccion_destino_tipo = $transpData['direccion_destino_tipo'];
@@ -2538,22 +2540,23 @@ class EGRE_LogisticaComprasController extends Controller{
               
               //ALTER TABLE `logistica_transito_unidades` ADD `punto_transbordo_salida` BIGINT(20) UNSIGNED NULL AFTER `unidad_fecha_auth_arribo`;
               $unidad = $transitoMainData->unidades()->create([
-                'token_seguimiento_unidad'       => Str::uuid()->toString(),
-                'folio_seguimiento_unidad'       => $folioTranUnidad,
-                'tipo_trayecto'                  => 'recorrido',
-                'tipo_transporte'                => $transpData['tipo_transporte'], // 'terrestre', 'maritimo', 'aereo',
-                'operador_nombre'                => $JwtAuth->encriptar($transpData['operador_nombre']),
-                'operador_telefono'              => $JwtAuth->encriptar($transpData['operador_telefono']),
-                'identificador_principal'        => $JwtAuth->encriptar($transpData['identificador_principal']), //-- Placas, Contenedor o Guía AWB
-                'identificador_secundario'       => $JwtAuth->encriptar($transpData['identificador_secundario']),     //-- Remolque, Booking o Vuelo
-                'permiso_autorizacion'           => !is_null($transpData['permiso_autorizacion']) ? $JwtAuth->encriptar($transpData['permiso_autorizacion']) : NULL,         //-- Permiso SCT / SICT
-                'direccion_origen'               => $JwtAuth->encriptar($transpData['direccion_origen']),
-                'direccion_destino_especifica'   => $direccion_destino,
-                'cfdi_relacionado'               => $cfdi_c_porte,
-                'estado_consumo'                 => 'disponible',
-                'unidad_fecha_salida'            => $JwtAuth->convierteFechaEpoc($transpData['salida_destino']),
-                'unidad_fecha_tentativa_arribo'  => $JwtAuth->convierteFechaEpoc($transpData['tentativa_llegada_destino']),
-                'punto_transbordo_salida'        => $transitoTransbordoData->id,
+                'token_seguimiento_unidad'            => Str::uuid()->toString(),
+                'folio_seguimiento_unidad'            => $folioTranUnidad,
+                'tipo_trayecto'                       => $destino_es_entrega_final ? 'entrega' : 'recorrido',
+                'tipo_transporte'                     => $transpData['tipo_transporte'], // 'terrestre', 'maritimo', 'aereo',
+                'operador_nombre'                     => $JwtAuth->encriptar($transpData['operador_nombre']),
+                'operador_telefono'                   => $JwtAuth->encriptar($transpData['operador_telefono']),
+                'identificador_principal'             => $JwtAuth->encriptar($transpData['identificador_principal']), //-- Placas, Contenedor o Guía AWB
+                'identificador_secundario'            => $JwtAuth->encriptar($transpData['identificador_secundario']),     //-- Remolque, Booking o Vuelo
+                'permiso_autorizacion'                => !is_null($transpData['permiso_autorizacion']) ? $JwtAuth->encriptar($transpData['permiso_autorizacion']) : NULL,         //-- Permiso SCT / SICT
+                'direccion_origen'                    => $JwtAuth->encriptar($transpData['direccion_origen']),
+                'direccion_destino_es_entrega_final'  => $destino_es_entrega_final,
+                'direccion_destino_especifica'        => $direccion_destino,
+                'cfdi_relacionado'                    => $cfdi_c_porte,
+                'estado_consumo'                      => 'disponible',
+                'unidad_fecha_salida'                 => $JwtAuth->convierteFechaEpoc($transpData['salida_destino']),
+                'unidad_fecha_tentativa_arribo'       => $JwtAuth->convierteFechaEpoc($transpData['tentativa_llegada_destino']),
+                'punto_transbordo_salida'             => $transitoTransbordoData->id,
               ]);
               
               if (!isset($direccionesAgrupadas[$direccion_destino_complete_limpia])) {
@@ -2561,7 +2564,7 @@ class EGRE_LogisticaComprasController extends Controller{
                   'direccion_destino_abreviada' => $direccion_destino_abrev_limpia,
                   'direccion_destino_tipo'      => $direccion_destino_tipo,
                   'direccion_completa'          => $direccion_destino_complete_limpia,
-                  'es_entrega_final'            => FALSE,
+                  'es_entrega_final'            => $destino_es_entrega_final,
                   'unidades_id'                 => [] // Arreglo dinámico que guardará los IDs
                 ];
               }
@@ -2577,13 +2580,24 @@ class EGRE_LogisticaComprasController extends Controller{
                 $artDataCreado = $unidad->articulos()->create([
                   'articulo_detcompra'   => $data_det_compra->id_det_compra,
                   'articulo_descripcion' => $artData['articulo_nombre'],
+                  'cargo_total'          => $artData['cantidad_total_asignada'], // compatibility
                   'cantidad_asignada'    => $artData['cantidad_total_asignada'],
                   'unidad_medida'        => $artData['unidad_medida'] ?? null,
                 ]);
                 $mapaArticulosUnidad[$artData['token_detcompra']] = $artDataCreado->id;
   
                 // Descontamos disponibilidad en el punto de transbordo
-                $table_transbordo_articulos = DB::table("logistica_transito_transbordo_articulos")->where('transito_paquete_id',$artData['id_paq_art']);
+                if ($habilita_paquetes_add == 'true') {
+                  $table_transbordo_articulos = DB::table("logistica_transito_transbordo_articulos")
+                    ->where('id', $artData['id_paq_art']);
+                } else {
+                  $table_transbordo_articulos = DB::table("logistica_transito_transbordo_articulos")
+                    ->where([
+                      'transbordo_id'       => $transitoTransbordoData->id,
+                      'transito_paquete_id' => $artData['id_paq_art'],
+                      'articulo_detcompra'  => $data_det_compra->id_det_compra
+                    ]);
+                }
                 $old_cantidad_disponible = $table_transbordo_articulos->value("cantidad_disponible");
                 $new_cantidad_disponible = (int)$old_cantidad_disponible - (int)$artData['cantidad_total_asignada'];
                 
@@ -2611,7 +2625,7 @@ class EGRE_LogisticaComprasController extends Controller{
               $entregaFinalUnidad = $transitoMainData->unidades()->create([
                 'token_seguimiento_unidad'            => Str::uuid()->toString(),
                 'folio_seguimiento_unidad'            => $folioTranUnidad,
-                'tipo_trayecto'                       => 'recorrido',
+                'tipo_trayecto'                       => 'entrega',
                 'tipo_transporte'                     => $transpData['tipo_transporte'], // 'terrestre', 'maritimo', 'aereo',
                 'operador_nombre'                     => $JwtAuth->encriptar($transpData['operador_nombre']),
                 'operador_telefono'                   => $JwtAuth->encriptar($transpData['operador_telefono']),
@@ -3400,12 +3414,12 @@ class EGRE_LogisticaComprasController extends Controller{
     $transitoEntregadosMap = DB::table("logistica_transito_articulos AS art")
     ->join("logistica_transito_unidades AS l_uni", "art.transito_unidad_id", "=", "l_uni.id")
     ->join("logistica_transito_main AS l_comp", "l_uni.transito_main", "=", "l_comp.id")
-    ->where("l_comp.estado_alcanzado", "entregado")
-    ->where("l_comp.arribo_final_autorizado", TRUE)
+    ->where("l_uni.tipo_trayecto", "entrega")
+    ->where("l_uni.unidad_arribo_autorizado", TRUE)
     ->whereIn("art.articulo_detcompra", $allDetailIds)
     ->select(
       'art.articulo_detcompra AS id_det_compras',
-      'l_comp.estado_alcanzado',
+      'l_uni.tipo_trayecto',
       'art.cantidad_asignada'
     )
     ->get()
