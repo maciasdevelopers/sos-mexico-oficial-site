@@ -898,7 +898,7 @@ export class LogisticaContinuarRutaComponent implements OnInit, OnDestroy{
             artExistente.cantidad_total_asignada += cantidad_paq_tr;
           } else {
             mapaArticulos.set(clave,{
-              id_paq_art: artPkg.id_paq_art,
+              id_paq_art: paquete.id_paquete,
               token_compras: artPkg.compra_relacionada_token,
               folio_compra: artPkg.compra_relacionada_folio,
               token_detcompra: artPkg.token_detcompra,
