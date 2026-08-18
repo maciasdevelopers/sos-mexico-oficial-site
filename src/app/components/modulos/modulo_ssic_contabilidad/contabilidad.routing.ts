@@ -31,6 +31,7 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
   import { AsientosContablesConsultaComponent } from './registros_contables/asientos_contables/consulta/asientos_contables_consulta.component';
   import { ContabilidadOrdenesDevengacionComponent } from "./registros_contables/contabilidad_ordenes_devengacion/contabilidad_ordenes_devengacion.component";
   import { CruceXmlinternosVsXmlsat } from './registros_fiscales/cruce-xmlinternos-vs-xmlsat/cruce-xmlinternos-vs-xmlsat';
+import { ReporteDeContabilidad } from "./reportes/reporte-de-contabilidad/reporte-de-contabilidad";
 
 //console.log(sessionStorage.length);//sessionStorage.length
 console.log(localStorage.length);
@@ -86,6 +87,8 @@ const sosRutas: Routes = [
     {path:'indicadores_fiscales',component:ComingSoonComponent,canActivate:[AuthGuardService]},
     {path:'catalogos/activos_fijos',component:ContActFijosComponent,canActivate:[AuthGuardService]},
     {path:'catalogos/activos_diferidos',component:ContActDiferidosComponent,canActivate:[AuthGuardService]},
+  //Reporte
+    {path:'reporte_de_contabilidad',component:ReporteDeContabilidad,canActivate:[AuthGuardService]},
 ];
 
 NgModule({

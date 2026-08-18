@@ -84,6 +84,7 @@ import { AsientosContablesConsultaComponent } from './registros_contables/asient
 import { ContabilidadOrdenesDevengacionComponent } from './registros_contables/contabilidad_ordenes_devengacion/contabilidad_ordenes_devengacion.component';
 import { ContabilidadSolicitudesCancelacion } from './contabilidad-solicitudes-cancelacion/contabilidad-solicitudes-cancelacion';
 import { CruceXmlinternosVsXmlsat } from './registros_fiscales/cruce-xmlinternos-vs-xmlsat/cruce-xmlinternos-vs-xmlsat';
+import { ReporteDeContabilidad } from './reportes/reporte-de-contabilidad/reporte-de-contabilidad';
 
 // PrimeNG modules adicionales
 // import { CalendarModule } from 'primeng/calendar';
@@ -120,6 +121,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ContabilidadOrdenesDevengacionComponent,
     ContabilidadSolicitudesCancelacion,
     CruceXmlinternosVsXmlsat,
+    ReporteDeContabilidad,
   ],
   imports: [
     CommonModule,

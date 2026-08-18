@@ -1,0 +1,333 @@
+<bienvenido-component></bienvenido-component>
+<div id="vContent" class="marco" #vContent>
+  <div class="contenido">
+    <app-loader></app-loader>
+    <nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
+    <main class="contenidoPagina">
+      <div class="listas_ps revanecer">
+        <div class="lista-div lista-divNoFlex row">
+          <h4 class="col-12">Declaraciones</h4>
+          <div class="col-12">
+            <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
+              <a class="btn btn_extend bg-indigo-600"
+                (click)="listadoDeclaraciones(); listadoDeletedDeclaraciones()">
+                <i class="fa-solid fa-rotate"></i>&nbsp;{{ 'list_updt' | translate }}
+              </a>
+              <a class="btn btn_extend bg-indigo-600" (click)="declaracionVerFormReg()">
+                <i class="fa-solid fa-plus"></i>&nbsp;Registrar nueva declaraci&oacute;n
+              </a>
+              <a class="btn btn_extend bg-indigo-600" (click)="listadoDeletedDeclaraciones(); verVentanaDeclaracionesEliminadas()">
+                <i class="fa-solid fa-trash" style="margin-left: 5px"></i>&nbsp;Declaraciones eliminadas</a>
+              <a class="btn btn_extend bg-green-600 descarga_lista_excel"
+                [ngClass]="listaDeclaracionesRegistradas.length == 0 ? 'disabled' : ''"
+                [attr.disabled]="listaDeclaracionesRegistradas.length == 0 ? true : null"
+                [attr.aria-disabled]="listaDeclaracionesRegistradas.length == 0 ? true : null"
+                (click)="listaDeclaracionesRegistradas.length > 0 && descarga_excel_declaraciones()">
+                <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
+              </a>
+            </div>
+          </div>
+          <div class="col-12">
+            <p-table #listImpDecTable [value]="listaDeclaracionesRegistradas" [globalFilterFields]="searchDeclaGeneral" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 30, 50, 100]">
+              <ng-template #caption>
+                <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                  <a class="btn btn_extend" [ngClass]="indicadorDeclaraciones == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('hoy');">
+                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                  </a>
+                  <a class="btn btn_extend" [ngClass]="indicadorDeclaraciones == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('esta_semana');">
+                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                  </a>
+                  <a class="btn btn_extend" [ngClass]="indicadorDeclaraciones == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('este_mes');">
+                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                  </a>
+                  <a class="btn btn_extend" [ngClass]="indicadorDeclaraciones == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('mes_anterior');">
+                    <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                  </a>
+                  <a id="menuDropacreGral" class="btn btn_extend" [ngClass]="indicadorDeclaraciones == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                    <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                  </a>
+                  <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropacreGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                    <div class="col-12 input-group">
+                      <label for="acree_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
+                      <p-datepicker id="acree_gral_otras_fechas" name="acree_gral_otras_fechas" [(ngModel)]="rangoPeriodoDeclaraciones" appendTo="body" dateFormat="dd/mm/yy" 
+                        placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verDeclaraciones('otras_fechas');"/>
+                    </div>
+                  </div>
+                  <a class="btn btn_extend" [ngClass]="indicadorDeclaraciones == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('all_partidas');">
+                    <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                  </a>
+                  <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
+                    descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+                  </a>
+                  <p-iconfield iconPosition="left" class="ml-auto">
+                    <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                    <input pInputText type="text" (input)="listImpDecTable.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                  </p-iconfield>
+                </div>
+              </ng-template>
+              <ng-template #header>
+                <tr>
+                  <th rowspan="2" class="ultimo"></th>
+                  <th rowspan="2" pSortableColumn="declaracion_folio">Folio&nbsp;<p-sortIcon field="declaracion_folio"/></th>
+                  <th rowspan="2" pSortableColumn="declaracion_fecha_contabilizacion">{{ 'fecha_cont' | translate }}&nbsp;<p-sortIcon field="declaracion_fecha_contabilizacion"/></th>
+                  <th rowspan="2" pSortableColumn="declaracion_tipo">Tipo de declaraci&oacute;n&nbsp;<p-sortIcon field="declaracion_tipo"/></th>
+                  <th rowspan="2" pSortableColumn="declaracion_periodicidad">Periodicidad&nbsp;<p-sortIcon field="declaracion_periodicidad"/></th>
+                  <th rowspan="2" pSortableColumn="declaracion_ejercicio">Ejercicio&nbsp;<p-sortIcon field="declaracion_ejercicio"/></th>
+                  <th rowspan="2" pSortableColumn="declaracion_periodo_inicio">Periodo&nbsp;<p-sortIcon field="declaracion_periodo_inicio"/></th>
+                  <th rowspan="2" pSortableColumn="declaracion_fecha_presentacion">Fecha de presentaci&oacute;n&nbsp;<p-sortIcon field="declaracion_fecha_presentacion"/></th>
+                  <th rowspan="2" pSortableColumn="declaracion_medio_presentacion">Medio de presentaci&oacute;n&nbsp;<p-sortIcon field="declaracion_medio_presentacion"/></th>
+                  <th rowspan="2" pSortableColumn="declaracion_fecha_vencimiento">Vencimiento obligaci&oacute;n&nbsp;<p-sortIcon field="declaracion_fecha_vencimiento"/></th>
+                  <th rowspan="2" pSortableColumn="declaracion_version">Versi&oacute;n&nbsp;<p-sortIcon field="declaracion_version"/></th>
+                  <th rowspan="2" pSortableColumn="declaracion_numero_operacion">Numero de operaci&oacute;n&nbsp;<p-sortIcon field="declaracion_numero_operacion"/></th>
+                  <th rowspan="2" pSortableColumn="declaracion_linea_de_captura">L&iacute;nea de captura&nbsp;<p-sortIcon field="declaracion_linea_de_captura"/></th>
+                  <th rowspan="2" pSortableColumn="declaracion_moneda">{{ 'mon_name' | translate }}&nbsp;<p-sortIcon field="declaracion_moneda"/></th>
+                  <th rowspan="2" pSortableColumn="declaracion_observaciones">{{ 'observ' | translate }}&nbsp;<p-sortIcon field="declaracion_observaciones"/></th>
+                  <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
+                  <th rowspan="2" class="ultimo"></th>
+                </tr>
+                <tr>
+                  <th pSortableColumn="cantidad_a_pagar">Cantidad a pagar&nbsp;<p-sortIcon field="cantidad_a_pagar"/></th>
+                  <th pResizableColumn pSortableColumn="dec_pago">pagado&nbsp;<p-sortIcon field="dec_pago"/></th>
+                  <th pResizableColumn pSortableColumn="dec_saldo">Saldo&nbsp;<p-sortIcon field="dec_saldo"/></th>
+                  <th pResizableColumn pSortableColumn="dec_ord_pago_folio">Orden de pago&nbsp;<p-sortIcon field="dec_ord_pago_folio"/></th>
+                  <th class="ultimo"></th>
+                </tr>
+              </ng-template>
+              <ng-template #body let-dec>
+                <tr>
+                  <td class="ultimo">
+                    <a class="btn bg-blue-600" (click)="desgloseDeclaracion(dec.declaracion_token)">
+                      <i class="fa-solid fa-info"></i>
+                    </a>
+                  </td>
+                  <td>{{dec.declaracion_folio}}</td>
+                  <td class="name">{{ dec.declaracion_fecha_contabilizacion }}</td>
+                  <td class="name">{{ dec.declaracion_tipo }}</td>
+                  <td class="name">{{ dec.declaracion_periodicidad }}</td>
+                  <td class="name">{{ dec.declaracion_ejercicio }}</td>
+                  <td class="name">{{dec.declaracion_periodo_inicio == dec.declaracion_periodo_fin ? dec.declaracion_periodo_fin : dec.declaracion_periodo_inicio + ' - ' + dec.declaracion_periodo_fin}}</td>
+                  <td class="name">{{ dec.declaracion_fecha_presentacion }}</td>
+                  <td class="name">{{ dec.declaracion_medio_presentacion }}</td>
+                  <td class="name">{{ dec.declaracion_fecha_vencimiento }}</td>
+                  <td class="name">{{ dec.declaracion_version }}</td>
+                  <td class="name">{{ dec.declaracion_numero_operacion }}</td>
+                  <td class="name">{{ dec.declaracion_linea_de_captura }}</td>
+                  <td class="name">{{ dec.declaracion_moneda }}</td>
+                  <td class="name">{{ dec.declaracion_observaciones }}</td>
+                  <td class="td_importes">{{ dec.cantidad_a_pagar }}</td>
+                  <td class="td_importes">{{ dec.dec_pago }}</td>
+                  <td class="td_importes">{{ dec.dec_saldo }}</td>
+                  <td>{{ dec.dec_ord_pago_folio }}</td>
+                  <td class="ultimo">
+                    <a class="btn btn_extend text-bg-success rounded-3"
+                      [ngClass]="dec.dec_ord_pago_token == '' ? 'disabled' : ''"
+                      [attr.disabled]="dec.dec_ord_pago_token == '' ? true : null"
+                      [attr.aria-disabled]="dec.dec_ord_pago_token == '' ? true : null"
+                      (click)="dec.dec_ord_pago_token != '' && verISNSeguimientoOrdenPago(dec.declaracion_token, dec.dec_ord_pago_token);">
+                      <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
+                    </a>
+                  </td>
+                  <td class="ultimo">
+                    <a class="btn btn_extend text-bg-danger rounded-3"
+                      [ngClass]="!dec.puede_eliminar ? 'disabled' : ''"
+                      [attr.disabled]="!dec.puede_eliminar ? true : null"
+                      [attr.aria-disabled]="!dec.puede_eliminar ? true : null"
+                      (click)="dec.puede_eliminar && deleteDeclaracion(dec.declaracion_token);">
+                      <i class="fa-solid fa-eraser"></i>&nbsp;{{ 'delete_row' | translate }}
+                    </a>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="21" class="text-center py-4">
+                    <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280"></i>
+                    <p class="mt-2" style="font-size: 1.2rem; color: #374151">
+                      {{ 'no_rows' | translate }}
+                    </p>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </div>
+      </div>
+    </main>
+    <app-footer-inside></app-footer-inside>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        "origen_proceso" => $vContRep->origen_proceso,
+        "cfdi_comprobante_fecha_contabilizacion" => $vContRep->cfdi_comprobante_fecha_contabilizacion ? $vContRep->cfdi_comprobante_fecha_contabilizacion : '',
+        "cfdi_comprobante_version" => $vContRep->cfdi_comprobante_version ? $vContRep->cfdi_comprobante_version : '',
+        "cfdi_comprobante_serie" => $vContRep->cfdi_comprobante_serie ? $vContRep->cfdi_comprobante_serie : '',
+        "cfdi_comprobante_folio" => $vContRep->cfdi_comprobante_folio ? $vContRep->cfdi_comprobante_folio : '',
+        "cfdi_comprobante_fecha" => $vContRep->cfdi_comprobante_fecha ? $vContRep->cfdi_comprobante_fecha : '',
+        "cfdi_comprobante_forma_de_pago" => $vContRep->cfdi_comprobante_forma_de_pago ? $vContRep->cfdi_comprobante_forma_de_pago : '',
+        "cfdi_comprobante_metodo_de_pago" => $vContRep->cfdi_comprobante_metodo_de_pago ? $vContRep->cfdi_comprobante_metodo_de_pago : '',
+        "cfdi_comprobante_subtotal" => $vContRep->cfdi_comprobante_subtotal ? $vContRep->cfdi_comprobante_subtotal : '',
+        "cfdi_comprobante_descuento" => $vContRep->cfdi_comprobante_descuento ? $vContRep->cfdi_comprobante_descuento : '',
+        "cfdi_comprobante_moneda" => $vContRep->cfdi_comprobante_moneda ? $vContRep->cfdi_comprobante_moneda : '',
+        "cfdi_comprobante_tipo_de_cambio" => $vContRep->cfdi_comprobante_tipo_de_cambio ? $vContRep->cfdi_comprobante_tipo_de_cambio : '',
+        "cfdi_comprobante_total" => $vContRep->cfdi_comprobante_total ? $vContRep->cfdi_comprobante_total : '',
+        "cfdi_comprobante_confirmacion" => $vContRep->cfdi_comprobante_confirmacion ? $vContRep->cfdi_comprobante_confirmacion : '',
+        "cfdi_comprobante_tipo_de_comprobante" => $vContRep->cfdi_comprobante_tipo_de_comprobante ? $vContRep->cfdi_comprobante_tipo_de_comprobante : '',
+        "cfdi_comprobante_lugar_de_expedicion" => $vContRep->cfdi_comprobante_lugar_de_expedicion ? $vContRep->cfdi_comprobante_lugar_de_expedicion : '',
+        "cfdi_comprobante_no_de_certificado" => $vContRep->cfdi_comprobante_no_de_certificado ? $vContRep->cfdi_comprobante_no_de_certificado : '',
+        "cfdi_comprobante_sello" => $vContRep->cfdi_comprobante_sello ? $vContRep->cfdi_comprobante_sello : '',
+        "cfdi_comprobante_certificado" => $vContRep->cfdi_comprobante_certificado ? $vContRep->cfdi_comprobante_certificado : '',
+        "cfdi_relacionados_tipo_de_relacion" => $vContRep->cfdi_relacionados_tipo_de_relacion ? $vContRep->cfdi_relacionados_tipo_de_relacion : '',
+        "cfdi_relacionados_uuid" => $vContRep->cfdi_relacionados_uuid ? $vContRep->cfdi_relacionados_uuid : '',
+        "cfdi_emisor_rfc" => $vContRep->cfdi_emisor_rfc ? $vContRep->cfdi_emisor_rfc : '',
+        "cfdi_emisor_nombre" => $vContRep->cfdi_emisor_nombre ? $vContRep->cfdi_emisor_nombre : '',
+        "cfdi_emisor_regimen_fiscal" => $vContRep->cfdi_emisor_regimen_fiscal ? $vContRep->cfdi_emisor_regimen_fiscal : '',
+        "cfdi_receptor_rfc" => $vContRep->cfdi_receptor_rfc ? $vContRep->cfdi_receptor_rfc : '',
+        "cfdi_receptor_uso_del_cfdi" => $vContRep->cfdi_receptor_uso_del_cfdi ? $vContRep->cfdi_receptor_uso_del_cfdi : '',
+        "cfdi_receptor_regimen_fiscal" => $vContRep->cfdi_receptor_regimen_fiscal ? $vContRep->cfdi_receptor_regimen_fiscal : '',
+        "cfdi_receptor_domicilio_fiscal" => $vContRep->cfdi_receptor_domicilio_fiscal ? $vContRep->cfdi_receptor_domicilio_fiscal : '',
+        "cfdi_complementoUUID" => $vContRep->cfdi_complementoUUID ? $vContRep->cfdi_complementoUUID : '',
+        "cfdi_complementoVersion" => $vContRep->cfdi_complementoVersion ? $vContRep->cfdi_complementoVersion : '',
+        "cfdi_complementoFechaTimbrado" => $vContRep->cfdi_complementoFechaTimbrado ? $vContRep->cfdi_complementoFechaTimbrado : '',
+        "cfdi_complementoRfcProvCertif" => $vContRep->cfdi_complementoRfcProvCertif ? $vContRep->cfdi_complementoRfcProvCertif : '',
+        "cfdi_complementoNoCertificadoSAT" => $vContRep->cfdi_complementoNoCertificadoSAT ? $vContRep->cfdi_complementoNoCertificadoSAT : '',
+        "cfdi_complementoSelloCFD" => $vContRep->cfdi_complementoSelloCFD ? $vContRep->cfdi_complementoSelloCFD : '',
+        "cfdi_complementoSelloSAT" => $vContRep->cfdi_complementoSelloSAT ? $vContRep->cfdi_complementoSelloSAT : '',
+        "cfdi_cancelado" => (bool)$vContRep->cfdi_cancelado,
+        "cfdi_cancel_user" => $vContRep->cfdi_cancelado && $vContRep->cfdi_cancel_user ? $vContRep->cfdi_cancel_user : '',
+        "cfdi_cancel_fecha_cont" => $vContRep->cfdi_cancelado && $vContRep->cfdi_cancel_fecha_cont ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->cfdi_cancel_fecha_cont) : '',
+        "cfdi_cancel_comentarios" => $vContRep->cfdi_cancelado && $vContRep->cfdi_cancel_comentarios ? $JwtAuth->desencriptar($vContRep->cfdi_cancel_comentarios) : '',
+
+        //compra
+        "token_compras" => $vContRep->token_compras,
+        "folio_compra" => $folio_compra,
+        "fecha_sistemaCompras" => $vContRep->fecha_sistemaCompras ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_sistemaCompras) : '',
+        "fecha_altaCompra" => $vContRep->fecha_altaCompra ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_altaCompra) : '',
+        "fecha_contabilizacion" => $vContRep->fecha_contabilizacion ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_contabilizacion) : '',
+        "fecha_vencimiento" => $vContRep->fecha_vencimiento ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_vencimiento) : '',
+
+        "proveedor_token" => $proveedor_token,
+        "proveedor_folio" => $proveedor_folio,
+        "proveedor_nombre" => $proveedor_nombre,
+        "proveedor_nombre_comercial" => $proveedor_nombre_comercial,
+
+        "reembolso_vinculado_main" => $vContRep->reembolso_vinculado_main,
+        "reembolso_vinculado_soli" => $vContRep->reembolso_vinculado_soli,
+        "compra_a_credito" => $vContRep->compra_a_credito  == 'cont' ? 'Contado' : 'Crédito',
+        "recibeFactura" => (bool)$vContRep->recibeFactura,
+        "aplica_recepcion_facturas" => $vContRep->aplica_recepcion_facturas,
+        "facturaXml" => $vContRep->facturaXml ? $JwtAuth->desencriptar($vContRep->facturaXml) : '',
+        "facturaPdf" => $vContRep->facturaPdf ? $JwtAuth->desencriptar($vContRep->facturaPdf) : '',
+        "uuid_factura" => $vContRep->uuid_factura,
+        "recepcionPago" => $vContRep->recepcionPago,
+        "evidenciaSAT" => $vContRep->evidenciaSAT ? $JwtAuth->desencriptar($vContRep->evidenciaSAT) : '',
+        "anexos" => $vContRep->anexos ? $JwtAuth->desencriptar($vContRep->anexos) : '',
+        "reporte" => $vContRep->reporte ? $JwtAuth->desencriptar($vContRep->reporte) : '',
+        "moneda" => $vContRep->moneda,
+        "tipo_de_cambio" => $vContRep->tipo_de_cambio,
+        "anticipo" => $vContRep->anticipo,
+        "forma_pago" => $vContRep->forma_pago,
+        "metodo_pago" => $vContRep->metodo_pago,
+        "uso_cfdi" => $vContRep->uso_cfdi,
+        "recibeProducto" => (bool)$vContRep->recibeProducto,
+        //"pago_caja_tesoreria" => $vContRep->pago_caja_tesoreria,
+        //"caja_paga" => $vContRep->caja_paga,
+
+        //logistica
+        "fecha_tentativa_salida" => $vContRep->fecha_tentativa_salida ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_tentativa_salida) : '',
+        "fecha_real_salida" => $vContRep->fecha_real_salida ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_real_salida) : '',
+        "direccion_salida_prov" => $vContRep->direccion_salida_prov ? $vContRep->direccion_salida_prov : '',
+        "recepcion_estab" => $vContRep->recepcion_estab ? $vContRep->recepcion_estab : '',
+        "fecha_tentativa_recepcion" => $vContRep->fecha_tentativa_recepcion ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_tentativa_recepcion) : '',
+        "fecha_real_recepcion" => $vContRep->fecha_real_recepcion ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_real_recepcion) : '',
+
+        "usuario_registra_compra" => $user_compra,
+        "status_autorizacion" => (bool)$vContRep->status_autorizacion,
+        "autoriza" => $vContRep->status_autorizacion ? $user_autoriza : '',
+        "fecha_cont_autorizacion" => $vContRep->fecha_cont_autorizacion ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_cont_autorizacion) : '',
+        //cancelacion
+        "status_cancelacion" => (bool)$vContRep->status_cancelacion,
+        "cancela" => $vContRep->status_cancelacion && $user_cancela ? $vContRep->cancela : '',
+        "fecha_cont_cancelacion" => $vContRep->status_cancelacion && $vContRep->fecha_cont_cancelacion ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_cont_cancelacion) : '',
+        "compra_comentarios_cancelacion" => $vContRep->status_cancelacion && $vContRep->compra_comentarios_cancelacion ? $JwtAuth->desencriptar($vContRep->compra_comentarios_cancelacion) : '',
+        
+        "status_recepcion" => (bool)$vContRep->status_recepcion,
+        "recibe" => $vContRep->recibe,
+        "observaciones_compra" => $vContRep->observaciones_compra ? $JwtAuth->desencriptar($vContRep->observaciones_compra) : '',
+
+        //detalle de compra
+        "comp_det_concepto_cfdi" => $vContRep->concepto_cfdi ? $JwtAuth->desencriptar($vContRep->concepto_cfdi) : '',
+        "comp_det_producto" => $producto,
+        "comp_det_servicio" => $servicio,
+        "comp_det_moneda_detalle_compra" => $vContRep->moneda_detalle_compra,
+        "comp_det_tipo_de_cambio_detalle_compra" => $vContRep->tipo_de_cambio_detalle_compra,
+        "comp_det_precio_unitario" => "$".number_format($vContRep->precio_unitario, $moneda_decimales, '.', ','),
+        "comp_det_cantidad" => $vContRep->cantidad,
+        "comp_det_unidad_medida" => $vContRep->unidad_medida,
+        "comp_det_descuento" => "$".number_format($vContRep->descuento, $moneda_decimales, '.', ','),
+        "comp_det_retenciones_total" => "$".number_format($vContRep->retenciones_total, $moneda_decimales, '.', ','),
+        //"comp_det_retencion_homologada" => $vContRep->retencion_homologada,
+        "retencion_homologada_base" => $retencion_homologada_base,
+        "retencion_homologada_impuesto" => $retencion_homologada_impuesto,
+        "retencion_homologada_tipo_factor" => $retencion_homologada_tipo_factor,
+        "retencion_homologada_tasa_cuota" => $retencion_homologada_tasa_cuota,
+        "retencion_homologada_importe" => $retencion_homologada_importe,
+        "retencion_homologada_impuesto_relacionado" => $retencion_homologada_impuesto_relacionado,
+
+        "comp_det_traslados_total" => "$".number_format($vContRep->traslados_total, $moneda_decimales, '.', ','),
+        //"comp_det_traslado_homologado" => $vContRep->traslado_homologado,
+        "traslado_homologado_base" => $traslado_homologado_base,
+        "traslado_homologado_impuesto" => $traslado_homologado_impuesto,
+        "traslado_homologado_tipo_factor" => $traslado_homologado_tipo_factor,
+        "traslado_homologado_tasa_cuota" => $traslado_homologado_tasa_cuota,
+        "traslado_homologado_importe" => $traslado_homologado_importe,
+        "traslado_homologado_impuesto_relacionado" => $traslado_homologado_impuesto_relacionado,
+
+        "comp_det_destino" => $vContRep->destino ? $vContRep->destino : '',
+        "comp_det_efecto_fiscal" => $vContRep->efecto_fiscal ? $vContRep->efecto_fiscal : '',
+        "comp_det_activo_fijo" => $activo_fijo,
+        "comp_det_activo_intangible" => $activo_intangible,
+        "comp_det_serie" => $vContRep->serie,
+        "comp_det_lote" => $vContRep->lote,
+        "comp_det_pedimento_aduanal" => $vContRep->pedimento_aduanal,
+        "comp_det_prorrateo" => (bool)$vContRep->prorrateo,

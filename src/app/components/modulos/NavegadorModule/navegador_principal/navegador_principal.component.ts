@@ -591,6 +591,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               { key: '7-3-0', label: 'Comisiones', link: './plataformas/ssic/contabilidad/monitoreo_de_comisiones' },
             ]
           },
+          {key: '7-4', label: 'Reporte de contabilidad', link: './plataformas/ssic/contabilidad/reporte_de_contabilidad'},
 
           //{key:'0-0',label: 'Catálogo de cuentas',link:'./plataformas/ssic/contabilidad/catalogodecuentas'},
           //{key:'0-0',label: 'Políticas',link:'./plataformas/ssic/contabilidad/politicas'},

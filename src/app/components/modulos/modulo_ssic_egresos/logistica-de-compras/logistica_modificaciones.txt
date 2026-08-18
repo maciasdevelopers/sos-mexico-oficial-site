@@ -37,14 +37,16 @@ II. MODIFICACIONES EN EL CONTROLADOR DE PHP (`EGRE_LogisticaComprasController.tx
    - Se añadió la regla de validación `'salida_destino' => 'required|string'` en la sub-validación de unidades de `continuarRuta`.
 
 2. CÁLCULO DE ENTREGAS, CIERRE DE PROCESO LOGÍSTICO Y DESHABILITACIÓN DE CONTINUAR RUTA
-   - En `autorizarArribo`, al autorizar la llegada de una unidad de entrega final (`direccion_destino_es_entrega_final = TRUE`), se evalúa dinámicamente si la suma de mercancía entregada autorizada alcanza o supera la cantidad total comprada. Si es así, se actualiza el registro principal de tránsito (`logistica_transito_main`) estableciendo:
+   - En `autorizarArribo`, al autorizar la llegada de una unidad de entrega final (`direccion_destino_es_entrega_final = TRUE`), se evalúa dinámicamente si la suma de mercancía entregada autorizada alcanza o supera la cantidad total comprada. 
+   Si es así, se actualiza el registro principal de tránsito (`logistica_transito_main`) estableciendo:
      * `estado_alcanzado = 'entregado'`
      * `arribo_final_autorizado = TRUE`
      * `arribo_final_fecha_real = $fecha_unix_auth_arribo`
      * `arribo_final_fecha_auth = $fecha_unix_auth_arribo`
      * `buy.fecha_real_recepcion = $fecha_unix_auth_arribo`
      Cerrando formal y completamente el proceso logístico en la base de datos.
-   - Se corrigió la consulta `$transitoEntregadosMap` en `eachListaComprasGeneral` para contar artículos entregados basándose en `tipo_trayecto = 'entrega'` y `unidad_arribo_autorizado = TRUE`, alineándola con `eachListaComprasTransito` y `actualizarLogisticaTransito`.
+   - Se corrigió la consulta `$transitoEntregadosMap` en `eachListaComprasGeneral` para contar artículos entregados basándose en `tipo_trayecto = 'entrega'` y `unidad_arribo_autorizado = TRUE`, 
+      alineándola con `eachListaComprasTransito` y `actualizarLogisticaTransito`.
    - Cuando las unidades se dirigen al cliente final o parten de un hub de última milla, se guardan con `direccion_destino_es_entrega_final = TRUE` y `tipo_trayecto = 'entrega'`.
    - Al completarse la entrega total, `habiltar_continua_rutas` pasa a ser `false`, deshabilitando el botón "Continuar Ruta" en la interfaz.
 
