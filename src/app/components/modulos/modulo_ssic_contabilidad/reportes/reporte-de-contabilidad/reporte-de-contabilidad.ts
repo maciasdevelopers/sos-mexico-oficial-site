@@ -399,6 +399,7 @@ export class ReporteDeContabilidad implements OnInit{
           { label: "lote", field: "comp_det_lote", align: "left" },
           { label: this.translate.instant("menu_custom_entry"), field: "comp_det_pedimento_aduanal", align: "left" },
           { label: "Participa en prorrateos", field: "comp_det_prorrateo", align: "left" },
+          
         ]
       },
       { label: this.translate.instant("folio"), field: "folio_ordenPago", align: "right" },
