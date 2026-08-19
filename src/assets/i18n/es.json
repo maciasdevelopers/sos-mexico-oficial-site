@@ -1,4 +1,10 @@
 {
+  "general_config": "Configuración General",
+  "company_registration": "Registro de empresas",
+  "role_operator": "Operator (Usuario Base)",
+  "role_supervisor": "Supervisor (Senior / Aprobador)",
+  "role_owner": "Owner (Administrador de Empresa)",
+  "role_superadmin": "SuperAdmin (Administrador de Plataforma)",
   "landing_page": "",
   "title_site": "Sinergia Administrativa y Protección Patrimonial",
   "noticias": "Boletín informativo",

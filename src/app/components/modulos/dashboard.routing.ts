@@ -40,6 +40,8 @@ const sosRutas: Routes = [
     {path:'ssic/contabilidad',loadChildren: () => import('./modulo_ssic_contabilidad/contabilidad.module').then(m => m.ContabilidadModule),canActivate:[AuthGuardService]},
 	//ssic_tecnologias_de_la_informacion
     {path:'ssic/tecnologias_de_la_informacion',loadChildren: () => import('./modulo_ssic_tecinfo/tecinfo.module').then(m => m.TecinfoModule),canActivate:[AuthGuardService]},
+  //configuracion_general
+    {path:'configuracion_general/registro_empresa',redirectTo:'ssic/tecnologias_de_la_informacion/empresas',pathMatch:'full'},
   //descarga_xml
     {path:'descarga_xml',loadChildren: () => import('./modulo_descarga_xml/descarga_xml.module').then(m => m.DescargaXMLModule),canActivate:[AuthGuardService]},
   //logistica

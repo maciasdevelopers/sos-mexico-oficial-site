@@ -8,6 +8,7 @@ import "bootstrap";
 import { SessionContextService } from '../../../servicios/session-context';
 import { Subject, takeUntil } from 'rxjs';
 import { Router } from '@angular/router';
+import { UserRoleService } from '../../../servicios/user-role.service';
 
 @Component({
   selector: 'modulo_inside_home_englobe',
@@ -39,16 +40,17 @@ export class DashboardSelectWorkspaceComponent implements OnInit, OnDestroy {
   listEmpresasVinc: any = [];
   private destroy$ = new Subject<void>();
 
-  constructor(private sentinela: SentinelArkManager,
+  constructor(
+    private sentinela: SentinelArkManager,
     private chatServ: ChatServService,
     private indicadores_serv: FnzsIndicadoresService,
     private cd: ChangeDetectorRef,
     private sessionContext: SessionContextService,
     private empService: EmpresasServService,
+    private userRoleService: UserRoleService,
     public router: Router,
-    private translate: TranslateService) {
-    //this.trans_late.use('es');
-  }
+    private translate: TranslateService
+  ) {}
 
   ngOnInit(): void {
     this.listaEmpresasVinculadasUser();
@@ -63,22 +65,27 @@ export class DashboardSelectWorkspaceComponent implements OnInit, OnDestroy {
     this.empService.listaEmpresasVinc().subscribe(
       response => {
         if (response.status == 'success') {
-          this.listEmpresasVinc = response.emp_result;
+          this.listEmpresasVinc = response.emp_result || [];
           this.cd.detectChanges();
+
+          // If user is Owner (level >= 3) and has no registered or linked companies, redirect to register company
+          if (this.userRoleService.isOwner() && this.listEmpresasVinc.length === 0) {
+            this.router.navigate(['/plataformas/ssic/tecnologias_de_la_informacion/empresas']);
+          }
         }
       }, error => { console.log(error); }
     );
   }
 
-get empresasFiltradas() {
-  const termino = this.busqueda_empresa.toLowerCase().trim();
-  if (!termino) return this.listEmpresasVinc;
+  get empresasFiltradas() {
+    const termino = this.busqueda_empresa.toLowerCase().trim();
+    if (!termino) return this.listEmpresasVinc;
 
-  return this.listEmpresasVinc.filter((emp:any) =>
-    emp.name_abrev?.toLowerCase().includes(termino) ||
-    emp.company_name?.toLowerCase().includes(termino)
-  );
-}
+    return this.listEmpresasVinc.filter((emp: any) =>
+      emp.name_abrev?.toLowerCase().includes(termino) ||
+      emp.company_name?.toLowerCase().includes(termino)
+    );
+  }
 
   cambiarEmpresa(empresa_token: any) {
     this.sessionContext.selectEmpresaVinc(empresa_token).subscribe({
