@@ -82,6 +82,8 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
   menuGestionProyectos: any = [];
   menuPerfilEmpresa: any = [];
   menuPerfilUsuario: any = [];
+  menuConfigGeneral: any = [];
+  cfgExpanded: boolean = false;
 
   getMenuForModule(moduloNombre: string) {
     switch (moduloNombre) {
@@ -94,6 +96,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
       case 'ter_emp': return this.menuTercEmpleados;
       case 'descarga_xml': return this.menuDescargaXML;
       case 'gestion_proyectos': return this.menuGestionProyectos;
+      case 'configuracion_general': return this.menuConfigGeneral;
       default: return null;
     }
   }
@@ -746,6 +749,15 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     this.menuPerfilUsuario = [
       { key: '0', label: this.identidad.name },
       { key: '1', label: "ver perfil de usuario", link: './plataformas/perfil_usuario' },
+    ];
+
+    this.menuConfigGeneral = [
+      {
+        key: 'cfg-0', label: 'general_config', link: '',
+        children: [
+          { key: 'cfg-0-0', label: 'company_registration', link: './plataformas/configuracion_general/registro_empresa' }
+        ]
+      }
     ];
 
 

@@ -1,4 +1,10 @@
 {
+  "general_config": "General Configuration",
+  "company_registration": "Company Registration",
+  "role_operator": "Operator (Base User)",
+  "role_supervisor": "Supervisor (Senior / Approver)",
+  "role_owner": "Owner (Company Admin)",
+  "role_superadmin": "SuperAdmin (Platform Admin)",
   "landing_page": "",
   "title_site": "Administrative Synergy and Patrimonial Protection",
   "noticias": "Newsletter",
