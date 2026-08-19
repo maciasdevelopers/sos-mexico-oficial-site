@@ -10,324 +10,539 @@
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
               <a class="btn btn_extend bg-indigo-600"
-                (click)="listadoDeclaraciones(); listadoDeletedDeclaraciones()">
+                (click)="listadoDeclaraciones();">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{ 'list_updt' | translate }}
               </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="declaracionVerFormReg()">
-                <i class="fa-solid fa-plus"></i>&nbsp;Registrar nueva declaraci&oacute;n
-              </a>
-              <a class="btn btn_extend bg-indigo-600" (click)="listadoDeletedDeclaraciones(); verVentanaDeclaracionesEliminadas()">
-                <i class="fa-solid fa-trash" style="margin-left: 5px"></i>&nbsp;Declaraciones eliminadas</a>
+              <!--<a class="btn btn_extend bg-indigo-600" (click)="listadoDeletedDeclaraciones(); verVentanaDeclaracionesEliminadas();">
+                <i class="fa-solid fa-trash" style="margin-left: 5px"></i>&nbsp;Declaraciones eliminadas
+              </a>-->
               <a class="btn btn_extend bg-green-600 descarga_lista_excel"
-                [ngClass]="listaDeclaracionesRegistradas.length == 0 ? 'disabled' : ''"
-                [attr.disabled]="listaDeclaracionesRegistradas.length == 0 ? true : null"
-                [attr.aria-disabled]="listaDeclaracionesRegistradas.length == 0 ? true : null"
-                (click)="listaDeclaracionesRegistradas.length > 0 && descarga_excel_declaraciones()">
+                [ngClass]="reporteGeneralContabilidad.length == 0 ? 'disabled' : ''"
+                [attr.disabled]="reporteGeneralContabilidad.length == 0 ? true : null"
+                [attr.aria-disabled]="reporteGeneralContabilidad.length == 0 ? true : null"
+                (click)="reporteGeneralContabilidad.length > 0 && descarga_excel_declaraciones()">
                 <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
               </a>
             </div>
           </div>
-          <div class="col-12">
-            <p-table #listImpDecTable [value]="listaDeclaracionesRegistradas" [globalFilterFields]="searchDeclaGeneral" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 30, 50, 100]">
-              <ng-template #caption>
-                <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                  <a class="btn btn_extend" [ngClass]="indicadorDeclaraciones == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('hoy');">
-                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
-                  </a>
-                  <a class="btn btn_extend" [ngClass]="indicadorDeclaraciones == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('esta_semana');">
-                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
-                  </a>
-                  <a class="btn btn_extend" [ngClass]="indicadorDeclaraciones == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('este_mes');">
-                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
-                  </a>
-                  <a class="btn btn_extend" [ngClass]="indicadorDeclaraciones == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('mes_anterior');">
-                    <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
-                  </a>
-                  <a id="menuDropacreGral" class="btn btn_extend" [ngClass]="indicadorDeclaraciones == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
-                    <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
-                  </a>
-                  <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropacreGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
-                    <div class="col-12 input-group">
-                      <label for="acree_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
-                      <p-datepicker id="acree_gral_otras_fechas" name="acree_gral_otras_fechas" [(ngModel)]="rangoPeriodoDeclaraciones" appendTo="body" dateFormat="dd/mm/yy" 
-                        placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verDeclaraciones('otras_fechas');"/>
+          
+          <p-tabs value="0">
+            <p-tablist>
+              <p-tab value="0">compras relacionadas a CFDI</p-tab>
+              <p-tab value="1">compras no relacionadas a CFDI</p-tab>
+              <p-tab value="2">Nóminas</p-tab>
+              <p-tab value="3">Impuestos Sobre nómina</p-tab>
+              <p-tab value="4">Aportaciones de seguridad social</p-tab>
+              <p-tab value="5">Depreciaciones</p-tab>
+              <p-tab value="6">Amortizaciones</p-tab>
+              <p-tab value="7">Pagos</p-tab>
+            </p-tablist>
+            <p-tabpanels>
+              <p-tabpanel value="0">
+                <p-table #listImpDecTable [value]="reporteGeneralContabilidad" [globalFilterFields]="searchPeriodoGeneral" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 30, 50, 100]">
+                  <ng-template #caption>
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicadorReporte == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorReporte == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorReporte == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorReporte == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDropacreGral" class="btn btn_extend" [ngClass]="indicadorReporte == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropacreGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="report_cont_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="report_cont_gral_otras_fechas" name="report_cont_gral_otras_fechas" [(ngModel)]="rangoPeriodoReporte" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verDeclaraciones('otras_fechas');"/>
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicadorReporte == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
+                      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
+                        descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+                      </a>
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text" (input)="listImpDecTable.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
                     </div>
-                  </div>
-                  <a class="btn btn_extend" [ngClass]="indicadorDeclaraciones == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('all_partidas');">
-                    <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
-                  </a>
-                  <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
-                    descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
-                  </a>
-                  <p-iconfield iconPosition="left" class="ml-auto">
-                    <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                    <input pInputText type="text" (input)="listImpDecTable.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
-                  </p-iconfield>
-                </div>
-              </ng-template>
-              <ng-template #header>
-                <tr>
-                  <th rowspan="2" class="ultimo"></th>
-                  <th rowspan="2" pSortableColumn="declaracion_folio">Folio&nbsp;<p-sortIcon field="declaracion_folio"/></th>
-                  <th rowspan="2" pSortableColumn="declaracion_fecha_contabilizacion">{{ 'fecha_cont' | translate }}&nbsp;<p-sortIcon field="declaracion_fecha_contabilizacion"/></th>
-                  <th rowspan="2" pSortableColumn="declaracion_tipo">Tipo de declaraci&oacute;n&nbsp;<p-sortIcon field="declaracion_tipo"/></th>
-                  <th rowspan="2" pSortableColumn="declaracion_periodicidad">Periodicidad&nbsp;<p-sortIcon field="declaracion_periodicidad"/></th>
-                  <th rowspan="2" pSortableColumn="declaracion_ejercicio">Ejercicio&nbsp;<p-sortIcon field="declaracion_ejercicio"/></th>
-                  <th rowspan="2" pSortableColumn="declaracion_periodo_inicio">Periodo&nbsp;<p-sortIcon field="declaracion_periodo_inicio"/></th>
-                  <th rowspan="2" pSortableColumn="declaracion_fecha_presentacion">Fecha de presentaci&oacute;n&nbsp;<p-sortIcon field="declaracion_fecha_presentacion"/></th>
-                  <th rowspan="2" pSortableColumn="declaracion_medio_presentacion">Medio de presentaci&oacute;n&nbsp;<p-sortIcon field="declaracion_medio_presentacion"/></th>
-                  <th rowspan="2" pSortableColumn="declaracion_fecha_vencimiento">Vencimiento obligaci&oacute;n&nbsp;<p-sortIcon field="declaracion_fecha_vencimiento"/></th>
-                  <th rowspan="2" pSortableColumn="declaracion_version">Versi&oacute;n&nbsp;<p-sortIcon field="declaracion_version"/></th>
-                  <th rowspan="2" pSortableColumn="declaracion_numero_operacion">Numero de operaci&oacute;n&nbsp;<p-sortIcon field="declaracion_numero_operacion"/></th>
-                  <th rowspan="2" pSortableColumn="declaracion_linea_de_captura">L&iacute;nea de captura&nbsp;<p-sortIcon field="declaracion_linea_de_captura"/></th>
-                  <th rowspan="2" pSortableColumn="declaracion_moneda">{{ 'mon_name' | translate }}&nbsp;<p-sortIcon field="declaracion_moneda"/></th>
-                  <th rowspan="2" pSortableColumn="declaracion_observaciones">{{ 'observ' | translate }}&nbsp;<p-sortIcon field="declaracion_observaciones"/></th>
-                  <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
-                  <th rowspan="2" class="ultimo"></th>
-                </tr>
-                <tr>
-                  <th pSortableColumn="cantidad_a_pagar">Cantidad a pagar&nbsp;<p-sortIcon field="cantidad_a_pagar"/></th>
-                  <th pResizableColumn pSortableColumn="dec_pago">pagado&nbsp;<p-sortIcon field="dec_pago"/></th>
-                  <th pResizableColumn pSortableColumn="dec_saldo">Saldo&nbsp;<p-sortIcon field="dec_saldo"/></th>
-                  <th pResizableColumn pSortableColumn="dec_ord_pago_folio">Orden de pago&nbsp;<p-sortIcon field="dec_ord_pago_folio"/></th>
-                  <th class="ultimo"></th>
-                </tr>
-              </ng-template>
-              <ng-template #body let-dec>
-                <tr>
-                  <td class="ultimo">
-                    <a class="btn bg-blue-600" (click)="desgloseDeclaracion(dec.declaracion_token)">
-                      <i class="fa-solid fa-info"></i>
-                    </a>
-                  </td>
-                  <td>{{dec.declaracion_folio}}</td>
-                  <td class="name">{{ dec.declaracion_fecha_contabilizacion }}</td>
-                  <td class="name">{{ dec.declaracion_tipo }}</td>
-                  <td class="name">{{ dec.declaracion_periodicidad }}</td>
-                  <td class="name">{{ dec.declaracion_ejercicio }}</td>
-                  <td class="name">{{dec.declaracion_periodo_inicio == dec.declaracion_periodo_fin ? dec.declaracion_periodo_fin : dec.declaracion_periodo_inicio + ' - ' + dec.declaracion_periodo_fin}}</td>
-                  <td class="name">{{ dec.declaracion_fecha_presentacion }}</td>
-                  <td class="name">{{ dec.declaracion_medio_presentacion }}</td>
-                  <td class="name">{{ dec.declaracion_fecha_vencimiento }}</td>
-                  <td class="name">{{ dec.declaracion_version }}</td>
-                  <td class="name">{{ dec.declaracion_numero_operacion }}</td>
-                  <td class="name">{{ dec.declaracion_linea_de_captura }}</td>
-                  <td class="name">{{ dec.declaracion_moneda }}</td>
-                  <td class="name">{{ dec.declaracion_observaciones }}</td>
-                  <td class="td_importes">{{ dec.cantidad_a_pagar }}</td>
-                  <td class="td_importes">{{ dec.dec_pago }}</td>
-                  <td class="td_importes">{{ dec.dec_saldo }}</td>
-                  <td>{{ dec.dec_ord_pago_folio }}</td>
-                  <td class="ultimo">
-                    <a class="btn btn_extend text-bg-success rounded-3"
-                      [ngClass]="dec.dec_ord_pago_token == '' ? 'disabled' : ''"
-                      [attr.disabled]="dec.dec_ord_pago_token == '' ? true : null"
-                      [attr.aria-disabled]="dec.dec_ord_pago_token == '' ? true : null"
-                      (click)="dec.dec_ord_pago_token != '' && verISNSeguimientoOrdenPago(dec.declaracion_token, dec.dec_ord_pago_token);">
-                      <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
-                    </a>
-                  </td>
-                  <td class="ultimo">
-                    <a class="btn btn_extend text-bg-danger rounded-3"
-                      [ngClass]="!dec.puede_eliminar ? 'disabled' : ''"
-                      [attr.disabled]="!dec.puede_eliminar ? true : null"
-                      [attr.aria-disabled]="!dec.puede_eliminar ? true : null"
-                      (click)="dec.puede_eliminar && deleteDeclaracion(dec.declaracion_token);">
-                      <i class="fa-solid fa-eraser"></i>&nbsp;{{ 'delete_row' | translate }}
-                    </a>
-                  </td>
-                </tr>
-              </ng-template>
-              <ng-template pTemplate="emptymessage">
-                <tr>
-                  <td colspan="21" class="text-center py-4">
-                    <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280"></i>
-                    <p class="mt-2" style="font-size: 1.2rem; color: #374151">
-                      {{ 'no_rows' | translate }}
-                    </p>
-                  </td>
-                </tr>
-              </ng-template>
-            </p-table>
-          </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th colspan="39" pResizableColumn>CFDI</th>
+                      <th colspan="73" pResizableColumn>Compra</th>
+                      <th colspan="31" pResizableColumn>Pagos</th>
+                    </tr>
+                    <tr>
+                      <!--CFDI-->
+                      <th colspan="19" pResizableColumn>Comprobante</th>
+                      <th colspan="2" pResizableColumn>Cfdi relacionados</th>
+                      <th colspan="3" pResizableColumn>Emisor</th>
+                      <th colspan="4" pResizableColumn>Receptor</th>
+                      <th colspan="11" pResizableColumn>Complemento</th>
+      
+                      <th rowspan="2" pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra"/></th>
+                      <th rowspan="2" pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion"/></th>
+                      <th rowspan="2" pSortableColumn="fecha_vencimiento">fecha de vencimiento&nbsp;<p-sortIcon field="fecha_vencimiento"/></th>
+      
+                      <th colspan="3">{{'prov' | translate}}</th>
+      
+                      <th rowspan="2" pSortableColumn="reembolso_vinculado_main">reembolso_vinculado_main&nbsp;<p-sortIcon field="reembolso_vinculado_main"/></th>
+                      <th rowspan="2" pSortableColumn="reembolso_vinculado_soli">reembolso_vinculado_soli&nbsp;<p-sortIcon field="reembolso_vinculado_soli"/></th>
+                      <th rowspan="2" pSortableColumn="compra_a_credito">Compra a cr&eacute;dito&nbsp;<p-sortIcon field="compra_a_credito"/></th>
+                      <th rowspan="2" pSortableColumn="recibeFactura">recibi&oacute; Factura&nbsp;<p-sortIcon field="recibeFactura"/></th>
+                      <th rowspan="2" pSortableColumn="aplica_recepcion_facturas">Aplica recepci&oacute;n de facturas&nbsp;<p-sortIcon field="aplica_recepcion_facturas"/></th>
+                      <th rowspan="2" pSortableColumn="facturaXml">Factura Xml&nbsp;<p-sortIcon field="facturaXml"/></th>
+                      <th rowspan="2" pSortableColumn="facturaPdf">Factura Pdf&nbsp;<p-sortIcon field="facturaPdf"/></th>
+                      <!--<th rowspan="2" pSortableColumn="uuid_factura">uuid_factura&nbsp;<p-sortIcon field="uuid_factura"/></th>
+                      <th rowspan="2" pSortableColumn="recepcionPago">recepcionPago&nbsp;<p-sortIcon field="recepcionPago"/></th>-->
+                      <th rowspan="2" pSortableColumn="evidenciaSAT">evidenciaSAT&nbsp;<p-sortIcon field="evidenciaSAT"/></th>
+                      <th rowspan="2" pSortableColumn="anexos">anexos&nbsp;<p-sortIcon field="anexos"/></th>
+                      <th rowspan="2" pSortableColumn="reporte">reporte&nbsp;<p-sortIcon field="reporte"/></th>
+                      <th rowspan="2" pSortableColumn="moneda">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="moneda"/></th>
+                      <th rowspan="2" pSortableColumn="tipo_de_cambio">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="tipo_de_cambio"/></th>
+                      <th rowspan="2" pSortableColumn="anticipo">anticipo&nbsp;<p-sortIcon field="anticipo"/></th>
+                      <th rowspan="2" pSortableColumn="forma_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="forma_pago"/></th>
+                      <th rowspan="2" pSortableColumn="metodo_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon field="metodo_pago"/></th>
+                      <th rowspan="2" pSortableColumn="uso_cfdi">uso de cfdi&nbsp;<p-sortIcon field="uso_cfdi"/></th>
+                      <th rowspan="2" pSortableColumn="recibeProducto">recibeProducto&nbsp;<p-sortIcon field="recibeProducto"/></th>
+                      
+                      <th rowspan="2" pSortableColumn="fecha_tentativa_salida">Fecha tentativa de salida&nbsp;<p-sortIcon field="fecha_tentativa_salida"/></th>
+                      <th rowspan="2" pSortableColumn="fecha_real_salida">Fecha real de salida&nbsp;<p-sortIcon field="fecha_real_salida"/></th>
+                      <th rowspan="2" pSortableColumn="direccion_salida_prov">Establecimientos del proveedor&nbsp;<p-sortIcon field="direccion_salida_prov"/></th>
+                      <th rowspan="2" pSortableColumn="recepcion_estab">Nuestros establecimientos&nbsp;<p-sortIcon field="recepcion_estab"/></th>
+                      <th rowspan="2" pSortableColumn="fecha_tentativa_recepcion">Fecha tentativa de recepci&oacute;n&nbsp;<p-sortIcon field="fecha_tentativa_recepcion"/></th>
+                      <th rowspan="2" pSortableColumn="fecha_real_recepcion">Fecha real de recepci&oacute;n&nbsp;<p-sortIcon field="fecha_real_recepcion"/></th>
+
+                      <th colspan="4">Cancelaci&oacute;n de compra</th>
+
+                      <th rowspan="2" pSortableColumn="status_recepcion">status_recepcion&nbsp;<p-sortIcon field="status_recepcion"/></th>
+                      <th rowspan="2" pSortableColumn="recibe">recibe&nbsp;<p-sortIcon field="recibe"/></th>
+                      <th rowspan="2" pSortableColumn="observaciones_compra">{{'observ' | translate}}&nbsp;<p-sortIcon field="observaciones_compra"/></th>
+
+                      <th rowspan="2" pSortableColumn="comp_det_concepto_cfdi">concepto cfdi&nbsp;<p-sortIcon field="comp_det_concepto_cfdi"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_producto">{{'prod' | translate}}&nbsp;<p-sortIcon field="comp_det_producto"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_servicio">servicio&nbsp;<p-sortIcon field="comp_det_servicio"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_moneda_detalle_compra">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="comp_det_moneda_detalle_compra"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_tipo_de_cambio_detalle_compra">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="comp_det_tipo_de_cambio_detalle_compra"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_precio_unitario">precio unitario&nbsp;<p-sortIcon field="comp_det_precio_unitario"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_cantidad">{{'purchased_quantity' | translate}}&nbsp;<p-sortIcon field="comp_det_cantidad"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_unidad_medida">{{'uni_med' | translate}}&nbsp;<p-sortIcon field="comp_det_unidad_medida"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_descuento">Descuento&nbsp;<p-sortIcon field="comp_det_descuento"/></th>
+
+                      <th colspan="7">retenciones</th>
+
+                      <th colspan="7">traslados</th>
+
+                      <th rowspan="2" pSortableColumn="comp_det_destino">comp_det_destino&nbsp;<p-sortIcon field="comp_det_destino"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_efecto_fiscal">comp_det_efecto_fiscal&nbsp;<p-sortIcon field="comp_det_efecto_fiscal"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_activo_fijo">comp_det_activo_fijo&nbsp;<p-sortIcon field="comp_det_activo_fijo"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_activo_intangible">comp_det_activo_intangible&nbsp;<p-sortIcon field="comp_det_activo_intangible"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_serie">comp_det_serie&nbsp;<p-sortIcon field="comp_det_serie"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_lote">comp_det_lote&nbsp;<p-sortIcon field="comp_det_lote"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_pedimento_aduanal">comp_det_pedimento_aduanal&nbsp;<p-sortIcon field="comp_det_pedimento_aduanal"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_prorrateo">comp_det_prorrateo&nbsp;<p-sortIcon field="comp_det_prorrateo"/></th>
+      
+                      <th rowspan="2" pResizableColumn pSortableColumn="folio_ordenPago">{{'folio' | translate}}&nbsp;<p-sortIcon field="folio_ordenPago" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_orden_pago">{{'fecha_cont_pay_order' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_orden_pago" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="factura_relacionada_string">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="factura_relacionada_string" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_doc_anterior">{{'fecha_cont_doc_ant' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_doc_anterior" /></th>
+                      <th colspan="3" pResizableColumn pSortableColumn="orden_emisor_personal_folio">{{'ter_cero' | translate}}&nbsp;<p-sortIcon field="orden_emisor_personal_folio" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="orden_emisor_emp">{{'company_name' | translate}}&nbsp;<p-sortIcon field="orden_emisor_emp" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="autorizacion_pay">{{'autho_riza' | translate}}&nbsp;<p-sortIcon field="autorizacion_pay" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="fecha_autorizacion_pay">{{'date_autho_riza' | translate}}&nbsp;<p-sortIcon field="fecha_autorizacion_pay" /></th>
+                      <th colspan="11" pResizableColumn>{{'payed' | translate}}</th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_total_inicial">{{'monto_total' | translate}}&nbsp;<p-sortIcon field="importe_total_inicial" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_inicial_format">{{'monto_total_autorizado' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_inicial_format" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_final">{{'monto_total_convertido' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_final" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="pagos_realizados_format">{{'payed' | translate}}&nbsp;<p-sortIcon field="pagos_realizados_format" /></th>
+                      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="debe_format">{{'debe' | translate}}&nbsp;<p-sortIcon field="debe_format" /></th>
+                      <th colspan="4">{{'cancel_pay_order' | translate}}</th>
+                    </tr>
+                    <tr>
+                      <!--CFDI-->
+                      <th pSortableColumn="origen_proceso">origen&nbsp;<p-sortIcon field="origen_proceso"/></th>
+                      <th pSortableColumn="cfdi_comprobante_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_fecha_contabilizacion"/></th>
+                      <th pSortableColumn="cfdi_comprobante_version">Versi&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_version"/></th>
+                      <th pSortableColumn="cfdi_comprobante_serie">Serie&nbsp;<p-sortIcon field="cfdi_comprobante_serie"/></th>
+                      <th pSortableColumn="cfdi_comprobante_folio">Folio&nbsp;<p-sortIcon field="cfdi_comprobante_folio"/></th>
+                      <th pSortableColumn="cfdi_comprobante_fecha">Fecha&nbsp;<p-sortIcon field="cfdi_comprobante_fecha"/></th>
+                      <th pSortableColumn="cfdi_comprobante_forma_de_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_forma_de_pago"/></th>
+                      <th pSortableColumn="cfdi_comprobante_metodo_de_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_metodo_de_pago"/></th>
+                      <th pSortableColumn="cfdi_comprobante_subtotal">Subtotal&nbsp;<p-sortIcon field="cfdi_comprobante_subtotal"/></th>
+                      <th pSortableColumn="cfdi_comprobante_moneda">Moneda&nbsp;<p-sortIcon field="cfdi_comprobante_moneda"/></th>
+                      <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">Tipo de cambio&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_cambio"/></th>
+                      <th pSortableColumn="cfdi_comprobante_descuento">Descuento&nbsp;<p-sortIcon field="cfdi_comprobante_descuento"/></th>
+                      <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total"/></th>
+                      <th pSortableColumn="cfdi_comprobante_confirmacion">Confirmaci&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_confirmacion"/></th>
+                      <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_comprobante"/></th>
+                      <th pSortableColumn="cfdi_comprobante_lugar_de_expedicion">Lugar deexpedici&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_lugar_de_expedicion"/></th>
+                      <th pSortableColumn="cfdi_comprobante_no_de_certificado">No de certificado&nbsp;<p-sortIcon field="cfdi_comprobante_no_de_certificado"/></th>
+                      <th pSortableColumn="cfdi_comprobante_sello" style="width: 150px;word-break: break-word;">Sello&nbsp;<p-sortIcon field="cfdi_comprobante_sello"/></th>
+                      <th pSortableColumn="cfdi_comprobante_certificado">Certificado&nbsp;<p-sortIcon field="cfdi_comprobante_certificado"/></th>
+      
+                      <th pSortableColumn="cfdi_relacionados_tipo_de_relacion">Cfdi relacionados (tipo de relaci&oacute;n)&nbsp;<p-sortIcon field="cfdi_relacionados_tipo_de_relacion"/></th>
+                      <th pSortableColumn="cfdi_relacionados_uuid">Cfdi relacionados (UUID)&nbsp;<p-sortIcon field="cfdi_relacionados_uuid"/></th>
+                      <!--emisor-->
+                      <th pSortableColumn="cfdi_emisor_rfc">rfc&nbsp;<p-sortIcon field="cfdi_emisor_rfc"/></th>
+                      <th pSortableColumn="cfdi_emisor_nombre">nombre&nbsp;<p-sortIcon field="cfdi_emisor_nombre"/></th>
+                      <th pSortableColumn="cfdi_emisor_regimen_fiscal">regimen fiscal&nbsp;<p-sortIcon field="cfdi_emisor_regimen_fiscal"/></th>
+                      <!--receptor-->
+                      <th pSortableColumn="cfdi_receptor_rfc">rfc&nbsp;<p-sortIcon field="cfdi_receptor_rfc"/></th>
+                      <th pSortableColumn="cfdi_receptor_uso_del_cfdi">uso del cfdi&nbsp;<p-sortIcon field="cfdi_receptor_uso_del_cfdi"/></th>
+                      <th pSortableColumn="cfdi_receptor_regimen_fiscal">regimen fiscal&nbsp;<p-sortIcon field="cfdi_receptor_regimen_fiscal"/></th>
+                      <th pSortableColumn="cfdi_receptor_domicilio_fiscal">domicilio fiscal&nbsp;<p-sortIcon field="cfdi_receptor_domicilio_fiscal"/></th>
+                      <!--complemento-->
+                      <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID"/></th>
+                      <th pSortableColumn="cfdi_complementoVersion">Version&nbsp;<p-sortIcon field="cfdi_complementoVersion"/></th>
+                      <th pSortableColumn="cfdi_complementoFechaTimbrado">Fecha de timbrado&nbsp;<p-sortIcon field="cfdi_complementoFechaTimbrado"/></th>
+                      <th pSortableColumn="cfdi_complementoRfcProvCertif">RfcProvCertif&nbsp;<p-sortIcon field="cfdi_complementoRfcProvCertif"/></th>
+                      <th pSortableColumn="cfdi_complementoNoCertificadoSAT">No Certificado SAT&nbsp;<p-sortIcon field="cfdi_complementoNoCertificadoSAT"/></th>
+                      <th pSortableColumn="cfdi_complementoSelloCFD">Sello CFD&nbsp;<p-sortIcon field="cfdi_complementoSelloCFD"/></th>
+                      <th pSortableColumn="cfdi_complementoSelloSAT">Sello SAT&nbsp;<p-sortIcon field="cfdi_complementoSelloSAT"/></th>
+                      <th pSortableColumn="cfdi_cancelado">cfdi cancelado&nbsp;<p-sortIcon field="cfdi_cancelado"/></th>
+                      <th pSortableColumn="cfdi_cancel_user">cancela&nbsp;<p-sortIcon field="cfdi_cancel_user"/></th>
+                      <th pSortableColumn="cfdi_cancel_fecha_cont">cfdi_cancel_fecha_cont&nbsp;<p-sortIcon field="cfdi_cancel_fecha_cont"/></th>
+                      <th pSortableColumn="cfdi_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="cfdi_cancel_comentarios"/></th>
+      
+                      <th pSortableColumn="proveedor_folio">folio&nbsp;<p-sortIcon field="proveedor_folio"/></th>
+                      <th pSortableColumn="proveedor_nombre">{{'prov' | translate}}&nbsp;<p-sortIcon field="proveedor_nombre"/></th>
+                      <th pSortableColumn="proveedor_nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="proveedor_nombre_comercial"/></th>
+                      
+                      <th pSortableColumn="status_cancelacion">fecha de cancelaci&oacute;n &nbsp;<p-sortIcon field="status_cancelacion"/></th>
+                      <th pSortableColumn="fecha_cont_cancelacion">fecha de cancelaci&oacute;n&nbsp;<p-sortIcon field="fecha_cont_cancelacion"/></th>
+                      <th pSortableColumn="cancela">cancela&nbsp;<p-sortIcon field="cancela"/></th>
+                      <th pSortableColumn="compra_comentarios_cancelacion">{{'observ' | translate}}&nbsp;<p-sortIcon field="compra_comentarios_cancelacion"/></th>
+
+                      <th pSortableColumn="comp_det_retenciones_total">total&nbsp;<p-sortIcon field="comp_det_retenciones_total"/></th>
+                      <th pSortableColumn="retencion_homologada_base">base&nbsp;<p-sortIcon field="retencion_homologada_base"/></th>
+                      <th pSortableColumn="retencion_homologada_impuesto">impuesto&nbsp;<p-sortIcon field="retencion_homologada_impuesto"/></th>
+                      <th pSortableColumn="retencion_homologada_tipo_factor">tipo factor&nbsp;<p-sortIcon field="retencion_homologada_tipo_factor"/></th>
+                      <th pSortableColumn="retencion_homologada_tasa_cuota">tasa cuota&nbsp;<p-sortIcon field="retencion_homologada_tasa_cuota"/></th>
+                      <th pSortableColumn="retencion_homologada_importe">importe&nbsp;<p-sortIcon field="retencion_homologada_importe"/></th>
+                      <th pSortableColumn="retencion_homologada_impuesto_relacionado">impuesto relacionado&nbsp;<p-sortIcon field="retencion_homologada_impuesto_relacionado"/></th>
+
+                      <th pSortableColumn="comp_det_traslados_total">total&nbsp;<p-sortIcon field="comp_det_traslados_total"/></th>
+                      <th pSortableColumn="traslado_homologado_base">base&nbsp;<p-sortIcon field="traslado_homologado_base"/></th>
+                      <th pSortableColumn="traslado_homologado_impuesto">impuesto&nbsp;<p-sortIcon field="traslado_homologado_impuesto"/></th>
+                      <th pSortableColumn="traslado_homologado_tipo_factor">tipo factor&nbsp;<p-sortIcon field="traslado_homologado_tipo_factor"/></th>
+                      <th pSortableColumn="traslado_homologado_tasa_cuota">tasa cuota&nbsp;<p-sortIcon field="traslado_homologado_tasa_cuota"/></th>
+                      <th pSortableColumn="traslado_homologado_importe">importe&nbsp;<p-sortIcon field="traslado_homologado_importe"/></th>
+                      <th pSortableColumn="traslado_homologado_impuesto_relacionado">impuesto relacionado&nbsp;<p-sortIcon field="traslado_homologado_impuesto_relacionado"/></th>
+      
+                      <!--orden de pago-->
+                      <th pResizableColumn pSortableColumn="orden_emisor_personal_folio">{{'folio' | translate}}&nbsp;<p-sortIcon field="orden_emisor_personal_folio" /></th>
+                      <th pResizableColumn pSortableColumn="orden_emisor_personal_nombre">{{'name' | translate}}&nbsp;<p-sortIcon field="orden_emisor_personal_nombre" /></th>
+                      <th pResizableColumn pSortableColumn="orden_emisor_personal_nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="orden_emisor_personal_nombre_comercial" /></th>
+                      <th pResizableColumn pSortableColumn="pago_anticipado">{{'prepayment' | translate}}&nbsp;<p-sortIcon field="pago_anticipado" /></th>
+                      <th class="ultimo"></th>
+                      <th class="noneView"></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_folio">folio&nbsp;<p-sortIcon field="pago_realizado_folio" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="pago_realizado_fecha_contabilizacion" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_proveedor_name">{{'prov' | translate}}&nbsp;<p-sortIcon field="pago_realizado_proveedor_name" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_acreedor_name">{{'acree_name' | translate}}&nbsp;<p-sortIcon field="pago_realizado_acreedor_name" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_forma_pago_vinculada">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="pago_realizado_forma_pago_vinculada" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_forma_metodo_pago_cfdi">{{'f_m_pago_cfdi' | translate}}&nbsp;<p-sortIcon field="pago_realizado_forma_metodo_pago_cfdi" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_monto">{{'total_import' | translate}}&nbsp;<p-sortIcon field="pago_realizado_monto" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_tipo_cambio">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="pago_realizado_tipo_cambio" /></th>
+                      <th pResizableColumn pSortableColumn="pago_realizado_observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_realizado_observaciones" /></th>
+                      <!--cancelacion cancel_buy-->
+                      <th class="ultimo"></th>
+                      <th pSortableColumn="pago_orden_cancel_fecha_cont">fecha de cancelaci&oacute;n&nbsp;<p-sortIcon field="pago_orden_cancel_fecha_cont" /></th>
+                      <th pSortableColumn="pago_orden_cancel_user">cancela&nbsp;<p-sortIcon field="pago_orden_cancel_user" /></th>
+                      <th pSortableColumn="pago_orden_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_orden_cancel_comentarios" /></th>
+                    </tr>
+                    
+                  </ng-template>
+                  <ng-template #body let-repCont>
+                    <tr>
+                      <td>{{repCont.origen_proceso}}</td>
+                      <td>{{repCont.cfdi_comprobante_fecha_contabilizacion}}</td>
+                      <td>{{repCont.cfdi_comprobante_version}}</td>
+                      <td>{{repCont.cfdi_comprobante_serie}}</td>
+                      <td>{{repCont.cfdi_comprobante_folio}}</td>
+                      <td>{{repCont.cfdi_comprobante_fecha}}</td>
+                      <td>{{repCont.cfdi_comprobante_forma_de_pago}}</td>
+                      <td>{{repCont.cfdi_comprobante_metodo_de_pago}}</td>
+                      <td>{{repCont.cfdi_comprobante_subtotal}}</td>
+                      <td>{{repCont.cfdi_comprobante_moneda}}</td>
+                      <td>{{repCont.cfdi_comprobante_tipo_de_cambio}}</td>
+                      <td>{{repCont.cfdi_comprobante_descuento}}</td>
+                      <td>{{repCont.cfdi_comprobante_total}}</td>
+                      <td>{{repCont.cfdi_comprobante_confirmacion}}</td>
+                      <td>{{repCont.cfdi_comprobante_tipo_de_comprobante}}</td>
+                      <td>{{repCont.cfdi_comprobante_lugar_de_expedicion}}</td>
+                      <td>{{repCont.cfdi_comprobante_no_de_certificado}}</td>
+                      <td [pTooltip]="repCont.cfdi_comprobante_sello" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ repCont.cfdi_comprobante_sello }}</span>
+                      </td>
+                      <td [pTooltip]="repCont.cfdi_comprobante_certificado" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ repCont.cfdi_comprobante_certificado }}</span>
+                      </td>
+                      <td>{{repCont.cfdi_relacionados_tipo_de_relacion}}</td>
+                      <td>{{repCont.cfdi_relacionados_uuid}}</td>
+                      <td>{{repCont.cfdi_emisor_rfc}}</td>
+                      <td>{{repCont.cfdi_emisor_nombre}}</td>
+                      <td>{{repCont.cfdi_emisor_regimen_fiscal}}</td>
+                      <td>{{repCont.cfdi_receptor_rfc}}</td>
+                      <td>{{repCont.cfdi_receptor_uso_del_cfdi}}</td>
+                      <td>{{repCont.cfdi_receptor_regimen_fiscal}}</td>
+                      <td>{{repCont.cfdi_receptor_domicilio_fiscal}}</td>
+                      <td>{{repCont.cfdi_complementoUUID}}</td>
+                      <td>{{repCont.cfdi_complementoVersion}}</td>
+                      <td>{{repCont.cfdi_complementoFechaTimbrado}}</td>
+                      <td>{{repCont.cfdi_complementoRfcProvCertif}}</td>
+                      <td>{{repCont.cfdi_complementoNoCertificadoSAT}}</td>
+      
+                      <td [pTooltip]="repCont.cfdi_complementoSelloCFD" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ repCont.cfdi_complementoSelloCFD }}</span>
+                      </td>
+      
+                      <td [pTooltip]="repCont.cfdi_complementoSelloSAT" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ repCont.cfdi_complementoSelloSAT }}</span>
+                      </td>
+      
+                      <td>{{repCont.cfdi_cancelado}}</td>
+                      <td>{{repCont.cfdi_cancel_user}}</td>
+                      <td>{{repCont.cfdi_cancel_fecha_cont}}</td>
+                      <td>{{repCont.cfdi_cancel_comentarios}}</td>
+      
+                      <!--<td>{{repCont.token_compras}}</td>-->
+                      <td>{{repCont.folio_compra}}</td>
+                      <td>{{repCont.fecha_contabilizacion}}</td>
+                      <td>{{repCont.fecha_vencimiento}}</td>
+                      <!--<td>{{repCont.proveedor_token}}</td>-->
+                      <td>{{repCont.proveedor_folio}}</td>
+                      <td>{{repCont.proveedor_nombre}}</td>
+                      <td>{{repCont.proveedor_nombre_comercial}}</td>
+                      <td>{{repCont.reembolso_vinculado_main}}</td>
+                      <td>{{repCont.reembolso_vinculado_soli}}</td>
+                      <td>{{repCont.compra_a_credito}}</td>
+                      <td>{{repCont.recibeFactura ? 'Antes' : 'Despues'}}</td>
+                      <td>{{repCont.aplica_recepcion_facturas}}</td>
+                      <td>{{repCont.facturaXml}}</td>
+                      <td>{{repCont.facturaPdf}}</td>
+                      <!--<td>{{repCont.uuid_factura}}</td>
+                      <td>{{repCont.recepcionPago}}</td>-->
+                      <td>{{repCont.evidenciaSAT}}</td>
+                      <td>{{repCont.anexos}}</td>
+                      <td>{{repCont.reporte}}</td>
+                      <td>{{repCont.moneda}}</td>
+                      <td>{{repCont.tipo_de_cambio}}</td>
+                      <td>{{repCont.anticipo}}</td>
+                      <td>{{repCont.forma_pago}}</td>
+                      <td>{{repCont.metodo_pago}}</td>
+                      <td>{{repCont.uso_cfdi}}</td>
+                      <td>{{repCont.recibeProducto}}</td>
+                      <td>{{repCont.fecha_tentativa_salida}}</td>
+                      <td>{{repCont.fecha_real_salida}}</td>
+                      <td>{{repCont.direccion_salida_prov}}</td>
+                      <td>{{repCont.recepcion_estab}}</td>
+                      <td>{{repCont.fecha_tentativa_recepcion}}</td>
+                      <td>{{repCont.fecha_real_recepcion}}</td>
+
+                      <td>{{repCont.status_cancelacion ? 'Compra cancelada' : 'Compra no cancelada'}}</td>
+                      <td>{{repCont.fecha_cont_cancelacion}}</td>
+                      <td>{{repCont.cancela}}</td>
+                      <td>{{repCont.compra_comentarios_cancelacion}}</td>
+
+                      <td>{{repCont.status_recepcion}}</td>
+                      <td>{{repCont.recibe}}</td>
+                      <td>{{repCont.observaciones_compra}}</td>
+                      <td>{{repCont.comp_det_concepto_cfdi}}</td>
+                      <td>{{repCont.comp_det_producto}}</td>
+                      <td>{{repCont.comp_det_servicio}}</td>
+                      <td>{{repCont.comp_det_moneda_detalle_compra}}</td>
+                      <td>{{repCont.comp_det_tipo_de_cambio_detalle_compra}}</td>
+                      <td>{{repCont.comp_det_precio_unitario}}</td>
+                      <td>{{repCont.comp_det_cantidad}}</td>
+                      <td>{{repCont.comp_det_unidad_medida}}</td>
+                      <td>{{repCont.comp_det_descuento}}</td>
+                      <td>{{repCont.comp_det_retenciones_total}}</td>
+                      <td>{{repCont.retencion_homologada_base}}</td>
+      
+                      <td>{{repCont.retencion_homologada_impuesto}}</td>
+                      <td>{{repCont.retencion_homologada_tipo_factor}}</td>
+                      <td>{{repCont.retencion_homologada_tasa_cuota}}</td>
+                      <td>{{repCont.retencion_homologada_importe}}</td>
+                      <td>{{repCont.retencion_homologada_impuesto_relacionado}}</td>
+                      <td>{{repCont.comp_det_traslados_total}}</td>
+                      <td>{{repCont.traslado_homologado_base}}</td>
+                      <td>{{repCont.traslado_homologado_impuesto}}</td>
+                      <td>{{repCont.traslado_homologado_tipo_factor}}</td>
+                      <td>{{repCont.traslado_homologado_tasa_cuota}}</td>
+                      <td>{{repCont.traslado_homologado_importe}}</td>
+                      <td>{{repCont.traslado_homologado_impuesto_relacionado}}</td>
+                      <td>{{repCont.comp_det_destino}}</td>
+                      <td>{{repCont.comp_det_efecto_fiscal}}</td>
+                      <td>{{repCont.comp_det_activo_fijo}}</td>
+                      <td>{{repCont.comp_det_activo_intangible}}</td>
+                      <td>{{repCont.comp_det_serie}}</td>
+                      <td>{{repCont.comp_det_lote}}</td>
+                      <td>{{repCont.comp_det_pedimento_aduanal}}</td>
+                      <td>{{repCont.comp_det_prorrateo}}</td>
+      
+                      <td>{{repCont.ordenPago?.[0]?.['folio_ordenPago']}}</td>
+                      <td>
+                        @if (repCont.ordenPago?.[0]?.['fecha_contabilizacion_orden_pago'] != '') {
+                          {{repCont.ordenPago?.[0]?.['fecha_contabilizacion_orden_pago']}}
+                        }
+                      </td>
+                      <td class="name">{{repCont.ordenPago?.[0]?.['factura_relacionada_string']}}</td>
+                      <td>
+                        @if (repCont.ordenPago?.[0]?.['fecha_contabilizacion_doc_anterior'] != '') {
+                          {{repCont.ordenPago?.[0]?.['fecha_contabilizacion_doc_anterior']}}
+                        }
+                      </td>
+                      <td class="name">{{repCont.ordenPago?.[0]?.['orden_emisor_personal_folio']}}</td>
+                      <td class="name">{{repCont.ordenPago?.[0]?.['orden_emisor_personal_nombre']}}</td>
+                      <td class="name">{{repCont.ordenPago?.[0]?.['orden_emisor_personal_nombre_comercial']}}</td>
+                      <td>{{repCont.ordenPago?.[0]?.['orden_emisor_emp']}}</td>
+                      <td>{{repCont.ordenPago?.[0]?.['autorizacion_pay_text']}}</td>
+                      <td>
+                        @if (repCont.ordenPago?.[0]?.['fecha_autorizacion_pay'] != '') {
+                          {{repCont.ordenPago?.[0]?.['fecha_autorizacion_pay']}}
+                        } @else {
+                          ---
+                        }
+                      </td>
+                      <td class="td_importes">{{repCont.ordenPago?.[0]?.['pago_anticipado']}}</td>
+                      <td class="noneView">{{repCont.ordenPago?.[0]?.['status_pago_date']}}</td>
+                      <td class="ultimo">
+                        @if (!repCont.ordenPago?.[0]?.['status_pago']) {
+                          <p class="btn text-bg-success rounded-3 disabled" disabled aria-disabled="true" style="width: 100%!important;border-radius: 25px!important;padding: 3px;">
+                            <i class="fa-solid fa-check-double"></i>{{repCont.ordenPago?.[0]?.['status_pago_date']+" Pagos realizados: "+repCont.ordenPago?.[0]?.['numero_pagos_realizados']}}
+                          </p>
+                        } @else {
+                          @if (repCont.ordenPago?.[0]?.['numero_pagos_realizados'] < 2) {
+                            <p class="btn text-bg-success rounded-3 disabled" disabled aria-disabled="true" style="width: 100%!important;border-radius: 25px!important;padding: 3px;">
+                              <i class="fa-solid fa-check-double"></i>{{repCont.ordenPago?.[0]?.['status_pago_date']+" Pagos realizados: "+repCont.ordenPago?.[0]?.['numero_pagos_realizados']}}
+                            </p>
+                          } @else {
+                            <a class="btn text-bg-success rounded-3" style="width: 100%!important;border-radius: 25px!important;padding: 3px;"><!-- (click)="habilitar_lista_apgos_realizados(repCont);"-->
+                              <i class="fa-solid fa-check-double"></i>{{repCont.ordenPago?.[0]?.['status_pago_date']+" Pagos realizados: "+repCont.ordenPago?.[0]?.['numero_pagos_realizados']}}
+                            </a>
+                
+                            <!--<p-dialog header="PAGOS REALIZADOS" [(visible)]="repCont.ordenPago?.[0]?.['orden_pagos_realizados_view_list']" [style]="{ width: '95%' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+                              <p-table #lpagos_realizados id="pagos_done_lista_general" [value]="repCont.ordenPago?.[0]?.['lista_pagos_realizados']" showGridlines [resizableColumns]="true" [paginator]="true"
+                                [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"><!-_-[globalFilterFields]="search_pagos_done"-_->
+                                <ng-template #caption>
+                                  <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                                    <p-iconfield iconPosition="left" class="ml-auto">
+                                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                      <input pInputText type="text" (input)="lpagos_realizados.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                                    </p-iconfield>
+                                  </div>
+                                </ng-template>
+                                <ng-template #header>
+                                  <tr>
+                                    <th pResizableColumn pSortableColumn="folio_pagos">folio&nbsp;<p-sortIcon field="folio_pagos" /></th>
+                                    <th pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
+                                    <th pResizableColumn pSortableColumn="proveedor_name">{{'prov' | translate}}&nbsp;<p-sortIcon field="proveedor_name" /></th>
+                                    <th pResizableColumn pSortableColumn="acreedor_name">{{'acree_name' | translate}}&nbsp;<p-sortIcon field="acreedor_name" /></th>
+                                    <th pResizableColumn pSortableColumn="forma_pago_vinculada">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="forma_pago_vinculada" /></th>
+                                    <th pResizableColumn pSortableColumn="forma_pago_cfdi">{{'f_m_pago_cfdi' | translate}}&nbsp;<p-sortIcon field="forma_pago_cfdi" /></th>
+                                    <th pResizableColumn pSortableColumn="monto_pago">{{'total_import' | translate}}&nbsp;<p-sortIcon field="monto_pago" /></th>
+                                    <th pResizableColumn pSortableColumn="tipo_cambio">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="tipo_cambio" /></th>
+                                    <th pResizableColumn pSortableColumn="observacionesPago">{{'observ' | translate}}&nbsp;<p-sortIcon field="observacionesPago" /></th>
+                                  </tr>
+                                </ng-template>
+                                <ng-template #body let-payDone let-i="rowIndex">
+                                  <tr>
+                                    <td>{{payDone.folio_pagos}}</td>
+                                    <td>
+                                      @if (payDone.fecha_contabilizacion != '') {
+                                        {{payDone.fecha_contabilizacion | date: 'yyyy-MM-dd'}}
+                                      }
+                                    </td>
+                                    <td class="name">{{payDone.proveedor_name}}</td>
+                                    <td class="name">{{payDone.acreedor_name}}</td>
+                                    <td class="name">{{payDone.acreedor_name == '' ? payDone.forma_pago_vinculada : ''}}</td>
+                                    <!-_-<td class="name">{{pago_realizado_forma_metodo_pago_cfdi(payDone)}}</td>-_->
+                                    <td class="td_importes">{{payDone.monto_pago}}</td>
+                                    <td class="td_importes">{{payDone.tipo_cambio}}</td>
+                                    <td class="name">{{payDone.observacionesPago}}</td>
+                                  </tr>
+                                </ng-template>
+                                <ng-template pTemplate="emptymessage">
+                                  <tr>
+                                    <td colspan="9" class="text-center py-4">
+                                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                        {{'no_rows' | translate}}
+                                      </p>
+                                    </td>
+                                  </tr>
+                                </ng-template>
+                              </p-table>
+                            </p-dialog>-->
+                          }
+                        }
+                      </td>
+                      <td>{{repCont.ordenPago?.[0]?.['pago_realizado_folio']}}</td>
+                      <td>
+                        @if (repCont.ordenPago?.[0]?.['pago_realizado_fecha_contabilizacion'] != '') {
+                          {{repCont.ordenPago?.[0]?.['pago_realizado_fecha_contabilizacion'] | date: 'yyyy-MM-dd'}}
+                        }
+                      </td>
+                      <td class="name">{{repCont.ordenPago?.[0]?.['pago_realizado_proveedor_name']}}</td>
+                      <td class="name">{{repCont.ordenPago?.[0]?.['pago_realizado_acreedor_name']}}</td>
+                      <td class="name">{{repCont.ordenPago?.[0]?.['pago_realizado_forma_pago_vinculada']}}</td>
+                      <td class="name">{{repCont.ordenPago?.[0]?.['pago_realizado_forma_metodo_pago_cfdi']}}</td>
+                      <td class="td_importes">{{repCont.ordenPago?.[0]?.['pago_realizado_monto']}}</td>
+                      <td class="td_importes">{{repCont.ordenPago?.[0]?.['pago_realizado_tipo_cambio']}}</td>
+                      <td class="name">{{repCont.ordenPago?.[0]?.['pago_realizado_observaciones']}}</td>
+                      <td class="td_importes">{{repCont.ordenPago?.[0]?.['importe_total_inicial']}}</td>
+                      <td class="td_importes">{{repCont.ordenPago?.[0]?.['importe_autorizado_inicial_format']}}</td>
+                      <td class="td_importes">{{repCont.ordenPago?.[0]?.['importe_autorizado_final']}}</td>
+                      <td class="td_importes">{{repCont.ordenPago?.[0]?.['pagos_realizados_format']}}</td>
+                      <td class="td_importes">{{repCont.ordenPago?.[0]?.['debe_format']}}</td>
+                      <td class="ultimo">
+                        @if (repCont.ordenPago?.[0]?.['op_cancel']) {
+                          Orden de pago cancelada
+                        } @else {
+                          Orden de pago no cancelada
+                        }
+                      </td>
+                      <td>{{repCont.ordenPago?.[0]?.['pago_orden_cancel_fecha_cont']}}</td>
+                      <td>{{repCont.ordenPago?.[0]?.['pago_orden_cancel_user']}}</td>
+                      <td>{{repCont.ordenPago?.[0]?.['pago_orden_cancel_comentarios']}}</td>
+      
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="21" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151">
+                          {{ 'no_rows' | translate }}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </p-tabpanel>
+              <p-tabpanel value="1"></p-tabpanel>
+              <p-tabpanel value="2"></p-tabpanel>
+              <p-tabpanel value="3"></p-tabpanel>
+              <p-tabpanel value="4"></p-tabpanel>
+              <p-tabpanel value="5"></p-tabpanel>
+              <p-tabpanel value="6"></p-tabpanel>
+              <p-tabpanel value="7"></p-tabpanel>
+            </p-tabpanels>
+          </p-tabs>
         </div>
       </div>
     </main>
     <app-footer-inside></app-footer-inside>
   </div>
 </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        "origen_proceso" => $vContRep->origen_proceso,
-        "cfdi_comprobante_fecha_contabilizacion" => $vContRep->cfdi_comprobante_fecha_contabilizacion ? $vContRep->cfdi_comprobante_fecha_contabilizacion : '',
-        "cfdi_comprobante_version" => $vContRep->cfdi_comprobante_version ? $vContRep->cfdi_comprobante_version : '',
-        "cfdi_comprobante_serie" => $vContRep->cfdi_comprobante_serie ? $vContRep->cfdi_comprobante_serie : '',
-        "cfdi_comprobante_folio" => $vContRep->cfdi_comprobante_folio ? $vContRep->cfdi_comprobante_folio : '',
-        "cfdi_comprobante_fecha" => $vContRep->cfdi_comprobante_fecha ? $vContRep->cfdi_comprobante_fecha : '',
-        "cfdi_comprobante_forma_de_pago" => $vContRep->cfdi_comprobante_forma_de_pago ? $vContRep->cfdi_comprobante_forma_de_pago : '',
-        "cfdi_comprobante_metodo_de_pago" => $vContRep->cfdi_comprobante_metodo_de_pago ? $vContRep->cfdi_comprobante_metodo_de_pago : '',
-        "cfdi_comprobante_subtotal" => $vContRep->cfdi_comprobante_subtotal ? $vContRep->cfdi_comprobante_subtotal : '',
-        "cfdi_comprobante_descuento" => $vContRep->cfdi_comprobante_descuento ? $vContRep->cfdi_comprobante_descuento : '',
-        "cfdi_comprobante_moneda" => $vContRep->cfdi_comprobante_moneda ? $vContRep->cfdi_comprobante_moneda : '',
-        "cfdi_comprobante_tipo_de_cambio" => $vContRep->cfdi_comprobante_tipo_de_cambio ? $vContRep->cfdi_comprobante_tipo_de_cambio : '',
-        "cfdi_comprobante_total" => $vContRep->cfdi_comprobante_total ? $vContRep->cfdi_comprobante_total : '',
-        "cfdi_comprobante_confirmacion" => $vContRep->cfdi_comprobante_confirmacion ? $vContRep->cfdi_comprobante_confirmacion : '',
-        "cfdi_comprobante_tipo_de_comprobante" => $vContRep->cfdi_comprobante_tipo_de_comprobante ? $vContRep->cfdi_comprobante_tipo_de_comprobante : '',
-        "cfdi_comprobante_lugar_de_expedicion" => $vContRep->cfdi_comprobante_lugar_de_expedicion ? $vContRep->cfdi_comprobante_lugar_de_expedicion : '',
-        "cfdi_comprobante_no_de_certificado" => $vContRep->cfdi_comprobante_no_de_certificado ? $vContRep->cfdi_comprobante_no_de_certificado : '',
-        "cfdi_comprobante_sello" => $vContRep->cfdi_comprobante_sello ? $vContRep->cfdi_comprobante_sello : '',
-        "cfdi_comprobante_certificado" => $vContRep->cfdi_comprobante_certificado ? $vContRep->cfdi_comprobante_certificado : '',
-        "cfdi_relacionados_tipo_de_relacion" => $vContRep->cfdi_relacionados_tipo_de_relacion ? $vContRep->cfdi_relacionados_tipo_de_relacion : '',
-        "cfdi_relacionados_uuid" => $vContRep->cfdi_relacionados_uuid ? $vContRep->cfdi_relacionados_uuid : '',
-        "cfdi_emisor_rfc" => $vContRep->cfdi_emisor_rfc ? $vContRep->cfdi_emisor_rfc : '',
-        "cfdi_emisor_nombre" => $vContRep->cfdi_emisor_nombre ? $vContRep->cfdi_emisor_nombre : '',
-        "cfdi_emisor_regimen_fiscal" => $vContRep->cfdi_emisor_regimen_fiscal ? $vContRep->cfdi_emisor_regimen_fiscal : '',
-        "cfdi_receptor_rfc" => $vContRep->cfdi_receptor_rfc ? $vContRep->cfdi_receptor_rfc : '',
-        "cfdi_receptor_uso_del_cfdi" => $vContRep->cfdi_receptor_uso_del_cfdi ? $vContRep->cfdi_receptor_uso_del_cfdi : '',
-        "cfdi_receptor_regimen_fiscal" => $vContRep->cfdi_receptor_regimen_fiscal ? $vContRep->cfdi_receptor_regimen_fiscal : '',
-        "cfdi_receptor_domicilio_fiscal" => $vContRep->cfdi_receptor_domicilio_fiscal ? $vContRep->cfdi_receptor_domicilio_fiscal : '',
-        "cfdi_complementoUUID" => $vContRep->cfdi_complementoUUID ? $vContRep->cfdi_complementoUUID : '',
-        "cfdi_complementoVersion" => $vContRep->cfdi_complementoVersion ? $vContRep->cfdi_complementoVersion : '',
-        "cfdi_complementoFechaTimbrado" => $vContRep->cfdi_complementoFechaTimbrado ? $vContRep->cfdi_complementoFechaTimbrado : '',
-        "cfdi_complementoRfcProvCertif" => $vContRep->cfdi_complementoRfcProvCertif ? $vContRep->cfdi_complementoRfcProvCertif : '',
-        "cfdi_complementoNoCertificadoSAT" => $vContRep->cfdi_complementoNoCertificadoSAT ? $vContRep->cfdi_complementoNoCertificadoSAT : '',
-        "cfdi_complementoSelloCFD" => $vContRep->cfdi_complementoSelloCFD ? $vContRep->cfdi_complementoSelloCFD : '',
-        "cfdi_complementoSelloSAT" => $vContRep->cfdi_complementoSelloSAT ? $vContRep->cfdi_complementoSelloSAT : '',
-        "cfdi_cancelado" => (bool)$vContRep->cfdi_cancelado,
-        "cfdi_cancel_user" => $vContRep->cfdi_cancelado && $vContRep->cfdi_cancel_user ? $vContRep->cfdi_cancel_user : '',
-        "cfdi_cancel_fecha_cont" => $vContRep->cfdi_cancelado && $vContRep->cfdi_cancel_fecha_cont ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->cfdi_cancel_fecha_cont) : '',
-        "cfdi_cancel_comentarios" => $vContRep->cfdi_cancelado && $vContRep->cfdi_cancel_comentarios ? $JwtAuth->desencriptar($vContRep->cfdi_cancel_comentarios) : '',
-
-        //compra
-        "token_compras" => $vContRep->token_compras,
-        "folio_compra" => $folio_compra,
-        "fecha_sistemaCompras" => $vContRep->fecha_sistemaCompras ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_sistemaCompras) : '',
-        "fecha_altaCompra" => $vContRep->fecha_altaCompra ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_altaCompra) : '',
-        "fecha_contabilizacion" => $vContRep->fecha_contabilizacion ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_contabilizacion) : '',
-        "fecha_vencimiento" => $vContRep->fecha_vencimiento ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_vencimiento) : '',
-
-        "proveedor_token" => $proveedor_token,
-        "proveedor_folio" => $proveedor_folio,
-        "proveedor_nombre" => $proveedor_nombre,
-        "proveedor_nombre_comercial" => $proveedor_nombre_comercial,
-
-        "reembolso_vinculado_main" => $vContRep->reembolso_vinculado_main,
-        "reembolso_vinculado_soli" => $vContRep->reembolso_vinculado_soli,
-        "compra_a_credito" => $vContRep->compra_a_credito  == 'cont' ? 'Contado' : 'Crédito',
-        "recibeFactura" => (bool)$vContRep->recibeFactura,
-        "aplica_recepcion_facturas" => $vContRep->aplica_recepcion_facturas,
-        "facturaXml" => $vContRep->facturaXml ? $JwtAuth->desencriptar($vContRep->facturaXml) : '',
-        "facturaPdf" => $vContRep->facturaPdf ? $JwtAuth->desencriptar($vContRep->facturaPdf) : '',
-        "uuid_factura" => $vContRep->uuid_factura,
-        "recepcionPago" => $vContRep->recepcionPago,
-        "evidenciaSAT" => $vContRep->evidenciaSAT ? $JwtAuth->desencriptar($vContRep->evidenciaSAT) : '',
-        "anexos" => $vContRep->anexos ? $JwtAuth->desencriptar($vContRep->anexos) : '',
-        "reporte" => $vContRep->reporte ? $JwtAuth->desencriptar($vContRep->reporte) : '',
-        "moneda" => $vContRep->moneda,
-        "tipo_de_cambio" => $vContRep->tipo_de_cambio,
-        "anticipo" => $vContRep->anticipo,
-        "forma_pago" => $vContRep->forma_pago,
-        "metodo_pago" => $vContRep->metodo_pago,
-        "uso_cfdi" => $vContRep->uso_cfdi,
-        "recibeProducto" => (bool)$vContRep->recibeProducto,
-        //"pago_caja_tesoreria" => $vContRep->pago_caja_tesoreria,
-        //"caja_paga" => $vContRep->caja_paga,
-
-        //logistica
-        "fecha_tentativa_salida" => $vContRep->fecha_tentativa_salida ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_tentativa_salida) : '',
-        "fecha_real_salida" => $vContRep->fecha_real_salida ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_real_salida) : '',
-        "direccion_salida_prov" => $vContRep->direccion_salida_prov ? $vContRep->direccion_salida_prov : '',
-        "recepcion_estab" => $vContRep->recepcion_estab ? $vContRep->recepcion_estab : '',
-        "fecha_tentativa_recepcion" => $vContRep->fecha_tentativa_recepcion ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_tentativa_recepcion) : '',
-        "fecha_real_recepcion" => $vContRep->fecha_real_recepcion ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_real_recepcion) : '',
-
-        "usuario_registra_compra" => $user_compra,
-        "status_autorizacion" => (bool)$vContRep->status_autorizacion,
-        "autoriza" => $vContRep->status_autorizacion ? $user_autoriza : '',
-        "fecha_cont_autorizacion" => $vContRep->fecha_cont_autorizacion ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_cont_autorizacion) : '',
-        //cancelacion
-        "status_cancelacion" => (bool)$vContRep->status_cancelacion,
-        "cancela" => $vContRep->status_cancelacion && $user_cancela ? $vContRep->cancela : '',
-        "fecha_cont_cancelacion" => $vContRep->status_cancelacion && $vContRep->fecha_cont_cancelacion ? $JwtAuth->mostrarUnixAFechaMexico($vContRep->fecha_cont_cancelacion) : '',
-        "compra_comentarios_cancelacion" => $vContRep->status_cancelacion && $vContRep->compra_comentarios_cancelacion ? $JwtAuth->desencriptar($vContRep->compra_comentarios_cancelacion) : '',
-        
-        "status_recepcion" => (bool)$vContRep->status_recepcion,
-        "recibe" => $vContRep->recibe,
-        "observaciones_compra" => $vContRep->observaciones_compra ? $JwtAuth->desencriptar($vContRep->observaciones_compra) : '',
-
-        //detalle de compra
-        "comp_det_concepto_cfdi" => $vContRep->concepto_cfdi ? $JwtAuth->desencriptar($vContRep->concepto_cfdi) : '',
-        "comp_det_producto" => $producto,
-        "comp_det_servicio" => $servicio,
-        "comp_det_moneda_detalle_compra" => $vContRep->moneda_detalle_compra,
-        "comp_det_tipo_de_cambio_detalle_compra" => $vContRep->tipo_de_cambio_detalle_compra,
-        "comp_det_precio_unitario" => "$".number_format($vContRep->precio_unitario, $moneda_decimales, '.', ','),
-        "comp_det_cantidad" => $vContRep->cantidad,
-        "comp_det_unidad_medida" => $vContRep->unidad_medida,
-        "comp_det_descuento" => "$".number_format($vContRep->descuento, $moneda_decimales, '.', ','),
-        "comp_det_retenciones_total" => "$".number_format($vContRep->retenciones_total, $moneda_decimales, '.', ','),
-        //"comp_det_retencion_homologada" => $vContRep->retencion_homologada,
-        "retencion_homologada_base" => $retencion_homologada_base,
-        "retencion_homologada_impuesto" => $retencion_homologada_impuesto,
-        "retencion_homologada_tipo_factor" => $retencion_homologada_tipo_factor,
-        "retencion_homologada_tasa_cuota" => $retencion_homologada_tasa_cuota,
-        "retencion_homologada_importe" => $retencion_homologada_importe,
-        "retencion_homologada_impuesto_relacionado" => $retencion_homologada_impuesto_relacionado,
-
-        "comp_det_traslados_total" => "$".number_format($vContRep->traslados_total, $moneda_decimales, '.', ','),
-        //"comp_det_traslado_homologado" => $vContRep->traslado_homologado,
-        "traslado_homologado_base" => $traslado_homologado_base,
-        "traslado_homologado_impuesto" => $traslado_homologado_impuesto,
-        "traslado_homologado_tipo_factor" => $traslado_homologado_tipo_factor,
-        "traslado_homologado_tasa_cuota" => $traslado_homologado_tasa_cuota,
-        "traslado_homologado_importe" => $traslado_homologado_importe,
-        "traslado_homologado_impuesto_relacionado" => $traslado_homologado_impuesto_relacionado,
-
-        "comp_det_destino" => $vContRep->destino ? $vContRep->destino : '',
-        "comp_det_efecto_fiscal" => $vContRep->efecto_fiscal ? $vContRep->efecto_fiscal : '',
-        "comp_det_activo_fijo" => $activo_fijo,
-        "comp_det_activo_intangible" => $activo_intangible,
-        "comp_det_serie" => $vContRep->serie,
-        "comp_det_lote" => $vContRep->lote,
-        "comp_det_pedimento_aduanal" => $vContRep->pedimento_aduanal,
-        "comp_det_prorrateo" => (bool)$vContRep->prorrateo,

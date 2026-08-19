@@ -85,6 +85,7 @@ import { ContabilidadOrdenesDevengacionComponent } from './registros_contables/c
 import { ContabilidadSolicitudesCancelacion } from './contabilidad-solicitudes-cancelacion/contabilidad-solicitudes-cancelacion';
 import { CruceXmlinternosVsXmlsat } from './registros_fiscales/cruce-xmlinternos-vs-xmlsat/cruce-xmlinternos-vs-xmlsat';
 import { ReporteDeContabilidad } from './reportes/reporte-de-contabilidad/reporte-de-contabilidad';
+import { TooltipModule } from 'primeng/tooltip';
 
 // PrimeNG modules adicionales
 // import { CalendarModule } from 'primeng/calendar';
@@ -163,6 +164,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     DialogModule,
     DatePickerModule,
     Toast,
+    TooltipModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

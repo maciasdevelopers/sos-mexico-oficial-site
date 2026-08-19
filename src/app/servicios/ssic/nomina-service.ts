@@ -8,6 +8,7 @@ import { nominaImpuestoModelo } from '../../modelos/nominas/nominaImpuestoModelo
 @Injectable({
   providedIn: 'root'
 })
+
 export class NominaService {
   public url:string;
   httpOptions = {
