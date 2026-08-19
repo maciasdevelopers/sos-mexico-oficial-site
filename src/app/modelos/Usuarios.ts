@@ -1,3 +1,5 @@
+import { UserRoleLevel } from './user-role.enum';
+
 export class Usuarios{
     constructor( 
         public id /*sub*/: number,
@@ -14,7 +16,6 @@ export class Usuarios{
         public password: string,
         public email: string,
         public firebase_token: string,
-
-        //public gettoken: string,
+        public user_nivel: number = UserRoleLevel.OPERATOR
         ){}
 }
