@@ -17,13 +17,7 @@
                 <i class="fa-solid fa-plus"></i>&nbsp;Registrar nueva declaraci&oacute;n
               </a>
               <a class="btn btn_extend bg-indigo-600" (click)="listadoDeletedDeclaraciones(); verVentanaDeclaracionesEliminadas()">
-                <i class="fa-solid fa-trash" style="margin-left: 5px"></i>&nbsp;Declaraciones eliminadas</a>
-              <a class="btn btn_extend bg-green-600 descarga_lista_excel"
-                [ngClass]="listaDeclaracionesRegistradas.length == 0 ? 'disabled' : ''"
-                [attr.disabled]="listaDeclaracionesRegistradas.length == 0 ? true : null"
-                [attr.aria-disabled]="listaDeclaracionesRegistradas.length == 0 ? true : null"
-                (click)="listaDeclaracionesRegistradas.length > 0 && descarga_excel_declaraciones()">
-                <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
+                <i class="fa-solid fa-trash" style="margin-left: 5px"></i>&nbsp;Declaraciones eliminadas
               </a>
             </div>
           </div>
@@ -56,8 +50,12 @@
                   <a class="btn btn_extend" [ngClass]="indicadorDeclaraciones == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('all_partidas');">
                     <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                   </a>
-                  <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
-                    descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+                  <a class="btn btn_extend bg-green-600 descarga_lista_excel"
+                    [ngClass]="listaDeclaracionesRegistradas.length == 0 ? 'disabled' : ''"
+                    [attr.disabled]="listaDeclaracionesRegistradas.length == 0 ? true : null"
+                    [attr.aria-disabled]="listaDeclaracionesRegistradas.length == 0 ? true : null"
+                    (click)="listaDeclaracionesRegistradas.length > 0 && descarga_excel_declaraciones()">
+                    <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
                   </a>
                   <p-iconfield iconPosition="left" class="ml-auto">
                     <p-inputicon><i class="pi pi-search"></i></p-inputicon>
@@ -79,6 +77,7 @@
                   <th rowspan="2" pSortableColumn="declaracion_fecha_vencimiento">Vencimiento obligaci&oacute;n&nbsp;<p-sortIcon field="declaracion_fecha_vencimiento"/></th>
                   <th rowspan="2" pSortableColumn="declaracion_version">Versi&oacute;n&nbsp;<p-sortIcon field="declaracion_version"/></th>
                   <th rowspan="2" pSortableColumn="declaracion_numero_operacion">Numero de operaci&oacute;n&nbsp;<p-sortIcon field="declaracion_numero_operacion"/></th>
+                  
                   <th rowspan="2" pSortableColumn="declaracion_linea_de_captura">L&iacute;nea de captura&nbsp;<p-sortIcon field="declaracion_linea_de_captura"/></th>
                   <th rowspan="2" pSortableColumn="declaracion_moneda">{{ 'mon_name' | translate }}&nbsp;<p-sortIcon field="declaracion_moneda"/></th>
                   <th rowspan="2" pSortableColumn="declaracion_observaciones">{{ 'observ' | translate }}&nbsp;<p-sortIcon field="declaracion_observaciones"/></th>

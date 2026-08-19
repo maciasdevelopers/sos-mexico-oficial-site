@@ -35,11 +35,11 @@
       </a>
       @if (anticipos_cat_autorizados.length > 0) {
         <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" (click)="descarga_excel_anticipos_autorizados();">
-          descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+          <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
         </a>
       } @else {
         <a class="btn btn_extend bg-green-600 descarga_lista_excel disabled" style="height: 25px !important;">
-          descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+          <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
         </a>
       }
       <p-iconfield iconPosition="left" class="ml-auto">
@@ -184,7 +184,7 @@
           <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
         </a>
         <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_lgeneral();"-->
-          descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+          <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
         </a>
         <p-iconfield iconPosition="left" class="ml-auto">
           <p-inputicon><i class="pi pi-search"></i></p-inputicon>

@@ -10,6 +10,8 @@ import { declaracionPagarModelo } from '../../../../../../modelos/declaraciones/
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import { ImpuestosServService } from '../../../../../../servicios/ssic/impuestos-serv.service';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
+import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 
 @Component({
   selector: 'app-declaraciones-component',
@@ -87,6 +89,7 @@ export class DeclaracionesListaComponent implements OnInit{
     public validator:ValidatorServService,
     private _catImp: ImpuestosServService,
     private translate:TranslateService,
+    private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef,
     private relInterna: ComunicacionInternaService,
   ){
@@ -206,7 +209,33 @@ export class DeclaracionesListaComponent implements OnInit{
     this.listaDeclaracionesRegistradas = [];
   }
 
-  descarga_excel_declaraciones(){}
+  descarga_excel_declaraciones(){
+    const columnas: ExcelColumnas[] = [
+      { label: "folio", field: "declaracion_folio", rowspan: 2, align: "center" },
+      { label: this.translate.instant("fecha_cont"), field: "declaracion_fecha_contabilizacion", rowspan: 2, align: "left" },
+      { label: "Tipo de declaración", field: "declaracion_tipo", rowspan: 2, align: "left" },
+      { label: "Periodicidad", field: "declaracion_periodicidad", rowspan: 2, align: "left" },
+      { label: "Ejercicio", field: "declaracion_ejercicio", rowspan: 2, align: "left" },
+      { label: "Periodo", field: "declaracion_periodo_inicio", rowspan: 2, align: "left" },
+      { label: "Fecha de presentación", field: "declaracion_fecha_presentacion", rowspan: 2, align: "left" },
+      { label: "Medio de presentación", field: "declaracion_medio_presentacion", rowspan: 2, align: "left" },
+      { label: "Vencimiento obligación", field: "declaracion_fecha_vencimiento", rowspan: 2, align: "left" },
+      { label: "Versión", field: "declaracion_version", rowspan: 2, align: "left" },
+      { label: "Numero de operación", field: "declaracion_numero_operacion", rowspan: 2, align: "left" },
+      { label: "Línea de captura", field: "declaracion_linea_de_captura", rowspan: 2, align: "left" },
+      { label: this.translate.instant("mon_name"), field: "declaracion_moneda", rowspan: 2, align: "left" },
+      { label: this.translate.instant("observ"), field: "declaracion_observaciones", rowspan: 2, align: "left" },
+      {
+        label: "Orden de pago", colspan: 4, align: "center", children: [
+          { label: "Cantidad a pagar", field: "cantidad_a_pagar", align: "right" },
+          { label: "Pagado", field: "dec_pago", align: "right" },
+          { label: "Saldo", field: "dec_saldo", align: "right" },
+          { label: "Orden de pago", field: "dec_ord_pago_folio", align: "left" },
+        ]
+      }
+    ];
+    this.servXlsx.descarga_xlsx_documento(this.listaDeclaracionesRegistradas, columnas, 'Declaraciones', 'declaraciones_lista_general.xlsx');
+  }
 
   desgloseDeclaracion(declaracion_token:string){
     this.modelDeclaraciones = new declaracionesModelo('','','','','','','','','','0','','','MXN',2,[],[],'',[]);

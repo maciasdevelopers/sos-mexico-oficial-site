@@ -6,21 +6,18 @@
     <main class="contenidoPagina">
       <div class="listas_ps revanecer">
         <div class="lista-div lista-divNoFlex row">
-          <h4 class="col-12">Declaraciones</h4>
+          <h4 class="col-12">Reporte de contabilidad</h4>
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
               <a class="btn btn_extend bg-indigo-600"
-                (click)="listadoDeclaraciones();">
+                (click)="listadoReportes();">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{ 'list_updt' | translate }}
               </a>
-              <!--<a class="btn btn_extend bg-indigo-600" (click)="listadoDeletedDeclaraciones(); verVentanaDeclaracionesEliminadas();">
-                <i class="fa-solid fa-trash" style="margin-left: 5px"></i>&nbsp;Declaraciones eliminadas
-              </a>-->
               <a class="btn btn_extend bg-green-600 descarga_lista_excel"
-                [ngClass]="reporteGeneralContabilidad.length == 0 ? 'disabled' : ''"
-                [attr.disabled]="reporteGeneralContabilidad.length == 0 ? true : null"
-                [attr.aria-disabled]="reporteGeneralContabilidad.length == 0 ? true : null"
-                (click)="reporteGeneralContabilidad.length > 0 && descarga_excel_declaraciones()">
+                [ngClass]="reporteContabilidadComprasCFDI.length == 0 ? 'disabled' : ''"
+                [attr.disabled]="reporteContabilidadComprasCFDI.length == 0 ? true : null"
+                [attr.aria-disabled]="reporteContabilidadComprasCFDI.length == 0 ? true : null"
+                (click)="reporteContabilidadComprasCFDI.length > 0 && descarga_excel_reporte_cont_compras_cfdi()">
                 <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
               </a>
             </div>
@@ -39,36 +36,40 @@
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
-                <p-table #listImpDecTable [value]="reporteGeneralContabilidad" [globalFilterFields]="searchPeriodoGeneral" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 30, 50, 100]">
+                <p-table #listImpDecTable [value]="reporteContabilidadComprasCFDI" [globalFilterFields]="searchPeriodoGeneral" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 30, 50, 100]">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-                      <a class="btn btn_extend" [ngClass]="indicadorReporte == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('hoy');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('hoy');">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorReporte == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('esta_semana');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('esta_semana');">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorReporte == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('este_mes');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('este_mes');">
                         <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
                       </a>
-                      <a class="btn btn_extend" [ngClass]="indicadorReporte == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('mes_anterior');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('mes_anterior');">
                         <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
                       </a>
-                      <a id="menuDropacreGral" class="btn btn_extend" [ngClass]="indicadorReporte == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                      <a id="menuDropacreGral" class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
                         <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropacreGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="report_cont_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
-                          <p-datepicker id="report_cont_gral_otras_fechas" name="report_cont_gral_otras_fechas" [(ngModel)]="rangoPeriodoReporte" appendTo="body" dateFormat="dd/mm/yy" 
-                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verDeclaraciones('otras_fechas');"/>
+                          <label for="report_cont_bcfdi_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="report_cont_bcfdi_otras_fechas" name="report_cont_bcfdi_otras_fechas" [(ngModel)]="rangoPeriodoCBCFDIReporte" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verReportes('otras_fechas');"/>
                         </div>
                       </div>
-                      <a class="btn btn_extend" [ngClass]="indicadorReporte == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDeclaraciones('all_partidas');">
+                      <a class="btn btn_extend" [ngClass]="indicadorCBCFDIReporte == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('all_partidas');">
                         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
-                      </a>
-                      <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
-                        descargar&nbsp;<i class="fa-solid fa-file-excel"></i>
+                      </a>                      
+                      <a class="btn btn_extend bg-green-600 descarga_lista_excel"
+                        [ngClass]="reporteContabilidadComprasCFDI.length == 0 ? 'disabled' : ''"
+                        [attr.disabled]="reporteContabilidadComprasCFDI.length == 0 ? true : null"
+                        [attr.aria-disabled]="reporteContabilidadComprasCFDI.length == 0 ? true : null"
+                        (click)="reporteContabilidadComprasCFDI.length > 0 && descarga_excel_reporte_cont_compras_cfdi()">
+                        <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
                       </a>
                       <p-iconfield iconPosition="left" class="ml-auto">
                         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
@@ -103,8 +104,6 @@
                       <th rowspan="2" pSortableColumn="aplica_recepcion_facturas">Aplica recepci&oacute;n de facturas&nbsp;<p-sortIcon field="aplica_recepcion_facturas"/></th>
                       <th rowspan="2" pSortableColumn="facturaXml">Factura Xml&nbsp;<p-sortIcon field="facturaXml"/></th>
                       <th rowspan="2" pSortableColumn="facturaPdf">Factura Pdf&nbsp;<p-sortIcon field="facturaPdf"/></th>
-                      <!--<th rowspan="2" pSortableColumn="uuid_factura">uuid_factura&nbsp;<p-sortIcon field="uuid_factura"/></th>
-                      <th rowspan="2" pSortableColumn="recepcionPago">recepcionPago&nbsp;<p-sortIcon field="recepcionPago"/></th>-->
                       <th rowspan="2" pSortableColumn="evidenciaSAT">evidenciaSAT&nbsp;<p-sortIcon field="evidenciaSAT"/></th>
                       <th rowspan="2" pSortableColumn="anexos">anexos&nbsp;<p-sortIcon field="anexos"/></th>
                       <th rowspan="2" pSortableColumn="reporte">reporte&nbsp;<p-sortIcon field="reporte"/></th>
@@ -115,7 +114,6 @@
                       <th rowspan="2" pSortableColumn="metodo_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon field="metodo_pago"/></th>
                       <th rowspan="2" pSortableColumn="uso_cfdi">uso de cfdi&nbsp;<p-sortIcon field="uso_cfdi"/></th>
                       <th rowspan="2" pSortableColumn="recibeProducto">recibeProducto&nbsp;<p-sortIcon field="recibeProducto"/></th>
-                      
                       <th rowspan="2" pSortableColumn="fecha_tentativa_salida">Fecha tentativa de salida&nbsp;<p-sortIcon field="fecha_tentativa_salida"/></th>
                       <th rowspan="2" pSortableColumn="fecha_real_salida">Fecha real de salida&nbsp;<p-sortIcon field="fecha_real_salida"/></th>
                       <th rowspan="2" pSortableColumn="direccion_salida_prov">Establecimientos del proveedor&nbsp;<p-sortIcon field="direccion_salida_prov"/></th>
@@ -143,14 +141,14 @@
 
                       <th colspan="7">traslados</th>
 
-                      <th rowspan="2" pSortableColumn="comp_det_destino">comp_det_destino&nbsp;<p-sortIcon field="comp_det_destino"/></th>
-                      <th rowspan="2" pSortableColumn="comp_det_efecto_fiscal">comp_det_efecto_fiscal&nbsp;<p-sortIcon field="comp_det_efecto_fiscal"/></th>
-                      <th rowspan="2" pSortableColumn="comp_det_activo_fijo">comp_det_activo_fijo&nbsp;<p-sortIcon field="comp_det_activo_fijo"/></th>
-                      <th rowspan="2" pSortableColumn="comp_det_activo_intangible">comp_det_activo_intangible&nbsp;<p-sortIcon field="comp_det_activo_intangible"/></th>
-                      <th rowspan="2" pSortableColumn="comp_det_serie">comp_det_serie&nbsp;<p-sortIcon field="comp_det_serie"/></th>
-                      <th rowspan="2" pSortableColumn="comp_det_lote">comp_det_lote&nbsp;<p-sortIcon field="comp_det_lote"/></th>
-                      <th rowspan="2" pSortableColumn="comp_det_pedimento_aduanal">comp_det_pedimento_aduanal&nbsp;<p-sortIcon field="comp_det_pedimento_aduanal"/></th>
-                      <th rowspan="2" pSortableColumn="comp_det_prorrateo">comp_det_prorrateo&nbsp;<p-sortIcon field="comp_det_prorrateo"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_destino">destino&nbsp;<p-sortIcon field="comp_det_destino"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_efecto_fiscal">{{'fisc_effect' | translate}}&nbsp;<p-sortIcon field="comp_det_efecto_fiscal"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_activo_fijo">Activo fijo&nbsp;<p-sortIcon field="comp_det_activo_fijo"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_activo_intangible">Activo diferido&nbsp;<p-sortIcon field="comp_det_activo_intangible"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_serie">serie&nbsp;<p-sortIcon field="comp_det_serie"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_lote">lote&nbsp;<p-sortIcon field="comp_det_lote"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_pedimento_aduanal">{{'menu_custom_entry' | translate}}&nbsp;<p-sortIcon field="comp_det_pedimento_aduanal"/></th>
+                      <th rowspan="2" pSortableColumn="comp_det_prorrateo">Participa en prorrateos&nbsp;<p-sortIcon field="comp_det_prorrateo"/></th>
       
                       <th rowspan="2" pResizableColumn pSortableColumn="folio_ordenPago">{{'folio' | translate}}&nbsp;<p-sortIcon field="folio_ordenPago" /></th>
                       <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_orden_pago">{{'fecha_cont_pay_order' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_orden_pago" /></th>
@@ -179,13 +177,13 @@
                       <th pSortableColumn="cfdi_comprobante_forma_de_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_forma_de_pago"/></th>
                       <th pSortableColumn="cfdi_comprobante_metodo_de_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_metodo_de_pago"/></th>
                       <th pSortableColumn="cfdi_comprobante_subtotal">Subtotal&nbsp;<p-sortIcon field="cfdi_comprobante_subtotal"/></th>
-                      <th pSortableColumn="cfdi_comprobante_moneda">Moneda&nbsp;<p-sortIcon field="cfdi_comprobante_moneda"/></th>
-                      <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">Tipo de cambio&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_cambio"/></th>
+                      <th pSortableColumn="cfdi_comprobante_moneda">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_moneda"/></th>
+                      <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_cambio"/></th>
                       <th pSortableColumn="cfdi_comprobante_descuento">Descuento&nbsp;<p-sortIcon field="cfdi_comprobante_descuento"/></th>
                       <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total"/></th>
                       <th pSortableColumn="cfdi_comprobante_confirmacion">Confirmaci&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_confirmacion"/></th>
                       <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_comprobante"/></th>
-                      <th pSortableColumn="cfdi_comprobante_lugar_de_expedicion">Lugar deexpedici&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_lugar_de_expedicion"/></th>
+                      <th pSortableColumn="cfdi_comprobante_lugar_de_expedicion">Lugar de expedici&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_lugar_de_expedicion"/></th>
                       <th pSortableColumn="cfdi_comprobante_no_de_certificado">No de certificado&nbsp;<p-sortIcon field="cfdi_comprobante_no_de_certificado"/></th>
                       <th pSortableColumn="cfdi_comprobante_sello" style="width: 150px;word-break: break-word;">Sello&nbsp;<p-sortIcon field="cfdi_comprobante_sello"/></th>
                       <th pSortableColumn="cfdi_comprobante_certificado">Certificado&nbsp;<p-sortIcon field="cfdi_comprobante_certificado"/></th>
@@ -211,7 +209,7 @@
                       <th pSortableColumn="cfdi_complementoSelloSAT">Sello SAT&nbsp;<p-sortIcon field="cfdi_complementoSelloSAT"/></th>
                       <th pSortableColumn="cfdi_cancelado">cfdi cancelado&nbsp;<p-sortIcon field="cfdi_cancelado"/></th>
                       <th pSortableColumn="cfdi_cancel_user">cancela&nbsp;<p-sortIcon field="cfdi_cancel_user"/></th>
-                      <th pSortableColumn="cfdi_cancel_fecha_cont">cfdi_cancel_fecha_cont&nbsp;<p-sortIcon field="cfdi_cancel_fecha_cont"/></th>
+                      <th pSortableColumn="cfdi_cancel_fecha_cont">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="cfdi_cancel_fecha_cont"/></th>
                       <th pSortableColumn="cfdi_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="cfdi_cancel_comentarios"/></th>
       
                       <th pSortableColumn="proveedor_folio">folio&nbsp;<p-sortIcon field="proveedor_folio"/></th>
