@@ -23,7 +23,7 @@ import { App } from '../../../app';
 import { DashboardModule } from '../dashboard.module';
 
 
-import { InventariosOrdenesRecepcionComponent } from './registros_relacionados_con_movimientos_al_inventario/inventarios_ordenes_recepcion/inventarios_ordenes_recepcion.component';
+import { InventariosOrdenesRecepcionComponent } from './reg_vinc_movim_alinventario/ordenes_de_recepcion/inventarios_ordenes_recepcion.component';
 
 //productos
 import { ProductosInventariosMainComponent } from './inventarios_catalogos/productos/productos_main/productos_main.component';

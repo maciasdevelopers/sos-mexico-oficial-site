@@ -53,7 +53,7 @@ import { ListaPreciosComponent } from './inventarios_catalogos/lista-precios/lis
 //unidades de medida
 import { UnidadesMedidaComponent } from './inventarios_catalogos/unidades-medida/unidades-medida.component';
 import { InventKardexComponent } from "./inventarios_reportes/inventarios_kardex/inventarios_kardex.component";
-import { InventariosOrdenesRecepcionComponent } from "./registros_relacionados_con_movimientos_al_inventario/inventarios_ordenes_recepcion/inventarios_ordenes_recepcion.component";
+import { InventariosOrdenesRecepcionComponent } from "./reg_vinc_movim_alinventario/ordenes_de_recepcion/inventarios_ordenes_recepcion.component";
 
 //import { ListaGastoEgresosComponent } from "./gastos/lista/listagastoegresos.component";
 //import { AltaGastoEgresosComponent } from "./gastos/alta/altagastoegresos.component";
