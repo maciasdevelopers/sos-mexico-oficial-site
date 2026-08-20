@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { global } from '../../../../../../servicios/global_ssic';
+import { global } from '../global_ssic';
 
 @Injectable({
   providedIn: 'root'

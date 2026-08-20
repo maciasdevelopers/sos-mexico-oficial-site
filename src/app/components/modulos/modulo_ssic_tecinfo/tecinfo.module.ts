@@ -52,8 +52,6 @@ import { TabsModule } from 'primeng/tabs';
 import { DividerModule } from 'primeng/divider';
 import { TableModule } from 'primeng/table';
 //import { TooltipModule } from 'ng2-tooltip-directive-ng13fix';
-import { TeciEmpresasCatalogosComponent } from './empresas/empresas_catalogos/empresas_catalogos.component';
-import { TeciPerfilesUsuariosComponent } from './teci-perfiles-usuarios/teci-perfiles-usuarios.component';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { SelectModule } from 'primeng/select';
 import { DialogModule } from 'primeng/dialog';
@@ -63,7 +61,6 @@ import { InputTextModule } from 'primeng/inputtext';
 import { Toast } from 'primeng/toast';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ButtonModule } from 'primeng/button';
-import { EmpresasRegistro } from './empresas/empresas-registro/empresas-registro';
 import { AdminGuardService } from '../../../servicios/admin-guard.service';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
@@ -87,9 +84,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     PublicacionesListaComponent,
     PublicacionesRegistroComponent,
     SoporteRegistrosParaAutorizarComponent,
-    TeciEmpresasCatalogosComponent,
-    TeciPerfilesUsuariosComponent,
-    EmpresasRegistro,
   ],
   imports: [
     //BrowserModule,

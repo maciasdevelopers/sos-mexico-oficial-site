@@ -18,6 +18,32 @@
         <li class="nav-item item-sup usuario item-menu">
           <a class="btn btn_head_menu btn_extend nav-link" aria-current="page"><i class="fa-solid fa-house"></i></a>
         </li>
+        
+        <li class="nav-item item-sup usuario item-menu emp_data" ngbDropdown style="width: max-content;">
+          <a class="btn btn_head_menu nav-link dropdown-toggle" ngbDropdownToggle id="menuUserConfigGeneral">
+            <i class="fa-solid fa-gear"></i><!--{{ 'general_config' | translate }}-->
+          </a>
+          <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuUserConfigGeneral" style="padding: 0!important;margin: 0!important;width: max-content!important;position: absolute;">
+            @if (menuConfigGeneral) {
+              <p-tree
+                class="menu_nav"
+                [value]="menuConfigGeneral"
+                styleClass="w-full md:w-[30rem]"
+                selectionMode="single"
+                (onNodeSelect)="onNodeSelected($event);"
+                (onNodeExpand)="onNodeExpand($event,menuConfigGeneral);"
+                (onNodeCollapse)="onNodeCollapse($event);"
+              >
+                <ng-template let-node pTemplate="url">
+                  <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+                </ng-template>
+                <ng-template let-node pTemplate="default">
+                  <b>{{ node.label | translate}}</b>
+                </ng-template>
+              </p-tree>
+            }
+          </div>
+        </li>
         <li class="nav-item item-sup usuario item-menu emp_data" ngbDropdown style="width: max-content;">
           @if ((empresa$ | async)) {
             <div class="horaest horaestSistema col" style="display: flex;justify-content: center;align-items: center;">
@@ -254,32 +280,6 @@
         }
 
         <!-- Configuración General (Menú independiente) -->
-        <li class="nav-item dropdown item-menu" ngbDropdown>
-          <a class="btn btn_head_menu btn_extend nav-link dropdown-toggle" ngbDropdownToggle id="menuUserConfigGeneral">
-            {{ 'general_config' | translate }}
-          </a>
-          <div class="menu-despegable" ngbDropdownMenu="menuUserConfigGeneral" style="padding: 0!important;margin: 0!important;width: max-content!important;">
-            @if (menuConfigGeneral) {
-              <p-tree
-                class="menu_nav"
-                [value]="menuConfigGeneral"
-                styleClass="w-full md:w-[30rem]"
-                selectionMode="single"
-                (onNodeSelect)="onNodeSelected($event);"
-                (onNodeExpand)="onNodeExpand($event,menuConfigGeneral);"
-                (onNodeCollapse)="onNodeCollapse($event);"
-              >
-                <ng-template let-node pTemplate="url">
-                  <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
-                </ng-template>
-                <ng-template let-node pTemplate="default">
-                  <b>{{ node.label | translate}}</b>
-                </ng-template>
-              </p-tree>
-            }
-          </div>
-        </li>
-
         <li class="nav-item item_usuario rou">
           <div class="horaest horaestSistemaMax col">
             <h6 class="location">CDMX</h6>
@@ -304,6 +304,31 @@
         </li>
         <li class="nav-item item-sup item_usuario usuario item-menu">
           <a  class="btn btn_head_menu btn_extend nav-link" aria-current="page"><i class="fa-solid fa-house"></i></a>
+        </li>
+        <li class="nav-item dropdown item-menu" ngbDropdown>
+          <a class="btn btn_head_menu nav-link dropdown-toggle" ngbDropdownToggle id="menuUserConfigGeneral">
+            <i class="fa-solid fa-gear"></i><!--{{ 'general_config' | translate }}-->
+          </a>
+          <div class="menu-despegable" ngbDropdownMenu="menuUserConfigGeneral" style="padding: 0!important;margin: 0!important;width: max-content!important;">
+            @if (menuConfigGeneral) {
+              <p-tree
+                class="menu_nav"
+                [value]="menuConfigGeneral"
+                styleClass="w-full md:w-[30rem]"
+                selectionMode="single"
+                (onNodeSelect)="onNodeSelected($event);"
+                (onNodeExpand)="onNodeExpand($event,menuConfigGeneral);"
+                (onNodeCollapse)="onNodeCollapse($event);"
+              >
+                <ng-template let-node pTemplate="url">
+                  <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+                </ng-template>
+                <ng-template let-node pTemplate="default">
+                  <b>{{ node.label | translate}}</b>
+                </ng-template>
+              </p-tree>
+            }
+          </div>
         </li>
         <li class="nav-item item-sup item_usuario usuario item-menu" ngbDropdown style="width: max-content;">
           @if ((empresa$ | async)) {
@@ -399,29 +424,6 @@
           }
         </li>
       }
-
-      <li class="nav-item mb-2">
-        <button class="btn btn_drawer_menu w-full text-left" (click)="cfgExpanded = !cfgExpanded">
-          {{ 'general_config' | translate }}
-          <i class="fa-solid float-right" [ngClass]="cfgExpanded ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
-        </button>
-
-        @if (cfgExpanded) {
-          <div class="drawer-submenu mt-2">
-            <p-tree
-              [value]="menuConfigGeneral"
-              selectionMode="single"
-              (onNodeSelect)="onNodeSelected($event); sidebarVisible = false">
-              <ng-template let-node pTemplate="url">
-                <a [href]="node.data" target="_blank" rel="noopener noreferrer" style="color: white;">{{ node.label | translate}}</a>
-              </ng-template>
-              <ng-template let-node pTemplate="default">
-                <b>{{ node.label | translate}}</b>
-              </ng-template>
-            </p-tree>
-          </div>
-        }
-      </li>
     </ul>
   </div>
 </p-drawer>

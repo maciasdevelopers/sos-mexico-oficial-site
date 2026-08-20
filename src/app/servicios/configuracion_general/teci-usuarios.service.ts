@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { TeciConfigService } from '../../shared/services/teci-config.service';
+import { TeciConfigService } from './teci-config.service';
 
 @Injectable({
   providedIn: 'root'

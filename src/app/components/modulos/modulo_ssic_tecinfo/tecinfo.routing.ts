@@ -14,8 +14,6 @@ import { AdminGuardService } from "../../../servicios/admin-guard.service";
 //importacion de componentes
   import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
   import { AppsComplementariasComponent } from "./apps_complementarias/apps_complementarias.component";
-  import { TeciEmpresasCatalogosComponent } from "./empresas/empresas_catalogos/empresas_catalogos.component";
-  import { TeciPerfilesUsuariosComponent } from './teci-perfiles-usuarios/teci-perfiles-usuarios.component';
   import { SoporteComponent } from "./soporte/menu_soporte/soporte.component";
   import { ComunicacionLista } from "./comunicacion/comunicacion-lista/comunicacion-lista";
   import { PublicacionesListaComponent } from "./publicaciones/publicaciones_lista/publicaciones_lista.component";
@@ -30,8 +28,6 @@ const sosRutas: Routes = [
   //{path:'plataformas_digitales_lista',component: ContListaDigitalPlataformComponent,canActivate:[AuthGuardService]},
   
   {path:'apps_complementarias',component: AppsComplementariasComponent,canActivate:[AuthGuardService]},
-  {path:'empresas',component: TeciEmpresasCatalogosComponent,canActivate:[AuthGuardService]},
-  {path:'usuarios',component: TeciPerfilesUsuariosComponent,canActivate:[AuthGuardService]},
   {path:'soporte_sos',component: ComingSoonComponent,canActivate:[AuthGuardService]},//SoporteComponent
   {path:'comunicacion',component: ComingSoonComponent,canActivate:[AuthGuardService]},//ComunicacionLista
   {path:'publicaciones',component: PublicacionesListaComponent,canActivate:[AdminGuardService]}

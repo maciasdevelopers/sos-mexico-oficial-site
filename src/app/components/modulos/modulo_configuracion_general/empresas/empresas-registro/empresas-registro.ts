@@ -42,7 +42,7 @@ import { empRfcTipoModelo } from '../../../../../modelos/empRfcTipoModelo';
     './empresas-registro.css'
   ],
 })
-export class EmpresasRegistro implements OnInit{
+export class ConfigGralEmpresasRegistroComponent implements OnInit{
   public empModelo: empRfcTipoModelo;
   lista_paises:any = [];
   AllRegFisArray:any = [];

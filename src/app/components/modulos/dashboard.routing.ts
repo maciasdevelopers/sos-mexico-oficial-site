@@ -53,6 +53,8 @@ const sosRutas: Routes = [
   //outside_terceros_asociados
     {path:'portal_para_terceros_asociados',loadChildren: () => import('./modulo_terceros_asociados/asociados.module').then(m => m.AsociadosModule),canActivate:[AuthGuardService]},
   //{ path: '**', redirectTo: 'home' }
+    {path:'configuracion_general',loadChildren: () => import('./modulo_configuracion_general/config_genaral.module').then(m => m.ConfiguracionGeneralModule),canActivate:[AuthGuardService]},
+  //{ path: '**', redirectTo: 'home' }
 ];
 
 NgModule({

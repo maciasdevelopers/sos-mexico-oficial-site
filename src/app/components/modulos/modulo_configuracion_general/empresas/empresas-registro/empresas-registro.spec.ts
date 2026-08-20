@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { EmpresasRegistro } from './empresas-registro';
+import { ConfigGralEmpresasRegistroComponent } from './empresas-registro';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
@@ -9,13 +9,13 @@ import { ValidatorServService } from '../../../../../servicios/validator-serv.se
 import { SessionContextService } from '../../../../../servicios/session-context';
 import { of } from 'rxjs';
 
-describe('EmpresasRegistro', () => {
-  let component: EmpresasRegistro;
-  let fixture: ComponentFixture<EmpresasRegistro>;
+describe('ConfigGralEmpresasRegistroComponent', () => {
+  let component: ConfigGralEmpresasRegistroComponent;
+  let fixture: ComponentFixture<ConfigGralEmpresasRegistroComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [EmpresasRegistro],
+      declarations: [ConfigGralEmpresasRegistroComponent],
       imports: [
         HttpClientTestingModule,
         TranslateModule.forRoot()
@@ -49,7 +49,7 @@ describe('EmpresasRegistro', () => {
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(EmpresasRegistro);
+    fixture = TestBed.createComponent(ConfigGralEmpresasRegistroComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -38,7 +38,7 @@ import Swal from 'sweetalert2';
   ],
   providers: [ConfirmationService]
 })
-export class TeciEmpresasCatalogosComponent implements OnInit {
+export class ConfigGralEmpresasComponent implements OnInit {
   public popUpAccept: string = "";
   public popUpReject: string = "";
   public emp_tics_ver_registro: boolean = false;
