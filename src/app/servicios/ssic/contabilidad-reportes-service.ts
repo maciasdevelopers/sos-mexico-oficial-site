@@ -20,9 +20,9 @@ export class ContabilidadReportesService {
     this.url = global.urlApi;
   }
 
-  reporte_de_contabilidad(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
+  reporte_de_compras_cfdi(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
     let data = {"periodo": filtro,"periodo_inicio": periodo_inicio,"periodo_fin": periodo_fin};
-    return this.httpcliente.post(this.url+'contabilidad_reporte_de_contabilidad',data)
+    return this.httpcliente.post(this.url+'contabilidad_reporte_de_compras_cfdi',data)
     .pipe(catchError(this.handlerError));
   }
 

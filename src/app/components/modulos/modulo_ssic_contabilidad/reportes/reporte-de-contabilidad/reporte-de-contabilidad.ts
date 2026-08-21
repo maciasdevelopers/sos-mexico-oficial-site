@@ -225,7 +225,7 @@ export class ReporteDeContabilidad implements OnInit{
       }
     }
 
-    this.reportes_cont_serv.reporte_de_contabilidad(filtro,periodo_inicio,periodo_fin).subscribe({
+    this.reportes_cont_serv.reporte_de_compras_cfdi(filtro,periodo_inicio,periodo_fin).subscribe({
       next: (response) => this.procesarRespuestaAcree(response),
       error: (err) => this.manejarErrorAcree(err)
     });
