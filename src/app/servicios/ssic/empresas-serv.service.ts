@@ -51,9 +51,8 @@ export class EmpresasServService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"empresa_token":empresa_token});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'catalogo_empresas_detalle',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this._httpClient.post(this.url+'catalogo_empresas_detalle',parametros, {headers: headers})
+    .pipe(catchError(this.handlerError));
   }
 
   deshabilitaRegistroTrabajoCentros(empresa_token:any):Observable<any>{
@@ -61,9 +60,8 @@ export class EmpresasServService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"empresa_token":empresa_token});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'catalogo_empresas_detalle',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this._httpClient.post(this.url+'catalogo_empresas_detalle',parametros, {headers: headers})
+    .pipe(catchError(this.handlerError));
   }
 
   empresaDetalleInfo(empresa_token:any):Observable<any>{
@@ -71,9 +69,8 @@ export class EmpresasServService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"empresa_token":empresa_token});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'catalogo_empresas_detalle',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this._httpClient.post(this.url+'catalogo_empresas_detalle',parametros, {headers: headers})
+    .pipe(catchError(this.handlerError));
   }
 
   vincularEmpresaUsuario(empresa_token:any,usuario_token:any):Observable<any>{
@@ -81,9 +78,8 @@ export class EmpresasServService {
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"empresa_token":empresa_token,"usuario_token":usuario_token});
     console.log(json);
     let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'empresa_vincular_usuario',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this._httpClient.post(this.url+'empresa_vincular_usuario',parametros, {headers: headers})
+    .pipe(catchError(this.handlerError));
   }
 
   listaEmpresasVinc():Observable<any>{

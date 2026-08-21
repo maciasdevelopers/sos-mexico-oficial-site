@@ -18,21 +18,9 @@ export class TeciEmpresasService {
   }
 
   // Catálogo de empresas
-  listaEmpresasAll(): Observable<any> {
-    return this.http.get(this.config.buildUrl('empresas/all'))
-      .pipe(catchError(this.handlerError));
-  }
-
   listaEmpresasEliminadas(): Observable<any> {
     return this.http.get(this.config.buildUrl('empresas/eliminadas'))
-      .pipe(catchError(this.handlerError));
-  }
-
-  empresaDetalleInfo(empresaToken: string): Observable<any> {
-    return this.http.post(
-      this.config.buildUrl('empresas/detalle'),
-      this.config.buildPostBody({ empresa_token: empresaToken })
-    ).pipe(catchError(this.handlerError));
+    .pipe(catchError(this.handlerError));
   }
 
   // Verificación de existencia
@@ -53,38 +41,6 @@ export class TeciEmpresasService {
         emp_rfc: empRfc,
         id_tax: idTax,
         nombre
-      })
-    ).pipe(catchError(this.handlerError));
-  }
-
-  // Registro de empresas
-  empresaRegistrar(datosEmpresa: any): Observable<any> {
-    return this.http.post(
-      this.config.buildUrl('empresas/registrar'),
-      this.config.buildPostBody({
-        rfc_generico: datosEmpresa.rfcGenerico,
-        emp_rfc: datosEmpresa.empRfc,
-        id_tax: datosEmpresa.idTax,
-        tipoEmp: datosEmpresa.tipoEmp,
-        subtipoEmp: datosEmpresa.subtipoEmp,
-        razon_social: datosEmpresa.razonSocial,
-        abrev: datosEmpresa.abrev,
-        comercial_nombre: datosEmpresa.comercialNombre,
-        curp: datosEmpresa.curp,
-        paistoken: datosEmpresa.paisToken,
-        sitio_web: datosEmpresa.sitioWeb,
-        tknRegimenFiscal: datosEmpresa.regimenFiscal
-      })
-    ).pipe(catchError(this.handlerError));
-  }
-
-  // Vinculación empresa-usuario
-  vincularEmpresaUsuario(empresaToken: string, usuarioToken: string): Observable<any> {
-    return this.http.post(
-      this.config.buildUrl('empresas/vincular-usuario'),
-      this.config.buildPostBody({
-        empresa_token: empresaToken,
-        usuario_token: usuarioToken
       })
     ).pipe(catchError(this.handlerError));
   }

@@ -11,8 +11,8 @@ import { TeciPerfilesUsuariosComponent } from './teci-perfiles-usuarios/teci-per
 //console.log(sessionStorage.length);//sessionStorage.length
 console.log(localStorage.length);
 const sosRutas: Routes = [
-	{path:'empresas',component: ConfigGralEmpresasComponent,canActivate:[AuthGuardService]},
-  {path:'usuarios',component: TeciPerfilesUsuariosComponent,canActivate:[AuthGuardService]},
+	{path:'empresas',component: ConfigGralEmpresasComponent,canActivate:[AuthGuardService, AdminGuardService]},
+  {path:'usuarios',component: TeciPerfilesUsuariosComponent,canActivate:[AuthGuardService, AdminGuardService]},
 ];
 
 NgModule({

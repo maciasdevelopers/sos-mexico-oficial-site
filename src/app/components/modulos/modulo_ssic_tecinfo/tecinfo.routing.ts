@@ -3,7 +3,6 @@ import {ModuleWithProviders, NgModule} from "@angular/core";
 import {Routes, RouterModule} from '@angular/router';
 import { AuthGuardService } from "../../../servicios/auth-guard.service";
 import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
-import { AdminGuardService } from "../../../servicios/admin-guard.service";
 
 //catalogos
 //import { TECIAltaDeviceComponent } from './catalogos/dispositivos_de_medicion/alta/teci_altadevices.component';
@@ -30,7 +29,7 @@ const sosRutas: Routes = [
   {path:'apps_complementarias',component: AppsComplementariasComponent,canActivate:[AuthGuardService]},
   {path:'soporte_sos',component: ComingSoonComponent,canActivate:[AuthGuardService]},//SoporteComponent
   {path:'comunicacion',component: ComingSoonComponent,canActivate:[AuthGuardService]},//ComunicacionLista
-  {path:'publicaciones',component: PublicacionesListaComponent,canActivate:[AdminGuardService]}
+  {path:'publicaciones',component: PublicacionesListaComponent,canActivate:[AuthGuardService]}
 ];
 
 NgModule({
@@ -38,8 +37,7 @@ NgModule({
   exports:[RouterModule],
   providers: [
     AuthGuardService,
-    DisAuthGuardService,
-    AdminGuardService
+    DisAuthGuardService
   ]
 })
 

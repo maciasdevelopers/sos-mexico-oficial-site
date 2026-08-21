@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, catchError, Observable, of, tap } from 'rxjs';
+import { BehaviorSubject, catchError, map, Observable, of, tap } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { global } from './global_ssic';
 import { EmpresaContext } from '../modelos/empresa/empresa-context.model';
+const ROLES_ADMINISTRATIVOS = ['MADM','ONWR','RADM'];
 
 @Injectable({
   providedIn: 'root'
@@ -73,7 +74,7 @@ export class SessionContextService {
   loadSettingsList():void {
     const url_completa = this.url + 'settings_de_usuario';
     this.http.get<any>(url_completa).subscribe(res => {
-      console.log(res);
+      //console.log(res);
       this.jerarquiaSubject.next(res.main_jerarquia);
       this.lenguajeSubject.next(res.lenguaje);
       this.privilegio_crearSubject.next(res.main_privilegio_crear);
@@ -86,6 +87,32 @@ export class SessionContextService {
 
   get jerarquia(): any {
     return this.jerarquiaSubject.value;
+  }
+
+  /**
+   * Getter booleano directo para usar en TypeScript / Guards
+   */
+  get canManageSettings(): boolean {
+    const jerarquiaActual = this.jerarquiaSubject.value;
+    return jerarquiaActual ? ROLES_ADMINISTRATIVOS.includes(jerarquiaActual) : false;
+  }
+
+  /**
+   * Observable booleano para usar en Templates HTML mediante el pipe async
+   */
+  get canManageSettings$(): Observable<boolean> {
+    return this.jerarquiaSubject.pipe(
+      map(jerarquia => jerarquia ? ROLES_ADMINISTRATIVOS.includes(jerarquia) : false)
+    );
+  }
+
+  /**
+   * Opcional: Si deseas exponer la capacidad de autorizar compras (SNR2, MSTR, etc.)
+   */
+  get canAuthorizePurchases(): boolean {
+    const jerarquiaActual = this.jerarquiaSubject.value;
+    const rolesSupervisores = ['SNR2', ...ROLES_ADMINISTRATIVOS];
+    return jerarquiaActual ? rolesSupervisores.includes(jerarquiaActual) : false;
   }
 
   get lenguaje(): any {

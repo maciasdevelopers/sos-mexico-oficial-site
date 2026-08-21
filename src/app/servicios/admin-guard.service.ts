@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
-import {CanActivate, Router, RouterStateSnapshot, ActivatedRouteSnapshot} from '@angular/router';
+import { CanActivate, Router, RouterStateSnapshot, ActivatedRouteSnapshot } from '@angular/router';
+import { Observable, of } from 'rxjs';
+import { map, take } from 'rxjs/operators';
 import { GuardGuard } from './guard.guard';
 import { SessionContextService } from './session-context';
 
@@ -12,14 +14,26 @@ export class AdminGuardService implements CanActivate {
     private router: Router
   ) {}
 
-  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean | Promise<boolean>{
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean>{
     const es_admin_emp = this.sessionContext.empresa_data?.es_administradora;
-    if (localStorage.length > 0 && es_admin_emp) {
-      return true;
-    } else {
+    const tiene_sesion_local = localStorage.length > 0;
+
+    if (!tiene_sesion_local || !es_admin_emp) {
       this.router.navigate(['/']);
-      return false;
+      return of(false);
     }
+
+    return this.sessionContext.canManageSettings$.pipe(
+      take(1), // Se completa inmediatamente tras recibir el primer valor
+      map(esAdmin => {
+        if (esAdmin) {
+          return true;
+        } else {
+          this.router.navigate(['/plataformas/home']);
+          return false;
+        }
+      })
+    );
   }
 
 }

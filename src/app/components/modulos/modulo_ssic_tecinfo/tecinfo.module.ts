@@ -15,7 +15,6 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 
 //import { SocketIoModule, SocketIoConfig } from 'ngx-socket-io';
 //import { ServLandCSSService } from './serv-land-css.service';
-import { LenguajesService } from '../../../servicios/lenguajes.service';
 import { DashboardModule } from '../dashboard.module';
 
 import { TECIAltaDeviceComponent } from './catalogos/dispositivos_de_medicion/alta/teci_altadevices.component';
@@ -42,7 +41,6 @@ import { FormsModule } from '@angular/forms';
 import { registerLocaleData } from '@angular/common';
 import localeMX from '@angular/common/locales/es-MX';
 
-import { cajaAngularModelo } from '../../../modelos/cajaAngularModelo';
 import { NavegadorPrincipalModule } from '../NavegadorModule/NavegadorPrincipal.module';
 import { FooterModule } from '../footerModule/footer.module';
 import { BienvenidoModule } from '../bienvenidoModule/bienvenido.module';
@@ -61,7 +59,6 @@ import { InputTextModule } from 'primeng/inputtext';
 import { Toast } from 'primeng/toast';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ButtonModule } from 'primeng/button';
-import { AdminGuardService } from '../../../servicios/admin-guard.service';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -139,7 +136,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     appRoutingProviders,
     AuthGuardService,
     DisAuthGuardService,
-    AdminGuardService,
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptorInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: LoadInterceptorInterceptor, multi: true },
 

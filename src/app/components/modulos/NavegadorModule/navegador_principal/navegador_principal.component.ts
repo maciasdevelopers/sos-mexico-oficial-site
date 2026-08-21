@@ -116,7 +116,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef,
     private sentinela: SentinelArkManager,
     private primeAlerts: MessageService,
-    private sessionContext: SessionContextService,
+    public sessionContext: SessionContextService,
     private notifServ: NotificacionesService,
     private empService: EmpresasServService
   ) {
