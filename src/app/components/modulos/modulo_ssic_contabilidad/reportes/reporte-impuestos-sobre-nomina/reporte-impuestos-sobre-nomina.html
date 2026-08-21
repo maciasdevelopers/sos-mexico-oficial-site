@@ -1,0 +1,64 @@
+<p-table #listTable [value]="dataList" [globalFilterFields]="searchFields" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 30, 50, 100]">
+  <ng-template #caption>
+    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+      <a class="btn btn_extend" [ngClass]="indicadorPeriodo == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('hoy');">
+        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+      </a>
+      <a class="btn btn_extend" [ngClass]="indicadorPeriodo == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('esta_semana');">
+        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+      </a>
+      <a class="btn btn_extend" [ngClass]="indicadorPeriodo == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('este_mes');">
+        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+      </a>
+      <a class="btn btn_extend" [ngClass]="indicadorPeriodo == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('mes_anterior');">
+        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+      </a>
+      <a id="menuDropImpNomina" class="btn btn_extend" [ngClass]="indicadorPeriodo == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+      </a>
+      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropImpNomina" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+        <div class="col-12 input-group">
+          <label for="report_imp_nom_otras_fechas" class="activeInput">Periodo de fechas</label>
+          <p-datepicker id="report_imp_nom_otras_fechas" name="report_imp_nom_otras_fechas" [(ngModel)]="rangoPeriodo" appendTo="body" dateFormat="dd/mm/yy"
+            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verReportes('otras_fechas');"/>
+        </div>
+      </div>
+      <a class="btn btn_extend" [ngClass]="indicadorPeriodo == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('all_partidas');">
+        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+      </a>
+      <a class="btn btn_extend bg-green-600 descarga_lista_excel"
+        [ngClass]="dataList.length == 0 ? 'disabled' : ''"
+        [attr.disabled]="dataList.length == 0 ? true : null"
+        [attr.aria-disabled]="dataList.length == 0 ? true : null"
+        (click)="dataList.length > 0 && descargaExcel()">
+        <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
+      </a>
+      <p-iconfield iconPosition="left" class="ml-auto">
+        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+        <input pInputText type="text" (input)="listTable.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+      </p-iconfield>
+    </div>
+  </ng-template>
+  <ng-template #header>
+    <tr>
+      <th pResizableColumn pSortableColumn="folio">Folio <p-sortIcon field="folio"/></th>
+      <th pResizableColumn pSortableColumn="impuesto">Impuesto <p-sortIcon field="impuesto"/></th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-item>
+    <tr>
+      <td>{{ item.folio }}</td>
+      <td>{{ item.impuesto }}</td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="2" class="text-center py-4">
+        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280"></i>
+        <p class="mt-2" style="font-size: 1.2rem; color: #374151">
+          {{ 'no_rows' | translate }}
+        </p>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
