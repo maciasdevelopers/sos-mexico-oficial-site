@@ -85,6 +85,13 @@ import { ContabilidadOrdenesDevengacionComponent } from './registros_contables/c
 import { ContabilidadSolicitudesCancelacion } from './contabilidad-solicitudes-cancelacion/contabilidad-solicitudes-cancelacion';
 import { CruceXmlinternosVsXmlsat } from './registros_fiscales/cruce-xmlinternos-vs-xmlsat/cruce-xmlinternos-vs-xmlsat';
 import { ReporteDeContabilidad } from './reportes/reporte-de-contabilidad/reporte-de-contabilidad';
+import { ReporteComprasSinCfdi } from './reportes/reporte-compras-sin-cfdi/reporte-compras-sin-cfdi';
+import { ReporteNominas } from './reportes/reporte-nominas/reporte-nominas';
+import { ReporteImpuestosSobreNomina } from './reportes/reporte-impuestos-sobre-nomina/reporte-impuestos-sobre-nomina';
+import { ReporteAportacionesSeguridadSocial } from './reportes/reporte-aportaciones-seguridad-social/reporte-aportaciones-seguridad-social';
+import { ReporteDepreciaciones } from './reportes/reporte-depreciaciones/reporte-depreciaciones';
+import { ReporteAmortizaciones } from './reportes/reporte-amortizaciones/reporte-amortizaciones';
+import { ReportePagos } from './reportes/reporte-pagos/reporte-pagos';
 import { TooltipModule } from 'primeng/tooltip';
 
 // PrimeNG modules adicionales
@@ -123,6 +130,13 @@ export function HttpLoaderFactory(http: HttpClient) {
     ContabilidadSolicitudesCancelacion,
     CruceXmlinternosVsXmlsat,
     ReporteDeContabilidad,
+    ReporteComprasSinCfdi,
+    ReporteNominas,
+    ReporteImpuestosSobreNomina,
+    ReporteAportacionesSeguridadSocial,
+    ReporteDepreciaciones,
+    ReporteAmortizaciones,
+    ReportePagos,
   ],
   imports: [
     CommonModule,
