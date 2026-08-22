@@ -26,7 +26,7 @@ import { ValidatorServService } from '../../../../../servicios/validator-serv.se
 })
 export class ReporteComprasSinCfdi implements OnInit {
   @Input() dataList: any[] = [];
-  indicadorPeriodo: 'hoy' | 'esta_semana' | 'este_mes' | 'mes_anterior' | 'otras_fechas' | 'all_partidas' = 'hoy';
+  indicadorPeriodo:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodo: Date[] | undefined;
   searchFields: string[] = ['folio_compra', 'proveedor_nombre'];
 

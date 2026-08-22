@@ -246,7 +246,6 @@ export class ReporteDeContabilidad implements OnInit{
     this.reporteContabilidadComprasCFDI = [];
   }
 
-
   descarga_excel_reporte_cont_compras_cfdi(){
     const columnas: ExcelColumnas[] = [
       {

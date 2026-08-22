@@ -26,7 +26,7 @@ import { ValidatorServService } from '../../../../../servicios/validator-serv.se
 })
 export class ReporteDepreciaciones implements OnInit {
   @Input() dataList: any[] = [];
-  indicadorPeriodo: 'hoy' | 'esta_semana' | 'este_mes' | 'mes_anterior' | 'otras_fechas' | 'all_partidas' = 'hoy';
+  indicadorPeriodo:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodo: Date[] | undefined;
   searchFields: string[] = ['folio', 'activo'];
 

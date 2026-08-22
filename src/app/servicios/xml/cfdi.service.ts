@@ -178,43 +178,27 @@ export class CFDIService {
   //}
 
   validaEstadoCFDIDecImpFederales(uuid:any,emisor:any,receptor:any,total:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_decimp_federales',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total};
+    return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_decimp_federales',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   validaEstadoCFDIIMMS(uuid:any,emisor:any,receptor:any,total:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_aportaciones_imss',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total};
+    return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_aportaciones_imss',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   validaEstadoCFDIISN(uuid:any,emisor:any,receptor:any,total:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_impuestos_sobre_nomina',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total};
+    return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_impuestos_sobre_nomina',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   validaEstadoCFDINominas(uuid:any,emisor:any,receptor:any,total:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_nominas',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total};
+    return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_nominas',data)
+    .pipe(catchError(this.handlerError));
   }
 
   validaEstadoCFDICompras(uuid:any,emisor:any,receptor:any,total:any):Observable<any>{
@@ -226,13 +210,9 @@ export class CFDIService {
   }
 
   validaEstadoCFDIReembolsos(uuid:any,emisor:any,receptor:any,total:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_reembolsos',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    let data = {"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total};
+    return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_reembolsos',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   validaEstructXmlIngresos(imagenEvidenciaXMl:File,emisor:any,receptor:any):Observable<any>{

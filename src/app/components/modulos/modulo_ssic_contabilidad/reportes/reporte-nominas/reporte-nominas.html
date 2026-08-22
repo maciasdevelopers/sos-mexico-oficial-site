@@ -1,4 +1,4 @@
-<p-table #listTable [value]="dataList" [globalFilterFields]="searchFields" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 30, 50, 100]">
+<p-table #listTable [value]="reporteContabilidadNominasCFDI" [globalFilterFields]="searchFields" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 30, 50, 100]">
   <ng-template #caption>
     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
       <a class="btn btn_extend" [ngClass]="indicadorPeriodo == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('hoy');">
@@ -41,14 +41,237 @@
   </ng-template>
   <ng-template #header>
     <tr>
-      <th pResizableColumn pSortableColumn="folio">Folio <p-sortIcon field="folio"/></th>
-      <th pResizableColumn pSortableColumn="concepto">Concepto <p-sortIcon field="concepto"/></th>
+      <th colspan="39" pResizableColumn>CFDI</th>
     </tr>
-  </ng-template>
-  <ng-template #body let-item>
     <tr>
-      <td>{{ item.folio }}</td>
-      <td>{{ item.concepto }}</td>
+      <!--CFDI-->
+      <th colspan="19" pResizableColumn>Comprobante</th>
+      <th colspan="2" pResizableColumn>Cfdi relacionados</th>
+      <th colspan="3" pResizableColumn>Emisor</th>
+      <th colspan="4" pResizableColumn>Receptor</th>
+      <th colspan="11" pResizableColumn>Complemento</th>
+    </tr>
+    <tr>
+      <!--CFDI-->
+      <th pSortableColumn="origen_proceso">origen&nbsp;<p-sortIcon field="origen_proceso"/></th>
+      <th pSortableColumn="cfdi_comprobante_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_fecha_contabilizacion"/></th>
+      <th pSortableColumn="cfdi_comprobante_version">Versi&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_version"/></th>
+      <th pSortableColumn="cfdi_comprobante_serie">Serie&nbsp;<p-sortIcon field="cfdi_comprobante_serie"/></th>
+      <th pSortableColumn="cfdi_comprobante_folio">Folio&nbsp;<p-sortIcon field="cfdi_comprobante_folio"/></th>
+      <th pSortableColumn="cfdi_comprobante_fecha">Fecha&nbsp;<p-sortIcon field="cfdi_comprobante_fecha"/></th>
+      <th pSortableColumn="cfdi_comprobante_forma_de_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_forma_de_pago"/></th>
+      <th pSortableColumn="cfdi_comprobante_metodo_de_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_metodo_de_pago"/></th>
+      <th pSortableColumn="cfdi_comprobante_subtotal">Subtotal&nbsp;<p-sortIcon field="cfdi_comprobante_subtotal"/></th>
+      <th pSortableColumn="cfdi_comprobante_moneda">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_moneda"/></th>
+      <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_cambio"/></th>
+      <th pSortableColumn="cfdi_comprobante_descuento">Descuento&nbsp;<p-sortIcon field="cfdi_comprobante_descuento"/></th>
+      <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total"/></th>
+      <th pSortableColumn="cfdi_comprobante_confirmacion">Confirmaci&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_confirmacion"/></th>
+      <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_comprobante"/></th>
+      <th pSortableColumn="cfdi_comprobante_lugar_de_expedicion">Lugar de expedici&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_lugar_de_expedicion"/></th>
+      <th pSortableColumn="cfdi_comprobante_no_de_certificado">No de certificado&nbsp;<p-sortIcon field="cfdi_comprobante_no_de_certificado"/></th>
+      <th pSortableColumn="cfdi_comprobante_sello" style="width: 150px;word-break: break-word;">Sello&nbsp;<p-sortIcon field="cfdi_comprobante_sello"/></th>
+      <th pSortableColumn="cfdi_comprobante_certificado">Certificado&nbsp;<p-sortIcon field="cfdi_comprobante_certificado"/></th>
+
+      <th pSortableColumn="cfdi_relacionados_tipo_de_relacion">Cfdi relacionados (tipo de relaci&oacute;n)&nbsp;<p-sortIcon field="cfdi_relacionados_tipo_de_relacion"/></th>
+      <th pSortableColumn="cfdi_relacionados_uuid">Cfdi relacionados (UUID)&nbsp;<p-sortIcon field="cfdi_relacionados_uuid"/></th>
+      <!--emisor-->
+      <th pSortableColumn="cfdi_emisor_rfc">rfc&nbsp;<p-sortIcon field="cfdi_emisor_rfc"/></th>
+      <th pSortableColumn="cfdi_emisor_nombre">nombre&nbsp;<p-sortIcon field="cfdi_emisor_nombre"/></th>
+      <th pSortableColumn="cfdi_emisor_regimen_fiscal">regimen fiscal&nbsp;<p-sortIcon field="cfdi_emisor_regimen_fiscal"/></th>
+      <!--receptor-->
+      <th pSortableColumn="cfdi_receptor_rfc">rfc&nbsp;<p-sortIcon field="cfdi_receptor_rfc"/></th>
+      <th pSortableColumn="cfdi_receptor_uso_del_cfdi">uso del cfdi&nbsp;<p-sortIcon field="cfdi_receptor_uso_del_cfdi"/></th>
+      <th pSortableColumn="cfdi_receptor_regimen_fiscal">regimen fiscal&nbsp;<p-sortIcon field="cfdi_receptor_regimen_fiscal"/></th>
+      <th pSortableColumn="cfdi_receptor_domicilio_fiscal">domicilio fiscal&nbsp;<p-sortIcon field="cfdi_receptor_domicilio_fiscal"/></th>
+      <!--complemento-->
+      <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID"/></th>
+      <th pSortableColumn="cfdi_complementoVersion">Version&nbsp;<p-sortIcon field="cfdi_complementoVersion"/></th>
+      <th pSortableColumn="cfdi_complementoFechaTimbrado">Fecha de timbrado&nbsp;<p-sortIcon field="cfdi_complementoFechaTimbrado"/></th>
+      <th pSortableColumn="cfdi_complementoRfcProvCertif">RfcProvCertif&nbsp;<p-sortIcon field="cfdi_complementoRfcProvCertif"/></th>
+      <th pSortableColumn="cfdi_complementoNoCertificadoSAT">No Certificado SAT&nbsp;<p-sortIcon field="cfdi_complementoNoCertificadoSAT"/></th>
+      <th pSortableColumn="cfdi_complementoSelloCFD">Sello CFD&nbsp;<p-sortIcon field="cfdi_complementoSelloCFD"/></th>
+      <th pSortableColumn="cfdi_complementoSelloSAT">Sello SAT&nbsp;<p-sortIcon field="cfdi_complementoSelloSAT"/></th>
+      <th pSortableColumn="cfdi_cancelado">cfdi cancelado&nbsp;<p-sortIcon field="cfdi_cancelado"/></th>
+      <th pSortableColumn="cfdi_cancel_user">cancela&nbsp;<p-sortIcon field="cfdi_cancel_user"/></th>
+      <th pSortableColumn="cfdi_cancel_fecha_cont">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="cfdi_cancel_fecha_cont"/></th>
+      <th pSortableColumn="cfdi_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="cfdi_cancel_comentarios"/></th>
+    </tr>
+    
+  </ng-template>
+  <ng-template #body let-repCont>
+    <tr>
+      <td>{{repCont.origen_proceso}}</td>
+      <td>{{repCont.cfdi_comprobante_fecha_contabilizacion}}</td>
+      <td>{{repCont.cfdi_comprobante_version}}</td>
+      <td>{{repCont.cfdi_comprobante_serie}}</td>
+      <td>{{repCont.cfdi_comprobante_folio}}</td>
+      <td>{{repCont.cfdi_comprobante_fecha}}</td>
+      <td>{{repCont.cfdi_comprobante_forma_de_pago}}</td>
+      <td>{{repCont.cfdi_comprobante_metodo_de_pago}}</td>
+      <td>{{repCont.cfdi_comprobante_subtotal}}</td>
+      <td>{{repCont.cfdi_comprobante_moneda}}</td>
+      <td>{{repCont.cfdi_comprobante_tipo_de_cambio}}</td>
+      <td>{{repCont.cfdi_comprobante_descuento}}</td>
+      <td>{{repCont.cfdi_comprobante_total}}</td>
+      <td>{{repCont.cfdi_comprobante_confirmacion}}</td>
+      <td>{{repCont.cfdi_comprobante_tipo_de_comprobante}}</td>
+      <td>{{repCont.cfdi_comprobante_lugar_de_expedicion}}</td>
+      <td>{{repCont.cfdi_comprobante_no_de_certificado}}</td>
+      <td [pTooltip]="repCont.cfdi_comprobante_sello" tooltipPosition="top">
+        <span class="text-ellipsis">{{ repCont.cfdi_comprobante_sello }}</span>
+      </td>
+      <td [pTooltip]="repCont.cfdi_comprobante_certificado" tooltipPosition="top">
+        <span class="text-ellipsis">{{ repCont.cfdi_comprobante_certificado }}</span>
+      </td>
+      <td>{{repCont.cfdi_relacionados_tipo_de_relacion}}</td>
+      <td>{{repCont.cfdi_relacionados_uuid}}</td>
+      <td>{{repCont.cfdi_emisor_rfc}}</td>
+      <td>{{repCont.cfdi_emisor_nombre}}</td>
+      <td>{{repCont.cfdi_emisor_regimen_fiscal}}</td>
+      <td>{{repCont.cfdi_receptor_rfc}}</td>
+      <td>{{repCont.cfdi_receptor_uso_del_cfdi}}</td>
+      <td>{{repCont.cfdi_receptor_regimen_fiscal}}</td>
+      <td>{{repCont.cfdi_receptor_domicilio_fiscal}}</td>
+      <td>{{repCont.cfdi_complementoUUID}}</td>
+      <td>{{repCont.cfdi_complementoVersion}}</td>
+      <td>{{repCont.cfdi_complementoFechaTimbrado}}</td>
+      <td>{{repCont.cfdi_complementoRfcProvCertif}}</td>
+      <td>{{repCont.cfdi_complementoNoCertificadoSAT}}</td>
+
+      <td [pTooltip]="repCont.cfdi_complementoSelloCFD" tooltipPosition="top">
+        <span class="text-ellipsis">{{ repCont.cfdi_complementoSelloCFD }}</span>
+      </td>
+
+      <td [pTooltip]="repCont.cfdi_complementoSelloSAT" tooltipPosition="top">
+        <span class="text-ellipsis">{{ repCont.cfdi_complementoSelloSAT }}</span>
+      </td>
+
+      <td>{{repCont.cfdi_cancelado}}</td>
+      <td>{{repCont.cfdi_cancel_user}}</td>
+      <td>{{repCont.cfdi_cancel_fecha_cont}}</td>
+      <td>{{repCont.cfdi_cancel_comentarios}}</td>
+      <!--
+      <!-_-nomina-_->
+      token_nominas_periodos
+      folio_nomina
+      nomina_numero
+      nomina_fecha_contabilizacion
+      nomina_observaciones
+      nomina_cancel
+      nomina_cancel_user
+      nomina_cancel_folio
+      nomina_cancel_fecha_cont
+      nomina_cancel_comentarios
+      token_nomina_recibo
+      centrotrab_uuid
+      centrotrab_registro_patronal_imss
+      
+      nomina_empleado_token
+      nomina_empleado_folio
+      nomina_empleado_nombre
+      nomina_periodicidad
+      nomina_periodo_pago
+      nomina_periodo_fecha_inicio
+      nomina_periodo_fecha_fin
+      nomina_moneda
+      nomina_empleado_cbankBancoToken
+      nomina_empleado_cbankBancoNombre
+      nomina_empleado_cbankCuenta
+      nomina_empleado_cbankCuentaMin
+      cuenta_view
+      nomina_empleado_cbankCuentaClabeInter
+      nomina_empleado_cbankCuentaClabeInterMin
+      clabe_inter_view
+      nomina_empleado_nss
+      nomina_empleado_rfc
+      nomina_empleado_curp
+      nomina_empleado_fecha_alta
+      nomina_empleado_departamento
+      nomina_empleado_puesto
+      nomina_empleado_tipo_salario
+      nomina_salario_diario
+      nomina_salario_diario_format
+      nomina_salario_integrado
+      nomina_salario_integrado_format
+      nomina_dias_trabajados
+      nomina_faltas
+      nomina_sueldo
+      nomina_sueldo_format
+      nomina_horas_extras_dobles
+      nomina_horas_extras_dobles_format
+      nomina_aguinaldo
+      nomina_aguinaldo_format
+      nomina_horas_extras_triples
+      nomina_horas_extras_triples_format
+      nomina_vacaciones
+      nomina_vacaciones_format
+      nomina_prima_vacacional
+      nomina_prima_vacacional_format
+      nomina_reparto_de_utilidades
+      nomina_reparto_de_utilidades_format
+      nomina_despensa
+      nomina_despensa_format
+      nomina_premios_de_asistencia
+      nomina_premios_de_asistencia_format
+      nomina_premios_de_puntualidad
+      nomina_premios_de_puntualidad_format
+      nomina_prima_dominical
+      nomina_prima_dominical_format
+      nomina_bno_extra_x_comision_otro_edo
+      nomina_bno_extra_x_comision_otro_edo_format
+      nomina_indemnizacion
+      nomina_indemnizacion_format
+      nomina_prima_de_antiguedad
+      nomina_prima_de_antiguedad_format
+      nomina_otras_percepciones
+      nomina_otras_percepciones_format
+      nomina_otros_pagos
+      nomina_otros_pagos_format
+      nomina_total_percepciones
+      nomina_total_percepciones_format
+      nomina_isr_ajustado_por_subsidio
+      nomina_isr_ajustado_por_subsidio_format
+      nomina_total_isr
+      nomina_total_isr_format
+      nomina_total_imss
+      nomina_total_imss_format
+      nomina_credito_fonacot
+      nomina_credito_fonacot_format
+      nomina_credito_infonavit
+      nomina_credito_infonavit_format
+      nomina_subsidio_empleo
+      nomina_subsidio_empleo_format
+      nomina_otras_deducciones
+      nomina_otras_deducciones_format
+      nomina_total_deducciones
+      nomina_total_deducciones_format
+      nomina_total_efectivo
+      nomina_total_efectivo_format
+      nomina_total_en_especie
+      nomina_total_en_especie_format
+      nomina_neto_pagado
+      nomina_neto_pagado_format
+      nomina_horas_por_dia
+      nomina_salario_por_hora
+      nomina_salario_por_hora_format
+      nomina_dias_jornada
+      <!-_-efectivo-_->
+      nomina_reporte_efectivo
+      nomina_pago_efectivo
+      nomina_saldo_efectivo
+      nomina_efectivo_ord_pago_folio
+      <!-_-especie-_->
+      nomina_reporte_especie
+      nomina_pago_especie
+      nomina_saldo_especie
+      nomina_especie_ord_pago_folio
+      <!-_-dispersion-_->
+      tipo_dispersion
+      disp_pago_referenciado
+      disp_monto
+      disp_moneda-->
+
     </tr>
   </ng-template>
   <ng-template pTemplate="emptymessage">

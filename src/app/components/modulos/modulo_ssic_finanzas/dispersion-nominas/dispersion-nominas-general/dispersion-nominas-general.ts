@@ -51,7 +51,7 @@ export class DispersionNominasGeneral implements OnInit, OnDestroy {
   searchPagoGeneral: any = [];
   search_pagos_done: any = [];
   ordenes_disper_general: any = [];
-  indicadorDisperNomOrdGral: 'hoy' | 'esta_semana' | 'este_mes' | 'mes_anterior' | 'otras_fechas' | 'all_partidas' = 'hoy';
+  indicadorDisperNomOrdGral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoNomGralOrd: Date[] | undefined;
 
   public orden_dispers_efectivo_window_cancelacion:boolean = false;
