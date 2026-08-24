@@ -42,7 +42,7 @@
   <ng-template #header>
     <tr>
       <th colspan="39" pResizableColumn>CFDI</th>
-      <th colspan="17" pResizableColumn>Nomina</th>
+      <th colspan="69" pResizableColumn>Nomina</th>
     </tr>
     <tr>
       <!--CFDI-->
@@ -58,13 +58,11 @@
       <th colspan="4"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago (Efectivo)</th>
       <th colspan="4"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago (Especie)</th>
       <th rowspan="2">{{'observ' | translate}}</th>
-      <th rowspan="2" class="ultimo"></th>
       
       <!--cancelacion cancel_buy-->
-      <th rowspan="2" pResizableColumn pSortableColumn="nomina_cancel_folio">folio&nbsp;<p-sortIcon field="nomina_cancel_folio" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="nomina_cancel_fecha_cont">fecha de cancelaci&oacute;n&nbsp;<p-sortIcon field="nomina_cancel_fecha_cont" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="nomina_cancel_user">cancela&nbsp;<p-sortIcon field="nomina_cancel_user" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="nomina_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="nomina_cancel_comentarios" /></th>
+      <th colspan="5">Cancelaci&oacute;n</th>
+      <th colspan="48">Desglose</th>
+      <th colspan="4">Dispersi&oacute;n</th>
     </tr>
     <tr>
       <!--CFDI-->
@@ -121,6 +119,66 @@
       <th pResizableColumn pSortableColumn="nomina_pago_especie">pagado&nbsp;<p-sortIcon field="nomina_pago_especie" /></th>
       <th pResizableColumn pSortableColumn="nomina_saldo_especie">Saldo&nbsp;<p-sortIcon field="nomina_saldo_especie" /></th>
       <th pResizableColumn pSortableColumn="nomina_especie_ord_pago_folio">Orden de pago&nbsp;<p-sortIcon field="nomina_especie_ord_pago_folio" /></th>
+
+      <th pResizableColumn pSortableColumn="nomina_cancel">N&oacute;mina cancelada&nbsp;<p-sortIcon field="nomina_cancel" /></th>
+      <th pResizableColumn pSortableColumn="nomina_cancel_folio">folio&nbsp;<p-sortIcon field="nomina_cancel_folio" /></th>
+      <th pResizableColumn pSortableColumn="nomina_cancel_fecha_cont">fecha de cancelaci&oacute;n&nbsp;<p-sortIcon field="nomina_cancel_fecha_cont" /></th>
+      <th pResizableColumn pSortableColumn="nomina_cancel_user">cancela&nbsp;<p-sortIcon field="nomina_cancel_user" /></th>
+      <th pResizableColumn pSortableColumn="nomina_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="nomina_cancel_comentarios" /></th>
+      
+      <th pSortableColumn="centrotrab_registro_patronal_imss">REGISTRO PATRONAL DEL IMSS&nbsp;<p-sortIcon field="centrotrab_registro_patronal_imss" /></th>
+      <th pSortableColumn="nomina_empleado_nombre">NOMBRE DEL TRABAJADOR&nbsp;<p-sortIcon field="nomina_empleado_nombre" /></th>
+      <th pSortableColumn="nomina_periodicidad">PERIODICIDAD&nbsp;<p-sortIcon field="nomina_periodicidad" /></th>
+      <th pSortableColumn="nomina_periodo_pago">PERIODO DE PAGO&nbsp;<p-sortIcon field="nomina_periodo_pago" /></th>
+      <th pSortableColumn="nomina_moneda">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="nomina_moneda" /></th>
+      <th pSortableColumn="nomina_empleado_cbankBancoNombre">No. de cuenta&nbsp;<p-sortIcon field="nomina_empleado_cbankBancoNombre" /></th>
+      <th pSortableColumn="nomina_empleado_nss">NSS&nbsp;<p-sortIcon field="nomina_empleado_nss" /></th>
+      <th pSortableColumn="nomina_empleado_rfc">RFC&nbsp;<p-sortIcon field="nomina_empleado_rfc" /></th>
+      <th pSortableColumn="nomina_empleado_curp">CURP&nbsp;<p-sortIcon field="nomina_empleado_curp" /></th>
+      <th pSortableColumn="nomina_empleado_fecha_alta">FECHA DE ALTA&nbsp;<p-sortIcon field="nomina_empleado_fecha_alta" /></th>
+      <th pSortableColumn="nomina_empleado_departamento">DEPARTAMENTO&nbsp;<p-sortIcon field="nomina_empleado_departamento" /></th>
+      <th pSortableColumn="nomina_empleado_puesto">PUESTO&nbsp;<p-sortIcon field="nomina_empleado_puesto" /></th>
+      <th pSortableColumn="nomina_empleado_tipo_salario">TIPO DE SALARIO&nbsp;<p-sortIcon field="nomina_empleado_tipo_salario" /></th>
+      <th pSortableColumn="nomina_salario_diario_format">SALARIO DIARIO&nbsp;<p-sortIcon field="nomina_salario_diario_format" /></th>
+      <th pSortableColumn="nomina_salario_integrado_format">SDI&nbsp;<p-sortIcon field="nomina_salario_integrado_format" /></th>
+      <th pSortableColumn="nomina_dias_trabajados">DÍAS TRABAJADOS&nbsp;<p-sortIcon field="nomina_dias_trabajados" /></th>
+      <th pSortableColumn="nomina_faltas">FALTAS&nbsp;<p-sortIcon field="nomina_faltas" /></th>
+      <th pSortableColumn="nomina_sueldo_format">SUELDO&nbsp;<p-sortIcon field="nomina_sueldo_format" /></th>
+      <th pSortableColumn="nomina_horas_extras_dobles_format">HORAS EXTRAS DOBLES&nbsp;<p-sortIcon field="nomina_horas_extras_dobles_format" /></th>
+      <th pSortableColumn="nomina_aguinaldo_format">AGUINALDO&nbsp;<p-sortIcon field="nomina_aguinaldo_format" /></th>
+      <th pSortableColumn="nomina_horas_extras_triples_format">HORAS EXTRAS TRIPLES&nbsp;<p-sortIcon field="nomina_horas_extras_triples_format" /></th>
+      <th pSortableColumn="nomina_vacaciones_format">VACACIONES&nbsp;<p-sortIcon field="nomina_vacaciones_format" /></th>
+      <th pSortableColumn="nomina_prima_vacacional_format">PRIMA VACACIONAL&nbsp;<p-sortIcon field="nomina_prima_vacacional_format" /></th>
+      <th pSortableColumn="nomina_reparto_de_utilidades_format">REPARTO DE UTILIDADES&nbsp;<p-sortIcon field="nomina_reparto_de_utilidades_format" /></th>
+      <th pSortableColumn="nomina_despensa_format">DESPENSA*&nbsp;<p-sortIcon field="nomina_despensa_format" /></th>
+      <th pSortableColumn="nomina_premios_de_asistencia_format">PREMIOS DE ASISTENCIA&nbsp;<p-sortIcon field="nomina_premios_de_asistencia_format" /></th>
+      <th pSortableColumn="nomina_premios_de_puntualidad_format">PREMIOS DE PUNTUALIDAD&nbsp;<p-sortIcon field="nomina_premios_de_puntualidad_format" /></th>
+      <th pSortableColumn="nomina_prima_dominical_format">PRIMA DOMINICAL&nbsp;<p-sortIcon field="nomina_prima_dominical_format" /></th>
+      <th pSortableColumn="nomina_bno_extra_x_comision_otro_edo_format">BNO EXTRA X COMISION OTRO EDO&nbsp;<p-sortIcon field="nomina_bno_extra_x_comision_otro_edo_format" /></th>
+      <th pSortableColumn="nomina_indemnizacion_format">INDEMNIZACION&nbsp;<p-sortIcon field="nomina_indemnizacion_format" /></th>
+      <th pSortableColumn="nomina_prima_de_antiguedad_format">PRIMA DE ANTIGUEDAD&nbsp;<p-sortIcon field="nomina_prima_de_antiguedad_format" /></th>
+      <th pSortableColumn="nomina_otras_percepciones_format">OTRAS PERCEPCIONES&nbsp;<p-sortIcon field="nomina_otras_percepciones_format" /></th>
+      <th pSortableColumn="nomina_otros_pagos_format">OTROS PAGOS&nbsp;<p-sortIcon field="nomina_otros_pagos_format" /></th>
+      <th pSortableColumn="nomina_total_percepciones_format">TOTAL PERCEPCIONES&nbsp;<p-sortIcon field="nomina_total_percepciones_format" /></th>
+      <th pSortableColumn="nomina_isr_ajustado_por_subsidio_format">ISR AJUSTADO POR SUBSIDIO&nbsp;<p-sortIcon field="nomina_isr_ajustado_por_subsidio_format" /></th>
+      <th pSortableColumn="nomina_total_isr_format">ISR&nbsp;<p-sortIcon field="nomina_total_isr_format" /></th>
+      <th pSortableColumn="nomina_total_imss_format">IMSS&nbsp;<p-sortIcon field="nomina_total_imss_format" /></th>
+      <th pSortableColumn="nomina_credito_fonacot_format">CREDITO FONACOT&nbsp;<p-sortIcon field="nomina_credito_fonacot_format" /></th>
+      <th pSortableColumn="nomina_credito_infonavit_format">CREDITO INFONAVIT&nbsp;<p-sortIcon field="nomina_credito_infonavit_format" /></th>
+      <th pSortableColumn="nomina_subsidio_empleo_format">SUBSIDIO PARA EL EMPLEO&nbsp;<p-sortIcon field="nomina_subsidio_empleo_format" /></th>
+      <th pSortableColumn="nomina_otras_deducciones_format">OTRAS DEDUCCIONES&nbsp;<p-sortIcon field="nomina_otras_deducciones_format" /></th>
+      <th pSortableColumn="nomina_total_deducciones_format">TOTAL DEDUCCIONES&nbsp;<p-sortIcon field="nomina_total_deducciones_format" /></th>
+      <th pSortableColumn="nomina_total_efectivo_format">TOTAL EFECTIVO&nbsp;<p-sortIcon field="nomina_total_efectivo_format" /></th>
+      <th pSortableColumn="nomina_total_en_especie_format">TOTAL EN ESPECIE&nbsp;<p-sortIcon field="nomina_total_en_especie_format" /></th>
+      <th pSortableColumn="nomina_neto_pagado_format">NETO PAGADO&nbsp;<p-sortIcon field="nomina_neto_pagado_format" /></th>
+      <th pSortableColumn="nomina_horas_por_dia">HORAS POR DIA&nbsp;<p-sortIcon field="nomina_horas_por_dia" /></th>
+      <th pSortableColumn="nomina_salario_por_hora_format">SALARIO POR HORA&nbsp;<p-sortIcon field="nomina_salario_por_hora_format" /></th>
+      <th pSortableColumn="nomina_dias_jornada">JORNADA&nbsp;<p-sortIcon field="nomina_dias_jornada" /></th>
+
+      <th pSortableColumn="tipo_dispersion">Tipo&nbsp;<p-sortIcon field="tipo_dispersion" /></th>
+      <th pSortableColumn="disp_pago_referenciado">Pago&nbsp;<p-sortIcon field="disp_pago_referenciado" /></th>
+      <th pSortableColumn="disp_monto">{{'monto_total' | translate}}&nbsp;<p-sortIcon field="disp_monto" /></th>
+      <th pSortableColumn="disp_moneda">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="disp_moneda" /></th>
     </tr>
     
   </ng-template>
@@ -134,21 +192,17 @@
       <td>{{repCont.cfdi_comprobante_fecha}}</td>
       <td>{{repCont.cfdi_comprobante_forma_de_pago}}</td>
       <td>{{repCont.cfdi_comprobante_metodo_de_pago}}</td>
-      <td>{{repCont.cfdi_comprobante_subtotal}}</td>
+      <td class="td_importes">{{repCont.cfdi_comprobante_subtotal}}</td>
       <td>{{repCont.cfdi_comprobante_moneda}}</td>
-      <td>{{repCont.cfdi_comprobante_tipo_de_cambio}}</td>
-      <td>{{repCont.cfdi_comprobante_descuento}}</td>
-      <td>{{repCont.cfdi_comprobante_total}}</td>
+      <td class="td_importes">{{repCont.cfdi_comprobante_tipo_de_cambio}}</td>
+      <td class="td_importes">{{repCont.cfdi_comprobante_descuento}}</td>
+      <td class="td_importes">{{repCont.cfdi_comprobante_total}}</td>
       <td>{{repCont.cfdi_comprobante_confirmacion}}</td>
       <td>{{repCont.cfdi_comprobante_tipo_de_comprobante}}</td>
       <td>{{repCont.cfdi_comprobante_lugar_de_expedicion}}</td>
       <td>{{repCont.cfdi_comprobante_no_de_certificado}}</td>
-      <td [pTooltip]="repCont.cfdi_comprobante_sello" tooltipPosition="top">
-        <span class="text-ellipsis">{{ repCont.cfdi_comprobante_sello }}</span>
-      </td>
-      <td [pTooltip]="repCont.cfdi_comprobante_certificado" tooltipPosition="top">
-        <span class="text-ellipsis">{{ repCont.cfdi_comprobante_certificado }}</span>
-      </td>
+      <td [pTooltip]="repCont.cfdi_comprobante_sello" tooltipPosition="top"><span class="text-ellipsis">{{ repCont.cfdi_comprobante_sello }}</span></td>
+      <td [pTooltip]="repCont.cfdi_comprobante_certificado" tooltipPosition="top"><span class="text-ellipsis">{{ repCont.cfdi_comprobante_certificado }}</span></td>
       <td>{{repCont.cfdi_relacionados_tipo_de_relacion}}</td>
       <td>{{repCont.cfdi_relacionados_uuid}}</td>
       <td>{{repCont.cfdi_emisor_rfc}}</td>
@@ -163,21 +217,14 @@
       <td>{{repCont.cfdi_complementoFechaTimbrado}}</td>
       <td>{{repCont.cfdi_complementoRfcProvCertif}}</td>
       <td>{{repCont.cfdi_complementoNoCertificadoSAT}}</td>
-
-      <td [pTooltip]="repCont.cfdi_complementoSelloCFD" tooltipPosition="top">
-        <span class="text-ellipsis">{{ repCont.cfdi_complementoSelloCFD }}</span>
-      </td>
-
-      <td [pTooltip]="repCont.cfdi_complementoSelloSAT" tooltipPosition="top">
-        <span class="text-ellipsis">{{ repCont.cfdi_complementoSelloSAT }}</span>
-      </td>
-
+      <td [pTooltip]="repCont.cfdi_complementoSelloCFD" tooltipPosition="top"><span class="text-ellipsis">{{ repCont.cfdi_complementoSelloCFD }}</span></td>
+      <td [pTooltip]="repCont.cfdi_complementoSelloSAT" tooltipPosition="top"><span class="text-ellipsis">{{ repCont.cfdi_complementoSelloSAT }}</span></td>
       <td>{{repCont.cfdi_cancelado}}</td>
       <td>{{repCont.cfdi_cancel_user}}</td>
       <td>{{repCont.cfdi_cancel_fecha_cont}}</td>
       <td>{{repCont.cfdi_cancel_comentarios}}</td>
       
-      <td>{{repCont.folio_interior}}</td>
+      <td>{{repCont.folio_nomina}}</td>
       <td>{{repCont.nomina_fecha_contabilizacion | date: 'yyyy-MM-dd'}}</td>
       <td>{{repCont.nomina_numero}}</td>
       <td class="td_importes">{{repCont.nomina_reporte_efectivo}}</td>
@@ -188,138 +235,68 @@
       <td class="td_importes">{{repCont.nomina_pago_especie}}</td>
       <td class="td_importes">{{repCont.nomina_saldo_especie}}</td>
       <td>{{repCont.nomina_especie_ord_pago_folio}}</td>
+      
       <td>{{repCont.nomina_observaciones}}</td>
-      <td class="ultimo">
-        @if (repCont.nomina_cancel) {
-          N&oacute;mina cancelada
-        }
-      </td>
+
+      <td class="name">{{repCont.nomina_cancel ? 'N&oacute;mina cancelada' : 'N&oacute;mina no cancelada'}}</td>
       <td class="name">{{repCont.nomina_cancel_folio}}</td>
       <td>{{repCont.nomina_cancel_fecha_cont}}</td>
       <td>{{repCont.nomina_cancel_user}}</td>
       <td>{{repCont.nomina_cancel_comentarios}}</td>
-      
-      <!--
-      <!-_-nomina-_->
-      token_nominas_periodos
-      folio_nomina
-      nomina_numero
-      nomina_fecha_contabilizacion
-      nomina_observaciones
-      nomina_cancel
-      nomina_cancel_user
-      nomina_cancel_folio
-      nomina_cancel_fecha_cont
-      nomina_cancel_comentarios
-      token_nomina_recibo
-      centrotrab_uuid
-      centrotrab_registro_patronal_imss
-      
-      nomina_empleado_token
-      nomina_empleado_folio
-      nomina_empleado_nombre
-      nomina_periodicidad
-      nomina_periodo_pago
-      nomina_periodo_fecha_inicio
-      nomina_periodo_fecha_fin
-      nomina_moneda
-      nomina_empleado_cbankBancoToken
-      nomina_empleado_cbankBancoNombre
-      nomina_empleado_cbankCuenta
-      nomina_empleado_cbankCuentaMin
-      cuenta_view
-      nomina_empleado_cbankCuentaClabeInter
-      nomina_empleado_cbankCuentaClabeInterMin
-      clabe_inter_view
-      nomina_empleado_nss
-      nomina_empleado_rfc
-      nomina_empleado_curp
-      nomina_empleado_fecha_alta
-      nomina_empleado_departamento
-      nomina_empleado_puesto
-      nomina_empleado_tipo_salario
-      nomina_salario_diario
-      nomina_salario_diario_format
-      nomina_salario_integrado
-      nomina_salario_integrado_format
-      nomina_dias_trabajados
-      nomina_faltas
-      nomina_sueldo
-      nomina_sueldo_format
-      nomina_horas_extras_dobles
-      nomina_horas_extras_dobles_format
-      nomina_aguinaldo
-      nomina_aguinaldo_format
-      nomina_horas_extras_triples
-      nomina_horas_extras_triples_format
-      nomina_vacaciones
-      nomina_vacaciones_format
-      nomina_prima_vacacional
-      nomina_prima_vacacional_format
-      nomina_reparto_de_utilidades
-      nomina_reparto_de_utilidades_format
-      nomina_despensa
-      nomina_despensa_format
-      nomina_premios_de_asistencia
-      nomina_premios_de_asistencia_format
-      nomina_premios_de_puntualidad
-      nomina_premios_de_puntualidad_format
-      nomina_prima_dominical
-      nomina_prima_dominical_format
-      nomina_bno_extra_x_comision_otro_edo
-      nomina_bno_extra_x_comision_otro_edo_format
-      nomina_indemnizacion
-      nomina_indemnizacion_format
-      nomina_prima_de_antiguedad
-      nomina_prima_de_antiguedad_format
-      nomina_otras_percepciones
-      nomina_otras_percepciones_format
-      nomina_otros_pagos
-      nomina_otros_pagos_format
-      nomina_total_percepciones
-      nomina_total_percepciones_format
-      nomina_isr_ajustado_por_subsidio
-      nomina_isr_ajustado_por_subsidio_format
-      nomina_total_isr
-      nomina_total_isr_format
-      nomina_total_imss
-      nomina_total_imss_format
-      nomina_credito_fonacot
-      nomina_credito_fonacot_format
-      nomina_credito_infonavit
-      nomina_credito_infonavit_format
-      nomina_subsidio_empleo
-      nomina_subsidio_empleo_format
-      nomina_otras_deducciones
-      nomina_otras_deducciones_format
-      nomina_total_deducciones
-      nomina_total_deducciones_format
-      nomina_total_efectivo
-      nomina_total_efectivo_format
-      nomina_total_en_especie
-      nomina_total_en_especie_format
-      nomina_neto_pagado
-      nomina_neto_pagado_format
-      nomina_horas_por_dia
-      nomina_salario_por_hora
-      nomina_salario_por_hora_format
-      nomina_dias_jornada
-      <!-_-efectivo-_->
-      nomina_reporte_efectivo
-      nomina_pago_efectivo
-      nomina_saldo_efectivo
-      nomina_efectivo_ord_pago_folio
-      <!-_-especie-_->
-      nomina_reporte_especie
-      nomina_pago_especie
-      nomina_saldo_especie
-      nomina_especie_ord_pago_folio
-      <!-_-dispersion-_->
-      tipo_dispersion
-      disp_pago_referenciado
-      disp_monto
-      disp_moneda-->
 
+      <td>{{repCont.centrotrab_registro_patronal_imss}}</td>
+      <td class="name">{{repCont.nomina_empleado_nombre}}</td>
+      <td class="name">{{repCont.nomina_periodicidad}}</td>
+      <td class="name">{{repCont.nomina_periodo_pago}}</td>
+      <td>{{repCont.nomina_moneda}}</td>
+      <td class="name">{{repCont.nomina_empleado_cbankBancoNombre+" "+repCont.nomina_empleado_cbankCuenta}}</td>
+      <td class="name">{{repCont.nomina_empleado_nss}}</td>
+      <td class="name">{{repCont.nomina_empleado_rfc}}</td>
+      <td class="name">{{repCont.nomina_empleado_curp}}</td>
+      <td class="name">{{repCont.nomina_empleado_fecha_alta}}</td>
+      <td class="name">{{repCont.nomina_empleado_departamento}}</td>
+      <td class="name">{{repCont.nomina_empleado_puesto}}</td>
+      <td class="name">{{repCont.nomina_empleado_tipo_salario}}</td>
+      <td class="td_importes">{{repCont.nomina_salario_diario_format}}</td>
+      <td class="td_importes">{{repCont.nomina_salario_integrado_format}}</td>
+      <td class="td_importes">{{repCont.nomina_dias_trabajados}}</td>
+      <td class="td_importes">{{repCont.nomina_faltas}}</td>
+      <td class="td_importes">{{repCont.nomina_sueldo_format}}</td>
+      <td class="td_importes">{{repCont.nomina_horas_extras_dobles_format}}</td>
+      <td class="td_importes">{{repCont.nomina_aguinaldo_format}}</td>
+      <td class="td_importes">{{repCont.nomina_horas_extras_triples_format}}</td>
+      <td class="td_importes">{{repCont.nomina_vacaciones_format}}</td>
+      <td class="td_importes">{{repCont.nomina_prima_vacacional_format}}</td>
+      <td class="td_importes">{{repCont.nomina_reparto_de_utilidades_format}}</td>
+      <td class="td_importes">{{repCont.nomina_despensa_format}}</td>
+      <td class="td_importes">{{repCont.nomina_premios_de_asistencia_format}}</td>
+      <td class="td_importes">{{repCont.nomina_premios_de_puntualidad_format}}</td>
+      <td class="td_importes">{{repCont.nomina_prima_dominical_format}}</td>
+      <td class="td_importes">{{repCont.nomina_bno_extra_x_comision_otro_edo_format}}</td>
+      <td class="td_importes">{{repCont.nomina_indemnizacion_format}}</td>
+      <td class="td_importes">{{repCont.nomina_prima_de_antiguedad_format}}</td>
+      <td class="td_importes">{{repCont.nomina_otras_percepciones_format}}</td>
+      <td class="td_importes">{{repCont.nomina_otros_pagos_format}}</td>
+      <td class="td_importes">{{repCont.nomina_total_percepciones_format}}</td>
+      <td class="td_importes">{{repCont.nomina_isr_ajustado_por_subsidio_format}}</td>
+      <td class="td_importes">{{repCont.nomina_total_isr_format}}</td>
+      <td class="td_importes">{{repCont.nomina_total_imss_format}}</td>
+      <td class="td_importes">{{repCont.nomina_credito_fonacot_format}}</td>
+      <td class="td_importes">{{repCont.nomina_credito_infonavit_format}}</td>
+      <td class="td_importes">{{repCont.nomina_subsidio_empleo_format}}</td>
+      <td class="td_importes">{{repCont.nomina_otras_deducciones_format}}</td>
+      <td class="td_importes">{{repCont.nomina_total_deducciones_format}}</td>
+      <td class="td_importes">{{repCont.nomina_total_efectivo_format}}</td>
+      <td class="td_importes">{{repCont.nomina_total_en_especie_format}}</td>
+      <td class="td_importes">{{repCont.nomina_neto_pagado_format}}</td>
+      <td class="td_importes">{{repCont.nomina_horas_por_dia}}</td>
+      <td class="td_importes">{{repCont.nomina_salario_por_hora_format}}</td>
+      <td class="name">{{repCont.nomina_dias_jornada}}</td>
+
+      <td>{{repCont.tipo_dispersion}}</td>
+      <td>{{repCont.disp_pago_referenciado}}</td>
+      <td class="td_importes">{{repCont.disp_monto}}</td>
+      <td>{{repCont.disp_moneda}}</td>
     </tr>
   </ng-template>
   <ng-template pTemplate="emptymessage">
