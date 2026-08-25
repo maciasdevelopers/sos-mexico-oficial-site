@@ -1,4 +1,4 @@
-<p-table #listTable [value]="dataList" [globalFilterFields]="searchFields" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 30, 50, 100]">
+<p-table #listTable [value]="reporteContabilidadPagos" [globalFilterFields]="searchFields" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 20, 30, 50, 100]">
   <ng-template #caption>
     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
       <a class="btn btn_extend" [ngClass]="indicadorPeriodo == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verReportes('hoy');">
@@ -41,14 +41,66 @@
   </ng-template>
   <ng-template #header>
     <tr>
-      <th pResizableColumn pSortableColumn="folio">Folio <p-sortIcon field="folio"/></th>
-      <th pResizableColumn pSortableColumn="monto">Monto <p-sortIcon field="monto"/></th>
+      <th colspan="21" pResizableColumn>Pagos</th>
+      <!--<th colspan="25" pResizableColumn>ISN (impuestos sobre la n&oacute;mina)</th>-->
+    </tr>
+    <tr>
+      <th rowspan="2" pResizableColumn pSortableColumn="folio_pagos">folio&nbsp;<p-sortIcon field="folio_pagos" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
+      <th colspan="2">{{'doc_ant' | translate}}</th>
+      <th colspan="3">status</th>
+      <th colspan="3">{{'ter_cero' | translate}}</th>
+      <th colspan="3">financeado a</th>
+      <th rowspan="2" pResizableColumn pSortableColumn="medio_pago_vinculado">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="medio_pago_vinculado" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="forma_metodo_pago_cfdi">{{'f_m_pago_cfdi' | translate}}&nbsp;<p-sortIcon field="forma_metodo_pago_cfdi" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="forma_metodo_pago_anticipos">medio de pago por anticipos&nbsp;<p-sortIcon field="forma_metodo_pago_anticipos" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="observacionesPago">{{'observ' | translate}}&nbsp;<p-sortIcon field="observacionesPago" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="p_moneda">{{'currency' | translate}}&nbsp;<p-sortIcon field="p_moneda" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="monto_pago_format">{{'total_import' | translate}}&nbsp;<p-sortIcon field="monto_pago_format" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="tipo_cambio_format">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="tipo_cambio_format" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="monto_pago_resultant">{{'total_import_resultant' | translate}}&nbsp;<p-sortIcon field="monto_pago_resultant" /></th>
+    </tr>
+    <tr>
+      <th pResizableColumn pSortableColumn="doc_anterior_folio">folio&nbsp;<p-sortIcon field="doc_anterior_folio" /></th>
+      <th pResizableColumn pSortableColumn="doc_anterior_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="doc_anterior_fecha_contabilizacion" /></th>
+      <th pResizableColumn pSortableColumn="pago_cancelado">status&nbsp;<p-sortIcon field="pago_cancelado" /></th>
+      <th pResizableColumn pSortableColumn="pago_folio_cancelacion">folio&nbsp;<p-sortIcon field="pago_folio_cancelacion" /></th>
+      <th pResizableColumn pSortableColumn="pago_fecha_contabilizacion_cancelacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="pago_fecha_contabilizacion_cancelacion" /></th>
+      <th pResizableColumn pSortableColumn="tercero_folio">folio&nbsp;<p-sortIcon field="tercero_folio" /></th>
+      <th pResizableColumn pSortableColumn="tercero_name">{{'name' | translate}}&nbsp;<p-sortIcon field="tercero_name" /></th>
+      <th pResizableColumn pSortableColumn="tercero_comercial_name">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="tercero_comercial_name" /></th>
+      <th pResizableColumn pSortableColumn="financeadoa_folio">folio&nbsp;<p-sortIcon field="financeadoa_folio" /></th>
+      <th pResizableColumn pSortableColumn="financeadoa_name">{{'name' | translate}}&nbsp;<p-sortIcon field="financeadoa_name" /></th>
+      <th pResizableColumn pSortableColumn="financeadoa_comercial_name">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="financeadoa_comercial_name" /></th>
     </tr>
   </ng-template>
-  <ng-template #body let-item>
+  <ng-template #body let-repCont>
     <tr>
-      <td>{{ item.folio }}</td>
-      <td>{{ item.monto }}</td>
+      <td>{{repCont.folio_pagos}}</td>
+      <td>{{repCont.fecha_contabilizacion}}</td>
+
+      <td class="name">{{repCont.doc_anterior_folio}}</td>
+      <td>{{repCont.doc_anterior_fecha_contabilizacion}}</td>
+
+      <td class="name">{{(repCont.pago_cancelado ? 'canceled_reg' : 'approved_reg') | translate}}</td>
+      <td class="name">{{repCont.pago_folio_cancelacion}}</td>
+      <td>{{repCont.pago_fecha_contabilizacion_cancelacion}}</td>
+
+      <td class="name">{{repCont.tercero_folio}}</td>
+      <td class="name">{{repCont.tercero_name}}</td>
+      <td class="name">{{repCont.tercero_comercial_name}}</td>
+
+      <td class="name">{{repCont.orden_factura_relacionada_typo == 'anticipos' ? repCont.financeadoa_folio : ''}}</td>
+      <td class="name">{{repCont.orden_factura_relacionada_typo == 'anticipos' ? repCont.financeadoa_name : ''}}</td>
+      <td class="name">{{repCont.orden_factura_relacionada_typo == 'anticipos' ? repCont.financeadoa_comercial_name : ''}}</td>
+      <td>{{repCont.medio_pago_vinculado}}</td>
+      <td class="name">{{repCont.forma_metodo_pago_cfdi}}</td>
+      <td class="name">{{repCont.orden_factura_relacionada_typo == 'anticipos' ? repCont.forma_pago_pago : ''}}</td>
+      <td class="name">{{repCont.observacionesPago}}</td>
+      <td>{{repCont.p_moneda}}</td>
+      <td class="td_importes">{{repCont.monto_pago_format}}</td>
+      <td class="td_importes">{{repCont.tipo_cambio_format}}</td>
+      <td class="td_importes">{{repCont.monto_pago_resultant}}</td>
     </tr>
   </ng-template>
   <ng-template pTemplate="emptymessage">

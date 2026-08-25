@@ -42,7 +42,7 @@
   <ng-template #header>
     <tr>
       <th colspan="39" pResizableColumn>CFDI</th>
-      <th colspan="24" pResizableColumn>ISN (impuestos sobre la n&oacute;mina)</th>
+      <th colspan="25" pResizableColumn>DASS (Aportaciones de Seguridad Social)</th>
     </tr>
     <tr>
       <!--CFDI-->
@@ -192,6 +192,7 @@
       <td class="td_importes">{{ repCont.aport_ssocial_pago }}</td>
       <td class="td_importes">{{ repCont.aport_ssocial_saldo }}</td>
       <td>{{ repCont.aport_ssocial_ord_pago_folio }}</td>
+      <td>{{ repCont.observaciones }}</td>
       <td>{{repCont.folio_pagos}}</td>
       <td class="td_importes">{{repCont.pago_monto}}</td>
     </tr>

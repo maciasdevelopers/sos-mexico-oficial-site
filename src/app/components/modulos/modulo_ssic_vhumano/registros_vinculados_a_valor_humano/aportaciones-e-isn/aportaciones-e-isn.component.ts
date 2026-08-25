@@ -2,10 +2,10 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-contribuciones-e-isn',
+  selector: 'app-aportaciones-e-isn',
   standalone: false,
   
-  templateUrl: './contribuciones-e-isn.component.html',
+  templateUrl: './aportaciones-e-isn.component.html',
   styleUrls: [
     '../../../../../styles/loading.css',
     '../../../../../styles/listas_ps.css',
@@ -30,9 +30,9 @@ import { TranslateService } from '@ngx-translate/core';
     '../../../../../styles/switches.css',
     '../../../../../styles/navegador.css',
     '../../vhumano.css',
-    './contribuciones-e-isn.component.css']
+    './aportaciones-e-isn.component.css']
 })
-export class ContribucionesEIsnComponent implements OnInit{
+export class AportacionesEIsnComponent implements OnInit{
 //ISN (Impuestos sobre la nómina)
   public modal_registro_declaracion_isn:boolean = false;
 

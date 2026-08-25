@@ -44,11 +44,11 @@ import { LoaderModule } from '../loaderModule/loader.module';
 import { TabsModule } from 'primeng/tabs';
 import { TableModule } from 'primeng/table';
 import { InputTextModule } from 'primeng/inputtext';
-import { ContribucionesEIsnComponent } from './registros_vinculados_a_valor_humano/contribuciones-e-isn/contribuciones-e-isn.component';
-import { IsnCatalogoComponent } from './registros_vinculados_a_valor_humano/contribuciones-e-isn/imp_sobre_nomi/imp_sobre_nomi_catalogo/imp_sobre_nomi_catalogo.component';
-import { IsnRegistroComponent } from './registros_vinculados_a_valor_humano/contribuciones-e-isn/imp_sobre_nomi/imp_sobre_nomi_registro/imp_sobre_nomi_registro.component';
-import { AportacionesSeguridadSocialCatalogoComponent } from './registros_vinculados_a_valor_humano/contribuciones-e-isn/aport_seg_social/aport_seg_social_catalogo/aport_seg_social_catalogo.component';
-import { AportacionesSeguridadSocialRegistroComponent } from './registros_vinculados_a_valor_humano/contribuciones-e-isn/aport_seg_social/aport_seg_social_registro/aport_seg_social_registro.component'; 
+import { AportacionesEIsnComponent } from './registros_vinculados_a_valor_humano/aportaciones-e-isn/aportaciones-e-isn.component';
+import { IsnCatalogoComponent } from './registros_vinculados_a_valor_humano/aportaciones-e-isn/imp_sobre_nomi/imp_sobre_nomi_catalogo/imp_sobre_nomi_catalogo.component';
+import { IsnRegistroComponent } from './registros_vinculados_a_valor_humano/aportaciones-e-isn/imp_sobre_nomi/imp_sobre_nomi_registro/imp_sobre_nomi_registro.component';
+import { AportacionesSeguridadSocialCatalogoComponent } from './registros_vinculados_a_valor_humano/aportaciones-e-isn/aport_seg_social/aport_seg_social_catalogo/aport_seg_social_catalogo.component';
+import { AportacionesSeguridadSocialRegistroComponent } from './registros_vinculados_a_valor_humano/aportaciones-e-isn/aport_seg_social/aport_seg_social_registro/aport_seg_social_registro.component'; 
 import { TooltipModule } from 'primeng/tooltip';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
@@ -109,7 +109,7 @@ const dbConfig: DBConfig = {
     VHReportesNominaAnalisisComponent,
     VHumReembolsosComponent,
     VHumReemDetComponent,
-    ContribucionesEIsnComponent,
+    AportacionesEIsnComponent,
     IsnRegistroComponent,
     IsnCatalogoComponent,
     AportacionesSeguridadSocialCatalogoComponent,
