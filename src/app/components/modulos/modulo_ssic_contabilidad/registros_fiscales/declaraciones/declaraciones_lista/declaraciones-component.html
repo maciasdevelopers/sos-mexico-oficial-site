@@ -6,7 +6,7 @@
     <main class="contenidoPagina">
       <div class="listas_ps revanecer">
         <div class="lista-div lista-divNoFlex row">
-          <h4 class="col-12">Declaraciones</h4>
+          <h4 class="col-12">{{ 'menu_tax_filings' | translate }}</h4>
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
               <a class="btn btn_extend bg-indigo-600"
@@ -42,7 +42,7 @@
                   </a>
                   <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropacreGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                     <div class="col-12 input-group">
-                      <label for="acree_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
+                      <label for="acree_gral_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                       <p-datepicker id="acree_gral_otras_fechas" name="acree_gral_otras_fechas" [(ngModel)]="rangoPeriodoDeclaraciones" appendTo="body" dateFormat="dd/mm/yy" 
                         placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verDeclaraciones('otras_fechas');"/>
                     </div>

@@ -67,7 +67,7 @@
                                           <div class="col-12" style="padding: 0 !important;">
                                             <div class="col-12 row" style="padding: 0;">
                                               <div class="col-12 explain">
-                                                <h6 class="title">Nombre</h6>
+                                                <h6 class="title">{{ 'nombre' | translate }}</h6>
                                                 <h6 class="content">{{cont.paterno+" "+cont.materno+" "+cont.nombre}}</h6>
                                               </div>
                                               <div class="col-12 explain">
@@ -149,7 +149,7 @@
                                       <h6 class="content" *ngIf="cred.acepta == true">{{'yes' | translate}}</h6><h6 class="content" *ngIf="cred.acepta == false">no</h6>
                                     </div>
                                     <div class="col-12 sm-4 lg-2 xl-2 explain {{cred.class_disabled}}">
-                                      <h6 class="title">Moneda</h6>
+                                      <h6 class="title">{{ 'mon_name' | translate }}</h6>
                                       <h6 class="content">{{cred.codigo_moneda+" "+cred.moneda}}</h6>
                                     </div>
                                     <div class="col-12 sm-4 lg-2 xl-2 explain {{cred.class_disabled}}">
@@ -315,7 +315,7 @@
                                 </a>
                                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropProvGralRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                                   <div class="col-12 input-group">
-                                    <label for="prov_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
+                                    <label for="prov_gral_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                                     <p-datepicker id="prov_gral_otras_fechas" name="prov_gral_otras_fechas" [(ngModel)]="rangoPeriodoProveedoresGeneral" appendTo="body" dateFormat="dd/mm/yy" 
                                       placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_proveedores('otras_fechas');" />
                                   </div>
@@ -399,7 +399,7 @@
                                 </a>
                                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropMXProvRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                                   <div class="col-12 input-group">
-                                    <label for="mx_prov_otras_fechas" class="activeInput">Periodo de fechas</label>
+                                    <label for="mx_prov_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                                     <p-datepicker id="mx_prov_otras_fechas" name="mx_prov_otras_fechas" [(ngModel)]="rangoPeriodoProveedoresMX" appendTo="body" dateFormat="dd/mm/yy" 
                                       placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_proveedores_mx('otras_fechas');" />
                                   </div>
@@ -479,7 +479,7 @@
                                 </a>
                                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropEXTPRVRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                                   <div class="col-12 input-group">
-                                    <label for="ext_prv_otras_fechas" class="activeInput">Periodo de fechas</label>
+                                    <label for="ext_prv_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                                     <p-datepicker id="ext_prv_otras_fechas" name="ext_prv_otras_fechas" [(ngModel)]="rangoPeriodoProveedoresEXT" appendTo="body" dateFormat="dd/mm/yy" 
                                       placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="lista_proveedores_ext('otras_fechas');" />
                                   </div>

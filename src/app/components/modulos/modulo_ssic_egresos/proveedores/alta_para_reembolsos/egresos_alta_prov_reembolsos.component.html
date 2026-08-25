@@ -196,7 +196,7 @@
           <div class="col-12 explain"><h6 class="title">DATOS GENERALES</h6></div>
           
           <div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-            <label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">Nombre comercial</label>
+            <label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">{{ 'comercial_name' | translate }}</label>
             <input class="validate" name="txtNomComercialPF" type="text" (keyup)="keyupComercialName($event.target);" id="txtnomCom_regPF">
           </div>
           <div *ngIf="vClasificacionProv == 'nacional'" class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
@@ -204,7 +204,7 @@
             <input class="validate" name="txtcurpPF" type="text" (keyup)="keyupCurp($event.target);" id="txtcurpPF_reg">
           </div>
           <div *ngIf="vClasificacionProv == 'extranjero'" class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-            <label for="selPaisExtPF_reg" class="active activeSelect" id="lblselPaisExtPF_reg"><h6 class="errorLabel">*</h6>País</label>
+            <label for="selPaisExtPF_reg" class="active activeSelect" id="lblselPaisExtPF_reg"><h6 class="errorLabel">*</h6>{{ 'country' | translate }}</label>
             <select id="selPaisExtPF_reg" class="browser-default" name="paisPF" (change)="changePais($event.target);">
               <option value="" disabled selected>{{'opt_select' | translate}}</option>
               <option *ngFor="let ltpais of arraYpais" value="{{ltpais.token_pais}}">{{ltpais.pais}}</option>
@@ -236,7 +236,7 @@
         <div class="col-12 row" style="padding:0!important;">
           <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain"><h6 class="title">Utilizar informaci&oacute;n de contacto</h6></div>
           <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-            <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+            <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
             <input class="form-check-input" type="checkbox" (click)="decideocupaContacto($event.target);">
             <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
           </div>
@@ -247,7 +247,7 @@
                 <tr>
                   <th>Apellido Paterno</th>
                   <th>Apellido Materno</th>
-                  <th>Nombre(s)</th>
+                  <th>{{ 'personal_name' | translate }}</th>
                   <th>Area</th>
                   <th>Cargo</th>
                   <th class="ultimo"></th>
@@ -432,7 +432,7 @@
         <div class="col-12 row" style="padding:0!important;">
           <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain"><h6 class="title">¿Cuenta con documentaci&oacute;n fiscal?</h6></div>
           <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-            <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+            <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
             <input class="form-check-input" type="checkbox" (click)="decide_docs_fiscales($event.target);">
             <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
           </div>
@@ -674,7 +674,7 @@
         <div class="col-12 row" style="padding:0!important;">
           <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain"><h6 class="title">¿Ofrece credito?</h6></div>
           <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-            <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+            <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
             <input class="form-check-input" type="checkbox" (click)="aceptaCreditoProv($event.target);">
             <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
           </div>
@@ -682,7 +682,7 @@
             <table class="centered white">
               <thead>
                 <tr>
-                  <th>Moneda</th>
+                  <th>{{ 'mon_name' | translate }}</th>
                   <th>L&iacute;mite de credito</th>
                   <th>D&iacute;as de pago</th>
                   <th>Comienzo del computo de d&iacute;as de cr&eacute;dito</th>
@@ -717,7 +717,7 @@
         <div class="col-12 row" style="padding:0!important;">
           <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain"><h6 class="title">¿Tiene forma de pago?</h6></div>
           <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-            <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+            <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
             <input class="form-check-input" type="checkbox" (click)="tieneFormaPagoProv($event.target);">
             <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
           </div>
@@ -871,7 +871,7 @@
           <div class="col-12 explain"><h6 class="title">DIRECCIONES (UBICACI&Oacute;N)</h6></div>
 
           <div *ngIf="vClasificacionProv != '' && vClasificacionProv == 'extranjero'" class="col-12 row">
-            <label class="activeInput"><span class="obligatorio">Direcci&oacute;n completa</span></label>
+            <label class="activeInput"><span class="obligatorio">{{ 'dir_complete' | translate }}</span></label>
             <textarea class="validate" name="txtCodPostalSucExt" (keyup)="keyupUbicaciontxtCodPostalExt($event.target);" id="txtCodPostalUbicacionExt" minlength="5" style="max-height: 80px!important;"></textarea>
           </div>
 

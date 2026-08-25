@@ -49,7 +49,7 @@
                   </a>
                   <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroAccountBank" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                     <div class="col-12 input-group">
-                      <label for="account_bank_otras_fechas" class="activeInput">Periodo de fechas</label>
+                      <label for="account_bank_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                       <p-datepicker id="account_bank_otras_fechas" name="account_bank_otras_fechas" [(ngModel)]="rangoPeriodoCuentBanc" appendTo="body" dateFormat="dd/mm/yy" 
                         placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verCuentasBancariaTRUE('otras_fechas');"/>
                     </div>
@@ -240,7 +240,7 @@
       <div class="col-12 form-check radio_check">
         <input class="form-check-input" name="areaUtilVHumano" type="radio" value="v_humano" [checked]="det.v_humano"
           (click)="validaAreaVHumano($event.target);">
-        <label class="form-check-label" for="flexRadioDefault2">Valor humano</label>
+        <label class="form-check-label" for="flexRadioDefault2">{{ 'ssic_menu_vhn' | translate }}</label>
       </div>
     </div>
 

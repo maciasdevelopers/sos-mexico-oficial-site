@@ -319,7 +319,7 @@
                 </div>
 
                 <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
-                  <h6 class="title">emisor</h6>
+                  <h6 class="title">{{ 'emisor' | translate }}</h6>
                   <h6 class="content contentName">{{detreem.nombreEmiPers+" ("+detreem.emisor_company+")"}}</h6>
                 </div>
                 <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
@@ -350,7 +350,7 @@
                     {{detreem.status_reem_bool}}
                   </a>
 
-                  <p *ngIf="detreem.pagado_bool == true" style="margin: 0;margin-right: 3px;width: auto;border-radius: 25px;padding-left: 5px;padding-right: 5px;text-transform: math-auto;" class="btn bg-indigo-600">Pagado</p>
+                  <p *ngIf="detreem.pagado_bool == true" style="margin: 0;margin-right: 3px;width: auto;border-radius: 25px;padding-left: 5px;padding-right: 5px;text-transform: math-auto;" class="btn bg-indigo-600">{{ 'payed' | translate }}</p>
 
                   <a class="btn btn_extend bg-indigo-600"
                     [ngClass]="detreem.pagosRegistrados.length == 0 ? 'disabled' : ''"
@@ -629,7 +629,7 @@
                             <th>monedero</th>
                             <th>moneda</th>
                             <th>tipo de cambio</th>
-                            <th>forma de pago</th>
+                            <th>{{ 'f_pago' | translate }}</th>
                             <th>metodo de pago</th>
                             <th class="ultimo"></th>
                           </tr>

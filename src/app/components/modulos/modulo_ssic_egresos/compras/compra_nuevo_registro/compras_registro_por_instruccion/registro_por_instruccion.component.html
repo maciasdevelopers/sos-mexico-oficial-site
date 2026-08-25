@@ -586,7 +586,7 @@
                               </a>
                               <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropActRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                                 <div class="col-12 input-group">
-                                  <label for="act_cbuy_cfdi_otras_fechas" class="activeInput">Periodo de fechas</label>
+                                  <label for="act_cbuy_cfdi_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                                   <p-datepicker id="act_cbuy_cfdi_otras_fechas" name="act_cbuy_cfdi_otras_fechas" [(ngModel)]="rangoPeriodoFijosActivos" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range"
                                     (onSelect)="ver_activos_fijos_true('otras_fechas');" />
                                 </div>
@@ -709,7 +709,7 @@
                               </a>
                               <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropActfidRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                                 <div class="col-12 input-group">
-                                  <label for="act_dif_cbuy_cfdi_otras_fechas" class="activeInput">Periodo de fechas</label>
+                                  <label for="act_dif_cbuy_cfdi_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                                   <p-datepicker id="act_dif_cbuy_cfdi_otras_fechas" name="act_dif_cbuy_cfdi_otras_fechas" [(ngModel)]="rangoPeriodoDiferidosActivos" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range"
                                     (onSelect)="ver_activos_intang_true('otras_fechas');" />
                                 </div>

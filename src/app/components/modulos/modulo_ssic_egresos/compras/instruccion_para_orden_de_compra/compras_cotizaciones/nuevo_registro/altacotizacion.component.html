@@ -43,7 +43,7 @@
                             style="width:100%!important;margin:0!important;">
                             <thead>
                               <tr>
-                                <th>proveedor</th>
+                                <th>{{ 'prov' | translate }}</th>
                                 <th class="ultimo"></th>
                               </tr>
                             </thead>
@@ -148,7 +148,7 @@
                                         "")+inside.requi_caracteristicas_other}}</h6>
                                     </div>
                                     <div class="col-12 explain">
-                                      <h6 class="title"><i class="fas fa-balance-scale-right"></i> unidad de medida</h6>
+                                      <h6 class="title"><i class="fas fa-balance-scale-right"></i>{{ 'uni_med' | translate }}</h6>
                                       <h6 class="content">{{inside.requi_unidad_medida_name}}</h6>
                                     </div>
                                     <div class="col-12 explain">
@@ -163,7 +163,7 @@
                                         <p-table [value]="solicitudCotizacionModal" dataKey="id">
                                           <ng-template pTemplate="header">
                               <tr>
-                                <th class="concepto">concepto</th>
+                                <th class="concepto">{{ 'concept' | translate }}</th>
                               </tr>
                             </ng-template>
                             <ng-template pTemplate="body" let-rSoli>
@@ -171,7 +171,7 @@
                                 <td>Especificaciones</td>
                               </tr>
                               <tr class="especificaciones">
-                                <td>Cantidad</td>
+                                <td>{{ 'canti' | translate }}</td>
                               </tr>
                               <tr class="precio">
                                 <td>Precio</td>
@@ -445,7 +445,7 @@
                             <thead>
                               <tr>
                                 <th>{{'name' | translate}}</th>
-                                <!--<th>No</th>-->
+                                <!--<th>{{ 'no' | translate }}</th>-->
                                 <th>{{'observ' | translate}}</th>
                               </tr>
                             </thead>
@@ -541,11 +541,11 @@
               <thead>
                 <tr>
                   <th>tipo de requisici&oacute;n</th>
-                  <th class="concepto">concepto</th>
+                  <th class="concepto">{{ 'concept' | translate }}</th>
                   <th class="ultimo"><i class="fa-solid fa-list-check"></i> caracter&iacute;sticas</th>
                   <th><i class="fas fa-sort-numeric-down-alt"></i> cantidad</th>
                   <th><i class="fas fa-sort-numeric-down-alt"></i> cantidad autorizada</th>
-                  <th><i class="fas fa-balance-scale-right"></i> unidad de medida</th>
+                  <th><i class="fas fa-balance-scale-right"></i>{{ 'uni_med' | translate }}</th>
                   <th>marca sugerida</th>
                   <th class="ultimo"><i class="fa-solid fa-file"></i> {{'doc_an' | translate}}</th>
                   <th class="ultimo"></th>
@@ -580,7 +580,7 @@
                   </td>
 
                   <td *ngIf="inside.char_requi_autorizacion == 'N'">---</td>
-                  <td *ngIf="inside.char_requi_autorizacion == 'D'">No</td>
+                  <td *ngIf="inside.char_requi_autorizacion == 'D'">{{ 'no' | translate }}</td>
                   <td *ngIf="inside.char_requi_autorizacion == 'A'">{{'yes' | translate}}</td>
 
                   <td
@@ -721,7 +721,7 @@
                                     style="width:100%!important;margin:0!important;">
                                     <thead>
                                       <tr>
-                                        <th>proveedor</th>
+                                        <th>{{ 'prov' | translate }}</th>
                                         <th class="ultimo"></th>
                                       </tr>
                                     </thead>
@@ -842,7 +842,7 @@
                                                 <p-table [value]="solicitudCotizacionModal" dataKey="id">
                                                   <ng-template pTemplate="header">
                                       <tr>
-                                        <th class="concepto">concepto</th>
+                                        <th class="concepto">{{ 'concept' | translate }}</th>
                                       </tr>
                                     </ng-template>
                                     <ng-template pTemplate="body" let-rSoli>
@@ -850,7 +850,7 @@
                                         <td>Especificaciones</td>
                                       </tr>
                                       <tr class="especificaciones">
-                                        <td>Cantidad</td>
+                                        <td>{{ 'canti' | translate }}</td>
                                       </tr>
                                       <tr class="precio">
                                         <td>Precio</td>
@@ -1128,7 +1128,7 @@
                                     <thead>
                                       <tr>
                                         <th>{{'name' | translate}}</th>
-                                        <!--<th>No</th>-->
+                                        <!--<th>{{ 'no' | translate }}</th>-->
                                         <th>{{'observ' | translate}}</th>
                                       </tr>
                                     </thead>
@@ -1215,11 +1215,11 @@
                       <thead>
                         <tr>
                           <th>tipo de requisici&oacute;n</th>
-                          <th class="concepto">concepto</th>
+                          <th class="concepto">{{ 'concept' | translate }}</th>
                           <th class="ultimo"><i class="fa-solid fa-list-check"></i> caracter&iacute;sticas</th>
                           <th><i class="fas fa-sort-numeric-down-alt"></i> cantidad</th>
                           <th><i class="fas fa-sort-numeric-down-alt"></i> cantidad autorizada</th>
-                          <th><i class="fas fa-balance-scale-right"></i> unidad de medida</th>
+                          <th><i class="fas fa-balance-scale-right"></i>{{ 'uni_med' | translate }}</th>
                           <th>marca sugerida</th>
                           <th class="ultimo"><i class="fa-solid fa-file"></i> {{'doc_an' | translate}}</th>
                           <th class="ultimo"></th>
@@ -1254,7 +1254,7 @@
                           </td>
 
                           <td *ngIf="inside.char_requi_autorizacion == 'N'">---</td>
-                          <td *ngIf="inside.char_requi_autorizacion == 'D'">No</td>
+                          <td *ngIf="inside.char_requi_autorizacion == 'D'">{{ 'no' | translate }}</td>
                           <td *ngIf="inside.char_requi_autorizacion == 'A'">{{'yes' | translate}}</td>
 
                           <td

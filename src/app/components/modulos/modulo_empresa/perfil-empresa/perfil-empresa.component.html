@@ -21,7 +21,7 @@
 								<h6 class="content">{{emp.name_abrev}}</h6>
 							</div>
 							<div class="col-12 explain">
-								<h6 class="title">Zona horaria</h6>
+								<h6 class="title">{{ 'zona_horaria' | translate }}</h6>
 								<h6 class="content" style="text-transform: none;">{{emp.zona_horaria}}</h6>
 							</div>
 							<div class="col-12 explain">
@@ -44,7 +44,7 @@
 							<div class="col-12 row" style="padding:0!important;">
 								<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain"><h6 class="title">¿Desea habilitar el registro de centros de trabajo?</h6></div>
 								<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-									<label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+									<label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
 									<input class="form-check-input" type="checkbox" (click)="habilitar_prov_para_trab_centros(emp.empresa_token,$event.target);" [checked]="emp.emp_habilita_centros_de_trabajo">
 									<label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
 								</div>

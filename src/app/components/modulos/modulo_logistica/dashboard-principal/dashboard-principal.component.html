@@ -131,7 +131,7 @@
         
                             <div class="row">
                               <div class="columna col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
-                                <h6 class="active">Cantidad</h6>
+                                <h6 class="active">{{ 'canti' | translate }}</h6>
                                 <h6>{{det.cantidad}}</h6>
                               </div>
                               <div class="columna col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
@@ -274,7 +274,7 @@
         
                           <div class="row">
                             <div class="columna col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
-                              <h6 class="active">Cantidad</h6>
+                              <h6 class="active">{{ 'canti' | translate }}</h6>
                               <h6>{{ord_lt.cantidad}}</h6>
                             </div>
                             <div class="columna col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
@@ -372,11 +372,11 @@
     <div class="row">
       <div class="input-field col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
         <input id="cantidad_orden" type="text" class="validate" (keyup)="valida_orden_cantidad($event.target);">
-        <label class="active activeInput" for="cantidad_orden">Cantidad</label>
+        <label class="active activeInput" for="cantidad_orden">{{ 'canti' | translate }}</label>
       </div>
       <div class="input-field input-field-select col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2" style="z-index: 2!important;">
         <select id="unidad_medida_orden" (change)="valida_orden_unidad_medida($event.target);">
-          <option value="" disabled selected>Selecciona una opción</option>
+          <option value="" disabled selected>{{ 'opt_select' | translate }}</option>
           <option *ngFor="let med of array_unidad_medida" value="{{med.token_unidad_medida}}">{{med.unidad_medida}}</option>
         </select>
         <label class="active activeSelect" for="unidad_medida_orden">{{'uni_med' | translate}}</label>
@@ -384,7 +384,7 @@
 
       <div class="input-field input-field-select col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
         <select id="procedencia_orden" (change)="valida_orden_procedencia($event.target);">
-          <option value="" disabled selected>Selecciona una opción</option>
+          <option value="" disabled selected>{{ 'opt_select' | translate }}</option>
           <!--<option *ngFor="let pais of array_paises" value="{{pais.token_pais}}">{{pais.pais}}</option>-->
           <option value="eXpqaW9pQkVPUEtwTGlvQk1qb21Wdz09OjoxMjM0NTY3ODEyMzQ1Njc4">Estados Unidos</option>
           <option value="QmRmWmV5QnJLL3VVTXlobVhZUkVTdz09OjoxMjM0NTY3ODEyMzQ1Njc4">China</option>
@@ -393,7 +393,7 @@
       </div>
       <div class="input-field input-field-select col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
         <select id="destino_orden" (change)="valida_orden_destino($event.target);">
-          <option value="" disabled selected>Selecciona una opción</option>
+          <option value="" disabled selected>{{ 'opt_select' | translate }}</option>
           <option value="eXpqaW9pQkVPUEtwTGlvQk1qb21Wdz09OjoxMjM0NTY3ODEyMzQ1Njc4">Estados Unidos</option>
           <option value="Ykt6dEwrSTM2OW1LQ3d4YWk3N0tTdz09OjoxMjM0NTY3ODEyMzQ1Njc4">México</option>
         </select>
@@ -561,9 +561,9 @@
           <table id="tableOrdenEliminadas" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
             <thead>
               <tr>
-                <th>folio</th>
+                <th>{{ 'folio' | translate }}</th>
                 <th>upc</th>
-                <th>sku</th>
+                <th>{{ 'sku' | translate }}</th>
                 <th class="ultimo"></th>
                 <th class="ultimo"></th>
               </tr>

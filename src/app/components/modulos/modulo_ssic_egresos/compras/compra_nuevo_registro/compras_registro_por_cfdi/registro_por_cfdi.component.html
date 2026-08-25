@@ -405,7 +405,7 @@
                                                         <div class="col-12 input-group">
                                                           <label class="activeInput">Vincular a proveedor</label>
                                                           <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: left;width: 100%!important;">
-                                                            <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                                                            <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
                                                             <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" [checked]="lgProd.prov_relacionado_registrar" (click)="prov_relacionado_registrar($event.target,lgProd);">
                                                             <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                                                           </div>
@@ -413,7 +413,7 @@
                                                         <div class="col-12 input-group">
                                                           <label class="activeInput">Cuenta con clave alterna</label>
                                                           <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: left;width: 100%!important;">
-                                                            <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                                                            <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
                                                             <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" [checked]="lgProd.prov_relacionado_tiene_clave" (click)="decideHabilitaClave($event.target,lgProd);">
                                                             <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                                                           </div>
@@ -570,7 +570,7 @@
                                                       </a>
                                                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropImpRetenciones" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                                                         <div class="col-12 input-group">
-                                                          <label for="imp_retenciones_otras_fechas" class="activeInput">Periodo de fechas</label>
+                                                          <label for="imp_retenciones_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                                                           <p-datepicker id="imp_retenciones_otras_fechas" name="imp_retenciones_otras_fechas" [(ngModel)]="rangoPeriodoImpRetenciones" appendTo="body" dateFormat="dd/mm/yy"
                                                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_impuestos_catalogo_retenciones('otras_fechas')" />
                                                         </div>
@@ -760,7 +760,7 @@
                                                 </a>
                                                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropImpTras" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                                                   <div class="col-12 input-group">
-                                                    <label for="imp_tras_otras_fechas" class="activeInput">Periodo de fechas</label>
+                                                    <label for="imp_tras_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                                                     <p-datepicker id="imp_tras_otras_fechas" name="imp_tras_otras_fechas" [(ngModel)]="rangoPeriodoImpTraslados" appendTo="body" dateFormat="dd/mm/yy"
                                                       placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_impuestos_catalogo_traslados('otras_fechas')" />
                                                   </div>
@@ -1002,7 +1002,7 @@
                                                     </a>
                                                     <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropActRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                                                       <div class="col-12 input-group">
-                                                        <label for="act_cbuy_cfdi_otras_fechas" class="activeInput">Periodo de fechas</label>
+                                                        <label for="act_cbuy_cfdi_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                                                         <p-datepicker id="act_cbuy_cfdi_otras_fechas" name="act_cbuy_cfdi_otras_fechas" [(ngModel)]="rangoPeriodoFijosActivos" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range"
                                                           (onSelect)="listFamActFijosTrue('otras_fechas');" />
                                                       </div>
@@ -1125,7 +1125,7 @@
                                                     </a>
                                                     <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropActfidRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                                                       <div class="col-12 input-group">
-                                                        <label for="act_dif_cbuy_cfdi_otras_fechas" class="activeInput">Periodo de fechas</label>
+                                                        <label for="act_dif_cbuy_cfdi_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                                                         <p-datepicker id="act_dif_cbuy_cfdi_otras_fechas" name="act_dif_cbuy_cfdi_otras_fechas" [(ngModel)]="rangoPeriodoDiferidosActivos" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range"
                                                           (onSelect)="ver_activos_intang_true('otras_fechas');" />
                                                       </div>
@@ -1529,7 +1529,7 @@
                           @if (cporte.key == 'ubicaciones') {
                             <p-divider/>
                             <div class="col-12 explain">
-                              <h6 class="title">Ubicaciones</h6>
+                              <h6 class="title">{{ 'locations' | translate }}</h6>
                             </div>
                             <p-table #conceptUbicaciones [value]="$any(cporte.value)" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
                               [globalFilterFields]="['TipoUbicacion','Calle','NumeroExterior','NumeroInterior','Colonia','Localidad','Referencia','Municipio','Estado','Pais','CodigoPostal','RFCRemitenteDestinatario','NombreRemitenteDestinatario','FechaHoraSalidaLlegada','DistanciaRecorrida']">
@@ -1594,20 +1594,20 @@
                           @if (cporte.key == 'mercancias') {
                             <p-divider/>
                             <div class="col-12 explain">
-                              <h6 class="title">Mercancias</h6>
+                              <h6 class="title">{{ 'merchandise_pl' | translate }}</h6>
                             </div>
                             @let datosMercancia = $any(cporte.value);
                             @for (merc of datosMercancia; track $index) {
                               <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
-                                <h6 class="title">Peso Bruto Total</h6>
+                                <h6 class="title">{{ 'total_gross_weight' | translate }}</h6>
                                 <h6 class="content">{{ merc.PesoBrutoTotal }}</h6>
                               </div>
                               <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
-                                <h6 class="title">Unidad Peso</h6>
+                                <h6 class="title">{{ 'weight_unit' | translate }}</h6>
                                 <h6 class="content">{{ merc.UnidadPeso }}</h6>
                               </div>
                               <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
-                                <h6 class="title">Núm. Total Mercancías</h6>
+                                <h6 class="title">{{ 'total_merchandise_num' | translate }}</h6>
                                 <h6 class="content">{{ merc.NumTotalMercancias }}</h6>
                               </div>
                               <p-table #conceptMercancia [value]="merc.Mercancia" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -1654,7 +1654,7 @@
                           @if (cporte.key == 'Autotransporte') {
                             <p-divider/>
                             <div class="col-12 explain">
-                              <h6 class="title">AutoTransporte</h6>
+                              <h6 class="title">{{ 'autotransport' | translate }}</h6>
                             </div>
                             @let datosAutoTransporte = $any(cporte.value);
                             <p-table #conceptAutoTr [value]="datosAutoTransporte" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -1834,7 +1834,7 @@
                           @if (cporte.key == 'TransporteMaritimo') {
                             <p-divider/>
                             <div class="col-12 explain">
-                              <h6 class="title">Transporte Maritimo</h6>
+                              <h6 class="title">{{ 'maritime_transport' | translate }}</h6>
                             </div>
                             @let datosTransporteMaritimo = $any(cporte.value);
                             <p-table #conceptTranspMar [value]="datosTransporteMaritimo" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -1990,7 +1990,7 @@
                           @if (cporte.key == 'TransporteAereo') {
                             <p-divider/>
                             <div class="col-12 explain">
-                              <h6 class="title">Transporte Aereo</h6>
+                              <h6 class="title">{{ 'air_transport' | translate }}</h6>
                             </div>
                             @let datosTransporteAereo = $any(cporte.value);
                             <p-table #conceptTranspAereo [value]="datosTransporteAereo" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -2050,7 +2050,7 @@
                           @if (cporte.key == 'TransporteFerroviario') {
                             <p-divider/>
                             <div class="col-12 explain">
-                              <h6 class="title">Transporte Ferroviario</h6>
+                              <h6 class="title">{{ 'rail_transport' | translate }}</h6>
                             </div>
                             @let datosTransporteFerroviario = $any(cporte.value);
                             <p-table #conceptTranspFerro [value]="datosTransporteFerroviario" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -2236,7 +2236,7 @@
                           @if (cporte.key == 'PartesTransporte') {
                             <p-divider/>
                             <div class="col-12 explain">
-                              <h6 class="title">PartesTransporte</h6>
+                              <h6 class="title">{{ 'transport_parts' | translate }}</h6>
                             </div>
                             @let datosPartesTransporte = $any(cporte.value);
                             <p-table #conceptTranspAereo [value]="datosPartesTransporte" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -2277,7 +2277,7 @@
                           @if (cporte.key == 'FiguraTransporte') {
                             <p-divider/>
                             <div class="col-12 explain">
-                              <h6 class="title">FiguraTransporte</h6>
+                              <h6 class="title">{{ 'transport_figure' | translate }}</h6>
                             </div>
                             @let datosFigura = $any(cporte.value);
                             <p-table #conceptMercancia [value]="datosFigura" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"

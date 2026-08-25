@@ -322,7 +322,7 @@
                                                 <div class="col-12 input-group">
                                                   <label class="activeInput">Vincular a proveedor</label>
                                                   <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: left;width: 100%!important;">
-                                                    <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                                                    <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
                                                     <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" [checked]="lgProd.prov_relacionado_registrar" (click)="prov_relacionado_registrar($event.target,lgProd);">
                                                     <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                                                   </div>
@@ -330,7 +330,7 @@
                                                 <div class="col-12 input-group">
                                                   <label class="activeInput">Cuenta con clave alterna</label>
                                                   <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: left;width: 100%!important;">
-                                                    <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                                                    <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
                                                     <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" [checked]="lgProd.prov_relacionado_tiene_clave" (click)="decideHabilitaClave($event.target,lgProd);">
                                                     <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                                                   </div>
@@ -480,7 +480,7 @@
                                                 </a>
                                                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropImpRetenciones" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                                                   <div class="col-12 input-group">
-                                                    <label for="imp_retenciones_otras_fechas" class="activeInput">Periodo de fechas</label>
+                                                    <label for="imp_retenciones_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                                                     <p-datepicker id="imp_retenciones_otras_fechas" name="imp_retenciones_otras_fechas" [(ngModel)]="rangoPeriodoImpRetenciones" appendTo="body" dateFormat="dd/mm/yy"
                                                       placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_impuestos_catalogo_retenciones('otras_fechas')" />
                                                   </div>

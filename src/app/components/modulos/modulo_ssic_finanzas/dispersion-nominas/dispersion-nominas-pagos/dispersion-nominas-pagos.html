@@ -20,7 +20,7 @@
       </a>
       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDispNominaPagosDone" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
         <div class="col-12 input-group">
-          <label for="pag_dispersion_otras_fechas" class="activeInput">Periodo de fechas</label>
+          <label for="pag_dispersion_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
           <p-datepicker id="pag_dispersion_otras_fechas" name="pag_dispersion_otras_fechas" [(ngModel)]="rangoPeriodoPagosOrd" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range"
             (onSelect)="lista_nomina_pagos_realizados('otras_fechas');" />
         </div>
@@ -236,7 +236,7 @@
         <ng-template #header>
           <tr>
             <th class="ultimo"></th>
-            <th>folio</th>
+            <th>{{ 'folio' | translate }}</th>
             <th>{{'fecha_cont' | translate}}</th>
             <th>{{'doc_ant' | translate}}</th>
             <th>{{'autho_riza' | translate}}</th>
@@ -244,7 +244,7 @@
             <th style="padding-left: 5px;padding-right: 5px;">{{'total_refund' | translate}}</th>
             <th style="padding-left: 5px;padding-right: 5px;">{{'total_refund_auth' | translate}}</th>
             <th style="padding-left: 5px;padding-right: 5px;">{{'total_refund_auth_converse' | translate}}</th>
-            <th style="padding-left: 5px;padding-right: 5px;">DEBE</th>
+            <th style="padding-left: 5px;padding-right: 5px;">{{ 'debe' | translate }}</th>
           </tr>
         </ng-template>
         <ng-template #body let-lPay>
