@@ -35,11 +35,11 @@
                   <ng-template #header>
                     <tr>
                       <th class="ultimo"></th>
-                      <th>{{ 'folio' | translate }}</th>
+                      <th>folio</th>
                       <th>Alias</th>
                       <th class="ultimo"></th>
                       <!--<th>Apellido Materno</th>-->
-                      <!--<th>{{ 'personal_name' | translate }}</th>-->
+                      <!--<th>Nombre(s)</th>-->
                       <!--<th>{{'email' | translate}}</th>-->
                     </tr>
                   </ng-template>
@@ -81,7 +81,7 @@
                                     [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
                                     <ng-template #header>
                                       <tr>
-                                        <th>{{ 'folio' | translate }}</th>
+                                        <th>folio</th>
                                         <th>{{'fecha_reg' | translate}}</th>
                                         <th>m&oacute;dulo</th>
                                         <th>{{'perm' | translate}}</th>
@@ -122,7 +122,7 @@
                                       <div class="inside">
                                         <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
                                           <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
-                                            <h6 class="title">{{ 'ssic' | translate }}</h6>
+                                            <h6 class="title">SSIC</h6>
                                           </div>
                                           <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                             <label class="form-check-label">{{'no' | translate}}</label>
@@ -183,7 +183,7 @@
                                         <div class="col-12 row" style="padding: 0 !important;" *ngIf="info_usuario.outside_terceros">
                                           <div class="col-12 row" style="padding: 0 !important;">
                                             <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain" style="padding-left: 20px!important;">
-                                              <h6 class="title">{{ 'ter_asoc' | translate }}</h6>
+                                              <h6 class="title">Asociados</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label">{{'no' | translate}}</label>
@@ -193,7 +193,7 @@
                                           </div>
                                           <div class="col-12 row" style="padding: 0 !important;">
                                             <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain" style="padding-left: 20px!important;">
-                                              <h6 class="title">{{ 'ter_cli' | translate }}</h6>
+                                              <h6 class="title">Clientes</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label">{{'no' | translate}}</label>
@@ -203,7 +203,7 @@
                                           </div>
                                           <div class="col-12 row" style="padding: 0 !important;">
                                             <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain" style="padding-left: 20px!important;">
-                                              <h6 class="title">{{ 'ter_prv' | translate }}</h6>
+                                              <h6 class="title">Proveedores</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label">{{'no' | translate}}</label>
@@ -213,7 +213,7 @@
                                           </div>
                                           <div class="col-12 row" style="padding: 0 !important;">
                                             <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain" style="padding-left: 20px!important;">
-                                              <h6 class="title">{{ 'ter_emp' | translate }}</h6>
+                                              <h6 class="title">Empleados</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label">{{'no' | translate}}</label>
@@ -326,7 +326,7 @@
                                         <li class="list-group-item">
                                           <div class="col-12 row">
                                             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
-                                              <h6 class="title">{{ 'merchandise_pl' | translate }}</h6>
+                                              <h6 class="title">Mercancias</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
@@ -337,7 +337,7 @@
                                           <p-divider />
                                           <div class="col-12 row">
                                             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
-                                              <h6 class="title">{{ 'menu_services' | translate }}</h6>
+                                              <h6 class="title">Servicios</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
@@ -348,7 +348,7 @@
                                           <p-divider />
                                           <div class="col-12 row">
                                             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
-                                              <h6 class="title">{{ 'list_prec' | translate }}</h6>
+                                              <h6 class="title">Lista de precios</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
@@ -372,7 +372,7 @@
                                           <p-divider />
                                           <div class="col-12 row">
                                             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
-                                              <h6 class="title">{{ 'prom_list' | translate }}</h6>
+                                              <h6 class="title">Promociones</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
@@ -394,7 +394,7 @@
                                           <p-divider />
                                           <div class="col-12 row">
                                             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
-                                              <h6 class="title">{{ 'ter_cli' | translate }}</h6>
+                                              <h6 class="title">Clientes</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
@@ -410,7 +410,7 @@
                                         <li class="list-group-item" style="display: flex;justify-content: space-between;">
                                           <div class="col-12 row">
                                             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
-                                              <h6 class="title">{{ 'menu_sales' | translate }}</h6>
+                                              <h6 class="title">Ventas</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
@@ -435,7 +435,7 @@
                   
                                           <div class="col-12 row">
                                             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
-                                              <h6 class="title">{{ 'menu_sales' | translate }}</h6>
+                                              <h6 class="title">Ventas</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
@@ -447,7 +447,7 @@
                   
                                           <div class="col-12 row">
                                             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
-                                              <h6 class="title">{{ 'menu_sales_tracking' | translate }}</h6>
+                                              <h6 class="title">Seguimiento de ventas</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
@@ -585,7 +585,7 @@
                                         <li class="list-group-item">
                                           <div class="col-12 row">
                                             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
-                                              <h6 class="title">{{ 'menu_products' | translate }}</h6>
+                                              <h6 class="title">Productos</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
@@ -596,7 +596,7 @@
                                           <p-divider />
                                           <div class="col-12 row">
                                             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
-                                              <h6 class="title">{{ 'menu_services' | translate }}</h6>
+                                              <h6 class="title">Servicios</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
@@ -620,7 +620,7 @@
                                         <li class="list-group-item">
                                           <div class="col-12 row">
                                             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
-                                              <h6 class="title">{{ 'menu_intangible' | translate }}</h6>
+                                              <h6 class="title">Activos intangibles</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
@@ -631,7 +631,7 @@
                                           <p-divider />
                                           <div class="col-12 row">
                                             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
-                                              <h6 class="title">{{ 'ter_prv' | translate }}</h6>
+                                              <h6 class="title">Proveedores</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
@@ -642,7 +642,7 @@
                                           <p-divider />
                                           <div class="col-12 row">
                                             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
-                                              <h6 class="title">{{ 'menu_facilities' | translate }}</h6>
+                                              <h6 class="title">Establecimientos</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
@@ -670,7 +670,7 @@
                   
                                         <li class="list-group-item">
                                           <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
-                                            <h6 class="title">{{ 'menu_requisitions' | translate }}</h6>
+                                            <h6 class="title">Requisiciones</h6>
                                             <div class="form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label">{{'no' | translate}}</label>
                                               <input class="form-check-input" type="checkbox" [disabled]="cfegr.bool_eegr_compras == 'denegado'" [checked]="cfegr.bool_eegr_compras == 'permitido' && cfegr.bool_eegr_comp_req == 'permitido'">
@@ -679,7 +679,7 @@
                                           </div>
                                           <p-divider />
                                           <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
-                                            <h6 class="title">{{ 'menu_quotes' | translate }}</h6>
+                                            <h6 class="title">Cotizaciones</h6>
                                             <div class="form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label">{{'no' | translate}}</label>
                                               <input class="form-check-input" type="checkbox" [disabled]="cfegr.bool_eegr_compras == 'denegado'" [checked]="cfegr.bool_eegr_compras == 'permitido' && cfegr.bool_eegr_comp_cot == 'permitido'">
@@ -796,7 +796,9 @@
                   
                                     <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
                                       <ul class="list-group">
-                                        <li class="list-group-item" style="display: flex;justify-content: space-between;">{{ 'menu_catalogs' | translate }}<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                                        <li class="list-group-item" style="display: flex;justify-content: space-between;">
+                                          Catalogos
+                                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                             <label class="form-check-label">{{'no' | translate}}</label>
                                             <input class="form-check-input" type="checkbox" [checked]="cfnzs.bool_fnzs_catalogos == 'permitido'">
                                             <label class="form-check-label">{{'yes' | translate}}</label>
@@ -805,7 +807,7 @@
                   
                                         <li class="list-group-item">
                                           <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
-                                            <h6 class="title">{{ 'menu_bank_accounts' | translate }}</h6>
+                                            <h6 class="title">Cuentas bancarias</h6>
                                             <div class="form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label">{{'no' | translate}}</label>
                                               <input class="form-check-input" type="checkbox" [disabled]="cfnzs.bool_fnzs_catalogos == 'denegado'" [checked]="cfnzs.bool_fnzs_catalogos == 'permitido' && cfnzs.bool_fnzs_cat_cban == 'permitido'">
@@ -865,7 +867,7 @@
                                           </div>
                                           <p-divider />
                                           <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
-                                            <h6 class="title">{{ 'menu_payment_orders' | translate }}</h6>
+                                            <h6 class="title">Ordenes de pago</h6>
                                             <div class="form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label">{{'no' | translate}}</label>
                                               <input class="form-check-input" type="checkbox" [checked]="cfnzs.bool_fnzs_paym_ord ==  'permitido'">
@@ -964,7 +966,9 @@
                   
                                     <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
                                       <ul class="list-group">
-                                        <li class="list-group-item" style="display: flex;justify-content: space-between;">{{ 'menu_catalogs' | translate }}<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                                        <li class="list-group-item" style="display: flex;justify-content: space-between;">
+                                          Catalogos
+                                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                             <label class="form-check-label">{{'no' | translate}}</label>
                                             <input class="form-check-input" type="checkbox" [checked]="cvhum.bool_vhum_reembolsos ==  'permitido'">
                                             <label class="form-check-label">{{'yes' | translate}}</label>
@@ -992,7 +996,7 @@
                                           </div>
                                           <p-divider />
                                           <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
-                                            <h6 class="title">{{ 'menu_reports' | translate }}</h6>
+                                            <h6 class="title">Reportes</h6>
                                             <div class="form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label">{{'no' | translate}}</label>
                                               <input class="form-check-input" type="checkbox" [disabled]="cvhum.bool_cont_catalogos == 'denegado'" [checked]="cvhum.bool_vhum_reportes ==  'permitido'">
@@ -1070,7 +1074,9 @@
                   
                                     <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
                                       <ul class="list-group">
-                                        <li class="list-group-item" style="display: flex;justify-content: space-between;">{{ 'menu_catalogs' | translate }}<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                                        <li class="list-group-item" style="display: flex;justify-content: space-between;">
+                                          Catalogos
+                                          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                             <label class="form-check-label">{{'no' | translate}}</label>
                                             <input class="form-check-input" type="checkbox" [checked]="ccont.bool_cont_catalogos ==  'permitido'">
                                             <label class="form-check-label">{{'yes' | translate}}</label>
@@ -1097,7 +1103,7 @@
                                           </div>
                                           <p-divider />
                                           <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
-                                            <h6 class="title">{{ 'menu_reports' | translate }}</h6>
+                                            <h6 class="title">Reportes</h6>
                                             <div class="form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label">{{'no' | translate}}</label>
                                               <input class="form-check-input" type="checkbox" [disabled]="ccont.bool_cont_catalogos == 'denegado'" [checked]="ccont.bool_cont_catalogos == 'permitido' && ccont.bool_cont_reportes ==  'permitido'">
@@ -1197,7 +1203,7 @@
                                           <!-- Funcionalidades adicionales -->
                                           <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
                                             <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
-                                              <h6 class="title">{{ 'menu_it_complementary_apps' | translate }}</h6>
+                                              <h6 class="title">Apps complementarias</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label">{{'no' | translate}}</label>
@@ -1230,7 +1236,7 @@
 
                                           <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
                                             <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
-                                              <h6 class="title">{{ 'menu_it_pub' | translate }}</h6>
+                                              <h6 class="title">Publicaciones</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label">{{'no' | translate}}</label>
@@ -1262,7 +1268,7 @@
 
                                           <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
                                             <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
-                                              <h6 class="title">{{ 'menu_it_pub' | translate }}</h6>
+                                              <h6 class="title">Publicaciones</h6>
                                             </div>
                                             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                               <label class="form-check-label">{{'no' | translate}}</label>
@@ -1319,7 +1325,7 @@
                     <input pInputText type="text" id="user_materno" name="user_materno" [(ngModel)]="new_user_materno" [ngClass]="new_user_materno ? (isMaternoValid ? 'correcto' : 'error') : ''" placeholder="Mínimo 4 caracteres" class="w-full"/>
                   </div>
                   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
-                    <label for="user_nombres" class="form-label activeInput font-semibold mb-1">{{ 'personal_name' | translate }}<span class="obligatorio">*</span></label>
+                    <label for="user_nombres" class="form-label activeInput font-semibold mb-1">Nombre(s) <span class="obligatorio">*</span></label>
                     <input pInputText type="text" id="user_nombres" name="user_nombres" [(ngModel)]="new_user_nombres" [ngClass]="new_user_nombres ? (isNombresValid ? 'correcto' : 'error') : ''" placeholder="Mínimo 3 caracteres" class="w-full" />
                   </div>
                   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">

@@ -18,7 +18,7 @@
       </a>
       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDeprec" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
         <div class="col-12 input-group">
-          <label for="report_deprec_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+          <label for="report_deprec_otras_fechas" class="activeInput">Periodo de fechas</label>
           <p-datepicker id="report_deprec_otras_fechas" name="report_deprec_otras_fechas" [(ngModel)]="rangoPeriodo" appendTo="body" dateFormat="dd/mm/yy"
             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verReportes('otras_fechas');"/>
         </div>

@@ -18,7 +18,7 @@
       </a>
       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropreemAuth" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
         <div class="col-12 input-group">
-          <label for="reem_auth_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+          <label for="reem_auth_otras_fechas" class="activeInput">Periodo de fechas</label>
           <p-datepicker id="reem_auth_otras_fechas" name="reem_auth_otras_fechas" [(ngModel)]="rangoPeriodoReemList" appendTo="body" dateFormat="dd/mm/yy"
             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="reembolsos_lista_terminados('otras_fechas')" />
         </div>
@@ -246,7 +246,7 @@
               </a>
               <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropRAbuyVinc" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                 <div class="col-12 input-group">
-                  <label for="reem_auth_buy_vinc_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+                  <label for="reem_auth_buy_vinc_otras_fechas" class="activeInput">Periodo de fechas</label>
                   <p-datepicker id="reem_auth_buy_vinc_otras_fechas" name="reem_auth_buy_vinc_otras_fechas" [(ngModel)]="rangoPeriodoBuyVinc" appendTo="body" dateFormat="dd/mm/yy"
                     placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_solicitudes_cancelacion(byid,'otras_fechas')" />
                 </div>

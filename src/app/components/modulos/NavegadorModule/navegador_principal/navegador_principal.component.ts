@@ -204,66 +204,66 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               { key: '0-0-7', label: 'menu_invoicing', link: './plataformas/ssic/ingresos/facturacion_fiscal_mx' },
               { key: '0-0-8', label: 'Notas de crédito (Fiscal MX)', link: './plataformas/ssic/ingresos/notas_de_credito_fiscal_mx' },
               { key: '0-0-9', label: 'menu_debit_notes', link: './plataformas/ssic/ingresos/notas_de_credito_fiscal_mx' },
-              { key: '0-0-10', label: 'Comisiones', link: './plataformas/ssic/gerencia/comisiones_catalogo' }
+              { key: '0-0-10', label: 'menu_commissions', link: './plataformas/ssic/gerencia/comisiones_catalogo' }
             ]
           },
           {
-            key: '0-1', label: 'Reportes', data: 'folder_reportes',
+            key: '0-1', label: 'menu_reports', data: 'folder_reportes',
             children: [
               { key: '0-1-0', label: 'clientes', link: './plataformas/ssic/ingresos/catalogodeclientes' },
-              { key: '0-1-1', label: 'Productos para venta', link: './plataformas/ssic/ingresos/productos_para_venta' },
-              { key: '0-1-2', label: 'Servicios para venta', link: './plataformas/ssic/ingresos/servicios_para_venta' },
-              { key: '0-1-3', label: 'impuestos aplicables a las ventas', link: './plataformas/ssic/ingresos/impuestos_aplicables_a_ventas' },
-              { key: '0-1-4', label: 'descuentos', link: './plataformas/ssic/ingresos/catalogodedescuentos' },
-              { key: '0-1-5', label: 'promociones', link: './plataformas/ssic/ingresos/catalogodepromociones' },
+              { key: '0-1-1', label: 'menu_sales_products', link: './plataformas/ssic/ingresos/productos_para_venta' },
+              { key: '0-1-2', label: 'menu_sales_services', link: './plataformas/ssic/ingresos/servicios_para_venta' },
+              { key: '0-1-3', label: 'menu_sales_taxes', link: './plataformas/ssic/ingresos/impuestos_aplicables_a_ventas' },
+              { key: '0-1-4', label: 'menu_discounts', link: './plataformas/ssic/ingresos/catalogodedescuentos' },
+              { key: '0-1-5', label: 'menu_promotions', link: './plataformas/ssic/ingresos/catalogodepromociones' },
             ]
           },
           {
-            key: '0-2', label: 'Reportes administrativos', data: 'folder_reportes_admin',
+            key: '0-2', label: 'menu_admin_reports', data: 'folder_reportes_admin',
             children: [
-              { key: '0-2-0', label: 'Lista general de partidas', link: './plataformas/ssic/ingresos/lista_general_de_partidas' },
-              { key: '0-2-1', label: 'Lista de partidas abiertas', link: './plataformas/ssic/ingresos/lista_de_partidas_abiertas' },
-              { key: '0-2-2', label: 'Lista de partidas cerradas', link: './plataformas/ssic/ingresos/lista_de_partidas_cerradas' },
-              { key: '0-2-3', label: 'Reporte de ventas brutas', link: './plataformas/ssic/ingresos/ventas_brutas' },
-              { key: '0-2-4', label: 'Reporte de ventas después de descuentos', link: './plataformas/ssic/ingresos/ventas_despues_de_descuentos' },
-              { key: '0-2-5', label: 'Reporte de devoluciones', link: './plataformas/ssic/ingresos/reporte_de_devoluciones' },
-              { key: '0-2-6', label: 'Costo de ventas', link: './plataformas/ssic/ingresos/costo_de_ventas' },
-              { key: '0-2-7', label: 'Reporte de ventas netas', link: './plataformas/ssic/ingresos/reporte_de_ventas_netas' },
-              { key: '0-2-8', label: 'Antigüedad de saldos por cobrar', link: './plataformas/ssic/ingresos/antigüedad_de_saldos_por_cobrar' },
-              { key: '0-2-9', label: 'Consulta de algún reporte espeifico sobre ventas', link: './plataformas/ssic/ingresos/reporte_especifico_sobre_ventas' },
-              { key: '0-2-10', label: 'Conciliación fiscal-contable relacionada con ventas', link: './plataformas/ssic/ingresos/conciliacion_fiscal-contable_relacionada_con_ventas' },
+              { key: '0-2-0', label: 'menu_general_items_list', link: './plataformas/ssic/ingresos/lista_general_de_partidas' },
+              { key: '0-2-1', label: 'menu_open_items_list', link: './plataformas/ssic/ingresos/lista_de_partidas_abiertas' },
+              { key: '0-2-2', label: 'menu_closed_items_list', link: './plataformas/ssic/ingresos/lista_de_partidas_cerradas' },
+              { key: '0-2-3', label: 'menu_gross_sales_report', link: './plataformas/ssic/ingresos/ventas_brutas' },
+              { key: '0-2-4', label: 'menu_sales_after_discounts', link: './plataformas/ssic/ingresos/ventas_despues_de_descuentos' },
+              { key: '0-2-5', label: 'menu_returns_report', link: './plataformas/ssic/ingresos/reporte_de_devoluciones' },
+              { key: '0-2-6', label: 'menu_cost_of_sales', link: './plataformas/ssic/ingresos/costo_de_ventas' },
+              { key: '0-2-7', label: 'menu_net_sales_report', link: './plataformas/ssic/ingresos/reporte_de_ventas_netas' },
+              { key: '0-2-8', label: 'menu_ar_aging', link: './plataformas/ssic/ingresos/antigüedad_de_saldos_por_cobrar' },
+              { key: '0-2-9', label: 'menu_specific_sales_report', link: './plataformas/ssic/ingresos/reporte_especifico_sobre_ventas' },
+              { key: '0-2-10', label: 'menu_tax_accounting_reconc_sales', link: './plataformas/ssic/ingresos/conciliacion_fiscal-contable_relacionada_con_ventas' },
             ]
           },
           {
-            key: '0-3', label: 'Reportes financieros', data: 'folder_reportes_financieros',
+            key: '0-3', label: 'menu_financial_reports', data: 'folder_reportes_financieros',
             children: [
-              { key: '0-3-0', label: 'Lista general de partidas', link: './plataformas/ssic/ingresos/lista_general_de_partidas' },
-              { key: '0-3-1', label: 'Lista de partidas abiertas', link: './plataformas/ssic/ingresos/lista_de_partidas_abiertas' },
-              { key: '0-3-2', label: 'Lista de partidas cerradas', link: './plataformas/ssic/ingresos/lista_de_partidas_cerradas' },
-              { key: '0-3-3', label: 'Reporte de ventas brutas', link: './plataformas/ssic/ingresos/ventas_brutas' },
-              { key: '0-3-4', label: 'Reporte de ventas después de descuentos', link: './plataformas/ssic/ingresos/ventas_despues_de_descuentos' },
-              { key: '0-3-5', label: 'Reporte de devoluciones', link: './plataformas/ssic/ingresos/reporte_de_devoluciones' },
-              { key: '0-3-6', label: 'Costo de ventas', link: './plataformas/ssic/ingresos/costo_de_ventas' },
-              { key: '0-3-7', label: 'Reporte de ventas netas', link: './plataformas/ssic/ingresos/reporte_de_ventas_netas' },
-              { key: '0-3-8', label: 'Antigüedad de saldos por cobrar', link: './plataformas/ssic/ingresos/antigüedad_de_saldos_por_cobrar' },
-              { key: '0-3-9', label: 'Consulta de algún reporte espeifico sobre ventas', link: './plataformas/ssic/ingresos/reporte_especifico_sobre_ventas' },
-              { key: '0-3-10', label: 'Conciliación fiscal-contable relacionada con ventas', link: './plataformas/ssic/ingresos/conciliacion_fiscal-contable_relacionada_con_ventas' },
+              { key: '0-3-0', label: 'menu_general_items_list', link: './plataformas/ssic/ingresos/lista_general_de_partidas' },
+              { key: '0-3-1', label: 'menu_open_items_list', link: './plataformas/ssic/ingresos/lista_de_partidas_abiertas' },
+              { key: '0-3-2', label: 'menu_closed_items_list', link: './plataformas/ssic/ingresos/lista_de_partidas_cerradas' },
+              { key: '0-3-3', label: 'menu_gross_sales_report', link: './plataformas/ssic/ingresos/ventas_brutas' },
+              { key: '0-3-4', label: 'menu_sales_after_discounts', link: './plataformas/ssic/ingresos/ventas_despues_de_descuentos' },
+              { key: '0-3-5', label: 'menu_returns_report', link: './plataformas/ssic/ingresos/reporte_de_devoluciones' },
+              { key: '0-3-6', label: 'menu_cost_of_sales', link: './plataformas/ssic/ingresos/costo_de_ventas' },
+              { key: '0-3-7', label: 'menu_net_sales_report', link: './plataformas/ssic/ingresos/reporte_de_ventas_netas' },
+              { key: '0-3-8', label: 'menu_ar_aging', link: './plataformas/ssic/ingresos/antigüedad_de_saldos_por_cobrar' },
+              { key: '0-3-9', label: 'menu_specific_sales_report', link: './plataformas/ssic/ingresos/reporte_especifico_sobre_ventas' },
+              { key: '0-3-10', label: 'menu_tax_accounting_reconc_sales', link: './plataformas/ssic/ingresos/conciliacion_fiscal-contable_relacionada_con_ventas' },
             ]
           },
           {
-            key: '0-4', label: 'Reportes contables', data: 'folder_reportes_contables',
+            key: '0-4', label: 'menu_accounting_reports', data: 'folder_reportes_contables',
             children: [
-              { key: '0-4-0', label: 'Lista general de partidas', link: './plataformas/ssic/ingresos/lista_general_de_partidas' },
-              { key: '0-4-1', label: 'Lista de partidas abiertas', link: './plataformas/ssic/ingresos/lista_de_partidas_abiertas' },
-              { key: '0-4-2', label: 'Lista de partidas cerradas', link: './plataformas/ssic/ingresos/lista_de_partidas_cerradas' },
-              { key: '0-4-3', label: 'Reporte de ventas brutas', link: './plataformas/ssic/ingresos/ventas_brutas' },
-              { key: '0-4-4', label: 'Reporte de ventas después de descuentos', link: './plataformas/ssic/ingresos/ventas_despues_de_descuentos' },
-              { key: '0-4-5', label: 'Reporte de devoluciones', link: './plataformas/ssic/ingresos/reporte_de_devoluciones' },
-              { key: '0-4-6', label: 'Costo de ventas', link: './plataformas/ssic/ingresos/costo_de_ventas' },
-              { key: '0-4-7', label: 'Reporte de ventas netas', link: './plataformas/ssic/ingresos/reporte_de_ventas_netas' },
-              { key: '0-4-8', label: 'Antigüedad de saldos por cobrar', link: './plataformas/ssic/ingresos/antigüedad_de_saldos_por_cobrar' },
-              { key: '0-4-9', label: 'Consulta de algún reporte espeifico sobre ventas', link: './plataformas/ssic/ingresos/reporte_especifico_sobre_ventas' },
-              { key: '0-4-10', label: 'Conciliación fiscal-contable relacionada con ventas', link: './plataformas/ssic/ingresos/conciliacion_fiscal-contable_relacionada_con_ventas' },
+              { key: '0-4-0', label: 'menu_general_items_list', link: './plataformas/ssic/ingresos/lista_general_de_partidas' },
+              { key: '0-4-1', label: 'menu_open_items_list', link: './plataformas/ssic/ingresos/lista_de_partidas_abiertas' },
+              { key: '0-4-2', label: 'menu_closed_items_list', link: './plataformas/ssic/ingresos/lista_de_partidas_cerradas' },
+              { key: '0-4-3', label: 'menu_gross_sales_report', link: './plataformas/ssic/ingresos/ventas_brutas' },
+              { key: '0-4-4', label: 'menu_sales_after_discounts', link: './plataformas/ssic/ingresos/ventas_despues_de_descuentos' },
+              { key: '0-4-5', label: 'menu_returns_report', link: './plataformas/ssic/ingresos/reporte_de_devoluciones' },
+              { key: '0-4-6', label: 'menu_cost_of_sales', link: './plataformas/ssic/ingresos/costo_de_ventas' },
+              { key: '0-4-7', label: 'menu_net_sales_report', link: './plataformas/ssic/ingresos/reporte_de_ventas_netas' },
+              { key: '0-4-8', label: 'menu_ar_aging', link: './plataformas/ssic/ingresos/antigüedad_de_saldos_por_cobrar' },
+              { key: '0-4-9', label: 'menu_specific_sales_report', link: './plataformas/ssic/ingresos/reporte_especifico_sobre_ventas' },
+              { key: '0-4-10', label: 'menu_tax_accounting_reconc_sales', link: './plataformas/ssic/ingresos/conciliacion_fiscal-contable_relacionada_con_ventas' },
             ]
           },
         ]
@@ -271,33 +271,33 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
       {
         key: '1', label: 'ssic_menu_ing', data: 'folder_monitoreo',
         children: [
-          { key: '1-0', label: 'Ventas', link: './plataformas/ssic/ingresos/registro_de_ventas' },
+          { key: '1-0', label: 'menu_sales', link: './plataformas/ssic/ingresos/registro_de_ventas' },
           {
-            key: '1-1', label: 'Catalogos',
+            key: '1-1', label: 'menu_catalogs',
             children: [
               { key: '1-1-0', label: 'clientes', link: './plataformas/ssic/ingresos/catalogodeclientes' },
-              { key: '1-1-4', label: 'descuentos', link: './plataformas/ssic/ingresos/catalogodedescuentos' },
-              { key: '1-1-5', label: 'promociones', link: './plataformas/ssic/ingresos/catalogodepromociones' },
-              { key: '1-1-6', label: 'Impuestos aplicables a las ventas', link: './plataformas/ssic/contabilidad/catalogo_general_impuestos' },
+              { key: '1-1-4', label: 'menu_discounts', link: './plataformas/ssic/ingresos/catalogodedescuentos' },
+              { key: '1-1-5', label: 'menu_promotions', link: './plataformas/ssic/ingresos/catalogodepromociones' },
+              { key: '1-1-6', label: 'menu_sales_taxes', link: './plataformas/ssic/contabilidad/catalogo_general_impuestos' },
             ]
           },
           {
             key: '1-2', label: 'cancel_soli', link: './plataformas/ssic/ingresos/solicitudes_de_cancelacion'
           },
           {
-            key: '1-3', label: 'Reportes',
+            key: '1-3', label: 'menu_reports',
             children: [
-              { key: '1-3-0', label: 'Lista general de partidas', link: './plataformas/ssic/ingresos/lista_general_de_partidas' },
-              { key: '1-3-1', label: 'Lista de partidas abiertas', link: './plataformas/ssic/ingresos/lista_de_partidas_abiertas' },
-              { key: '1-3-2', label: 'Lista de partidas cerradas', link: './plataformas/ssic/ingresos/lista_de_partidas_cerradas' },
-              { key: '1-3-3', label: 'Reporte de ventas brutas', link: './plataformas/ssic/ingresos/ventas_brutas' },
-              { key: '1-3-4', label: 'Reporte de ventas después de descuentos', link: './plataformas/ssic/ingresos/ventas_despues_de_descuentos' },
-              { key: '1-3-5', label: 'Reporte de devoluciones', link: './plataformas/ssic/ingresos/reporte_de_devoluciones' },
-              { key: '1-3-6', label: 'Costo de ventas', link: './plataformas/ssic/ingresos/costo_de_ventas' },
-              { key: '1-3-7', label: 'Reporte de ventas netas', link: './plataformas/ssic/ingresos/reporte_de_ventas_netas' },
-              { key: '1-3-8', label: 'Antigüedad de saldos por cobrar', link: './plataformas/ssic/ingresos/antigüedad_de_saldos_por_cobrar' },
-              { key: '1-3-9', label: 'Consulta de algún reporte espeifico sobre ventas', link: './plataformas/ssic/ingresos/reporte_especifico_sobre_ventas' },
-              { key: '1-3-10', label: 'Conciliación fiscal-contable relacionada con ventas', link: './plataformas/ssic/ingresos/conciliacion_fiscal-contable_relacionada_con_ventas' },
+              { key: '1-3-0', label: 'menu_general_items_list', link: './plataformas/ssic/ingresos/lista_general_de_partidas' },
+              { key: '1-3-1', label: 'menu_open_items_list', link: './plataformas/ssic/ingresos/lista_de_partidas_abiertas' },
+              { key: '1-3-2', label: 'menu_closed_items_list', link: './plataformas/ssic/ingresos/lista_de_partidas_cerradas' },
+              { key: '1-3-3', label: 'menu_gross_sales_report', link: './plataformas/ssic/ingresos/ventas_brutas' },
+              { key: '1-3-4', label: 'menu_sales_after_discounts', link: './plataformas/ssic/ingresos/ventas_despues_de_descuentos' },
+              { key: '1-3-5', label: 'menu_returns_report', link: './plataformas/ssic/ingresos/reporte_de_devoluciones' },
+              { key: '1-3-6', label: 'menu_cost_of_sales', link: './plataformas/ssic/ingresos/costo_de_ventas' },
+              { key: '1-3-7', label: 'menu_net_sales_report', link: './plataformas/ssic/ingresos/reporte_de_ventas_netas' },
+              { key: '1-3-8', label: 'menu_ar_aging', link: './plataformas/ssic/ingresos/antigüedad_de_saldos_por_cobrar' },
+              { key: '1-3-9', label: 'menu_specific_sales_report', link: './plataformas/ssic/ingresos/reporte_especifico_sobre_ventas' },
+              { key: '1-3-10', label: 'menu_tax_accounting_reconc_sales', link: './plataformas/ssic/ingresos/conciliacion_fiscal-contable_relacionada_con_ventas' },
             ]
           }
           /*
@@ -311,28 +311,28 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
       {
         key: '2', label: 'ssic_menu_egr', data: 'folder_monitoreo',
         children: [
-          { key: '2-0', label: 'Compras', link: './plataformas/ssic/egresos/ordenes_de_compra' },
-          { key: '2-1', label: 'Logistica de compras', link: './plataformas/ssic/egresos/logistica_de_compras' },
-          { key: '2-2', label: 'Comisiones y reembolsos', link: './plataformas/ssic/egresos/comisiones_y_reembolsos' },
-          { key: '2-3', label: 'Solicitudes de cancelación', link: './plataformas/ssic/egresos/solicitudes_de_cancelacion' },
+          { key: '2-0', label: 'menu_purchases', link: './plataformas/ssic/egresos/ordenes_de_compra' },
+          { key: '2-1', label: 'menu_purchasing_logistics', link: './plataformas/ssic/egresos/logistica_de_compras' },
+          { key: '2-2', label: 'menu_commissions_reimbursements', link: './plataformas/ssic/egresos/comisiones_y_reembolsos' },
+          { key: '2-3', label: 'menu_cancellation_requests', link: './plataformas/ssic/egresos/solicitudes_de_cancelacion' },
           {
-            key: '2-4', label: 'Catalogos',
+            key: '2-4', label: 'menu_catalogs',
             children: [
-              { key: '2-4-0', label: 'Proveedores', link: './plataformas/ssic/egresos/proveedores' },
-              { key: '2-4-1', label: 'Impuestos aplicables a las compras', link: './plataformas/ssic/contabilidad/catalogo_general_impuestos' },
+              { key: '2-4-0', label: 'menu_suppliers', link: './plataformas/ssic/egresos/proveedores' },
+              { key: '2-4-1', label: 'menu_purchase_taxes', link: './plataformas/ssic/contabilidad/catalogo_general_impuestos' },
 
             ]
           },
           {
-            key: '2-5', label: 'Reportes',
+            key: '2-5', label: 'menu_reports',
             children: [
-              { key: '2-5-0', label: 'Lista general de partidas', link: './plataformas/ssic/egresos/lista_general_de_partidas' },
-              { key: '2-5-1', label: 'Lista de partidas abiertas', link: './plataformas/ssic/egresos/lista_de_partidas_abiertas' },
-              { key: '2-5-2', label: 'Lista de partidas cerradas', link: './plataformas/ssic/egresos/lista_de_partidas_cerradas' },
-              { key: '2-5-3', label: 'Reporte de compra de productos', link: './plataformas/ssic/egresos/reporte_de_compra_de_productos' },
-              { key: '2-5-4', label: 'Reporte de contratación de servicios', link: './plataformas/ssic/egresos/reporte_de_contratacion_de_servicios' },
-              { key: '2-5-5', label: 'Antigüedad de saldos por pagar', link: './plataformas/ssic/egresos/antigüedad_de_saldos_por_pagar' },
-              { key: '2-5-6', label: 'Conciliación fiscal-contable relacionada con compras', link: './plataformas/ssic/egresos/conciliacion_fiscal-contable_relacionada_con_compras' },
+              { key: '2-5-0', label: 'menu_general_items_list', link: './plataformas/ssic/egresos/lista_general_de_partidas' },
+              { key: '2-5-1', label: 'menu_open_items_list', link: './plataformas/ssic/egresos/lista_de_partidas_abiertas' },
+              { key: '2-5-2', label: 'menu_closed_items_list', link: './plataformas/ssic/egresos/lista_de_partidas_cerradas' },
+              { key: '2-5-3', label: 'menu_product_purchase_report', link: './plataformas/ssic/egresos/reporte_de_compra_de_productos' },
+              { key: '2-5-4', label: 'menu_service_procurement_report', link: './plataformas/ssic/egresos/reporte_de_contratacion_de_servicios' },
+              { key: '2-5-5', label: 'menu_ap_aging', link: './plataformas/ssic/egresos/antigüedad_de_saldos_por_pagar' },
+              { key: '2-5-6', label: 'menu_tax_accounting_reconc_purchases', link: './plataformas/ssic/egresos/conciliacion_fiscal-contable_relacionada_con_compras' },
             ]
           },
         ]
@@ -341,36 +341,36 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         key: '3', label: 'ssic_menu_inven', data: 'folder_monitoreo',
         children: [
           {
-            key: '3-0', label: 'Registros relacionados con movimientos al inventario',
+            key: '3-0', label: 'menu_inv_movement_records',
             children: [
-              { key: '3-0-0', label: 'Ordenes de recepción', link: './plataformas/ssic/inventarios/ordenes_de_recepcion' },
-              { key: '3-0-1', label: 'Reporte de incidencias en inventarios', link: './plataformas/ssic/inventarios/reporte_de_incidencias' },
-              { key: '3-0-2', label: 'Articulos alternos', link: './plataformas/ssic/inventarios/articulos_alternos' },
-              { key: '3-0-3', label: 'Ajustes a los costos por arribo de mercancias compradas', link: './plataformas/ssic/inventarios/ajustes_a_los_costos_por_arribo_de_mercancias_compradas' },
-              { key: '3-0-4', label: 'Bloqueo/desbloqueo de existencias', link: './plataformas/ssic/inventarios/bloqueo_desbloqueo_de_existencias' },
-              { key: '3-0-5', label: 'Ajustes manuales a los inventarios', link: './plataformas/ssic/inventarios/ajustes_manuales_a_los_inventarios' },
+              { key: '3-0-0', label: 'menu_reception_orders', link: './plataformas/ssic/inventarios/ordenes_de_recepcion' },
+              { key: '3-0-1', label: 'menu_inv_incident_rep', link: './plataformas/ssic/inventarios/reporte_de_incidencias' },
+              { key: '3-0-2', label: 'menu_alternate_items', link: './plataformas/ssic/inventarios/articulos_alternos' },
+              { key: '3-0-3', label: 'menu_cost_adjustments_arrival', link: './plataformas/ssic/inventarios/ajustes_a_los_costos_por_arribo_de_mercancias_compradas' },
+              { key: '3-0-4', label: 'menu_stock_lock_unlock', link: './plataformas/ssic/inventarios/bloqueo_desbloqueo_de_existencias' },
+              { key: '3-0-5', label: 'menu_manual_inv_adjustments', link: './plataformas/ssic/inventarios/ajustes_manuales_a_los_inventarios' },
             ]
           },
           {
-            key: '3-1', label: 'Catalogos',
+            key: '3-1', label: 'menu_catalogs',
             children: [
-              { key: '3-1-0', label: 'Productos', link: './plataformas/ssic/inventarios/productos' },
-              { key: '3-1-1', label: 'Servicios', link: './plataformas/ssic/inventarios/servicios' },
-              { key: '3-1-2', label: 'Códigos de barras', link: './plataformas/ssic/inventarios/codigos_de_barras' },
-              { key: '3-1-3', label: 'Lotes', link: './plataformas/ssic/inventarios/lotes' },
-              { key: '3-1-4', label: 'Pedimentos aduanales', link: './plataformas/ssic/inventarios/pedimentos_aduanales' },
-              { key: '3-1-5', label: 'Series', link: './plataformas/ssic/inventarios/series' },
-              { key: '3-1-6', label: 'Lineas de productos', link: './plataformas/ssic/inventarios/lineas_de_productos' },
-              { key: '3-1-7', label: 'Departamentos', link: './plataformas/ssic/inventarios/departamentos' },
-              { key: '3-1-8', label: 'Activos fijos', link: './plataformas/ssic/inventarios/activos_fijos' },
-              { key: '3-1-9', label: 'Activos diferidos', link: './plataformas/ssic/inventarios/activos_diferidos' },
-              { key: '3-1-10', label: 'Establecimientos', link: './plataformas/ssic/inventarios/establecimientos' },
-              { key: '3-1-10', label: 'Listas de precios', link: './plataformas/ssic/inventarios/lista_de_precios' },
-              { key: '3-1-10', label: 'unidades de medida', link: './plataformas/ssic/inventarios/unidades_de_medida' },
+              { key: '3-1-0', label: 'menu_products', link: './plataformas/ssic/inventarios/productos' },
+              { key: '3-1-1', label: 'menu_services', link: './plataformas/ssic/inventarios/servicios' },
+              { key: '3-1-2', label: 'menu_barcodes', link: './plataformas/ssic/inventarios/codigos_de_barras' },
+              { key: '3-1-3', label: 'menu_lots', link: './plataformas/ssic/inventarios/lotes' },
+              { key: '3-1-4', label: 'menu_customs_declarations', link: './plataformas/ssic/inventarios/pedimentos_aduanales' },
+              { key: '3-1-5', label: 'menu_serial_numbers', link: './plataformas/ssic/inventarios/series' },
+              { key: '3-1-6', label: 'menu_product_lines', link: './plataformas/ssic/inventarios/lineas_de_productos' },
+              { key: '3-1-7', label: 'menu_departments', link: './plataformas/ssic/inventarios/departamentos' },
+              { key: '3-1-8', label: 'menu_fixed_assets', link: './plataformas/ssic/inventarios/activos_fijos' },
+              { key: '3-1-9', label: 'menu_deferred_assets', link: './plataformas/ssic/inventarios/activos_diferidos' },
+              { key: '3-1-10', label: 'menu_establishments', link: './plataformas/ssic/inventarios/establecimientos' },
+              { key: '3-1-10', label: 'menu_price_lists', link: './plataformas/ssic/inventarios/lista_de_precios' },
+              { key: '3-1-10', label: 'menu_units_of_measure', link: './plataformas/ssic/inventarios/unidades_de_medida' },
             ]
           },
           {
-            key: '3-2', label: 'Reportes',
+            key: '3-2', label: 'menu_reports',
             children: [
               //children:[
               //  {key:'3-2-0-0',label:'Catálogo de productos',link:'./plataformas/ssic/inventarios/catalogodeproductos'},
@@ -378,14 +378,14 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               //  {key:'3-2-0-2',label:'Catálogo de pedimentos aduanales',link:'./plataformas/ssic/inventarios/catalogodepedimentos'},
               //  {key:'3-2-0-3',label:'Alta de pedimentos aduanales',link:'./plataformas/ssic/inventarios/altadepedimentos'},
               //]
-              { key: '3-2-0', label: 'Lista general de productos y servicios', link: './plataformas/ssic/inventarios/lista_general_de_productos_y_servicios' },
-              { key: '3-2-1', label: 'Kardex', link: './plataformas/ssic/inventarios/kardex_de_inventarios' },
-              { key: '3-2-2', label: 'Reporte de stock', link: './plataformas/ssic/inventarios/reporte_de_stock' },
-              { key: '3-2-3', label: 'Reporte de productos comprometidos', link: './plataformas/ssic/inventarios/reporte_de_productos_comprometidos' },
-              { key: '3-2-4', label: 'Reporte de productos en tránsito por compra', link: './plataformas/ssic/inventarios/reporte_de_productos_transito_por_compra' },
-              { key: '3-2-5', label: 'Reporte de productos en tránsito por venta', link: './plataformas/ssic/inventarios/reporte_de_productos_transito_por_venta' },
-              { key: '3-2-6', label: 'Reporte de rotación de productos', link: './plataformas/ssic/inventarios/reporte_de_rotacion_de_productos' },
-              { key: '3-2-7', label: 'Establecimientos' },
+              { key: '3-2-0', label: 'menu_general_products_services_list', link: './plataformas/ssic/inventarios/lista_general_de_productos_y_servicios' },
+              { key: '3-2-1', label: 'menu_kardex', link: './plataformas/ssic/inventarios/kardex_de_inventarios' },
+              { key: '3-2-2', label: 'menu_stock_report', link: './plataformas/ssic/inventarios/reporte_de_stock' },
+              { key: '3-2-3', label: 'menu_committed_products_report', link: './plataformas/ssic/inventarios/reporte_de_productos_comprometidos' },
+              { key: '3-2-4', label: 'menu_transit_purchase_report', link: './plataformas/ssic/inventarios/reporte_de_productos_transito_por_compra' },
+              { key: '3-2-5', label: 'menu_transit_sales_report', link: './plataformas/ssic/inventarios/reporte_de_productos_transito_por_venta' },
+              { key: '3-2-6', label: 'menu_product_turnover_report', link: './plataformas/ssic/inventarios/reporte_de_rotacion_de_productos' },
+              { key: '3-2-7', label: 'menu_establishments' },
             ]
           }
         ]
@@ -394,30 +394,30 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         key: '4', label: 'ssic_menu_prod', data: 'folder_monitoreo',
         children: [
           {
-            key: '4-0', label: 'Planeación',
+            key: '4-0', label: 'menu_planning',
             children: [
-              { key: '4-0-0', label: 'Lista de recursos para producción', link: './plataformas/ssic/produccion_en_proceso/lista_de_recursos_para_produccion' },
-              { key: '4-0-1', label: 'Materia prima planeada', link: './plataformas/ssic/produccion_en_proceso/materia_prima_planeada' },
-              { key: '4-0-2', label: 'Recurso humano planeado', link: './plataformas/ssic/produccion_en_proceso/recurso_humano_planeado' },
-              { key: '4-0-3', label: 'Otros conceptos planeados', link: './plataformas/ssic/produccion_en_proceso/otros_conceptos_planeados' },
-              { key: '4-0-4', label: 'Cronología de trabajo', link: './plataformas/ssic/produccion_en_proceso/cronologia_del_trabajo' },
+              { key: '4-0-0', label: 'menu_production_resources_list', link: './plataformas/ssic/produccion_en_proceso/lista_de_recursos_para_produccion' },
+              { key: '4-0-1', label: 'menu_planned_raw_materials', link: './plataformas/ssic/produccion_en_proceso/materia_prima_planeada' },
+              { key: '4-0-2', label: 'menu_planned_human_resources', link: './plataformas/ssic/produccion_en_proceso/recurso_humano_planeado' },
+              { key: '4-0-3', label: 'menu_planned_other_concepts', link: './plataformas/ssic/produccion_en_proceso/otros_conceptos_planeados' },
+              { key: '4-0-4', label: 'menu_work_timeline', link: './plataformas/ssic/produccion_en_proceso/cronologia_del_trabajo' },
             ]
           },
           {
-            key: '4-1', label: 'Producción',
+            key: '4-1', label: 'menu_production',
             children: [
-              { key: '4-1-0', label: 'Orden de producción', link: './plataformas/ssic/produccion_en_proceso/orden_de_produccion' },
-              { key: '4-1-1', label: 'Recibo de materiales para producción', link: './plataformas/ssic/produccion_en_proceso/recibo_de_materiales_para_produccion' },
-              { key: '4-1-2', label: 'Recursos consumidos durante la producción', link: './plataformas/ssic/produccion_en_proceso/recursos_consumidos_durante_la_produccion' }
+              { key: '4-1-0', label: 'menu_production_order', link: './plataformas/ssic/produccion_en_proceso/orden_de_produccion' },
+              { key: '4-1-1', label: 'menu_production_material_receipt', link: './plataformas/ssic/produccion_en_proceso/recibo_de_materiales_para_produccion' },
+              { key: '4-1-2', label: 'menu_resources_consumed_production', link: './plataformas/ssic/produccion_en_proceso/recursos_consumidos_durante_la_produccion' }
             ]
           },
           {
-            key: '4-2', label: 'Reportes',
+            key: '4-2', label: 'menu_reports',
             children: [
-              { key: '4-2-0', label: 'Lista general de partidas', link: './plataformas/ssic/produccion_en_proceso/lista_general_de_partidas' },
-              { key: '4-2-1', label: 'Lista de partidas abiertas', link: './plataformas/ssic/produccion_en_proceso/lista_de_partidas_abiertas' },
-              { key: '4-2-2', label: 'Lista de partidas cerradas', link: './plataformas/ssic/produccion_en_proceso/lista_de_partidas_cerradas' },
-              { key: '4-2-3', label: 'Reporte comparativo entre planeado y ejecutado', link: './plataformas/ssic/produccion_en_proceso/reporte_comparativo_entre_planeado_y_ejecutado' }
+              { key: '4-2-0', label: 'menu_general_items_list', link: './plataformas/ssic/produccion_en_proceso/lista_general_de_partidas' },
+              { key: '4-2-1', label: 'menu_open_items_list', link: './plataformas/ssic/produccion_en_proceso/lista_de_partidas_abiertas' },
+              { key: '4-2-2', label: 'menu_closed_items_list', link: './plataformas/ssic/produccion_en_proceso/lista_de_partidas_cerradas' },
+              { key: '4-2-3', label: 'menu_planned_vs_executed_report', link: './plataformas/ssic/produccion_en_proceso/reporte_comparativo_entre_planeado_y_ejecutado' }
             ]
           }
         ]
@@ -425,56 +425,56 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
       {
         key: '5', label: 'ssic_menu_fnzs', data: 'folder_monitoreo',
         children: [
-          { key: '5-0', label: 'Ordenes de cobro', link: './plataformas/ssic/finanzas/ordenes_de_cobro' },
-          { key: '5-1', label: 'Ordenes de pago', link: './plataformas/ssic/finanzas/ordenes_de_pago' },
-          { key: '5-1', label: 'Ordenes de dispersión de nómina', link: './plataformas/ssic/finanzas/ordenes_de_dispersion_de_nomina' },
+          { key: '5-0', label: 'menu_collection_orders', link: './plataformas/ssic/finanzas/ordenes_de_cobro' },
+          { key: '5-1', label: 'menu_payment_orders', link: './plataformas/ssic/finanzas/ordenes_de_pago' },
+          { key: '5-1', label: 'menu_payroll_dispersal_orders', link: './plataformas/ssic/finanzas/ordenes_de_dispersion_de_nomina' },
           {
-            key: '5-2', label: 'Registro de movimientos financieros',
+            key: '5-2', label: 'menu_financial_movement_records',
             children: [
-              { key: '5-2-0', label: 'Registro de entrada de dinero', link: './plataformas/ssic/finanzas/registro_de_entrada_de_dinero' },
-              { key: '5-2-1', label: 'Registro de salida de dinero', link: './plataformas/ssic/finanzas/registro_de_salida_de_dinero' },
-              { key: '5-2-2', label: 'Movimiento entre cuentas propias', link: './plataformas/ssic/finanzas/movimientos_entre_cuentas_propias' },
-              { key: '5-2-3', label: 'Reconciliación interna financiera', link: './plataformas/ssic/finanzas/reconciliacion_interna_financiera' },
-              { key: '5-2-4', label: 'Registro manual de ajustes', link: './plataformas/ssic/finanzas/registro_manual_de_ajustes' },
-              { key: '5-2-5', label: 'Corte financiero de punto de notas de venta mostrador', link: './plataformas/ssic/finanzas/corte_financiero_de_punto_de_notas_de_venta_mostrador' },
-              { key: '5-2-6', label: 'Conciliación de fondo de caja', link: './plataformas/ssic/finanzas/conciliacion_de_fondo_de_caja' },
-              { key: '5-2-7', label: 'Conciliación bancaria', link: './plataformas/ssic/finanzas/conciliacion_bancaria' },
-              { key: '5-2-8', label: 'Conciliación de monederos electrónicos', link: './plataformas/ssic/finanzas/conciliacion_de_monederos_electronicos' },
-              { key: '5-2-9', label: 'Conciliación de plataformas electrónicas', link: './plataformas/ssic/finanzas/conciliacion_de_plataformas_electronicas' }
+              { key: '5-2-0', label: 'menu_money_in_record', link: './plataformas/ssic/finanzas/registro_de_entrada_de_dinero' },
+              { key: '5-2-1', label: 'menu_money_out_record', link: './plataformas/ssic/finanzas/registro_de_salida_de_dinero' },
+              { key: '5-2-2', label: 'menu_inter_account_transfers', link: './plataformas/ssic/finanzas/movimientos_entre_cuentas_propias' },
+              { key: '5-2-3', label: 'menu_internal_financial_reconciliation', link: './plataformas/ssic/finanzas/reconciliacion_interna_financiera' },
+              { key: '5-2-4', label: 'menu_manual_adjustment_record', link: './plataformas/ssic/finanzas/registro_manual_de_ajustes' },
+              { key: '5-2-5', label: 'menu_pos_financial_closing', link: './plataformas/ssic/finanzas/corte_financiero_de_punto_de_notas_de_venta_mostrador' },
+              { key: '5-2-6', label: 'menu_cash_fund_reconciliation', link: './plataformas/ssic/finanzas/conciliacion_de_fondo_de_caja' },
+              { key: '5-2-7', label: 'menu_bank_reconciliation', link: './plataformas/ssic/finanzas/conciliacion_bancaria' },
+              { key: '5-2-8', label: 'menu_e_wallet_reconciliation', link: './plataformas/ssic/finanzas/conciliacion_de_monederos_electronicos' },
+              { key: '5-2-9', label: 'menu_digital_platform_reconciliation', link: './plataformas/ssic/finanzas/conciliacion_de_plataformas_electronicas' }
             ]
           },
           {
-            key: '5-3', label: 'Catalogos',
+            key: '5-3', label: 'menu_catalogs',
             children: [
-              { key: '5-3-0', label: 'Acreedores', link: './plataformas/ssic/finanzas/acreedores' },
-              { key: '5-3-1', label: 'Deudores', link: './plataformas/ssic/finanzas/deudores' },
-              { key: '5-3-2', label: 'Punto de venta mostrador', link: './plataformas/ssic/finanzas/punto_de_venta' },
-              { key: '5-3-3', label: 'Fondo de caja', link: './plataformas/ssic/finanzas/cajas' },
-              { key: '5-3-4', label: 'Cuentas bancarias', link: './plataformas/ssic/finanzas/cuentas_bancarias' },
-              { key: '5-3-5', label: 'Dispositivos', link: './plataformas/ssic/finanzas/dispositivos' },
-              { key: '5-3-6', label: 'Monederos electrónicos', link: './plataformas/ssic/finanzas/monederos_electronicos' },
-              { key: '5-3-7', label: 'Plataformas electrónicas', link: './plataformas/ssic/finanzas/plataformas_electronicas' },
-              { key: '5-3-8', label: 'Federación estados y municipios', link: './plataformas/ssic/finanzas/federacion_estados_y_municipios' },
-              { key: '5-3-9', label: 'Indicadores económicos', link: './plataformas/ssic/finanzas/indicadores_economicos' },
-              { key: '5-3-10', label: 'Monedas y divisas', link: './plataformas/ssic/finanzas/monedas_y_divisas' },
+              { key: '5-3-0', label: 'menu_creditors', link: './plataformas/ssic/finanzas/acreedores' },
+              { key: '5-3-1', label: 'menu_debtors', link: './plataformas/ssic/finanzas/deudores' },
+              { key: '5-3-2', label: 'menu_pos_counter', link: './plataformas/ssic/finanzas/punto_de_venta' },
+              { key: '5-3-3', label: 'menu_cash_fund', link: './plataformas/ssic/finanzas/cajas' },
+              { key: '5-3-4', label: 'menu_bank_accounts', link: './plataformas/ssic/finanzas/cuentas_bancarias' },
+              { key: '5-3-5', label: 'menu_devices', link: './plataformas/ssic/finanzas/dispositivos' },
+              { key: '5-3-6', label: 'menu_e_wallets', link: './plataformas/ssic/finanzas/monederos_electronicos' },
+              { key: '5-3-7', label: 'menu_digital_platforms', link: './plataformas/ssic/finanzas/plataformas_electronicas' },
+              { key: '5-3-8', label: 'menu_fed_state_municipal', link: './plataformas/ssic/finanzas/federacion_estados_y_municipios' },
+              { key: '5-3-9', label: 'menu_economic_indicators', link: './plataformas/ssic/finanzas/indicadores_economicos' },
+              { key: '5-3-10', label: 'menu_currencies', link: './plataformas/ssic/finanzas/monedas_y_divisas' },
             ]
           },
           {
-            key: '5-4', label: 'Reportes',
+            key: '5-4', label: 'menu_reports',
             children: [
-              { key: '5-4-0', label: 'Estado de movimientos financieros', link: './plataformas/ssic/finanzas/estado_de_movimientos_financieros' }
+              { key: '5-4-0', label: 'menu_financial_movement_statement', link: './plataformas/ssic/finanzas/estado_de_movimientos_financieros' }
             ]
           },
           {
-            key: '5-5', label: 'Solicitudes de cancelación', link: './plataformas/ssic/finanzas/solicitudes_de_cancelacion'
+            key: '5-5', label: 'menu_cancellation_requests', link: './plataformas/ssic/finanzas/solicitudes_de_cancelacion'
           },
           //{key:'0-0',label: 'Control de movimientos bancarios',link:'./plataformas/ssic/finanzas/control_movimientos_bancarios'},
           //{key:'0-0',label: 'Control de movimientos en efectivo',link:'./plataformas/ssic/finanzas/control_movimientos_en_efectivo'},
-          //{key:'0-0',label: 'Comisiones',link:'./plataformas/ssic/finanzas/comisiones'},   
+          //{key:'0-0',label: 'menu_commissions',link:'./plataformas/ssic/finanzas/comisiones'},
           //{key:'0-0',label: 'Ajustes y cuentas propias'},
           //{key:'0-0',label: 'Información bancaria'},
-          //{key:'0-0',label: 'Indicadores económicos',link:'./plataformas/ssic/finanzas/indicadores_economicos'},
-          //{key:'0-0',label: 'Reembolsos',link:'./plataformas/ssic/finanzas/reembolsos'},
+          //{key:'0-0',label: 'menu_economic_indicators',link:'./plataformas/ssic/finanzas/indicadores_economicos'},
+          //{key:'0-0',label: 'menu_reimbursements',link:'./plataformas/ssic/finanzas/reembolsos'},
           //{key:'0-0',label: 'Justificación de gastos',link:'./plataformas/ssic/finanzas/justificacion_de_gastos'},
         ]
       },
@@ -482,30 +482,30 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         key: '6', label: 'ssic_menu_vhn', data: 'folder_monitoreo',
         children: [
           {
-            key: '6-0', label: 'Registros vinculados con valor humano',
+            key: '6-0', label: 'menu_human_val_linked_records',
             children: [
-              { key: '6-0-0', label: 'Aportaciones e ISN', link: './plataformas/ssic/valor_humano/aportaciones_e_isn' },
-              { key: '6-0-1', label: 'Resposivas de equipo, herremientas y otros', link: './plataformas/ssic/valor_humano/resposivas_de_equipo_herremientas_y_otros' },
-              { key: '6-0-2', label: 'Asistencias e incidencias', link: './plataformas/ssic/valor_humano/asistencias_e_incidencias' },
-              { key: '6-0-3', label: 'Solicitud de vacaciones', link: './plataformas/ssic/valor_humano/solicitud_de_vacaciones' },
-              { key: '6-0-4', label: 'Permisos laborales', link: './plataformas/ssic/valor_humano/permisos_laborales' },
-              { key: '6-0-5', label: 'Incapacidades', link: './plataformas/ssic/valor_humano/incapacidades' },
-              { key: '6-0-6', label: 'Incidencia laboral', link: './plataformas/ssic/valor_humano/incidencia_laboral' },
-              { key: '6-0-7', label: 'Acta administrativa laboral', link: './plataformas/ssic/valor_humano/acta_administrativa_laboral' },
-              { key: '6-0-8', label: 'Descuentos a la nomina', link: './plataformas/ssic/valor_humano/descuentos_a_la_nomina' },
-              { key: '6-0-9', label: 'Reembolsos', link: './plataformas/ssic/valor_humano/reembolsos' },
+              { key: '6-0-0', label: 'menu_social_security_isn', link: './plataformas/ssic/valor_humano/aportaciones_e_isn' },
+              { key: '6-0-1', label: 'menu_equipment_responsibilities', link: './plataformas/ssic/valor_humano/resposivas_de_equipo_herremientas_y_otros' },
+              { key: '6-0-2', label: 'menu_attendance_incidents', link: './plataformas/ssic/valor_humano/asistencias_e_incidencias' },
+              { key: '6-0-3', label: 'menu_vacation_request', link: './plataformas/ssic/valor_humano/solicitud_de_vacaciones' },
+              { key: '6-0-4', label: 'menu_work_permits', link: './plataformas/ssic/valor_humano/permisos_laborales' },
+              { key: '6-0-5', label: 'menu_disabilities', link: './plataformas/ssic/valor_humano/incapacidades' },
+              { key: '6-0-6', label: 'menu_work_incident', link: './plataformas/ssic/valor_humano/incidencia_laboral' },
+              { key: '6-0-7', label: 'menu_labor_administrative_act', link: './plataformas/ssic/valor_humano/acta_administrativa_laboral' },
+              { key: '6-0-8', label: 'menu_payroll_deductions', link: './plataformas/ssic/valor_humano/descuentos_a_la_nomina' },
+              { key: '6-0-9', label: 'menu_reimbursements', link: './plataformas/ssic/valor_humano/reembolsos' },
             ]
           },
           {
-            key: '6-1', label: 'Catálogos',
+            key: '6-1', label: 'menu_catalogs',
             children: [
-              { key: '6-1-0', label: 'Trabajadores', link: './plataformas/ssic/valor_humano/trabajadores' },
-              { key: '6-1-1', label: 'Centro de trabajo', link: './plataformas/ssic/valor_humano/centro_de_trabajo' },
-              { key: '6-1-2', label: 'Jornadas de trabajo', link: './plataformas/ssic/valor_humano/jornadas_de_trabajo' }
+              { key: '6-1-0', label: 'menu_workers', link: './plataformas/ssic/valor_humano/trabajadores' },
+              { key: '6-1-1', label: 'menu_work_center', link: './plataformas/ssic/valor_humano/centro_de_trabajo' },
+              { key: '6-1-2', label: 'menu_work_shifts', link: './plataformas/ssic/valor_humano/jornadas_de_trabajo' }
             ]
           },
           {
-            key: '6-2', label: 'Reportes',
+            key: '6-2', label: 'menu_reports',
             children: [
               { key: '6-2-0', label: 'menu_payroll_analysis', link: './plataformas/ssic/valor_humano/analisis_de_nomina' },
               { key: '6-2-1', label: 'menu_assimilated_salaries_analysis', link: './plataformas/ssic/valor_humano/analisis_de_asimilados' }
@@ -531,84 +531,84 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         key: '7', label: 'ssic_menu_con', data: 'folder_monitoreo',
         children: [
           {
-            key: '7-0', label: 'Registros contables',
+            key: '7-0', label: 'menu_accounting_records',
             children: [
-              { key: '7-0-0', label: 'Asientos contables', link: './plataformas/ssic/contabilidad/asientos_contables' },
-              { key: '7-0-1', label: 'Registros para autorizar', link: './plataformas/ssic/contabilidad/registros_contables_para_autorizar' },
-              { key: '7-0-2', label: 'Registro diario', link: './plataformas/ssic/contabilidad/registro_diario' },
-              { key: '7-0-3', label: 'Ejecución de depreciaciones contables', link: './plataformas/ssic/contabilidad/ejecucion_de_depreciaciones_contables' },
-              { key: '7-0-4', label: 'Ejecución de amortizaciones contables', link: './plataformas/ssic/contabilidad/ejecucion_de_amortizaciones_contables' },
-              { key: '7-0-5', label: 'Reconciliación interna contables', link: './plataformas/ssic/contabilidad/reconciliacion_interna_contables' },
-              { key: '7-0-6', label: 'Ordenes de devengación de servicios', link: './plataformas/ssic/contabilidad/devengacion_de_servicios' }
+              { key: '7-0-0', label: 'menu_journal_entries', link: './plataformas/ssic/contabilidad/asientos_contables' },
+              { key: '7-0-1', label: 'menu_records_to_authorize', link: './plataformas/ssic/contabilidad/registros_contables_para_autorizar' },
+              { key: '7-0-2', label: 'menu_daily_ledger', link: './plataformas/ssic/contabilidad/registro_diario' },
+              { key: '7-0-3', label: 'menu_accounting_depreciations_exec', link: './plataformas/ssic/contabilidad/ejecucion_de_depreciaciones_contables' },
+              { key: '7-0-4', label: 'menu_accounting_amortizations_exec', link: './plataformas/ssic/contabilidad/ejecucion_de_amortizaciones_contables' },
+              { key: '7-0-5', label: 'menu_internal_accounting_reconciliation', link: './plataformas/ssic/contabilidad/reconciliacion_interna_contables' },
+              { key: '7-0-6', label: 'menu_service_accrual_orders', link: './plataformas/ssic/contabilidad/devengacion_de_servicios' }
             ]
           },
           {
-            key: '7-1', label: 'Registros fiscales',
+            key: '7-1', label: 'menu_tax_records',
             children: [
-              { key: '7-1-0', label: 'Cruce de XML internos vs XML SAT', link: './plataformas/ssic/contabilidad/cruce_de_xml_internos_vs_xml_sat' },
-              { key: '7-1-1', label: 'Ingresos acumulables', link: './plataformas/ssic/contabilidad/ingresos_acumulables' },
-              { key: '7-1-2', label: 'Deducciones autorizadas', link: './plataformas/ssic/contabilidad/deducciones_autorizadas' },
-              { key: '7-1-3', label: 'Declaraciones anuales', link: './plataformas/ssic/contabilidad/declaraciones_anuales' },
-              { key: '7-1-4', label: 'Declaraciones', link: './plataformas/ssic/contabilidad/declaraciones' },
-              { key: '7-1-5', label: 'Cálculo de ISR Federal', link: './plataformas/ssic/contabilidad/calculo_de_isr_federal' },
-              { key: '7-1-6', label: 'Cálculo de IVA', link: './plataformas/ssic/contabilidad/calculo_de_iva' },
-              { key: '7-1-7', label: 'Cálculo de IEPS', link: './plataformas/ssic/contabilidad/calculo_de_ieps' },
-              { key: '7-1-8', label: 'Cálculo de retenciones a terceros', link: './plataformas/ssic/contabilidad/calculo_de_retenciones_a_terceros' },
-              { key: '7-1-9', label: 'Cálculo de retenciones a la nomina', link: './plataformas/ssic/contabilidad/calculo_de_retenciones_a_la_nomina' },
-              { key: '7-1-10', label: 'Cálculo de ISN', link: './plataformas/ssic/contabilidad/calculo_de_isn' },
-              { key: '7-1-11', label: 'Cálculo de aportaciones de seguridad social', link: './plataformas/ssic/contabilidad/calculo_de_aportaciones_de_seguridad_social' },
-              { key: '7-1-12', label: 'Cálculo de derechos', link: './plataformas/ssic/contabilidad/calculo_de_derechos' },
-              { key: '7-1-13', label: 'Cálculo de otras contribuciones', link: './plataformas/ssic/contabilidad/calculo_de_otras_contribuciones' },
-              { key: '7-1-14', label: 'Cálculo de actualizaciones y recargos', link: './plataformas/ssic/contabilidad/calculo_de_actualizaciones_y_recargos' },
-              { key: '7-1-15', label: 'Movimientos ante autoridades fiscales', link: './plataformas/ssic/contabilidad/movimientos_ante_autoridades_fiscales' },
-              { key: '7-1-16', label: 'Opinión de cumplimiento', link: './plataformas/ssic/contabilidad/opinion_de_cumplimiento' },
-              { key: '7-1-17', label: 'Casos de aclaración', link: './plataformas/ssic/contabilidad/casos_de_aclaracion' },
-              { key: '7-1-18', label: 'Perdidas fiscales', link: './plataformas/ssic/contabilidad/perdidas_fiscales' },
-              { key: '7-1-19', label: 'Seguimiento de saldos a favor de IVA', link: './plataformas/ssic/contabilidad/seguimiento_de_saldos_a_favor_de_iva' },
-              { key: '7-1-20', label: 'Seguimiento de saldos a favor de ISR', link: './plataformas/ssic/contabilidad/seguimiento_de_saldos_a_favor_de_isr' },
-              { key: '7-1-21', label: 'Seguimiento a casos de pago de lo indebido', link: './plataformas/ssic/contabilidad/seguimiento_a_casos_de_pago_de_lo_indebido' },
-              { key: '7-1-22', label: 'Seguimiento a cartas de invitación', link: './plataformas/ssic/contabilidad/seguimiento_a_cartas_de_invitacion' },
-              { key: '7-1-23', label: 'Seguimiento a requerimientos', link: './plataformas/ssic/contabilidad/seguimiento_a_requerimientos' },
-              { key: '7-1-24', label: 'Seguimiento a créditos fiscales', link: './plataformas/ssic/contabilidad/seguimiento_a_creditos_fiscales' },
+              { key: '7-1-0', label: 'menu_xml_cross_check', link: './plataformas/ssic/contabilidad/cruce_de_xml_internos_vs_xml_sat' },
+              { key: '7-1-1', label: 'menu_accruable_income', link: './plataformas/ssic/contabilidad/ingresos_acumulables' },
+              { key: '7-1-2', label: 'menu_authorized_deductions', link: './plataformas/ssic/contabilidad/deducciones_autorizadas' },
+              { key: '7-1-3', label: 'menu_annual_tax_returns', link: './plataformas/ssic/contabilidad/declaraciones_anuales' },
+              { key: '7-1-4', label: 'menu_tax_declarations', link: './plataformas/ssic/contabilidad/declaraciones' },
+              { key: '7-1-5', label: 'menu_federal_isr_calc', link: './plataformas/ssic/contabilidad/calculo_de_isr_federal' },
+              { key: '7-1-6', label: 'menu_vat_calc', link: './plataformas/ssic/contabilidad/calculo_de_iva' },
+              { key: '7-1-7', label: 'menu_ieps_calc', link: './plataformas/ssic/contabilidad/calculo_de_ieps' },
+              { key: '7-1-8', label: 'menu_withholding_third_parties_calc', link: './plataformas/ssic/contabilidad/calculo_de_retenciones_a_terceros' },
+              { key: '7-1-9', label: 'menu_payroll_withholding_calc', link: './plataformas/ssic/contabilidad/calculo_de_retenciones_a_la_nomina' },
+              { key: '7-1-10', label: 'menu_isn_calc', link: './plataformas/ssic/contabilidad/calculo_de_isn' },
+              { key: '7-1-11', label: 'menu_social_security_contrib_calc', link: './plataformas/ssic/contabilidad/calculo_de_aportaciones_de_seguridad_social' },
+              { key: '7-1-12', label: 'menu_duties_calc', link: './plataformas/ssic/contabilidad/calculo_de_derechos' },
+              { key: '7-1-13', label: 'menu_other_contributions_calc', link: './plataformas/ssic/contabilidad/calculo_de_otras_contribuciones' },
+              { key: '7-1-14', label: 'menu_upd_surch_calc', link: './plataformas/ssic/contabilidad/calculo_de_actualizaciones_y_recargos' },
+              { key: '7-1-15', label: 'menu_tax_authority_movements', link: './plataformas/ssic/contabilidad/movimientos_ante_autoridades_fiscales' },
+              { key: '7-1-16', label: 'menu_compliance_opinion', link: './plataformas/ssic/contabilidad/opinion_de_cumplimiento' },
+              { key: '7-1-17', label: 'menu_clarification_cases', link: './plataformas/ssic/contabilidad/casos_de_aclaracion' },
+              { key: '7-1-18', label: 'menu_tax_losses', link: './plataformas/ssic/contabilidad/perdidas_fiscales' },
+              { key: '7-1-19', label: 'menu_vat_favorable_balance_tracking', link: './plataformas/ssic/contabilidad/seguimiento_de_saldos_a_favor_de_iva' },
+              { key: '7-1-20', label: 'menu_isr_favorable_balance_tracking', link: './plataformas/ssic/contabilidad/seguimiento_de_saldos_a_favor_de_isr' },
+              { key: '7-1-21', label: 'menu_undue_payment_tracking', link: './plataformas/ssic/contabilidad/seguimiento_a_casos_de_pago_de_lo_indebido' },
+              { key: '7-1-22', label: 'menu_invitation_letter_tracking', link: './plataformas/ssic/contabilidad/seguimiento_a_cartas_de_invitacion' },
+              { key: '7-1-23', label: 'menu_requirements_tracking', link: './plataformas/ssic/contabilidad/seguimiento_a_requerimientos' },
+              { key: '7-1-24', label: 'menu_tax_credit_tracking', link: './plataformas/ssic/contabilidad/seguimiento_a_creditos_fiscales' },
             ]
           },
           {
-            key: '7-2', label: 'Catálogos',
+            key: '7-2', label: 'menu_catalogs',
             children: [
-              { key: '7-2-0', label: 'Catálogo de cuentas contables', link: './plataformas/ssic/contabilidad/cuentas_contables' },
-              { key: '7-2-1', label: 'Catálogo de cuentas fiscales', link: './plataformas/ssic/contabilidad/cuentas_fiscales' },
-              { key: '7-2-2', label: 'Catálogo de productos y servicios SAT', link: './plataformas/ssic/contabilidad/catalogo_de_productos_y_servicios_sat' },
-              { key: '7-2-3', label: 'Catálogo para DIOT', link: './plataformas/ssic/contabilidad/catalogo_para_diot' },
-              { key: '7-2-4', label: 'Catálogo general de impuestos', link: './plataformas/ssic/contabilidad/catalogo_general_impuestos' },
-              { key: '7-2-5', label: 'Catálogo de deducciones para inversiones', link: './plataformas/ssic/contabilidad/catalogo_de_deducciones_para_inversiones' },
-              { key: '7-2-6', label: 'Catálogo de obligaciones fiscales', link: './plataformas/ssic/contabilidad/catalogo_de_obligaciones_fiscales' },
-              { key: '7-2-7', label: 'Catálogo de registros fiscales', link: './plataformas/ssic/contabilidad/catalogo_de_registros_fiscales' },
-              { key: '7-2-8', label: 'Indicadores fiscales', link: './plataformas/ssic/contabilidad/indicadores_fiscales' },
-              { key: '7-2-9', label: 'Activos fijos', link: './plataformas/ssic/contabilidad/catalogos/activos_fijos' },
-              { key: '7-2-10', label: 'Activos diferidos', link: './plataformas/ssic/contabilidad/catalogos/activos_diferidos' },
+              { key: '7-2-0', label: 'menu_chart_of_accounts', link: './plataformas/ssic/contabilidad/cuentas_contables' },
+              { key: '7-2-1', label: 'menu_tax_accounts_catalog', link: './plataformas/ssic/contabilidad/cuentas_fiscales' },
+              { key: '7-2-2', label: 'menu_sat_products_services_catalog', link: './plataformas/ssic/contabilidad/catalogo_de_productos_y_servicios_sat' },
+              { key: '7-2-3', label: 'menu_diot_catalog', link: './plataformas/ssic/contabilidad/catalogo_para_diot' },
+              { key: '7-2-4', label: 'menu_general_tax_catalog', link: './plataformas/ssic/contabilidad/catalogo_general_impuestos' },
+              { key: '7-2-5', label: 'menu_investment_deductions_catalog', link: './plataformas/ssic/contabilidad/catalogo_de_deducciones_para_inversiones' },
+              { key: '7-2-6', label: 'menu_tax_obligations_catalog', link: './plataformas/ssic/contabilidad/catalogo_de_obligaciones_fiscales' },
+              { key: '7-2-7', label: 'menu_tax_records_catalog', link: './plataformas/ssic/contabilidad/catalogo_de_registros_fiscales' },
+              { key: '7-2-8', label: 'menu_tax_indicators', link: './plataformas/ssic/contabilidad/indicadores_fiscales' },
+              { key: '7-2-9', label: 'menu_fixed_assets', link: './plataformas/ssic/contabilidad/catalogos/activos_fijos' },
+              { key: '7-2-10', label: 'menu_deferred_assets', link: './plataformas/ssic/contabilidad/catalogos/activos_diferidos' },
             ]
           },
           {
-            key: '7-3', label: 'Monitoreo',
+            key: '7-3', label: 'menu_monitoring',
             children: [
-              { key: '7-3-0', label: 'Comisiones', link: './plataformas/ssic/contabilidad/monitoreo_de_comisiones' },
+              { key: '7-3-0', label: 'menu_commissions', link: './plataformas/ssic/contabilidad/monitoreo_de_comisiones' },
             ]
           },
-          {key: '7-4', label: 'Reporte de contabilidad', link: './plataformas/ssic/contabilidad/reporte_de_contabilidad'},
+          {key: '7-4', label: 'menu_accounting_report', link: './plataformas/ssic/contabilidad/reporte_de_contabilidad'},
 
           //{key:'0-0',label: 'Catálogo de cuentas',link:'./plataformas/ssic/contabilidad/catalogodecuentas'},
           //{key:'0-0',label: 'Políticas',link:'./plataformas/ssic/contabilidad/politicas'},
           //{key:'0-0',label: 'Estados Financieros'},
-          //{key:'0-0',label: 'Comisiones',
+          //{key:'0-0',label: 'menu_commissions',
           //  children: [
           //    {key:'0-4-0',label:'Lista general de comisiones',link:'./plataformas/ssic/contabilidad/comisiones_catalogo'},
           //    {key:'0-4-0',label:'Solicitudes de reapertura',link:'./plataformas/ssic/contabilidad/comisiones_reapertura'},
           //  ]
           //},
 
-          //{key:'0-0',label: 'Reportes',
+          //{key:'0-0',label: 'menu_reports',
           //  children: [
-          //    {key:'0-4-0',label:'Comisiones',link:'./plataformas/ssic/contabilidad/reportedecomisiones'},
+          //    {key:'0-4-0',label: 'menu_commissions',link:'./plataformas/ssic/contabilidad/reportedecomisiones'},
           //  ]
           //},
         ]
@@ -617,28 +617,28 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         key: '8', label: 'ssic_menu_tec', data: 'folder_monitoreo',
         children: [
           {
-            key: '8-0', label: 'Soporte y asistencia',
+            key: '8-0', label: 'menu_support_assistance',
             children: [
-              { key: '8-0-0', label: 'Soporte y asistencia virtual', link: './plataformas/ssic/tecnologias_de_la_informacion/soporte_sos' }
+              { key: '8-0-0', label: 'menu_virtual_support', link: './plataformas/ssic/tecnologias_de_la_informacion/soporte_sos' }
             ]
           },
           {
-            key: '8-1', label: 'Comunicación interna',
+            key: '8-1', label: 'menu_internal_communication',
             children: [
-              { key: '8-1-0', label: 'Comunicación', link: './plataformas/ssic/tecnologias_de_la_informacion/comunicacion' }
+              { key: '8-1-0', label: 'menu_communication', link: './plataformas/ssic/tecnologias_de_la_informacion/comunicacion' }
             ]
           },
           {
-            key: '8-2', label: 'Apps complementarias',
+            key: '8-2', label: 'menu_complementary_apps',
             children: [
-              { key: '8-2-0', label: 'Apps complementarias', link: './plataformas/ssic/tecnologias_de_la_informacion/apps_complementarias' }
+              { key: '8-2-0', label: 'menu_complementary_apps', link: './plataformas/ssic/tecnologias_de_la_informacion/apps_complementarias' }
             ]
           },
           ... (es_admin_emp ? [
             {
-              key: '8-3', label: 'Publicaciones',
+              key: '8-3', label: 'menu_publications',
               children: [
-                { key: '8-3-0', label: 'Publicaciones', link: './plataformas/ssic/tecnologias_de_la_informacion/publicaciones' }
+                { key: '8-3-0', label: 'menu_publications', link: './plataformas/ssic/tecnologias_de_la_informacion/publicaciones' }
               ]
             }
           ] : [])
@@ -647,10 +647,10 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     ];
     this.menuTercAssoc = [
       {
-        key: '0', label: 'Ventas',
+        key: '0', label: 'menu_sales',
         children: [
-          { key: '0-0', label: 'Seguimiento de ventas', link: './plataformas/portal_para_terceros_asociados/ventas_catalogo' },//ssic/ingresos/mostrador plataformas/ssic/ingresos/mostrador/
-          { key: '0-1', label: 'Registro de ventas', link: './plataformas/portal_para_terceros_asociados/ventas_registro' }
+          { key: '0-0', label: 'menu_sales_tracking', link: './plataformas/portal_para_terceros_asociados/ventas_catalogo' },//ssic/ingresos/mostrador plataformas/ssic/ingresos/mostrador/
+          { key: '0-1', label: 'menu_sales_registration', link: './plataformas/portal_para_terceros_asociados/ventas_registro' }
         ]
       }
     ];
@@ -661,20 +661,20 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     this.menuUserCotizaciones = [
       { key: '0', label: 'prov', link: './plataformas/ssic/egresos/proveedores' },
       {
-        key: '1', label: "Requisiciones",
+        key: '1', label: 'menu_requisitions',
         children: [
-          { key: '1-0', label: "Catálogo de requisiciones", link: './plataformas/ssic/egresos/compras/requisiciones/catalogo' },
-          { key: '1-1', label: "Alta de requisición", link: './plataformas/ssic/egresos/compras/requisiciones/registro' }
+          { key: '1-0', label: 'menu_requisitions_catalog', link: './plataformas/ssic/egresos/compras/requisiciones/catalogo' },
+          { key: '1-1', label: 'menu_new_requisition', link: './plataformas/ssic/egresos/compras/requisiciones/registro' }
         ]
       },
       {
-        key: '2', label: "Cotizaciones",
+        key: '2', label: 'menu_quotations',
         children: [
-          { key: '2-0', label: "Catálogo de cotizaciones", link: './plataformas/ssic/egresos/compras/cotizaciones/lista' },
-          { key: '2-1', label: "Alta de cotización", link: './plataformas/ssic/egresos/compras/cotizaciones/registro' }
+          { key: '2-0', label: 'menu_quotations_catalog', link: './plataformas/ssic/egresos/compras/cotizaciones/lista' },
+          { key: '2-1', label: 'menu_new_quotation', link: './plataformas/ssic/egresos/compras/cotizaciones/registro' }
         ]
       },
-      { key: '3', label: 'Instrucción para la orden de compra', link: './plataformas/ssic/egresos/compras/instruccion_compra' },
+      { key: '3', label: 'menu_purchase_order_instruction', link: './plataformas/ssic/egresos/compras/instruccion_compra' },
     ];
     this.menuTercProveedores = [
       {
@@ -706,10 +706,10 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     ];
     this.menuGestionProyectos = [
       {
-        key: '0', label: "Plantillas",
+        key: '0', label: 'menu_templates',
         children: [
-          { key: '0-0', label: "Nueva plantilla predeterminada", link: './plataformas/gestion_de_proyectos/nueva_plantilla' },
-          { key: '0-1', label: "Catálogo de plantillas predeterminadas", link: './plataformas/gestion_de_proyectos/catalogo_plantillas' }
+          { key: '0-0', label: 'menu_new_default_template', link: './plataformas/gestion_de_proyectos/nueva_plantilla' },
+          { key: '0-1', label: 'menu_default_templates_catalog', link: './plataformas/gestion_de_proyectos/catalogo_plantillas' }
         ]
       },
       {
@@ -730,13 +730,13 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
 
       this.menuPerfilEmpresa = [
         { key: '0', label: empresa.company_name_large },
-        { key: '1', label: "ver perfil de empresa", link: './plataformas/perfil_empresa' },
-        { key: '2', label: "Catálogo de empresas", link: 'activaListaEmpresas' },
+        { key: '1', label: 'menu_view_company_profile', link: './plataformas/perfil_empresa' },
+        { key: '2', label: 'menu_company_catalog', link: 'activaListaEmpresas' },
       ];
     });
     this.menuPerfilUsuario = [
       { key: '0', label: this.identidad.name },
-      { key: '1', label: "ver perfil de usuario", link: './plataformas/perfil_usuario' },
+      { key: '1', label: 'menu_view_user_profile', link: './plataformas/perfil_usuario' },
     ];
 
     this.menuConfigGeneral = [

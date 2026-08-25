@@ -10,7 +10,7 @@
           <p-tabs value="0">
             <p-tablist>
               <p-tab value="0">Activos</p-tab>
-              <p-tab value="1">{{ 'merchandise_pl' | translate }}</p-tab>
+              <p-tab value="1">Mercancias</p-tab>
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
@@ -35,7 +35,7 @@
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropActRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="act_kardex_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+                          <label for="act_kardex_otras_fechas" class="activeInput">Periodo de fechas</label>
                           <p-datepicker id="act_kardex_otras_fechas" name="act_kardex_otras_fechas" [(ngModel)]="rangoPeriodoActivos" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range" 
 														(onSelect)="listActFijosKardex('otras_fechas');" />
                         </div>
@@ -151,7 +151,7 @@
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropProdRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="act_prod_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+                          <label for="act_prod_otras_fechas" class="activeInput">Periodo de fechas</label>
                           <p-datepicker id="act_prod_otras_fechas" name="act_prod_otras_fechas" [(ngModel)]="rangoPeriodoProductos" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range" 
 														(onSelect)="listProductosKardex('otras_fechas');" />
                         </div>

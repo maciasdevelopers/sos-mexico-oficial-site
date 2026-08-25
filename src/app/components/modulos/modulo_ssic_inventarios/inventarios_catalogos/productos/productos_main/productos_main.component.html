@@ -66,7 +66,7 @@
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropProdRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="prod_gral_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+                          <label for="prod_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
                           <p-datepicker id="prod_gral_otras_fechas" name="prod_gral_otras_fechas"
                             [(ngModel)]="rangoPeriodoProductos" appendTo="body" dateFormat="dd/mm/yy"
                             placeholder="dd/mm/aaaa" selectionMode="range"
@@ -319,7 +319,7 @@
             </div>
   
             <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
-              <label for="fechaAltaProd" class="activeInput">{{ 'mon_name' | translate }}</label>
+              <label for="fechaAltaProd" class="activeInput">Moneda</label>
               <datalist id="dataListMonedaPrd">
                 <option *ngFor="let arraMon of catalogoMonedasApi" [value]="arraMon.langEN">{{"código"+arraMon.code+", "+arraMon.decimales+" decimales"}}</option>
               </datalist>
@@ -511,7 +511,7 @@
                   <td class="name">{{prv.nombre}}</td>
                   <td class="ultimo">
                     <div class="form-check form-switch form-check-reverse switch_primario" style="width: 100px;">
-                      <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                      <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                       <input class="form-check-input selectSwitchProvProd" name="selectImpProd"
                         type="checkbox" [checked]="prv.encendido == true"
                         [ngClass]="prv.eliminacion_proceso ? 'disabled' : ''"
@@ -524,7 +524,7 @@
                   <td>
                     @if (prv.encendido) {
                       <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;">
-                        <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                        <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                         <input class="form-check-input selectSwitchProvProd" name="selectImpProd"
                           type="checkbox" [checked]="prv.tiene_clave == true"
                           [ngClass]="prv.eliminacion_proceso ? 'disabled' : ''"
@@ -589,7 +589,7 @@
                   <td class="name">{{prv_row.nombre}}</td>
                   <td class="ultimo">
                     <div class="form-check form-switch form-check-reverse switch_primario" style="width: 100px;">
-                      <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                      <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                       <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" [checked]="prv_row.encendido == true" (click)="apagar_encender($event.target,prv_row.token_cat_proveedores);">
                       <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                     </div>
@@ -597,7 +597,7 @@
                   <td>
                     @if (prv_row.encendido) {
                       <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;">
-                        <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                        <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                         <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" [checked]="prv_row.tiene_clave == 'true'" (click)="decideHabilitaClave($event.target,prv_row.token_cat_proveedores);">
                         <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                       </div>

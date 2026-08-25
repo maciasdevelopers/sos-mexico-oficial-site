@@ -47,7 +47,7 @@
                 </a>
                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroElectMoned" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                   <div class="col-12 input-group">
-                    <label for="moned_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+                    <label for="moned_otras_fechas" class="activeInput">Periodo de fechas</label>
                     <p-datepicker id="moned_otras_fechas" name="moned_otras_fechas" [(ngModel)]="rangoPeriodoMonederoElectro" appendTo="body" dateFormat="dd/mm/yy" 
                       placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verMonederosElect('otras_fechas');"/>
                   </div>
@@ -225,7 +225,7 @@
       <div class="col-12 form-check radio_check">
         <input class="form-check-input" name="areaUtilVHumano" type="checkbox" value="v_humano"
           [checked]="det.mon_v_humano" (click)="validaAreaVHumano($event.target);">
-        <label class="form-check-label" for="flexRadioDefault2">{{ 'ssic_menu_vhn' | translate }}</label>
+        <label class="form-check-label" for="flexRadioDefault2">Valor humano</label>
       </div>
     </div>
 

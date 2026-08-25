@@ -241,7 +241,7 @@
 						<div class="col-12 explain"><h6 class="title">DATOS GENERALES</h6></div>
 						
 						<div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-							<label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">{{ 'comercial_name' | translate }}</label>
+							<label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">Nombre comercial</label>
 							<input class="validate" name="txtNomComercialPF" type="text" (keyup)="keyupComercialName($event.target);" id="txtnomCom_regPF">
 						</div>
 						<div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
@@ -332,7 +332,7 @@
               <h6 class="title">Utilizar informaci&oacute;n de contacto</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-              <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+              <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
               <input class="form-check-input" type="checkbox" (click)="decideocupaContacto($event.target);">
               <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
             </div>
@@ -351,7 +351,7 @@
                   <tr>
                     <th>Apellido Paterno</th>
                     <th>Apellido Materno</th>
-                    <th>{{ 'personal_name' | translate }}</th>
+                    <th>Nombre(s)</th>
                     <th>Area</th>
                     <th>Cargo</th>
                     <th class="ultimo"></th>
@@ -478,7 +478,7 @@
               <h6 class="title">¿Cuenta con documentaci&oacute;n fiscal?</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-              <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+              <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
               <input class="form-check-input" type="checkbox" (click)="decide_docs_fiscales($event.target);">
               <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
             </div>
@@ -775,13 +775,13 @@
               <h6 class="title">¿Tiene una l&iacute;nea de cr&eacute;dito activa?</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-              <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+              <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
               <input class="form-check-input" type="checkbox" (click)="activaLineaCreditoClient($event.target);">
               <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
             </div>
             <div id="decidecredito" class="col-12 row noneView" style="padding: 0;">
               <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
-                <label for="creditoMonedaClient" class="activeInput" id="lblCreditoMonedaClient">{{ 'mon_name' | translate }}</label>
+                <label for="creditoMonedaClient" class="activeInput" id="lblCreditoMonedaClient">Moneda</label>
                 <p-select [options]="catalogo_monedas_api" id="creditoMonedaClient" name="creditoMonedaClient" [(ngModel)]="prorrateo_moneda_opcion" optionLabel="_filtro_busqueda" [filter]="true"
                   filterBy="_filtro_busqueda" [showClear]="true" [placeholder]="'opt_select' | translate"
                   class="w-full md:w-56" (onChange)="monedaChange($event.value);">
@@ -830,7 +830,7 @@
               <h6 class="title">¿Cuenta con forma de cobro preferencial?</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-              <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+              <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
               <input class="form-check-input" type="checkbox" (click)="tieneFormaCobroClient($event.target);">
               <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
             </div>
@@ -1019,7 +1019,7 @@
             @switch (vClasificacionClient) {
               @case ('extranjero') {
                 <div class="col-12 row">
-                  <label class="activeInput"><span class="obligatorio">{{ 'dir_complete' | translate }}</span></label>
+                  <label class="activeInput"><span class="obligatorio">Direcci&oacute;n completa</span></label>
                   <textarea class="validate" name="txtCodPostalSucExt" (keyup)="keyupUbicaciontxtCodPostalExt($event.target);" id="txtCodPostalUbicacionExt" minlength="5" style="max-height: 80px!important;"></textarea>
                 </div>
               }

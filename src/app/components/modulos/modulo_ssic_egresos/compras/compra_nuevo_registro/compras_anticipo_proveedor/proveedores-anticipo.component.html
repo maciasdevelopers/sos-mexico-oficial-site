@@ -37,7 +37,7 @@
             </a>
             <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropAntRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
               <div class="col-12 input-group">
-                <label for="anticipos_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+                <label for="anticipos_otras_fechas" class="activeInput">Periodo de fechas</label>
                 <p-datepicker id="anticipos_otras_fechas" name="anticipos_otras_fechas" [(ngModel)]="rangoPeriodoAnticiposList" appendTo="body" dateFormat="dd/mm/yy" 
                   placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_solicitudes_anticipo_proveedor('otras_fechas');" />
               </div>

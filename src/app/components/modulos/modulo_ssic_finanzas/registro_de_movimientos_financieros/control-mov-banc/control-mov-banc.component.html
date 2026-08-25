@@ -68,8 +68,8 @@
 								<select id="selectOrigenDestinoMovimiento" class="browser-default" style="height: 30px!important;margin-bottom: 2px!important;" (change)="validaOrigenDestinoMovimiento($event.target);">
 									<option value="">{{'opt_select' | translate}}</option>
 									<option value="cliente">cliente</option>
-									<option value="proveedor">{{ 'prov' | translate }}</option>
-									<option value="empleado">{{ 'employ' | translate }}</option>
+									<option value="proveedor">proveedor</option>
+									<option value="empleado">empleado</option>
 								</select>
 							</div>
 
@@ -80,13 +80,13 @@
 									<option *ngFor="let lclient of list_clientes" [value]="lclient.nombre">{{"folio "+lclient.folio_client}} {{"rfc "+lclient.rfc}}</option>
 								</datalist>
 
-								<h6 *ngIf="origen_destino_movimiento == 'proveedor'" class="title">{{ 'prov' | translate }}</h6>
+								<h6 *ngIf="origen_destino_movimiento == 'proveedor'" class="title">proveedor</h6>
 								<input *ngIf="origen_destino_movimiento == 'proveedor'" list="proveedores_list" name="browser" id="proveedor_selected" type="text" (change)="validaProveedor($event.target);">
 								<datalist *ngIf="origen_destino_movimiento == 'proveedor'" id="proveedores_list">
 									<option *ngFor="let lprov of list_proveedores" [value]="lprov.nombre">{{"folio "+lprov.folio}} {{"rfc "+lprov.rfc_prov}}</option>
 								</datalist>
 
-								<h6 *ngIf="origen_destino_movimiento == 'empleado'" class="title">{{ 'employ' | translate }}</h6>
+								<h6 *ngIf="origen_destino_movimiento == 'empleado'" class="title">empleado</h6>
 								<input *ngIf="origen_destino_movimiento == 'empleado'" list="empleados_list" name="browser" id="empleado_selected" type="text" (change)="validaEmpleado($event.target);">
 								<datalist *ngIf="origen_destino_movimiento == 'empleado'" id="empleados_list">
 									<option *ngFor="let lpers of list_empleados" [value]="lpers.nombre_completo">{{"folio "+lpers.folio_empleado}}</option>
@@ -116,7 +116,7 @@
 											<th>UIDD (FOLIO FISCAL)</th>
 											<th>M&eacute;todo de pago</th>
 											<th>Forma de pago</th>
-											<th>{{ 'mon_name' | translate }}</th>
+											<th>Moneda</th>
 											<th>importe de factura</th>
 											<th>importe aplicado</th>
 											<th>restante</th>
@@ -208,7 +208,7 @@
 						  <tr>
 								<th class="ultimo"></th>
 								<th>movimiento</th>
-								<th>{{ 'folio' | translate }}</th>
+								<th>folio</th>
 								<th>fecha</th>
 								<th>beneficiario / proveedor</th>
 								<th>realiz&oacute;</th>

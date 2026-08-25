@@ -88,7 +88,7 @@
               <td class="ultimo">
                 <div class="form-check form-switch form-check-reverse switch_primario"
                   style="justify-content: center;flex-direction: column;">
-                  <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                  <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                   <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox"
                     [checked]="prv_row.encendido == true"
                     (click)="apagar_encender($event.target,prv_row.token_cat_proveedores);"
@@ -99,7 +99,7 @@
               <td>
                 <div *ngIf="prv_row.encendido == true" class="form-check form-switch form-check-reverse switch_primario"
                   style="justify-content: center;flex-direction: column;">
-                  <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                  <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                   <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox"
                     [checked]="prv_row.tiene_clave == 'true'"
                     (click)="decideHabilitaClave($event.target,prv_row.token_cat_proveedores);"

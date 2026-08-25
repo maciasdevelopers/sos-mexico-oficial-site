@@ -20,7 +20,7 @@
       </a>
       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropOPConcluidas" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
         <div class="col-12 input-group">
-          <label for="ord_conc_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+          <label for="ord_conc_otras_fechas" class="activeInput">Periodo de fechas</label>
           <p-datepicker id="ord_conc_otras_fechas" name="ord_conc_otras_fechas" [(ngModel)]="rangoPeriodoConcOrd" appendTo="body" dateFormat="dd/mm/yy"
             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_ordenes_pago_concluidas('otras_fechas')" />
         </div>

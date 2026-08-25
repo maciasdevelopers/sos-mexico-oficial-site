@@ -29,7 +29,7 @@
                 </a>
                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDevRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                   <div class="col-12 input-group">
-                    <label for="dev_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+                    <label for="dev_otras_fechas" class="activeInput">Periodo de fechas</label>
                     <p-datepicker id="dev_otras_fechas" name="dev_otras_fechas" [(ngModel)]="rangoPeriodoDevengacion" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa"
                       selectionMode="range" (onSelect)="listGeneralDevengacion('otras_fechas');" />
                   </div>
@@ -94,7 +94,7 @@
       <h6 class="content">{{detBuy.folio}}</h6>
     </div>
     <div class="col-12 explain">
-      <h6 class="title">{{ 'prov' | translate }}</h6>
+      <h6 class="title">proveedor</h6>
       <h6 class="content">{{detBuy.proveedor_folio+" "+detBuy.proveedor_nombre}}</h6>
     </div>
     <div class="col-12 explain">
@@ -102,7 +102,7 @@
       <h6 class="content">{{detBuy.persCompra}}</h6>
     </div>
     <div class="col-12 explain">
-      <h6 class="title">{{ 'fecha_reg' | translate }}</h6>
+      <h6 class="title">fecha de registro</h6>
       <h6 class="content">{{detBuy.fecha_altaCompra}}</h6>
     </div>
 
@@ -110,7 +110,7 @@
       <p-accordion-panel value="1" [disabled]="servicios_lista.length == 0 ? true : false">
         <p-accordion-header>
           <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
-          <span class="flex items-center gap-2 w-full">{{ 'menu_services' | translate }}</span>
+          <span class="flex items-center gap-2 w-full">Servicios</span>
         </p-accordion-header>
         <p-accordion-content>
           <div class="col-12 row">
@@ -176,7 +176,7 @@
       <p-accordion-panel value="2" [disabled]="activos_diferidos_lista.length == 0 ? true : false">
         <p-accordion-header>
           <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
-          <span class="flex items-center gap-2 w-full">{{ 'menu_def_assets' | translate }}</span>
+          <span class="flex items-center gap-2 w-full">Activos diferidos</span>
         </p-accordion-header>
         <p-accordion-content>
           <div class="col-12 row">

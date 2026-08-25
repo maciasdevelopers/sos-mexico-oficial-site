@@ -156,7 +156,7 @@
       <div class="modal-body">
         <div class="col-12" *ngFor="let srv of datosDetalleServCompras">
           <div class="col-12 explain">
-            <h6 class="title">{{ 'folio' | translate }}</h6>
+            <h6 class="title">folio</h6>
             <h6 class="content">{{srv.folio_sistema}}</h6>
           </div>
           <form class="row formPerfilServCat" #formPerfilServCat="ngForm" autocomplete="off" [formGroup]="infoForm"
@@ -254,7 +254,7 @@
                             <td>
                               <div class="form-check form-switch form-check-reverse switch_primario"
                                 style="justify-content: center;flex-direction: column;">
-                                <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                                <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                                 <input class="form-check-input selectSwitchProvProd" name="selectImpProd"
                                   type="checkbox" [checked]="prv.tiene_clave == 'true'"
                                   [ngClass]="prv.eliminacion_proceso ? 'disabled' : ''"
@@ -345,7 +345,7 @@
                             <td class="ultimo">
                               <div class="form-check form-switch form-check-reverse switch_primario"
                                 style="justify-content: center;flex-direction: column;">
-                                <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                                <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                                 <input class="form-check-input selectSwitchProvProd" name="selectImpProd"
                                   type="checkbox" [checked]="prv_row.encendido == true"
                                   (click)="apagar_encender($event.target,prv_row.token_cat_proveedores);"
@@ -358,7 +358,7 @@
                               <div *ngIf="prv_row.encendido == true"
                                 class="form-check form-switch form-check-reverse switch_primario"
                                 style="justify-content: center;flex-direction: column;">
-                                <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                                <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                                 <input class="form-check-input selectSwitchProvProd" name="selectImpProd"
                                   type="checkbox" [checked]="prv_row.tiene_clave == 'true'"
                                   (click)="decideHabilitaClave($event.target,prv_row.token_cat_proveedores);"
@@ -425,7 +425,7 @@
       <div class="modal-body">
         <div class="col-12" *ngFor="let srv of datosDetalleServVentas">
           <div class="col-12 explain">
-            <h6 class="title">{{ 'folio' | translate }}</h6>
+            <h6 class="title">folio</h6>
             <h6 class="content">{{srv.folio_sistema}}</h6>
           </div>
           <form class="row formPerfilServCat" #formPerfilServCat="ngForm" autocomplete="off" name="formPerfilServCat"
@@ -513,7 +513,7 @@
                             <td>
                               <div class="form-check form-switch form-check-reverse switch_primario"
                                 style="justify-content: center;flex-direction: column;">
-                                <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                                <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                                 <input class="form-check-input selectSwitchProvProd" name="selectImpProd"
                                   type="checkbox" [checked]="prv.tiene_clave == 'true'"
                                   [ngClass]="prv.eliminacion_proceso ? 'disabled' : ''"
@@ -604,7 +604,7 @@
                             <td class="ultimo">
                               <div class="form-check form-switch form-check-reverse switch_primario"
                                 style="justify-content: center;flex-direction: column;">
-                                <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                                <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                                 <input class="form-check-input selectSwitchProvProd" name="selectImpProd"
                                   type="checkbox" [checked]="prv_row.encendido == true"
                                   (click)="apagar_encender($event.target,prv_row.token_cat_proveedores);"
@@ -617,7 +617,7 @@
                               <div *ngIf="prv_row.encendido == true"
                                 class="form-check form-switch form-check-reverse switch_primario"
                                 style="justify-content: center;flex-direction: column;">
-                                <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                                <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                                 <input class="form-check-input selectSwitchProvProd" name="selectImpProd"
                                   type="checkbox" [checked]="prv_row.tiene_clave == 'true'"
                                   (click)="decideHabilitaClave($event.target,prv_row.token_cat_proveedores);"
@@ -832,7 +832,7 @@
             style="width:100%!important;margin:0!important;">
             <thead>
               <tr>
-                <th>{{ 'folio' | translate }}</th>
+                <th>folio</th>
                 <th>fecha</th>
                 <th>prov relacionado</th>
                 <th>actividad</th>
