@@ -122,7 +122,7 @@
         
                           <div class="row">
                             <div class="columna col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
-                              <h6 class="active">{{ 'canti' | translate }}</h6>
+                              <h6 class="active">Cantidad</h6>
                               <h6>{{ord_lt.cantidad}}</h6>
                             </div>
                             <div class="columna col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
@@ -182,7 +182,7 @@
                             <h6>{{ord_lt.sku}}</h6>
                           </div>
                           <div class="columna col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
-                            <h6 class="active">{{ 'canti' | translate }}</h6>
+                            <h6 class="active">Cantidad</h6>
                             <h6>{{ord_lt.cantidad}}</h6>
                           </div>
                         </div>
@@ -192,7 +192,7 @@
                         <div class="card-content" *ngFor="let soli of ord_lt.soli_recep;index as s">
                           <div *ngIf="soli.tipo == 'log'" class="row">
                             <div class="columna col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
-                              <h6 class="active">{{ 'canti' | translate }}</h6>
+                              <h6 class="active">Cantidad</h6>
                               <h6>{{soli.cantidad}}</h6>
                             </div>
                             <div class="columna file-field input-field col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
@@ -245,7 +245,7 @@
                               <h6>{{ord_lt.sku}}</h6>
                             </div>
                             <div class="columna col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
-                              <h6 class="active">{{ 'canti' | translate }}</h6>
+                              <h6 class="active">Cantidad</h6>
                               <h6>{{ord_lt.cantidad}}</h6>
                             </div>
                           </div>
@@ -253,7 +253,7 @@
                           <div class="row">
                             <div class="columna input-field col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
                               <input id="descChofer{{i}}" type="number" class="validate" (keyup)="valida_cantidad_entrega_maaquila($event.target,ord_lt.cantidad);">
-                              <label class="active activeInput" for="descOrden">{{ 'canti' | translate }}</label>
+                              <label class="active activeInput" for="descOrden">Cantidad</label>
                             </div>
                             <div class="col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
                               <a class="btn btnGuardar btnRow btnDark waves-light" style="margin-top: 20px;" *ngIf="cantidad_entrega != ''"
@@ -280,14 +280,14 @@
                               <h6>{{ord_lt.sku}}</h6>
                             </div>
                             <div class="columna col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
-                              <h6 class="active">{{ 'canti' | translate }}</h6>
+                              <h6 class="active">Cantidad</h6>
                               <h6>{{ord_lt.cantidad+" Restante: "+ord_lt.qantidad_descarga}}</h6>
                             </div>
                           </div>
                           <div class="row">
                             <div class="columna input-field col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
                               <input id="descChofer{{i}}" type="number" class="validate" [value]="cantidad_descarga" (keyup)="valida_cantidad_descarga($event.target);">
-                              <label class="active activeInput" for="descOrden">{{ 'canti' | translate }}</label>
+                              <label class="active activeInput" for="descOrden">Cantidad</label>
                             </div>
                             <div class="columna file-field input-field col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
                               <div class="btn">
@@ -384,7 +384,7 @@
         
                           <div class="row">
                             <div class="columna col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
-                              <h6 class="active">{{ 'canti' | translate }}</h6>
+                              <h6 class="active">Cantidad</h6>
                               <h6>{{ord_lt.cantidad}}</h6>
                             </div>
                             <div class="columna col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">

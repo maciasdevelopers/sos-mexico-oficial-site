@@ -22,7 +22,7 @@
                 <thead>
                   <tr>
                     <th class="ultimo"></th>
-                    <th>{{ 'folio' | translate }}</th>
+                    <th>folio</th>
                     <th>{{'fecha_reg' | translate}}</th>
                     <th>requisici&oacute;n</th>
                     <th>{{'aplicante' | translate}}</th>
@@ -94,10 +94,10 @@
                                 <h6 class="content">{{dCot.coti_inside_especificaciones}}</h6>
                               </div>
                               <div class="col-12 explain">
-                                <h6 class="title">{{ 'canti' | translate }}</h6>
+                                <h6 class="title">Cantidad</h6>
                                 <h6 class="content">{{dCot.coti_inside_cantidad+", "}}<strong>Precio</strong>{{"
                                   "+dCot.coti_inside_precio+", "}}
-                                  <strong>{{ 'mon_tipo_cambio' | translate }}</strong>{{" "+dCot.coti_inside_tipo_cambio+",
+                                  <strong>Tipo de cambio</strong>{{" "+dCot.coti_inside_tipo_cambio+",
                                   "}}<strong>Conversi&oacute;n</strong>{{" "+dCot.coti_inside_conversion}}
                                 </h6>
                               </div>
@@ -187,7 +187,7 @@
                                         <h6 class="content">{{prVd.identificador}}</h6>
                                       </div>
                                       <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
-                                        <h6 class="title">{{ 'comercial_name' | translate }}</h6>
+                                        <h6 class="title">Nombre comercial</h6>
                                         <h6 class="content">{{prVd.nombre_comercial == "" ? ": Este proveedor no cuenta
                                           con nombre comercial" : " "+prVd.nombre_comercial}}</h6>
                                       </div>
@@ -208,7 +208,7 @@
                                       </div>
                                       <div
                                         class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-                                        <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                                        <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                                         <input class="form-check-input" type="checkbox"
                                           [checked]="prVd.tiene_contacto_registrado == true"
                                           (click)="decideocupaContacto($event.target);">
@@ -451,7 +451,7 @@
                       </div>
                       <div
                         class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-                        <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                        <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                         <input class="form-check-input" type="checkbox" [checked]="prVd.tieneCreditoAsignado == true"
                           (click)="aceptaCreditoProv($event.target);">
                         <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
@@ -462,7 +462,7 @@
                           <table class="centered white">
                             <thead>
                               <tr>
-                                <th>{{ 'mon_name' | translate }}</th>
+                                <th>Moneda</th>
                                 <th>L&iacute;mite de credito</th>
                                 <th>D&iacute;as de pago</th>
                                 <th>Comienzo del computo de d&iacute;as de cr&eacute;dito</th>
@@ -494,7 +494,7 @@
                         </div>
                         <div
                           class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-                          <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                          <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                           <input class="form-check-input" type="checkbox" [checked]="prVd.forma_pago_tiene == true"
                             (click)="tieneFormaPagoProv($event.target);">
                           <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>

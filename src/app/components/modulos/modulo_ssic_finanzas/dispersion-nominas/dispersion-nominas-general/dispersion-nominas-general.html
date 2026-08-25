@@ -23,7 +23,7 @@
       </a>
       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDispNominaGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
         <div class="col-12 input-group">
-          <label for="disper_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+          <label for="disper_otras_fechas" class="activeInput">Periodo de fechas</label>
           <p-datepicker id="disper_otras_fechas" name="disper_otras_fechas" [(ngModel)]="rangoPeriodoNomGralOrd" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_ord_gral_dispersion('otras_fechas');" />
         </div>
       </div>

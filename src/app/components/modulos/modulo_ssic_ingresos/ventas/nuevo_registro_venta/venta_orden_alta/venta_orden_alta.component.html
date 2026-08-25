@@ -22,9 +22,9 @@
       <tr>
         <th class="ultimo"></th>
         <th>Folio</th>
-        <th>{{ 'country' | translate }}</th>
+        <th>País</th>
         <th>RFC / ID Tax</th>
-        <th>{{ 'kliente' | translate }}</th>
+        <th>Cliente</th>
         <th>Lista de Precios</th>
         <th>Forma de Pago</th>
         <th class="ultimo"></th>
@@ -64,9 +64,9 @@
     <ng-template pTemplate="header">
       <tr>
         <th>Folio</th>
-        <th>{{ 'country' | translate }}</th>
+        <th>País</th>
         <th>RFC</th>
-        <th>{{ 'kliente' | translate }}</th>
+        <th>Cliente</th>
         <th>Lista de Precios</th>
         <th>Forma de Pago</th>
         <th style="width: 80px;">Seleccionar</th>
@@ -132,7 +132,7 @@
             <h6 class="content">{{txtListaPrecV}}</h6>
           </div>
           <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
-            <label class="activeInput">{{ 'mon_name' | translate }}</label>
+            <label class="activeInput">Moneda</label>
             <p-select [options]="catalogo_monedas_api" id="selectedMonedaCode" [(ngModel)]="txtMonedaClientV" optionLabel="_filtro_busqueda" [filter]="true" filterBy="_filtro_busqueda" [showClear]="true"
               [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectMonedaVenta($event.value);">
               <ng-template #selectedItem let-selectedOption>
@@ -182,7 +182,7 @@
             </p-select>
           </div>
           <div class="col-md-6">
-            <label class="activeInput">{{ 'search' | translate }}</label>
+            <label class="activeInput">Buscar</label>
             <input pInputText type="text" [(ngModel)]="textoBusquedaProducto" 
                    placeholder="Buscar producto/servicio..." class="w-100"/>
           </div>
@@ -197,11 +197,11 @@
               <th style="width: 100px;">Series/Lotes</th>
               <th style="width: 120px;">Precio con Imp.</th>
               <th style="width: 120px;">Precio sin Imp.</th>
-              <th style="width: 100px;">{{ 'canti' | translate }}</th>
+              <th style="width: 100px;">Cantidad</th>
               <th style="width: 80px;">Desc.</th>
               <th style="width: 80px;">Promo.</th>
               <th style="width: 120px;">Importe</th>
-              <th style="width: 80px;">{{ 'btn_add' | translate }}</th>
+              <th style="width: 80px;">Agregar</th>
             </tr>
           </ng-template>
           <ng-template pTemplate="body" let-listaPVentas>

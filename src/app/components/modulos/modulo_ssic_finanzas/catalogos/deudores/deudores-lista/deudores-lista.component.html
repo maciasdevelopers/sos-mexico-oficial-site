@@ -58,7 +58,7 @@
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDeuGral" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="deu_gral_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+                          <label for="deu_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
                           <p-datepicker id="deu_gral_otras_fechas" name="deu_gral_otras_fechas" [(ngModel)]="rangoPeriodoDeudores" appendTo="body" dateFormat="dd/mm/yy" 
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_lista_deudores('otras_fechas');" />
                         </div>
@@ -154,7 +154,7 @@
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDeuMX" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="deu_mx_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+                          <label for="deu_mx_otras_fechas" class="activeInput">Periodo de fechas</label>
                           <p-datepicker id="deu_mx_otras_fechas" name="deu_mx_otras_fechas" [(ngModel)]="rangoPeriodoMXDeudores" appendTo="body" dateFormat="dd/mm/yy"
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_deudores_mx('otras_fechas')" />
                         </div>
@@ -248,7 +248,7 @@
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDeuEXT" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="deu_ext_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+                          <label for="deu_ext_otras_fechas" class="activeInput">Periodo de fechas</label>
                           <p-datepicker id="deu_ext_otras_fechas" name="deu_ext_otras_fechas" [(ngModel)]="rangoPeriodoEXTDeudores" appendTo="body" dateFormat="dd/mm/yy"
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_deudores_ext('otras_fechas')" />
                         </div>
@@ -470,7 +470,7 @@
                 </div>
                 <div
                   class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-                  <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                  <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                   <input class="form-check-input" type="checkbox" [checked]="deudorModelo.trabajador_vinculado != ''"
                     (click)="decideVinculaTrab($event.target);">
                   <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
@@ -535,7 +535,7 @@
                 </div>
                 <div
                   class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-                  <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                  <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                   <input class="form-check-input" type="checkbox" [checked]="deudorModelo.proveedor_vinculado != ''"
                     (click)="decideVinculaProv($event.target);">
                   <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
@@ -600,7 +600,7 @@
                 </div>
                 <div
                   class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-                  <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                  <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                   <input class="form-check-input" type="checkbox" [checked]="deudorModelo.acreedor_vinculado != ''"
                     (click)="decideocupaAcreedor($event.target);">
                   <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>

@@ -104,7 +104,7 @@
                                 <td class="ultimo">
                                   <div class="form-check form-switch form-check-reverse switch_primario"
                                     style="justify-content: center;flex-direction: column;">
-                                    <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                                    <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                                     <input class="form-check-input selectSwitchProvProd"
                                       [ngClass]="reqrow.bool_requi_autorizacion == true ? 'disabled' : ''"
                                       [attr.disabled]="reqrow.bool_requi_autorizacion == true ? true : null"
@@ -263,11 +263,11 @@
                           <thead>
                             <tr>
                               <th>tipo de requisici&oacute;n</th>
-                              <th class="concepto">{{ 'concept' | translate }}</th>
+                              <th class="concepto">concepto</th>
                               <th class="ultimo"><i class="fa-solid fa-list-check"></i> caracter&iacute;sticas</th>
                               <th><i class="fas fa-sort-numeric-down-alt"></i> cantidad</th>
                               <th><i class="fas fa-sort-numeric-down-alt"></i> cantidad autorizada</th>
-                              <th><i class="fas fa-balance-scale-right"></i>{{ 'uni_med' | translate }}</th>
+                              <th><i class="fas fa-balance-scale-right"></i> unidad de medida</th>
                               <th>marca sugerida</th>
                               <th class="ultimo"><i class="fa-solid fa-file"></i> {{'doc_an' | translate}}</th>
                               <th class="ultimo"></th>
@@ -302,7 +302,7 @@
                               </td>
 
                               <td *ngIf="reqrow.char_requi_autorizacion == 'N'">---</td>
-                              <td *ngIf="reqrow.char_requi_autorizacion == 'D'">{{ 'no' | translate }}</td>
+                              <td *ngIf="reqrow.char_requi_autorizacion == 'D'">No</td>
                               <td *ngIf="reqrow.char_requi_autorizacion == 'A'">{{'yes' | translate}}</td>
 
                               <td
@@ -494,16 +494,16 @@
           <tr>
             <th class="ultimo"></th>
             <th class="ultimo"></th>
-            <th>{{ 'folio' | translate }}</th>
-            <th>{{ 'proy' | translate }}</th>
-            <th>{{ 'fecha_reg' | translate }}</th>
-            <th>{{ 'pryori' | translate }}</th>
+            <th>folio</th>
+            <th>proyecto</th>
+            <th>fecha de registro</th>
+            <th>prioridad</th>
             <th>requisita</th>
             <th class="ultimo">Req. {{'yes_auth' | translate}}</th>
             <th class="ultimo">Req. {{'yes_rechas' | translate}}</th>
             <th class="ultimo">Req. {{'date_autho_riza' | translate}}</th>
             <th class="ultimo">Cot. solicitudes</th>
-            <th class="ultimo">{{ 'menu_quotes' | translate }}</th>
+            <th class="ultimo">Cotizaciones</th>
             <th class="ultimo">Cot. {{'yes_auth' | translate}}</th>
           </tr>
         </thead>
@@ -661,7 +661,7 @@
                                         <td class="ultimo">
                                           <div class="form-check form-switch form-check-reverse switch_primario"
                                             style="justify-content: center;flex-direction: column;">
-                                            <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                                            <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                                             <input class="form-check-input selectSwitchProvProd"
                                               [ngClass]="reqrow.bool_requi_autorizacion == true ? 'disabled' : ''"
                                               [attr.disabled]="reqrow.bool_requi_autorizacion == true ? true : null"
@@ -823,12 +823,12 @@
                                   <thead>
                                     <tr>
                                       <th>tipo de requisici&oacute;n</th>
-                                      <th class="concepto">{{ 'concept' | translate }}</th>
+                                      <th class="concepto">concepto</th>
                                       <th class="ultimo"><i class="fa-solid fa-list-check"></i> caracter&iacute;sticas
                                       </th>
                                       <th><i class="fas fa-sort-numeric-down-alt"></i> cantidad</th>
                                       <th><i class="fas fa-sort-numeric-down-alt"></i> cantidad autorizada</th>
-                                      <th><i class="fas fa-balance-scale-right"></i>{{ 'uni_med' | translate }}</th>
+                                      <th><i class="fas fa-balance-scale-right"></i> unidad de medida</th>
                                       <th>marca sugerida</th>
                                       <th class="ultimo"><i class="fa-solid fa-file"></i> {{'doc_an' | translate}}</th>
                                       <th class="ultimo"></th>
@@ -864,7 +864,7 @@
                                       </td>
 
                                       <td *ngIf="reqrow.char_requi_autorizacion == 'N'">---</td>
-                                      <td *ngIf="reqrow.char_requi_autorizacion == 'D'">{{ 'no' | translate }}</td>
+                                      <td *ngIf="reqrow.char_requi_autorizacion == 'D'">No</td>
                                       <td *ngIf="reqrow.char_requi_autorizacion == 'A'">{{'yes' | translate}}</td>
 
                                       <td
@@ -1057,16 +1057,16 @@
                   <tr>
                     <th class="ultimo"></th>
                     <th class="ultimo"></th>
-                    <th>{{ 'folio' | translate }}</th>
-                    <th>{{ 'proy' | translate }}</th>
-                    <th>{{ 'fecha_reg' | translate }}</th>
-                    <th>{{ 'pryori' | translate }}</th>
+                    <th>folio</th>
+                    <th>proyecto</th>
+                    <th>fecha de registro</th>
+                    <th>prioridad</th>
                     <th>requisita</th>
                     <th class="ultimo">Req. {{'yes_auth' | translate}}</th>
                     <th class="ultimo">Req. {{'yes_rechas' | translate}}</th>
                     <th class="ultimo">Req. {{'date_autho_riza' | translate}}</th>
                     <th class="ultimo">Cot. solicitudes</th>
-                    <th class="ultimo">{{ 'menu_quotes' | translate }}</th>
+                    <th class="ultimo">Cotizaciones</th>
                     <th class="ultimo">Cot. {{'yes_auth' | translate}}</th>
                   </tr>
                 </thead>

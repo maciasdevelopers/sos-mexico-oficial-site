@@ -22,7 +22,7 @@
               <table id="terc_table_comissiones_no_concluidas" class="display nowrap compact white centered" style="width:100%!important;margin:0!important;">
                 <thead>
                   <tr>
-                    <th>{{ 'folio' | translate }}</th>
+                    <th>folio</th>
                     <th>{{'fecha_reg' | translate}}</th>
                     <th>{{'proy' | translate}}</th>
                     <th>{{'employ' | translate}}</th>
@@ -42,7 +42,7 @@
                     <td>{{detcomi.fecha_programada_text}}</td>
                     <td>{{detcomi.duracion}}</td>
   
-                    <td *ngIf="detcomi.recibe_dinero == false">{{ 'no' | translate }}</td>
+                    <td *ngIf="detcomi.recibe_dinero == false">No</td>
                     <td *ngIf="detcomi.recibe_dinero == true">{{'yes' | translate}} {{detcomi.dinero_recibido+" "+detcomi.comision_moneda_name}}</td>
                   </tr>
                 </tbody>
@@ -62,13 +62,13 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td *ngIf="detcomi.valor_humano == false">{{ 'no' | translate }}</td>
+                    <td *ngIf="detcomi.valor_humano == false">No</td>
                     <td *ngIf="detcomi.valor_humano == true">{{'yes' | translate}}</td>
 
-                    <td *ngIf="detcomi.egresos == false">{{ 'no' | translate }}</td>
+                    <td *ngIf="detcomi.egresos == false">No</td>
                     <td *ngIf="detcomi.egresos == true">{{'yes' | translate}}</td>
 
-                    <td *ngIf="detcomi.concluida_bool == false">{{ 'no' | translate }}</td>
+                    <td *ngIf="detcomi.concluida_bool == false">No</td>
                     <td *ngIf="detcomi.concluida_bool == true">{{'yes' | translate}} {{detcomi.concluida_fecha}}</td>
 
                     <td>{{detcomi.ubicacion_display_name}}</td>
@@ -112,7 +112,7 @@
                   <thead>
                     <tr>
                       <th class="ultimo"></th>
-                      <th>{{ 'folio' | translate }}</th>
+                      <th>folio</th>
                       <th>{{'fecha_reg' | translate}}</th>
                       <th>{{'aplicante' | translate}}</th>
                       <th>{{'company_name' | translate}}</th>

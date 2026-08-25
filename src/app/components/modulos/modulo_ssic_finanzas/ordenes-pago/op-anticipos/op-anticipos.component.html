@@ -25,7 +25,7 @@
       </a>
       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropAnticipos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
         <div class="col-12 input-group">
-          <label for="pag_anticipos_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+          <label for="pag_anticipos_otras_fechas" class="activeInput">Periodo de fechas</label>
           <p-datepicker id="pag_anticipos_otras_fechas" name="pag_anticipos_otras_fechas" [(ngModel)]="rangoPeriodoAnticiposAutorizados" appendTo="body" dateFormat="dd/mm/yy"
             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_anticipos_catalogo_autorizados('otras_fechas')" />
         </div>
@@ -175,7 +175,7 @@
         </a>
         <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropSoliAnticipos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
           <div class="col-12 input-group">
-            <label for="pag_soli_anticipos_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+            <label for="pag_soli_anticipos_otras_fechas" class="activeInput">Periodo de fechas</label>
             <p-datepicker id="pag_soli_anticipos_otras_fechas" name="pag_soli_anticipos_otras_fechas" [(ngModel)]="rangoPeriodoAutorizarAnticipos" appendTo="body" dateFormat="dd/mm/yy"
               placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_anticipos_para_autorizar('otras_fechas')" />
           </div>

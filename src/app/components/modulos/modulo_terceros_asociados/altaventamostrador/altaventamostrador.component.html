@@ -21,7 +21,7 @@
 										<table id="list_table_impuestos_assoc" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
 											<thead>
 												<tr>
-													<th>{{ 'folio' | translate }}</th>
+													<th>folio</th>
 													<th>Abreviaci&oacute;n</th>
 													<th>Concepto</th>
 													<th>Tipo</th>
@@ -99,7 +99,7 @@
 													<th class="ultimo"></th>
 													<th>Producto / servicio</th>
 													<th>Precio sin impuestos</th>
-													<th>{{ 'canti' | translate }}</th>
+													<th>Cantidad</th>
 													<th><i class="fas fa-gifts"></i>&nbsp;Descuentos</th>
 													<th>Subtotal</th>
 													<th>Esquema de impuestos</th>
@@ -157,7 +157,7 @@
 														<th class="ultimo"></th>
 														<th>Producto / servicio</th>
 														<th>Precio sin impuestos</th>
-														<th>{{ 'canti' | translate }}</th>
+														<th>Cantidad</th>
 														<th><i class="fas fa-gifts"></i>&nbsp;Descuentos</th>
 														<th>Subtotal</th>
 														<th>Importe</th>
@@ -314,7 +314,9 @@
 												<div class="col-12 explain"><h6 class="title">¿Desea generar factura?</h6></div>
 												<div class="form-check radio_check">
 													<input class="form-check-input" type="radio" name="flexRadioDefault" (click)="decideGenerarFactura('false');">
-													<label class="form-check-label" for="flexRadioDefault1">{{ 'no' | translate }}</label>
+													<label class="form-check-label" for="flexRadioDefault1">
+														No
+													</label>
 												</div>
 												<div class="form-check radio_check">
 													<input class="form-check-input" type="radio" name="flexRadioDefault" (click)="decideGenerarFactura('true');">
@@ -360,7 +362,7 @@
 								<thead>
 									<tr>
 										<th>Articulo</th>
-										<th>{{ 'canti' | translate }}</th>
+										<th>Cantidad</th>
 										<th>Importe</th>
 									</tr>
 								</thead>

@@ -43,7 +43,7 @@
                   <div class="col-12 card card_cotizacion_main" style="padding: 0!important;height:auto!important;">
                     <div class="col-12 row">
                       <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
-                        <h6 class="title" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_bold';font-size: 13px;text-align: left;color: #353535;">{{ 'menu_quotes' | translate }}</h6>
+                        <h6 class="title" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_bold';font-size: 13px;text-align: left;color: #353535;">Cotizaciones</h6>
                       </div>
                       <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                         <label class="form-check-label" for="flexSwitchCheckReverse">Ver mejor opci&oacute;n</label>
@@ -72,7 +72,7 @@
                               <th class="ultimo"></th>
                               <th class="th_bold">{{'observ' | translate}}</th>
                               <th class="th_bold">Especificaciones</th>
-                              <th class="th_bold">{{ 'canti' | translate }}</th>
+                              <th class="th_bold">Cantidad</th>
                               <th class="th_bold">Precio</th>
                               <th class="th_bold">Calidad</th>
                               <th class="th_bold">Servicio</th>
@@ -125,7 +125,7 @@
                               <td class="td_roboto">{{rowCot.coti_retenciones}}</td>
                               <td class="td_roboto">{{rowCot.coti_traslados}}</td>
                               <td class="td_roboto">
-                                <h6 *ngIf="rowCot.coti_credito_otorga == false" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_cr';font-size: 13px;text-align: center;color: #353535;">{{ 'no' | translate }}</h6>
+                                <h6 *ngIf="rowCot.coti_credito_otorga == false" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_cr';font-size: 13px;text-align: center;color: #353535;">No</h6>
                                 <h6 *ngIf="rowCot.coti_credito_otorga == true" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_cr';font-size: 13px;text-align: center;color: #353535;">{{'yes' | translate}}{{" "+rowCot.coti_credito_time}}</h6>
                               </td>
                               <td class="td_roboto">{{rowCot.coti_garantia}}</td>
@@ -164,7 +164,7 @@
                               <th class="ultimo"></th>
                               <th class="th_bold">{{'observ' | translate}}</th>
                               <th class="th_bold">Especificaciones</th>
-                              <th class="th_bold">{{ 'canti' | translate }}</th>
+                              <th class="th_bold">Cantidad</th>
                               <th class="th_bold">Precio</th>
                               <th class="th_bold">Calidad</th>
                               <th class="th_bold">Servicio</th>
@@ -217,7 +217,7 @@
                               <td class="td_roboto">{{rowCotMop.coti_retenciones}}</td>
                               <td class="td_roboto">{{rowCotMop.coti_traslados}}</td>
                               <td class="td_roboto">
-                                <h6 *ngIf="rowCotMop.coti_credito_otorga == false" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_cr';font-size: 13px;text-align: center;color: #353535;">{{ 'no' | translate }}</h6>
+                                <h6 *ngIf="rowCotMop.coti_credito_otorga == false" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_cr';font-size: 13px;text-align: center;color: #353535;">No</h6>
                                 <h6 *ngIf="rowCotMop.coti_credito_otorga == true" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_cr';font-size: 13px;text-align: center;color: #353535;">{{'yes' | translate}}{{" "+rowCotMop.coti_credito_time}}</h6>
                               </td>
                               <td class="td_roboto">{{rowCotMop.coti_garantia}}</td>
@@ -244,7 +244,7 @@
                         <table id="tableCotizacionAdicionales{{inside.modal_cotizacion}}" class="display nowrap mdl-data-table white centered" style="width:max-content!important;margin:0!important;">
                           <thead>
                             <tr>
-                              <th class="th_bold">{{ 'key' | translate }}</th>
+                              <th class="th_bold">clave</th>
                               <th class="th_bold">valor</th>
                             </tr>
                           </thead>
@@ -269,7 +269,7 @@
                               <strong>caracter&iacute;sticas</strong></h6>
                             <h6 class="data_request" *ngIf="requi_caracteristicas_other != ''">{{requi_caracteristicas_other}} <strong>caracter&iacute;sticas adicionales</strong></h6>
                             <h6 class="data_request">{{requi_cantidad_autorizada}} <strong><i class="fas fa-sort-numeric-down-alt"></i> cantidad autorizada</strong></h6>
-                            <h6 class="data_request">{{requi_unidad_medida_name}} <strong><i class="fas fa-balance-scale-right"></i>{{ 'uni_med' | translate }}</strong></h6>
+                            <h6 class="data_request">{{requi_unidad_medida_name}} <strong><i class="fas fa-balance-scale-right"></i> unidad de medida</strong></h6>
                             <h6 class="data_request">{{requi_marca}} <strong>marca sugerida</strong></h6>
                           </div>
                         </div>
@@ -295,11 +295,11 @@
                     <thead>
                       <tr>
                         <th>tipo de requisici&oacute;n</th>
-                        <th class="concepto">{{ 'concept' | translate }}</th>
+                        <th class="concepto">concepto</th>
                         <th class="ultimo"><i class="fa-solid fa-list-check"></i> caracter&iacute;sticas</th>
                         <th><i class="fas fa-sort-numeric-down-alt"></i> cantidad</th>
                         <th><i class="fas fa-sort-numeric-down-alt"></i> cantidad autorizada</th>
-                        <th><i class="fas fa-balance-scale-right"></i>{{ 'uni_med' | translate }}</th>
+                        <th><i class="fas fa-balance-scale-right"></i> unidad de medida</th>
                         <th>marca sugerida</th>
                         <th class="ultimo"><i class="fa-solid fa-file"></i> {{'doc_an' | translate}}</th>
                         <th class="ultimo"></th>
@@ -329,7 +329,7 @@
                         </td>
 
                         <td *ngIf="reqrow.char_requi_autorizacion == 'N'">---</td>
-                        <td *ngIf="reqrow.char_requi_autorizacion == 'D'">{{ 'no' | translate }}</td>
+                        <td *ngIf="reqrow.char_requi_autorizacion == 'D'">No</td>
                         <td *ngIf="reqrow.char_requi_autorizacion == 'A'">{{'yes' | translate}}</td>
 
                         <td *ngIf="reqrow.char_requi_autorizacion == 'A' && reqrow.bool_requi_autorizacion == true && reqrow.cotizacion_rows == true">
@@ -370,7 +370,7 @@
         <thead>
           <tr>
             <th class="ultimo"></th>
-            <th>{{ 'folio' | translate }}</th>
+            <th>folio</th>
             <th>{{'fecha_reg' | translate}}</th>
             <th>requisici&oacute;n</th>
             <th>{{'aplicante' | translate}}</th>
@@ -449,7 +449,7 @@
 													<div class="col-12 card card_cotizacion_main" style="padding: 0!important;height:auto!important;">
 														<div class="col-12 row">
 															<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
-																<h6 class="title" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_bold';font-size: 13px;text-align: left;color: #353535;">{{ 'menu_quotes' | translate }}</h6>
+																<h6 class="title" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_bold';font-size: 13px;text-align: left;color: #353535;">Cotizaciones</h6>
 															</div>
 															<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
                                 <label class="form-check-label" for="flexSwitchCheckReverse">Ver mejor opci&oacute;n</label>
@@ -478,7 +478,7 @@
 																			<th class="ultimo"></th>
 																			<th class="th_bold">{{'observ' | translate}}</th>
 																			<th class="th_bold">Especificaciones</th>
-																			<th class="th_bold">{{ 'canti' | translate }}</th>
+																			<th class="th_bold">Cantidad</th>
 																			<th class="th_bold">Precio</th>
 																			<th class="th_bold">Calidad</th>
 																			<th class="th_bold">Servicio</th>
@@ -531,7 +531,7 @@
 																			<td class="td_roboto">{{rowCot.coti_retenciones}}</td>
 																			<td class="td_roboto">{{rowCot.coti_traslados}}</td>
 																			<td class="td_roboto">
-																				<h6 *ngIf="rowCot.coti_credito_otorga == false" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_cr';font-size: 13px;text-align: center;color: #353535;">{{ 'no' | translate }}</h6>
+																				<h6 *ngIf="rowCot.coti_credito_otorga == false" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_cr';font-size: 13px;text-align: center;color: #353535;">No</h6>
 																				<h6 *ngIf="rowCot.coti_credito_otorga == true" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_cr';font-size: 13px;text-align: center;color: #353535;">{{'yes' | translate}}{{" "+rowCot.coti_credito_time}}</h6>
 																			</td>
 																			<td class="td_roboto">{{rowCot.coti_garantia}}</td>
@@ -570,7 +570,7 @@
 																			<th class="ultimo"></th>
 																			<th class="th_bold">{{'observ' | translate}}</th>
 																			<th class="th_bold">Especificaciones</th>
-																			<th class="th_bold">{{ 'canti' | translate }}</th>
+																			<th class="th_bold">Cantidad</th>
 																			<th class="th_bold">Precio</th>
 																			<th class="th_bold">Calidad</th>
 																			<th class="th_bold">Servicio</th>
@@ -623,7 +623,7 @@
 																			<td class="td_roboto">{{rowCotMop.coti_retenciones}}</td>
 																			<td class="td_roboto">{{rowCotMop.coti_traslados}}</td>
 																			<td class="td_roboto">
-																				<h6 *ngIf="rowCotMop.coti_credito_otorga == false" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_cr';font-size: 13px;text-align: center;color: #353535;">{{ 'no' | translate }}</h6>
+																				<h6 *ngIf="rowCotMop.coti_credito_otorga == false" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_cr';font-size: 13px;text-align: center;color: #353535;">No</h6>
 																				<h6 *ngIf="rowCotMop.coti_credito_otorga == true" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_cr';font-size: 13px;text-align: center;color: #353535;">{{'yes' | translate}}{{" "+rowCotMop.coti_credito_time}}</h6>
 																			</td>
 																			<td class="td_roboto">{{rowCotMop.coti_garantia}}</td>
@@ -650,7 +650,7 @@
 																<table id="tableCotizacionAdicionales{{inside.modal_cotizacion}}" class="display nowrap mdl-data-table white centered" style="width:max-content!important;margin:0!important;">
 																	<thead>
 																		<tr>
-																			<th class="th_bold">{{ 'key' | translate }}</th>
+																			<th class="th_bold">clave</th>
 																			<th class="th_bold">valor</th>
 																		</tr>
 																	</thead>
@@ -675,7 +675,7 @@
 																			<strong>caracter&iacute;sticas</strong></h6>
 																		<h6 class="data_request" *ngIf="requi_caracteristicas_other != ''">{{requi_caracteristicas_other}} <strong>caracter&iacute;sticas adicionales</strong></h6>
 																		<h6 class="data_request">{{requi_cantidad_autorizada}} <strong><i class="fas fa-sort-numeric-down-alt"></i> cantidad autorizada</strong></h6>
-																		<h6 class="data_request">{{requi_unidad_medida_name}} <strong><i class="fas fa-balance-scale-right"></i>{{ 'uni_med' | translate }}</strong></h6>
+																		<h6 class="data_request">{{requi_unidad_medida_name}} <strong><i class="fas fa-balance-scale-right"></i> unidad de medida</strong></h6>
 																		<h6 class="data_request">{{requi_marca}} <strong>marca sugerida</strong></h6>
 																	</div>
 																</div>
@@ -701,11 +701,11 @@
 														<thead>
 															<tr>
 																<th>tipo de requisici&oacute;n</th>
-																<th class="concepto">{{ 'concept' | translate }}</th>
+																<th class="concepto">concepto</th>
 																<th class="ultimo"><i class="fa-solid fa-list-check"></i> caracter&iacute;sticas</th>
 																<th><i class="fas fa-sort-numeric-down-alt"></i> cantidad</th>
 																<th><i class="fas fa-sort-numeric-down-alt"></i> cantidad autorizada</th>
-																<th><i class="fas fa-balance-scale-right"></i>{{ 'uni_med' | translate }}</th>
+																<th><i class="fas fa-balance-scale-right"></i> unidad de medida</th>
 																<th>marca sugerida</th>
 																<th class="ultimo"><i class="fa-solid fa-file"></i> {{'doc_an' | translate}}</th>
 																<th class="ultimo"></th>
@@ -735,7 +735,7 @@
 																</td>
 		
 																<td *ngIf="reqrow.char_requi_autorizacion == 'N'">---</td>
-																<td *ngIf="reqrow.char_requi_autorizacion == 'D'">{{ 'no' | translate }}</td>
+																<td *ngIf="reqrow.char_requi_autorizacion == 'D'">No</td>
 																<td *ngIf="reqrow.char_requi_autorizacion == 'A'">{{'yes' | translate}}</td>
 		
 																<td *ngIf="reqrow.char_requi_autorizacion == 'A' && reqrow.bool_requi_autorizacion == true && reqrow.cotizacion_rows == true">
@@ -776,7 +776,7 @@
 								<thead>
 									<tr>
 										<th class="ultimo"></th>
-										<th>{{ 'folio' | translate }}</th>
+										<th>folio</th>
 										<th>{{'fecha_reg' | translate}}</th>
 										<th>requisici&oacute;n</th>
 										<th>{{'aplicante' | translate}}</th>

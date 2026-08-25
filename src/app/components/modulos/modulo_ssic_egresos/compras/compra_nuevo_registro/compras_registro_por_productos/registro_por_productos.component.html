@@ -271,7 +271,7 @@
                                             <div class="col-12 input-group">
                                               <label class="activeInput">Vincular a proveedor</label>
                                               <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: left;width: 100%!important;">
-                                                <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                                                <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                                                 <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" [checked]="lgProd.prov_relacionado_registrar"
                                                   (click)="prov_relacionado_registrar($event.target,lgProd.listado);">
                                                 <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
@@ -280,7 +280,7 @@
                                             <div class="col-12 input-group">
                                               <label class="activeInput">Cuenta con clave alterna</label>
                                               <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: left;width: 100%!important;">
-                                                <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                                                <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                                                 <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" [checked]="lgProd.prov_relacionado_tiene_clave"
                                                   (click)="decideHabilitaClave($event.target,lgProd.listado);">
                                                 <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
@@ -442,7 +442,7 @@
                                 </a>
                                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropImpRetenciones" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                                   <div class="col-12 input-group">
-                                    <label for="imp_retenciones_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+                                    <label for="imp_retenciones_otras_fechas" class="activeInput">Periodo de fechas</label>
                                     <p-datepicker id="imp_retenciones_otras_fechas" name="imp_retenciones_otras_fechas" [(ngModel)]="rangoPeriodoImpRetenciones" appendTo="body" dateFormat="dd/mm/yy"
                                       placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_impuestos_catalogo_retenciones('otras_fechas')" />
                                   </div>
@@ -581,7 +581,7 @@
                                 </a>
                                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropImpTras" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                                   <div class="col-12 input-group">
-                                    <label for="imp_tras_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+                                    <label for="imp_tras_otras_fechas" class="activeInput">Periodo de fechas</label>
                                     <p-datepicker id="imp_tras_otras_fechas" name="imp_tras_otras_fechas" [(ngModel)]="rangoPeriodoImpTraslados" appendTo="body" dateFormat="dd/mm/yy"
                                       placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_impuestos_catalogo_traslados('otras_fechas')" />
                                   </div>
@@ -1352,7 +1352,7 @@
                                         </a>
                                         <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropActRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                                           <div class="col-12 input-group">
-                                            <label for="act_cbuy_cfdi_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+                                            <label for="act_cbuy_cfdi_otras_fechas" class="activeInput">Periodo de fechas</label>
                                             <p-datepicker id="act_cbuy_cfdi_otras_fechas" name="act_cbuy_cfdi_otras_fechas" [(ngModel)]="rangoPeriodoFijosActivos" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range"
                                               (onSelect)="ver_activos_fijos_true('otras_fechas');" />
                                           </div>
@@ -1471,7 +1471,7 @@
                                         </a>
                                         <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropActfidRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                                           <div class="col-12 input-group">
-                                            <label for="act_dif_cbuy_cfdi_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+                                            <label for="act_dif_cbuy_cfdi_otras_fechas" class="activeInput">Periodo de fechas</label>
                                             <p-datepicker id="act_dif_cbuy_cfdi_otras_fechas" name="act_dif_cbuy_cfdi_otras_fechas" [(ngModel)]="rangoPeriodoDiferidosActivos" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range"
                                               (onSelect)="ver_activos_intang_true('otras_fechas');" />
                                           </div>

@@ -188,7 +188,7 @@
           <div class="col-12 row" style="padding:0!important;">
             <div class="col-12 explain"><h6 class="title">DATOS GENERALES</h6></div>
             <div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-              <label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">{{ 'comercial_name' | translate }}</label>
+              <label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">Nombre comercial</label>
               <input class="validate" name="txtNomComercialPF" type="text" (keyup)="keyupComercialName($event.target);" id="txtnomCom_regPF">
             </div>
             <div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
@@ -201,7 +201,7 @@
                 <label for="txtcurpPF_reg" class="activeInput">CURP</label>
                 <input class="validate" name="txtcurpPF" type="text" (keyup)="keyupCurp($event.target);" id="txtcurpPF_reg">
               } @else {
-                <label for="selPaisExtPF_reg" class="activeInput" id="lblselPaisExtPF_reg"><span class="obligatorio">{{ 'country' | translate }}</span></label>
+                <label for="selPaisExtPF_reg" class="activeInput" id="lblselPaisExtPF_reg"><span class="obligatorio">País</span></label>
                 <select id="selPaisExtPF_reg" class="browser-default" name="paisPF" (change)="changePais($event.target);">
                   <option value="" disabled selected>{{'opt_select' | translate}}</option>
                   <option *ngFor="let ltpais of lista_paises" value="{{ltpais.token_pais}}">{{ltpais.pais}}</option>

@@ -55,7 +55,7 @@
                             class="fas fa-user-lock"></i></th>
                         <th>Apellido Paterno</th>
                         <th>Apellido Materno</th>
-                        <th>{{ 'personal_name' | translate }}</th>
+                        <th>Nombre(s)</th>
                         <th>{{'email' | translate}}</th>
                       </tr>
                     </ng-template>
@@ -132,7 +132,7 @@
                               </ng-template>
                               <ng-template #header>
                       <tr>
-                        <th>{{ 'folio' | translate }}</th>
+                        <th>folio</th>
                         <th>{{'fecha_reg' | translate}}</th>
                         <th>m&oacute;dulo</th>
                         <th>{{'perm' | translate}}</th>
@@ -213,7 +213,7 @@
               (keyup)="creaMaternoUsuario($event.target);">
           </div>
           <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
-            <label for="tipo_origen" class="activeInput">{{ 'personal_name' | translate }}</label>
+            <label for="tipo_origen" class="activeInput">Nombre(s)</label>
             <input id="user_nombres" class="validate" type="text" name="user_nombres"
               (keyup)="creaNombresUsuario($event.target);">
           </div>

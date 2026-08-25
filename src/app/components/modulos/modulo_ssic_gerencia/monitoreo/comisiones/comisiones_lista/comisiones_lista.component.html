@@ -206,7 +206,7 @@
                                   <th class="ultimo"></th>
                                   <th class="ultimo"></th>
                                   <th class="ultimo"></th>
-                                  <th>{{ 'folio' | translate }}</th>
+                                  <th>folio</th>
                                   <th>{{'proy' | translate}}</th>
                                   <th>{{'employ' | translate}}</th>
                                   <th>{{'observ' | translate}}</th>
@@ -320,7 +320,9 @@
                       <!--<div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 radio" style="display: flex;flex-wrap: wrap;justify-content: center;align-content: center;margin-top: 10px;">
                         <p style="color: #353535;font-size: small;height: 15px;line-height: 20px;">{{'comi_recibe_dinero' | translate}}</p>
                         <div class="switch">
-                          <label>{{ 'no' | translate }}<input type="checkbox" id="comi_recibe_dinero" (click)="changeRecibeDineroComision($event.target);">
+                          <label>
+                            No
+                            <input type="checkbox" id="comi_recibe_dinero" (click)="changeRecibeDineroComision($event.target);">
                             <span class="lever"></span>
                             {{'yes' | translate}}
                           </label>
@@ -334,7 +336,7 @@
                           style="font-size: smaller!important;width: 100%!important;">{{'comi_recibe_dinero' |
                           translate}}</label>
                         <label class="form-check-label" for="flexSwitchCheckReverse"
-                          style="font-size: smaller!important;">{{ 'no' | translate }}</label>
+                          style="font-size: smaller!important;">No</label>
                         <input class="form-check-input" type="checkbox" name="radioUploadEvid"
                           (click)="changeRecibeDineroComision($event.target);" id="comi_recibe_dinero">
                         <label class="form-check-label" for="flexSwitchCheckReverse"
@@ -380,7 +382,9 @@
                           <p style="color: #353535;font-size: small;height: 15px;line-height: 20px;">
                             {{'comi_valida_vhum' | translate}}</p>
                           <div class="switch">
-                            <label>{{ 'no' | translate }}<input id="comi_califica_vhum" type="checkbox" (click)="califica_vhum($event.target);" />
+                            <label>
+                              No
+                              <input id="comi_califica_vhum" type="checkbox" (click)="califica_vhum($event.target);" />
                               <span class="lever"></span>
                               {{'yes' | translate}}
                             </label>
@@ -510,7 +514,9 @@
                         <p style="color: #353535;font-size: small;height: 15px;line-height: 20px;">
                           {{'comi_recibe_dinero' | translate}}</p>
                         <div class="switch">
-                          <label>{{ 'no' | translate }}<input type="checkbox" id="comi_recibe_dinero" [checked]="comi_recibe_dinero == true"
+                          <label>
+                            No
+                            <input type="checkbox" id="comi_recibe_dinero" [checked]="comi_recibe_dinero == true"
                               (click)="keyupComisionUpdate_recibeDinero($event.target);">
                             <span class="lever"></span>
                             {{'yes' | translate}}
@@ -549,7 +555,9 @@
                         <p style="color: #353535;font-size: small;height: 15px;line-height: 20px;">{{'comi_valida_vhum'
                           | translate}}</p>
                         <div class="switch">
-                          <label>{{ 'no' | translate }}<input id="comi_califica_vhum" type="checkbox" [checked]="comi_califica_vhum == true"
+                          <label>
+                            No
+                            <input id="comi_califica_vhum" type="checkbox" [checked]="comi_califica_vhum == true"
                               (click)="keyupComisionUpdate_califica_vhum($event.target);" />
                             <span class="lever"></span>
                             {{'yes' | translate}}

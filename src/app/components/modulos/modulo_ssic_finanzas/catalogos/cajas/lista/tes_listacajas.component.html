@@ -49,7 +49,7 @@
                   </a>
                   <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropCajaRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                     <div class="col-12 input-group">
-                      <label for="caja_list_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
+                      <label for="caja_list_otras_fechas" class="activeInput">Periodo de fechas</label>
                       <p-datepicker id="caja_list_otras_fechas" name="caja_list_otras_fechas" [(ngModel)]="rangoPeriodoCajasRegistradas" appendTo="body" dateFormat="dd/mm/yy" 
                         placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="listadoCajas('otras_fechas');" />
                     </div>
@@ -158,7 +158,7 @@
       </div>
 
       <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
-        <label class="activeInput">{{ 'mon_name' | translate }}</label>
+        <label class="activeInput">Moneda</label>
         <p-select [options]="catalogoMonedasApi" id="selectedMonedaCode" formControlName="moneda" optionValue="code"
           optionLabel="_filtro_busqueda" [filter]="true" filterBy="_filtro_busqueda" [showClear]="true"
           [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="validaMonedaCaja($event.value);">
@@ -188,12 +188,12 @@
         <div class="col-12 form-check radio_check">
           <input class="form-check-input" type="checkbox" name="flexRadioDefault" value="egresos"
             [checked]="det.serv_egresos" (click)="validaAreaServicioEgresos($event.target);">
-          <label class="form-check-label" for="flexRadioDefault1">{{ 'ssic_menu_egr' | translate }}</label>
+          <label class="form-check-label" for="flexRadioDefault1">Egresos</label>
         </div>
         <div class="col-12 form-check radio_check">
           <input class="form-check-input" type="checkbox" name="flexRadioDefault" value="ingresos"
             [checked]="det.serv_ingresos" (click)="validaAreaServicioIngresos($event.target);">
-          <label class="form-check-label" for="flexRadioDefault1">{{ 'ssic_menu_ing' | translate }}</label>
+          <label class="form-check-label" for="flexRadioDefault1">Ingresos</label>
         </div>
         <div class="col-12 form-check radio_check">
           <input class="form-check-input" type="checkbox" name="flexRadioDefault" value="propias"

@@ -323,7 +323,7 @@
                     <h6 class="title">¿Es entrega final al cliente?</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-                    <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
+                    <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
                     <input class="form-check-input" type="checkbox" (click)="estableceDestinoComoEntregaFinal(transporte);">
                     <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                   </div>
@@ -359,7 +359,7 @@
                   @for (cporte of transporte.dataCFDIComplemento_carta_porte_obj; track $index) {
                     <!--Version-->
                     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain" style="margin: 0!important;">
-                      <h6 class="title">{{ 'version' | translate }}</h6>
+                      <h6 class="title">Version</h6>
                       <h6 class="content">{{ cporte.Version }}</h6>
                     </div>
                     <!--IdCCP-->

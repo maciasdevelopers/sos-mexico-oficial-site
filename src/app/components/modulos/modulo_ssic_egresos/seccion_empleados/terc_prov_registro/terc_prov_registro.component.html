@@ -193,7 +193,7 @@
           <div class="col-12 explain"><h6 class="title">DATOS GENERALES</h6></div>
           
           <div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-            <label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">{{ 'comercial_name' | translate }}</label>
+            <label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">Nombre comercial</label>
             <input class="validate" name="txtNomComercialPF" type="text" (keyup)="keyupComercialName($event.target);" id="txtnomCom_regPF">
           </div>
           <div *ngIf="vClasificacionProv == 'nacional'" class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
@@ -201,7 +201,7 @@
             <input class="validate" name="txtcurpPF" type="text" (keyup)="keyupCurp($event.target);" id="txtcurpPF_reg">
           </div>
           <div *ngIf="vClasificacionProv == 'extranjero'" class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-            <label for="selPaisExtPF_reg" class="active activeSelect" id="lblselPaisExtPF_reg"><h6 class="errorLabel">*</h6>{{ 'country' | translate }}</label>
+            <label for="selPaisExtPF_reg" class="active activeSelect" id="lblselPaisExtPF_reg"><h6 class="errorLabel">*</h6>País</label>
             <select id="selPaisExtPF_reg" class="browser-default" name="paisPF" (change)="changePais($event.target);">
               <option value="" disabled selected>{{'opt_select' | translate}}</option>
               <option *ngFor="let ltpais of arraYpais" value="{{ltpais.token_pais}}">{{ltpais.pais}}</option>
@@ -234,7 +234,7 @@
           <div class="col-12 explain"><h6 class="title">DIRECCIONES (UBICACI&Oacute;N)</h6></div>
   
           <div *ngIf="vClasificacionProv != '' && vClasificacionProv == 'extranjero'" class="col-12 row">
-            <label class="activeInput"><span class="obligatorio">{{ 'dir_complete' | translate }}</span></label>
+            <label class="activeInput"><span class="obligatorio">Direcci&oacute;n completa</span></label>
             <textarea class="validate" name="txtCodPostalSucExt" (keyup)="keyupUbicaciontxtCodPostalExt($event.target);" id="txtCodPostalUbicacionExt" minlength="5" style="max-height: 80px!important;"></textarea>
           </div>
   
