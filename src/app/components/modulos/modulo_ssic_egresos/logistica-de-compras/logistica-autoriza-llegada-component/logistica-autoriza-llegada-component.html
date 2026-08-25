@@ -7,11 +7,11 @@
     <p-divider [attr.style]="'margin-top: 15px!important; margin-bottom: 5px!important;'" />
     <div class="col-12 row">
       <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
-        <h6 class="title">Fecha de salida</h6>
+        <h6 class="title">{{ 'departure_date' | translate }}</h6>
         <h6 class="content">{{vUnidad.unidad_fecha_salida}}</h6>
       </div>
       <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
-        <h6 class="title">Fecha tentativa de arribo final</h6>
+        <h6 class="title">{{ 'tentative_final_arrival_date' | translate }}</h6>
         <h6 class="content">{{vUnidad.unidad_fecha_tentativa_arribo}}</h6>
       </div>      
       <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
@@ -25,7 +25,7 @@
       
       <p-divider [attr.style]="'margin-top: 15px!important; margin-bottom: 5px!important;'" />
       <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
-        <h6 class="title">Medio de transporte</h6>
+        <h6 class="title">{{ 'med_trans' | translate }}</h6>
         <h6 class="content">{{vUnidad.tipo_transporte_extend}}</h6>
       </div>
       <div class="col-12 col-sm-12 col-md-3 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
@@ -40,26 +40,26 @@
       <p-divider [attr.style]="'margin-top: 15px!important; margin-bottom: 5px!important;'" />
       @if (vUnidad.tipo_transporte === 'terrestre') {
         <div class="col-12 col-md-4 explain explain_column" style="margin: 0!important;">
-          <h6 class="title">Placas del Camion / Tractor</h6>
+          <h6 class="title">{{ 'truck_tractor_plates' | translate }}</h6>
           <h6 class="content">{{vUnidad.identificador_principal}}</h6>
         </div>
         <div class="col-12 col-md-4 explain explain_column" style="margin: 0!important;">
-          <h6 class="title">Placas del Remolque / Caja</h6>
+          <h6 class="title">{{ 'trailer_box_plates' | translate }}</h6>
           <h6 class="content">{{vUnidad.identificador_secundario}}</h6>
         </div>
         <div class="col-12 col-md-4 explain explain_column" style="margin: 0!important;">
-          <h6 class="title">Permiso SCT / SICT</h6>
+          <h6 class="title">{{ 'sct_sict_permit' | translate }}</h6>
           <h6 class="content">{{vUnidad.permiso_autorizacion}}</h6>
         </div>
       }
   
       @if (vUnidad.tipo_transporte === 'maritimo') {
         <div class="col-12 col-md-6 explain explain_column" style="margin: 0!important;">
-          <h6 class="title">No. Contenedor (Container No.)</h6>
+          <h6 class="title">{{ 'container_no' | translate }}</h6>
           <h6 class="content">{{vUnidad.identificador_principal}}</h6>
         </div>
         <div class="col-12 col-md-6 explain explain_column" style="margin: 0!important;">
-          <h6 class="title">Booking Number / Reserva</h6>
+          <h6 class="title">{{ 'booking_number_res' | translate }}</h6>
           <h6 class="content">{{vUnidad.identificador_secundario}}</h6>
         </div>
       }
@@ -85,7 +85,7 @@
       </div>
   
       <!--<div class="col-12 col-md-6 explain explain_column" style="margin: 0!important;">
-        <h6 class="title">XML Carta Porte / Traslado</h6>
+        <h6 class="title">{{ 'xml_bill_of_lading' | translate }}</h6>
         <input class="form-control" id="facturaTrasladoXML" name="facturaTrasladoXML" type="file" accept=".xml" style="padding: 0;line-height: 30px;width: 100%!important;"
           (change)="subirXmlTransporte($event,$event.target,transporte)">
       </div>
@@ -238,23 +238,22 @@
 
 <!--<div class="alert alert-info col-12 mb-3 shadow-sm rounded-3">
   <div class="fw-bold mb-1">
-    <i class="fa-solid fa-circle-info"></i> Resumen del Tramo Anterior (Historial de Ubicaciones):
-  </div>
+    <i class="fa-solid fa-circle-info"></i>{{ 'prev_leg_summary' | translate }}</div>
   <div class="row">
     @for (hito of listado_unidades; track $index) {
       <div class="col-12 row styleMeasures" style="font-size: 0.85rem;" [ngClass]="!hito.registro_activo ? 'disabledView' : ''">
         <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
-          <h6 class="title">Etapa del Traslado</h6>
+          <h6 class="title">{{ 'transfer_stage' | translate }}</h6>
           <h6 class="content">{{hito.etapa_anterior}}</h6>
         </div>
   
         <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
-          <h6 class="title">Fecha de salida</h6>
+          <h6 class="title">{{ 'departure_date' | translate }}</h6>
           <h6 class="content">{{hito.fecha_real_salida}}</h6>
         </div>
   
         <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
-          <h6 class="title">Fecha tentativa de arribo final</h6>
+          <h6 class="title">{{ 'tentative_final_arrival_date' | translate }}</h6>
           <h6 class="content">{{hito.fecha_tentativa_arribo}}</h6>
         </div>
   
@@ -274,7 +273,7 @@
         </div>
 
         <div class="col-12 explain">
-          <h6 class="title">Unidades / Medios de Transporte Despachados:</h6>
+          <h6 class="title">{{ 'dispatched_units_transport' | translate }}</h6>
         </div>
         <div class="col-12">
           @for (transporte of hito.unidades_anteriores; track $index; let idx = $index) {
@@ -284,7 +283,7 @@
                 <div class="inside">
                   <div class="col-12 row">
                     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
-                      <h6 class="title">Medio de transporte</h6>
+                      <h6 class="title">{{ 'med_trans' | translate }}</h6>
                       <h6 class="content">{{transporte.tipo_transporte_extend}}</h6>
                     </div>
                     <div class="col-12 col-sm-12 col-md-3 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
@@ -299,26 +298,26 @@
                     <p-divider [attr.style]="'margin-top: 15px!important; margin-bottom: 5px!important;'" />
                     @if (transporte.tipo_transporte === 'terrestre') {
                       <div class="col-12 col-md-4 explain explain_column" style="margin: 0!important;">
-                        <h6 class="title">Placas del Camion / Tractor</h6>
+                        <h6 class="title">{{ 'truck_tractor_plates' | translate }}</h6>
                         <h6 class="content">{{transporte.identificador_principal}}</h6>
                       </div>
                       <div class="col-12 col-md-4 explain explain_column" style="margin: 0!important;">
-                        <h6 class="title">Placas del Remolque / Caja</h6>
+                        <h6 class="title">{{ 'trailer_box_plates' | translate }}</h6>
                         <h6 class="content">{{transporte.identificador_secundario}}</h6>
                       </div>
                       <div class="col-12 col-md-4 explain explain_column" style="margin: 0!important;">
-                        <h6 class="title">Permiso SCT / SICT</h6>
+                        <h6 class="title">{{ 'sct_sict_permit' | translate }}</h6>
                         <h6 class="content">{{transporte.permiso_autorizacion}}</h6>
                       </div>
                     }
           
                     @if (transporte.tipo_transporte === 'maritimo') {
                       <div class="col-12 col-md-6 explain explain_column" style="margin: 0!important;">
-                        <h6 class="title">No. Contenedor (Container No.)</h6>
+                        <h6 class="title">{{ 'container_no' | translate }}</h6>
                         <h6 class="content">{{transporte.identificador_principal}}</h6>
                       </div>
                       <div class="col-12 col-md-6 explain explain_column" style="margin: 0!important;">
-                        <h6 class="title">Booking Number / Reserva</h6>
+                        <h6 class="title">{{ 'booking_number_res' | translate }}</h6>
                         <h6 class="content">{{transporte.identificador_secundario}}</h6>
                       </div>
                     }
@@ -344,7 +343,7 @@
                     </div>
           
                     <!-_-<div class="col-12 col-md-6 explain explain_column" style="margin: 0!important;">
-                      <h6 class="title">XML Carta Porte / Traslado</h6>
+                      <h6 class="title">{{ 'xml_bill_of_lading' | translate }}</h6>
                       <input class="form-control" id="facturaTrasladoXML" name="facturaTrasladoXML" type="file" accept=".xml" style="padding: 0;line-height: 30px;width: 100%!important;"
                         (change)="subirXmlTransporte($event,$event.target,transporte)">
                     </div>

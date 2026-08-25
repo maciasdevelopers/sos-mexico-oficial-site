@@ -1,7 +1,7 @@
 <div class="col-12 row">
   @for (cancd of desglose_solicitud_cancelacion; track $index) {
     <div class="col-12 explain">
-      <h6 class="title">folio</h6>
+      <h6 class="title">{{ 'folio' | translate }}</h6>
       <h6 class="content">{{cancd.cancel_soli_folio}}</h6>
     </div>
     <div class="col-12 explain">
@@ -24,7 +24,7 @@
 
   @for (mov_cp of desgloseSoliCancelacionMCP; track $index) {
     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
-      <h6 class="title">folio</h6>
+      <h6 class="title">{{ 'folio' | translate }}</h6>
       <h6 class="content">{{mov_cp.movimiento_cp_folio}}</h6>
     </div>
 

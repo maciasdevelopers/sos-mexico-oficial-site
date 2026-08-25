@@ -28,7 +28,7 @@
                 </a>
                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropOPCancelaciones" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                   <div class="col-12 input-group">
-                    <label for="eegr_cancelaciones_otras_fechas" class="activeInput">Periodo de fechas</label>
+                    <label for="eegr_cancelaciones_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                     <p-datepicker id="eegr_cancelaciones_otras_fechas" name="eegr_cancelaciones_otras_fechas" [(ngModel)]="rangoPeriodoCancelSoli" appendTo="body" dateFormat="dd/mm/yy"
                       placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_solicitudes_cancelacion('otras_fechas')" />
                   </div>
@@ -96,7 +96,7 @@
 <!--<p-dialog header="Solicitud de cancelaci&oacute;n de nómina (Especie)" [(visible)]="windowSoliCancelacionNominaESPInfo" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (cancd of desglose_solicitud_cancelacion; track $index) {
     <div class="col-12 explain">
-      <h6 class="title">folio</h6>
+      <h6 class="title">{{ 'folio' | translate }}</h6>
       <h6 class="content">{{cancd.cancel_soli_folio}}</h6>
     </div>
     <div class="col-12 explain">

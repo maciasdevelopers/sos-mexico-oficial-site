@@ -45,7 +45,7 @@
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropEstabRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="estab_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <label for="estab_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                           <p-datepicker id="estab_otras_fechas" name="estab_otras_fechas" [(ngModel)]="rangoPeriodoEstablecimientosTRUE" appendTo="body" dateFormat="dd/mm/yy" 
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verEstablecimientos('otras_fechas');" />
                         </div>
@@ -175,7 +175,7 @@
                 </div>
                 <div
                   class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-                  <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                  <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
                   <input class="form-check-input" type="checkbox" [checked]="deE.aplica_almacen"
                     (click)="functionAplicaAlmacen($event.target,deE.token_establecimiento);">
                   <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>

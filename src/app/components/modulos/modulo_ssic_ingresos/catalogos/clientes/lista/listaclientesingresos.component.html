@@ -55,7 +55,7 @@
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropClientGralRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="client_gral_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <label for="client_gral_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                           <p-datepicker id="client_gral_otras_fechas" name="client_gral_otras_fechas" [(ngModel)]="rangoPeriodoClientesGeneral" appendTo="body" dateFormat="dd/mm/yy" 
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verCatGeneralClientes('otras_fechas');" />
                         </div>
@@ -154,7 +154,7 @@
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropClientMXRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="mx_client_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <label for="mx_client_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                           <p-datepicker id="mx_client_otras_fechas" name="mx_client_otras_fechas" [(ngModel)]="rangoPeriodoClientesMX" appendTo="body" dateFormat="dd/mm/yy" 
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verMXClientes('otras_fechas');" />
                         </div>
@@ -249,7 +249,7 @@
                       </a>
                       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropClientEXTRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                         <div class="col-12 input-group">
-                          <label for="ext_client_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <label for="ext_client_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                           <p-datepicker id="ext_client_otras_fechas" name="ext_client_otras_fechas" [(ngModel)]="rangoPeriodoClientesEXT" appendTo="body" dateFormat="dd/mm/yy" 
                             placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verEXTClientes('otras_fechas');" />
                         </div>
@@ -447,7 +447,7 @@
                           <h6 class="title">Utiliza informaci&oacute;n de contacto</h6>
                         </div>
                         <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-                          <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                          <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
                           <input class="form-check-input" type="checkbox"
                             [checked]="clientRow.tiene_contacto_registrado == true"
                             (click)="decideocupaContacto($event.target);">
@@ -465,7 +465,7 @@
                                     <tr>
                                       <th>Apellido Paterno</th>
                                       <th>Apellido Materno</th>
-                                      <th>Nombre(s)</th>
+                                      <th>{{ 'personal_name' | translate }}</th>
                                       <th>&Aacute;rea</th>
                                       <th>Cargo</th>
                                       <th class="ultimo"></th>
@@ -961,7 +961,7 @@
                           <h6 class="title">¿Tiene una l&iacute;nea de cr&eacute;dito activa?</h6>
                         </div>
                         <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-                          <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                          <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
                           <input class="form-check-input" type="checkbox" [checked]="clientRow.tieneCreditoAsignado == true" (click)="aceptaCreditoClient($event.target);">
                           <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                         </div>
@@ -970,7 +970,7 @@
                             <table class="centered white">
                               <thead>
                                 <tr>
-                                  <th>Moneda</th>
+                                  <th>{{ 'mon_name' | translate }}</th>
                                   <th>L&iacute;mite de credito</th>
                                   <th>D&iacute;as de pago</th>
                                   <th>Comienzo del computo de d&iacute;as de cr&eacute;dito</th>
@@ -1045,7 +1045,7 @@
                             <h6 class="title">¿Cuenta con forma de cobro preferencial?</h6>
                           </div>
                           <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-                            <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                            <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
                             <input class="form-check-input" type="checkbox" [checked]="clientRow.forma_cobro_pref_tiene == true"
                               (click)="tieneFormaCobroClient($event.target);">
                             <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
@@ -1281,7 +1281,7 @@
                           <th>Folio</th>
                           <th>pais</th>
                           <th>rfc / idTax</th>
-                          <th>Cliente</th>
+                          <th>{{ 'kliente' | translate }}</th>
                           <th class="ultimo"></th>
                           <th class="ultimo"></th>
                         </tr>

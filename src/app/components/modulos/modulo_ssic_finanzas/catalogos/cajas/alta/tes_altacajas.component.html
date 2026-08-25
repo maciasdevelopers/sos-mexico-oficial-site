@@ -23,7 +23,7 @@
 		</div>
 
 		<div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
-			<label class="activeInput">Moneda</label>
+			<label class="activeInput">{{ 'mon_name' | translate }}</label>
 			<p-select [options]="catalogoMonedasApi" id="selectedMonedaCode" optionLabel="_filtro_busqueda" [filter]="true" filterBy="_filtro_busqueda" 
         [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="validaMonedaCaja($event.value);">
         <ng-template #selectedItem let-selectedOption>
@@ -44,11 +44,11 @@
 			<div class="col-12 explain"><h6 class="title">&Aacute;rea de servicio</h6></div>
 			<div class="col-12 form-check radio_check">
 				<input class="form-check-input" type="checkbox" name="flexRadioDefault" value="egresos" (click)="validaAreaServicioEgresos($event.target);">
-				<label class="form-check-label" for="flexRadioDefault1">Egresos</label>
+				<label class="form-check-label" for="flexRadioDefault1">{{ 'ssic_menu_egr' | translate }}</label>
 			</div>
 			<div class="col-12 form-check radio_check">
 				<input class="form-check-input" type="checkbox" name="flexRadioDefault" value="ingresos" (click)="validaAreaServicioIngresos($event.target);">
-				<label class="form-check-label" for="flexRadioDefault1">Ingresos</label>
+				<label class="form-check-label" for="flexRadioDefault1">{{ 'ssic_menu_ing' | translate }}</label>
 			</div>
 			<div class="col-12 form-check radio_check">
 				<input class="form-check-input" type="checkbox" name="flexRadioDefault" value="propias" (click)="validaAreaServicioPropias($event.target);">

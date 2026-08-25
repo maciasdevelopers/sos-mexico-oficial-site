@@ -22,7 +22,7 @@
       </a>
       <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropDispNominaTrabajadores" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
         <div class="col-12 input-group">
-          <label for="trabajadores_dispersion_otras_fechas" class="activeInput">Periodo de fechas</label>
+          <label for="trabajadores_dispersion_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
           <p-datepicker id="trabajadores_dispersion_otras_fechas" name="trabajadores_dispersion_otras_fechas" [(ngModel)]="rangoPeriodoDisperOrdTrabajadores" appendTo="body" dateFormat="dd/mm/yy" placeholder="dd/mm/aaaa" selectionMode="range" 
             (onSelect)="lista_catalogo_trabajadores('otras_fechas');" />
         </div>
@@ -102,7 +102,7 @@
     </div>
     }
     <div class="col-12 explain">
-      <h6 class="title">Nombre</h6>
+      <h6 class="title">{{ 'nombre' | translate }}</h6>
       <h6 class="content">{{trab_info.nombre_completo}}</h6>
     </div>
     @if (trab_info.cuenta_contable) {

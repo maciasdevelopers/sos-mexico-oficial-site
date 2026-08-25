@@ -309,7 +309,7 @@
                   </div>
 
                   <div #collapseProjectRecalendar="ngbCollapse" [(ngbCollapse)]="proylist.isProyRecalendarCollapsed" class="card-content desglose_project" style="border-top: 2px solid gray;">
-                    <h6 style="text-transform: initial!important;"><strong>Recalendarizar proyecto</strong></h6>
+                    <h6 style="text-transform: initial!important;"><strong>{{ 'proy_recal' | translate }}</strong></h6>
                     <div class="col-12 form row">
                       <div class="col-12">
                         <label class="activeInput">Fecha de re-calendarizaci&oacute;n</label>
@@ -394,7 +394,7 @@
                               <thead>
                                 <tr>
                                   <th>#</th>
-                                  <th>folio</th>
+                                  <th>{{ 'folio' | translate }}</th>
                                   <th>tarea</th>
                                   <th>inicio</th>
                                   <th>fin</th>
@@ -656,7 +656,7 @@
                                       <thead>
                                         <tr>
                                           <th>#</th>
-                                          <th>folio</th>
+                                          <th>{{ 'folio' | translate }}</th>
                                           <th>informe</th>
                                           <th>{{'f_delete' | translate}}</th>
                                           <th>realiz&oacute;</th>
@@ -835,7 +835,7 @@
                                   </div>
                                   <div #collapseTareaRecal="ngbCollapse" [(ngbCollapse)]="rowtar.isTarRecalCollapsed" class="col-12 row" style="padding: 0!important;">
                                     <div class="col-12" style="padding: 0!important;margin-top: 5px!important;padding-top: 5px!important;border-top: solid 2px;">
-                                      <h6><i class="fa-solid fa-calendar-day"></i>Recalendarizar tarea</h6>
+                                      <h6><i class="fa-solid fa-calendar-day"></i>{{ 'tar_recal' | translate }}</h6>
                                       <div class="col-12">
                                         <h6 class="header-text">Fecha de re-calendarizaci&oacute;n</h6>
                                         <input class="datepicker" name="fechaAltaProd" type="date" [value]="tareasUpdateModelo.fecha_fin_tarea"
@@ -846,7 +846,7 @@
                                       <div id="botonRegProv" class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-4 col-xxl-4">
                                         <a class="btn btnGuardar btnRow bg-blue-600" name="btnAltaProducto2" *ngIf="tareasUpdateModelo.fecha_fin_tarea != rowtar.html_fin_tarea"
                                           style="width: 100%!important;border-radius: 8px!important;" (click)="recalendarizaTarea(proylist.token_proyecto,rowtar.token_tarea);">
-                                          <i class="fa-regular fa-floppy-disk"></i> Guardar cambios</a>
+                                          <i class="fa-regular fa-floppy-disk"></i>{{ 'sav_cam' | translate }}</a>
                                       </div>
                                       <div class="col-12 col-sm-3 col-md-3 col-lg-6 col-xl-4 col-xxl-4"></div>
                               
@@ -1265,7 +1265,7 @@
             <div class="col-12 col-sm-1 col-md-1 col-lg-2 col-xl-2 col-xxl-2"></div>
             <div class="col-12 col-sm-10 col-md-10 col-lg-8 col-xl-8 col-xxl-8 row">
               <div class="col-12">
-                <h6 class="header-text">Nombre de la tarea</h6>
+                <h6 class="header-text">{{ 'tar_name' | translate }}</h6>
                 <input class="validate" name="txtNameTar" type="text" [value]="tareasUpdateModelo.name_tarea"
                   (keyup)="validaDuplicNameTarea($event.target);" id="txtNameDuplicateTar">
               </div>
@@ -1281,7 +1281,7 @@
               </div>
   
               <div class="col-12" style="border-top:1px solid #353553">
-                <h6 class="header-text">Responsables de tarea</h6>
+                <h6 class="header-text">{{ 'tar_managers' | translate }}</h6>
                 <div class="busqueda row">
                   <div class="col-12">
                     <input class="datasearch" style="border-radius: 25px!important;" type="text"
@@ -1301,8 +1301,7 @@
                 <div class="col-12 col-sm-12 col-md-3 col-lg-4 col-xl-4 col-xxl-4"></div>
                 <div id="botonRegProv" class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
                   <a class="btn btnGuardar btnRow bg-blue-600" type="submit" name="btnAltaProducto2"
-                    (click)="duplicaTarea(tareasUpdateModelo.token_proyecto,tareasUpdateModelo.tkn_tarea,tareasUpdateModelo.equipoResponsable);"><i class="fa-regular fa-floppy-disk"></i>
-                    Duplicar tarea</a>
+                    (click)="duplicaTarea(tareasUpdateModelo.token_proyecto,tareasUpdateModelo.tkn_tarea,tareasUpdateModelo.equipoResponsable);"><i class="fa-regular fa-floppy-disk"></i>{{ 'tar_dup' | translate }}</a>
                   <div class="indeterminate" style="background-color: #353553;"></div>
                 </div>
                 <div class="col-12 col-sm-12 col-md-3 col-lg-4 col-xl-4 col-xxl-4"></div>

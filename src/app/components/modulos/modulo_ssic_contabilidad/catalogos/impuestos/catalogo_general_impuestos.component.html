@@ -238,7 +238,7 @@
                               </td>
                               <td>
                                 <div class="form-check form-switch form-check-reverse switch_primario">
-                                  <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                                  <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
                                   <input class="form-check-input selectSwitchProvProd" id="impuesto_exento" name="selectImpProd" type="checkbox" (click)="keyupImpuestoExento($event.target);">
                                   <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                                 </div>
@@ -286,7 +286,7 @@
                               </td>
                               <td>
                                 <div class="form-check form-switch form-check-reverse switch_primario">
-                                  <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                                  <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
                                   <input id="impuesto_decide_desglose" class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" [ngClass]="impuesto_exento ? 'disabled' : ''"
                                     [attr.disabled]="impuesto_exento ? true : null" [attr.aria-disabled]="impuesto_exento ? true : null" (click)="keyupImpuestoDecideDesglose($event.target);">
                                   <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' |
@@ -346,7 +346,7 @@
                               </a>
                               <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropCatImpuestos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                                 <div class="col-12 input-group">
-                                  <label for="cat_impuestos_otras_fechas" class="activeInput">Periodo de fechas</label>
+                                  <label for="cat_impuestos_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                                   <p-datepicker id="cat_impuestos_otras_fechas" name="cat_impuestos_otras_fechas" [(ngModel)]="rangoPeriodoImpuestosCat" appendTo="body" dateFormat="dd/mm/yy"
                                     placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="catalogo_general_impuestos('otras_fechas')" />
                                 </div>
@@ -684,7 +684,7 @@
                                 </td>
                                 <td>
                                   <div class="form-check form-switch form-check-reverse switch_primario">
-                                    <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                                    <label class="form-check-label" for="flexSwitchCheckReverse">{{ 'no' | translate }}</label>
                                     <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" (click)="keyupImpuestoUpdateDecideDesglose($event.target);">
                                     <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
                                   </div>

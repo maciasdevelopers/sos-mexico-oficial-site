@@ -28,7 +28,7 @@
                 </a>
                 <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropOPCancelaciones" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
                   <div class="col-12 input-group">
-                    <label for="pag_cancelaciones_otras_fechas" class="activeInput">Periodo de fechas</label>
+                    <label for="pag_cancelaciones_otras_fechas" class="activeInput">{{ 'date_period' | translate }}</label>
                     <p-datepicker id="pag_cancelaciones_otras_fechas" name="pag_cancelaciones_otras_fechas" [(ngModel)]="rangoPeriodoSoliCancel" appendTo="body" dateFormat="dd/mm/yy"
                       placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_solicitudes_cancelacion('otras_fechas')" />
                   </div>

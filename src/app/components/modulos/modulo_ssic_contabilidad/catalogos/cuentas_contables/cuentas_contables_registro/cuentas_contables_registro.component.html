@@ -74,7 +74,7 @@
         </div>
         
         <div class="input-group col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2">
-          <label for="codigo" class="activeInput">Cuentas bancarias</label>
+          <label for="codigo" class="activeInput">{{ 'menu_bank_accounts' | translate }}</label>
           <p-select id="cuentas_bancarias_id" [options]="cuentas_bancarias_lista" [(ngModel)]="cuenta_contable_cbancaria" name="niveldos_clasificacion" optionLabel="class" 
             [filter]="true" filterBy="class" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="select_cuenta_bancaria($event.value);">
             <ng-template #selectedItem let-opt>
