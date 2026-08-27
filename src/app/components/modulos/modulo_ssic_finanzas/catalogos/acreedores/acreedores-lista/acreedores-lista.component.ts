@@ -73,6 +73,7 @@ export class AcreedoresListaComponent implements OnInit{
   PmAllRegFisArray:any = [];
   public acree_reg_fiscal:string = "";
 
+  public acreedor_desglose_view:boolean = false;
   acreeDetalleData:any = [];
   formAcreedor!: FormGroup;
   public acreeModelo: acreedoresModelo;
@@ -373,6 +374,7 @@ export class AcreedoresListaComponent implements OnInit{
             this.acreeModelo.proveedor_vinculado = row.proveedor_vinculado;
             this.acreeModelo.deudor_vinculado = row.deudor_vinculado;
           });
+          this.acreedor_desglose_view = true;
           if (this.listaRelationsNombres.length === 0) this.listando_personal();
           if (this.AllRegFisArray.length === 0) this.getRegimenesFiscales();
         }

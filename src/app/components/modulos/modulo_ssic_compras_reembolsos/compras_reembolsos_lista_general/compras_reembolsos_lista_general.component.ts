@@ -52,6 +52,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
   expandedRowsReembolsosGeneralReem: { [s: string]: boolean } = {};
   public folio_reembolso_main: string = "";
   public folio_reembolso_solicitud: string = "";
+  public reembolso_solicitud_factura_cfdi: string = "";
   reembolsoPerfilDocumentosAdjuntos: any = [];
   viewModalDocumentosAdjuntos:boolean = false;
   reembolsoPerfilCompraVinculacion: any = [];
@@ -65,6 +66,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
   public eegr_privilegio_elimina: boolean = false;
   public eegr_privilegio_ver_docs: boolean = false;
 
+  reem_soli_compra_by_cfdi_relacionado: any = [];
   reem_soli_compras_vincular: any = [];
   public search_compras_vincular_cfdi: any = [];
   indicadorBuyVinc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
@@ -294,11 +296,30 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     console.log(this.reembolsoPerfilCompraVinculacion);
     this.folio_reembolso_main = lreem.folio_reem;
     this.folio_reembolso_solicitud = lreem.folio_solicitud;
+    this.reembolso_solicitud_factura_cfdi = lreem.factura_cfdi_uuid;
     this.viewModalCompraVinculacion = true;
-    this.ver_solicitudes_cancelacion(lreem,'hoy');
+    this.ver_compra_relacionada_cfdi(lreem);
+    this.ver_compras_para_vincular(lreem,'hoy');
   }
 
-  ver_solicitudes_cancelacion(lreem: any,filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  ver_compra_relacionada_cfdi(lreem: any) {
+    this.reem_serv.list_reembolsos_compra_relacionada_cfdi(lreem.factura_cfdi_uuid).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => {
+        if (response.status === 'success') {
+          this.reem_soli_compra_by_cfdi_relacionado = response.compra_relacionada;
+          this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
+        } else {
+          this.reem_soli_compra_by_cfdi_relacionado = []; // O manejar mensaje de "sin datos"
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar la lista solicitudes de cancelación:', err);
+        this.reem_soli_compra_by_cfdi_relacionado = [];
+      }
+    });
+  }
+
+  ver_compras_para_vincular(lreem: any,filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorBuyVinc = filtro;
     let periodo_inicio = '';
     let periodo_fin = '';
@@ -336,12 +357,12 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
       periodo_inicio, 
       periodo_fin
     ).pipe(takeUntil(this.destruir$)).subscribe({
-      next: (response) => this.procesarRespuestaSoliCan(response),
-      error: (err) => this.manejarErrorSoliCan(err)
+      next: (response) => this.procesarRespuestaBuyVinc(response),
+      error: (err) => this.manejarErrorBuyVinc(err)
     });
   }
 
-  private procesarRespuestaSoliCan(response: any) {
+  private procesarRespuestaBuyVinc(response: any) {
     if (response.status === 'success') {
       this.reem_soli_compras_vincular = response.compras_vincular;
       this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
@@ -350,7 +371,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     }
   }
 
-  private manejarErrorSoliCan(error: any) {
+  private manejarErrorBuyVinc(error: any) {
     console.error('Error al cargar la lista solicitudes de cancelación:', error);
     this.reem_soli_compras_vincular = [];
   }
@@ -378,32 +399,31 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     }).then((result) => {
       if (result.isConfirmed) {
         const empresaToken = this.sessionContext.empresa_data?.empresa_token;
-        this.userServ.user_solicitar_permiso_ver_docs(empresaToken, this.identidad.user_token, "eegr")
-          .pipe(takeUntil(this.destruir$)).subscribe(
-            response => {
-              let translate_response = this.translate.instant(response.message);
-              if (response.status == "success") {
-                setTimeout(function () {
-                  Swal.fire({
-                    position: "top-end",
-                    icon: "success",
-                    title: translate_response,
-                    showConfirmButton: false,
-                    timer: 3000
-                  })
-                }, 1000);
-              }
-              if (response.status == "error") {
+        this.userServ.user_solicitar_permiso_ver_docs(empresaToken, this.identidad.user_token, "eegr").pipe(takeUntil(this.destruir$)).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              setTimeout(function () {
                 Swal.fire({
                   position: "top-end",
-                  icon: "warning",
+                  icon: "success",
                   title: translate_response,
                   showConfirmButton: false,
                   timer: 3000
                 })
-              }
-            }, error => { console.log(error); }
-          );
+              }, 1000);
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position: "top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          }, error => { console.log(error); }
+        );
       }
     })
   }
@@ -470,14 +490,14 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     })
   }
 
-  input_observaciones_c_vincular(event: any, token_compras: any) {
-    const compra = this.reem_soli_compras_vincular.find((buy: any) => buy.token_compras === token_compras);
+  input_observaciones_c_vincular(event: any, compra: any) {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && typeof compra !== 'undefined';
     compra.compra_observaciones = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  vincularReembolsoACompraYPagarAAcreedor(token_reem: any, token_solicitud_reem: any, token_compras: any, observaciones: any) {
+  vincularReembolsoACompraYPagarAAcreedor(token_reem: any, token_solicitud_reem: any, compra: any) {
+    //compra.token_compras,compra.compra_observaciones
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -489,9 +509,9 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
       cancelButtonColor: '#D32F2F',
     }).then((result) => {
       if (result.isConfirmed) {
-        const compra = this.reem_soli_compras_vincular.find((buy: any) => buy.token_compras === token_compras);
+        //const compra = this.reem_soli_compras_vincular.find((buy: any) => buy.token_compras === token_compras);
         //compra.fecha_contabilizacion_html = validacion_xml ? event.value : '';
-        this.reem_serv.reembolso_egr_auth_pagar_a_acreedor(token_reem, token_solicitud_reem, token_compras, compra.fecha_contabilizacion_html, observaciones).pipe(takeUntil(this.destruir$)).subscribe(
+        this.reem_serv.reembolso_egr_auth_pagar_a_acreedor(token_reem, token_solicitud_reem, compra.token_compras, compra.fecha_contabilizacion_html, compra.compra_observaciones).pipe(takeUntil(this.destruir$)).subscribe(
           response => {
             if (response.status == 'success') {
               let translate_response = this.translate.instant(response.message);

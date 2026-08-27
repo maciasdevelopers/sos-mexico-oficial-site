@@ -207,6 +207,10 @@
 <p-dialog header="Vinculación a compras {{folio_reembolso_main}} solicitud {{folio_reembolso_solicitud}}" [(visible)]="viewModalCompraVinculacion" 
   [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (byid of reembolsoPerfilCompraVinculacion; track $index) {
+    <div class="col-12 explain">
+      <h6 class="title">CFDI relacionado</h6>
+      <h6 class="content">{{byid.factura_cfdi_uuid}}</h6>
+    </div>
     <div class="col-12">
       @if (byid.compras_vinculadas.length > 0) {
         <div class="col-12 explain">
@@ -229,15 +233,17 @@
               <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total" /></th>
               <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_comprobante" /></th>
               <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID" /></th>
+              <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">Tipo de cambio&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_cambio" /></th>
             </tr>
           </ng-template>
           <ng-template #body let-buyVinc>
             <tr>
               <td>{{buyVinc.folio_compra}}</td>
               <td>{{buyVinc.proveedor_folio+" "+buyVinc.proveedor_name}}</td>
-              <td>{{buyVinc.cfdi_comprobante_total}}</td>
+              <td class="td_importes">{{buyVinc.cfdi_comprobante_total}}</td>
               <td>{{buyVinc.cfdi_comprobante_tipo_de_comprobante}}</td>
               <td>{{buyVinc.cfdi_complementoUUID}}</td>
+              <td class="td_importes">{{buyVinc.cfdi_comprobante_tipo_de_cambio}}</td>
             </tr>
           </ng-template>
           <ng-template pTemplate="emptymessage">
@@ -269,19 +275,82 @@
           </a>
         </div>
       } @else {
+        <div class="col-12 explain">
+          <h6 class="title">Compra relacionada a esta factura</h6>
+        </div>
+        <p-table #reemBuyGralVincBuy [value]="reem_soli_compra_by_cfdi_relacionado" [globalFilterFields]="search_compras_vincular_cfdi" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
+          <ng-template #caption>
+            <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text" (input)="reemBuyGralVincBuy.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
+            </div>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th pSortableColumn="folio_compra">Folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
+              <th>{{'fecha_cont' | translate}}</th>
+              <th pSortableColumn="proveedor_name">{{'prov' | translate}}&nbsp;<p-sortIcon field="proveedor_name" /></th>
+              <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total" /></th>
+              <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_comprobante" /></th>
+              <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID" /></th>
+              <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">Tipo de cambio&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_cambio" /></th>
+              <th>{{'observ' | translate}}</th>
+              <th class="ultimo"></th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-buyVinc>
+            <tr>
+              <td>{{buyVinc.folio_compra}}</td>
+              <td>{{buyVinc.fecha_contabilizacion}}</td>
+              <td>{{buyVinc.proveedor_folio+" "+buyVinc.proveedor_name}}</td>
+              <td class="td_importes">{{buyVinc.cfdi_comprobante_total}}</td>
+              <td>{{buyVinc.cfdi_comprobante_tipo_de_comprobante}}</td>
+              <td>{{buyVinc.cfdi_complementoUUID}}</td>
+              <td class="td_importes">{{buyVinc.cfdi_comprobante_tipo_de_cambio}}</td>
+              <td>
+                <textarea class="validate" (keyup)="input_observaciones_c_vincular($event.target,buyVinc);"></textarea>
+              </td>
+              <td class="ultimo">
+                <a class="btn btn_extend text-bg-success rounded-3"
+                  [ngClass]="buyVinc.compra_observaciones == '' ? 'disabled' : ''"
+                  [attr.disabled]="buyVinc.compra_observaciones == '' ? true : null"
+                  [attr.aria-disabled]="buyVinc.compra_observaciones == '' ? true : null"
+                  (click)="buyVinc.compra_observaciones != '' && vincularReembolsoACompraYPagarAAcreedor(byid.token_reem,byid.token_solicitud_reem,buyVinc);">
+                  <i class="fa-solid fa-file"></i>&nbsp;Vincular compra
+                </a>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="9" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+        <p-divider />
+        <div class="col-12 explain">
+          <h6 class="title">Cat&aacute;logo general de compras</h6>
+        </div>
         <p-table #reemBuyGralVincBuy [value]="reem_soli_compras_vincular" [globalFilterFields]="search_compras_vincular_cfdi" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
           <ng-template #caption>
             <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion(byid,'hoy');">
+              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid,'hoy');">
                 <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
               </a>
-              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion(byid,'esta_semana');">
+              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid,'esta_semana');">
                 <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
               </a>
-              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion(byid,'este_mes');">
+              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid,'este_mes');">
                 <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
               </a>
-              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion(byid,'mes_anterior');">
+              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid,'mes_anterior');">
                 <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
               </a>
               <a id="menuDropReemGBuyVinc" class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
@@ -291,10 +360,10 @@
                 <div class="col-12 input-group">
                   <label for="reem_gral_vinc_buy_otras_fechas" class="activeInput">Periodo de fechas</label>
                   <p-datepicker id="reem_gral_vinc_buy_otras_fechas" name="reem_gral_vinc_buy_otras_fechas" [(ngModel)]="rangoPeriodoBuyVinc" appendTo="body" dateFormat="dd/mm/yy"
-                    placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_solicitudes_cancelacion(byid,'otras_fechas')" />
+                    placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_compras_para_vincular(byid,'otras_fechas')" />
                 </div>
               </div>
-              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion(byid,'all_partidas');">
+              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid,'all_partidas');">
                 <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
               </a>
               <p-iconfield iconPosition="left" class="ml-auto">
@@ -311,6 +380,7 @@
               <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total" /></th>
               <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_comprobante" /></th>
               <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID" /></th>
+              <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">Tipo de cambio&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_cambio" /></th>
               <th>{{'observ' | translate}}</th>
               <th class="ultimo"></th>
             </tr>
@@ -321,17 +391,18 @@
               <td>{{buyVinc.fecha_contabilizacion}}</td>
               <td>{{buyVinc.proveedor_folio+" "+buyVinc.proveedor_name}}</td>
               <td class="td_importes">{{buyVinc.cfdi_comprobante_total}}</td>
-              <td class="td_importes">{{buyVinc.cfdi_comprobante_tipo_de_comprobante}}</td>
+              <td>{{buyVinc.cfdi_comprobante_tipo_de_comprobante}}</td>
               <td>{{buyVinc.cfdi_complementoUUID}}</td>
+              <td class="td_importes">{{buyVinc.cfdi_comprobante_tipo_de_cambio}}</td>
               <td>
-                <textarea class="validate" (keyup)="input_observaciones_c_vincular($event.target,buyVinc.token_compras);"></textarea>
+                <textarea class="validate" (keyup)="input_observaciones_c_vincular($event.target,buyVinc);"></textarea>
               </td>
               <td class="ultimo">
                 <a class="btn btn_extend text-bg-success rounded-3"
                   [ngClass]="buyVinc.compra_observaciones == '' ? 'disabled' : ''"
                   [attr.disabled]="buyVinc.compra_observaciones == '' ? true : null"
                   [attr.aria-disabled]="buyVinc.compra_observaciones == '' ? true : null"
-                  (click)="buyVinc.compra_observaciones != '' && vincularReembolsoACompraYPagarAAcreedor(byid.token_reem,byid.token_solicitud_reem,buyVinc.token_compras,buyVinc.compra_observaciones);">
+                  (click)="buyVinc.compra_observaciones != '' && vincularReembolsoACompraYPagarAAcreedor(byid.token_reem,byid.token_solicitud_reem,buyVinc);">
                   <i class="fa-solid fa-file"></i>&nbsp;Vincular compra
                 </a>
               </td>
@@ -339,7 +410,7 @@
           </ng-template>
           <ng-template pTemplate="emptymessage">
             <tr>
-              <td colspan="8" class="text-center py-4">
+              <td colspan="9" class="text-center py-4">
                 <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                 <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                   {{'no_rows' | translate}}

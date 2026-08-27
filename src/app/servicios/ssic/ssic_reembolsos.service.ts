@@ -35,6 +35,12 @@ export class SSICReembolsosService {
     .pipe(catchError(this.handlerError));
   }
 
+  list_reembolsos_compra_relacionada_cfdi(factura_cfdi_uuid:string) :Observable<any>{
+    let data = {"factura_cfdi_uuid":factura_cfdi_uuid};
+    return this._http.post(this.url+'egresos_reembolsos_compra_relacionada_uuid',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   list_reembolsos_compras_para_vincular(token_solicitud_reem:any,token_reem:any,filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
     let data = {
       "token_solicitud_reem":token_solicitud_reem,
