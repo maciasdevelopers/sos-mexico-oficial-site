@@ -182,8 +182,17 @@ export class ReembolsosService {
     newFaseDOS: reemNewFaseDosModelo,factura_xml:any,factura_pdf:any,reembolsos_anexos:any) :Observable<any>{
     const formDataReem = new FormData();
     formDataReem.append("token_reembolso_main", token_reembolso_main);
-    formDataReem.append("autorizacion_vh", autorizacion_vh);
-    formDataReem.append("autorizacion_egr", autorizacion_egr);
+
+    //formDataReem.append("autorizacion_vh", autorizacion_vh);
+    if (autorizacion_vh !== null && autorizacion_vh !== undefined) {
+      formDataReem.append("autorizacion_vh", autorizacion_vh);
+    }
+
+    //formDataReem.append("autorizacion_egr", autorizacion_egr);
+    if (autorizacion_egr !== null && autorizacion_egr !== undefined) {
+      formDataReem.append("autorizacion_egr", autorizacion_egr);
+    }
+
     formDataReem.append("tiempo_respuesta_autorizacion", tiempo_respuesta_autorizacion);
     formDataReem.append("reem_fecha", newFaseDOS.reem_fecha);
     formDataReem.append("reem_folio_ticket", newFaseDOS.reem_folio_ticket);
@@ -193,14 +202,16 @@ export class ReembolsosService {
     formDataReem.append("reem_importe_total", newFaseDOS.reem_importe_total);
     formDataReem.append("reem_tipo_cambio", newFaseDOS.reem_tipo_cambio_string);
     formDataReem.append("reem_moneda_nombre", newFaseDOS.reem_moneda_nombre);
-    formDataReem.append("dataCFDI_comprobante", newFaseDOS.dataCFDI_comprobante);
-    formDataReem.append("dataCFDIRelacionados", newFaseDOS.dataCFDIRelacionados);
-    formDataReem.append("dataCFDIEmisor", newFaseDOS.dataCFDIEmisor);
-    formDataReem.append("dataCFDIReceptor", newFaseDOS.dataCFDIReceptor);
-    formDataReem.append("dataCFDI_conceptos", newFaseDOS.dataCFDI_conceptos);
-    formDataReem.append("dataCFDI_impuestos_retenidos_lista", newFaseDOS.dataCFDI_impuestos_retenidos_lista);
-    formDataReem.append("dataCFDI_impuestos_trasladados_lista", newFaseDOS.dataCFDI_impuestos_trasladados_lista);
-    formDataReem.append("dataCFDIComplemento", newFaseDOS.dataCFDIComplemento);
+
+    formDataReem.append("dataCFDI_comprobante", JSON.stringify(newFaseDOS.dataCFDI_comprobante));
+    formDataReem.append("dataCFDIRelacionados", JSON.stringify(newFaseDOS.dataCFDIRelacionados));
+    formDataReem.append("dataCFDIEmisor", JSON.stringify(newFaseDOS.dataCFDIEmisor));
+    formDataReem.append("dataCFDIReceptor", JSON.stringify(newFaseDOS.dataCFDIReceptor));
+    formDataReem.append("dataCFDI_conceptos", JSON.stringify(newFaseDOS.dataCFDI_conceptos));
+    formDataReem.append("dataCFDI_impuestos_retenidos_lista", JSON.stringify(newFaseDOS.dataCFDI_impuestos_retenidos_lista));
+    formDataReem.append("dataCFDI_impuestos_trasladados_lista", JSON.stringify(newFaseDOS.dataCFDI_impuestos_trasladados_lista));
+    formDataReem.append("dataCFDIComplemento", JSON.stringify(newFaseDOS.dataCFDIComplemento));
+
     formDataReem.append("reem_observacion", newFaseDOS.reem_observacion);
 
     formDataReem.append("factura_xml", factura_xml);

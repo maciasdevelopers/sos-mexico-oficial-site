@@ -459,7 +459,9 @@ export class TercReemRegistrarComponent implements OnInit {
   }
 
   revisa_emisor_proveedor_registrado(objeto: any) {
-    let data_prov = this.list_proveedores_general.find((row: any) => row.token_cat_proveedores === this.newFaseDOS.reem_tkn_proveedor && row.rfc_prov.toUpperCase() === this.newFaseDOS.dataCFDI_emisor_Rfc);
+    console.log(this.newFaseDOS.reem_tkn_proveedor);
+    let data_prov = this.list_proveedores_general.find((row: any) => row.token_cat_proveedores === this.newFaseDOS.reem_tkn_proveedor && row.rfc_prov.toUpperCase() === this.newFaseDOS.dataCFDI_emisor_Rfc.toUpperCase());
+    console.log(data_prov)
     this.newFaseDOS.dataCFDI_emisor_Rfc_registrado = typeof data_prov !== 'undefined' ? true : false;
     this.newFaseDOS.dataCFDI_emisor_Token = typeof data_prov !== 'undefined' ? data_prov.token_cat_proveedores : '';
 
