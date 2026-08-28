@@ -45,6 +45,8 @@ import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal
     './deudores-lista.component.css']
 })
 export class DeudoresListaComponent implements OnInit{
+  public deudores_window_registro:boolean = false;
+
   search_deu_filtro:any = [];
   list_deudores_general:any = [];
   indicadorDeudores:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
@@ -58,6 +60,7 @@ export class DeudoresListaComponent implements OnInit{
   indicadorEXTDeudores:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoEXTDeudores: Date[] | undefined;
 
+  public deudores_deleted_view:boolean = false;
   arrayCatdeuDeleted:any = [];
 
   listaRelationsNombres:any = [];
@@ -70,6 +73,7 @@ export class DeudoresListaComponent implements OnInit{
   PmAllRegFisArray:any = [];
   public deu_reg_fiscal:string = "";
 
+  public deudor_desglose_view:boolean = false;
   deudorDetalleData:any = [];
   formDeudor!: FormGroup;
   public deudorModelo: deudoresModelo;
@@ -148,6 +152,10 @@ export class DeudoresListaComponent implements OnInit{
         }
       }
     );
+  }
+
+  verWindowRegistroDeudor(){
+    this.deudores_window_registro = true;
   }
 
   lista_deudores() {
@@ -331,6 +339,7 @@ export class DeudoresListaComponent implements OnInit{
   }
 
   infodeuDetalle(token_cat_deudores:any){
+    this.deudor_desglose_view = true;
     this.deudorServ.verDetalleDeudorGenerales(token_cat_deudores).subscribe(
       response => {
         if (response.status == 'success') {
@@ -646,6 +655,7 @@ export class DeudoresListaComponent implements OnInit{
   }
 
   lista_deudores_eliminados(){
+    this.deudores_deleted_view = true;
     this.deudorServ.deudoresEliminados().subscribe(
       response => {
         if (response.status == 'success') {

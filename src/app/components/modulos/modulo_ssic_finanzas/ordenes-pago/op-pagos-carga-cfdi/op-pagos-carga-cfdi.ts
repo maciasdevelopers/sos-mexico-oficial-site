@@ -612,11 +612,133 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
       const nodo_pagos = raiz_complemento.getNodesByName("pago20:Pagos");//dataCFDIComplemento_pagos_obj
       nodo_pagos.forEach((nPag:any) => {
         let list_totales: any = [];
+        let data_pago: any = [];
         const raiz_pagos: any = nPag.children();
 
-        const nodo_ubicaciones = raiz_pagos.getNodesByName("pago20:Totales");
+        const nodo_totales = raiz_pagos.getNodesByName("pago20:Totales");
+        nodo_totales.forEach((pag_total:any) => {
+          list_totales.push({
+            TotalTrasladosBaseIVA16: pag_total.getAttribute("TotalTrasladosBaseIVA16") || "",
+            TotalTrasladosImpuestoIVA16: pag_total.getAttribute("TotalTrasladosImpuestoIVA16") || "",
+            MontoTotalPagos: pag_total.getAttribute("MontoTotalPagos") || "",
+          });
+        });
+
+        const nodo_pago = raiz_pagos.getNodesByName("pago20:Pago");
+        nodo_pago.forEach((main_pago:any) => {//row_pago
+          const pago_hijos: any = main_pago.children();
+          let docto_relacionado: any = [];
+
+          const nodo_docto_relnado = pago_hijos.getNodesByName("pago20:DoctoRelacionado");
+          nodo_docto_relnado.forEach((doc_rel:any) => {
+            const docto_hijos: any = doc_rel.children();
+            let drListRetenciones: any = []; 
+            let drListTraslados: any = []; 
+
+            const nodo_dr_impuestos = docto_hijos.getNodesByName("pago20:ImpuestosDR");
+            nodo_dr_impuestos.forEach((doc_imp:any) => {
+              const docto_impuestos: any = doc_imp.children();
+              const nodo_dr_retenciones = docto_impuestos.getNodesByName("pago20:RetencionesDR");
+              nodo_dr_retenciones.forEach((doc_reten:any) => {
+                const docto_retencion: any = doc_reten.children();
+                const nodo_retencion_row = docto_retencion.getNodesByName("pago20:RetencionDR");
+                nodo_retencion_row.forEach((reten_row:any) => {
+                  drListRetenciones.push({
+                    BaseDR: reten_row.getAttribute("BaseDR") || "", 
+                    ImpuestoDR: reten_row.getAttribute("ImpuestoDR") || "", 
+                    TipoFactorDR: reten_row.getAttribute("TipoFactorDR") || "", 
+                    TasaOCuotaDR: reten_row.getAttribute("TasaOCuotaDR") || "", 
+                    ImporteDR: reten_row.getAttribute("ImporteDR") || "",
+                  });
+                  
+                });
+              });
+              
+              const nodo_dr_traslados = docto_impuestos.getNodesByName("pago20:TrasladosDR");
+              nodo_dr_traslados.forEach((doc_tras:any) => {
+                const docto_traslado: any = doc_tras.children();
+                const nodo_traslado_row = docto_traslado.getNodesByName("pago20:TrasladoDR");
+                nodo_traslado_row.forEach((tras_row:any) => {
+                  drListTraslados.push({
+                    BaseDR: tras_row.getAttribute("BaseDR") || "", 
+                    ImpuestoDR: tras_row.getAttribute("ImpuestoDR") || "", 
+                    TipoFactorDR: tras_row.getAttribute("TipoFactorDR") || "", 
+                    TasaOCuotaDR: tras_row.getAttribute("TasaOCuotaDR") || "", 
+                    ImporteDR: tras_row.getAttribute("ImporteDR") || "",
+                  });
+                  
+                });
+              });
+            });
+
+            docto_relacionado.push({
+              IdDocumento: doc_rel.getAttribute("IdDocumento") || "", 
+              Serie: doc_rel.getAttribute("Serie") || "", 
+              Folio: doc_rel.getAttribute("Folio") || "", 
+              MonedaDR: doc_rel.getAttribute("MonedaDR") || "", 
+              EquivalenciaDR: doc_rel.getAttribute("EquivalenciaDR") || "", 
+              NumParcialidad: doc_rel.getAttribute("NumParcialidad") || "", 
+              ImpSaldoAnt: doc_rel.getAttribute("ImpSaldoAnt") || "", 
+              ImpPagado: doc_rel.getAttribute("ImpPagado") || "", 
+              ImpSaldoInsoluto: doc_rel.getAttribute("ImpSaldoInsoluto") || "", 
+              ObjetoImpDR: doc_rel.getAttribute("ObjetoImpDR") || "",
+              RetencionesDR: drListRetenciones,
+              TrasladosDR: drListTraslados,
+            });
+          });
+
+          let impuestos_p: any = [];
+          const nodo_ImpuestosP = pago_hijos.getNodesByName("pago20:ImpuestosP");
+          nodo_ImpuestosP.forEach((imp_p:any) => {
+            const p_imp_hijos: any = imp_p.children();
+            const nodo_retencionesp = p_imp_hijos.getNodesByName("pago20:RetencionesP");
+            nodo_retencionesp.forEach((pimp_reten:any) => {
+              const imp_p_reten_hijos: any = pimp_reten.children();
+              const nodo_p_retencion_row = imp_p_reten_hijos.getNodesByName("pago20:RetencionP");
+              nodo_p_retencion_row.forEach((p_reten_row:any) => {
+                impuestos_p.push({
+                  Concepto: "Retención",
+                  BaseP: p_reten_row.getAttribute("BaseP") || "", 
+                  ImpuestoP: p_reten_row.getAttribute("ImpuestoP") || "", 
+                  TipoFactorP: p_reten_row.getAttribute("TipoFactorP") || "", 
+                  TasaOCuotaP: p_reten_row.getAttribute("TasaOCuotaP") || "", 
+                  ImporteP: p_reten_row.getAttribute("ImporteP") || "",
+                });
+              });
+            });
+
+            const nodo_trasladosp = p_imp_hijos.getNodesByName("pago20:TrasladosP");
+            nodo_trasladosp.forEach((pimp_tras:any) => {
+              const imp_p_tras_hijos: any = pimp_tras.children();
+              const nodo_p_traslado_row = imp_p_tras_hijos.getNodesByName("pago20:TrasladoP");
+              nodo_p_traslado_row.forEach((p_tras_row:any) => {
+                impuestos_p.push({
+                  Concepto: "Traslado",
+                  BaseP: p_tras_row.getAttribute("BaseP") || "", 
+                  ImpuestoP: p_tras_row.getAttribute("ImpuestoP") || "", 
+                  TipoFactorP: p_tras_row.getAttribute("TipoFactorP") || "", 
+                  TasaOCuotaP: p_tras_row.getAttribute("TasaOCuotaP") || "", 
+                  ImporteP: p_tras_row.getAttribute("ImporteP") || "",
+                });
+              });
+            });
+          });
+
+          data_pago.push({
+            FechaPago: main_pago.getAttribute("FechaPago") || "",
+            FormaDePagoP: main_pago.getAttribute("FormaDePagoP") || "", 
+            MonedaP: main_pago.getAttribute("MonedaP") || "", 
+            TipoCambioP: main_pago.getAttribute("TipoCambioP") || "", 
+            Monto: main_pago.getAttribute("Monto") || "", 
+            NumOperacion: main_pago.getAttribute("NumOperacion") || "",
+            DoctoRelacionado: docto_relacionado
+          });
+        });
+
         this.dataCFDIComplemento_pagos_obj = {
           Version: nPag.getAttribute("Version") || '---',
+          Totales: list_totales,
+          Pago: data_pago
         }
       });
     });

@@ -48,6 +48,8 @@ import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal
     './acreedores-lista.component.css']
 })
 export class AcreedoresListaComponent implements OnInit{
+  public acreedores_registro_view = false;
+
   search_acree_filtro:any = [];
   list_acreedores_general:any = [];
   indicadorAcree:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
@@ -62,6 +64,7 @@ export class AcreedoresListaComponent implements OnInit{
   rangoPeriodoEXTAcree: Date[] | undefined;
   
   arrayCatacreeDeleted:any = [];
+  public acreedores_deleted_view = false;
 
   listaRelationsNombres:any = [];
   listaRelationsTrab:any = [];
@@ -159,6 +162,10 @@ export class AcreedoresListaComponent implements OnInit{
         }
       }
     );
+  }
+
+  verWindowRegsitroAcreedor(){
+    this.acreedores_registro_view = true;
   }
 
   lista_acreedores() {
@@ -675,6 +682,7 @@ export class AcreedoresListaComponent implements OnInit{
   }
 
   lista_acredores_eliminados(){
+    this.acreedores_deleted_view = true;
     this.acreedServ.acredoresEliminados().subscribe(
       response => {
         if (response.status == 'success') {

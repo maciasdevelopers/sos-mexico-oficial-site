@@ -60,11 +60,8 @@ export class SSICReembolsosService {
   }
 
   reembolso_egr_detalle(token_reem:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_reem":token_reem});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_reembolsos_detalle',parametros, {headers: headers})
+    let data = {"token_reem":token_reem};
+    return this._http.post(this.url+'egresos_reembolsos_detalle',data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -86,73 +83,38 @@ export class SSICReembolsosService {
   }*/
 
   reembolso_egr_auth_pagar_a_acreedor(token_reem:any,tkn_solicitud:any,token_compras:any,fecha_contabilizacion:any,observaciones:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "tokenReembolso":token_reem,
-      "tkn_solicitud":tkn_solicitud,
-      "token_compras":token_compras,
-      "fecha_contabilizacion":fecha_contabilizacion,
-      "observaciones":observaciones
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_reembolsos_auth_pagar_a_acreedor',parametros, {headers: headers})
+    let data = {"tokenReembolso":token_reem,"tkn_solicitud":tkn_solicitud,"token_compras":token_compras,"fecha_contabilizacion":fecha_contabilizacion,"observaciones":observaciones};
+    return this._http.post(this.url+'egresos_reembolsos_auth_pagar_a_acreedor',data)
     .pipe(catchError(this.handlerError));
   }
 
   reembolso_egr_auth(token_reem:any,tkn_solicitud:any,autorizacion:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),
-      "tokenReembolso":token_reem,"tkn_solicitud":tkn_solicitud,"autorizacion":autorizacion});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_reembolsos_auth',parametros, {headers: headers})
+    let data = {"tokenReembolso":token_reem,"tkn_solicitud":tkn_solicitud,"autorizacion":autorizacion}; 
+    return this._http.post(this.url+'egresos_reembolsos_auth',data)
     .pipe(catchError(this.handlerError));
   }
 
   reembolso_egr_observaciones_auth(token_reem:any,tkn_solicitud:any,observaciones:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),
-      "tokenReembolso":token_reem,"tkn_solicitud":tkn_solicitud,"observaciones":observaciones});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_reembolsos_observaciones_auth',parametros, {headers: headers})
+    let data = {"tokenReembolso":token_reem,"tkn_solicitud":tkn_solicitud,"observaciones":observaciones}; 
+    return this._http.post(this.url+'egresos_reembolsos_observaciones_auth',data)
     .pipe(catchError(this.handlerError));
   }
 
   reembolso_cancela_vinc_compras(token_reem:any,token_solicitud_reem:any,token_compras:any,observaciones:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),
-      "tokenReembolso":token_reem,
-      "token_solicitud_reem":token_solicitud_reem,
-      "token_compras":token_compras,
-      "observaciones":observaciones});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_reembolsos_solicita_cancelacion_vinc_compras',parametros, {headers: headers})
+    let data = {"tokenReembolso":token_reem,"token_solicitud_reem":token_solicitud_reem,"token_compras":token_compras,"observaciones":observaciones}; 
+    return this._http.post(this.url+'egresos_reembolsos_solicita_cancelacion_vinc_compras',data)
     .pipe(catchError(this.handlerError));
   }
 
   reembolso_egr_genera_op_compras(token_reem:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "tokenReembolso":token_reem
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_reembolsos_genera_op_compras',parametros, {headers: headers})
+    let data = {"tokenReembolso":token_reem}; 
+    return this._http.post(this.url+'egresos_reembolsos_genera_op_compras',data)
     .pipe(catchError(this.handlerError));
   }
 
   reembolso_egr_auth_by_compras(token_reem:any,tkn_solicitud:any,autorizacion:any,observaciones:any) :Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),
-      "tokenReembolso":token_reem,"tkn_solicitud":tkn_solicitud,"autorizacion":autorizacion,"observaciones":observaciones});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._http.post(this.url+'egresos_reembolsos_compras_auth',parametros, {headers: headers})
+    let data = {"tokenReembolso":token_reem,"tkn_solicitud":tkn_solicitud,"autorizacion":autorizacion,"observaciones":observaciones}; 
+    return this._http.post(this.url+'egresos_reembolsos_compras_auth',data)
     .pipe(catchError(this.handlerError));
   }
 

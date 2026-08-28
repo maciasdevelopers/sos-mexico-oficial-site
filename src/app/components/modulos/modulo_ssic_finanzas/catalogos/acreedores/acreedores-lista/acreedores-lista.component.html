@@ -9,12 +9,11 @@
 
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" data-bs-toggle="modal" data-bs-target="#windowAcreedorRegistro">
+              <a class="btn btn_extend bg-indigo-600" data-bs-toggle="modal" data-bs-target="#windowAcreedorRegistro" (click)="verWindowRegsitroAcreedor();">
                 <i class="fa-solid fa-plus"></i>&nbsp;{{'acree_reg' | translate}}</a>
-              <a class="btn btn_extend bg-indigo-600"
-                (click)="lista_acreedores();lista_acreedores_mx();lista_acreedores_ext();lista_acredores_eliminados();">
+              <a class="btn btn_extend bg-indigo-600" (click)="lista_acreedores();lista_acreedores_mx();lista_acreedores_ext();">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}</a>
-              <a class="btn btn_extend bg-indigo-600" data-bs-toggle="modal" data-bs-target="#infoAcreeEliminados">
+              <a class="btn btn_extend bg-indigo-600" (click)="lista_acredores_eliminados();">
                 <i class="fa-solid fa-trash"></i>&nbsp;acreedores eliminados
               </a>
               <a class="btn btn_extend bg-green-600 descarga_lista_excel"
@@ -650,103 +649,76 @@
   }
 </p-dialog>
 
-<div class="modal fade bd-example-modal-lg" id="infoAcreeEliminados" tabindex="-1" role="dialog" aria-labelledby="infoAcreeEliminadosLabel" aria-hidden="true">
-  <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h1 class="modal-title fs-5 bg-blue-ModalTitle" id="infoAcreeEliminadosLabel">ACREEDORES ELIMINADOS</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
-          style="background-color: transparent !important;"></button>
+<p-dialog header="Acreedores eliminados" [(visible)]="acreedores_deleted_view" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  <p-table #acrDeletedList [value]="arrayCatacreeDeleted" [globalFilterFields]="search_acree_filtro"
+    [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+    [rowsPerPageOptions]="[10,20,30,50,100]">
+    <ng-template #caption>
+      <div class="flex">
+        <p-iconfield iconPosition="left" class="ml-auto">
+          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+          <input pInputText type="text" (input)="acrDeletedList.filterGlobal($event.target.value, 'contains')"
+            placeholder="{{'bus_car' | translate}}" />
+        </p-iconfield>
       </div>
-      <div class="modal-body" style="display: block!important;padding: 10px!important;">
-        <p-table #acrDeletedList [value]="arrayCatacreeDeleted" [globalFilterFields]="search_acree_filtro"
-          [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
-          [rowsPerPageOptions]="[10,20,30,50,100]">
-          <ng-template #caption>
-            <div class="flex">
-              <p-iconfield iconPosition="left" class="ml-auto">
-                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                <input pInputText type="text" (input)="acrDeletedList.filterGlobal($event.target.value, 'contains')"
-                  placeholder="{{'bus_car' | translate}}" />
-              </p-iconfield>
-            </div>
-          </ng-template>
-          <ng-template #header>
-            <tr>
-              <th pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
-              <th pSortableColumn="acr_rfc">rfc&nbsp;<p-sortIcon field="acr_rfc" /></th>
-              <th pSortableColumn="acr_taxId">idTax&nbsp;<p-sortIcon field="acr_taxId" /></th>
-              <th pSortableColumn="acr_titular">acreedor&nbsp;<p-sortIcon field="acr_titular" /></th>
-              <th pSortableColumn="nombre_comercial">{{'comercial_name' | translate}} &nbsp;<p-sortIcon
-                  field="nombre_comercial" /></th>
-              <th pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
-              <th pSortableColumn="trab_nombre">empleado vinculado&nbsp;<p-sortIcon field="trab_nombre" /></th>
-              <th pSortableColumn="prov_nombre">proveedor vinculado&nbsp;<p-sortIcon field="prov_nombre" /></th>
-              <th pSortableColumn="deu_nombre">deudor vinculado&nbsp;<p-sortIcon field="deu_nombre" /></th>
-              <th class="ultimo"></th>
-              <th class="ultimo"></th>
-            </tr>
-          </ng-template>
-          <ng-template #body let-row_acree>
-            <tr>
-              <td>{{row_acree.folio}}</td>
-              <td>{{row_acree.acr_rfc}}</td>
-              <td>{{row_acree.acr_taxId}}</td>
-              <td [ngClass]="row_acree.acr_titular != 'N/A' ? 'name' : ''">{{row_acree.acr_titular}}</td>
-              <td [ngClass]="row_acree.nombre_comercial == 'N/A' ? '' : 'name'">{{row_acree.nombre_comercial}}</td>
-              <td>{{row_acree.cuenta_contable}}</td>
-              <td [ngClass]="row_acree.trab_nombre != 'N/A' ? 'name' : ''">{{row_acree.trab_folio != 'N/A' ?
-                row_acree.trab_folio+" "+row_acree.trab_nombre : row_acree.trab_nombre}}</td>
-              <td [ngClass]="row_acree.prov_nombre != 'N/A' ? 'name' : ''">{{row_acree.prov_folio != 'N/A' ?
-                row_acree.prov_folio+" "+row_acree.prov_nombre : row_acree.prov_nombre}}</td>
-              <td [ngClass]="row_acree.deu_nombre != 'N/A' ? 'name' : ''">{{row_acree.deu_folio != 'N/A' ?
-                row_acree.deu_folio+" "+row_acree.deu_nombre : row_acree.deu_nombre}}</td>
-              <td class="ultimo">
-                <a class="btn btn_extend text-bg-success rounded-3"
-                  (click)="reviveAcreedor(row_acree.token_cat_acreedores);">
-                  <i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
-                </a>
-              </td>
-              <td class="ultimo">
-                <a class="btn btn_extend text-bg-danger rounded-3"
-                  (click)="rematarAcreedor(row_acree.token_cat_acreedores);">
-                  <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                </a>
-              </td>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="emptymessage">
-            <tr>
-              <td colspan="11" class="text-center py-4">
-                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                  {{'no_rows' | translate}}
-                </p>
-              </td>
-            </tr>
-          </ng-template>
-        </p-table>
-      </div>
-      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-      </div>
-    </div>
-  </div>
-</div>
+    </ng-template>
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
+        <th pSortableColumn="acr_rfc">rfc&nbsp;<p-sortIcon field="acr_rfc" /></th>
+        <th pSortableColumn="acr_taxId">idTax&nbsp;<p-sortIcon field="acr_taxId" /></th>
+        <th pSortableColumn="acr_titular">acreedor&nbsp;<p-sortIcon field="acr_titular" /></th>
+        <th pSortableColumn="nombre_comercial">{{'comercial_name' | translate}} &nbsp;<p-sortIcon
+            field="nombre_comercial" /></th>
+        <th pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
+        <th pSortableColumn="trab_nombre">empleado vinculado&nbsp;<p-sortIcon field="trab_nombre" /></th>
+        <th pSortableColumn="prov_nombre">proveedor vinculado&nbsp;<p-sortIcon field="prov_nombre" /></th>
+        <th pSortableColumn="deu_nombre">deudor vinculado&nbsp;<p-sortIcon field="deu_nombre" /></th>
+        <th class="ultimo"></th>
+        <th class="ultimo"></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-row_acree>
+      <tr>
+        <td>{{row_acree.folio}}</td>
+        <td>{{row_acree.acr_rfc}}</td>
+        <td>{{row_acree.acr_taxId}}</td>
+        <td [ngClass]="row_acree.acr_titular != 'N/A' ? 'name' : ''">{{row_acree.acr_titular}}</td>
+        <td [ngClass]="row_acree.nombre_comercial == 'N/A' ? '' : 'name'">{{row_acree.nombre_comercial}}</td>
+        <td>{{row_acree.cuenta_contable}}</td>
+        <td [ngClass]="row_acree.trab_nombre != 'N/A' ? 'name' : ''">{{row_acree.trab_folio != 'N/A' ?
+          row_acree.trab_folio+" "+row_acree.trab_nombre : row_acree.trab_nombre}}</td>
+        <td [ngClass]="row_acree.prov_nombre != 'N/A' ? 'name' : ''">{{row_acree.prov_folio != 'N/A' ?
+          row_acree.prov_folio+" "+row_acree.prov_nombre : row_acree.prov_nombre}}</td>
+        <td [ngClass]="row_acree.deu_nombre != 'N/A' ? 'name' : ''">{{row_acree.deu_folio != 'N/A' ?
+          row_acree.deu_folio+" "+row_acree.deu_nombre : row_acree.deu_nombre}}</td>
+        <td class="ultimo">
+          <a class="btn btn_extend text-bg-success rounded-3"
+            (click)="reviveAcreedor(row_acree.token_cat_acreedores);">
+            <i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
+          </a>
+        </td>
+        <td class="ultimo">
+          <a class="btn btn_extend text-bg-danger rounded-3"
+            (click)="rematarAcreedor(row_acree.token_cat_acreedores);">
+            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+          </a>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="11" class="text-center py-4">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+            {{'no_rows' | translate}}
+          </p>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-dialog>
 
-<div class="modal fade bd-example-modal-lg" id="windowAcreedorRegistro" tabindex="-1" role="dialog"
-  aria-labelledby="windowAcreedorRegistroLabel" aria-hidden="true">
-  <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h1 class="modal-title fs-5 bg-blue-ModalTitle" id="windowAcreedorRegistroLabel">{{'acree_reg' | translate}}
-        </h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
-          style="background-color: transparent !important;"></button>
-      </div>
-      <div class="modal-body">
-        <app-interno-finanzas-catalogos-acreedoresregistro></app-interno-finanzas-catalogos-acreedoresregistro></div>
-      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-      </div>
-    </div>
-  </div>
-</div>
+<p-dialog header="{{'acree_reg' | translate}}" [(visible)]="acreedores_registro_view" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  <app-interno-finanzas-catalogos-acreedoresregistro></app-interno-finanzas-catalogos-acreedoresregistro>
+</p-dialog>

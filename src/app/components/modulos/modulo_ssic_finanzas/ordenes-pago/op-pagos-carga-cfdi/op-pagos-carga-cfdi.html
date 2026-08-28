@@ -324,7 +324,7 @@
                       </div>
                     </p-accordion-content>
                   </p-accordion-panel>
-                  <p-accordion-panel value="7" [disabled]="dataCFDIRelacionados_obj.uuids?.length === 0 ? true : false">
+                  <p-accordion-panel value="6" [disabled]="dataCFDIRelacionados_obj.uuids?.length === 0 ? true : false">
                     <p-accordion-header>
                       <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
                       <span class="flex items-center gap-2 w-full">Nodo Cfdi relacionados</span>
@@ -337,6 +337,157 @@
                             <h6 class="content">{{ rel.value }}</h6>
                           </div>
                         </div>
+                      }
+                    </p-accordion-content>
+                  </p-accordion-panel>
+                  <p-accordion-panel value="7" [disabled]="dataCFDIComplemento_pagos_obj.uuids?.length === 0 ? true : false">
+                    <p-accordion-header>
+                      <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
+                      <span class="flex items-center gap-2 w-full">Nodo Pagos</span>
+                    </p-accordion-header>
+                    <p-accordion-content>
+                      @for (pag of dataCFDIComplemento_pagos_obj | keyvalue: keepOrder; track $index) {
+                        @if (pag.key != 'Totales' && pag.key != 'Pago') {
+                          <div class="col-12">
+                            <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain">
+                              <h6 class="title">{{ formatLabel($any(pag.key)) }}</h6>
+                              <h6 class="content">{{ pag.value }}</h6>
+                            </div>
+                          </div>
+                        }                        
+                        @if (pag.key == 'Totales') {
+                          <p-divider/>
+                          <div class="col-12 explain">
+                            <h6 class="title">Totales</h6>
+                          </div>
+                          <p-table #conceptPagoTotales [value]="$any(pag.value)" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
+                            [globalFilterFields]="['TotalTrasladosBaseIVA16','TotalTrasladosImpuestoIVA16','MontoTotalPagos']">
+                            <ng-template #caption>
+                              <div class="flex">
+                                <p-iconfield iconPosition="left" class="ml-auto">
+                                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                  <input pInputText type="text" (input)="conceptPagoTotales.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                                </p-iconfield>
+                              </div>
+                            </ng-template>
+                            <ng-template #header>
+                              <tr>
+                                <th pSortableColumn="TotalTrasladosBaseIVA16">TotalTrasladosBaseIVA16&nbsp;<p-sortIcon field="TotalTrasladosBaseIVA16" /></th>
+                                <th pSortableColumn="TotalTrasladosImpuestoIVA16">TotalTrasladosImpuestoIVA16&nbsp;<p-sortIcon field="TotalTrasladosImpuestoIVA16" /></th>
+                                <th pSortableColumn="MontoTotalPagos">MontoTotalPagos&nbsp;<p-sortIcon field="MontoTotalPagos" /></th>
+                              </tr>
+                            </ng-template>
+                            <ng-template #body let-tot_p>
+                              <tr>
+                                <td>{{tot_p.TotalTrasladosBaseIVA16}}</td>
+                                <td>{{tot_p.TotalTrasladosImpuestoIVA16}}</td>
+                                <td>{{tot_p.MontoTotalPagos}}</td>
+                              </tr>
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                              <tr>
+                                <td colspan="3" class="text-center py-4">
+                                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                    {{'no_rows' | translate}}
+                                  </p>
+                                </td>
+                              </tr>
+                            </ng-template>
+                          </p-table>
+                        }                        
+                        @if (pag.key == 'Pago') {
+                          <p-divider/>
+                          <div class="col-12 explain">
+                            <h6 class="title">Pagos</h6>
+                          </div>
+                          @let pagosList = $any(pag.value);
+                          @for (pago_data of pagosList; track $index) {
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                              <h6 class="title">FechaPago</h6>
+                              <h6 class="content">{{ pago_data.FechaPago }}</h6>
+                            </div>
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                              <h6 class="title">FormaDePagoP</h6>
+                              <h6 class="content">{{ pago_data.FormaDePagoP }}</h6>
+                            </div>
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                              <h6 class="title">MonedaP</h6>
+                              <h6 class="content">{{ pago_data.MonedaP }}</h6>
+                            </div>
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                              <h6 class="title">TipoCambioP</h6>
+                              <h6 class="content">{{ pago_data.TipoCambioP }}</h6>
+                            </div>
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                              <h6 class="title">Monto</h6>
+                              <h6 class="content">{{ pago_data.Monto }}</h6>
+                            </div>
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                              <h6 class="title">NumOperacion</h6>
+                              <h6 class="content">{{ pago_data.NumOperacion }}</h6>
+                            </div>
+                            <!--@if (pago_data.key != 'DoctoRelacionado') {
+                              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain" style="margin: 0!important;">
+                                <h6 class="title">{{ formatLabel($any(pago_data.key)) }}</h6>
+                                <h6 class="content">{{ pago_data.value }}</h6>
+                              </div>
+                            }-->
+                            <p-table #conceptDoctoRelacionado [value]="pago_data.DoctoRelacionado" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
+                              [globalFilterFields]="['IdDocumento','Serie','Folio','MonedaDR','EquivalenciaDR','NumParcialidad','ImpSaldoAnt','ImpPagado','ImpSaldoInsoluto','ObjetoImpDR']">
+                              <ng-template #caption>
+                                <div class="flex">
+                                  <p-iconfield iconPosition="left" class="ml-auto">
+                                    <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                    <input pInputText type="text" (input)="conceptDoctoRelacionado.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                                  </p-iconfield>
+                                </div>
+                              </ng-template>
+                              <ng-template #header>
+                                <tr>
+                                  <th pSortableColumn="IdDocumento">IdDocumento&nbsp;<p-sortIcon field="IdDocumento" /></th>
+                                  <th pSortableColumn="Serie">Serie&nbsp;<p-sortIcon field="Serie" /></th>
+                                  <th pSortableColumn="Folio">Folio&nbsp;<p-sortIcon field="Folio" /></th>
+                                  <th pSortableColumn="MonedaDR">MonedaDR&nbsp;<p-sortIcon field="MonedaDR" /></th>
+                                  <th pSortableColumn="EquivalenciaDR">EquivalenciaDR&nbsp;<p-sortIcon field="EquivalenciaDR" /></th>
+                                  <th pSortableColumn="NumParcialidad">NumParcialidad&nbsp;<p-sortIcon field="NumParcialidad" /></th>
+                                  <th pSortableColumn="ImpSaldoAnt">ImpSaldoAnt&nbsp;<p-sortIcon field="ImpSaldoAnt" /></th>
+                                  <th pSortableColumn="ImpPagado">ImpPagado&nbsp;<p-sortIcon field="ImpPagado" /></th>
+                                  <th pSortableColumn="ImpSaldoInsoluto">ImpSaldoInsoluto&nbsp;<p-sortIcon field="ImpSaldoInsoluto" /></th>
+                                  <th pSortableColumn="ObjetoImpDR">ObjetoImpDR&nbsp;<p-sortIcon field="ObjetoImpDR" /></th>
+                                  <th pSortableColumn="RetencionesDR">RetencionesDR&nbsp;<p-sortIcon field="RetencionesDR" /></th>
+                                  <th pSortableColumn="TrasladosDR">TrasladosDR&nbsp;<p-sortIcon field="TrasladosDR" /></th>
+                                </tr>
+                              </ng-template>
+                              <ng-template #body let-docto>
+                                <tr>
+                                  <td>{{docto.IdDocumento}}</td>
+                                  <td>{{docto.Serie}}</td>
+                                  <td>{{docto.Folio}}</td>
+                                  <td>{{docto.MonedaDR}}</td>
+                                  <td>{{docto.EquivalenciaDR}}</td>
+                                  <td>{{docto.NumParcialidad}}</td>
+                                  <td>{{docto.ImpSaldoAnt}}</td>
+                                  <td>{{docto.ImpPagado}}</td>
+                                  <td>{{docto.ImpSaldoInsoluto}}</td>
+                                  <td>{{docto.ObjetoImpDR}}</td>
+                                  <td>{{docto.RetencionesDR}}</td>
+                                  <td>{{docto.TrasladosDR}}</td>
+                                </tr>
+                              </ng-template>
+                              <ng-template pTemplate="emptymessage">
+                                <tr>
+                                  <td colspan="3" class="text-center py-4">
+                                    <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                    <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                      {{'no_rows' | translate}}
+                                    </p>
+                                  </td>
+                                </tr>
+                              </ng-template>
+                            </p-table>
+                          }
+                        }
                       }
                     </p-accordion-content>
                   </p-accordion-panel>
