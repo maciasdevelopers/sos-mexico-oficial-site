@@ -131,6 +131,7 @@ import { SoliCancelacionGralNomina } from './finanzas-solicitudes-cancelacion/so
 import { SoliCancelacionNominaEfectivo } from './finanzas-solicitudes-cancelacion/soli-cancelacion-nomina-efectivo/soli-cancelacion-nomina-efectivo';
 import { SoliCancelacionNominaEspecie } from './finanzas-solicitudes-cancelacion/soli-cancelacion-nomina-especie/soli-cancelacion-nomina-especie';
 import { SoliCancelacionAnticipos } from './finanzas-solicitudes-cancelacion/soli-cancelacion-anticipos/soli-cancelacion-anticipos';
+import { TooltipModule } from 'primeng/tooltip';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -232,7 +233,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatPaginatorModule,
     PaginatorModule,
     NgxCaptureModule,
-    //TooltipModule,
+    TooltipModule,
     //NgxSearchFilterModule,
     BienvenidoModule,
     LoaderModule, 

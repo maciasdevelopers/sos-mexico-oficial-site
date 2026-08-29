@@ -1,9 +1,46 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
+import { ConnectableObservable, Observable, throwError } from 'rxjs';
 import { catchError, shareReplay } from 'rxjs/operators';
 import { global } from '../global_ssic';
 import { Usuarios } from '../../modelos/Usuarios';
+
+export interface DoctoRelacionadoPayload {
+  id_documento: string;
+  serie?: string | null;
+  folio?: string | null;
+  moneda?: string;
+  num_parcialidad?: number | string;
+  imp_saldo_ant: number | string;
+  imp_pagado: number | string;
+  imp_saldo_insoluto: number | string;
+}
+
+export interface ConciliacionPayload {
+  rfc_emisor: string;
+  rfc_receptor: string;
+  documentos: DoctoRelacionadoPayload[];
+}
+
+export interface CoincidenciaRespuesta {
+  id_documento: string;
+  encontrado: boolean;
+  compra_id?: number;
+  folio_interno?: string;
+  moneda_sistema?: string;
+  saldo_sistema?: number;
+  imp_saldo_ant_xml?: number;
+  imp_pagado_xml?: number;
+  imp_saldo_insoluto_xml?: number;
+  saldo_coincide?: boolean;
+  estatus: 'valido' | 'advertencia_saldo' | 'no_encontrado';
+  mensaje: string;
+}
+
+export interface RespuestaConciliacionApi {
+  status: string;
+  coincidencias: CoincidenciaRespuesta[];
+}
 
 @Injectable({
   providedIn: 'root'
@@ -114,6 +151,22 @@ export class OrdenPagoService {
   listaPagosRealizados(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
     return this.httpClient.post(this.url+'finanzas_orden_pago_catalogo_pagos_done',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
+  /*buscarYConciliarDoctos(payload: ConciliacionPayload): Observable<RespuestaConciliacionApi> {
+    let data = {"payload":payload};
+    console.log(data);
+    return this.httpClient.post<RespuestaConciliacionApi>(this.url+'finanzas_orden_pago_buscar_conciliar_doctos',data).pipe(
+      catchError(this.handlerError)
+    );
+  }*/
+
+  buscarYConciliarDoctos(rfc_emisor:string,rfc_receptor:string,documentos:any): Observable<RespuestaConciliacionApi> {
+    let data = {"rfc_emisor":rfc_emisor,"rfc_receptor":rfc_receptor,"documentos":documentos};
+    console.log(data);
+    return this.httpClient.post<RespuestaConciliacionApi>(this.url+'finanzas_orden_pago_buscar_conciliar_doctos',data).pipe(
       catchError(this.handlerError)
     );
   }

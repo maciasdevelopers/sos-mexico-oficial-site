@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Subject, Subscription, takeUntil } from 'rxjs';
 import { Usuarios } from '../../../../../modelos/Usuarios';
-import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
+import { CoincidenciaRespuesta, OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
@@ -69,6 +69,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
   //Factura CFDI (XML)
   public documentoCFDIXml: any;
   documentoCFDIXmlName: string = '';
+  public cargandoXml:boolean = false;
   public resultXml: string = '';
   //cfdi:Comprobante
   dataCFDI_comprobante_obj: any = {};
@@ -164,14 +165,6 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
 
   private pagoSubscription!: Subscription;
   private proveedorRegistroSubscription!: Subscription;
-
-  complem_cporte_ubica_domi: any;
-  complem_cporte_merc_autot_atidveh: any;
-  complem_cporte_merc_autot_seguros: any;
-  complem_cporte_merc_autot_remolques: any;
-  complem_cporte_contenedor_maritimo: any;
-  complem_cporte_ferro_derechos_de_paso: any;
-  complem_cporte_ferro_carro: any;
   
   private destruir$ = new Subject<void>();
 
@@ -222,22 +215,40 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
 
   async cargaXmlPagos(e: any, objeto: any): Promise<void> {
     const doc_xml = objeto.files[0];
+    if (!doc_xml) return;
+    
+    // 1. Activar spinner/loading
+    this.cargandoXml = true;
+    this.documentoCFDIXmlName = doc_xml.name;
+    
     var xml_input = document.getElementById("fact_xml_pago_input");
-
-    const xml_name = doc_xml.name;
     const xml_tipo = doc_xml.type == 'text/xml' && doc_xml.name.toLowerCase().endsWith('.xml');
     const xml_size = doc_xml.size <= 2000000;
-    if (xml_tipo && xml_size) {
-      this.documentoCFDIXmlName = xml_name;
-      this.documentoCFDIXml = doc_xml;
-      try {
-        await this.lecturaInternaXML(objeto,xml_input);
-      } catch (error) {
-        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error en el procesamiento de información' });
-      }
-    } else {
+
+    if (!xml_tipo || !xml_size) {
       this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: !xml_tipo ? 'El archivo no es un XML.' : 'El archivo supera el límite de 2MB.' });
       this.validator.errorInputRow(xml_input);
+      return;
+    }
+
+    this.documentoCFDIXml = doc_xml;
+    // 2. Dar 50ms al navegador para que dibuje el Spinner/Cargando en pantalla
+    await new Promise(resolve => setTimeout(resolve, 50));
+
+    // 3. Desconectar la detección de cambios justo antes del parseo pesado
+    this.cd.detach();
+
+    try {
+      await this.lecturaInternaXML(objeto,xml_input);
+      //await this.conciliarDocumentosRelacionados();
+    } catch (error) {
+      console.error(error);
+      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error en el procesamiento de información' });
+    } finally {
+      // 5. Reacoplar y forzar UN SOLO renderizado general con toda la data ya procesada
+      this.cargandoXml = false;
+      this.cd.reattach();
+      this.cd.detectChanges();
     }
   }
 
@@ -618,8 +629,16 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
         const nodo_totales = raiz_pagos.getNodesByName("pago20:Totales");
         nodo_totales.forEach((pag_total:any) => {
           list_totales.push({
+            TotalRetencionesIVA: pag_total.getAttribute("TotalRetencionesIVA") || "",
+            TotalRetencionesISR: pag_total.getAttribute("TotalRetencionesISR") || "",
+            TotalRetencionesIEPS: pag_total.getAttribute("TotalRetencionesIEPS") || "",
             TotalTrasladosBaseIVA16: pag_total.getAttribute("TotalTrasladosBaseIVA16") || "",
             TotalTrasladosImpuestoIVA16: pag_total.getAttribute("TotalTrasladosImpuestoIVA16") || "",
+            TotalTrasladosBaseIVA8: pag_total.getAttribute("TotalTrasladosBaseIVA8") || "",
+            TotalTrasladosImpuestoIVA8: pag_total.getAttribute("TotalTrasladosImpuestoIVA8") || "",
+            TotalTrasladosBaseIVA0: pag_total.getAttribute("TotalTrasladosBaseIVA0") || "",
+            TotalTrasladosImpuestoIVA0: pag_total.getAttribute("TotalTrasladosImpuestoIVA0") || "",
+            TotalTrasladosBaseIVAExento: pag_total.getAttribute("TotalTrasladosBaseIVAExento") || "",
             MontoTotalPagos: pag_total.getAttribute("MontoTotalPagos") || "",
           });
         });
@@ -682,7 +701,9 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
               ImpPagado: doc_rel.getAttribute("ImpPagado") || "", 
               ImpSaldoInsoluto: doc_rel.getAttribute("ImpSaldoInsoluto") || "", 
               ObjetoImpDR: doc_rel.getAttribute("ObjetoImpDR") || "",
+              RetencionesModalDR: false,
               RetencionesDR: drListRetenciones,
+              TrasladosModalDR: false,
               TrasladosDR: drListTraslados,
             });
           });
@@ -698,10 +719,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
               nodo_p_retencion_row.forEach((p_reten_row:any) => {
                 impuestos_p.push({
                   Concepto: "Retención",
-                  BaseP: p_reten_row.getAttribute("BaseP") || "", 
-                  ImpuestoP: p_reten_row.getAttribute("ImpuestoP") || "", 
-                  TipoFactorP: p_reten_row.getAttribute("TipoFactorP") || "", 
-                  TasaOCuotaP: p_reten_row.getAttribute("TasaOCuotaP") || "", 
+                  ImpuestoP: p_reten_row.getAttribute("ImpuestoP") || "",
                   ImporteP: p_reten_row.getAttribute("ImporteP") || "",
                 });
               });
@@ -726,11 +744,21 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
 
           data_pago.push({
             FechaPago: main_pago.getAttribute("FechaPago") || "",
-            FormaDePagoP: main_pago.getAttribute("FormaDePagoP") || "", 
-            MonedaP: main_pago.getAttribute("MonedaP") || "", 
-            TipoCambioP: main_pago.getAttribute("TipoCambioP") || "", 
-            Monto: main_pago.getAttribute("Monto") || "", 
+            FormaDePagoP: main_pago.getAttribute("FormaDePagoP") || "",
+            MonedaP: main_pago.getAttribute("MonedaP") || "",
+            TipoCambioP: main_pago.getAttribute("TipoCambioP") || "",
+            Monto: main_pago.getAttribute("Monto") || "",
             NumOperacion: main_pago.getAttribute("NumOperacion") || "",
+            RfcEmisorCtaOrd: main_pago.getAttribute("RfcEmisorCtaOrd") || "",
+            NomBancoOrdExt: main_pago.getAttribute("NomBancoOrdExt") || "",
+            CtaOrdenante: main_pago.getAttribute("CtaOrdenante") || "",
+            RfcEmisorCtaBen: main_pago.getAttribute("RfcEmisorCtaBen") || "",
+            CtaBeneficiario: main_pago.getAttribute("CtaBeneficiario") || "",
+            TipoCadPago: main_pago.getAttribute("TipoCadPago") || "",
+            CertPago: main_pago.getAttribute("CertPago") || "",
+            CadPago: main_pago.getAttribute("CadPago") || "",
+            SelloPago: main_pago.getAttribute("SelloPago") || "",
+            ImpuestosP:impuestos_p,
             DoctoRelacionado: docto_relacionado
           });
         });
@@ -742,42 +770,9 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
         }
       });
     });
-  }
 
-  verConceptoDireccion(ubica:any) {
-    this.complem_cporte_ubica_domi = this.complem_cporte_ubica_domi === ubica ? null : ubica;
-  }
-
-  verATIDVehConcepto(atidveh:any) {
-    this.complem_cporte_merc_autot_atidveh = this.complem_cporte_merc_autot_atidveh === atidveh ? null : atidveh;
-    this.complem_cporte_merc_autot_seguros = null;
-    this.complem_cporte_merc_autot_remolques = null;
-  }
-
-  verSegurosTranspConcepto(seguros:any) {
-    this.complem_cporte_merc_autot_atidveh = null;
-    this.complem_cporte_merc_autot_seguros = this.complem_cporte_merc_autot_seguros === seguros ? null : seguros;
-    this.complem_cporte_merc_autot_remolques = null;
-  }
-
-  verRemolquesTranspConcepto(remolques:any) {
-    this.complem_cporte_merc_autot_atidveh = null;
-    this.complem_cporte_merc_autot_seguros = null;
-    this.complem_cporte_merc_autot_remolques = this.complem_cporte_merc_autot_remolques === remolques ? null : remolques;
-  }
-
-  verTranspMarContenedorM(contenedor:any) {
-    this.complem_cporte_contenedor_maritimo = this.complem_cporte_contenedor_maritimo === contenedor ? null : contenedor;
-  }
-
-  verTranspFerroDerechosDePaso(DerechosDePaso:any) {
-    this.complem_cporte_ferro_derechos_de_paso = this.complem_cporte_ferro_derechos_de_paso === DerechosDePaso ? null : DerechosDePaso;
-  }
-  verTranspFerroCarro(Carro:any) {
-    this.complem_cporte_ferro_carro = this.complem_cporte_ferro_carro === Carro ? null : Carro;
-  }
-  verTranspCarroConten(Contenedor:any,ferroviario:any) {
-    ferroviario.ver_contenedor = ferroviario.ver_contenedor === Contenedor ? null : Contenedor;
+    // Invocación garantizada una vez que la estructura completa de Pagos ya fue parseada
+    this.conciliarDocumentosRelacionados();
   }
 
   abrirPaginaSAT() {
@@ -808,6 +803,100 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
     this.compra_retenciones = numeral(retenciones).format(formato);
     this.compra_traslados = numeral(traslados).format(formato);
     this.compra_total = numeral(total).format(formato);
+  }
+
+  async conciliarDocumentosRelacionados(): Promise<void> {
+    // Extraer el RFC del Emisor que emite la factura del pago
+    const rfcEmisor = this.dataCFDIEmisor_obj?.rfc_del_emisor;
+    const rfcReceptor = this.dataCFDIReceptor_obj?.rfc_del_receptor;
+
+    // Extraer los DoctoRelacionado parseados
+    const doctosParaConciliar: any[] = [];
+
+    if (this.dataCFDIComplemento_pagos_obj?.Pago) {
+      
+      const pagos = Array.isArray(this.dataCFDIComplemento_pagos_obj.Pago) 
+       ? this.dataCFDIComplemento_pagos_obj.Pago 
+       : [this.dataCFDIComplemento_pagos_obj.Pago];
+
+      pagos.forEach((pago: any) => {
+        if (pago.DoctoRelacionado) {
+          
+          const doctos = Array.isArray(pago.DoctoRelacionado) 
+            ? pago.DoctoRelacionado 
+            : [pago.DoctoRelacionado];
+
+          doctos.forEach((doc: any) => {
+            doctosParaConciliar.push({
+              id_documento: doc.IdDocumento,             // UUID amparado
+              serie: doc.Serie || null,                  // Serie fiscal (opcional pero ayuda a validar)
+              folio: doc.Folio || null,                  // Folio fiscal (opcional)
+              moneda: doc.MonedaDR,                      // Divisa del documento amparado
+              equivalencia_dr: doc.EquivalenciaDR,       // Divisa del documento amparado
+              num_parcialidad: doc.NumParcialidad,       // Parcialidad que se paga
+              imp_saldo_ant: doc.ImpSaldoAnt,            // Saldo anterior según SAT
+              imp_pagado: doc.ImpPagado,                 // Importe abonado
+              imp_saldo_insoluto: doc.ImpSaldoInsoluto,  // Saldo remanente
+              objeto_imp_dr: doc.ObjetoImpDR             // Saldo remanente
+            });
+          });
+        }
+      });
+    }
+
+    if (doctosParaConciliar.length === 0) return;
+
+    const payload = {
+      rfc_emisor: rfcEmisor,
+      rfc_receptor: rfcReceptor,
+      documentos: doctosParaConciliar
+    };
+
+    // Enviar a Laravel
+    //const res: any = await this.ordenPago.buscarYConciliarDoctos(payload).toPromise();
+    const res: any = await this.ordenPago.buscarYConciliarDoctos(rfcEmisor,rfcReceptor,doctosParaConciliar).toPromise();
+    console.log(res);
+
+    if (res && res.coincidencias) {
+      // Asignar los resultados de la BD a la estructura que consume la tabla PrimeNG
+      this.asociarCoincidenciasATabla(res.coincidencias);
+    }
+  }
+  
+  asociarCoincidenciasATabla(coincidencias: CoincidenciaRespuesta[]): void {
+    if (!coincidencias || coincidencias.length === 0) return;
+  
+    // 1. Crear un Mapa indexado por IdDocumento (UUID) para búsquedas directas
+    const mapaCoincidencias = new Map<string, CoincidenciaRespuesta>(
+      coincidencias.map(item => [item.id_documento, item])
+    );
+  
+    // 2. Recorrer la estructura existente de tu XML parseado
+    if (this.dataCFDIComplemento_pagos_obj?.Pago) {
+      this.dataCFDIComplemento_pagos_obj.Pago.forEach((pago: any) => {
+        if (pago.DoctoRelacionado && Array.isArray(pago.DoctoRelacionado)) {
+          pago.DoctoRelacionado.forEach((docto: any) => {
+            
+            // Buscar si este IdDocumento tuvo match en la consulta de Laravel
+            const match = mapaCoincidencias.get(docto.IdDocumento);
+  
+            if (match) {
+              // Inyectamos el resultado de la conciliación en el mismo objeto que itera la p-table
+              docto.conciliado = true;
+              docto.infoSistema = match; // Contiene: compra_id, folio_interno, estatus, saldo_coincide, etc.
+            } else {
+              docto.conciliado = false;
+              docto.infoSistema = {
+                encontrado: false,
+                estatus: 'no_encontrado',
+                mensaje: 'No se encontró el documento en el sistema.'
+              };
+            }
+  
+          });
+        }
+      });
+    }
   }
 
   escanPdfCompra(e: any, objeto: any): void {
