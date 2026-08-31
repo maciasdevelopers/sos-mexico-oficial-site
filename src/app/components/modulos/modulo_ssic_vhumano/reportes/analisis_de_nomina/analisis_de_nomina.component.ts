@@ -599,6 +599,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
     });
     
     this.validaTrabCFDILoaded = todosValidos;
+    
   }
 
   cargaXmlDispersion(token_nomina_recibo: string, e: any, objeto: any): void {
