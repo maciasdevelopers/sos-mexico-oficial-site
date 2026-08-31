@@ -599,6 +599,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
     });
     
     this.validaTrabCFDILoaded = todosValidos;
+
     
   }
 
