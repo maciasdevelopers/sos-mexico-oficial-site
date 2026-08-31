@@ -595,6 +595,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
             ]
           },
           {key: '7-4', label: 'menu_accounting_report', link: './plataformas/ssic/contabilidad/reporte_de_contabilidad'},
+          {key: '7-5', label: 'menu_accounting_cfdi_upload_bulk', link: './plataformas/ssic/contabilidad/carga_masiva_de_cfdi'},
 
           //{key:'0-0',label: 'Catálogo de cuentas',link:'./plataformas/ssic/contabilidad/catalogodecuentas'},
           //{key:'0-0',label: 'Políticas',link:'./plataformas/ssic/contabilidad/politicas'},

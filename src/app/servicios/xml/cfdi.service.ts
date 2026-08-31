@@ -4,6 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { InterfUsoCFDI } from '../../interfaces/interf-uso-cfdi';
 import { global } from '../global_ssic';
+import { CfdiCarga, RespuestaCarga } from '../../interfaces/cfdi_interface';
 import { resolve } from 'path';
 import { rejects } from 'assert';
 //import { parseString } from 'xml2js';
@@ -18,6 +19,7 @@ export class CFDIService {
       'Content-Type': 'application/json'
     })
   }
+
 
   constructor(private _httpClient: HttpClient) {
     this.url = global.urlApi;
@@ -353,6 +355,22 @@ export class CFDIService {
     return this._httpClient.post(this.url+'visor_cfdi_estado_xml_ingresos',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     ); // enviar las peticiones ajax
+  }
+
+  /*procesarLoteCFDIConciliar(items: CfdiCarga[], origenProceso: string): Observable<RespuestaCarga> {
+    return this._httpClient.post<RespuestaCarga>(this.url+'carga_masiva_cfdi_conciliacion', {
+      origen_proceso: origenProceso,
+      cfdis: items
+    });
+  }*/
+
+  procesarLoteCFDIConciliar(items: CfdiCarga[],origenProceso: string): Observable<any> {
+    let data_ = {"origen_proceso":origenProceso,"cfdis": JSON.stringify(items)};
+    let data = {"origen_proceso":origenProceso,"cfdis": items};
+    console.log(data_);
+    return this._httpClient.post(this.url+'carga_masiva_cfdi_conciliacion', data).pipe(
+      catchError(this.handlerError)
+    );
   }
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){

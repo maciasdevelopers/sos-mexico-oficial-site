@@ -98,7 +98,7 @@ export class ComprasMainComponent implements OnInit{
         },
         //Instrucci&oacute;n para la orden de compra
         {
-          label: 'Instrucci&oacute;n para la orden de compra',
+          label: 'Instrucción para la orden de compra',
           icon: 'pi pi-shopping-cart',
           items: [
             [
@@ -110,14 +110,14 @@ export class ComprasMainComponent implements OnInit{
                 ]
               },
               {
-                label: 'Cotizaci&oacute;n',
+                label: 'Cotización',
                 items: [
                   { label: 'Cat&aacute;logo de cotizaciones', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('app_interno_egresos_compras_cotizacion_lista')},//app_interno_egresos_compras_cotizacion_lista
                   { label: 'Alta de cotizaci&oacute;n', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('app_interno_egresos_compras_cotizacion_registro')},//app_interno_egresos_compras_cotizacion_registro
                 ]
               },
               {
-                label: 'Instrucci&oacute;n para la orden de compra',
+                label: 'Instrucción para la orden de compra',
                 items: [
                   { label: 'Cotizaciones autorizadas', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('app_interno_egresos_compras_instruccion')},//app_interno_egresos_compras_instruccion
                   { label: 'Cotizaciones con contacto a proveedor realizado', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('app_interno_egresos_compras_instr_prvc')},//app_interno_egresos_compras_instr_prvc
@@ -132,12 +132,6 @@ export class ComprasMainComponent implements OnInit{
           icon: 'pi pi-shopping-cart',
           command: (event:any) => this.onMenuItemClick('app_compras_egr_reembolsos')
         },
-        //excel
-        {
-          label: "descargar",
-          icon: 'pi pi-file-excel',
-          command: (event:any) => this.onMenuItemClick('app_compras_excel_descargar')
-        }
       ];
     });
 

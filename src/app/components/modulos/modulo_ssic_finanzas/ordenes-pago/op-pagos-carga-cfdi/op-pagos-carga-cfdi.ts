@@ -16,7 +16,6 @@ import { CFDIService } from '../../../../../servicios/xml/cfdi.service';
 import { SessionContextService } from '../../../../../servicios/session-context';
 import { comprasModeloFContabilizacion } from '../../../../../modelos/compras/compra/comprasModeloFContabilizacion';
 import { ProveedoresService } from '../../../../../servicios/proveedores.service';
-import { ComprasServService } from '../../../../../servicios/ssic/compras-serv.service';
 import numeral from 'numeral';
 import { MonedasService } from '../../../../../servicios/monedas.service';
 
@@ -56,6 +55,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
   public usuario: Usuarios;
   public identidad: any;
   
+  viewFormulario:boolean = true;
   //monedas
   catalogo_monedas_api: any = [];
   prodservCatGeneral: any = [];
@@ -63,8 +63,6 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
 
   //fecha de contabilizacion
   public pago_cfdi_fecha_contabilizacion: string = "";
-  //fecha de contabilizacion
-  public pago_cfdi_fecha_vencimiento: string = "";
 
   //Factura CFDI (XML)
   public documentoCFDIXml: any;
@@ -78,8 +76,6 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
   public dataCFDI_comprobante_Moneda: string = '';
   public dataCFDI_comprobante_MoneDecimales: number = 2;
   public dataCFDI_comprobante_Total: string = '';
-  public dataCFDI_comprobante_formaPago: string = '';
-  public dataCFDI_comprobante_MetodoPago: string = '';
 
   //dataCFDIRelacionados:any = [];
   dataCFDIRelacionados_obj: any = {};
@@ -99,7 +95,6 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
   dataCFDIBuscarConcepto: any = [];
   retencionSeleccionada: any;
   trasladoSeleccionado: string = "";
-  public selectvalidatexmlArticulos: boolean = false;
   public compra_subtotal: string = '0.00';
   public compra_descuento: string = '0.00';
   public compra_retenciones: string = '0.00';
@@ -111,22 +106,10 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
   public dataCFDI_impuestos_trasladados_total: number = 0;
   dataCFDI_impuestos_trasladados_lista: any = [];
   //cfdi:Comprobante//cfdi:Complemento//t:TimbreFiscalDigital
-  //dataCFDIComplemento:any = [];
   dataCFDIComplemento_obj: any = {};
   dataCFDIComplemento_pagos_obj: any = {};
   public dataCFDI_complemento_UUID: string = '';
   public dataCFDI_complemento_SelloCFD: string = '';
-  //activos
-  amortizacion_periodos:any = []
-  listActivosFijos: any = [];
-  rangoPeriodoFijosActivos: Date[] | undefined;
-  indicadorFijosActivos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
-  expandRowsActivoFijo: { [s: string]: boolean } = {};
-
-  listActivosIntangibles: any = [];
-  rangoPeriodoDiferidosActivos: Date[] | undefined;
-  indicadorDiferidosActivos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
-  expandRowsActivoDiferido: { [s: string]: boolean } = {};
 
   //Factura CFDI (PDF)
   public documentoCFDIPdf: any;
@@ -136,32 +119,9 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
   public documentoCFDISATPdf: any;
   documentoCFDISATPdfName: string = '';
 
-  //proceso de compra
-  public compra_contado_credito: string = 'contado';
-
-  //recepcion de articulo antes o despues de pago
-  public classRecibeArtPago: boolean = false;
-
-  //lugar de entrega
-  public tipoLugarRecepcion: string = '';
-  public compra_fecha_tentativa_salida: string = '';
-  public tknLugarSalida: string = '';
-  public compra_fecha_tentativa_recepcion: string = '';
-  public tknLugarRecepcion: string = '';
-
-  //establecimientos
-  arrayEstablecCompras: any = [];
-  public compra_establecimientos_registro_modal: boolean = false;
-
   //extras
-  public compra_observaciones: string = '';
-  public anexosCompraFiles: NgxFileDropEntry[] = [];
-  public anexosCompraDocs: any[] = [];
-  public anexosCompraNames: any = [];
-
-  //registro de compra
-  public cargandoCompras: string = '';
-  public compra_proceso_pago: boolean = false;
+  public vinculacion_observaciones: string = '';
+  public cargandoCFDIPagos: string = '';
 
   private pagoSubscription!: Subscription;
   private proveedorRegistroSubscription!: Subscription;
@@ -178,7 +138,6 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef,
     private cfdiServ: CFDIService,
     private _provServ: ProveedoresService,
-    private _comprServ: ComprasServService,
     private _monedasServ: MonedasService,
     private sessionContext: SessionContextService,
     private primeAlerts: MessageService
@@ -261,8 +220,6 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
     //cfdi:Comprobante
     this.dataCFDI_comprobante_obj = {};
     this.dataCFDI_comprobante_TipoComprobante = '';
-    this.dataCFDI_comprobante_formaPago = '';
-    this.dataCFDI_comprobante_MetodoPago = '';
     this.dataCFDI_comprobante_Moneda = '';
     this.dataCFDI_comprobante_MoneDecimales = 2;
     this.dataCFDI_comprobante_Total = '';
@@ -375,6 +332,9 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
           this.dataCFDI_emisor_token = response.token;
           this.descarga_info_proveedor(response.token);
         }
+        if (response.status == "error") {
+          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response });
+        }
       },
       error => {
         console.log(error);
@@ -400,7 +360,6 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
   procesaCuerpoCFDI(xmlNode: any, childNodes: any) {
     this.fcontab_compra_modelo.fecha_contabilizacion = xmlNode.getAttribute('Fecha') ? xmlNode.getAttribute('Fecha')?.split('T')[0] ?? '' : '';
     this.pago_cfdi_fecha_contabilizacion = xmlNode.getAttribute('Fecha') ? xmlNode.getAttribute('Fecha')?.split('T')[0] ?? '' : '';
-    this.pago_cfdi_fecha_vencimiento = xmlNode.getAttribute('Fecha') ? xmlNode.getAttribute('Fecha')?.split('T')[0] ?? '' : '';
 
     this.dataCFDI_comprobante_obj = {
       version: xmlNode.getAttribute('Version') || '---',
@@ -421,8 +380,6 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
       certificado: xmlNode.getAttribute('Certificado') || '---'
     };
 
-    this.dataCFDI_comprobante_formaPago = xmlNode.getAttribute('FormaPago');
-    this.dataCFDI_comprobante_MetodoPago = xmlNode.getAttribute('MetodoPago');
     this.dataCFDI_comprobante_TipoCambio = xmlNode.getAttribute('TipoCambio') ? xmlNode.getAttribute('TipoCambio') : '1.00';
     this.dataCFDI_comprobante_Moneda = xmlNode.getAttribute('Moneda');
     const moneda_CFDI = this.catalogo_monedas_api.find((row: any) => row.code === this.dataCFDI_comprobante_Moneda);
@@ -864,6 +821,10 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
   }
   
   asociarCoincidenciasATabla(coincidencias: CoincidenciaRespuesta[]): void {
+    var xml_input = document.getElementById("fact_xml_pago_input");
+    var pdf_input = document.getElementById("fact_pdf_pago_input");
+    var sat_pdf_input = document.getElementById("fact_sat_pdf_pago_input");
+
     if (!coincidencias || coincidencias.length === 0) return;
   
     // 1. Crear un Mapa indexado por IdDocumento (UUID) para búsquedas directas
@@ -880,19 +841,34 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
             // Buscar si este IdDocumento tuvo match en la consulta de Laravel
             const match = mapaCoincidencias.get(docto.IdDocumento);
   
-            if (match) {
-              // Inyectamos el resultado de la conciliación en el mismo objeto que itera la p-table
-              docto.conciliado = true;
-              docto.infoSistema = match; // Contiene: compra_id, folio_interno, estatus, saldo_coincide, etc.
-            } else {
+            if (!match) {
               docto.conciliado = false;
               docto.infoSistema = {
                 encontrado: false,
                 estatus: 'no_encontrado',
                 mensaje: 'No se encontró el documento en el sistema.'
               };
+              return;
+            } 
+
+            const pagos = match.pagos_vinculados || [];
+            if (!pagos || pagos.length === 0) {
+              this.validator.errorInputRow(xml_input);
+              this.validator.errorInputRow(pdf_input);
+              this.validator.errorInputRow(sat_pdf_input);
+              this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'No existen pagos para vincular.' });
+              return;
             }
-  
+            docto.pagoSeleccionado = pagos.length === 1 ? pagos[0].pago_id : null;
+            docto.conciliado = pagos.length === 1;
+            
+            docto.infoSistema = {
+              encontrado: true,
+              estatus: match.estatus,
+              mensaje: match.mensaje,
+              saldo_coincide: match.saldo_coincide,
+              pagos_vinculados: pagos
+            };
           });
         }
       });
@@ -900,12 +876,13 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
   }
 
   escanPdfCompra(e: any, objeto: any): void {
+    var pdf_input = document.getElementById("fact_pdf_pago_input");
     const doc_pdf = objeto.files[0];
     const pdf_name = doc_pdf.name;
     const validacion_pdf = doc_pdf.size <= 2000000 && (doc_pdf.type == 'application/pdf');
     this.documentoCFDIPdf = validacion_pdf ? doc_pdf : null;
     this.documentoCFDIPdfName = validacion_pdf ? pdf_name : '';
-    validacion_pdf ? this.validator.correctoInputRow(objeto) : this.validator.errorInputRow(objeto);
+    validacion_pdf ? this.validator.correctoInputRow(pdf_input) : this.validator.errorInputRow(pdf_input);
 
     if (!validacion_pdf) {
       let mensajeError = '';
@@ -920,18 +897,146 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
   }
 
   capturaValidacionComprobante(e: any, objeto: any) {
+    var sat_pdf_input = document.getElementById("fact_sat_pdf_pago_input");
     const capt_cfdi = objeto.files[0];
     const capt_name = capt_cfdi.name;
     const validacion_comp = capt_cfdi.size <= 2000000 && (capt_cfdi.type == 'application/pdf' || capt_cfdi.type == 'image/jpeg' || capt_cfdi.type == 'image/png');
     this.documentoCFDISATPdf = validacion_comp ? capt_cfdi : null;
     this.documentoCFDISATPdfName = validacion_comp ? capt_name : '';
-    validacion_comp ? this.validator.correctoInputRow(objeto) : this.validator.errorInputRow(objeto);
+    validacion_comp ? this.validator.correctoInputRow(sat_pdf_input) : this.validator.errorInputRow(sat_pdf_input);
     if (!validacion_comp) {
       let mensajeError = '';
       if (capt_cfdi.size > 2000000) mensajeError = 'El archivo excede el tamaño permitido (2MB)';
       if (capt_cfdi.type != 'application/pdf') mensajeError = 'El archivo Debe ser en formato pdf';
       this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: mensajeError });
     }
+  }
+
+  keyupObservacionVinculacion(event: any) {
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    this.vinculacion_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get habilitaBtnRegistro(): Boolean {
+    const valida_cont_date = this.pago_cfdi_fecha_contabilizacion != "";
+    const valida_observaciones = this.vinculacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.vinculacion_observaciones) && this.vinculacion_observaciones.length >= 4;
+    let valida_pagos_seleccionados = false;
+    
+    if (this.dataCFDIComplemento_pagos_obj?.Pago && Array.isArray(this.dataCFDIComplemento_pagos_obj.Pago)) {
+      // Recorremos todos los nodos de Pago y sus DoctoRelacionado
+      valida_pagos_seleccionados = this.dataCFDIComplemento_pagos_obj.Pago.every((pago: any) => {
+        // Si no tiene DoctoRelacionado o está vacío, asumimos true para no bloquear
+        if (!pago.DoctoRelacionado || !Array.isArray(pago.DoctoRelacionado) || pago.DoctoRelacionado.length === 0) {
+          return true;
+        }
+        
+        // Verificamos que absolutamente TODOS los documentos tengan un pagoSeleccionado válido
+        return pago.DoctoRelacionado.every((docto: any) => 
+          docto.pagoSeleccionado !== null && 
+          docto.pagoSeleccionado !== undefined && 
+          docto.pagoSeleccionado !== ''
+        );
+      });
+    }
+
+    const validacion = this.documentoCFDIXml && this.documentoCFDIPdf && this.documentoCFDISATPdf && this.dataCFDI_emisor_token != '' && valida_cont_date && valida_observaciones && valida_pagos_seleccionados;
+    return validacion;
+  }
+
+  validateRegistraCompraCFDI(form:{reset:() => void;}) {
+    var validateXmlCompras: any = '';
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.cargandoCFDIPagos = 'cargando';
+        const valida_cont_date = this.pago_cfdi_fecha_contabilizacion != "";
+        const valida_observaciones = this.vinculacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.vinculacion_observaciones) && this.vinculacion_observaciones.length >= 4;
+        const validacion = this.documentoCFDIXml && this.dataCFDI_emisor_token != '' && this.documentoCFDIPdf && this.documentoCFDISATPdf && valida_cont_date && valida_observaciones;
+        
+        if (validacion) {
+          const validaFacturas = this.documentoCFDIXml && this.documentoCFDIPdf && this.documentoCFDISATPdf;
+          validateXmlCompras = validaFacturas && this.dataCFDI_comprobante_Moneda != '' && this.dataCFDI_receptor_UsoCFDI != '' ? 'true' : 'false';
+          this.dataCFDI_conceptos.forEach((con_xml:any) => {
+            con_xml.temp_activo_diferido_foliado = [];
+          });
+          //? this.registrarCompraCFDI() : 
+          if (validateXmlCompras == 'true') {
+            this.registrarCargaCFDIPago(form);
+          } else {
+            this.cargandoCFDIPagos = 'fail';
+          }
+
+          !this.documentoCFDIXml ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error al cargar la factura XML para este procedimiento' }) : null;
+          this.dataCFDI_comprobante_Moneda == "" ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'No hay moneda seleccionada para este procedimiento' }) : null;
+          this.dataCFDI_receptor_UsoCFDI == "" ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Uso de cfdi no existe para este procedimiento' }) : null;
+          !this.documentoCFDIPdf ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe cargar el documento de verificación de comprobante fiscal degital para este procedimiento' }) : null;
+        } else {
+          this.dataCFDI_emisor_token == "" ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe seleccionar un proveedor para realizar esta compra' }) : null;
+          this.dataCFDI_conceptos.length == 0 ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe seleccionar articulos y/o servicios para comprar' }) : null;
+        }
+      }
+    })
+  }
+  
+  registrarCargaCFDIPago(form:any) {
+    this.ordenPago.registraCargaCFDIPagos(
+      this.pago_cfdi_fecha_contabilizacion,
+      this.dataCFDI_comprobante_obj,
+      this.dataCFDIRelacionados_obj,
+      this.dataCFDIEmisor_obj,
+      this.dataCFDI_emisor_token,
+      this.dataCFDIReceptor_obj,
+      this.dataCFDI_conceptos,
+      this.dataCFDI_impuestos_retenidos_lista,
+      this.dataCFDI_impuestos_trasladados_lista,
+      this.dataCFDIComplemento_obj,
+      this.dataCFDIComplemento_pagos_obj,
+      this.documentoCFDIXml,
+      this.documentoCFDIPdf,
+      this.documentoCFDISATPdf,
+      this.vinculacion_observaciones
+    ).subscribe(
+      response => {
+        this.viewFormulario = false;
+        let translate_response = this.translate.instant(response.message);
+        if (response.status == 'success') {
+          this.cargandoCFDIPagos = '';
+          Swal.fire({
+            position: 'center',
+            icon: 'success',
+            title: translate_response,
+            showConfirmButton: false,
+            timer: 3000
+          });
+          form.reset();
+          this.viewFormulario = true;
+          //this.limpia_sigue_registrando();
+        }
+        if (response.status == 'error') {
+          this.cargandoCFDIPagos = 'fail';
+          console.log(translate_response);
+          Swal.fire({
+            position: 'top-end',
+            icon: 'warning',
+            title: translate_response,
+            showConfirmButton: false,
+            timer: 3000
+          })
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 
   ngOnDestroy(): void {

@@ -33,6 +33,7 @@ export interface CoincidenciaRespuesta {
   imp_pagado_xml?: number;
   imp_saldo_insoluto_xml?: number;
   saldo_coincide?: boolean;
+  pagos_vinculados:any,
   estatus: 'valido' | 'advertencia_saldo' | 'no_encontrado';
   mensaje: string;
 }
@@ -110,6 +111,19 @@ export class OrdenPagoService {
     );
   }
 
+  listaordenespagolistaterceros() :Observable<any>{
+    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagoliberadas_terceros',null).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
+  listaOrdenesPagoPertidasTerceros(orden_emisor_personal_token:string) :Observable<any>{
+    let data = {"orden_emisor_personal_token":orden_emisor_personal_token};
+    return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagoliberadas_partidas_terceros',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
   listaordenespagoparacompras(token_compras:any,token_ordenPago:any):Observable<any>{
     let data = {"token_compras":token_compras,"token_ordenPago":token_ordenPago};
     return this.httpClient.post(this.url+'finanzas_orden_pago_listaordenespagoparacompras',data)
@@ -167,6 +181,49 @@ export class OrdenPagoService {
     let data = {"rfc_emisor":rfc_emisor,"rfc_receptor":rfc_receptor,"documentos":documentos};
     console.log(data);
     return this.httpClient.post<RespuestaConciliacionApi>(this.url+'finanzas_orden_pago_buscar_conciliar_doctos',data).pipe(
+      catchError(this.handlerError) 
+    );
+  }
+
+  registraCargaCFDIPagos(
+    fecha_contabilizacion: any,
+    cfdi_comprobante: any,
+    cfdi_relacionados: any,
+    cfdi_emisor: any,
+    tokenProveedor: any,
+    cfdi_receptor: any,
+    cfdi_conceptos: any,
+    cfdi_impuestos_retenidos: any,
+    cfdi_impuestos_trasladados: any,
+    cfdi_complemento: any,
+    cfdi_complemento_pagos: any,
+    documentoCFDIXml: File,
+    documentoCFDIPdf: File,
+    documentoCFDISATPdf: File,
+    observaciones_vinculacion: string
+  ): Observable<any> {
+    const formdataCompra = new FormData();
+    console.log(cfdi_conceptos);
+
+    formdataCompra.append("fecha_contabilizacion", fecha_contabilizacion);
+    formdataCompra.append("token_proveedor", tokenProveedor);
+
+    formdataCompra.append("cfdi_comprobante", JSON.stringify(cfdi_comprobante));
+    formdataCompra.append("cfdi_relacionados", JSON.stringify(cfdi_relacionados));
+    formdataCompra.append("cfdi_emisor", JSON.stringify(cfdi_emisor));
+    formdataCompra.append("cfdi_receptor", JSON.stringify(cfdi_receptor));
+    formdataCompra.append("cfdi_conceptos", JSON.stringify(cfdi_conceptos));
+    formdataCompra.append("cfdi_impuestos_retenidos", JSON.stringify(cfdi_impuestos_retenidos));
+    formdataCompra.append("cfdi_impuestos_trasladados", JSON.stringify(cfdi_impuestos_trasladados));
+    formdataCompra.append("cfdi_complemento", JSON.stringify(cfdi_complemento));
+    formdataCompra.append("cfdi_complemento_pagos", JSON.stringify(cfdi_complemento_pagos));
+    formdataCompra.append("observaciones_vinculacion", observaciones_vinculacion);
+
+    documentoCFDIXml ? formdataCompra.append('documentoCFDIXml', documentoCFDIXml, documentoCFDIXml.name) : formdataCompra.append('documentoCFDIXml', '');
+    documentoCFDIPdf ? formdataCompra.append('documentoCFDIPdf', documentoCFDIPdf, documentoCFDIPdf.name) : formdataCompra.append('documentoCFDIPdf', '');
+    documentoCFDISATPdf ? formdataCompra.append('documentoCFDISATPdf', documentoCFDISATPdf, documentoCFDISATPdf.name) : formdataCompra.append('documentoCFDISATPdf', '');
+
+    return this.httpClient.post(this.url + 'finanzas_orden_pago_cargar_cfdi_pagos', formdataCompra).pipe(
       catchError(this.handlerError)
     );
   }
@@ -255,19 +312,13 @@ export class OrdenPagoService {
 
     formDataPago.append("order_importe",order_importe);
     formDataPago.append("fecha_contabilizacion",fecha_contabilizacion);
-    //formDataPago.append("order_caja",order_caja);
-    //formDataPago.append("order_cuenta_bancaria",order_cuenta_bancaria);
-    //formDataPago.append("order_monedero_electronico",order_monedero_electronico);
     formDataPago.append("anticipos",anticipos);
-    //formDataPago.append("saldos",saldos);
     formDataPago.append("prv_token",prv_token);
     formDataPago.append("saldo_a_favor",saldo_a_favor);
     formDataPago.append("order_moneda",order_moneda);
     formDataPago.append("order_tipo_cambio",order_tipo_cambio);
     formDataPago.append("order_forma_pago",order_forma_pago);
-    //formDataPago.append("order_ordenes_pago",order_ordenes_pago);
     formDataPago.append("order_observacion",order_observacion);
-
     
     if (order_caja) {
       order_caja.forEach((caja:any, i:any) => {
@@ -315,6 +366,85 @@ export class OrdenPagoService {
     }
     //let parametros = 'json='+json;
     return this.httpClient.post(this.url+'finanzas_orden_pago_ordenpago_registrapagosimple',formDataPago).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
+  confirmaMultiPago(
+    order_importe:any,
+    fecha_contabilizacion:any,
+    order_caja:any,
+    order_cuenta_bancaria:any,
+    order_monedero_electronico:any,
+    anticipos:any,
+    saldos:any,
+    prv_token:any,
+    saldo_a_favor:any,
+    order_moneda:any,
+    order_tipo_cambio:any,
+    order_forma_pago:any,
+    order_ordenes_pago:any,
+    order_observacion:any,
+    evidencias_pagos:any
+  ):Observable<any>{
+    const formDataPago = new FormData();
+
+    formDataPago.append("order_importe",order_importe);
+    formDataPago.append("fecha_contabilizacion",fecha_contabilizacion);
+    formDataPago.append("anticipos",anticipos);
+    formDataPago.append("prv_token",prv_token);
+    formDataPago.append("saldo_a_favor",saldo_a_favor);
+    formDataPago.append("order_moneda",order_moneda);
+    formDataPago.append("order_tipo_cambio",order_tipo_cambio);
+    formDataPago.append("order_forma_pago",order_forma_pago);
+    formDataPago.append("order_observacion",order_observacion);
+    
+    if (order_caja) {
+      order_caja.forEach((caja:any, i:any) => {
+        formDataPago.append(`order_caja[${i}][token_caja]`, caja.token_caja);
+        formDataPago.append(`order_caja[${i}][monto_aplicar]`, caja.monto_aplicar);
+      });
+    }
+
+    if (order_cuenta_bancaria) {
+      order_cuenta_bancaria.forEach((cuenta:any, i:any) => {
+        formDataPago.append(`order_cuenta_bancaria[${i}][token_cuenta]`, cuenta.token_cuenta);
+        formDataPago.append(`order_cuenta_bancaria[${i}][monto_aplicar]`, cuenta.monto_aplicar);
+      });
+    }
+
+    if (order_monedero_electronico) {
+      order_monedero_electronico.forEach((moned:any, i:any) => {
+        formDataPago.append(`order_monedero_electronico[${i}][token_cuentaMon]`, moned.token_cuentaMon);
+        formDataPago.append(`order_monedero_electronico[${i}][monto_aplicar]`, moned.monto_aplicar);
+      });
+    }
+
+    if (saldos) {
+      saldos.forEach((sald:any, i:any) => {
+        formDataPago.append(`saldos[${i}][uuid_saldo]`, sald.uuid_saldo);
+        formDataPago.append(`saldos[${i}][monto_real]`, sald.monto_real);
+        formDataPago.append(`saldos[${i}][monto_aplicar]`, sald.monto_aplicar);
+      });
+    }
+
+    if (order_ordenes_pago) {
+      order_ordenes_pago.forEach((ordp:any, i:any) => {
+        formDataPago.append(`order_ordenes_pago[${i}][factura_relacionada_typo]`, ordp.factura_relacionada_typo);
+        formDataPago.append(`order_ordenes_pago[${i}][folio_ordenPago]`, ordp.folio_ordenPago);
+        formDataPago.append(`order_ordenes_pago[${i}][token_ordenPago]`, ordp.token_ordenPago);
+        formDataPago.append(`order_ordenes_pago[${i}][factura_relacionada_token]`, ordp.factura_relacionada_token);
+        formDataPago.append(`order_ordenes_pago[${i}][factura_relacionada_string]`, ordp.factura_relacionada_string);
+        formDataPago.append(`order_ordenes_pago[${i}][importe_por_pagar]`, ordp.importe_por_pagar);
+        formDataPago.append(`order_ordenes_pago[${i}][debe_simple]`, ordp.debe_simple);
+      });
+    }
+
+    for (var i = 0; i < evidencias_pagos.length; i++) {
+      formDataPago.append("evidencias_pagos[]", evidencias_pagos[i]);
+    }
+    //let parametros = 'json='+json;
+    return this.httpClient.post(this.url+'finanzas_orden_pago_ordenpago_registra_multipago',formDataPago).pipe(
       catchError(this.handlerError)
     );
   }

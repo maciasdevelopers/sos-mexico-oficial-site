@@ -395,7 +395,14 @@
         </ng-template>
         <ng-template pTemplate="footer" class="footer_importes">
           <tr>
-            <td class="td_importes" colspan="10">Total:</td>
+            <td class="td_importes" colspan="5">Total:</td>
+
+            <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalInicial() : '0.00'}}</strong></td>
+            <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalAutorizadoInicial() : '0.00'}}</strong></td>
+            <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalAutorizadoFinal() : '0.00'}}</strong></td>
+            <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalPagosRealizados() : '0.00'}}</strong></td>
+            <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalImporteRestante() : '0.00'}}</strong></td>
+
             <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalPagandoFormat() : '0.00'}}</strong></td>
             <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalSaldo() : '0.00'}}</strong></td>
           </tr>

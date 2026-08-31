@@ -58,12 +58,12 @@ export class OpLiberadas implements OnInit, OnDestroy {
   public orden_pago_nomina_especie_ver: boolean = false;
   orden_pago_nomina_especie_token: string = "";
   public orden_pago_simple_ver: boolean = false;
-  public orden_pago_masivo_ver: boolean = false;
   orden_pago_general_token: string = "";
   ordenes_pago_listaProceso: any = [];
 
   public factura_relacionada_token:string = '';
   public factura_relacionada_typo:string = '';
+  public multipago_window_ver: boolean = false;
 
   private destruir$ = new Subject<void>();
 
@@ -288,11 +288,6 @@ export class OpLiberadas implements OnInit, OnDestroy {
     this.servXlsx.descarga_xlsx_documento(this.ordenes_pago_lista_liberadas, columnas, 'Ordenes de pago', 'orden_pago_lista_aprobadas.xlsx');
   }
 
-  seleccionMasivaPagar(token_ordenPago: any, event: any) {
-    let order = this.ordenes_pago_lista_liberadas.find((row: any) => row.token_ordenPago === token_ordenPago);
-    order.pago_proceso = event.checked;
-  }
-
   listar_pago_nomina_simple(token_ordenPago: string, token_nominas_periodos: string) {
     this.orden_pago_nomina_efectivo_ver = true;
     this.orden_pago_nomina_op_token = token_ordenPago;
@@ -317,16 +312,8 @@ export class OpLiberadas implements OnInit, OnDestroy {
     this.factura_relacionada_typo = lPay.factura_relacionada_typo;
   }
 
-  get validacionMasivaPagar(): Boolean {
-    let order = this.ordenes_pago_lista_liberadas.filter((row: any) => row.pago_proceso === true);
-    const validacion = order.length > 0;
-    return validacion;
-  }
-
-  listar_pago_masiva() {
-    this.orden_pago_masivo_ver = true;
-    let order = this.ordenes_pago_lista_liberadas.filter((row: any) => row.pago_proceso === true);
-    this.ordenes_pago_listaProceso = order;
+  activar_seccion_multipagos() {
+    this.multipago_window_ver = true;
   }
 
   ngOnDestroy() {

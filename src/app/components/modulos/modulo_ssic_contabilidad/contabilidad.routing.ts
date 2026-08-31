@@ -5,6 +5,7 @@ import { global } from "../../../servicios/global_ssic";
 import { AuthGuardService } from "../../../servicios/auth-guard.service";
 import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
 import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
+import { CargaMasivaCFDI } from "./carga-masiva-cfdi/carga-masiva-cfdi";
 
 // importacion de componentes
 	import { App } from "../../../app";
@@ -89,6 +90,7 @@ const sosRutas: Routes = [
     {path:'catalogos/activos_diferidos',component:ContActDiferidosComponent,canActivate:[AuthGuardService]},
   //Reporte
     {path:'reporte_de_contabilidad',component:ReporteDeContabilidad,canActivate:[AuthGuardService]},
+    {path:'carga_masiva_de_cfdi',component:CargaMasivaCFDI,canActivate:[AuthGuardService]},
 ];
 
 NgModule({

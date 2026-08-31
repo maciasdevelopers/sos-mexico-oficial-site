@@ -1,0 +1,111 @@
+<bienvenido-component></bienvenido-component>
+<div id="vContent" class="marco" #vContent>
+  <div class="contenido">
+    <app-loader></app-loader>
+    <header class="sticky-top">
+      <nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
+    </header>
+    <main class="contenidoPagina">
+      <div class="listas_ps revanecer">
+        <div class="lista-div lista-divNoFlex row">
+          <h4 class="col-12">{{'menu_accounting_cfdi_upload_bulk' | translate}}</h4>
+
+          
+          <div class="col-12">
+            <div class="col-md-4">
+              <label class="form-label fw-bold">Origen del Proceso:</label>
+              <select class="form-select" [(ngModel)]="origenProceso" [disabled]="cargando">
+                <option value="compra">Compra</option>
+                <option value="reembolso">Reembolso</option>
+                <option value="nomina">Nómina</option>
+                <option value="isnr">ISNR</option>
+                <option value="apor">Aportación</option>
+              </select>
+            </div>
+            
+            <div class="col-md-8">
+              <label class="form-label fw-bold">Seleccionar Archivos XML:</label>
+              <input type="file" class="form-control" multiple accept=".xml" (change)="onFilesSelected($event)" [disabled]="cargando" />
+            </div>
+            
+            <!-- Spinner / Carga -->
+            <div *ngIf="cargando" class="text-center my-4">
+              <div class="spinner-border text-primary" role="status"></div>
+              <p class="mt-2 mb-0">Procesando información y actualizando registros...</p>
+            </div>
+      
+            <!-- Resumen de Respuesta del Backend -->
+            <div *ngIf="respuestaBackend" class="row text-center mb-4">
+              <div class="col-md-3">
+                <div class="p-2 border rounded bg-light">
+                  <span class="d-block text-muted">Procesados</span>
+                  <h4>{{ respuestaBackend.resumen.total }}</h4>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="p-2 border rounded bg-success text-white">
+                  <span class="d-block">Nuevos Insertados</span>
+                  <h4>{{ respuestaBackend.resumen.insertados }}</h4>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="p-2 border rounded bg-info text-white">
+                  <span class="d-block">Ya Conciliados</span>
+                  <h4>{{ respuestaBackend.resumen.conciliados }}</h4>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="p-2 border rounded bg-warning text-dark">
+                  <span class="d-block">Dif. de Monto</span>
+                  <h4>{{ respuestaBackend.resumen.diferencias }}</h4>
+                </div>
+              </div>
+            </div>
+      
+            <!-- Tabla de Resultados Retornados -->
+            <div *ngIf="respuestaBackend?.detalles?.length" class="table-responsive">
+              <table class="table table-sm table-hover align-middle">
+                <thead class="table-dark">
+                  <tr>
+                    <th>#</th>
+                    <th>Estatus</th>
+                    <th>UUID</th>
+                    <th>RFC Emisor</th>
+                    <th>RFC Receptor</th>
+                    <th>Total XML</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of respuestaBackend?.detalles; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>
+                      <span class="badge" [ngClass]="{
+                        'bg-success': item.estatus === 'NO_REGISTRADO_AGREGADO',
+                        'bg-info': item.estatus === 'CONCILIADO',
+                        'bg-warning text-dark': item.estatus === 'DIFERENCIA_MONTO'
+                      }">
+                        {{ item.estatus }}
+                      </span>
+                    </td>
+                    <td><small class="font-monospace">{{ item.uuid }}</small></td>
+                    <td>{{ item.rfcEmisor }}</td>
+                    <td>{{ item.rfcReceptor }}</td>
+                    <td>{{ item.total | currency:'MXN' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+            <div class="card-footer text-end" *ngIf="cfdisLeidos.length > 0 && !respuestaBackend">
+              <button class="btn btn-primary" (click)="enviarAlServidor()" [disabled]="cargando">
+                Procesar {{ cfdisLeidos.length }} Comprobantes
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </main>
+    <app-footer-inside></app-footer-inside>
+  </div>
+</div>

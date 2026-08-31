@@ -123,6 +123,7 @@ import { DispersionNominasTrabajadores } from './dispersion-nominas/dispersion-n
 import { PagoNominaEfectivoComponent } from './procesos_pagar/pago-nomina-efectivo-component/pago-nomina-efectivo-component';
 import { PagoNominaEspecieComponent } from './procesos_pagar/pago-nomina-especie-component/pago-nomina-especie-component';
 import { PagoOrdenGeneralComponent } from './procesos_pagar/pago-orden-general-component/pago-orden-general-component';
+import { MultiPagoOrdenComponent } from './procesos_pagar/multipago-orden-component/multipago-orden-component';
 import { SoliCancelacionPago } from './finanzas-solicitudes-cancelacion/soli-cancelacion-pago/soli-cancelacion-pago';
 import { SoliCancelacionOrdenDePago } from './finanzas-solicitudes-cancelacion/soli-cancelacion-orden-de-pago/soli-cancelacion-orden-de-pago';
 import { SoliCancelacionReembolsos } from './finanzas-solicitudes-cancelacion/soli-cancelacion-reembolsos/soli-cancelacion-reembolsos';
@@ -211,6 +212,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     PagoNominaEfectivoComponent,
     PagoNominaEspecieComponent,
     PagoOrdenGeneralComponent,
+    MultiPagoOrdenComponent,
     SoliCancelacionPago,
     SoliCancelacionOrdenDePago,
     SoliCancelacionReembolsos,

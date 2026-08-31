@@ -29,14 +29,17 @@
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
       @if (ordenes_pago_lista_liberadas.length > 0) {
-        <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" (click)="descarga_excel_llib();">
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;margin-right:5px!important;" (click)="descarga_excel_llib();">
           <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
         </a>
       } @else {
-        <a class="btn btn_extend bg-green-600 descarga_lista_excel disabled" style="height: 25px !important;">
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel disabled" style="height: 25px !important;margin-right:5px!important;">
           <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
         </a>
       }
+      <a class="btn btn_extend text-bg-success rounded-3" (click)="activar_seccion_multipagos();">
+        <i class="fa-solid fa-money-bill-wave"></i>&nbsp;Multipago
+      </a>
       <p-iconfield iconPosition="left" class="ml-auto">
         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
         <input pInputText type="text" (input)="opliberadas.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
@@ -45,7 +48,6 @@
   </ng-template>
   <ng-template #header>
     <tr>
-      <th rowspan="2" class="ultimo"></th>
       <th rowspan="2" class="ultimo"></th>
       <th rowspan="2" class="ultimo"></th>
       <th rowspan="2" pResizableColumn pSortableColumn="folio_ordenPago">{{'folio' | translate}}&nbsp;<p-sortIcon field="folio_ordenPago" /></th>
@@ -71,16 +73,6 @@
   </ng-template>
   <ng-template #body let-lPay>
     <tr>
-      <td class="td_selector">
-        <div class="form-check radio_check">
-          @if (lPay.factura_relacionada_typo === 'nominas' || lPay.factura_relacionada_typo === 'nominas_especie') {
-            <input class="form-check-input" type="checkbox" name="op_lib_id" disabled>
-          }
-          @else {
-            <input class="form-check-input" type="checkbox" name="op_lib_id" [checked]="lPay.pago_proceso" (click)="seleccionMasivaPagar(lPay.token_ordenPago,$event.target);">
-          }
-        </div>
-      </td>
       <td class="td_selector">
         @if (lPay.factura_relacionada_typo === 'nominas') {
           <a class="btn btn_extend text-bg-success rounded-3" name="btnPagoNominasEfectivo" (click)="listar_pago_nomina_simple(lPay.token_ordenPago,lPay.factura_relacionada_token);">
@@ -119,6 +111,7 @@
       <td class="name">{{lPay.orden_emisor_personal_folio}}</td>
       <td class="name">{{lPay.orden_emisor_personal_nombre}}</td>
       <td class="name">{{lPay.orden_emisor_personal_nombre_comercial}}</td>
+
       <td>{{lPay.orden_emisor_emp}}</td>
       <td>{{lPay.autorizacion_pay ? ['yes_auth' | translate] : ['not_auth' | translate]}}</td>
       <td>
@@ -138,7 +131,7 @@
   </ng-template>
   <ng-template pTemplate="emptymessage">
     <tr>
-      <td colspan="19" class="text-center py-4">
+      <td colspan="18" class="text-center py-4">
         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
           {{'no_rows' | translate}}
@@ -178,14 +171,6 @@
   }
 }
 
-<div class="col-12" style="display: flex !important;justify-content: end!important;">
-  <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validacionMasivaPagar ? 'disabled' : ''"
-    [attr.disabled]="!validacionMasivaPagar ? true : null" [attr.aria-disabled]="!validacionMasivaPagar ? true : null"
-    type="submit" name="btnPagoOrdenesGral" (click)="validacionMasivaPagar && listar_pago_masiva();">
-    <i class="fa-solid fa-money-bill-wave"></i>&nbsp;{{'pay' | translate}}
-  </a>
-</div>
-
 <p-dialog header="Confirmaci&oacute;n de pago de ordenes" [(visible)]="orden_pago_simple_ver" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (orden_pago_simple_ver && orden_pago_general_token != '' && ordenes_pago_listaProceso.length > 0) {
     <fnzs_pago_orden_general_form_component [orden_de_pago_token]="orden_pago_general_token" [orden_de_pago_partida]="ordenes_pago_listaProceso"></fnzs_pago_orden_general_form_component>
@@ -202,4 +187,8 @@
   @if (orden_pago_nomina_especie_ver && orden_pago_nomina_op_token != '' && orden_pago_nomina_especie_token != '') {
     <fnzs_pago_nomina_especie_form_component [orden_de_pago]="orden_pago_nomina_op_token" [nominas_especie]="orden_pago_nomina_especie_token"></fnzs_pago_nomina_especie_form_component>
   }
+</p-dialog>
+
+<p-dialog header="Multipago" [(visible)]="multipago_window_ver" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  <fnzs_multipago_orden_form_component></fnzs_multipago_orden_form_component>
 </p-dialog>

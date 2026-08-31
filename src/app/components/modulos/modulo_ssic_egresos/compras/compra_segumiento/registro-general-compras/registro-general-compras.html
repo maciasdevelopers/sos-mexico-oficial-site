@@ -27,6 +27,15 @@
       <a class="btn btn_extend" [ngClass]="indicadorComprasGeneral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="lista_general_compras('all_partidas');">
         <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
       </a>
+      @if (arrayComprasGeneral.length > 0) {
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;" (click)="descarga_excel_compras();">
+          <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
+        </a>
+      } @else {
+        <a class="btn btn_extend bg-green-600 descarga_lista_excel disabled" style="height: 25px !important;">
+          <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
+        </a>
+      }
       <p-iconfield iconPosition="left" class="ml-auto">
         <p-inputicon><i class="pi pi-search"></i></p-inputicon>
         <input pInputText type="text" (input)="gralBuyList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />

@@ -77,7 +77,6 @@ export class RegistroGeneralCompras implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.lista_general_compras('hoy');
     this.getRespuestaRegistroBuy();
-    this.getRespuestaComprasDescargaExcel();
 
     this.searchComprasGeneral = ['folio_compra','fecha_contabilizacion','proveedor_folio','proveedor_nombre','proveedor_nombre_comercial','compra_a_credito',
       'fecha_vencimiento','compra_moneda','compra_subtotal','compra_descuento','compra_retenciones','compra_traslados','importe_total_compra','aplica_recepcion_facturas',
@@ -93,16 +92,6 @@ export class RegistroGeneralCompras implements OnInit, OnDestroy {
       (mensaje:any) => {
         if (mensaje == "nuevo_registro") {
           this.lista_general_compras('hoy');
-        }
-      }
-    );
-  }
-
-  getRespuestaComprasDescargaExcel(){
-    this.relInterna.mensajeCompraExcelDescarga$.subscribe(
-      (mensaje:any) => {
-        if (mensaje == "descarga_excel_buy") {
-          this.descarga_excel_compras();
         }
       }
     );

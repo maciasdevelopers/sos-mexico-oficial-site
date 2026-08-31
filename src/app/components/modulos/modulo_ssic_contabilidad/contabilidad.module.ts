@@ -93,6 +93,7 @@ import { ReporteDepreciaciones } from './reportes/reporte-depreciaciones/reporte
 import { ReporteAmortizaciones } from './reportes/reporte-amortizaciones/reporte-amortizaciones';
 import { ReportePagos } from './reportes/reporte-pagos/reporte-pagos';
 import { TooltipModule } from 'primeng/tooltip';
+import { CargaMasivaCFDI } from './carga-masiva-cfdi/carga-masiva-cfdi';
 
 // PrimeNG modules adicionales
 // import { CalendarModule } from 'primeng/calendar';
@@ -137,6 +138,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ReporteDepreciaciones,
     ReporteAmortizaciones,
     ReportePagos,
+    CargaMasivaCFDI,
   ],
   imports: [
     CommonModule,
