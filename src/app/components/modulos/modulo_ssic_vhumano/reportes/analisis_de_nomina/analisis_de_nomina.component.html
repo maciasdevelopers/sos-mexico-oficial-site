@@ -633,8 +633,60 @@
   </p-table>
 </p-dialog>
 
-<p-dialog header="Desglose de n&oacute;mina {{nomina_detalle_folio}}" [(visible)]="ver_nomina_desglose" [modal]="true"
-  [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+<p-dialog header="Desglose de n&oacute;mina {{nomina_detalle_folio}}" [(visible)]="ver_nomina_desglose" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  <div class="col-12 mb-3 p-3 surface-card border-round shadow-1">
+    <h5 class="mb-2"><i class="fa-solid fa-cloud-arrow-up"></i> Carga Masiva de CFDI (XML y PDF)</h5>
+    <p class="text-sm text-gray-600 mb-3">
+      Selecciona o arrastra todos los archivos XML y PDF de la nómina. El sistema asociará automáticamente cada archivo al trabajador por su RFC o UUID.
+    </p>
+    
+    <div class="flex gap-3 align-items-center flex-wrap">
+      <!-- Input masivo para XMLs -->
+      <div class="flex-1 min-w-15rem">
+        <label class="font-bold block mb-1">Archivos XML:</label>
+        <input 
+          class="form-control" 
+          type="file" 
+          id="masivoXmlInput" 
+          accept=".xml" 
+          multiple 
+          (change)="onSeleccionarXmlMasivo($event)" />
+      </div>
+  
+      <!-- Input masivo para PDFs -->
+      <div class="flex-1 min-w-15rem">
+        <label class="font-bold block mb-1">Archivos PDF:</label>
+        <input 
+          class="form-control" 
+          type="file" 
+          id="masivoPdfInput" 
+          accept=".pdf" 
+          multiple 
+          (change)="onSeleccionarPdfMasivo($event)" />
+      </div>
+  
+      <!-- Botón para procesar vinculación masiva -->
+      <div class="flex align-items-end">
+        <button 
+          type="button" 
+          class="btn btn_extend bg-indigo-600 text-white mt-4"
+          [disabled]="archivosXmlMasivos.length === 0 && archivosPdfMasivos.length === 0"
+          (click)="procesarCargaMasivaCfdi()">
+          <i class="fa-solid fa-bolt"></i>&nbsp;Procesar y Vincular CFDI
+        </button>
+      </div>
+    </div>
+  
+    <!-- Resumen de archivos cargados -->
+    @if (archivosXmlMasivos.length > 0 || archivosPdfMasivos.length > 0) {
+      <div class="mt-2 text-sm text-indigo-700">
+        <i class="fa-solid fa-paperclip"></i> 
+        XMLs seleccionados: <strong>{{ archivosXmlMasivos.length }}</strong> | 
+        PDFs seleccionados: <strong>{{ archivosPdfMasivos.length }}</strong>
+      </div>
+    }
+  </div>
+
   <p-table #listNewReporteTrabs [value]="nomina_desglose_dispersion" dataKey="id" [paginator]="true" [rows]="10"
     [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="nomina_busqueda_filtro">
     <ng-template #caption>
@@ -761,39 +813,39 @@
         <td class="name">{{nom_list.nomina_dias_jornada}}</td>
         <td>
           @if (nom_list.nomina_factura_doc_xml != null) {
-          <a class="btn btn_extend text-bg-primary rounded-4" target="_blank"
-            [ngClass]="nom_list.nomina_factura_doc_xml == '' ? 'disabled' : ''"
-            [attr.disabled]="nom_list.nomina_factura_doc_xml == '' ? true : null"
-            [attr.aria-disabled]="nom_list.nomina_factura_doc_xml == '' ? true : null" [href]="nom_list.urlFactXml">
-            <i class="fa-solid fa-code"></i>&nbsp;{{nom_list.nomina_factura_doc_xml}}
-          </a>
+            <a class="btn btn_extend text-bg-primary rounded-4" target="_blank"
+              [ngClass]="nom_list.nomina_factura_doc_xml == '' ? 'disabled' : ''"
+              [attr.disabled]="nom_list.nomina_factura_doc_xml == '' ? true : null"
+              [attr.aria-disabled]="nom_list.nomina_factura_doc_xml == '' ? true : null" [href]="nom_list.urlFactXml">
+              <i class="fa-solid fa-code"></i>&nbsp;{{nom_list.nomina_factura_doc_xml}}
+            </a>
           } @else {
-          <div class="mb-3" style="margin: 0!important;">
-            <input class="form-control" [ngClass]="!nom_list.nomina_habilita_carga_docs ? 'disabled' : ''"
-              [attr.disabled]="!nom_list.nomina_habilita_carga_docs ? true : null"
-              [attr.aria-disabled]="!nom_list.nomina_habilita_carga_docs ? true : null" type="file" id="facturaxml"
-              placeholder="XML" accept=".xml" style="padding: 0;line-height: 30px;width: 100%!important;"
-              (change)="cargaXmlDispersion(nom_list.token_nomina_recibo,$event,$event.target);">
-          </div>
+            <div class="mb-3" style="margin: 0!important;">
+              <input class="form-control" [ngClass]="!nom_list.nomina_habilita_carga_docs ? 'disabled' : ''"
+                [attr.disabled]="!nom_list.nomina_habilita_carga_docs ? true : null"
+                [attr.aria-disabled]="!nom_list.nomina_habilita_carga_docs ? true : null" type="file" id="facturaxml"
+                placeholder="XML" accept=".xml" style="padding: 0;line-height: 30px;width: 100%!important;"
+                (change)="cargaXmlDispersion(nom_list.token_nomina_recibo,$event,$event.target);">
+            </div>
           }
         </td>
         <td>
           @if (nom_list.nomina_factura_doc_pdf != null) {
-          <a class="btn btn_extend text-bg-danger rounded-3" target="_blank"
-            [ngClass]="nom_list.nomina_factura_doc_pdf == '' ? 'disabled' : ''"
-            [attr.disabled]="nom_list.nomina_factura_doc_pdf == '' ? true : null"
-            [attr.aria-disabled]="nom_list.nomina_factura_doc_pdf == '' ? true : null" [href]="nom_list.urlFactPdf">
-            <i class="fa-solid fa-file-pdf"></i>&nbsp;{{nom_list.nomina_factura_doc_pdf}}
-          </a>
+            <a class="btn btn_extend text-bg-danger rounded-3" target="_blank"
+              [ngClass]="nom_list.nomina_factura_doc_pdf == '' ? 'disabled' : ''"
+              [attr.disabled]="nom_list.nomina_factura_doc_pdf == '' ? true : null"
+              [attr.aria-disabled]="nom_list.nomina_factura_doc_pdf == '' ? true : null" [href]="nom_list.urlFactPdf">
+              <i class="fa-solid fa-file-pdf"></i>&nbsp;{{nom_list.nomina_factura_doc_pdf}}
+            </a>
           } @else {
-          <div class="mb-3" style="margin: 0!important;">
-            <input class="form-control" type="file" name="facturaCompraPdf" id="facturapdf" accept=".pdf"
-              placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;"
-              [ngClass]="!nom_list.nomina_habilita_carga_docs || nom_list.nomina_valida_xml != 'validoXml' ? 'disabled' : ''"
-              [attr.disabled]="!nom_list.nomina_habilita_carga_docs || nom_list.nomina_valida_xml != 'validoXml' ? true : null"
-              [attr.aria-disabled]="!nom_list.nomina_habilita_carga_docs || nom_list.nomina_valida_xml != 'validoXml' ? true : null"
-              (change)="nom_list.nomina_valida_xml == 'validoXml' && escanPdfDispersion(nom_list.token_nomina_recibo,$event,$event.target);">
-          </div>
+            <div class="mb-3" style="margin: 0!important;">
+              <input class="form-control" type="file" name="facturaCompraPdf" id="facturapdf" accept=".pdf"
+                placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;"
+                [ngClass]="!nom_list.nomina_habilita_carga_docs || nom_list.nomina_valida_xml != 'validoXml' ? 'disabled' : ''"
+                [attr.disabled]="!nom_list.nomina_habilita_carga_docs || nom_list.nomina_valida_xml != 'validoXml' ? true : null"
+                [attr.aria-disabled]="!nom_list.nomina_habilita_carga_docs || nom_list.nomina_valida_xml != 'validoXml' ? true : null"
+                (change)="nom_list.nomina_valida_xml == 'validoXml' && escanPdfDispersion(nom_list.token_nomina_recibo,$event,$event.target);">
+            </div>
           }
         </td>
         <td class="ultimo"></td>

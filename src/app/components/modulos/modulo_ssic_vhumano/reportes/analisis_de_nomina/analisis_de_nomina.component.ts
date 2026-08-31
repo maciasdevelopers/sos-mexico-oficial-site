@@ -107,6 +107,10 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
   public cancelacion_nomina_folio: string = "";
   public cancelacion_fecha_contabilizacion: string = "";
   public cancelacion_observaciones: string = "";
+  
+  // Variables para la carga masiva
+  archivosXmlMasivos: File[] = [];
+  archivosPdfMasivos: File[] = [];
 
   constructor(
     private translate: TranslateService,
@@ -477,10 +481,124 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
     //this.nomina_totales.u_t_laboradas
   }
 
-  verReportesEliminados() {
+  /**
+   * Captura la selección masiva de archivos XML
+   */
+  onSeleccionarXmlMasivo(event: any): void {
+    if (event.target.files && event.target.files.length > 0) {
+      this.archivosXmlMasivos = Array.from(event.target.files);
+    }
   }
-
-  listando_reportes_eliminados_de_nomina() {
+  
+  /**
+   * Captura la selección masiva de archivos PDF
+   */
+  onSeleccionarPdfMasivo(event: any): void {
+    if (event.target.files && event.target.files.length > 0) {
+      this.archivosPdfMasivos = Array.from(event.target.files);
+    }
+  }
+  
+  /**
+   * Procesa en lote los archivos cargados, parsea el XML y vincula con los registros
+   */
+  async procesarCargaMasivaCfdi(): Promise<void> {
+    if (this.archivosXmlMasivos.length === 0 && this.archivosPdfMasivos.length === 0) {
+      return;
+    }
+  
+    // 1. Procesar XMLs masivos
+    for (const xmlFile of this.archivosXmlMasivos) {
+      await this.procesarXmlIndividualMasivo(xmlFile);
+    }
+  
+    // 2. Procesar PDFs masivos (por coincidencia de RFC o UUID/Nombre de archivo)
+    for (const pdfFile of this.archivosPdfMasivos) {
+      this.procesarPdfIndividualMasivo(pdfFile);
+    }
+  
+    // Limpiar selección
+    this.archivosXmlMasivos = [];
+    this.archivosPdfMasivos = [];
+    
+    // Reevaluar validez general para habilitar el botón de guardar
+    this.validarEstatusBotonGuardar();
+  }
+  
+  /**
+   * Lee y valida los datos de un XML de Nómina y lo asigna a la fila del trabajador
+   */
+  private procesarXmlIndividualMasivo(file: File): Promise<void> {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        try {
+          const xmlText = e.target.result;
+          const parser = new DOMParser();
+          const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+  
+          // Extraer datos principales del CFDI Nómina 1.2
+          const receptorNode = xmlDoc.querySelector('Receptor') || xmlDoc.getElementsByTagName('cfdi:Receptor')[0];
+          const receptorRfc = receptorNode?.getAttribute('Rfc') || '';
+          
+          const nominaReceptorNode = xmlDoc.querySelector('Nomina Receptor') || xmlDoc.getElementsByTagName('nomina12:Receptor')[0];
+          const curp = nominaReceptorNode?.getAttribute('Curp') || '';
+          const nss = nominaReceptorNode?.getAttribute('NumSeguridadSocial') || '';
+  
+          // Buscar coincidencia en la lista de trabajadores actual
+          const itemCoincidente = this.nomina_desglose_dispersion.find((trab: any) => {
+            const rfcMatch = trab.nomina_empleado_rfc && trab.nomina_empleado_rfc.trim().toUpperCase() === receptorRfc.trim().toUpperCase();
+            const curpMatch = trab.nomina_empleado_curp && trab.nomina_empleado_curp.trim().toUpperCase() === curp.trim().toUpperCase();
+            return rfcMatch || curpMatch;
+          });
+  
+          if (itemCoincidente) {
+            // Asignar el archivo y ejecutar el método nativo de la carga individual
+            const mockEvent = { target: { files: [file] } };
+            this.cargaXmlDispersion(itemCoincidente.token_nomina_recibo, mockEvent, mockEvent.target);
+          } else {
+            console.warn(`No se encontró trabajador para el RFC: ${receptorRfc} / CURP: ${curp}`);
+          }
+        } catch (err) {
+          console.error(`Error parseando el archivo ${file.name}:`, err);
+        }
+        resolve();
+      };
+      reader.readAsText(file);
+    });
+  }
+  
+  /**
+   * Asocia los PDFs por coincidencia de RFC o nombre del archivo XML ya procesado
+   */
+  private procesarPdfIndividualMasivo(file: File): void {
+    const fileNameWithoutExt = file.name.substring(0, file.name.lastIndexOf('.')).toLowerCase();
+  
+    const itemCoincidente = this.nomina_desglose_dispersion.find((trab: any) => {
+      const rfc = (trab.nomina_empleado_rfc || '').toLowerCase();
+      const curp = (trab.nomina_empleado_curp || '').toLowerCase();
+      
+      // Busca si el nombre del archivo contiene el RFC, CURP o nombre del empleado
+      return (rfc && fileNameWithoutExt.includes(rfc)) || 
+             (curp && fileNameWithoutExt.includes(curp)) ||
+             (trab.nomina_valida_xml === 'validoXml' && fileNameWithoutExt.includes(trab.token_nomina_recibo.toLowerCase()));
+    });
+  
+    if (itemCoincidente && itemCoincidente.nomina_valida_xml === 'validoXml') {
+      const mockEvent = { target: { files: [file] } };
+      this.escanPdfDispersion(itemCoincidente.token_nomina_recibo, mockEvent, mockEvent.target);
+    }
+  }
+  
+  /**
+   * Valida si todos los registros requeridos ya tienen su XML y PDF para habilitar validaTrabCFDILoaded
+   */
+  private validarEstatusBotonGuardar(): void {
+    const todosValidos = this.nomina_desglose_dispersion.every((trab: any) => {
+      return trab.nomina_factura_doc_xml || trab.nomina_valida_xml === 'validoXml';
+    });
+    
+    this.validaTrabCFDILoaded = todosValidos;
   }
 
   cargaXmlDispersion(token_nomina_recibo: string, e: any, objeto: any): void {
@@ -1005,6 +1123,12 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
         );
       }
     });
+  }
+
+  verReportesEliminados() {
+  }
+
+  listando_reportes_eliminados_de_nomina() {
   }
 
   listando_reportes_deleted_de_nomina() {
