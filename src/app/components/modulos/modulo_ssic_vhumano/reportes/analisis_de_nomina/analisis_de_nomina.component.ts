@@ -598,9 +598,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
       return trab.nomina_factura_doc_xml || trab.nomina_valida_xml === 'validoXml';
     });
     
-    this.validaTrabCFDILoaded = todosValidos;
-
-    
+    //this.validaTrabCFDILoaded = todosValidos;
   }
 
   cargaXmlDispersion(token_nomina_recibo: string, e: any, objeto: any): void {

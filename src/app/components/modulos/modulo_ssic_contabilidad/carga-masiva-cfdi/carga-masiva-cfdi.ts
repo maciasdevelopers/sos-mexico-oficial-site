@@ -30,6 +30,7 @@ import { CfdiCarga, RespuestaCarga } from '../../../../interfaces/cfdi_interface
     '../../../../styles/colores.css',
     '../../../../styles/explain.css',
     '../../../../styles/switches.css',
+    '../../../../styles/cards.css',
     '../contabilidad.css',
     './carga-masiva-cfdi.css'
   ]
@@ -123,35 +124,40 @@ export class CargaMasivaCFDI implements OnInit{
     if (!uuid) return null;
 
     return {
-      uuid: uuid.trim(),
-      total: parseFloat(comprobante?.getAttribute('Total') || '0'),
-      subtotal: parseFloat(comprobante?.getAttribute('SubTotal') || '0'),
-      descuento: parseFloat(comprobante?.getAttribute('Descuento') || '0'),
-      fecha: comprobante?.getAttribute('Fecha') || '',
-      version: comprobante?.getAttribute('Version') || '4.0',
-      serie: comprobante?.getAttribute('Serie') || '',
-      folio: comprobante?.getAttribute('Folio') || '',
-      formaPago: comprobante?.getAttribute('FormaPago') || '',
-      metodoPago: comprobante?.getAttribute('MetodoPago') || '',
-      moneda: comprobante?.getAttribute('Moneda') || 'MXN',
-      tipoCambio: parseFloat(comprobante?.getAttribute('TipoCambio') || '1'),
-      tipoComprobante: comprobante?.getAttribute('TipoDeComprobante') || 'I',
-      lugarExpedicion: comprobante?.getAttribute('LugarExpedicion') || '',
-      noCertificado: comprobante?.getAttribute('NoCertificado') || '',
-      sello: comprobante?.getAttribute('Sello') || '',
-      certificado: comprobante?.getAttribute('Certificado') || '',
-      rfcEmisor: emisor?.getAttribute('Rfc') || '',
-      regimenEmisor: emisor?.getAttribute('RegimenFiscal') || '',
-      rfcReceptor: receptor?.getAttribute('Rfc') || '',
-      usoCfdiReceptor: receptor?.getAttribute('UsoCFDI') || '',
-      regimenReceptor: receptor?.getAttribute('RegimenFiscalReceptor') || '',
-      domicilioReceptor: receptor?.getAttribute('DomicilioFiscalReceptor') || '',
-      versionTimbre: timbre?.getAttribute('Version') || '1.1',
-      fechaTimbrado: timbre?.getAttribute('FechaTimbrado') || '',
-      rfcProvCertif: timbre?.getAttribute('RfcProvCertif') || '',
-      noCertificadoSAT: timbre?.getAttribute('NoCertificadoSAT') || '',
-      selloCFD: timbre?.getAttribute('SelloCFD') || '',
-      selloSAT: timbre?.getAttribute('SelloSAT') || ''
+      //comprobante
+      comprob_version: comprobante?.getAttribute('Version') || '4.0',
+      comprob_serie: comprobante?.getAttribute('Serie') || '',
+      comprob_folio: comprobante?.getAttribute('Folio') || '',
+      comprob_fecha: comprobante?.getAttribute('Fecha') || '',
+      comprob_forma_pago: comprobante?.getAttribute('FormaPago') || '',
+      comprob_subtotal: parseFloat(comprobante?.getAttribute('SubTotal') || '0'),
+      comprob_descuento: parseFloat(comprobante?.getAttribute('Descuento') || '0'),
+      comprob_moneda: comprobante?.getAttribute('Moneda') || 'MXN',
+      comprob_tipo_de_cambio: parseFloat(comprobante?.getAttribute('TipoCambio') || '1'),
+      comprob_total: parseFloat(comprobante?.getAttribute('Total') || '0'),
+      comprob_tipo_de_comprobante: comprobante?.getAttribute('TipoDeComprobante') || 'I',
+      comprob_metodo_de_pago: comprobante?.getAttribute('MetodoPago') || '',
+      comprob_lugar_de_expedicion: comprobante?.getAttribute('LugarExpedicion') || '',
+      comprob_no_de_certificado: comprobante?.getAttribute('NoCertificado') || '',
+      comprob_sello: comprobante?.getAttribute('Sello') || '',
+      comprob_certificado: comprobante?.getAttribute('Certificado') || '',
+      //emisor
+      emisor_rfc: emisor?.getAttribute('Rfc') || '',
+      emisor_nombre: emisor?.getAttribute('Nombre') || '',
+      emisor_regimen_fiscal: emisor?.getAttribute('RegimenFiscal') || '',
+      //receptor
+      receptor_rfc: receptor?.getAttribute('Rfc') || '',
+      receptor_uso_del_cfdi: receptor?.getAttribute('UsoCFDI') || '',
+      receptor_regimen_fiscal: receptor?.getAttribute('RegimenFiscalReceptor') || '',
+      receptor_domicilio_fiscal: receptor?.getAttribute('DomicilioFiscalReceptor') || '',
+      //complemento
+      complem_uuid: uuid.trim(),
+      complem_version: timbre?.getAttribute('Version') || '1.1',
+      complem_fecha_timbrado: timbre?.getAttribute('FechaTimbrado') || '',
+      complem_rfc_prov_certif: timbre?.getAttribute('RfcProvCertif') || '',
+      complem_no_certificado_sat: timbre?.getAttribute('NoCertificadoSAT') || '',
+      complem_sello_cfd: timbre?.getAttribute('SelloCFD') || '',
+      complem_sello_sat: timbre?.getAttribute('SelloSAT') || ''
     };
   }
 

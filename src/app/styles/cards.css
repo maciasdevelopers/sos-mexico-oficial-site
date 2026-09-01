@@ -358,3 +358,27 @@
 	width: 100%;
 	padding: 0;
 }
+
+.card_especial_cfdi {
+	padding: 0 !important;
+}
+
+.card_especial_cfdi .card-header,
+.card_especial_cfdi .card-body {
+	padding: 5px !important;
+}
+
+.card_especial_cfdi .card-body h5 {
+	margin: 0;
+	font-size: 15px;
+	text-align: start;
+	font-weight: bold;
+}
+
+.card_proceess_insert .card-body h5 {
+	color: white !important;
+}
+
+.card_concil_montodif .card-body h5 {
+	color: #353535 !important;
+}

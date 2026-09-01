@@ -11,10 +11,10 @@
           <h4 class="col-12">{{'menu_accounting_cfdi_upload_bulk' | translate}}</h4>
 
           
-          <div class="col-12">
-            <div class="col-md-4">
-              <label class="form-label fw-bold">Origen del Proceso:</label>
-              <select class="form-select" [(ngModel)]="origenProceso" [disabled]="cargando">
+          <div class="col-12 row">
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+              <label class="activeInput">Origen del Proceso:</label>
+              <select class="browser-default form-select" [(ngModel)]="origenProceso" [disabled]="cargando">
                 <option value="compra">Compra</option>
                 <option value="reembolso">Reembolso</option>
                 <option value="nomina">Nómina</option>
@@ -23,49 +23,80 @@
               </select>
             </div>
             
-            <div class="col-md-8">
-              <label class="form-label fw-bold">Seleccionar Archivos XML:</label>
-              <input type="file" class="form-control" multiple accept=".xml" (change)="onFilesSelected($event)" [disabled]="cargando" />
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-9 col-xxl-9 input-group">
+              <label class="activeInput">Seleccionar Archivos XML:</label>
+              <input type="file" class="form-control" multiple accept=".xml" style="width: 100%;" (change)="onFilesSelected($event)" [disabled]="cargando" />
             </div>
-            
+
+            @if (cfdisLeidos.length > 0 && !respuestaBackend) {
+              <div class="col-12" style="display: flex !important;justify-content: end!important;">
+                <button class="btn btn_extend text-bg-success rounded-3" (click)="enviarAlServidor()" [disabled]="cargando">
+                  Procesar {{ cfdisLeidos.length }} Comprobantes
+                </button>
+              </div>
+            }
+
             <!-- Spinner / Carga -->
-            <div *ngIf="cargando" class="text-center my-4">
-              <div class="spinner-border text-primary" role="status"></div>
-              <p class="mt-2 mb-0">Procesando información y actualizando registros...</p>
-            </div>
-      
+            @if (cargando) {
+              <div class="text-center my-4">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="mt-2 mb-0">Procesando información y actualizando registros...</p>
+              </div>
+            }
+            
             <!-- Resumen de Respuesta del Backend -->
-            <div *ngIf="respuestaBackend" class="row text-center mb-4">
-              <div class="col-md-3">
-                <div class="p-2 border rounded bg-light">
-                  <span class="d-block text-muted">Procesados</span>
-                  <h4>{{ respuestaBackend.resumen.total }}</h4>
+            @if (respuestaBackend) {
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
+                <div class="card card_main card_especial_cfdi card_proceess_insert text-bg-primary">
+                  <div class="card-header">Procesados</div>
+                  <div class="card-body">
+                    <h5 class="card-title">{{ respuestaBackend.resumen.total }}</h5>
+                  </div>
                 </div>
               </div>
-              <div class="col-md-3">
-                <div class="p-2 border rounded bg-success text-white">
-                  <span class="d-block">Nuevos Insertados</span>
-                  <h4>{{ respuestaBackend.resumen.insertados }}</h4>
+
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
+                <div class="card card_main card_especial_cfdi card_proceess_insert text-bg-success">
+                  <div class="card-header">Nuevos Insertados</div>
+                  <div class="card-body">
+                    <h5 class="card-title">{{ respuestaBackend.resumen.insertados }}</h5>
+                  </div>
                 </div>
               </div>
-              <div class="col-md-3">
-                <div class="p-2 border rounded bg-info text-white">
-                  <span class="d-block">Ya Conciliados</span>
-                  <h4>{{ respuestaBackend.resumen.conciliados }}</h4>
+
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
+                <div class="card card_main card_especial_cfdi card_concil_montodif text-bg-info">
+                  <div class="card-header">Ya Conciliados</div>
+                  <div class="card-body">
+                    <h5 class="card-title">{{ respuestaBackend.resumen.conciliados }}</h5>
+                  </div>
                 </div>
               </div>
-              <div class="col-md-3">
-                <div class="p-2 border rounded bg-warning text-dark">
-                  <span class="d-block">Dif. de Monto</span>
-                  <h4>{{ respuestaBackend.resumen.diferencias }}</h4>
+
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
+                <div class="card card_main card_especial_cfdi card_concil_montodif text-bg-warning">
+                  <div class="card-header">Dif. de Monto</div>
+                  <div class="card-body">
+                    <h5 class="card-title">{{ respuestaBackend.resumen.diferencias }}</h5>
+                  </div>
                 </div>
               </div>
-            </div>
-      
+            }
+             
             <!-- Tabla de Resultados Retornados -->
-            <div *ngIf="respuestaBackend?.detalles?.length" class="table-responsive">
-              <table class="table table-sm table-hover align-middle">
-                <thead class="table-dark">
+            @if (respuestaBackend?.detalles?.length) {
+              @let resp_detalles = respuestaBackend?.detalles?? [];
+              <p-table #impEsqListTrue [value]="resp_detalles" [globalFilterFields]="['complem_uuid','receptor_rfc','receptor_rfc','comprob_total']" [paginator]="true" 
+                [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+                <ng-template #caption>
+                  <div class="flex">
+                    <p-iconfield iconPosition="left" class="ml-auto">
+                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                      <input pInputText type="text" (input)="impEsqListTrue.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                    </p-iconfield>
+                  </div>
+                </ng-template>
+                <ng-template #header>
                   <tr>
                     <th>#</th>
                     <th>Estatus</th>
@@ -74,34 +105,50 @@
                     <th>RFC Receptor</th>
                     <th>Total XML</th>
                   </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let item of respuestaBackend?.detalles; let i = index">
-                    <td>{{ i + 1 }}</td>
+                </ng-template>
+                <ng-template #body let-item let-posicion="rowIndex">
+                  <tr>
+                    <td>{{ posicion + 1 }}</td>
                     <td>
-                      <span class="badge" [ngClass]="{
-                        'bg-success': item.estatus === 'NO_REGISTRADO_AGREGADO',
-                        'bg-info': item.estatus === 'CONCILIADO',
-                        'bg-warning text-dark': item.estatus === 'DIFERENCIA_MONTO'
-                      }">
-                        {{ item.estatus }}
-                      </span>
+                      @switch (item.estatus) {
+                        @case ('NO_REGISTRADO_AGREGADO') {
+                          <p class="btn btn_extend text-bg-success rounded-3" style="width: 100%!important;border-radius: 25px!important;padding: 3px;">
+                            {{ item.estatus }}
+                          </p>
+                        }
+                        @case ('CONCILIADO') {
+                          <p class="btn btn_extend text-bg-info rounded-3" style="width: 100%!important;border-radius: 25px!important;padding: 3px;">
+                            {{ item.estatus }}
+                          </p>
+                        }
+                        @case ('DIFERENCIA_MONTO') {
+                          <p class="btn btn_extend text-bg-warning rounded-3" style="width: 100%!important;border-radius: 25px!important;padding: 3px;">
+                            {{ item.estatus }}
+                          </p>
+                        }
+                        @default {
+                          <span>Desconocido</span>
+                        }
+                      }
                     </td>
-                    <td><small class="font-monospace">{{ item.uuid }}</small></td>
-                    <td>{{ item.rfcEmisor }}</td>
-                    <td>{{ item.rfcReceptor }}</td>
-                    <td>{{ item.total | currency:'MXN' }}</td>
+                    <td><small class="font-monospace">{{ item.complem_uuid }}</small></td>
+                    <td>{{ item.receptor_rfc }}</td>
+                    <td>{{ item.receptor_rfc }}</td>
+                    <td>{{ item.comprob_total | currency:'MXN' }}</td>
                   </tr>
-                </tbody>
-              </table>
-            </div>
-            
-            <div class="card-footer text-end" *ngIf="cfdisLeidos.length > 0 && !respuestaBackend">
-              <button class="btn btn-primary" (click)="enviarAlServidor()" [disabled]="cargando">
-                Procesar {{ cfdisLeidos.length }} Comprobantes
-              </button>
-            </div>
-
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="6" class="text-center py-4">
+                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                        {{'no_rows' | translate}}
+                      </p>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            }
           </div>
         </div>
       </div>

@@ -824,6 +824,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       fecha: xmlNode.getAttribute('Fecha') || '---',
       forma_de_pago: xmlNode.getAttribute('FormaPago') || '---',
       subtotal: xmlNode.getAttribute('SubTotal') || '---',
+      descuento: xmlNode.getAttribute('Descuento') || '0.00',
       moneda: xmlNode.getAttribute('Moneda') || '---',
       tipo_de_cambio: xmlNode.getAttribute('TipoCambio') || '1.00',
       total: xmlNode.getAttribute('Total') || '---',
@@ -1096,6 +1097,7 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
       const nodo_timbre_fiscal = raiz_complemento.getNodesByName("tfd:TimbreFiscalDigital");
       nodo_timbre_fiscal.forEach((rChild: any) => {
         this.dataCFDIComplemento_obj = {
+          Version: rChild.getAttribute("Version") || '---',
           UUID: rChild.getAttribute("UUID") || '---',
           FechaTimbrado: rChild.getAttribute("FechaTimbrado") || '---',
           RfcProvCertif: rChild.getAttribute("RfcProvCertif") || '---',
