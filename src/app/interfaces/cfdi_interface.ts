@@ -34,7 +34,7 @@ export interface CfdiCarga {
   complem_sello_cfd: string;
   complem_sello_sat: string;
   // Campos retornados por el Servidor
-  estatus?: 'CONCILIADO' | 'DIFERENCIA_MONTO' | 'NO_REGISTRADO_AGREGADO' | 'ERROR';
+  estatus?: 'CONCILIADO' | 'DIFERENCIA_MONTO' | 'NO_REGISTRADO_AGREGADO' | 'OMITIDO_YA_CONCILIADO' | 'ERROR';
   db_id?: number;
 }
 
@@ -44,9 +44,10 @@ export interface RespuestaCarga {
   conciliacion_id: number;
   resumen: {
     total: number;
-    insertados: number;
     conciliados: number;
     diferencias: number;
+    no_encontrados: number;
+    omitidos: number;
   };
   detalles: CfdiCarga[];
 }
