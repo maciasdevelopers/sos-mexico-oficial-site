@@ -357,12 +357,29 @@ export class CFDIService {
     ); // enviar las peticiones ajax
   }
 
-  /*procesarLoteCFDIConciliar(items: CfdiCarga[], origenProceso: string): Observable<RespuestaCarga> {
-    return this._httpClient.post<RespuestaCarga>(this.url+'carga_masiva_cfdi_conciliacion', {
-      origen_proceso: origenProceso,
-      cfdis: items
-    });
-  }*/
+  catalogoGeneralCFDI(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
+    let data = {"periodo": filtro,"periodo_inicio": periodo_inicio,"periodo_fin": periodo_fin};
+    return this._httpClient.post(this.url+'catalogo_general_cfdi',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  catalogoCFDIConciliados(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
+    let data = {"periodo": filtro,"periodo_inicio": periodo_inicio,"periodo_fin": periodo_fin};
+    return this._httpClient.post(this.url+'catalogo_cfdi_conciliado',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  catalogoCFDIConciliacionDiferencia(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
+    let data = {"periodo": filtro,"periodo_inicio": periodo_inicio,"periodo_fin": periodo_fin};
+    return this._httpClient.post(this.url+'catalogo_cfdi_conciliacion_diferencia',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  catalogoCFDISinConciliacion(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
+    let data = {"periodo": filtro,"periodo_inicio": periodo_inicio,"periodo_fin": periodo_fin};
+    return this._httpClient.post(this.url+'catalogo_cfdi_no_vinculado_conciliacion',data)
+    .pipe(catchError(this.handlerError));
+  }
 
   procesarLoteCFDIConciliar(items: CfdiCarga[],origenProceso: string): Observable<any> {
     let data_ = {"origen_proceso":origenProceso,"cfdis": JSON.stringify(items)};

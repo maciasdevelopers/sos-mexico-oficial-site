@@ -1,6 +1,8 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { CFDIService } from '../../../../servicios/xml/cfdi.service';
 import { CfdiCarga, RespuestaCarga } from '../../../../interfaces/cfdi_interface';
+import { ValidatorServService } from '../../../../servicios/validator-serv.service';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-carga-masiva-cfdi',
@@ -35,19 +37,263 @@ import { CfdiCarga, RespuestaCarga } from '../../../../interfaces/cfdi_interface
     './carga-masiva-cfdi.css'
   ]
 })
-export class CargaMasivaCFDI implements OnInit{
+export class CargaMasivaCFDI implements OnInit, OnDestroy {
+  //catalogo genaral de CFDI
+  catalogo_gral_cfdi_list: any = [];
+  indicadorCFDIGral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoCFDIGral: Date[] | undefined;
+  loading_gral = false;
+
+  catalogo_cfdi_concil_list: any = [];
+  indicadorCFDIConcil:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoCFDIConcil: Date[] | undefined;
+  loading_concil = false;
+
+  catalogo_cfdi_diferencia_list: any = [];
+  indicadorCFDIDifer:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoCFDIDifer: Date[] | undefined;
+  loading_difer = false;
+
+  catalogo_cfdi_sin_concil_list: any = [];
+  indicadorCFDISinConcil:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoCFDISinConcil: Date[] | undefined;
+  loading_sin_concil = false;
+
   origenProceso: string = 'compra';
   cargando: boolean = false;
   respuestaBackend: RespuestaCarga | null = null;
   cfdisLeidos: CfdiCarga[] = [];
 
+  private destruir$ = new Subject<void>();
+
   constructor(
     private cfdiServ: CFDIService,
+    private validator: ValidatorServService,
     private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
+    this.ver_cat_gral_cfdi('hoy');
+  }
+
+  listando_gral_cfdi() {
+    this.ver_cat_gral_cfdi(this.indicadorCFDIGral);
+  }
+
+  ver_cat_gral_cfdi(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorCFDIGral = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+    this.loading_gral = true;
     
+    if (filtro == 'otras_fechas') {
+      var cat_gral_cfdi_otras_fechas = document.getElementById("cat_gral_cfdi_otras_fechas");
+      if (this.rangoCFDIGral && this.rangoCFDIGral.length === 2) {
+        const dateInicio = this.rangoCFDIGral[0];
+        const dateFin = this.rangoCFDIGral[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(cat_gral_cfdi_otras_fechas);
+          } else {
+            this.validator.errorInputRow(cat_gral_cfdi_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(cat_gral_cfdi_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(cat_gral_cfdi_otras_fechas);
+        return;
+      }
+    }
+     
+    this.cfdiServ.catalogoGeneralCFDI(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => {
+        this.loading_gral = false;
+        if (response.status === 'success') {
+          this.catalogo_gral_cfdi_list = response.lista_cfdis;
+          console.log(this.catalogo_gral_cfdi_list);
+          this.cdr.detectChanges(); // Forzamos detección de cambios si es necesario
+        } else {
+          this.catalogo_gral_cfdi_list = []; // O manejar mensaje de "sin datos"
+        }
+      },
+      error: (err) => {
+        this.loading_gral = false;
+        console.error('Error al cargar compras:', err);
+        this.catalogo_gral_cfdi_list = [];
+      }
+    });
+  }
+
+  listando_concil_cfdi() {
+    this.ver_cat_concil_cfdi(this.indicadorCFDIConcil);
+  }
+
+  ver_cat_concil_cfdi(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorCFDIConcil = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+    this.loading_concil = true;
+    
+    if (filtro == 'otras_fechas') {
+      var cfdi_concil_otras_fechas = document.getElementById("cfdi_concil_otras_fechas");
+      if (this.rangoCFDIConcil && this.rangoCFDIConcil.length === 2) {
+        const dateInicio = this.rangoCFDIConcil[0];
+        const dateFin = this.rangoCFDIConcil[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(cfdi_concil_otras_fechas);
+          } else {
+            this.validator.errorInputRow(cfdi_concil_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(cfdi_concil_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(cfdi_concil_otras_fechas);
+        return;
+      }
+    }
+     
+    this.cfdiServ.catalogoCFDIConciliados(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => {
+        this.loading_concil = false;
+        if (response.status === 'success') {
+          this.catalogo_cfdi_concil_list = response.lista_cfdis;
+          console.log(this.catalogo_cfdi_concil_list);
+          this.cdr.detectChanges(); // Forzamos detección de cambios si es necesario
+        } else {
+          this.catalogo_cfdi_concil_list = []; // O manejar mensaje de "sin datos"
+        }
+      },
+      error: (err) => {
+        this.loading_concil = false;
+        console.error('Error al cargar compras:', err);
+        this.catalogo_cfdi_concil_list = [];
+      }
+    });
+  }
+
+  listando_difer_cfdi() {
+    this.ver_cat_difer_cfdi(this.indicadorCFDIDifer);
+  }
+
+  ver_cat_difer_cfdi(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorCFDIDifer = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+    this.loading_gral = true;
+    
+    if (filtro == 'otras_fechas') {
+      var cfdi_difer_otras_fechas = document.getElementById("cfdi_difer_otras_fechas");
+      if (this.rangoCFDIDifer && this.rangoCFDIDifer.length === 2) {
+        const dateInicio = this.rangoCFDIDifer[0];
+        const dateFin = this.rangoCFDIDifer[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(cfdi_difer_otras_fechas);
+          } else {
+            this.validator.errorInputRow(cfdi_difer_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(cfdi_difer_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(cfdi_difer_otras_fechas);
+        return;
+      }
+    }
+     
+    this.cfdiServ.catalogoCFDIConciliacionDiferencia(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => {
+        this.loading_concil = false;
+        if (response.status === 'success') {
+          this.catalogo_cfdi_diferencia_list = response.lista_cfdis;
+          console.log(this.catalogo_cfdi_diferencia_list);
+          this.cdr.detectChanges(); // Forzamos detección de cambios si es necesario
+        } else {
+          this.catalogo_cfdi_diferencia_list = []; // O manejar mensaje de "sin datos"
+        }
+      },
+      error: (err) => {
+        this.loading_concil = false;
+        console.error('Error al cargar compras:', err);
+        this.catalogo_cfdi_diferencia_list = [];
+      }
+    });
+  }
+
+  listando_cfdi_sin_conciliar() {
+    this.ver_cat_difer_cfdi(this.indicadorCFDISinConcil);
+  }
+
+  ver_cat_cfdi_sin_concil(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorCFDISinConcil = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+    this.loading_gral = true;
+    
+    if (filtro == 'otras_fechas') {
+      var cat_cfdi_sin_concil_otras_fechas = document.getElementById("cat_cfdi_sin_concil_otras_fechas");
+      if (this.rangoCFDISinConcil && this.rangoCFDISinConcil.length === 2) {
+        const dateInicio = this.rangoCFDISinConcil[0];
+        const dateFin = this.rangoCFDISinConcil[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(cat_cfdi_sin_concil_otras_fechas);
+          } else {
+            this.validator.errorInputRow(cat_cfdi_sin_concil_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(cat_cfdi_sin_concil_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(cat_cfdi_sin_concil_otras_fechas);
+        return;
+      }
+    }
+     
+    this.cfdiServ.catalogoCFDISinConciliacion(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => {
+        this.loading_concil = false;
+        if (response.status === 'success') {
+          this.catalogo_cfdi_sin_concil_list = response.lista_cfdis;
+          console.log(this.catalogo_cfdi_sin_concil_list);
+          this.cdr.detectChanges(); // Forzamos detección de cambios si es necesario
+        } else {
+          this.catalogo_cfdi_sin_concil_list = []; // O manejar mensaje de "sin datos"
+        }
+      },
+      error: (err) => {
+        this.loading_concil = false;
+        console.error('Error al cargar compras:', err);
+        this.catalogo_cfdi_sin_concil_list = [];
+      }
+    });
   }
 
   onFilesSelected(event: Event): void {
@@ -175,5 +421,10 @@ export class CargaMasivaCFDI implements OnInit{
         this.cargando = false;
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

@@ -19,10 +19,550 @@
               <p-tab value="4">Conciliar CFDIS</p-tab>
             </p-tablist>
             <p-tabpanels>
-              <p-tabpanel value="0"></p-tabpanel>
-              <p-tabpanel value="1"></p-tabpanel>
-              <p-tabpanel value="2"></p-tabpanel>
-              <p-tabpanel value="3"></p-tabpanel>
+              <p-tabpanel value="0">
+                <p-table #nomiReps [value]="catalogo_gral_cfdi_list" showGridlines [resizableColumns]="true"
+                  [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+                  [rowsPerPageOptions]="[10,20,30,50,100]"
+                  [globalFilterFields]="['folio_interior','nomina_fecha_contabilizacion','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">
+                  <ng-template #caption>
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_gral_cfdi('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'today' | translate}}
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_gral_cfdi('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_week' | translate}}
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_gral_cfdi('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_month' | translate}}
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_gral_cfdi('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;{{'previous_month' | translate}}
+                      </a>
+                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;{{'other_dates' | translate}}
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropNominaRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="cat_gral_cfdi_otras_fechas" class="activeInput">{{'date_period' | translate}}</label>
+                          <p-datepicker id="cat_gral_cfdi_otras_fechas" name="cat_gral_cfdi_otras_fechas" [(ngModel)]="rangoCFDIGral" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_cat_gral_cfdi('otras_fechas');" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIGral == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_gral_cfdi('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;{{'all_records' | translate}}
+                      </a>
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text" (input)="nomiReps.filterGlobal($event.target.value, 'contains')"
+                          placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th pSortableColumn="origen_proceso">origen&nbsp;<p-sortIcon field="origen_proceso"/></th>
+                      <th pSortableColumn="cfdi_comprobante_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_fecha_contabilizacion"/></th>
+                      <th pSortableColumn="cfdi_comprobante_version">Versi&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_version"/></th>
+                      <th pSortableColumn="cfdi_comprobante_serie">Serie&nbsp;<p-sortIcon field="cfdi_comprobante_serie"/></th>
+                      <th pSortableColumn="cfdi_comprobante_folio">Folio&nbsp;<p-sortIcon field="cfdi_comprobante_folio"/></th>
+                      <th pSortableColumn="cfdi_comprobante_fecha">Fecha&nbsp;<p-sortIcon field="cfdi_comprobante_fecha"/></th>
+                      <th pSortableColumn="cfdi_comprobante_forma_de_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_forma_de_pago"/></th>
+                      <th pSortableColumn="cfdi_comprobante_metodo_de_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_metodo_de_pago"/></th>
+                      <th pSortableColumn="cfdi_comprobante_subtotal">Subtotal&nbsp;<p-sortIcon field="cfdi_comprobante_subtotal"/></th>
+                      <th pSortableColumn="cfdi_comprobante_descuento">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_descuento"/></th>
+                      <th pSortableColumn="cfdi_comprobante_moneda">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_moneda"/></th>
+                      <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">Descuento&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_cambio"/></th>
+                      <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total"/></th>
+                      <th pSortableColumn="cfdi_comprobante_confirmacion">Confirmaci&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_confirmacion"/></th>
+                      <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_comprobante"/></th>
+                      <th pSortableColumn="cfdi_comprobante_lugar_de_expedicion">Lugar de expedici&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_lugar_de_expedicion"/></th>
+                      <th pSortableColumn="cfdi_comprobante_no_de_certificado">No de certificado&nbsp;<p-sortIcon field="cfdi_comprobante_no_de_certificado"/></th>
+                      <th pSortableColumn="cfdi_comprobante_sello" style="width: 150px;word-break: break-word;">Sello&nbsp;<p-sortIcon field="cfdi_comprobante_sello"/></th>
+                      <th pSortableColumn="cfdi_comprobante_certificado">Certificado&nbsp;<p-sortIcon field="cfdi_comprobante_certificado"/></th>
+                      <th pSortableColumn="cfdi_relacionados_tipo_de_relacion">Cfdi relacionados (tipo de relaci&oacute;n)&nbsp;<p-sortIcon field="cfdi_relacionados_tipo_de_relacion"/></th>
+                      <th pSortableColumn="cfdi_relacionados_uuid">Cfdi relacionados (UUID)&nbsp;<p-sortIcon field="cfdi_relacionados_uuid"/></th>
+                      <!--emisor-->
+                      <th pSortableColumn="cfdi_emisor_rfc">rfc&nbsp;<p-sortIcon field="cfdi_emisor_rfc"/></th>
+                      <th pSortableColumn="cfdi_emisor_nombre">nombre&nbsp;<p-sortIcon field="cfdi_emisor_nombre"/></th>
+                      <th pSortableColumn="cfdi_emisor_regimen_fiscal">regimen fiscal&nbsp;<p-sortIcon field="cfdi_emisor_regimen_fiscal"/></th>
+                      <!--receptor-->
+                      <th pSortableColumn="cfdi_receptor_rfc">rfc&nbsp;<p-sortIcon field="cfdi_receptor_rfc"/></th>
+                      <th pSortableColumn="cfdi_receptor_uso_del_cfdi">uso del cfdi&nbsp;<p-sortIcon field="cfdi_receptor_uso_del_cfdi"/></th>
+                      <th pSortableColumn="cfdi_receptor_regimen_fiscal">regimen fiscal&nbsp;<p-sortIcon field="cfdi_receptor_regimen_fiscal"/></th>
+                      <th pSortableColumn="cfdi_receptor_domicilio_fiscal">domicilio fiscal&nbsp;<p-sortIcon field="cfdi_receptor_domicilio_fiscal"/></th>
+                      <!--complemento-->
+                      <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID"/></th>
+                      <th pSortableColumn="cfdi_complementoVersion">Version&nbsp;<p-sortIcon field="cfdi_complementoVersion"/></th>
+                      <th pSortableColumn="cfdi_complementoFechaTimbrado">Fecha de timbrado&nbsp;<p-sortIcon field="cfdi_complementoFechaTimbrado"/></th>
+                      <th pSortableColumn="cfdi_complementoRfcProvCertif">RfcProvCertif&nbsp;<p-sortIcon field="cfdi_complementoRfcProvCertif"/></th>
+                      <th pSortableColumn="cfdi_complementoNoCertificadoSAT">No Certificado SAT&nbsp;<p-sortIcon field="cfdi_complementoNoCertificadoSAT"/></th>
+                      <th pSortableColumn="cfdi_complementoSelloCFD">Sello CFD&nbsp;<p-sortIcon field="cfdi_complementoSelloCFD"/></th>
+                      <th pSortableColumn="cfdi_complementoSelloSAT">Sello SAT&nbsp;<p-sortIcon field="cfdi_complementoSelloSAT"/></th>
+                      <th pSortableColumn="vinculado_conciliaciones">vinculado a conciliaciones&nbsp;<p-sortIcon field="vinculado_conciliaciones"/></th>
+                      <th pSortableColumn="estatus_conciliacion">estatus de conciliacion&nbsp;<p-sortIcon field="estatus_conciliacion"/></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-cfdi>
+                    <tr>
+                      <td>{{cfdi.origen_proceso}}</td>
+                      <td>{{cfdi.cfdi_comprobante_fecha_contabilizacion}}</td>
+                      <td>{{cfdi.cfdi_comprobante_version}}</td>
+                      <td>{{cfdi.cfdi_comprobante_serie}}</td>
+                      <td>{{cfdi.cfdi_comprobante_folio}}</td>
+                      <td>{{cfdi.cfdi_comprobante_fecha}}</td>
+                      <td>{{cfdi.cfdi_comprobante_forma_de_pago}}</td>
+                      <td>{{cfdi.cfdi_comprobante_metodo_de_pago}}</td>
+                      <td>{{cfdi.cfdi_comprobante_subtotal}}</td>
+                      <td>{{cfdi.cfdi_comprobante_descuento}}</td>
+                      <td>{{cfdi.cfdi_comprobante_moneda}}</td>
+                      <td>{{cfdi.cfdi_comprobante_tipo_de_cambio}}</td>
+                      <td>{{cfdi.cfdi_comprobante_total}}</td>
+                      <td>{{cfdi.cfdi_comprobante_confirmacion}}</td>
+                      <td>{{cfdi.cfdi_comprobante_tipo_de_comprobante}}</td>
+                      <td>{{cfdi.cfdi_comprobante_lugar_de_expedicion}}</td>
+                      <td>{{cfdi.cfdi_comprobante_no_de_certificado}}</td>
+                      <td>{{cfdi.cfdi_comprobante_sello}}</td>
+                      <td>{{cfdi.cfdi_comprobante_certificado}}</td>
+                      <td>{{cfdi.cfdi_relacionados_tipo_de_relacion}}</td>
+                      <td>{{cfdi.cfdi_relacionados_uuid}}</td>
+                      <td>{{cfdi.cfdi_emisor_rfc}}</td>
+                      <td>{{cfdi.cfdi_emisor_nombre}}</td>
+                      <td>{{cfdi.cfdi_emisor_regimen_fiscal}}</td>
+                      <td>{{cfdi.cfdi_receptor_rfc}}</td>
+                      <td>{{cfdi.cfdi_receptor_uso_del_cfdi}}</td>
+                      <td>{{cfdi.cfdi_receptor_regimen_fiscal}}</td>
+                      <td>{{cfdi.cfdi_receptor_domicilio_fiscal}}</td>
+                      <td>{{cfdi.cfdi_complementoUUID}}</td>
+                      <td>{{cfdi.cfdi_complementoVersion}}</td>
+                      <td>{{cfdi.cfdi_complementoFechaTimbrado}}</td>
+                      <td>{{cfdi.cfdi_complementoRfcProvCertif}}</td>
+                      <td>{{cfdi.cfdi_complementoNoCertificadoSAT}}</td>
+                      <td>{{cfdi.cfdi_complementoSelloCFD}}</td>
+                      <td>{{cfdi.cfdi_complementoSelloSAT}}</td>
+                      <td>{{cfdi.vinculado_conciliaciones ? ['yes' | translate] : ['no' | translate]}}</td>
+                      <td>{{cfdi.estatus_conciliacion}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="39" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </p-tabpanel>
+              <p-tabpanel value="1">
+                <p-table #nomiReps [value]="catalogo_cfdi_concil_list" showGridlines [resizableColumns]="true"
+                  [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+                  [rowsPerPageOptions]="[10,20,30,50,100]"
+                  [globalFilterFields]="['folio_interior','nomina_fecha_contabilizacion','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">
+                  <ng-template #caption>
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_concil_cfdi('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'today' | translate}}
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_concil_cfdi('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_week' | translate}}
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_concil_cfdi('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_month' | translate}}
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_concil_cfdi('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;{{'previous_month' | translate}}
+                      </a>
+                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;{{'other_dates' | translate}}
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropNominaRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="cfdi_concil_otras_fechas" class="activeInput">{{'date_period' | translate}}</label>
+                          <p-datepicker id="cfdi_concil_otras_fechas" name="cfdi_concil_otras_fechas" [(ngModel)]="rangoCFDIConcil" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_cat_concil_cfdi('otras_fechas');" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIConcil == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_concil_cfdi('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;{{'all_records' | translate}}
+                      </a>
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text" (input)="nomiReps.filterGlobal($event.target.value, 'contains')"
+                          placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th pSortableColumn="origen_proceso">origen&nbsp;<p-sortIcon field="origen_proceso"/></th>
+                      <th pSortableColumn="cfdi_comprobante_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_fecha_contabilizacion"/></th>
+                      <th pSortableColumn="cfdi_comprobante_version">Versi&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_version"/></th>
+                      <th pSortableColumn="cfdi_comprobante_serie">Serie&nbsp;<p-sortIcon field="cfdi_comprobante_serie"/></th>
+                      <th pSortableColumn="cfdi_comprobante_folio">Folio&nbsp;<p-sortIcon field="cfdi_comprobante_folio"/></th>
+                      <th pSortableColumn="cfdi_comprobante_fecha">Fecha&nbsp;<p-sortIcon field="cfdi_comprobante_fecha"/></th>
+                      <th pSortableColumn="cfdi_comprobante_forma_de_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_forma_de_pago"/></th>
+                      <th pSortableColumn="cfdi_comprobante_metodo_de_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_metodo_de_pago"/></th>
+                      <th pSortableColumn="cfdi_comprobante_subtotal">Subtotal&nbsp;<p-sortIcon field="cfdi_comprobante_subtotal"/></th>
+                      <th pSortableColumn="cfdi_comprobante_descuento">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_descuento"/></th>
+                      <th pSortableColumn="cfdi_comprobante_moneda">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_moneda"/></th>
+                      <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">Descuento&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_cambio"/></th>
+                      <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total"/></th>
+                      <th pSortableColumn="cfdi_comprobante_confirmacion">Confirmaci&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_confirmacion"/></th>
+                      <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_comprobante"/></th>
+                      <th pSortableColumn="cfdi_comprobante_lugar_de_expedicion">Lugar de expedici&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_lugar_de_expedicion"/></th>
+                      <th pSortableColumn="cfdi_comprobante_no_de_certificado">No de certificado&nbsp;<p-sortIcon field="cfdi_comprobante_no_de_certificado"/></th>
+                      <th pSortableColumn="cfdi_comprobante_sello" style="width: 150px;word-break: break-word;">Sello&nbsp;<p-sortIcon field="cfdi_comprobante_sello"/></th>
+                      <th pSortableColumn="cfdi_comprobante_certificado">Certificado&nbsp;<p-sortIcon field="cfdi_comprobante_certificado"/></th>
+                      <th pSortableColumn="cfdi_relacionados_tipo_de_relacion">Cfdi relacionados (tipo de relaci&oacute;n)&nbsp;<p-sortIcon field="cfdi_relacionados_tipo_de_relacion"/></th>
+                      <th pSortableColumn="cfdi_relacionados_uuid">Cfdi relacionados (UUID)&nbsp;<p-sortIcon field="cfdi_relacionados_uuid"/></th>
+                      <!--emisor-->
+                      <th pSortableColumn="cfdi_emisor_rfc">rfc&nbsp;<p-sortIcon field="cfdi_emisor_rfc"/></th>
+                      <th pSortableColumn="cfdi_emisor_nombre">nombre&nbsp;<p-sortIcon field="cfdi_emisor_nombre"/></th>
+                      <th pSortableColumn="cfdi_emisor_regimen_fiscal">regimen fiscal&nbsp;<p-sortIcon field="cfdi_emisor_regimen_fiscal"/></th>
+                      <!--receptor-->
+                      <th pSortableColumn="cfdi_receptor_rfc">rfc&nbsp;<p-sortIcon field="cfdi_receptor_rfc"/></th>
+                      <th pSortableColumn="cfdi_receptor_uso_del_cfdi">uso del cfdi&nbsp;<p-sortIcon field="cfdi_receptor_uso_del_cfdi"/></th>
+                      <th pSortableColumn="cfdi_receptor_regimen_fiscal">regimen fiscal&nbsp;<p-sortIcon field="cfdi_receptor_regimen_fiscal"/></th>
+                      <th pSortableColumn="cfdi_receptor_domicilio_fiscal">domicilio fiscal&nbsp;<p-sortIcon field="cfdi_receptor_domicilio_fiscal"/></th>
+                      <!--complemento-->
+                      <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID"/></th>
+                      <th pSortableColumn="cfdi_complementoVersion">Version&nbsp;<p-sortIcon field="cfdi_complementoVersion"/></th>
+                      <th pSortableColumn="cfdi_complementoFechaTimbrado">Fecha de timbrado&nbsp;<p-sortIcon field="cfdi_complementoFechaTimbrado"/></th>
+                      <th pSortableColumn="cfdi_complementoRfcProvCertif">RfcProvCertif&nbsp;<p-sortIcon field="cfdi_complementoRfcProvCertif"/></th>
+                      <th pSortableColumn="cfdi_complementoNoCertificadoSAT">No Certificado SAT&nbsp;<p-sortIcon field="cfdi_complementoNoCertificadoSAT"/></th>
+                      <th pSortableColumn="cfdi_complementoSelloCFD">Sello CFD&nbsp;<p-sortIcon field="cfdi_complementoSelloCFD"/></th>
+                      <th pSortableColumn="cfdi_complementoSelloSAT">Sello SAT&nbsp;<p-sortIcon field="cfdi_complementoSelloSAT"/></th>
+                      <th pSortableColumn="vinculado_conciliaciones">vinculado a conciliaciones&nbsp;<p-sortIcon field="vinculado_conciliaciones"/></th>
+                      <th pSortableColumn="estatus_conciliacion">estatus de conciliacion&nbsp;<p-sortIcon field="estatus_conciliacion"/></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-cfdi>
+                    <tr>
+                      <td>{{cfdi.origen_proceso}}</td>
+                      <td>{{cfdi.cfdi_comprobante_fecha_contabilizacion}}</td>
+                      <td>{{cfdi.cfdi_comprobante_version}}</td>
+                      <td>{{cfdi.cfdi_comprobante_serie}}</td>
+                      <td>{{cfdi.cfdi_comprobante_folio}}</td>
+                      <td>{{cfdi.cfdi_comprobante_fecha}}</td>
+                      <td>{{cfdi.cfdi_comprobante_forma_de_pago}}</td>
+                      <td>{{cfdi.cfdi_comprobante_metodo_de_pago}}</td>
+                      <td>{{cfdi.cfdi_comprobante_subtotal}}</td>
+                      <td>{{cfdi.cfdi_comprobante_descuento}}</td>
+                      <td>{{cfdi.cfdi_comprobante_moneda}}</td>
+                      <td>{{cfdi.cfdi_comprobante_tipo_de_cambio}}</td>
+                      <td>{{cfdi.cfdi_comprobante_total}}</td>
+                      <td>{{cfdi.cfdi_comprobante_confirmacion}}</td>
+                      <td>{{cfdi.cfdi_comprobante_tipo_de_comprobante}}</td>
+                      <td>{{cfdi.cfdi_comprobante_lugar_de_expedicion}}</td>
+                      <td>{{cfdi.cfdi_comprobante_no_de_certificado}}</td>
+                      <td>{{cfdi.cfdi_comprobante_sello}}</td>
+                      <td>{{cfdi.cfdi_comprobante_certificado}}</td>
+                      <td>{{cfdi.cfdi_relacionados_tipo_de_relacion}}</td>
+                      <td>{{cfdi.cfdi_relacionados_uuid}}</td>
+                      <td>{{cfdi.cfdi_emisor_rfc}}</td>
+                      <td>{{cfdi.cfdi_emisor_nombre}}</td>
+                      <td>{{cfdi.cfdi_emisor_regimen_fiscal}}</td>
+                      <td>{{cfdi.cfdi_receptor_rfc}}</td>
+                      <td>{{cfdi.cfdi_receptor_uso_del_cfdi}}</td>
+                      <td>{{cfdi.cfdi_receptor_regimen_fiscal}}</td>
+                      <td>{{cfdi.cfdi_receptor_domicilio_fiscal}}</td>
+                      <td>{{cfdi.cfdi_complementoUUID}}</td>
+                      <td>{{cfdi.cfdi_complementoVersion}}</td>
+                      <td>{{cfdi.cfdi_complementoFechaTimbrado}}</td>
+                      <td>{{cfdi.cfdi_complementoRfcProvCertif}}</td>
+                      <td>{{cfdi.cfdi_complementoNoCertificadoSAT}}</td>
+                      <td>{{cfdi.cfdi_complementoSelloCFD}}</td>
+                      <td>{{cfdi.cfdi_complementoSelloSAT}}</td>
+                      <td>{{cfdi.vinculado_conciliaciones ? ['yes' | translate] : ['no' | translate]}}</td>
+                      <td>{{cfdi.estatus_conciliacion}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="39" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </p-tabpanel>
+              <p-tabpanel value="2">
+                <p-table #nomiReps [value]="catalogo_cfdi_diferencia_list" showGridlines [resizableColumns]="true"
+                  [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+                  [rowsPerPageOptions]="[10,20,30,50,100]"
+                  [globalFilterFields]="['folio_interior','nomina_fecha_contabilizacion','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">
+                  <ng-template #caption>
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_difer_cfdi('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'today' | translate}}
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_difer_cfdi('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_week' | translate}}
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_difer_cfdi('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_month' | translate}}
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_difer_cfdi('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;{{'previous_month' | translate}}
+                      </a>
+                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;{{'other_dates' | translate}}
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropNominaRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="cfdi_difer_otras_fechas" class="activeInput">{{'date_period' | translate}}</label>
+                          <p-datepicker id="cfdi_difer_otras_fechas" name="cfdi_difer_otras_fechas" [(ngModel)]="rangoCFDIDifer" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_cat_difer_cfdi('otras_fechas');" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDIDifer == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_difer_cfdi('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;{{'all_records' | translate}}
+                      </a>
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text" (input)="nomiReps.filterGlobal($event.target.value, 'contains')"
+                          placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th pSortableColumn="origen_proceso">origen&nbsp;<p-sortIcon field="origen_proceso"/></th>
+                      <th pSortableColumn="cfdi_comprobante_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_fecha_contabilizacion"/></th>
+                      <th pSortableColumn="cfdi_comprobante_version">Versi&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_version"/></th>
+                      <th pSortableColumn="cfdi_comprobante_serie">Serie&nbsp;<p-sortIcon field="cfdi_comprobante_serie"/></th>
+                      <th pSortableColumn="cfdi_comprobante_folio">Folio&nbsp;<p-sortIcon field="cfdi_comprobante_folio"/></th>
+                      <th pSortableColumn="cfdi_comprobante_fecha">Fecha&nbsp;<p-sortIcon field="cfdi_comprobante_fecha"/></th>
+                      <th pSortableColumn="cfdi_comprobante_forma_de_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_forma_de_pago"/></th>
+                      <th pSortableColumn="cfdi_comprobante_metodo_de_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_metodo_de_pago"/></th>
+                      <th pSortableColumn="cfdi_comprobante_subtotal">Subtotal&nbsp;<p-sortIcon field="cfdi_comprobante_subtotal"/></th>
+                      <th pSortableColumn="cfdi_comprobante_descuento">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_descuento"/></th>
+                      <th pSortableColumn="cfdi_comprobante_moneda">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_moneda"/></th>
+                      <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">Descuento&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_cambio"/></th>
+                      <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total"/></th>
+                      <th pSortableColumn="cfdi_comprobante_confirmacion">Confirmaci&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_confirmacion"/></th>
+                      <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_comprobante"/></th>
+                      <th pSortableColumn="cfdi_comprobante_lugar_de_expedicion">Lugar de expedici&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_lugar_de_expedicion"/></th>
+                      <th pSortableColumn="cfdi_comprobante_no_de_certificado">No de certificado&nbsp;<p-sortIcon field="cfdi_comprobante_no_de_certificado"/></th>
+                      <th pSortableColumn="cfdi_comprobante_sello" style="width: 150px;word-break: break-word;">Sello&nbsp;<p-sortIcon field="cfdi_comprobante_sello"/></th>
+                      <th pSortableColumn="cfdi_comprobante_certificado">Certificado&nbsp;<p-sortIcon field="cfdi_comprobante_certificado"/></th>
+                      <th pSortableColumn="cfdi_relacionados_tipo_de_relacion">Cfdi relacionados (tipo de relaci&oacute;n)&nbsp;<p-sortIcon field="cfdi_relacionados_tipo_de_relacion"/></th>
+                      <th pSortableColumn="cfdi_relacionados_uuid">Cfdi relacionados (UUID)&nbsp;<p-sortIcon field="cfdi_relacionados_uuid"/></th>
+                      <!--emisor-->
+                      <th pSortableColumn="cfdi_emisor_rfc">rfc&nbsp;<p-sortIcon field="cfdi_emisor_rfc"/></th>
+                      <th pSortableColumn="cfdi_emisor_nombre">nombre&nbsp;<p-sortIcon field="cfdi_emisor_nombre"/></th>
+                      <th pSortableColumn="cfdi_emisor_regimen_fiscal">regimen fiscal&nbsp;<p-sortIcon field="cfdi_emisor_regimen_fiscal"/></th>
+                      <!--receptor-->
+                      <th pSortableColumn="cfdi_receptor_rfc">rfc&nbsp;<p-sortIcon field="cfdi_receptor_rfc"/></th>
+                      <th pSortableColumn="cfdi_receptor_uso_del_cfdi">uso del cfdi&nbsp;<p-sortIcon field="cfdi_receptor_uso_del_cfdi"/></th>
+                      <th pSortableColumn="cfdi_receptor_regimen_fiscal">regimen fiscal&nbsp;<p-sortIcon field="cfdi_receptor_regimen_fiscal"/></th>
+                      <th pSortableColumn="cfdi_receptor_domicilio_fiscal">domicilio fiscal&nbsp;<p-sortIcon field="cfdi_receptor_domicilio_fiscal"/></th>
+                      <!--complemento-->
+                      <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID"/></th>
+                      <th pSortableColumn="cfdi_complementoVersion">Version&nbsp;<p-sortIcon field="cfdi_complementoVersion"/></th>
+                      <th pSortableColumn="cfdi_complementoFechaTimbrado">Fecha de timbrado&nbsp;<p-sortIcon field="cfdi_complementoFechaTimbrado"/></th>
+                      <th pSortableColumn="cfdi_complementoRfcProvCertif">RfcProvCertif&nbsp;<p-sortIcon field="cfdi_complementoRfcProvCertif"/></th>
+                      <th pSortableColumn="cfdi_complementoNoCertificadoSAT">No Certificado SAT&nbsp;<p-sortIcon field="cfdi_complementoNoCertificadoSAT"/></th>
+                      <th pSortableColumn="cfdi_complementoSelloCFD">Sello CFD&nbsp;<p-sortIcon field="cfdi_complementoSelloCFD"/></th>
+                      <th pSortableColumn="cfdi_complementoSelloSAT">Sello SAT&nbsp;<p-sortIcon field="cfdi_complementoSelloSAT"/></th>
+                      <th pSortableColumn="vinculado_conciliaciones">vinculado a conciliaciones&nbsp;<p-sortIcon field="vinculado_conciliaciones"/></th>
+                      <th pSortableColumn="estatus_conciliacion">estatus de conciliacion&nbsp;<p-sortIcon field="estatus_conciliacion"/></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-cfdi>
+                    <tr>
+                      <td>{{cfdi.origen_proceso}}</td>
+                      <td>{{cfdi.cfdi_comprobante_fecha_contabilizacion}}</td>
+                      <td>{{cfdi.cfdi_comprobante_version}}</td>
+                      <td>{{cfdi.cfdi_comprobante_serie}}</td>
+                      <td>{{cfdi.cfdi_comprobante_folio}}</td>
+                      <td>{{cfdi.cfdi_comprobante_fecha}}</td>
+                      <td>{{cfdi.cfdi_comprobante_forma_de_pago}}</td>
+                      <td>{{cfdi.cfdi_comprobante_metodo_de_pago}}</td>
+                      <td>{{cfdi.cfdi_comprobante_subtotal}}</td>
+                      <td>{{cfdi.cfdi_comprobante_descuento}}</td>
+                      <td>{{cfdi.cfdi_comprobante_moneda}}</td>
+                      <td>{{cfdi.cfdi_comprobante_tipo_de_cambio}}</td>
+                      <td>{{cfdi.cfdi_comprobante_total}}</td>
+                      <td>{{cfdi.cfdi_comprobante_confirmacion}}</td>
+                      <td>{{cfdi.cfdi_comprobante_tipo_de_comprobante}}</td>
+                      <td>{{cfdi.cfdi_comprobante_lugar_de_expedicion}}</td>
+                      <td>{{cfdi.cfdi_comprobante_no_de_certificado}}</td>
+                      <td>{{cfdi.cfdi_comprobante_sello}}</td>
+                      <td>{{cfdi.cfdi_comprobante_certificado}}</td>
+                      <td>{{cfdi.cfdi_relacionados_tipo_de_relacion}}</td>
+                      <td>{{cfdi.cfdi_relacionados_uuid}}</td>
+                      <td>{{cfdi.cfdi_emisor_rfc}}</td>
+                      <td>{{cfdi.cfdi_emisor_nombre}}</td>
+                      <td>{{cfdi.cfdi_emisor_regimen_fiscal}}</td>
+                      <td>{{cfdi.cfdi_receptor_rfc}}</td>
+                      <td>{{cfdi.cfdi_receptor_uso_del_cfdi}}</td>
+                      <td>{{cfdi.cfdi_receptor_regimen_fiscal}}</td>
+                      <td>{{cfdi.cfdi_receptor_domicilio_fiscal}}</td>
+                      <td>{{cfdi.cfdi_complementoUUID}}</td>
+                      <td>{{cfdi.cfdi_complementoVersion}}</td>
+                      <td>{{cfdi.cfdi_complementoFechaTimbrado}}</td>
+                      <td>{{cfdi.cfdi_complementoRfcProvCertif}}</td>
+                      <td>{{cfdi.cfdi_complementoNoCertificadoSAT}}</td>
+                      <td>{{cfdi.cfdi_complementoSelloCFD}}</td>
+                      <td>{{cfdi.cfdi_complementoSelloSAT}}</td>
+                      <td>{{cfdi.vinculado_conciliaciones ? ['yes' | translate] : ['no' | translate]}}</td>
+                      <td>{{cfdi.estatus_conciliacion}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="39" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </p-tabpanel>
+              <p-tabpanel value="3">
+                <p-table #nomiReps [value]="catalogo_cfdi_sin_concil_list" showGridlines [resizableColumns]="true"
+                  [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+                  [rowsPerPageOptions]="[10,20,30,50,100]"
+                  [globalFilterFields]="['folio_interior','nomina_fecha_contabilizacion','nomina_numero','centrotrab_registro_patronal_imss','nomina_moneda','nomina_periodo_pago','nomina_periodicidad']">
+                  <ng-template #caption>
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_cfdi_sin_concil('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'today' | translate}}
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_cfdi_sin_concil('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_week' | translate}}
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_cfdi_sin_concil('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;{{'this_month' | translate}}
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_cfdi_sin_concil('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;{{'previous_month' | translate}}
+                      </a>
+                      <a id="menuDropNominaRangos" class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;{{'other_dates' | translate}}
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropNominaRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="cat_cfdi_sin_concil_otras_fechas" class="activeInput">{{'date_period' | translate}}</label>
+                          <p-datepicker id="cat_cfdi_sin_concil_otras_fechas" name="cat_cfdi_sin_concil_otras_fechas" [(ngModel)]="rangoCFDISinConcil" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_cat_cfdi_sin_concil('otras_fechas');" />
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicadorCFDISinConcil == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_cat_cfdi_sin_concil('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;{{'all_records' | translate}}
+                      </a>
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text" (input)="nomiReps.filterGlobal($event.target.value, 'contains')"
+                          placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th pSortableColumn="origen_proceso">origen&nbsp;<p-sortIcon field="origen_proceso"/></th>
+                      <th pSortableColumn="cfdi_comprobante_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_fecha_contabilizacion"/></th>
+                      <th pSortableColumn="cfdi_comprobante_version">Versi&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_version"/></th>
+                      <th pSortableColumn="cfdi_comprobante_serie">Serie&nbsp;<p-sortIcon field="cfdi_comprobante_serie"/></th>
+                      <th pSortableColumn="cfdi_comprobante_folio">Folio&nbsp;<p-sortIcon field="cfdi_comprobante_folio"/></th>
+                      <th pSortableColumn="cfdi_comprobante_fecha">Fecha&nbsp;<p-sortIcon field="cfdi_comprobante_fecha"/></th>
+                      <th pSortableColumn="cfdi_comprobante_forma_de_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_forma_de_pago"/></th>
+                      <th pSortableColumn="cfdi_comprobante_metodo_de_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_metodo_de_pago"/></th>
+                      <th pSortableColumn="cfdi_comprobante_subtotal">Subtotal&nbsp;<p-sortIcon field="cfdi_comprobante_subtotal"/></th>
+                      <th pSortableColumn="cfdi_comprobante_descuento">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_descuento"/></th>
+                      <th pSortableColumn="cfdi_comprobante_moneda">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_moneda"/></th>
+                      <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">Descuento&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_cambio"/></th>
+                      <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total"/></th>
+                      <th pSortableColumn="cfdi_comprobante_confirmacion">Confirmaci&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_confirmacion"/></th>
+                      <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_comprobante"/></th>
+                      <th pSortableColumn="cfdi_comprobante_lugar_de_expedicion">Lugar de expedici&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_lugar_de_expedicion"/></th>
+                      <th pSortableColumn="cfdi_comprobante_no_de_certificado">No de certificado&nbsp;<p-sortIcon field="cfdi_comprobante_no_de_certificado"/></th>
+                      <th pSortableColumn="cfdi_comprobante_sello" style="width: 150px;word-break: break-word;">Sello&nbsp;<p-sortIcon field="cfdi_comprobante_sello"/></th>
+                      <th pSortableColumn="cfdi_comprobante_certificado">Certificado&nbsp;<p-sortIcon field="cfdi_comprobante_certificado"/></th>
+                      <th pSortableColumn="cfdi_relacionados_tipo_de_relacion">Cfdi relacionados (tipo de relaci&oacute;n)&nbsp;<p-sortIcon field="cfdi_relacionados_tipo_de_relacion"/></th>
+                      <th pSortableColumn="cfdi_relacionados_uuid">Cfdi relacionados (UUID)&nbsp;<p-sortIcon field="cfdi_relacionados_uuid"/></th>
+                      <!--emisor-->
+                      <th pSortableColumn="cfdi_emisor_rfc">rfc&nbsp;<p-sortIcon field="cfdi_emisor_rfc"/></th>
+                      <th pSortableColumn="cfdi_emisor_nombre">nombre&nbsp;<p-sortIcon field="cfdi_emisor_nombre"/></th>
+                      <th pSortableColumn="cfdi_emisor_regimen_fiscal">regimen fiscal&nbsp;<p-sortIcon field="cfdi_emisor_regimen_fiscal"/></th>
+                      <!--receptor-->
+                      <th pSortableColumn="cfdi_receptor_rfc">rfc&nbsp;<p-sortIcon field="cfdi_receptor_rfc"/></th>
+                      <th pSortableColumn="cfdi_receptor_uso_del_cfdi">uso del cfdi&nbsp;<p-sortIcon field="cfdi_receptor_uso_del_cfdi"/></th>
+                      <th pSortableColumn="cfdi_receptor_regimen_fiscal">regimen fiscal&nbsp;<p-sortIcon field="cfdi_receptor_regimen_fiscal"/></th>
+                      <th pSortableColumn="cfdi_receptor_domicilio_fiscal">domicilio fiscal&nbsp;<p-sortIcon field="cfdi_receptor_domicilio_fiscal"/></th>
+                      <!--complemento-->
+                      <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID"/></th>
+                      <th pSortableColumn="cfdi_complementoVersion">Version&nbsp;<p-sortIcon field="cfdi_complementoVersion"/></th>
+                      <th pSortableColumn="cfdi_complementoFechaTimbrado">Fecha de timbrado&nbsp;<p-sortIcon field="cfdi_complementoFechaTimbrado"/></th>
+                      <th pSortableColumn="cfdi_complementoRfcProvCertif">RfcProvCertif&nbsp;<p-sortIcon field="cfdi_complementoRfcProvCertif"/></th>
+                      <th pSortableColumn="cfdi_complementoNoCertificadoSAT">No Certificado SAT&nbsp;<p-sortIcon field="cfdi_complementoNoCertificadoSAT"/></th>
+                      <th pSortableColumn="cfdi_complementoSelloCFD">Sello CFD&nbsp;<p-sortIcon field="cfdi_complementoSelloCFD"/></th>
+                      <th pSortableColumn="cfdi_complementoSelloSAT">Sello SAT&nbsp;<p-sortIcon field="cfdi_complementoSelloSAT"/></th>
+                      <th pSortableColumn="vinculado_conciliaciones">vinculado a conciliaciones&nbsp;<p-sortIcon field="vinculado_conciliaciones"/></th>
+                      <th pSortableColumn="estatus_conciliacion">estatus de conciliacion&nbsp;<p-sortIcon field="estatus_conciliacion"/></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-cfdi>
+                    <tr>
+                      <td>{{cfdi.origen_proceso}}</td>
+                      <td>{{cfdi.cfdi_comprobante_fecha_contabilizacion}}</td>
+                      <td>{{cfdi.cfdi_comprobante_version}}</td>
+                      <td>{{cfdi.cfdi_comprobante_serie}}</td>
+                      <td>{{cfdi.cfdi_comprobante_folio}}</td>
+                      <td>{{cfdi.cfdi_comprobante_fecha}}</td>
+                      <td>{{cfdi.cfdi_comprobante_forma_de_pago}}</td>
+                      <td>{{cfdi.cfdi_comprobante_metodo_de_pago}}</td>
+                      <td>{{cfdi.cfdi_comprobante_subtotal}}</td>
+                      <td>{{cfdi.cfdi_comprobante_descuento}}</td>
+                      <td>{{cfdi.cfdi_comprobante_moneda}}</td>
+                      <td>{{cfdi.cfdi_comprobante_tipo_de_cambio}}</td>
+                      <td>{{cfdi.cfdi_comprobante_total}}</td>
+                      <td>{{cfdi.cfdi_comprobante_confirmacion}}</td>
+                      <td>{{cfdi.cfdi_comprobante_tipo_de_comprobante}}</td>
+                      <td>{{cfdi.cfdi_comprobante_lugar_de_expedicion}}</td>
+                      <td>{{cfdi.cfdi_comprobante_no_de_certificado}}</td>
+                      <td>{{cfdi.cfdi_comprobante_sello}}</td>
+                      <td>{{cfdi.cfdi_comprobante_certificado}}</td>
+                      <td>{{cfdi.cfdi_relacionados_tipo_de_relacion}}</td>
+                      <td>{{cfdi.cfdi_relacionados_uuid}}</td>
+                      <td>{{cfdi.cfdi_emisor_rfc}}</td>
+                      <td>{{cfdi.cfdi_emisor_nombre}}</td>
+                      <td>{{cfdi.cfdi_emisor_regimen_fiscal}}</td>
+                      <td>{{cfdi.cfdi_receptor_rfc}}</td>
+                      <td>{{cfdi.cfdi_receptor_uso_del_cfdi}}</td>
+                      <td>{{cfdi.cfdi_receptor_regimen_fiscal}}</td>
+                      <td>{{cfdi.cfdi_receptor_domicilio_fiscal}}</td>
+                      <td>{{cfdi.cfdi_complementoUUID}}</td>
+                      <td>{{cfdi.cfdi_complementoVersion}}</td>
+                      <td>{{cfdi.cfdi_complementoFechaTimbrado}}</td>
+                      <td>{{cfdi.cfdi_complementoRfcProvCertif}}</td>
+                      <td>{{cfdi.cfdi_complementoNoCertificadoSAT}}</td>
+                      <td>{{cfdi.cfdi_complementoSelloCFD}}</td>
+                      <td>{{cfdi.cfdi_complementoSelloSAT}}</td>
+                      <td>{{cfdi.vinculado_conciliaciones ? ['yes' | translate] : ['no' | translate]}}</td>
+                      <td>{{cfdi.estatus_conciliacion}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="39" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </p-tabpanel>
               <p-tabpanel value="4">
                 <div class="col-12 row">
                   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
@@ -188,3 +728,8 @@
     <app-footer-inside></app-footer-inside>
   </div>
 </div>
+
+
+
+
+
