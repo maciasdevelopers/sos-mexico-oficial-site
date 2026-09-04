@@ -110,12 +110,15 @@ export class EmpresasServService {
   }
 
   verificaExistsAllEmpresas(tipoEmp:any,subtipoEmp:any,rfc_generico:any,emp_rfc:any,id_tax:any,nombre:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"tipoEmp":tipoEmp,"subtipoEmp":subtipoEmp,
-      "rfc_generico":rfc_generico,"emp_rfc":emp_rfc,"id_tax":id_tax,"nombre":nombre});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'verify_exist_empresa_one',parametros, {headers: headers}).pipe(
+    let data = {
+      "tipoEmp":tipoEmp,
+      "subtipoEmp":subtipoEmp,
+      "rfc_generico":rfc_generico,
+      "emp_rfc":emp_rfc,
+      "id_tax":id_tax,
+      "nombre":nombre
+    };
+    return this._httpClient.post(this.url+'verify_exist_empresa_one',data).pipe(
       catchError(this.handlerError)
     );
   }
@@ -134,9 +137,7 @@ export class EmpresasServService {
     sitio_web:any,
     tknRegimenFiscal:any
   ):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "rfc_generico":rfc_generico,
       "emp_rfc":emp_rfc,
       "id_tax":id_tax,
@@ -149,13 +150,10 @@ export class EmpresasServService {
       "paistoken":paistoken,
       "sitio_web":sitio_web,
       "tknRegimenFiscal":tknRegimenFiscal
-      //"tkn_cod_postal":tkn_cod_postal
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'empresa_registrar',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    };
+    console.log(data);
+    return this._httpClient.post(this.url+'empresa_registrar',data)
+    .pipe(catchError(this.handlerError));
   }
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){

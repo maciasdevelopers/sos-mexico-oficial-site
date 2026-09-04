@@ -41,7 +41,7 @@ import { TableModule } from 'primeng/table';
 //import { TooltipModule } from 'ng2-tooltip-directive-ng13fix';
 import { ConfigGralEmpresasComponent } from './empresas/empresas_catalogos/empresas_catalogos.component';
 import { ConfigGralEmpresasRegistroComponent } from './empresas/empresas-registro/empresas-registro';
-import { TeciPerfilesUsuariosComponent } from './teci-perfiles-usuarios/teci-perfiles-usuarios.component';
+import { ConfigGralUsuariosComponent } from './teci-perfiles-usuarios/teci-perfiles-usuarios.component';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { SelectModule } from 'primeng/select';
 import { DialogModule } from 'primeng/dialog';
@@ -63,7 +63,7 @@ export function HttpLoaderFactory(http: HttpClient) {
 @NgModule({
   declarations: [
     ConfigGralEmpresasComponent,
-    TeciPerfilesUsuariosComponent,
+    ConfigGralUsuariosComponent,
     ConfigGralEmpresasRegistroComponent,
   ],
   imports: [

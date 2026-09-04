@@ -109,7 +109,7 @@
 </p-dialog>
 
 <p-dialog header="Solicitud de cancelaci&oacute;n de pago para reembolsos" [(visible)]="windowSoliCancelacionReembolsoInfo" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  @if (windowSoliCancelacionOrdenPagoInfo) {
+  @if (windowSoliCancelacionReembolsoInfo) {
     <fnzs_solicitud_cancelacion_reembolsos [SoliCancelacion]="dataSolicitudCancelacion"></fnzs_solicitud_cancelacion_reembolsos>
   }
 </p-dialog>

@@ -296,14 +296,14 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     console.log(this.reembolsoPerfilCompraVinculacion);
     this.folio_reembolso_main = lreem.folio_reem;
     this.folio_reembolso_solicitud = lreem.folio_solicitud;
-    this.reembolso_solicitud_factura_cfdi = lreem.factura_cfdi_uuid;
     this.viewModalCompraVinculacion = true;
-    this.ver_compra_relacionada_cfdi(lreem);
-    this.ver_compras_para_vincular(lreem,'hoy');
+    this.ver_compra_relacionada_cfdi(lreem.factura_cfdi_uuid);
+    this.ver_compras_para_vincular(lreem.token_reem,lreem.token_solicitud_reem,'hoy');
   }
 
-  ver_compra_relacionada_cfdi(lreem: any) {
-    this.reem_serv.list_reembolsos_compra_relacionada_cfdi(lreem.factura_cfdi_uuid).pipe(takeUntil(this.destruir$)).subscribe({
+  ver_compra_relacionada_cfdi(factura_cfdi_uuid: any) {
+    this.reembolso_solicitud_factura_cfdi = "";
+    this.reem_serv.list_reembolsos_compra_relacionada_cfdi(factura_cfdi_uuid).pipe(takeUntil(this.destruir$)).subscribe({
       next: (response) => {
         if (response.status === 'success') {
           this.reem_soli_compra_by_cfdi_relacionado = response.compra_relacionada;
@@ -311,6 +311,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
         } else {
           this.reem_soli_compra_by_cfdi_relacionado = []; // O manejar mensaje de "sin datos"
         }
+        this.reembolso_solicitud_factura_cfdi = factura_cfdi_uuid;
       },
       error: (err) => {
         console.error('Error al cargar la lista solicitudes de cancelación:', err);
@@ -319,7 +320,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     });
   }
 
-  ver_compras_para_vincular(lreem: any,filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+  ver_compras_para_vincular(token_reem: string,token_solicitud_reem: string,filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
     this.indicadorBuyVinc = filtro;
     let periodo_inicio = '';
     let periodo_fin = '';
@@ -351,8 +352,8 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     }
 
     this.reem_serv.list_reembolsos_compras_para_vincular(
-      lreem.token_solicitud_reem,
-      lreem.token_reem,
+      token_solicitud_reem,
+      token_reem,
       filtro,
       periodo_inicio, 
       periodo_fin
@@ -496,8 +497,8 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  vincularReembolsoACompraYPagarAAcreedor(token_reem: any, token_solicitud_reem: any, compra: any) {
-    //compra.token_compras,compra.compra_observaciones
+  vincularReembolsoACompraYPagarAAcreedor(byid: any, compra: any) {
+    //compra.token_compras,compra.compra_observaciones byid.token_reem,byid.token_solicitud_reem
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -511,13 +512,15 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
       if (result.isConfirmed) {
         //const compra = this.reem_soli_compras_vincular.find((buy: any) => buy.token_compras === token_compras);
         //compra.fecha_contabilizacion_html = validacion_xml ? event.value : '';
-        this.reem_serv.reembolso_egr_auth_pagar_a_acreedor(token_reem, token_solicitud_reem, compra.token_compras, compra.fecha_contabilizacion_html, compra.compra_observaciones).pipe(takeUntil(this.destruir$)).subscribe(
+        this.reem_serv.reembolso_egr_auth_pagar_a_acreedor(byid.token_reem, byid.token_solicitud_reem, compra.token_compras, compra.fecha_contabilizacion_html, compra.compra_observaciones).pipe(takeUntil(this.destruir$)).subscribe(
           response => {
             if (response.status == 'success') {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
                 this.recargar_lista_reembolsos();
                 this.relInterna.mensajeEgresosReembolsosAutorizados("reembolso_autorizado");
+                this.ver_compra_relacionada_cfdi(this.reembolso_solicitud_factura_cfdi);
+                this.ver_compras_para_vincular(byid.token_reem, byid.token_solicitud_reem,'hoy');
                 setTimeout(function () {
                   Swal.fire({
                     position: 'center',

@@ -381,6 +381,18 @@ export class CFDIService {
     .pipe(catchError(this.handlerError));
   }
 
+  historicoConciliacion(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
+    let data = {"periodo": filtro,"periodo_inicio": periodo_inicio,"periodo_fin": periodo_fin};
+    return this._httpClient.post(this.url+'historico_concilaciones_main',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  desgloseConciliacion(token_conciliacion: string): Observable<any> {
+    let data = {"token_conciliacion": token_conciliacion};
+    return this._httpClient.post(this.url+'historico_concilaciones_desglose',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   procesarLoteCFDIConciliar(items: CfdiCarga[],origenProceso: string): Observable<any> {
     let data_ = {"origen_proceso":origenProceso,"cfdis": JSON.stringify(items)};
     let data = {"origen_proceso":origenProceso,"cfdis": items};

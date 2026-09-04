@@ -55,7 +55,14 @@
             <a class="nav-link" aria-current="page" id="menuUserConfig" ngbDropdownToggle><i class="fa-solid fa-building"></i></a>
           }
           <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuUserConfig" style="padding: 0!important;margin: 0!important;width: max-content!important;position: absolute;"> 
-            <p-tree [value]="menuPerfilEmpresa" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event)"/>
+            <p-tree [value]="menuPerfilEmpresa" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event)">
+              <ng-template let-node pTemplate="url">
+                <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+              </ng-template>
+              <ng-template let-node pTemplate="default">
+                <b>{{ node.label | translate}}</b>
+              </ng-template>
+            </p-tree>
           </div>
         </li>
   
@@ -63,7 +70,14 @@
           <!--<img class="circle responsive-img" id="menuDropMn" ngbDropdownToggle src="{{identidad.avatar}}" alt="alt">-->
           <p-avatar [image]="identidad.avatar" shape="circle" id="menuDropMn" ngbDropdownToggle/>
           <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropMn" style="padding: 0!important;margin: 0!important;width: max-content!important;position: absolute;"> 
-            <p-tree [value]="menuPerfilUsuario" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event)"/>
+            <p-tree [value]="menuPerfilUsuario" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event)">
+              <ng-template let-node pTemplate="url">
+                <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+              </ng-template>
+              <ng-template let-node pTemplate="default">
+                <b>{{ node.label | translate}}</b>
+              </ng-template>
+            </p-tree>
           </div>
           <!--<a class="nav-link" id="menuDropMn" ngbDropdownToggle>{{'lang' | translate}}</a> 
           <div ngbDropdownMenu="menuDropMn" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
@@ -344,7 +358,14 @@
           }
 
           <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuUserConfig" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
-            <p-tree [value]="menuPerfilEmpresa" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event)"/>
+            <p-tree [value]="menuPerfilEmpresa" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event)">
+              <ng-template let-node pTemplate="url">
+                <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+              </ng-template>
+              <ng-template let-node pTemplate="default">
+                <b>{{ node.label | translate}}</b>
+              </ng-template>
+            </p-tree>
           </div>
         </li>
   
@@ -352,7 +373,14 @@
           <!--<img class="circle responsive-img" id="menuDropMn" ngbDropdownToggle src="{{identidad.avatar}}" alt="alt">-->
           <p-avatar [image]="identidad.avatar" shape="circle" id="menuDropMn" ngbDropdownToggle/>
           <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropMn" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
-            <p-tree [value]="menuPerfilUsuario" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event)"/>
+            <p-tree [value]="menuPerfilUsuario" styleClass="w-full md:w-[30rem]" selectionMode="single" (onNodeSelect)="onNodeSelected($event)">
+              <ng-template let-node pTemplate="url">
+                <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+              </ng-template>
+              <ng-template let-node pTemplate="default">
+                <b>{{ node.label | translate}}</b>
+              </ng-template>
+            </p-tree>
           </div>
         </li>
         <li class="nav-item item-sup item_usuario usuario item-menu" ngbDropdown>

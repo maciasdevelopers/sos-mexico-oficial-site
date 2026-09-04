@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TeciPerfilesUsuariosComponent } from './teci-perfiles-usuarios.component';
+import { ConfigGralUsuariosComponent } from './teci-perfiles-usuarios.component';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
@@ -9,13 +9,13 @@ import { EmpresasServService } from '../../../../servicios/ssic/empresas-serv.se
 import { UsuariosService } from '../../../../servicios/serv_user.service';
 import { of } from 'rxjs';
 
-describe('TeciPerfilesUsuariosComponent', () => {
-  let component: TeciPerfilesUsuariosComponent;
-  let fixture: ComponentFixture<TeciPerfilesUsuariosComponent>;
+describe('ConfigGralUsuariosComponent', () => {
+  let component: ConfigGralUsuariosComponent;
+  let fixture: ComponentFixture<ConfigGralUsuariosComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [TeciPerfilesUsuariosComponent],
+      declarations: [ConfigGralUsuariosComponent],
       imports: [
         HttpClientTestingModule,
         TranslateModule.forRoot()
@@ -45,7 +45,7 @@ describe('TeciPerfilesUsuariosComponent', () => {
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(TeciPerfilesUsuariosComponent);
+    fixture = TestBed.createComponent(ConfigGralUsuariosComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

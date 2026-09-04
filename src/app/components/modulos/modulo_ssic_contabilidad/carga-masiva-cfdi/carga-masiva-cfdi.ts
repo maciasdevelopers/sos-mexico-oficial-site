@@ -42,27 +42,35 @@ export class CargaMasivaCFDI implements OnInit, OnDestroy {
   catalogo_gral_cfdi_list: any = [];
   indicadorCFDIGral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoCFDIGral: Date[] | undefined;
-  loading_gral = false;
+  public loading_gral:boolean = false;
 
   catalogo_cfdi_concil_list: any = [];
   indicadorCFDIConcil:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoCFDIConcil: Date[] | undefined;
-  loading_concil = false;
+  public loading_concil:boolean = false;
 
   catalogo_cfdi_diferencia_list: any = [];
   indicadorCFDIDifer:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoCFDIDifer: Date[] | undefined;
-  loading_difer = false;
+  public loading_difer:boolean = false;
 
   catalogo_cfdi_sin_concil_list: any = [];
   indicadorCFDISinConcil:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoCFDISinConcil: Date[] | undefined;
-  loading_sin_concil = false;
+  public loading_sin_concil:boolean = false;
 
   origenProceso: string = 'compra';
-  cargando: boolean = false;
+  public cargando: boolean = false;
   respuestaBackend: RespuestaCarga | null = null;
   cfdisLeidos: CfdiCarga[] = [];
+
+  conciliaciones_list: any = [];
+  indicadorConciliaciones:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoConciliaciones: Date[] | undefined;
+  public loading_conciliaciones:boolean = false;
+
+  conciliaciones_desglose: any = [];
+  public desglose_consil_view:boolean = false;
 
   private destruir$ = new Subject<void>();
 
@@ -241,57 +249,57 @@ export class CargaMasivaCFDI implements OnInit, OnDestroy {
     });
   }
 
-  listando_cfdi_sin_conciliar() {
-    this.ver_cat_difer_cfdi(this.indicadorCFDISinConcil);
+  listando_conciliaciones() {
+    this.ver_cat_conciliaciones(this.indicadorConciliaciones);
   }
 
-  ver_cat_cfdi_sin_concil(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
-    this.indicadorCFDISinConcil = filtro;
+  ver_cat_conciliaciones(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorConciliaciones = filtro;
     let periodo_inicio = '';
     let periodo_fin = '';
-    this.loading_gral = true;
+    this.loading_conciliaciones = true;
     
     if (filtro == 'otras_fechas') {
-      var cat_cfdi_sin_concil_otras_fechas = document.getElementById("cat_cfdi_sin_concil_otras_fechas");
-      if (this.rangoCFDISinConcil && this.rangoCFDISinConcil.length === 2) {
-        const dateInicio = this.rangoCFDISinConcil[0];
-        const dateFin = this.rangoCFDISinConcil[1];
+      var conciliaciones_otras_fechas = document.getElementById("conciliaciones_otras_fechas");
+      if (this.rangoConciliaciones && this.rangoConciliaciones.length === 2) {
+        const dateInicio = this.rangoConciliaciones[0];
+        const dateFin = this.rangoConciliaciones[1];
         if (dateInicio && dateFin) {
           const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
           const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
           if (validacionInicio && validacionFin) {
             periodo_inicio = dateInicio.toISOString().split('T')[0];
             periodo_fin = dateFin.toISOString().split('T')[0];
-            this.validator.correctoInputRow(cat_cfdi_sin_concil_otras_fechas);
+            this.validator.correctoInputRow(conciliaciones_otras_fechas);
           } else {
-            this.validator.errorInputRow(cat_cfdi_sin_concil_otras_fechas);
+            this.validator.errorInputRow(conciliaciones_otras_fechas);
             return;
           }
         } else {
-          this.validator.errorInputRow(cat_cfdi_sin_concil_otras_fechas);
+          this.validator.errorInputRow(conciliaciones_otras_fechas);
           return;
         }
       } else {
-        this.validator.errorInputRow(cat_cfdi_sin_concil_otras_fechas);
+        this.validator.errorInputRow(conciliaciones_otras_fechas);
         return;
       }
     }
      
-    this.cfdiServ.catalogoCFDISinConciliacion(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+    this.cfdiServ.historicoConciliacion(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
       next: (response) => {
         this.loading_concil = false;
         if (response.status === 'success') {
-          this.catalogo_cfdi_sin_concil_list = response.lista_cfdis;
-          console.log(this.catalogo_cfdi_sin_concil_list);
+          this.conciliaciones_list = response.lista_concil;
+          console.log(this.conciliaciones_list);
           this.cdr.detectChanges(); // Forzamos detección de cambios si es necesario
         } else {
-          this.catalogo_cfdi_sin_concil_list = []; // O manejar mensaje de "sin datos"
+          this.conciliaciones_list = []; // O manejar mensaje de "sin datos"
         }
       },
       error: (err) => {
         this.loading_concil = false;
         console.error('Error al cargar compras:', err);
-        this.catalogo_cfdi_sin_concil_list = [];
+        this.conciliaciones_list = [];
       }
     });
   }
@@ -421,6 +429,76 @@ export class CargaMasivaCFDI implements OnInit, OnDestroy {
         this.cargando = false;
       }
     });
+  }
+
+  listando_cfdi_sin_conciliar() {
+    this.ver_cat_difer_cfdi(this.indicadorCFDISinConcil);
+  }
+
+  ver_cat_cfdi_sin_concil(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
+    this.indicadorCFDISinConcil = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+    this.loading_gral = true;
+    
+    if (filtro == 'otras_fechas') {
+      var cat_cfdi_sin_concil_otras_fechas = document.getElementById("cat_cfdi_sin_concil_otras_fechas");
+      if (this.rangoCFDISinConcil && this.rangoCFDISinConcil.length === 2) {
+        const dateInicio = this.rangoCFDISinConcil[0];
+        const dateFin = this.rangoCFDISinConcil[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(cat_cfdi_sin_concil_otras_fechas);
+          } else {
+            this.validator.errorInputRow(cat_cfdi_sin_concil_otras_fechas);
+            return;
+          }
+        } else {
+          this.validator.errorInputRow(cat_cfdi_sin_concil_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(cat_cfdi_sin_concil_otras_fechas);
+        return;
+      }
+    }
+     
+    this.cfdiServ.catalogoCFDISinConciliacion(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => {
+        this.loading_concil = false;
+        if (response.status === 'success') {
+          this.catalogo_cfdi_sin_concil_list = response.lista_cfdis;
+          console.log(this.catalogo_cfdi_sin_concil_list);
+          this.cdr.detectChanges(); // Forzamos detección de cambios si es necesario
+        } else {
+          this.catalogo_cfdi_sin_concil_list = []; // O manejar mensaje de "sin datos"
+        }
+      },
+      error: (err) => {
+        this.loading_concil = false;
+        console.error('Error al cargar compras:', err);
+        this.catalogo_cfdi_sin_concil_list = [];
+      }
+    });
+  }
+
+  detalle_conciliacion(concil: any) {
+    this.desglose_consil_view = false;
+    this.cfdiServ.desgloseConciliacion(concil.token_conciliacion).subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.conciliaciones_desglose = response.desglose_concil;
+          this.desglose_consil_view = true;
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 
   ngOnDestroy() {

@@ -317,7 +317,7 @@
                   [ngClass]="buyVinc.compra_observaciones == '' ? 'disabled' : ''"
                   [attr.disabled]="buyVinc.compra_observaciones == '' ? true : null"
                   [attr.aria-disabled]="buyVinc.compra_observaciones == '' ? true : null"
-                  (click)="buyVinc.compra_observaciones != '' && vincularReembolsoACompraYPagarAAcreedor(byid.token_reem,byid.token_solicitud_reem,buyVinc);">
+                  (click)="buyVinc.compra_observaciones != '' && vincularReembolsoACompraYPagarAAcreedor(byid,buyVinc);">
                   <i class="fa-solid fa-file"></i>&nbsp;Vincular compra
                 </a>
               </td>
@@ -341,16 +341,16 @@
         <p-table #reemBuyGralVincBuy [value]="reem_soli_compras_vincular" [globalFilterFields]="search_compras_vincular_cfdi" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
           <ng-template #caption>
             <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid,'hoy');">
+              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'hoy');">
                 <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
               </a>
-              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid,'esta_semana');">
+              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'esta_semana');">
                 <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
               </a>
-              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid,'este_mes');">
+              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'este_mes');">
                 <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
               </a>
-              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid,'mes_anterior');">
+              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'mes_anterior');">
                 <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
               </a>
               <a id="menuDropReemGBuyVinc" class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
@@ -360,10 +360,10 @@
                 <div class="col-12 input-group">
                   <label for="reem_gral_vinc_buy_otras_fechas" class="activeInput">Periodo de fechas</label>
                   <p-datepicker id="reem_gral_vinc_buy_otras_fechas" name="reem_gral_vinc_buy_otras_fechas" [(ngModel)]="rangoPeriodoBuyVinc" appendTo="body" dateFormat="dd/mm/yy"
-                    placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_compras_para_vincular(byid,'otras_fechas')" />
+                    placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'otras_fechas')" />
                 </div>
               </div>
-              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid,'all_partidas');">
+              <a class="btn btn_extend" [ngClass]="indicadorBuyVinc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_compras_para_vincular(byid.token_reem,byid.token_solicitud_reem,'all_partidas');">
                 <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
               </a>
               <p-iconfield iconPosition="left" class="ml-auto">
@@ -402,7 +402,7 @@
                   [ngClass]="buyVinc.compra_observaciones == '' ? 'disabled' : ''"
                   [attr.disabled]="buyVinc.compra_observaciones == '' ? true : null"
                   [attr.aria-disabled]="buyVinc.compra_observaciones == '' ? true : null"
-                  (click)="buyVinc.compra_observaciones != '' && vincularReembolsoACompraYPagarAAcreedor(byid.token_reem,byid.token_solicitud_reem,buyVinc);">
+                  (click)="buyVinc.compra_observaciones != '' && vincularReembolsoACompraYPagarAAcreedor(byid,buyVinc);">
                   <i class="fa-solid fa-file"></i>&nbsp;Vincular compra
                 </a>
               </td>
