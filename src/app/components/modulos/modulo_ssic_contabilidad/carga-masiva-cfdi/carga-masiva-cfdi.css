@@ -1,0 +1,7 @@
+.text-ellipsis {
+  max-width: 150px;           /* Ajusta el ancho deseado */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
