@@ -122,8 +122,12 @@
                       <td>{{cfdi.cfdi_comprobante_tipo_de_comprobante}}</td>
                       <td>{{cfdi.cfdi_comprobante_lugar_de_expedicion}}</td>
                       <td>{{cfdi.cfdi_comprobante_no_de_certificado}}</td>
-                      <td>{{cfdi.cfdi_comprobante_sello}}</td>
-                      <td>{{cfdi.cfdi_comprobante_certificado}}</td>
+                      <td [pTooltip]="cfdi.cfdi_comprobante_sello" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ cfdi.cfdi_comprobante_sello }}</span>
+                      </td>
+                      <td [pTooltip]="cfdi.cfdi_comprobante_certificado" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ cfdi.cfdi_comprobante_certificado }}</span>
+                      </td>
                       <td>{{cfdi.cfdi_relacionados_tipo_de_relacion}}</td>
                       <td>{{cfdi.cfdi_relacionados_uuid}}</td>
                       <td>{{cfdi.cfdi_emisor_rfc}}</td>
@@ -138,8 +142,12 @@
                       <td>{{cfdi.cfdi_complementoFechaTimbrado}}</td>
                       <td>{{cfdi.cfdi_complementoRfcProvCertif}}</td>
                       <td>{{cfdi.cfdi_complementoNoCertificadoSAT}}</td>
-                      <td>{{cfdi.cfdi_complementoSelloCFD}}</td>
-                      <td>{{cfdi.cfdi_complementoSelloSAT}}</td>
+                      <td [pTooltip]="cfdi.cfdi_complementoSelloCFD" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ cfdi.cfdi_complementoSelloCFD }}</span>
+                      </td>
+                      <td [pTooltip]="cfdi.cfdi_complementoSelloSAT" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ cfdi.cfdi_complementoSelloSAT }}</span>
+                      </td>
                       <td>{{cfdi.vinculado_conciliaciones ? ['yes' | translate] : ['no' | translate]}}</td>
                       <td>{{cfdi.estatus_conciliacion}}</td>
                     </tr>
@@ -258,8 +266,12 @@
                       <td>{{cfdi.cfdi_comprobante_tipo_de_comprobante}}</td>
                       <td>{{cfdi.cfdi_comprobante_lugar_de_expedicion}}</td>
                       <td>{{cfdi.cfdi_comprobante_no_de_certificado}}</td>
-                      <td>{{cfdi.cfdi_comprobante_sello}}</td>
-                      <td>{{cfdi.cfdi_comprobante_certificado}}</td>
+                      <td [pTooltip]="cfdi.cfdi_comprobante_sello" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ cfdi.cfdi_comprobante_sello }}</span>
+                      </td>
+                      <td [pTooltip]="cfdi.cfdi_comprobante_certificado" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ cfdi.cfdi_comprobante_certificado }}</span>
+                      </td>
                       <td>{{cfdi.cfdi_relacionados_tipo_de_relacion}}</td>
                       <td>{{cfdi.cfdi_relacionados_uuid}}</td>
                       <td>{{cfdi.cfdi_emisor_rfc}}</td>
@@ -274,8 +286,12 @@
                       <td>{{cfdi.cfdi_complementoFechaTimbrado}}</td>
                       <td>{{cfdi.cfdi_complementoRfcProvCertif}}</td>
                       <td>{{cfdi.cfdi_complementoNoCertificadoSAT}}</td>
-                      <td>{{cfdi.cfdi_complementoSelloCFD}}</td>
-                      <td>{{cfdi.cfdi_complementoSelloSAT}}</td>
+                      <td [pTooltip]="cfdi.cfdi_complementoSelloCFD" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ cfdi.cfdi_complementoSelloCFD }}</span>
+                      </td>
+                      <td [pTooltip]="cfdi.cfdi_complementoSelloSAT" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ cfdi.cfdi_complementoSelloSAT }}</span>
+                      </td>
                       <td>{{cfdi.vinculado_conciliaciones ? ['yes' | translate] : ['no' | translate]}}</td>
                       <td>{{cfdi.estatus_conciliacion}}</td>
                     </tr>
@@ -394,8 +410,12 @@
                       <td>{{cfdi.cfdi_comprobante_tipo_de_comprobante}}</td>
                       <td>{{cfdi.cfdi_comprobante_lugar_de_expedicion}}</td>
                       <td>{{cfdi.cfdi_comprobante_no_de_certificado}}</td>
-                      <td>{{cfdi.cfdi_comprobante_sello}}</td>
-                      <td>{{cfdi.cfdi_comprobante_certificado}}</td>
+                      <td [pTooltip]="cfdi.cfdi_comprobante_sello" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ cfdi.cfdi_comprobante_sello }}</span>
+                      </td>
+                      <td [pTooltip]="cfdi.cfdi_comprobante_certificado" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ cfdi.cfdi_comprobante_certificado }}</span>
+                      </td>
                       <td>{{cfdi.cfdi_relacionados_tipo_de_relacion}}</td>
                       <td>{{cfdi.cfdi_relacionados_uuid}}</td>
                       <td>{{cfdi.cfdi_emisor_rfc}}</td>
@@ -410,8 +430,12 @@
                       <td>{{cfdi.cfdi_complementoFechaTimbrado}}</td>
                       <td>{{cfdi.cfdi_complementoRfcProvCertif}}</td>
                       <td>{{cfdi.cfdi_complementoNoCertificadoSAT}}</td>
-                      <td>{{cfdi.cfdi_complementoSelloCFD}}</td>
-                      <td>{{cfdi.cfdi_complementoSelloSAT}}</td>
+                      <td [pTooltip]="cfdi.cfdi_complementoSelloCFD" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ cfdi.cfdi_complementoSelloCFD }}</span>
+                      </td>
+                      <td [pTooltip]="cfdi.cfdi_complementoSelloSAT" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ cfdi.cfdi_complementoSelloSAT }}</span>
+                      </td>
                       <td>{{cfdi.vinculado_conciliaciones ? ['yes' | translate] : ['no' | translate]}}</td>
                       <td>{{cfdi.estatus_conciliacion}}</td>
                     </tr>
@@ -530,8 +554,12 @@
                       <td>{{cfdi.cfdi_comprobante_tipo_de_comprobante}}</td>
                       <td>{{cfdi.cfdi_comprobante_lugar_de_expedicion}}</td>
                       <td>{{cfdi.cfdi_comprobante_no_de_certificado}}</td>
-                      <td>{{cfdi.cfdi_comprobante_sello}}</td>
-                      <td>{{cfdi.cfdi_comprobante_certificado}}</td>
+                      <td [pTooltip]="cfdi.cfdi_comprobante_sello" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ cfdi.cfdi_comprobante_sello }}</span>
+                      </td>
+                      <td [pTooltip]="cfdi.cfdi_comprobante_certificado" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ cfdi.cfdi_comprobante_certificado }}</span>
+                      </td>
                       <td>{{cfdi.cfdi_relacionados_tipo_de_relacion}}</td>
                       <td>{{cfdi.cfdi_relacionados_uuid}}</td>
                       <td>{{cfdi.cfdi_emisor_rfc}}</td>
@@ -546,8 +574,12 @@
                       <td>{{cfdi.cfdi_complementoFechaTimbrado}}</td>
                       <td>{{cfdi.cfdi_complementoRfcProvCertif}}</td>
                       <td>{{cfdi.cfdi_complementoNoCertificadoSAT}}</td>
-                      <td>{{cfdi.cfdi_complementoSelloCFD}}</td>
-                      <td>{{cfdi.cfdi_complementoSelloSAT}}</td>
+                      <td [pTooltip]="cfdi.cfdi_complementoSelloCFD" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ cfdi.cfdi_complementoSelloCFD }}</span>
+                      </td>
+                      <td [pTooltip]="cfdi.cfdi_complementoSelloSAT" tooltipPosition="top">
+                        <span class="text-ellipsis">{{ cfdi.cfdi_complementoSelloSAT }}</span>
+                      </td>
                       <td>{{cfdi.vinculado_conciliaciones ? ['yes' | translate] : ['no' | translate]}}</td>
                       <td>{{cfdi.estatus_conciliacion}}</td>
                     </tr>
@@ -886,8 +918,12 @@
         <td>{{dgCon.cfdi_comprobante_tipo_de_comprobante}}</td>
         <td>{{dgCon.cfdi_comprobante_lugar_de_expedicion}}</td>
         <td>{{dgCon.cfdi_comprobante_no_de_certificado}}</td>
-        <td>{{dgCon.cfdi_comprobante_sello}}</td>
-        <td>{{dgCon.cfdi_comprobante_certificado}}</td>
+        <td [pTooltip]="dgCon.cfdi_comprobante_sello" tooltipPosition="top">
+          <span class="text-ellipsis">{{ dgCon.cfdi_comprobante_sello }}</span>
+        </td>
+        <td [pTooltip]="dgCon.cfdi_comprobante_certificado" tooltipPosition="top">
+          <span class="text-ellipsis">{{ dgCon.cfdi_comprobante_certificado }}</span>
+        </td>
         <td>{{dgCon.cfdi_relacionados_tipo_de_relacion}}</td>
         <td>{{dgCon.cfdi_relacionados_uuid}}</td>
         <td>{{dgCon.cfdi_emisor_rfc}}</td>
@@ -902,8 +938,12 @@
         <td>{{dgCon.cfdi_complementoFechaTimbrado}}</td>
         <td>{{dgCon.cfdi_complementoRfcProvCertif}}</td>
         <td>{{dgCon.cfdi_complementoNoCertificadoSAT}}</td>
-        <td>{{dgCon.cfdi_complementoSelloCFD}}</td>
-        <td>{{dgCon.cfdi_complementoSelloSAT}}</td>
+        <td [pTooltip]="dgCon.cfdi_complementoSelloCFD" tooltipPosition="top">
+          <span class="text-ellipsis">{{ dgCon.cfdi_complementoSelloCFD }}</span>
+        </td>
+        <td [pTooltip]="dgCon.cfdi_complementoSelloSAT" tooltipPosition="top">
+          <span class="text-ellipsis">{{ dgCon.cfdi_complementoSelloSAT }}</span>
+        </td>
         <td>{{dgCon.vinculado_conciliaciones ? ['yes' | translate] : ['no' | translate]}}</td>
         <td>{{dgCon.estatus_conciliacion}}</td>
       </tr>
