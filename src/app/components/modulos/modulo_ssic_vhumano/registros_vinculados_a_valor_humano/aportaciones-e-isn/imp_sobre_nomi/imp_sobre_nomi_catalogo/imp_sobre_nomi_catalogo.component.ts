@@ -847,7 +847,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
                       "Moneda": xmlNode.getAttribute('Moneda') ? xmlNode.getAttribute('Moneda') : 'MXN',
                       "TipoDeCambio": xmlNode.getAttribute('TipoCambio') ? xmlNode.getAttribute('TipoCambio') : '1.00',
                       "Total": xmlNode.getAttribute('Total') ? xmlNode.getAttribute('Total') : '0.00',
-                      "Confirmacion": xmlNode.getAttribute('confirmacion') ? xmlNode.getAttribute('confirmacion') : '---',
+                      "Confirmacion": xmlNode.getAttribute('Confirmacion') ? xmlNode.getAttribute('Confirmacion') : '---',
                       "TipoDeComprobante": xmlNode.getAttribute('TipoDeComprobante') ? xmlNode.getAttribute('TipoDeComprobante') : '---',
                       "MetodoDePago": xmlNode.getAttribute('MetodoPago') ? xmlNode.getAttribute('MetodoPago') : '---',
                       "LugarDeExpedición": xmlNode.getAttribute('LugarExpedicion') ? xmlNode.getAttribute('LugarExpedicion') : '---',

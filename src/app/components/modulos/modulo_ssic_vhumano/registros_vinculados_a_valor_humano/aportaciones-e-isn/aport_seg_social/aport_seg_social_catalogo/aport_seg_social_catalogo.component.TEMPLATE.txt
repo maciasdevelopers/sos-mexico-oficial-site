@@ -1076,7 +1076,7 @@ export class AportacionesSeguridadSocial_CatalogoComponent implements OnInit, On
       "Moneda": xmlNode.getAttribute('Moneda') || 'MXN',
       "TipoDeCambio": xmlNode.getAttribute('TipoCambio') || '1.00',
       "Total": xmlNode.getAttribute('Total') || '0.00',
-      "Confirmacion": xmlNode.getAttribute('confirmacion') || '---',
+      "Confirmacion": xmlNode.getAttribute('Confirmacion') || '---',
       "TipoDeComprobante": xmlNode.getAttribute('TipoDeComprobante') || '---',
       "Exportacion": xmlNode.getAttribute('Exportacion') || '---',
       "MetodoDePago": xmlNode.getAttribute('MetodoPago') || '---',

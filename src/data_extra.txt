@@ -80,7 +80,20 @@
 
 
 
-
+        DB::beginTransaction();
+        try {
+          DB::commit();
+        } catch (\Exception $e) {
+          DB::rollBack();
+          //Log::error('Error en carga/conciliación CFDI: ' . $e->getMessage());
+    
+          $dataMensaje = array(
+            'status' => 'error',
+            'code' => 500,
+            'message' => 'Error al procesar el lote en el servidor.' . $e->getMessage(),
+            'line' => $e->getLine()
+          );
+        }
 
 
 

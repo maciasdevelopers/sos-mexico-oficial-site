@@ -517,7 +517,7 @@ export class NuevoReporteAsimilados implements OnInit, OnDestroy {
       moneda: xmlNode.getAttribute('Moneda') || '---',
       tipo_de_cambio: xmlNode.getAttribute('TipoCambio') || '1.00',
       total: xmlNode.getAttribute('Total') || '---',
-      confirmacion: xmlNode.getAttribute('confirmacion') || '---',
+      confirmacion: xmlNode.getAttribute('Confirmacion') || '---',
       tipo_de_comprobante: xmlNode.getAttribute('TipoDeComprobante') || '---',
       metodo_de_pago: xmlNode.getAttribute('MetodoPago') || '---',
       lugar_de_expedicion: xmlNode.getAttribute('LugarExpedicion') || '---',

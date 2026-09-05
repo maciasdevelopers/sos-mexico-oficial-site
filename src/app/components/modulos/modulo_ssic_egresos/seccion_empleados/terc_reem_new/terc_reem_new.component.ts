@@ -581,7 +581,7 @@ export class TercReemRegistrarComponent implements OnInit {
                         { "title": 'Moneda', "content": xmlNode.getAttribute('Moneda') ? xmlNode.getAttribute('Moneda') : '---' },
                         { "title": 'Tipo de cambio', "content": xmlNode.getAttribute('TipoCambio') ? xmlNode.getAttribute('TipoCambio') : '1.00' },
                         { "title": 'Total', "content": xmlNode.getAttribute('Total') ? xmlNode.getAttribute('Total') : '---' },
-                        { "title": 'Confirmación', "content": xmlNode.getAttribute('confirmacion') ? xmlNode.getAttribute('confirmacion') : '---' },
+                        { "title": 'Confirmación', "content": xmlNode.getAttribute('Confirmacion') ? xmlNode.getAttribute('Confirmacion') : '---' },
                         { "title": 'Tipo de comprobante', "content": xmlNode.getAttribute('TipoDeComprobante') ? xmlNode.getAttribute('TipoDeComprobante') : '---' },
                         { "title": 'Método de Pago', "content": xmlNode.getAttribute('MetodoPago') ? xmlNode.getAttribute('MetodoPago') : '---' },
                         { "title": 'Lugar de Expedición', "content": xmlNode.getAttribute('LugarExpedicion') ? xmlNode.getAttribute('LugarExpedicion') : '---' },
