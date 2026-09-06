@@ -267,7 +267,7 @@ export class NominaDesglose implements OnInit{
       this.validarEstatusBotonGuardar();
     } catch (error) {
       console.error('Error procesando archivos XML localmente:', error);
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el procesamiento masivo.' });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa_no_space'), detail: this.translate.instant('err_bulk_processing') });
       this.validator.errorInputRow(objeto_xml_masivo);
     } finally {
       this.cargando_masiv_xml = false;
@@ -336,28 +336,28 @@ export class NominaDesglose implements OnInit{
     const valida_cion_UUID = !!(complemento_UUID && receptor_rfc && xmlNode.getAttribute('Total'));
     
     if (!valida_cion_emisor_rfc) {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El rfc del emisor no coincide con el rfc de ' + company_emp_nomina_emisor + '.' });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_issuer_rfc_mismatch', { company: company_emp_nomina_emisor }) });
       disper_list.nomina_valida_xml = 'errorXml';
       this.validator.errorInputRow(objeto_xml_masivo);
       return;
     }
 
     if (!valida_cion_receptor_Rfc) {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El rfc del receptor no coincide con el rfc de ' + disper_list.nomina_empleado_nombre + '.' });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_receiver_rfc_mismatch', { name: disper_list.nomina_empleado_nombre }) });
       disper_list.nomina_valida_xml = 'errorXml';
       this.validator.errorInputRow(objeto_xml_masivo);
       return;
     }
 
     if (!valida_cion_periodo) {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Los periodos de pago del documento CFDI no coinciden' });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_cfdi_payment_periods_mismatch') });
       disper_list.nomina_valida_xml = 'errorXml';
       this.validator.errorInputRow(objeto_xml_masivo);
       return;
     }
 
     if (!valida_cion_UUID) {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos para validar el CFDI en el SAT.' });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_data_sat_cfdi_validation') });
       disper_list.nomina_valida_xml = 'errorXml';
       this.validator.errorInputRow(objeto_xml_masivo);
       return;
@@ -370,7 +370,7 @@ export class NominaDesglose implements OnInit{
       if (response?.status === 'success' && response?.estado === 'Vigente' && xmlNode.getAttribute('TipoDeComprobante') === "N") {
         if (response.encontrado) {
           disper_list.nomina_valida_xml = 'errorXml';
-          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: `El CFDI de ${disper_list.nomina_empleado_nombre} ya está vinculado a otros procesos.` });
+          this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa_no_space'), detail: this.translate.instant('err_cfdi_linked_to_other_processes', { name: disper_list.nomina_empleado_nombre }) });
           this.validator.errorInputRow(objeto_xml_masivo);
           return;
         }
@@ -503,11 +503,11 @@ export class NominaDesglose implements OnInit{
           });
         });
 
-        this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: `CFDI cargado correctamente para ${disper_list.nomina_empleado_nombre}` });
+        this.primeAlerts.add({ severity: 'success', summary: this.translate.instant('sos_mexico_informa_no_space'), detail: this.translate.instant('cfdi_loaded_successfully_for', { name: disper_list.nomina_empleado_nombre }) });
         this.validator.correctoInputRow(objeto_xml_masivo);
       } else {
         disper_list.nomina_valida_xml = 'errorXml';
-        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: `Estado inválido en SAT para el comprobante de ${disper_list.nomina_empleado_nombre}.` });
+        this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa_no_space'), detail: this.translate.instant('err_invalid_sat_status_for', { name: disper_list.nomina_empleado_nombre }) });
       }
     } catch (err) {
       console.error('Error al validar con el servidor:', err);
@@ -561,15 +561,15 @@ export class NominaDesglose implements OnInit{
       this.validator.correctoInputRow(objeto_pdf_masivo);
       this.primeAlerts.add({ 
         severity: 'success', 
-        summary: 'SOS-México informa:', 
-        detail: `Se asociaron automáticamente ${asignados} archivo(s) PDF por RFC.` 
+        summary: this.translate.instant('sos_mexico_informa_no_space'),
+        detail: this.translate.instant('pdf_files_automatically_associated', { count: asignados })
       });
     } else {
       this.validator.errorInputRow(objeto_pdf_masivo);
       this.primeAlerts.add({ 
         severity: 'warn', 
-        summary: 'SOS-México informa:', 
-        detail: 'No se encontraron coincidencias de RFC en los nombres de los archivos PDF.' 
+        summary: this.translate.instant('sos_mexico_informa_no_space'),
+        detail: this.translate.instant('err_no_rfc_matches_pdf_filenames')
       });
     }
 
@@ -585,7 +585,7 @@ export class NominaDesglose implements OnInit{
     console.log(doc_xml.type);
     const validacion_xml = doc_xml.size <= 2000000 && doc_xml.type == 'text/xml';
     this.imagenEvidenciaXml = validacion_xml ? doc_xml : null;
-    validacion_xml ? this.lecturaInternaXMLIndividual(disper_list, objeto) : this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'CFDI es inválido.' });
+    validacion_xml ? this.lecturaInternaXMLIndividual(disper_list, objeto) : this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('cfdi_is_invalid') });
   }
 
   lecturaInternaXMLIndividual(disper_list:any, objeto: any) {
@@ -623,28 +623,28 @@ export class NominaDesglose implements OnInit{
           const nodo_complemento = childNodes.getNodesByName("cfdi:Complemento");
           
           if (!valida_cion_emisor_rfc) {
-            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El rfc del emisor no coincide con el rfc de ' + company_emp_nomina_emisor + '.' });
+            this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_issuer_rfc_mismatch', { company: company_emp_nomina_emisor }) });
             disper_list.nomina_valida_xml = 'errorXml';
             this.validator.errorInputRow(objeto);
             return;
           }
 
           if (!valida_cion_receptor_Rfc) {
-            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El rfc del receptor no coincide con el rfc de ' + disper_list.nomina_empleado_nombre + '.' });
+            this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_receiver_rfc_mismatch', { name: disper_list.nomina_empleado_nombre }) });
             disper_list.nomina_valida_xml = 'errorXml';
             this.validator.errorInputRow(objeto);
             return;
           }
 
           if (!valida_cion_periodo) {
-            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Los periodos de pago del documento CFDI no coinciden' });
+            this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_cfdi_payment_periods_mismatch') });
             disper_list.nomina_valida_xml = 'errorXml';
             this.validator.errorInputRow(objeto);
             return;
           }
 
           if (!valida_cion_UUID) {
-            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos para validar el CFDI en el SAT.' });
+            this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_data_sat_cfdi_validation') });
             disper_list.nomina_valida_xml = 'errorXml';
             this.validator.errorInputRow(objeto);
             return;
@@ -657,12 +657,12 @@ export class NominaDesglose implements OnInit{
               if (response.status == 'success' && response.estado == 'Vigente' && xmlNode.getAttribute('TipoDeComprobante') == "N") {
                 if (response.encontrado) {
                   this.validator.errorInputRow(objeto);
-                  this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El documento CFDI ya se encuentra vinculado a otros procesos de nómina' });
+                  this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_cfdi_already_linked_payroll') });
                   return;
                 }
 
                 this.validator.correctoInputRow(objeto);
-                this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: 'CFDI es correcto.' });
+                this.primeAlerts.add({ severity: 'success', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('cfdi_is_valid') });
                 disper_list.nomina_valida_xml = 'validoXml';
 
                 disper_list.nomina_cfdi_comprobante.push({
@@ -873,7 +873,7 @@ export class NominaDesglose implements OnInit{
                 console.log(disper_list);
               } else {
                 this.validator.errorInputRow(objeto);
-                this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos para validar el CFDI en el SAT.' });
+                this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_data_sat_cfdi_validation') });
               }
             },
             error => {
@@ -882,7 +882,7 @@ export class NominaDesglose implements OnInit{
           );
         } else {
           disper_list.nomina_valida_xml = 'errorXml';
-          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'CFDI es inválido.' });
+          this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('cfdi_is_invalid') });
           this.validator.errorInputRow(objeto);
         }
       };
@@ -901,9 +901,9 @@ export class NominaDesglose implements OnInit{
       disper_list.nomina_factura_pdf = this.imagenEvidenciaPdf;
     } else {
       let mensajeError = '';
-      if (doc_pdf.size > 2000000) mensajeError = 'El archivo excede el tamaño permitido (2MB)';
-      if (doc_pdf.type != 'application/pdf') mensajeError = 'El archivo Debe ser en formato pdf';
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: mensajeError });
+      if (doc_pdf.size > 2000000) mensajeError = this.translate.instant('err_file_exceeds_2mb');
+      if (doc_pdf.type != 'application/pdf') mensajeError = this.translate.instant('err_file_must_be_pdf');
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: mensajeError });
     }
   }
 
@@ -939,8 +939,8 @@ export class NominaDesglose implements OnInit{
         if (trabajadoresConCfdi.length === 0) {
           this.primeAlerts.add({
             severity: 'warn',
-            summary: 'SOS-México informa:',
-            detail: 'No hay comprobantes CFDI válidos listos para enviar.'
+            summary: this.translate.instant('sos_mexico_informa_no_space'),
+            detail: this.translate.instant('err_no_valid_cfdi_receipts_to_send')
           });
           return;
         }
@@ -954,16 +954,16 @@ export class NominaDesglose implements OnInit{
             if (response?.status === 'success' || response?.code === 200) {
               this.primeAlerts.add({
                 severity: 'success',
-                summary: 'SOS-México informa:',
-                detail: translate_response || 'CFDI(s) procesado(s) y guardado(s) correctamente.'
+                summary: this.translate.instant('sos_mexico_informa_no_space'),
+                detail: translate_response || this.translate.instant('cfdi_processed_and_saved_successfully')
               });
               // Recargar o actualizar el listado
               this.verNominaDesglose(this.dataReporteNomina);
             } else {
               this.primeAlerts.add({
                 severity: 'error',
-                summary: 'SOS-México informa:',
-                detail: translate_response || 'Ocurrió un detalle al procesar la información.'
+                summary: this.translate.instant('sos_mexico_informa_no_space'),
+                detail: translate_response || this.translate.instant('err_detail_processing_info')
               });
             }
             this.cd.detectChanges();
@@ -972,8 +972,8 @@ export class NominaDesglose implements OnInit{
             console.error('Error al enviar CFDI a Laravel:', err);
             this.primeAlerts.add({
               severity: 'error',
-              summary: 'SOS-México informa:',
-              detail: 'Error de comunicación con el servidor.'
+              summary: this.translate.instant('sos_mexico_informa_no_space'),
+              detail: this.translate.instant('err_server_communication')
             });
             this.cd.detectChanges();
           }

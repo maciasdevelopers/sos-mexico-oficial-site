@@ -428,7 +428,7 @@ export class NuevoReporteNomina implements OnInit{
             const nomina_empleado_cbankCuenta = response.bancCuentaCuentaMin || "";
             var errores = 0;
             if (response.registro_patronal_imss != data[2]) {
-              this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: "Rsgistro patronal del documento cargado es incorrecto para el trabajador "+data[3]});
+              this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_employer_registration_incorrect_for_worker', { worker: data[3] }) });
               this.validator.errorInputRow(objeto);
               ++errores;
             }
@@ -495,18 +495,18 @@ export class NuevoReporteNomina implements OnInit{
             console.log("Empleado agregado a nómina:", this.lista_nomina_reportada);
             this.validator.correctoInputRow(objeto);
           } else {
-            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: "No se pudo obtener la información del trabajador"});
+            this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_could_not_get_worker_info') });
             this.validator.errorInputRow(objeto);
           }
         },
         error: (err) => {
           console.error(err);
-          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: "Ocurrió un error al consultar el trabajador"});
+          this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_consulting_worker') });
           this.validator.errorInputRow(objeto);
         }
       });
     } else {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: "Hay errores en la validación de los datos del trabajador y su nómina"});
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_validating_worker_payroll_data') });
       this.validator.errorInputRow(objeto);
     }
   }
@@ -533,7 +533,7 @@ export class NuevoReporteNomina implements OnInit{
         if (response.status == 'success') {
           this.list_nomina_empleados = response.empleados;
           if (this.list_nomina_empleados.length < response.list_empleados) {
-            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: "Del total de empleados, hay algunos que no cumplen con los requisitos para registro de nóminas (Periodicidad, moneda, salario diario y SDI)"});
+            this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_employees_do_not_meet_payroll_requirements') });
           }
           console.log(this.list_nomina_empleados);
         }
@@ -1161,12 +1161,12 @@ export class NuevoReporteNomina implements OnInit{
               console.log("Empleado agregado a nómina:", this.lista_nomina_reportada);
               
             } else {
-              this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: "No se pudo obtener la información del trabajador"});
+              this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_could_not_get_worker_info') });
             }
           },
           error: (err) => {
             console.error(err);
-            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: "Ocurrió un error al consultar el trabajador"});
+            this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_consulting_worker') });
           }
         });
       }
@@ -1677,14 +1677,14 @@ export class NuevoReporteNomina implements OnInit{
             this.indexEd.update('borrador_nomina', { id, contenido: data_to_save }).subscribe(() => {
               console.log("Actualizado correctamente");
               window.location.reload();
-              this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: "El borrador de nómina ha sido actualizado"});
+              this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('payroll_draft_updated') });
             });
           } else {
             this.viewNewNominaFormulario = false;
             this.indexEd.add('borrador_nomina', { id, contenido: data_to_save }).subscribe(() => {
               console.log("Guardado por primera vez");
               window.location.reload();
-              this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: "Un nuevo borrador de nómina ha sido registrado"});
+              this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('payroll_draft_registered') });
             });
           }
         });
