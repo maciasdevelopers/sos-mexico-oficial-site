@@ -96,7 +96,6 @@ export class NominaService {
 
   carga_cfdi_nominas(token_nominas_periodos:any,nomina_reportada:any): Observable<any>{
     const formData = new FormData();
-    //formData.append("user_token",sessionStorage.getItem('inside_session_code') || '');
     formData.append("token_nominas_periodos",token_nominas_periodos);
     
     nomina_reportada.forEach((row:any,index:number) => {
