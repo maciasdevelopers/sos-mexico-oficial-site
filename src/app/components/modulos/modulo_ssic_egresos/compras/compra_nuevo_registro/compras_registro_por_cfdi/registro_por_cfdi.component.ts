@@ -1054,8 +1054,8 @@ export class RegistroCompraCFDIComponent implements OnInit, OnDestroy {
     });
   }
 
-  llenaCfdiRelacionados(nodo_emisor: any) {
-    nodo_emisor.forEach((child: any) => {
+  llenaCfdiRelacionados(cfdi_relacionados: any) {
+    cfdi_relacionados.forEach((child: any) => {
       var tipoRelacion = child.getAttribute('TipoRelacion');
       var relacionados_uuid = '';
       const child_relacionados = child.children();

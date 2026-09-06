@@ -89,7 +89,7 @@
             <p-accordion-panel value="3">
               <p-accordion-header>
                 <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
-                <span class="flex items-center gap-2 w-full">Listado de productos / servicios del CFDI</span>
+                <span class="flex items-center gap-2 w-full">Listado conceptos del CFDI</span>
               </p-accordion-header>
               <p-accordion-content>
                 <div class="col-12">
@@ -614,8 +614,6 @@
                 </div>
               </p-accordion-content>
             </p-accordion-panel>
-            @if (dataCFDIRelacionados_obj.uuids?.length > 0) {
-            }
           </p-accordion>
         }
         @case ('errorXml') {

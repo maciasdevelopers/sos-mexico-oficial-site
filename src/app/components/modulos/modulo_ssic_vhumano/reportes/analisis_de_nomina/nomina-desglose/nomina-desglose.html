@@ -1,56 +1,3 @@
-<!--<div class="col-12 mb-3 p-3 surface-card border-round shadow-1">
-  <h5 class="mb-2"><i class="fa-solid fa-cloud-arrow-up"></i> Carga Masiva de CFDI (XML y PDF)</h5>
-  <p class="text-sm text-gray-600 mb-3">
-    Selecciona o arrastra todos los archivos XML y PDF de la nómina. El sistema asociará automáticamente cada archivo al trabajador por su RFC o UUID.
-  </p>
-  
-  <div class="flex gap-3 align-items-center flex-wrap">
-    <!-_- Input masivo para XMLs -_->
-    <div class="flex-1 min-w-15rem">
-      <label class="font-bold block mb-1">Archivos XML:</label>
-      <input 
-        class="form-control" 
-        type="file" 
-        id="masivoXmlInput" 
-        accept=".xml" 
-        multiple 
-        (change)="onSeleccionarXmlMasivo($event)" />
-    </div>
-
-    <!-_- Input masivo para PDFs -_->
-    <div class="flex-1 min-w-15rem">
-      <label class="font-bold block mb-1">Archivos PDF:</label>
-      <input 
-        class="form-control" 
-        type="file" 
-        id="masivoPdfInput" 
-        accept=".pdf" 
-        multiple 
-        (change)="onSeleccionarPdfMasivo($event)" />
-    </div>
-
-    <!-_- Botón para procesar vinculación masiva -_->
-    <div class="flex align-items-end">
-      <button 
-        type="button" 
-        class="btn btn_extend bg-indigo-600 text-white mt-4"
-        [disabled]="archivosXmlMasivos.length === 0 && archivosPdfMasivos.length === 0"
-        (click)="procesarCargaMasivaCfdi()">
-        <i class="fa-solid fa-bolt"></i>&nbsp;Procesar y Vincular CFDI
-      </button>
-    </div>
-  </div>
-
-  <!-_- Resumen de archivos cargados -_->
-  @if (archivosXmlMasivos.length > 0 || archivosPdfMasivos.length > 0) {
-    <div class="mt-2 text-sm text-indigo-700">
-      <i class="fa-solid fa-paperclip"></i> 
-      XMLs seleccionados: <strong>{{ archivosXmlMasivos.length }}</strong> | 
-      PDFs seleccionados: <strong>{{ archivosPdfMasivos.length }}</strong>
-    </div>
-  }
-</div>-->
-
 <p-table #listNewReporteTrabs [value]="nomina_desglose_dispersion" dataKey="id" [paginator]="true" [rows]="10"
   [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="nomina_busqueda_filtro">
   <ng-template #caption>
@@ -119,6 +66,7 @@
       <th><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</th>
       <th><i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}</th>
       <th class="ultimo"></th>
+      <th rowspan="2" pSortableColumn="xml_documento_errores">Errores en factura CFDI&nbsp;<p-sortIcon field="xml_documento_errores" /></th>
     </tr>
     <tr>
       <th>
@@ -223,15 +171,17 @@
         }
       </td>
       <td class="ultimo">
-        <a class="btn btn_extend bg-blue-600" (click)="veInfoCFDI();">
+        <a class="btn btn_extend bg-blue-600" [ngClass]="!habilitaBtnInfoCFDI(disper_list) ? 'disabled' : ''" [attr.disabled]="!habilitaBtnInfoCFDI(disper_list) ? true : null" 
+          [attr.aria-disabled]="!habilitaBtnInfoCFDI(disper_list) ? true : null" (click)="habilitaBtnInfoCFDI(disper_list) && veInfoCFDI(disper_list);">
           <i class="fa-solid fa-info"></i>&nbsp;Verificar informaci&oacute;n antes de guardar
         </a>
       </td>
+      <td>{{disper_list.xml_documento_errores}}</td>
     </tr>
   </ng-template>
   <ng-template pTemplate="emptymessage">
     <tr>
-      <td colspan="52" class="text-center py-4">
+      <td colspan="53" class="text-center py-4">
         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
           {{'no_rows' | translate}}
@@ -276,7 +226,7 @@
       <td class="td_importes"><strong>{{nomina_totales.neto_pagado}}</strong></td>
       <td class="td_importes"><strong>{{nomina_totales.horas_por_dia}}</strong></td>
       <td class="td_importes"><strong>{{nomina_totales.salario_por_hora}}</strong></td>
-      <td class="td_importes" colspan="5"></td>
+      <td class="td_importes" colspan="6"></td>
     </tr>
   </ng-template>
 </p-table>
@@ -289,6 +239,485 @@
   </a>
 </div>
 
-
 <p-dialog header="Información de CFDI" [(visible)]="window_info_cfdi" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @for (cfdTrab of nomina_dispersion_trabajador; track $index) {    
+    @switch (cfdTrab.nomina_valida_xml) {
+      @case ('validoXml') {
+        <p-accordion value="0">
+          <p-accordion-panel value="0">
+            <p-accordion-header>
+              <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
+              <span class="flex items-center gap-2 w-full">Nodo Comprobante</span>
+            </p-accordion-header>
+            <p-accordion-content>
+              <div class="col-12">
+                @for (comp of cfdTrab.nomina_cfdi_comprobante; track $index) {
+                  <div class="col-12 explain"><h6 class="title">FechaContabilizacion</h6><h6 class="content">{{comp.FechaContabilizacion}}</h6></div>
+                  <div class="col-12 explain"><h6 class="title">Version</h6><h6 class="content">{{comp.Version}}</h6></div>
+                  <div class="col-12 explain"><h6 class="title">Serie</h6><h6 class="content">{{comp.Serie}}</h6></div>
+                  <div class="col-12 explain"><h6 class="title">Folio</h6><h6 class="content">{{comp.Folio}}</h6></div>
+                  <div class="col-12 explain"><h6 class="title">Fecha</h6><h6 class="content">{{comp.Fecha}}</h6></div>
+                  <div class="col-12 explain"><h6 class="title">FormaDePago</h6><h6 class="content">{{comp.FormaDePago}}</h6></div>
+                  <div class="col-12 explain"><h6 class="title">Subtotal</h6><h6 class="content">{{comp.Subtotal}}</h6></div>
+                  <div class="col-12 explain"><h6 class="title">Descuento</h6><h6 class="content">{{comp.Descuento}}</h6></div>
+                  <div class="col-12 explain"><h6 class="title">Moneda</h6><h6 class="content">{{comp.Moneda}}</h6></div>
+                  <div class="col-12 explain"><h6 class="title">TipoDeCambio</h6><h6 class="content">{{comp.TipoDeCambio}}</h6></div>
+                  <div class="col-12 explain"><h6 class="title">Total</h6><h6 class="content">{{comp.Total}}</h6></div>
+                  <div class="col-12 explain"><h6 class="title">Confirmacion</h6><h6 class="content">{{comp.Confirmacion}}</h6></div>
+                  <div class="col-12 explain"><h6 class="title">TipoDeComprobante</h6><h6 class="content">{{comp.TipoDeComprobante}}</h6></div>
+                  <div class="col-12 explain"><h6 class="title">MetodoDePago</h6><h6 class="content">{{comp.MetodoDePago}}</h6></div>
+                  <div class="col-12 explain"><h6 class="title">LugarDeExpedición</h6><h6 class="content">{{comp.LugarDeExpedicion}}</h6></div>
+                  <div class="col-12 explain"><h6 class="title">NoDeCertificado</h6><h6 class="content">{{comp.NoDeCertificado}}</h6></div>
+                  <div class="col-12 explain explain_column">
+                    <h6 class="title">Sello</h6>
+                    <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{comp.Sello}}</h6>
+                  </div>
+                  <div class="col-12 explain explain_column">
+                    <h6 class="title">Certificado</h6>
+                    <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{comp.Certificado}}</h6>
+                  </div>
+                }
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+          <p-accordion-panel value="1">
+            <p-accordion-header>
+              <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
+              <span class="flex items-center gap-2 w-full">Nodo Emisor</span>
+            </p-accordion-header>
+            <p-accordion-content>
+              <div class="col-12">
+                @for (emi of cfdTrab.nomina_cfdi_emisor; track $index) {
+                  <div class="explain"><h6 class="title">EmisorRfc</h6><h6 class="content">{{ emi.EmisorRfc }}</h6></div>
+                  <div class="explain"><h6 class="title">EmisorNombre</h6><h6 class="content">{{ emi.EmisorNombre }}</h6></div>
+                  <div class="explain"><h6 class="title">EmisorRegimenFiscal</h6><h6 class="content">{{ emi.EmisorRegimenFiscal }}</h6></div>
+                }
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+          <p-accordion-panel value="2">
+            <p-accordion-header>
+              <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
+              <span class="flex items-center gap-2 w-full">Nodo Receptor</span>
+            </p-accordion-header>
+            <p-accordion-content>
+              <div class="col-12">
+                @for (rec of cfdTrab.nomina_cfdi_receptor; track $index) {
+                  <div class="explain"><h6 class="title">ReceptorRfc</h6><h6 class="content">{{ rec.ReceptorRfc }}</h6></div>
+                  <div class="explain"><h6 class="title">ReceptorNombre</h6><h6 class="content">{{ rec.ReceptorNombre }}</h6></div>
+                  <div class="explain"><h6 class="title">ReceptorUsoCFDI</h6><h6 class="content">{{ rec.ReceptorUsoCFDI }}</h6></div>
+                  <div class="explain"><h6 class="title">ReceptorRegimenFiscal</h6><h6 class="content">{{ rec.ReceptorRegimenFiscal }}</h6></div>
+                  <div class="explain"><h6 class="title">ReceptorDomicilioFiscal</h6><h6 class="content">{{ rec.ReceptorDomicilioFiscal }}</h6></div>
+                }
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+          <p-accordion-panel value="3">
+            <p-accordion-header>
+              <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
+              <span class="flex items-center gap-2 w-full">Listado conceptos del CFDI</span>
+            </p-accordion-header>
+            <p-accordion-content>
+              <div class="col-12">
+                <p-table #conceptCFDIList [value]="cfdTrab.nomina_cfdi_conceptos" [globalFilterFields]="['ClaveProdServ','Cantidad','ClaveUnidad','Descripcion','ValorUnitario','Importe','Descuento','ObjetoImp']" 
+                  dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
+                  <ng-template #caption>
+                    <div class="flex">
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text" (input)="conceptCFDIList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th pSortableColumn="ClaveProdServ">Cat&aacute;logo SAT&nbsp;<p-sortIcon field="ClaveProdServ" /></th>
+                      <th pSortableColumn="Cantidad">cantidad&nbsp;<p-sortIcon field="Cantidad" /></th>
+                      <th pSortableColumn="ClaveUnidad">ClaveUnidad&nbsp;<p-sortIcon field="ClaveUnidad" /></th>
+                      <th pSortableColumn="Descripcion">Concepto / Descripci&oacute;n&nbsp;<p-sortIcon field="Descripcion" /></th>
+                      <th pSortableColumn="ValorUnitario">Valor unitario&nbsp;<p-sortIcon field="ValorUnitario" /></th>
+                      <th pSortableColumn="Importe">subtotal&nbsp;<p-sortIcon field="Importe" /></th>
+                      <th pSortableColumn="Descuento">descuento&nbsp;<p-sortIcon field="Descuento" /></th>
+                      <th pSortableColumn="ObjetoImp">ObjetoImp&nbsp;<p-sortIcon field="ObjetoImp" /></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-conceptList>
+                    <tr>
+                      <td>{{conceptList.ClaveProdServ}}</td>
+                      <td>{{conceptList.Cantidad}}</td>
+                      <td>{{conceptList.ClaveUnidad}}</td>
+                      <td class="text_large"><p class="large_text">{{conceptList.Descripcion}}</p></td>
+                      <td class="td_importes">${{conceptList.ValorUnitario}}</td>
+                      <td class="td_importes">${{conceptList.Importe}}</td>
+                      <td class="td_importes">${{conceptList.Descuento}}</td>
+                      <td>{{conceptList.ObjetoImp}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="8" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+          <p-accordion-panel value="4">
+            <p-accordion-header>
+              <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
+              <span class="flex items-center gap-2 w-full">Nodo Complemento</span>
+            </p-accordion-header>
+            <p-accordion-content>
+              <div class="col-12 row">
+                @for (last of cfdTrab.nomina_cfdi_complemento; track $index) {
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain">
+                    <h6 class="title">Version</h6>
+                    <h6 class="content">{{ last.Version }}</h6>
+                  </div>
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain">
+                    <h6 class="title">UUID</h6>
+                    <h6 class="content">{{ last.UUID }}</h6>
+                  </div>
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain">
+                    <h6 class="title">FechaTimbrado</h6>
+                    <h6 class="content">{{ last.FechaTimbrado }}</h6>
+                  </div>
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain">
+                    <h6 class="title">RfcProvCertif</h6>
+                    <h6 class="content">{{ last.RfcProvCertif }}</h6>
+                  </div>
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain">
+                    <h6 class="title">NoCertificadoSAT</h6>
+                    <h6 class="content">{{ last.NoCertificadoSAT }}</h6>
+                  </div>
+                  <div class="explain explain_column">
+                    <h6 class="title">SelloCFD</h6>
+                    <h6 class="content content_text_large">{{ last.SelloCFD }}</h6>
+                  </div>
+                  <div class="explain explain_column">
+                    <h6 class="title">SelloSAT</h6>
+                    <h6 class="content content_text_large">{{ last.SelloSAT }}</h6>
+                  </div>
+                }
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+          <p-accordion-panel value="6" [disabled]="cfdTrab.nomina_cfdi_relacionados.length === 0 ? true : false">
+            <p-accordion-header>
+              <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
+              <span class="flex items-center gap-2 w-full">Nodo Cfdi relacionados</span>
+            </p-accordion-header>
+            <p-accordion-content>
+              <div class="col-12 row">
+                @for (rel of cfdTrab.nomina_cfdi_relacionados; track $index) {
+                  <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain">
+                    <h6 class="title">tipo_de_relacion</h6>
+                    <h6 class="content">{{ rel.tipo_de_relacion }}</h6>
+                  </div>
+                  <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain">
+                    <h6 class="title">UUID</h6>
+                    <h6 class="content">{{ rel.UUID }}</h6>
+                  </div>
+                }
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+          <p-accordion-panel value="7" [disabled]="cfdTrab.nomina_cfdi_nomina.length === 0 ? true : false">
+            <p-accordion-header>
+              <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
+              <span class="flex items-center gap-2 w-full">Nodo N&oacute;mina</span>
+            </p-accordion-header>
+            <p-accordion-content>
+              <div class="col-12">
+                @for (nomi of cfdTrab.nomina_cfdi_nomina; track $index) {
+                  <div class="col-12 explain">
+                    <h6 class="title">FechaFinalPago</h6>
+                    <h6 class="content">{{ nomi.FechaFinalPago }}</h6>
+                  </div>
+                  <div class="col-12 explain">
+                    <h6 class="title">FechaInicialPago</h6>
+                    <h6 class="content">{{ nomi.FechaInicialPago }}</h6>
+                  </div>
+                  <div class="col-12 explain">
+                    <h6 class="title">FechaPago</h6>
+                    <h6 class="content">{{ nomi.FechaPago }}</h6>
+                  </div>
+                  <div class="col-12 explain">
+                    <h6 class="title">NumDiasPagados</h6>
+                    <h6 class="content">{{ nomi.NumDiasPagados }}</h6>
+                  </div>
+                  <div class="col-12 explain">
+                    <h6 class="title">TipoNomina</h6>
+                    <h6 class="content">{{ nomi.TipoNomina }}</h6>
+                  </div>
+                  <div class="col-12 explain">
+                    <h6 class="title">TotalDeducciones</h6>
+                    <h6 class="content">{{ nomi.TotalDeducciones }}</h6>
+                  </div>
+                  <div class="col-12 explain">
+                    <h6 class="title">TotalOtrosPagos</h6>
+                    <h6 class="content">{{ nomi.TotalOtrosPagos }}</h6>
+                  </div>
+                  <div class="col-12 explain">
+                    <h6 class="title">TotalPercepciones</h6>
+                    <h6 class="content">{{ nomi.TotalPercepciones }}</h6>
+                  </div>
+                  <div class="col-12 explain">
+                    <h6 class="title">Version</h6>
+                    <h6 class="content">{{ nomi.Version }}</h6>
+                  </div>
+                  
+                  @for (nomi_emisor of nomi.Emisor; track $index) {
+                    <p-divider/>
+                    <div class="col-12 explain">
+                      <h6 class="title">Emisor</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">RegistroPatronal</h6>
+                      <h6 class="content">{{ nomi_emisor.RegistroPatronal }}</h6>
+                    </div>
+                  }
+                  
+                  @for (nomi_receptor of nomi.Receptor; track $index) {
+                    <p-divider/>
+                    <div class="col-12 explain">
+                      <h6 class="title">Receptor</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">Antigüedad</h6>
+                      <h6 class="content">{{ nomi_receptor.Antiguedad }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">Banco</h6>
+                      <h6 class="content">{{ nomi_receptor.Banco }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">ClaveEntFed</h6>
+                      <h6 class="content">{{ nomi_receptor.ClaveEntFed }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">CuentaBancaria</h6>
+                      <h6 class="content">{{ nomi_receptor.CuentaBancaria }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">Curp</h6>
+                      <h6 class="content">{{ nomi_receptor.Curp }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">Departamento</h6>
+                      <h6 class="content">{{ nomi_receptor.Departamento }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">FechaInicioRelLaboral</h6>
+                      <h6 class="content">{{ nomi_receptor.FechaInicioRelLaboral }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">NumEmpleado</h6>
+                      <h6 class="content">{{ nomi_receptor.NumEmpleado }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">NumSeguridadSocial</h6>
+                      <h6 class="content">{{ nomi_receptor.NumSeguridadSocial }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">PeriodicidadPago</h6>
+                      <h6 class="content">{{ nomi_receptor.PeriodicidadPago }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">Puesto</h6>
+                      <h6 class="content">{{ nomi_receptor.Puesto }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">RiesgoPuesto</h6>
+                      <h6 class="content">{{ nomi_receptor.RiesgoPuesto }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">SalarioBaseCotApor</h6>
+                      <h6 class="content">{{ nomi_receptor.SalarioBaseCotApor }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">SalarioDiarioIntegrado</h6>
+                      <h6 class="content">{{ nomi_receptor.SalarioDiarioIntegrado }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">Sindicalizado</h6>
+                      <h6 class="content">{{ nomi_receptor.Sindicalizado }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">TipoContrato</h6>
+                      <h6 class="content">{{ nomi_receptor.TipoContrato }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">TipoJornada</h6>
+                      <h6 class="content">{{ nomi_receptor.TipoJornada }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">TipoRegimen</h6>
+                      <h6 class="content">{{ nomi_receptor.TipoRegimen }}</h6>
+                    </div>
+                  }
+                  
+                  @for (nomi_percep of nomi.Percepciones; track $index) {
+                    <p-divider/>
+                    <div class="col-12 explain">
+                      <h6 class="title">Percepciones</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">TotalExento</h6>
+                      <h6 class="content">{{ nomi_percep.TotalExento }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">TotalGravado</h6>
+                      <h6 class="content">{{ nomi_percep.TotalGravado }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">TotalSueldos</h6>
+                      <h6 class="content">{{ nomi_percep.TotalSueldos }}</h6>
+                    </div>
+                    
+                    <p-table #percepList [value]="nomi_percep.Percepcion" [globalFilterFields]="['Clave','Concepto','ImporteExento','ImporteGravado','TipoPercepcion']" 
+                      dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
+                      <ng-template #caption>
+                        <div class="flex">
+                          <p-iconfield iconPosition="left" class="ml-auto">
+                            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                            <input pInputText type="text" (input)="percepList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                          </p-iconfield>
+                        </div>
+                      </ng-template>
+                      <ng-template #header>
+                        <tr>
+                          <th pSortableColumn="Clave">Clave&nbsp;<p-sortIcon field="Clave" /></th>
+                          <th pSortableColumn="Concepto">Concepto&nbsp;<p-sortIcon field="Concepto" /></th>
+                          <th pSortableColumn="ImporteExento">ImporteExento&nbsp;<p-sortIcon field="ImporteExento" /></th>
+                          <th pSortableColumn="ImporteGravado">ImporteGravado&nbsp;<p-sortIcon field="ImporteGravado" /></th>
+                          <th pSortableColumn="TipoPercepcion">TipoPercepcion&nbsp;<p-sortIcon field="TipoPercepcion" /></th>
+                        </tr>
+                      </ng-template>
+                      <ng-template #body let-percList>
+                        <tr>
+                          <td>{{percList.Clave}}</td>
+                          <td>{{percList.Concepto}}</td>
+                          <td class="td_importes">${{percList.ImporteExento}}</td>
+                          <td class="td_importes">${{percList.ImporteGravado}}</td>
+                          <td>{{percList.TipoPercepcion}}</td>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="emptymessage">
+                        <tr>
+                          <td colspan="5" class="text-center py-4">
+                            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                              {{'no_rows' | translate}}
+                            </p>
+                          </td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                  }
+                  
+                  @for (nomi_deducc of nomi.Deducciones; track $index) {
+                    <p-divider/>
+                    <div class="col-12 explain">
+                      <h6 class="title">Deducciones</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">TotalImpuestosRetenidos</h6>
+                      <h6 class="content">{{ nomi_deducc.TotalImpuestosRetenidos }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">TotalOtrasDeducciones</h6>
+                      <h6 class="content">{{ nomi_deducc.TotalOtrasDeducciones }}</h6>
+                    </div>
+                    
+                    <p-table #deducList [value]="nomi_deducc.Deduccion" [globalFilterFields]="['Clave','Concepto','Importe','TipoDeduccion']" 
+                      dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
+                      <ng-template #caption>
+                        <div class="flex">
+                          <p-iconfield iconPosition="left" class="ml-auto">
+                            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                            <input pInputText type="text" (input)="deducList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                          </p-iconfield>
+                        </div>
+                      </ng-template>
+                      <ng-template #header>
+                        <tr>
+                          <th pSortableColumn="Clave">Clave&nbsp;<p-sortIcon field="Clave" /></th>
+                          <th pSortableColumn="Concepto">Concepto&nbsp;<p-sortIcon field="Concepto" /></th>
+                          <th pSortableColumn="Importe">Importe&nbsp;<p-sortIcon field="Importe" /></th>
+                          <th pSortableColumn="TipoDeduccion">TipoDeduccion&nbsp;<p-sortIcon field="TipoDeduccion" /></th>
+                        </tr>
+                      </ng-template>
+                      <ng-template #body let-deduList>
+                        <tr>
+                          <td>{{deduList.Clave}}</td>
+                          <td>{{deduList.Concepto}}</td>
+                          <td class="td_importes">${{deduList.Importe}}</td>
+                          <td>{{deduList.TipoDeduccion}}</td>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="emptymessage">
+                        <tr>
+                          <td colspan="4" class="text-center py-4">
+                            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                              {{'no_rows' | translate}}
+                            </p>
+                          </td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                  }
+                  
+                  @for (nomi_pagos_otros of nomi.OtrosPagos; track $index) {
+                    <p-divider/>
+                    <div class="col-12 explain">
+                      <h6 class="title">Otros pagos</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">Clave</h6>
+                      <h6 class="content">{{ nomi_pagos_otros.Clave }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">Concepto</h6>
+                      <h6 class="content">{{ nomi_pagos_otros.Concepto }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">Importe</h6>
+                      <h6 class="content">{{ nomi_pagos_otros.Importe }}</h6>
+                    </div>
+                    <div class="col-12 explain">
+                      <h6 class="title">TipoOtroPago</h6>
+                      <h6 class="content">{{ nomi_pagos_otros.TipoOtroPago }}</h6>
+                    </div>                    
+                    @for (subs_emple of nomi_pagos_otros.SubsidioAlEmpleo; track $index) {
+                      <p-divider/>
+                      <div class="col-12 explain">
+                        <h6 class="title">Subsidio al empleo</h6>
+                      </div>
+                      <div class="col-12 explain">
+                        <h6 class="title">SubsidioCausado</h6>
+                        <h6 class="content">{{ subs_emple.SubsidioCausado }}</h6>
+                      </div>
+                    }
+                  }
+                }
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+        </p-accordion>
+      }
+      @case ('errorXml') {
+        <p>CFDI Invalido.</p>
+      }
+      @default {
+        <p>Registre CFDI.</p>
+      }
+    }
+  }
 </p-dialog>

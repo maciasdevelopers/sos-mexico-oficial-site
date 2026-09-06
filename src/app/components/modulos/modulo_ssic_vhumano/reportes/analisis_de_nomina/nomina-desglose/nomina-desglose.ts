@@ -55,7 +55,9 @@ export class NominaDesglose implements OnInit{
   archivosXmlMasivos: File[] = [];
   public cargando_masiv_xml:boolean = false;
   archivosPdfMasivos: File[] = [];
+
   public window_info_cfdi:boolean = false;
+  nomina_dispersion_trabajador: any = [];
 
   constructor(
     private translate: TranslateService,
@@ -324,6 +326,7 @@ export class NominaDesglose implements OnInit{
     );
 
     if (!disper_list) {
+      disper_list.xml_documento_errores = `No se encontró trabajador registrado para el RFC Receptor: ${receptor_rfc}`;
       this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: `No se encontró trabajador registrado para el RFC Receptor: ${receptor_rfc}` });
       this.validator.errorInputRow(objeto_xml_masivo);
       return;
@@ -336,28 +339,32 @@ export class NominaDesglose implements OnInit{
     const valida_cion_UUID = !!(complemento_UUID && receptor_rfc && xmlNode.getAttribute('Total'));
     
     if (!valida_cion_emisor_rfc) {
-      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_issuer_rfc_mismatch', { company: company_emp_nomina_emisor }) });
+      disper_list.xml_documento_errores = 'El rfc del emisor no coincide con el rfc de ' + company_emp_nomina_emisor + '.';
+      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El rfc del emisor no coincide con el rfc de ' + company_emp_nomina_emisor + '.' });
       disper_list.nomina_valida_xml = 'errorXml';
       this.validator.errorInputRow(objeto_xml_masivo);
       return;
     }
 
     if (!valida_cion_receptor_Rfc) {
-      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_receiver_rfc_mismatch', { name: disper_list.nomina_empleado_nombre }) });
+      disper_list.xml_documento_errores = 'El rfc del receptor no coincide con el rfc de ' + disper_list.nomina_empleado_nombre + '.';
+      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El rfc del receptor no coincide con el rfc de ' + disper_list.nomina_empleado_nombre + '.' });
       disper_list.nomina_valida_xml = 'errorXml';
       this.validator.errorInputRow(objeto_xml_masivo);
       return;
     }
 
     if (!valida_cion_periodo) {
-      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_cfdi_payment_periods_mismatch') });
+      disper_list.xml_documento_errores = 'Los periodos de pago del documento CFDI no coinciden';
+      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Los periodos de pago del documento CFDI no coinciden' });
       disper_list.nomina_valida_xml = 'errorXml';
       this.validator.errorInputRow(objeto_xml_masivo);
       return;
     }
 
     if (!valida_cion_UUID) {
-      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_data_sat_cfdi_validation') });
+      disper_list.xml_documento_errores = 'Faltan datos para validar el CFDI en el SAT.';
+      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos para validar el CFDI en el SAT.' });
       disper_list.nomina_valida_xml = 'errorXml';
       this.validator.errorInputRow(objeto_xml_masivo);
       return;
@@ -370,7 +377,8 @@ export class NominaDesglose implements OnInit{
       if (response?.status === 'success' && response?.estado === 'Vigente' && xmlNode.getAttribute('TipoDeComprobante') === "N") {
         if (response.encontrado) {
           disper_list.nomina_valida_xml = 'errorXml';
-          this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa_no_space'), detail: this.translate.instant('err_cfdi_linked_to_other_processes', { name: disper_list.nomina_empleado_nombre }) });
+          disper_list.xml_documento_errores = `El CFDI de ${disper_list.nomina_empleado_nombre} ya está vinculado a otros procesos.`;
+          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: `El CFDI de ${disper_list.nomina_empleado_nombre} ya está vinculado a otros procesos.` });
           this.validator.errorInputRow(objeto_xml_masivo);
           return;
         }
@@ -414,8 +422,11 @@ export class NominaDesglose implements OnInit{
         disper_list.nomina_cfdi_receptor = [];
         childNodes.getNodesByName("cfdi:Receptor").forEach((child: any) => {
           disper_list.nomina_cfdi_receptor.push({
-            "ReceptorRfc": child.getAttribute('Rfc') || '---',
-            "ReceptorUsoCFDI": child.getAttribute('UsoCFDI') || '---'
+            "ReceptorRfc": child.getAttribute('Rfc') || '---', 
+            "ReceptorNombre": child.getAttribute('Nombre') || '---', 
+            "ReceptorUsoCFDI": child.getAttribute('UsoCFDI') || '---',
+            "ReceptorRegimenFiscal": child.getAttribute('RegimenFiscalReceptor') || '---', 
+            "ReceptorDomicilioFiscal": child.getAttribute('DomicilioFiscalReceptor') || '---',
           });
         });
 
@@ -435,7 +446,22 @@ export class NominaDesglose implements OnInit{
             });
           });
         });
-
+        
+        const nodo_cfdi_relacionados = childNodes.getNodesByName("cfdi:CfdiRelacionados");
+        nodo_cfdi_relacionados.forEach((child: any) => {
+          var tipoRelacion = child.getAttribute('TipoRelacion');
+          var relacionados_uuid = '';
+          const child_relacionados = child.children();
+          child_relacionados.forEach((rChild: any) => {
+            relacionados_uuid = rChild.getAttribute('CfdiRelacionado');
+          });
+    
+          disper_list.nomina_cfdi_relacionados.push({
+            tipo_de_relacion: tipoRelacion || '---',
+            UUID: relacionados_uuid || '---',
+          });
+        });
+        
         // Complemento Nómina
         disper_list.nomina_cfdi_complemento = [];
         disper_list.nomina_cfdi_nomina = [];
@@ -466,7 +492,7 @@ export class NominaDesglose implements OnInit{
             let nomina_receptor: any[] = [];
             childNomina.getNodesByName("nomina12:Receptor").forEach((nReceptor: any) => {
               nomina_receptor.push({
-                "Antigüedad": nReceptor.getAttribute("Antigüedad"),
+                "Antiguedad": nReceptor.getAttribute("Antigüedad"),
                 "Banco": nReceptor.getAttribute("Banco"),
                 "ClaveEntFed": nReceptor.getAttribute("ClaveEntFed"),
                 "CuentaBancaria": nReceptor.getAttribute("CuentaBancaria"),
@@ -486,6 +512,70 @@ export class NominaDesglose implements OnInit{
                 "TipoRegimen": nReceptor.getAttribute("TipoRegimen"),
               });
             });
+            
+            var nomina_percepciones: any[] = [];
+            childNomina.getNodesByName("nomina12:Percepciones").forEach((nPercepciones: any) => {
+              var percepciones_percepcion: any[] = [];
+              const childPercepciones = nPercepciones.children();
+              childPercepciones.getNodesByName("nomina12:Percepcion").forEach((pPercepcion: any) => {
+                percepciones_percepcion.push({
+                  "Clave": pPercepcion.getAttribute("Clave"),
+                  "Concepto": pPercepcion.getAttribute("Concepto"),
+                  "ImporteExento": pPercepcion.getAttribute("ImporteExento"),
+                  "ImporteGravado": pPercepcion.getAttribute("ImporteGravado"),
+                  "TipoPercepcion": pPercepcion.getAttribute("TipoPercepcion")
+                });
+              });
+
+              nomina_percepciones.push({
+                "TotalExento": nPercepciones.getAttribute("TotalExento"),
+                "TotalGravado": nPercepciones.getAttribute("TotalGravado"),
+                "TotalSueldos": nPercepciones.getAttribute("TotalSueldos"),
+                "Percepcion": percepciones_percepcion,
+              });
+            });
+
+            var nomina_deducciones: any[] = [];
+            childNomina.getNodesByName("nomina12:Deducciones").forEach((nDeducciones: any) => {
+              var deducciones_deduccion: any[] = [];
+              const childDeducciones = nDeducciones.children();
+              childDeducciones.getNodesByName("nomina12:Deduccion").forEach((dDeduccion: any) => {
+                deducciones_deduccion.push({
+                  "Clave": dDeduccion.getAttribute("Clave"),
+                  "Concepto": dDeduccion.getAttribute("Concepto"),
+                  "Importe": dDeduccion.getAttribute("Importe"),
+                  "TipoDeduccion": dDeduccion.getAttribute("TipoDeduccion")
+                });
+              });
+
+              nomina_deducciones.push({
+                "TotalImpuestosRetenidos": nDeducciones.getAttribute("TotalImpuestosRetenidos"),
+                "TotalOtrasDeducciones": nDeducciones.getAttribute("TotalOtrasDeducciones"),
+                "Deduccion": deducciones_deduccion,
+              });
+            });
+
+            var nomina_otros_pagos: any[] = [];
+            childNomina.getNodesByName("nomina12:OtrosPagos").forEach((nOtrosPagos: any) => {
+              const childOtrosPagos = nOtrosPagos.children();
+              childOtrosPagos.getNodesByName("nomina12:OtroPago").forEach((nOtroPago: any) => {
+                var subsidio_al_empleo: any[] = [];
+                const childOtroPago = nOtroPago.children();
+                childOtroPago.getNodesByName("nomina12:SubsidioAlEmpleo").forEach((nSubsidioAlEmpleo: any) => {
+                  subsidio_al_empleo.push({
+                    "SubsidioCausado": nSubsidioAlEmpleo.getAttribute("SubsidioCausado"),
+                  });
+                });
+
+                nomina_otros_pagos.push({
+                  "Clave": nOtroPago.getAttribute("Clave"),
+                  "Concepto": nOtroPago.getAttribute("Concepto"),
+                  "Importe": nOtroPago.getAttribute("Importe"),
+                  "TipoOtroPago": nOtroPago.getAttribute("TipoOtroPago"),
+                  "SubsidioAlEmpleo": subsidio_al_empleo,
+                });
+              });
+            });
 
             disper_list.nomina_cfdi_nomina.push({
               "FechaFinalPago": nomina.getAttribute("FechaFinalPago") || '---',
@@ -498,7 +588,10 @@ export class NominaDesglose implements OnInit{
               "TotalPercepciones": nomina.getAttribute("TotalPercepciones") || '---',
               "Version": nomina.getAttribute("Version") || '---',
               "Emisor": nomina_emisor,
-              "Receptor": nomina_receptor
+              "Receptor": nomina_receptor,
+              "Percepciones": nomina_percepciones,
+              "Deducciones": nomina_deducciones,
+              "OtrosPagos": nomina_otros_pagos,
             });
           });
         });
@@ -507,7 +600,8 @@ export class NominaDesglose implements OnInit{
         this.validator.correctoInputRow(objeto_xml_masivo);
       } else {
         disper_list.nomina_valida_xml = 'errorXml';
-        this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa_no_space'), detail: this.translate.instant('err_invalid_sat_status_for', { name: disper_list.nomina_empleado_nombre }) });
+        disper_list.xml_documento_errores = `Estado inválido en SAT para el comprobante de ${disper_list.nomina_empleado_nombre}.`;
+        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: `Estado inválido en SAT para el comprobante de ${disper_list.nomina_empleado_nombre}.` });
       }
     } catch (err) {
       console.error('Error al validar con el servidor:', err);
@@ -611,10 +705,7 @@ export class NominaDesglose implements OnInit{
 
           const valida_cion_emisor_rfc = emisor_Rfc.toLowerCase() === rfc_emp_nomina_emisor.toLowerCase();
           const valida_cion_receptor_Rfc = receptor_Rfc.toLowerCase() === disper_list.nomina_empleado_rfc.toLowerCase();
-          console.log("valida_cion_receptor_Rfc " + receptor_Rfc);
-
           const valida_cion_periodo = disper_list.nomina_periodo_fecha_inicio === fechaInicialPago && disper_list.nomina_periodo_fecha_fin === fechaFinalPago;
-          console.log(disper_list.nomina_periodo_fecha_inicio);
           const valida_cion_UUID = complemento_UUID && receptor_Rfc && receptor_Rfc && xmlNode.getAttribute('Total');
 
           const nodo_emisor = childNodes.getNodesByName("cfdi:Emisor");
@@ -623,28 +714,32 @@ export class NominaDesglose implements OnInit{
           const nodo_complemento = childNodes.getNodesByName("cfdi:Complemento");
           
           if (!valida_cion_emisor_rfc) {
-            this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_issuer_rfc_mismatch', { company: company_emp_nomina_emisor }) });
+            disper_list.xml_documento_errores = 'El rfc del emisor no coincide con el rfc de ' + company_emp_nomina_emisor + '.';
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El rfc del emisor no coincide con el rfc de ' + company_emp_nomina_emisor + '.' });
             disper_list.nomina_valida_xml = 'errorXml';
             this.validator.errorInputRow(objeto);
             return;
           }
 
           if (!valida_cion_receptor_Rfc) {
-            this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_receiver_rfc_mismatch', { name: disper_list.nomina_empleado_nombre }) });
+            disper_list.xml_documento_errores = 'El rfc del receptor no coincide con el rfc de ' + disper_list.nomina_empleado_nombre + '.';
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El rfc del receptor no coincide con el rfc de ' + disper_list.nomina_empleado_nombre + '.' });
             disper_list.nomina_valida_xml = 'errorXml';
             this.validator.errorInputRow(objeto);
             return;
           }
 
           if (!valida_cion_periodo) {
-            this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_cfdi_payment_periods_mismatch') });
+            disper_list.xml_documento_errores = 'Los periodos de pago del documento CFDI no coinciden';
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Los periodos de pago del documento CFDI no coinciden' });
             disper_list.nomina_valida_xml = 'errorXml';
             this.validator.errorInputRow(objeto);
             return;
           }
 
           if (!valida_cion_UUID) {
-            this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_data_sat_cfdi_validation') });
+            disper_list.xml_documento_errores = 'Faltan datos para validar el CFDI en el SAT.';
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos para validar el CFDI en el SAT.' });
             disper_list.nomina_valida_xml = 'errorXml';
             this.validator.errorInputRow(objeto);
             return;
@@ -657,7 +752,8 @@ export class NominaDesglose implements OnInit{
               if (response.status == 'success' && response.estado == 'Vigente' && xmlNode.getAttribute('TipoDeComprobante') == "N") {
                 if (response.encontrado) {
                   this.validator.errorInputRow(objeto);
-                  this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_cfdi_already_linked_payroll') });
+                  disper_list.xml_documento_errores = 'El documento CFDI ya se encuentra vinculado a otros procesos de nómina';
+                  this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El documento CFDI ya se encuentra vinculado a otros procesos de nómina' });
                   return;
                 }
 
@@ -680,7 +776,7 @@ export class NominaDesglose implements OnInit{
                   "Confirmacion": xmlNode.getAttribute('Confirmacion') ? xmlNode.getAttribute('Confirmacion') : '---',
                   "TipoDeComprobante": xmlNode.getAttribute('TipoDeComprobante') ? xmlNode.getAttribute('TipoDeComprobante') : '---',
                   "MetodoDePago": xmlNode.getAttribute('MetodoPago') ? xmlNode.getAttribute('MetodoPago') : '---',
-                  "LugarDeExpedición": xmlNode.getAttribute('LugarExpedicion') ? xmlNode.getAttribute('LugarExpedicion') : '---',
+                  "LugarDeExpedicion": xmlNode.getAttribute('LugarExpedicion') ? xmlNode.getAttribute('LugarExpedicion') : '---',
                   "NoDeCertificado": xmlNode.getAttribute('NoCertificado') ? xmlNode.getAttribute('NoCertificado') : '---',
                   "Sello": xmlNode.getAttribute('Sello') ? xmlNode.getAttribute('Sello') : '---',
                   "Certificado": xmlNode.getAttribute('Certificado') ? xmlNode.getAttribute('Certificado') : '---',
@@ -697,8 +793,11 @@ export class NominaDesglose implements OnInit{
 
                 nodo_receptor.forEach((child: any) => {
                   disper_list.nomina_cfdi_receptor.push({
-                    "ReceptorRfc": child.getAttribute('Rfc') ? child.getAttribute('Rfc') : '---',
-                    "ReceptorUsoCFDI": child.getAttribute('UsoCFDI') ? child.getAttribute('UsoCFDI') : '---'
+                    "ReceptorRfc": child.getAttribute('Rfc') || '---', 
+                    "ReceptorNombre": child.getAttribute('Nombre') || '---', 
+                    "ReceptorUsoCFDI": child.getAttribute('UsoCFDI') || '---',
+                    "ReceptorRegimenFiscal": child.getAttribute('RegimenFiscalReceptor') || '---', 
+                    "ReceptorDomicilioFiscal": child.getAttribute('DomicilioFiscalReceptor') || '---',
                   });
                 });
 
@@ -720,6 +819,21 @@ export class NominaDesglose implements OnInit{
                   });
                   disper_list.nomina_cfdi_conceptos = list_conceptos;
                   console.log(disper_list.nomina_cfdi_conceptos);
+                });
+                
+                const nodo_cfdi_relacionados = childNodes.getNodesByName("cfdi:CfdiRelacionados");
+                nodo_cfdi_relacionados.forEach((child: any) => {
+                  var tipoRelacion = child.getAttribute('TipoRelacion');
+                  var relacionados_uuid = '';
+                  const child_relacionados = child.children();
+                  child_relacionados.forEach((rChild: any) => {
+                    relacionados_uuid = rChild.getAttribute('CfdiRelacionado');
+                  });
+            
+                  disper_list.nomina_cfdi_relacionados.push({
+                    tipo_de_relacion: tipoRelacion || '---',
+                    UUID: relacionados_uuid || '---',
+                  });
                 });
 
                 nodo_complemento.forEach((child: any) => {
@@ -753,7 +867,7 @@ export class NominaDesglose implements OnInit{
                     const nomiReceptor = childNomina.getNodesByName("nomina12:Receptor");
                     nomiReceptor.forEach((nReceptor: any) => {
                       nomina_receptor.push({
-                        "Antigüedad": nReceptor.getAttribute("Antigüedad"),
+                        "Antiguedad": nReceptor.getAttribute("Antigüedad"),
                         "Banco": nReceptor.getAttribute("Banco"),
                         "ClaveEntFed": nReceptor.getAttribute("ClaveEntFed"),
                         "CuentaBancaria": nReceptor.getAttribute("CuentaBancaria"),
@@ -882,7 +996,8 @@ export class NominaDesglose implements OnInit{
           );
         } else {
           disper_list.nomina_valida_xml = 'errorXml';
-          this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('cfdi_is_invalid') });
+          disper_list.xml_documento_errores = 'CFDI es inválido.';
+          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'CFDI es inválido.' });
           this.validator.errorInputRow(objeto);
         }
       };
@@ -911,8 +1026,23 @@ export class NominaDesglose implements OnInit{
     this.imagenEvidenciaPdf = null;
   }
 
-  veInfoCFDI(){
+  habilitaBtnInfoCFDI(disper_list:any):boolean{
+    return disper_list.nomina_valida_xml == 'validoXml' && disper_list.nomina_cfdi_comprobante.length > 0 && disper_list.nomina_cfdi_emisor.length > 0 && 
+      disper_list.nomina_cfdi_receptor.length > 0 && disper_list.nomina_cfdi_conceptos.length > 0 && disper_list.nomina_cfdi_complemento.length > 0 && disper_list.nomina_cfdi_nomina.length > 0;
+  }
+
+  veInfoCFDI(disper_list:any){
     this.window_info_cfdi = true;
+    this.nomina_dispersion_trabajador = disper_list ? [disper_list] : [];
+    console.log(this.nomina_dispersion_trabajador);
+  }
+
+  keepOrder = (a: any, b: any): number => {
+    return 0;
+  }
+
+  formatLabel(key: string): string {
+    return key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
   }
 
   get validaTrabCFDILoaded(): boolean {
