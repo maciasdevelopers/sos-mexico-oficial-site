@@ -292,10 +292,10 @@ export class NuevoReporteAsimilados implements OnInit, OnDestroy {
       try {
         await this.lecturaInternaXML(objeto);
       } catch (error) {
-        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error en el procesamiento de información' });
+        this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_info_processing') });
       }
     } else {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: !xml_tipo ? 'El archivo no es un XML.' : 'El archivo supera el límite de 2MB.' });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: !xml_tipo ? this.translate.instant('err_file_not_xml') : this.translate.instant('err_file_exceeds_2mb') });
       this.validator.errorInputRow(objeto);
     }
   }
@@ -412,7 +412,7 @@ export class NuevoReporteAsimilados implements OnInit, OnDestroy {
           this.validator.correctoInputRow(objeto);
           this.comprobarVinculacionArticulos();
           this.abrirPaginaSAT();
-          this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: 'CFDI es correcto.' });
+          this.primeAlerts.add({ severity: 'success', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('cfdi_is_valid') });
           this.resultXml = 'validoXml';
         },
         error => {
@@ -429,7 +429,7 @@ export class NuevoReporteAsimilados implements OnInit, OnDestroy {
       response => {
         let translate_response = this.translate.instant(response.message);
         if (response.status == "success") {
-          this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: translate_response });
+          this.primeAlerts.add({ severity: 'success', summary: this.translate.instant('sos_mexico_informa'), detail: translate_response });
           this.dataCFDI_receptor_Rfc_registrado = true;
           this.dataCFDI_receptor_new_registro = false;
           this.asimilado_token = response.token;
@@ -439,7 +439,7 @@ export class NuevoReporteAsimilados implements OnInit, OnDestroy {
           this.comprobarVinculacionArticulos();
         }
         if (response.status == "error") {
-          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response });
+          this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: translate_response });
           this.dataCFDI_receptor_Rfc_registrado = false;
           this.dataCFDI_receptor_new_registro = true;
         }
@@ -611,7 +611,7 @@ export class NuevoReporteAsimilados implements OnInit, OnDestroy {
   }
 
   private disparaErrorLocal(objeto: any, mensaje: string) {
-    this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: mensaje });
+    this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: mensaje });
     this.validator.errorInputRow(objeto);
     this.resultXml = 'errorXml';
   }
@@ -1089,30 +1089,30 @@ export class NuevoReporteAsimilados implements OnInit, OnDestroy {
     const validaPeriodoInicio = this.modelAsimilados.periodo_inicio != '' && this.validator.filtroFecha(this.modelAsimilados.periodo_inicio);
     const validaPeriodoFin = this.modelAsimilados.periodo_fin != '' && this.validator.filtroFecha(this.modelAsimilados.periodo_fin);
     if (!validaPeriodoInicio || !validaPeriodoFin) {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos obligatorios en el Periodo de pago.' });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_payment_period') });
       return false;
     }
 
     const validaFechaPago = this.modelAsimilados.fecha_pago != '' && this.validator.filtroFecha(this.modelAsimilados.fecha_pago);
     if (!validaFechaPago) {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos obligatorios en la fecha de pago.' });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_payment_date') });
       return false;
     }
 
     const validaDiasPagados = this.modelAsimilados.dias_pagados != '' && this.validator.filtroAlfaNumerico(this.modelAsimilados.dias_pagados);
     if (!validaDiasPagados) {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos obligatorios en días pagados.' });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_days_paid') });
       return false;
     }
 
     const validaTotalPercepciones = this.modelAsimilados.total_percepciones > 0 && this.validator.filtroNum(this.modelAsimilados.total_percepciones);
     if (!validaTotalPercepciones) {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos obligatorios en el total de percepciones.' });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_total_perceptions') });
       return false;
     }
 
     if (!this.modelAsimilados.percepciones_servicio_token) {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos obligatorios en el servicio asociado a percepciones.' });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_perceptions_service') });
       return false;
     }
 
@@ -1120,12 +1120,12 @@ export class NuevoReporteAsimilados implements OnInit, OnDestroy {
       const validaTotalDeducciones = this.modelAsimilados.total_deducciones > 0 && this.validator.filtroNum(this.modelAsimilados.total_deducciones);
       
       if (!validaTotalDeducciones) {
-        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos obligatorios en el total de deducciones.' });
+        this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_total_deductions') });
         return false;
       }
       
       if (!this.modelAsimilados.deducciones_impuesto_token) {
-        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos obligatorios en el impuesto asociado a deducciones.' });
+        this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_deductions_tax') });
         return false;
       }
     }
@@ -1149,9 +1149,9 @@ export class NuevoReporteAsimilados implements OnInit, OnDestroy {
     validacion_pdf ? this.validator.correctoInputRow(objeto) : this.validator.errorInputRow(objeto);
     if (!validacion_pdf) {
       let mensajeError = '';
-      if (doc_pdf.size > 2000000) mensajeError = 'El archivo excede el tamaño permitido (2MB)';
-      if (doc_pdf.type != 'application/pdf') mensajeError = 'El archivo Debe ser en formato pdf';
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: mensajeError });
+      if (doc_pdf.size > 2000000) mensajeError = this.translate.instant('err_file_exceeds_2mb');
+      if (doc_pdf.type != 'application/pdf') mensajeError = this.translate.instant('err_file_must_be_pdf');
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: mensajeError });
     }
   }
 

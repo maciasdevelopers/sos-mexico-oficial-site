@@ -388,12 +388,12 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
           pago_ord_item.autorizacion_pay_text = response.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth');
           this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
         } else {
-          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Los datos de la orden de pago no han sido actualizados' });
+          this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_op_data_not_updated') });
         }
       },
       error: (err) => {
         console.error('Error al cargar la lista general de ordenes de pago:', err);
-        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error al cargar la lista general de ordenes de pago' });
+        this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_op_load_general_list') });
       }
     });
   }

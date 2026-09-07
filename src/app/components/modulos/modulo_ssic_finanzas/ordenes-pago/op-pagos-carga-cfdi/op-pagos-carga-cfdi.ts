@@ -185,7 +185,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
     const xml_size = doc_xml.size <= 2000000;
 
     if (!xml_tipo || !xml_size) {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: !xml_tipo ? 'El archivo no es un XML.' : 'El archivo supera el límite de 2MB.' });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: !xml_tipo ? this.translate.instant('err_file_not_xml') : this.translate.instant('err_file_exceeds_2mb') });
       this.validator.errorInputRow(xml_input);
       return;
     }
@@ -202,7 +202,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
       //await this.conciliarDocumentosRelacionados();
     } catch (error) {
       console.error(error);
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error en el procesamiento de información' });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_info_processing') });
     } finally {
       // 5. Reacoplar y forzar UN SOLO renderizado general con toda la data ya procesada
       this.cargandoXml = false;
@@ -311,7 +311,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
           this.procesaCuerpoCFDI(xmlNode, childNodes);
           this.validator.correctoInputRow(xml_input);
           this.abrirPaginaSAT();
-          this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: 'CFDI es correcto.' });
+          this.primeAlerts.add({ severity: 'success', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('cfdi_is_valid') });
           this.resultXml = 'validoXml';
         },
         error => {
@@ -328,12 +328,12 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
       response => {
         let translate_response = this.translate.instant(response.message);
         if (response.status == "success") {
-          this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: translate_response });
+          this.primeAlerts.add({ severity: 'success', summary: this.translate.instant('sos_mexico_informa'), detail: translate_response });
           this.dataCFDI_emisor_token = response.token;
           this.descarga_info_proveedor(response.token);
         }
         if (response.status == "error") {
-          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response });
+          this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: translate_response });
         }
       },
       error => {
@@ -511,7 +511,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
   }
 
   private disparaErrorLocal(objeto: any,xml_input:any, mensaje: string) {
-    this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: mensaje });
+    this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: mensaje });
     this.validator.errorInputRow(xml_input);
     this.resultXml = 'errorXml';
   }
@@ -856,7 +856,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
               this.validator.errorInputRow(xml_input);
               this.validator.errorInputRow(pdf_input);
               this.validator.errorInputRow(sat_pdf_input);
-              this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'No existen pagos para vincular.' });
+              this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_no_payments_to_link') });
               return;
             }
             docto.pagoSeleccionado = pagos.length === 1 ? pagos[0].pago_id : null;
@@ -886,9 +886,9 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
 
     if (!validacion_pdf) {
       let mensajeError = '';
-      if (doc_pdf.size > 2000000) mensajeError = 'El archivo excede el tamaño permitido (2MB)';
-      if (doc_pdf.type != 'application/pdf') mensajeError = 'El archivo Debe ser en formato pdf';
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: mensajeError });
+      if (doc_pdf.size > 2000000) mensajeError = this.translate.instant('err_file_exceeds_2mb');
+      if (doc_pdf.type != 'application/pdf') mensajeError = this.translate.instant('err_file_must_be_pdf');
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: mensajeError });
     }
   }
 
@@ -906,9 +906,9 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
     validacion_comp ? this.validator.correctoInputRow(sat_pdf_input) : this.validator.errorInputRow(sat_pdf_input);
     if (!validacion_comp) {
       let mensajeError = '';
-      if (capt_cfdi.size > 2000000) mensajeError = 'El archivo excede el tamaño permitido (2MB)';
-      if (capt_cfdi.type != 'application/pdf') mensajeError = 'El archivo Debe ser en formato pdf';
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: mensajeError });
+      if (capt_cfdi.size > 2000000) mensajeError = this.translate.instant('err_file_exceeds_2mb');
+      if (capt_cfdi.type != 'application/pdf') mensajeError = this.translate.instant('err_file_must_be_pdf');
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: mensajeError });
     }
   }
 
@@ -975,13 +975,13 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
             this.cargandoCFDIPagos = 'fail';
           }
 
-          !this.documentoCFDIXml ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error al cargar la factura XML para este procedimiento' }) : null;
-          this.dataCFDI_comprobante_Moneda == "" ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'No hay moneda seleccionada para este procedimiento' }) : null;
-          this.dataCFDI_receptor_UsoCFDI == "" ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Uso de cfdi no existe para este procedimiento' }) : null;
-          !this.documentoCFDIPdf ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe cargar el documento de verificación de comprobante fiscal degital para este procedimiento' }) : null;
+          !this.documentoCFDIXml ? this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_loading_xml_invoice') }) : null;
+          this.dataCFDI_comprobante_Moneda == "" ? this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_no_currency_selected') }) : null;
+          this.dataCFDI_receptor_UsoCFDI == "" ? this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_cfdi_use_not_exists') }) : null;
+          !this.documentoCFDIPdf ? this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_must_upload_digital_fiscal_proof_verification') }) : null;
         } else {
-          this.dataCFDI_emisor_token == "" ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe seleccionar un proveedor para realizar esta compra' }) : null;
-          this.dataCFDI_conceptos.length == 0 ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe seleccionar articulos y/o servicios para comprar' }) : null;
+          this.dataCFDI_emisor_token == "" ? this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_must_select_supplier_for_purchase') }) : null;
+          this.dataCFDI_conceptos.length == 0 ? this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_must_select_items_or_services_for_purchase') }) : null;
         }
       }
     })

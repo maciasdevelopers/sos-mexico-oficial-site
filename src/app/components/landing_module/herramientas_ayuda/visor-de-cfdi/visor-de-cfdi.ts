@@ -160,10 +160,10 @@ export class VisorDeCfdi implements OnInit {
       try {
         await this.lecturaInternaXML(objeto);
       } catch (error) {
-        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error en el procesamiento de información' });
+        this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_info_processing') });
       }
     } else {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: !xml_tipo ? 'El archivo no es un XML.' : 'El archivo supera el límite de 2MB.' });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: !xml_tipo ? this.translate.instant('err_file_not_xml') : this.translate.instant('err_file_exceeds_2mb') });
       this.validator.errorInputRow(objeto);
     }
   }
@@ -271,7 +271,7 @@ export class VisorDeCfdi implements OnInit {
           this.validator.correctoInputRow(objeto);
           //this.comprobarVinculacionArticulos();
           //this.abrirPaginaSAT();
-          this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: 'CFDI es correcto.' });
+          this.primeAlerts.add({ severity: 'success', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('cfdi_is_valid') });
           this.resultXml = 'validoXml';
         },
         error => {
@@ -488,7 +488,7 @@ export class VisorDeCfdi implements OnInit {
   }
 
   private disparaErrorLocal(objeto: any, mensaje: string) {
-    this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: mensaje });
+    this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: mensaje });
     this.validator.errorInputRow(objeto);
     this.resultXml = 'errorXml';
   }

@@ -269,7 +269,7 @@ export class NominaDesglose implements OnInit{
       this.validarEstatusBotonGuardar();
     } catch (error) {
       console.error('Error procesando archivos XML localmente:', error);
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el procesamiento masivo.' });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa_no_space'), detail: this.translate.instant('err_bulk_processing') });
       this.validator.errorInputRow(objeto_xml_masivo);
     } finally {
       this.cargando_masiv_xml = false;
@@ -596,7 +596,7 @@ export class NominaDesglose implements OnInit{
           });
         });
 
-        this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: `CFDI cargado correctamente para ${disper_list.nomina_empleado_nombre}` });
+        this.primeAlerts.add({ severity: 'success', summary: this.translate.instant('sos_mexico_informa_no_space'), detail: this.translate.instant('cfdi_loaded_successfully_for', { name: disper_list.nomina_empleado_nombre }) });
         this.validator.correctoInputRow(objeto_xml_masivo);
       } else {
         disper_list.nomina_valida_xml = 'errorXml';
@@ -655,15 +655,15 @@ export class NominaDesglose implements OnInit{
       this.validator.correctoInputRow(objeto_pdf_masivo);
       this.primeAlerts.add({ 
         severity: 'success', 
-        summary: 'SOS-México informa:', 
-        detail: `Se asociaron automáticamente ${asignados} archivo(s) PDF por RFC.` 
+        summary: this.translate.instant('sos_mexico_informa_no_space'),
+        detail: this.translate.instant('pdf_files_automatically_associated', { count: asignados })
       });
     } else {
       this.validator.errorInputRow(objeto_pdf_masivo);
       this.primeAlerts.add({ 
         severity: 'warn', 
-        summary: 'SOS-México informa:', 
-        detail: 'No se encontraron coincidencias de RFC en los nombres de los archivos PDF.' 
+        summary: this.translate.instant('sos_mexico_informa_no_space'),
+        detail: this.translate.instant('err_no_rfc_matches_pdf_filenames')
       });
     }
 
@@ -679,7 +679,7 @@ export class NominaDesglose implements OnInit{
     console.log(doc_xml.type);
     const validacion_xml = doc_xml.size <= 2000000 && doc_xml.type == 'text/xml';
     this.imagenEvidenciaXml = validacion_xml ? doc_xml : null;
-    validacion_xml ? this.lecturaInternaXMLIndividual(disper_list, objeto) : this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'CFDI es inválido.' });
+    validacion_xml ? this.lecturaInternaXMLIndividual(disper_list, objeto) : this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('cfdi_is_invalid') });
   }
 
   lecturaInternaXMLIndividual(disper_list:any, objeto: any) {
@@ -758,7 +758,7 @@ export class NominaDesglose implements OnInit{
                 }
 
                 this.validator.correctoInputRow(objeto);
-                this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: 'CFDI es correcto.' });
+                this.primeAlerts.add({ severity: 'success', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('cfdi_is_valid') });
                 disper_list.nomina_valida_xml = 'validoXml';
 
                 disper_list.nomina_cfdi_comprobante.push({
@@ -987,7 +987,7 @@ export class NominaDesglose implements OnInit{
                 console.log(disper_list);
               } else {
                 this.validator.errorInputRow(objeto);
-                this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos para validar el CFDI en el SAT.' });
+                this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_data_sat_cfdi_validation') });
               }
             },
             error => {
@@ -1016,9 +1016,9 @@ export class NominaDesglose implements OnInit{
       disper_list.nomina_factura_pdf = this.imagenEvidenciaPdf;
     } else {
       let mensajeError = '';
-      if (doc_pdf.size > 2000000) mensajeError = 'El archivo excede el tamaño permitido (2MB)';
-      if (doc_pdf.type != 'application/pdf') mensajeError = 'El archivo Debe ser en formato pdf';
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: mensajeError });
+      if (doc_pdf.size > 2000000) mensajeError = this.translate.instant('err_file_exceeds_2mb');
+      if (doc_pdf.type != 'application/pdf') mensajeError = this.translate.instant('err_file_must_be_pdf');
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: mensajeError });
     }
   }
 
@@ -1069,8 +1069,8 @@ export class NominaDesglose implements OnInit{
         if (trabajadoresConCfdi.length === 0) {
           this.primeAlerts.add({
             severity: 'warn',
-            summary: 'SOS-México informa:',
-            detail: 'No hay comprobantes CFDI válidos listos para enviar.'
+            summary: this.translate.instant('sos_mexico_informa_no_space'),
+            detail: this.translate.instant('err_no_valid_cfdi_receipts_to_send')
           });
           return;
         }
@@ -1084,16 +1084,16 @@ export class NominaDesglose implements OnInit{
             if (response?.status === 'success' || response?.code === 200) {
               this.primeAlerts.add({
                 severity: 'success',
-                summary: 'SOS-México informa:',
-                detail: translate_response || 'CFDI(s) procesado(s) y guardado(s) correctamente.'
+                summary: this.translate.instant('sos_mexico_informa_no_space'),
+                detail: translate_response || this.translate.instant('cfdi_processed_and_saved_successfully')
               });
               // Recargar o actualizar el listado
               this.verNominaDesglose(this.dataReporteNomina);
             } else {
               this.primeAlerts.add({
                 severity: 'error',
-                summary: 'SOS-México informa:',
-                detail: translate_response || 'Ocurrió un detalle al procesar la información.'
+                summary: this.translate.instant('sos_mexico_informa_no_space'),
+                detail: translate_response || this.translate.instant('err_detail_processing_info')
               });
             }
             this.cd.detectChanges();
@@ -1102,8 +1102,8 @@ export class NominaDesglose implements OnInit{
             console.error('Error al enviar CFDI a Laravel:', err);
             this.primeAlerts.add({
               severity: 'error',
-              summary: 'SOS-México informa:',
-              detail: 'Error de comunicación con el servidor.'
+              summary: this.translate.instant('sos_mexico_informa_no_space'),
+              detail: this.translate.instant('err_server_communication')
             });
             this.cd.detectChanges();
           }
