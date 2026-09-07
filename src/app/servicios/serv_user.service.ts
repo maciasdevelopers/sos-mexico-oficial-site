@@ -49,13 +49,10 @@ export class UsuariosService {
     this.url = global.urlApi;
   }
 
-  registrar_usuario_nuevo(user_paterno:any,user_materno:any,user_nombres:any,user_email:any,user_email_encrypt:any,user_empresas:any,user_area:any,user_cargo:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"user_paterno":user_paterno,"user_materno":user_materno,
-      "user_nombres":user_nombres,"user_email":user_email,"user_email_encrypt":user_email_encrypt,"user_empresas":user_empresas,"user_area":user_area,"user_cargo":user_cargo});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'registrar_usuario_nuevo',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+  registrar_usuario_nuevo(user_paterno:any,user_materno:any,user_nombres:any,user_email:any,user_email_encrypt:any,user_empresas:any): Observable<any>{
+    let data = {"user_paterno":user_paterno,"user_materno":user_materno,"user_nombres":user_nombres,"user_email":user_email,"user_email_encrypt":user_email_encrypt,"user_empresas":user_empresas};
+    return this.httpcliente.post(this.url+'registrar_usuario_nuevo',data)
+    .pipe(catchError(this.handlerError));
   }
 
   //usuarios
