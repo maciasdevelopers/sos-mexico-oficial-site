@@ -1540,10 +1540,10 @@ export class AltaClientesIngresosComponent implements OnInit {
           this.modeloCliente.typoSituacionFiscal = "";
           this.modeloCliente.htmlSituacionFiscal = "";
           if (e.target.files[0].size > 2000000) {
-            this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
+            this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_doc_exceeds_2mb'), life: 3000 });
           }
           if (this.validator.filtroTipoArchivo(document.type) == false) {
-            this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
+            this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_doc_format_incorrect'), life: 3000 });
           }
         }
         console.log(this.modeloCliente.typoSituacionFiscal);
@@ -1615,11 +1615,11 @@ export class AltaClientesIngresosComponent implements OnInit {
           this.modeloCliente.htmlContratos = "";
           if (document.size > 2000000) {
             //M.toast({html: "Este documento excede el tamaño permitido (2MB)", classes: 'rounded'});
-            this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
+            this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_doc_exceeds_2mb'), life: 3000 });
           }
           if (document.type != 'image/jpeg' && document.type != 'image/jpg' && document.type != 'image/png') {
             //M.toast({html: "Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png", classes: 'rounded'});
-            this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
+            this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_doc_format_incorrect'), life: 3000 });
           }
         }
       }
@@ -1762,11 +1762,11 @@ export class AltaClientesIngresosComponent implements OnInit {
           this.modeloCliente.htmlCumplimientoObFiscales = "";
           if (document.size > 2000000) {
             //M.toast({html: "Este documento excede el tamaño permitido (2MB)", classes: 'rounded'});
-            this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
+            this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_doc_exceeds_2mb'), life: 3000 });
           }
           if (document.type != 'image/jpeg' && document.type != 'image/jpg' && document.type != 'image/png') {
             //M.toast({html: "Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png", classes: 'rounded'});
-            this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
+            this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_doc_format_incorrect'), life: 3000 });
           }
         }
       }
@@ -1885,7 +1885,7 @@ export class AltaClientesIngresosComponent implements OnInit {
       const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && typeof fpag !== 'undefined';
       this.modeloCliente.tknFormaCobroClient = validacion ? fpag.token_formapago : "";
       validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-      if (!validacion) this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'forma de cobro invalida, revisa tu información o comunicate a soporte', life: 3000 });
+      if (!validacion) this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_invalid_payment_method_check_info'), life: 3000 });
     }
 
     cargaDocsEstadoCuenta(e:any){
@@ -1910,11 +1910,11 @@ export class AltaClientesIngresosComponent implements OnInit {
           this.modeloCliente.htmlEstadoCuenta = "";
           if (e.target.files[0].size > 2000000) {
             //M.toast({html: "Este documento excede el tamaño permitido (2MB)", classes: 'rounded'});
-            this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
+            this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_doc_exceeds_2mb'), life: 3000 });
           }
           if (document.type != 'image/jpeg' && document.type != 'image/jpg' && document.type != 'image/png') {
             //M.toast({html: "Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png", classes: 'rounded'});
-            this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
+            this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_doc_format_incorrect'), life: 3000 });
           }
         }
         console.log(this.modeloCliente.htmlEstadoCuenta);

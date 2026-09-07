@@ -454,10 +454,13 @@ export class ComprasServService {
   }
 
   verDesgloseCompletoCompra(token_compra: any): Observable<any> {
-    let data = {"token_compra": token_compra};
-    console.log(data);
-    return this._httpClient.post(this.url + 'egresos_compras_desglosecompletocompra', data)
-    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
+    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
+    let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compra });
+    console.log(json);
+    let parametros = 'json=' + json;
+    return this._httpClient.post(this.url + 'egresos_compras_desglosecompletocompra', parametros, { headers: headers }).pipe(
+      catchError(this.handlerError)
+    ); // enviar las peticiones ajax
   }
 
   activar_aplica_facturas_recep(token_compra: any): Observable<any> {

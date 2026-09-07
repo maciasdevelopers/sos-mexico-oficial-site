@@ -642,15 +642,15 @@ export class AltaProvEgresosComponent implements OnInit {
         }
         if (this.provModelo.rfc == "") {
           this.validator.errorInput(verif_rfcProv, "Inserta Rfc de su proveedor");
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe registrar rfc', life: 3000 });
+          this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_must_register_rfc'), life: 3000 });
         }
         if (!name_frc_fisica) {
           this.validator.errorInput(verif_rfcProv, "Su rfc debe contener 13 caracteres");
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'su RFC no es correcto', life: 3000 });
+          this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_rfc_is_not_correct'), life: 3000 });
         }
         if (!name_frc_moral) {
           this.validator.errorInput(verif_rfcProv, "Su rfc debe contener 12 caracteres");
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'su RFC no es correcto', life: 3000 });
+          this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_rfc_is_not_correct'), life: 3000 });
         }
       }
     }
@@ -663,8 +663,8 @@ export class AltaProvEgresosComponent implements OnInit {
     const valida_rfc_generico = this.provModelo.rfc_generico != "" && this.provModelo.rfc_generico.length >= 9 && this.provModelo.rfc_generico.length <= 40;
     const valida_name_prov = this.provModelo.name_prov != "" && this.validator.strFilter(this.provModelo.name_prov) && this.provModelo.name_prov.length >= 4;
 
-    if (this.vClasificacionProv == "") this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Seleccione proveedor nacional o extranjero', life: 3000 });
-    if (this.vSubClasificacionProv == "") this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Seleccione persona física o moral', life: 3000 });
+    if (this.vClasificacionProv == "") this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_select_national_or_foreign_supplier'), life: 3000 });
+    if (this.vSubClasificacionProv == "") this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_select_person_type'), life: 3000 });
 
     if (this.vClasificacionProv != "" && this.vSubClasificacionProv != "" && this.vClasificacionProv == "extranjero") {
       if (this.provModelo.rfc == "" && this.provModelo.id_tax == "") {
@@ -689,14 +689,14 @@ export class AltaProvEgresosComponent implements OnInit {
             }
           });
         } else {
-          if (this.provModelo.rfc_generico == "") this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe registrar Tax ID', life: 3000 });
+          if (this.provModelo.rfc_generico == "") this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_must_register_tax_id'), life: 3000 });
 
           if (this.provModelo.rfc_generico.length < 9 || this.provModelo.rfc_generico.length > 40) {
-            this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'su RFC no es correcto', life: 3000 });
+            this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_rfc_is_not_correct'), life: 3000 });
           }
           if (!valida_name_prov) {
             this.validator.errorInput(verifNameProvidderExt_reg, "Ingresa nombre completo / razón social del proveedor");
-            this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Ingresa nombre completo / razón social del proveedor', life: 3000 });
+            this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_enter_full_name_supplier'), life: 3000 });
           }
         }
 
@@ -723,18 +723,18 @@ export class AltaProvEgresosComponent implements OnInit {
               }
             });
           } else {
-            if (this.provModelo.rfc_generico == "") this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe registrar Tax ID', life: 3000 });
+            if (this.provModelo.rfc_generico == "") this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_must_register_tax_id'), life: 3000 });
             if (this.provModelo.rfc_generico.length < 9 || this.provModelo.rfc_generico.length > 40) {
-              this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'su RFC no es correcto', life: 3000 });
+              this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_rfc_is_not_correct'), life: 3000 });
             }
             if (this.provModelo.name_prov == "" || this.validator.strFilter(this.provModelo.name_prov) == false || this.provModelo.name_prov.length < 4) {
               this.validator.errorInput(verifNameProvidderExt_reg, "Ingresa nombre completo / razón social del proveedor");
-              this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Ingresa nombre completo / razón social del proveedor', life: 3000 });
+              this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_enter_full_name_supplier'), life: 3000 });
             }
           }
         } else {
-          if (!this.validateRfcExtBool) this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error al registrar rfc', life: 3000 });
-          if (!this.validateIdTaxBool) this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error al registrar idTax', life: 3000 });
+          if (!this.validateRfcExtBool) this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_registering_rfc'), life: 3000 });
+          if (!this.validateIdTaxBool) this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_registering_id_tax'), life: 3000 });
         }
       }
     }
@@ -1358,10 +1358,10 @@ export class AltaProvEgresosComponent implements OnInit {
         this.provModelo.typoSituacionFiscal = "";
         this.provModelo.htmlSituacionFiscal = "";
         if (e.target.files[0].size > 2000000) {
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
+          this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_doc_exceeds_2mb'), life: 3000 });
         }
         if (this.validator.filtroTipoArchivo(document.type) == false) {
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
+          this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_doc_format_incorrect'), life: 3000 });
         }
       }
       console.log(this.provModelo.typoSituacionFiscal);
@@ -1435,10 +1435,10 @@ export class AltaProvEgresosComponent implements OnInit {
         this.validator.errorTR("#trDocContratos");
         this.provModelo.htmlContratos = "";
         if (document.size > 2000000) {
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
+          this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_doc_exceeds_2mb'), life: 3000 });
         }
         if (document.type != 'image/jpeg' && document.type != 'image/jpg' && document.type != 'image/png') {
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
+          this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_doc_format_incorrect'), life: 3000 });
         }
       }
     }
@@ -1589,10 +1589,10 @@ export class AltaProvEgresosComponent implements OnInit {
         this.validator.errorTR("#trDocCumplimientoObFiscales");
         this.provModelo.htmlCumplimientoObFiscales = "";
         if (document.size > 2000000) {
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
+          this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_doc_exceeds_2mb'), life: 3000 });
         }
         if (document.type != 'image/jpeg' && document.type != 'image/jpg' && document.type != 'image/png') {
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
+          this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_doc_format_incorrect'), life: 3000 });
         }
       }
     }
@@ -1714,7 +1714,7 @@ export class AltaProvEgresosComponent implements OnInit {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && typeof fpag !== 'undefined';
     this.provModelo.tknFormaPagoProv = validacion ? fpag.token_formapago : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    if (!validacion) this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'forma de pago invalida, revisa tu información o comunicate a soporte', life: 3000 });
+    if (!validacion) this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_invalid_payment_method_check_info'), life: 3000 });
   }
 
   cargaDocsEstadoCuenta(e: any) {
@@ -1738,10 +1738,10 @@ export class AltaProvEgresosComponent implements OnInit {
         this.provModelo.typoEstadoCuenta = "";
         this.provModelo.htmlEstadoCuenta = "";
         if (e.target.files[0].size > 2000000) {
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
+          this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_doc_exceeds_2mb'), life: 3000 });
         }
         if (document.type != 'image/jpeg' && document.type != 'image/jpg' && document.type != 'image/png') {
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
+          this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_doc_format_incorrect'), life: 3000 });
         }
       }
       console.log(this.provModelo.htmlEstadoCuenta);
@@ -1813,7 +1813,7 @@ export class AltaProvEgresosComponent implements OnInit {
       $(event).prop("checked", true);
     } else {
       this.provModelo.tipoReferenciaPago = "";
-      this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error en elección', life: 3000 });
+      this.messageService.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_error_in_selection'), life: 3000 });
     }
   }
 

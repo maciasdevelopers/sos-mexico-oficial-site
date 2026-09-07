@@ -382,7 +382,7 @@ export class VHTrabajadoresRegistroComponent implements OnInit {
             this.modeloTrab.domicilio_colonia_vinculada = response.cod_postal["colonias"].length == 1 ? response.cod_postal["colonias"][0] : "";
             response.cod_postal["colonias"].length == 1 ? this.validator.correctoInputRow(trabDomicilioColonia) : this.validator.errorSelectBrowser(trabDomicilioColonia);
           } else {
-            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: this.translate.instant(response.message) });
+            this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant(response.message) });
             if (response.message == "postal_empty") {
               this.validator.errorInputRow(trabDomicilioEstado);
               this.validator.errorInputRow(trabDomicilioMunicipio);
@@ -829,7 +829,7 @@ export class VHTrabajadoresRegistroComponent implements OnInit {
       c_trab.select_for_trabajador = validacion && event.checked == true ? true : false;
       this.modeloTrab.centro_de_trabajo = event.checked ? c_trab.centrotrab_uuid : ''; 
     } else {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: "El centro de trabajo seleccionado no se encuentra registrado"});
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_work_center_not_registered') });
       this.modeloTrab.centro_de_trabajo = '';
     }
   }

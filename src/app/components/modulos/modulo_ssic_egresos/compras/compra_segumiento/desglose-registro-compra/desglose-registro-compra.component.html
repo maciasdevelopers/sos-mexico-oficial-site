@@ -1,4 +1,5 @@
-<div class="col-12" *ngFor="let info of compras_desglose" style="overflow-x: auto;padding: 5px!important; max-width: 95vw; overflow-x: auto;">
+<div class="col-12" *ngFor="let info of compras_desglose"
+  style="overflow-x: auto;padding: 5px!important; max-width: 95vw; overflow-x: auto;">
   <div class="col-12" style="margin-bottom: 5px!important;">
     <table class="col-12 centered white">
       <thead>
@@ -17,7 +18,6 @@
       </tbody>
     </table>
   </div>
-
   <div class="col-12 row">
     <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
       <div class="form-check radio_check" style="line-height: 20px !important;">
@@ -40,65 +40,71 @@
     <table class="col-12 centered white">
       <tbody>
         <tr>
+          <td><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</td>
           <td>
-            <i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}
+            {{info.facturaXml != '' ? info.facturaXml : ''}}
+            <div class="mb-3" *ngIf="info.facturaXml == ''" style="margin: 0!important;">
+              <input class="form-control" type="file" id="facturaxml"
+                style="padding: 0;line-height: 30px;width: 100%!important;"
+                [ngClass]="info.aplica_recepcion_facturas != 'Sí' ? 'disabled' : ''"
+                [attr.disabled]="info.aplica_recepcion_facturas != 'Sí' ? true : null"
+                [attr.aria-disabled]="info.aplica_recepcion_facturas != 'Sí' ? true : null"
+                (change)="cargaXmlCompra($event,$event.target);" placeholder="XML" accept=".xml">
+            </div>
           </td>
-          <td>
-            @if (info.facturaXml != '') {
-              <a class="btn btn_extend text-bg-primary rounded-4" target="_blank" [href]="info.urlFactXml">
-                {{info.facturaXml}}&nbsp;<i class="fa-solid fa-globe"></i>
-              </a>
-            } @else {
-              <div class="mb-3" style="margin: 0!important;">
-                <input class="form-control" type="file" id="facturaxml" style="padding: 0;line-height: 30px;width: 100%!important;"
-                  [ngClass]="info.aplica_recepcion_facturas != 'Sí' ? 'disabled' : ''"
-                  [attr.disabled]="info.aplica_recepcion_facturas != 'Sí' ? true : null"
-                  [attr.aria-disabled]="info.aplica_recepcion_facturas != 'Sí' ? true : null"
-                  (change)="cargaXmlCompra($event,$event.target);" placeholder="XML" accept=".xml">
-              </div>
-            }
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}
-          </td>
-          <td>
-            @if (info.facturaPdf != '') {
-              <a class="btn btn_extend text-bg-danger rounded-3" target="_blank" [href]="info.urlFactPdf">
-                {{info.facturaPdf}}&nbsp;<i class="fa-solid fa-file-pdf"></i>
-              </a>
-            } @else {
-              <div class="mb-3" style="margin: 0!important;">
-                <input class="form-control" type="file" name="facturaCompraPdf" id="facturapdf"
-                  [ngClass]="resultXml == '' || resultXml == 'errorXml' ? 'disabled' : ''"
-                  [attr.disabled]="resultXml == '' || resultXml == 'errorXml' ? true : null"
-                  [attr.aria-disabled]="resultXml == '' || resultXml == 'errorXml' ? true : null"
-                  (change)="resultXml != '' && resultXml == 'validoXml' && escanPdfCompra($event,$event.target);"
-                  accept=".pdf" placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;">
-              </div>
-            }
+          <td class="ultimo">
+            <a class="btn text-bg-primary rounded-4" target="_blank" [ngClass]="info.facturaXml == '' ? 'disabled' : ''"
+              [attr.disabled]="info.facturaXml == '' ? true : null"
+              [attr.aria-disabled]="info.facturaXml == '' ? true : null" [href]="info.urlFactXml">
+              <i class="fa-solid fa-globe"></i>
+            </a>
           </td>
         </tr>
         <tr>
+          <td><i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}</td>
           <td>
-            <i class="fa-solid fa-file-pdf"></i>&nbsp;Verificaci&oacute;n de comprobantes fiscales por internet
+            {{info.facturaPdf != '' ? info.facturaPdf : ''}}
+            <div class="mb-3" *ngIf="info.facturaPdf == ''" style="margin: 0!important;">
+              <input class="form-control" type="file" name="facturaCompraPdf" id="facturapdf"
+                [ngClass]="resultXml == '' || resultXml == 'errorXml' ? 'disabled' : ''"
+                [attr.disabled]="resultXml == '' || resultXml == 'errorXml' ? true : null"
+                [attr.aria-disabled]="resultXml == '' || resultXml == 'errorXml' ? true : null"
+                (change)="resultXml != '' && resultXml == 'validoXml' && escanPdfCompra($event,$event.target);"
+                accept=".pdf" placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;">
+            </div>
           </td>
+          <td class="ultimo">
+            <a class="btn text-bg-danger rounded-3" target="_blank" [ngClass]="info.facturaPdf == '' ? 'disabled' : ''"
+              [attr.disabled]="info.facturaPdf == '' ? true : null"
+              [attr.aria-disabled]="info.facturaPdf == '' ? true : null" [href]="info.urlFactPdf">
+              <i class="fa-solid fa-file-pdf"></i>
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td style="font-size: smaller;"><i class="fa-solid fa-file-pdf"></i>&nbsp;Verificaci&oacute;n de comprobantes
+            fiscales por internet</td>
           <td>
-            @if (info.evidenciaSAT != '') {
-              <a class="btn btn_extend bg-blue-600" target="_blank" [href]="info.urlEvdSAT" tooltip="Consulte el sitio de verificaci&oacute;n de comprobantes fiscales digitales por internet del SAT">
-                {{info.evidenciaSAT}}&nbsp;<i class="fa-solid fa-globe"></i>
-              </a>
-            } @else {
-              <div class="mb-3" style="margin: 0!important;">
-                <input class="form-control" type="file" name="facturaCompraPdf"
-                  [ngClass]="resultXml == '' || resultXml == 'errorXml' ? 'disabled' : ''"
-                  [attr.disabled]="resultXml == '' || resultXml == 'errorXml' ? true : null"
-                  [attr.aria-disabled]="resultXml == '' || resultXml == 'errorXml' ? true : null" id="comprobantePdf"
-                  (change)="resultXml != '' && resultXml == 'validoXml' && capturaValidacionComprobante($event,$event.target);"
-                  accept=".pdf" placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;">
-              </div>
-            }
+            {{info.evidenciaSAT != '' ? info.evidenciaSAT : ''}}
+            <div class="mb-3" *ngIf="info.evidenciaSAT == ''" style="margin: 0!important;">
+              <input class="form-control" type="file" name="facturaCompraPdf"
+                [ngClass]="resultXml == '' || resultXml == 'errorXml' ? 'disabled' : ''"
+                [attr.disabled]="resultXml == '' || resultXml == 'errorXml' ? true : null"
+                [attr.aria-disabled]="resultXml == '' || resultXml == 'errorXml' ? true : null" id="comprobantePdf"
+                (change)="resultXml != '' && resultXml == 'validoXml' && capturaValidacionComprobante($event,$event.target);"
+                accept=".pdf" placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;">
+            </div>
+          </td>
+          <td class="ultimo">
+            <a class="btn bg-blue-600" [ngClass]="info.evidenciaSAT == '' ? 'disabled' : ''"
+              [attr.disabled]="info.evidenciaSAT == '' ? true : null"
+              [attr.aria-disabled]="info.evidenciaSAT == '' ? true : null"
+              [attr.target]="info.evidenciaSAT != '' ? '_blank' : ''"
+              [attr.href]="info.evidenciaSAT != '' ? info.urlEvdSAT : ''"
+              tooltip="Consulte el sitio de verificaci&oacute;n de comprobantes fiscales digitales por internet del SAT">
+              <i class="fa-solid fa-globe"
+                style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>
+            </a>
           </td>
         </tr>
       </tbody>

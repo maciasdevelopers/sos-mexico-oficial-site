@@ -2,12 +2,16 @@ import { Injectable } from '@angular/core';
 import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent, HttpErrorResponse, HttpResponse } from '@angular/common/http';
 import { catchError, Observable, throwError, tap } from 'rxjs';
 import { MessageService } from 'primeng/api';
+import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
 
-  constructor(private primeAlerts: MessageService) {}
+  constructor(
+    private primeAlerts: MessageService,
+    private translate: TranslateService
+  ) {}
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     // 2. Si la petición es hacia esa URL, la dejamos pasar sin modificar
@@ -116,7 +120,7 @@ export class AuthInterceptor implements HttpInterceptor {
 
         // Mostrar la alerta automáticamente para errores no 401 públicos
         console.log('Error '+mensajeCuerpo)
-        this.primeAlerts.add({ severity: 'error', summary: 'Atención', detail: mensajeCuerpo });
+        this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('attention'), detail: mensajeCuerpo });
         // Lanzamos el error para que el componente también sepa que falló si es necesario
         return throwError(() => error);
       })

@@ -764,7 +764,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
     console.log(doc_xml.type);
     const validacion_xml = doc_xml.size <= 2000000 && doc_xml.type == 'text/xml';
     this.imagenEvidenciaXml = validacion_xml ? doc_xml : null;
-    validacion_xml ? this.lecturaInternaXML(nomi_imp_token, objeto) : this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'CFDI es inválido.' });
+    validacion_xml ? this.lecturaInternaXML(nomi_imp_token, objeto) : this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('cfdi_is_invalid') });
   }
 
   limpiaXMLData() {
@@ -829,7 +829,7 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
                 if (response.status == 'success' && response.estado == 'Vigente' && xmlNode.getAttribute('TipoDeComprobante') == "I") {
                   if (!response.encontrado) {
                     this.validator.correctoInputRow(objeto);
-                    this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: 'CFDI es correcto.' });
+                    this.primeAlerts.add({ severity: 'success', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('cfdi_is_valid') });
                     isn_data.nomi_imp_valida_xml = 'validoXml';
 
                     isn_data.nomi_imp_cfdi_comprobante.push({
@@ -915,11 +915,11 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
                     console.log(isn_data);
                   } else {
                     this.validator.errorInputRow(objeto);
-                    this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El documento CFDI ya se encuentra vinculado a otros procesos de impuestos sobre nómina' });
+                    this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_cfdi_already_linked_payroll_taxes') });
                   }
                 } else {
                   this.validator.errorInputRow(objeto);
-                  this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos para validar el CFDI en el SAT.' });
+                  this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_data_sat_cfdi_validation') });
                 }
               },
               error => {
@@ -928,14 +928,14 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
             );
           } else {
             isn_data.nomi_imp_valida_xml = 'errorXml';
-            if (!valida_cion_emisor_rfc) this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El rfc del emisor no coincide con el rfc de ' + isn_data.nomi_imp_estado_entidad + '.' });
-            if (!valida_cion_receptor_Rfc) this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El rfc del receptor no coincide con el rfc de ' + company_emp_nomina_receptor + '.' });
-            if (!valida_cion_UUID) this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos para validar el CFDI en el SAT.' });
+            if (!valida_cion_emisor_rfc) this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_issuer_rfc_mismatch', { company: isn_data.nomi_imp_estado_entidad }) });
+            if (!valida_cion_receptor_Rfc) this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_receiver_rfc_mismatch', { name: company_emp_nomina_receptor }) });
+            if (!valida_cion_UUID) this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_data_sat_cfdi_validation') });
             this.validator.errorInputRow(objeto);
           }
         } else {
           isn_data.nomi_imp_valida_xml = 'errorXml';
-          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'CFDI es inválido.' });
+          this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('cfdi_is_invalid') });
           this.validator.errorInputRow(objeto);
         }
       };
@@ -955,9 +955,9 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
       isn_data.nomi_imp_factura_pdf = this.imagenEvidenciaPdf;
     } else {
       let mensajeError = '';
-      if (doc_pdf.size > 2000000) mensajeError = 'El archivo excede el tamaño permitido (2MB)';
-      if (doc_pdf.type != 'application/pdf') mensajeError = 'El archivo Debe ser en formato pdf';
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: mensajeError });
+      if (doc_pdf.size > 2000000) mensajeError = this.translate.instant('err_file_exceeds_2mb');
+      if (doc_pdf.type != 'application/pdf') mensajeError = this.translate.instant('err_file_must_be_pdf');
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: mensajeError });
     }
   }
 

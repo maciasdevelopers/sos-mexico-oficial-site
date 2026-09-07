@@ -186,7 +186,7 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
         }
       )
     } else {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: "El centro de trabajo seleccionado no se encuentra registrado" });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_work_center_not_registered') });
     }
   }
 
@@ -287,7 +287,7 @@ export class VHCentrosTrabajoListaComponent implements OnInit {
     estab.select_for_centrotrab = event.checked == true ? true : false;
     const validacion = token_establecimiento != "" && typeof estab !== 'undefined' && this.centTrabModel.centrotrab_ubicacion != ctrab.ubicacion_token;
     if (!validacion) {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: "El establecimiento seleccionado no se encuentra registrado" });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_establishment_not_registered') });
     }
   }
 

@@ -236,7 +236,7 @@ export class VHCentrosTrabajoAltaComponent implements OnInit {
       estab.select_for_centrotrab = validacion && event.checked == true ? true : false;
       this.centTrabModel.centrotrab_ubicacion = event.checked ? estab.token_establecimiento : '';
     } else {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: "El establecimiento seleccionado no se encuentra registrado" });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_establishment_not_registered') });
       this.centTrabModel.centrotrab_ubicacion = '';
     }
   }

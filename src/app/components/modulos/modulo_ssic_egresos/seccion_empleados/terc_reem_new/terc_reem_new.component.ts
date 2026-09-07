@@ -420,7 +420,7 @@ export class TercReemRegistrarComponent implements OnInit {
     const validacion_xml = doc_xml.size <= 2000000 && doc_xml.type == 'text/xml';
     this.imagenEvidenciaXml = validacion_xml ? doc_xml : null;
     this.newFaseDOS.factura_xml_name = validacion_xml ? doc_xml.name : null;
-    validacion_xml ? this.lecturaInternaXML(objeto) : this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'CFDI es inválido.' });
+    validacion_xml ? this.lecturaInternaXML(objeto) : this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('cfdi_is_invalid') });
   }
 
   limpiaXMLData() {
@@ -467,7 +467,7 @@ export class TercReemRegistrarComponent implements OnInit {
 
     if (typeof data_prov === 'undefined') {
       this.validator.errorInputRow(objeto);
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error de vinculación de proveedor con Emisor de CFDI.' });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_supplier_cfdi_linking') });
     }
 
   }
@@ -568,7 +568,7 @@ export class TercReemRegistrarComponent implements OnInit {
                   if (response.status == 'success' && response.estado == 'Vigente' && (this.newFaseDOS.dataCFDI_comprobante_TipoComprobante == "I" || this.newFaseDOS.dataCFDI_comprobante_TipoComprobante == "E")) {
                     if (!response.encontrado) {
                       this.validator.correctoInputRow(objeto);
-                      this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: 'CFDI es correcto.' });
+                      this.primeAlerts.add({ severity: 'success', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('cfdi_is_valid') });
                       this.newFaseDOS.resultXml = 'validoXml';
 
                       this.newFaseDOS.dataCFDI_comprobante.push(
@@ -854,11 +854,11 @@ export class TercReemRegistrarComponent implements OnInit {
                       //this.abrirPaginaSAT();
                     } else {
                       this.validator.errorInputRow(objeto);
-                      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El documento CFDI ya se encuentra vinculado a otros procesos de reembolso' });
+                      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_cfdi_already_linked_reimbursements') });
                     }
                   } else {
                     this.validator.errorInputRow(objeto);
-                    this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos para validar el CFDI en el SAT.' });
+                    this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_data_sat_cfdi_validation') });
                   }
                 },
                 error => {
@@ -867,17 +867,17 @@ export class TercReemRegistrarComponent implements OnInit {
               );
             } else {
               this.newFaseDOS.resultXml = 'errorXml';
-              this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Faltan datos para validar el CFDI en el SAT.' });
+              this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_missing_data_sat_cfdi_validation') });
               this.validator.errorInputRow(objeto);
             }
           } else {
             this.newFaseDOS.resultXml = 'errorXml';
-            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'El rfc del receptor no coincide con el rfc de ' + company_emp_user_receptor + '.' });
+            this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_receiver_rfc_mismatch', { name: company_emp_user_receptor }) });
             this.validator.errorInputRow(objeto);
           }
         } else {
           this.newFaseDOS.resultXml = 'errorXml';
-          this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'CFDI es inválido.' });
+          this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('cfdi_is_invalid') });
           this.validator.errorInputRow(objeto);
         }
       };
@@ -895,9 +895,9 @@ export class TercReemRegistrarComponent implements OnInit {
     validacion_pdf ? this.validator.correctoInputRow(objeto) : this.validator.errorInputRow(objeto);
     if (!validacion_pdf) {
       let mensajeError = '';
-      if (doc_pdf.size > 2000000) mensajeError = 'El archivo excede el tamaño permitido (2MB)';
-      if (doc_pdf.type != 'application/pdf') mensajeError = 'El archivo Debe ser en formato pdf';
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: mensajeError });
+      if (doc_pdf.size > 2000000) mensajeError = this.translate.instant('err_file_exceeds_2mb');
+      if (doc_pdf.type != 'application/pdf') mensajeError = this.translate.instant('err_file_must_be_pdf');
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: mensajeError });
     }
   }
 
@@ -1005,7 +1005,7 @@ export class TercReemRegistrarComponent implements OnInit {
               console.log(response);
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
-                this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: translate_response });
+                this.primeAlerts.add({ severity: 'success', summary: this.translate.instant('sos_mexico_informa'), detail: translate_response });
                 let fpg = this.catalogoFormaPagoApi.find((row: any) => row.clave === this.newFaseDOS.reem_forma_pago);
                 this.arrayreembolsosSave.push({
                   "token_solicitud_reem": response.token_solicitud_reem,
@@ -1066,7 +1066,7 @@ export class TercReemRegistrarComponent implements OnInit {
                 this.imagenAnexosReem = [];
               }
               if (response.status == 'error') {
-                this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response });
+                this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: translate_response });
               }
             },
             error => { console.log(error); }
@@ -1112,13 +1112,13 @@ export class TercReemRegistrarComponent implements OnInit {
               console.log(response);
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
-                this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa: ', detail: translate_response });
+                this.primeAlerts.add({ severity: 'success', summary: this.translate.instant('sos_mexico_informa'), detail: translate_response });
                 this.arrayreembolsosSave.splice(posicion, 1);
                 console.log(this.arrayreembolsosSave.length);
                 this.suma_total_reem();
               }
               if (response.status == 'error') {
-                this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response });
+                this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: translate_response });
               }
             },
             error => { console.log(error); }

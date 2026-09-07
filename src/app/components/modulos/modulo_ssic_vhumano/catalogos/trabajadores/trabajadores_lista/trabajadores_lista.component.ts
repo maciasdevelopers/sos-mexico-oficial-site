@@ -571,7 +571,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
                         console.log(response.cod_postal);
                         this.modeloTrab.domicilio_colonias_por_cp = response.cod_postal["colonias"];
                       } else {
-                        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: this.translate.instant(response.message) });
+                        this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant(response.message) });
                       }
                     },
                     error => {
@@ -763,7 +763,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
             this.modeloTrab.domicilio_colonia_vinculada = response.cod_postal["colonias"].length == 1 ? response.cod_postal["colonias"][0] : "";
             response.cod_postal["colonias"].length == 1 ? this.validator.correctoInputRow(trabDomicilioColonia) : this.validator.errorSelectBrowser(trabDomicilioColonia);
           } else {
-            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: this.translate.instant(response.message) });
+            this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant(response.message) });
             if (response.message == "postal_empty") {
               this.validator.errorInputRow(trabDomicilioEstado);
               this.validator.errorInputRow(trabDomicilioMunicipio);
@@ -1361,7 +1361,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
     let c_trab = this.catalogo_centros_trabajo.find((row: any) => row.centrotrab_uuid === centrotrab_uuid);
 
     if (!trab_pers || !c_trab) {
-      this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: "No se encontró información válida del trabajador o centro de trabajo." });
+      this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_no_valid_worker_or_work_center_info') });
       return;
     }
 
@@ -1373,7 +1373,7 @@ export class VHTrabajadoresListaComponent implements OnInit {
       } else {
         c_trab.select_for_trabajador = false;
         this.modeloTrab.centro_de_trabajo = '';
-        this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: "El trabajador ya pertenece a este centro de trabajo." });
+        this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: this.translate.instant('err_worker_already_belongs_to_work_center') });
       }
     } else {
       this.modeloTrab.centro_de_trabajo = '';
