@@ -101,7 +101,7 @@ export class RegistroUsuarios {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.users.registrar_usuario_nuevo(this.new_user_paterno, this.new_user_materno, this.new_user_nombres, this.new_user_email, this.encryptor.santoEncryptCode(this.new_user_email), this.new_user_empresas_vinculadas, '', '').subscribe(
+        this.users.registrar_usuario_nuevo(this.new_user_paterno, this.new_user_materno, this.new_user_nombres, this.new_user_email, this.encryptor.santoEncryptCode(this.new_user_email), this.new_user_empresas_vinculadas ).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
