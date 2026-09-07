@@ -1,6 +1,4 @@
-<p>detalle-usuario works!</p>
-
-<div class="col-12 row" *ngFor="let info_usuario of user.desglose_info">
+<div class="col-12 row" *ngFor="let info_usuario of user_desglose_info">
   <p-tabs value="0" scrollable>
     <p-tablist>
       <p-tab value="0">solicitud de permisos</p-tab>
@@ -14,19 +12,7 @@
     </p-tablist>
     <p-tabpanels>
       <p-tabpanel value="0">
-        <div class="buscador row" style="margin-top: 10px!important">
-          <div class="content">
-            <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador"></div>
-            <div class="col-12 col-sm-6 col-md-3 col-lg-2 row_buscador">
-              <input class="datasearch" type="text"
-                [(ngModel)]="usuarios_permisos_solicitud_search" autocomplete="on"
-                placeholder="{{'bus_car' | translate}}">
-            </div>
-          </div>
-        </div>
-        <!-- [value]="info_usuario.permisos_solicitud | filter:usuarios_permisos_solicitud_search"-->
-        <p-table [value]="info_usuario.permisos_solicitud"
-          [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+        <p-table [value]="info_usuario.permisos_solicitud" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #header>
             <tr>
               <th>folio</th>
