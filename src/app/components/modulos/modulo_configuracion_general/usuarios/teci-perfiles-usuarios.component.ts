@@ -42,7 +42,7 @@ import { UsuariosService } from '../../../../servicios/serv_user.service';
     './../tec_info.css'
   ]
 })
-export class ConfigGralUsuariosComponent implements OnInit {
+export class CatalogoUsuarios implements OnInit {
   //catalogo de usuarios
   usuarios_catalogo: any = [];
   usuarios_catalogo_search: any;

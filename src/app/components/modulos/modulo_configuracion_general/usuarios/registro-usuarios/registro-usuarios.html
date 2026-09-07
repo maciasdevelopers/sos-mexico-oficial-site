@@ -1,0 +1,39 @@
+<div class="col-12 row">
+  <!-- Sección: Datos Personales -->
+  <div class="col-12 explain">
+    <h6 class="title">Datos Personales</h6>
+  </div>
+  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
+    <label for="user_paterno" class="form-label activeInput font-semibold mb-1">Apellido Paterno <span class="obligatorio">*</span></label>
+    <input type="text" id="user_paterno" name="user_paterno" placeholder="Mínimo 4 caracteres" class="w-full" (keyup)="paternoUser($event.target);"/>
+  </div>
+  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
+    <label for="user_materno" class="form-label activeInput font-semibold mb-1">Apellido Materno <span class="obligatorio">*</span></label>
+    <input type="text" id="user_materno" name="user_materno" [(ngModel)]="new_user_materno" [ngClass]="new_user_materno ? (isMaternoValid ? 'correcto' : 'error') : ''" placeholder="Mínimo 4 caracteres" class="w-full"/>
+  </div>
+  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
+    <label for="user_nombres" class="form-label activeInput font-semibold mb-1">Nombre(s) <span class="obligatorio">*</span></label>
+    <input type="text" id="user_nombres" name="user_nombres" [(ngModel)]="new_user_nombres" [ngClass]="new_user_nombres ? (isNombresValid ? 'correcto' : 'error') : ''" placeholder="Mínimo 3 caracteres" class="w-full" />
+  </div>
+  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
+    <label for="user_email" class="form-label activeInput font-semibold mb-1">{{'email' | translate}} <span class="obligatorio">*</span></label>
+    <input type="email" id="user_email" name="user_email" [(ngModel)]="new_user_email" [ngClass]="new_user_email ? (isEmailValid ? 'correcto' : 'error') : ''" placeholder="correo@ejemplo.com" style="text-transform: lowercase!important;" class="w-full" />
+  </div>
+  <p-divider />
+  <div class="col-12 explain">
+    <h6 class="title">Asignaci&oacute;n Laboral y Empresas</h6>
+  </div>
+  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
+    <label class="form-label activeInput font-semibold mb-1">{{'company_name' | translate}} <span class="obligatorio">*</span></label>
+    <p-multiselect [options]="catalogo_general_empresas" [(ngModel)]="new_user_empresas_vinculadas" optionLabel="company_name" placeholder="{{'opt_select' | translate}}" [maxSelectedLabels]="3" styleClass="w-full" [invalid]="new_user_empresas_vinculadas && new_user_empresas_vinculadas.length === 0" />
+  </div>
+  <p-divider />
+  <div class="col-12 row" style="display: flex;justify-content: end;">
+    <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!valida_registro_usuario ? 'disabled' : ''"
+      [attr.disabled]="!valida_registro_usuario ? true : null" [attr.aria-disabled]="!valida_registro_usuario ? true : null"
+      (click)="valida_registro_usuario && registraUsuario();">
+      <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+    </a>
+  </div>
+</div>
+

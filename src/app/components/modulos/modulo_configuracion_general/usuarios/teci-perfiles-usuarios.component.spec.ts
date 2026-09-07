@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ConfigGralUsuariosComponent } from './teci-perfiles-usuarios.component';
+import { CatalogoUsuarios } from './teci-perfiles-usuarios.component';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
@@ -10,12 +10,12 @@ import { UsuariosService } from '../../../../servicios/serv_user.service';
 import { of } from 'rxjs';
 
 describe('ConfigGralUsuariosComponent', () => {
-  let component: ConfigGralUsuariosComponent;
-  let fixture: ComponentFixture<ConfigGralUsuariosComponent>;
+  let component: CatalogoUsuarios;
+  let fixture: ComponentFixture<CatalogoUsuarios>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ConfigGralUsuariosComponent],
+      declarations: [CatalogoUsuarios],
       imports: [
         HttpClientTestingModule,
         TranslateModule.forRoot()
@@ -45,7 +45,7 @@ describe('ConfigGralUsuariosComponent', () => {
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ConfigGralUsuariosComponent);
+    fixture = TestBed.createComponent(CatalogoUsuarios);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

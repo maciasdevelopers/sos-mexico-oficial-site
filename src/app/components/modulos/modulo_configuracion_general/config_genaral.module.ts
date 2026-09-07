@@ -41,7 +41,7 @@ import { TableModule } from 'primeng/table';
 //import { TooltipModule } from 'ng2-tooltip-directive-ng13fix';
 import { ConfigGralEmpresasComponent } from './empresas/empresas_catalogos/empresas_catalogos.component';
 import { ConfigGralEmpresasRegistroComponent } from './empresas/empresas-registro/empresas-registro';
-import { ConfigGralUsuariosComponent } from './teci-perfiles-usuarios/teci-perfiles-usuarios.component';
+import { ConfigGralUsuariosComponent } from './usuarios/catalogo-usuarios/catalogo-usuarios';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { SelectModule } from 'primeng/select';
 import { DialogModule } from 'primeng/dialog';
@@ -52,6 +52,9 @@ import { Toast } from 'primeng/toast';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ButtonModule } from 'primeng/button';
 import { AdminGuardService } from '../../../servicios/admin-guard.service';
+//import { CatalogoUsuarios } from './usuarios/teci-perfiles-usuarios.component';
+import { DetalleUsuario } from './usuarios/detalle-usuario/detalle-usuario';
+import { RegistroUsuarios } from './usuarios/registro-usuarios/registro-usuarios';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -65,6 +68,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     ConfigGralEmpresasComponent,
     ConfigGralUsuariosComponent,
     ConfigGralEmpresasRegistroComponent,
+    //CatalogoUsuarios,
+    DetalleUsuario,
+    RegistroUsuarios,
   ],
   imports: [
     //BrowserModule,
