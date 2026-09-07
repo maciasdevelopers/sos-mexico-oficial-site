@@ -5,6 +5,8 @@ import { ValidatorServService } from '../../../../../servicios/validator-serv.se
 import { EmpresasServService } from '../../../../../servicios/ssic/empresas-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { UsuariosService } from '../../../../../servicios/serv_user.service';
+import Swal from 'sweetalert2';
+import emailjs from '@emailjs/browser';
 
 @Component({
   selector: 'config_gral_usuario_registro',
@@ -49,7 +51,7 @@ export class RegistroUsuarios {
 
   paternoUser(event:any) {
     //return this.new_user_paterno != '' && this.validator.strFilter(this.new_user_paterno) && this.new_user_paterno.length >= 4;
-    let validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    let validacion = event.value != '' && this.validator.strFilter(event.value) && event.value.length >= 4;
     this.new_user_paterno = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
@@ -81,34 +83,125 @@ export class RegistroUsuarios {
 
   get valida_registro_usuario(): Boolean {
     let paterno = this.new_user_paterno != '' && this.validator.filtroAlfaNumerico(this.new_user_paterno) && this.new_user_paterno.length >= 4;
-    paternoUser(event:any) {
-      //return this.new_user_paterno != '' && this.validator.strFilter(this.new_user_paterno) && this.new_user_paterno.length >= 4;
-      this.new_user_paterno = validacion ? event.value : '';
-      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    }
-  
-    maternoUser(event:any) {
-      //return this.new_user_materno != '' && this.validator.strFilter(this.new_user_materno) && this.new_user_materno.length >= 4;
-      let validacion = event.value != '' && this.validator.strFilter(event.value) && event.value.length >= 4;
-      this.new_user_materno = validacion ? event.value : '';
-      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    }
-  
-    nombresUser(event:any) {
-      //return this.new_user_nombres != '' && this.validator.strFilter(this.new_user_nombres) && this.new_user_nombres.length >= 3;
-      let validacion = event.value != '' && this.validator.strFilter(event.value) && event.value.length >= 3;
-      this.new_user_nombres = validacion ? event.value : '';
-      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    }
-  
-    mailUser(event:any) {
-      //return this.new_user_email != '' && this.validator.filtroCorreo(this.new_user_email) == true;
-      let validacion = event.value != '' && this.validator.filtroCorreo(event.value);
-      this.new_user_email = validacion ? event.value : '';
-      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    }
+    let materno = this.new_user_materno != '' && this.validator.strFilter(this.new_user_materno) && this.new_user_materno.length >= 4;
+    let nombres = this.new_user_nombres != '' && this.validator.strFilter(this.new_user_nombres) && this.new_user_nombres.length >= 3;
+    let email = this.new_user_email != '' && this.validator.filtroCorreo(this.new_user_email) == true;
+    return paterno && materno && nombres && email && this.isEmpresasValid;
+  }
 
-    return this.isPaternoValid && this.isMaternoValid && this.isNombresValid && this.isEmailValid && this.isEmpresasValid;
+  registraUsuario() {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.users.registrar_usuario_nuevo(this.new_user_paterno, this.new_user_materno, this.new_user_nombres, this.new_user_email, this.encryptor.santoEncryptCode(this.new_user_email), this.new_user_empresas_vinculadas, '', '').subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              setTimeout(function () {
+                Swal.fire({
+                  position: "center",
+                  icon: "success",
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+              console.log(response.token_user_new);
+              //this.listando_catalogo_de_usuarios();
+              var token_user_new = response.token_user_new;
+              var possible_letter = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
+              var possible_char = '.,#$%&/()=';
+              var stringDataCode = token_user_new + this.new_user_paterno + this.new_user_materno + this.new_user_nombres + this.new_user_email + "code_access";
+              var primerDataCode = this.encryptor.santoEncryptCode(stringDataCode).substring(0, 7);
+              for (let a = 0; a < 1; a++) {
+                primerDataCode = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataCode;
+              }
+              var segundaDataCode = this.encryptor.santoEncryptCode(primerDataCode);
+
+              var stringDataPass = token_user_new + Math.random() + this.new_user_paterno + this.new_user_email + this.new_user_nombres + "password" + this.new_user_materno;
+              var primerDataPass = this.encryptor.santoEncryptPass(stringDataPass).substring(0, 8);
+              for (let i = 0; i < 2; i++) {
+                primerDataPass = primerDataPass + possible_char.charAt(Math.floor(Math.random() * possible_char.length));
+              }
+              for (let j = 0; j < 1; j++) {
+                primerDataPass = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataPass;
+              }
+              var segundaDataPass = this.encryptor.santoEncryptPass(primerDataPass);
+
+              console.log(primerDataCode);
+              console.log(primerDataPass);
+              this.users.generaPassCodeUser(segundaDataCode, segundaDataPass, token_user_new).subscribe(
+                response => {
+                  if (response.status == 'success') {
+                    var contenidoHtml = '<html><head><title>titulo de la página</title></head>' +
+                      '<body><div style="background-color: #d3d3d3;display:flex;justify-content:center">' +
+                      '<h4 style="width: 100%;font-size: 35px;font-weight: bold;"></h4>' +
+                      '<h6 style="width: 100%;font-weight: 600;"></h6><br>' +
+                      '<p style="width: 100%;margin: 0;padding: 20px;"></p>' +
+                      '<p style="width: 100%;margin: 0;padding-left: 20px;">Código de acceso: <strong>' + primerDataCode + '</strong></p>' +
+                      '<p style="width: 100%;margin: 0;padding-left: 20px;">Contraseña: <strong>' + primerDataPass + '</strong></p>' +
+                      '</div></body></html>';
+                    const parametros = {
+                      from_name: 'SOPORTE SOS',
+                      from_email: 'soporte@sos-mexico.com.mx',
+                      to_name: this.new_user_paterno + ' ' + this.new_user_materno + ' ' + this.new_user_nombres + ' <' + this.new_user_email + '>',
+                      to_email: this.new_user_email,
+                      access_code: primerDataCode,
+                      pass_code: primerDataPass,
+                      link: 'https://sos-mexico.com.mx/clientes'
+                    };
+
+                    //emailjs.send(user['email'],contenidoHtml,parametros,'')
+                    emailjs.send('service_dejznyj', 'template_v1nh0fl', parametros, 'H1Nl6vkZbsBm1MtNF')
+                      .then((response) => {
+                        console.log("success", response.status, response.text);
+                        Swal.fire({
+                          position: 'center',
+                          icon: 'success',
+                          title: response.text,
+                          showConfirmButton: false,
+                          timer: 3000
+                        });
+                        setTimeout(function () {
+                          window.location.reload();
+                        }, 3000);
+                      }, (err) => {
+                        console.log("falla", err);
+                        Swal.fire({
+                          position: 'top-end',
+                          icon: 'warning',
+                          title: "falla " + err,
+                          showConfirmButton: false,
+                          timer: 3000
+                        })
+                      });
+
+                  }
+                }, error => { console.log(error); }
+              );
+              //window.location.reload();
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position: "top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          }, error => { console.log(error); }
+        );
+      }
+    });
   }
 }
  
