@@ -126,6 +126,7 @@ export class RegistroUsuarios {
       showCancelButton: true,
       cancelButtonColor: '#D32F2F',
       cancelButtonText: this.translate.instant("swal_cancel"),
+      
     }).then((result) => {
       if (result.isConfirmed) {
         this.users.registrar_usuario_nuevo(this.new_user_nombre_completo, this.new_user_email, this.encryptor.santoEncryptCode(this.new_user_email),this.new_user_jerarquia, this.new_user_empresas_vinculadas).subscribe(
