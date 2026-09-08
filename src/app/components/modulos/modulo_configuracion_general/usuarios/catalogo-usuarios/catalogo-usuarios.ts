@@ -37,8 +37,8 @@ import emailjs from '@emailjs/browser';
     '../../../../../styles/colores.css',
     '../../../../../styles/switches.css',
     '../../../../../styles/explain.css',
+    '../../tec_info.css',
     './catalogo-usuarios.css',
-    '../../tec_info.css'
   ]
 })
 export class ConfigGralUsuariosComponent implements OnInit{

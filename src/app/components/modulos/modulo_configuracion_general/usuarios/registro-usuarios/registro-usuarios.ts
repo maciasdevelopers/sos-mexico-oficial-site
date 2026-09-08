@@ -12,8 +12,7 @@ import emailjs from '@emailjs/browser';
   selector: 'config_gral_usuario_registro',
   standalone: false,
   templateUrl: './registro-usuarios.html',
-  
-    styleUrls: [
+  styleUrls: [
     '../../../../../styles/explain.css',
     '../../../../../styles/input_group.css',
     '../../../../../styles/file_input.css',
@@ -38,8 +37,8 @@ import emailjs from '@emailjs/browser';
     '../../../../../styles/colores.css',
     '../../../../../styles/switches.css',
     '../../../../../styles/explain.css',
+    '../../tec_info.css',
     './registro-usuarios.css',
-    '../../tec_info.css'
   ]
 })
 export class RegistroUsuarios {
@@ -129,7 +128,7 @@ export class RegistroUsuarios {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.users.registrar_usuario_nuevo(this.new_user_paterno, this.new_user_materno, this.new_user_nombres, this.new_user_email, this.encryptor.santoEncryptCode(this.new_user_email), this.new_user_empresas_vinculadas ).subscribe(
+        this.users.registrar_usuario_nuevo(this.new_user_paterno, this.new_user_materno, this.new_user_nombres, this.new_user_email, this.encryptor.santoEncryptCode(this.new_user_email), this.new_user_empresas_vinculadas).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {

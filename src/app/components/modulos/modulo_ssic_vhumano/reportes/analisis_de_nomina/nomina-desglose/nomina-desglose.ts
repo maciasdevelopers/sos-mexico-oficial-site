@@ -402,7 +402,7 @@ export class NominaDesglose implements OnInit{
           "Confirmacion": xmlNode.getAttribute('Confirmacion') || '---',
           "TipoDeComprobante": xmlNode.getAttribute('TipoDeComprobante') || '---',
           "MetodoDePago": xmlNode.getAttribute('MetodoPago') || '---',
-          "LugarDeExpedición": xmlNode.getAttribute('LugarExpedicion') || '---',
+          "LugarDeExpedicion": xmlNode.getAttribute('LugarExpedicion') || '---',
           "NoDeCertificado": xmlNode.getAttribute('NoCertificado') || '---',
           "Sello": xmlNode.getAttribute('Sello') || '---',
           "Certificado": xmlNode.getAttribute('Certificado') || '---',
