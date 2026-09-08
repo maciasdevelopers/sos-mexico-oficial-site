@@ -84,15 +84,11 @@ export class UsuariosService {
     );
   }
 
-  //credenciales de acceso
+  //credenciales de acceso SOS
   generaPassCodeUser(access_code:any,password_code:any,usuario_token:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"access_code":access_code,"password_code":password_code,"usuario_token":usuario_token});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'genera_credenciales_acceso_usuario',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"access_code":access_code,"password_code":password_code,"usuario_token":usuario_token};
+    return this.httpcliente.post(this.url+'genera_credenciales_acceso_usuario',data)
+    .pipe(catchError(this.handlerError));
   }
 
   revocaPassCodeUser(usuario_token:any): Observable<any>{
