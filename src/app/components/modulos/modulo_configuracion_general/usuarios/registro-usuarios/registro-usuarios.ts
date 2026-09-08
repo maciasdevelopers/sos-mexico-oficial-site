@@ -83,9 +83,7 @@ export class RegistroUsuarios {
     );
   }
 
-
-
-  nombresUser(event:any) {
+  nombreCompletoUser(event:any) {
     //return this.new_user_nombres != '' && this.validator.strFilter(this.new_user_nombres) && this.new_user_nombres.length >= 3;
     let validacion = event.value != '' && this.validator.strFilter(event.value) && event.value.length >= 3;
     this.new_user_nombre_completo = validacion ? event.value : '';
@@ -99,14 +97,23 @@ export class RegistroUsuarios {
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
+  jerarquiaUser(valor:string){
+    var user_jerarquia = document.getElementById("user_jerarquia");
+    let option = this.jerarquias_usuario.find((row:any) => row.valor === valor);
+    const validacion = valor != '' && this.validator.filtroAlfaNumerico(valor) && typeof option !== 'undefined';
+    this.new_user_jerarquia = validacion ? option.valor : '';
+    validacion ? this.validator.correctoSelectBrowser(user_jerarquia) : this.validator.errorSelectBrowser(user_jerarquia);
+  }
+
   get isEmpresasValid(): boolean {
     return this.new_user_empresas_vinculadas && this.new_user_empresas_vinculadas.length > 0;
   }
 
   get valida_registro_usuario(): Boolean {
     let nombres = this.new_user_nombre_completo != '' && this.validator.strFilter(this.new_user_nombre_completo) && this.new_user_nombre_completo.length >= 3;
-    let email = this.new_user_email != '' && this.validator.filtroCorreo(this.new_user_email) == true;
-    return nombres && email && this.isEmpresasValid;
+    let email = this.new_user_email != '' && this.validator.filtroCorreo(this.new_user_email);
+    let jerar = this.new_user_jerarquia != '' && this.validator.filtroAlfaNumerico(this.new_user_jerarquia);
+    return nombres && email && jerar && this.isEmpresasValid;
   }
 
   registraUsuario() {
@@ -121,7 +128,7 @@ export class RegistroUsuarios {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.users.registrar_usuario_nuevo(this.new_user_nombre_completo, this.new_user_email, this.encryptor.santoEncryptCode(this.new_user_email), this.new_user_empresas_vinculadas).subscribe(
+        this.users.registrar_usuario_nuevo(this.new_user_nombre_completo, this.new_user_email, this.encryptor.santoEncryptCode(this.new_user_email),this.new_user_jerarquia, this.new_user_empresas_vinculadas).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {

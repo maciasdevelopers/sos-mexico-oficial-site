@@ -5,12 +5,27 @@
   </div>
   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
     <label for="user_paterno" class="form-label activeInput font-semibold mb-1">Nombre Completo <span class="obligatorio">*</span></label>
-    <input type="text" id="user_paterno" name="user_paterno" placeholder="Mínimo 4 caracteres" class="w-full" (keyup)="paternoUser($event.target);"/>
+    <input type="text" id="user_paterno" name="user_paterno" placeholder="Mínimo 4 caracteres" class="w-full" (keyup)="nombreCompletoUser($event.target);"/>
   </div>
   
   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
     <label for="user_email" class="form-label activeInput font-semibold mb-1">{{'email' | translate}} <span class="obligatorio">*</span></label>
     <input type="email" id="user_email" name="user_email" placeholder="correo@ejemplo.com" style="text-transform: lowercase!important;" class="w-full" (keyup)="mailUser($event.target);"/>
+  </div>
+  <p-divider />
+  <div class="col-12 input-group">
+    <label for="user_jerarquia" class="activeInput">Jerarqu&uacute;a de usuario</label>
+    <p-select [options]="jerarquias_usuario" id="user_jerarquia" name="user_jerarquia" optionLabel="clave" [filter]="true" filter="clave" optionValue="valor" appendTo="body"
+    [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="jerarquiaUser($event.value);">
+    <ng-template #selectedJerar let-selected_jerar>
+      <div class="flex items-center gap-2">
+        <div>{{selected_jerar.clave}}</div>
+      </div>
+    </ng-template>
+    <ng-template let-jer #item>
+      <div class="flex items-center gap-2"><div>{{jer.clave}}</div></div>
+    </ng-template>
+    </p-select>
   </div>
   <p-divider />
   <div class="col-12 explain">
