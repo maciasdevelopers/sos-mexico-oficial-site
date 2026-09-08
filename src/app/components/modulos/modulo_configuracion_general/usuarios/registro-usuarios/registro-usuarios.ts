@@ -12,7 +12,34 @@ import emailjs from '@emailjs/browser';
   selector: 'config_gral_usuario_registro',
   standalone: false,
   templateUrl: './registro-usuarios.html',
-  styleUrl: './registro-usuarios.css'
+  styleUrls: [
+    '../../../../../styles/explain.css',
+    '../../../../../styles/input_group.css',
+    '../../../../../styles/file_input.css',
+    '../../../../../styles/loading.css',
+    '../../../../../styles/navegador.css',
+    '../../../../../styles/listas_ps.css',
+    '../../../../../styles/datatable.css',
+    '../../../../../styles/dropdown.css',
+    '../../../../../styles/tabs.css',
+    '../../../../../styles/buttons.css',
+    '../../../../../styles/modals.css',
+    '../../../../../styles/cabecera.css',
+    '../../../../../styles/cards.css',
+    '../../../../../styles/clientes.css',
+    '../../../../../styles/collapsible.css',
+    '../../../../../styles/row.css',
+    '../../../../../styles/encabezados.css',
+    '../../../../../styles/buscador.css',
+    '../../../../../styles/radioButtons.css',
+    '../../../../../styles/paginador.css',
+    '../../../../../styles/landing.css',
+    '../../../../../styles/colores.css',
+    '../../../../../styles/switches.css',
+    '../../../../../styles/explain.css',
+    '../../tec_info.css',
+    './registro-usuarios.css',
+  ]
 })
 export class RegistroUsuarios {
   catalogo_general_empresas: any = [];
@@ -101,7 +128,7 @@ export class RegistroUsuarios {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.users.registrar_usuario_nuevo(this.new_user_paterno, this.new_user_materno, this.new_user_nombres, this.new_user_email, this.encryptor.santoEncryptCode(this.new_user_email), this.new_user_empresas_vinculadas ).subscribe(
+        this.users.registrar_usuario_nuevo(this.new_user_paterno, this.new_user_materno, this.new_user_nombres, this.new_user_email, this.encryptor.santoEncryptCode(this.new_user_email), this.new_user_empresas_vinculadas).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
