@@ -49,6 +49,14 @@ export class RegistroUsuarios {
   public new_user_email: string = "";
   public new_user_empresas_vinculadas: any = [];
 
+  public jerarquias_usuario: any = [
+    { clave: 'Usuario Single (Operador)', valor: 'SGL1' },
+    { clave: 'Usuario Senior (Supervisor) que puede hacer validaciones más fuertes', valor: 'SNR2' },
+    { clave: 'Usuario Master (Administrador) usuario administrador de las empresas vinculadas al usuario onwer', valor: 'MADM' },
+    { clave: 'Usuario Owner (Dueño de empresa)', valor: 'ONWR' },
+    { clave: 'Usuario RootAdmin (Administrador general de todo el sistema)', valor: 'RADM' }
+  ];
+
   constructor(
     private trab_serv: EmpleadosService,
     private encryptor: ServEncryptService,
