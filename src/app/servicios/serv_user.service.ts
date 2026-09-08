@@ -49,7 +49,12 @@ export class UsuariosService {
     this.url = global.urlApi;
   }
 
-  registrar_usuario_nuevo(user_paterno:any,user_materno:any,user_nombres:any,user_email:any,user_email_encrypt:any,user_empresas:any): Observable<any>{
+  registrar_usuario_nuevo(
+    user_nombre_completo:string,
+    user_nickname:string,
+    user_email:string,
+    user_jerarquia:string,
+    user_empresas:any): Observable<any>{
     let data = {"user_paterno":user_paterno,"user_materno":user_materno,"user_nombres":user_nombres,"user_email":user_email,"user_email_encrypt":user_email_encrypt,"user_empresas":user_empresas};
     return this.httpcliente.post(this.url+'registrar_usuario_nuevo',data)
     .pipe(catchError(this.handlerError));
