@@ -38,7 +38,7 @@ class MAIN_UsuarioController extends Controller{
 			$dataMensaje = array(
 				'status' => 'error',
 				'code' => 200,
-				'message' => 'El rango de fechas es inválido',
+				'message' => 'El rango de fechas es inválido'.$validate->errors(),
 				'errors' => $validate->errors()
 			);
     } else {

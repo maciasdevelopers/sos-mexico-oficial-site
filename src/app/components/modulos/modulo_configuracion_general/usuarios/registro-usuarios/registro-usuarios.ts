@@ -146,14 +146,14 @@ export class RegistroUsuarios {
               var token_user_new = response.token_user_new;
               var possible_letter = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
               var possible_char = '.,#$%&/()=';
-              var stringDataCode = token_user_new + this.new_user_paterno + this.new_user_materno + this.new_user_nombres + this.new_user_email + "code_access";
+              var stringDataCode = token_user_new + this.new_user_nombre_completo + this.new_user_email + "code_access";
               var primerDataCode = this.encryptor.santoEncryptCode(stringDataCode).substring(0, 7);
               for (let a = 0; a < 1; a++) {
                 primerDataCode = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataCode;
               }
               var segundaDataCode = this.encryptor.santoEncryptCode(primerDataCode);
 
-              var stringDataPass = token_user_new + Math.random() + this.new_user_paterno + this.new_user_email + this.new_user_nombres + "password" + this.new_user_materno;
+              var stringDataPass = token_user_new + Math.random() + this.new_user_nombre_completo + this.new_user_email + "password" + this.new_user_jerarquia;
               var primerDataPass = this.encryptor.santoEncryptPass(stringDataPass).substring(0, 8);
               for (let i = 0; i < 2; i++) {
                 primerDataPass = primerDataPass + possible_char.charAt(Math.floor(Math.random() * possible_char.length));
@@ -179,7 +179,7 @@ export class RegistroUsuarios {
                     const parametros = {
                       from_name: 'SOPORTE SOS',
                       from_email: 'soporte@sos-mexico.com.mx',
-                      to_name: this.new_user_paterno + ' ' + this.new_user_materno + ' ' + this.new_user_nombres + ' <' + this.new_user_email + '>',
+                      to_name: this.new_user_nombre_completo + ' <' + this.new_user_email + '>',
                       to_email: this.new_user_email,
                       access_code: primerDataCode,
                       pass_code: primerDataPass,

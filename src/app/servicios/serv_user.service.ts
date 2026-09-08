@@ -54,8 +54,16 @@ export class UsuariosService {
     user_nickname:string,
     user_email:string,
     user_jerarquia:string,
-    user_empresas:any): Observable<any>{
-    let data = {"user_paterno":user_paterno,"user_materno":user_materno,"user_nombres":user_nombres,"user_email":user_email,"user_email_encrypt":user_email_encrypt,"user_empresas":user_empresas};
+    user_empresas:any
+  ): Observable<any>{
+    let data = {
+      "user_nombre_completo":user_nombre_completo,
+      "user_nickname":user_nickname,
+      "user_email":user_email,
+      "user_jerarquia":user_jerarquia,
+      "user_empresas":user_empresas
+    };
+    console.log(data);
     return this.httpcliente.post(this.url+'registrar_usuario_nuevo',data)
     .pipe(catchError(this.handlerError));
   }
