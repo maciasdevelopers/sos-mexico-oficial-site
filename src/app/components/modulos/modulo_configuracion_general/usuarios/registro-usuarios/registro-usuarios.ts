@@ -43,11 +43,18 @@ import emailjs from '@emailjs/browser';
 })
 export class RegistroUsuarios {
   catalogo_general_empresas: any = [];
-  public new_user_paterno: string = "";
-  public new_user_materno: string = "";
-  public new_user_nombres: string = "";
+  public new_user_nombre_completo: string = "";
+  public new_user_jerarquia:string="";
   public new_user_email: string = "";
   public new_user_empresas_vinculadas: any = [];
+
+  public jerarquias_usuario: any = [
+    { clave: 'Usuario Single (Operador)', valor: 'SGL1' },
+    { clave: 'Usuario Senior (Supervisor) que puede hacer validaciones más fuertes', valor: 'SNR2' },
+    { clave: 'Usuario Master (Administrador) usuario administrador de las empresas vinculadas al usuario onwer', valor: 'MADM' },
+    { clave: 'Usuario Owner (Dueño de empresa)', valor: 'ONWR' },
+    { clave: 'Usuario RootAdmin (Administrador general de todo el sistema)', valor: 'RADM' }
+  ];
 
   constructor(
     private trab_serv: EmpleadosService,
@@ -76,24 +83,12 @@ export class RegistroUsuarios {
     );
   }
 
-  paternoUser(event:any) {
-    //return this.new_user_paterno != '' && this.validator.strFilter(this.new_user_paterno) && this.new_user_paterno.length >= 4;
-    let validacion = event.value != '' && this.validator.strFilter(event.value) && event.value.length >= 4;
-    this.new_user_paterno = validacion ? event.value : '';
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-  }
 
-  maternoUser(event:any) {
-    //return this.new_user_materno != '' && this.validator.strFilter(this.new_user_materno) && this.new_user_materno.length >= 4;
-    let validacion = event.value != '' && this.validator.strFilter(event.value) && event.value.length >= 4;
-    this.new_user_materno = validacion ? event.value : '';
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-  }
 
   nombresUser(event:any) {
     //return this.new_user_nombres != '' && this.validator.strFilter(this.new_user_nombres) && this.new_user_nombres.length >= 3;
     let validacion = event.value != '' && this.validator.strFilter(event.value) && event.value.length >= 3;
-    this.new_user_nombres = validacion ? event.value : '';
+    this.new_user_nombre_completo = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -109,11 +104,9 @@ export class RegistroUsuarios {
   }
 
   get valida_registro_usuario(): Boolean {
-    let paterno = this.new_user_paterno != '' && this.validator.filtroAlfaNumerico(this.new_user_paterno) && this.new_user_paterno.length >= 4;
-    let materno = this.new_user_materno != '' && this.validator.strFilter(this.new_user_materno) && this.new_user_materno.length >= 4;
-    let nombres = this.new_user_nombres != '' && this.validator.strFilter(this.new_user_nombres) && this.new_user_nombres.length >= 3;
+    let nombres = this.new_user_nombre_completo != '' && this.validator.strFilter(this.new_user_nombre_completo) && this.new_user_nombre_completo.length >= 3;
     let email = this.new_user_email != '' && this.validator.filtroCorreo(this.new_user_email) == true;
-    return paterno && materno && nombres && email && this.isEmpresasValid;
+    return nombres && email && this.isEmpresasValid;
   }
 
   registraUsuario() {
@@ -128,7 +121,7 @@ export class RegistroUsuarios {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.users.registrar_usuario_nuevo(this.new_user_paterno, this.new_user_materno, this.new_user_nombres, this.new_user_email, this.encryptor.santoEncryptCode(this.new_user_email), this.new_user_empresas_vinculadas).subscribe(
+        this.users.registrar_usuario_nuevo(this.new_user_nombre_completo, this.new_user_email, this.encryptor.santoEncryptCode(this.new_user_email), this.new_user_empresas_vinculadas).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
