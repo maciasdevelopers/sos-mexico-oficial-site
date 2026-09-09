@@ -58,11 +58,11 @@ export class RegistroUsuarios {
   ];
 
   public user_permiso_crear:boolean = false;
-//editar
-//consultar
-//cancelar
-//eliminar
-//ver_documentos
+  public user_permiso_editar:boolean = false;
+  public user_permiso_consultar:boolean = false;
+  public user_permiso_cancelar:boolean = false;
+  public user_permiso_eliminar:boolean = false;
+  public user_permiso_ver_documentos:boolean = false;
 
   constructor(
     private trab_serv: EmpleadosService,
