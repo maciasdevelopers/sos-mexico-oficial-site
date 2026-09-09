@@ -14,22 +14,9 @@
   </div>
   <p-divider />
   <div class="col-12 explain">
-    <h6 class="title">Jerarqu&uacute;a de usuario</h6>
+    <h6 class="title">Jerarqu&iacute;a de usuario</h6>
   </div>
   <div class="col-12">
-    <label for="user_jerarquia" class="activeInput"></label>
-    <p-select [options]="jerarquias_usuario" id="user_jerarquia" name="user_jerarquia" optionLabel="clave" [filter]="true" filter="clave" optionValue="valor" appendTo="body"
-    [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="jerarquiaUser($event.value);">
-    <ng-template #selectedJerar let-selected_jerar>
-      <div class="flex items-center gap-2">
-        <div>{{selected_jerar.clave}}</div>
-      </div>
-    </ng-template>
-    <ng-template let-jer #item>
-      <div class="flex items-center gap-2"><div>{{jer.clave}}</div></div>
-    </ng-template>
-    </p-select>
-    
     <p-table #user_levels id="pagos_done_lista_general" [value]="jerarquias_usuario" [globalFilterFields]="['title','descripcion']" showGridlines [resizableColumns]="true" [paginator]="true"
       [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
       <ng-template #caption>
@@ -42,20 +29,20 @@
       </ng-template>
       <ng-template #header>
         <tr>
-          <th class="ultimo"></th>
           <th pResizableColumn pSortableColumn="title">folio&nbsp;<p-sortIcon field="title" /></th>
           <th pResizableColumn pSortableColumn="descripcion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="descripcion" /></th>
+          <th class="ultimo"></th>
         </tr>
       </ng-template>
-      <ng-template #body let-payDone let-i="rowIndex">
+      <ng-template #body let-level let-i="rowIndex">
         <tr>
-          <td class="ultimo">
-            <a class="btn text-bg-success rounded-3"><!-- (click)="pagos_realizados_desglose(payDone.token_pagos);"-->
-              <i class="fa-solid fa-file-invoice-dollar"></i>
-            </a>
+          <td>{{level.title}}</td>
+          <td>{{level.descripcion}}</td>
+          <td>
+            <div class="form-check radio_check">
+              <input class="form-check-input" type="radio" name="buyProrratea" [checked]="level.selected" (click)="jerarquiaUser(level);">
+            </div>
           </td>
-          <td>{{payDone.title}}</td>
-          <td>{{payDone.descripcion}}</td>
         </tr>
       </ng-template>
       <ng-template pTemplate="emptymessage">
@@ -71,6 +58,21 @@
     </p-table>
 
   </div>
+  <p-divider />
+  <div class="col-12 explain" style="margin-bottom: 10px!important;">
+    <h6 class="title">Permisos de usuario</h6>
+  </div>
+  <div class="col-12 row" style="padding:0!important;">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin-right: 0!important;">
+      <h6 class="title">Registro de informaci&oacute;n</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'No' | translate}}</label>
+      <input class="form-check-input" type="checkbox" (click)="establecerPermisoCrear($event.target);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'Yes' | translate}}</label>
+    </div>
+  </div>
+  
   <p-divider />
   <div class="col-12 explain">
     <h6 class="title">Asignaci&oacute;n Laboral y Empresas</h6>

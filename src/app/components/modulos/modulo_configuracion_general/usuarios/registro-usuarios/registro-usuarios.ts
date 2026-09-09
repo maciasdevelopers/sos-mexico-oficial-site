@@ -49,12 +49,12 @@ export class RegistroUsuarios {
   public new_user_empresas_vinculadas: any = [];
 
   public jerarquias_usuario: any = [
-    { code: 'SGL1', title: 'Usuario Single', descripcion:'Puede crear registros nuevos y editar solo borradores propios. No puede autorizar, cancelar ni cerrar periodos.'},
-    { code: 'SNR2', title: 'Usuario Senior', descripcion:'Puede autorizar registros de usuarios SGL1, aprobar solicitudes de cancelación y ejecutar cierres operativos parciales.'},
-    { code: 'MADM', title: 'Usuario Master', descripcion:'Puede ejecutar cancelaciones definitivas de CFDI, reabrir/cerrar periodos contables, hacer ajustes de auditoría y timbrar nóminas.'},
-    { code: 'CODM', title: 'Usuario Counter', descripcion:'Puede ejecutar cancelaciones definitivas de CFDI, reabrir/cerrar periodos contables, hacer ajustes de auditoría y timbrar nóminas.'},
-    { code: 'ONWR', title: 'Usuario Owner', descripcion:'Puede alternar entre empresas vinculadas y asignar qué usuarios colaboran en cada una.'},
-    { code: 'RADM', title: 'Usuario RootAdmin', descripcion:'Administra altas/bajas de empresas en la plataforma y mantenimientos globales.'}
+    { code: 'SGL1', title: 'Usuario Single', descripcion:'Puede crear registros nuevos y editar solo borradores propios. No puede autorizar, cancelar ni cerrar periodos.',selected: false},
+    { code: 'SNR2', title: 'Usuario Senior', descripcion:'Puede autorizar registros de usuarios SGL1, aprobar solicitudes de cancelación y ejecutar cierres operativos parciales.',selected: false},
+    { code: 'MADM', title: 'Usuario Master', descripcion:'Puede ejecutar cancelaciones definitivas de CFDI, reabrir/cerrar periodos contables, hacer ajustes de auditoría y timbrar nóminas.',selected: false},
+    { code: 'CODM', title: 'Usuario Counter', descripcion:'Puede ejecutar cancelaciones definitivas de CFDI, reabrir/cerrar periodos contables, hacer ajustes de auditoría y timbrar nóminas.',selected: false},
+    { code: 'ONWR', title: 'Usuario Owner', descripcion:'Puede alternar entre empresas vinculadas y asignar qué usuarios colaboran en cada una.',selected: false},
+    { code: 'RADM', title: 'Usuario RootAdmin', descripcion:'Administra altas/bajas de empresas en la plataforma y mantenimientos globales.',selected: false}
   ];
 
   public user_permiso_crear:boolean = false;
@@ -105,12 +105,17 @@ export class RegistroUsuarios {
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  jerarquiaUser(valor:string){
+  jerarquiaUser(level:any){
     var user_jerarquia = document.getElementById("user_jerarquia");
-    let option = this.jerarquias_usuario.find((row:any) => row.valor === valor);
-    const validacion = valor != '' && this.validator.filtroAlfaNumerico(valor) && typeof option !== 'undefined';
-    this.new_user_jerarquia = validacion ? option.valor : '';
+    const validacion = level.code != '' && this.validator.filtroAlfaNumerico(level.code) && typeof level.code !== 'undefined';
+    this.new_user_jerarquia = validacion ? level.code : '';
+    level.selected = validacion ? true : false;
     validacion ? this.validator.correctoSelectBrowser(user_jerarquia) : this.validator.errorSelectBrowser(user_jerarquia);
+  }
+
+  establecerPermisoCrear(event: any) {
+    console.log(event.checked);
+    this.user_permiso_crear = event.checked == true ? true : false;
   }
 
   get isEmpresasValid(): boolean {
