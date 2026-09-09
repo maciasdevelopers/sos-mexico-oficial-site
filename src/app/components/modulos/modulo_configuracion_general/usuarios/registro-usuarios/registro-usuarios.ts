@@ -116,6 +116,54 @@ export class RegistroUsuarios {
     return nombres && email && jerar && this.isEmpresasValid;
   }
 
+  private generarCodigoAccesoSeguro(length: number = 8): string {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const array = new Uint32Array(length);
+    crypto.getRandomValues(array);
+    let result = '';
+    for (let i = 0; i < length; i++) {
+      result += chars.charAt(array[i] % chars.length);
+    }
+    return result;
+  }
+
+  private generarPasswordSegura(length: number = 10): string {
+    const uppers = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    const lowers = 'abcdefghijkmnopqrstuvwxyz';
+    const numbers = '23456789';
+    const symbols = '.,#$%&/()=';
+
+    const getRandomChar = (charset: string) => {
+      const array = new Uint32Array(1);
+      crypto.getRandomValues(array);
+      return charset.charAt(array[0] % charset.length);
+    };
+
+    const passChars = [
+      getRandomChar(uppers),
+      getRandomChar(lowers),
+      getRandomChar(numbers),
+      getRandomChar(symbols),
+    ];
+
+    const allChars = uppers + lowers + numbers + symbols;
+    const remainingLength = Math.max(length - passChars.length, 0);
+    const array = new Uint32Array(remainingLength);
+    crypto.getRandomValues(array);
+    for (let i = 0; i < remainingLength; i++) {
+      passChars.push(allChars.charAt(array[i] % allChars.length));
+    }
+
+    for (let i = passChars.length - 1; i > 0; i--) {
+      const rand = new Uint32Array(1);
+      crypto.getRandomValues(rand);
+      const j = rand[0] % (i + 1);
+      [passChars[i], passChars[j]] = [passChars[j], passChars[i]];
+    }
+
+    return passChars.join('');
+  }
+
   registraUsuario() {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
@@ -128,54 +176,36 @@ export class RegistroUsuarios {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.users.registrar_usuario_nuevo(this.new_user_nombre_completo, this.new_user_email, this.encryptor.santoEncryptCode(this.new_user_email),this.new_user_jerarquia, this.new_user_empresas_vinculadas).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == "success") {
-              setTimeout(function () {
-                Swal.fire({
-                  position: "center",
-                  icon: "success",
-                  title: translate_response,
-                  showConfirmButton: false,
-                  timer: 3000
-                })
-              }, 1000);
-              console.log(response.token_user_new);
-              //this.listando_catalogo_de_usuarios();
-              var token_user_new = response.token_user_new;
-              var possible_letter = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
-              var possible_char = '.,#$%&/()=';
-              var stringDataCode = token_user_new + this.new_user_nombre_completo + this.new_user_email + "code_access";
-              var primerDataCode = this.encryptor.santoEncryptCode(stringDataCode).substring(0, 7);
-              for (let a = 0; a < 1; a++) {
-                primerDataCode = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataCode;
-              }
-              var segundaDataCode = this.encryptor.santoEncryptCode(primerDataCode);
+        Swal.fire({
+          title: this.translate.instant("swal_attenc"),
+          text: 'Procesando registro...',
+          allowOutsideClick: false,
+          didOpen: () => {
+            Swal.showLoading();
+          }
+        });
 
-              var stringDataPass = token_user_new + Math.random() + this.new_user_nombre_completo + this.new_user_email + "password" + this.new_user_jerarquia;
-              var primerDataPass = this.encryptor.santoEncryptPass(stringDataPass).substring(0, 8);
-              for (let i = 0; i < 2; i++) {
-                primerDataPass = primerDataPass + possible_char.charAt(Math.floor(Math.random() * possible_char.length));
-              }
-              for (let j = 0; j < 1; j++) {
-                primerDataPass = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataPass;
-              }
-              var segundaDataPass = this.encryptor.santoEncryptPass(primerDataPass);
+        this.users.registrar_usuario_nuevo(
+          this.new_user_nombre_completo,
+          this.new_user_email,
+          this.encryptor.santoEncryptCode(this.new_user_email),
+          this.new_user_jerarquia,
+          this.new_user_empresas_vinculadas
+        ).subscribe({
+          next: (regResponse) => {
+            let translate_response = this.translate.instant(regResponse.message);
+            if (regResponse.status === "success") {
+              const token_user_new = regResponse.token_user_new;
 
-              console.log(primerDataCode);
-              console.log(primerDataPass);
-              this.users.generaPassCodeUser(segundaDataCode, segundaDataPass, token_user_new).subscribe(
-                response => {
-                  if (response.status == 'success') {
-                    var contenidoHtml = '<html><head><title>titulo de la página</title></head>' +
-                      '<body><div style="background-color: #d3d3d3;display:flex;justify-content:center">' +
-                      '<h4 style="width: 100%;font-size: 35px;font-weight: bold;"></h4>' +
-                      '<h6 style="width: 100%;font-weight: 600;"></h6><br>' +
-                      '<p style="width: 100%;margin: 0;padding: 20px;"></p>' +
-                      '<p style="width: 100%;margin: 0;padding-left: 20px;">Código de acceso: <strong>' + primerDataCode + '</strong></p>' +
-                      '<p style="width: 100%;margin: 0;padding-left: 20px;">Contraseña: <strong>' + primerDataPass + '</strong></p>' +
-                      '</div></body></html>';
+              const primerDataCode = this.generarCodigoAccesoSeguro(8);
+              const primerDataPass = this.generarPasswordSegura(10);
+
+              const segundaDataCode = this.encryptor.santoEncryptCode(primerDataCode);
+              const segundaDataPass = this.encryptor.santoEncryptPass(primerDataPass);
+
+              this.users.generaPassCodeUser(segundaDataCode, segundaDataPass, token_user_new).subscribe({
+                next: (credResponse) => {
+                  if (credResponse.status === 'success') {
                     const parametros = {
                       from_name: 'SOPORTE SOS',
                       from_email: 'soporte@sos-mexico.com.mx',
@@ -186,47 +216,72 @@ export class RegistroUsuarios {
                       link: 'https://sos-mexico.com.mx/clientes'
                     };
 
-                    //emailjs.send(user['email'],contenidoHtml,parametros,'')
                     emailjs.send('service_dejznyj', 'template_v1nh0fl', parametros, 'H1Nl6vkZbsBm1MtNF')
-                      .then((response) => {
-                        console.log("success", response.status, response.text);
+                      .then((emailRes) => {
+                        console.log("success emailjs", emailRes.status, emailRes.text);
                         Swal.fire({
-                          position: 'center',
-                          icon: 'success',
-                          title: response.text,
+                          position: "center",
+                          icon: "success",
+                          title: translate_response,
                           showConfirmButton: false,
                           timer: 3000
                         });
-                        setTimeout(function () {
+                        setTimeout(() => {
                           window.location.reload();
                         }, 3000);
-                      }, (err) => {
-                        console.log("falla", err);
+                      })
+                      .catch((emailErr) => {
+                        console.log("falla emailjs", emailErr);
                         Swal.fire({
                           position: 'top-end',
                           icon: 'warning',
-                          title: "falla " + err,
-                          showConfirmButton: false,
-                          timer: 3000
-                        })
+                          title: "Registro exitoso, pero ocurrió un error al enviar el correo con las credenciales: " + (emailErr.text || emailErr),
+                          showConfirmButton: true
+                        });
                       });
-
+                  } else {
+                    let credErrMessage = this.translate.instant(credResponse.message);
+                    Swal.fire({
+                      position: 'top-end',
+                      icon: 'warning',
+                      title: credErrMessage,
+                      showConfirmButton: false,
+                      timer: 3000
+                    });
                   }
-                }, error => { console.log(error); }
-              );
-              //window.location.reload();
-            }
-            if (response.status == "error") {
+                },
+                error: (credErr) => {
+                  console.log("Error al generar credenciales", credErr);
+                  Swal.fire({
+                    position: 'top-end',
+                    icon: 'error',
+                    title: "Error al generar credenciales de acceso",
+                    showConfirmButton: false,
+                    timer: 3000
+                  });
+                }
+              });
+            } else {
               Swal.fire({
                 position: "top-end",
                 icon: "warning",
                 title: translate_response,
                 showConfirmButton: false,
                 timer: 3000
-              })
+              });
             }
-          }, error => { console.log(error); }
-        );
+          },
+          error: (regErr) => {
+            console.log("Error al registrar usuario", regErr);
+            Swal.fire({
+              position: "top-end",
+              icon: "error",
+              title: "Error al registrar usuario",
+              showConfirmButton: false,
+              timer: 3000
+            });
+          }
+        });
       }
     });
   }
