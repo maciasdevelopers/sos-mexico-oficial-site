@@ -117,6 +117,32 @@ export class RegistroUsuarios {
     console.log(event.checked);
     this.user_permiso_crear = event.checked == true ? true : false;
   }
+  
+  establecerPermisoEditar(event: any) {
+    console.log(event.checked);
+    this.user_permiso_editar = event.checked == true ? true : false;
+  }
+  
+  establecerPermisoConsultar(event: any) {
+    console.log(event.checked);
+    this.user_permiso_consultar = event.checked == true ? true : false;
+  }
+  
+  establecerPermisoCancelar(event: any) {
+    console.log(event.checked);
+    this.user_permiso_cancelar = event.checked == true ? true : false;
+  }
+
+  establecerPermisoEliminar(event: any) {
+    console.log(event.checked);
+    this.user_permiso_eliminar = event.checked == true ? true : false;
+  }
+  
+  establecerPermisoVerDocumentos(event: any) {
+    console.log(event.checked);
+    this.user_permiso_ver_documentos = event.checked == true ? true : false;
+  }
+  
 
   get isEmpresasValid(): boolean {
     return this.new_user_empresas_vinculadas && this.new_user_empresas_vinculadas.length > 0;
