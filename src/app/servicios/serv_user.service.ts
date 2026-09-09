@@ -92,13 +92,9 @@ export class UsuariosService {
   }
 
   revocaPassCodeUser(usuario_token:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_token":usuario_token});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'revoca_credenciales_acceso_usuario',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"usuario_token":usuario_token};
+    return this.httpcliente.post(this.url+'revoca_credenciales_acceso_usuario',data)
+    .pipe(catchError(this.handlerError));
   }
 
   devilJerarquiaPermisoIngr(token_personal:any): Observable<any>{
