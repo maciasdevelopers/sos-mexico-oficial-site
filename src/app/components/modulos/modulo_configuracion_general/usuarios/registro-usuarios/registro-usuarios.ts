@@ -57,6 +57,13 @@ export class RegistroUsuarios {
     { code: 'RADM', title: 'Usuario RootAdmin', descripcion:'Administra altas/bajas de empresas en la plataforma y mantenimientos globales.'}
   ];
 
+  public user_permiso_crear:boolean = false;
+//editar
+//consultar
+//cancelar
+//eliminar
+//ver_documentos
+
   constructor(
     private trab_serv: EmpleadosService,
     private encryptor: ServEncryptService,
