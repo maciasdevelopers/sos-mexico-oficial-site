@@ -243,7 +243,6 @@ export class SentinelArkManager {
     }).pipe(catchError(this.handlerError));
   }
 
-
   handlerError(error: { error: { message: string; }; status: any; message: any; }){
 		let errorMessage = 'Ocurrió un error inesperado. Intente más tarde.';
 		if(error.error instanceof ErrorEvent){

@@ -49,11 +49,12 @@ export class RegistroUsuarios {
   public new_user_empresas_vinculadas: any = [];
 
   public jerarquias_usuario: any = [
-    { clave: 'Usuario Single (Operador)', valor: 'SGL1' },
-    { clave: 'Usuario Senior (Supervisor) que puede hacer validaciones más fuertes', valor: 'SNR2' },
-    { clave: 'Usuario Master (Administrador) usuario administrador de las empresas vinculadas al usuario onwer', valor: 'MADM' },
-    { clave: 'Usuario Owner (Dueño de empresa)', valor: 'ONWR' },
-    { clave: 'Usuario RootAdmin (Administrador general de todo el sistema)', valor: 'RADM' }
+    { code: 'SGL1', title: 'Usuario Single', descripcion:'Puede crear registros nuevos y editar solo borradores propios. No puede autorizar, cancelar ni cerrar periodos.'},
+    { code: 'SNR2', title: 'Usuario Senior', descripcion:'Puede autorizar registros de usuarios SGL1, aprobar solicitudes de cancelación y ejecutar cierres operativos parciales.'},
+    { code: 'MADM', title: 'Usuario Master', descripcion:'Puede ejecutar cancelaciones definitivas de CFDI, reabrir/cerrar periodos contables, hacer ajustes de auditoría y timbrar nóminas.'},
+    { code: 'CODM', title: 'Usuario Counter', descripcion:'Puede ejecutar cancelaciones definitivas de CFDI, reabrir/cerrar periodos contables, hacer ajustes de auditoría y timbrar nóminas.'},
+    { code: 'ONWR', title: 'Usuario Owner', descripcion:'Puede alternar entre empresas vinculadas y asignar qué usuarios colaboran en cada una.'},
+    { code: 'RADM', title: 'Usuario RootAdmin', descripcion:'Administra altas/bajas de empresas en la plataforma y mantenimientos globales.'}
   ];
 
   constructor(
