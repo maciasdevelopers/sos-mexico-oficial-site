@@ -13,8 +13,11 @@
     <input type="email" id="user_email" name="user_email" placeholder="correo@ejemplo.com" style="text-transform: lowercase!important;" class="w-full" (keyup)="mailUser($event.target);"/>
   </div>
   <p-divider />
-  <div class="col-12 input-group">
-    <label for="user_jerarquia" class="activeInput">Jerarqu&uacute;a de usuario</label>
+  <div class="col-12 explain">
+    <h6 class="title">Jerarqu&uacute;a de usuario</h6>
+  </div>
+  <div class="col-12">
+    <label for="user_jerarquia" class="activeInput"></label>
     <p-select [options]="jerarquias_usuario" id="user_jerarquia" name="user_jerarquia" optionLabel="clave" [filter]="true" filter="clave" optionValue="valor" appendTo="body"
     [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="jerarquiaUser($event.value);">
     <ng-template #selectedJerar let-selected_jerar>
@@ -26,6 +29,47 @@
       <div class="flex items-center gap-2"><div>{{jer.clave}}</div></div>
     </ng-template>
     </p-select>
+    
+    <p-table #user_levels id="pagos_done_lista_general" [value]="jerarquias_usuario" [globalFilterFields]="['title','descripcion']" showGridlines [resizableColumns]="true" [paginator]="true"
+      [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+      <ng-template #caption>
+        <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+          <p-iconfield iconPosition="left" class="ml-auto">
+            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+            <input pInputText type="text" (input)="user_levels.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+          </p-iconfield>
+        </div>
+      </ng-template>
+      <ng-template #header>
+        <tr>
+          <th class="ultimo"></th>
+          <th pResizableColumn pSortableColumn="title">folio&nbsp;<p-sortIcon field="title" /></th>
+          <th pResizableColumn pSortableColumn="descripcion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="descripcion" /></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-payDone let-i="rowIndex">
+        <tr>
+          <td class="ultimo">
+            <a class="btn text-bg-success rounded-3"><!-- (click)="pagos_realizados_desglose(payDone.token_pagos);"-->
+              <i class="fa-solid fa-file-invoice-dollar"></i>
+            </a>
+          </td>
+          <td>{{payDone.title}}</td>
+          <td>{{payDone.descripcion}}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="23" class="text-center py-4">
+            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+              {{'no_rows' | translate}}
+            </p>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+
   </div>
   <p-divider />
   <div class="col-12 explain">
