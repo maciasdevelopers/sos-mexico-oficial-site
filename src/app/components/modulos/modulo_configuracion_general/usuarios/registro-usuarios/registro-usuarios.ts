@@ -232,6 +232,7 @@ export class RegistroUsuarios {
                 })
               }, 1000);
               console.log(response.token_user_new);
+              this.enviaCredencialesUsuario();
               //this.listando_catalogo_de_usuarios();
               //var token_user_new = response.token_user_new;
               //this.users.generaPassCodeUser(segundaDataCode, segundaDataPass, token_user_new).subscribe(
@@ -257,22 +258,22 @@ export class RegistroUsuarios {
     });
   }
 
-  enviaCredencialesUsuario(codigo_acceso:string,user_password:string){
+  enviaCredencialesUsuario(){
     var contenidoHtml = '<html><head><title>titulo de la página</title></head>' +
       '<body><div style="background-color: #d3d3d3;display:flex;justify-content:center">' +
       '<h4 style="width: 100%;font-size: 35px;font-weight: bold;"></h4>' +
       '<h6 style="width: 100%;font-weight: 600;"></h6><br>' +
       '<p style="width: 100%;margin: 0;padding: 20px;"></p>' +
-      '<p style="width: 100%;margin: 0;padding-left: 20px;">Código de acceso: <strong>' + codigo_acceso + '</strong></p>' +
-      '<p style="width: 100%;margin: 0;padding-left: 20px;">Contraseña: <strong>' + user_password + '</strong></p>' +
+      '<p style="width: 100%;margin: 0;padding-left: 20px;">Código de acceso: <strong>' + this.access_code_real + '</strong></p>' +
+      '<p style="width: 100%;margin: 0;padding-left: 20px;">Contraseña: <strong>' + this.password_real + '</strong></p>' +
       '</div></body></html>';
     const parametros = {
       from_name: 'SOPORTE SOS',
       from_email: 'soporte@sos-mexico.com.mx',
       to_name: this.new_user_nombre_completo + ' <' + this.new_user_email + '>',
       to_email: this.new_user_email,
-      access_code: codigo_acceso,
-      pass_code: user_password,
+      access_code: this.access_code_real,
+      pass_code: this.password_real,
       link: 'https://sos-mexico.com.mx/clientes'
     };
 
