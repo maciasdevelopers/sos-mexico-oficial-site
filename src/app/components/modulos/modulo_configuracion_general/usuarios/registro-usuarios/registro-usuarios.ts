@@ -201,7 +201,15 @@ export class RegistroUsuarios {
         console.log(codigo_acceso+" "+this.access_code_real);
         console.log(user_password+" "+this.password_real);
 
-        this.users.registrar_usuario_nuevo(this.new_user_nombre_completo, this.new_user_email, email_encriptado,this.new_user_jerarquia, this.new_user_empresas_vinculadas).subscribe(
+        this.users.registrar_usuario_nuevo(
+          this.new_user_nombre_completo, 
+          this.new_user_email,
+          email_encriptado,
+          codigo_acceso,
+          user_password,
+          this.new_user_jerarquia, 
+          this.new_user_empresas_vinculadas
+        ).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
