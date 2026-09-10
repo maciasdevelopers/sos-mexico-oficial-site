@@ -75,5 +75,7 @@
 </p-dialog>
 
 <p-dialog header="Información del usuario {{folio_de_usuario}}" [(visible)]="window_detalle_usuario" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
-  <config_gral_usuario_detalle></config_gral_usuario_detalle>
+  @if (window_detalle_usuario) {
+    <config_gral_usuario_detalle [usuarioID]="token_de_usuario"></config_gral_usuario_detalle>
+  }
 </p-dialog>
