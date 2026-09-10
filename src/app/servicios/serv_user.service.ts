@@ -56,6 +56,12 @@ export class UsuariosService {
     user_codigo_accseso:string,
     user_password:string,
     user_jerarquia:string,
+    user_permiso_crear:boolean,
+    user_permiso_editar:boolean,
+    user_permiso_consultar:boolean,
+    user_permiso_cancelar:boolean,
+    user_permiso_eliminar:boolean,
+    user_permiso_ver_documentos:boolean,
     user_empresas:any
   ): Observable<any>{
     let data = {
@@ -65,6 +71,12 @@ export class UsuariosService {
       "user_codigo_accseso":user_codigo_accseso,
       "user_password":user_password,
       "user_jerarquia":user_jerarquia,
+      "user_permiso_crear":user_permiso_crear,
+      "user_permiso_editar":user_permiso_editar,
+      "user_permiso_consultar":user_permiso_consultar,
+      "user_permiso_cancelar":user_permiso_cancelar,
+      "user_permiso_eliminar":user_permiso_eliminar,
+      "user_permiso_ver_documentos":user_permiso_ver_documentos,
       "user_empresas":user_empresas
     };
     console.log(data);

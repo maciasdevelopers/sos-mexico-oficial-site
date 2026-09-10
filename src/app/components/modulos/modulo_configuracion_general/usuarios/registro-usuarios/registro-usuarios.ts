@@ -150,7 +150,7 @@ export class RegistroUsuarios {
   }
 
   get valida_registro_usuario(): Boolean {
-    if (!this.user_permiso_crear) {
+    if (!this.user_permiso_crear && !this.user_permiso_editar && !this.user_permiso_consultar && !this.user_permiso_cancelar && !this.user_permiso_eliminar && !this.user_permiso_ver_documentos) {
       return false;
     }
     let nombres = this.new_user_nombre_completo != '' && this.validator.strFilter(this.new_user_nombre_completo) && this.new_user_nombre_completo.length >= 3;
@@ -211,6 +211,12 @@ export class RegistroUsuarios {
           codigo_acceso,
           user_password,
           this.new_user_jerarquia, 
+          this.user_permiso_crear,
+          this.user_permiso_editar,
+          this.user_permiso_consultar,
+          this.user_permiso_cancelar,
+          this.user_permiso_eliminar,
+          this.user_permiso_ver_documentos,
           this.new_user_empresas_vinculadas
         ).subscribe(
           response => {
