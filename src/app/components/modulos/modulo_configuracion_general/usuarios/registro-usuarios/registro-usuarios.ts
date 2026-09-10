@@ -63,6 +63,8 @@ export class RegistroUsuarios {
   public user_permiso_cancelar:boolean = false;
   public user_permiso_eliminar:boolean = false;
   public user_permiso_ver_documentos:boolean = false;
+  private access_code_real:string = "";
+  private password_real:string = "";
 
   constructor(
     private trab_serv: EmpleadosService,
@@ -162,6 +164,7 @@ export class RegistroUsuarios {
     for (let a = 0; a < 1; a++) {
       primerDataCode = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataCode;
     }
+    this.access_code_real = primerDataCode;
     return this.encryptor.santoEncryptCode(primerDataCode);
   }
 
@@ -176,6 +179,7 @@ export class RegistroUsuarios {
     for (let j = 0; j < 1; j++) {
       primerDataPass = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataPass;
     }
+    this.password_real = primerDataPass; 
     return this.encryptor.santoEncryptPass(primerDataPass);
   }
 
@@ -193,8 +197,8 @@ export class RegistroUsuarios {
       if (result.isConfirmed) {
         const codigo_acceso = this.generaAccesoCode();
         const user_password = this.generaPassword();
-        console.log(codigo_acceso);
-        console.log(user_password);
+        console.log(codigo_acceso+""+this.access_code_real);
+        console.log(user_password+""+this.password_real);
         return;
 
         this.users.registrar_usuario_nuevo(this.new_user_nombre_completo, this.new_user_email, this.encryptor.santoEncryptCode(this.new_user_email),this.new_user_jerarquia, this.new_user_empresas_vinculadas).subscribe(
