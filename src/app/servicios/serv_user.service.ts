@@ -53,6 +53,8 @@ export class UsuariosService {
     user_nombre_completo:string,
     user_nickname:string,
     user_email:string,
+    user_codigo_accseso:string,
+    user_password:string,
     user_jerarquia:string,
     user_empresas:any
   ): Observable<any>{
@@ -60,6 +62,8 @@ export class UsuariosService {
       "user_nombre_completo":user_nombre_completo,
       "user_nickname":user_nickname,
       "user_email":user_email,
+      "user_codigo_accseso":user_codigo_accseso,
+      "user_password":user_password,
       "user_jerarquia":user_jerarquia,
       "user_empresas":user_empresas
     };
