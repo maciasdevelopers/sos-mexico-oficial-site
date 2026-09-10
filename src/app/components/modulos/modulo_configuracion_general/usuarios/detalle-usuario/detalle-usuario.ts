@@ -67,6 +67,7 @@ export class DetalleUsuario {
         console.log(response);
         if (response.status == 'success') {
           this.user_desglose_info = response.usuario;
+          console.log(this.user_desglose_info)
         }
       }, error => { console.log(error); }
     );
