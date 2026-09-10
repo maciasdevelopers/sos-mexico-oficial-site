@@ -115,35 +115,34 @@ export class RegistroUsuarios {
 
   establecerPermisoCrear(event: any) {
     console.log(event.checked);
-    this.user_permiso_crear = event.checked == true ? true : false;
+    this.user_permiso_crear = event.checked ? true : false;
   }
   
   establecerPermisoEditar(event: any) {
     console.log(event.checked);
-    this.user_permiso_editar = event.checked == true ? true : false;
+    this.user_permiso_editar = event.checked ? true : false;
   }
   
   establecerPermisoConsultar(event: any) {
     console.log(event.checked);
-    this.user_permiso_consultar = event.checked == true ? true : false;
+    this.user_permiso_consultar = event.checked ? true : false;
   }
   
   establecerPermisoCancelar(event: any) {
     console.log(event.checked);
-    this.user_permiso_cancelar = event.checked == true ? true : false;
+    this.user_permiso_cancelar = event.checked ? true : false;
   }
 
   establecerPermisoEliminar(event: any) {
     console.log(event.checked);
-    this.user_permiso_eliminar = event.checked == true ? true : false;
+    this.user_permiso_eliminar = event.checked ? true : false;
   }
   
   establecerPermisoVerDocumentos(event: any) {
     console.log(event.checked);
-    this.user_permiso_ver_documentos = event.checked == true ? true : false;
+    this.user_permiso_ver_documentos = event.checked ? true : false;
   }
   
-
   get isEmpresasValid(): boolean {
     return this.new_user_empresas_vinculadas && this.new_user_empresas_vinculadas.length > 0;
   }
@@ -153,6 +152,32 @@ export class RegistroUsuarios {
     let email = this.new_user_email != '' && this.validator.filtroCorreo(this.new_user_email);
     let jerar = this.new_user_jerarquia != '' && this.validator.filtroAlfaNumerico(this.new_user_jerarquia);
     return nombres && email && jerar && this.isEmpresasValid;
+  }
+
+  generaPassword(){
+
+              var possible_letter = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
+              var possible_char = '.,#$%&/()=';
+              var stringDataCode = token_user_new + this.new_user_nombre_completo + this.new_user_email + "code_access";
+              var primerDataCode = this.encryptor.santoEncryptCode(stringDataCode).substring(0, 7);
+              for (let a = 0; a < 1; a++) {
+                primerDataCode = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataCode;
+              }
+              var segundaDataCode = this.encryptor.santoEncryptCode(primerDataCode);
+
+              var stringDataPass = token_user_new + Math.random() + this.new_user_nombre_completo + this.new_user_email + "password" + this.new_user_jerarquia;
+              var primerDataPass = this.encryptor.santoEncryptPass(stringDataPass).substring(0, 8);
+              for (let i = 0; i < 2; i++) {
+                primerDataPass = primerDataPass + possible_char.charAt(Math.floor(Math.random() * possible_char.length));
+              }
+              for (let j = 0; j < 1; j++) {
+                primerDataPass = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataPass;
+              }
+              var segundaDataPass = this.encryptor.santoEncryptPass(primerDataPass);
+
+              console.log(primerDataCode);
+              console.log(primerDataPass);
+
   }
 
   registraUsuario() {
@@ -183,27 +208,7 @@ export class RegistroUsuarios {
               console.log(response.token_user_new);
               //this.listando_catalogo_de_usuarios();
               var token_user_new = response.token_user_new;
-              var possible_letter = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
-              var possible_char = '.,#$%&/()=';
-              var stringDataCode = token_user_new + this.new_user_nombre_completo + this.new_user_email + "code_access";
-              var primerDataCode = this.encryptor.santoEncryptCode(stringDataCode).substring(0, 7);
-              for (let a = 0; a < 1; a++) {
-                primerDataCode = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataCode;
-              }
-              var segundaDataCode = this.encryptor.santoEncryptCode(primerDataCode);
 
-              var stringDataPass = token_user_new + Math.random() + this.new_user_nombre_completo + this.new_user_email + "password" + this.new_user_jerarquia;
-              var primerDataPass = this.encryptor.santoEncryptPass(stringDataPass).substring(0, 8);
-              for (let i = 0; i < 2; i++) {
-                primerDataPass = primerDataPass + possible_char.charAt(Math.floor(Math.random() * possible_char.length));
-              }
-              for (let j = 0; j < 1; j++) {
-                primerDataPass = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataPass;
-              }
-              var segundaDataPass = this.encryptor.santoEncryptPass(primerDataPass);
-
-              console.log(primerDataCode);
-              console.log(primerDataPass);
               this.users.generaPassCodeUser(segundaDataCode, segundaDataPass, token_user_new).subscribe(
                 response => {
                   if (response.status == 'success') {
