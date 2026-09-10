@@ -128,7 +128,7 @@ export class EgresosReembolsosAutorizadosComponent implements OnInit {
     console.log(permiso_ver_docs);
     const conf_egresos = this.sessionContext.empresa_data?.conf_egresos;
     conf_egresos.forEach((eegr: any) => {
-      this.eegr_privilegio_ver_docs = permiso_ver_docs && eegr.bool_eegr_perm_ver_docs ? true : false;
+      this.eegr_privilegio_ver_docs = permiso_ver_docs && eegr.bool_perm_ver_docs ? true : false;
     });
   }
 

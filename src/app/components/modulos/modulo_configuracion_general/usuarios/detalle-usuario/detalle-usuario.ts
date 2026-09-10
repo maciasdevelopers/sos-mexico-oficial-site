@@ -1242,7 +1242,7 @@ export class DetalleUsuario {
               //  const user = this.usuarios_catalogo[i];
               //  if (user["user_token"] == usuario_user) {
               //    console.log(response.new_editar);
-              //    user["conf_egresos"][0]["bool_eegr_perm_ver_docs"] = response.new_ver_docs;
+              //    user["conf_egresos"][0]["bool_perm_ver_docs"] = response.new_ver_docs;
               //    if (user["permisos_solicitud"].length > 0) {
               //      for (let b = 0; b < user["permisos_solicitud"].length; b++) {
               //        const soli_user = user["permisos_solicitud"][b];

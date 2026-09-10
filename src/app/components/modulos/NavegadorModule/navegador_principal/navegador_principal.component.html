@@ -98,10 +98,10 @@
         @for (mdl of listaModulos; track $index) {
           <li class="nav-item dropdown item-menu" ngbDropdown>
             <a class="btn btn_head_menu btn_extend nav-link" [ngClass]="empresa_to_access && mdl.modulo_acceso && !mdl.modulo_mantenimiento ? 'dropdown-toggle' : 'disabled'" 
-              aria-current="page" [attr.disabled]="empresa_to_access && mdl.modulo_acceso && !mdl.modulo_mantenimiento ? false : true" ngbDropdownToggle id="menuUser{{mdl.modulo_nombre}}" 
-              [attr.aria-disabled]="empresa_to_access && mdl.modulo_acceso && !mdl.modulo_mantenimiento ? false : true">{{mdl.modulo_nombre | translate}}</a>
+              aria-current="page" [attr.disabled]="empresa_to_access && mdl.modulo_acceso && !mdl.modulo_mantenimiento ? false : true" ngbDropdownToggle id="menuUser{{mdl.inside_abrev}}" 
+              [attr.aria-disabled]="empresa_to_access && mdl.modulo_acceso && !mdl.modulo_mantenimiento ? false : true">{{mdl.inside_abrev | translate}}</a>
     
-            @if (empresa_to_access && mdl.modulo_nombre == 'ssic' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (empresa_to_access && mdl.inside_abrev == 'ssic' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserssic" style="padding: 0!important;margin: 0!important;width: max-content!important;">
                 @if (menuSSIC) {
                   <p-tree 
@@ -124,7 +124,7 @@
               </div>
             }
     
-            @if (mdl.modulo_nombre == 'ter_asoc' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (mdl.inside_abrev == 'ter_asoc' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserter_asoc" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
                 <p-tree 
                   class="menu_nav" 
@@ -145,7 +145,7 @@
               </div>
             }
     
-            @if (mdl.modulo_nombre == 'ter_cli' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (mdl.inside_abrev == 'ter_cli' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserter_cli" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
                 <p-tree 
                   class="menu_nav" 
@@ -166,7 +166,7 @@
               </div>
             }
   
-            @if (mdl.modulo_nombre == 'cotizaciones' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (mdl.inside_abrev == 'cotizaciones' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUsercotizaciones" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
                 <p-tree 
                   class="menu_nav" 
@@ -187,7 +187,7 @@
               </div>
             }
     
-            @if (mdl.modulo_nombre == 'ter_prv' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (mdl.inside_abrev == 'ter_prv' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserter_prv" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
                 <p-tree 
                   class="menu_nav" 
@@ -208,7 +208,7 @@
               </div>
             }
     
-            @if (mdl.modulo_nombre == 'logistica' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (mdl.inside_abrev == 'logistica' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserlogistica" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
                 <p-tree 
                   class="menu_nav" 
@@ -229,7 +229,7 @@
               </div>
             }
     
-            @if (mdl.modulo_nombre == 'ter_emp' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (mdl.inside_abrev == 'ter_emp' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserter_emp" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
                 <p-tree 
                   class="menu_nav" 
@@ -250,7 +250,7 @@
               </div>
             }
   
-            @if (mdl.modulo_nombre == 'descarga_xml' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (mdl.inside_abrev == 'descarga_xml' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserdescarga_xml" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
                 <p-tree 
                   class="menu_nav" 
@@ -271,7 +271,7 @@
               </div>
             }
             
-            @if (mdl.modulo_nombre == 'gestion_proyectos' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (mdl.inside_abrev == 'gestion_proyectos' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUsergestion_proyectos" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
                 <p-tree 
                   class="menu_nav" 
@@ -430,13 +430,13 @@
           <button class="btn btn_drawer_menu w-full text-left"
             [ngClass]="empresa_to_access && mdl.modulo_acceso && !mdl.modulo_mantenimiento ? '' : 'disabled'"
             (click)="mdl.expanded = !mdl.expanded">
-            {{mdl.modulo_nombre | translate}}
+            {{mdl.inside_abrev | translate}}
             <i class="fa-solid float-right" [ngClass]="mdl.expanded ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
           </button>
 
           @if (mdl.expanded) {
             <div class="drawer-submenu mt-2">
-              @let menuValue = getMenuForModule(mdl.modulo_nombre);
+              @let menuValue = getMenuForModule(mdl.inside_abrev);
 
               @if (menuValue) {
                 <p-tree

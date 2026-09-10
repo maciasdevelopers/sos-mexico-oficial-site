@@ -173,7 +173,7 @@ export class VHumReembolsosComponent implements OnInit {
   private async cambia_permisos() {
     this.identidad = this.sentinela.getIdentifUsuario();
     const conf_valor_humano = this.sessionContext.empresa_data?.conf_valor_humano;
-    if (this.vhum_privilegio_consulta != conf_valor_humano[0]["vhum_privilegio_consulta"]) {
+    if (this.vhum_privilegio_consulta != conf_valor_humano[0]["bool_perm_consulta"]) {
       this.vhum_privilegio_consulta = this.identidad.vhum_privilegio_consulta;
       this.reembolsos_lista_general();
       this.reembolsos_lista_pendientes();

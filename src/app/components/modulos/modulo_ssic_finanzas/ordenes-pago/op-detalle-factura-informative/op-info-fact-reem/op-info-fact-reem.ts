@@ -110,7 +110,7 @@ export class OpDetalleFactReembolso implements OnChanges{
 
   viewDocumento(token_reem: any, token_solicitud_reem: any, event: any) {
     const conf_finanzas = this.sessionContext.empresa_data?.conf_finanzas;
-    const fnzs_perm_ver_docs = conf_finanzas.reduce((item: any) => item.bool_fnzs_perm_ver_docs);
+    const fnzs_perm_ver_docs = conf_finanzas.reduce((item: any) => item.bool_perm_ver_docs);
     if (fnzs_perm_ver_docs) {
       for (let a = 0; a < this.data_reembolso_detalle.length; a++) {
         const row = this.data_reembolso_detalle[a];

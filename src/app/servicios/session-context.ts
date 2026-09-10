@@ -56,7 +56,7 @@ export class SessionContextService {
   modulos$ = this.modulosSubject.asObservable();
 
   loadModulosList():void {
-    const url_completa = this.url + 'modulos_de_acceso';
+    const url_completa = this.url + 'modulos_principales_de_acceso';
     this.http.get<any>(url_completa).subscribe(res => {
       this.modulosSubject.next(res.listadoModulos);
     });

@@ -1227,7 +1227,7 @@
 																<div class="switch"
 																	style="display: flex;justify-content: center;">
 																	<label>{{'no' | translate}}
-																		<input type="checkbox" (click)="userEgresosPermVerDocs(userList.emp_token,userList.user_token,cfegr.bool_eegr_perm_ver_docs);" [checked]="cfegr.bool_eegr_perm_ver_docs == 'permitido'">
+																		<input type="checkbox" (click)="userEgresosPermVerDocs(userList.emp_token,userList.user_token,cfegr.bool_perm_ver_docs);" [checked]="cfegr.bool_perm_ver_docs == 'permitido'">
 																		<span class="lever"></span>
 																		{{'yes' | translate}}</label>
 																</div>
