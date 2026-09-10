@@ -150,6 +150,9 @@ export class RegistroUsuarios {
   }
 
   get valida_registro_usuario(): Boolean {
+    if (!this.user_permiso_crear) {
+      return false;
+    }
     let nombres = this.new_user_nombre_completo != '' && this.validator.strFilter(this.new_user_nombre_completo) && this.new_user_nombre_completo.length >= 3;
     let email = this.new_user_email != '' && this.validator.filtroCorreo(this.new_user_email);
     let jerar = this.new_user_jerarquia != '' && this.validator.filtroAlfaNumerico(this.new_user_jerarquia);
