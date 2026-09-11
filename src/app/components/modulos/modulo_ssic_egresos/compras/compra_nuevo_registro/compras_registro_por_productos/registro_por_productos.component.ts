@@ -2442,6 +2442,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
             default:
               break;
           }
+          this.compra_by_prods = true;
           this.dataCFDI_comprobante_Moneda == "" ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'No hay moneda seleccionada para esta compra' }) : null;
         } else {
           this.provToken == "" ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe seleccionar un proveedor para realizar esta compra' }) : null;
