@@ -55,6 +55,7 @@ import { AdminGuardService } from '../../../servicios/admin-guard.service';
 //import { CatalogoUsuarios } from './usuarios/teci-perfiles-usuarios.component';
 import { DetalleUsuario } from './usuarios/detalle-usuario/detalle-usuario';
 import { RegistroUsuarios } from './usuarios/registro-usuarios/registro-usuarios';
+import { DetalleEmpresa } from './empresas/detalle-empresa/detalle-empresa';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -71,6 +72,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     //CatalogoUsuarios,
     DetalleUsuario,
     RegistroUsuarios,
+    DetalleEmpresa,
   ],
   imports: [
     //BrowserModule,
