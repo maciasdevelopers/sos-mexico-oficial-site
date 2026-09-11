@@ -91,13 +91,9 @@ export class UsuariosService {
   }
 
   usuarios_catalogo_desglose(usuario_token:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_token":usuario_token});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'usuarios_desglose_completo',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    let data = {"usuario_token":usuario_token};
+    return this.httpcliente.post(this.url+'usuarios_desglose_completo',data)
+    .pipe(catchError(this.handlerError));
   }
 
   //credenciales de acceso SOS
