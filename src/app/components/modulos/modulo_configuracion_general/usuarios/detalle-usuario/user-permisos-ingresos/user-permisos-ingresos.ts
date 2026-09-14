@@ -44,6 +44,9 @@ export class UserPermisosIngresos {
   @Input() permisosArea: any[] = []; 
   @Input() onPermissionChange!: (payload: any) => void;
 
+  public popUpAccept: string = "";
+  public popUpReject: string = "";
+
   constructor(
     private confirmationService: ConfirmationService,
     private messageService: MessageService,
@@ -72,19 +75,24 @@ export class UserPermisosIngresos {
     }
   }
 
-  userIngresosPermAcceso(acceso: any) {
-    console.log(acceso);
+  userIngresosPermAcceso(ingr_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(ingr_perm);
     this.confirmationService.confirm({
-      header: this.translate.instant("swal_attenc"),
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
       message: this.translate.instant("swal_update"),
       icon: 'pi pi-exclamation-triangle',
-      acceptLabel: this.translate.instant("swal_yes_update"),
-      rejectLabel: this.translate.instant("no"),
-      acceptButtonStyleClass: 'p-button-success',
-      rejectButtonStyleClass: 'p-button-danger p-button-text',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
       accept: () => {
-        // Petición al API al confirmar
-        this.userIngr.user_permisos_ingresos_acceso(this.empToken, this.userToken, acceso).subscribe({
+        let permiso_acceso = ingr_perm.bool_acceso ? false : true;
+        this.userIngr.user_permisos_ingresos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -96,11 +104,7 @@ export class UserPermisosIngresos {
                 life: 3000
               });
 
-              // Búsqueda y actualización limpia en el arreglo de usuarios
-              //const targetUser = this.usuarios_catalogo.find(user => user.user_token === usuario_user);
-              //if (targetUser && targetUser.conf_ingresos?.[0]) {
-              //  targetUser.conf_ingresos[0].jerarquia = response.new_jerarquia;
-              //}
+              ingr_perm.bool_acceso = permiso_acceso;
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
               this.messageService.add({
@@ -125,15 +129,19 @@ export class UserPermisosIngresos {
     });
   }
 
-  userIngresosPermCrear(perm_crear: any) {
+  userIngresosPermCrear(perm_crear: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
     this.confirmationService.confirm({
-      header: this.translate.instant("swal_attenc"),
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
       message: this.translate.instant("swal_update"),
       icon: 'pi pi-exclamation-triangle',
-      acceptLabel: this.translate.instant("swal_yes_update"),
-      rejectLabel: this.translate.instant("no"),
-      acceptButtonStyleClass: 'p-button-success',
-      rejectButtonStyleClass: 'p-button-danger p-button-text',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
       accept: () => {
         // Petición al API al confirmar
         this.userIngr.user_permisos_ingresos_crear(this.empToken, this.userToken, perm_crear).subscribe({

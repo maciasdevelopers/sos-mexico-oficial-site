@@ -1,3 +1,16 @@
+<p-confirmpopup #cp>
+  <ng-template #headless let-message>
+    <div class="rounded p-4">
+      <i class="fa-solid fa-circle-info"></i>&nbsp;
+      <span>{{ message.message }}</span>
+      <div class="flex items-center gap-2 mt-4">
+        <p-button id="popUpAccept" class="accept" (onClick)="cp.onAccept()" [label]="popUpAccept" size="small" />
+        <p-button id="popUpReject" class="reject" (onClick)="cp.onReject()" [label]="popUpReject" [text]="true" size="small" severity="secondary" />
+      </div>
+    </div>
+  </ng-template>
+</p-confirmpopup>
+
 @for (ingr of permisosArea; track $index) {
   <div class="col-12 row">
     <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
@@ -5,7 +18,7 @@
     </div>
     <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
-      <input class="form-check-input" type="checkbox" [checked]="ingr.bool_acceso" (click)="userIngresosPermAcceso(ingr.bool_acceso);">
+      <input class="form-check-input" type="checkbox" [checked]="ingr.bool_acceso" (click)="userIngresosPermAcceso(ingr,$event);">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
     </div>
   </div>
@@ -16,7 +29,7 @@
     </div>
     <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
-      <input class="form-check-input" type="checkbox" [checked]="ingr.bool_perm_crear" (click)="userIngresosPermCrear(ingr.bool_perm_crear);">
+      <input class="form-check-input" type="checkbox" [checked]="ingr.bool_perm_crear" (click)="userIngresosPermCrear(ingr.bool_perm_crear,$event);">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
     </div>
   </div>
