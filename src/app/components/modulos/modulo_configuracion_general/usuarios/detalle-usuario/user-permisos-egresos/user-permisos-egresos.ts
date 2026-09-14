@@ -1,4 +1,7 @@
 import { Component, Input } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { ConfirmationService, MessageService } from 'primeng/api';
+import { UserEgresosService } from '../../../../../../servicios/soporte/usuarios/serv_usuario_egresos';
 
 @Component({
   selector: 'app-user-permisos-egresos',
@@ -39,6 +42,16 @@ export class UserPermisosEgresos {
   @Input() permisosArea: any[] = []; 
   @Input() onPermissionChange!: (payload: any) => void;
 
+  public popUpAccept: string = "";
+  public popUpReject: string = "";
+
+  constructor(
+    private confirmationService: ConfirmationService,
+    private messageService: MessageService,
+    private translate: TranslateService,
+    private userEegr:UserEgresosService
+  ) {}
+
   // Método helper para disparar la actualización hacia el padre / API
   toggleSwitch(item: any, fieldKey: string, event: Event) {
     const isChecked = (event.target as HTMLInputElement).checked;
@@ -57,5 +70,383 @@ export class UserPermisosEgresos {
         itemData: item
       });
     }
+  }
+
+  userEgresosPermAcceso(eegr_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(eegr_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_acceso = eegr_perm.bool_acceso ? false : true;
+        this.userEegr.user_permisos_egresos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              eegr_perm.bool_acceso = permiso_acceso;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
+      }
+    });
+  }
+
+  userEgresosPermCrear(eegr_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(eegr_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_crear = eegr_perm.bool_perm_crear ? false : true;
+        this.userEegr.user_permisos_egresos_crear(this.empToken, this.userToken, permiso_crear).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              eegr_perm.bool_perm_crear = permiso_crear;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
+      }
+    });
+  }
+
+  userEgresosPermEditar(eegr_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(eegr_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_editar = eegr_perm.bool_perm_editar ? false : true;
+        this.userEegr.user_permisos_egresos_editar(this.empToken, this.userToken, permiso_editar).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              eegr_perm.bool_perm_editar = permiso_editar;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
+      }
+    });
+  }
+
+  userEgresosPermConsultar(eegr_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(eegr_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_consulta = eegr_perm.bool_perm_consulta ? false : true;
+        this.userEegr.user_permisos_egresos_consultar(this.empToken, this.userToken, permiso_consulta).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              eegr_perm.bool_perm_consulta = permiso_consulta;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
+      }
+    });
+  }
+
+  userEgresosPermCancelar(eegr_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(eegr_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_cancelar = eegr_perm.bool_perm_cancelar ? false : true;
+        this.userEegr.user_permisos_egresos_cancelar(this.empToken, this.userToken, permiso_cancelar).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              eegr_perm.bool_perm_cancelar = permiso_cancelar;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
+      }
+    });
+  }
+
+  userEgresosPermEliminar(eegr_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(eegr_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_eliminar = eegr_perm.bool_perm_elimina ? false : true;
+        this.userEegr.user_permisos_egresos_eliminar(this.empToken, this.userToken, permiso_eliminar).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              eegr_perm.bool_perm_elimina = permiso_eliminar;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
+      }
+    });
+  }
+
+  userEgresosPermVerDocs(eegr_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(eegr_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_ver_docs = eegr_perm.bool_perm_ver_docs ? false : true;
+        this.userEegr.user_permisos_egresos_ver_docs(this.empToken, this.userToken, permiso_ver_docs).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              eegr_perm.bool_perm_ver_docs = permiso_ver_docs;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
+      }
+    });
   }
 }

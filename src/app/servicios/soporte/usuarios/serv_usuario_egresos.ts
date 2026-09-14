@@ -89,6 +89,14 @@ export class UserEgresosService {
     return this.httpcliente.post(this.url+'user_permisos_egresos_consultar',parametros, {headers: headers}).pipe(catchError(this.handlerError));
   }
 
+  user_permisos_egresos_cancelar(usuario_empresa:any,usuario_user:any,perm_elimina:any): Observable<any>{
+    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
+    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_elimina":perm_elimina});
+    console.log(json);
+    let parametros = 'json='+json;
+    return this.httpcliente.post(this.url+'user_permisos_egresos_cancelar',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+  }
+
   user_permisos_egresos_eliminar(usuario_empresa:any,usuario_user:any,perm_elimina:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_elimina":perm_elimina});
