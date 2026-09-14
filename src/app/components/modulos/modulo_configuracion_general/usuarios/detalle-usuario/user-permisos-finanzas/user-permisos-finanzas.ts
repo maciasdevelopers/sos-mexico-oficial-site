@@ -34,7 +34,8 @@ import { UserFinanzasService } from '../../../../../../servicios/soporte/usuario
     '../../../../../../styles/explain.css',
     '../../../tec_info.css',
     './user-permisos-finanzas.css',
-  ]
+  ],
+  providers: [ConfirmationService, MessageService]
 })
 export class UserPermisosFinanzas {
   @Input() empToken: string = '';
