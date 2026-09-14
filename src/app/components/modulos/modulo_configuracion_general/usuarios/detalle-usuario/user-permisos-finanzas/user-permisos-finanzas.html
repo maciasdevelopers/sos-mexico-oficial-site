@@ -18,7 +18,7 @@
     </div>
     <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
-      <input class="form-check-input" type="checkbox" [checked]="fnzs.bool_acceso"><!-- (click)="userIngresosPermAcceso(info_usuario.emp_token,info_usuario.user_token,cfing.acceso_ingr_cpc);"-->
+      <input class="form-check-input" type="checkbox" [checked]="fnzs.bool_acceso" (click)="userFinanzasPermAcceso(fnzs,$event);">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
     </div>
   </div>
@@ -29,7 +29,8 @@
     </div>
     <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
-      <input class="form-check-input" type="checkbox" [checked]="fnzs.bool_perm_crear"><!-- (click)="userIngresosPermAcceso(info_usuario.emp_token,info_usuario.user_token,cfing.acceso_ingr_cpc);"-->
+      <input class="form-check-input" type="checkbox" [checked]="fnzs.bool_perm_crear" (click)="userFinanzasPermAcceso(fnzs,$event);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
     </div>
   </div>
