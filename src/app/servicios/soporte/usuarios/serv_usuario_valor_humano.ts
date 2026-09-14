@@ -14,7 +14,7 @@ import { SessionContextService } from '../../session-context';
 @Injectable({
   providedIn: 'root'
 })
-export class UservHumanoService {
+export class UserVHumanoService {
   public url: string;
   public identif: any;
   public token: any;
@@ -87,6 +87,14 @@ export class UservHumanoService {
     console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'user_permisos_valor_humano_consultar',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+  }
+
+  user_permisos_valor_humano_cancelar(usuario_empresa:any,usuario_user:any,perm_elimina:any): Observable<any>{
+    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
+    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_elimina":perm_elimina});
+    console.log(json);
+    let parametros = 'json='+json;
+    return this.httpcliente.post(this.url+'user_permisos_valor_humano_cancelar',parametros, {headers: headers}).pipe(catchError(this.handlerError));
   }
 
   user_permisos_valor_humano_eliminar(usuario_empresa:any,usuario_user:any,perm_elimina:any): Observable<any>{
