@@ -54,7 +54,6 @@ import { ButtonModule } from 'primeng/button';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { AdminGuardService } from '../../../servicios/admin-guard.service';
 //import { CatalogoUsuarios } from './usuarios/teci-perfiles-usuarios.component';
-import { DetalleUsuario } from './usuarios/detalle-usuario/detalle-usuario';
 import { RegistroUsuarios } from './usuarios/registro-usuarios/registro-usuarios';
 import { DetalleEmpresa } from './empresas/detalle-empresa/detalle-empresa';
 import { UserDatosGrales } from './usuarios/detalle-usuario/user-datos-grales/user-datos-grales';
@@ -83,7 +82,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     ConfigGralUsuariosComponent,
     ConfigGralEmpresasRegistroComponent,
     //CatalogoUsuarios,
-    DetalleUsuario,
     RegistroUsuarios,
     DetalleEmpresa,
     UserDatosGrales,

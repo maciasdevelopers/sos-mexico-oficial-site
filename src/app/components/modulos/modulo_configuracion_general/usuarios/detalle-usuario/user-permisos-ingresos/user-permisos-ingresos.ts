@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { UsuariosService } from '../../../../../../servicios/soporte/usuarios/serv_user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
+import { UserIngresosService } from '../../../../../../servicios/soporte/usuarios/serv_usuario_ingresos';
 
 @Component({
   selector: 'app-user-permisos-ingresos',
@@ -47,7 +48,8 @@ export class UserPermisosIngresos {
     private confirmationService: ConfirmationService,
     private messageService: MessageService,
     private translate: TranslateService,
-    private users:UsuariosService
+    private users:UsuariosService,
+    private userIngr:UserIngresosService
   ) {}
 
   // Método helper para disparar la actualización hacia el padre / API
@@ -82,7 +84,7 @@ export class UserPermisosIngresos {
       rejectButtonStyleClass: 'p-button-danger p-button-text',
       accept: () => {
         // Petición al API al confirmar
-        this.users.user_permisos_ingresos_acceso(this.empToken, this.userToken, acceso).subscribe({
+        this.userIngr.user_permisos_ingresos_acceso(this.empToken, this.userToken, acceso).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -134,7 +136,7 @@ export class UserPermisosIngresos {
       rejectButtonStyleClass: 'p-button-danger p-button-text',
       accept: () => {
         // Petición al API al confirmar
-        this.users.user_permisos_ingresos_crear(this.empToken, this.userToken, perm_crear).subscribe({
+        this.userIngr.user_permisos_ingresos_crear(this.empToken, this.userToken, perm_crear).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -186,7 +188,7 @@ export class UserPermisosIngresos {
       rejectButtonStyleClass: 'p-button-danger p-button-text',
       accept: () => {
         // Petición al API al confirmar
-        this.users.user_permisos_ingresos_editar(this.empToken, this.userToken, perm_editar).subscribe({
+        this.userIngr.user_permisos_ingresos_editar(this.empToken, this.userToken, perm_editar).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -238,7 +240,7 @@ export class UserPermisosIngresos {
       rejectButtonStyleClass: 'p-button-danger p-button-text',
       accept: () => {
         // Petición al API al confirmar
-        this.users.user_permisos_ingresos_consultar(this.empToken, this.userToken, perm_consulta).subscribe({
+        this.userIngr.user_permisos_ingresos_consultar(this.empToken, this.userToken, perm_consulta).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -290,7 +292,7 @@ export class UserPermisosIngresos {
       rejectButtonStyleClass: 'p-button-danger p-button-text',
       accept: () => {
         // Petición al API al confirmar
-        this.users.user_permisos_ingresos_cancelar(this.empToken, this.userToken, perm_cancelar).subscribe({
+        this.userIngr.user_permisos_ingresos_cancelar(this.empToken, this.userToken, perm_cancelar).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -342,7 +344,7 @@ export class UserPermisosIngresos {
       rejectButtonStyleClass: 'p-button-danger p-button-text',
       accept: () => {
         // Petición al API al confirmar
-        this.users.user_permisos_ingresos_eliminar(this.empToken, this.userToken, perm_elimina).subscribe({
+        this.userIngr.user_permisos_ingresos_eliminar(this.empToken, this.userToken, perm_elimina).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -394,7 +396,7 @@ export class UserPermisosIngresos {
       rejectButtonStyleClass: 'p-button-danger p-button-text',
       accept: () => {
         // Petición al API al confirmar
-        this.users.user_permisos_ingresos_ver_docs(this.empToken, this.userToken, perm_ver_docs).subscribe({
+        this.userIngr.user_permisos_ingresos_ver_docs(this.empToken, this.userToken, perm_ver_docs).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
