@@ -129,7 +129,7 @@ export class UserPermisosIngresos {
     });
   }
 
-  userIngresosPermCrear(perm_crear: any,event: Event) {
+  userIngresosPermCrear(crear_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
     this.confirmationService.confirm({
@@ -143,7 +143,7 @@ export class UserPermisosIngresos {
         outlined: true
       },
       accept: () => {
-        // Petición al API al confirmar
+        let permiso_crear = crear_perm.bool_perm_crear ? false : true;
         this.userIngr.user_permisos_ingresos_crear(this.empToken, this.userToken, perm_crear).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
@@ -155,7 +155,7 @@ export class UserPermisosIngresos {
                 detail: translate_response,
                 life: 3000
               });
-
+              crear_perm.bool_perm_crear = permiso_crear;
               // Búsqueda y actualización limpia en el arreglo de usuarios
               //const targetUser = this.usuarios_catalogo.find(user => user.user_token === usuario_user);
               //if (targetUser && targetUser.conf_ingresos?.[0]) {
@@ -185,17 +185,21 @@ export class UserPermisosIngresos {
     });
   }
 
-  userIngresosPermEditar(perm_editar: any) {
+  userIngresosPermEditar(editar_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
     this.confirmationService.confirm({
-      header: this.translate.instant("swal_attenc"),
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
       message: this.translate.instant("swal_update"),
       icon: 'pi pi-exclamation-triangle',
-      acceptLabel: this.translate.instant("swal_yes_update"),
-      rejectLabel: this.translate.instant("no"),
-      acceptButtonStyleClass: 'p-button-success',
-      rejectButtonStyleClass: 'p-button-danger p-button-text',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true,
+        },
       accept: () => {
-        // Petición al API al confirmar
+        let permiso_editar = editar_perm.bool_perm_editar ? false : true;
         this.userIngr.user_permisos_ingresos_editar(this.empToken, this.userToken, perm_editar).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
@@ -207,7 +211,7 @@ export class UserPermisosIngresos {
                 detail: translate_response,
                 life: 3000
               });
-
+              editar_perm.bool_perm_editar = permiso_editar;
               // Búsqueda y actualización limpia en el arreglo de usuarios
               //const targetUser = this.usuarios_catalogo.find(user => user.user_token === usuario_user);
               //if (targetUser && targetUser.conf_ingresos?.[0]) {
@@ -237,17 +241,21 @@ export class UserPermisosIngresos {
     });
   }
 
-  userIngresosPermConsultar(perm_consulta: any) {
+  userIngresosPermConsultar(consulta_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
     this.confirmationService.confirm({
-      header: this.translate.instant("swal_attenc"),
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
       message: this.translate.instant("swal_update"),
       icon: 'pi pi-exclamation-triangle',
-      acceptLabel: this.translate.instant("swal_yes_update"),
-      rejectLabel: this.translate.instant("no"),
-      acceptButtonStyleClass: 'p-button-success',
-      rejectButtonStyleClass: 'p-button-danger p-button-text',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true,
+        },
       accept: () => {
-        // Petición al API al confirmar
+        let permiso_consultar = consulta_perm.bool_perm_consulta ? false : true;
         this.userIngr.user_permisos_ingresos_consultar(this.empToken, this.userToken, perm_consulta).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
@@ -259,7 +267,7 @@ export class UserPermisosIngresos {
                 detail: translate_response,
                 life: 3000
               });
-
+              consulta_perm.bool_perm_consulta = permiso_consultar;
               // Búsqueda y actualización limpia en el arreglo de usuarios
               //const targetUser = this.usuarios_catalogo.find(user => user.user_token === usuario_user);
               //if (targetUser && targetUser.conf_ingresos?.[0]) {
@@ -289,17 +297,21 @@ export class UserPermisosIngresos {
     });
   }
 
-  userIngresosPermCancelar(perm_cancelar: any) {
+  userIngresosPermCancelar(cancelar_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
     this.confirmationService.confirm({
-      header: this.translate.instant("swal_attenc"),
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
       message: this.translate.instant("swal_update"),
       icon: 'pi pi-exclamation-triangle',
-      acceptLabel: this.translate.instant("swal_yes_update"),
-      rejectLabel: this.translate.instant("no"),
-      acceptButtonStyleClass: 'p-button-success',
-      rejectButtonStyleClass: 'p-button-danger p-button-text',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true,
+        },
       accept: () => {
-        // Petición al API al confirmar
+        let permiso_cancelar = cancelar_perm.bool_perm_cancelar ? false : true;
         this.userIngr.user_permisos_ingresos_cancelar(this.empToken, this.userToken, perm_cancelar).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
@@ -311,7 +323,7 @@ export class UserPermisosIngresos {
                 detail: translate_response,
                 life: 3000
               });
-
+              cancelar_perm.bool_perm_cancelar = permiso_cancelar;
               // Búsqueda y actualización limpia en el arreglo de usuarios
               //const targetUser = this.usuarios_catalogo.find(user => user.user_token === usuario_user);
               //if (targetUser && targetUser.conf_ingresos?.[0]) {
@@ -341,17 +353,21 @@ export class UserPermisosIngresos {
     });
   }
 
-  userIngresosPermEliminar(perm_elimina: any) {
+  userIngresosPermEliminar(elimina_perm: any, event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
     this.confirmationService.confirm({
-      header: this.translate.instant("swal_attenc"),
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
       message: this.translate.instant("swal_update"),
       icon: 'pi pi-exclamation-triangle',
-      acceptLabel: this.translate.instant("swal_yes_update"),
-      rejectLabel: this.translate.instant("no"),
-      acceptButtonStyleClass: 'p-button-success',
-      rejectButtonStyleClass: 'p-button-danger p-button-text',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true,
+        },
       accept: () => {
-        // Petición al API al confirmar
+        let permiso_elimina = elimina_perm.bool_perm_elimina ? false : true;
         this.userIngr.user_permisos_ingresos_eliminar(this.empToken, this.userToken, perm_elimina).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
@@ -363,7 +379,7 @@ export class UserPermisosIngresos {
                 detail: translate_response,
                 life: 3000
               });
-
+              elimina_perm.bool_perm_elimina = permiso_elimina;
               // Búsqueda y actualización limpia en el arreglo de usuarios
               //const targetUser = this.usuarios_catalogo.find(user => user.user_token === usuario_user);
               //if (targetUser && targetUser.conf_ingresos?.[0]) {
@@ -393,17 +409,21 @@ export class UserPermisosIngresos {
     });
   }
 
-  userIngresosPermVerDocs(perm_ver_docs: any) {
+  userIngresosPermVerDocs(ver_doc_sperm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");    
     this.confirmationService.confirm({
-      header: this.translate.instant("swal_attenc"),
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
       message: this.translate.instant("swal_update"),
       icon: 'pi pi-exclamation-triangle',
-      acceptLabel: this.translate.instant("swal_yes_update"),
-      rejectLabel: this.translate.instant("no"),
-      acceptButtonStyleClass: 'p-button-success',
-      rejectButtonStyleClass: 'p-button-danger p-button-text',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true,
+        },
       accept: () => {
-        // Petición al API al confirmar
+        let permiso_ver_docs = ver_doc_sperm.bool_perm_ver_docs ? false : true;
         this.userIngr.user_permisos_ingresos_ver_docs(this.empToken, this.userToken, perm_ver_docs).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
@@ -415,7 +435,7 @@ export class UserPermisosIngresos {
                 detail: translate_response,
                 life: 3000
               });
-
+              ver_doc_sperm.bool_perm_ver_docs = permiso_ver_docs;
               // Búsqueda y actualización limpia en el arreglo de usuarios
               //const targetUser = this.usuarios_catalogo.find(user => user.user_token === usuario_user);
               //if (targetUser && targetUser.conf_ingresos?.[0]) {

@@ -1,4 +1,6 @@
 import { Component, Input } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { ConfirmationService, MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-user-permisos-finanzas',
@@ -39,6 +41,16 @@ export class UserPermisosFinanzas {
   @Input() permisosArea: any[] = []; 
   @Input() onPermissionChange!: (payload: any) => void;
 
+  public popUpAccept: string = "";
+  public popUpReject: string = "";
+
+  constructor(
+    private confirmationService: ConfirmationService,
+    private messageService: MessageService,
+    private translate: TranslateService,
+    private userFnzs:UserIngresosService
+  ) {}
+
   // Método helper para disparar la actualización hacia el padre / API
   toggleSwitch(item: any, fieldKey: string, event: Event) {
     const isChecked = (event.target as HTMLInputElement).checked;
@@ -58,4 +70,5 @@ export class UserPermisosFinanzas {
       });
     }
   }
+
 }

@@ -40,7 +40,7 @@
     </div>
     <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
-      <input class="form-check-input" type="checkbox" [checked]="ingr.bool_perm_editar" (click)="userIngresosPermEditar(ingr.bool_perm_editar);">
+      <input class="form-check-input" type="checkbox" [checked]="ingr.bool_perm_editar" (click)="userIngresosPermEditar(ingr.bool_perm_editar,$event);">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
     </div>
   </div>
@@ -51,7 +51,7 @@
     </div>
     <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
-      <input class="form-check-input" type="checkbox" [checked]="ingr.bool_perm_consulta" (click)="userIngresosPermConsultar(ingr.bool_perm_consulta);">
+      <input class="form-check-input" type="checkbox" [checked]="ingr.bool_perm_consulta" (click)="userIngresosPermConsultar(ingr.bool_perm_consulta,$event);">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
     </div>
   </div>
@@ -62,7 +62,7 @@
     </div>
     <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
-      <input class="form-check-input" type="checkbox" [checked]="ingr.bool_perm_cancelar" (click)="userIngresosPermCancelar(ingr.bool_perm_cancelar);">
+      <input class="form-check-input" type="checkbox" [checked]="ingr.bool_perm_cancelar" (click)="userIngresosPermCancelar(ingr.bool_perm_cancelar,$event);">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
     </div>
   </div>
@@ -73,7 +73,7 @@
     </div>
     <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
-      <input class="form-check-input" type="checkbox" [checked]="ingr.bool_perm_elimina" (click)="userIngresosPermEliminar(ingr.bool_perm_elimina);">
+      <input class="form-check-input" type="checkbox" [checked]="ingr.bool_perm_elimina" (click)="userIngresosPermEliminar(ingr.bool_perm_elimina,$event);">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
     </div>
   </div>
@@ -84,7 +84,7 @@
     </div>
     <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
-      <input class="form-check-input" type="checkbox" [checked]="ingr.bool_perm_ver_docs" (click)="userIngresosPermVerDocs(ingr.bool_perm_ver_docs);">
+      <input class="form-check-input" type="checkbox" [checked]="ingr.bool_perm_ver_docs" (click)="userIngresosPermVerDocs(ingr.bool_perm_ver_docs,$event);">
       <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
     </div>
   </div>
