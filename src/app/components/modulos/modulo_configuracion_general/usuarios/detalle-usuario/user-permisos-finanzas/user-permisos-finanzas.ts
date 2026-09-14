@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
+import { UserFinanzasService } from '../../../../../../servicios/soporte/usuarios/serv_usuario_finanzas';
 
 @Component({
   selector: 'app-user-permisos-finanzas',
@@ -48,7 +49,7 @@ export class UserPermisosFinanzas {
     private confirmationService: ConfirmationService,
     private messageService: MessageService,
     private translate: TranslateService,
-    private userFnzs:UserIngresosService
+    private userFnzs:UserFinanzasService
   ) {}
 
   // Método helper para disparar la actualización hacia el padre / API
@@ -71,4 +72,413 @@ export class UserPermisosFinanzas {
     }
   }
 
+  userFinanzasPermAcceso(usuario_empresa: any, usuario_user: any, acceso: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: "warning",
+      confirmButtonColor: "#388E3C",
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: "#D32F2F",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.userFnzs.user_permisos_finanzas_acceso(usuario_empresa, usuario_user, acceso).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              setTimeout(function () {
+                Swal.fire({
+                  position: "center",
+                  icon: "success",
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+
+              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
+                const user = this.usuarios_catalogo[i];
+                if (user["user_token"] == usuario_user) {
+                  console.log(response.new_jerarquia);
+                  user["conf_ingresos"][0]["jerarquia"] = response.new_jerarquia;
+                }
+              }
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position: "top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          }, error => { console.log(error); }
+        );
+      }
+    })
+  }
+
+  userFinanzasPermCrear(usuario_empresa: any, usuario_user: any, perm_crear: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: "warning",
+      confirmButtonColor: "#388E3C",
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: "#D32F2F",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.userFnzs.user_permisos_finanzas_crear(usuario_empresa, usuario_user, perm_crear).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              setTimeout(function () {
+                Swal.fire({
+                  position: "center",
+                  icon: "success",
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+
+              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
+                const user = this.usuarios_catalogo[i];
+                if (user["user_token"] == usuario_user) {
+                  console.log(response.new_crear);
+                  user["conf_finanzas"][0]["bool_fnzs_perm_crear"] = response.new_crear;
+                  if (user["permisos_solicitud"].length > 0) {
+                    for (let b = 0; b < user["permisos_solicitud"].length; b++) {
+                      const soli_user = user["permisos_solicitud"][b];
+                      if (soli_user["modulo"] == "fnzs" && soli_user["permiso"] == "crear") {
+                        user["permisos_solicitud"].splice(b);
+                        if (user["permisos_solicitud"].length == 0) {
+                          user["class_perm"] = "col-12 noneView";
+                          user["class_user"] = "col-12";
+                        }
+                      }
+                    }
+                  }
+
+                }
+              }
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position: "top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          }, error => { console.log(error); }
+        );
+      }
+    })
+  }
+
+  userFinanzasPermEditar(usuario_empresa: any, usuario_user: any, perm_editar: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: "warning",
+      confirmButtonColor: "#388E3C",
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: "#D32F2F",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.userFnzs.user_permisos_finanzas_editar(usuario_empresa, usuario_user, perm_editar).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              setTimeout(function () {
+                Swal.fire({
+                  position: "center",
+                  icon: "success",
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+
+              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
+                const user = this.usuarios_catalogo[i];
+                if (user["user_token"] == usuario_user) {
+                  console.log(response.new_editar);
+                  user["conf_finanzas"][0]["bool_fnzs_perm_editar"] = response.new_editar;
+                  if (user["permisos_solicitud"].length > 0) {
+                    for (let b = 0; b < user["permisos_solicitud"].length; b++) {
+                      const soli_user = user["permisos_solicitud"][b];
+                      if (soli_user["modulo"] == "fnzs" && soli_user["permiso"] == "editar") {
+                        user["permisos_solicitud"].splice(b);
+                        if (user["permisos_solicitud"].length == 0) {
+                          user["class_perm"] = "col-12 noneView";
+                          user["class_user"] = "col-12";
+                        }
+                      }
+                    }
+                  }
+
+                }
+              }
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position: "top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          }, error => { console.log(error); }
+        );
+      }
+    })
+  }
+
+  userFinanzasPermConsultar(usuario_empresa: any, usuario_user: any, perm_consulta: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: "warning",
+      confirmButtonColor: "#388E3C",
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: "#D32F2F",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.userFnzs.user_permisos_finanzas_consultar(usuario_empresa, usuario_user, perm_consulta).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              setTimeout(function () {
+                Swal.fire({
+                  position: "center",
+                  icon: "success",
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+
+              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
+                const user = this.usuarios_catalogo[i];
+                if (user["user_token"] == usuario_user) {
+                  console.log(response.new_editar);
+                  user["conf_finanzas"][0]["bool_fnzs_perm_consulta"] = response.new_consultar;
+                  if (user["permisos_solicitud"].length > 0) {
+                    for (let b = 0; b < user["permisos_solicitud"].length; b++) {
+                      const soli_user = user["permisos_solicitud"][b];
+                      if (soli_user["modulo"] == "fnzs" && soli_user["permiso"] == "consulta") {
+                        user["permisos_solicitud"].splice(b);
+                        if (user["permisos_solicitud"].length == 0) {
+                          user["class_perm"] = "col-12 noneView";
+                          user["class_user"] = "col-12";
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position: "top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          }, error => { console.log(error); }
+        );
+      }
+    })
+  }
+
+  userFinanzasPermCancelar(usuario_empresa: any, usuario_user: any, perm_elimina: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: "warning",
+      confirmButtonColor: "#388E3C",
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: "#D32F2F",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.userFnzs.user_permisos_finanzas_cancelar(usuario_empresa, usuario_user, perm_elimina).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              setTimeout(function () {
+                Swal.fire({
+                  position: "center",
+                  icon: "success",
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+
+              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
+                const user = this.usuarios_catalogo[i];
+                if (user["user_token"] == usuario_user) {
+                  console.log(response.new_editar);
+                  user["conf_finanzas"][0]["bool_fnzs_perm_elimina"] = response.new_eliminar;
+                  if (user["permisos_solicitud"].length > 0) {
+                    for (let b = 0; b < user["permisos_solicitud"].length; b++) {
+                      const soli_user = user["permisos_solicitud"][b];
+                      if (soli_user["modulo"] == "fnzs" && soli_user["permiso"] == "eliminar") {
+                        user["permisos_solicitud"].splice(b);
+                        if (user["permisos_solicitud"].length == 0) {
+                          user["class_perm"] = "col-12 noneView";
+                          user["class_user"] = "col-12";
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position: "top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          }, error => { console.log(error); }
+        );
+      }
+    })
+  }
+
+  userFinanzasPermEliminar(usuario_empresa: any, usuario_user: any, perm_elimina: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: "warning",
+      confirmButtonColor: "#388E3C",
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: "#D32F2F",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.userFnzs.user_permisos_finanzas_eliminar(usuario_empresa, usuario_user, perm_elimina).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              setTimeout(function () {
+                Swal.fire({
+                  position: "center",
+                  icon: "success",
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+
+              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
+                const user = this.usuarios_catalogo[i];
+                if (user["user_token"] == usuario_user) {
+                  console.log(response.new_editar);
+                  user["conf_finanzas"][0]["bool_fnzs_perm_elimina"] = response.new_eliminar;
+                  if (user["permisos_solicitud"].length > 0) {
+                    for (let b = 0; b < user["permisos_solicitud"].length; b++) {
+                      const soli_user = user["permisos_solicitud"][b];
+                      if (soli_user["modulo"] == "fnzs" && soli_user["permiso"] == "eliminar") {
+                        user["permisos_solicitud"].splice(b);
+                        if (user["permisos_solicitud"].length == 0) {
+                          user["class_perm"] = "col-12 noneView";
+                          user["class_user"] = "col-12";
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position: "top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          }, error => { console.log(error); }
+        );
+      }
+    })
+  }
+
+  userFinanzasPermVerDocs(usuario_empresa: any, usuario_user: any, perm_ver_docs: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: "warning",
+      confirmButtonColor: "#388E3C",
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: "#D32F2F",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.userFnzs.user_permisos_finanzas_ver_docs(usuario_empresa, usuario_user, perm_ver_docs).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              setTimeout(function () {
+                Swal.fire({
+                  position: "center",
+                  icon: "success",
+                  title: translate_response,
+                  showConfirmButton: false,
+                  timer: 3000
+                })
+              }, 1000);
+
+              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
+                const user = this.usuarios_catalogo[i];
+                if (user["user_token"] == usuario_user) {
+                  console.log(response.new_editar);
+                  user["conf_finanzas"][0]["bool_fnzs_perm_ver_docs"] = response.new_ver_docs;
+                  if (user["permisos_solicitud"].length > 0) {
+                    for (let b = 0; b < user["permisos_solicitud"].length; b++) {
+                      const soli_user = user["permisos_solicitud"][b];
+                      if (soli_user["modulo"] == "fnzs" && soli_user["permiso"] == "ver_docs") {
+                        user["permisos_solicitud"].splice(b);
+                        if (user["permisos_solicitud"].length == 0) {
+                          user["class_perm"] = "col-12 noneView";
+                          user["class_user"] = "col-12";
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position: "top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          }, error => { console.log(error); }
+        );
+      }
+    })
+  }
 }

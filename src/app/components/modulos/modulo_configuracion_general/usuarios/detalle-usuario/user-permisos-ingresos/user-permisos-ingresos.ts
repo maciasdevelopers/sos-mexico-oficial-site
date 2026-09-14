@@ -75,10 +75,10 @@ export class UserPermisosIngresos {
     }
   }
 
-  userIngresosPermAcceso(ingr_perm: any,event: Event) {
+  userIngresosPermAcceso(ingr_seccion: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
-    console.log(ingr_perm);
+    console.log(ingr_seccion);
     this.confirmationService.confirm({
       //header: this.translate.instant("swal_attenc"),
       target: event.currentTarget as EventTarget,
@@ -91,7 +91,7 @@ export class UserPermisosIngresos {
       },
       acceptButtonProps: { label: 'Save' },
       accept: () => {
-        let permiso_acceso = ingr_perm.bool_acceso ? false : true;
+        let permiso_acceso = ingr_seccion.bool_acceso ? false : true;
         this.userIngr.user_permisos_ingresos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
@@ -104,7 +104,7 @@ export class UserPermisosIngresos {
                 life: 3000
               });
 
-              ingr_perm.bool_acceso = permiso_acceso;
+              ingr_seccion.bool_acceso = permiso_acceso;
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
               this.messageService.add({
@@ -129,7 +129,7 @@ export class UserPermisosIngresos {
     });
   }
 
-  userIngresosPermCrear(crear_perm: any,event: Event) {
+  userIngresosPermCrear(ingr_seccion: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
     this.confirmationService.confirm({
@@ -143,8 +143,8 @@ export class UserPermisosIngresos {
         outlined: true
       },
       accept: () => {
-        let permiso_crear = crear_perm.bool_perm_crear ? false : true;
-        this.userIngr.user_permisos_ingresos_crear(this.empToken, this.userToken, perm_crear).subscribe({
+        let permiso_crear = ingr_seccion.bool_perm_crear ? false : true;
+        this.userIngr.user_permisos_ingresos_crear(this.empToken, this.userToken, permiso_crear).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -155,12 +155,7 @@ export class UserPermisosIngresos {
                 detail: translate_response,
                 life: 3000
               });
-              crear_perm.bool_perm_crear = permiso_crear;
-              // Búsqueda y actualización limpia en el arreglo de usuarios
-              //const targetUser = this.usuarios_catalogo.find(user => user.user_token === usuario_user);
-              //if (targetUser && targetUser.conf_ingresos?.[0]) {
-              //  targetUser.conf_ingresos[0].jerarquia = response.new_jerarquia;
-              //}
+              ingr_seccion.bool_perm_crear = permiso_crear;
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
               this.messageService.add({
@@ -185,7 +180,7 @@ export class UserPermisosIngresos {
     });
   }
 
-  userIngresosPermEditar(editar_perm: any,event: Event) {
+  userIngresosPermEditar(ingr_seccion: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
     this.confirmationService.confirm({
@@ -199,8 +194,8 @@ export class UserPermisosIngresos {
         outlined: true,
         },
       accept: () => {
-        let permiso_editar = editar_perm.bool_perm_editar ? false : true;
-        this.userIngr.user_permisos_ingresos_editar(this.empToken, this.userToken, perm_editar).subscribe({
+        let permiso_editar = ingr_seccion.bool_perm_editar ? false : true;
+        this.userIngr.user_permisos_ingresos_editar(this.empToken, this.userToken, permiso_editar).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -211,12 +206,7 @@ export class UserPermisosIngresos {
                 detail: translate_response,
                 life: 3000
               });
-              editar_perm.bool_perm_editar = permiso_editar;
-              // Búsqueda y actualización limpia en el arreglo de usuarios
-              //const targetUser = this.usuarios_catalogo.find(user => user.user_token === usuario_user);
-              //if (targetUser && targetUser.conf_ingresos?.[0]) {
-              //  targetUser.conf_ingresos[0].jerarquia = response.new_jerarquia;
-              //}
+              ingr_seccion.bool_perm_editar = permiso_editar;
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
               this.messageService.add({
@@ -241,7 +231,7 @@ export class UserPermisosIngresos {
     });
   }
 
-  userIngresosPermConsultar(consulta_perm: any,event: Event) {
+  userIngresosPermConsultar(ingr_seccion: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
     this.confirmationService.confirm({
@@ -255,8 +245,8 @@ export class UserPermisosIngresos {
         outlined: true,
         },
       accept: () => {
-        let permiso_consultar = consulta_perm.bool_perm_consulta ? false : true;
-        this.userIngr.user_permisos_ingresos_consultar(this.empToken, this.userToken, perm_consulta).subscribe({
+        let permiso_consultar = ingr_seccion.bool_perm_consulta ? false : true;
+        this.userIngr.user_permisos_ingresos_consultar(this.empToken, this.userToken, permiso_consultar).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -267,12 +257,7 @@ export class UserPermisosIngresos {
                 detail: translate_response,
                 life: 3000
               });
-              consulta_perm.bool_perm_consulta = permiso_consultar;
-              // Búsqueda y actualización limpia en el arreglo de usuarios
-              //const targetUser = this.usuarios_catalogo.find(user => user.user_token === usuario_user);
-              //if (targetUser && targetUser.conf_ingresos?.[0]) {
-              //  targetUser.conf_ingresos[0].jerarquia = response.new_jerarquia;
-              //}
+              ingr_seccion.bool_perm_consulta = permiso_consultar;
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
               this.messageService.add({
@@ -297,7 +282,7 @@ export class UserPermisosIngresos {
     });
   }
 
-  userIngresosPermCancelar(cancelar_perm: any,event: Event) {
+  userIngresosPermCancelar(ingr_seccion: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
     this.confirmationService.confirm({
@@ -311,8 +296,8 @@ export class UserPermisosIngresos {
         outlined: true,
         },
       accept: () => {
-        let permiso_cancelar = cancelar_perm.bool_perm_cancelar ? false : true;
-        this.userIngr.user_permisos_ingresos_cancelar(this.empToken, this.userToken, perm_cancelar).subscribe({
+        let permiso_cancelar = ingr_seccion.bool_perm_cancelar ? false : true;
+        this.userIngr.user_permisos_ingresos_cancelar(this.empToken, this.userToken, permiso_cancelar).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -323,12 +308,7 @@ export class UserPermisosIngresos {
                 detail: translate_response,
                 life: 3000
               });
-              cancelar_perm.bool_perm_cancelar = permiso_cancelar;
-              // Búsqueda y actualización limpia en el arreglo de usuarios
-              //const targetUser = this.usuarios_catalogo.find(user => user.user_token === usuario_user);
-              //if (targetUser && targetUser.conf_ingresos?.[0]) {
-              //  targetUser.conf_ingresos[0].jerarquia = response.new_jerarquia;
-              //}
+              ingr_seccion.bool_perm_cancelar = permiso_cancelar;
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
               this.messageService.add({
@@ -353,7 +333,7 @@ export class UserPermisosIngresos {
     });
   }
 
-  userIngresosPermEliminar(elimina_perm: any, event: Event) {
+  userIngresosPermEliminar(ingr_seccion: any, event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
     this.confirmationService.confirm({
@@ -367,8 +347,8 @@ export class UserPermisosIngresos {
         outlined: true,
         },
       accept: () => {
-        let permiso_elimina = elimina_perm.bool_perm_elimina ? false : true;
-        this.userIngr.user_permisos_ingresos_eliminar(this.empToken, this.userToken, perm_elimina).subscribe({
+        let permiso_elimina = ingr_seccion.bool_perm_elimina ? false : true;
+        this.userIngr.user_permisos_ingresos_eliminar(this.empToken, this.userToken, permiso_elimina).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -379,12 +359,7 @@ export class UserPermisosIngresos {
                 detail: translate_response,
                 life: 3000
               });
-              elimina_perm.bool_perm_elimina = permiso_elimina;
-              // Búsqueda y actualización limpia en el arreglo de usuarios
-              //const targetUser = this.usuarios_catalogo.find(user => user.user_token === usuario_user);
-              //if (targetUser && targetUser.conf_ingresos?.[0]) {
-              //  targetUser.conf_ingresos[0].jerarquia = response.new_jerarquia;
-              //}
+              ingr_seccion.bool_perm_elimina = permiso_elimina;
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
               this.messageService.add({
@@ -409,7 +384,7 @@ export class UserPermisosIngresos {
     });
   }
 
-  userIngresosPermVerDocs(ver_doc_sperm: any,event: Event) {
+  userIngresosPermVerDocs(ingr_seccion: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");    
     this.confirmationService.confirm({
@@ -423,8 +398,8 @@ export class UserPermisosIngresos {
         outlined: true,
         },
       accept: () => {
-        let permiso_ver_docs = ver_doc_sperm.bool_perm_ver_docs ? false : true;
-        this.userIngr.user_permisos_ingresos_ver_docs(this.empToken, this.userToken, perm_ver_docs).subscribe({
+        let permiso_ver_docs = ingr_seccion.bool_perm_ver_docs ? false : true;
+        this.userIngr.user_permisos_ingresos_ver_docs(this.empToken, this.userToken, permiso_ver_docs).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -435,12 +410,7 @@ export class UserPermisosIngresos {
                 detail: translate_response,
                 life: 3000
               });
-              ver_doc_sperm.bool_perm_ver_docs = permiso_ver_docs;
-              // Búsqueda y actualización limpia en el arreglo de usuarios
-              //const targetUser = this.usuarios_catalogo.find(user => user.user_token === usuario_user);
-              //if (targetUser && targetUser.conf_ingresos?.[0]) {
-              //  targetUser.conf_ingresos[0].jerarquia = response.new_jerarquia;
-              //}
+              ingr_seccion.bool_perm_ver_docs = permiso_ver_docs;
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
               this.messageService.add({
