@@ -4,9 +4,11 @@ import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.s
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { EmpresasServService } from '../../../../../servicios/ssic/empresas-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { UsuariosService } from '../../../../../servicios/serv_user.service';
+import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_user.service';
+import { SSIC_MENU_REGISTRY, MenuTabConfig } from './catalogo_usuarios_menu';
 import Swal from 'sweetalert2';
 import emailjs from '@emailjs/browser';
+import { ConfirmationService, MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-catalogo-usuarios',
@@ -39,13 +41,19 @@ import emailjs from '@emailjs/browser';
     '../../../../../styles/explain.css',
     '../../tec_info.css',
     './catalogo-usuarios.css',
-  ]
+  ],
+  providers: [ConfirmationService, MessageService]
 })
 export class ConfigGralUsuariosComponent implements OnInit{
   public window_registo_usuarios:boolean = false;
   usuarios_catalogo: any = [];
+
+  // Lista de componentes para las pestañas
+  menuRegistry: MenuTabConfig[] = SSIC_MENU_REGISTRY;
+
   public window_detalle_usuario:boolean = false;
-  public folio_de_usuario:string = "";
+  selectedUser: any = null;
+  user_desglose_info: any = [];
   public token_de_usuario:string = "";
   expandedRowsUsuarios: { [s: string]: boolean } = {};
 
@@ -80,10 +88,50 @@ export class ConfigGralUsuariosComponent implements OnInit{
   }
 
   desgloseUsuario(usuario: any) {
-    this.folio_de_usuario = "";
     this.window_detalle_usuario = true;
-    this.folio_de_usuario = usuario.usuario_folio;
     this.token_de_usuario = usuario.usuario_token;
+    this.selectedUser = usuario;
+
+    this.users.usuarios_catalogo_desglose(usuario.usuario_token).subscribe(
+      response => {
+        console.log(response);
+        if (response.status == 'success') {
+          const rawUser = response.usuario[0];
+          const menusMap: Record<string, any> = {
+            'ssic_menu_ger': rawUser.conf_gerencia || [],
+            'ssic_menu_ing': rawUser.conf_ingresos || [],
+            'ssic_menu_egr': rawUser.conf_egresos || [],
+            'ssic_menu_inven': rawUser.conf_inventarios || [],
+            'ssic_menu_prod': rawUser.conf_produ_process || [],
+            'ssic_menu_fnzs': rawUser.conf_finanzas || [],
+            'ssic_menu_vhn': rawUser.conf_valor_humano || [],
+            'ssic_menu_con': rawUser.conf_contabilidad || [],
+            'ssic_menu_tec': rawUser.conf_tec_info || []
+          };
+          //this.user_desglose_info = response.usuario;
+          this.user_desglose_info= {
+            ...rawUser,
+            menus: menusMap
+          };
+          console.log('Información formateada:', this.user_desglose_info);
+        }
+      }, error => { console.log(error); }
+    );
+  }
+
+  getComponentInputs(menuKey: string) {
+    return {
+      empToken: this.selectedUser?.emp_token,
+      userToken: this.selectedUser?.user_token,
+      permisosArea: this.user_desglose_info?.menus[menuKey] || [],
+      // Función callback para que el componente hijo notifique cambios de permisos
+      onPermissionChange: (payload: any) => this.handleSinglePermissionUpdate(payload)
+    };
+  }
+
+  handleSinglePermissionUpdate(payload: any) {
+    // Procesa actualizaciones individuales emitidas desde cualquiera de los 10 componentes
+    console.log('Permiso cambiado:', payload);
   }
 
   generaCodigosAccessAndPass(user: any) {

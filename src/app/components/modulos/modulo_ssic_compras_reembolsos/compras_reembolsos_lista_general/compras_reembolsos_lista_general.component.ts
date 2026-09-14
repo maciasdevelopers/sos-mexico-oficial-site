@@ -9,7 +9,7 @@ import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
 import { ComunicacionInternaService } from "../../../../servicios/comunicacion-interna.service.js";
 import { Usuarios } from "../../../../modelos/Usuarios.js";
 import { MessageService } from "primeng/api";
-import { UsuariosService } from "../../../../servicios/serv_user.service";
+import { UsuariosService } from "../../../../servicios/soporte/usuarios/serv_user.service";
 import { SessionContextService } from "../../../../servicios/session-context";
 @Component({
   selector: 'app_compras_egr_reembolsos_lista_general',

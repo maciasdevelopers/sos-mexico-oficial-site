@@ -1,0 +1,78 @@
+@for (teci of permisosArea; track $index) {
+  <div class="col-12 row">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+      <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+      <input class="form-check-input" type="checkbox" [checked]="teci.bool_acceso"><!-- (click)="userIngresosPermAcceso(info_usuario.emp_token,info_usuario.user_token,cfing.acceso_ingr_cpc);"-->
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+    </div>
+  </div>
+  <p-divider />
+  <div class="col-12 row">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+      <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+      <input class="form-check-input" type="checkbox" [checked]="teci.bool_perm_crear"><!-- (click)="userIngresosPermAcceso(info_usuario.emp_token,info_usuario.user_token,cfing.acceso_ingr_cpc);"-->
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+    </div>
+  </div>
+  <p-divider />
+  <div class="col-12 row">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+      <h6 class="title">Modificaci&oacute;n de registros</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+      <input class="form-check-input" type="checkbox" [checked]="teci.bool_perm_editar"><!-- (click)="userIngresosPermAcceso(info_usuario.emp_token,info_usuario.user_token,cfing.acceso_ingr_cpc);"-->
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+    </div>
+  </div>
+  <p-divider />
+  <div class="col-12 row">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+      <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+      <input class="form-check-input" type="checkbox" [checked]="teci.bool_perm_consulta"><!-- (click)="userIngresosPermAcceso(info_usuario.emp_token,info_usuario.user_token,cfing.acceso_ingr_cpc);"-->
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+    </div>
+  </div>
+  <p-divider />
+  <div class="col-12 row">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+      <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+      <input class="form-check-input" type="checkbox" [checked]="teci.bool_perm_cancelar"><!-- (click)="userIngresosPermAcceso(info_usuario.emp_token,info_usuario.user_token,cfing.acceso_ingr_cpc);"-->
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+    </div>
+  </div>
+  <p-divider />
+  <div class="col-12 row">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+      <h6 class="title">Borrado definitivo del sistema</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+      <input class="form-check-input" type="checkbox" [checked]="teci.bool_perm_elimina"><!-- (click)="userIngresosPermAcceso(info_usuario.emp_token,info_usuario.user_token,cfing.acceso_ingr_cpc);"-->
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+    </div>
+  </div>
+  <p-divider />
+  <div class="col-12 row">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+      <h6 class="title">Gesti&oacute;n Documental</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+      <input class="form-check-input" type="checkbox" [checked]="teci.bool_perm_ver_docs"><!-- (click)="userIngresosPermAcceso(info_usuario.emp_token,info_usuario.user_token,cfing.acceso_ingr_cpc);"-->
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+    </div>
+  </div>
+}

@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { UsuariosService } from '../../../../../servicios/serv_user.service';
+import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_user.service';
 import { EmpleadosService } from '../../../../../servicios/ssic/empleados.service';
 import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';

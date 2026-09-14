@@ -51,11 +51,24 @@ import { InputTextModule } from 'primeng/inputtext';
 import { Toast } from 'primeng/toast';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ButtonModule } from 'primeng/button';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { AdminGuardService } from '../../../servicios/admin-guard.service';
 //import { CatalogoUsuarios } from './usuarios/teci-perfiles-usuarios.component';
 import { DetalleUsuario } from './usuarios/detalle-usuario/detalle-usuario';
 import { RegistroUsuarios } from './usuarios/registro-usuarios/registro-usuarios';
 import { DetalleEmpresa } from './empresas/detalle-empresa/detalle-empresa';
+import { UserDatosGrales } from './usuarios/detalle-usuario/user-datos-grales/user-datos-grales';
+import { UserPermisosGerencia } from './usuarios/detalle-usuario/user-permisos-gerencia/user-permisos-gerencia';
+import { UserPermisosIngresos } from './usuarios/detalle-usuario/user-permisos-ingresos/user-permisos-ingresos';
+import { UserPermisosEgresos } from './usuarios/detalle-usuario/user-permisos-egresos/user-permisos-egresos';
+import { UserPermisosInventarios } from './usuarios/detalle-usuario/user-permisos-inventarios/user-permisos-inventarios';
+import { UserPermisosProdprocess } from './usuarios/detalle-usuario/user-permisos-prodprocess/user-permisos-prodprocess';
+import { UserPermisosFinanzas } from './usuarios/detalle-usuario/user-permisos-finanzas/user-permisos-finanzas';
+import { UserPermisosVhumano } from './usuarios/detalle-usuario/user-permisos-vhumano/user-permisos-vhumano';
+import { UserPermisosContabilidad } from './usuarios/detalle-usuario/user-permisos-contabilidad/user-permisos-contabilidad';
+import { UserPermisosTecInfo } from './usuarios/detalle-usuario/user-permisos-tec-info/user-permisos-tec-info';
+import { UserPermisosModules } from './usuarios/detalle-usuario/user-permisos-modules/user-permisos-modules';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -73,6 +86,17 @@ export function HttpLoaderFactory(http: HttpClient) {
     DetalleUsuario,
     RegistroUsuarios,
     DetalleEmpresa,
+    UserDatosGrales,
+    UserPermisosGerencia,
+    UserPermisosIngresos,
+    UserPermisosEgresos,
+    UserPermisosInventarios,
+    UserPermisosProdprocess,
+    UserPermisosFinanzas,
+    UserPermisosVhumano,
+    UserPermisosContabilidad,
+    UserPermisosTecInfo,
+    UserPermisosModules,
   ],
   imports: [
     //BrowserModule,
@@ -111,6 +135,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     Toast,
     ConfirmPopupModule,
     ButtonModule,
+    ProgressSpinnerModule,
+    ConfirmDialogModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

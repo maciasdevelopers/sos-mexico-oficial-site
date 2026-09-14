@@ -1,3 +1,4 @@
+<p-confirmDialog></p-confirmDialog>
 <bienvenido-component></bienvenido-component>
 <div id="vContent" class="marco" #vContent>
   <div class="contenido">
@@ -74,8 +75,44 @@
   <config_gral_usuario_registro></config_gral_usuario_registro>
 </p-dialog>
 
-<p-dialog header="Información del usuario {{folio_de_usuario}}" [(visible)]="window_detalle_usuario" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
-  @if (window_detalle_usuario) {
-    <config_gral_usuario_detalle [usuarioID]="token_de_usuario"></config_gral_usuario_detalle>
+<p-dialog header="Información de usuarios registrados" [(visible)]="window_detalle_usuario" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+  @if (window_detalle_usuario) { 
+    @if (selectedUser) {
+      <div class="col-12 explain">
+        <h6 class="title">usuario:</h6>
+        <h6 class="content">{{selectedUser.usuario_alias}}</h6>
+      </div>   
+    }
+    <!--<config_gral_usuario_detalle [usuarioID]="token_de_usuario"></config_gral_usuario_detalle>-->
+    @if (user_desglose_info && user_desglose_info.menus) {
+      <p-tabs value="0" scrollable>
+        <p-tablist>
+          <p-tab value="0">solicitud de permisos</p-tab>
+          @for (menuTab of menuRegistry; track menuTab.key; let idx = $index) {
+            <p-tab [value]="(idx + 2).toString()">
+              {{ menuTab.labelTranslateKey | translate }}
+            </p-tab>
+          }
+        </p-tablist>
+        <p-tabpanels>
+          <p-tabpanel value="0"></p-tabpanel>
+          
+          @for (menuTab of menuRegistry; track menuTab.key; let idx = $index) {
+            <p-tabpanel [value]="(idx + 2).toString()">
+              <!-- ngComponentOutlet instancia automáticamente el componente del menú correspondiente -->
+              <ng-container *ngComponentOutlet="menuTab.component; inputs: getComponentInputs(menuTab.key)">
+              </ng-container>
+            </p-tabpanel>
+          }
+        </p-tabpanels>
+      </p-tabs>
+      <div class="col-12 row">
+      </div>
+    } @else {
+      <!-- Loader visual de PrimeNG mientras carga el API de Laravel -->
+      <div class="d-flex justify-content-center align-items-center p-5">
+        <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+      </div>
+    }
   }
 </p-dialog>

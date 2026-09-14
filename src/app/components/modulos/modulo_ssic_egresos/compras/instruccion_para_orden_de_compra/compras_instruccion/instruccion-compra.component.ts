@@ -3,7 +3,7 @@ import Swal from 'sweetalert2';
 import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
 import { DomSanitizer } from '@angular/platform-browser';
-import { UsuariosService } from '../../../../../../servicios/serv_user.service';
+import { UsuariosService } from '../../../../../../servicios/soporte/usuarios/serv_user.service';
 import { ServNavSuperiorService } from '../../../../../../servicios/ssic/serv-nav-superior.service';
 import { HttpCancelService } from '../../../../../../servicios/ssic/http-cancel.service';
 import { CotizacionesService } from '../../../../../../servicios/ssic/cotizaciones.service';

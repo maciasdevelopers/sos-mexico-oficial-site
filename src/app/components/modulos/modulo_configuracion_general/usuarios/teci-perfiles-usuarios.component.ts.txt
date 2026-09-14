@@ -6,7 +6,7 @@ import { ServEncryptService } from '../../../../servicios/ssic/serv-encrypt.serv
 import { EmpleadosService } from '../../../../servicios/ssic/empleados.service';
 import Swal from 'sweetalert2';
 import emailjs from '@emailjs/browser';
-import { UsuariosService } from '../../../../servicios/serv_user.service';
+import { UsuariosService } from '../../../../servicios/soporte/usuarios/serv_user.service';
 
 @Component({
   selector: 'app-teci-perfiles-usuarios',

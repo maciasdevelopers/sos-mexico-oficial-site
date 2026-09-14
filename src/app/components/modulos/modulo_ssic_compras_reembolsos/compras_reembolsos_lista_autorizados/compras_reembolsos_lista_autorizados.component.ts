@@ -8,7 +8,7 @@ import '../../../../../assets/js/zxcvbn.js';
 import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
 import { ComunicacionInternaService } from "../../../../servicios/comunicacion-interna.service.js";
 import { Usuarios } from "../../../../modelos/Usuarios.js";
-import { UsuariosService } from "../../../../servicios/serv_user.service";
+import { UsuariosService } from "../../../../servicios/soporte/usuarios/serv_user.service";
 import { SessionContextService } from "../../../../servicios/session-context";
 
 @Component({

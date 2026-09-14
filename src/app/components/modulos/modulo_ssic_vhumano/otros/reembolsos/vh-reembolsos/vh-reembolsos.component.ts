@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
 import { ServNavSuperiorService } from "../../../../../../servicios/ssic/serv-nav-superior.service";
 import { SentinelArkManager } from "../../../../../../servicios/sentinel-ark-manager";
 import { global } from "../../../../../../servicios/global_ssic";
-import { UsuariosService } from "../../../../../../servicios/serv_user.service";
+import { UsuariosService } from "../../../../../../servicios/soporte/usuarios/serv_user.service";
 import { SessionContextService } from "../../../../../../servicios/session-context";
 declare var zxcvbn: any;
 

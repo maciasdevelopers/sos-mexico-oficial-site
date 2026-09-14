@@ -2,14 +2,14 @@ import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable,throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { Usuarios } from '../modelos/Usuarios';
-import { global } from './global_ssic';
+import { Usuarios } from '../../../modelos/Usuarios';
+import { global } from '../../global_ssic';
 import Swal from "sweetalert2";
 import { TranslateService } from '@ngx-translate/core';
 import { Router,ActivatedRoute } from '@angular/router';
 import { Idle, NotIdle } from 'idlejs';
 import { isPlatformBrowser } from '@angular/common';
-import { SessionContextService } from './session-context';
+import { SessionContextService } from '../../session-context';
 
 @Injectable({
   providedIn: 'root'
@@ -92,6 +92,7 @@ export class UsuariosService {
 
   usuarios_catalogo_desglose(usuario_token:any): Observable<any>{
     let data = {"usuario_token":usuario_token};
+    console.log(data);
     return this.httpcliente.post(this.url+'usuarios_desglose_completo',data)
     .pipe(catchError(this.handlerError));
   }
@@ -259,11 +260,10 @@ export class UsuariosService {
   }
 //ingresos
   user_permisos_ingresos_acceso(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_ingresos_acceso',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso};
+    console.log(data);
+    return this.httpcliente.post(this.url+'user_permisos_ingresos_acceso',data)
+    .pipe(catchError(this.handlerError));
   }
 
   user_permisos_ingresos_jerarquia(usuario_empresa:any,usuario_user:any,jerarquia:any): Observable<any>{
@@ -296,6 +296,14 @@ export class UsuariosService {
     console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'user_permisos_ingresos_consultar',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+  }
+
+  user_permisos_ingresos_cancelar(usuario_empresa:any,usuario_user:any,perm_cancelar:any): Observable<any>{
+    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
+    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_cancelar":perm_cancelar});
+    console.log(json);
+    let parametros = 'json='+json;
+    return this.httpcliente.post(this.url+'user_permisos_ingresos_cancelar',parametros, {headers: headers}).pipe(catchError(this.handlerError));
   }
 
   user_permisos_ingresos_eliminar(usuario_empresa:any,usuario_user:any,perm_elimina:any): Observable<any>{

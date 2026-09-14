@@ -3,7 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
 import Swal from 'sweetalert2';
 import { DomSanitizer } from '@angular/platform-browser';
-import { UsuariosService } from '../../../../../../servicios/serv_user.service';
+import { UsuariosService } from '../../../../../../servicios/soporte/usuarios/serv_user.service';
 import { ImssService } from '../../../../../../servicios/ssic/imss-service';
 import { aportacionesIMSSModelo } from '../../../../../../modelos/aportacionesIMSSModelo';
 

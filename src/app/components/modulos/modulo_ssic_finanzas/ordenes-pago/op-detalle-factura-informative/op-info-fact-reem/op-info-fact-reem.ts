@@ -7,7 +7,7 @@ import Swal from 'sweetalert2';
 import { SessionContextService } from '../../../../../../servicios/session-context';
 import { DomSanitizer } from '@angular/platform-browser';
 import xmlFormat from 'xml-formatter';
-import { UsuariosService } from '../../../../../../servicios/serv_user.service';
+import { UsuariosService } from '../../../../../../servicios/soporte/usuarios/serv_user.service';
 
 @Component({
   selector: 'fnzs_op_detalle_factura_reembolso',

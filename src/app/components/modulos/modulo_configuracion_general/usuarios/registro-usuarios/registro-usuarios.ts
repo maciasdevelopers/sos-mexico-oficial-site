@@ -4,7 +4,7 @@ import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.s
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { EmpresasServService } from '../../../../../servicios/ssic/empresas-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { UsuariosService } from '../../../../../servicios/serv_user.service';
+import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_user.service';
 import Swal from 'sweetalert2';
 import emailjs from '@emailjs/browser';
 
