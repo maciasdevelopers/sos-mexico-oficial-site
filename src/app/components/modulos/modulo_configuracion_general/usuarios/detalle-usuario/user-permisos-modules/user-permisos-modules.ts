@@ -90,7 +90,7 @@ export class UserPermisosModules {
       acceptButtonProps: { label: 'Save' },
       accept: () => {
         let permiso_acceso = module_perm.acceso_permitido ? false : true;
-        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+        this.userModule.user_acceso_modulo_ssic(this.empToken, this.userToken, permiso_acceso).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -126,7 +126,8 @@ export class UserPermisosModules {
       }
     });
   }
-  userDescargaAcceso(module_perm: any,event: Event) {
+
+  userDescargaXMLAcceso(module_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
     console.log(module_perm);
@@ -143,7 +144,7 @@ export class UserPermisosModules {
       acceptButtonProps: { label: 'Save' },
       accept: () => {
         let permiso_acceso = module_perm.acceso_permitido ? false : true;
-        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+        this.userModule.user_acceso_modulo_descarga_xml(this.empToken, this.userToken, permiso_acceso).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -179,6 +180,7 @@ export class UserPermisosModules {
       }
     });
   }
+  
   userLogisticaAcceso(module_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
@@ -196,7 +198,7 @@ export class UserPermisosModules {
       acceptButtonProps: { label: 'Save' },
       accept: () => {
         let permiso_acceso = module_perm.acceso_permitido ? false : true;
-        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+        this.userModule.user_acceso_modulo_logistica(this.empToken, this.userToken, permiso_acceso).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -232,6 +234,7 @@ export class UserPermisosModules {
       }
     });
   }
+  
   userCotizacionesAcceso(module_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
@@ -249,7 +252,7 @@ export class UserPermisosModules {
       acceptButtonProps: { label: 'Save' },
       accept: () => {
         let permiso_acceso = module_perm.acceso_permitido ? false : true;
-        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+        this.userModule.user_acceso_modulo_cotizaciones(this.empToken, this.userToken, permiso_acceso).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -285,7 +288,8 @@ export class UserPermisosModules {
       }
     });
   }
-  userGestionAcceso(module_perm: any,event: Event) {
+
+  userGestionProyectosAcceso(module_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
     console.log(module_perm);
@@ -302,7 +306,7 @@ export class UserPermisosModules {
       acceptButtonProps: { label: 'Save' },
       accept: () => {
         let permiso_acceso = module_perm.acceso_permitido ? false : true;
-        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+        this.userModule.user_acceso_modulo_proyectos(this.empToken, this.userToken, permiso_acceso).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -338,7 +342,8 @@ export class UserPermisosModules {
       }
     });
   }
-  userAsociadosAcceso(module_perm: any,event: Event) {
+  
+  userTercerosAsociadosAcceso(module_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
     console.log(module_perm);
@@ -355,7 +360,7 @@ export class UserPermisosModules {
       acceptButtonProps: { label: 'Save' },
       accept: () => {
         let permiso_acceso = module_perm.acceso_permitido ? false : true;
-        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+        this.userModule.user_acceso_modulo_terceros_associates(this.empToken, this.userToken, permiso_acceso).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -391,7 +396,8 @@ export class UserPermisosModules {
       }
     });
   }
-  userClientesAcceso(module_perm: any,event: Event) {
+  
+  userTercerosClientesAcceso(module_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
     console.log(module_perm);
@@ -408,7 +414,7 @@ export class UserPermisosModules {
       acceptButtonProps: { label: 'Save' },
       accept: () => {
         let permiso_acceso = module_perm.acceso_permitido ? false : true;
-        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+        this.userModule.user_acceso_modulo_terceros_clientes(this.empToken, this.userToken, permiso_acceso).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -444,7 +450,8 @@ export class UserPermisosModules {
       }
     });
   }
-  userProveedoresAcceso(module_perm: any,event: Event) {
+  
+  userTercerosProveedoresAcceso(module_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
     console.log(module_perm);
@@ -461,7 +468,7 @@ export class UserPermisosModules {
       acceptButtonProps: { label: 'Save' },
       accept: () => {
         let permiso_acceso = module_perm.acceso_permitido ? false : true;
-        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+        this.userModule.user_acceso_modulo_terceros_proveedores(this.empToken, this.userToken, permiso_acceso).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -497,7 +504,8 @@ export class UserPermisosModules {
       }
     });
   }
-  userEmpleadosAcceso(module_perm: any,event: Event) {
+
+  userTercerosEmpleadosAcceso(module_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
     console.log(module_perm);
@@ -514,7 +522,7 @@ export class UserPermisosModules {
       acceptButtonProps: { label: 'Save' },
       accept: () => {
         let permiso_acceso = module_perm.acceso_permitido ? false : true;
-        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+        this.userModule.user_acceso_modulo_terceros_empleados(this.empToken, this.userToken, permiso_acceso).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
@@ -550,6 +558,4 @@ export class UserPermisosModules {
       }
     });
   }
-
-
 }

@@ -2,13 +2,9 @@ import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable,throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { Usuarios } from '../../../modelos/Usuarios';
 import { global } from '../../global_ssic';
-import Swal from "sweetalert2";
 import { TranslateService } from '@ngx-translate/core';
-import { Router,ActivatedRoute } from '@angular/router';
-import { Idle, NotIdle } from 'idlejs';
-import { isPlatformBrowser } from '@angular/common';
+import { Router } from '@angular/router';
 import { SessionContextService } from '../../session-context';
 
 @Injectable({

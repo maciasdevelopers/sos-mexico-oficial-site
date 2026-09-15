@@ -130,84 +130,12 @@ export class UsuariosService {
     );
   }
 
-  user_acceso_modulo_ssic(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_acceso_modulo_ssic',parametros, {headers: headers}).pipe(catchError(this.handlerError));
-  }
-
-  user_acceso_modulo_descarga_xml(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_acceso_modulo_descarga_xml',parametros, {headers: headers}).pipe(catchError(this.handlerError));
-  }
-
-  user_acceso_modulo_logistica(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_acceso_modulo_logistica',parametros, {headers: headers}).pipe(catchError(this.handlerError));
-  }
-
-  user_acceso_modulo_compras(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_acceso_modulo_compras',parametros, {headers: headers}).pipe(catchError(this.handlerError));
-  }
-
-  user_acceso_modulo_proyectos(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_acceso_modulo_proyectos',parametros, {headers: headers}).pipe(catchError(this.handlerError));
-  }
-
   user_acceso_modulo_terceros(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso});
     console.log(json);
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'user_acceso_modulo_terceros',parametros, {headers: headers}).pipe(catchError(this.handlerError));
-  }
-
-  user_acceso_modulo_terceros_associates(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_acceso_modulo_terceros_associates',parametros, {headers: headers}).pipe(catchError(this.handlerError));
-  }
-
-  user_acceso_modulo_terceros_clientes(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_acceso_modulo_terceros_clientes',parametros, {headers: headers}).pipe(catchError(this.handlerError));
-  }
-
-  user_acceso_modulo_terceros_proveedores(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_acceso_modulo_terceros_proveedores',parametros, {headers: headers}).pipe(catchError(this.handlerError));
-  }
-
-  user_acceso_modulo_terceros_empleados(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_acceso_modulo_terceros_empleados',parametros, {headers: headers}).pipe(catchError(this.handlerError));
   }
 
 //permisos
