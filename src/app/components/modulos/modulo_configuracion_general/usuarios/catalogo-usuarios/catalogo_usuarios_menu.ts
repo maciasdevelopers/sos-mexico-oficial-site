@@ -1,4 +1,5 @@
 import { Type } from '@angular/core';
+import { UserPermisosModules } from '../detalle-usuario/user-permisos-modules/user-permisos-modules';
 import { UserPermisosGerencia } from '../detalle-usuario/user-permisos-gerencia/user-permisos-gerencia';
 import { UserPermisosIngresos } from '../detalle-usuario/user-permisos-ingresos/user-permisos-ingresos';
 import { UserPermisosEgresos } from '../detalle-usuario/user-permisos-egresos/user-permisos-egresos';
@@ -16,6 +17,7 @@ export interface MenuTabConfig {
 }
 
 export const SSIC_MENU_REGISTRY: MenuTabConfig[] = [
+  { key: 'modules_permisos', labelTranslateKey: 'modules_permisos', component: UserPermisosModules },
   { key: 'ssic_menu_ger', labelTranslateKey: 'ssic_menu_ger', component: UserPermisosGerencia },
   { key: 'ssic_menu_ing', labelTranslateKey: 'ssic_menu_ing', component: UserPermisosIngresos },
   { key: 'ssic_menu_egr', labelTranslateKey: 'ssic_menu_egr', component: UserPermisosEgresos },

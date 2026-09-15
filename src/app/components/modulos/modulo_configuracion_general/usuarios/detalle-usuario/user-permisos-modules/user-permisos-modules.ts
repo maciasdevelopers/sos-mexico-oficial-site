@@ -89,7 +89,7 @@ export class UserPermisosModules {
       },
       acceptButtonProps: { label: 'Save' },
       accept: () => {
-        let permiso_acceso = module_perm.acceso_permitido ? false : true;
+        let permiso_acceso = module_perm.acceso_ssic ? false : true;
         this.userModule.user_acceso_modulo_ssic(this.empToken, this.userToken, permiso_acceso).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
@@ -102,7 +102,7 @@ export class UserPermisosModules {
                 life: 3000
               });
 
-              module_perm.acceso_permitido = permiso_acceso;
+              module_perm.acceso_ssic = permiso_acceso;
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
               this.messageService.add({
