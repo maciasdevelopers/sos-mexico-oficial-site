@@ -1,4 +1,7 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, Input } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { ConfirmationService, MessageService } from 'primeng/api';
+import { ModulosUserService } from '../../../../../../servicios/soporte/usuarios/modulos-user-service';
 
 @Component({
   selector: 'app-user-permisos-modules',
@@ -31,13 +34,24 @@ import { Component, Input } from '@angular/core';
     '../../../../../../styles/explain.css',
     '../../../tec_info.css',
     './user-permisos-modules.css',
-  ]
+  ],
+  providers: [ConfirmationService, MessageService]
 })
 export class UserPermisosModules {
   @Input() empToken: string = '';
   @Input() userToken: string = '';
   @Input() permisosArea: any[] = []; 
   @Input() onPermissionChange!: (payload: any) => void;
+
+  public popUpAccept: string = "";
+  public popUpReject: string = "";
+
+  constructor(
+    private confirmationService: ConfirmationService,
+    private messageService: MessageService,
+    private translate: TranslateService,
+    private userModule:ModulosUserService,
+  ) {}
 
   // Método helper para disparar la actualización hacia el padre / API
   toggleSwitch(item: any, fieldKey: string, event: Event) {
@@ -58,4 +72,484 @@ export class UserPermisosModules {
       });
     }
   }
+
+  userSSICAcceso(module_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(module_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_acceso = module_perm.acceso_permitido ? false : true;
+        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              module_perm.acceso_permitido = permiso_acceso;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
+      }
+    });
+  }
+  userDescargaAcceso(module_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(module_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_acceso = module_perm.acceso_permitido ? false : true;
+        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              module_perm.acceso_permitido = permiso_acceso;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
+      }
+    });
+  }
+  userLogisticaAcceso(module_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(module_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_acceso = module_perm.acceso_permitido ? false : true;
+        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              module_perm.acceso_permitido = permiso_acceso;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
+      }
+    });
+  }
+  userCotizacionesAcceso(module_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(module_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_acceso = module_perm.acceso_permitido ? false : true;
+        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              module_perm.acceso_permitido = permiso_acceso;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
+      }
+    });
+  }
+  userGestionAcceso(module_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(module_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_acceso = module_perm.acceso_permitido ? false : true;
+        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              module_perm.acceso_permitido = permiso_acceso;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
+      }
+    });
+  }
+  userAsociadosAcceso(module_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(module_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_acceso = module_perm.acceso_permitido ? false : true;
+        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              module_perm.acceso_permitido = permiso_acceso;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
+      }
+    });
+  }
+  userClientesAcceso(module_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(module_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_acceso = module_perm.acceso_permitido ? false : true;
+        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              module_perm.acceso_permitido = permiso_acceso;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
+      }
+    });
+  }
+  userProveedoresAcceso(module_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(module_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_acceso = module_perm.acceso_permitido ? false : true;
+        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              module_perm.acceso_permitido = permiso_acceso;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
+      }
+    });
+  }
+  userEmpleadosAcceso(module_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(module_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_acceso = module_perm.acceso_permitido ? false : true;
+        this.userModule.user_permisos_modulos_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              module_perm.acceso_permitido = permiso_acceso;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
+      }
+    });
+  }
+
+
 }
