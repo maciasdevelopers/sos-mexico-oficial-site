@@ -34,7 +34,8 @@ import { UserVHumanoService } from '../../../../../../servicios/soporte/usuarios
     '../../../../../../styles/explain.css',
     '../../../tec_info.css',
     './user-permisos-vhumano.css',
-  ]
+  ],
+  providers: [ConfirmationService, MessageService]
 })
 export class UserPermisosVhumano {
   @Input() empToken: string = '';
@@ -64,7 +65,7 @@ export class UserPermisosVhumano {
       this.onPermissionChange({
         empToken: this.empToken,
         userToken: this.userToken,
-        menuKey: 'ssic_menu_ger',
+        menuKey: 'ssic_menu_vhn',
         field: fieldKey,
         value: isChecked,
         itemData: item

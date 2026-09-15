@@ -67,7 +67,7 @@ export class UserPermisosContabilidad {
       this.onPermissionChange({
         empToken: this.empToken,
         userToken: this.userToken,
-        menuKey: 'ssic_menu_ger',
+        menuKey: 'ssic_menu_con',
         field: fieldKey,
         value: isChecked,
         itemData: item

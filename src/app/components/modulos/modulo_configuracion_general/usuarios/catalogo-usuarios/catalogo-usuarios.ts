@@ -121,8 +121,8 @@ export class ConfigGralUsuariosComponent implements OnInit{
 
   getComponentInputs(menuKey: string) {
     return {
-      empToken: this.selectedUser?.emp_token,
-      userToken: this.selectedUser?.user_token,
+      userToken: this.selectedUser?.usuario_token,
+      empToken: this.selectedUser?.empresa_token,
       permisosArea: this.user_desglose_info?.menus[menuKey] || [],
       // Función callback para que el componente hijo notifique cambios de permisos
       onPermissionChange: (payload: any) => this.handleSinglePermissionUpdate(payload)

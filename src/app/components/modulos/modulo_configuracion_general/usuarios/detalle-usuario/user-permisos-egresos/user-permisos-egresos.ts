@@ -34,7 +34,8 @@ import { UserEgresosService } from '../../../../../../servicios/soporte/usuarios
     '../../../../../../styles/explain.css',
     '../../../tec_info.css',
     './user-permisos-egresos.css',
-  ]
+  ],
+  providers: [ConfirmationService, MessageService]
 })
 export class UserPermisosEgresos {
   @Input() empToken: string = '';
@@ -64,7 +65,7 @@ export class UserPermisosEgresos {
       this.onPermissionChange({
         empToken: this.empToken,
         userToken: this.userToken,
-        menuKey: 'ssic_menu_ger',
+        menuKey: 'ssic_menu_egr',
         field: fieldKey,
         value: isChecked,
         itemData: item

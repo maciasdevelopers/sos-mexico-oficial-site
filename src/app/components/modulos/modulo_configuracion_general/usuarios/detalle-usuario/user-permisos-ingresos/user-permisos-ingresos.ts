@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, Input } from '@angular/core';
 import { UsuariosService } from '../../../../../../servicios/soporte/usuarios/serv_user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
@@ -52,7 +52,8 @@ export class UserPermisosIngresos {
     private messageService: MessageService,
     private translate: TranslateService,
     private users:UsuariosService,
-    private userIngr:UserIngresosService
+    private userIngr:UserIngresosService,
+    private cd: ChangeDetectorRef
   ) {}
 
   // Método helper para disparar la actualización hacia el padre / API
@@ -67,7 +68,7 @@ export class UserPermisosIngresos {
       this.onPermissionChange({
         empToken: this.empToken,
         userToken: this.userToken,
-        menuKey: 'ssic_menu_ger',
+        menuKey: 'ssic_menu_ing',
         field: fieldKey,
         value: isChecked,
         itemData: item
@@ -105,6 +106,7 @@ export class UserPermisosIngresos {
               });
 
               ingr_seccion.bool_acceso = permiso_acceso;
+              this.cd.detectChanges();
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
               this.messageService.add({

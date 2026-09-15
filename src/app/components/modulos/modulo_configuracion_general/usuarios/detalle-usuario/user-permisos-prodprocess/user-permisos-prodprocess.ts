@@ -34,7 +34,8 @@ import { UserProdProcessService } from '../../../../../../servicios/soporte/usua
     '../../../../../../styles/explain.css',
     '../../../tec_info.css',
     './user-permisos-prodprocess.css',
-  ]
+  ],
+  providers: [ConfirmationService, MessageService]
 })
 export class UserPermisosProdprocess {
   @Input() empToken: string = '';
@@ -64,7 +65,7 @@ export class UserPermisosProdprocess {
       this.onPermissionChange({
         empToken: this.empToken,
         userToken: this.userToken,
-        menuKey: 'ssic_menu_ger',
+        menuKey: 'ssic_menu_prod',
         field: fieldKey,
         value: isChecked,
         itemData: item

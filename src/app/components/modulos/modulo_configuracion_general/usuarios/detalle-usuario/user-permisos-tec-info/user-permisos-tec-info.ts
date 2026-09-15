@@ -34,7 +34,8 @@ import { UserTecInfoService } from '../../../../../../servicios/soporte/usuarios
     '../../../../../../styles/explain.css',
     '../../../tec_info.css',
     './user-permisos-tec-info.css',
-  ]
+  ],
+  providers: [ConfirmationService, MessageService]
 })
 export class UserPermisosTecInfo {
   @Input() empToken: string = '';
@@ -64,7 +65,7 @@ export class UserPermisosTecInfo {
       this.onPermissionChange({
         empToken: this.empToken,
         userToken: this.userToken,
-        menuKey: 'ssic_menu_ger',
+        menuKey: 'ssic_menu_tec',
         field: fieldKey,
         value: isChecked,
         itemData: item
@@ -73,412 +74,380 @@ export class UserPermisosTecInfo {
   }
 
   userTecInfoPermAcceso(tec_info_module: any,event: Event) {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_update"),
-      icon: "warning",
-      confirmButtonColor: "#388E3C",
-      confirmButtonText: this.translate.instant("swal_yes_update"),
-      showCancelButton: true,
-      cancelButtonColor: "#D32F2F",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.userTecInfo.user_permisos_teci_info_acceso(usuario_empresa, usuario_user, acceso).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == "success") {
-              setTimeout(function () {
-                Swal.fire({
-                  position: "center",
-                  icon: "success",
-                  title: translate_response,
-                  showConfirmButton: false,
-                  timer: 3000
-                })
-              }, 1000);
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(tec_info_module);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_acceso = tec_info_module.bool_acceso ? false : true;
+        this.userTecInfo.user_permisos_teci_info_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
 
-              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
-                const user = this.usuarios_catalogo[i];
-                if (user["user_token"] == usuario_user) {
-                  console.log(response.new_jerarquia);
-                  user["conf_ingresos"][0]["jerarquia"] = response.new_jerarquia;
-                }
-              }
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              tec_info_module.bool_acceso = permiso_acceso;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
             }
-            if (response.status == "error") {
-              Swal.fire({
-                position: "top-end",
-                icon: "warning",
-                title: translate_response,
-                showConfirmButton: false,
-                timer: 3000
-              })
-            }
-          }, error => { console.log(error); }
-        );
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
       }
-    })
+    });
   }
 
   userTecInfoPermCrear(tec_info_module: any,event: Event) {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_update"),
-      icon: "warning",
-      confirmButtonColor: "#388E3C",
-      confirmButtonText: this.translate.instant("swal_yes_update"),
-      showCancelButton: true,
-      cancelButtonColor: "#D32F2F",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.userTecInfo.user_permisos_teci_info_crear(usuario_empresa, usuario_user, perm_crear).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == "success") {
-              setTimeout(function () {
-                Swal.fire({
-                  position: "center",
-                  icon: "success",
-                  title: translate_response,
-                  showConfirmButton: false,
-                  timer: 3000
-                })
-              }, 1000);
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(tec_info_module);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_crear = tec_info_module.bool_perm_crear ? false : true;
+        this.userTecInfo.user_permisos_teci_info_crear(this.empToken, this.userToken, permiso_crear).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
 
-              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
-                const user = this.usuarios_catalogo[i];
-                if (user["user_token"] == usuario_user) {
-                  console.log(response.new_crear);
-                  user["conf_tec_info"][0]["bool_teci_perm_crear"] = response.new_crear;
-                  if (user["permisos_solicitud"].length > 0) {
-                    for (let b = 0; b < user["permisos_solicitud"].length; b++) {
-                      const soli_user = user["permisos_solicitud"][b];
-                      if (soli_user["modulo"] == "teci" && soli_user["permiso"] == "crear") {
-                        user["permisos_solicitud"].splice(b);
-                        if (user["permisos_solicitud"].length == 0) {
-                          user["class_perm"] = "col-12 noneView";
-                          user["class_user"] = "col-12";
-                        }
-                      }
-                    }
-                  }
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
 
-                }
-              }
+              tec_info_module.bool_perm_crear = permiso_crear;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
             }
-            if (response.status == "error") {
-              Swal.fire({
-                position: "top-end",
-                icon: "warning",
-                title: translate_response,
-                showConfirmButton: false,
-                timer: 3000
-              })
-            }
-          }, error => { console.log(error); }
-        );
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
       }
-    })
+    });
   }
 
   userTecInfoPermEditar(tec_info_module: any,event: Event) {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_update"),
-      icon: "warning",
-      confirmButtonColor: "#388E3C",
-      confirmButtonText: this.translate.instant("swal_yes_update"),
-      showCancelButton: true,
-      cancelButtonColor: "#D32F2F",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.userTecInfo.user_permisos_teci_info_editar(usuario_empresa, usuario_user, perm_editar).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == "success") {
-              setTimeout(function () {
-                Swal.fire({
-                  position: "center",
-                  icon: "success",
-                  title: translate_response,
-                  showConfirmButton: false,
-                  timer: 3000
-                })
-              }, 1000);
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(tec_info_module);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_editar = tec_info_module.bool_perm_editar ? false : true;
+        this.userTecInfo.user_permisos_teci_info_editar(this.empToken, this.userToken, permiso_editar).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
 
-              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
-                const user = this.usuarios_catalogo[i];
-                if (user["user_token"] == usuario_user) {
-                  console.log(response.new_editar);
-                  user["conf_tec_info"][0]["bool_teci_perm_editar"] = response.new_editar;
-                  if (user["permisos_solicitud"].length > 0) {
-                    for (let b = 0; b < user["permisos_solicitud"].length; b++) {
-                      const soli_user = user["permisos_solicitud"][b];
-                      if (soli_user["modulo"] == "teci" && soli_user["permiso"] == "editar") {
-                        user["permisos_solicitud"].splice(b);
-                        if (user["permisos_solicitud"].length == 0) {
-                          user["class_perm"] = "col-12 noneView";
-                          user["class_user"] = "col-12";
-                        }
-                      }
-                    }
-                  }
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
 
-                }
-              }
+              tec_info_module.bool_perm_editar = permiso_editar;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
             }
-            if (response.status == "error") {
-              Swal.fire({
-                position: "top-end",
-                icon: "warning",
-                title: translate_response,
-                showConfirmButton: false,
-                timer: 3000
-              })
-            }
-          }, error => { console.log(error); }
-        );
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
       }
-    })
+    });
   }
 
   userTecInfoPermConsultar(tec_info_module: any,event: Event) {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_update"),
-      icon: "warning",
-      confirmButtonColor: "#388E3C",
-      confirmButtonText: this.translate.instant("swal_yes_update"),
-      showCancelButton: true,
-      cancelButtonColor: "#D32F2F",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.userTecInfo.user_permisos_teci_info_consultar(usuario_empresa, usuario_user, perm_consulta).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == "success") {
-              setTimeout(function () {
-                Swal.fire({
-                  position: "center",
-                  icon: "success",
-                  title: translate_response,
-                  showConfirmButton: false,
-                  timer: 3000
-                })
-              }, 1000);
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(tec_info_module);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_consulta = tec_info_module.bool_perm_consulta ? false : true;
+        this.userTecInfo.user_permisos_teci_info_consultar(this.empToken, this.userToken, permiso_consulta).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
 
-              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
-                const user = this.usuarios_catalogo[i];
-                if (user["user_token"] == usuario_user) {
-                  console.log(response.new_editar);
-                  user["conf_tec_info"][0]["bool_teci_perm_consulta"] = response.new_consultar;
-                  if (user["permisos_solicitud"].length > 0) {
-                    for (let b = 0; b < user["permisos_solicitud"].length; b++) {
-                      const soli_user = user["permisos_solicitud"][b];
-                      if (soli_user["modulo"] == "teci" && soli_user["permiso"] == "consulta") {
-                        user["permisos_solicitud"].splice(b);
-                        if (user["permisos_solicitud"].length == 0) {
-                          user["class_perm"] = "col-12 noneView";
-                          user["class_user"] = "col-12";
-                        }
-                      }
-                    }
-                  }
-                }
-              }
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              tec_info_module.bool_perm_consulta = permiso_consulta;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
             }
-            if (response.status == "error") {
-              Swal.fire({
-                position: "top-end",
-                icon: "warning",
-                title: translate_response,
-                showConfirmButton: false,
-                timer: 3000
-              })
-            }
-          }, error => { console.log(error); }
-        );
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
       }
-    })
+    });
   }
 
   userTecInfoPermCancelar(tec_info_module: any,event: Event) {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_update"),
-      icon: "warning",
-      confirmButtonColor: "#388E3C",
-      confirmButtonText: this.translate.instant("swal_yes_update"),
-      showCancelButton: true,
-      cancelButtonColor: "#D32F2F",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.userTecInfo.user_permisos_teci_info_cancelar(usuario_empresa, usuario_user, perm_elimina).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == "success") {
-              setTimeout(function () {
-                Swal.fire({
-                  position: "center",
-                  icon: "success",
-                  title: translate_response,
-                  showConfirmButton: false,
-                  timer: 3000
-                })
-              }, 1000);
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(tec_info_module);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_cancelar = tec_info_module.bool_perm_cancelar ? false : true;
+        this.userTecInfo.user_permisos_teci_info_cancelar(this.empToken, this.userToken, permiso_cancelar).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
 
-              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
-                const user = this.usuarios_catalogo[i];
-                if (user["user_token"] == usuario_user) {
-                  console.log(response.new_editar);
-                  user["conf_tec_info"][0]["bool_teci_perm_elimina"] = response.new_eliminar;
-                  if (user["permisos_solicitud"].length > 0) {
-                    for (let b = 0; b < user["permisos_solicitud"].length; b++) {
-                      const soli_user = user["permisos_solicitud"][b];
-                      if (soli_user["modulo"] == "teci" && soli_user["permiso"] == "eliminar") {
-                        user["permisos_solicitud"].splice(b);
-                        if (user["permisos_solicitud"].length == 0) {
-                          user["class_perm"] = "col-12 noneView";
-                          user["class_user"] = "col-12";
-                        }
-                      }
-                    }
-                  }
-                }
-              }
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              tec_info_module.bool_perm_cancelar = permiso_cancelar;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
             }
-            if (response.status == "error") {
-              Swal.fire({
-                position: "top-end",
-                icon: "warning",
-                title: translate_response,
-                showConfirmButton: false,
-                timer: 3000
-              })
-            }
-          }, error => { console.log(error); }
-        );
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
       }
-    })
+    });
   }
 
   userTecInfoPermEliminar(tec_info_module: any,event: Event) {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_update"),
-      icon: "warning",
-      confirmButtonColor: "#388E3C",
-      confirmButtonText: this.translate.instant("swal_yes_update"),
-      showCancelButton: true,
-      cancelButtonColor: "#D32F2F",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.userTecInfo.user_permisos_teci_info_eliminar(usuario_empresa, usuario_user, perm_elimina).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == "success") {
-              setTimeout(function () {
-                Swal.fire({
-                  position: "center",
-                  icon: "success",
-                  title: translate_response,
-                  showConfirmButton: false,
-                  timer: 3000
-                })
-              }, 1000);
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(tec_info_module);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_eliminar = tec_info_module.bool_perm_elimina ? false : true;
+        this.userTecInfo.user_permisos_teci_info_eliminar(this.empToken, this.userToken, permiso_eliminar).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
 
-              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
-                const user = this.usuarios_catalogo[i];
-                if (user["user_token"] == usuario_user) {
-                  console.log(response.new_editar);
-                  user["conf_tec_info"][0]["bool_teci_perm_elimina"] = response.new_eliminar;
-                  if (user["permisos_solicitud"].length > 0) {
-                    for (let b = 0; b < user["permisos_solicitud"].length; b++) {
-                      const soli_user = user["permisos_solicitud"][b];
-                      if (soli_user["modulo"] == "teci" && soli_user["permiso"] == "eliminar") {
-                        user["permisos_solicitud"].splice(b);
-                        if (user["permisos_solicitud"].length == 0) {
-                          user["class_perm"] = "col-12 noneView";
-                          user["class_user"] = "col-12";
-                        }
-                      }
-                    }
-                  }
-                }
-              }
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              tec_info_module.bool_perm_elimina = permiso_eliminar;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
             }
-            if (response.status == "error") {
-              Swal.fire({
-                position: "top-end",
-                icon: "warning",
-                title: translate_response,
-                showConfirmButton: false,
-                timer: 3000
-              })
-            }
-          }, error => { console.log(error); }
-        );
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
       }
-    })
+    });
   }
 
   userTecInfoPermVerDocs(tec_info_module: any,event: Event) {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_update"),
-      icon: "warning",
-      confirmButtonColor: "#388E3C",
-      confirmButtonText: this.translate.instant("swal_yes_update"),
-      showCancelButton: true,
-      cancelButtonColor: "#D32F2F",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.userTecInfo.user_permisos_teci_info_ver_docs(usuario_empresa, usuario_user, perm_ver_docs).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == "success") {
-              setTimeout(function () {
-                Swal.fire({
-                  position: "center",
-                  icon: "success",
-                  title: translate_response,
-                  showConfirmButton: false,
-                  timer: 3000
-                })
-              }, 1000);
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(tec_info_module);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        let permiso_ver_docs = tec_info_module.bool_perm_ver_docs ? false : true;
+        this.userTecInfo.user_permisos_teci_info_ver_docs(this.empToken, this.userToken, permiso_ver_docs).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
 
-              for (let i = 0; i < this.usuarios_catalogo.length; i++) {
-                const user = this.usuarios_catalogo[i];
-                if (user["user_token"] == usuario_user) {
-                  console.log(response.new_editar);
-                  user["conf_tec_info"][0]["bool_teci_perm_ver_docs"] = response.new_ver_docs;
-                  if (user["permisos_solicitud"].length > 0) {
-                    for (let b = 0; b < user["permisos_solicitud"].length; b++) {
-                      const soli_user = user["permisos_solicitud"][b];
-                      if (soli_user["modulo"] == "teci" && soli_user["permiso"] == "ver_docs") {
-                        user["permisos_solicitud"].splice(b);
-                        if (user["permisos_solicitud"].length == 0) {
-                          user["class_perm"] = "col-12 noneView";
-                          user["class_user"] = "col-12";
-                        }
-                      }
-                    }
-                  }
-                }
-              }
+            if (response.status === "success") {
+              this.messageService.add({
+                severity: 'success',
+                summary: this.translate.instant("swal_attenc"),
+                detail: translate_response,
+                life: 3000
+              });
+
+              tec_info_module.bool_perm_ver_docs = permiso_ver_docs;
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.messageService.add({
+                severity: 'warn',
+                summary: 'Error',
+                detail: translate_response,
+                life: 3000
+              });
             }
-            if (response.status == "error") {
-              Swal.fire({
-                position: "top-end",
-                icon: "warning",
-                title: translate_response,
-                showConfirmButton: false,
-                timer: 3000
-              })
-            }
-          }, error => { console.log(error); }
-        );
+          },
+          error: (error) => {
+            console.error(error);
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Error',
+              detail: 'Ocurrió un error en el servidor',
+              life: 3000
+            });
+          }
+        });
       }
-    })
+    });
   }
 }

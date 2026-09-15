@@ -50,99 +50,75 @@ export class UserTecInfoService {
   }
 
   user_permisos_teci_info_acceso(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_teci_info_acceso',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso};
+    return this.httpcliente.post(this.url+'user_permisos_teci_info_acceso',data)
+    .pipe(catchError(this.handlerError));
   }
 
   user_permisos_teci_info_jerarquia(usuario_empresa:any,usuario_user:any,jerarquia:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"jerarquia":jerarquia});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_teci_info_jerarquia',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"jerarquia":jerarquia};
+    return this.httpcliente.post(this.url+'user_permisos_teci_info_jerarquia',data)
+    .pipe(catchError(this.handlerError));
   }
 
   user_permisos_teci_info_crear(usuario_empresa:any,usuario_user:any,perm_crear:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_crear":perm_crear});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_teci_info_crear',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_crear":perm_crear};
+    return this.httpcliente.post(this.url+'user_permisos_teci_info_crear',data)
+    .pipe(catchError(this.handlerError));
   }
 
   user_permisos_teci_info_editar(usuario_empresa:any,usuario_user:any,perm_editar:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_editar":perm_editar});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_teci_info_editar',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_editar":perm_editar};
+    return this.httpcliente.post(this.url+'user_permisos_teci_info_editar',data)
+    .pipe(catchError(this.handlerError));
   }
 
   user_permisos_teci_info_consultar(usuario_empresa:any,usuario_user:any,perm_consulta:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_consulta":perm_consulta});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_teci_info_consultar',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_consulta":perm_consulta};
+    return this.httpcliente.post(this.url+'user_permisos_teci_info_consultar',data)
+    .pipe(catchError(this.handlerError));
   }
 
-  user_permisos_teci_info_cancelar(usuario_empresa:any,usuario_user:any,perm_elimina:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_elimina":perm_elimina});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_teci_info_cancelar',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+  user_permisos_teci_info_cancelar(usuario_empresa:any,usuario_user:any,perm_cancelar:any): Observable<any>{
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_cancelar":perm_cancelar};
+    return this.httpcliente.post(this.url+'user_permisos_teci_info_cancelar',data)
+    .pipe(catchError(this.handlerError));
   }
 
   user_permisos_teci_info_eliminar(usuario_empresa:any,usuario_user:any,perm_elimina:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_elimina":perm_elimina});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_teci_info_eliminar',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_elimina":perm_elimina};
+    return this.httpcliente.post(this.url+'user_permisos_teci_info_eliminar',data)
+    .pipe(catchError(this.handlerError));
   }
 
   user_permisos_teci_info_ver_docs(usuario_empresa:any,usuario_user:any,perm_ver_docs:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_ver_docs":perm_ver_docs});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_teci_info_ver_docs',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_ver_docs":perm_ver_docs};
+    return this.httpcliente.post(this.url+'user_permisos_teci_info_ver_docs',data)
+    .pipe(catchError(this.handlerError));
   }
 
   user_permisos_teci_info_apps_complementarias(usuario_empresa:any,usuario_user:any,perm_apps:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_apps":perm_apps});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_teci_info_apps_complementarias',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_apps":perm_apps};
+    return this.httpcliente.post(this.url+'user_permisos_teci_info_apps_complementarias',data)
+    .pipe(catchError(this.handlerError));
   }
 
   user_permisos_teci_info_soporte(usuario_empresa:any,usuario_user:any,perm_soporte:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_soporte":perm_soporte});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_teci_info_soporte',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_soporte":perm_soporte};
+    return this.httpcliente.post(this.url+'user_permisos_teci_info_soporte',data)
+    .pipe(catchError(this.handlerError));
   }
 
   user_permisos_teci_info_comunicacion(usuario_empresa:any,usuario_user:any,perm_comunicacion:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_comunicacion":perm_comunicacion});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_teci_info_comunicacion',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_comunicacion":perm_comunicacion};
+    return this.httpcliente.post(this.url+'user_permisos_teci_info_comunicacion',data)
+    .pipe(catchError(this.handlerError));
   }
 
   user_permisos_teci_info_publicaciones(usuario_empresa:any,usuario_user:any,perm_publicaciones:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_publicaciones":perm_publicaciones});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_teci_info_publicaciones',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_publicaciones":perm_publicaciones};
+    return this.httpcliente.post(this.url+'user_permisos_teci_info_publicaciones',data)
+    .pipe(catchError(this.handlerError));
   }
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){

@@ -34,7 +34,8 @@ import { UserInventariosService } from '../../../../../../servicios/soporte/usua
     '../../../../../../styles/explain.css',
     '../../../tec_info.css',
     './user-permisos-inventarios.css',
-  ]
+  ],
+  providers: [ConfirmationService, MessageService]
 })
 export class UserPermisosInventarios {
   @Input() empToken: string = '';
@@ -63,7 +64,7 @@ export class UserPermisosInventarios {
       this.onPermissionChange({
         empToken: this.empToken,
         userToken: this.userToken,
-        menuKey: 'ssic_menu_ger',
+        menuKey: 'ssic_menu_inven',
         field: fieldKey,
         value: isChecked,
         itemData: item

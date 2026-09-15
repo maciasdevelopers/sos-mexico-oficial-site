@@ -50,59 +50,45 @@ export class UserContabilidadService {
   }
 
   user_permisos_contabilidad_acceso(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_contabilidad_acceso',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso};
+    return this.httpcliente.post(this.url+'user_permisos_contabilidad_acceso',data)
+    .pipe(catchError(this.handlerError));
   }
 
   user_permisos_contabilidad_crear(usuario_empresa:any,usuario_user:any,perm_crear:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_crear":perm_crear});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_contabilidad_crear',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_crear":perm_crear};
+    return this.httpcliente.post(this.url+'user_permisos_contabilidad_crear',data)
+    .pipe(catchError(this.handlerError));
   }
 
   user_permisos_contabilidad_editar(usuario_empresa:any,usuario_user:any,perm_editar:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_editar":perm_editar});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_contabilidad_editar',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_editar":perm_editar};
+    return this.httpcliente.post(this.url+'user_permisos_contabilidad_editar',data)
+    .pipe(catchError(this.handlerError));
   }
 
   user_permisos_contabilidad_consultar(usuario_empresa:any,usuario_user:any,perm_consulta:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_consulta":perm_consulta});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_contabilidad_consultar',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_consulta":perm_consulta};
+    return this.httpcliente.post(this.url+'user_permisos_contabilidad_consultar',data)
+    .pipe(catchError(this.handlerError));
   }
 
-  user_permisos_contabilidad_cancelar(usuario_empresa:any,usuario_user:any,perm_elimina:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_elimina":perm_elimina});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_contabilidad_cancelar',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+  user_permisos_contabilidad_cancelar(usuario_empresa:any,usuario_user:any,perm_cancelar:any): Observable<any>{
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_cancelar":perm_cancelar};
+    return this.httpcliente.post(this.url+'user_permisos_contabilidad_cancelar',data)
+    .pipe(catchError(this.handlerError));
   }
 
   user_permisos_contabilidad_eliminar(usuario_empresa:any,usuario_user:any,perm_elimina:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_elimina":perm_elimina});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_contabilidad_eliminar',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_elimina":perm_elimina};
+    return this.httpcliente.post(this.url+'user_permisos_contabilidad_eliminar',data)
+    .pipe(catchError(this.handlerError));
   }
 
   user_permisos_contabilidad_ver_docs(usuario_empresa:any,usuario_user:any,perm_ver_docs:any): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_ver_docs":perm_ver_docs});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'user_permisos_contabilidad_ver_docs',parametros, {headers: headers}).pipe(catchError(this.handlerError));
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_ver_docs":perm_ver_docs};
+    return this.httpcliente.post(this.url+'user_permisos_contabilidad_ver_docs',data)
+    .pipe(catchError(this.handlerError));
   }
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){
