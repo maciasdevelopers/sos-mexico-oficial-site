@@ -21,6 +21,8 @@ import { BienvenidoModule } from '../bienvenidoModule/bienvenido.module';
 import { LoaderModule } from '../loaderModule/loader.module';
 import { InputTextModule } from 'primeng/inputtext';
 
+import { SidebarModule } from 'primeng/sidebar';
+
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader();
