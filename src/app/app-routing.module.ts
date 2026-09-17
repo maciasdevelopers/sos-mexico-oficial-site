@@ -7,6 +7,7 @@ import { PermissionDeniedComponent } from "./components/permission_denied/permis
 import { ErrorComponent } from "./components/error/error.component";
 import { RaizComponent } from './components/index_component/index_component.component';
 import { PortalAsociadosComponent } from './components/landing_module/portal_para_terceros/asociados/portal_asociados.component';
+import path from 'path';
 
 
 const routes: Routes = [
@@ -15,6 +16,7 @@ const routes: Routes = [
   {path:'bolsa_de_trabajo',component: ErrorComponent,canActivate:[DisAuthGuardService]},
   {path:'plataformas',loadChildren: () => import('./components/modulos/dashboard.module').then(m => m.DashboardModule),canActivate:[AuthGuardService]},
   {path:'ssic_inventarios',loadChildren: () => import('./components/modulos/modulo_ssic_inventarios/inventarios.module').then(m => m.InventariosModule),canActivate:[AuthGuardService]},
+  {path:'soporte_sos',loadChildren:() => import('./components/modulos/modulo-soporte/modulo-soporte-module').then(m => m.ModuloSoporteModule),canActivate:[AuthGuardService]},
   {path:'plataformas/permission_denied',component: PermissionDeniedComponent,canActivate:[AuthGuardService]},
   {path:'permission_denied',component: PermissionDeniedComponent},
   {path:'**',component: ErrorComponent},
