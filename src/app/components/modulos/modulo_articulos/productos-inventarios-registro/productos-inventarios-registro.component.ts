@@ -92,7 +92,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
   @ViewChild('formAddProdCat') formAddProducto!: NgForm;
   constructor(
     private confirmationService: ConfirmationService,
-    private messageService: MessageService,
+    private primeAlerts: MessageService,
     private relInterna: ComunicacionInternaService,
     private validator: ValidatorServService,
     private _medidasCat: UniMedServService,

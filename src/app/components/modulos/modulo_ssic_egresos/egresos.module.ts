@@ -86,7 +86,6 @@ import { PopoverModule } from 'primeng/popover';
 import { DialogModule } from 'primeng/dialog';
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
-registerLocaleData(localeMX);
 import { EEGRComisionesAvisosComponent } from '../modulo_ssic_compras_reembolsos/comisiones-avisos/comisiones-avisos.component';
 import { NgxMaterialIntlTelInputComponent } from 'ngx-material-intl-tel-input';
 import { ComprasSolicitarDescuentosComponent } from './compras/compra_nuevo_registro/compras_solicitar_descuentos/compras_solicitar_descuentos.component';
@@ -158,6 +157,7 @@ import { AvatarModule } from 'primeng/avatar';
 import { TreeModule } from 'primeng/tree';
 import { OrganizationChartModule } from 'primeng/organizationchart';
 
+registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader();
 }
@@ -296,11 +296,11 @@ export function HttpLoaderFactory(http: HttpClient) {
     TreeModule,
     OrganizationChartModule,
     TranslateModule.forRoot({
-        loader: {
-            provide: TranslateLoader,
-            useFactory: HttpLoaderFactory,
-            deps: [HttpClient]
-        }
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
     }),
     NavegadorPrincipalModule,
     EstablecimientosModule,

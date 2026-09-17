@@ -75,8 +75,8 @@ export class UserContabilidadService {
     .pipe(catchError(this.handlerError));
   }
 
-  user_permisos_contabilidad_eliminar(usuario_empresa:any,usuario_user:any,perm_elimina:any): Observable<any>{
-    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_elimina":perm_elimina};
+  user_permisos_contabilidad_eliminar(usuario_empresa:any,usuario_user:any,perm_eliminar:any): Observable<any>{
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_eliminar":perm_eliminar};
     return this.httpcliente.post(this.url+'user_permisos_contabilidad_eliminar',data)
     .pipe(catchError(this.handlerError));
   }

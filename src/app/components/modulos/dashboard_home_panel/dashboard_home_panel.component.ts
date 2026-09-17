@@ -70,6 +70,7 @@ export class DashboardHomePanelComponent implements OnInit, OnDestroy {
     this.empresa$.pipe(takeUntil(this.destroy$)).subscribe(empresa => {
       if (empresa) {
         this.sessionContext.loadModulosList();
+        this.sessionContext.startPollingModulos(30000);
         this.sessionContext.loadSettingsList();
         this.lista_indicadores();
         this.listaChats();
@@ -152,6 +153,7 @@ get empresasFiltradas() {
         next: (context) => {
           console.log(context);
           // Guardar token nuevo
+          this.sessionContext.loadModulosList();
           localStorage.setItem('user_code', context.large_token_access);
           sessionStorage.setItem('inside_session_code', context.large_token_access);
           this.sessionContext.setEmpresa(context);

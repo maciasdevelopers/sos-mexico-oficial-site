@@ -11,7 +11,7 @@ import { HttpClientModule, HttpClient, HTTP_INTERCEPTORS } from '@angular/common
 import { JwtInterceptorInterceptor } from '../../../interceptores/jwt-interceptor.interceptor';
 import { LoadInterceptorInterceptor } from '../../../interceptores/load-interceptor.interceptor';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { TRANSLATE_HTTP_LOADER_CONFIG, TranslateHttpLoader } from '@ngx-translate/http-loader';
 
 //import { SocketIoModule, SocketIoConfig } from 'ngx-socket-io';
 //import { ServLandCSSService } from './serv-land-css.service';
@@ -49,6 +49,7 @@ import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { InputTextModule } from 'primeng/inputtext';
 import { Toast } from 'primeng/toast';
+import { ToastModule } from 'primeng/toast';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ButtonModule } from 'primeng/button';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
@@ -131,6 +132,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     InputIconModule,
     InputTextModule,
     Toast,
+    ToastModule,
     ConfirmPopupModule,
     ButtonModule,
     ProgressSpinnerModule,
@@ -149,6 +151,13 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgbAccordionModule,
   ],
   providers: [
+    {
+      provide: TRANSLATE_HTTP_LOADER_CONFIG,
+      useValue: {
+        prefix: './assets/i18n/',
+        suffix: '.json'
+      }
+    },
     appRoutingProviders,
     AuthGuardService,
     DisAuthGuardService,

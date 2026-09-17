@@ -36,7 +36,7 @@ import { UserIngresosService } from '../../../../../../servicios/soporte/usuario
     '../../../tec_info.css',
     './user-permisos-ingresos.css',
   ],
-  providers: [ConfirmationService, MessageService]
+  providers: [ConfirmationService]
 })
 export class UserPermisosIngresos {
   @Input() empToken: string = '';
@@ -49,7 +49,7 @@ export class UserPermisosIngresos {
 
   constructor(
     private confirmationService: ConfirmationService,
-    private messageService: MessageService,
+    private primeAlerts: MessageService,
     private translate: TranslateService,
     private users:UsuariosService,
     private userIngr:UserIngresosService,
@@ -98,33 +98,18 @@ export class UserPermisosIngresos {
             const translate_response = this.translate.instant(response.message);
 
             if (response.status === "success") {
-              this.messageService.add({
-                severity: 'success',
-                summary: this.translate.instant("swal_attenc"),
-                detail: translate_response,
-                life: 3000
-              });
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
 
               ingr_seccion.bool_acceso = permiso_acceso;
               this.cd.detectChanges();
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
-              this.messageService.add({
-                severity: 'warn',
-                summary: 'Error',
-                detail: translate_response,
-                life: 3000
-              });
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
             }
           },
           error: (error) => {
             console.error(error);
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Error',
-              detail: 'Ocurrió un error en el servidor',
-              life: 3000
-            });
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
           }
         });
       }
@@ -151,31 +136,17 @@ export class UserPermisosIngresos {
             const translate_response = this.translate.instant(response.message);
 
             if (response.status === "success") {
-              this.messageService.add({
-                severity: 'success',
-                summary: this.translate.instant("swal_attenc"),
-                detail: translate_response,
-                life: 3000
-              });
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
               ingr_seccion.bool_perm_crear = permiso_crear;
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
-              this.messageService.add({
-                severity: 'warn',
-                summary: 'Error',
-                detail: translate_response,
-                life: 3000
-              });
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
             }
           },
           error: (error) => {
             console.error(error);
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Error',
-              detail: 'Ocurrió un error en el servidor',
-              life: 3000
-            });
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
           }
         });
       }
@@ -202,31 +173,17 @@ export class UserPermisosIngresos {
             const translate_response = this.translate.instant(response.message);
 
             if (response.status === "success") {
-              this.messageService.add({
-                severity: 'success',
-                summary: this.translate.instant("swal_attenc"),
-                detail: translate_response,
-                life: 3000
-              });
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
               ingr_seccion.bool_perm_editar = permiso_editar;
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
-              this.messageService.add({
-                severity: 'warn',
-                summary: 'Error',
-                detail: translate_response,
-                life: 3000
-              });
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
             }
           },
           error: (error) => {
             console.error(error);
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Error',
-              detail: 'Ocurrió un error en el servidor',
-              life: 3000
-            });
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
           }
         });
       }
@@ -253,31 +210,17 @@ export class UserPermisosIngresos {
             const translate_response = this.translate.instant(response.message);
 
             if (response.status === "success") {
-              this.messageService.add({
-                severity: 'success',
-                summary: this.translate.instant("swal_attenc"),
-                detail: translate_response,
-                life: 3000
-              });
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
               ingr_seccion.bool_perm_consulta = permiso_consultar;
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
-              this.messageService.add({
-                severity: 'warn',
-                summary: 'Error',
-                detail: translate_response,
-                life: 3000
-              });
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
             }
           },
           error: (error) => {
             console.error(error);
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Error',
-              detail: 'Ocurrió un error en el servidor',
-              life: 3000
-            });
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
           }
         });
       }
@@ -304,31 +247,17 @@ export class UserPermisosIngresos {
             const translate_response = this.translate.instant(response.message);
 
             if (response.status === "success") {
-              this.messageService.add({
-                severity: 'success',
-                summary: this.translate.instant("swal_attenc"),
-                detail: translate_response,
-                life: 3000
-              });
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
               ingr_seccion.bool_perm_cancelar = permiso_cancelar;
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
-              this.messageService.add({
-                severity: 'warn',
-                summary: 'Error',
-                detail: translate_response,
-                life: 3000
-              });
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
             }
           },
           error: (error) => {
             console.error(error);
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Error',
-              detail: 'Ocurrió un error en el servidor',
-              life: 3000
-            });
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
           }
         });
       }
@@ -355,31 +284,17 @@ export class UserPermisosIngresos {
             const translate_response = this.translate.instant(response.message);
 
             if (response.status === "success") {
-              this.messageService.add({
-                severity: 'success',
-                summary: this.translate.instant("swal_attenc"),
-                detail: translate_response,
-                life: 3000
-              });
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
               ingr_seccion.bool_perm_elimina = permiso_elimina;
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
-              this.messageService.add({
-                severity: 'warn',
-                summary: 'Error',
-                detail: translate_response,
-                life: 3000
-              });
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
             }
           },
           error: (error) => {
             console.error(error);
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Error',
-              detail: 'Ocurrió un error en el servidor',
-              life: 3000
-            });
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
           }
         });
       }
@@ -406,31 +321,17 @@ export class UserPermisosIngresos {
             const translate_response = this.translate.instant(response.message);
 
             if (response.status === "success") {
-              this.messageService.add({
-                severity: 'success',
-                summary: this.translate.instant("swal_attenc"),
-                detail: translate_response,
-                life: 3000
-              });
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
               ingr_seccion.bool_perm_ver_docs = permiso_ver_docs;
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
-              this.messageService.add({
-                severity: 'warn',
-                summary: 'Error',
-                detail: translate_response,
-                life: 3000
-              });
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
             }
           },
           error: (error) => {
             console.error(error);
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Error',
-              detail: 'Ocurrió un error en el servidor',
-              life: 3000
-            });
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
           }
         });
       }
