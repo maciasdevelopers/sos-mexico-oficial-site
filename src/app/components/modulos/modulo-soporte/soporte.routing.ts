@@ -1,10 +1,10 @@
 // importacion necesaria
 import {ModuleWithProviders, NgModule} from "@angular/core";
 import {Routes, RouterModule} from '@angular/router';
-import { global } from "../../../servicios/global_ssic";
 import { AuthGuardService } from "../../../servicios/auth-guard.service";
 import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
 import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
+
 import { CargaMasivaCFDI } from "./carga-masiva-cfdi/carga-masiva-cfdi";
 
 // importacion de componentes
@@ -37,11 +37,9 @@ import { ReporteDeContabilidad } from "./reportes/reporte-de-contabilidad/report
 //console.log(sessionStorage.length);//sessionStorage.length
 console.log(localStorage.length);
 const sosRutas: Routes = [
-  //politicas
-  //{path:'politicas',component:ContabilidadPoliticasHomeComponent,canActivate:[AuthGuardService]},
-  //{path:'politicas_info/:tknPolit',component:ContabPoliticDetalleComponent,canActivate:[AuthGuardService]},
   //Registros contables
     {path:'registros_contables_para_autorizar',component:RegistrosParaAutorizarComponent,canActivate:[AuthGuardService]}, 
+    
     {path:'asientos_contables',component:AsientosContablesListaComponent,canActivate:[AuthGuardService]},
     {path:'devengacion_de_servicios',component:ContabilidadOrdenesDevengacionComponent,canActivate:[AuthGuardService]},
     //{path:'asientos_contables_registro',component:AsientosContablesRegistroComponent,canActivate:[AuthGuardService]},
@@ -104,4 +102,4 @@ NgModule({
 
 //exportar rutas
 export const appRoutingProviders: any[] = [];
-export const routing: ModuleWithProviders<any> = RouterModule.forChild(sosRutas);
+export const soporteRutas: ModuleWithProviders<any> = RouterModule.forChild(sosRutas);
