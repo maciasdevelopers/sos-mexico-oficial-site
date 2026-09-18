@@ -15,8 +15,9 @@
 
 .btn_fase_uno img,
 .btn_fase_uno i{
-  font-size: 50px;
-  border-radius: 8px!important;
+  font-size: 40px;
+  text-align: center;
+  display: contents;
   width: 100px!important;
   height: 100px!important;
 }

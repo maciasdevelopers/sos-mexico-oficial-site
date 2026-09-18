@@ -6,9 +6,8 @@ import { MenuItem } from 'primeng/api';
   templateUrl: './perfil-usuario.component.html',
   standalone:false,
   styleUrls: [
-    './perfil-usuario.component.css',
+    '../../../../styles/navegador.css',
     '../../../../styles/listas_ps.css',
-    '../../../../styles/datatable.css',
     '../../../../styles/dropdown.css',
     '../../../../styles/tabs.css',
     '../../../../styles/input_group.css',
@@ -25,10 +24,12 @@ import { MenuItem } from 'primeng/api';
     '../../../../styles/radioButtons.css',
     '../../../../styles/paginador.css',
     '../../../../styles/loading.css',
-    '../../../../styles/navegador.css',
     '../../../../styles/listas_ps.css',
     '../../../../styles/landing.css',
     '../../../../styles/colores.css',
+    '../../../../styles/switches.css',
+    '../../../../styles/telefonos.css',
+    './perfil-usuario.component.css',
   ]
 })
 export class PerfilUsuarioComponent implements OnInit {
