@@ -13,7 +13,7 @@ import { DisAuthGuardService } from '../../../servicios/disauth-guard.service';
 import { JwtInterceptorInterceptor } from '../../../interceptores/jwt-interceptor.interceptor';
 import { LoadInterceptorInterceptor } from '../../../interceptores/load-interceptor.interceptor';
 import { TRANSLATE_HTTP_LOADER_CONFIG, TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { PerfilUsuarioComponent } from './perfil-usuario/perfil-usuario.component';
+import { PerfilUsuarioComponent } from './perfil-usuario/perfil_usuario_main/perfil-usuario.component';
 import { registerLocaleData } from '@angular/common';
 import localeMX from '@angular/common/locales/es-MX';
 import { NavegadorPrincipalModule } from '../NavegadorModule/NavegadorPrincipal.module';
@@ -25,6 +25,10 @@ import { DrawerModule } from 'primeng/drawer';
 import { BadgeModule } from 'primeng/badge';
 import { AvatarModule } from 'primeng/avatar';
 import { PanelMenuModule } from 'primeng/panelmenu';
+import { PerfilUsuarioInfo } from './perfil-usuario/perfil-usuario-info/perfil-usuario-info';
+import { PerfilUsuarioSeguridad } from './perfil-usuario/perfil-usuario-seguridad/perfil-usuario-seguridad';
+import { PerfilUsuarioEmpresas } from './perfil-usuario/perfil-usuario-empresas/perfil-usuario-empresas';
+import { PerfilUsuarioPermisos } from './perfil-usuario/perfil-usuario-permisos/perfil-usuario-permisos';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -34,6 +38,10 @@ export function HttpLoaderFactory(http: HttpClient) {
 @NgModule({
   declarations: [
     PerfilUsuarioComponent,
+    PerfilUsuarioInfo,
+    PerfilUsuarioSeguridad,
+    PerfilUsuarioEmpresas,
+    PerfilUsuarioPermisos,
   ],
   imports: [
     CommonModule,

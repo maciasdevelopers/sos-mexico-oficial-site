@@ -36,7 +36,19 @@
               </div>
             </div>
             <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-10 col-xxl-10 seccion_profile">
-              
+              @if (window_proveedor_tipo === '') {
+                <app-perfil-usuario-info></app-perfil-usuario-info>
+               } @else if (window_proveedor_tipo === '') {
+                 <app-perfil-usuario-seguridad></app-perfil-usuario-seguridad>
+               }  @else if (window_proveedor_tipo === '') {
+                 <app-perfil-usuario-empresas></app-perfil-usuario-empresas>
+               } @else if (window_proveedor_tipo === '') {
+                 <app-perfil-usuario-permisos></app-perfil-usuario-permisos>
+               } @else {
+                 <p class="pub_resena prov_no_selected">
+                   Seleccione clasificaci&oacute;n
+                 </p>
+               }
             </div>
           </div>
 				</div>

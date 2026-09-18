@@ -7,7 +7,7 @@ import { global } from "../../../servicios/global_ssic";
 import { AuthGuardService } from "../../../servicios/auth-guard.service";
 import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
 // importacion de componentes
-import { PerfilUsuarioComponent } from "./perfil-usuario/perfil-usuario.component";
+import { PerfilUsuarioComponent } from "./perfil-usuario/perfil_usuario_main/perfil-usuario.component";
 //console.log(sessionStorage.length);//sessionStorage.length
 //console.log(localStorage.length);
 const userRutas: Routes = [
