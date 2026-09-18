@@ -1,0 +1,18 @@
+.btn_fase_uno{
+  background-color: darkgoldenrod!important;
+  border-radius: 8px!important;
+  width: 100%!important;
+  height: 100px!important;
+  display: flex!important;
+  justify-content: center!important;
+  flex-direction: column!important;
+  color: white!important;
+}
+
+.btn_fase_uno img,
+.btn_fase_uno i{
+  font-size: 50px;
+  border-radius: 8px!important;
+  width: 100px!important;
+  height: 100px!important;
+}

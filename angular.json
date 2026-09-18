@@ -108,7 +108,10 @@
               "buildTarget": "sos_angular_v20:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          }
         },
         "extract-i18n": {
           "builder": "@angular/build:extract-i18n"
@@ -150,6 +153,8 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "outputPath": "dist/soporte_sos",
+            "baseHref": "/soporte_sos/",
             "browser": "projects/soporte_sos/src/main.ts",
             "polyfills": [
               "zone.js"
@@ -162,6 +167,7 @@
               }
             ],
             "styles": [
+              "node_modules/primeicons/primeicons.css",
               "projects/soporte_sos/src/styles.css"
             ]
           },
@@ -170,13 +176,13 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "1MB",
+                  "maximumError": "2MB"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "10kB",
+                  "maximumError": "15kB"
                 }
               ],
               "outputHashing": "all"
@@ -191,6 +197,9 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 4201
+          },
           "configurations": {
             "production": {
               "buildTarget": "soporte_sos:build:production"

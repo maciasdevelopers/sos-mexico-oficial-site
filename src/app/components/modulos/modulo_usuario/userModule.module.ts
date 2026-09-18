@@ -21,7 +21,10 @@ import { BienvenidoModule } from '../bienvenidoModule/bienvenido.module';
 import { LoaderModule } from '../loaderModule/loader.module';
 import { InputTextModule } from 'primeng/inputtext';
 
-import { SidebarModule } from 'primeng/sidebar';
+import { DrawerModule } from 'primeng/drawer';
+import { BadgeModule } from 'primeng/badge';
+import { AvatarModule } from 'primeng/avatar';
+import { PanelMenuModule } from 'primeng/panelmenu';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -44,6 +47,10 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgxFileDropModule,
     NgOptimizedImage,
     InputTextModule,
+DrawerModule,
+    BadgeModule,
+    AvatarModule,
+    PanelMenuModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

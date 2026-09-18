@@ -27,7 +27,7 @@ const sosRutas: Routes = [
   //{path:'plataformas_digitales_lista',component: ContListaDigitalPlataformComponent,canActivate:[AuthGuardService]},
   
   {path:'apps_complementarias',component: AppsComplementariasComponent,canActivate:[AuthGuardService]},
-  {path:'soporte_sos',component: ComingSoonComponent,canActivate:[AuthGuardService]},//SoporteComponent
+  {path:'soporte_admin',component: ComingSoonComponent,canActivate:[AuthGuardService]},//SoporteComponent
   {path:'comunicacion',component: ComingSoonComponent,canActivate:[AuthGuardService]},//ComunicacionLista
   {path:'publicaciones',component: PublicacionesListaComponent,canActivate:[AuthGuardService]}
 ];

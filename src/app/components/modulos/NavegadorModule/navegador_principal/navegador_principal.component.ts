@@ -620,7 +620,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
           {
             key: '8-0', label: 'menu_support_assistance',
             children: [
-              { key: '8-0-0', label: 'menu_virtual_support', link: './plataformas/ssic/tecnologias_de_la_informacion/soporte_sos' }
+              { key: '8-0-0', label: 'menu_virtual_support', link: './plataformas/ssic/tecnologias_de_la_informacion/soporte_admin' }
             ]
           },
           {

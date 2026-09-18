@@ -12,8 +12,8 @@ import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
 console.log(localStorage.length);
 const sosRutas: Routes = [
 	//{path:'',component: ListaProdIngresosComponent,canActivate:[AuthGuardService]},
-	{path:'',redirectTo:'soporte_sos',pathMatch:'full',resolve:[AuthGuardService]},
-	{path:'soporte_sos',component: SoporteComponent,canActivate:[AuthGuardService]},
+	{path:'',redirectTo:'soporte_admin',pathMatch:'full',resolve:[AuthGuardService]},
+	{path:'soporte_admin',component: SoporteComponent,canActivate:[AuthGuardService]},
 ];
 
 NgModule({

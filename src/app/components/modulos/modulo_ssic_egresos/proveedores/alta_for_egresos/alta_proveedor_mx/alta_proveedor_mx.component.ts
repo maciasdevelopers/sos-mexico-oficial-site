@@ -1,67 +1,67 @@
 import { Component, OnInit, ViewEncapsulation,  ViewChild } from '@angular/core';
-import { proveedorModelo } from '../../../../../modelos/proveedorModelo';
-import { Usuarios } from '../../../../../modelos/Usuarios';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { global } from '../../../../../servicios/global_ssic';
-import { InterfPais } from '../../../../../interfaces/interf-pais';
-import { PaisService } from '../../../../../servicios/ssic/pais.service';
+import { proveedorModelo } from '../../../../../../modelos/proveedorModelo';
+import { Usuarios } from '../../../../../../modelos/Usuarios';
+import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { global } from '../../../../../../servicios/global_ssic';
+import { InterfPais } from '../../../../../../interfaces/interf-pais';
+import { PaisService } from '../../../../../../servicios/ssic/pais.service';
 
-import { ProveedoresService } from '../../../../../servicios/proveedores.service';
-import { DireccionesService } from '../../../../../servicios/ssic/direcciones.service';
-import { MonedasService } from '../../../../../servicios/monedas.service';
-import { InterfPagoForma } from '../../../../../interfaces/interf-pago-forma';
-import { FormaPagoService } from '../../../../../servicios/ssic/forma-pago.service';
+import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
+import { DireccionesService } from '../../../../../../servicios/ssic/direcciones.service';
+import { MonedasService } from '../../../../../../servicios/monedas.service';
+import { InterfPagoForma } from '../../../../../../interfaces/interf-pago-forma';
+import { FormaPagoService } from '../../../../../../servicios/ssic/forma-pago.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
-import { InterfMetodoPago } from '../../../../../interfaces/interf-metodo-pago';
-import { RegimenFiscalService } from '../../../../../servicios/regimen-fiscal.service';
+import { InterfMetodoPago } from '../../../../../../interfaces/interf-metodo-pago';
+import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal.service';
 import numeral from 'numeral';
 
 import { FormGroup, FormControl, Validators, FormBuilder, NgForm } from '@angular/forms';
 import { CountryISO } from 'ngx-material-intl-tel-input';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { Popover } from 'primeng/popover';
 import { ConfirmationService, MessageService } from 'primeng/api';
 
 @Component({
-  selector: 'app-interno-egresos-catalogos-altaprov',
-  templateUrl: './altaprovegresos.component.html',
+  selector: 'egresos_catalogos_proveedores_alta_nacional',
+  templateUrl: './alta_proveedor_mx.component.html',
   standalone: false,
   styleUrls: [
-    '../../../../../styles/listas_ps.css',
-    '../../../../../styles/dropdown.css',
-    '../../../../../styles/tabs.css',
-    '../../../../../styles/input_group.css',
-    '../../../../../styles/file_input.css',
-    '../../../../../styles/buttons.css',
-    '../../../../../styles/modals.css',
-    '../../../../../styles/cabecera.css',
-    '../../../../../styles/cards.css',
-    '../../../../../styles/clientes.css',
-    '../../../../../styles/collapsible.css',
-    '../../../../../styles/row.css',
-    '../../../../../styles/encabezados.css',
-    '../../../../../styles/buscador.css',
-    '../../../../../styles/radioButtons.css',
-    '../../../../../styles/paginador.css',
-    '../../../../../styles/loading.css',
-    '../../../../../styles/listas_ps.css',
-    '../../../../../styles/landing.css',
-    '../../../../../styles/colores.css',
-    '../../../../../styles/switches.css',
-    '../../../../../styles/telefonos.css',
-    '../../egresos.css',
-    './altaprovegresos.component.css'
+    '../../../../../../styles/listas_ps.css',
+    '../../../../../../styles/dropdown.css',
+    '../../../../../../styles/tabs.css',
+    '../../../../../../styles/input_group.css',
+    '../../../../../../styles/file_input.css',
+    '../../../../../../styles/buttons.css',
+    '../../../../../../styles/modals.css',
+    '../../../../../../styles/cabecera.css',
+    '../../../../../../styles/cards.css',
+    '../../../../../../styles/clientes.css',
+    '../../../../../../styles/collapsible.css',
+    '../../../../../../styles/row.css',
+    '../../../../../../styles/encabezados.css',
+    '../../../../../../styles/buscador.css',
+    '../../../../../../styles/radioButtons.css',
+    '../../../../../../styles/paginador.css',
+    '../../../../../../styles/loading.css',
+    '../../../../../../styles/listas_ps.css',
+    '../../../../../../styles/landing.css',
+    '../../../../../../styles/colores.css',
+    '../../../../../../styles/switches.css',
+    '../../../../../../styles/telefonos.css',
+    '../../../egresos.css',
+    './alta_proveedor_mx.component.css'
   ],
   encapsulation: ViewEncapsulation.None,
   providers: [ConfirmationService]
 })
 
-export class AltaProvEgresosComponent implements OnInit {
+export class AltaProvEgresosNacionalComponent implements OnInit {
   public usuario: Usuarios;
   public provModelo: proveedorModelo;
 

@@ -24,7 +24,9 @@ import { DashboardModule } from '../dashboard.module';
 
 import { ListaProvEgresosComponent } from './proveedores/lista/listaprovegresos.component';
 import { ValidacionProvEgresosComponent } from "./proveedores/validacion/validacionprovegresos.component";
-import { AltaProvEgresosComponent } from "./proveedores/alta/altaprovegresos.component";
+import { AltaProvEgresosMAINComponent } from './proveedores/alta_for_egresos/alta_for_egresos_main/alta_for_egresos_main.component';
+import { AltaProvEgresosNacionalComponent } from './proveedores/alta_for_egresos/alta_proveedor_mx/alta_proveedor_mx.component';
+import { AltaProvEgresosExtranjerosComponent } from './proveedores/alta_for_egresos/alta_proveedor_ext/alta_proveedor_ext.component';
 import { EgresosAltaProvReembolsosComponent } from './proveedores/alta_para_reembolsos/egresos_alta_prov_reembolsos.component';
 
 //compras_requisicion
@@ -166,7 +168,9 @@ export function HttpLoaderFactory(http: HttpClient) {
   declarations: [
     ListaProvEgresosComponent,
     ValidacionProvEgresosComponent,
-    AltaProvEgresosComponent,
+    AltaProvEgresosMAINComponent,
+    AltaProvEgresosNacionalComponent,
+    AltaProvEgresosExtranjerosComponent,
     EgresosAltaProvReembolsosComponent,
     //compras
     ListaRequisicionComponent,

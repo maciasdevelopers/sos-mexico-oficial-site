@@ -89,15 +89,15 @@ export class UserPermisosFinanzas {
       },
       acceptButtonProps: { label: 'Save' },
       accept: () => {
-        let permiso_crear = fnzs_seccion.bool_acceso ? false : true;
-        this.userFnzs.user_permisos_finanzas_crear(this.empToken, this.userToken, permiso_crear).subscribe({
+        let permiso_acceso = fnzs_seccion.bool_acceso ? false : true;
+        this.userFnzs.user_permisos_finanzas_acceso(this.empToken, this.userToken, permiso_acceso).subscribe({
           next: (response) => {
             const translate_response = this.translate.instant(response.message);
 
             if (response.status === "success") {
               this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
 
-              fnzs_seccion.bool_perm_crear = permiso_crear;
+              fnzs_seccion.bool_acceso = permiso_acceso;
             } else if (response.status === "error") {
               // Notificación Toast de Advertencia/Error
               this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});

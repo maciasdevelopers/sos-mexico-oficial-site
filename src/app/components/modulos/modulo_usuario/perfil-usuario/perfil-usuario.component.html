@@ -7,6 +7,72 @@
 			<div class="listas_ps revanecer">
 				<div id="listaServicios" class="lista-div lista-divNoFlex row">
 					<h4>PERFIL DE USUARIO</h4>
+
+<div class="layout-wrapper">
+  <!-- Menú Lateral Fijo (Drawer Estático) -->
+  <p-drawer 
+    [(visible)]="sidebarVisible" 
+    [modal]="false" 
+    [dismissible]="false" 
+    [showCloseIcon]="false"
+    styleClass="custom-sidebar">
+    
+    <!-- Encabezado / Branding -->
+    <div class="sidebar-header">
+      <p-avatar label="A" shape="circle" styleClass="brand-avatar"></p-avatar>
+      <span class="brand-title">Acme Inc</span>
+    </div>
+
+    <!-- Navegación Principal -->
+    <div class="menu-section">
+      <span class="section-title">Navigation</span>
+      <ul class="menu-list">
+        <li class="menu-item active">
+          <i class="pi pi-home"></i>
+          <span>Home</span>
+        </li>
+        <li class="menu-item">
+          <i class="pi pi-inbox"></i>
+          <span>Inbox</span>
+          <p-badge value="12" severity="secondary" class="ml-auto"></p-badge>
+        </li>
+        <li class="menu-item">
+          <i class="pi pi-search"></i>
+          <span>Search</span>
+        </li>
+        <li class="menu-item">
+          <i class="pi pi-bell"></i>
+          <span>Notifications</span>
+          <p-badge value="3" severity="secondary" class="ml-auto"></p-badge>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Sección con Submenús (Projects) -->
+    <div class="menu-section">
+      <div class="section-header">
+        <span class="section-title">Projects</span>
+        <i class="pi pi-plus add-icon"></i>
+      </div>
+      
+      <p-panelMenu [model]="projectItems" styleClass="custom-panelmenu"></p-panelMenu>
+    </div>
+
+    <!-- Footer / Usuario -->
+    <div class="sidebar-footer">
+      <p-avatar label="JD" shape="circle" styleClass="user-avatar"></p-avatar>
+      <div class="user-info">
+        <span class="user-name">John Doe</span>
+      </div>
+    </div>
+  </p-drawer>
+
+  <!-- Área de Contenido Principal -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
 				</div>
 			</div>
 		</div>

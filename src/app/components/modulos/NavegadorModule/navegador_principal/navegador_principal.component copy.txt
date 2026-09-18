@@ -606,7 +606,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
             { key: '8-0', label: 'Apps complementarias', link: './plataformas/ssic/tecnologias_de_la_informacion/apps_complementarias'},
             { key: '8-1', label: 'Perfiles de empresas', link: './plataformas/ssic/tecnologias_de_la_informacion/empresas'},
             { key: '8-1', label: 'Perfiles de usuarios', link: './plataformas/ssic/tecnologias_de_la_informacion/usuarios'},
-            { key: '8-1', label: 'Soporte y asistencia virtual', link: './plataformas/ssic/tecnologias_de_la_informacion/soporte_sos'},
+            { key: '8-1', label: 'Soporte y asistencia virtual', link: './plataformas/ssic/tecnologias_de_la_informacion/soporte_admin'},
             { key: '8-2', label: 'Comunicación', link: './plataformas/ssic/tecnologias_de_la_informacion/comunicacion'},
             ... (es_admin_emp ? [
               { key: '8-3', label: 'Publicaciones', link: './plataformas/ssic/tecnologias_de_la_informacion/publicaciones'}

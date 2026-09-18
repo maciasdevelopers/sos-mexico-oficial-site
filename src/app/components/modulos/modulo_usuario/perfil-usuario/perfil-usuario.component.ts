@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MenuItem } from 'primeng/api';
 
 @Component({
   selector: 'app-perfil-usuario',
@@ -31,10 +32,26 @@ import { Component, OnInit } from '@angular/core';
   ]
 })
 export class PerfilUsuarioComponent implements OnInit {
-
+  sidebarVisible: boolean = true;
+  projectItems: MenuItem[] = [];
   constructor() { }
 
-  ngOnInit(): void {
+  ngOnInit() {
+    this.projectItems = [
+      {
+        label: 'Analytics',
+        icon: 'pi pi-chart-bar',
+        expanded: true,
+        items: [
+          { label: 'Overview', routerLink: '/overview' },
+          { label: 'Reports', routerLink: '/reports' },
+          { label: 'Real-time', routerLink: '/realtime' }
+        ]
+      },
+      { label: 'Team', icon: 'pi pi-users', routerLink: '/team' },
+      { label: 'Calendar', icon: 'pi pi-calendar', routerLink: '/calendar' },
+      { label: 'Documents', icon: 'pi pi-folder', routerLink: '/documents' }
+    ];
   }
 
 }
