@@ -1,0 +1,58 @@
+<bienvenido-component></bienvenido-component>
+<div id="vContent" class="marco" #vContent>
+	<div class="contenido">
+    <app-loader></app-loader>
+		<nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
+		<div class="contenidoPagina">
+			<div class="listas_ps revanecer">
+				<div id="listaServicios" class="lista-div lista-divNoFlex row">
+					<h4>PERFIL DE USUARIO</h4>
+
+          <div class="col-12 row">
+            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-2 col-xxl-2" style="padding: 0;">
+              <div class="col-12"><!--col-6 col-sm-6 col-md-6 col-lg-6 col-xl-12 col-xxl-12-->
+                <a class="btn btn_extend btn_user_profile" [ngClass]="seccion_profile_usuario === 'informacion_general_user' ? 'btn_seccion_selected' : ''" (click)="seleccionaSeccionPerfil('informacion_general_user');">
+                  <i class="fa-solid fa-info"></i>
+                  Informaci&oacute;n general del usuario
+                </a>
+              </div>
+              <div class="col-12">
+                <a class="btn btn_extend btn_user_profile" [ngClass]="seccion_profile_usuario === 'seguridad_user' ? 'btn_seccion_selected' : ''" (click)="seleccionaSeccionPerfil('seguridad_user');">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  Seguridad y contraseña
+                </a>
+              </div>
+              <div class="col-12"><!--col-6 col-sm-6 col-md-6 col-lg-6 col-xl-12 col-xxl-12-->
+                <a class="btn btn_extend btn_user_profile" [ngClass]="seccion_profile_usuario === 'empresas_vinculadas_user' ? 'btn_seccion_selected' : ''" (click)="seleccionaSeccionPerfil('empresas_vinculadas_user');">
+                  <i class="fa-solid fa-building"></i>
+                  Empresas vinculadas
+                </a>
+              </div>
+              <div class="col-12">
+                <a class="btn btn_extend btn_user_profile" [ngClass]="seccion_profile_usuario === 'permisos_de_user' ? 'btn_seccion_selected' : ''" (click)="seleccionaSeccionPerfil('permisos_de_user');">
+                  <i class="fa-solid fa-unlock"></i>
+                  Permisos 
+                </a>
+              </div>
+            </div>
+            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-10 col-xxl-10 seccion_profile">
+              @if (seccion_profile_usuario === 'informacion_general_user') {
+                <app-perfil-usuario-info></app-perfil-usuario-info>
+               } @else if (seccion_profile_usuario === 'seguridad_user') {
+                 <app-perfil-usuario-seguridad></app-perfil-usuario-seguridad>
+               }  @else if (seccion_profile_usuario === 'empresas_vinculadas_user') {
+                 <app-perfil-usuario-empresas></app-perfil-usuario-empresas>
+               } @else if (seccion_profile_usuario === 'permisos_de_user') {
+                 <app-perfil-usuario-permisos></app-perfil-usuario-permisos>
+               } @else {
+                 <p class="pub_resena prov_no_selected">
+                   Seleccione men&uacute;
+                 </p>
+               }
+            </div>
+          </div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
