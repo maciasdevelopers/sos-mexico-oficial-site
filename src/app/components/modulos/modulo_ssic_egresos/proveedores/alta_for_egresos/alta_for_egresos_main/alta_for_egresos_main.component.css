@@ -9,10 +9,31 @@
   color: white!important;
 }
 
+.btn_fase_uno:hover,.btn_fase_uno_selected{
+  background-color: #8F6404!important;
+}
+
 .btn_fase_uno img,
 .btn_fase_uno i{
   font-size: 50px;
   border-radius: 8px!important;
   width: 100px!important;
   height: 100px!important;
+}
+
+.seccion_forms{
+  min-height: 300px;
+	border: darkgoldenrod 2px solid !important;
+  border-style: dashed !important;
+	border-radius: 8px;
+}
+
+.prov_no_selected{
+  height: 300px;
+	color: #353535!important;
+  font-weight: bold!important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
 }
