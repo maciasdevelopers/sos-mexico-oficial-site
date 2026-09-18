@@ -13,124 +13,59 @@
   </ng-template>
 </p-confirmpopup>
 
-<div class="form data-reg row" style="margin-top:30px!important;"><!-- noneView-->
+<div class="form data-reg row">
   @if (!validateFoundProv) {
-    <div class="col-12 row" style="padding: 0;margin-bottom: 20px !important;">
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 fase_uno_nac">
-        <div class="card card_fase_uno row">
-          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 seccion_logo_tipo" style="padding: 0;">
-            <img src="../assets/images/mx_logo.png">
+    <div class="col-12 seccion_form">
+      <div class="col-12">
+        <h6 class="header_text">proveedor extranjero</h6>
+        <ul class="list-group list_opciones">
+          <li id="extFisBtn" class="list-group-item" (click)="tipoNacionalidadSelectProv($event.target,'extranjero','provFisica','extFisBtn');especificacionesInputRfcProv();">
+            <i class="fa-solid fa-person"></i>Persona f&iacute;sica
+          </li>
+          <li id="extMorBtn" class="list-group-item" (click)="tipoNacionalidadSelectProv($event.target,'extranjero','provMoral','extMorBtn');especificacionesInputRfcProv();">
+            <i class="fa-solid fa-people-group"></i>Persona moral
+          </li>
+        </ul>
+      </div>
+      <div class="col-12 formulario_verificacion">
+        <div class="col-12" style="padding:0!important;">
+          <div class="input-group rfcMayus">
+            @if (provModelo.tipoProv == '' || provModelo.subtipoProv == '') {
+              <label for="first_name" class="activeInput">Escriba su rfc</label>
+              <input class="validate" name="verif_rfcProvMx" type="text" placeholder="Ej. ABCD000000XXX" disabled>
+            } @else if (provModelo.tipoProv != '' && provModelo.tipoProv == 'extranjero' && provModelo.subtipoProv != '' && provModelo.subtipoProv == 'provMoral') {
+              <datalist id="listaRfcModelo">
+                <option value="xaxx010101000"></option>
+                <option value="xax010101000"></option>
+                <option value="xexx010101000"></option>
+              </datalist>
+              <label for="first_name" class="activeInput">Escriba su rfc</label>
+              <input id="verif_rfcProv" list="#listaRfcModelo" class="verif_rfc validate" name="verif_rfcProvExt" autocomplete="off" type="text" placeholder="Ej. ABC000000XXX" (keyup)="keyupverif_rfcExtProv($event.target);">
+            }
           </div>
-          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 seccion_form" style="display: flex;flex-wrap: wrap;flex-direction: column;justify-content: space-between;">
-            <div class="col-12">
-              <h6 class="header_text">proveedor nacional</h6>
-              <ul class="list-group list_opciones">
-                <li id="nacFisBtn" class="list-group-item" (click)="tipoNacionalidadSelectProv($event.target,'nacional','provFisica','nacFisBtn');especificacionesInputRfcProv();">
-                  <i class="fa-solid fa-person"></i>Persona f&iacute;sica
-                </li>
-                <li id="nacMorBtn" class="list-group-item" (click)="tipoNacionalidadSelectProv($event.target,'nacional','provMoral','nacMorBtn');especificacionesInputRfcProv();">
-                  <i class="fa-solid fa-people-group"></i>Persona moral
-                </li>
-              </ul>
-            </div>
-            <div class="col-12 formulario_verificacion">
-              <div class="col-12" style="padding:0!important;">
-                <div class="input-group rfcMayus">
-                  @if (provModelo.tipoProv == '' || provModelo.tipoProv == 'extranjero' || provModelo.subtipoProv == '') {
-                    <label for="first_name" class="activeInput">Escriba su rfc con Homoclave</label>
-                    <input id="verif_rfcProv" class="validate" name="verif_rfcProvMx" type="text" placeholder="Ej. ABCD000000XXX" disabled>
-                  } @else if (provModelo.tipoProv != '' && provModelo.tipoProv == 'nacional' && provModelo.subtipoProv != '' && provModelo.subtipoProv == 'provFisica') {
-                    <label for="first_name" class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
-                    <input id="verif_rfcProv" class="verif_rfc validate inputWthPass" name="verif_rfcProvMx" type="text" autocomplete="off" data-length="13" placeholder="Ej. ABCD000000XXX" maxlength="13" (keyup)="keyupverif_rfcProv($event.target);">
-                  } @else if (provModelo.tipoProv != '' && provModelo.tipoProv == 'nacional' && provModelo.subtipoProv != '' && provModelo.subtipoProv == 'provMoral') {
-                    <label for="first_name" class="activeInput">Escriba su rfc con Homoclave (12 caracteres)</label>
-                    <input id="verif_rfcProv" class="verif_rfc validate inputWthPass" name="verif_rfcProvMx" type="text" autocomplete="off" data-length="12" placeholder="Ej. ABC000000XXX" maxlength="12" (keyup)="keyupverif_rfcProv($event.target);">
-                  }
-                </div>
-              </div>
-              <div class="col-12" style="padding:0!important;">
-                <div class="input-group rfcMayus">
-                  <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
-                  <input id="verifNameProvidder_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" 
-                    [disabled]="provModelo.tipoProv == '' || provModelo.tipoProv == 'extranjero' || provModelo.subtipoProv == '' || provModelo.rfc == ''" 
-                    (keyup)="checkNombreProv($event.target);">
-                </div>
-              </div>
-              <div class="col-12 row" style="padding:0!important;">
-                <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
-                <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;padding: 0!important;margin-bottom: 5px !important;">
-                  <a class="btn btn_extend bg-blue-300" id="btnBuscaProvDB"
-                    [ngClass]="provModelo.tipoProv == '' || provModelo.tipoProv == 'extranjero' || provModelo.subtipoProv == '' || provModelo.rfc == '' || provModelo.name_prov == '' ? 'disabled' : ''"
-                    [attr.disabled]="provModelo.tipoProv == '' || provModelo.tipoProv == 'extranjero' || provModelo.subtipoProv == '' || provModelo.rfc == '' || provModelo.name_prov == '' ? true : null"
-                    [attr.aria-disabled]="provModelo.tipoProv == '' || provModelo.tipoProv == 'extranjero' || provModelo.subtipoProv == '' || provModelo.rfc == '' || provModelo.name_prov == '' ? true : null"
-                    (click)="provModelo.tipoProv != '' && provModelo.tipoProv == 'nacional' && provModelo.subtipoProv != '' && provModelo.name_prov != '' && provModelo.rfc != '' ? funtcBuscaProvDBNac() : null;">
-                    Verificar RFC
-                  </a>
-                </div>
-              </div>
-            </div>
+          <div class="input-group rfcMayus">
+            <label for="first_name" class="activeInput">Escriba Tax ID del proveedor</label>
+            <input id="verif_idTaxProv" class="verif_rfc validate" name="verif_rfcProvMx" type="text" minlength="9" maxlength="40" autocomplete="off" 
+              [disabled]="provModelo.tipoProv == '' || provModelo.subtipoProv == ''" (keyup)="keyupverif_TaxIdProv($event.target);">
           </div>
         </div>
-      </div>
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 fase_uno_ext">
-        <div class="card card_fase_uno row">
-          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 seccion_logo_tipo" style="padding: 0;">
-            <i class="fa-solid fa-globe"></i>
+        <div class="col-12" style="padding:0!important;">
+          <div class="input-group rfcMayus">
+            <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
+            <input id="verifNameProvidderExt_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off"
+              [disabled]="provModelo.tipoProv == '' || provModelo.subtipoProv == '' || provModelo.rfc == ''" (keyup)="checkNombreProv($event.target);">
           </div>
-          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 seccion_form" style="display: flex;flex-wrap: wrap;flex-direction: row;">
-            <div class="col-12">
-              <h6 class="header_text">proveedor extranjero</h6>
-              <ul class="list-group list_opciones">
-                <li id="extFisBtn" class="list-group-item" (click)="tipoNacionalidadSelectProv($event.target,'extranjero','provFisica','extFisBtn');especificacionesInputRfcProv();">
-                  <i class="fa-solid fa-person"></i>Persona f&iacute;sica
-                </li>
-                <li id="extMorBtn" class="list-group-item" (click)="tipoNacionalidadSelectProv($event.target,'extranjero','provMoral','extMorBtn');especificacionesInputRfcProv();">
-                  <i class="fa-solid fa-people-group"></i>Persona moral
-                </li>
-              </ul>
-            </div>
-            <div class="col-12 formulario_verificacion">
-              <div class="col-12" style="padding:0!important;">
-                <div class="input-group rfcMayus">
-                  @if (provModelo.tipoProv == '' || provModelo.tipoProv == 'nacional' || provModelo.subtipoProv == '') {
-                    <label for="first_name" class="activeInput">Escriba su rfc</label>
-                    <input class="validate" name="verif_rfcProvMx" type="text" placeholder="Ej. ABCD000000XXX" disabled>
-                  } @else if (provModelo.tipoProv != '' && provModelo.tipoProv == 'extranjero' && provModelo.subtipoProv != '' && provModelo.subtipoProv == 'provMoral') {
-                    <datalist id="listaRfcModelo">
-                      <option value="xaxx010101000"></option>
-                      <option value="xax010101000"></option>
-                      <option value="xexx010101000"></option>
-                    </datalist>
-                    <label for="first_name" class="activeInput">Escriba su rfc</label>
-                    <input id="verif_rfcProv" list="#listaRfcModelo" class="verif_rfc validate" name="verif_rfcProvExt" autocomplete="off" type="text" placeholder="Ej. ABC000000XXX" (keyup)="keyupverif_rfcExtProv($event.target);">
-                  }
-                </div>
-                <div class="input-group rfcMayus">
-                  <label for="first_name" class="activeInput">Escriba Tax ID del proveedor</label>
-                  <input id="verif_idTaxProv" class="verif_rfc validate" name="verif_rfcProvMx" type="text" minlength="9" maxlength="40" autocomplete="off" 
-                    [disabled]="provModelo.tipoProv == '' || provModelo.tipoProv == 'nacional' || provModelo.subtipoProv == ''" (keyup)="keyupverif_TaxIdProv($event.target);">
-                </div>
-              </div>
-              <div class="col-12" style="padding:0!important;">
-                <div class="input-group rfcMayus">
-                  <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
-                  <input id="verifNameProvidderExt_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off"
-                    [disabled]="provModelo.tipoProv == '' || provModelo.tipoProv == 'nacional' || provModelo.subtipoProv == '' || provModelo.rfc == ''" (keyup)="checkNombreProv($event.target);">
-                </div>
-              </div>
-              <div class="col-12 row" style="padding:0!important;">
-                <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
-                <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;padding: 0!important;margin-bottom: 5px !important;">
-                  <a class="btn btn_extend bg-blue-300" id="btnBuscaProvDB"
-                    [ngClass]="provModelo.tipoProv == '' || provModelo.tipoProv == 'nacional' || provModelo.subtipoProv == '' || provModelo.rfc == '' || provModelo.name_prov == '' ? 'disabled' : ''"
-                    [attr.disabled]="provModelo.tipoProv == '' || provModelo.tipoProv == 'nacional' || provModelo.subtipoProv == '' || provModelo.rfc == '' || provModelo.name_prov == '' ? true : null"
-                    [attr.aria-disabled]="provModelo.tipoProv == '' || provModelo.tipoProv == 'nacional' || provModelo.subtipoProv == '' || provModelo.rfc == '' || provModelo.name_prov == '' ? true : null"
-                    (click)="provModelo.tipoProv != '' && provModelo.tipoProv == 'extranjero' && provModelo.subtipoProv != '' && provModelo.name_prov != '' && provModelo.rfc != '' ? funtcBuscaProvDBExt() : null;">
-                    Verificar RFC
-                  </a>
-                </div>
-              </div>
-            </div>
+        </div>
+        <div class="col-12 row" style="padding:0!important;">
+          <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;padding: 0!important;margin-bottom: 5px !important;">
+            <a class="btn btn_extend bg-blue-300" id="btnBuscaProvDB"
+              [ngClass]="provModelo.tipoProv == '' || provModelo.subtipoProv == '' || provModelo.rfc == '' || provModelo.name_prov == '' ? 'disabled' : ''"
+              [attr.disabled]="provModelo.tipoProv == '' || provModelo.subtipoProv == '' || provModelo.rfc == '' || provModelo.name_prov == '' ? true : null"
+              [attr.aria-disabled]="provModelo.tipoProv == '' || provModelo.subtipoProv == '' || provModelo.rfc == '' || provModelo.name_prov == '' ? true : null"
+              (click)="provModelo.tipoProv != '' && provModelo.tipoProv == 'extranjero' && provModelo.subtipoProv != '' && provModelo.name_prov != '' && provModelo.rfc != '' ? funtcBuscaProvDBExt() : null;">
+              Verificar RFC
+            </a>
           </div>
         </div>
       </div>
@@ -161,57 +96,29 @@
             @if (decisionEditNombre) {
               <div class="col-12 row" style="padding:0!important;">
                 <div class="col-12 col-sm-12 col-md-11 col-lg-11 col-xl-11 col-xxl-11 row" style="padding: 0;">
-                  @switch (provModelo.tipoProv) {
-                    @case ('nacional') {
-                      <div class="input-group rfcMayus col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="padding-left: 0;">
-                        <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
-                        <input id="verifNameProvidder_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" (keyup)="validaNewNombreProv($event.target);">
-                      </div>
-                      <div class="input-group rfcMayus col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="padding-left: 0;">
-                        @switch (provModelo.subtipoProv) {
-                          @case ('provFisica') {
-                            <label class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
-                            <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="13" placeholder="Ej. ABCD000000XXX" maxlength="13" (keyup)="validaNewRfcProv($event.target);">
-                          }
-                          @case ('provMoral') {
-                            <label class="activeInput">Escriba su rfc con Homoclave (12 caracteres)</label>
-                            <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="12" placeholder="Ej. ABC000000XXX" maxlength="12" (keyup)="validaNewRfcProv($event.target);">
-                          }
-                          @default {
-                            <div></div>
-                          }
-                        }
-                      </div>
+                  <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus" style="padding-left: 0;">
+                    <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
+                    <input id="verifNameProvidder_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" (keyup)="validaNewNombreProv($event.target);">
+                  </div>
+                  <div class="input-group rfcMayus col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4" style="padding-left: 0;">
+                    @switch (provModelo.subtipoProv) {
+                      @case ('provFisica') {
+                        <label class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
+                        <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="13" placeholder="Ej. ABCD000000XXX" maxlength="13" (keyup)="validaNewRfcProv($event.target);">
+                      }
+                      @case ('provMoral') {
+                        <label class="activeInput">Escriba su rfc con Homoclave (12 caracteres)</label>
+                        <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="12" placeholder="Ej. ABC000000XXX" maxlength="12" (keyup)="validaNewRfcProv($event.target);">
+                      }
+                      @default {
+                        <div></div>
+                      }
                     }
-                    @case ('extranjero') {
-                      <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus" style="padding-left: 0;">
-                        <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
-                        <input id="verifNameProvidder_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" (keyup)="validaNewNombreProv($event.target);">
-                      </div>
-                      <div class="input-group rfcMayus col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4" style="padding-left: 0;">
-                        @switch (provModelo.subtipoProv) {
-                          @case ('provFisica') {
-                            <label class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
-                            <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="13" placeholder="Ej. ABCD000000XXX" maxlength="13" (keyup)="validaNewRfcProv($event.target);">
-                          }
-                          @case ('provMoral') {
-                            <label class="activeInput">Escriba su rfc con Homoclave (12 caracteres)</label>
-                            <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="12" placeholder="Ej. ABC000000XXX" maxlength="12" (keyup)="validaNewRfcProv($event.target);">
-                          }
-                          @default {
-                            <div></div>
-                          }
-                        }
-                      </div>
-                      <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus">
-                        <label for="first_name" class="activeInput">Escriba Tax ID del proveedor</label>
-                        <input id="verif_idTaxProv" class="verif_rfc validate" name="verif_rfcProvMx" type="text" minlength="9" maxlength="40" autocomplete="off" (keyup)="validaNewTaxIdProv($event.target);">
-                      </div>
-                    }
-                    @default {
-                      <div></div>
-                    }
-                  }
+                  </div>
+                  <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus">
+                    <label for="first_name" class="activeInput">Escriba Tax ID del proveedor</label>
+                    <input id="verif_idTaxProv" class="verif_rfc validate" name="verif_rfcProvMx" type="text" minlength="9" maxlength="40" autocomplete="off" (keyup)="validaNewTaxIdProv($event.target);">
+                  </div>
                 </div>
     
                 <div class="col-12 col-sm-12 col-md-1 col-lg-1 col-xl-1 col-xxl-1" style="padding: 0;margin-left: -10px;">
@@ -267,31 +174,20 @@
               <input id="txtnomComercial_reg" class="validate" name="txtnomComercial_reg" type="text" (keyup)="keyupComercialName($event.target);">
             </div>
             <div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-              @switch (vClasificacionProv) {
-                @case ('nacional') {
-                  <label for="txtcurpPF_reg" class="activeInput">CURP</label>
-                  <input id="txtcurpPF_reg" class="validate" name="txtcurpPF_reg" type="text" (keyup)="keyupCurp($event.target);">
-                }
-                @case ('extranjero') {
-                  <label for="selPaisExtPF_reg" class="activeInput" id="lblselPaisExtPF_reg"><span class="obligatorio">Pa&iacute;s</span></label>
-                  <p-select [options]="arraYpais" id="selPaisExtPF_reg" name="selPaisExtPF_reg" optionLabel="pais" [filter]="true" filterBy="pais" optionValue="token_pais" 
-                    appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="changePais($event.value);">
-                    <ng-template #selectedItem let-selPais>
-                      <div class="flex items-center gap-2">
-                        <div>{{selPais.pais}}</div>
-                      </div>
-                    </ng-template>
-                    <ng-template let-ltpais #item>
-                      <div class="flex items-center gap-2">
-                        <div>{{ltpais.pais}}</div>
-                      </div>
-                    </ng-template>
-                  </p-select>
-                }
-                @default {
-                  <div></div>
-                }
-              }
+              <label for="selPaisExtPF_reg" class="activeInput" id="lblselPaisExtPF_reg"><span class="obligatorio">Pa&iacute;s</span></label>
+              <p-select [options]="arraYpais" id="selPaisExtPF_reg" name="selPaisExtPF_reg" optionLabel="pais" [filter]="true" filterBy="pais" optionValue="token_pais" 
+                appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="changePais($event.value);">
+                <ng-template #selectedItem let-selPais>
+                  <div class="flex items-center gap-2">
+                    <div>{{selPais.pais}}</div>
+                  </div>
+                </ng-template>
+                <ng-template let-ltpais #item>
+                  <div class="flex items-center gap-2">
+                    <div>{{ltpais.pais}}</div>
+                  </div>
+                </ng-template>
+              </p-select>
             </div>
             <div class="input-group input-field-website col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
               <label for="txtsitWeb_reg" class="activeInput" id="lblSitioWeb">Sitio web</label>
@@ -1042,115 +938,10 @@
             <div class="col-12 explain">
               <h6 class="title">DIRECCIONES (UBICACI&Oacute;N)</h6>
             </div>
-            
-            @switch (vClasificacionProv) {
-              @case ('extranjero') {
-                <div class="col-12 row">
-                  <label class="activeInput"><span class="obligatorio">Direcci&oacute;n completa</span></label>
-                  <textarea class="validate" name="txtCodPostalSucExt" (keyup)="keyupUbicaciontxtCodPostalExt($event.target);" id="txtCodPostalUbicacionExt" minlength="5" style="max-height: 80px!important;"></textarea>
-                </div>
-              }
-              @case ('nacional') {
-                <div class="col-12 row" style="padding: 0;">
-                  <ul class="list-group collection_postales" style="margin-top: 0;">
-                    <li class="list-group-item">
-                      <div class="busqueda row">
-                        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="display: flex;justify-content: flex-start;margin: auto;padding: 0;height: 30px;line-height: 30px;">
-                          <h6>C&oacute;digo postal: </h6>
-                        </div>
-                        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 field_buscar">
-                          <input class="validate" type="text" placeholder="{{'bus_car' | translate}}" (keyup)="buscaCodPostalDipomex($event.target);">
-                        </div>
-                      </div>
-                    </li>
-                    <li class="list-group-item">Estado: {{provModelo.dipomex_cod_postal_estado}}</li>
-                    <li class="list-group-item">Municipio: {{provModelo.dipomex_cod_postal_municipio}}</li>
-                    <li class="list-group-item">C&oacute;digo postal: {{provModelo.dipomex_cod_postal_cp}}</li>
-                    @if (provModelo.dipomex_cod_postal_colonias.length == 0) {
-                      <li class="list-group-item">Colonias: ---</li>
-                    } @else {
-                      <li class="list-group-item itemFor">Colonias: 
-                        @for (col of provModelo.dipomex_cod_postal_colonias; track $index) {
-                          <p (click)="seleccionaColoniaCPDipomex(col);">{{col}}</p>
-                        }
-                      </li>
-                    }
-                    @if (provModelo.dipomex_cod_postal_colonia_vinculada != '') {
-                      <li class="list-group-item itemColoniaSeleted">Colonia seleccionada:{{provModelo.dipomex_cod_postal_colonia_vinculada}}</li>
-                    }
-                  </ul>
-  
-                  @if (provModelo.dipomex_cod_postal_cp != '' && provModelo.dipomex_cod_postal_cp == ('unk_nown' | translate)) {
-                    <div class="col-12">
-                      <p-table id="newdireccionNac_nuevo_registro" [value]="provModelo.newdireccionNac_nuevo_registro">
-                        <ng-template #header>
-                          <tr>
-                            <th>Estado</th>
-                            <th>Municipio</th>
-                            <th>C&oacute;digo postal</th>
-                            <th>Colonia</th>
-                            <th class="ultimo"></th>
-                          </tr>
-                        </ng-template>
-                        <ng-template #body let-impVig let-i="rowIndex">
-                          <tr>
-                            <td><input id="newDipoMexEstado" class="validate" type="text" (keyup)="keyupCPostal_EstName($event.target);"></td>
-                            <td><input id="newDipoMexMunicipio" class="validate" type="text" (keyup)="keyupCPostal_Municipio($event.target);"></td>
-                            <td><input id="newDipoMexCP" class="validate" type="text" (keyup)="keyupCPostal_CP($event.target);"></td>
-                            <td><input id="newDipoMexColonia" class="validate" type="text" (keyup)="keyupCPostal_Colonia($event.target);"></td>
-                            <td class="ultimo">
-                              <a class="btn btn_extend text-bg-success rounded-3"
-                                [ngClass]="!validateCPostalDesconocido ? 'disabled' : ''"
-                                [attr.disabled]="!validateCPostalDesconocido ? true : null"
-                                [attr.aria-disabled]="!validateCPostalDesconocido ? true : null"
-                                (click)="validateCPostalDesconocido && addListPostalPrime($event);">
-                                <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
-                              </a>
-                            </td>
-                          </tr>
-                        </ng-template>
-                      </p-table>
-                      <p-table id="listnewdireccionNac" [value]="provModelo.listnewdireccionNac" responsiveLayout="scroll" class="w-100">
-                        <ng-template pTemplate="header">
-                          <tr>
-                            <th>Estado</th>
-                            <th>Municipio</th>
-                            <th>Código postal</th>
-                            <th>Colonia</th>
-                            <th class="ultimo"></th>
-                          </tr>
-                        </ng-template>
-                        <ng-template pTemplate="body" let-newCP let-pos="rowIndex">
-                          <tr>
-                            <td>{{ newCP.estado }}</td>
-                            <td>{{ newCP.municipio }}</td>
-                            <td>{{ newCP.codigo_postal }}</td>
-                            <td>{{ newCP.colonia }}</td>
-                            <td class="ultimo">
-                              <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteListCPostal($event,pos);">
-                                <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                              </a>
-                            </td>
-                          </tr>
-                        </ng-template>
-                        <ng-template pTemplate="emptymessage">
-                          <tr>
-                            <td colspan="5" class="text-center py-4">
-                              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                                {{'no_rows' | translate}}
-                              </p>
-                            </td>
-                          </tr>
-                        </ng-template>
-                      </p-table>
-                    </div>
-                  }
-                </div>
-              }
-              @default {
-              }
-            }
+            <div class="col-12 row">
+              <label class="activeInput"><span class="obligatorio">Direcci&oacute;n completa</span></label>
+              <textarea class="validate" name="txtCodPostalSucExt" (keyup)="keyupUbicaciontxtCodPostalExt($event.target);" id="txtCodPostalUbicacionExt" minlength="5" style="max-height: 80px!important;"></textarea>
+            </div>
           </div>
           <p-divider style="z-index: 1000 !important;"/>
           

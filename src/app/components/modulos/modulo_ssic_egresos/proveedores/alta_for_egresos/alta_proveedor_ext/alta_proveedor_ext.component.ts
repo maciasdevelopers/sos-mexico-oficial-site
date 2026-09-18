@@ -346,34 +346,30 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     $("#" + botonAction).addClass("active_chip");
     $("#" + botonAction).prop("disabled", true);
 
-    if (tipoProv == "nacional") {
-      var verif_rfcProv = document.getElementById("verif_rfcProv");
-      this.validator.limpiaInput(verif_rfcProv);
-      var verif_idTaxProv = document.getElementById("verif_idTaxProv");
-      this.validator.limpiaInput(verif_idTaxProv);
-      var verifNameProvidderExt_reg = document.getElementById("verifNameProvidderExt_reg");
-      this.validator.limpiaInput(verifNameProvidderExt_reg);
-      this.vClasificacionProv = "nacional";
-      this.provModelo.tipoProv = "nacional";
-      if (subtipoProv == "provFisica") {
-        this.vSubClasificacionProv = "provFisica";
-        this.provModelo.subtipoProv = "provFisica";
-        this.provModelo.rfc_generico = this.rfcGenericoPF;
-      }
-
-      if (subtipoProv == "provMoral") {
-        this.vSubClasificacionProv = "provMoral";
-        this.provModelo.subtipoProv = "provMoral";
-        this.provModelo.rfc_generico = this.rfcGenericoPM;
-      }
+    var verif_rfcProv = document.getElementById("verif_rfcProv");
+    this.validator.limpiaInput(verif_rfcProv);
+    var verifNameProvidder_reg = document.getElementById("verifNameProvidder_reg");
+    this.validator.limpiaInput(verifNameProvidder_reg);
+    this.vClasificacionProv = "extranjero";
+    this.provModelo.tipoProv = "extranjero";
+    this.provModelo.rfc_generico = this.rfcGenericoExt;
+    if (subtipoProv == "provFisica") {
+      this.vSubClasificacionProv = "provFisica";
+      this.provModelo.subtipoProv = "provFisica";
     }
-    if (tipoProv == "extranjero") {
-      var verif_rfcProv = document.getElementById("verif_rfcProv");
-      this.validator.limpiaInput(verif_rfcProv);
-      var verifNameProvidder_reg = document.getElementById("verifNameProvidder_reg");
-      this.validator.limpiaInput(verifNameProvidder_reg);
-      this.vClasificacionProv = "extranjero";
-      this.provModelo.tipoProv = "extranjero";
+
+    if (subtipoProv == "provMoral") {
+      this.vSubClasificacionProv = "provMoral";
+      this.provModelo.subtipoProv = "provMoral";
+    }
+    //this.provModelo.subtipoProv = "";
+    this.provModelo.rfc = "";
+    this.provModelo.id_tax = "";
+    this.provModelo.name_prov = "";
+  }
+
+  checksubtipoProv(event: any, subtipoProv: any) {
+    if (this.vClasificacionProv != "") {
       this.provModelo.rfc_generico = this.rfcGenericoExt;
       if (subtipoProv == "provFisica") {
         this.vSubClasificacionProv = "provFisica";
@@ -384,42 +380,6 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
         this.vSubClasificacionProv = "provMoral";
         this.provModelo.subtipoProv = "provMoral";
       }
-    }
-    //this.provModelo.subtipoProv = "";
-    this.provModelo.rfc = "";
-    this.provModelo.id_tax = "";
-    this.provModelo.name_prov = "";
-  }
-
-  checksubtipoProv(event: any, subtipoProv: any) {
-    if (this.vClasificacionProv != "") {
-      if (this.provModelo.tipoProv == "nacional") {
-        if (subtipoProv == "provFisica") {
-          this.vSubClasificacionProv = "provFisica";
-          this.provModelo.subtipoProv = "provFisica";
-          this.provModelo.rfc_generico = this.rfcGenericoPF;
-        }
-
-        if (subtipoProv == "provMoral") {
-          this.vSubClasificacionProv = "provMoral";
-          this.provModelo.subtipoProv = "provMoral";
-          this.provModelo.rfc_generico = this.rfcGenericoPM;
-        }
-      }
-
-      if (this.provModelo.tipoProv == "extranjero") {
-        this.provModelo.rfc_generico = this.rfcGenericoExt;
-        if (subtipoProv == "provFisica") {
-          this.vSubClasificacionProv = "provFisica";
-          this.provModelo.subtipoProv = "provFisica";
-        }
-
-        if (subtipoProv == "provMoral") {
-          this.vSubClasificacionProv = "provMoral";
-          this.provModelo.subtipoProv = "provMoral";
-        }
-      }
-
       //this.provModelo.rfc = "";
       //this.provModelo.id_tax = "";
       //this.provModelo.name_prov = "";
@@ -462,110 +422,49 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
   functllenaRFcGenerico(event: any) {
     $("#verif_rfcProv").val("");
     $("#verif_rfcProv").attr("disabled", "disabled");
-    if (this.provModelo.tipoProv == "nacional") {
-      if (this.provModelo.subtipoProv != "") {
-        if (this.provModelo.subtipoProv == "provFisica") {
-          this.provModelo.rfc = this.rfcGenericoPF;
-          $(event).addClass("noneView");
-          $("#btnllenaRFcProv").removeClass("noneView");
+
+    if (this.provModelo.subtipoProv != "") {
+      this.provModelo.rfc = this.rfcGenericoExt;
+      $(event).addClass("noneView");
+      $("#btnllenaRFcProv").removeClass("noneView");
+    } else {
+      $("#verif_rfcProv").removeAttr("disabled");
+      $(event).removeClass("noneView");
+      $("#btnllenaRFcProv").addClass("noneView");
+      Swal.fire({
+        position: "top-end",
+        icon: "warning",
+        title: "seleccione subtipo de proveedor",
+        showConfirmButton: false,
+        timer: 3000,
+        customClass: {
+          popup: 'my-swal-zindex'
         }
-        if (this.provModelo.subtipoProv == "provMoral") {
-          this.provModelo.rfc = this.rfcGenericoPM;
-          $(event).addClass("noneView");
-          $("#btnllenaRFcProv").removeClass("noneView");
-        }
-      } else {
-        $("#verif_rfcProv").removeAttr("disabled");
-        $(event).removeClass("noneView");
-        $("#btnllenaRFcProv").addClass("noneView");
-        Swal.fire({
-          position: "top-end",
-          icon: "warning",
-          title: "seleccione subtipo de proveedor",
-          showConfirmButton: false,
-          timer: 3000,
-          customClass: {
-            popup: 'my-swal-zindex'
-          }
-        })
-      }
-    }
-    if (this.provModelo.tipoProv == "extranjero") {
-      if (this.provModelo.subtipoProv != "") {
-        this.provModelo.rfc = this.rfcGenericoExt;
-        $(event).addClass("noneView");
-        $("#btnllenaRFcProv").removeClass("noneView");
-      } else {
-        $("#verif_rfcProv").removeAttr("disabled");
-        $(event).removeClass("noneView");
-        $("#btnllenaRFcProv").addClass("noneView");
-        Swal.fire({
-          position: "top-end",
-          icon: "warning",
-          title: "seleccione subtipo de proveedor",
-          showConfirmButton: false,
-          timer: 3000,
-          customClass: {
-            popup: 'my-swal-zindex'
-          }
-        })
-      }
+      })
     }
   }
 
   functllenaRFcProv(event: any) {
     $("#verif_rfcProv").val("");
-    if (this.provModelo.tipoProv == "nacional") {
-      if (this.provModelo.subtipoProv != "") {
-        if (this.provModelo.subtipoProv == "provFisica") {
-          $("#verif_rfcProv").removeAttr("disabled");
-          this.provModelo.rfc = "";
-          $(event).addClass("noneView");
-          $("#btnllenaRFcGenerico").removeClass("noneView");
+    if (this.provModelo.subtipoProv != "") {
+      $("#verif_rfcProv").removeAttr("disabled");
+      this.provModelo.rfc = "";
+      $(event).addClass("noneView");
+      $("#btnllenaRFcGenerico").removeClass("noneView");
+    } else {
+      $("#verif_rfcProv").removeAttr("disabled");
+      $(event).removeClass("noneView");
+      $("#btnllenaRFcGenerico").addClass("noneView");
+      Swal.fire({
+        position: "top-end",
+        icon: "warning",
+        title: "seleccione subtipo de proveedor",
+        showConfirmButton: false,
+        timer: 3000,
+        customClass: {
+          popup: 'my-swal-zindex'
         }
-        if (this.provModelo.subtipoProv == "provMoral") {
-          $("#verif_rfcProv").removeAttr("disabled");
-          this.provModelo.rfc = "";
-          $(event).addClass("noneView");
-          $("#btnllenaRFcGenerico").removeClass("noneView");
-        }
-      } else {
-        $("#verif_rfcProv").attr("disabled", "disabled");
-        $(event).removeClass("noneView");
-        $("#btnllenaRFcGenerico").addClass("noneView");
-        Swal.fire({
-          position: "top-end",
-          icon: "warning",
-          title: "seleccione subtipo de proveedor",
-          showConfirmButton: false,
-          timer: 3000,
-          customClass: {
-            popup: 'my-swal-zindex'
-          }
-        })
-      }
-    }
-    if (this.provModelo.tipoProv == "extranjero") {
-      if (this.provModelo.subtipoProv != "") {
-        $("#verif_rfcProv").removeAttr("disabled");
-        this.provModelo.rfc = "";
-        $(event).addClass("noneView");
-        $("#btnllenaRFcGenerico").removeClass("noneView");
-      } else {
-        $("#verif_rfcProv").removeAttr("disabled");
-        $(event).removeClass("noneView");
-        $("#btnllenaRFcGenerico").addClass("noneView");
-        Swal.fire({
-          position: "top-end",
-          icon: "warning",
-          title: "seleccione subtipo de proveedor",
-          showConfirmButton: false,
-          timer: 3000,
-          customClass: {
-            popup: 'my-swal-zindex'
-          }
-        })
-      }
+      })
     }
   }
 
@@ -584,75 +483,20 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     if (this.provModelo.tipoProv != "" && this.provModelo.subtipoProv != "") {
       $(switchCheckSubTipoProv).removeAttr("disabled");
       $(backSubTipoProv).removeAttr("disabled");
-      if (this.provModelo.tipoProv == "nacional") {
-        if (this.provModelo.subtipoProv == "provFisica") {
-          $("#lbl_proveedor").html("Escriba su rfc con Homoclave (13 caracteres Ej. ABCD000000XXX)");
-          $("#verif_rfcProv").attr("data-length", "13");
-          $("#verif_rfcProv").attr("placeholder", "Ej. ABCD000000XXX");
-          $("#verif_rfcProv").attr("maxlength", "13");
-        }
-        if (this.provModelo.subtipoProv == "provMoral") {
-          $("#lbl_proveedor").html("");
-          $("#verif_rfcProv").attr("data-length", "12");
-          $("#verif_rfcProv").attr("placeholder", "Ej. ABC000000XXX");
-          $("#verif_rfcProv").attr("maxlength", "12");
-        }
-      }
-      if (this.provModelo.tipoProv == "extranjero") {
 
+      if (this.provModelo.subtipoProv == "provFisica") {
+        $("#lbl_proveedor").html("Escriba su rfc con Homoclave (13 caracteres Ej. ABCD000000XXX)");
+        $("#verif_rfcProv").attr("data-length", "13");
+        $("#verif_rfcProv").attr("placeholder", "Ej. ABCD000000XXX");
+        $("#verif_rfcProv").attr("maxlength", "13");
+      }
+      if (this.provModelo.subtipoProv == "provMoral") {
+        $("#lbl_proveedor").html("");
+        $("#verif_rfcProv").attr("data-length", "12");
+        $("#verif_rfcProv").attr("placeholder", "Ej. ABC000000XXX");
+        $("#verif_rfcProv").attr("maxlength", "12");
       }
       $("#btnBuscaProvDB").removeClass("noneView");
-    }
-  }
-
-  funtcBuscaProvDBNac() {
-    let verif_rfcProv: any = document.getElementById("verif_rfcProv");
-    let verifNameProvidder_reg: any = document.getElementById("verifNameProvidder_reg");
-    var frc_novacio: any = this.provModelo.rfc != "" ? this.provModelo.rfc : this.provModelo.rfc_generico;
-    const name_prov_validacion = this.provModelo.name_prov != "" && this.validator.filtroAlfaNumerico(this.provModelo.name_prov) && this.provModelo.name_prov.length >= 4;
-    const name_frc_fisica = this.vSubClasificacionProv == "provFisica" && this.validator.filtroRfcPersFisica(frc_novacio) && frc_novacio.length == 13;
-    const name_frc_moral = this.vSubClasificacionProv == "provMoral" && this.validator.filtroRfcPersMoral(frc_novacio) && frc_novacio.length == 12;
-
-    if (this.vClasificacionProv == "") this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Seleccione proveedor nacional o extranjero', life: 3000 });
-    if (this.vSubClasificacionProv == "") this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Seleccione persona física o moral', life: 3000 });
-
-    if (this.vClasificacionProv != "" && this.vSubClasificacionProv != "" && this.vClasificacionProv == "nacional") {
-      const valida_rfc_gral = frc_novacio != "" && (name_frc_fisica || name_frc_moral);
-      if (name_prov_validacion && valida_rfc_gral) {
-        Swal.fire({
-          title: this.translate.instant("swal_attenc"),
-          text: this.vSubClasificacionProv == "provFisica" ? "¿Su proveedor es Persona Física?" : "¿Su proveedor es Persona Moral?",
-          icon: "warning",
-          confirmButtonColor: "#388E3C",
-          confirmButtonText: "Sí, verificar si se encuentra registrado",
-          showCancelButton: true,
-          cancelButtonColor: "#D32F2F",
-          customClass: {
-            popup: 'my-swal-zindex'
-          }
-        }).then((result) => {
-          if (result.isConfirmed) {
-            this.validaProvMySQL(this.provModelo.rfc_generico, this.provModelo.rfc, this.provModelo.id_tax, this.provModelo.name_prov);
-          }
-        });
-      } else {
-        if (!name_prov_validacion) {
-          this.validator.errorInput(verifNameProvidder_reg, "Ingresa nombre completo / razón social del proveedor");
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Ingresa nombre del proveedor', life: 3000 });
-        }
-        if (this.provModelo.rfc == "") {
-          this.validator.errorInput(verif_rfcProv, "Inserta Rfc de su proveedor");
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe registrar rfc', life: 3000 });
-        }
-        if (!name_frc_fisica) {
-          this.validator.errorInput(verif_rfcProv, "Su rfc debe contener 13 caracteres");
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'su RFC no es correcto', life: 3000 });
-        }
-        if (!name_frc_moral) {
-          this.validator.errorInput(verif_rfcProv, "Su rfc debe contener 12 caracteres");
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'su RFC no es correcto', life: 3000 });
-        }
-      }
     }
   }
 
@@ -925,15 +769,9 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
   }
 
   keyupCurp(event: any) { //txt_curp
-    if (this.vClasificacionProv == "nacional") {
-      const validacion = event.value != "" && /^[a-zA-Z0-9]+$/.test(event.value) && event.value.length == 18;
-      this.provModelo.curp = validacion ? event.value : "";
-      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    } else {
-      const validacion = event.value === "" && /^[a-zA-Z0-9]+$/.test(event.value) && event.value.length >= 40;
-      this.provModelo.curp = validacion ? event.value : "";
-      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    }
+    const validacion = event.value === "" && /^[a-zA-Z0-9]+$/.test(event.value) && event.value.length >= 40;
+    this.provModelo.curp = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validateAllPersonales();
   }
 
@@ -1879,123 +1717,6 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     this.provModelo.cod_postal = validacion ? event.value : "";
     this.validateUbicacion = validacion ? true : false;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-  }
-
-  //nacional
-  keyupCPostal_EstName(event: any) {
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    this.provModelo.new_cod_postal_estado_name = validacion ? event.value : '';
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-  }
-
-  keyupCPostal_Municipio(event: any) {
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    this.provModelo.new_cod_postal_municipio = validacion ? event.value : '';
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-  }
-
-  keyupCPostal_CP(event: any) {
-    const validacion = event.value != "" && this.validator.filtroNum(event.value) && event.value.length == 5;
-    this.provModelo.new_cod_postal_cp = validacion ? event.value : '';
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-  }
-
-  keyupCPostal_Colonia(event: any) {
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    this.provModelo.new_cod_postal_colonia_vinculada = validacion ? event.value : '';
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-  }
-
-  get validateCPostalDesconocido(): boolean {
-    const validanewcp_estado = this.provModelo.new_cod_postal_estado_name != "" && this.validator.filtroAlfaNumerico(this.provModelo.new_cod_postal_estado_name);
-    const validanewcp_municipio = this.provModelo.new_cod_postal_municipio != "" && this.validator.filtroAlfaNumerico(this.provModelo.new_cod_postal_municipio);
-    const validanewcp_cpostal = this.provModelo.new_cod_postal_cp != "" && this.validator.filtroNum(this.provModelo.new_cod_postal_cp) && this.provModelo.new_cod_postal_cp.length == 5;
-    const validanewcp_colonia = this.provModelo.new_cod_postal_colonia_vinculada != "" && this.validator.filtroAlfaNumerico(this.provModelo.new_cod_postal_colonia_vinculada);
-
-    return validanewcp_estado && validanewcp_municipio && validanewcp_cpostal && validanewcp_colonia;
-  }
-
-  addListPostalPrime(event: Event) {
-    this.popUpAccept = this.translate.instant("swal_yes_insert");
-    this.popUpReject = this.translate.instant("swal_cancel");
-    this.confirmationService.confirm({
-      target: event.currentTarget as EventTarget,
-      message: this.translate.instant("swal_insert"),
-      icon: 'pi pi-exclamation-triangle',
-      rejectButtonProps: {
-        label: 'Cancel',
-        severity: 'secondary',
-        outlined: true
-      },
-      acceptButtonProps: { label: 'Save' },
-      accept: () => {
-        this.messageService.add({ severity: 'info', summary: 'Confirmed', detail: 'You have accepted', life: 3000 });
-        this.provModelo.listnewdireccionNac.push({
-          "estado": this.provModelo.new_cod_postal_estado_name,
-          "municipio": this.provModelo.new_cod_postal_municipio,
-          "codigo_postal": this.provModelo.new_cod_postal_cp,
-          "colonia": this.provModelo.new_cod_postal_colonia_vinculada
-        });
-        console.log(this.provModelo.listnewdireccionNac);
-        this.validateUbicacion = true;
-        this.validator.limpiaInputRow(document.getElementById("newDipoMexEstado"));
-        this.validator.limpiaInputRow(document.getElementById("newDipoMexMunicipio"));
-        this.validator.limpiaInputRow(document.getElementById("newDipoMexCP"));
-        this.validator.limpiaInputRow(document.getElementById("newDipoMexColonia"));
-        this.provModelo.new_cod_postal_estado_name = "";
-        this.provModelo.new_cod_postal_municipio = "";
-        this.provModelo.new_cod_postal_cp = "";
-        this.provModelo.new_cod_postal_colonia_vinculada = "";
-      }
-    });
-  }
-
-  addListPostal() {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: "¿Desea agregar la dirección registrada?",
-      icon: 'warning',
-      confirmButtonColor: '#388E3C',
-      confirmButtonText: 'Sí, agregar',
-      showCancelButton: true,
-      cancelButtonColor: '#D32F2F',
-      cancelButtonText: this.translate.instant("swal_cancel"),
-      customClass: {
-        popup: 'my-swal-zindex'
-      }
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.provModelo.listnewdireccionNac.push({
-          "estado": this.provModelo.new_cod_postal_estado_name,
-          "municipio": this.provModelo.new_cod_postal_municipio,
-          "codigo_postal": this.provModelo.new_cod_postal_cp,
-          "colonia": this.provModelo.new_cod_postal_colonia_vinculada
-        });
-        console.log(this.provModelo.listnewdireccionNac);
-      }
-    });
-  }
-
-  deleteListCPostal(event: Event, posicion: any) {
-    this.popUpAccept = this.translate.instant("swal_yes_delete");
-    this.popUpReject = this.translate.instant("swal_cancel");
-    this.confirmationService.confirm({
-      target: event.currentTarget as EventTarget,
-      message: this.translate.instant("swal_delete"),
-      icon: 'pi pi-exclamation-triangle',
-      rejectButtonProps: {
-        label: 'Cancel',
-        severity: 'secondary',
-        outlined: true
-      },
-      acceptButtonProps: { label: 'Save' },
-      accept: () => {
-        this.provModelo.listnewdireccionNac.splice(posicion, 1);
-        if (this.provModelo.listnewdireccionNac.length == 0) {
-          this.validateUbicacion = false;
-        }
-      }
-    });
   }
 
   //funciones de registro
