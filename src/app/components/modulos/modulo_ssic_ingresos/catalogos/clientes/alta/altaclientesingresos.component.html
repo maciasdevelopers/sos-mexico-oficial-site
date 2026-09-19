@@ -26,10 +26,10 @@
 							<h6 class="header_text">cliente nacional</h6>
 							<ul class="list-group list_opciones">
 								<li id="nacFisBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'nacional','clientFisica','nacFisBtn');especificacionesInputRfcClient();">
-									<i class="fa-solid fa-person"></i>Persona f&iacute;sica
+									<i class="fa-solid fa-person"></i>&nbsp;Persona f&iacute;sica
 								</li>
 								<li id="nacMorBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'nacional','clientMoral','nacMorBtn');especificacionesInputRfcClient();">
-									<i class="fa-solid fa-people-group"></i>Persona moral
+									<i class="fa-solid fa-people-group"></i>&nbsp;Persona moral
 								</li>
 							</ul>
 						</div>
@@ -64,7 +64,7 @@
 										[attr.disabled]="modeloCliente.tipoClient == '' || modeloCliente.tipoClient == 'extranjero' || modeloCliente.subtipoClient == '' || modeloCliente.rfc == '' || modeloCliente.name_client == '' ? true : null"
 										[attr.aria-disabled]="modeloCliente.tipoClient == '' || modeloCliente.tipoClient == 'extranjero' || modeloCliente.subtipoClient == '' || modeloCliente.rfc == '' || modeloCliente.name_client == '' ? true : null"
 										(click)="modeloCliente.tipoClient != '' && modeloCliente.tipoClient == 'nacional' && modeloCliente.subtipoClient != '' && modeloCliente.name_client != '' && modeloCliente.rfc != '' ? funtcBuscaClientDBNac() : null">
-										Verificar RFC
+										Comprobar registro
 									</a>
 								</div>
 							</div>
@@ -82,10 +82,10 @@
 							<h6 class="header_text">cliente extranjero</h6>
 							<ul class="list-group list_opciones">
 								<li id="extFisBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'extranjero','clientFisica','extFisBtn');especificacionesInputRfcClient();">
-									<i class="fa-solid fa-person"></i>Persona f&iacute;sica
+									<i class="fa-solid fa-person"></i>&nbsp;Persona f&iacute;sica
 								</li>
 								<li id="extMorBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'extranjero','clientMoral','extMorBtn');especificacionesInputRfcClient();">
-									<i class="fa-solid fa-people-group"></i>Persona moral
+									<i class="fa-solid fa-people-group"></i>&nbsp;Persona moral
 								</li>
 							</ul>
 						</div>
@@ -126,7 +126,7 @@
 										[attr.disabled]="modeloCliente.tipoClient == '' || modeloCliente.tipoClient == 'nacional' || modeloCliente.subtipoClient == '' || modeloCliente.rfc == '' || modeloCliente.name_client == '' ? true : null"
 										[attr.aria-disabled]="modeloCliente.tipoClient == '' || modeloCliente.tipoClient == 'nacional' || modeloCliente.subtipoClient == '' || modeloCliente.rfc == '' || modeloCliente.name_client == '' ? true : null"
 										(click)="modeloCliente.tipoClient != '' && modeloCliente.tipoClient == 'extranjero' && modeloCliente.subtipoClient != '' && modeloCliente.name_client != '' && modeloCliente.rfc != '' ? funtcBuscaClientDBExt() : null">
-										Verificar RFC
+										Comprobar registro
 									</a>
 								</div>
 							</div>

@@ -520,7 +520,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
           }
         }).then((result) => {
           if (result.isConfirmed) {
-            this.validaProvMySQL(this.provModelo.rfc_generico, this.provModelo.rfc, this.provModelo.id_tax, this.provModelo.name_prov);
+            this.validaProvMySQL(this.provModelo.rfc_generico, this.provModelo.rfc, this.provModelo.name_prov);
           }
         });
       } else {
@@ -544,40 +544,21 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     }
   }
 
-  validaProvMySQL(rfc_generico: any, rfc: any, id_tax: any, nombre: any) {
-    this._provServ.verificaExistsAllProveedor(this.vClasificacionProv, this.vSubClasificacionProv, rfc_generico, rfc, id_tax, nombre).subscribe(
+  validaProvMySQL(rfc_generico: any, rfc: any, nombre: any) {
+    this._provServ.comprobarRegistroProveedorMXByAllData(this.vClasificacionProv, this.vSubClasificacionProv, rfc_generico, rfc, nombre).subscribe(
       response => {
         let translate_response = this.translate.instant(response.message);
         if (response.status == "success") {
-          Swal.fire({
-            position: "center",
-            icon: "success",
-            title: translate_response,
-            showConfirmButton: false,
-            timer: 3000,
-            customClass: {
-              popup: 'my-swal-zindex'
-            }
-          });
+          this.messageService.add({ severity: 'success', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
           this.validateFoundProv = true;
           this.provModelo.name_prov = nombre;
           this.provModelo.rfc_back = rfc;
-          this.provModelo.id_tax_back = id_tax;
           this.provModelo.name_prov_back = nombre;
           this.listandoRegimenFiscal();
         }
         if (response.status == "error") {
           console.log(response);
-          Swal.fire({
-            position: "top-end",
-            icon: "warning",
-            title: translate_response,
-            showConfirmButton: false,
-            timer: 3000,
-            customClass: {
-              popup: 'my-swal-zindex'
-            }
-          })
+          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
         }
       },
       error => {
@@ -625,35 +606,17 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
       }
     }).then((result) => {
       if (result.isConfirmed) {
-        this._provServ.verificaExistsAllProveedor(this.vClasificacionProv, this.vSubClasificacionProv, this.provModelo.rfc_generico, this.provModelo.rfc_back, this.provModelo.id_tax_back, this.provModelo.name_prov_back).subscribe(
+        this._provServ.comprobarRegistroProveedorMXByAllData(this.vClasificacionProv, this.vSubClasificacionProv, this.provModelo.rfc_generico, this.provModelo.rfc_back, this.provModelo.name_prov_back).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
-              Swal.fire({
-                position: "center",
-                icon: "success",
-                title: translate_response,
-                showConfirmButton: false,
-                timer: 3000,
-                customClass: {
-                  popup: 'my-swal-zindex'
-                }
-              });
+              this.messageService.add({ severity: 'success', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
               this.provModelo.name_prov = this.provModelo.name_prov_back;
               this.provModelo.rfc = this.provModelo.rfc_back;
               this.decisionEditNombre = false;
             }
             if (response.status == "error") {
-              Swal.fire({
-                position: "top-end",
-                icon: "warning",
-                title: translate_response,
-                showConfirmButton: false,
-                timer: 3000,
-                customClass: {
-                  popup: 'my-swal-zindex'
-                }
-              })
+              this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
             }
           },
           error => {
@@ -1795,7 +1758,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
         }
       }).then((result) => {
         if (result.isConfirmed) {
-          /*this._provServ.registraProveedor(
+          this._provServ.registraProveedorMX(
             this.provModelo.rfc_generico,
             this.provModelo.rfc,
             this.vClasificacionProv,
@@ -1806,7 +1769,6 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
 
             this.provModelo.comercial_nombre,
             this.provModelo.curp,
-            this.provModelo.paistoken,
             this.provModelo.sitio_web,
             [],
             this.provModelo.tknRegimenFiscal,
@@ -1838,7 +1800,6 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
             this.provModelo.receptFactura,
             this.provModelo.classRecibeArtPago,
 
-            this.provModelo.cod_postal,
             this.provModelo.dipomex_cod_postal_estado,
             this.provModelo.dipomex_cod_postal_municipio,
             this.provModelo.dipomex_cod_postal_cp,
@@ -1849,40 +1810,20 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
               console.log(response.message);
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {
-                setTimeout(function () {
-                  Swal.fire({
-                    position: "center",
-                    icon: "success",
-                    title: translate_response,
-                    showConfirmButton: false,
-                    timer: 3000,
-                    customClass: {
-                      popup: 'my-swal-zindex'
-                    }
-                  })
-                }, 1000);
+                this.messageService.add({ severity: 'success', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
                 this.comeBackPrincipalMenu();
                 form.reset();
                 this.formAddProv.resetForm();
                 this.relInterna.mensajeProveedorRegistro("registro aprobado");
               }
               if (response.status == "error") {
-                Swal.fire({
-                  position: "top-end",
-                  icon: "warning",
-                  title: translate_response,
-                  showConfirmButton: false,
-                  timer: 3000,
-                  customClass: {
-                    popup: 'my-swal-zindex'
-                  }
-                })
+                this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
               }
             },
             error => {
               //console.log(error);
             }
-          );*/
+          );
         }
       })
     }

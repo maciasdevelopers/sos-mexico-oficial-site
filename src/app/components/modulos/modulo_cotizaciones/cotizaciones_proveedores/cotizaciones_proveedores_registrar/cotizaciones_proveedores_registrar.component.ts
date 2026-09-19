@@ -892,7 +892,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
     }
 
     validaProvMySQL(rfc_generico:any,rfc:any,id_tax:any,nombre:any){
-      this.provServ.verificaExistsAllProveedor(this.vClasificacionProv,this.vSubClasificacionProv,rfc_generico,rfc,id_tax,nombre).subscribe(
+      this.provServ.comprobarRegistroProveedorByAllData(this.vClasificacionProv,this.vSubClasificacionProv,rfc_generico,rfc,id_tax,nombre).subscribe(
         response => {
           let translate_response = this.translate.instant(response.message);
           if (response.status == "success") {
@@ -2369,7 +2369,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
           cancelButtonColor: "#D32F2F",
         }).then((result) => {
           if (result.isConfirmed) {
-            this.provServ.proveedor_registrar__compras(
+            this.provServ.proveedor_registrar_for_cotizaciones(
               this.provModelo.rfc_generico,
               this.provModelo.rfc,
               this.provModelo.id_tax,

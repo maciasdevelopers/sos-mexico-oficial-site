@@ -282,49 +282,6 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     });
   }
 
-  //nuevo registro
-  buscaCodPostalDipomex(event: any) {
-    if (event.value != "" && event.value.length == 5) {
-      this.validator.correctoInputRow(event);
-      this.provModelo.dipomex_cod_postal_colonias = [];
-      this.provModelo.dipomex_cod_postal_estado = "";
-      this.provModelo.dipomex_cod_postal_municipio = "";
-      this.provModelo.dipomex_cod_postal_cp = "";
-      this.provModelo.dipomex_cod_postal_colonia_vinculada = "";
-
-      this.dirServ.postCodPostalDipomex(event.value).subscribe(
-        response => {
-          if (response.status == "success") {
-            console.log(response.cod_postal);
-            this.provModelo.dipomex_cod_postal_estado = response.cod_postal["estado"] + " (" + response.cod_postal["estado_abreviatura"] + ")";
-            this.provModelo.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
-            this.provModelo.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
-            this.provModelo.dipomex_cod_postal_colonias = response.cod_postal["colonias"];
-            if (response.cod_postal["colonias"].length == 1) {
-              this.provModelo.dipomex_cod_postal_colonia_vinculada = response.cod_postal["colonias"][0];
-              this.validateUbicacion = true;
-            } else {
-              this.validateUbicacion = false;
-            }
-          } else {
-            this.validateUbicacion = false;
-            Swal.fire({ position: "top-end", icon: "warning", title: this.translate.instant(response.message), showConfirmButton: false, timer: 3000, customClass: { popup: 'my-swal-zindex' } })
-            if (response.message == "postal_empty") {
-              this.provModelo.dipomex_cod_postal_estado = this.translate.instant("unk_nown");
-              this.provModelo.dipomex_cod_postal_municipio = this.translate.instant("unk_nown");
-              this.provModelo.dipomex_cod_postal_cp = this.translate.instant("unk_nown");
-            }
-          }
-        },
-        error => {
-          //console.log(error);
-        }
-      )
-    } else {
-      this.validator.errorInputRow(event)
-    }
-  }
-
   seleccionaColoniaCPDipomex(colonia_name: any) {
     const col_vinc = this.provModelo.dipomex_cod_postal_colonias.find((col: any) => col === colonia_name);
     const validacion = colonia_name != "" && this.validator.filtroAlfaNumerico(colonia_name) && typeof col_vinc !== 'undefined';
@@ -346,10 +303,8 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     $("#" + botonAction).addClass("active_chip");
     $("#" + botonAction).prop("disabled", true);
 
-    var verif_rfcProv = document.getElementById("verif_rfcProv");
-    this.validator.limpiaInput(verif_rfcProv);
-    var verifNameProvidder_reg = document.getElementById("verifNameProvidder_reg");
-    this.validator.limpiaInput(verifNameProvidder_reg);
+    //var verifNameProvidder_reg = document.getElementById("verifNameProvidder_reg");
+    //this.validator.limpiaInput(verifNameProvidder_reg);
     this.vClasificacionProv = "extranjero";
     this.provModelo.tipoProv = "extranjero";
     this.provModelo.rfc_generico = this.rfcGenericoExt;
@@ -386,37 +341,116 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     }
   }
 
-  keyupverif_rfcProv(event: any) {
-    if (this.vSubClasificacionProv == "provFisica") {
-      const validacion_pfis = event.value != "" && this.validator.filtroRfcPersFisica(event.value) && event.value.length == 13;
-      this.provModelo.rfc = validacion_pfis ? event.value : "";
-      validacion_pfis ? this.validator.correctoInput(event, "Escriba su rfc con Homoclave") : this.validator.errorInput(event, "rfc del proveedor no es correcto");
-      if (event.value == "") {
-        this.validator.errorInput(event, "Rfc incorrecto (13 caracteres Ej. ABCD000000XXX)");
-      }
+  checkNombreProv(valor: any) {
+    const validacion = valor.value != "" && this.validator.filtroAlfaNumerico(valor.value) && valor.value.length >= 4;
+    this.provModelo.name_prov = validacion ? valor.value : "";
+    validacion ? this.validator.correctoInput(valor, "Nombre completo / razón social del proveedor") : this.validator.errorInput(valor, "Ingresa nombre completo / razón social del proveedor");
+    if (valor.value.length < 4) {
+      this.validator.errorInput(valor, "Número de caracteres invalido");
     }
-    if (this.vSubClasificacionProv == "provMoral") {
-      const validacion_pmor = event.value != "" && this.validator.filtroRfcPersMoral(event.value) && event.value.length == 12;
-      this.provModelo.rfc = validacion_pmor ? event.value : "";
-      validacion_pmor ? this.validator.correctoInput(event, "Escriba su rfc con Homoclave") : this.validator.errorInput(event, "rfc del proveedor no es correcto");
-      if (event.value == "") {
-        this.validator.errorInput(event, "Rfc incorrecto (12 caracteres Ej. ABC000000XXX)");
+  }
+
+  especificacionesInputRfcProv() {
+    let switchCheckSubTipoProv: any = document.getElementById("switchCheckSubTipoProv");
+    let backSubTipoProv: any = document.getElementById("backSubTipoProv");
+    if (this.provModelo.tipoProv != "" && this.provModelo.subtipoProv != "") {
+      $(switchCheckSubTipoProv).removeAttr("disabled");
+      $(backSubTipoProv).removeAttr("disabled");
+
+      if (this.provModelo.subtipoProv == "provFisica") {
+        $("#lbl_proveedor").html("Escriba su rfc con Homoclave (13 caracteres Ej. ABCD000000XXX)");
+        $("#verif_rfcProv").attr("data-length", "13");
+        $("#verif_rfcProv").attr("placeholder", "Ej. ABCD000000XXX");
+        $("#verif_rfcProv").attr("maxlength", "13");
+      }
+      if (this.provModelo.subtipoProv == "provMoral") {
+        $("#lbl_proveedor").html("");
+        $("#verif_rfcProv").attr("data-length", "12");
+        $("#verif_rfcProv").attr("placeholder", "Ej. ABC000000XXX");
+        $("#verif_rfcProv").attr("maxlength", "12");
+      }
+      $("#btnBuscaProvDB").removeClass("noneView");
+    }
+  }
+
+  funtcBuscaProvDBExt() {
+    let verifNameProvidderExt_reg: any = document.getElementById("verifNameProvidderExt_reg");
+    const valida_rfc_generico = this.provModelo.rfc_generico != "" && this.provModelo.rfc_generico.length >= 9 && this.provModelo.rfc_generico.length <= 40;
+    const valida_name_prov = this.provModelo.name_prov != "" && this.validator.strFilter(this.provModelo.name_prov) && this.provModelo.name_prov.length >= 4;
+
+    if (this.vClasificacionProv == "") {
+      this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Seleccione proveedor extranjero', life: 3000 });
+      return;
+    }
+
+    if (this.vSubClasificacionProv == "") {
+      this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Seleccione persona física o moral', life: 3000 });
+      return;
+    }
+
+    if (valida_rfc_generico && valida_name_prov) {
+      this.validator.correctoInput(verifNameProvidderExt_reg, "Nombre completo / razón social del proveedor");
+      Swal.fire({
+        title: this.translate.instant("swal_attenc"),
+        text: "¿Su proveedor es extranjero?",
+        icon: "warning",
+        confirmButtonColor: "#388E3C",
+        confirmButtonText: "Sí, registrar",
+        showCancelButton: true,
+        cancelButtonColor: "#D32F2F",
+        customClass: {
+          popup: 'my-swal-zindex'
+        }
+      }).then((result) => {
+        if (result.isConfirmed) {
+          this.validaProvMySQL(this.provModelo.rfc_generico, this.provModelo.name_prov);
+        }
+      });
+    } else {
+      if (this.provModelo.rfc_generico == "") this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe registrar Tax ID', life: 3000 });
+
+      if (this.provModelo.rfc_generico.length < 9 || this.provModelo.rfc_generico.length > 40) {
+        this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'su RFC no es correcto', life: 3000 });
+      }
+      if (!valida_name_prov) {
+        this.validator.errorInput(verifNameProvidderExt_reg, "Ingresa nombre completo / razón social del proveedor");
+        this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Ingresa nombre completo / razón social del proveedor', life: 3000 });
       }
     }
   }
 
-  keyupverif_rfcExtProv(event: any) {
-    const validacion = event.value != "" && this.validator.strFilter(event.value);
-    this.validateRfcExtBool = validacion ? true : false;
-    this.provModelo.rfc = validacion ? event.value : "";
-    validacion ? this.validator.correctoInput(event, "Escriba su rfc") : this.validator.errorInput(event, "Rfc incorrecto");
+  validaProvMySQL(rfc_generico: any, nombre: any) {
+    this._provServ.comprobarRegistroProveedorEXTByAllData(this.vClasificacionProv, this.vSubClasificacionProv, rfc_generico, nombre).subscribe(
+      response => {
+        let translate_response = this.translate.instant(response.message);
+        if (response.status == "success") {
+          this.messageService.add({ severity: 'success', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
+          this.validateFoundProv = true;
+          this.provModelo.rfc = "xexx010101000";
+          this.provModelo.name_prov = nombre;
+          this.provModelo.name_prov_back = nombre;
+          this.listandoRegimenFiscal();
+          this.listarPaises();
+        }
+        if (response.status == "error") {
+          console.log(response);
+          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    )
   }
 
-  keyupverif_TaxIdProv(event: any) {
-    const validacion = event.value != "" && event.value.length >= 9 && event.value.length <= 40 && this.validator.strFilEmp(event.value);
-    this.provModelo.id_tax = validacion ? event.value : "";
-    this.validateIdTaxBool = validacion ? true : false;
-    validacion ? this.validator.correctoInput(event, "Escriba Tax ID de la empresa") : this.validator.errorInput(event, "Tax ID de la empresa no es correcto");
+  decideEditarDataProveedor() {
+    this.decisionEditNombre = this.decisionEditNombre == false ? true : false;
+  }
+
+  validaNewNombreProv(valor: any) {
+    const validacion = valor.value != "" && valor.value.length >= 4 && this.validator.strFilter(valor.value) == true && valor.value != this.provModelo.name_prov;
+    this.provModelo.name_prov_back = validacion ? valor.value : "";
+    validacion ? this.validator.correctoInput(valor, "Nombre completo / razón social del proveedor") : this.validator.errorInput(valor, "Ingresa nombre completo / razón social del proveedor");
   }
 
   functllenaRFcGenerico(event: any) {
@@ -468,196 +502,6 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     }
   }
 
-  checkNombreProv(valor: any) {
-    const validacion = valor.value != "" && this.validator.filtroAlfaNumerico(valor.value) && valor.value.length >= 4;
-    this.provModelo.name_prov = validacion ? valor.value : "";
-    validacion ? this.validator.correctoInput(valor, "Nombre completo / razón social del proveedor") : this.validator.errorInput(valor, "Ingresa nombre completo / razón social del proveedor");
-    if (valor.value.length < 4) {
-      this.validator.errorInput(valor, "Número de caracteres invalido");
-    }
-  }
-
-  especificacionesInputRfcProv() {
-    let switchCheckSubTipoProv: any = document.getElementById("switchCheckSubTipoProv");
-    let backSubTipoProv: any = document.getElementById("backSubTipoProv");
-    if (this.provModelo.tipoProv != "" && this.provModelo.subtipoProv != "") {
-      $(switchCheckSubTipoProv).removeAttr("disabled");
-      $(backSubTipoProv).removeAttr("disabled");
-
-      if (this.provModelo.subtipoProv == "provFisica") {
-        $("#lbl_proveedor").html("Escriba su rfc con Homoclave (13 caracteres Ej. ABCD000000XXX)");
-        $("#verif_rfcProv").attr("data-length", "13");
-        $("#verif_rfcProv").attr("placeholder", "Ej. ABCD000000XXX");
-        $("#verif_rfcProv").attr("maxlength", "13");
-      }
-      if (this.provModelo.subtipoProv == "provMoral") {
-        $("#lbl_proveedor").html("");
-        $("#verif_rfcProv").attr("data-length", "12");
-        $("#verif_rfcProv").attr("placeholder", "Ej. ABC000000XXX");
-        $("#verif_rfcProv").attr("maxlength", "12");
-      }
-      $("#btnBuscaProvDB").removeClass("noneView");
-    }
-  }
-
-  funtcBuscaProvDBExt() {
-    let verif_rfcProv: any = document.getElementById("verif_rfcProv");
-    let verifNameProvidderExt_reg: any = document.getElementById("verifNameProvidderExt_reg");
-    let verif_idTaxProv: any = document.getElementById("verif_idTaxProv");
-    const valida_rfc_generico = this.provModelo.rfc_generico != "" && this.provModelo.rfc_generico.length >= 9 && this.provModelo.rfc_generico.length <= 40;
-    const valida_name_prov = this.provModelo.name_prov != "" && this.validator.strFilter(this.provModelo.name_prov) && this.provModelo.name_prov.length >= 4;
-
-    if (this.vClasificacionProv == "") this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Seleccione proveedor nacional o extranjero', life: 3000 });
-    if (this.vSubClasificacionProv == "") this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Seleccione persona física o moral', life: 3000 });
-
-    if (this.vClasificacionProv != "" && this.vSubClasificacionProv != "" && this.vClasificacionProv == "extranjero") {
-      if (this.provModelo.rfc == "" && this.provModelo.id_tax == "") {
-        if (valida_rfc_generico && valida_name_prov) {
-          this.validator.correctoInput(verif_rfcProv, "Escriba su rfc con Homoclave");
-          this.validator.correctoInput(verif_idTaxProv, "Escriba su Tax ID con Homoclave");
-          this.validator.correctoInput(verifNameProvidderExt_reg, "Nombre completo / razón social del proveedor");
-          Swal.fire({
-            title: this.translate.instant("swal_attenc"),
-            text: "¿Su proveedor es extranjero?",
-            icon: "warning",
-            confirmButtonColor: "#388E3C",
-            confirmButtonText: "Sí, registrar",
-            showCancelButton: true,
-            cancelButtonColor: "#D32F2F",
-            customClass: {
-              popup: 'my-swal-zindex'
-            }
-          }).then((result) => {
-            if (result.isConfirmed) {
-              this.validaProvMySQL(this.provModelo.rfc_generico, this.provModelo.rfc, this.provModelo.id_tax, this.provModelo.name_prov);
-            }
-          });
-        } else {
-          if (this.provModelo.rfc_generico == "") this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe registrar Tax ID', life: 3000 });
-
-          if (this.provModelo.rfc_generico.length < 9 || this.provModelo.rfc_generico.length > 40) {
-            this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'su RFC no es correcto', life: 3000 });
-          }
-          if (!valida_name_prov) {
-            this.validator.errorInput(verifNameProvidderExt_reg, "Ingresa nombre completo / razón social del proveedor");
-            this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Ingresa nombre completo / razón social del proveedor', life: 3000 });
-          }
-        }
-
-      } else {
-        if (this.validateRfcExtBool && this.validateIdTaxBool) {
-          if (valida_rfc_generico && valida_name_prov) {
-            this.validator.correctoInput(verif_rfcProv, "Escriba su rfc con Homoclave");
-            this.validator.correctoInput(verif_idTaxProv, "Escriba su Tax ID con Homoclave");
-            this.validator.correctoInput(verifNameProvidderExt_reg, "Nombre completo / razón social del proveedor");
-            Swal.fire({
-              title: this.translate.instant("swal_attenc"),
-              text: "¿Su proveedor es extranjero?",
-              icon: "warning",
-              confirmButtonColor: "#388E3C",
-              confirmButtonText: "Sí, registrar",
-              showCancelButton: true,
-              cancelButtonColor: "#D32F2F",
-              customClass: {
-                popup: 'my-swal-zindex'
-              }
-            }).then((result) => {
-              if (result.isConfirmed) {
-                this.validaProvMySQL(this.provModelo.rfc_generico, this.provModelo.rfc, this.provModelo.id_tax, this.provModelo.name_prov);
-              }
-            });
-          } else {
-            if (this.provModelo.rfc_generico == "") this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe registrar Tax ID', life: 3000 });
-            if (this.provModelo.rfc_generico.length < 9 || this.provModelo.rfc_generico.length > 40) {
-              this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'su RFC no es correcto', life: 3000 });
-            }
-            if (this.provModelo.name_prov == "" || this.validator.strFilter(this.provModelo.name_prov) == false || this.provModelo.name_prov.length < 4) {
-              this.validator.errorInput(verifNameProvidderExt_reg, "Ingresa nombre completo / razón social del proveedor");
-              this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Ingresa nombre completo / razón social del proveedor', life: 3000 });
-            }
-          }
-        } else {
-          if (!this.validateRfcExtBool) this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error al registrar rfc', life: 3000 });
-          if (!this.validateIdTaxBool) this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Error al registrar idTax', life: 3000 });
-        }
-      }
-    }
-  }
-
-  validaProvMySQL(rfc_generico: any, rfc: any, id_tax: any, nombre: any) {
-    this._provServ.verificaExistsAllProveedor(this.vClasificacionProv, this.vSubClasificacionProv, rfc_generico, rfc, id_tax, nombre).subscribe(
-      response => {
-        let translate_response = this.translate.instant(response.message);
-        if (response.status == "success") {
-          Swal.fire({
-            position: "center",
-            icon: "success",
-            title: translate_response,
-            showConfirmButton: false,
-            timer: 3000,
-            customClass: {
-              popup: 'my-swal-zindex'
-            }
-          });
-          this.validateFoundProv = true;
-          this.provModelo.name_prov = nombre;
-          this.provModelo.rfc_back = rfc;
-          this.provModelo.id_tax_back = id_tax;
-          this.provModelo.name_prov_back = nombre;
-          this.listandoRegimenFiscal();
-          this.listarPaises();
-        }
-        if (response.status == "error") {
-          console.log(response);
-          Swal.fire({
-            position: "top-end",
-            icon: "warning",
-            title: translate_response,
-            showConfirmButton: false,
-            timer: 3000,
-            customClass: {
-              popup: 'my-swal-zindex'
-            }
-          })
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    )
-  }
-
-  decideEditarDataProveedor() {
-    this.decisionEditNombre = this.decisionEditNombre == false ? true : false;
-  }
-
-  validaNewNombreProv(valor: any) {
-    const validacion = valor.value != "" && valor.value.length >= 4 && this.validator.strFilter(valor.value) == true && valor.value != this.provModelo.name_prov;
-    this.provModelo.name_prov_back = validacion ? valor.value : "";
-    validacion ? this.validator.correctoInput(valor, "Nombre completo / razón social del proveedor") : this.validator.errorInput(valor, "Ingresa nombre completo / razón social del proveedor");
-  }
-
-  validaNewRfcProv(event: any) {
-    if (this.vSubClasificacionProv == "provFisica") {
-      const validacion = event.value != "" && this.validator.filtroRfcPersFisica(event.value) && event.value.length == 13;
-      this.provModelo.rfc_back = validacion ? event.value : "";
-      validacion ? this.validator.correctoInput(event, "Escriba su rfc con Homoclave") : this.validator.errorInput(event, "Rfc incorrecto (13 caracteres Ej. ABCD000000XXX)");
-    }
-
-    if (this.vSubClasificacionProv == "provMoral") {
-      const validacion = event.value != "" && this.validator.filtroRfcPersFisica(event.value) && event.value.length == 12;
-      this.provModelo.rfc_back = validacion ? event.value : "";
-      validacion ? this.validator.correctoInput(event, "Escriba su rfc con Homoclave") : this.validator.errorInput(event, "Rfc incorrecto (12 caracteres Ej. ABC000000XXX)");
-    }
-  }
-
-  validaNewTaxIdProv(event: any) {
-    const validacion = event.value != "" && event.value.length >= 9 && event.value.length <= 40 && this.validator.strFilEmp(event.value);
-    this.validateIdTaxBool = validacion ? true : false;
-    this.provModelo.id_tax_back = validacion ? event.value : '';
-    validacion ? this.validator.correctoInput(event, "Escriba Tax ID del proveedor") : this.validator.errorInput(event, "Tax ID del proveedor no es correcto");
-  }
-
   guardaNew_DataProveedor() {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
@@ -673,36 +517,16 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
       }
     }).then((result) => {
       if (result.isConfirmed) {
-        this._provServ.verificaExistsAllProveedor(this.vClasificacionProv, this.vSubClasificacionProv, this.provModelo.rfc_generico, this.provModelo.rfc_back, this.provModelo.id_tax_back, this.provModelo.name_prov_back).subscribe(
+        this._provServ.comprobarRegistroProveedorEXTByAllData(this.vClasificacionProv, this.vSubClasificacionProv, this.provModelo.rfc_generico, this.provModelo.name_prov_back).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
-              Swal.fire({
-                position: "center",
-                icon: "success",
-                title: translate_response,
-                showConfirmButton: false,
-                timer: 3000,
-                customClass: {
-                  popup: 'my-swal-zindex'
-                }
-              });
+              this.messageService.add({ severity: 'success', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
               this.provModelo.name_prov = this.provModelo.name_prov_back;
-              this.provModelo.rfc = this.provModelo.rfc_back;
-              this.provModelo.id_tax = this.provModelo.id_tax_back;
               this.decisionEditNombre = false;
             }
             if (response.status == "error") {
-              Swal.fire({
-                position: "top-end",
-                icon: "warning",
-                title: translate_response,
-                showConfirmButton: false,
-                timer: 3000,
-                customClass: {
-                  popup: 'my-swal-zindex'
-                }
-              })
+              this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
             }
           },
           error => {
@@ -761,16 +585,23 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
   }
 
   //personales
+  validaExtRfcProv(event: any) {
+    const validacion = event.value != "" && this.validator.strFilter(event.value);
+    this.validateRfcExtBool = validacion ? true : false;
+    this.provModelo.rfc = validacion ? event.value : "xexx010101000";
+    validacion ? this.validator.correctoInput(event, "Escriba su rfc") : this.validator.errorInput(event, "Rfc incorrecto");
+  }
+
+  validaExtTaxIdProv(event: any) {
+    const validacion = event.value != "" && event.value.length >= 9 && event.value.length <= 40 && this.validator.strFilEmp(event.value);
+    this.validateIdTaxBool = validacion ? true : false;
+    this.provModelo.id_tax = validacion ? event.value : "";
+    validacion ? this.validator.correctoInput(event, "Escriba Tax ID de la empresa") : this.validator.errorInput(event, "Tax ID de la empresa no es correcto");
+  }
+
   keyupComercialName(event: any) {
     const validacion = event.value != "" && this.validator.strFilEmp(event.value);
     this.provModelo.comercial_nombre = validacion ? event.value : '';
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    this.validateAllPersonales();
-  }
-
-  keyupCurp(event: any) { //txt_curp
-    const validacion = event.value === "" && /^[a-zA-Z0-9]+$/.test(event.value) && event.value.length >= 40;
-    this.provModelo.curp = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validateAllPersonales();
   }
@@ -822,15 +653,6 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
         this.validator.errorInputRow(txtnomComercial_reg);
         this.validatePersonales = false;
         return;
-      }
-    }
-
-    if (this.provModelo.subtipoProv == "provFisica" && this.provModelo.curp) {
-      const OKCurp = /^[a-zA-Z0-9]+$/.test(this.provModelo.curp) && this.provModelo.curp.length == 18;
-      if (!OKCurp) {
-        this.validator.errorInputRow(txtcurpPF_reg);
-        this.validatePersonales = false;
-        //return;
       }
     }
 
@@ -1632,7 +1454,6 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
 
   onScanErrorEstadoCuenta(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
 
-
   decideTipoReferenciaPago(event: any, referenciaPago: any) {
     $("#txtClabeInt").prop("checked", false);
     $("#txtConvenio").prop("checked", false);
@@ -1746,7 +1567,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
         }
       }).then((result) => {
         if (result.isConfirmed) {
-          this._provServ.registraProveedor(
+          this._provServ.registraProveedorEXT(
             this.provModelo.rfc_generico,
             this.provModelo.rfc,
             this.provModelo.id_tax,
@@ -1757,7 +1578,6 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
             this.provModelo.email_para_reembolsos,
 
             this.provModelo.comercial_nombre,
-            this.provModelo.curp,
             this.provModelo.paistoken,
             this.provModelo.sitio_web,
             [],
@@ -1789,46 +1609,20 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
             this.provModelo.clabeInterbancariaPago,
             this.provModelo.receptFactura,
             this.provModelo.classRecibeArtPago,
-
             this.provModelo.cod_postal,
-            this.provModelo.dipomex_cod_postal_estado,
-            this.provModelo.dipomex_cod_postal_municipio,
-            this.provModelo.dipomex_cod_postal_cp,
-            this.provModelo.dipomex_cod_postal_colonia_vinculada,
-            this.provModelo.listnewdireccionNac,
           ).subscribe(
             response => {
               console.log(response.message);
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {
-                setTimeout(function () {
-                  Swal.fire({
-                    position: "center",
-                    icon: "success",
-                    title: translate_response,
-                    showConfirmButton: false,
-                    timer: 3000,
-                    customClass: {
-                      popup: 'my-swal-zindex'
-                    }
-                  })
-                }, 1000);
+                this.messageService.add({ severity: 'success', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
                 this.comeBackPrincipalMenu();
                 form.reset();
                 this.formAddProv.resetForm();
                 this.relInterna.mensajeProveedorRegistro("registro aprobado");
               }
               if (response.status == "error") {
-                Swal.fire({
-                  position: "top-end",
-                  icon: "warning",
-                  title: translate_response,
-                  showConfirmButton: false,
-                  timer: 3000,
-                  customClass: {
-                    popup: 'my-swal-zindex'
-                  }
-                })
+                this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
               }
             },
             error => {

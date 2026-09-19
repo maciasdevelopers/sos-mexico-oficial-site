@@ -971,7 +971,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
     }
 
     validaProvMySQL(rfc_generico:any,rfc:any,id_tax:any,nombre:any){
-      this._provServ.verificaExistsAllProveedor(this.vClasificacionProv,this.vSubClasificacionProv,rfc_generico,rfc,id_tax,nombre).subscribe(
+      this._provServ.comprobarRegistroProveedorByAllData(this.vClasificacionProv,this.vSubClasificacionProv,rfc_generico,rfc,id_tax,nombre).subscribe(
         response => {
           let translate_response = this.translate.instant(response.message);
           if (response.status == "success") {
@@ -1073,7 +1073,7 @@ export class EgresosAltaProvReembolsosComponent implements OnInit {
         }
       }).then((result) => {
         if (result.isConfirmed) {
-          this._provServ.verificaExistsAllProveedor(this.vClasificacionProv,this.vSubClasificacionProv,this.provModelo.rfc_generico,this.provModelo.rfc_back,this.provModelo.id_tax_back,this.provModelo.name_prov_back).subscribe(
+          this._provServ.comprobarRegistroProveedorByAllData(this.vClasificacionProv,this.vSubClasificacionProv,this.provModelo.rfc_generico,this.provModelo.rfc_back,this.provModelo.id_tax_back,this.provModelo.name_prov_back).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {

@@ -43,5 +43,4 @@ export class PerfilUsuarioComponent implements OnInit {
   seleccionaSeccionPerfil(seccion_menu:string){
     this.seccion_profile_usuario = seccion_menu;
   }
-
 }

@@ -10,8 +10,8 @@
             <div class="col-12">
               <h6 class="header_text">empresa nacional</h6>
               <ul class="list-group list_opciones">
-                <li id="nacFisBtn" class="list-group-item" (click)="selectTipoNacionalidadEmp('nacional','empresaFisica','nacFisBtn');especificacionesInputRfcEmp();"><i class="fa-solid fa-person"></i>Persona f&iacute;sica</li>
-                <li id="nacMorBtn" class="list-group-item" (click)="selectTipoNacionalidadEmp('nacional','empresaMoral','nacMorBtn');especificacionesInputRfcEmp();"><i class="fa-solid fa-people-group"></i>Persona moral</li>
+                <li id="nacFisBtn" class="list-group-item" (click)="selectTipoNacionalidadEmp('nacional','empresaFisica','nacFisBtn');especificacionesInputRfcEmp();"><i class="fa-solid fa-person"></i>&nbsp;Persona f&iacute;sica</li>
+                <li id="nacMorBtn" class="list-group-item" (click)="selectTipoNacionalidadEmp('nacional','empresaMoral','nacMorBtn');especificacionesInputRfcEmp();"><i class="fa-solid fa-people-group"></i>&nbsp;Persona moral</li>
               </ul>
             </div>
             <div class="col-12 formulario_verificacion">
@@ -44,7 +44,7 @@
                     [attr.disabled]="v_clasificacion_emp == '' || v_clasificacion_emp == 'extranjero' || v_subclasificacion_emp == '' || emp_rfc == '' || emp_name_razon_social == '' ? true : null"
                     [attr.aria-disabled]="v_clasificacion_emp == '' || v_clasificacion_emp == 'extranjero' || v_subclasificacion_emp == '' || emp_rfc == '' || emp_name_razon_social == '' ? true : null"
                     (click)="v_clasificacion_emp != '' && v_clasificacion_emp == 'nacional' && v_subclasificacion_emp != '' && emp_rfc != '' && emp_name_razon_social != '' ? functionBuscaEmpNacDB() : null;">
-                    Verificar RFC
+                    Comprobar registro
                   </a>
                 </div>
               </div>
@@ -61,8 +61,8 @@
             <div class="col-12">
               <h6 class="header_text">empresa extranjera</h6>
               <ul class="list-group list_opciones">
-                <li id="extFisBtn" class="list-group-item" (click)="selectTipoNacionalidadEmp('extranjero','empresaFisica','extFisBtn');especificacionesInputRfcEmp();"><i class="fa-solid fa-person"></i>Persona f&iacute;sica</li>
-                <li id="extMorBtn" class="list-group-item" (click)="selectTipoNacionalidadEmp('extranjero','empresaMoral','extMorBtn');especificacionesInputRfcEmp();"><i class="fa-solid fa-people-group"></i>Persona moral</li>
+                <li id="extFisBtn" class="list-group-item" (click)="selectTipoNacionalidadEmp('extranjero','empresaFisica','extFisBtn');especificacionesInputRfcEmp();"><i class="fa-solid fa-person"></i>&nbsp;Persona f&iacute;sica</li>
+                <li id="extMorBtn" class="list-group-item" (click)="selectTipoNacionalidadEmp('extranjero','empresaMoral','extMorBtn');especificacionesInputRfcEmp();"><i class="fa-solid fa-people-group"></i>&nbsp;Persona moral</li>
               </ul>
             </div>
             <div class="col-12 formulario_verificacion">
@@ -100,7 +100,7 @@
                     [attr.disabled]="v_clasificacion_emp == '' || v_clasificacion_emp == 'nacional' || v_subclasificacion_emp == '' || emp_rfc == '' || emp_name_razon_social == '' ? true : null"
                     [attr.aria-disabled]="v_clasificacion_emp == '' || v_clasificacion_emp == 'nacional' || v_subclasificacion_emp == '' || emp_rfc == '' || emp_name_razon_social == '' ? true : null"
                     (click)="v_clasificacion_emp != '' && v_clasificacion_emp == 'extranjero' && v_subclasificacion_emp != '' && emp_rfc != '' && emp_name_razon_social != '' ? funtcBuscaEmpExtDB() : null;">
-                    Verificar RFC
+                    Comprobar registro
                   </a>
                 </div>
               </div>

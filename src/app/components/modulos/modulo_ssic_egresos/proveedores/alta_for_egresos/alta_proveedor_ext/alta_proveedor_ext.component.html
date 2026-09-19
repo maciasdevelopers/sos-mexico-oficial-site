@@ -20,53 +20,28 @@
         <h6 class="header_text">proveedor extranjero</h6>
         <ul class="list-group list_opciones">
           <li id="extFisBtn" class="list-group-item" (click)="tipoNacionalidadSelectProv($event.target,'extranjero','provFisica','extFisBtn');especificacionesInputRfcProv();">
-            <i class="fa-solid fa-person"></i>Persona f&iacute;sica
+            <i class="fa-solid fa-person"></i>&nbsp;Persona f&iacute;sica
           </li>
           <li id="extMorBtn" class="list-group-item" (click)="tipoNacionalidadSelectProv($event.target,'extranjero','provMoral','extMorBtn');especificacionesInputRfcProv();">
-            <i class="fa-solid fa-people-group"></i>Persona moral
+            <i class="fa-solid fa-people-group"></i>&nbsp;Persona moral
           </li>
         </ul>
       </div>
       <div class="col-12 formulario_verificacion">
-        <div class="col-12" style="padding:0!important;">
-          <div class="input-group rfcMayus">
-            @if (provModelo.tipoProv == '' || provModelo.subtipoProv == '') {
-              <label for="first_name" class="activeInput">Escriba su rfc</label>
-              <input class="validate" name="verif_rfcProvMx" type="text" placeholder="Ej. ABCD000000XXX" disabled>
-            } @else if (provModelo.tipoProv != '' && provModelo.tipoProv == 'extranjero' && provModelo.subtipoProv != '' && provModelo.subtipoProv == 'provMoral') {
-              <datalist id="listaRfcModelo">
-                <option value="xaxx010101000"></option>
-                <option value="xax010101000"></option>
-                <option value="xexx010101000"></option>
-              </datalist>
-              <label for="first_name" class="activeInput">Escriba su rfc</label>
-              <input id="verif_rfcProv" list="#listaRfcModelo" class="verif_rfc validate" name="verif_rfcProvExt" autocomplete="off" type="text" placeholder="Ej. ABC000000XXX" (keyup)="keyupverif_rfcExtProv($event.target);">
-            }
-          </div>
-          <div class="input-group rfcMayus">
-            <label for="first_name" class="activeInput">Escriba Tax ID del proveedor</label>
-            <input id="verif_idTaxProv" class="verif_rfc validate" name="verif_rfcProvMx" type="text" minlength="9" maxlength="40" autocomplete="off" 
-              [disabled]="provModelo.tipoProv == '' || provModelo.subtipoProv == ''" (keyup)="keyupverif_TaxIdProv($event.target);">
-          </div>
-        </div>
-        <div class="col-12" style="padding:0!important;">
+        <div class="col-12">
           <div class="input-group rfcMayus">
             <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
-            <input id="verifNameProvidderExt_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off"
-              [disabled]="provModelo.tipoProv == '' || provModelo.subtipoProv == '' || provModelo.rfc == ''" (keyup)="checkNombreProv($event.target);">
+            <input id="verifNameProvidderExt_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" [disabled]="provModelo.tipoProv == '' || provModelo.subtipoProv == ''" (keyup)="checkNombreProv($event.target);">
           </div>
         </div>
-        <div class="col-12 row" style="padding:0!important;">
-          <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
-          <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;padding: 0!important;margin-bottom: 5px !important;">
-            <a class="btn btn_extend bg-blue-300" id="btnBuscaProvDB"
-              [ngClass]="provModelo.tipoProv == '' || provModelo.subtipoProv == '' || provModelo.rfc == '' || provModelo.name_prov == '' ? 'disabled' : ''"
-              [attr.disabled]="provModelo.tipoProv == '' || provModelo.subtipoProv == '' || provModelo.rfc == '' || provModelo.name_prov == '' ? true : null"
-              [attr.aria-disabled]="provModelo.tipoProv == '' || provModelo.subtipoProv == '' || provModelo.rfc == '' || provModelo.name_prov == '' ? true : null"
-              (click)="provModelo.tipoProv != '' && provModelo.tipoProv == 'extranjero' && provModelo.subtipoProv != '' && provModelo.name_prov != '' && provModelo.rfc != '' ? funtcBuscaProvDBExt() : null;">
-              Verificar RFC
-            </a>
-          </div>
+        <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;padding: 0!important;margin-bottom: 5px !important;">
+          <a class="btn btn_extend text-bg-success rounded-3" id="btnBuscaProvDB"
+            [ngClass]="provModelo.tipoProv == '' || provModelo.subtipoProv == '' || provModelo.name_prov == '' ? 'disabled' : ''"
+            [attr.disabled]="provModelo.tipoProv == '' || provModelo.subtipoProv == '' || provModelo.name_prov == '' ? true : null"
+            [attr.aria-disabled]="provModelo.tipoProv == '' || provModelo.subtipoProv == '' || provModelo.name_prov == '' ? true : null"
+            (click)="provModelo.tipoProv != '' && provModelo.tipoProv == 'extranjero' && provModelo.subtipoProv != '' && provModelo.name_prov != '' ? funtcBuscaProvDBExt() : null;">
+            Comprobar registro
+          </a>
         </div>
       </div>
     </div>
@@ -95,33 +70,12 @@
             </div>
             @if (decisionEditNombre) {
               <div class="col-12 row" style="padding:0!important;">
-                <div class="col-12 col-sm-12 col-md-11 col-lg-11 col-xl-11 col-xxl-11 row" style="padding: 0;">
-                  <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus" style="padding-left: 0;">
-                    <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
-                    <input id="verifNameProvidder_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" (keyup)="validaNewNombreProv($event.target);">
-                  </div>
-                  <div class="input-group rfcMayus col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4" style="padding-left: 0;">
-                    @switch (provModelo.subtipoProv) {
-                      @case ('provFisica') {
-                        <label class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
-                        <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="13" placeholder="Ej. ABCD000000XXX" maxlength="13" (keyup)="validaNewRfcProv($event.target);">
-                      }
-                      @case ('provMoral') {
-                        <label class="activeInput">Escriba su rfc con Homoclave (12 caracteres)</label>
-                        <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="12" placeholder="Ej. ABC000000XXX" maxlength="12" (keyup)="validaNewRfcProv($event.target);">
-                      }
-                      @default {
-                        <div></div>
-                      }
-                    }
-                  </div>
-                  <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus">
-                    <label for="first_name" class="activeInput">Escriba Tax ID del proveedor</label>
-                    <input id="verif_idTaxProv" class="verif_rfc validate" name="verif_rfcProvMx" type="text" minlength="9" maxlength="40" autocomplete="off" (keyup)="validaNewTaxIdProv($event.target);">
-                  </div>
+                <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus" style="padding-left: 0;">
+                  <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
+                  <input id="verifNameProvidder_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" (keyup)="validaNewNombreProv($event.target);">
                 </div>
     
-                <div class="col-12 col-sm-12 col-md-1 col-lg-1 col-xl-1 col-xxl-1" style="padding: 0;margin-left: -10px;">
+                <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;padding: 0!important;margin-bottom: 5px !important;">
                   @if ((provModelo.name_prov_back != '' && provModelo.name_prov != provModelo.name_prov_back) || (provModelo.rfc_back != '' && provModelo.rfc != provModelo.rfc_back) || (provModelo.id_tax_back != '' && provModelo.id_tax != provModelo.id_tax_back)) {
                     <a class="btn btn_extend text-bg-success rounded-3" (click)="guardaNew_DataProveedor();">
                       <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
@@ -168,6 +122,27 @@
             <div class="col-12 explain">
               <h6 class="title">DATOS GENERALES</h6>
             </div>
+            
+            <div class="input-group rfcMayus col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4" style="padding-left: 0;">
+              @switch (provModelo.subtipoProv) {
+                @case ('provFisica') {
+                  <label class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
+                  <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="13" placeholder="Ej. ABCD000000XXX" maxlength="13" (keyup)="validaExtRfcProv($event.target);">
+                }
+                @case ('provMoral') {
+                  <label class="activeInput">Escriba su rfc con Homoclave (12 caracteres)</label>
+                  <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off" data-length="12" placeholder="Ej. ABC000000XXX" maxlength="12" (keyup)="validaExtRfcProv($event.target);">
+                }
+                @default {
+                  <div></div>
+                }
+              }
+            </div>
+            <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus">
+              <label for="first_name" class="activeInput">Escriba Tax ID del proveedor</label>
+              <input id="verif_idTaxProv" class="verif_rfc validate" name="verif_rfcProvMx" type="text" minlength="9" maxlength="40" autocomplete="off" (keyup)="validaExtTaxIdProv($event.target);">
+            </div>
+            <p-divider/>
   
             <div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
               <label for="txtnomComercial_reg" class="activeInput" id="lblNomComercial">Nombre comercial</label>
