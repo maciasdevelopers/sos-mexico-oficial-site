@@ -12,10 +12,11 @@
             <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-3 col-xxl-2" style="padding: 0;">
               <div class="col-12"><!--col-6 col-sm-6 col-md-6 col-lg-6 col-xl-12 col-xxl-12-->
                 <p class="btn btn_extend btn_user_profile btn_user_profile_data" style="margin: 0!important;">
-                  <i class="fa-solid fa-info"></i>
                   @for (lista of datos_usuario; track $index) {
-                    <span>{{lista.nombre_completo}}</span>
+                    <p-avatar [image]="lista.imagen_perfil" shape="circle" size="large" style="margin-top: 5px;"/>
+                    <span><strong>{{lista.nombre_completo}}</strong></span>
                     <span>{{lista.email_registrado}}</span>
+                    <span><strong>Folio de registro</strong>&nbsp;{{lista.usuario_folio}}</span>
                   }
                 </p>
               </div>
