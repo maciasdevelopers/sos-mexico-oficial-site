@@ -3,14 +3,13 @@ import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_
 import { TranslateService } from '@ngx-translate/core';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { response } from 'express';
-import { error } from 'console';
 
 @Component({
   selector: 'app-perfil-usuario-info',
   standalone: false,
   templateUrl: './perfil-usuario-info.html',
-  styleUrl: './perfil-usuario-info.css'
+  styleUrl: './perfil-usuario-info.css',
+  providers: [ConfirmationService]
 })
 
 export class PerfilUsuarioInfo implements OnInit{
@@ -26,7 +25,7 @@ export class PerfilUsuarioInfo implements OnInit{
   }
 
   ngOnInit(): void {
-    
+    this.info_usuario();  
   }
 
   info_usuario(){
