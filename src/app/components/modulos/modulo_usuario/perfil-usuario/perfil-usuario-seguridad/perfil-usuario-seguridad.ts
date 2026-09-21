@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
@@ -29,7 +29,7 @@ declare var zxcvbn: any;
   ],
   providers: [ConfirmationService]
 })
-export class PerfilUsuarioSeguridad {
+export class PerfilUsuarioSeguridad implements OnInit{
   public contras: passwordsAngularModelo;
   public visor_current_pass_active: boolean = false;
   public visor_new_pass_active: boolean = false;
@@ -68,6 +68,10 @@ export class PerfilUsuarioSeguridad {
   ) {
     this.contras = new passwordsAngularModelo('', '', '');
     //this.contras = new passwordsAngularModelo('', '', '');
+  }
+
+  ngOnInit(): void {
+    
   }
 
   viewPassword(input: any) {
