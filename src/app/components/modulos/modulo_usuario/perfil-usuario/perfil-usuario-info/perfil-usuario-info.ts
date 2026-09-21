@@ -8,7 +8,22 @@ import { ConfirmationService, MessageService } from 'primeng/api';
   selector: 'app-perfil-usuario-info',
   standalone: false,
   templateUrl: './perfil-usuario-info.html',
-  styleUrl: './perfil-usuario-info.css',
+  styleUrls: [
+    '../../../../../styles/navegador.css',
+    '../../../../../styles/landing.css',
+    '../../../../../styles/input_group.css',
+    '../../../../../styles/login.css',
+    '../../../../../styles/images.css',
+    '../../../../../styles/explain.css',
+    '../../../../../styles/buttons.css',
+    '../../../../../styles/loading.css',
+    '../../../../../styles/collection.css',
+    '../../../../../styles/collapsible.css',
+    '../../../../../styles/passValidate.css',
+    '../../../../../styles/parallax.css',
+    '../../../../../styles/modals.css',
+    './perfil-usuario-info.css',
+  ],
   providers: [ConfirmationService]
 })
 
