@@ -186,6 +186,10 @@ export class UsuariosService {
     let parametros = 'json='+json;
     return this.httpcliente.post(this.url+'user_solicitar_permiso_ver_docs',parametros, {headers: headers}).pipe(catchError(this.handlerError));
   }
+  
+  user_datos_generales(){
+
+  }
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){
 		let errorMessage = 'Ocurrió un error inesperado. Intente más tarde.';
