@@ -28,15 +28,6 @@ export class ContrasenaServiceService {
     return headers;
   }
 
-  sendPasswordSSIC(passPrimera:any,passSegunda:any,passOlder:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"passPrimera":passPrimera,"passSegunda":passSegunda,"passOlder":passOlder});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'module_ssic_updatepass',parametros,{headers: headers})
-    .pipe(catchError(this.handlerError))
-  }
-
   sendPasswordGP(passPrimera:any,passSegunda:any,passOlder:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"passPrimera":passPrimera,"passSegunda":passSegunda,"passOlder":passOlder});

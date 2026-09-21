@@ -29,6 +29,8 @@ import { PerfilUsuarioInfo } from './perfil-usuario/perfil-usuario-info/perfil-u
 import { PerfilUsuarioSeguridad } from './perfil-usuario/perfil-usuario-seguridad/perfil-usuario-seguridad';
 import { PerfilUsuarioEmpresas } from './perfil-usuario/perfil-usuario-empresas/perfil-usuario-empresas';
 import { PerfilUsuarioPermisos } from './perfil-usuario/perfil-usuario-permisos/perfil-usuario-permisos';
+import { ConfirmPopupModule } from 'primeng/confirmpopup';
+import { ButtonModule } from 'primeng/button';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -55,7 +57,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgxFileDropModule,
     NgOptimizedImage,
     InputTextModule,
-DrawerModule,
+    ConfirmPopupModule,
+    ButtonModule,
+    DrawerModule,
     BadgeModule,
     AvatarModule,
     PanelMenuModule,

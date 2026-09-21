@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
 import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
 import { cuentasModelo } from '../../../../../../modelos/cuentasModelo';
@@ -15,6 +15,7 @@ import { DispositivosServService } from '../../../../../../servicios/ssic/dispos
 import { TranslateService } from '@ngx-translate/core';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { MessageService } from 'primeng/api';
 
 
 @Component({
@@ -64,6 +65,14 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
   public viewCuenta:boolean = false;
   public viewClabeInterbanc:boolean = false;
 
+  public tipos_manejo_cuentas: any = [
+    { code: 'chequera', title: 'Chequera'},
+    { code: 'creditCard', title: 'Tarjetas de crédito'},
+    { code: 'debitCard', title: 'Tarjetas de débito'},
+    { code: 'bankToken', title: 'Portal bancario'},
+  ];
+
+
   @ViewChild('txtbuscaBanco') txtbuscaBanco: ElementRef = {} as ElementRef;
   @ViewChild('noCuenta') noCuenta: ElementRef = {} as ElementRef;
   @ViewChild('btnAddManej') btnAddManej: ElementRef = {} as ElementRef;
@@ -98,6 +107,8 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
     public validator:ValidatorServService,
     private relInterna:ComunicacionInternaService,
     private translate:TranslateService,
+    private cd: ChangeDetectorRef,
+    private primeAlerts: MessageService,
     public encryptor:ServEncryptService) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.cuentaBanc = new cuentasModelo('','','','','','','','','','','',false,false,false,'');
@@ -148,7 +159,7 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
   }
 
   validaNoContrato(event:any){
-    const validacion = event.value != '' && this.validator.filtroNum(event.value) == true;
+    const validacion = event.value != '' && this.validator.filtroNum(event.value);
     //this.cuentaBanc.contrato = validacion ? this.encryptor.encryptBankAccount(event.value) : '';
     this.cuentaBanc.contrato = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -162,7 +173,7 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
   }
 
   validaNoCuenta(event:any){
-    const validacion = event.value != '' && this.validator.filtroCuenta(event.value) == true;
+    const validacion = event.value != '' && this.validator.filtroCuenta(event.value);
     //this.cuentaBanc.cuenta = validacion ? this.encryptor.encryptBankAccount(event.value) : '';
     this.cuentaBanc.cuenta = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -176,11 +187,9 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
 
   validaClabeInter(event:any){
     var inputSucursal:any = document.getElementById("sucursalNuevaCuenta");
-    const validacion = event.value != '' && this.validator.filtroCuenta(event.value) == true;
-    //this.cuentaBanc.clabe_inter = validacion ? this.encryptor.encryptBankAccount(event.value) : '';
+    const validacion = event.value != '' && this.validator.filtroCuenta(event.value);
     this.cuentaBanc.clabe_inter = validacion ? event.value : '';
     inputSucursal.value = validacion ? event.value.substring(3,6) : '';
-    //this.cuentaBanc.sucursal = validacion ? this.encryptor.encryptBankAccount(event.value.substring(3,6)) : '';
     this.cuentaBanc.sucursal = validacion ? event.value.substring(3,6) : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
@@ -193,7 +202,6 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
 
   validaTitular(event:any){
     const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value);
-    //this.cuentaBanc.titularCuenta = validacion ? this.encryptor.encryptBankAccount(event.value) : '';
     this.cuentaBanc.titularCuenta = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
@@ -226,28 +234,30 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
     this.cuentaBanc.areaValHumano = event.checked;
   }
 
-  selectManejoCuenta(event:any){
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    this.manejoCuentaTipo = validacion ? event.value : '';
-    validacion ? this.validator.correctoSelectBrowser(event) : this.validator.errorSelectBrowser(event);
+  selectManejoCuenta(manejo:any){
+    console.log(manejo)
+    var selectManejo = document.getElementById("selectManejo");
+    const validacion = manejo != "" && this.validator.filtroAlfaNumerico(manejo);
+    this.manejoCuentaTipo = validacion ? manejo : '';
+    validacion ? this.validator.correctoSelectBrowser(selectManejo) : this.validator.errorSelectBrowser(selectManejo);
   }
 
   referenciaManejoCuenta(event:any){
-    const validacion = event.value != "" && this.validator.filtroCuenta(event.value) == true;
+    const validacion = event.value != "" && this.validator.filtroCuenta(event.value);
     this.manejoCuentaReferencia = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   vigenciaManejoCuenta(event:any){
     console.log(event.value);
-    const validacion = event.value != '' && this.validator.filtroFechaMesAño(event.value) == true;
+    const validacion = event.value != '' && this.validator.filtroFechaMesAño(event.value);
     this.manejoCuentaVigencia = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   get validaNoReferencia():boolean{
-    const validacionManejoCuenta = this.manejoCuentaTipo != "" && this.validator.filtroAlfaNumerico(this.manejoCuentaTipo) == true;
-    const validacionreferencia = this.manejoCuentaReferencia != "" && this.validator.filtroCuenta(this.manejoCuentaReferencia) == true;
+    const validacionManejoCuenta = this.manejoCuentaTipo != "" && this.validator.filtroAlfaNumerico(this.manejoCuentaTipo);
+    const validacionreferencia = this.manejoCuentaReferencia != "" && this.validator.filtroCuenta(this.manejoCuentaReferencia);
     return validacionManejoCuenta && validacionreferencia;
   }
 
@@ -264,13 +274,14 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
     }).then((result) => {
       if (result.isConfirmed) {
         var num_lista = this.arrayAdicionales.length+1;
-        const validacionVigencia = this.manejoCuentaVigencia != "" && this.validator.filtroFechaMesAño(this.manejoCuentaVigencia) == true;
+        const validacionVigencia = this.manejoCuentaVigencia != "" && this.validator.filtroFechaMesAño(this.manejoCuentaVigencia);
         this.arrayAdicionales.push({"num_lista":num_lista,"clave":this.manejoCuentaTipo,"valor":this.manejoCuentaReferencia,"vigencia":(validacionVigencia ? this.manejoCuentaVigencia : '---')});
         this.cuentaBanc.opciones_adicionales = this.arrayAdicionales;
         this.manejoCuentaTipo = "";this.manejoCuentaReferencia = "";this.manejoCuentaVigencia = "";
         this.validator.limpiaSelect(document.getElementById("selectManejo"));
         this.validator.limpiaInputRow(document.getElementById("txtReferenciaManejo"));
         this.validator.limpiaInputRow(document.getElementById("txtVigenciaManejo"));
+        this.cd.detectChanges();
       }
     });
   }
@@ -292,11 +303,8 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
         if (this.arrayAdicionales.length == 0) {
           this.cuentaBanc.opciones_adicionales = '';
         }
-        Swal.fire(
-          'Eliminado!',
-          'Este registro se ha eliminado correctamente',
-          'success'
-        )
+        this.cd.detectChanges();
+        this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: 'Este registro se ha eliminado correctamente'});
       }
     });
   }
@@ -311,10 +319,10 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
     const validacion_moneda_code = this.cuentaBanc.moneda_code != "";
     const validacion_moneda_decimales = this.cuentaBanc.moneda_decimales != "";
     const validacionvalidaMonedaCaja = this.cuentaBanc.cuenta_contable != '';
-    const validacion_adicionales = this.arrayAdicionales.length > 0;
+    //const validacion_adicionales = this.arrayAdicionales.length > 0;
 
     return validacion_banco && validacion_contrato && validacion_cuenta && validacion_clabe_inter && validacion_sucursal &&  
-      validacion_titularCuenta && validacion_moneda_code && validacion_moneda_decimales && validacionvalidaMonedaCaja && validacion_adicionales;
+      validacion_titularCuenta && validacion_moneda_code && validacion_moneda_decimales && validacionvalidaMonedaCaja;// && validacion_adicionales;
   }
 
   regCuentaBan(form:{reset:() => void;}):void{

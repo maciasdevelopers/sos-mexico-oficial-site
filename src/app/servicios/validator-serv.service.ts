@@ -42,6 +42,14 @@ export class ValidatorServService {
     }
   }
 
+  filterPasswordMinus(valor:any){
+    if (/[a-z]/.test(valor)) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   filterPasswordNumber(valor:any){
     return /\d/.test(valor);///^[0-9-]*$/.test(valor)
   }

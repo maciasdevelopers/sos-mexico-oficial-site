@@ -60,7 +60,7 @@
     </div>
     <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-2 col-xxl-2 input-group">
       <label class="activeInput">{{'mon_name' | translate}}</label>
-      <p-select [options]="catalogoMonedasApi" id="selectedMonedaCode" optionLabel="_filtro_busqueda" [filter]="true"
+      <p-select [options]="catalogoMonedasApi" id="selectedMonedaCode" optionLabel="_filtro_busqueda" [filter]="true" appendTo="body"
         filterBy="_filtro_busqueda" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56"
         (onChange)="keyupValidateMonedaApi($event.value);">
         <ng-template #selectedItem let-selectedOption>
@@ -107,13 +107,27 @@
       </div>
       <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
         <label for="txt_cheque" class="active activeSelect" id="lblCheque">Manejo de:</label>
-        <select id="selectManejo" (change)="selectManejoCuenta($event.target);">
+        <!--<select id="selectManejo" (change)="selectManejoCuenta($event.target);">
           <option value="" disabled selected>{{'opt_select' | translate}}</option>
           <option value="chequera">Chequera</option>
           <option value="creditCard">Tarjetas de cr&eacute;dito</option>
           <option value="debitCard">Tarjetas de d&eacute;bito</option>
           <option value="bankToken">Portal bancario</option>
-        </select>
+        </select>-->
+        <p-select [options]="tipos_manejo_cuentas" id="selectManejo" optionValue="code" optionLabel="title" [filter]="true" appendTo="body"
+          filterBy="title" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56"
+          (onChange)="selectManejoCuenta($event.value);">
+          <ng-template #selectedItem let-selectedOption>
+            <div class="flex items-center gap-2">
+              <div>{{selectedOption.title}}</div>
+            </div>
+          </ng-template>
+          <ng-template let-mon #item>
+            <div class="flex items-center gap-2">
+              <div>{{mon.title}}</div>
+            </div>
+          </ng-template>
+        </p-select>
       </div>
       <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
         <label class="activeInput" id="lblReferencia">No. de referencia</label>

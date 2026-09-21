@@ -92,7 +92,7 @@
               <input type="password" id="primerCPassword" required (keyup)="keyupPrimerClave($event.target);">
               <div [class]="strengthClassPrimera" style="margin: 0;margin-top: 2px;"><span></span></div>
               <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 explain" style="margin: 0!important;">
-                <h6><i class="fa-solid" [ngClass]="contras.passPrimera.length >= 8 ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Mínimo 8 caracteres</h6>
+                <h6><i class="fa-solid" [ngClass]="contras.newPassword.length >= 8 ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Mínimo 8 caracteres</h6>
               </div>
               <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 explain" style="margin: 0!important;">
                 <h6><i class="fa-solid" [ngClass]="mayusPrimera ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Una mayúscula</h6>
@@ -113,7 +113,7 @@
               <input class="validate" type="password" id="secondCPassword" required (keyup)="keyupClaveConfirmacion($event.target);">
               <div [class]="strengthClassConfirmacion" style="margin: 0;margin-top: 2px;"><span></span></div>
               <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 explain" style="margin: 0!important;">
-                <h6><i class="fa-solid" [ngClass]="contras.passSegunda.length >= 8 ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Mínimo 8 caracteres</h6>
+                <h6><i class="fa-solid" [ngClass]="contras.confirmPassword.length >= 8 ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Mínimo 8 caracteres</h6>
               </div>
               <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 explain" style="margin: 0!important;">
                 <h6><i class="fa-solid" [ngClass]="mayusConfirmacion ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Una mayúscula</h6>

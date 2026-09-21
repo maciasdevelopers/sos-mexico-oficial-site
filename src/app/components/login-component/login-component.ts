@@ -117,9 +117,9 @@ export class LoginComponent implements OnInit {
 
   validatePasswordLogin(event: any) {
     this.visor_pass_active = true;
-    this.mayusLogin = this.validator.filterPasswordMayus(event.value[0]) == true ? true : false;
-    this.numberLogin = this.validator.filterPasswordNumber(event.value.trim()) == true ? true : false;
-    this.symbolLogin = this.validator.filterPasswordSymbol(event.value) == true ? true : false;
+    this.mayusLogin = this.validator.filterPasswordMayus(event.value[0]) ? true : false;
+    this.numberLogin = this.validator.filterPasswordNumber(event.value.trim()) ? true : false;
+    this.symbolLogin = this.validator.filterPasswordSymbol(event.value) ? true : false;
 
     const validacion = event.value != '' && this.mayusLogin && this.numberLogin && this.symbolLogin && this.validator.filterPassword(event.value) && event.value.length >= 8;
     this.usuario.password = validacion ? this.encryptor.santoEncryptPass(event.value) : "";
@@ -294,27 +294,26 @@ export class LoginComponent implements OnInit {
     this.relInterna.mensajeLoginUser(boolean ? "pass_reset" : "access_ssic");
   }
 
-
   //resetear Contraseña
   pIgualesveirf() {
     var txtprimerCPassword = document.getElementById("primerCPassword");
     var txtsecondCPassword = document.getElementById("secondCPassword");
     var paaeqpassword: any = document.getElementById("eqpassword");
-    const pass_no_empty = this.contras.passPrimera != '' && this.contras.passSegunda != '';
+    const pass_no_empty = this.contras.newPassword != '' && this.contras.confirmPassword != '';
     this.btnModalActPass = false;
     this.eqpass = false;
     paaeqpassword.innerHTML = "✖ Contraseñas diferentes";
 
     if (!pass_no_empty) {
-      if (this.contras.passPrimera == '') this.validator.errorInputRow(txtprimerCPassword);
-      if (this.contras.passSegunda == '') this.validator.errorInputRow(txtsecondCPassword);
+      if (this.contras.newPassword == '') this.validator.errorInputRow(txtprimerCPassword);
+      if (this.contras.confirmPassword == '') this.validator.errorInputRow(txtsecondCPassword);
       return;
     }
 
     const pass_primera = this.mayusPrimera && this.minusPrimera && this.numberPrimera && this.symbolPrimera;
     const pass_confirm = this.mayusConfirmacion && this.minusConfirmacion && this.numberConfirmacion && this.symbolConfirmacion;
 
-    if (this.contras.passPrimera == this.contras.passSegunda && pass_primera && pass_confirm) {
+    if (this.contras.newPassword == this.contras.confirmPassword && pass_primera && pass_confirm) {
       this.eqpass = true;
       paaeqpassword.innerHTML = "✔ Contraseñas iguales";
       this.btnModalActPass = true;
@@ -332,7 +331,7 @@ export class LoginComponent implements OnInit {
     const OKParams = this.mayusPrimera && this.minusPrimera && this.numberPrimera && this.symbolPrimera;
     const validacion = pdwVal != '' && this.validator.filterPassword(pdwVal) && pdwVal.length >= 8 && result.score > 2 && OKParams;
     //this.encryptor.santoEncryptPass(event.value)
-    this.contras.passPrimera = validacion ? pdwVal : '';
+    this.contras.newPassword = validacion ? pdwVal : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.pIgualesveirf();
   }
@@ -349,7 +348,7 @@ export class LoginComponent implements OnInit {
     const OKParams = this.mayusConfirmacion && this.minusConfirmacion && this.numberConfirmacion && this.symbolConfirmacion;
     const validacion = pdwVal != '' && this.validator.filterPassword(pdwVal) && pdwVal.length >= 8 && result.score > 2 && OKParams;
     //this.encryptor.santoEncryptPass(event.value);
-    this.contras.passSegunda = validacion ? pdwVal : '';
+    this.contras.confirmPassword = validacion ? pdwVal : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.pIgualesveirf();
   }
@@ -368,7 +367,7 @@ export class LoginComponent implements OnInit {
       },
       acceptButtonProps: { label: 'Save' },
       accept: () => {
-        this.sentinela.resetPasswordSsic(this.user_token_text, this.contras.passPrimera, this.contras.passSegunda).subscribe(
+        this.sentinela.resetPasswordSsic(this.user_token_text, this.contras.newPassword, this.contras.confirmPassword).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {

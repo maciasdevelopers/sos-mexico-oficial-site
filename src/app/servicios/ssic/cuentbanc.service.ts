@@ -72,6 +72,7 @@ export class CuentbancService {
       "areaEgresos":cuentasBanc.areaEgresos,
       "areaIngresos":cuentasBanc.areaIngresos,
       "areaValHumano":cuentasBanc.areaValHumano,
+      "opciones_adicionales":cuentasBanc.opciones_adicionales,
     };
     return this.httpcliente.post(this.url+'finanzas_catalogos_registracuentabancaria',data).pipe(
       catchError(this.handlerError)
