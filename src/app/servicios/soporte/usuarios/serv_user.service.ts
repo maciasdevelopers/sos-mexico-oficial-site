@@ -187,8 +187,9 @@ export class UsuariosService {
     return this.httpcliente.post(this.url+'user_solicitar_permiso_ver_docs',parametros, {headers: headers}).pipe(catchError(this.handlerError));
   }
   
-  user_datos_generales(){
-
+  user_datos_generales(){//usuario_datos_generales
+    return this.httpcliente.post(this.url+'usuario_datos_generales',null)
+    .pipe(catchError(this.handlerError));
   }
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){
