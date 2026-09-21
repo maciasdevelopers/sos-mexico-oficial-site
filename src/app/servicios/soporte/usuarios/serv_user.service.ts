@@ -188,7 +188,7 @@ export class UsuariosService {
   }
   
   user_datos_generales(): Observable<any>{//usuario_datos_generales
-    return this.httpcliente.post(this.url+'usuario_datos_generales',null)
+    return this.httpcliente.get(this.url+'usuario_datos_generales')
     .pipe(catchError(this.handlerError));
   }
 

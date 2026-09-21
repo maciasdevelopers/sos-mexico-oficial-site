@@ -25,7 +25,6 @@ import { DrawerModule } from 'primeng/drawer';
 import { BadgeModule } from 'primeng/badge';
 import { AvatarModule } from 'primeng/avatar';
 import { PanelMenuModule } from 'primeng/panelmenu';
-import { PerfilUsuarioInfo } from './perfil-usuario/perfil-usuario-info/perfil-usuario-info';
 import { PerfilUsuarioSeguridad } from './perfil-usuario/perfil-usuario-seguridad/perfil-usuario-seguridad';
 import { PerfilUsuarioEmpresas } from './perfil-usuario/perfil-usuario-empresas/perfil-usuario-empresas';
 import { PerfilUsuarioPermisos } from './perfil-usuario/perfil-usuario-permisos/perfil-usuario-permisos';
@@ -40,7 +39,6 @@ export function HttpLoaderFactory(http: HttpClient) {
 @NgModule({
   declarations: [
     PerfilUsuarioComponent,
-    PerfilUsuarioInfo,
     PerfilUsuarioSeguridad,
     PerfilUsuarioEmpresas,
     PerfilUsuarioPermisos,

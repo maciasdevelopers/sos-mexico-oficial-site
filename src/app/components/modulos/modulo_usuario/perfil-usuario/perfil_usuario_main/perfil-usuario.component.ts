@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { MenuItem } from 'primeng/api';
+import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
+import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
+import { TranslateService } from '@ngx-translate/core';
+import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_user.service';
 
 @Component({
   selector: 'app-perfil-usuario',
@@ -19,6 +22,7 @@ import { MenuItem } from 'primeng/api';
     '../../../../../styles/clientes.css',
     '../../../../../styles/collapsible.css',
     '../../../../../styles/row.css',
+    '../../../../../styles/explain.css',
     '../../../../../styles/encabezados.css',
     '../../../../../styles/buscador.css',
     '../../../../../styles/radioButtons.css',
@@ -30,14 +34,35 @@ import { MenuItem } from 'primeng/api';
     '../../../../../styles/switches.css',
     '../../../../../styles/telefonos.css',
     './perfil-usuario.component.css',
-  ]
+  ],
+  providers: [ConfirmationService]
 })
 export class PerfilUsuarioComponent implements OnInit {
   public seccion_profile_usuario:string = "informacion_general_user";
+  datos_usuario:any = [];
 
-  constructor() { }
+  constructor(
+    private validator: ValidatorServService,
+    private translate: TranslateService,
+    private primeAlerts: MessageService,
+    private confirmationService: ConfirmationService,
+    private user_serv: UsuariosService
+  ) {
+  }
 
-  ngOnInit() {
+  ngOnInit(): void {
+    this.info_usuario();  
+  }
+
+  info_usuario(){
+    this.user_serv.user_datos_generales().subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.datos_usuario = response.info_user; 
+          console.log(this.datos_usuario);
+        }
+      }, error => {console.log(error)}
+    );
   }
 
   seleccionaSeccionPerfil(seccion_menu:string){
