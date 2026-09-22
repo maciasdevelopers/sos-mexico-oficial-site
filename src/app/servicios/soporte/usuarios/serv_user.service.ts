@@ -200,7 +200,7 @@ export class UsuariosService {
   user_modulo_solicita_permiso(modulo:string,permiso:string): Observable<any>{
     let data = {"modulo":modulo,"permiso":permiso};
     console.log(data);
-    return this.httpcliente.post(this.url+'user_solicita_permisos',data)
+    return this.httpcliente.post(this.url+'mi_usuario_solicitar_permisos',data)
     .pipe(catchError(this.handlerError));
   }
 
