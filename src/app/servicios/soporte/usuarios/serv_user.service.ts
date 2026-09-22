@@ -187,8 +187,20 @@ export class UsuariosService {
     return this.httpcliente.post(this.url+'user_solicitar_permiso_ver_docs',parametros, {headers: headers}).pipe(catchError(this.handlerError));
   }
   
-  user_datos_generales(): Observable<any>{//usuario_datos_generales
-    return this.httpcliente.get(this.url+'usuario_datos_generales')
+  user_datos_generales(): Observable<any>{
+    return this.httpcliente.get(this.url+'mi_usuario_datos_generales')
+    .pipe(catchError(this.handlerError));
+  }
+  
+  user_permisos_por_empresa_logueada(): Observable<any>{
+    return this.httpcliente.get(this.url+'mi_usuario_permisos')
+    .pipe(catchError(this.handlerError));
+  }
+
+  user_modulo_solicita_permiso(modulo:string,permiso:string): Observable<any>{
+    let data = {"modulo":modulo,"permiso":permiso};
+    console.log(data);
+    return this.httpcliente.post(this.url+'user_solicita_permisos',data)
     .pipe(catchError(this.handlerError));
   }
 

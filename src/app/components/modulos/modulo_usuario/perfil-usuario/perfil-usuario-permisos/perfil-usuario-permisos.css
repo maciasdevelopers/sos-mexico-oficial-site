@@ -1,0 +1,20 @@
+p.permission_letrero{
+	margin: 0;
+	font-family: lato, FontAwesome !important;
+	font-size: smaller;
+	font-weight: bold;
+}
+
+p.permission_allowed{
+	color: green!important;
+}
+
+p.permission_denied{
+	color: red!important;
+  margin-right: 5px!important;
+}
+
+p.permission_denied, a.solicita_permiso {
+	height: 20px!important;
+	line-height: 20px!important;
+}

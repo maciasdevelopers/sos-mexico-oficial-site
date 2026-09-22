@@ -30,6 +30,8 @@ import { PerfilUsuarioEmpresas } from './perfil-usuario/perfil-usuario-empresas/
 import { PerfilUsuarioPermisos } from './perfil-usuario/perfil-usuario-permisos/perfil-usuario-permisos';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ButtonModule } from 'primeng/button';
+import { TabsModule } from 'primeng/tabs';
+import { DividerModule } from 'primeng/divider';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -61,6 +63,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     BadgeModule,
     AvatarModule,
     PanelMenuModule,
+    TabsModule,
+    DividerModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
