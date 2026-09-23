@@ -1,0 +1,269 @@
+<div class="col-12">
+  <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
+    <a (click)="esquemaImpuestosCatalogoTrue();" class="btn btn_extend bg-indigo-600">
+      <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
+    </a>
+    <a class="btn btn_extend bg-indigo-600" (click)="ver_esquemas_eliminados();">
+      <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;Esquemas de impuestos eliminados
+    </a>
+    @if (impEsquemasListaFalse.length > 0) {
+    }
+  </div>
+</div>
+
+<div class="col-12 row">
+  <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-3 col-xxl-3">
+    <div class="card card_main col-12" style="padding: 0!important;">
+      <div class="card-body" style="padding: 10px!important;">
+        <h5 class="card-title">Catalogo de esquema de impuestos</h5>
+        <p-table #impEsqListTrue [value]="impEsquemasListaTrue" [globalFilterFields]="['esquema_token','esquema_folio','esquema_concepto']" [paginator]="true" 
+          [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text" (input)="impEsqListTrue.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
+            </div>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th class="ultimo"></th>
+              <th pSortableColumn="esquema_folio">folio&nbsp;<p-sortIcon field="esquema_folio" /></th>
+              <th pSortableColumn="esquema_concepto">{{'desc' | translate}}&nbsp;<p-sortIcon field="esquema_concepto" /></th>
+              <th class="ultimo"></th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-esqList>
+            <tr>
+              <td class="ultimo">
+                <a class="btn bg-blue-600" (click)="verDetalleEsquemaImpuesto(esqList.esquema_token);">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </a>
+              </td>
+              <td>{{esqList.esquema_folio}}</td>
+              <td>{{esqList.esquema_concepto}}</td>
+              <td class="ultimo">
+                <a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaEsquemaImpuesto(esqList.esquema_token);">
+                  <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                </a>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="4" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-sm-6 col-md-8 col-lg-8 col-xl-9 col-xxl-9">
+    <div class="card card_main col-12" style="padding: 0!important;">
+      <div class="card-body" style="padding: 10px!important;">
+        <h5 class="card-title">Alta de esquema de impuestos</h5>
+        <div class="col-12 row">
+          <div class="input-group col-12">
+            <label for="req_especificacion" class="activeInput textAreaLabel">Descripci&oacute;n</label>
+            <textarea class="materialize-textarea validate" name="descripcion" (keyup)="keyupImpuestoEsquemaDescripcion($event.target);"></textarea>
+          </div>
+          <p-table #impEnabledList [value]="impuestosListaEnabled" [paginator]="true" [rows]="10"
+            [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+            [globalFilterFields]="['vinculacion','token_catalogo_impuesto','folio_impuesto','abreviacion_impuesto','concepto_impuesto','txtimporte','base_aplicable']">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="impEnabledList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="folio_impuesto">Folio&nbsp;<p-sortIcon field="folio_impuesto" /></th>
+                <th pSortableColumn="abreviacion_impuesto">Abreviaci&oacute;n&nbsp;<p-sortIcon field="abreviacion_impuesto" /></th>
+                <th pSortableColumn="concepto_impuesto">Concepto&nbsp;<p-sortIcon field="concepto_impuesto" /></th>
+                <th pSortableColumn="txtimporte">Importe del impuesto&nbsp;<p-sortIcon field="txtimporte" /></th>
+                <th pSortableColumn="base_aplicable">Aplica sobre&nbsp;<p-sortIcon field="base_aplicable" /></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-impVig>
+              <tr>
+                <td>
+                  <div class="form-check radio_check">
+                    <input class="form-check-input" type="checkbox" name="compraRow" [checked]="impVig.vinculacion == true" (click)="seleccionarImpuestoForEsquemas(impVig,$event.target);">
+                  </div>
+                </td>
+                <td>{{impVig.folio_impuesto}}</td>
+                <td class="td_names_rfc">{{impVig.abreviacion_impuesto}}</td>
+                <td class="td_names_rfc">{{impVig.concepto_impuesto}}</td>
+                <td class="td_importes">{{impVig.txtimporte}}</td>
+                <td>{{impVig.base_aplicable}}</td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="6" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+          <p-divider />
+          <div class="col-12 row">
+            <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-9"></div>
+            <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-3" style="display: flex !important;justify-content: end!important;">
+              <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaEsquemaNuevo ? 'disabled' : ''" [attr.disabled]="!validaEsquemaNuevo ? true : null"
+                [attr.aria-disabled]="!validaEsquemaNuevo ? true : null" (click)="validaEsquemaNuevo && registraEsquemaImpuesto();">
+                <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+              </a>
+            </div>
+            <div class="col-12 col-sm-3 col-md-3 col-lg-4 col-xl-4 col-xxl-4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-dialog header="Informaci&oacute;n de esquemas de impuestos registrados" [(visible)]="window_detalle_esquema" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+  @for (detEsq of impEsquemasDetalle; track $index) {
+    <div class="col-12 row">
+      <div class="col-12 col-sm-3 col-md-3 col-lg-2 col-xl-2 col-xxl-2 row">
+        @if (detEsq.habilitado) {
+          <a class="btn btn_extend text-bg-danger rounded-3" (click)="deshabilitaEsquemaImpuesto(detEsq.esquema_token);">
+            <i class="fa-solid fa-eye-slash"></i>&nbsp;{{'disable' | translate}}
+          </a>
+        } @else {
+          <a class="btn btn_extend text-bg-success rounded-3" (click)="habilitaEsquemaImpuesto(detEsq.esquema_token);">
+            <i class="fa-solid fa-circle-check"></i>&nbsp;{{'enable' | translate}}
+          </a>
+        }
+      </div>
+
+      <div class="input-group col-12">
+        <label for="req_especificacion" class="activeInput textAreaLabel">Descripci&oacute;n</label>
+        <textarea class="materialize-textarea validate" name="descripcion" (keyup)="keyupUpdateImpuestoEsquemaDescripcion(detEsq,$event.target);">{{detEsq.esquema_concepto}}</textarea>
+      </div>
+
+      <div class="col-12 row" style="border-top: solid 1px lightgray!important;padding:0!important;">
+        <div class="col-12 col-sm-3 col-md-3 col-lg-4 col-xl-4 col-xxl-4"></div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+          <button class="btn btnRow text-bg-success rounded-3" type="submit" name="btnAltaProducto2" style="padding: 0!important;margin-top: 5px!important;"
+            [disabled]="detEsq.esquema_concepto_respaldo == '' || detEsq.esquema_concepto_respaldo == detEsq.esquema_concepto"
+            (click)="updateConceptoEsquemaImpuesto(detEsq.esquema_token,detEsq.esquema_concepto_respaldo);">
+            <i class="fa-solid fa-floppy-disk" style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;{{'sav_cam' | translate}}
+          </button>
+        </div>
+        <div class="col-12 col-sm-3 col-md-3 col-lg-4 col-xl-4 col-xxl-4"></div>
+      </div>
+      <p-table #detEsqImp [value]="detEsq.impuestos" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+        [globalFilterFields]="['vinculado','token_catalogo_impuesto','folio_impuesto','abreviacion_impuesto','concepto_impuesto','txtimporte','base_aplicable']">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="detEsqImp.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th class="ultimo"></th>
+            <th pSortableColumn="folio_impuesto">Folio&nbsp;<p-sortIcon field="folio_impuesto" /></th>
+            <th pSortableColumn="abreviacion_impuesto">Abreviaci&oacute;n&nbsp;<p-sortIcon field="abreviacion_impuesto" /></th>
+            <th pSortableColumn="concepto_impuesto">Concepto&nbsp;<p-sortIcon field="concepto_impuesto" /></th>
+            <th pSortableColumn="txtimporte">Importe del impuesto&nbsp;<p-sortIcon field="txtimporte" /></th>
+            <th pSortableColumn="base_aplicable">Aplica sobre&nbsp;<p-sortIcon field="base_aplicable" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-impVig>
+          <tr>
+            <td>
+              <div class="form-check radio_check">
+                <input class="form-check-input" type="checkbox" name="compraRow"
+                  [checked]="impVig.vinculado"
+                  (click)="seleccionarImpuestoForUpdateEsquemas($event.target,detEsq.esquema_token,impVig.token_catalogo_impuesto);">
+              </div>
+            </td>
+            <td>{{impVig.folio_impuesto}}</td>
+            <td class="td_names_rfc">{{impVig.abreviacion_impuesto}}</td>
+            <td class="td_names_rfc">{{impVig.concepto_impuesto}}</td>
+            <td class="td_importes">{{impVig.txtimporte}}</td>
+            <td>{{impVig.base_aplicable}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="6" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  }
+</p-dialog>
+
+<p-dialog header="Informaci&oacute;n de esquemas de impuestos eliminados" [(visible)]="window_lista_esquemas_delete" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+  <p-table #impEsqListDeleted [value]="impEsquemasListaFalse" [globalFilterFields]="['esquema_folio','esquema_concepto','esquema_date_delete']" [paginator]="true" 
+    [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+    <ng-template #caption>
+      <div class="flex">
+        <p-iconfield iconPosition="left" class="ml-auto">
+          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+          <input pInputText type="text" (input)="impEsqListDeleted.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+        </p-iconfield>
+      </div>
+    </ng-template>
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="esquema_folio">folio&nbsp;<p-sortIcon field="esquema_folio" /></th>
+        <th pSortableColumn="esquema_concepto">{{'desc' | translate}}&nbsp;<p-sortIcon field="esquema_concepto" /></th>
+        <th pSortableColumn="esquema_date_delete">{{'f_delete' | translate}}&nbsp;<p-sortIcon field="esquema_date_delete" /></th>
+        <th class="ultimo"></th>
+        <th class="ultimo"></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-esqList>
+      <tr>
+        <td>{{esqList.esquema_folio}}</td>
+        <td>{{esqList.esquema_concepto}}</td>
+        <td>{{esqList.esquema_date_delete}}</td>
+        <td class="ultimo">
+          <a class="btn btn_extend text-bg-success rounded-3" (click)="restauraEsquemaImpuestos(esqList.esquema_token);">
+            <i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
+          </a>
+        </td>
+        <td class="ultimo">
+          <a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaPermEsquemaImpuestos(esqList.esquema_token);">
+            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+          </a>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="5" class="text-center py-4">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+            {{'no_rows' | translate}}
+          </p>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-dialog>

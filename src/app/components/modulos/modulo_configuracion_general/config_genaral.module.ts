@@ -69,6 +69,7 @@ import { UserPermisosContabilidad } from './usuarios/detalle-usuario/user-permis
 import { UserPermisosTecInfo } from './usuarios/detalle-usuario/user-permisos-tec-info/user-permisos-tec-info';
 import { UserPermisosModules } from './usuarios/detalle-usuario/user-permisos-modules/user-permisos-modules';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { UserPermisosRequest } from './usuarios/detalle-usuario/user-permisos-request/user-permisos-request';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -96,6 +97,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     UserPermisosContabilidad,
     UserPermisosTecInfo,
     UserPermisosModules,
+    UserPermisosRequest,
   ],
   imports: [
     //BrowserModule,

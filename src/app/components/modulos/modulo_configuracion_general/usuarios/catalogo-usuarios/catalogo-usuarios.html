@@ -84,11 +84,10 @@
         <h6 class="content">{{selectedUser.usuario_alias}}</h6>
       </div>   
     }
-    <!--<config_gral_usuario_detalle [usuarioID]="token_de_usuario"></config_gral_usuario_detalle>-->
+    
     @if (user_desglose_info && user_desglose_info.menus) {
       <p-tabs value="0" scrollable>
         <p-tablist>
-          <p-tab value="0">solicitud de permisos</p-tab>
           @for (menuTab of menuRegistry; track menuTab.key; let idx = $index) {
             <p-tab [value]="(idx + 2).toString()">
               {{ menuTab.labelTranslateKey | translate }}
@@ -96,19 +95,13 @@
           }
         </p-tablist>
         <p-tabpanels>
-          <p-tabpanel value="0"></p-tabpanel>
-          
           @for (menuTab of menuRegistry; track menuTab.key; let idx = $index) {
             <p-tabpanel [value]="(idx + 2).toString()">
-              <!-- ngComponentOutlet instancia automáticamente el componente del menú correspondiente -->
-              <ng-container *ngComponentOutlet="menuTab.component; inputs: getComponentInputs(menuTab.key)">
-              </ng-container>
+              <ng-container *ngComponentOutlet="menuTab.component; inputs: getComponentInputs(menuTab.key)"></ng-container>
             </p-tabpanel>
           }
         </p-tabpanels>
       </p-tabs>
-      <div class="col-12 row">
-      </div>
     } @else {
       <!-- Loader visual de PrimeNG mientras carga el API de Laravel -->
       <div class="d-flex justify-content-center align-items-center p-5">

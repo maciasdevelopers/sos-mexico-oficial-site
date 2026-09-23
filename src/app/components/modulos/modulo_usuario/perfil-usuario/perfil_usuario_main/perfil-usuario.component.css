@@ -37,3 +37,13 @@
   border-style: dashed !important;
 	border-radius: 8px;
 }
+
+.profile_seccion_no_selected{
+  height: 100%!important;
+	color: #353535!important;
+  font-weight: bold!important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+}

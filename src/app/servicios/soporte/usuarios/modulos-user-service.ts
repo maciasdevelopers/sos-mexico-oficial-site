@@ -22,6 +22,13 @@ export class ModulosUserService {
     this.url = global.urlApi;
   }
 
+  user_aprobar_permiso(usuario_empresa:string,usuario_user:string,soli_permiso_token:string,modulo:string,permiso:string): Observable<any>{
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"soli_permiso_token":soli_permiso_token,"modulo":modulo,"permiso":permiso};
+    console.log(data);
+    return this.httpcliente.post(this.url+'user_soli_permiso_aprobar',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   user_acceso_modulo_ssic(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso};
     console.log(data);

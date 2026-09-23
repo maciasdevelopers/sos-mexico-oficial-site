@@ -9,6 +9,7 @@ import { UserPermisosFinanzas } from '../detalle-usuario/user-permisos-finanzas/
 import { UserPermisosVhumano } from '../detalle-usuario/user-permisos-vhumano/user-permisos-vhumano';
 import { UserPermisosContabilidad } from '../detalle-usuario/user-permisos-contabilidad/user-permisos-contabilidad';
 import { UserPermisosTecInfo } from '../detalle-usuario/user-permisos-tec-info/user-permisos-tec-info';
+import { UserPermisosRequest } from '../detalle-usuario/user-permisos-request/user-permisos-request';
 
 export interface MenuTabConfig {
   key: string;            // 'ssic_menu_ger', 'ssic_menu_ing', etc.
@@ -17,6 +18,7 @@ export interface MenuTabConfig {
 }
 
 export const SSIC_MENU_REGISTRY: MenuTabConfig[] = [
+  { key: 'solicitudes_permisos', labelTranslateKey: 'solicitudes_permisos', component: UserPermisosRequest },
   { key: 'modules_permisos', labelTranslateKey: 'modules_permisos', component: UserPermisosModules },
   { key: 'ssic_menu_ger', labelTranslateKey: 'ssic_menu_ger', component: UserPermisosGerencia },
   { key: 'ssic_menu_ing', labelTranslateKey: 'ssic_menu_ing', component: UserPermisosIngresos },

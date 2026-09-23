@@ -98,6 +98,7 @@ export class ConfigGralUsuariosComponent implements OnInit{
         if (response.status == 'success') {
           const rawUser = response.usuario[0];
           const menusMap: Record<string, any> = {
+            'solicitudes_permisos': rawUser.solicitudes_permisos || [],
             'modules_permisos': rawUser.listModulos || [],
             'ssic_menu_ger': rawUser.conf_gerencia || [],
             'ssic_menu_ing': rawUser.conf_ingresos || [],

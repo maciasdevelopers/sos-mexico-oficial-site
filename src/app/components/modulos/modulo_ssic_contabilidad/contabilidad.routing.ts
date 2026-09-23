@@ -9,7 +9,7 @@ import { CargaMasivaCFDI } from "./carga-masiva-cfdi/carga-masiva-cfdi";
 
 // importacion de componentes
 	import { App } from "../../../app";
-  import { CatalogoGeneralImpuestosComponent } from "./catalogos/impuestos/catalogo_general_impuestos.component";
+  import { CatalogoGeneralImpuestosComponent } from "./catalogos/impuestos/cat_impuestos_main/catalogo_general_impuestos.component";
 	import { CuentasContablesListaComponent } from "./catalogos/cuentas_contables/cuentas_contables_lista/cuentas_contables_lista.component";
   //Aportaciones
   import { CalculoAportacionesSegSocialComponent } from "./catalogos/calculo_aport_seg_social/calculo_aport_seg_social.component";
