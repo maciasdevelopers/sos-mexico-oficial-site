@@ -1,5 +1,6 @@
 import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { IniciarSesionComponent } from './componentes_soporte/iniciar_sesion_component/iniciar_sesion_component'; 
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
