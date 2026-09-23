@@ -173,11 +173,36 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
 
   inicializaMenus() {
     const es_admin_emp = this.sessionContext.empresa_data?.es_administradora;
+
+    // Si sector_gerencia puede ser undefined/null, usa navegación segura y encadenamiento lógico
+    const sector_gerencia = this.sessionContext.empresa_data?.conf_gerencia || [];
+    const sector_ingresos = this.sessionContext.empresa_data?.conf_ingresos || [];
+    const sector_egresos = this.sessionContext.empresa_data?.conf_egresos || [];
+    const sector_inventarios = this.sessionContext.empresa_data?.conf_inventarios || [];
+    const sector_produ_process = this.sessionContext.empresa_data?.conf_produ_process || [];
+    const sector_finanzas = this.sessionContext.empresa_data?.conf_finanzas || [];
+    const sector_valor_humano = this.sessionContext.empresa_data?.conf_valor_humano || [];
+    const sector_contabilidad = this.sessionContext.empresa_data?.conf_contabilidad || [];
+    const sector_tec_info = this.sessionContext.empresa_data?.conf_tec_info || [];
+    
+    // Retorna true si al menos un elemento tiene bool_acceso en true/1
+    const acceso_gerencia: boolean = sector_gerencia.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_ingresos: boolean = sector_ingresos.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_egresos: boolean = sector_egresos.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_inventarios: boolean = sector_inventarios.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_produ_process: boolean = sector_produ_process.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_finanzas: boolean = sector_finanzas.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_valor_humano: boolean = sector_valor_humano.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_contabilidad: boolean = sector_contabilidad.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_tec_info: boolean = sector_tec_info.some((gere: any) => Boolean(gere.bool_acceso));
+    console.log(acceso_gerencia);
+
+
     console.log(es_admin_emp);
 
     this.menuSSIC = [
       {
-        key: '0', label: 'ssic_menu_ger', data: 'folder_monitoreo',
+        key: '0', label: 'ssic_menu_ger', data: 'folder_monitoreo', disabled:!acceso_gerencia,
         children: [
           {
             key: '0-0', label: 'menu_moni', data: 'folder_monitoreo',
@@ -269,7 +294,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '1', label: 'ssic_menu_ing', data: 'folder_monitoreo',
+        key: '1', label: 'ssic_menu_ing', data: 'folder_monitoreo', disabled:!acceso_ingresos,
         children: [
           { key: '1-0', label: 'menu_sales', link: './plataformas/ssic/ingresos/registro_de_ventas' },
           {
@@ -309,7 +334,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '2', label: 'ssic_menu_egr', data: 'folder_monitoreo',
+        key: '2', label: 'ssic_menu_egr', data: 'folder_monitoreo', disabled:!acceso_egresos,
         children: [
           { key: '2-0', label: 'menu_purchases', link: './plataformas/ssic/egresos/ordenes_de_compra' },
           { key: '2-1', label: 'menu_purchasing_logistics', link: './plataformas/ssic/egresos/logistica_de_compras' },
@@ -338,7 +363,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '3', label: 'ssic_menu_inven', data: 'folder_monitoreo',
+        key: '3', label: 'ssic_menu_inven', data: 'folder_monitoreo', disabled:!acceso_inventarios,
         children: [
           {
             key: '3-0', label: 'menu_inv_movement_records',
@@ -391,7 +416,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '4', label: 'ssic_menu_prod', data: 'folder_monitoreo',
+        key: '4', label: 'ssic_menu_prod', data: 'folder_monitoreo', disabled:!acceso_produ_process,
         children: [
           {
             key: '4-0', label: 'menu_planning',
@@ -423,7 +448,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '5', label: 'ssic_menu_fnzs', data: 'folder_monitoreo',
+        key: '5', label: 'ssic_menu_fnzs', data: 'folder_monitoreo', disabled:!acceso_finanzas,
         children: [
           { key: '5-0', label: 'menu_collection_orders', link: './plataformas/ssic/finanzas/ordenes_de_cobro' },
           { key: '5-1', label: 'menu_payment_orders', link: './plataformas/ssic/finanzas/ordenes_de_pago' },
@@ -479,7 +504,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '6', label: 'ssic_menu_vhn', data: 'folder_monitoreo',
+        key: '6', label: 'ssic_menu_vhn', data: 'folder_monitoreo', disabled:!acceso_valor_humano,
         children: [
           {
             key: '6-0', label: 'menu_human_val_linked_records',
@@ -528,7 +553,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '7', label: 'ssic_menu_con', data: 'folder_monitoreo',
+        key: '7', label: 'ssic_menu_con', data: 'folder_monitoreo', disabled:!acceso_contabilidad,
         children: [
           {
             key: '7-0', label: 'menu_accounting_records',
@@ -615,7 +640,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '8', label: 'ssic_menu_tec', data: 'folder_monitoreo',
+        key: '8', label: 'ssic_menu_tec', data: 'folder_monitoreo', disabled:!acceso_tec_info,
         children: [
           {
             key: '8-0', label: 'menu_support_assistance',
@@ -769,7 +794,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
 
     if (siblings) {
       siblings.forEach((node: any) => {
-        if (node.key !== nodeExpanded.key) {
+        if (node.disabled || node.key !== nodeExpanded.key) {
           node.expanded = false;
         }
       });

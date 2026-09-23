@@ -109,15 +109,19 @@
                     [value]="menuSSIC" 
                     styleClass="w-full md:w-[30rem]" 
                     selectionMode="single" 
+                    [filter]="true"
+                    filterPlaceholder="Search"
                     (onNodeSelect)="onNodeSelected($event);" 
                     (onNodeExpand)="onNodeExpand($event,menuSSIC);" 
                     (onNodeCollapse)="onNodeCollapse($event);"
                   >
-                    <ng-template let-node pTemplate="url">
-                      <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+                    <ng-template let-node pTemplate="url" [disabled]="true">
+                      <a [href]="node.disabled ? null : node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary" 
+                        [ngClass]="node.label"
+                        (click)="node.disabled ? $event.preventDefault() : null">{{ node.label | translate}}</a>
                     </ng-template>
                     <ng-template let-node pTemplate="default">
-                      <b>{{ node.label | translate}}</b>
+                      <b [ngClass]="node.label">{{ node.label | translate}}</b>
                     </ng-template>
                   </p-tree>
                 }
