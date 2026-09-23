@@ -1,1 +1,59 @@
-<p>pruebacomponent works!</p>
+<div class="login-page">
+  <!-- Encabezado superior -->
+  <header class="login-header">
+    <h2>Acceder</h2>
+    <button class="close-btn">&times;</button>
+  </header>
+
+  <div class="login-container">
+    
+    <!-- LADO IZQUIERDO: Formulario -->
+    <div class="form-section">
+      <!-- El evento submit está prevenido para que no guarde ni recargue la página -->
+      <form (submit)="$event.preventDefault()"> 
+        
+        <div class="form-group">
+          <label for="username">
+            <i class="fa fa-user"></i> Nombre de usuario
+          </label>
+          <input type="text" id="username" placeholder="Escribe tu usuario" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">
+            <i class="fa fa-lock"></i> Contraseña
+          </label>
+          <div class="password-wrapper">
+            <input type="password" id="password" placeholder="••••••••••" />
+            <button type="button" class="toggle-password">
+              <i class="fa fa-eye"></i>
+            </button>
+          </div>
+          <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <p class="password-hint">
+          Tu contraseña debe tener entre 8 y 20 caracteres, contener letras, números y caracteres especiales, y no debe contener espacios ni emojis.
+        </p>
+
+        <button type="submit" class="submit-btn">
+          <i class="fa fa-save"></i> Iniciar sesión
+        </button>
+
+        <div class="bottom-bar"></div>
+      </form>
+    </div>
+
+    <!-- LADO DERECHO: Imagen -->
+    <div class="image-section">
+      
+      <!-- ========================================== -->
+      <!-- AQUÍ VA TU IMAGEN -->
+      <!-- Cambia "ruta_de_tu_imagen.jpg" por la ruta real de tus assets -->
+      <img src="" alt="" class="login-illustration" />
+      <!-- ========================================== -->
+
+    </div>
+
+  </div>
+</div>
