@@ -2187,3 +2187,23 @@ div.file_input_group button{
 div.file_input_group button:hover{
   background-color: #2563eb !important;
 }
+
+::ng-deep .p-tree .p-treenode-content.p-disabled {
+  display: none !important;
+}
+
+.disabledView{
+  pointer-events: none!important;
+  background-color: gray!important;
+  opacity: 0.7!important;
+}
+
+::ng-deep .nodo-destacado .p-treenode-content {
+  background-color: #f0fdf4 !important;
+  border-left: 4px solid #16a34a !important;
+}
+
+::ng-deep .nodo-bloqueado .p-treenode-content {
+  background-color: #fef2f2 !important;
+  cursor: not-allowed;
+}

@@ -195,14 +195,11 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     const acceso_valor_humano: boolean = sector_valor_humano.some((gere: any) => Boolean(gere.bool_acceso));
     const acceso_contabilidad: boolean = sector_contabilidad.some((gere: any) => Boolean(gere.bool_acceso));
     const acceso_tec_info: boolean = sector_tec_info.some((gere: any) => Boolean(gere.bool_acceso));
-    console.log(acceso_gerencia);
-
-
     console.log(es_admin_emp);
 
     this.menuSSIC = [
       {
-        key: '0', label: 'ssic_menu_ger', data: 'folder_monitoreo', disabled:!acceso_gerencia,
+        key: '0', label: 'ssic_menu_ger', data: 'folder_monitoreo', disabled:!acceso_gerencia,styleClass: acceso_gerencia ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           {
             key: '0-0', label: 'menu_moni', data: 'folder_monitoreo',
@@ -294,7 +291,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '1', label: 'ssic_menu_ing', data: 'folder_monitoreo', disabled:!acceso_ingresos,
+        key: '1', label: 'ssic_menu_ing', data: 'folder_monitoreo', disabled:!acceso_ingresos,styleClass: acceso_ingresos ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           { key: '1-0', label: 'menu_sales', link: './plataformas/ssic/ingresos/registro_de_ventas' },
           {
@@ -334,7 +331,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '2', label: 'ssic_menu_egr', data: 'folder_monitoreo', disabled:!acceso_egresos,
+        key: '2', label: 'ssic_menu_egr', data: 'folder_monitoreo', disabled:!acceso_egresos,styleClass: acceso_egresos ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           { key: '2-0', label: 'menu_purchases', link: './plataformas/ssic/egresos/ordenes_de_compra' },
           { key: '2-1', label: 'menu_purchasing_logistics', link: './plataformas/ssic/egresos/logistica_de_compras' },
@@ -363,7 +360,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '3', label: 'ssic_menu_inven', data: 'folder_monitoreo', disabled:!acceso_inventarios,
+        key: '3', label: 'ssic_menu_inven', data: 'folder_monitoreo', disabled:!acceso_inventarios,styleClass: acceso_inventarios ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           {
             key: '3-0', label: 'menu_inv_movement_records',
@@ -416,7 +413,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '4', label: 'ssic_menu_prod', data: 'folder_monitoreo', disabled:!acceso_produ_process,
+        key: '4', label: 'ssic_menu_prod', data: 'folder_monitoreo', disabled:!acceso_produ_process,styleClass: acceso_produ_process ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           {
             key: '4-0', label: 'menu_planning',
@@ -448,7 +445,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '5', label: 'ssic_menu_fnzs', data: 'folder_monitoreo', disabled:!acceso_finanzas,
+        key: '5', label: 'ssic_menu_fnzs', data: 'folder_monitoreo', disabled:!acceso_finanzas,styleClass: acceso_finanzas ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           { key: '5-0', label: 'menu_collection_orders', link: './plataformas/ssic/finanzas/ordenes_de_cobro' },
           { key: '5-1', label: 'menu_payment_orders', link: './plataformas/ssic/finanzas/ordenes_de_pago' },
@@ -504,7 +501,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '6', label: 'ssic_menu_vhn', data: 'folder_monitoreo', disabled:!acceso_valor_humano,
+        key: '6', label: 'ssic_menu_vhn', data: 'folder_monitoreo', disabled:!acceso_valor_humano,styleClass: acceso_valor_humano ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           {
             key: '6-0', label: 'menu_human_val_linked_records',
@@ -553,7 +550,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '7', label: 'ssic_menu_con', data: 'folder_monitoreo', disabled:!acceso_contabilidad,
+        key: '7', label: 'ssic_menu_con', data: 'folder_monitoreo', disabled:!acceso_contabilidad,styleClass: acceso_contabilidad ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           {
             key: '7-0', label: 'menu_accounting_records',
@@ -640,7 +637,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '8', label: 'ssic_menu_tec', data: 'folder_monitoreo', disabled:!acceso_tec_info,
+        key: '8', label: 'ssic_menu_tec', data: 'folder_monitoreo', disabled:!acceso_tec_info,styleClass: acceso_tec_info ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           {
             key: '8-0', label: 'menu_support_assistance',

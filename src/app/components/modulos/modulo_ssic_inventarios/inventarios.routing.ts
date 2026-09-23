@@ -54,6 +54,7 @@ import { ListaPreciosComponent } from './inventarios_catalogos/lista-precios/lis
 import { UnidadesMedidaComponent } from './inventarios_catalogos/unidades-medida/unidades-medida.component';
 import { InventKardexComponent } from "./inventarios_reportes/inventarios_kardex/inventarios_kardex.component";
 import { InventariosOrdenesRecepcionComponent } from "./reg_vinc_movim_alinventario/ordenes_de_recepcion/inventarios_ordenes_recepcion.component";
+import { InventariosGuard } from "../../../servicios/ssic_guards/inventarios-guard";
 
 //import { ListaGastoEgresosComponent } from "./gastos/lista/listagastoegresos.component";
 //import { AltaGastoEgresosComponent } from "./gastos/alta/altagastoegresos.component";
@@ -61,49 +62,49 @@ import { InventariosOrdenesRecepcionComponent } from "./reg_vinc_movim_alinventa
 console.log(localStorage.length);
 const sosRutas: Routes = [
   //registros relacionados con movimientos al inventario
-  { path: 'ordenes_de_recepcion', component: InventariosOrdenesRecepcionComponent, canActivate: [AuthGuardService] },
-  { path: 'reporte_de_incidencias', component: ComingSoonComponent, canActivate: [AuthGuardService] },
-  { path: 'articulos_alternos', component: ComingSoonComponent, canActivate: [AuthGuardService] },
-  { path: 'ajustes_a_los_costos_por_arribo_de_mercancias_compradas', component: ComingSoonComponent, canActivate: [AuthGuardService] },
-  { path: 'bloqueo_desbloqueo_de_existencias', component: ComingSoonComponent, canActivate: [AuthGuardService] },
-  { path: 'ajustes_manuales_a_los_inventarios', component: ComingSoonComponent, canActivate: [AuthGuardService] },
+  { path: 'ordenes_de_recepcion', component: InventariosOrdenesRecepcionComponent, canActivate: [AuthGuardService,InventariosGuard] },
+  { path: 'reporte_de_incidencias', component: ComingSoonComponent, canActivate: [AuthGuardService,InventariosGuard] },
+  { path: 'articulos_alternos', component: ComingSoonComponent, canActivate: [AuthGuardService,InventariosGuard] },
+  { path: 'ajustes_a_los_costos_por_arribo_de_mercancias_compradas', component: ComingSoonComponent, canActivate: [AuthGuardService,InventariosGuard] },
+  { path: 'bloqueo_desbloqueo_de_existencias', component: ComingSoonComponent, canActivate: [AuthGuardService,InventariosGuard] },
+  { path: 'ajustes_manuales_a_los_inventarios', component: ComingSoonComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //catalogos
   //productos
-  { path: 'productos', component: ProductosInventariosMainComponent, canActivate: [AuthGuardService] },
+  { path: 'productos', component: ProductosInventariosMainComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //servicios
-  { path: 'servicios', component: InventServiciosMainComponent, canActivate: [AuthGuardService] },
+  { path: 'servicios', component: InventServiciosMainComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //Códigos de barras
-  { path: 'codigos_de_barras', component: CodigosDeBarrasComponent, canActivate: [AuthGuardService] },
+  { path: 'codigos_de_barras', component: CodigosDeBarrasComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //Lotes
-  { path: 'lotes', component: CatalogoLoteInventComponent, canActivate: [AuthGuardService] },
+  { path: 'lotes', component: CatalogoLoteInventComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //Pedimentos aduanales
-  { path: 'pedimentos_aduanales', component: ListaPedimentoEgresosComponent, canActivate: [AuthGuardService] },
+  { path: 'pedimentos_aduanales', component: ListaPedimentoEgresosComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //Series
-  { path: 'series', component: SeriesCatalogoComponent, canActivate: [AuthGuardService] },
+  { path: 'series', component: SeriesCatalogoComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //Lineas de productos
-  { path: 'lineas_de_productos', component: LineasDeProductosComponent, canActivate: [AuthGuardService] },
+  { path: 'lineas_de_productos', component: LineasDeProductosComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //Departamentos
-  { path: 'departamentos', component: DepartamentosComponent, canActivate: [AuthGuardService] },
+  { path: 'departamentos', component: DepartamentosComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //Activos fijos
-  { path: 'activos_fijos', component: ListaActivoFijoEgresosComponent, canActivate: [AuthGuardService] },
+  { path: 'activos_fijos', component: ListaActivoFijoEgresosComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //Activos intangibles
-  { path: 'activos_diferidos', component: ListaActivoDiferidoInventariosComponent, canActivate: [AuthGuardService] },
+  { path: 'activos_diferidos', component: ListaActivoDiferidoInventariosComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //Establecimientos
-  { path: 'establecimientos', component: EstablecimientosInventariosComponent, canActivate: [AuthGuardService] },
+  { path: 'establecimientos', component: EstablecimientosInventariosComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //lista de precios
-  { path: 'lista_de_precios', component: ListaPreciosComponent, canActivate: [AuthGuardService] },
+  { path: 'lista_de_precios', component: ListaPreciosComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //unidades de medida
-  { path: 'unidades_de_medida', component: UnidadesMedidaComponent, canActivate: [AuthGuardService] },
+  { path: 'unidades_de_medida', component: UnidadesMedidaComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //{path:'catalogodegastos',component:ListaGastoEgresosComponent,canActivate:[AuthGuardService]},
   //{path:'altadegastos',component:AltaGastoEgresosComponent,canActivate:[AuthGuardService]},
   //reportes
-  { path: 'lista_general_de_productos_y_servicios', component: ComingSoonComponent, canActivate: [AuthGuardService] },
-  { path: 'kardex_de_inventarios', component: InventKardexComponent, canActivate: [AuthGuardService] },
-  { path: 'reporte_de_stock', component: ComingSoonComponent, canActivate: [AuthGuardService] },
-  { path: 'reporte_de_productos_comprometidos', component: ComingSoonComponent, canActivate: [AuthGuardService] },
-  { path: 'reporte_de_productos_transito_por_compra', component: ComingSoonComponent, canActivate: [AuthGuardService] },
-  { path: 'reporte_de_productos_transito_por_venta', component: ComingSoonComponent, canActivate: [AuthGuardService] },
-  { path: 'reporte_de_rotacion_de_productos', component: ComingSoonComponent, canActivate: [AuthGuardService] },
+  { path: 'lista_general_de_productos_y_servicios', component: ComingSoonComponent, canActivate: [AuthGuardService,InventariosGuard] },
+  { path: 'kardex_de_inventarios', component: InventKardexComponent, canActivate: [AuthGuardService,InventariosGuard] },
+  { path: 'reporte_de_stock', component: ComingSoonComponent, canActivate: [AuthGuardService,InventariosGuard] },
+  { path: 'reporte_de_productos_comprometidos', component: ComingSoonComponent, canActivate: [AuthGuardService,InventariosGuard] },
+  { path: 'reporte_de_productos_transito_por_compra', component: ComingSoonComponent, canActivate: [AuthGuardService,InventariosGuard] },
+  { path: 'reporte_de_productos_transito_por_venta', component: ComingSoonComponent, canActivate: [AuthGuardService,InventariosGuard] },
+  { path: 'reporte_de_rotacion_de_productos', component: ComingSoonComponent, canActivate: [AuthGuardService,InventariosGuard] },
 ];
 
 NgModule({

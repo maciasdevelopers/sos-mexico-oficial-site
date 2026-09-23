@@ -115,10 +115,9 @@
                     (onNodeExpand)="onNodeExpand($event,menuSSIC);" 
                     (onNodeCollapse)="onNodeCollapse($event);"
                   >
-                    <ng-template let-node pTemplate="url" [disabled]="true">
+                    <ng-template let-node pTemplate="url">
                       <a [href]="node.disabled ? null : node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary" 
-                        [ngClass]="node.label"
-                        (click)="node.disabled ? $event.preventDefault() : null">{{ node.label | translate}}</a>
+                        [ngClass]="node.disabled ? 'disabledView' : ''" (click)="node.disabled ? $event.preventDefault() : null">{{ node.label | translate}}</a>
                     </ng-template>
                     <ng-template let-node pTemplate="default">
                       <b [ngClass]="node.label">{{ node.label | translate}}</b>

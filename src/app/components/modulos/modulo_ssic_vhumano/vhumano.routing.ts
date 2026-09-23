@@ -16,37 +16,38 @@ import { AportacionesEIsnComponent } from './registros_vinculados_a_valor_humano
 import { VHReportesNominaAnalisisComponent } from "./reportes/analisis_de_nomina/analisis_de_nomina.component";
 import { VHReportesAsimiladosAnalisisComponent } from './reportes/analisis_de_asimilados/analisis_de_asimilados';
 import { VHumanoSolicitudesCancelacion } from "./vhumano-solicitudes-cancelacion/vhumano_cancel_solicitudes/vhumano-solicitudes-cancelacion";
+import { VhumanoGuard } from "../../../servicios/ssic_guards/vhumano-guard";
 
 console.log(localStorage.length);
 const sosRutas: Routes = [
   //Registros vinculados con valor humano
-	  {path:'aportaciones_e_isn',component: AportacionesEIsnComponent,canActivate:[AuthGuardService]},
-	  {path:'resposivas_de_equipo_herremientas_y_otros',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-	  {path:'asistencias_e_incidencias',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-	  {path:'solicitud_de_vacaciones',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-	  {path:'permisos_laborales',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-	  {path:'incapacidades',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-	  {path:'incidencia_laboral',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-	  {path:'acta_administrativa_laboral',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-	  {path:'descuentos_a_la_nomina',component: ComingSoonComponent,canActivate:[AuthGuardService]},
+	  {path:'aportaciones_e_isn',component: AportacionesEIsnComponent,canActivate:[AuthGuardService,VhumanoGuard]},
+	  {path:'resposivas_de_equipo_herremientas_y_otros',component: ComingSoonComponent,canActivate:[AuthGuardService,VhumanoGuard]},
+	  {path:'asistencias_e_incidencias',component: ComingSoonComponent,canActivate:[AuthGuardService,VhumanoGuard]},
+	  {path:'solicitud_de_vacaciones',component: ComingSoonComponent,canActivate:[AuthGuardService,VhumanoGuard]},
+	  {path:'permisos_laborales',component: ComingSoonComponent,canActivate:[AuthGuardService,VhumanoGuard]},
+	  {path:'incapacidades',component: ComingSoonComponent,canActivate:[AuthGuardService,VhumanoGuard]},
+	  {path:'incidencia_laboral',component: ComingSoonComponent,canActivate:[AuthGuardService,VhumanoGuard]},
+	  {path:'acta_administrativa_laboral',component: ComingSoonComponent,canActivate:[AuthGuardService,VhumanoGuard]},
+	  {path:'descuentos_a_la_nomina',component: ComingSoonComponent,canActivate:[AuthGuardService,VhumanoGuard]},
     //reembolsos
-    {path:'reembolsos',component: VHumReembolsosComponent,canActivate:[AuthGuardService]},
-    {path:'reembolso_detalle/:tknReem',component: VHumReemDetComponent,canActivate:[AuthGuardService]},
+    {path:'reembolsos',component: VHumReembolsosComponent,canActivate:[AuthGuardService,VhumanoGuard]},
+    {path:'reembolso_detalle/:tknReem',component: VHumReemDetComponent,canActivate:[AuthGuardService,VhumanoGuard]},
   //Catálogos
     //trabajadores
-    {path:'trabajadores',component: VHTrabajadoresListaComponent,canActivate:[AuthGuardService]},
+    {path:'trabajadores',component: VHTrabajadoresListaComponent,canActivate:[AuthGuardService,VhumanoGuard]},
     //Centro de trabajo
-    {path:'centro_de_trabajo',component: VHCentrosTrabajoListaComponent,canActivate:[AuthGuardService]},
-    {path:'centros_de_trabajo_alta',component: VHCentrosTrabajoAltaComponent,canActivate:[AuthGuardService]},
+    {path:'centro_de_trabajo',component: VHCentrosTrabajoListaComponent,canActivate:[AuthGuardService,VhumanoGuard]},
+    {path:'centros_de_trabajo_alta',component: VHCentrosTrabajoAltaComponent,canActivate:[AuthGuardService,VhumanoGuard]},
     //Jornadas de trabajo
-    {path:'jornadas_de_trabajo',component: ComingSoonComponent,canActivate:[AuthGuardService]},
+    {path:'jornadas_de_trabajo',component: ComingSoonComponent,canActivate:[AuthGuardService,VhumanoGuard]},
   //Reportes
     //Analisis de nomina
-    {path:'analisis_de_nomina',component: VHReportesNominaAnalisisComponent,canActivate:[AuthGuardService]},
+    {path:'analisis_de_nomina',component: VHReportesNominaAnalisisComponent,canActivate:[AuthGuardService,VhumanoGuard]},
     //Analisis de asimilados
-    {path:'analisis_de_asimilados',component: VHReportesAsimiladosAnalisisComponent,canActivate:[AuthGuardService]},
+    {path:'analisis_de_asimilados',component: VHReportesAsimiladosAnalisisComponent,canActivate:[AuthGuardService,VhumanoGuard]},
     //solicitudes_de_cancelacion
-    {path:'solicitudes_de_cancelacion',component: VHumanoSolicitudesCancelacion,canActivate:[AuthGuardService]},
+    {path:'solicitudes_de_cancelacion',component: VHumanoSolicitudesCancelacion,canActivate:[AuthGuardService,VhumanoGuard]},
 ];
 
 NgModule({

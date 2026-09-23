@@ -16,19 +16,20 @@ import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
   import { SoporteComponent } from "./soporte/menu_soporte/soporte.component";
   import { ComunicacionLista } from "./comunicacion/comunicacion-lista/comunicacion-lista";
   import { PublicacionesListaComponent } from "./publicaciones/publicaciones_lista/publicaciones_lista.component";
+import { TecInfoGuard } from "../../../servicios/ssic_guards/tec-info-guard";
   
 //console.log(sessionStorage.length);//sessionStorage.length
 console.log(localStorage.length);
 const sosRutas: Routes = [
-	//{path:'',component: ListaProdIngresosComponent,canActivate:[AuthGuardService]},
-  //{path:'devices_alta',component: TECIAltaDeviceComponent,canActivate:[AuthGuardService]},
-  //{path:'devices_lista',component: TECIListaDeviceComponent,canActivate:[AuthGuardService]},
-  //{path:'plataformas_digitales_alta',component: ContAltaDigitalPlataformComponent,canActivate:[AuthGuardService]},
-  //{path:'plataformas_digitales_lista',component: ContListaDigitalPlataformComponent,canActivate:[AuthGuardService]},
+	//{path:'',component: ListaProdIngresosComponent,canActivate:[AuthGuardService,TecInfoGuard]},
+  //{path:'devices_alta',component: TECIAltaDeviceComponent,canActivate:[AuthGuardService,TecInfoGuard]},
+  //{path:'devices_lista',component: TECIListaDeviceComponent,canActivate:[AuthGuardService,TecInfoGuard]},
+  //{path:'plataformas_digitales_alta',component: ContAltaDigitalPlataformComponent,canActivate:[AuthGuardService,TecInfoGuard]},
+  //{path:'plataformas_digitales_lista',component: ContListaDigitalPlataformComponent,canActivate:[AuthGuardService,TecInfoGuard]},
   
-  {path:'apps_complementarias',component: AppsComplementariasComponent,canActivate:[AuthGuardService]},
-  {path:'soporte_admin',component: ComingSoonComponent,canActivate:[AuthGuardService]},//SoporteComponent
-  {path:'comunicacion',component: ComingSoonComponent,canActivate:[AuthGuardService]},//ComunicacionLista
+  {path:'apps_complementarias',component: AppsComplementariasComponent,canActivate:[AuthGuardService,TecInfoGuard]},
+  {path:'soporte_admin',component: ComingSoonComponent,canActivate:[AuthGuardService,TecInfoGuard]},//SoporteComponent
+  {path:'comunicacion',component: ComingSoonComponent,canActivate:[AuthGuardService,TecInfoGuard]},//ComunicacionLista
   {path:'publicaciones',component: PublicacionesListaComponent,canActivate:[AuthGuardService]}
 ];
 

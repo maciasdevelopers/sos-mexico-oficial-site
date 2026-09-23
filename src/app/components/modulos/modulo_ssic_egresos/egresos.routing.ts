@@ -43,54 +43,55 @@ import { FacturacionproveedorComponent } from "./compras/compra_nuevo_registro/c
 import { ComisionesYReembolsosComponent } from './comisiones_y_reembolsos/comisiones_y_reembolsos.component';
 import { EgresosSolicitudesDeCancelacion } from "./egresos-solicitudes-de-cancelacion/egresos-solicitudes-de-cancelacion";
 import { TercReemListasComponent } from "./seccion_empleados/terc_reem_lista/terc_reem_lista.component";
+import { EgresosGuard } from "../../../servicios/ssic_guards/egresos-guard";
 
 //console.log(sessionStorage.length);//sessionStorage.length
 console.log(localStorage.length);
 const sosRutas: Routes = [
   //compras
   //Requisición
-  { path: 'compras/requisiciones/catalogo', component: ListaRequisicionComponent, canActivate: [AuthGuardService] },
-  { path: 'compras/requisiciones/registro', component: AltaRequisicionComponent, canActivate: [AuthGuardService] },
+  { path: 'compras/requisiciones/catalogo', component: ListaRequisicionComponent, canActivate: [AuthGuardService,EgresosGuard]},
+  { path: 'compras/requisiciones/registro', component: AltaRequisicionComponent, canActivate: [AuthGuardService,EgresosGuard]},
   //Cotización
-  { path: 'compras/cotizaciones/lista', component: ListaCotizacionComponent, canActivate: [AuthGuardService] },
-  { path: 'compras/cotizaciones/registro', component: AltaCotizacionComponent, canActivate: [AuthGuardService] },
+  { path: 'compras/cotizaciones/lista', component: ListaCotizacionComponent, canActivate: [AuthGuardService,EgresosGuard]},
+  { path: 'compras/cotizaciones/registro', component: AltaCotizacionComponent, canActivate: [AuthGuardService,EgresosGuard]},
   //Instrucción para la orden de compra
-  { path: 'compras/instruccion_compra', component: InstruccionCompraComponent, canActivate: [AuthGuardService] },
+  { path: 'compras/instruccion_compra', component: InstruccionCompraComponent, canActivate: [AuthGuardService,EgresosGuard]},
   //orden de compra
-  { path: 'ordenes_de_compra', component: ComprasMainComponent, canActivate: [AuthGuardService] },
+  { path: 'ordenes_de_compra', component: ComprasMainComponent, canActivate: [AuthGuardService,EgresosGuard]},
   //Logistica de compras
-  { path: 'logistica_de_compras', component: EgresosLogisticaDeCompras, canActivate: [AuthGuardService] },
-  //{path:'catalogode_erogacionesygastos',component: AltaComprasComponent,canActivate:[AuthGuardService]},
-  //{path:'altade_erogacionesygastos',component: SeguimientoComprasComponent,canActivate:[AuthGuardService]},
-  //{path:'seguimientodecompras_recepcion/:tknCompra',component: RecibeCompraComponent,canActivate:[AuthGuardService]},
+  { path: 'logistica_de_compras', component: EgresosLogisticaDeCompras, canActivate: [AuthGuardService,EgresosGuard]},
+  //{path:'catalogode_erogacionesygastos',component: AltaComprasComponent,canActivate:[AuthGuardService,EgresosGuard]},
+  //{path:'altade_erogacionesygastos',component: SeguimientoComprasComponent,canActivate:[AuthGuardService,EgresosGuard]},
+  //{path:'seguimientodecompras_recepcion/:tknCompra',component: RecibeCompraComponent,canActivate:[AuthGuardService,EgresosGuard]},
   //Anticipo para proveedores
-  { path: 'compras/proveedores/anticipo', component: ProveedoresAnticipoComponent, canActivate: [AuthGuardService] },
+  { path: 'compras/proveedores/anticipo', component: ProveedoresAnticipoComponent, canActivate: [AuthGuardService,EgresosGuard]},
   //Recepción de productos
-  //{path:'compras/productos/recepcion',component: RecepcionproductosComponent,canActivate:[AuthGuardService]},
+  //{path:'compras/productos/recepcion',component: RecepcionproductosComponent,canActivate:[AuthGuardService,EgresosGuard]},
   //Facturación del proveedor
-  { path: 'compras/proveedores/facturacion', component: FacturacionproveedorComponent, canActivate: [AuthGuardService] },
+  { path: 'compras/proveedores/facturacion', component: FacturacionproveedorComponent, canActivate: [AuthGuardService,EgresosGuard]},
   //Devolución de productos al proveedor
   //Notas de crédito del proveedor
-  //{path:'compras/proveedores/notas_de_credito',component: NotascreditoprovComponent,canActivate:[AuthGuardService]},
+  //{path:'compras/proveedores/notas_de_credito',component: NotascreditoprovComponent,canActivate:[AuthGuardService,EgresosGuard]},
   //Notas de debito del proveedor
-  //{path:'compras/proveedores/notas_de_debito',component: NotasdebitoprovComponent,canActivate:[AuthGuardService]},
+  //{path:'compras/proveedores/notas_de_debito',component: NotasdebitoprovComponent,canActivate:[AuthGuardService,EgresosGuard]},
   //catalogos
   //proveedores
-  { path: 'proveedores', component: ListaProvEgresosComponent, canActivate: [AuthGuardService] },
+  { path: 'proveedores', component: ListaProvEgresosComponent, canActivate: [AuthGuardService,EgresosGuard]},
   //Impuestos aplicables a las compras
   //reembolsos
-  { path: 'comisiones_y_reembolsos', component: ComisionesYReembolsosComponent, canActivate: [AuthGuardService] },
-  { path: 'solicitudes_de_cancelacion', component: EgresosSolicitudesDeCancelacion, canActivate: [AuthGuardService] },
-  //{path:'comisiones_registro/:tknComi',component: EEGRComisionesAvisosComponent,canActivate:[AuthGuardService]},
-  { path: 'reembolsos/empleado/catalogo', component: TercReemListasComponent, canActivate: [AuthGuardService] },
+  { path: 'comisiones_y_reembolsos', component: ComisionesYReembolsosComponent, canActivate: [AuthGuardService,EgresosGuard]},
+  { path: 'solicitudes_de_cancelacion', component: EgresosSolicitudesDeCancelacion, canActivate: [AuthGuardService,EgresosGuard]},
+  //{path:'comisiones_registro/:tknComi',component: EEGRComisionesAvisosComponent,canActivate:[AuthGuardService,EgresosGuard]},
+  { path: 'reembolsos/empleado/catalogo', component: TercReemListasComponent, canActivate: [AuthGuardService,EgresosGuard]},
   //Reportes
-  { path: 'lista_general_de_partidas', component: ComingSoonComponent, canActivate: [AuthGuardService] },
-  { path: 'lista_de_partidas_abiertas', component: ComingSoonComponent, canActivate: [AuthGuardService] },
-  { path: 'lista_de_partidas_cerradas', component: ComingSoonComponent, canActivate: [AuthGuardService] },
-  { path: 'reporte_de_compra_de_productos', component: ComingSoonComponent, canActivate: [AuthGuardService] },
-  { path: 'reporte_de_contratacion_de_servicios', component: ComingSoonComponent, canActivate: [AuthGuardService] },
-  { path: 'antigüedad_de_saldos_por_pagar', component: ComingSoonComponent, canActivate: [AuthGuardService] },
-  { path: 'conciliacion_fiscal-contable_relacionada_con_compras', component: ComingSoonComponent, canActivate: [AuthGuardService] },
+  { path: 'lista_general_de_partidas', component: ComingSoonComponent, canActivate: [AuthGuardService,EgresosGuard]},
+  { path: 'lista_de_partidas_abiertas', component: ComingSoonComponent, canActivate: [AuthGuardService,EgresosGuard]},
+  { path: 'lista_de_partidas_cerradas', component: ComingSoonComponent, canActivate: [AuthGuardService,EgresosGuard]},
+  { path: 'reporte_de_compra_de_productos', component: ComingSoonComponent, canActivate: [AuthGuardService,EgresosGuard]},
+  { path: 'reporte_de_contratacion_de_servicios', component: ComingSoonComponent, canActivate: [AuthGuardService,EgresosGuard]},
+  { path: 'antigüedad_de_saldos_por_pagar', component: ComingSoonComponent, canActivate: [AuthGuardService,EgresosGuard]},
+  { path: 'conciliacion_fiscal-contable_relacionada_con_compras', component: ComingSoonComponent, canActivate: [AuthGuardService,EgresosGuard]},
 ];
 
 NgModule({
