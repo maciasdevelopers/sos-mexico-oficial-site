@@ -34,6 +34,7 @@ import { CargaMasivaCFDI } from "./carga-masiva-cfdi/carga-masiva-cfdi";
   import { CruceXmlinternosVsXmlsat } from './registros_fiscales/cruce-xmlinternos-vs-xmlsat/cruce-xmlinternos-vs-xmlsat';
 import { ReporteDeContabilidad } from "./reportes/reporte-de-contabilidad/reporte-de-contabilidad";
 import { ContabilidadGuard } from "../../../servicios/ssic_guards/contabilidad-guard";
+import { ReclasificacionMain } from './reclasificacion_compras/reclasificacion-main/reclasificacion-main';
 
 //console.log(sessionStorage.length);//sessionStorage.length
 console.log(localStorage.length);
@@ -92,6 +93,7 @@ const sosRutas: Routes = [
   //Reporte
     {path:'reporte_de_contabilidad',component:ReporteDeContabilidad,canActivate:[AuthGuardService,ContabilidadGuard] },
     {path:'carga_masiva_de_cfdi',component:CargaMasivaCFDI,canActivate:[AuthGuardService,ContabilidadGuard] },
+    {path:'reclasificacion_compras',component:ReclasificacionMain,canActivate:[AuthGuardService,ContabilidadGuard] },
 ];
 
 NgModule({
