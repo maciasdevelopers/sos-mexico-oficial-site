@@ -16,7 +16,6 @@ import { ProveedoresService } from '../../../../../../servicios/proveedores.serv
   selector: 'app-desglose-registro-compra',
   standalone: false,
   templateUrl: './desglose-registro-compra.component.html',
-  //styleUrl: './desglose-registro-compra.component.css'
   styleUrls: [
     '../../../../../../styles/listas_ps.css',
     '../../../../../../styles/datatable.css',

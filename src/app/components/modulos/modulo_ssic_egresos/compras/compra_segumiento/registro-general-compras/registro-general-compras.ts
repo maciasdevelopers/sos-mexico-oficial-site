@@ -45,6 +45,7 @@ export class RegistroGeneralCompras implements OnInit, OnDestroy {
   arrayComprasGeneral:any = [];
   indicadorComprasGeneral:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoCompras: Date[] | undefined;
+  
   @ViewChild('gralBuyList') gralBuyList!: NgForm;
   loading = false;
   private destruir$ = new Subject<void>();

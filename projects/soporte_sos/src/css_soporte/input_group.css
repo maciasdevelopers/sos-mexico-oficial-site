@@ -66,6 +66,17 @@ select.browser-default{
   transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
 }
 
+label.activeLoginLabel{
+  line-height: 20px;
+  color: white !important;
+  justify-content: center;
+  align-items: center;
+  font-family: 'roboto_cr', fontAwesome;
+  font-size: smaller;
+  margin-bottom: 0 !important;
+  height: 20px;
+}
+
 label.activeInput{
   line-height: 20px;
   color: #1f2937 !important;
