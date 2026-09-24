@@ -20,4 +20,10 @@ export class IniciarSesionComponent {
     //this.contras = new passwordsAngularModelo('', '', '');
   }
 
+  validateCodAccesoLogin(event: any) {
+    const validacion = event.value != "" && ((this.validator.filtroCodAccess(event.value) && 7 < event.value.length && event.value.length < 10) || (this.validator.filtroCorreo(event.value)));
+    this.usuario.codigo_acceso = validacion ? this.encryptor.santoEncryptCode(event.value) : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
 }
