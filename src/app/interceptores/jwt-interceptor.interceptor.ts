@@ -7,7 +7,6 @@ import {
 } from '@angular/common/http';
 import { Observable, finalize } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { LoaderServService } from '../servicios/ssic/loader-serv.service';
 import { HttpCancelService } from '../servicios/ssic/http-cancel.service';
 
 @Injectable()

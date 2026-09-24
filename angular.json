@@ -164,6 +164,11 @@
               {
                 "glob": "**/*",
                 "input": "projects/soporte_sos/public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/soporte_sos/src/assets",
+                "output": "assets"
               }
             ],
             "styles": [
