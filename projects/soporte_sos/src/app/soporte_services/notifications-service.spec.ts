@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { SupportSesionService } from './support-sesion-service';
+import { NotificationsService } from './notifications-service';
 
-describe('SupportSesionService', () => {
-  let service: SupportSesionService;
+describe('NotificationsService', () => {
+  let service: NotificationsService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(SupportSesionService);
+    service = TestBed.inject(NotificationsService);
   });
 
   it('should be created', () => {

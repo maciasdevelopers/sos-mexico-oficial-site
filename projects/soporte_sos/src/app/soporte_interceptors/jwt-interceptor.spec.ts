@@ -1,16 +1,15 @@
 import { TestBed } from '@angular/core/testing';
-
 import { JwtInterceptor } from './jwt-interceptor';
 
 describe('JwtInterceptor', () => {
-  let service: JwtInterceptor;
-
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(JwtInterceptor);
-  });
+  beforeEach(() => TestBed.configureTestingModule({
+    providers: [
+      JwtInterceptor
+      ]
+  }));
 
   it('should be created', () => {
-    expect(service).toBeTruthy();
+    const interceptor: JwtInterceptor = TestBed.inject(JwtInterceptor);
+    expect(interceptor).toBeTruthy();
   });
 });

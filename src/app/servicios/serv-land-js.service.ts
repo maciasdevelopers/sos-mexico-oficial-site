@@ -1,12 +1,7 @@
 import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable,throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
 //import { InterfServicios } from '../../interfaces/intef-servicios'; 
 import { global } from './global_ssic'
-import { Usuarios } from '../modelos/Usuarios';
-import { servicioAngularModelo } from '../modelos/servicioAngularModelo';
-import { fileAngularModelo } from '../modelos/fileAngularModelo';
 import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({

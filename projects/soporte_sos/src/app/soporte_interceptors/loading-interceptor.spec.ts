@@ -3,14 +3,14 @@ import { TestBed } from '@angular/core/testing';
 import { LoadingInterceptor } from './loading-interceptor';
 
 describe('LoadingInterceptor', () => {
-  let service: LoadingInterceptor;
-
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(LoadingInterceptor);
-  });
+  beforeEach(() => TestBed.configureTestingModule({
+    providers: [
+      LoadingInterceptor
+    ]
+  }));
 
   it('should be created', () => {
-    expect(service).toBeTruthy();
+    const interceptor: LoadingInterceptor = TestBed.inject(LoadingInterceptor);
+    expect(interceptor).toBeTruthy();
   });
 });

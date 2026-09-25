@@ -6,7 +6,7 @@ describe('LoadInterceptorInterceptor', () => {
   beforeEach(() => TestBed.configureTestingModule({
     providers: [
       LoadInterceptorInterceptor
-      ]
+    ]
   }));
 
   it('should be created', () => {

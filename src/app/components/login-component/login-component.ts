@@ -83,9 +83,8 @@ export class LoginComponent implements OnInit {
     private validator: ValidatorServService,
     private encryptor: ServEncryptService,
     private sentinela: SentinelArkManager,
-    private inside_api: ApiInternaService,
     private routerr: Router,
-    private galletita: CookieService,
+    //private galletita: CookieService,
     private translate: TranslateService,
     private primeAlerts: MessageService,
     private confirmationService: ConfirmationService,
@@ -122,7 +121,7 @@ export class LoginComponent implements OnInit {
     this.symbolLogin = this.validator.filterPasswordSymbol(event.value) ? true : false;
 
     const validacion = event.value != '' && this.mayusLogin && this.numberLogin && this.symbolLogin && this.validator.filterPassword(event.value) && event.value.length >= 8;
-    this.usuario.password = validacion ? this.encryptor.santoEncryptPass(event.value) : "";
+    this.usuario.contrasena = validacion ? this.encryptor.santoEncryptPass(event.value) : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
 
     if (event.value == '') {

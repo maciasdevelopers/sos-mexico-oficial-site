@@ -17,9 +17,10 @@ export class LoadInterceptorInterceptor implements HttpInterceptor {
 
   constructor(
     private readonly loaderServ:LoaderServService,
-    private readonly HttpCancel:HttpCancelService,) {
-      this.url = global.urlApi;
-    }
+    private readonly HttpCancel:HttpCancelService
+  ) {
+    this.url = global.urlApi;
+  }
 
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     if (localStorage.length == 0) {
