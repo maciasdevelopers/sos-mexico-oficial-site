@@ -35,7 +35,7 @@ import { FormBuilder } from '@angular/forms';
     '../../../../../styles/switches.css',
     '../../../../../styles/navegador.css',
     '../../../../../styles/explain.css',
-    '../../contabilidad.css',
+    '../../egresos.css',
     './reclasificacion-main.css'
   ],
 })

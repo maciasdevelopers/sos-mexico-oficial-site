@@ -357,6 +357,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               { key: '2-5-6', label: 'menu_tax_accounting_reconc_purchases', link: './plataformas/ssic/egresos/conciliacion_fiscal-contable_relacionada_con_compras' },
             ]
           },
+          {key: '2-6', label: 'Reclasificación de compras', link: './plataformas/ssic/contabilidad/reclasificacion_compras'},
         ]
       },
       {
@@ -618,7 +619,6 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
           },
           {key: '7-4', label: 'menu_accounting_report', link: './plataformas/ssic/contabilidad/reporte_de_contabilidad'},
           {key: '7-5', label: 'menu_accounting_cfdi_upload_bulk', link: './plataformas/ssic/contabilidad/carga_masiva_de_cfdi'},
-          {key: '7-6', label: 'Reclasificación de compras', link: './plataformas/ssic/contabilidad/reclasificacion_compras'},
 
           //{key:'0-0',label: 'Catálogo de cuentas',link:'./plataformas/ssic/contabilidad/catalogodecuentas'},
           //{key:'0-0',label: 'Políticas',link:'./plataformas/ssic/contabilidad/politicas'},

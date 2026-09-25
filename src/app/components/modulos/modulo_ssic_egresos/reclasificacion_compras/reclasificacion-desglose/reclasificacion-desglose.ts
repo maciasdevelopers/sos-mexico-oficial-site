@@ -11,7 +11,33 @@ import numeral from 'numeral';
   selector: 'contabilidad_reclasificacion_compras_desglose',
   standalone: false,
   templateUrl: './reclasificacion-desglose.html',
-  styleUrl: './reclasificacion-desglose.css'
+  styleUrls: [
+    '../../../../../styles/listas_ps.css',
+    '../../../../../styles/datatable.css',
+    '../../../../../styles/dropdown.css',
+    '../../../../../styles/tabs.css',
+    '../../../../../styles/input_group.css',
+    '../../../../../styles/file_input.css',
+    '../../../../../styles/buttons.css',
+    '../../../../../styles/modals.css',
+    '../../../../../styles/cabecera.css',
+    '../../../../../styles/cards.css',
+    '../../../../../styles/clientes.css',
+    '../../../../../styles/collapsible.css',
+    '../../../../../styles/row.css',
+    '../../../../../styles/encabezados.css',
+    '../../../../../styles/buscador.css',
+    '../../../../../styles/radioButtons.css',
+    '../../../../../styles/paginador.css',
+    '../../../../../styles/landing.css',
+    '../../../../../styles/colores.css',
+    '../../../../../styles/div_explain.css',
+    '../../../../../styles/explain.css',
+    '../../../../../styles/switches.css',
+    '../../../../../styles/totales.css',
+    '../../egresos.css',
+    './reclasificacion-desglose.css'
+  ],
 })
 export class ReclasificacionDesglose {
   public compra_seguimiento_token:string = "";
@@ -22,7 +48,6 @@ export class ReclasificacionDesglose {
 
   seccion_concepto_prod_and_serv:string = "";
   seccion_concepto_activos:string = "";
-  seccion_concepto_prorrateos:string = "";
   concepto_cfdiSeleccionadoRetenciones: string = "";
   concepto_cfdiSeleccionadoTraslados: string = "";
 
@@ -72,6 +97,7 @@ export class ReclasificacionDesglose {
             var totales_retenciones = 0;
             var totales_traslados = 0;
             var totales_total = 0;
+            this.dataConceptosINTERNO = row.dataConceptosINTERNO;
             this.dataConceptosINTERNO.forEach((int:any) => {
               let limpios_Importe = int.Importe.replace(/[$,]/g, '');
               let limpios_Descuento = int.Descuento.replace(/[$,]/g, '');
@@ -114,11 +140,6 @@ export class ReclasificacionDesglose {
     this.seccion_concepto_activos = this.seccion_concepto_activos === row ? null : row;
   }
 
-  verConceptoListaProrrateos(row: any) {
-    //this.limpiaSecciones();
-    this.seccion_concepto_prorrateos = this.seccion_concepto_prorrateos === row ? null : row;
-  }
-
   verCFDIRetenciones(row: any) {
     //this.limpiaSecciones();
     this.concepto_cfdiSeleccionadoRetenciones = this.concepto_cfdiSeleccionadoRetenciones === row ? null : row;
@@ -127,6 +148,10 @@ export class ReclasificacionDesglose {
   verCFDITraslados(row: any) {
     //this.limpiaSecciones();
     this.concepto_cfdiSeleccionadoTraslados = this.concepto_cfdiSeleccionadoTraslados === row ? null : row;
+  }
+
+  reclasificar_prorrateo(conceptList:any){
+
   }
 
   seleccionaCFDIConceptForProdYServ(num_lista:any,cfdi_num_lista:any,event:any) {

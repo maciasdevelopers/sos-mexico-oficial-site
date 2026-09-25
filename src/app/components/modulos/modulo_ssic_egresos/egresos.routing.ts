@@ -44,6 +44,7 @@ import { ComisionesYReembolsosComponent } from './comisiones_y_reembolsos/comisi
 import { EgresosSolicitudesDeCancelacion } from "./egresos-solicitudes-de-cancelacion/egresos-solicitudes-de-cancelacion";
 import { TercReemListasComponent } from "./seccion_empleados/terc_reem_lista/terc_reem_lista.component";
 import { EgresosGuard } from "../../../servicios/ssic_guards/egresos-guard";
+import { ReclasificacionMain } from './reclasificacion_compras/reclasificacion-main/reclasificacion-main';
 
 //console.log(sessionStorage.length);//sessionStorage.length
 console.log(localStorage.length);
@@ -92,6 +93,7 @@ const sosRutas: Routes = [
   { path: 'reporte_de_contratacion_de_servicios', component: ComingSoonComponent, canActivate: [AuthGuardService,EgresosGuard]},
   { path: 'antigüedad_de_saldos_por_pagar', component: ComingSoonComponent, canActivate: [AuthGuardService,EgresosGuard]},
   { path: 'conciliacion_fiscal-contable_relacionada_con_compras', component: ComingSoonComponent, canActivate: [AuthGuardService,EgresosGuard]},
+  { path: 'reclasificacion_compras',component:ReclasificacionMain,canActivate:[AuthGuardService,EgresosGuard] },
 ];
 
 NgModule({

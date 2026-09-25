@@ -96,8 +96,6 @@ import { TooltipModule } from 'primeng/tooltip';
 import { CargaMasivaCFDI } from './carga-masiva-cfdi/carga-masiva-cfdi';
 import { EsquemasImpuestos } from './catalogos/impuestos/esquemas-impuestos/esquemas-impuestos';
 import { CatGeneralImpuestos } from './catalogos/impuestos/cat-general-impuestos/cat-general-impuestos';
-import { ReclasificacionMain } from './reclasificacion_compras/reclasificacion-main/reclasificacion-main';
-import { ReclasificacionDesglose } from './reclasificacion_compras/reclasificacion-desglose/reclasificacion-desglose';
 
 // PrimeNG modules adicionales
 // import { CalendarModule } from 'primeng/calendar';
@@ -145,8 +143,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     CargaMasivaCFDI,
     EsquemasImpuestos,
     CatGeneralImpuestos,
-    ReclasificacionMain,
-    ReclasificacionDesglose,
+
   ],
   imports: [
     CommonModule,

@@ -158,6 +158,8 @@ import { TextTruncatePipe } from '../../../pipes/text-truncate-pipe';
 import { AvatarModule } from 'primeng/avatar';
 import { TreeModule } from 'primeng/tree';
 import { OrganizationChartModule } from 'primeng/organizationchart';
+import { ReclasificacionMain } from './reclasificacion_compras/reclasificacion-main/reclasificacion-main';
+import { ReclasificacionDesglose } from './reclasificacion_compras/reclasificacion-desglose/reclasificacion-desglose';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -230,7 +232,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     LogisticaMonitorComponent,
     //CompraPeriodicaComponent,
     //ComprasDescuentosComponent,
-    TextTruncatePipe
+    TextTruncatePipe,
+    ReclasificacionMain,
+    ReclasificacionDesglose,
   ],
   imports: [
     //BrowserModule,
