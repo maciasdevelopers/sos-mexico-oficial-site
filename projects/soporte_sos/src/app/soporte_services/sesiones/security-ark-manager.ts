@@ -48,7 +48,7 @@ export class SecurityArkManager {
   //login
   acceso_soporte_user_credencials(usuarioArray: sessionSupportModelo) :Observable<any>{
     console.log(JSON.stringify(usuarioArray));
-    const url_completa = 'http://support.sos-mexico.com.mx/api/usuario_login_main';
+    const url_completa = 'http://support.sos-mexico.com.mx/api/support-sign-in';
     let headers = new HttpHeaders().set('Content-Type','application/json');
     return this.http.post(url_completa,usuarioArray, {headers: headers,withCredentials: true})
     .pipe(catchError(this.handlerError));
