@@ -357,7 +357,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               { key: '2-5-6', label: 'menu_tax_accounting_reconc_purchases', link: './plataformas/ssic/egresos/conciliacion_fiscal-contable_relacionada_con_compras' },
             ]
           },
-          {key: '2-6', label: 'Reclasificación de compras', link: './plataformas/ssic/contabilidad/reclasificacion_compras'},
+          {key: '2-6', label: 'Reclasificación de compras', link: './plataformas/ssic/egresos/reclasificacion_compras'},
         ]
       },
       {

@@ -816,7 +816,7 @@ p-treetable tr td.text_large p{
 p.large_text{
   text-align: justify;
   max-height: 100px;
-  max-width: 500px!important;
+  max-width: 300px!important;
   white-space: initial;
   line-height: 20px;
   overflow: overlay!important;

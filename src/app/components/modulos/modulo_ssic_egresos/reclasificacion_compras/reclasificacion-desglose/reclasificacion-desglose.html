@@ -11,8 +11,8 @@
   </ng-template>
   <ng-template #header>
     <tr>
-      <th class="ultimo" placement="top" tooltip="Articulo homologado"><i class="fa-solid fa-cart-shopping"></i></th>
-      <th pSortableColumn="Descripcion">Concepto / Descripci&oacute;n&nbsp;<p-sortIcon field="Descripcion" /></th>
+      <th pSortableColumn="Descripcion">Concepto / Descripci&oacute;n (CFDI)&nbsp;<p-sortIcon field="Descripcion" /></th>
+      <th pSortableColumn="Descripcion">Articulo homologado&nbsp;<p-sortIcon field="Descripcion" /></th>
       <th pSortableColumn="Unidad">Unidad de Medida-SAT&nbsp;<p-sortIcon field="Unidad" /></th>
       <th pSortableColumn="ClaveProdServ">Cat&aacute;logo SAT&nbsp;<p-sortIcon field="ClaveProdServ" /></th>
       <th pSortableColumn="ValorUnitario">Valor unitario&nbsp;<p-sortIcon field="ValorUnitario" /></th>
@@ -23,231 +23,224 @@
       <th pSortableColumn="TotalTraslados"><i class="fa-solid fa-right-left"></i>&nbsp;Traslados&nbsp;<p-sortIcon field="TotalTraslados" /></th>
       <th pSortableColumn="Subtotal">Total&nbsp;<p-sortIcon field="Subtotal" /></th>
       <th pSortableColumn="articulo_homologado_uso" class="ultimo"><i class="fa-solid fa-industry"></i>&nbsp;Uso del producto / servicio&nbsp;<p-sortIcon field="articulo_homologado_uso" /></th>
-      <th pSortableColumn="articulo_homologado_prorratea" class="ultimo"><i class="fa-solid fa-chart-pie"></i>&nbsp;Participa en prorrateos&nbsp;<p-sortIcon field="articulo_homologado_prorratea" /></th>
+      <th pSortableColumn="articulo_homologado_prorratea" class="ultimo"><i class="fa-solid fa-chart-pie"></i>&nbsp;Participaci&oacute;n en prorrateos&nbsp;<p-sortIcon field="articulo_homologado_prorratea" /></th>
     </tr>
   </ng-template>
   <ng-template #body let-conceptList>
     <tr>
+      <td class="text_large">
+        <p class="large_text">{{conceptList.Descripcion}}</p>
+      </td>
+      <td class="text_large">
+        <p class="large_text">{{conceptList.articulo_homologado_folio+" "+conceptList.articulo_homologado_nombre}}</p>
+      </td>
+      <td>{{conceptList.Unidad}}</td>
+      <td>{{conceptList.ClaveProdServ}}</td>
+      <td class="td_importes">{{conceptList.ValorUnitario}}</td>
+      <td class="td_importes">{{conceptList.Cantidad}}</td>
+      <td class="td_importes">{{conceptList.Descuento}}</td>
+      <td class="td_importes">{{conceptList.Importe}}</td>
+      <td class="td_importes">{{conceptList.TotalRetenciones}}</td>
+      <td class="td_importes">{{conceptList.TotalTraslados}}</td>
+      <td class="td_importes">{{conceptList.Subtotal}}</td>
       <td class="ultimo">
         <a class="btn text-bg-success rounded-3 w-100 mb-1" (click)="verConceptoListaProductosYServicios(conceptList);">
           <i class="fa-solid fa-info"></i>
         </a>
       </td>
-      <td class="text_large">
-        <p class="large_text" *ngIf="conceptList.Descripcion != ''">{{conceptList.Descripcion}}</p>
-        <p class="large_text">{{conceptList.articulo_homologado_folio}}</p>
-        <p class="large_text">{{conceptList.articulo_homologado_nombre}}</p>
-        <!--<p class="large_text">{{conceptList.Descripcion+" / "+conceptList.articulo_homologado_folio+" "+conceptList.articulo_homologado_nombre}}</p>-->
-      </td>
-      <td style="padding: 5px!important;height: 30px;">{{conceptList.Unidad}}</td>
-      <td style="padding: 5px!important;height: 30px;">{{conceptList.ClaveProdServ}}</td>
-      <td style="padding: 5px!important;height: 30px;" class="td_importes">{{conceptList.ValorUnitario}}</td>
-      <td style="padding: 5px!important;height: 30px;" class="td_importes">{{conceptList.Cantidad}}</td>
-      <td style="padding: 5px!important;height: 30px;" class="td_importes">{{conceptList.Descuento}}</td>
-      <td style="padding: 5px!important;height: 30px;" class="td_importes">{{conceptList.Importe}}</td>
-      <td style="padding: 5px!important;height: 30px;" class="td_importes">{{conceptList.TotalRetenciones}}</td>
-      <td style="padding: 5px!important;height: 30px;" class="td_importes">{{conceptList.TotalTraslados}}</td>
-      <td style="padding: 5px!important;height: 30px;" class="td_importes">{{conceptList.Subtotal}}</td>
-
-      <td class="ultimo">
-        <a class="btn text-bg-success rounded-3 w-100 mb-1"
-          (click)="verConceptoListaUSOArt(conceptList);">
-          <i class="fa-solid fa-info"></i>
-        </a>
-      </td>
       <td class="ultimo">
         @if (conceptList.articulo_homologado_prorratea) {
-          <a class="btn btn_extend text-bg-success rounded-3 w-100 mb-1" (click)="reclasificar_prorrateo(conceptList);">
-            <i class="fa-solid fa-info"></i>&nbsp;Aplicar participaci&oacute;n para prorrateos 
+          <a class="btn btn_extend text-bg-success rounded-3" (click)="reclasificar_prorrateo(conceptList);">
+            <i class="fa-solid fa-info"></i>&nbsp;Solicitar participaci&oacute;n para prorrateos 
           </a>
         } @else {
-          <a class="btn btn_extend text-bg-success rounded-3 w-100 mb-1" (click)="reclasificar_prorrateo(conceptList);">
-            <i class="fa-solid fa-info"></i>&nbsp;Anular participaci&oacute;n para prorrateos
-          </a>
+          <p class="ant_authorizado btn_extend"><!-- (click)="reclasificar_prorrateo(conceptList);"-->
+            <i class="fa-solid fa-check-double"></i>&nbsp;Vinculado para prorrateos
+          </p>
         }
       </td>
     </tr>
-    <tr *ngIf="conceptList === seccion_concepto_prod_and_serv">
-      <td colspan="13" style="padding: 0!important;">
-        <div class="col-12 explain" style="padding: 5px!important;">
-          <h6 class="title">Concepto del CFDI</h6>
-        </div>
-        <p-table #dt [value]="conceptList.conceptoCFDI_referido">
-          <ng-template pTemplate="header">
-            <tr>
-              <!--<th>NoIdentificacion</th>-->
-              <!--<th>ObjetoImp</th>-->
-              <!--<th>Unidad</th>-->
-              <th pSortableColumn="Descripcion">Concepto / Descripci&oacute;n&nbsp;<p-sortIcon field="Descripcion" /></th>
-              <th pSortableColumn="Unidad">Unidad de Medida-SAT&nbsp;<p-sortIcon field="Unidad" /></th>
-              <th pSortableColumn="ClaveProdServ">Cat&aacute;logo SAT&nbsp;<p-sortIcon field="ClaveProdServ" /></th>
-              <th pSortableColumn="ValorUnitario">valor unitario&nbsp;<p-sortIcon field="ValorUnitario" /></th>
-              <th pSortableColumn="Cantidad">Cantidad&nbsp;<p-sortIcon field="Cantidad" /></th>
-              <th pSortableColumn="Descuento">Descuento&nbsp;<p-sortIcon field="Descuento" /></th>
-              <th pSortableColumn="Importe">subtotal&nbsp;<p-sortIcon field="Importe" /></th>
-              <th colspan="2" pSortableColumn="TotalRetenciones"><i class="fas fa-hand-holding-usd"></i>&nbsp;Retenciones&nbsp;<p-sortIcon field="TotalRetenciones" /></th>
-              <th colspan="2" pSortableColumn="TotalTraslados"><i class="fa-solid fa-right-left"></i>&nbsp;Traslados&nbsp;<p-sortIcon field="TotalTraslados" /></th>
-              <th pSortableColumn="Subtotal">Total&nbsp;<p-sortIcon field="Subtotal" /></th>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="body" let-cfdlist>
-            <tr>
-              <!--<td>{{cfdlist.NoIdentificacion}}</td>-->
-              <!--<td>{{cfdlist.ObjetoImp}}</td>-->
-              <!--<td>{{cfdlist.ClaveUnidad}}</td>-->
-              <td class="text_large">
-                <p class="large_text">{{cfdlist.Descripcion}}</p>
-              </td>
-              <td>{{cfdlist.Unidad}}</td>
-              <td>{{cfdlist.ClaveProdServ}}</td>
-              <td class="td_importes">{{cfdlist.ValorUnitario}}</td>
-              <td>{{cfdlist.Cantidad}}</td>
-              <td class="td_importes">{{cfdlist.Descuento}}</td>
-              <td class="td_importes">{{cfdlist.Importe}}</td>
-              <td class="td_importes">{{cfdlist.TotalRetenciones}}</td>
-              <td class="ultimo">
-                <a class="btn text-bg-success rounded-3 w-100 mb-1"
-                  [ngClass]="cfdlist.cfdi_retenciones.length == 0 ? 'disabled' : ''"
-                  [attr.disabled]="cfdlist.cfdi_retenciones.length == 0 ? true : null"
-                  [attr.aria-disabled]="cfdlist.cfdi_retenciones.length == 0 ? true : null"
-                  (click)="cfdlist.cfdi_retenciones.length > 0 && verCFDIRetenciones(cfdlist);">
-                  <i class="fa-solid fa-angle-down"
-                    style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>
-                </a>
-              </td>
-              <td class="td_importes">{{cfdlist.TotalTraslados}}</td>
-              <td class="ultimo">
-                <a class="btn text-bg-success rounded-3 w-100 mb-1"
-                  [ngClass]="cfdlist.cfdi_traslados.length == 0 ? 'disabled' : ''"
-                  [attr.disabled]="cfdlist.cfdi_traslados.length == 0 ? true : null"
-                  [attr.aria-disabled]="cfdlist.cfdi_traslados.length == 0 ? true : null"
-                  (click)="cfdlist.cfdi_traslados.length > 0 && verCFDITraslados(cfdlist);">
-                  <i class="fa-solid fa-angle-down"
-                    style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>
-                </a>
-              </td>
-              <td class="td_importes">{{cfdlist.Subtotal}}</td>
-            </tr>
-            <tr *ngIf="cfdlist === concepto_cfdiSeleccionadoRetenciones">
-              <td colspan="13" style="padding: 0!important;">
-                <p-table [value]="cfdlist.cfdi_retenciones">
-                  <ng-template pTemplate="header">
-                    <tr>
-                      <th pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
-                      <th pSortableColumn="Impuesto">Impuesto&nbsp;<p-sortIcon field="Impuesto" /></th>
-                      <th pSortableColumn="TipoFactor">TipoFactor&nbsp;<p-sortIcon field="TipoFactor" /></th>
-                      <th pSortableColumn="TasaOCuota">TasaOCuota&nbsp;<p-sortIcon field="TasaOCuota" /></th>
-                      <th pSortableColumn="Importe">Importe&nbsp;<p-sortIcon field="Importe" /></th>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="body" let-ret>
-                    <tr>
-                      <td>{{ret.Base}}</td>
-                      <td>{{ret.Impuesto}}</td>
-                      <td>{{ret.TipoFactor}}</td>
-                      <td>{{ret.TasaOCuota}}</td>
-                      <td>{{ret.Importe}}</td>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="emptymessage">
-                    <tr>
-                      <td colspan="5" class="text-center py-4">
-                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                          {{'no_rows' | translate}}
-                        </p>
-                      </td>
-                    </tr>
-                  </ng-template>
-                </p-table>
-              </td>
-            </tr>
-            <tr *ngIf="cfdlist === concepto_cfdiSeleccionadoTraslados">
-              <td colspan="13" style="padding: 0!important;">
-                <p-table [value]="cfdlist.cfdi_traslados">
-                  <ng-template pTemplate="header">
-                    <tr>
-                      <th pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
-                      <th pSortableColumn="Impuesto">Impuesto&nbsp;<p-sortIcon field="Impuesto" /></th>
-                      <th pSortableColumn="TipoFactor">TipoFactor&nbsp;<p-sortIcon field="TipoFactor" /></th>
-                      <th pSortableColumn="TasaOCuota">TasaOCuota&nbsp;<p-sortIcon field="TasaOCuota" /></th>
-                      <th pSortableColumn="Importe">Importe&nbsp;<p-sortIcon field="Importe" /></th>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="body" let-tras>
-                    <tr>
-                      <td>{{tras.Base}}</td>
-                      <td>{{tras.Impuesto}}</td>
-                      <td>{{tras.TipoFactor}}</td>
-                      <td>{{tras.TasaOCuota}}</td>
-                      <td>{{tras.Importe}}</td>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="emptymessage">
-                    <tr>
-                      <td colspan="5" class="text-center py-4">
-                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                          {{'no_rows' | translate}}
-                        </p>
-                      </td>
-                    </tr>
-                  </ng-template>
-                </p-table>
-              </td>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="emptymessage">
-            <tr>
-              <td colspan="12" class="text-center py-4">
-                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                  {{'no_rows' | translate}}
-                </p>
-              </td>
-            </tr>
-          </ng-template>
-        </p-table>
-      </td>
-    </tr>
-    <tr *ngIf="conceptList === seccion_concepto_activos">
-      <td colspan="19" style="padding: 0!important;">
-        <div class="col-12 explain">
-          <h6 class="title">Uso del producto / servicio</h6>
-          <h6 class="content">{{conceptList.articulo_homologado_uso}}</h6>
-        </div>
-        <div class="col-12" *ngIf="conceptList.articulo_homologado_activoFijo_token != ''">
-          <div class="col-12 explain">
-            <h6 class="title">Activos fijos</h6>
+    @if (conceptList === seccion_concepto_prod_and_serv) {
+      <tr>
+        <td colspan="13" style="padding: 0!important;">
+          <div class="col-12 explain" style="padding: 5px!important;">
+            <h6 class="title">Concepto del CFDI</h6>
           </div>
+          <p-table #dt [value]="conceptList.conceptoCFDI_referido">
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="Descripcion">Concepto / Descripci&oacute;n&nbsp;<p-sortIcon field="Descripcion" /></th>
+                <th pSortableColumn="Unidad">Unidad de Medida-SAT&nbsp;<p-sortIcon field="Unidad" /></th>
+                <th pSortableColumn="ClaveProdServ">Cat&aacute;logo SAT&nbsp;<p-sortIcon field="ClaveProdServ" /></th>
+                <th pSortableColumn="ValorUnitario">valor unitario&nbsp;<p-sortIcon field="ValorUnitario" /></th>
+                <th pSortableColumn="Cantidad">Cantidad&nbsp;<p-sortIcon field="Cantidad" /></th>
+                <th pSortableColumn="Descuento">Descuento&nbsp;<p-sortIcon field="Descuento" /></th>
+                <th pSortableColumn="Importe">subtotal&nbsp;<p-sortIcon field="Importe" /></th>
+                <th colspan="2" pSortableColumn="TotalRetenciones"><i class="fas fa-hand-holding-usd"></i>&nbsp;Retenciones&nbsp;<p-sortIcon field="TotalRetenciones" /></th>
+                <th colspan="2" pSortableColumn="TotalTraslados"><i class="fa-solid fa-right-left"></i>&nbsp;Traslados&nbsp;<p-sortIcon field="TotalTraslados" /></th>
+                <th pSortableColumn="Subtotal">Total&nbsp;<p-sortIcon field="Subtotal" /></th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-cfdlist>
+              <tr>
+                <td class="text_large"><p class="large_text">{{cfdlist.Descripcion}}</p></td>
+                <td>{{cfdlist.Unidad}}</td>
+                <td>{{cfdlist.ClaveProdServ}}</td>
+                <td class="td_importes">{{cfdlist.ValorUnitario}}</td>
+                <td>{{cfdlist.Cantidad}}</td>
+                <td class="td_importes">{{cfdlist.Descuento}}</td>
+                <td class="td_importes">{{cfdlist.Importe}}</td>
+                <td class="td_importes">{{cfdlist.TotalRetenciones}}</td>
+                <td class="ultimo">
+                  <a class="btn text-bg-success rounded-3 w-100 mb-1"
+                    [ngClass]="cfdlist.cfdi_retenciones.length == 0 ? 'disabled' : ''"
+                    [attr.disabled]="cfdlist.cfdi_retenciones.length == 0 ? true : null"
+                    [attr.aria-disabled]="cfdlist.cfdi_retenciones.length == 0 ? true : null"
+                    (click)="cfdlist.cfdi_retenciones.length > 0 && verCFDIRetenciones(cfdlist);">
+                    <i class="fa-solid fa-angle-down"
+                      style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>
+                  </a>
+                </td>
+                <td class="td_importes">{{cfdlist.TotalTraslados}}</td>
+                <td class="ultimo">
+                  <a class="btn text-bg-success rounded-3 w-100 mb-1"
+                    [ngClass]="cfdlist.cfdi_traslados.length == 0 ? 'disabled' : ''"
+                    [attr.disabled]="cfdlist.cfdi_traslados.length == 0 ? true : null"
+                    [attr.aria-disabled]="cfdlist.cfdi_traslados.length == 0 ? true : null"
+                    (click)="cfdlist.cfdi_traslados.length > 0 && verCFDITraslados(cfdlist);">
+                    <i class="fa-solid fa-angle-down"
+                      style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>
+                  </a>
+                </td>
+                <td class="td_importes">{{cfdlist.Subtotal}}</td>
+              </tr>
+              @if (cfdlist === concepto_cfdiSeleccionadoRetenciones) {
+                <tr>
+                  <td colspan="13" style="padding: 0!important;">
+                    <p-table [value]="cfdlist.cfdi_retenciones">
+                      <ng-template pTemplate="header">
+                        <tr>
+                          <th pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
+                          <th pSortableColumn="Impuesto">Impuesto&nbsp;<p-sortIcon field="Impuesto" /></th>
+                          <th pSortableColumn="TipoFactor">TipoFactor&nbsp;<p-sortIcon field="TipoFactor" /></th>
+                          <th pSortableColumn="TasaOCuota">TasaOCuota&nbsp;<p-sortIcon field="TasaOCuota" /></th>
+                          <th pSortableColumn="Importe">Importe&nbsp;<p-sortIcon field="Importe" /></th>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="body" let-ret>
+                        <tr>
+                          <td>{{ret.Base}}</td>
+                          <td>{{ret.Impuesto}}</td>
+                          <td>{{ret.TipoFactor}}</td>
+                          <td>{{ret.TasaOCuota}}</td>
+                          <td>{{ret.Importe}}</td>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="emptymessage">
+                        <tr>
+                          <td colspan="5" class="text-center py-4">
+                            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                              {{'no_rows' | translate}}
+                            </p>
+                          </td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                  </td>
+                </tr>
+              }
+              @if (cfdlist === concepto_cfdiSeleccionadoTraslados) {
+                <tr>
+                  <td colspan="13" style="padding: 0!important;">
+                    <p-table [value]="cfdlist.cfdi_traslados">
+                      <ng-template pTemplate="header">
+                        <tr>
+                          <th pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
+                          <th pSortableColumn="Impuesto">Impuesto&nbsp;<p-sortIcon field="Impuesto" /></th>
+                          <th pSortableColumn="TipoFactor">TipoFactor&nbsp;<p-sortIcon field="TipoFactor" /></th>
+                          <th pSortableColumn="TasaOCuota">TasaOCuota&nbsp;<p-sortIcon field="TasaOCuota" /></th>
+                          <th pSortableColumn="Importe">Importe&nbsp;<p-sortIcon field="Importe" /></th>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="body" let-tras>
+                        <tr>
+                          <td>{{tras.Base}}</td>
+                          <td>{{tras.Impuesto}}</td>
+                          <td>{{tras.TipoFactor}}</td>
+                          <td>{{tras.TasaOCuota}}</td>
+                          <td>{{tras.Importe}}</td>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="emptymessage">
+                        <tr>
+                          <td colspan="5" class="text-center py-4">
+                            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                              {{'no_rows' | translate}}
+                            </p>
+                          </td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                  </td>
+                </tr>
+              }
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="12" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </td>
+        <td colspan="19" style="padding: 0!important;">
           <div class="col-12 explain">
-            <h6 class="title">Folio</h6>
-            <h6 class="content">{{conceptList.articulo_homologado_activoFijo_folio}}</h6>
+            <h6 class="title">Uso del producto / servicio</h6>
+            <h6 class="content">{{conceptList.articulo_homologado_uso}}</h6>
           </div>
-          <div class="col-12 explain">
-            <h6 class="title">Categoria</h6>
-            <h6 class="content">{{conceptList.articulo_homologado_activoFijo_categoria}}</h6>
-          </div>
-        </div>
-        <div class="col-12" *ngIf="conceptList.articulo_homologado_activoIntangible_token != ''">
-          <div class="col-12 explain">
-            <h6 class="title">Activos intangibles</h6>
-          </div>
-          <div class="col-12 explain">
-            <h6 class="title">Folio</h6>
-            <h6 class="content">{{conceptList.articulo_homologado_activoIntangible_folio}}</h6>
-          </div>
-          <div class="col-12 explain">
-            <h6 class="title">Categoria</h6>
-            <h6 class="content">{{conceptList.articulo_homologado_activoIntangible_categoria}}</h6>
-          </div>
-        </div>
-      </td>
-    </tr>
+          @if (conceptList.articulo_homologado_activoFijo_token != '') {
+            <div class="col-12">
+              <div class="col-12 explain">
+                <h6 class="title">Activos fijos</h6>
+              </div>
+              <div class="col-12 explain">
+                <h6 class="title">Folio</h6>
+                <h6 class="content">{{conceptList.articulo_homologado_activoFijo_folio}}</h6>
+              </div>
+              <div class="col-12 explain">
+                <h6 class="title">Categoria</h6>
+                <h6 class="content">{{conceptList.articulo_homologado_activoFijo_categoria}}</h6>
+              </div>
+            </div>
+          }
+          @if (conceptList.articulo_homologado_activoIntangible_token != '') {
+            <div class="col-12">
+              <div class="col-12 explain">
+                <h6 class="title">Activos intangibles</h6>
+              </div>
+              <div class="col-12 explain">
+                <h6 class="title">Folio</h6>
+                <h6 class="content">{{conceptList.articulo_homologado_activoIntangible_folio}}</h6>
+              </div>
+              <div class="col-12 explain">
+                <h6 class="title">Categoria</h6>
+                <h6 class="content">{{conceptList.articulo_homologado_activoIntangible_categoria}}</h6>
+              </div>
+            </div>
+          }
+        </td>
+      </tr>
+    }
   </ng-template>
   <ng-template pTemplate="emptymessage">
     <tr>
-      <td colspan="18" class="text-center py-4">
+      <td colspan="17" class="text-center py-4">
         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
           {{'no_rows' | translate}}
@@ -255,48 +248,26 @@
       </td>
     </tr>
   </ng-template>
-</p-table>
-<p-table [value]="dataConceptosINTERNO" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"><!--[paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30]" -->
-  <ng-template pTemplate="footer" class="footer_importes">
+  <ng-template pTemplate="footer">
     <tr>
-      <td class="td_importes" colspan="13">
-        <strong class="row">
-          <div class="col data_totales_title">Subtotal:</div>
-          <div class="col data_totales_cant">{{compra_subtotal | currency: compra_moneda_code_registrada}}</div>
-        </strong>
-      </td>
+      <td class="td_importes" colspan="12">Subtotal:</td>
+      <td class="td_importes">{{compra_subtotal | currency: compra_moneda_code_registrada}}</td>
     </tr>
     <tr>
-      <td class="td_importes" colspan="13">
-        <strong class="row">
-          <div class="col data_totales_title">Descuentos:</div>
-          <div class="col data_totales_cant">{{compra_descuento | currency: compra_moneda_code_registrada}}</div>
-        </strong>
-      </td>
+      <td class="td_importes" colspan="12">Descuentos:</td>
+      <td class="td_importes">{{compra_descuento | currency: compra_moneda_code_registrada}}</td>
     </tr>
     <tr>
-      <td class="td_importes" colspan="13">
-        <strong class="row">
-          <div class="col data_totales_title">Retenciones:</div>
-          <div class="col data_totales_cant">{{compra_retenciones | currency: compra_moneda_code_registrada}}</div>
-        </strong>
-      </td>
+      <td class="td_importes" colspan="12">Retenciones:</td>
+      <td class="td_importes">{{compra_retenciones | currency: compra_moneda_code_registrada}}</td>
     </tr>
     <tr>
-      <td class="td_importes" colspan="13">
-        <strong class="row">
-          <div class="col data_totales_title">Traslados:</div>
-          <div class="col data_totales_cant">{{compra_traslados | currency: compra_moneda_code_registrada}}</div>
-        </strong>
-      </td>
+      <td class="td_importes" colspan="12">Traslados:</td>
+      <td class="td_importes">{{compra_traslados | currency: compra_moneda_code_registrada}}</td>
     </tr>
     <tr>
-      <td class="td_importes" colspan="13">
-        <strong class="row">
-          <div class="col data_totales_title">Total:</div>
-          <div class="col data_totales_cant">{{compra_total | currency: compra_moneda_code_registrada}}</div>
-        </strong>
-      </td>
+      <td class="td_importes" colspan="12">Total:</td>
+      <td class="td_importes">{{compra_total | currency: compra_moneda_code_registrada}}</td>
     </tr>
   </ng-template>
 </p-table>

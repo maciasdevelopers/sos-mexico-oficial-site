@@ -47,7 +47,6 @@ export class ReclasificacionDesglose {
   dataCFDI_conceptos:any = [];
 
   seccion_concepto_prod_and_serv:string = "";
-  seccion_concepto_activos:string = "";
   concepto_cfdiSeleccionadoRetenciones: string = "";
   concepto_cfdiSeleccionadoTraslados: string = "";
 
@@ -133,11 +132,6 @@ export class ReclasificacionDesglose {
   verConceptoListaProductosYServicios(row: any) {
     //this.limpiaSecciones();
     this.seccion_concepto_prod_and_serv = this.seccion_concepto_prod_and_serv === row ? null : row;
-  }
-
-  verConceptoListaUSOArt(row: any) {
-    //this.limpiaSecciones();
-    this.seccion_concepto_activos = this.seccion_concepto_activos === row ? null : row;
   }
 
   verCFDIRetenciones(row: any) {
