@@ -39,6 +39,8 @@ import { InputIconModule } from 'primeng/inputicon';
 import { TabsModule } from 'primeng/tabs';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { DividerModule } from 'primeng/divider';
+import { ConfirmPopupModule } from 'primeng/confirmpopup';
+import { ButtonModule } from 'primeng/button';
 import { SpermisosUserModules } from './admin-soporte-usuarios/admin-usuarios-detalle/spermisos-user-modules/spermisos-user-modules';
 import { SpermisosUserGerencia } from './admin-soporte-usuarios/admin-usuarios-detalle/spermisos-user-gerencia/spermisos-user-gerencia';
 import { SpermisosUserIngresos } from './admin-soporte-usuarios/admin-usuarios-detalle/spermisos-user-ingresos/spermisos-user-ingresos';
@@ -100,6 +102,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     TabsModule,
     DividerModule,
     ProgressSpinnerModule,
+    ConfirmPopupModule,
+    ButtonModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

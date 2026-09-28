@@ -2,12 +2,13 @@ import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable,throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class SoporteUserServContab {
-  public url: string;
+  private apiUrl = environment.apiUrl;
   public identif: any;
   public token: any;
   public parsed: any;
@@ -35,48 +36,47 @@ export class SoporteUserServContab {
   constructor(
     private httpcliente: HttpClient,
     @Inject(PLATFORM_ID) private platformId: Object) {
-    this.url = global.urlApi;
   }
 
   user_permisos_contabilidad_acceso(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso};
-    return this.httpcliente.post(this.url+'user_permisos_contabilidad_acceso',data)
+    return this.httpcliente.post(`${this.apiUrl}user_permisos_contabilidad_acceso`,data)
     .pipe(catchError(this.handlerError));
   }
 
   user_permisos_contabilidad_crear(usuario_empresa:any,usuario_user:any,perm_crear:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_crear":perm_crear};
-    return this.httpcliente.post(this.url+'user_permisos_contabilidad_crear',data)
+    return this.httpcliente.post(`${this.apiUrl}user_permisos_contabilidad_crear`,data)
     .pipe(catchError(this.handlerError));
   }
 
   user_permisos_contabilidad_editar(usuario_empresa:any,usuario_user:any,perm_editar:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_editar":perm_editar};
-    return this.httpcliente.post(this.url+'user_permisos_contabilidad_editar',data)
+    return this.httpcliente.post(`${this.apiUrl}user_permisos_contabilidad_editar`,data)
     .pipe(catchError(this.handlerError));
   }
 
   user_permisos_contabilidad_consultar(usuario_empresa:any,usuario_user:any,perm_consulta:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_consulta":perm_consulta};
-    return this.httpcliente.post(this.url+'user_permisos_contabilidad_consultar',data)
+    return this.httpcliente.post(`${this.apiUrl}user_permisos_contabilidad_consultar`,data)
     .pipe(catchError(this.handlerError));
   }
 
   user_permisos_contabilidad_cancelar(usuario_empresa:any,usuario_user:any,perm_cancelar:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_cancelar":perm_cancelar};
-    return this.httpcliente.post(this.url+'user_permisos_contabilidad_cancelar',data)
+    return this.httpcliente.post(`${this.apiUrl}user_permisos_contabilidad_cancelar`,data)
     .pipe(catchError(this.handlerError));
   }
 
   user_permisos_contabilidad_eliminar(usuario_empresa:any,usuario_user:any,perm_eliminar:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_eliminar":perm_eliminar};
-    return this.httpcliente.post(this.url+'user_permisos_contabilidad_eliminar',data)
+    return this.httpcliente.post(`${this.apiUrl}user_permisos_contabilidad_eliminar`,data)
     .pipe(catchError(this.handlerError));
   }
 
   user_permisos_contabilidad_ver_docs(usuario_empresa:any,usuario_user:any,perm_ver_docs:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"perm_ver_docs":perm_ver_docs};
-    return this.httpcliente.post(this.url+'user_permisos_contabilidad_ver_docs',data)
+    return this.httpcliente.post(`${this.apiUrl}user_permisos_contabilidad_ver_docs`,data)
     .pipe(catchError(this.handlerError));
   }
 

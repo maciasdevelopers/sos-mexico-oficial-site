@@ -1,13 +1,29 @@
 import { Component, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { UserTecInfoService } from '../../../../../../servicios/soporte/usuarios/serv_usuario_tec_info';
+import { SoporteUserServTecInfo } from '../../../../../soporte_services/usuarios/soporte-user-serv-tec-info';
 
 @Component({
   selector: 'app-spermisos-user-tec-info',
   standalone: false,
   templateUrl: './spermisos-user-tec-info.html',
-  styleUrl: './spermisos-user-tec-info.css',
+  styleUrls: [
+    '../../../../../../css_soporte/explain.css',
+    '../../../../../../css_soporte/input_group.css',
+    '../../../../../../css_soporte/file_input.css',
+    '../../../../../../css_soporte/loading.css',
+    '../../../../../../css_soporte/navegador.css',
+    '../../../../../../css_soporte/datatable.css',
+    '../../../../../../css_soporte/dropdown.css',
+    '../../../../../../css_soporte/tabs.css',
+    '../../../../../../css_soporte/buttons.css',
+    '../../../../../../css_soporte/cards.css',
+    '../../../../../../css_soporte/radioButtons.css',
+    '../../../../../../css_soporte/paginador.css',
+    '../../../../../../css_soporte/colores.css',
+    '../../../../../../css_soporte/switches.css',
+    './spermisos-user-tec-info.css',
+  ],
   providers: [ConfirmationService]
 })
 export class SpermisosUserTecInfo {
@@ -23,7 +39,7 @@ export class SpermisosUserTecInfo {
     private confirmationService: ConfirmationService,
     private primeAlerts: MessageService,
     private translate: TranslateService,
-    private userTecInfo:UserTecInfoService
+    private userTecInfo:SoporteUserServTecInfo
   ) {}
 
   // Método helper para disparar la actualización hacia el padre / API

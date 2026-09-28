@@ -7,7 +7,23 @@ import { SoporteUserServContab } from '../../../../../soporte_services/usuarios/
   selector: 'app-spermisos-user-contabilidad',
   standalone: false,
   templateUrl: './spermisos-user-contabilidad.html',
-  styleUrl: './spermisos-user-contabilidad.css',
+  styleUrls: [
+    '../../../../../../css_soporte/explain.css',
+    '../../../../../../css_soporte/input_group.css',
+    '../../../../../../css_soporte/file_input.css',
+    '../../../../../../css_soporte/loading.css',
+    '../../../../../../css_soporte/navegador.css',
+    '../../../../../../css_soporte/datatable.css',
+    '../../../../../../css_soporte/dropdown.css',
+    '../../../../../../css_soporte/tabs.css',
+    '../../../../../../css_soporte/buttons.css',
+    '../../../../../../css_soporte/cards.css',
+    '../../../../../../css_soporte/radioButtons.css',
+    '../../../../../../css_soporte/paginador.css',
+    '../../../../../../css_soporte/colores.css',
+    '../../../../../../css_soporte/switches.css',
+    './spermisos-user-contabilidad.css',
+  ],
   providers: [ConfirmationService]
 })
 export class SpermisosUserContabilidad {
