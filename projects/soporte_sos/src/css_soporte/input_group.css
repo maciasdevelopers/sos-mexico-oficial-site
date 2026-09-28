@@ -1,5 +1,5 @@
 input{
-  background-color: var(--bs-body-bg) !important;
+  background-color: var(--bs-body-bg);
   border-top-left-radius: 0 !important;
   border-bottom-left-radius: 0 !important;
   display: block;
@@ -9,7 +9,7 @@ input{
   font-weight: 400;
   line-height: 1.5;
   height: 30px!important;
-  color: #212529!important;
+  color: #212529;
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;

@@ -20,7 +20,7 @@ export class LoadingInterceptor implements HttpInterceptor {
       return next.handle(request).pipe(takeUntil(this.HttpCancel.onCancelPendingRequests()));
     } else {
       if (
-        request.url != "http://support.sos-mexico.com.mx/api/permisos_acceso_menu" &&
+        request.url != "https://support.sos-mexico.com.mx/api/permisos_acceso_menu" &&
         request.url != "https://api.openai.com/v1/chat/completions") {
         this.loaderServ.mostrar();
         return next.handle(request).pipe(

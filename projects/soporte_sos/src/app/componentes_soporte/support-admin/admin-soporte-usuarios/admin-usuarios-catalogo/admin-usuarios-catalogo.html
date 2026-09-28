@@ -1,0 +1,143 @@
+<div class="col-12">
+  <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
+    <a class="btn btn_extend bg-indigo-600" (click)="listando_catalogo_de_usuarios();">
+      <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
+    </a>
+    <a class="btn btn_extend bg-indigo-600" (click)="verRegistroUsuarios();">
+      <i class="fa-solid fa-plus"></i>&nbsp;Registro de usuarios
+    </a>
+  </div>
+</div>
+
+<p-table [value]="usuarios_catalogo" showGridlines [resizableColumns]="true" columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+  <ng-template #header>
+    <tr>
+      <th class="ultimo"></th>
+      <th>folio</th>
+      <th>Alias</th>
+      <th class="ultimo"></th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-user let-editing="editing">
+    <tr>
+      <td class="ultimo">
+        <a class="btn bg-blue-600" (click)="desgloseUsuario(user)">
+          <i class="fa-solid fa-info"></i>
+        </a>
+      </td>
+      <td>{{user.usuario_folio}}</td>
+      <td>{{user.usuario_alias}}</td>
+      <td class="ultimo">
+        @if (!user.usuario_has_pass) {
+          <a class="btn btn_extend text-bg-success rounded-3" (click)="generaCodigosAccessAndPass(user);">
+            <i class="fa-solid fa-pen-to-square"></i>&nbsp;Generar credenciales
+          </a>
+        } @else {
+          <a class="btn btn_extend text-bg-danger rounded-3" (click)="revocarCodigosAccessAndPass(user);">
+            <i class="fa-solid fa-eraser"></i>&nbsp;Revocar credenciales
+          </a>
+        }
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="4" class="text-center py-4">
+        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+          {{'no_rows' | translate}}
+        </p>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<p-dialog header="Información de usuarios registrados" [(visible)]="window_detalle_usuario" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+  @if (window_detalle_usuario && user_desglose_info) {
+    @if (selectedUser) {
+      <div class="col-12 explain">
+        <h6 class="title">usuario:</h6>
+        <h6 class="content">{{selectedUser.usuario_alias}}</h6>
+      </div>   
+    }
+    
+    @for (u_ser_info of user_desglose_info; track $index) {
+      <div class="col-12 explain">
+        <h6 class="title">EMPRESAS VINCULADAS</h6>
+      </div> 
+      <p-table #companyCat [value]="u_ser_info.empresas" showGridlines [resizableColumns]="true"
+        [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+        [rowsPerPageOptions]="[10,20,30,50,100]"
+        [globalFilterFields]="['company_name','zona_horaria','zona_horaria_utc','codigo_pais','rfc_generico','rfc_company','tax_id_company']">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="companyCat.filterGlobal($event.target.value, 'contains')"
+                placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th class="ultimo"></th>
+            <th pResizableColumn pSortableColumn="company_name">{{'company_name' | translate}}&nbsp;<p-sortIcon field="company_name" /></th>
+            <th pResizableColumn pSortableColumn="zona_horaria">{{'zona_horaria' | translate}}&nbsp;<p-sortIcon field="zona_horaria" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-empList>
+          <tr>
+            <td class="ultimo">
+              <a class="btn bg-blue-600" (click)="verEmpresa(empList);">
+                <i class="fa-solid fa-info"></i>
+              </a>
+            </td>
+            <td class="name">{{empList.company_name}}</td>
+            <td>{{empList.zona_horaria}}</td>
+          </tr>
+          <tr *ngIf="empList === empresaSeleccionada">
+            <td colspan="4">
+              <div class="col-12 explain">
+                <h6 class="title">{{empList.company_name}}</h6>
+              </div> 
+
+              @if (user_desglose_empresa_permisos && user_desglose_empresa_permisos.menus) {
+                <p-tabs value="0" scrollable>
+                  <p-tablist>
+                    @for (menuTab of menuRegistry; track menuTab.key; let idx = $index) {
+                      <p-tab [value]="(idx + 2).toString()">
+                        {{ menuTab.labelTranslateKey | translate }}
+                      </p-tab>
+                    }
+                  </p-tablist>
+                  <p-tabpanels>
+                    @for (menuTab of menuRegistry; track menuTab.key; let idx = $index) {
+                      <p-tabpanel [value]="(idx + 2).toString()">
+                        <ng-container *ngComponentOutlet="menuTab.component; inputs: getComponentInputs(menuTab.key)"></ng-container>
+                      </p-tabpanel>
+                    }
+                  </p-tabpanels>
+                </p-tabs>
+              } @else {
+                <!-- Loader visual de PrimeNG mientras carga el API de Laravel -->
+                <div class="d-flex justify-content-center align-items-center p-5">
+                  <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+                </div>
+              }
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="3" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  }
+</p-dialog>

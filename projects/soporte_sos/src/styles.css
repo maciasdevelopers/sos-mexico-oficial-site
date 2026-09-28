@@ -203,4 +203,310 @@
 
 :root {
   --p-tabs-active-bar-background: #353535!important;
+}/* Sobrescribir el tema oscuro de Bootstrap 5 para hacerlo más profundo */
+
+[data-bs-theme="dark"] {
+  /* Fondos del Dashboard */
+  --bs-body-bg: #000433 !important;           /* Fondo general */
+  --bs-body-color: #ffffff !important;        /* Texto blanco */
+  --bs-secondary-color: #a2a5b9 !important;   /* Subtítulos y textos secundarios */
+
+  /* Componentes (Sidebar, Navbar, Cards) */
+  --bs-card-bg: #1f1e2e !important;           /* Fondo de Tarjetas y Paneles */
+  --bs-tertiary-bg: #1f1e2e !important;       /* Fondo de Sidebar y Navbar */
+  --bs-secondary-bg: #2a2b3d !important;      /* Elementos seleccionados / Hover */
+
+  /* Bordes */
+  --bs-border-color: #2a2b3d !important;
+  --bs-border-color-translucent: #2a2b3d !important;
+
+  /* Tablas */
+  --bs-table-bg: #1f1e2e !important;
+  --bs-table-hover-bg: #28273c !important;
+  --bs-table-border-color: #2a2b3d !important;
+  --bs-table-color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .navbar {
+  background-color: #00001A !important;
+  border: none;
+}
+
+[data-bs-theme="dark"] aside {
+  background-color: #0f1422 !important; /* Más oscuro que el cuerpo para dar profundidad */
+  border-right: 1px solid #1e2638 !important;
+}
+
+[data-bs-theme="dark"] main {
+  background-color: #000317!important;
+  background-color: #000324!important;
+  background: linear-gradient(
+    to top,
+    #00001A 0%,    /* Azul Marino Noche */
+    #0f1932 30%,   /* Transición suave */
+    #142448 50%,   /* Centro: Azul Rey muy tenue / apagado */
+    #0f1932 70%,   /* Transición suave */
+    #00001A 100%   /* Azul Marino Noche */
+  );
+  border: none;
+}
+
+[data-bs-theme="dark"] .card {
+  border: 1px solid #2a2b3d !important;
+  border-radius: 6px;
+}
+
+a.navbar-brand {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	align-items: center;
+	flex-direction: row;
+}
+
+a.navbar-brand img{
+	height: 25px;
+	margin-right: 3px;
+}
+
+a.navbar-brand p{
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: column;
+}
+
+a.navbar-brand p span.header{
+	font-size: 15px;
+  height: 17px;
+  font-family: roboto;
+}
+
+a.navbar-brand p span.header span{
+	color: #c0a16b;
+}
+
+a.navbar-brand p span.subheader{
+	font-size: 10px;
+  font-family: roboto;
+}
+
+aside h5.soporte_profile {
+	text-align: center;
+	margin-bottom: 10px !important;
+}
+
+ul.admin_lateral_nav a.active,
+ul.admin_lateral_nav a:hover{
+  background-color: #2962ff!important;
+  color: white!important;
+}
+
+p-table th,p-treetable th{
+  padding: 2px!important;
+  text-align: -webkit-center!important;
+  border-color: #d3d3d3!important;
+  border-style: solid!important;
+  border-right: 1px solid #d3d3d3!important;
+}
+
+p-table .p-datatable-header {
+  background: #fff !important;
+  padding: 5px!important;
+  border: none !important;
+  border-top-left-radius: 4px!important;
+  border-top-right-radius: 4px!important;
+}
+
+p-table .p-datatable-header p-iconfield{
+  position: relative!important;
+  display: block!important;
+  text-align: left!important;
+}
+
+p-table .p-datatable-header p-iconfield p-inputicon{
+  position: absolute;
+  top: 50%;
+  margin-top: calc(-1 * (var(--p-icon-size) / 2));
+  color: var(--p-iconfield-icon-color);
+  line-height: 1;
+  z-index: 1;
+  color: #353535;
+  margin-left: 5px;
+}
+
+p-table .p-datatable-header p-iconfield input{
+  background-color: white;
+  color: #353535;
+}
+
+p-table .p-datatable-header p-iconfield .p-inputtext {
+  padding-inline-start: calc((var(--p-form-field-padding-x) * 2) + var(--p-icon-size));
+}
+
+p-table th,
+p-treetable th,
+::ng-deep .p-table td,
+::ng-deep .p-treetable td {
+  border-right: 1px solid #bcbcbc;
+}
+
+p-table th p-sorticon svg{
+  color: #353535 !important;
+}
+
+::ng-deep .p-table td:last-child,
+::ng-deep .p-table th:last-child,
+::ng-deep .p-treetable td:last-child,
+::ng-deep .p-treetable th:last-child {
+  border-right: none;
+}
+
+p-table .ultimo,
+p-treetable .ultimo{
+  width: 40px;
+  padding: 2px!important;
+  text-align: -webkit-center!important;
+}
+
+p-table thead tr th.name,
+p-table tbody tr td.name,
+p-table tbody tr td.td_names_rfc,
+p-treetable thead tr th.name,
+p-treetable tbody tr td.name,
+p-treetable tbody tr td.td_names_rfc{
+  text-align: left!important;
+}
+
+td.td_importes{
+  text-align: right!important;
+}
+
+div.div_importes{
+  text-align: right!important;
+}
+
+table tbody tr td.img_dat,
+p-table tr td.img_dat,
+p-treetable tr td.img_dat{
+  padding: 0 !important;
+}
+
+table tbody tr td.img_dat div,
+p-table tr td.img_dat div,
+p-treetable tr td.img_dat div{
+  display: flex;
+  align-items: center;
+}
+
+table tbody tr td.img_dat img,
+p-table tr td.img_dat div img,
+p-treetable tr td.img_dat div img{
+  height: 32px!important;
+  width: 32px!important;
+  border-radius: 50%;
+}
+
+table tbody tr td.img_dat img.optimizedImage{position: relative !important;inset: auto !important}
+p-table tr td.img_dat div img.optimizedImage{position: relative !important;inset: auto !important}
+p-treetable tr td.img_dat div img.optimizedImage{position: relative !important;inset: auto !important}
+
+p-table tr td.text_large,
+p-treetable tr td.text_large{
+  text-align: justify !important;
+  line-height: normal !important;
+  max-width: 500px;
+}
+
+p-table tr td.text_large p,
+p-treetable tr td.text_large p{
+  text-align: justify !important;
+  line-height: normal !important;
+}
+
+::ng-deep .p-table > .p-datatable-table,
+::ng-deep .p-treetable > .p-datatable-table{
+  table-layout: auto !important;
+}
+
+::ng-deep .p-table th,
+::ng-deep .p-table td,
+::ng-deep .p-treetable th,
+::ng-deep .p-treetable td{
+  border: 1px solid #c8c8c8;
+}
+
+::ng-deep .p-table,
+::ng-deep .p-treetable {
+  border-collapse: collapse;
+}
+
+::ng-deep .p-table td:not(:last-child),
+::ng-deep .p-table th:not(:last-child),
+::ng-deep .p-treetable td:not(:last-child),
+::ng-deep .p-treetable th:not(:last-child) {
+  border-right: 1px solid #d1d1d1;
+}
+
+p-tableheadercheckbox,p-tablecheckbox{
+  display: flex;
+  justify-content: center;
+  align-content: center;
+}
+
+p-dialog p-panel div.ng-trigger,
+div.p-panel-content-container{
+  width: 100% !important;
+  height: 95%;
+}
+
+p-dialog p-panel div.ng-trigger div.p-panel-content,
+div.p-panel-content-container div.p-panel-content{
+	display: flex!important;
+	justify-content: center!important;
+	padding: 10px!important;
+}
+
+.p-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding: var(--p-dialog-header-padding);
+}
+
+div.p-dialog-mask{
+  background-color: rgba(0, 0, 0, 0.3);    
+  z-index: 1000!important;
+}
+
+p-dialog.window_login div.p-dialog-mask{
+  z-index: 1103!important;
+}
+
+p-dialog.mini_dialog div.ng-trigger{
+  width: 25rem!important;
+  height: auto!important;
+}
+
+p-dialog p-select div.ng-trigger{
+  width: 100%!important;
+  /*height: 95%!important;*/
+  height: 100%;
+}
+
+p-dialog div.ng-trigger{
+  width: 95%!important;
+  /*height: 95%!important;*/
+  height: 95%;
+}
+
+p-dialog.responsive div.ng-trigger{
+    width: 50vw!important;
+    height: auto!important;
+}
+
+p-dialog .p-datepicker-panel {
+  height: auto!important;
 }

@@ -1,0 +1,47 @@
+<p-confirmpopup #cp>
+  <ng-template #headless let-message>
+    <div class="rounded p-4">
+      <i class="fa-solid fa-circle-info"></i>&nbsp;
+      <span>{{ message.message }}</span>
+      <div class="flex items-center gap-2 mt-4">
+        <p-button id="popUpAccept" class="accept" (onClick)="cp.onAccept()" [label]="popUpAccept" size="small" />
+        <p-button id="popUpReject" class="reject" (onClick)="cp.onReject()" [label]="popUpReject" [text]="true" size="small" severity="secondary" />
+      </div>
+    </div>
+  </ng-template>
+</p-confirmpopup>
+
+<p-table [value]="permisosArea" showGridlines [resizableColumns]="true" columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+  <ng-template #header>
+    <tr>
+      <th>folio</th>
+      <th>{{'fecha_reg' | translate}}</th>
+      <th>m&oacute;dulo</th>
+      <th>permiso</th>
+      <th class="ultimo"></th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-soliPerm let-editing="editing">
+    <tr>
+      <td>{{soliPerm.soli_permiso_folio}}</td>
+      <td>{{soliPerm.soli_permiso_fecha}}</td>
+      <td>{{soliPerm.extend_modulo}}</td>
+      <td>{{soliPerm.extend_permiso}}</td>
+      <td class="ultimo">
+        <a class="btn btn_extend text-bg-success rounded-3" (click)="apruebaPermiso(soliPerm,$event);">
+          <i class="fa-solid fa-pen-to-square"></i>&nbsp;Aprobar permiso
+        </a>
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="5" class="text-center py-4">
+        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+          {{'no_rows' | translate}}
+        </p>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

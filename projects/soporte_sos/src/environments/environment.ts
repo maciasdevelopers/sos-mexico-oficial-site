@@ -1,5 +1,6 @@
 export const environment = {
-    production: false,
+    production: true,
+    apiUrl: 'https://support.sos-mexico.com.mx/api/',
     firebase: {
         apiKey: "AIzaSyA4x5i91P9mcoF5lufn3oqYHhIj_I3K09g",
         authDomain: "sosmexico-b2eb5.firebaseapp.com",

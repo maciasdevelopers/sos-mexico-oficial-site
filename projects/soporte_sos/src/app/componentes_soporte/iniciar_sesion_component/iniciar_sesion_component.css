@@ -61,3 +61,8 @@
 .underlineHover:hover:after{
   width: 100%;
 }
+
+.login_card div.input_group input{
+  background-color: #00071A!important;
+  color: white!important;
+}

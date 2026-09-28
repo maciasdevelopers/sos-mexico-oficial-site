@@ -5,101 +5,105 @@ import { MessageService } from 'primeng/api';
 import Swal from 'sweetalert2';
 
 @Injectable()
-
 export class AutenticadorInterceptor implements HttpInterceptor {
   constructor(private primeAlerts: MessageService) {}
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    if (req.url === "https://insideapis.sos-mexico.com.mx/api/listaUsoCFDI") {
+    // 1. Excepción para endpoints públicos específicos
+    if (req.url === 'https://insideapis.sos-mexico.com.mx/api/listaUsoCFDI') {
       return next.handle(req);
     }
 
+    // 2. Construcción de cabeceras de autenticación
+    let headers = req.headers;
     const token = sessionStorage.getItem('inside_session_code');
     const moriahKey = sessionStorage.getItem('moriah_key');
-    let request_config_inicial:any = {withCredentials:true};
 
-    // Si el token existe, clonamos la petición y añadimos el header Authorization
     if (token) {
-      request_config_inicial.headers = req.headers.set('Authorization', `Bearer ${token}`);
+      headers = headers.set('Authorization', `Bearer ${token}`);
     }
-    // Si existe moriah_key, la enviamos también en los headers de la petición
+
     if (moriahKey) {
-      if (!request_config_inicial.headers) {
-        request_config_inicial.headers = req.headers;
-      }
-      request_config_inicial.headers = request_config_inicial.headers.set('X-Moriah-Key', moriahKey);
+      headers = headers.set('X-Moriah-Key', moriahKey);
     }
-    const request = req.clone(request_config_inicial);
+
+    // Clonamos la petición con los headers actualizados y credentials activas
+    const request = req.clone({
+      headers,
+      withCredentials: true
+    });
 
     return next.handle(request).pipe(
+      // 3. Capturar headers de actualización/refresco provenientes del servidor
       tap((event: HttpEvent<any>) => {
         if (event instanceof HttpResponse) {
           const refreshedMoriah = event.headers.get('X-Refreshed-Moriah');
           const refreshedToken = event.headers.get('X-Refreshed-Token');
 
           if (refreshedMoriah) {
-            console.log('Token de contexto de empresa refrescado automáticamente por el servidor');
+            console.log('Token de contexto de empresa refrescado automáticamente');
             sessionStorage.setItem('moriah_key', refreshedMoriah);
             localStorage.setItem('moriah_key', refreshedMoriah);
           }
+
           if (refreshedToken) {
-            console.log('Token de usuario refrescado automáticamente por el servidor');
+            console.log('Token de usuario refrescado automáticamente');
             sessionStorage.setItem('inside_session_code', refreshedToken);
             localStorage.setItem('user_code', refreshedToken);
           }
         }
       }),
-      catchError((error:HttpErrorResponse) => {
-        //console.log("Status del error:", error.status); // Revisa qué número sale aquí
-        //console.log("Cuerpo del error:", error.error);
-        //console.log("Texto del estado:", error.statusText);
-        let mensajeCuerpo = 'Ocurrió un error inesperado';
 
-        // Excluimos las rutas de autenticación pública y recuperación de contraseña de la alerta Swal global
-        const esRutaPublicaAuth = req.url.includes('usuario_login_main') ||
+      // 4. Captura y gestión global de errores HTTP
+      catchError((error: HttpErrorResponse) => {
+        const esRutaPublicaAuth =
+          req.url.includes('usuario_login_main') ||
           req.url.includes('verif_codigopass_ssic') ||
           req.url.includes('save_codigopass_ssic') ||
           req.url.includes('reset_passwpord_ssic') ||
           req.url.includes('usuario_recupera_user_empresa') ||
           req.url.includes('/session/context');
 
+        let mensajeCuerpo = 'Ocurrió un error inesperado';
+
+        // Manejo de error 401 (No autorizado / Sesión expirada)
         if (error.status === 401) {
-          console.log("error en sesion "+req.url);
-          mensajeCuerpo = error.error?.message || error.error?.error || 'Su sesión ha expirado o es inválida. Inicie sesión nuevamente.';
-          
+          console.log('Error de sesión en: ' + req.url);
+
+          // Si falla una ruta pública de login/recuperación, se propaga el error sin alert global
           if (esRutaPublicaAuth) {
-            // Si es una ruta de autenticación pública, no hacemos clearing de sesión ni mostramos alerts, solo relanzamos el error
             return throwError(() => error);
           }
 
-          //sessionStorage.clear();
-          //localStorage.clear();
+          mensajeCuerpo = error.error?.message || error.error?.error || 'Su sesión ha expirado o es inválida. Inicie sesión nuevamente.';
 
-          if (!esRutaPublicaAuth) {
-            // Mostrar SweetAlert elegante y redirigir
-            Swal.fire({
-              title: 'Sesión Expirada',
-              text: mensajeCuerpo,
-              icon: 'warning',
-              confirmButtonColor: '#388E3C',
-              confirmButtonText: 'Aceptar'
-            }).then(() => {
-              window.location.href = '/';
-            });
-            return throwError(() => error);
-          }
-        } else if (error.status === 403) {
+          Swal.fire({
+            title: 'Sesión Expirada',
+            text: mensajeCuerpo,
+            icon: 'warning',
+            confirmButtonColor: '#388E3C',
+            confirmButtonText: 'Aceptar'
+          }).then(() => {
+            window.location.href = '/';
+          });
+
+          return throwError(() => error);
+        }
+
+        // Otros estados HTTP
+        if (error.status === 403) {
           mensajeCuerpo = 'No tiene permisos para realizar esta acción.';
         } else if (error.status === 500) {
           mensajeCuerpo = 'Error en el servidor de SOS-México. Intente más tarde.';
         } else if (error.status === 0) {
-          mensajeCuerpo = 'No hay conexión con el servidor. Revise su internet.';
+          mensajeCuerpo = 'No hay conexión con el servidor. Revise su conexión a internet.';
+        } else if (error.error?.message) {
+          mensajeCuerpo = error.error.message;
         }
 
-        // Mostrar la alerta automáticamente para errores no 401 públicos
-        console.log('Error '+mensajeCuerpo)
+        console.log('Error: ' + mensajeCuerpo);
         this.primeAlerts.add({ severity: 'error', summary: 'Atención', detail: mensajeCuerpo });
-        // Lanzamos el error para que el componente también sepa que falló si es necesario
+
         return throwError(() => error);
       })
     );

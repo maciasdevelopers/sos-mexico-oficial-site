@@ -8,6 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { sessionSupportModelo } from '../../soporte_models/sessionSupportModelo';
 import * as CryptoJS from 'crypto-js';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -19,6 +20,7 @@ export class SecurityArkManager {
   public parsed: any;
   public identif: any;
   public token: any;
+  private apiUrl = environment.apiUrl;
 
   constructor(
     private http: HttpClient,
@@ -46,11 +48,16 @@ export class SecurityArkManager {
   }
 
   //login
-  acceso_soporte_user_credencials(usuarioArray: sessionSupportModelo) :Observable<any>{
-    console.log(JSON.stringify(usuarioArray));
-    const url_completa = 'http://support.sos-mexico.com.mx/api/support-sign-in';
+  acceso_soporte_user_credencials(session: sessionSupportModelo) :Observable<any>{
+    let credenciales = {
+      "support_code_access":session.support_code_access,
+      "support_password":session.support_password,
+      "support_token_device":session.support_token_device
+    };
+    console.log(credenciales);
+      
     let headers = new HttpHeaders().set('Content-Type','application/json');
-    return this.http.post(url_completa,usuarioArray, {headers: headers,withCredentials: true})
+    return this.http.post(`${this.apiUrl}support-sign-in`,credenciales, {headers: headers,withCredentials: true})
     .pipe(catchError(this.handlerError));
   }
 

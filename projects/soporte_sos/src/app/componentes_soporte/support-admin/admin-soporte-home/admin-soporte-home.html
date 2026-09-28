@@ -1,1 +1,116 @@
-<p>admin-soporte-home works!</p>
+@if (mostrarBienvenida) {
+  <soporte_admin_bienvenida (completado)="finalizarBienvenida()"></soporte_admin_bienvenida>
+}
+
+<!-- El contenido principal de tu aplicación -->
+<div class="d-flex flex-column vh-100" [class.content-visible]="!mostrarBienvenida">
+  <!-- Navbar Superior -->
+  <soporte_admin_navegador></soporte_admin_navegador>
+
+  <div class="d-flex flex-grow-1 overflow-hidden">
+    <!-- Sidebar / Menú Lateral -->
+    <aside class="admin_lateral_aside bg-body-tertiary border-end p-3 d-none d-md-block" style="width: 250px;">
+      <h5 class="soporte_profile mb-4">Soporte SOS-M&eacute;xico</h5>
+      <ul class="admin_lateral_nav nav nav-pills flex-column mb-auto">
+        <li class="nav-item">
+          <a class="btn btn_extend btn_admin_nav nav-link" [ngClass]="seccion_navegacion == 'inicio' ? 'active' : 'link-body-emphasis'" (click)="seccion_navegacion = 'inicio'">
+            <i class="fa-solid fa-house me-2"></i>Inicio
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn_extend btn_admin_nav nav-link" [ngClass]="seccion_navegacion == 'usuarios' ? 'active' : 'link-body-emphasis'" (click)="seccion_navegacion = 'usuarios'">
+            <i class="fa-solid fa-users me-2"></i>Usuarios
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn_extend btn_admin_nav nav-link" [ngClass]="seccion_navegacion == 'empresas' ? 'active' : 'link-body-emphasis'" (click)="seccion_navegacion = 'empresas'">
+            <i class="fa-solid fa-building me-2"></i>Empresas
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn_extend btn_admin_nav nav-link" [ngClass]="seccion_navegacion == 'sos_mexico_web_site' ? 'active' : 'link-body-emphasis'" (click)="seccion_navegacion = 'sos_mexico_web_site'">
+            <i class="fa-solid fa-gear me-2"></i>sos-mexico.com.mx 
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Contenido Principal del Dashboard -->
+    <main class="flex-grow-1 p-4 overflow-auto bg-body">
+      <div class="container-fluid">
+        @switch (seccion_navegacion) {
+          @case ('inicio') {
+            <h2 class="mb-4">Soporte SOS-M&eacute;xico</h2>
+            <!-- Tarjetas Metricas (Cards) -->
+            <div class="row g-3 mb-4">
+              <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-body-secondary">Ingresos Totales</h6>
+                    <h3 class="card-title text-success">$124,500 MXN</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-body-secondary">Usuarios Activos</h6>
+                    <h3 class="card-title">1,280</h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+    
+            <!-- Tabla de Datos -->
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-transparent fw-bold">
+                Peticiones Recientes
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Usuario</th>
+                      <th>Entorno</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>#001</td>
+                      <td>Guadalupe Macías</td>
+                      <td><span class="badge bg-success">Production</span></td>
+                      <td>Completado</td>
+                    </tr>
+                    <tr>
+                      <td>#002</td>
+                      <td>Soporte Técnico</td>
+                      <td><span class="badge bg-warning text-dark">Testing</span></td>
+                      <td>Pendiente</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          }
+          @case ('usuarios') {
+            <h2 class="mb-4">Cat&aacute;logo de usuarios</h2>
+            <soporte_admin_usuarios></soporte_admin_usuarios>
+          }
+          @case ('empresas') {
+            <h2 class="mb-4">Cat&aacute;logo de empresas</h2>
+            <soporte_admin_empresas></soporte_admin_empresas>
+          }
+          @case ('sos_mexico_web_site') {
+            <h2 class="mb-4">sos-mexico.com.mx</h2>
+            <soporte_admin_sos_noticias></soporte_admin_sos_noticias>
+          }
+          @default {
+            <p>Seleccione una opción del men&uacute;</p>
+          }
+        }
+      </div>
+    </main>
+  </div>
+</div>

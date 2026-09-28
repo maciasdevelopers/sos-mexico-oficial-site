@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component, Input } from '@angular/core';
-import { UsuariosService } from '../../../../../../servicios/soporte/usuarios/serv_user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { UserIngresosService } from '../../../../../../servicios/soporte/usuarios/serv_usuario_ingresos';
@@ -51,7 +50,6 @@ export class UserPermisosIngresos {
     private confirmationService: ConfirmationService,
     private primeAlerts: MessageService,
     private translate: TranslateService,
-    private users:UsuariosService,
     private userIngr:UserIngresosService,
     private cd: ChangeDetectorRef
   ) {}

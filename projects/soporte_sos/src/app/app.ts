@@ -182,7 +182,7 @@ export class App implements OnInit {
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: NavigationEnd) => {
       if (event.urlAfterRedirects === '/') {
-        this.router.navigate(['/plataformas/home']);
+        this.router.navigate(['/home_admin_support']);
       }
     });
   }

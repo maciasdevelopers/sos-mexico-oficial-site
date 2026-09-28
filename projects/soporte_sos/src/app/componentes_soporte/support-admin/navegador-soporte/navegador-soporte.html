@@ -1,0 +1,36 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom px-3">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">
+      <img class="main-logo" src="./assets/images/logotypo.png" alt="SOS México" />
+      <p>
+        <span class="header">SOS <span>México</span></span>
+        <span class="subheader">Sinergia Administrativa y Protección Patrimonial</span>
+      </p>
+    </a>
+
+    <div class="d-flex align-items-center gap-3">
+      <!-- Botón Conmutador de Tema Claro / Oscuro -->
+      <button 
+        class="btn btn-outline-secondary d-flex align-items-center gap-2" 
+        (click)="cambiarTema()" 
+        type="button">
+        <i class="fa-solid" [ngClass]="themeService.getTemaActual() === 'dark' ? 'fa-sun text-warning' : 'fa-moon text-primary'"></i>
+        <span class="d-none d-md-inline">
+          {{ themeService.getTemaActual() === 'dark' ? 'Modo Claro' : 'Modo Oscuro' }}
+        </span>
+      </button>
+
+      <!-- Perfil de usuario -->
+      <div class="dropdown">
+        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+          <i class="fa-solid fa-user me-1"></i> Admin
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="#">Ajustes</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="#">Cerrar Sesión</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -48,6 +48,7 @@ import { NgxMaterialIntlTelInputComponent } from 'ngx-material-intl-tel-input';
 //interceptores
 import { JwtInterceptor } from './soporte_interceptors/jwt-interceptor';
 import { LoadingInterceptor } from './soporte_interceptors/loading-interceptor';
+import { EnvInterceptor } from './soporte_interceptors/env-interceptor-interceptor';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader();
@@ -112,6 +113,11 @@ export function iniciaSesionFactory(sessionSupport:SupportSesionService){
     {
       provide: HTTP_INTERCEPTORS,
       useClass: AutenticadorInterceptor,
+      multi: true
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: EnvInterceptor,
       multi: true
     },
     {
