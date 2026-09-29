@@ -52,6 +52,7 @@ import { SpermisosUserVhumano } from './admin-soporte-usuarios/admin-usuarios-de
 import { SpermisosUserContabilidad } from './admin-soporte-usuarios/admin-usuarios-detalle/spermisos-user-contabilidad/spermisos-user-contabilidad';
 import { SpermisosUserTecInfo } from './admin-soporte-usuarios/admin-usuarios-detalle/spermisos-user-tec-info/spermisos-user-tec-info';
 import { SpermisosUserRequest } from './admin-soporte-usuarios/admin-usuarios-detalle/spermisos-user-request/spermisos-user-request';
+import { AdminUsuariosRegistro } from './admin-soporte-usuarios/admin-usuarios-registro/admin-usuarios-registro';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -76,7 +77,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     SpermisosUserVhumano,
     SpermisosUserContabilidad,
     SpermisosUserTecInfo,
-    SpermisosUserRequest
+    SpermisosUserRequest,
+    AdminUsuariosRegistro
   ],
   imports: [
     //BrowserModule,

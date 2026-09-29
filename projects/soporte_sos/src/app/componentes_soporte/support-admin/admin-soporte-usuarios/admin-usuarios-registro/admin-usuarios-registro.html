@@ -1,0 +1,150 @@
+<div class="col-12 row">
+  <!-- Sección: Datos Personales -->
+  <div class="col-12 explain">
+    <h6 class="title">Datos Personales</h6>
+  </div>
+  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
+    <label for="user_paterno" class="form-label activeInput font-semibold mb-1">Nombre Completo <span class="obligatorio">*</span></label>
+    <input type="text" id="user_paterno" name="user_paterno" placeholder="Mínimo 4 caracteres" class="w-full" (keyup)="nombreCompletoUser($event.target);"/>
+  </div>
+  
+  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
+    <label for="user_email" class="form-label activeInput font-semibold mb-1">{{'email' | translate}} <span class="obligatorio">*</span></label>
+    <input type="email" id="user_email" name="user_email" placeholder="correo@ejemplo.com" style="text-transform: lowercase!important;" class="w-full" (keyup)="mailUser($event.target);"/>
+  </div>
+  <p-divider />
+  <div class="col-12 explain">
+    <h6 class="title">Jerarqu&iacute;a de usuario</h6>
+  </div>
+  <div class="col-12">
+    <p-table #user_levels id="pagos_done_lista_general" [value]="jerarquias_usuario" [globalFilterFields]="['title','descripcion']" showGridlines [resizableColumns]="true" [paginator]="true"
+      [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+      <ng-template #caption>
+        <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+          <p-iconfield iconPosition="left" class="ml-auto">
+            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+            <input pInputText type="text" (input)="user_levels.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+          </p-iconfield>
+        </div>
+      </ng-template>
+      <ng-template #header>
+        <tr>
+          <th pResizableColumn pSortableColumn="title">folio&nbsp;<p-sortIcon field="title" /></th>
+          <th pResizableColumn pSortableColumn="descripcion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="descripcion" /></th>
+          <th class="ultimo"></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-level let-i="rowIndex">
+        <tr>
+          <td>{{level.title}}</td>
+          <td>{{level.descripcion}}</td>
+          <td>
+            <div class="form-check radio_check">
+              <input class="form-check-input" type="radio" name="buyProrratea" [checked]="level.selected" (click)="jerarquiaUser(level);">
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="23" class="text-center py-4">
+            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+              {{'no_rows' | translate}}
+            </p>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+
+  </div>
+  <p-divider />
+  <div class="col-12 explain" style="margin-bottom: 10px!important;">
+    <h6 class="title">Permisos de usuario</h6>
+  </div>
+
+  <div class="col-12 row" style="padding:0!important;">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin-right: 0!important;">
+      <h6 class="title">Registro de informaci&oacute;n</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'No' | translate}}</label>
+      <input class="form-check-input" type="checkbox" (click)="establecerPermisoCrear($event.target);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'Yes' | translate}}</label>
+    </div>
+  </div>
+  
+  <div class="col-12 row" style="padding:0!important;">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin-right: 0!important;">
+      <h6 class="title">Actualizaci&oacute;n de informaci&oacute;n</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'No' | translate}}</label>
+      <input class="form-check-input" type="checkbox" (click)="establecerPermisoEditar($event.target);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'Yes' | translate}}</label>
+    </div>
+  </div>
+  
+  <div class="col-12 row" style="padding:0!important;">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin-right: 0!important;">
+      <h6 class="title">Consultar informaci&oacute;n</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'No' | translate}}</label>
+      <input class="form-check-input" type="checkbox" (click)="establecerPermisoConsultar($event.target);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'Yes' | translate}}</label>
+    </div>
+  </div>
+  
+  <div class="col-12 row" style="padding:0!important;">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin-right: 0!important;">
+      <h6 class="title">Cancelar</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'No' | translate}}</label>
+      <input class="form-check-input" type="checkbox" (click)="establecerPermisoCancelar($event.target);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'Yes' | translate}}</label>
+    </div>
+  </div>
+  
+  <div class="col-12 row" style="padding:0!important;">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin-right: 0!important;">
+      <h6 class="title">Eliminar</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'No' | translate}}</label>
+      <input class="form-check-input" type="checkbox" (click)="establecerPermisoEliminar($event.target);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'Yes' | translate}}</label>
+    </div>
+  </div>
+  
+  <div class="col-12 row" style="padding:0!important;">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin-right: 0!important;">
+      <h6 class="title">Ver documentos</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'No' | translate}}</label>
+      <input class="form-check-input" type="checkbox" (click)="establecerPermisoVerDocumentos($event.target);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'Yes' | translate}}</label>
+    </div>
+  </div>
+
+  <p-divider />
+  <div class="col-12 explain">
+    <h6 class="title">Asignaci&oacute;n Laboral y Empresas</h6>
+  </div>
+  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
+    <label class="form-label activeInput font-semibold mb-1">{{'company_name' | translate}} <span class="obligatorio">*</span></label>
+    <p-multiselect [options]="catalogo_general_empresas" [(ngModel)]="new_user_empresas_vinculadas" optionLabel="company_name" placeholder="{{'opt_select' | translate}}" 
+    [maxSelectedLabels]="3" styleClass="w-full" [invalid]="new_user_empresas_vinculadas && new_user_empresas_vinculadas.length === 0"
+    />
+  </div>
+  <p-divider />
+  <div class="col-12 row" style="display: flex;justify-content: end;">
+    <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!valida_registro_usuario ? 'disabled' : ''"
+      [attr.disabled]="!valida_registro_usuario ? true : null" [attr.aria-disabled]="!valida_registro_usuario ? true : null"
+      (click)="valida_registro_usuario && registraUsuario();">
+      <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+    </a>
+  </div>
+</div>
