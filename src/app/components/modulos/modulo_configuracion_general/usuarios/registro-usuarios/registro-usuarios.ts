@@ -1,5 +1,4 @@
-import { Component } from '@angular/core';
-import { EmpleadosService } from '../../../../../servicios/ssic/empleados.service';
+import { Component, OnInit } from '@angular/core';
 import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { EmpresasServService } from '../../../../../servicios/ssic/empresas-serv.service';
@@ -41,7 +40,7 @@ import emailjs from '@emailjs/browser';
     './registro-usuarios.css',
   ]
 })
-export class RegistroUsuarios {
+export class RegistroUsuarios implements OnInit{
   catalogo_general_empresas: any = [];
   public new_user_nombre_completo: string = "";
   public new_user_jerarquia:string="";
@@ -67,7 +66,6 @@ export class RegistroUsuarios {
   private password_real:string = "";
 
   constructor(
-    private trab_serv: EmpleadosService,
     private encryptor: ServEncryptService,
     public validator: ValidatorServService,
     public emp_serv: EmpresasServService,

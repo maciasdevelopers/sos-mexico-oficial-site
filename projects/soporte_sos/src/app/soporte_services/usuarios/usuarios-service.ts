@@ -29,6 +29,41 @@ export class UsuariosService {
     .pipe(catchError(this.handlerError));
   }
 
+  registrar_usuario_nuevo(
+    user_nombre_completo:string,
+    user_nickname:string,
+    user_email:string,
+    user_codigo_accseso:string,
+    user_password:string,
+    user_jerarquia:string,
+    user_permiso_crear:boolean,
+    user_permiso_editar:boolean,
+    user_permiso_consultar:boolean,
+    user_permiso_cancelar:boolean,
+    user_permiso_eliminar:boolean,
+    user_permiso_ver_documentos:boolean,
+    user_empresas:any
+  ): Observable<any>{
+    let data = {
+      "user_nombre_completo":user_nombre_completo,
+      "user_nickname":user_nickname,
+      "user_email":user_email,
+      "user_codigo_accseso":user_codigo_accseso,
+      "user_password":user_password,
+      "user_jerarquia":user_jerarquia,
+      "user_permiso_crear":user_permiso_crear,
+      "user_permiso_editar":user_permiso_editar,
+      "user_permiso_consultar":user_permiso_consultar,
+      "user_permiso_cancelar":user_permiso_cancelar,
+      "user_permiso_eliminar":user_permiso_eliminar,
+      "user_permiso_ver_documentos":user_permiso_ver_documentos,
+      "user_empresas":user_empresas
+    };
+    console.log(data);
+    return this.httpcliente.post(this.url+'registrar_usuario_nuevo',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   handlerError(error: { error: { message: string; }; status: any; message: any; }){
 		let errorMessage = 'Ocurrió un error inesperado. Intente más tarde.';
 		if(error.error instanceof ErrorEvent){
