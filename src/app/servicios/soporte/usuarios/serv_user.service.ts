@@ -63,6 +63,7 @@ export class UsuariosService {
     user_permiso_eliminar:boolean,
     user_permiso_ver_documentos:boolean,
     user_empresas:any
+    
   ): Observable<any>{
     let data = {
       "user_nombre_completo":user_nombre_completo,
