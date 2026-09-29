@@ -110,9 +110,10 @@ export class IniciarSesionComponent {
 
   private procesarSesionExitosa(response: any, form: { reset: () => void; }){
     //this.currentUserSubject.next(response.dataUsers);
-    const userData = response.dataUsers;
+    const userData = response.userData;
     const token = response.large_token_access;
     localStorage.setItem('user_code', token);
+    localStorage.setItem('system_lenguaje', response.lenguaje);
     localStorage.setItem('user_info', JSON.stringify(userData));
     localStorage.setItem('last_actividad', "" + Math.floor(Date.now() / 1000));
     localStorage.setItem('session_active', 'true');

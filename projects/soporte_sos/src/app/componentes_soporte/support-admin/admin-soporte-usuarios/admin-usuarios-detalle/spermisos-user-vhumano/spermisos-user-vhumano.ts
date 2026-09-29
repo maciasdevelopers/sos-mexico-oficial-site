@@ -24,6 +24,7 @@ import { SoporteUserServVHumano } from '../../../../../soporte_services/usuarios
     '../../../../../../css_soporte/switches.css',
     './spermisos-user-vhumano.css'
   ],
+  providers: [ConfirmationService]
 })
 export class SpermisosUserVhumano {
   @Input() empToken: string = '';

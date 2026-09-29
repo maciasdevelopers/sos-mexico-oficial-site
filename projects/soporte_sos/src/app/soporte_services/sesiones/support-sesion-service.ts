@@ -8,7 +8,7 @@ import { environment } from '../../../environments/environment';
 })
 export class SupportSesionService {
   private apiUrl = environment.apiUrl;
-  private lenguajeSubject = new BehaviorSubject<any>(localStorage.getItem('system_lenguaje') || 'es');
+  private lenguajeSubject = new BehaviorSubject<any>(localStorage.getItem('system_lenguaje'));
 
   public lenguaje$ = this.lenguajeSubject.asObservable();
 
