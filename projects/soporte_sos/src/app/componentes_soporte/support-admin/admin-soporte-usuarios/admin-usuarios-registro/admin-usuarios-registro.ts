@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { ServEncryptService } from '../../../../../servicios/ssic/serv-encrypt.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { EmpresasServService } from '../../../../../servicios/ssic/empresas-serv.service';
+import { SecurityArkManager } from '../../../../soporte_services/sesiones/security-ark-manager'; 
+import { ValidationService } from '../../../../soporte_services/validation-service';
+import { EmpresasSupportService } from '../../../../soporte_services/empresas-support-service'; 
 import { TranslateService } from '@ngx-translate/core';
 import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_user.service';
 import Swal from 'sweetalert2';
@@ -39,9 +39,9 @@ export class AdminUsuariosRegistro implements OnInit{
   private password_real:string = "";
 
   constructor(
-    private encryptor: ServEncryptService,
-    public validator: ValidatorServService,
-    public emp_serv: EmpresasServService,
+    private sessionManager: SecurityArkManager,
+    public validator: ValidationService,
+    public emp_serv: EmpresasSupportService,
     private translate: TranslateService,
     private users:UsuariosService
   ) { }
@@ -68,14 +68,14 @@ export class AdminUsuariosRegistro implements OnInit{
     //return this.new_user_nombres != '' && this.validator.strFilter(this.new_user_nombres) && this.new_user_nombres.length >= 3;
     let validacion = event.value != '' && this.validator.strFilter(event.value) && event.value.length >= 3;
     this.new_user_nombre_completo = validacion ? event.value : '';
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    validacion ? this.validator.input_valido(event) : this.validator.input_invalido(event);
   }
 
   mailUser(event:any) {
     //return this.new_user_email != '' && this.validator.filtroCorreo(this.new_user_email) == true;
     let validacion = event.value != '' && this.validator.filtroCorreo(event.value);
     this.new_user_email = validacion ? event.value : '';
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    validacion ? this.validator.input_valido(event) : this.validator.input_invalido(event);
   }
 
   jerarquiaUser(level:any){
@@ -134,19 +134,19 @@ export class AdminUsuariosRegistro implements OnInit{
     var possible_letter = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
     var possible_char = '.,#$%&/()=';
     var stringDataCode = this.new_user_nombre_completo + this.new_user_email + "code_access";
-    var primerDataCode = this.encryptor.santoEncryptCode(stringDataCode).substring(0, 7);
+    var primerDataCode = this.sessionManager.creadentialEncryptCode(stringDataCode).substring(0, 7);
     for (let a = 0; a < 1; a++) {
       primerDataCode = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataCode;
     }
     this.access_code_real = primerDataCode;
-    return this.encryptor.santoEncryptCode(primerDataCode);
+    return this.sessionManager.creadentialEncryptCode(primerDataCode);
   }
 
   generaPassword(){
     var possible_letter = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
     var possible_char = '.,#$%&/()=';
     var stringDataPass = Math.random() + this.new_user_nombre_completo + this.new_user_email + "password" + this.new_user_jerarquia;
-    var primerDataPass = this.encryptor.santoEncryptPass(stringDataPass).substring(0, 8);
+    var primerDataPass = this.sessionManager.creadentialEncryptPass(stringDataPass).substring(0, 8);
     for (let i = 0; i < 2; i++) {
       primerDataPass = primerDataPass + possible_char.charAt(Math.floor(Math.random() * possible_char.length));
     }
@@ -154,7 +154,7 @@ export class AdminUsuariosRegistro implements OnInit{
       primerDataPass = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataPass;
     }
     this.password_real = primerDataPass; 
-    return this.encryptor.santoEncryptPass(primerDataPass);
+    return this.sessionManager.creadentialEncryptPass(primerDataPass);
   }
 
   registraUsuario() {
@@ -169,7 +169,7 @@ export class AdminUsuariosRegistro implements OnInit{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        const email_encriptado = this.encryptor.santoEncryptCode(this.new_user_email);
+        const email_encriptado = this.sessionManager.creadentialEncryptCode(this.new_user_email);
         const codigo_acceso = this.generaAccesoCode();
         const user_password = this.generaPassword();
         console.log(codigo_acceso+" "+this.access_code_real);

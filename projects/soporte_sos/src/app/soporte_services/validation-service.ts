@@ -11,6 +11,33 @@ const LOGIN_PASS_SYMBOL = /(?=.*[\!@#$%^&*()\\[\]{}\-_+=|:;"'<>,./?])/;
   providedIn: 'root'
 })
 export class ValidationService {
+  
+  strFilter(valor:any){
+    if (/^[A-Za-zƒŠŒŽšœžŸÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèé êëìíîïðñòóôõöøùúûüýþÿ0-9.,:-]*$/.test(valor) &&
+      !(valor.includes('  ') || valor.includes('   ') || valor.includes('    ') || valor.includes('    '))) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  filtroCorreo(valor:any){
+    if (/^(([^<>()[\]\.,;:\s@\"]+(\.[^<>()[\]\.,;:\s@\"]+)*)|(\".+\"))@(([^<>()[\]\.,;:\s@\"]+\.)+[^<>()[\]\.,;:\s@\"]{2,})$/i.test(valor)) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+  
+  filtroAlfaNumerico(valor:any){
+    if (/^[-'"0-9A-Za-zƒŠŒŽšœžŸÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèé êëìíîïðñòóôõöøùúûüýþÿ.,;:()/#%&$¡!¨*]*$/.test(valor) &&
+      !(valor.includes('  ') || valor.includes('   ') || valor.includes('    ') || valor.includes('    '))) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   input_valido(input:HTMLElement){
     input.classList.remove("error");
     input.classList.add("correcto");
@@ -20,6 +47,16 @@ export class ValidationService {
     input.classList.remove("correcto");
     input.classList.add("error");
   };
+
+    correctoSelectBrowser(valor:any){
+      $(valor).removeClass("error");
+      $(valor).addClass("correcto");
+    };
+
+    errorSelectBrowser(valor:any){
+      $(valor).removeClass("correcto");
+      $(valor).addClass("error");
+    };
 
   filtroCredencialesCodAccess(credencial: string | number | null | undefined): boolean{
     if (credencial === null || credencial === undefined || credencial === '') {
