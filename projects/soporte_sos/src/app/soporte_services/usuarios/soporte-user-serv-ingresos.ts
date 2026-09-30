@@ -38,6 +38,13 @@ export class SoporteUserServIngresos {
     @Inject(PLATFORM_ID) private platformId: Object) {
   }
 
+  user_permisos_ingresos_todos(usuario_empresa:any,usuario_user:any): Observable<any>{
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user};
+    console.log(data);
+    return this.httpcliente.post(`${this.apiUrl}user_permisos_ingresos_todos`,data)
+    .pipe(catchError(this.handlerError));
+  }
+
   user_permisos_ingresos_acceso(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso};
     console.log(data);

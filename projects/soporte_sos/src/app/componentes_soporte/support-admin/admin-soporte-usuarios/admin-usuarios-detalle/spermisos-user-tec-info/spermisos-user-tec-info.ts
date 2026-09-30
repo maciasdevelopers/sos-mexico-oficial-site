@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { SoporteUserServTecInfo } from '../../../../../soporte_services/usuarios/soporte-user-serv-tec-info';
@@ -39,7 +39,8 @@ export class SpermisosUserTecInfo {
     private confirmationService: ConfirmationService,
     private primeAlerts: MessageService,
     private translate: TranslateService,
-    private userTecInfo:SoporteUserServTecInfo
+    private userTecInfo:SoporteUserServTecInfo,
+    private cd: ChangeDetectorRef
   ) {}
 
   // Método helper para disparar la actualización hacia el padre / API
@@ -60,6 +61,61 @@ export class SpermisosUserTecInfo {
         itemData: item
       });
     }
+  }
+
+  userTecInfoValidaAllPerms(teci: any):Boolean {
+    return teci.bool_acceso &&
+    teci.bool_perm_crear &&
+    teci.bool_perm_editar &&
+    teci.bool_perm_consulta &&
+    teci.bool_perm_cancelar &&
+    teci.bool_perm_elimina &&
+    teci.bool_perm_ver_docs;
+  }
+
+  userTecInfoPermAll(tec_info_module: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(tec_info_module);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        this.userTecInfo.user_permisos_teci_info_todos(this.empToken, this.userToken).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
+              tec_info_module.bool_acceso = true;
+              tec_info_module.bool_perm_crear = true;
+              tec_info_module.bool_perm_editar = true;
+              tec_info_module.bool_perm_consulta = true;
+              tec_info_module.bool_perm_cancelar = true;
+              tec_info_module.bool_perm_elimina = true;
+              tec_info_module.bool_perm_ver_docs = true;
+              this.cd.detectChanges();
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
+          }
+        });
+      }
+    });
   }
 
   userTecInfoPermAcceso(tec_info_module: any,event: Event) {

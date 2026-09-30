@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { SupportSesionService } from '../../../soporte_services/sesiones/support-sesion-service';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'soporte_admin_home',
@@ -11,7 +14,7 @@ import { Component } from '@angular/core';
     './admin-soporte-home.css'
   ],
 })
-export class AdminSoporteHome {
+export class AdminSoporteHome{
   seccion_navegacion: string = 'inicio';
   mostrarBienvenida: boolean = true;
 

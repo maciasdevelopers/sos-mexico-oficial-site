@@ -1,14 +1,13 @@
-import { APP_INITIALIZER, NgModule, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
+import { APP_INITIALIZER, isDevMode, NgModule, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
 import { BrowserModule, provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { IniciarSesionComponent } from './componentes_soporte/iniciar_sesion_component/iniciar_sesion_component';
+
+//import { AppRoutingModule,routing,routingDos, appRoutingProviders }
 import { AppRoutingModule,routing,routingDos, appRoutingProviders } from './app-routing-module';
 import { App } from './app';
 import { providePrimeNG } from 'primeng/config';
-import { AutenticadorInterceptor } from './soporte_interceptors/AutenticadorInterceptor';
-import { SupportSesionService } from './soporte_services/sesiones/support-sesion-service';
+// Módulos de PrimeNG que uses
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';   // <-- este es el bueno
-
 import { TagModule } from 'primeng/tag';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
@@ -21,18 +20,6 @@ import { ProgressBar } from 'primeng/progressbar';
 import { ButtonModule } from 'primeng/button';
 import { SliderModule } from 'primeng/slider';
 import MyMaterialLight from './presset';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { AccordionModule } from 'primeng/accordion';
-import { CardModule } from 'primeng/card';
-import { DialogModule } from 'primeng/dialog';
-import { ServiceWorkerModule } from '@angular/service-worker';
-import { NgSelectModule } from '@ng-select/ng-select';
-import { PanelModule } from 'primeng/panel';
-import { Toast } from 'primeng/toast';
-import { MessageService } from 'primeng/api';
-import { ConfirmPopupModule } from 'primeng/confirmpopup';
-//import { AuthInterceptor } from './interceptores/auth-interceptor';
-import { DividerModule } from 'primeng/divider';
 
 import { AngularFireModule } from '@angular/fire/compat';
 import { AngularFireMessagingModule } from '@angular/fire/compat/messaging';
@@ -46,9 +33,28 @@ import { HttpClientModule,provideHttpClient, HttpClient, HTTP_INTERCEPTORS, with
 import { NgxMaterialIntlTelInputComponent } from 'ngx-material-intl-tel-input';
 
 //interceptores
+import { AutenticadorInterceptor } from './soporte_interceptors/AutenticadorInterceptor';
 import { JwtInterceptor } from './soporte_interceptors/jwt-interceptor';
 import { LoadingInterceptor } from './soporte_interceptors/loading-interceptor';
 import { EnvInterceptor } from './soporte_interceptors/env-interceptor-interceptor';
+
+//servicios
+import { SupportSesionService } from './soporte_services/sesiones/support-sesion-service';
+
+//componentes
+import { IniciarSesionComponent } from './componentes_soporte/iniciar_sesion_component/iniciar_sesion_component';
+
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { AccordionModule } from 'primeng/accordion';
+import { CardModule } from 'primeng/card';
+import { DialogModule } from 'primeng/dialog';
+import { ServiceWorkerModule } from '@angular/service-worker';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { PanelModule } from 'primeng/panel';
+import { Toast } from 'primeng/toast';
+import { MessageService } from 'primeng/api';
+import { ConfirmPopupModule } from 'primeng/confirmpopup';
+import { DividerModule } from 'primeng/divider';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader();
@@ -106,6 +112,13 @@ export function iniciaSesionFactory(sessionSupport:SupportSesionService){
         useFactory: HttpLoaderFactory,
         deps: [HttpClient]
       }
+    }),
+    NgbModule,
+    ServiceWorkerModule.register('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      // Register the ServiceWorker as soon as the application is stable
+      // or after 30 seconds (whichever comes first).
+      registrationStrategy: 'registerWhenStable:30000'
     }),
   ],
   providers: [

@@ -41,6 +41,7 @@ import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { DividerModule } from 'primeng/divider';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ButtonModule } from 'primeng/button';
+import { MultiSelectModule } from 'primeng/multiselect';
 import { SpermisosUserModules } from './admin-soporte-usuarios/admin-usuarios-detalle/spermisos-user-modules/spermisos-user-modules';
 import { SpermisosUserGerencia } from './admin-soporte-usuarios/admin-usuarios-detalle/spermisos-user-gerencia/spermisos-user-gerencia';
 import { SpermisosUserIngresos } from './admin-soporte-usuarios/admin-usuarios-detalle/spermisos-user-ingresos/spermisos-user-ingresos';
@@ -52,6 +53,7 @@ import { SpermisosUserVhumano } from './admin-soporte-usuarios/admin-usuarios-de
 import { SpermisosUserContabilidad } from './admin-soporte-usuarios/admin-usuarios-detalle/spermisos-user-contabilidad/spermisos-user-contabilidad';
 import { SpermisosUserTecInfo } from './admin-soporte-usuarios/admin-usuarios-detalle/spermisos-user-tec-info/spermisos-user-tec-info';
 import { SpermisosUserRequest } from './admin-soporte-usuarios/admin-usuarios-detalle/spermisos-user-request/spermisos-user-request';
+import { AdminUsuariosRegistro } from './admin-soporte-usuarios/admin-usuarios-registro/admin-usuarios-registro';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -76,7 +78,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     SpermisosUserVhumano,
     SpermisosUserContabilidad,
     SpermisosUserTecInfo,
-    SpermisosUserRequest
+    SpermisosUserRequest,
+    AdminUsuariosRegistro
   ],
   imports: [
     //BrowserModule,
@@ -104,6 +107,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ProgressSpinnerModule,
     ConfirmPopupModule,
     ButtonModule,
+    MultiSelectModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

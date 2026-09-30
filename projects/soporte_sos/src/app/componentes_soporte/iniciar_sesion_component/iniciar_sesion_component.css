@@ -7,6 +7,8 @@
   justify-content: center;
   flex-wrap: wrap;
   align-items: center;
+  flex-direction: row;
+  padding: 20px;
 }
 
 .login_card {
@@ -65,4 +67,53 @@
 .login_card div.input_group input{
   background-color: #00071A!important;
   color: white!important;
+}
+
+.lateral_login_right {
+	display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.brand-header {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	flex-direction: row;
+}
+
+.main-logo {
+  max-height: 70px;
+}
+
+.gold-line {
+  height: 50px;
+  width: 2px;
+  background-color: #c0a16b;
+  margin: 10px;
+}
+
+.ssic-tag {
+  color: #c0a16b;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 25px;
+  font-family: roboto;
+  color: white;
+}
+
+.gold-text { color: #c0a16b; }
+
+@media screen and (max-width: 800px) {
+	.login_window{
+    flex-direction: column-reverse!important;
+  }
+
 }

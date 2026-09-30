@@ -63,6 +63,61 @@ export class SpermisosUserIngresos {
     }
   }
 
+  userIngresosValidaAllPerms(ingr: any):Boolean {
+    return ingr.bool_acceso &&
+    ingr.bool_perm_crear &&
+    ingr.bool_perm_editar &&
+    ingr.bool_perm_consulta &&
+    ingr.bool_perm_cancelar &&
+    ingr.bool_perm_elimina &&
+    ingr.bool_perm_ver_docs;
+  }
+
+  userIngresosPermAll(ingr_seccion: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(ingr_seccion);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        this.userIngr.user_permisos_ingresos_todos(this.empToken, this.userToken).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
+              ingr_seccion.bool_acceso = true;
+              ingr_seccion.bool_perm_crear = true;
+              ingr_seccion.bool_perm_editar = true;
+              ingr_seccion.bool_perm_consulta = true;
+              ingr_seccion.bool_perm_cancelar = true;
+              ingr_seccion.bool_perm_elimina = true;
+              ingr_seccion.bool_perm_ver_docs = true;
+              this.cd.detectChanges();
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
+          }
+        });
+      }
+    });
+  }
+
   userIngresosPermAcceso(ingr_seccion: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");

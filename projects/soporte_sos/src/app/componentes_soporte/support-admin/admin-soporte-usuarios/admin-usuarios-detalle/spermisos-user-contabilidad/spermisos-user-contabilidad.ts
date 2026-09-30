@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { SoporteUserServContab } from '../../../../../soporte_services/usuarios/soporte-user-serv-contab';
@@ -39,7 +39,8 @@ export class SpermisosUserContabilidad {
     private confirmationService: ConfirmationService,
     private primeAlerts: MessageService,
     private translate: TranslateService,
-    private userCont:SoporteUserServContab
+    private userCont:SoporteUserServContab,
+    private cd: ChangeDetectorRef
   ) {}
 
   // Método helper para disparar la actualización hacia el padre / API
@@ -60,6 +61,61 @@ export class SpermisosUserContabilidad {
         itemData: item
       });
     }
+  }
+
+  userContabValidaAllPerms(cont: any):Boolean {
+    return cont.bool_acceso &&
+    cont.bool_perm_crear &&
+    cont.bool_perm_editar &&
+    cont.bool_perm_consulta &&
+    cont.bool_perm_cancelar &&
+    cont.bool_perm_elimina &&
+    cont.bool_perm_ver_docs;
+  }
+
+  userContabilidadPermAll(cont_perm: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(cont_perm);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        this.userCont.user_permisos_contabilidad_todos(this.empToken, this.userToken).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
+              cont_perm.bool_acceso = true;
+              cont_perm.bool_perm_crear = true;
+              cont_perm.bool_perm_editar = true;
+              cont_perm.bool_perm_consulta = true;
+              cont_perm.bool_perm_cancelar = true;
+              cont_perm.bool_perm_elimina = true;
+              cont_perm.bool_perm_ver_docs = true;
+              this.cd.detectChanges();
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
+          }
+        });
+      }
+    });
   }
 
   userContabilidadPermAcceso(cont_perm: any,event: Event) {

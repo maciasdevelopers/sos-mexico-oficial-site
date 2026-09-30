@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { UsuariosService } from '../../../../soporte_services/usuarios/usuarios-service';
 import { ValidationService } from '../../../../soporte_services/validation-service';
@@ -45,10 +45,8 @@ export class AdminSoporteUsuarios implements OnInit{
   user_desglose_empresa_permisos: any = [];
 
   constructor(
-    private security: SecurityArkManager,
     public validacion_serv:ValidationService,
-    //public emp_serv: EmpresasServService,
-    private translate: TranslateService,
+    private cd: ChangeDetectorRef,
     private users:UsuariosService
   ) { }
 
@@ -66,8 +64,8 @@ export class AdminSoporteUsuarios implements OnInit{
         console.log(response);
         if (response.status == 'success') {
           this.usuarios_catalogo = response.usuarios;
-
-          console.log(this.usuarios_catalogo)
+          console.log(this.usuarios_catalogo);
+          this.cd.detectChanges();
         }
       }, error => { console.log(error); }
     );
@@ -83,6 +81,7 @@ export class AdminSoporteUsuarios implements OnInit{
         console.log(response);
         if (response.status == 'success') {
           this.user_desglose_info = response.usuario;
+          this.cd.detectChanges();
         }
       }, error => { console.log(error); }
     );
@@ -114,6 +113,7 @@ export class AdminSoporteUsuarios implements OnInit{
         menus: menusMap
       };
       console.log('Información formateada:', this.user_desglose_empresa_permisos);
+      this.cd.detectChanges();
     }
   }
 

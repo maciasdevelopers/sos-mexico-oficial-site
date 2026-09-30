@@ -147,6 +147,13 @@ export class SecurityArkManager {
     return this.token;
   }
 
+  //logout
+  support_logout() :Observable<any>{
+    const url_completa = `${this.apiUrl}support-logout`;
+    return this.http.post(url_completa, {}, {withCredentials: true})
+    .pipe(catchError(this.handlerError));
+  }
+
   handlerError(error: { error: { message: string; }; status: any; message: any; }){
 		let errorMessage = 'Ocurrió un error inesperado. Intente más tarde.';
 		if(error.error instanceof ErrorEvent){

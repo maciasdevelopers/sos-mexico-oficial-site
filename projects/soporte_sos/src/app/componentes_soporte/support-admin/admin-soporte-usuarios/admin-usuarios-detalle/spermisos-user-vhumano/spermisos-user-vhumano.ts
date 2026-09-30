@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { SoporteUserServVHumano } from '../../../../../soporte_services/usuarios/soporte-user-serv-vhumano';
@@ -24,6 +24,7 @@ import { SoporteUserServVHumano } from '../../../../../soporte_services/usuarios
     '../../../../../../css_soporte/switches.css',
     './spermisos-user-vhumano.css'
   ],
+  providers: [ConfirmationService]
 })
 export class SpermisosUserVhumano {
   @Input() empToken: string = '';
@@ -38,7 +39,8 @@ export class SpermisosUserVhumano {
     private confirmationService: ConfirmationService,
     private primeAlerts: MessageService,
     private translate: TranslateService,
-    private userVHUM:SoporteUserServVHumano
+    private userVHUM:SoporteUserServVHumano,
+    private cd: ChangeDetectorRef
   ) {}
 
   // Método helper para disparar la actualización hacia el padre / API
@@ -59,6 +61,61 @@ export class SpermisosUserVhumano {
         itemData: item
       });
     }
+  }
+
+  userValorHumanoValidaAllPerms(vhum: any):Boolean {
+    return vhum.bool_acceso &&
+    vhum.bool_perm_crear &&
+    vhum.bool_perm_editar &&
+    vhum.bool_perm_consulta &&
+    vhum.bool_perm_cancelar &&
+    vhum.bool_perm_elimina &&
+    vhum.bool_perm_ver_docs;
+  }
+
+  userValorHumanoPermAll(vhum_module: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(vhum_module);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        this.userVHUM.user_permisos_valor_humano_todos(this.empToken, this.userToken).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
+              vhum_module.bool_acceso = true;
+              vhum_module.bool_perm_crear = true;
+              vhum_module.bool_perm_editar = true;
+              vhum_module.bool_perm_consulta = true;
+              vhum_module.bool_perm_cancelar = true;
+              vhum_module.bool_perm_elimina = true;
+              vhum_module.bool_perm_ver_docs = true;
+              this.cd.detectChanges();
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
+          }
+        });
+      }
+    });
   }
 
   userValorHumanoPermAcceso(vhum_module: any,event: Event) {
