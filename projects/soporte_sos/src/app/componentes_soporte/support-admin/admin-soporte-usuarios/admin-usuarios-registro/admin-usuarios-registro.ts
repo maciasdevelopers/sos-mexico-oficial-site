@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { SecurityArkManager } from '../../../../soporte_services/sesiones/security-ark-manager'; 
 import { ValidationService } from '../../../../soporte_services/validation-service';
-import { EmpresasSupportService } from '../../../../soporte_services/empresas-support-service'; 
+import { EmpresasSupportService } from '../../../../soporte_services/empresas/empresas-support-service'; 
 import { TranslateService } from '@ngx-translate/core';
-import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_user.service';
+import { UsuariosService } from '../../../../soporte_services/usuarios/usuarios-service';
 import Swal from 'sweetalert2';
 import emailjs from '@emailjs/browser';
 

@@ -40,6 +40,7 @@ export class SpermisosUserModules {
     private primeAlerts: MessageService,
     private translate: TranslateService,
     private userModule:SoporteUserServModulos,
+    private cd: ChangeDetectorRef
   ) {}
 
   // Método helper para disparar la actualización hacia el padre / API
@@ -103,6 +104,61 @@ export class SpermisosUserModules {
   }
 
   //Descarga de XML
+  userDescargaXMLValidaAllPerms(xml: any):Boolean {
+    return xml.bool_acceso &&
+    xml.bool_perm_crear &&
+    xml.bool_perm_editar &&
+    xml.bool_perm_consulta &&
+    xml.bool_perm_cancelar &&
+    xml.bool_perm_elimina &&
+    xml.bool_perm_ver_docs;
+  }
+
+  userDescargaXMLPermAll(xml: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(xml);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        this.userModule.user_modulo_descarga_xml_todos(this.empToken, this.userToken).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
+              xml.bool_acceso = true;
+              xml.bool_perm_crear = true;
+              xml.bool_perm_editar = true;
+              xml.bool_perm_consulta = true;
+              xml.bool_perm_cancelar = true;
+              xml.bool_perm_elimina = true;
+              xml.bool_perm_ver_docs = true;
+              this.cd.detectChanges();
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
+          }
+        });
+      }
+    });
+  }
+
   userDescargaXMLAcceso(down_xml: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
@@ -377,6 +433,61 @@ export class SpermisosUserModules {
   }
   
   //Logistica
+  userLogisticaValidaAllPerms(logis: any):Boolean {
+    return logis.bool_acceso &&
+    logis.bool_perm_crear &&
+    logis.bool_perm_editar &&
+    logis.bool_perm_consulta &&
+    logis.bool_perm_cancelar &&
+    logis.bool_perm_elimina &&
+    logis.bool_perm_ver_docs;
+  }
+
+  userLogisticaPermAll(logis: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(logis);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        this.userModule.user_modulo_logistica_todos(this.empToken, this.userToken).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
+              logis.bool_acceso = true;
+              logis.bool_perm_crear = true;
+              logis.bool_perm_editar = true;
+              logis.bool_perm_consulta = true;
+              logis.bool_perm_cancelar = true;
+              logis.bool_perm_elimina = true;
+              logis.bool_perm_ver_docs = true;
+              this.cd.detectChanges();
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
+          }
+        });
+      }
+    });
+  }
+
   userLogisticaAcceso(logistics_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
@@ -651,6 +762,61 @@ export class SpermisosUserModules {
   }
   
   //Cotizaciones
+  userCotizacionesValidaAllPerms(cotiza: any):Boolean {
+    return cotiza.bool_acceso &&
+    cotiza.bool_perm_crear &&
+    cotiza.bool_perm_editar &&
+    cotiza.bool_perm_consulta &&
+    cotiza.bool_perm_cancelar &&
+    cotiza.bool_perm_elimina &&
+    cotiza.bool_perm_ver_docs;
+  }
+
+  userCotizacionesPermAll(cotiza: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(cotiza);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        this.userModule.user_modulo_cotizaciones_todos(this.empToken, this.userToken).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
+              cotiza.bool_acceso = true;
+              cotiza.bool_perm_crear = true;
+              cotiza.bool_perm_editar = true;
+              cotiza.bool_perm_consulta = true;
+              cotiza.bool_perm_cancelar = true;
+              cotiza.bool_perm_elimina = true;
+              cotiza.bool_perm_ver_docs = true;
+              this.cd.detectChanges();
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
+          }
+        });
+      }
+    });
+  }
+
   userCotizacionesAcceso(cotiza_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
@@ -925,6 +1091,61 @@ export class SpermisosUserModules {
   }
 
   //GestionProyectos
+  userGestionProyectosValidaAllPerms(proy: any):Boolean {
+    return proy.bool_acceso &&
+    proy.bool_perm_crear &&
+    proy.bool_perm_editar &&
+    proy.bool_perm_consulta &&
+    proy.bool_perm_cancelar &&
+    proy.bool_perm_elimina &&
+    proy.bool_perm_ver_docs;
+  }
+
+  userGestionProyectosPermAll(proy: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(proy);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        this.userModule.user_modulo_proyectos_todos(this.empToken, this.userToken).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
+              proy.bool_acceso = true;
+              proy.bool_perm_crear = true;
+              proy.bool_perm_editar = true;
+              proy.bool_perm_consulta = true;
+              proy.bool_perm_cancelar = true;
+              proy.bool_perm_elimina = true;
+              proy.bool_perm_ver_docs = true;
+              this.cd.detectChanges();
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
+          }
+        });
+      }
+    });
+  }
+
   userGestionProyectosAcceso(gest_proy_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
@@ -1199,6 +1420,61 @@ export class SpermisosUserModules {
   }
   
   //TercerosAsociados
+  userTercerosAsociadosValidaAllPerms(asoc: any):Boolean {
+    return asoc.bool_acceso &&
+    asoc.bool_perm_crear &&
+    asoc.bool_perm_editar &&
+    asoc.bool_perm_consulta &&
+    asoc.bool_perm_cancelar &&
+    asoc.bool_perm_elimina &&
+    asoc.bool_perm_ver_docs;
+  }
+
+  userTercerosAsociadosPermAll(asoc: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(asoc);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        this.userModule.user_modulo_terceros_associates_todos(this.empToken, this.userToken).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
+              asoc.bool_acceso = true;
+              asoc.bool_perm_crear = true;
+              asoc.bool_perm_editar = true;
+              asoc.bool_perm_consulta = true;
+              asoc.bool_perm_cancelar = true;
+              asoc.bool_perm_elimina = true;
+              asoc.bool_perm_ver_docs = true;
+              this.cd.detectChanges();
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
+          }
+        });
+      }
+    });
+  }
+
   userTercerosAsociadosAcceso(asoc_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
@@ -1473,6 +1749,61 @@ export class SpermisosUserModules {
   }
   
   //TercerosClientes
+  userTercerosClientesValidaAllPerms(klient: any):Boolean {
+    return klient.bool_acceso &&
+    klient.bool_perm_crear &&
+    klient.bool_perm_editar &&
+    klient.bool_perm_consulta &&
+    klient.bool_perm_cancelar &&
+    klient.bool_perm_elimina &&
+    klient.bool_perm_ver_docs;
+  }
+
+  userTercerosClientesPermAll(klient: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(klient);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        this.userModule.user_modulo_terceros_clientes_todos(this.empToken, this.userToken).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
+              klient.bool_acceso = true;
+              klient.bool_perm_crear = true;
+              klient.bool_perm_editar = true;
+              klient.bool_perm_consulta = true;
+              klient.bool_perm_cancelar = true;
+              klient.bool_perm_elimina = true;
+              klient.bool_perm_ver_docs = true;
+              this.cd.detectChanges();
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
+          }
+        });
+      }
+    });
+  }
+
   userTercerosClientesAcceso(client_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
@@ -1747,6 +2078,61 @@ export class SpermisosUserModules {
   }
   
   //TercerosProveedores
+  userTercerosProveedoresValidaAllPerms(prov: any):Boolean {
+    return prov.bool_acceso &&
+    prov.bool_perm_crear &&
+    prov.bool_perm_editar &&
+    prov.bool_perm_consulta &&
+    prov.bool_perm_cancelar &&
+    prov.bool_perm_elimina &&
+    prov.bool_perm_ver_docs;
+  }
+
+  userTercerosProveedoresPermAll(prov: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(prov);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        this.userModule.user_modulo_terceros_proveedores_todos(this.empToken, this.userToken).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
+              prov.bool_acceso = true;
+              prov.bool_perm_crear = true;
+              prov.bool_perm_editar = true;
+              prov.bool_perm_consulta = true;
+              prov.bool_perm_cancelar = true;
+              prov.bool_perm_elimina = true;
+              prov.bool_perm_ver_docs = true;
+              this.cd.detectChanges();
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
+          }
+        });
+      }
+    });
+  }
+
   userTercerosProveedoresAcceso(prov_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");
@@ -2021,6 +2407,61 @@ export class SpermisosUserModules {
   }
 
   //TercerosEmpleados
+  userTercerosEmpleadosValidaAllPerms(trab: any):Boolean {
+    return trab.bool_acceso &&
+    trab.bool_perm_crear &&
+    trab.bool_perm_editar &&
+    trab.bool_perm_consulta &&
+    trab.bool_perm_cancelar &&
+    trab.bool_perm_elimina &&
+    trab.bool_perm_ver_docs;
+  }
+
+  userTercerosEmpleadosPermAll(trab: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(trab);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        this.userModule.user_modulo_terceros_empleados_todos(this.empToken, this.userToken).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
+              trab.bool_acceso = true;
+              trab.bool_perm_crear = true;
+              trab.bool_perm_editar = true;
+              trab.bool_perm_consulta = true;
+              trab.bool_perm_cancelar = true;
+              trab.bool_perm_elimina = true;
+              trab.bool_perm_ver_docs = true;
+              this.cd.detectChanges();
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
+          }
+        });
+      }
+    });
+  }
+
   userTercerosEmpleadosAcceso(trab_perm: any,event: Event) {
     this.popUpAccept = this.translate.instant("swal_yes_update");
     this.popUpReject = this.translate.instant("swal_cancel");

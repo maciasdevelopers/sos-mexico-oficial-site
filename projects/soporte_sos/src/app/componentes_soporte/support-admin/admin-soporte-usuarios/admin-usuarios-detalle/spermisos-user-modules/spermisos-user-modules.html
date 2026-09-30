@@ -31,6 +31,17 @@
         @for (xml of module.permisos_descarga_xml; track $index) {
           <div class="col-12 row">
             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+              <h6 class="title">Todos los permisos</h6>
+            </div>
+            <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+              <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+              <input class="form-check-input" type="checkbox" [checked]="userDescargaXMLValidaAllPerms(xml)" (click)="userDescargaXMLPermAll(xml,$event);">
+              <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+            </div>
+          </div>
+          <p-divider />
+          <div class="col-12 row">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
               <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -115,6 +126,17 @@
       <span class="card-title news-category">Log&iacute;stica</span>
       <div class="inside">
         @for (logis of module.permisos_logistica; track $index) {
+          <div class="col-12 row">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+              <h6 class="title">Todos los permisos</h6>
+            </div>
+            <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+              <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+              <input class="form-check-input" type="checkbox" [checked]="userLogisticaValidaAllPerms(logis)" (click)="userLogisticaPermAll(logis,$event);">
+              <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+            </div>
+          </div>
+          <p-divider />
           <div class="col-12 row">
             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
               <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
@@ -203,6 +225,17 @@
         @for (cotiza of module.permisos_cotizaciones; track $index) {
           <div class="col-12 row">
             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+              <h6 class="title">Todos los permisos</h6>
+            </div>
+            <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+              <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+              <input class="form-check-input" type="checkbox" [checked]="userCotizacionesValidaAllPerms(cotiza)" (click)="userCotizacionesPermAll(cotiza,$event);">
+              <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+            </div>
+          </div>
+          <p-divider />
+          <div class="col-12 row">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
               <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -287,6 +320,17 @@
       <span class="card-title news-category">Gesti&oacute;n de proyectos</span>
       <div class="inside">
         @for (proy of module.permisos_gestion_proyectos; track $index) {
+          <div class="col-12 row">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+              <h6 class="title">Todos los permisos</h6>
+            </div>
+            <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+              <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+              <input class="form-check-input" type="checkbox" [checked]="userGestionProyectosValidaAllPerms(proy)" (click)="userGestionProyectosPermAll(proy,$event);">
+              <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+            </div>
+          </div>
+          <p-divider />
           <div class="col-12 row">
             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
               <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
@@ -375,6 +419,17 @@
         @for (asoc of module.terceros_asociados; track $index) {
           <div class="col-12 row">
             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+              <h6 class="title">Todos los permisos</h6>
+            </div>
+            <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+              <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+              <input class="form-check-input" type="checkbox" [checked]="userTercerosAsociadosValidaAllPerms(asoc)" (click)="userTercerosAsociadosPermAll(asoc,$event);">
+              <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+            </div>
+          </div>
+          <p-divider />
+          <div class="col-12 row">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
               <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -459,6 +514,17 @@
       <span class="card-title news-category">Clientes</span>
       <div class="inside">
         @for (klient of module.terceros_clientes; track $index) {
+          <div class="col-12 row">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+              <h6 class="title">Todos los permisos</h6>
+            </div>
+            <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+              <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+              <input class="form-check-input" type="checkbox" [checked]="userTercerosClientesValidaAllPerms(klient)" (click)="userTercerosClientesPermAll(klient,$event);">
+              <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+            </div>
+          </div>
+          <p-divider />
           <div class="col-12 row">
             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
               <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
@@ -547,6 +613,17 @@
         @for (prov of module.terceros_proveedores; track $index) {
           <div class="col-12 row">
             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+              <h6 class="title">Todos los permisos</h6>
+            </div>
+            <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+              <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+              <input class="form-check-input" type="checkbox" [checked]="userTercerosProveedoresValidaAllPerms(prov)" (click)="userTercerosProveedoresPermAll(prov,$event);">
+              <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+            </div>
+          </div>
+          <p-divider />
+          <div class="col-12 row">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
               <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -631,6 +708,17 @@
       <span class="card-title news-category">Empleados</span>
       <div class="inside">
         @for (trab of module.terceros_empleados; track $index) {
+          <div class="col-12 row">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+              <h6 class="title">Todos los permisos</h6>
+            </div>
+            <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+              <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+              <input class="form-check-input" type="checkbox" [checked]="userTercerosEmpleadosValidaAllPerms(trab)" (click)="userTercerosEmpleadosPermAll(trab,$event);">
+              <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+            </div>
+          </div>
+          <p-divider />
           <div class="col-12 row">
             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
               <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>

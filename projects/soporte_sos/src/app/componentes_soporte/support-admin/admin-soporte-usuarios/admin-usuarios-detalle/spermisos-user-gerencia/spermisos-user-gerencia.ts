@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { SoporteUserServGerencia } from '../../../../../soporte_services/usuarios/soporte-user-serv-gerencia';
@@ -39,7 +39,8 @@ export class SpermisosUserGerencia {
     private confirmationService: ConfirmationService,
     private primeAlerts: MessageService,
     private translate: TranslateService,
-    private userGeren:SoporteUserServGerencia
+    private userGeren:SoporteUserServGerencia,
+    private cd: ChangeDetectorRef
   ) {}
 
   // Método helper para disparar la actualización hacia el padre / API
@@ -60,6 +61,61 @@ export class SpermisosUserGerencia {
         itemData: item
       });
     }
+  }
+
+  userGerenciaValidaAllPerms(gerencia_module: any):Boolean {
+    return gerencia_module.bool_acceso &&
+    gerencia_module.bool_perm_crear &&
+    gerencia_module.bool_perm_editar &&
+    gerencia_module.bool_perm_consulta &&
+    gerencia_module.bool_perm_cancelar &&
+    gerencia_module.bool_perm_elimina &&
+    gerencia_module.bool_perm_ver_docs;
+  }
+
+  userGerenciaPermAll(gerencia_module: any,event: Event) {
+    this.popUpAccept = this.translate.instant("swal_yes_update");
+    this.popUpReject = this.translate.instant("swal_cancel");
+    console.log(gerencia_module);
+    this.confirmationService.confirm({
+      //header: this.translate.instant("swal_attenc"),
+      target: event.currentTarget as EventTarget,
+      message: this.translate.instant("swal_update"),
+      icon: 'pi pi-exclamation-triangle',
+      rejectButtonProps: {
+        label: 'Cancel',
+        severity: 'secondary',
+        outlined: true
+      },
+      acceptButtonProps: { label: 'Save' },
+      accept: () => {
+        this.userGeren.user_permisos_gerencia_todos(this.empToken, this.userToken).subscribe({
+          next: (response) => {
+            const translate_response = this.translate.instant(response.message);
+
+            if (response.status === "success") {
+              this.primeAlerts.add({ severity: 'success', summary: 'SOS-México informa:', detail: translate_response});
+
+              gerencia_module.bool_acceso = true;
+              gerencia_module.bool_perm_crear = true;
+              gerencia_module.bool_perm_editar = true;
+              gerencia_module.bool_perm_consulta = true;
+              gerencia_module.bool_perm_cancelar = true;
+              gerencia_module.bool_perm_elimina = true;
+              gerencia_module.bool_perm_ver_docs = true;
+              this.cd.detectChanges();
+            } else if (response.status === "error") {
+              // Notificación Toast de Advertencia/Error
+              this.primeAlerts.add({ severity: 'warn', summary: 'SOS-México informa:', detail: translate_response});
+            }
+          },
+          error: (error) => {
+            console.error(error);
+            this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa:', detail: 'Ocurrió un error en el servidor'});
+          }
+        });
+      }
+    });
   }
 
   userGerenciaPermAcceso(gerencia_module: any,event: Event) {

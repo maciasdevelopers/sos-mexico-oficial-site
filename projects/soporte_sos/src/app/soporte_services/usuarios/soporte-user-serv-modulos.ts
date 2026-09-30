@@ -30,6 +30,12 @@ export class SoporteUserServModulos {
   }
 
   //descarga de xml
+  user_modulo_descarga_xml_todos(usuario_empresa:any,usuario_user:any): Observable<any>{
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user};
+    return this.httpcliente.post(`${this.apiUrl}user_modulo_descarga_xml_todos`,data)
+    .pipe(catchError(this.handlerError));
+  }
+
   user_modulo_descarga_xml_acceso(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso};
     return this.httpcliente.post(`${this.apiUrl}user_modulo_descarga_xml_acceso`,data)
@@ -72,6 +78,12 @@ export class SoporteUserServModulos {
   }
 
   //logistica
+  user_modulo_logistica_todos(usuario_empresa:any,usuario_user:any): Observable<any>{
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user};
+    return this.httpcliente.post(`${this.apiUrl}user_modulo_logistica_todos`,data)
+    .pipe(catchError(this.handlerError));
+  }
+
   user_modulo_logistica_acceso(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso};
     return this.httpcliente.post(`${this.apiUrl}user_acceso_modulo_logistica`,data)
@@ -114,6 +126,12 @@ export class SoporteUserServModulos {
   }
 
   //cotizaciones
+  user_modulo_cotizaciones_todos(usuario_empresa:any,usuario_user:any): Observable<any>{
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user};
+    return this.httpcliente.post(`${this.apiUrl}user_modulo_cotizaciones_todos`,data)
+    .pipe(catchError(this.handlerError));
+  }
+
   user_modulo_cotizaciones_acceso(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso};
     return this.httpcliente.post(`${this.apiUrl}user_acceso_modulo_cotizaciones`,data)
@@ -156,6 +174,12 @@ export class SoporteUserServModulos {
   }
 
   //proyectos
+  user_modulo_proyectos_todos(usuario_empresa:any,usuario_user:any): Observable<any>{
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user};
+    return this.httpcliente.post(`${this.apiUrl}user_modulo_proyectos_todos`,data)
+    .pipe(catchError(this.handlerError));
+  }
+
   user_modulo_proyectos_acceso(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso};
     return this.httpcliente.post(`${this.apiUrl}user_modulo_proyectos_acceso`,data)
@@ -198,6 +222,18 @@ export class SoporteUserServModulos {
   }
 
   //asociados
+  user_modulo_terceros_todos(usuario_empresa:any,usuario_user:any): Observable<any>{
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user};
+    return this.httpcliente.post(`${this.apiUrl}user_modulo_terceros_todos`,data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  user_modulo_terceros_associates_todos(usuario_empresa:any,usuario_user:any): Observable<any>{
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user};
+    return this.httpcliente.post(`${this.apiUrl}user_modulo_terceros_associates_todos`,data)
+    .pipe(catchError(this.handlerError));
+  }
+
   user_modulo_terceros_associates_acceso(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso};
     return this.httpcliente.post(`${this.apiUrl}user_modulo_terceros_associates_acceso`,data)
@@ -240,6 +276,12 @@ export class SoporteUserServModulos {
   }
 
   //clientes
+  user_modulo_terceros_clientes_todos(usuario_empresa:any,usuario_user:any): Observable<any>{
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user};
+    return this.httpcliente.post(`${this.apiUrl}user_modulo_terceros_clientes_todos`,data)
+    .pipe(catchError(this.handlerError));
+  }
+
   user_modulo_terceros_clientes_acceso(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso};
     return this.httpcliente.post(`${this.apiUrl}user_modulo_terceros_clientes_acceso`,data)
@@ -282,6 +324,12 @@ export class SoporteUserServModulos {
   }
 
   //proveedores
+  user_modulo_terceros_proveedores_todos(usuario_empresa:any,usuario_user:any): Observable<any>{
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user};
+    return this.httpcliente.post(`${this.apiUrl}user_modulo_terceros_proveedores_todos`,data)
+    .pipe(catchError(this.handlerError));
+  }
+
   user_modulo_terceros_proveedores_acceso(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso};
     return this.httpcliente.post(`${this.apiUrl}user_modulo_terceros_proveedores_acceso`,data)
@@ -324,6 +372,12 @@ export class SoporteUserServModulos {
   }
 
   //empleados
+  user_modulo_terceros_empleados_todos(usuario_empresa:any,usuario_user:any): Observable<any>{
+    let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user};
+    return this.httpcliente.post(`${this.apiUrl}user_modulo_terceros_empleados_todos`,data)
+    .pipe(catchError(this.handlerError));
+  }
+
   user_modulo_terceros_empleados_acceso(usuario_empresa:any,usuario_user:any,acceso:any): Observable<any>{
     let data = {"usuario_empresa":usuario_empresa,"usuario_user":usuario_user,"acceso":acceso};
     return this.httpcliente.post(`${this.apiUrl}user_modulo_terceros_empleados_acceso`,data)

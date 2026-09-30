@@ -60,7 +60,7 @@ export class UsuariosService {
       "user_empresas":user_empresas
     };
     console.log(data);
-    return this.httpcliente.post(this.url+'registrar_usuario_nuevo',data)
+    return this.httpcliente.post(`${this.apiUrl}registrar_usuario_nuevo`,data)
     .pipe(catchError(this.handlerError));
   }
 
