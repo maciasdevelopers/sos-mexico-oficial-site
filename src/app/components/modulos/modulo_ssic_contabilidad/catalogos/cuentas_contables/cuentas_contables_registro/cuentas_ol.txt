@@ -475,3 +475,360 @@ export class CuentasContablesRegistroComponent implements OnInit {
     });
   }
 }
+
+<div class="card shadow-sm border-0 my-3">
+  <div class="card-header bg-dark text-white d-flex align-items-center gap-2 py-3">
+    <i class="fa-solid fa-folder-plus text-warning fs-5"></i>
+    <h5 class="m-0 fw-bold">Configuración de Estructura Padre (Niveles 1 y 2)</h5>
+  </div>
+
+  <div class="card-body p-4">
+    <form #formPadre="ngForm" autocomplete="off" (ngSubmit)="registrarCuentaPadre()">
+      <div class="row">
+
+        <!-- 1. SELECCIÓN DE NIVEL -->
+        <div class="col-12 col-md-4 mb-3">
+          <label for="selectNivelCrear" class="form-label fw-bold activeInput">Nivel a Registrar *</label>
+          <p-select 
+            id="selectNivelCrear" 
+            name="obj_nivel"
+            [options]="listaNivelesPadre" 
+            [(ngModel)]="modelPadre.obj_nivel" 
+            optionLabel="label"
+            optionValue="value"
+            class="w-full"
+            (onChange)="onCambioNivel($event.value)"
+            required>
+          </p-select>
+        </div>
+
+        <!-- SELECCIÓN DE RUBRO SUPERIOR (Visible solo al crear Nivel 2) -->
+        <div class="col-12 col-md-8 mb-3" *ngIf="modelPadre.obj_nivel === 2">
+          <label for="selectPadreSuperior" class="form-label fw-bold activeInput">Rubro Superior (Nivel 1) *</label>
+          <p-select 
+            id="selectPadreSuperior" 
+            name="nivel_uno_id"
+            [options]="listaRubrosNivelUno" 
+            [(ngModel)]="rubroPadreSeleccionado" 
+            optionLabel="nombre_cuenta"
+            [filter]="true" 
+            filterBy="cuenta_clave,nombre_cuenta" 
+            [placeholder]="'Seleccione el Rubro de Nivel 1...' | translate" 
+            class="w-full" 
+            (onChange)="onSeleccionarRubroPadre($event.value)"
+            required>
+            <ng-template #selectedItem let-opt>
+              <div><strong>{{ opt.cuenta_clave }}</strong> - {{ opt.nombre_cuenta }}</div>
+            </ng-template>
+            <ng-template let-item #item>
+              <div><strong>{{ item.cuenta_clave }}</strong> - {{ item.nombre_cuenta }}</div>
+            </ng-template>
+          </p-select>
+        </div>
+
+        <p-divider></p-divider>
+
+        <!-- 2. IDENTIFICACIÓN DE LA CUENTA -->
+        <div class="col-12 col-md-4 mb-3">
+          <label for="txt_clave_padre" class="form-label fw-bold activeInput">Clave de la Cuenta *</label>
+          <input 
+            id="txt_clave_padre" 
+            name="cuenta_clave"
+            type="text" 
+            class="form-control"
+            [placeholder]="modelPadre.obj_nivel === 1 ? 'Ej. 1000' : 'Ej. 1100-000'"
+            [(ngModel)]="modelPadre.cuenta_clave" 
+            required />
+        </div>
+
+        <div class="col-12 col-md-8 mb-3">
+          <label for="txt_nombre_padre" class="form-label fw-bold activeInput">Nombre del Rubro o Subcuenta *</label>
+          <input 
+            id="txt_nombre_padre" 
+            name="nombre_cuenta"
+            type="text" 
+            class="form-control"
+            [placeholder]="modelPadre.obj_nivel === 1 ? 'Ej. ACTIVO' : 'Ej. ACTIVO CIRCULANTE'"
+            [(ngModel)]="modelPadre.nombre_cuenta" 
+            required />
+        </div>
+
+        <!-- 3. CONFIGURACIÓN NORMATIVA Y HERENCIA -->
+        <div class="col-12 col-md-4 mb-3">
+          <label for="selectTipoPadre" class="form-label fw-bold activeInput">Tipo de Cuenta *</label>
+          <p-select 
+            id="selectTipoPadre" 
+            name="obj_tipo_cuenta"
+            [options]="listaTiposCuenta" 
+            [(ngModel)]="modelPadre.obj_tipo_cuenta" 
+            optionLabel="tipo" 
+            optionValue="tipo"
+            [placeholder]="'opt_select' | translate"
+            class="w-full" 
+            required>
+          </p-select>
+        </div>
+
+        <div class="col-12 col-md-4 mb-3">
+          <label for="selectNatPadre" class="form-label fw-bold activeInput">Naturaleza *</label>
+          <p-select 
+            id="selectNatPadre" 
+            name="obj_naturaleza"
+            [options]="listaNaturaleza" 
+            [(ngModel)]="modelPadre.obj_naturaleza" 
+            optionLabel="label" 
+            optionValue="value"
+            class="w-full" 
+            required>
+          </p-select>
+        </div>
+
+        <div class="col-12 col-md-4 mb-3">
+          <label for="selectSatPadre" class="form-label fw-bold activeInput">Código Agrupador SAT Base</label>
+          <p-select 
+            id="selectSatPadre" 
+            name="obj_codigo_sat"
+            [options]="listaCodigosSat" 
+            [(ngModel)]="modelPadre.obj_codigo_sat" 
+            optionLabel="descripcion_completa"
+            optionValue="codigo"
+            [filter]="true" 
+            filterBy="codigo,nombre" 
+            [showClear]="true" 
+            [placeholder]="'opt_select' | translate" 
+            class="w-full">
+            <ng-template #selectedItem let-opt>
+              <div>{{ opt.codigo }} - {{ opt.nombre }}</div>
+            </ng-template>
+            <ng-template let-item #item>
+              <div>{{ item.codigo }} - {{ item.nombre }}</div>
+            </ng-template>
+          </p-select>
+        </div>
+
+        <p-divider></p-divider>
+
+        <!-- 4. JUSTIFICACIÓN SOAP -->
+        <div class="col-12 mb-3">
+          <label for="txt_s_contexto_padre" class="form-label fw-bold activeInput">Justificación del Negocio (SOAP)</label>
+          <textarea 
+            id="txt_s_contexto_padre" 
+            name="s_solicitud_contexto"
+            class="form-control" 
+            rows="2"
+            placeholder="Escriba la razón de apertura de este nivel o clasificación..."
+            [(ngModel)]="modelPadre.s_solicitud_contexto"></textarea>
+        </div>
+
+        <!-- 5. FOOTER DE ACCIONES -->
+        <div class="col-12 d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+          <div class="text-muted small">
+            <i class="fa-solid fa-circle-info text-info me-1"></i> 
+            Las cuentas de Nivel 1 y 2 se registran de forma automática como <strong>No Afectables (Acumulativas)</strong>.
+          </div>
+          <button 
+            type="submit" 
+            class="btn btn-primary px-4 py-2" 
+            [disabled]="!formPadre.form.valid">
+            <i class="fa-solid fa-floppy-disk me-2"></i>Guardar Cuenta Padre
+          </button>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</div>
+
+
+import { Component, OnInit } from '@angular/core';
+import { ContCuentaContableCatalogo } from './cuenta-unificada.model';
+
+@Component({
+  selector: 'app-cuenta-padre',
+  templateUrl: './cuenta-padre.component.html'
+})
+export class CuentaPadreComponent implements OnInit {
+
+  listaNivelesPadre = [
+    { label: 'Nivel 1 (Mayor / Rubro)', value: 1 },
+    { label: 'Nivel 2 (Subcuenta)', value: 2 }
+  ];
+
+  listaRubrosNivelUno: ContCuentaContableCatalogo[] = [];
+  listaTiposCuenta: any[] = [];
+  listaCodigosSat: any[] = [];
+
+  listaNaturaleza = [
+    { label: 'Deudora (D)', value: 'D' },
+    { label: 'Acreedora (A)', value: 'A' }
+  ];
+
+  rubroPadreSeleccionado: ContCuentaContableCatalogo | null = null;
+
+  modelPadre: ContCuentaContableCatalogo = {
+    nombre_cuenta: '',
+    cuenta_clave: '',
+    nivel_uno_id: null,
+    nivel_dos_id: null,
+    obj_nivel: 1,
+    obj_tipo_cuenta: null,
+    obj_naturaleza: 'D',
+    obj_codigo_sat: null,
+    obj_es_afectable: false, // Forzado en false por regla de negocio
+    obj_aplica_diot: false,
+    obj_aplica_revaluacion: false,
+    s_solicitud_contexto: '',
+    asses_estado_validacion: 'APROBADA',
+    plan_accion: 'Habilitar estructura base para registro automático de auxiliares',
+    evaluado_por: 'ADMIN_SISTEMA',
+    empresa: 1
+  };
+
+  ngOnInit(): void {
+    this.cargarCatalogos();
+  }
+
+  cargarCatalogos(): void {
+    // Aquí invocas tus servicios HTTP para obtener los rubros de nivel 1 registrados y los catálogos del SAT/Tipos
+  }
+
+  onCambioNivel(nivel: number): void {
+    this.modelPadre.nivel_uno_id = null;
+    this.rubroPadreSeleccionado = null;
+    this.modelPadre.cuenta_clave = '';
+  }
+
+  onSeleccionarRubroPadre(rubroPadre: ContCuentaContableCatalogo): void {
+    if (!rubroPadre) return;
+    this.modelPadre.nivel_uno_id = rubroPadre.id;
+    
+    // Herencia directa del Nivel 1 al Nivel 2
+    this.modelPadre.obj_tipo_cuenta = rubroPadre.obj_tipo_cuenta;
+    this.modelPadre.obj_naturaleza = rubroPadre.obj_naturaleza;
+    this.modelPadre.obj_codigo_sat = rubroPadre.obj_codigo_sat;
+  }
+
+  registrarCuentaPadre(): void {
+    console.log('Objeto a persistir en MySQL:', this.modelPadre);
+    // Invocación a tu backend REST:
+    // this.cuentaService.guardarCuentaPadre(this.modelPadre).subscribe(...);
+  }
+}
+
+
+
+<div class="form data-reg row"><!-- noneView-->
+  <form class="row formRegAcreedores" #formRegAcreedores="ngForm" autocomplete="off" name="formRegAcreedores" enctype="multipart/form-data" (ngSubmit)="registrarCuenta()">
+    <div class="data-reg row">
+      <div class="col-12 row" style="padding: 0;">
+        <div class="input-group col-12">
+          <label for="txt_cuenta_contable" class="activeInput">Nombre de la cuenta contable</label>
+          <input id="txt_cuenta_contable" type="text" (keyup)="keyupValidateCContableNombre($event.target);"/>
+        </div>
+
+        <div class="input-group col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2">
+          <label for="codigo" class="activeInput">Clasificaci&oacute;n primer nivel</label>
+          <p-select id="selectcContabNivelUno" [options]="cuentaContableClasificacionNivelUno" [(ngModel)]="cuenta_contable_niveluno_clasificacion" name="niveluno_clasificacion" optionLabel="class" 
+            [filter]="true" filterBy="class" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectCuentaClasificacionNivelUno($event.value);">
+            <ng-template #selectedItem let-opt>
+              <div class="flex items-center gap-2"><div>{{opt.codigo+" "+opt.nombre}}</div></div>
+            </ng-template>
+            <ng-template let-tcc #item>
+              <div class="flex items-center gap-2"><div>{{tcc.codigo+" "+tcc.nombre}}</div></div>
+            </ng-template>
+          </p-select>
+        </div>
+
+        <div class="input-group col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2">
+          <label for="codigo" class="activeInput">Clasificaci&oacute;n segundo nivel</label>
+          <p-select id="selectcContabNivelDos" [options]="cuentaContableClasificacionNivelDos" [(ngModel)]="cuenta_contable_niveldos_clasificacion" name="niveldos_clasificacion" optionLabel="class" 
+            [filter]="true" filterBy="class" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectCuentaClasificacionNivelDos($event.value);">
+            <ng-template #selectedItem let-opt>
+              <div class="flex items-center gap-2"><div>{{opt.nivel_dos_codigo+" "+opt.nivel_dos_nombre}}</div></div>
+            </ng-template>
+            <ng-template let-tcc #item>
+              <div class="flex items-center gap-2"><div>{{tcc.nivel_dos_codigo+" "+tcc.nivel_dos_nombre}}</div></div>
+            </ng-template>
+          </p-select>
+        </div>
+
+        <div class="input-group col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2">
+          <label for="txt_cuenta_contable" class="activeInput">N&uacute;mero de cuenta contable</label>
+          <input id="txt_cuenta_contable" type="text" placeholder="Ej. 0001" maxlength="4" (keyup)="keyupValidateCuentaContable($event.target);"/>
+        </div>
+        
+        <div class="input-group col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2">
+          <label for="codigo" class="activeInput">Tipo</label>
+          <p-select id="selectedcContabTipo" [options]="listTipoCuentaContable"  [(ngModel)]="cuenta_contable_tipo" name="tipo" optionLabel="tipo" 
+            [filter]="true" filterBy="tipo" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectCuentaContableTipo($event.value);">
+            <ng-template #selectedItem let-selectedOption>
+              <div class="flex items-center gap-2"><div>{{ selectedOption.tipo }}</div></div>
+            </ng-template>
+            <ng-template let-tcc #item>
+              <div class="flex items-center gap-2"><div>{{tcc.tipo}}</div></div>
+            </ng-template>
+          </p-select>
+        </div>
+
+        <div class="input-group col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2">
+          <label for="codigo" class="activeInput">Naturaleza</label>
+          <p-select id="selectedcContabNat" 
+            [options]="listaNaturalezaCuentaContable"
+            [(ngModel)]="cuenta_contable_naturaleza" 
+            name="naturaleza"
+            optionLabel="nat" 
+            [filter]="true" 
+            filterBy="nat" 
+            [showClear]="true" 
+            [placeholder]="'opt_select' | translate" 
+            class="w-full md:w-56" 
+            (onChange)="selectCuentaNaturaleza($event.value);">
+            <ng-template #selectedItem let-selectedOption>
+              <div class="flex items-center gap-2"><div>{{ selectedOption.nat }}</div></div>
+            </ng-template>
+            <ng-template let-tcc #item>
+              <div class="flex items-center gap-2"><div>{{tcc.nat}}</div></div>
+            </ng-template>
+          </p-select>
+        </div>
+        
+        <div class="input-group col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2">
+          <label for="codigo" class="activeInput">Cuentas bancarias</label>
+          <p-select id="cuentas_bancarias_id" [options]="cuentas_bancarias_lista" [(ngModel)]="cuenta_contable_cbancaria" name="niveldos_clasificacion" optionLabel="class" 
+            [filter]="true" filterBy="class" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="select_cuenta_bancaria($event.value);">
+            <ng-template #selectedItem let-opt>
+              <div class="flex items-center gap-2"><div>{{opt.folio_cuenta+" "+opt.banco_clave+' '+opt.banco_nombre_comercial}}</div></div>
+            </ng-template>
+            <ng-template let-ban #item>
+              <div class="flex items-center gap-2"><div>{{ban.folio_cuenta+" "+ban.banco_clave+' '+ban.banco_nombre_comercial}}</div></div>
+            </ng-template>
+          </p-select>
+        </div>
+
+        <div class="col-12 explain" style="padding-left: 10px!important;margin: 0!important;margin-top: 10px!important;">
+        	<h6 class="title">N&uacute;mero de cuenta contable</h6>
+        	<h6 class="content">{{cuenta_contable_codigo_completo}}</h6>
+        </div>
+
+        <div class="col-12 input-group">
+        	<label class="activeInput">{{'observ' | translate}}</label>
+        	<textarea id="compraCFDI_large_observ" class="validate" (keyup)="keyupObservacionCuentaContable($event.target);"></textarea>
+        </div>
+        <p-divider/>
+        <div class="col-12 row">
+          <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="padding: 0!important;display: flex;justify-content: end;">
+            <button 
+              id="btnBuscaProvDB" 
+              class="btn btn_extend text-bg-success rounded-3" 
+              [ngClass]="!validaCuentaContableRegistro ? 'disabled' : ''" 
+              [attr.disabled]="!validaCuentaContableRegistro ? true : null" 
+              [attr.aria-disabled]="!validaCuentaContableRegistro ? true : null">
+              <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
