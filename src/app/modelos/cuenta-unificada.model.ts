@@ -4,13 +4,13 @@
  */
 export interface ContCuentaContableCatalogo {
   /** Identificador único autonumérico (Primary Key) */
-  id?: number;
+  token_cuenta_contable?: string;
 
   /** Identificador del Rubro / Mayor al que pertenece (Nivel 1) */
-  nivel_uno_id?: number | null;
+  nivel_uno_token?: string | null;
 
   /** Identificador de la Subcuenta a la que pertenece (Nivel 2) */
-  nivel_dos_id?: number | null;
+  nivel_dos_token?: string | null;
 
   /** Clave contable unificada/formateada (Ej. '1000', '1100-000', '1101-000-0001') */
   cuenta_clave: string;

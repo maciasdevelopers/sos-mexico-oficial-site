@@ -9,13 +9,15 @@
 
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" data-bs-toggle="modal"
-                data-bs-target="#windowCuentaContableRegistro">
-                <i class="fa-solid fa-plus"></i>&nbsp;{{'c_contable_reg' | translate}}</a>
+              <a class="btn btn_extend bg-indigo-600" (click)="ver_window_registro_ccontable();">
+                <i class="fa-solid fa-plus"></i>&nbsp;{{'c_contable_reg' | translate}}
+              </a>
               <a class="btn btn_extend bg-indigo-600" (click)="lista_cuentas_contables();">
-                <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}</a>
-              <a class="btn btn_extend bg-indigo-600" data-bs-toggle="modal" data-bs-target="#infoAcreeEliminados">
-                <i class="fa-solid fa-trash"></i>&nbsp;Cuentas contables eliminadas</a>
+                <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
+              </a>
+              <a class="btn btn_extend bg-indigo-600">
+                <i class="fa-solid fa-trash"></i>&nbsp;Cuentas contables eliminadas
+              </a>
             </div>
           </div>
 
@@ -35,14 +37,12 @@
               <tr>
                 <th class="ultimo"></th>
                 <th pSortableColumn="folio_c_contable">folio&nbsp;<p-sortIcon field="folio_c_contable" /></th>
-                <th pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon
-                    field="fecha_contabilizacion" /></th>
+                <th pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
                 <th pSortableColumn="numero">N&uacute;mero de cuenta contable&nbsp;<p-sortIcon field="numero" /></th>
                 <th pSortableColumn="tipo">Tipo&nbsp;<p-sortIcon field="tipo" /></th>
                 <th pSortableColumn="naturaleza">Naturaleza&nbsp;<p-sortIcon field="naturaleza" /></th>
                 <th pSortableColumn="clasificacion">Clasificaci&oacute;n&nbsp;<p-sortIcon field="clasificacion" /></th>
-                <th pSortableColumn="observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="observaciones" />
-                </th>
+                <th pSortableColumn="observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="observaciones" /></th>
                 <th class="ultimo"></th>
               </tr>
             </ng-template>
@@ -93,7 +93,8 @@
                     [attr.rounded]="true" [attr.icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" />
                 </td>
                 <td>{{ product.name }}</td>
-                <td><img [src]="'https://primefaces.org/cdn/primeng/images/demo/product/' + product.image"
+                <td>
+                  <img [src]="'https://primefaces.org/cdn/primeng/images/demo/product/' + product.image"
                     [alt]="product.name" width="50" class="shadow-lg" /></td>
                 <td>{{ product.price | currency : 'USD' }}</td>
                 <td>{{ product.category }}</td>
@@ -110,110 +111,79 @@
                     <h5>Orders for {{ product.name }}</h5>
                     <p-table [value]="product.orders" dataKey="id">
                       <ng-template #header>
-              <tr>
-                <th pSortableColumn="id">
-                  <div class="flex items-center gap-2">
-                    Id
-                    <p-sortIcon field="price" />
+                        <tr>
+                          <th pSortableColumn="id">
+                            <div class="flex items-center gap-2">
+                              Id
+                              <p-sortIcon field="price" />
+                            </div>
+                          </th>
+                          <th pSortableColumn="customer">
+                            <div class="flex items-center gap-2">
+                              Customer
+                              <p-sortIcon field="customer" />
+                            </div>
+                          </th>
+                          <th pSortableColumn="date">
+                            <div class="flex items-center gap-2">
+                              Date
+                              <p-sortIcon field="date" />
+                            </div>
+                          </th>
+                          <th pSortableColumn="amount">
+                            <div class="flex items-center gap-2">
+                              Amount
+                              <p-sortIcon field="amount" />
+                            </div>
+                          </th>
+                          <th pSortableColumn="status">
+                            <div class="flex items-center gap-2">
+                              Status
+                              <p-sortIcon field="status" />
+                            </div>
+                          </th>
+                          <th style="width: 4rem"></th>
+                        </tr>
+                      </ng-template>
+                      <ng-template #body let-order>
+                        <tr>
+                          <td>{{ order.id }}</td>
+                          <td>{{ order.customer }}</td>
+                          <td>{{ order.date }}</td>
+                          <td>{{ order.amount | currency : 'USD' }}</td>
+                          <td><p-tag [value]="order.status" [attr.severity]="getStatusSeverity(order.status)" /></td>
+                          <td><p-button type="button" icon="pi pi-search" /></td>
+                        </tr>
+                      </ng-template>
+                      <ng-template #emptymessage>
+                        <tr>
+                          <td colspan="6">There are no order for this product yet.</td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
                   </div>
-                </th>
-                <th pSortableColumn="customer">
-                  <div class="flex items-center gap-2">
-                    Customer
-                    <p-sortIcon field="customer" />
-                  </div>
-                </th>
-                <th pSortableColumn="date">
-                  <div class="flex items-center gap-2">
-                    Date
-                    <p-sortIcon field="date" />
-                  </div>
-                </th>
-                <th pSortableColumn="amount">
-                  <div class="flex items-center gap-2">
-                    Amount
-                    <p-sortIcon field="amount" />
-                  </div>
-                </th>
-                <th pSortableColumn="status">
-                  <div class="flex items-center gap-2">
-                    Status
-                    <p-sortIcon field="status" />
-                  </div>
-                </th>
-                <th style="width: 4rem"></th>
+                </td>
               </tr>
             </ng-template>
-            <ng-template #body let-order>
+            <ng-template pTemplate="emptymessage">
               <tr>
-                <td>{{ order.id }}</td>
-                <td>{{ order.customer }}</td>
-                <td>{{ order.date }}</td>
-                <td>{{ order.amount | currency : 'USD' }}</td>
-                <td><p-tag [value]="order.status" [attr.severity]="getStatusSeverity(order.status)" /></td>
-                <td><p-button type="button" icon="pi pi-search" /></td>
-              </tr>
-            </ng-template>
-            <ng-template #emptymessage>
-              <tr>
-                <td colspan="6">There are no order for this product yet.</td>
+                <td colspan="7" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
               </tr>
             </ng-template>
           </p-table>
         </div>
-        </td>
-        </tr>
-        </ng-template>
-        <ng-template pTemplate="emptymessage">
-          <tr>
-            <td colspan="7" class="text-center py-4">
-              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                {{'no_rows' | translate}}
-              </p>
-            </td>
-          </tr>
-        </ng-template>
-        </p-table>
-      </div>
-    </div>
-  </div>
-</div>
-</div>
-
-<div class="modal fade bd-example-modal-lg" id="windowCuentaContableRegistro" tabindex="-1" role="dialog"
-  aria-labelledby="windowCuentaContableRegistroLabel" aria-hidden="true">
-  <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h1 class="modal-title fs-5 bg-blue-ModalTitle" id="windowCuentaContableRegistroLabel">{{'c_contable_reg' |
-          translate}}</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
-          style="background-color: transparent !important;"></button>
-      </div>
-      <div class="modal-body">
-        <app_contabilidad_catalogo_cuentas_contables_registro></app_contabilidad_catalogo_cuentas_contables_registro>
-      </div>
-      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="modal fade bd-example-modal-lg" id="windowCuentaContableInfo" tabindex="-1" role="dialog"
-  aria-labelledby="windowCuentaContableInfoLabel" aria-hidden="true">
-  <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h1 class="modal-title fs-5 bg-blue-ModalTitle" id="windowCuentaContableInfoLabel">Informaci&oacute;n dela
-          cuenta contable</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
-          style="background-color: transparent !important;"></button>
-      </div>
-      <div class="modal-body" *ngFor="let prVd of cuentaDetalleData">
-      </div>
-      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-      </div>
-    </div>
-  </div>
-</div>
+<p-dialog [header]="'c_contable_reg' | translate" [(visible)]="window_registro_cuenta_contable" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (window_registro_cuenta_contable) {
+    <app_contabilidad_catalogo_cuentas_contables_registro></app_contabilidad_catalogo_cuentas_contables_registro>
+  }
+</p-dialog>

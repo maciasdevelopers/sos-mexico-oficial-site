@@ -46,7 +46,11 @@ export class CuentasContablesRegistroComponent implements OnInit {
   ];
 
   listaRubrosNivelUno: ContCuentaContableCatalogo[] = [];
-  listaTiposCuenta: any[] = [];
+  listaTiposCuenta = [
+    {clave:'Acumulativa',valor:'acum'},
+    {clave:'Detalle',valor:'det'},
+  ];
+
   listaCodigosSat: any[] = [];
 
   listaNaturaleza = [
@@ -59,8 +63,8 @@ export class CuentasContablesRegistroComponent implements OnInit {
   modelPadre: ContCuentaContableCatalogo = {
     nombre_cuenta: '',
     cuenta_clave: '',
-    nivel_uno_id: null,
-    nivel_dos_id: null,
+    nivel_uno_token: null,
+    nivel_dos_token: null,
     obj_nivel: 1,
     obj_tipo_cuenta: null,
     obj_naturaleza: 'D',
@@ -101,9 +105,36 @@ export class CuentasContablesRegistroComponent implements OnInit {
   }
 
   onCambioNivel(nivel: number): void {
-    this.modelPadre.nivel_uno_id = null;
+    this.modelPadre.nivel_uno_token = null;
     this.rubroPadreSeleccionado = null;
     this.modelPadre.cuenta_clave = '';
+    
+    var selectNivelCrear = document.getElementById("selectNivelCrear");
+    const validacion = nivel > 0 && this.validator.filtroNum(nivel);
+    this.modelPadre.obj_nivel = validacion ? nivel : 0;
+    validacion ? this.validator.correctoSelectBrowser(selectNivelCrear) : this.validator.errorSelectBrowser(selectNivelCrear);
+  }
+
+  onSeleccionarRubroPadre(rubroPadre: ContCuentaContableCatalogo): void {
+    console.log(rubroPadre);
+    if (!rubroPadre) return;
+    this.modelPadre.nivel_uno_token = rubroPadre.token_cuenta_contable;
+    
+    // Herencia directa del Nivel 1 al Nivel 2
+    this.modelPadre.obj_tipo_cuenta = rubroPadre.obj_tipo_cuenta;
+    this.modelPadre.obj_naturaleza = rubroPadre.obj_naturaleza;
+    this.modelPadre.obj_codigo_sat = rubroPadre.obj_codigo_sat;
+    
+    var selectPadreSuperior = document.getElementById("selectPadreSuperior");
+    const validacion = rubroPadre.token_cuenta_contable != '';
+    this.rubroPadreSeleccionado = validacion ? rubroPadre : null;
+    validacion ? this.validator.correctoSelectBrowser(selectPadreSuperior) : this.validator.errorSelectBrowser(selectPadreSuperior);
+  }
+
+  keyupValidateClaveCuenta(event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value); 
+    this.modelPadre.cuenta_clave = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   keyupValidateCContableNombre(event:any){
@@ -112,14 +143,41 @@ export class CuentasContablesRegistroComponent implements OnInit {
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  onSeleccionarRubroPadre(rubroPadre: ContCuentaContableCatalogo): void {
-    if (!rubroPadre) return;
-    this.modelPadre.nivel_uno_id = rubroPadre.id;
-    
-    // Herencia directa del Nivel 1 al Nivel 2
-    this.modelPadre.obj_tipo_cuenta = rubroPadre.obj_tipo_cuenta;
-    this.modelPadre.obj_naturaleza = rubroPadre.obj_naturaleza;
-    this.modelPadre.obj_codigo_sat = rubroPadre.obj_codigo_sat;
+  selectCuentaContableTipo(tipo:any){
+    var selectTipoPadre = document.getElementById("selectTipoPadre");
+    let validacion = tipo != '' && this.validator.filtroAlfaNumerico(tipo);
+    this.modelPadre.obj_tipo_cuenta = validacion ? tipo : '';
+    validacion ? this.validator.correctoSelectBrowser(selectTipoPadre) : this.validator.errorSelectBrowser(selectTipoPadre);
+  }
+
+  selectCuentaNaturaleza(naturaleza:any){
+    var selectNatPadre = document.getElementById("selectNatPadre");
+    let validacion = naturaleza != '' && this.validator.filtroAlfaNumerico(naturaleza);  
+    this.modelPadre.obj_naturaleza = validacion ? naturaleza : '';
+    validacion ? this.validator.correctoSelectBrowser(selectNatPadre) : this.validator.errorSelectBrowser(selectNatPadre);
+  }
+
+  keyupValidateAgrupacionSATBase(event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value); 
+    this.modelPadre.obj_codigo_sat = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  keyupObservacionCuentaContable(event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value); 
+    this.modelPadre.s_solicitud_contexto = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaCuentaContableRegistro():Boolean{
+    const okCContNivel = this.modelPadre.obj_nivel > 0 && this.validator.filtroNum(this.modelPadre.obj_nivel);
+    const okCContClave = this.modelPadre.cuenta_clave != "" && this.validator.filtroAlfaNumerico(this.modelPadre.cuenta_clave);
+    const okCContNombre = this.modelPadre.nombre_cuenta != "" && this.validator.filtroAlfaNumerico(this.modelPadre.nombre_cuenta);
+    const okCContTipo = this.modelPadre.obj_tipo_cuenta != "" && this.validator.filtroAlfaNumerico(this.modelPadre.obj_tipo_cuenta);
+    const okCContNaturaleza = this.modelPadre.obj_naturaleza != "" && this.validator.filtroAlfaNumerico(this.modelPadre.obj_naturaleza);
+    const okCContObservaciones = this.modelPadre.s_solicitud_contexto != "" && this.validator.filtroAlfaNumerico(this.modelPadre.s_solicitud_contexto);
+
+    return okCContNivel && okCContClave && okCContNombre && okCContTipo && okCContNaturaleza && okCContObservaciones;
   }
 
   registrarCuentaPadre() {
@@ -134,16 +192,7 @@ export class CuentasContablesRegistroComponent implements OnInit {
       customClass: {popup: 'my-swal-zindex'}
     }).then((result) => {
       if (result.isConfirmed) {
-        /*this.c_contable_serv.registrarCuentaContable(
-          this.cuenta_contable_nombre,
-          this.cuenta_contable_niveluno_uuid,
-          this.cuenta_contable_niveldos_uuid,
-          this.cuenta_contable_numero,
-          this.cuenta_contable_tipo,
-          this.cuenta_contable_naturaleza,
-          this.catalogo_aplicado_tipo,
-          this.catalogo_aplicado_token,
-          this.cuenta_contable_observaciones).subscribe(
+        this.c_contable_serv.registrarCuentaContable(this.modelPadre).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
@@ -174,7 +223,7 @@ export class CuentasContablesRegistroComponent implements OnInit {
           error => {
             //console.log(error);
           }
-        );*/
+        );
       }
     });
   }

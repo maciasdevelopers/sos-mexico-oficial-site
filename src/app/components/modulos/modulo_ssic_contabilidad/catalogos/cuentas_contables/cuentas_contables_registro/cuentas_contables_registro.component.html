@@ -29,8 +29,7 @@
             <p-select 
               id="selectPadreSuperior" 
               name="nivel_uno_id"
-              [options]="listaRubrosNivelUno" 
-              [(ngModel)]="rubroPadreSeleccionado" 
+              [options]="listaRubrosNivelUno"  
               optionLabel="nombre_cuenta"
               [filter]="true" 
               filterBy="cuenta_clave,nombre_cuenta" 
@@ -50,8 +49,8 @@
 
         <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
           <label for="txt_clave_padre" class="activeInput">Clave de la Cuenta *</label>
-          <input id="txt_clave_padre" name="cuenta_clave" type="text" [placeholder]="modelPadre.obj_nivel === 1 ? 'Ej. 1000' : 'Ej. 1100-000'" 
-          [(ngModel)]="modelPadre.cuenta_clave" required />
+          <input id="txt_clave_padre" name="cuenta_clave" type="text" required 
+            [placeholder]="modelPadre.obj_nivel === 1 ? 'Ej. 1000' : 'Ej. 1100-000'" (keyup)="keyupValidateClaveCuenta($event.target);"/>
         </div>
 
         <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
@@ -66,12 +65,12 @@
           <p-select 
             id="selectTipoPadre" 
             name="obj_tipo_cuenta"
-            [options]="listaTiposCuenta" 
-            [(ngModel)]="modelPadre.obj_tipo_cuenta" 
-            optionLabel="tipo" 
-            optionValue="tipo"
+            [options]="listaTiposCuenta"  
+            optionLabel="clave" 
+            optionValue="valor"
             [placeholder]="'opt_select' | translate"
             class="w-full" 
+            (onChange)="selectCuentaContableTipo($event.value)"
             required>
           </p-select>
         </div>
@@ -81,48 +80,26 @@
           <p-select 
             id="selectNatPadre" 
             name="obj_naturaleza"
-            [options]="listaNaturaleza" 
-            [(ngModel)]="modelPadre.obj_naturaleza" 
+            [options]="listaNaturaleza"  
             optionLabel="label" 
             optionValue="value"
+            [placeholder]="'opt_select' | translate"
             class="w-full" 
+            (onChange)="selectCuentaNaturaleza($event.value)"
             required>
           </p-select>
         </div>
         
         <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3">
-          <label for="selectSatPadre" class="activeInput">Código Agrupador SAT Base</label>
-          <p-select 
-            id="selectSatPadre" 
-            name="obj_codigo_sat"
-            [options]="listaCodigosSat" 
-            [(ngModel)]="modelPadre.obj_codigo_sat" 
-            optionLabel="descripcion_completa"
-            optionValue="codigo"
-            [filter]="true" 
-            filterBy="codigo,nombre" 
-            [showClear]="true" 
-            [placeholder]="'opt_select' | translate" 
-            class="w-full">
-            <ng-template #selectedItem let-opt>
-              <div>{{ opt.codigo }} - {{ opt.nombre }}</div>
-            </ng-template>
-            <ng-template let-item #item>
-              <div>{{ item.codigo }} - {{ item.nombre }}</div>
-            </ng-template>
-          </p-select>
+          <label for="txtSatPadre" class="activeInput">Código Agrupador SAT Base</label>
+          <input id="txtSatPadre" name="txtSatPadre" type="text" required (keyup)="keyupValidateAgrupacionSATBase($event.target);"/>
         </div>
 
         <!-- 4. JUSTIFICACIÓN SOAP -->
         <div class="col-12 mb-3">
           <label for="txt_s_contexto_padre" class="activeInput">Justificación del Negocio (Comentarios)</label>
-          <textarea 
-            id="txt_s_contexto_padre" 
-            name="s_solicitud_contexto"
-            class="form-control" 
-            rows="2"
-            placeholder="Escriba la razón de apertura de este nivel o clasificación..."
-            [(ngModel)]="modelPadre.s_solicitud_contexto"></textarea>
+          <textarea id="txt_s_contexto_padre" name="s_solicitud_contexto" class="form-control" rows="2"
+            placeholder="Escriba la razón de apertura de este nivel o clasificación..." (keyup)="keyupObservacionCuentaContable($event.target);"></textarea>
         </div>
 
         <!-- 5. FOOTER DE ACCIONES -->
@@ -131,27 +108,18 @@
             <i class="fa-solid fa-circle-info text-info me-1"></i> 
             Las cuentas de Nivel 1 y 2 se registran de forma automática como <strong>No Afectables (Acumulativas)</strong>.
           </div>
-          <button 
-            type="submit" 
-            class="btn btn-primary px-4 py-2" 
-            [disabled]="!formPadre.form.valid">
-            <i class="fa-solid fa-floppy-disk me-2"></i>Guardar Cuenta Padre
-          </button>
         </div>
         <p-divider/>
-        <!--<div class="col-12 row">
-          <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
-          <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="padding: 0!important;display: flex;justify-content: end;">
-            <button 
-              id="btnBuscaProvDB" 
-              class="btn btn_extend text-bg-success rounded-3" 
-              [ngClass]="!validaCuentaContableRegistro ? 'disabled' : ''" 
-              [attr.disabled]="!validaCuentaContableRegistro ? true : null" 
-              [attr.aria-disabled]="!validaCuentaContableRegistro ? true : null">
-              <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
-            </button>
-          </div>
-        </div>-->
+        <div class="col-12" style="padding: 0!important;display: flex;justify-content: end;">
+          <button 
+            id="btnBuscaProvDB" 
+            class="btn btn_extend text-bg-success rounded-3" 
+            [ngClass]="!formPadre.form.valid || !validaCuentaContableRegistro ? 'disabled' : ''" 
+            [attr.disabled]="!formPadre.form.valid || !validaCuentaContableRegistro ? true : null" 
+            [attr.aria-disabled]="!formPadre.form.valid || !validaCuentaContableRegistro ? true : null">
+            <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+          </button>
+        </div>
       </div>
     </div>
   </form>
