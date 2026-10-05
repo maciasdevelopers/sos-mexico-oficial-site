@@ -79,6 +79,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
   public validateRfcExtBool: boolean = true;
   public validateIdTaxBool: boolean = true;
   public validateFoundProv: boolean = false;
+  public cuenta_contable_preliminar: string = "";
 
   public vClasificacionProv: string = "";
   public vSubClasificacionProv: string = "";
@@ -554,6 +555,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
           this.provModelo.name_prov = nombre;
           this.provModelo.rfc_back = rfc;
           this.provModelo.name_prov_back = nombre;
+          this.cuenta_contable_preliminar = response.cuenta_clave_preliminar;
           this.listandoRegimenFiscal();
         }
         if (response.status == "error") {
@@ -614,6 +616,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
               this.provModelo.name_prov = this.provModelo.name_prov_back;
               this.provModelo.rfc = this.provModelo.rfc_back;
               this.decisionEditNombre = false;
+              this.cuenta_contable_preliminar = response.cuenta_clave_preliminar;
             }
             if (response.status == "error") {
               this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
@@ -758,11 +761,11 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
       //return;
     }
 
-    if (!this.validator.filtroAlfaNumerico(this.provModelo.cuenta_contable)) {
-      this.validator.errorInputRow(cuentaContableProv);
-      this.validatePersonales = false;
-      //return;
-    }
+    //if (!this.validator.filtroAlfaNumerico(this.provModelo.cuenta_contable)) {
+    //  this.validator.errorInputRow(cuentaContableProv);
+    //  this.validatePersonales = false;
+    //  //return;
+    //}
 
     console.log(this.validatePersonales);
   }

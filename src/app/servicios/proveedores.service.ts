@@ -1337,6 +1337,7 @@ export class ProveedoresService {
 
   comprobarRegistroProveedorMXByAllData(radioProv:any,subtipoProv:any,rfc_generico:any,prov_rfc:any,nombre:any):Observable<any>{
     let data = {"radioProv":radioProv,"subtipoProv":subtipoProv,"rfc_generico":rfc_generico,"prov_rfc":prov_rfc,"nombre":nombre};
+    console.log(data);
     return this.httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_mx_by_all_data',data)
     .pipe(catchError(this.handlerError));
   }

@@ -301,16 +301,22 @@
                 <th pResizableColumn pSortableColumn="name_documento">
                   {{ 'file' | translate }}&nbsp;<p-sortIcon field="name_documento" />
                 </th>
+                <th class="ultimo"></th>
               </tr>
             </ng-template>
             <ng-template #body let-anex>
               <tr>
                 <td class="name">{{ anex.name_documento }}</td>
+                <td>
+                  <a class="btn text-bg-danger rounded-3" target="_blank" [href]="anex.url" style="width: 25px!important;border-radius: 50%!important;">
+                    <i class="fa-solid fa-file-pdf"></i>
+                  </a>
+                </td>
               </tr>
             </ng-template>
             <ng-template pTemplate="emptymessage">
               <tr>
-                <td class="text-center py-4">
+                <td colspan="2" class="text-center py-4">
                   <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280"></i>
                   <p class="mt-2" style="font-size: 1.2rem; color: #374151">
                     {{ 'no_rows' | translate }}
@@ -637,12 +643,18 @@
                   <th pResizableColumn pSortableColumn="name_documento">
                     {{ 'file' | translate }}&nbsp;<p-sortIcon field="name_documento" />
                   </th>
+                  <th class="ultimo"></th>
                   <th class="ultimo"><i class="fa-solid fa-eraser"></i></th>
                 </tr>
               </ng-template>
               <ng-template #body let-anex>
                 <tr>
                   <td class="name">{{ anex.name_documento }}</td>
+                  <td>
+                    <a class="btn text-bg-danger rounded-3" target="_blank" [href]="anex.url" style="width: 25px!important;border-radius: 50%!important;">
+                      <i class="fa-solid fa-file-pdf"></i>
+                    </a>
+                  </td>
                   <td>
                     <div class="form-check form-switch form-check-reverse switch_primario switch_delete" style="justify-content: center; flex-direction: column">
                       <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" [checked]="anex.proceso_eliminacion"
@@ -653,7 +665,7 @@
               </ng-template>
               <ng-template pTemplate="emptymessage">
                 <tr>
-                  <td colspan="2" class="text-center py-4">
+                  <td colspan="3" class="text-center py-4">
                     <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280"></i>
                     <p class="mt-2" style="font-size: 1.2rem; color: #374151">
                       {{ 'no_rows' | translate }}

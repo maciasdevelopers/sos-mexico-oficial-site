@@ -208,8 +208,8 @@
             }
   
             <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
-              <label for="cuentaContableProv" class="activeInput">Cuenta contable</label>
-              <input id="cuentaContableProv" name="cuentaContableProv" class="validate" type="text" (keyup)="keyupValidateCuentaContable($event.target);">
+              <label for="cuentaContableProv" class="activeInput">Cuenta contable (preliminar)</label>
+              <input id="cuentaContableProv" name="cuentaContableProv" class="validate" type="text" disabled [value]="cuenta_contable_preliminar"><!-- (keyup)="keyupValidateCuentaContable($event.target);"-->
             </div>
           </div>
           <p-divider style="z-index: 1000 !important;"/>

@@ -21,21 +21,33 @@
   <ng-template #body let-user let-editing="editing">
     <tr>
       <td class="ultimo">
-        <a class="btn bg-blue-600" (click)="desgloseUsuario(user)">
-          <i class="fa-solid fa-info"></i>
-        </a>
+        @if (user.user_deleted) {
+          <a class="btn bg-gray-all rounded-3">
+            <i class="fa-solid fa-info"></i>
+          </a>
+        } @else {
+          <a class="btn bg-blue-600" (click)="desgloseUsuario(user)">
+            <i class="fa-solid fa-info"></i>
+          </a>
+        }
       </td>
       <td>{{user.usuario_folio}}</td>
       <td>{{user.usuario_alias}}</td>
       <td class="ultimo">
-        @if (!user.usuario_has_pass) {
-          <a class="btn btn_extend text-bg-success rounded-3" (click)="generaCodigosAccessAndPass(user);">
-            <i class="fa-solid fa-pen-to-square"></i>&nbsp;Generar credenciales
+        @if (user.user_deleted) {
+          <a class="btn btn_extend bg-gray-all rounded-3">
+            <i class="fa-solid fa-eraser"></i>&nbsp;Usuario eliminado
           </a>
         } @else {
-          <a class="btn btn_extend text-bg-danger rounded-3" (click)="revocarCodigosAccessAndPass(user);">
-            <i class="fa-solid fa-eraser"></i>&nbsp;Revocar credenciales
-          </a>
+          @if (!user.usuario_has_pass) {
+            <a class="btn btn_extend text-bg-success rounded-3" (click)="generaCodigosAccessAndPass(user);">
+              <i class="fa-solid fa-pen-to-square"></i>&nbsp;Generar credenciales
+            </a>
+          } @else {
+            <a class="btn btn_extend text-bg-danger rounded-3" (click)="revocarCodigosAccessAndPass(user);">
+              <i class="fa-solid fa-eraser"></i>&nbsp;Revocar credenciales
+            </a>
+          }
         }
       </td>
     </tr>

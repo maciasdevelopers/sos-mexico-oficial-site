@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CuentasContablesService } from '../../../../../../servicios/ssic/cuentas-contables-service.service';
 import { TreeNode } from 'primeng/api';
-import { TableModule } from 'primeng/table';
-import { TreeTableModule } from 'primeng/treetable';
+//import { TableModule } from 'primeng/table';
+//import { TreeTableModule } from 'primeng/treetable';
 
 @Component({
   selector: 'app_contabilidad_catalogo_cuentas_contables_lista',
@@ -35,8 +35,8 @@ import { TreeTableModule } from 'primeng/treetable';
     './cuentas_contables_lista.component.css'
   ],
   providers: [
-    TableModule,
-    TreeTableModule,
+    //TableModule,
+    //TreeTableModule,
     //appRoutingProviders,
     //AuthGuardService,
     //DisAuthGuardService,
@@ -67,10 +67,7 @@ export class CuentasContablesListaComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           console.log(response)
-          this.list_cuentas_contables_general = response.cuentas_contables.map((cuenta:any) => ({
-            data: cuenta,
-            children: [] // si no tiene hijos, queda vacío
-          }));
+          this.list_cuentas_contables_general = response.cuentas_contables;
         }
       },
       error => {

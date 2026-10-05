@@ -753,6 +753,10 @@ p-paginator button.p-paginator-next{
   gap: var(--p-paginator-gap);
 }
 
+.p-treetable .p-treetable-tbody > tr{
+  background-color: transparent!important;
+}
+
 p-table tbody tr td, 
 p-treetable tbody tr td{
   color: black!important;
