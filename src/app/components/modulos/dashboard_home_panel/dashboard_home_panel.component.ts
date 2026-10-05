@@ -50,7 +50,6 @@ export class DashboardHomePanelComponent implements OnInit, OnDestroy {
   busqueda_empresa: string = '';
 
   arrayConversacionChat: any = [];
-  listEmpresasVinc: any = [];
   private destroy$ = new Subject<void>();
 
   constructor(private sentinela: SentinelArkManager,
@@ -65,8 +64,6 @@ export class DashboardHomePanelComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.listaEmpresasVinculadasUser();
-
     this.empresa$.pipe(takeUntil(this.destroy$)).subscribe(empresa => {
       if (empresa) {
         this.sessionContext.loadModulosList();
@@ -124,43 +121,6 @@ export class DashboardHomePanelComponent implements OnInit, OnDestroy {
         }
       }, error => { console.log(error); }
     );
-  }
-
-  listaEmpresasVinculadasUser() {
-    this.empService.listaEmpresasVinc().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.listEmpresasVinc = response.emp_result;
-          this.cd.detectChanges();
-        }
-      }, error => { console.log(error); }
-    );
-  }
-
-get empresasFiltradas() {
-  const termino = this.busqueda_empresa.toLowerCase().trim();
-  if (!termino) return this.listEmpresasVinc;
-
-  return this.listEmpresasVinc.filter((emp:any) =>
-    emp.name_abrev?.toLowerCase().includes(termino) ||
-    emp.company_name?.toLowerCase().includes(termino)
-  );
-}
-
-  cambiarEmpresa(empresa_token: any) {
-    this.sessionContext.selectEmpresaVinc(empresa_token)
-      .subscribe({
-        next: (context) => {
-          console.log(context);
-          // Guardar token nuevo
-          this.sessionContext.loadModulosList();
-          localStorage.setItem('user_code', context.large_token_access);
-          sessionStorage.setItem('inside_session_code', context.large_token_access);
-          this.sessionContext.setEmpresa(context);
-          // Opcional: refrescar app
-          //window.location.reload();
-        }
-      });
   }
 
   loadingContext() {

@@ -891,6 +891,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         localStorage.setItem('user_code', context.large_token_access);
         sessionStorage.setItem('inside_session_code', context.large_token_access);
         this.sessionContext.setEmpresa(context);
+        this.sessionContext.loadModulosList();
         this.modalEmpresasVinculadasAlUsuarioVisible = false;
         // Opcional: refrescar app
         window.location.reload();
