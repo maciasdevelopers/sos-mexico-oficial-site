@@ -111,6 +111,10 @@ export class AuthInterceptor implements HttpInterceptor {
         } else if (error.status === 500) {
           mensajeCuerpo = 'Error en el servidor de SOS-México. Intente más tarde.';
         } else if (error.status === 0) {
+          if (navigator.onLine) {
+            // Petición cancelada o abortada en el cliente
+            return throwError(() => error);
+          }
           mensajeCuerpo = 'No hay conexión con el servidor. Revise su internet.';
         }
 
