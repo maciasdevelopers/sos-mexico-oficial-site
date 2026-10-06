@@ -31,7 +31,12 @@ export class UsuariosService {
   usuarios_eliminados(): Observable<any>{
     return this.httpcliente.post(`${this.apiUrl}usuarios_eliminados`,null)
     .pipe(catchError(this.handlerError));
-    
+  }
+
+  usuarios_eliminar_papelera(usuario_token:string): Observable<any>{
+    let data = {"usuario_token":usuario_token}
+    return this.httpcliente.post(`${this.apiUrl}usuario_eliminar_a_papelera`,data)
+    .pipe(catchError(this.handlerError));
   }
 
   usuarios_catalogo_desglose(usuario_token:any): Observable<any>{
