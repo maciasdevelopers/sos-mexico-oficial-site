@@ -26,7 +26,7 @@
 
         <ul class="enterprise-list">
           @for (emplist of empresasFiltradas; track emplist.empresa_token) {
-            <li class="enterprise-item" (click)="cambiarEmpresa(emplist.empresa_token)">
+            <li class="enterprise-item" (click)="seleccionarEmpresaEspacioTrabajo(emplist.empresa_token)">
               <div class="enterprise-main">
                 {{ emplist.name_abrev }}
               </div>

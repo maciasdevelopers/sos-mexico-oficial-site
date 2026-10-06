@@ -7,9 +7,6 @@
   <li class="list-group-item" *ngFor="let emplist of listEmpresasUserVinculadas"style="padding: 5px!important;border: none;border-bottom: 1px solid rgba(0,0,0,.125);">
     <div class="form-check form-switch form-check-reverse switch_primario" style="padding-right: 0!important;">
       <label class="form-check-label" for="flexSwitchCheckReverse" style="text-align: right;font-size: smaller;">{{emplist.name_abrev+" - "+emplist.company_name}}</label>
-      <!--<input class="form-check-input" type="checkbox" [checked]="empresa_vinculada_token(emplist.empresa_token) ? true : false" [ngClass]="empresa_vinculada_token(emplist.empresa_token) ? 'disabled' : ''" 
-        [attr.disabled]="empresa_vinculada_token(emplist.empresa_token) ? true : null" [attr.aria-disabled]="empresa_vinculada_token(emplist.empresa_token) ? true : null" 
-        (click)="!empresa_vinculada_token(emplist.empresa_token) && cambiarEmpresa(emplist.empresa_token);">-->
     </div>
   </li>
 </ul>
