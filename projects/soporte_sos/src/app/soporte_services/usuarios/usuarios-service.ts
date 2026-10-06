@@ -22,6 +22,18 @@ export class UsuariosService {
     .pipe(catchError(this.handlerError));
   }
 
+  usuarios_activos(): Observable<any>{
+    return this.httpcliente.post(`${this.apiUrl}usuarios_activos`,null)
+    .pipe(catchError(this.handlerError));
+    
+  }
+
+  usuarios_eliminados(): Observable<any>{
+    return this.httpcliente.post(`${this.apiUrl}usuarios_eliminados`,null)
+    .pipe(catchError(this.handlerError));
+    
+  }
+
   usuarios_catalogo_desglose(usuario_token:any): Observable<any>{
     let data = {"usuario_token":usuario_token};
     console.log(data);
