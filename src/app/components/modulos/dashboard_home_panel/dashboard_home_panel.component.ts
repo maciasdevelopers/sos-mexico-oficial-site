@@ -136,16 +136,16 @@ export class DashboardHomePanelComponent implements OnInit, OnDestroy {
       }, error => { console.log(error); }
     );
   }
-
-get empresasFiltradas() {
-  const termino = this.busqueda_empresa.toLowerCase().trim();
-  if (!termino) return this.listEmpresasVinc;
-
-  return this.listEmpresasVinc.filter((emp:any) =>
-    emp.name_abrev?.toLowerCase().includes(termino) ||
-    emp.company_name?.toLowerCase().includes(termino)
-  );
-}
+  
+  get empresasFiltradas() {
+    const termino = this.busqueda_empresa.toLowerCase().trim();
+    if (!termino) return this.listEmpresasVinc;
+  
+    return this.listEmpresasVinc.filter((emp:any) =>
+      emp.name_abrev?.toLowerCase().includes(termino) ||
+      emp.company_name?.toLowerCase().includes(termino)
+    );
+  }
 
   cambiarEmpresa(empresa_token: any) {
     this.sessionContext.selectEmpresaVinc(empresa_token)
