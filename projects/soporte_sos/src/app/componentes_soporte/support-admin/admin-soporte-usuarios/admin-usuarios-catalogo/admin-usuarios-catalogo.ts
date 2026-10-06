@@ -31,6 +31,8 @@ import { SSIC_MENU_REGISTRY, MenuTabConfig } from './catalogo_usuarios_menu';
 export class AdminSoporteUsuarios implements OnInit{
   public window_registo_usuarios:boolean = false;
   usuarios_catalogo: any = [];
+  usuarios_activos: any = [];
+  usuarios_elimiados: any = [];
 
   // Lista de componentes para las pestañas
   menuRegistry: MenuTabConfig[] = SSIC_MENU_REGISTRY;
@@ -60,6 +62,32 @@ export class AdminSoporteUsuarios implements OnInit{
 
   listando_catalogo_de_usuarios() {
     this.users.usuarios_catalogo_general().subscribe(
+      response => {
+        console.log(response);
+        if (response.status == 'success') {
+          this.usuarios_catalogo = response.usuarios;
+          console.log(this.usuarios_catalogo);
+          this.cd.detectChanges();
+        }
+      }, error => { console.log(error); }
+    );
+  }
+
+  listando_catalogo_de_usuarios_activos() {
+    this.users.usuarios_activos().subscribe(
+      response => {
+        console.log(response);
+        if (response.status == 'success') {
+          this.usuarios_catalogo = response.usuarios;
+          console.log(this.usuarios_catalogo);
+          this.cd.detectChanges();
+        }
+      }, error => { console.log(error); }
+    );
+  }
+
+  listando_catalogo_de_usuarios_eliminados() {
+    this.users.usuarios_eliminados().subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {

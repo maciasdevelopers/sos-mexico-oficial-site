@@ -23,19 +23,12 @@ export class UsuariosService {
   }
 
   usuarios_activos(): Observable<any>{
-    return this.httpcliente.post(`${this.apiUrl}usuarios_activos`,null)
+    return this.httpcliente.post(`${this.apiUrl}catalogo_usuarios_activos`,null)
     .pipe(catchError(this.handlerError));
-    
   }
 
   usuarios_eliminados(): Observable<any>{
-    return this.httpcliente.post(`${this.apiUrl}usuarios_eliminados`,null)
-    .pipe(catchError(this.handlerError));
-  }
-
-  usuarios_eliminar_papelera(usuario_token:string): Observable<any>{
-    let data = {"usuario_token":usuario_token}
-    return this.httpcliente.post(`${this.apiUrl}usuario_eliminar_a_papelera`,data)
+    return this.httpcliente.post(`${this.apiUrl}catalogo_usuarios_eliminados`,null)
     .pipe(catchError(this.handlerError));
   }
 
@@ -46,6 +39,18 @@ export class UsuariosService {
     .pipe(catchError(this.handlerError));
   }
 
+  usuarios_eliminar_papelera(usuario_token:string): Observable<any>{
+    let data = {"usuario_token":usuario_token}
+    return this.httpcliente.post(`${this.apiUrl}usuario_eliminar_a_papelera`,data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  usuarios_restaurar(usuario_token:string): Observable<any>{
+    let data = {"usuario_token":usuario_token}
+    return this.httpcliente.post(`${this.apiUrl}usuario_restaurar`,data)
+    .pipe(catchError(this.handlerError));
+  }
+  
   registrar_usuario_nuevo(
     user_nombre_completo:string,
     user_nickname:string,
