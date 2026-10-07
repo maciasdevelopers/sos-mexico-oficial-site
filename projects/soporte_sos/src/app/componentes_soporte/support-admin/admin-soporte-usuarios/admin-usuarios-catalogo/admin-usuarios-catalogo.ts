@@ -4,6 +4,7 @@ import { UsuariosService } from '../../../../soporte_services/usuarios/usuarios-
 import { ValidationService } from '../../../../soporte_services/validation-service';
 import { SecurityArkManager } from '../../../../soporte_services/sesiones/security-ark-manager';
 import { SSIC_MENU_REGISTRY, MenuTabConfig } from './catalogo_usuarios_menu';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'soporte_admin_usuarios',
@@ -30,9 +31,9 @@ import { SSIC_MENU_REGISTRY, MenuTabConfig } from './catalogo_usuarios_menu';
 })
 export class AdminSoporteUsuarios implements OnInit{
   public window_registo_usuarios:boolean = false;
-  usuarios_catalogo: any = [];
-  usuarios_activos: any = [];
-  usuarios_elimiados: any = [];
+  usuarios_cat_general: any = [];
+  usuarios_cat_activos: any = [];
+  usuarios_cat_eliminados: any = [];
 
   // Lista de componentes para las pestañas
   menuRegistry: MenuTabConfig[] = SSIC_MENU_REGISTRY;
@@ -49,11 +50,14 @@ export class AdminSoporteUsuarios implements OnInit{
   constructor(
     public validacion_serv:ValidationService,
     private cd: ChangeDetectorRef,
+    private translate: TranslateService,
     private users:UsuariosService
   ) { }
 
   ngOnInit(): void {
     this.listando_catalogo_de_usuarios();
+    this.usuarios_activos_function();
+    this.usuarios_eliminados_function();
   }
 
   verRegistroUsuarios() {
@@ -65,34 +69,34 @@ export class AdminSoporteUsuarios implements OnInit{
       response => {
         console.log(response);
         if (response.status == 'success') {
-          this.usuarios_catalogo = response.usuarios;
-          console.log(this.usuarios_catalogo);
+          this.usuarios_cat_general = response.usuarios;
+          console.log(this.usuarios_cat_general);
           this.cd.detectChanges();
         }
       }, error => { console.log(error); }
     );
   }
 
-  listando_catalogo_de_usuarios_activos() {
+  usuarios_activos_function() {
     this.users.usuarios_activos().subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {
-          this.usuarios_catalogo = response.usuarios;
-          console.log(this.usuarios_catalogo);
+          this.usuarios_cat_activos = response.usuarios;
+          console.log(this.usuarios_cat_activos);
           this.cd.detectChanges();
         }
       }, error => { console.log(error); }
     );
   }
 
-  listando_catalogo_de_usuarios_eliminados() {
+  usuarios_eliminados_function() {
     this.users.usuarios_eliminados().subscribe(
       response => {
         console.log(response);
         if (response.status == 'success') {
-          this.usuarios_catalogo = response.usuarios;
-          console.log(this.usuarios_catalogo);
+          this.usuarios_cat_eliminados = response.usuarios;
+          console.log(this.usuarios_cat_eliminados);
           this.cd.detectChanges();
         }
       }, error => { console.log(error); }
@@ -287,5 +291,97 @@ export class AdminSoporteUsuarios implements OnInit{
         }
       }
     );*/
+  }
+
+  eliminarUsuarioPapelera(user: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_delete"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: 'Sí, actualizar',
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.users.usuarios_eliminar_papelera(user.usuario_token).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position: 'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+              this.listando_catalogo_de_usuarios();
+              this.usuarios_activos_function();
+              this.usuarios_eliminados_function();
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        )
+      }
+    });
+  }
+
+  restauraUsuario(user: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_restore"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: 'Sí, actualizar',
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.users.usuarios_restaurar(user.usuario_token).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position: 'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+              this.listando_catalogo_de_usuarios();
+              this.usuarios_activos_function();
+              this.usuarios_eliminados_function();
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        )
+      } else {
+
+      }
+    });
   }
 }

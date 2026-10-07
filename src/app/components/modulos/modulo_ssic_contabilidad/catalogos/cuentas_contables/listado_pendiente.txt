@@ -1,0 +1,446 @@
+SOS170511kasperky.$
+
+INSERT INTO `cont_cuentas_contables_catalogo` 
+(
+  `cuenta_clave`,`nombre_cuenta`,`nivel_uno_id`,`nivel_dos_id`,`s_solicitud_contexto`,`obj_tipo_cuenta`,`obj_naturaleza`, 
+  `obj_nivel`,`obj_codigo_sat`,`obj_es_afectable`,`obj_aplica_diot`,`obj_aplica_revaluacion`,`asses_estado_validacion`,`asses_diagnostico_tecnico`, 
+  `plan_accion`,`plan_fecha_programada_activacion`,`observaciones`,`evaluado_por`,`empresa`,`created_at`,`updated_at`
+) VALUES		
+  ('2901-001-0000', 'ENTIDADES PUBLICAS Y GOBIERNO', 42, NULL, NULL, 'acumulativa', 'D', 2, NULL, 1, 0, 0, 'APROBADA', NULL, NULL, NULL, '1000-efe-equivalentes', '3', NULL, '2026-10-01 07:13:21', '2026-10-01 23:01:32'),	
+  ('2901-005-0000', 'ENTIDADES PUBLICAS Y GOBIERNO (EXTRANJ)', 42, NULL, NULL, 'acumulativa', 'D', 2, NULL, 1, 0, 0, 'APROBADA', NULL, NULL, NULL, '1000-efe-equivalentes', '3', NULL, '2026-10-01 07:13:21', '2026-10-01 23:01:32'),	
+  ('2901-020-0000', 'ACREEDORES INSTITUCIONES BANCARIAS (MN)', 42, NULL, NULL, 'acumulativa', 'D', 2, NULL, 1, 0, 0, 'APROBADA', NULL, NULL, NULL, '1000-efe-equivalentes', '3', NULL, '2026-10-01 07:13:21', '2026-10-01 23:01:32'),	
+  ('2901-025-0000', 'ACREEDORES INSTITUCIONES BANCARIAS (ME)', 42, NULL, NULL, 'acumulativa', 'D', 2, NULL, 1, 0, 0, 'APROBADA', NULL, NULL, NULL, '1000-efe-equivalentes', '3', NULL, '2026-10-01 07:13:21', '2026-10-01 23:01:32');	
+  
+2901-000-000	2901-000-000	ACREEDORES LP
+
+2911-000-000	2911-000-000	FIDEICOMISOS
+  2911-001-000	2911-001-000	FIDEICOMISOS NACIONALES
+  2911-005-000	2911-005-000	FIDEICOMISOS EXTRANJEROS
+
+3000-000-000	3000-000-000	CAPITAL CONTABLE Y/O PATRIMONIO
+  3000-001-000	3000-001-000	CAPITAL Y/O PATRIMONIO
+    3000-001-001	3000-001-001	Capital Fijo Suscrito
+    3000-001-002	3000-001-002	Capital Fijo Pagado
+    3000-001-003	3000-001-003	Capital Variable Suscrito
+    3000-001-004	3000-001-004	Capital Variable Pagado
+    3000-001-005	3000-001-005	Patrimonio (PF)
+    3000-001-900	3000-001-900	Superavit Ganado
+
+3002-000-000	3002-000-000	RESERVAS
+  3002-001-000	3002-001-000	Reserva legal
+  3002-002-000	3002-002-000	Reserva para reinversión
+
+3500-000-000	3500-000-000	PERDIDA DE EJERCICIOS  ANTERIORES
+  3500-001-000	3600-000-000	Perida Ejercicio 2014
+  3500-002-000		Perdida Ejercicio 2018
+  3500-003-000		Perdida Ejercicio 2019
+  3500-004-000		Perdida Ejercicio 2020
+  3500-005-000		Perdida de ejercicio 2022
+3600-000-000		UTILIDAD DE EJERCICIOS ANTERIORES
+  3600-001-000		Utilidad Ejercicio 2015
+  3600-002-000		Utilidad Ejercicio 2016
+  3600-003-000		Utilidad Ejercicio 2017
+  3600-004-000		Utilidad Ejercicio 2021
+
+3700-000-000	3700-000-000	RESULTADO DEL EJERCICIO EN CURSO
+  3700-001-000	3700-001-000	Utilidad del Ejercicio en curso
+  3700-002-000	3700-002-000	Perdida del Ejercicio en curso
+  3700-003-000	3700-003-000	Remanente
+  3700-004-000	3700-004-000	Superavit
+
+4000-000-000	4000-000-000	INGRESOS POR VENTAS BRUTAS
+  4000-001-000	4000-001-000	Ventas al 16% de IVA
+  4000-002-000	4000-002-000	Ventas al 8% de IVA
+  4000-003-000	4000-003-000	Ventas al 0% de IVA
+  4000-004-000	4000-004-000	Ventas exentas de IVA
+  4000-005-000	4000-005-000	Ventas no sujetas a IVA
+
+4005-000-000	4005-000-000	INGRESOS POR SERVICIOS BRUTOS
+  4005-001-000	4005-001-000	Servicios al 16% de IVA
+  4005-002-000	4005-002-000	Servicios al 8% de IVA
+  4005-003-000	4005-003-000	Servicios a 0% de IVA
+  4005-004-000	4005-004-000	Servicios exentos de IVA
+  4005-005-000	4005-005-000	Servicios no sujetos a IVA
+
+4010-000-000	4010-000-000	DEVOLUCIONES SOBRE VENTAS BRUTAS
+  4010-001-000	4010-001-000	Descuentos sobre Ventas al 16% de IVA
+  4010-002-000	4010-002-000	Devoluciones sobre Ventas al 16% de IVA
+  4010-003-000	4010-003-000	Descuentos sobre Ventas al 8% de IVA
+  4010-004-000	4010-004-000	Devoluciones sobre Ventas al 8% de IVA
+  4010-005-000	4010-005-000	Descuentos sobre Ventas al 0% de IVA
+  4010-006-000	4010-006-000	Devoluciones sobre Ventas al 0% de IVA
+  4010-007-000	4010-007-000	Descuentos sobre Ventas exentas de IVA
+  4010-008-000	4010-008-000	Devoluciones sobre Ventas exentas de IVA
+  4010-009-000	4010-009-000	Descuentos sobre Ventas no sujetas a IVA
+  4010-010-000	4010-010-000	Devoluciones sobre Vtas no sujetas a IVA
+
+4015-000-000	4015-000-000	DESCUENTO SOBRE SERVICIOS BRUTOS OFERTAD
+  4015-001-000	4015-001-000	Descuento sobre Servicios al 16% de IVA
+  4015-002-000	4015-002-000	Descuento sobre Servicios al 8% de IVA
+  4015-003-000	4015-003-000	Descuento sobre Servicios a 0% de IVA
+  4015-004-000	4015-004-000	Descuento sobre Servicios exentos de IVA
+  4015-005-000	4015-005-000	Descuento Sobre Serv no sujetos a IVA
+
+5000-000-000	5000-000-000	COSTO SOBRE VENTAS
+  5000-001-000	5000-001-000	Costo sobre ventas
+
+6000-000-000	6000-000-000	GASTOS DE ADMINISTRACIÓN
+  6000-001-000	6000-001-000	Sueldos y Salarios
+  
+  6000-002-000	6000-002-000	HORAS EXTRAS
+    6000-002-001	6000-002-001	Horas extras dobles
+    6000-002-002	6000-002-002	Horas extras triples
+  
+  6000-003-000	6000-003-000	COMISIONES
+    6000-003-001	6000-003-001	Comisiones a empleados
+    6000-003-002	6000-003-002	Comisiones a terceros
+    6000-003-003	6000-003-003	Comision Bancaria
+
+  6000-004-000	6000-004-000	BONOS
+    6000-004-001	6000-004-001	Bono XXX
+    6000-004-002	6000-004-002	Bono XXX
+
+  6000-005-000	6000-005-000	Aguinaldo
+  6000-006-000	6000-006-000	Vacaciones
+  6000-007-000	6000-007-000	Prima vacacional
+  6000-008-000	6000-008-000	Prima de antigüedad
+  6000-009-000	6000-009-000	Prima dominical
+  6000-010-000	6000-010-000	PREVISIÓN SOCIAL
+    6000-010-001	6000-010-001	Previsión Social XXXX
+    6000-010-002	6000-010-002	Previsión Social XXXX
+    6000-010-003	6000-010-003	Otras prestaciones
+
+  6000-011-000	6000-011-000	PTU
+  6000-012-000	6000-012-000	CAPACITACIÓN
+    6000-012-001	6000-012-001	Cursos
+    6000-012-002	6000-012-002	Becas
+    6000-012-003	6000-012-003	Libros, manuales e instructivos
+
+  6000-013-000	6000-013-000	Ayuda de comedor
+  6000-014-000	6000-014-000	Vales de despensa
+  6000-015-000	6000-015-000	Fondo de ahorro
+  6000-016-000	6000-016-000	Indemnización
+  6000-017-000	6000-017-000	Cuotas patronales SS
+  6000-018-000	6000-018-000	Cuotas patronales RCV
+  6000-019-000	6000-019-000	Cuotas patronales INFONAVIT
+  6000-020-000	6000-020-000	Impuesto Sobre Nominas (Estatales)
+  6000-021-000	6000-021-000	Renta de vehiculos y Movilidad privada
+  6000-022-000	6000-022-000	Movilidad pública y privada
+  6000-023-000	6000-023-000	Hospedaje
+  6000-024-000	6000-024-000	Boletos de avión
+  6000-025-000	6000-025-000	Alimentacion foranea (viaticos)
+  6000-026-000	6000-026-000	Peajes
+  6000-027-000	6000-027-000	Estacionamientos
+  6000-300-000	6000-300-000	Amortizacion de seguros
+  6000-301-000	6000-301-000	Amortizacion de fianzas
+  6000-302-000	6000-302-000	Amortizacion de Software
+  6000-303-000	6000-303-000	Amortización de preoperativos
+  6000-304-000	6000-304-000	Amortización de marcas
+  6000-305-000	6000-305-000	Amortización de patentes
+  6000-306-000	6000-306-000	Mantenimiento a edificios
+  6000-307-000	6000-307-000	Depreciación de edificios
+  6000-308-000	6000-308-000	Mantenimiento a equipo de transporte
+  6000-309-000	6000-309-000	Depreciación de equipo de transporte
+  6000-310-000	6000-310-000	Mantenimiento a equipo de computo
+  6000-311-000	6000-311-000	Depreciación de equipo de computo
+  6000-312-000	6000-312-000	Mantenimiento a equipo de oficina
+  6000-313-000	6000-313-000	Depreciación de equipo de ofiicna
+  6000-314-000	6000-314-000	Mantenimiento a otros activos fijos
+  6000-315-000	6000-315-000	Depreciacion de otros activos fijos
+  6000-500-000	6000-500-000	Renta de inmuebles
+  6000-501-000	6000-501-000	Renta de equipo menor
+  6000-502-000	6000-502-000	Renta de maquinaria
+  6000-503-000	6000-503-000	Servicios prestados por PF Indep
+  6000-504-000	6000-504-000	Servicios prestados por personas morales
+  6000-505-000	6000-505-000	Cuotas y suscripciones
+  6000-506-000	6000-506-000	Donativos
+  6000-507-000	6000-507-000	Predial
+  6000-508-000	6000-508-000	OTROS DERECHOS POR USO DE SERVICIOS PÚBL
+    6000-508-001	6000-508-001	Derechos de agua potable/alcantarillado
+
+  6000-509-000	6000-509-000	Paqueteria y envios
+  6000-510-000	6000-510-000	Telecomunicaciones
+  6000-511-000	6000-511-000	Energia electrica
+  6000-512-000	6000-512-000	Vigilancia y monitoreo
+  6000-513-000	6000-513-000	Combustibles y lubricantes
+  6000-514-000	6000-514-000	Publicacion y difusión
+  6000-515-000	6000-515-000	Recolección de basura y desechos
+  6000-516-000	6000-516-000	Equipo de seguridad y prev de accidentes
+  6000-517-000	6000-517-000	Papeleria y articulos de escritorio
+  6000-518-000	6000-518-000	Uniformes
+  6000-519-000	6000-519-000	Recargos fiscales
+  6000-520-000	6000-520-000	Articulos limpieza
+  6000-521-000	6000-521-000	Fletes relac con area administrativa
+  6000-522-000	6000-522-000	Comisiones mercantiles
+  6000-523-000	6000-523-000	Actividad Integradora con Personal
+  6000-524-000	6000-524-000	Comision Bancaria
+  6000-900-000	6000-900-000	ARTÍCULOS PARA ATENCIÓN A PÚBLICO GRAL
+  6000-900-001	6000-900-001	Obsequios atención publico general
+    6000-900-002	6000-900-002	Otros gastos para atención publico gral
+
+  6000-990-000	6000-990-000	Depr inmed activos x polit contable adm
+  6000-991-000	6000-991-000	Gastos/compras por identif/prorratear
+
+6300-000-000	6300-000-000	GASTOS DE VENTA
+  6300-001-000	6300-001-000	Sueldos y Salarios
+
+  6300-002-000	6300-002-000	HORAS EXTRAS
+    6300-002-001	6300-002-001	Horas extras dobles
+    6300-002-002	6300-002-002	Horas extras triples
+
+  6300-003-000	6300-003-000	COMISIONES
+    6300-003-001	6300-003-001	Comisiones a empleados
+    6300-003-002	6300-003-002	Comisiones a terceros
+    6300-003-003	6300-003-003	Comision Bancaria
+
+  6300-004-000	6300-004-000	BONOS
+    6300-004-001	6300-004-001	Bono XXX
+    6300-004-002	6300-004-002	Bono XXX
+  
+  6300-005-000	6300-005-000	Aguinaldo
+  6300-006-000	6300-006-000	Vacaciones
+  6300-007-000	6300-007-000	Prima vacacional
+  6300-008-000	6300-008-000	Prima de antigüedad
+  6300-009-000	6300-009-000	Prima dominical
+  6300-010-000	6300-010-000	PREVISIÓN SOCIAL
+    6300-010-001	6300-010-001	Previsión Social XXXX
+    6300-010-002	6300-010-002	Previsión Social XXXX
+    6300-010-003	6300-010-003	Otras prestaciones
+
+  6300-011-000	6300-011-000	PTU
+  6300-012-000	6300-012-000	CAPACITACIÓN
+    6300-012-001	6300-012-001	Cursos
+    6300-012-002	6300-012-002	Becas
+    6300-012-003	6300-012-003	Libros, manuales e instructivos
+
+  6300-013-000	6300-013-000	Ayuda de comedor
+  6300-014-000	6300-014-000	Vales de despensa
+  6300-015-000	6300-015-000	Fondo de ahorro
+  6300-016-000	6300-016-000	Indemnización
+  6300-017-000	6300-017-000	Cuotas patronales SS
+  6300-018-000	6300-018-000	Cuotas patronales RCV
+  6300-019-000	6300-019-000	Cuotas patronales INFONAVIT
+  6300-020-000	6300-020-000	Impuesto Sobre Nominas (Estatales)
+  6300-021-000	6300-021-000	Renta de vehiculos y Movilidad privada
+  6300-022-000	6300-022-000	Movilidad pública y privada
+  6300-023-000	6300-023-000	Hospedaje
+  6300-024-000	6300-024-000	Boletos de avión
+  6300-025-000	6300-025-000	Alimentacion foranea (viaticos)
+  6300-026-000	6300-026-000	Peajes
+  6300-027-000	6300-027-000	Estacionamientos
+  6300-300-000	6300-300-000	Amortizacion de seguros
+  6300-301-000	6300-301-000	Amortizacion de fianzas
+  6300-302-000	6300-302-000	Amortizacion de Software
+  6300-303-000	6300-303-000	Amortización de preoperativos
+  6300-304-000	6300-304-000	Amortización de marcas
+  6300-305-000	6300-305-000	Amortización de patentes
+  6300-306-000	6300-306-000	Mantenimiento a edificios
+  6300-307-000	6300-307-000	Depreciación de edificios
+  6300-308-000	6300-308-000	Mantenimiento a equipo de transporte
+  6300-309-000	6300-309-000	Depreciación de equipo de transporte
+  6300-310-000	6300-310-000	Mantenimiento a equipo de computo
+  6300-311-000	6300-311-000	Depreciación de equipo de computo
+  6300-312-000	6300-312-000	Mantenimiento a equipo de oficina
+  6300-313-000	6300-313-000	Depreciación de equipo de ofiicna
+  6300-314-000	6300-314-000	Mantenimiento a otros activos fijos
+  6300-315-000	6300-315-000	Depreciacion de otros activos fijos
+  6300-500-000	6300-500-000	Renta de inmuebles
+  6300-501-000	6300-501-000	Renta de equipo menor
+  6300-502-000	6300-502-000	Renta de maquinaria
+  6300-503-000	6300-503-000	Servicios prestados por PF independ
+  6300-504-000	6300-504-000	Servicios prestados por personas morales
+  6300-505-000	6300-505-000	Cuotas y suscripciones
+  6300-506-000	6300-506-000	Donativos
+  6300-507-000	6300-507-000	Predial
+
+  6300-508-000	6300-508-000	OTROS DERECHOS POR USO DE SERVICIOS PÚBL
+    6300-508-001	6300-508-001	Derechos de agua potable/alcantarillado
+
+  6300-509-000	6300-509-000	Paqueteria y envios
+  6300-510-000	6300-510-000	Telecomunicaciones
+  6300-511-000	6300-511-000	Energia electrica
+  6300-512-000	6300-512-000	Vigilancia y monitoreo
+  6300-513-000	6300-513-000	Combustibles y lubricantes
+  6300-514-000	6300-514-000	Publicacion y difusión
+  6300-515-000	6300-515-000	Recolección de basura y desechos
+  6300-516-000	6300-516-000	Equipo de seguridad y prev de accidentes
+  6300-517-000	6300-517-000	Papeleria y articulos de escritorio
+  6300-518-000	6300-518-000	Uniformes
+  6300-519-000	6300-519-000	Recargos fiscales
+  6300-520-000	6300-520-000	Articulos limpieza
+  6300-521-000	6300-521-000	Fletes relac con area ventas
+  6300-522-000	6300-522-000	Comisiones mercantiles
+
+  6300-900-000	6300-900-000	ARTÍCULOS PARA ATENCIÓN A PÚBLICO GRAL
+    6300-900-001	6300-900-001	Obsequios atención publico general
+    6300-900-002	6300-900-002	Otros gastos para atención publico gral
+
+  6300-990-000	6300-990-000	Depr inmed activos x polit contable vta
+  6300-991-000	6300-991-000	Gastos/compras x identificar/prorratear
+
+6500-000-000	6500-000-000	GASTOS DE INVESTIGACIÓN
+  6500-001-000	6500-001-000	Sueldos y Salarios
+  6500-002-000	6500-002-000	HORAS EXTRAS
+    6500-002-001	6500-002-001	Horas extras dobles
+    6500-002-002	6500-002-002	Horas extras triples
+
+  6500-003-000	6500-003-000	COMISIONES
+    6500-003-001	6500-003-001	Comisiones a empleados
+    6500-003-002	6500-003-002	Comisiones a terceros
+    6500-003-003	6500-003-003	Comision Bancaria
+
+  6500-004-000	6500-004-000	BONOS
+    6500-004-001	6500-004-001	Bono XXX
+    6500-004-002	6500-004-002	Bono XXX
+
+  6500-005-000	6500-005-000	Aguinaldo
+  6500-006-000	6500-006-000	Vacaciones
+  6500-007-000	6500-007-000	Prima vacacional
+  6500-008-000	6500-008-000	Prima de antigüedad
+  6500-009-000	6500-009-000	Prima dominical
+
+  6500-010-000	6500-010-000	PREVISIÓN SOCIAL
+    6500-010-001	6500-010-001	Previsión Social XXXX
+    6500-010-002	6500-010-002	Previsión Social XXXX
+
+  6500-011-000	6500-011-000	Otras prestaciones
+  6500-012-000	6500-012-000	PTU
+  6500-013-000	6500-013-000	CAPACITACIÓN
+    6500-013-001	6500-013-001	Cursos
+    6500-013-002	6500-013-002	Becas
+    6500-013-003	6500-013-003	Libros, manuales e instructivos
+
+  6500-014-000	6500-014-000	Ayuda de comedor
+  6500-015-000	6500-015-000	Vales de despensa
+  6500-016-000	6500-016-000	Fondo de ahorro
+  6500-017-000	6500-017-000	Indemnización
+  6500-018-000	6500-018-000	Cuotas patronales SS
+  6500-019-000	6500-019-000	Cuotas patronales RCV
+  6500-020-000	6500-020-000	Cuotas patronales INFONAVIT
+  6500-021-000	6500-021-000	Impuesto Sobre Nominas (Estatales)
+  6500-022-000	6500-022-000	Renta de vehiculos y Movilidad privada
+  6500-023-000	6500-023-000	Movilidad pública y privada
+  6500-024-000	6500-024-000	Hospedaje
+  6500-025-000	6500-025-000	Boletos de avión
+  6500-026-000	6500-026-000	Alimentacion foranea (viaticos)
+  6500-027-000	6500-027-000	Peajes
+  6500-028-000	6500-028-000	Estacionamientos
+  6500-300-000	6500-300-000	Amortizacion de seguros
+  6500-301-000	6500-301-000	Amortizacion de fianzas
+  6500-302-000	6500-302-000	Amortizacion de Software
+  6500-303-000	6500-303-000	Amortización de preoperativos
+  6500-304-000	6500-304-000	Amortización de marcas
+  6500-305-000	6500-305-000	Amortización de patentes
+  6500-306-000	6500-306-000	Mantenimiento a edificios
+  6500-307-000	6500-307-000	Depreciación de edificios
+  6500-308-000	6500-308-000	Mantenimiento a equipo de transporte
+  6500-309-000	6500-309-000	Depreciación de equipo de transporte
+  6500-310-000	6500-310-000	Mantenimiento a equipo de computo
+  6500-311-000	6500-311-000	Depreciación de equipo de computo
+  6500-312-000	6500-312-000	Mantenimiento a equipo de oficina
+  6500-313-000	6500-313-000	Depreciación de equipo de ofiicna
+  6500-314-000	6500-314-000	Mantenimiento a otros activos fijos
+  6500-315-000	6500-315-000	Depreciacion de otros activos fijos
+  6500-500-000	6500-500-000	Renta de inmuebles
+  6500-501-000	6500-501-000	Renta de equipo menor
+  6500-502-000	6500-502-000	Renta de maquinaria
+  6500-503-000	6500-503-000	Servicios prestados por PF indep
+  6500-504-000	6500-504-000	Servicios prestados por personas morales
+  6500-505-000	6500-505-000	Cuotas y suscripciones
+  6500-506-000	6500-506-000	Donativos
+  6500-507-000	6500-507-000	Predial
+  6500-508-000	6500-508-000	OTROS DERECHOS POR USO DE SERVICIOS PÚBL
+  6500-508-001	6500-508-001	Derechos de agua potable/alcantarillado
+  6500-509-000	6500-509-000	Paqueteria y envios
+  6500-510-000	6500-510-000	Telecomunicaciones
+  6500-511-000	6500-511-000	Energia electrica
+  6500-512-000	6500-512-000	Vigilancia y monitoreo
+  6500-513-000	6500-513-000	Combustibles y lubricantes
+  6500-514-000	6500-514-000	Publicacion y difusión
+  6500-515-000	6500-515-000	Recolección de basura y desechos
+  6500-516-000	6500-516-000	Equipo de seguridad y prev de accidentes
+  6500-517-000	6500-517-000	Papeleria y articulos de escritorio
+  6500-518-000	6500-518-000	Uniformes
+  6500-519-000	6500-519-000	Recargos fiscales
+  6500-520-000	6500-520-000	Articulos limpieza
+  6500-521-000	6500-521-000	Fletes relacionados con investigacion
+  6500-522-000	6500-522-000	Comisiones mercantiles
+
+  6500-900-000	6500-900-000	ARTÍCULOS PARA ATENCIÓN A PÚBLICO GRAL
+    6500-900-001	6500-900-001	Obsequios atención publico general
+    6500-900-002	6500-900-002	Otros gastos para atención publico gral
+
+  6500-990-000	6500-990-000	Depr inmed activos x polit contable inve
+    6500-991-000	6500-991-000	Gastos/compras x identificar/prorratear
+
+7000-000-000	7000-000-000	RESULTADO INTEGRAL DE FINANCIAMIENTO
+  7000-001-000	7000-001-000	OTROS INGRESOS
+    7000-001-001	7000-001-001	Ingresos por Intereses
+    7000-001-002	7000-001-002	Ganancia cambiaria
+    7000-001-003	7000-001-003	Ganancia en cambio razonable de activos
+    7000-001-004	7000-001-004	Ganancia en cambio razonable de pasivos
+    7000-001-005	7000-001-005	Gan x val a val raz de act fin (val cto)
+    7000-001-006	7000-001-006	Ganancia por resultado por posición mon
+    7000-001-007	7000-001-007	Otros ingresos por venta de activos
+
+  7000-005-000	7000-005-000	OTROS GASTOS
+    7000-005-001	7000-005-001	Gasto por intereses
+    7000-005-002	7000-005-002	Perdida cambiaria
+    7000-005-003	7000-005-003	Perdida en cambio razonable de activos
+    7000-005-004	7000-005-004	Perdida en cambio razonable de pasivos
+    7000-005-005	7000-005-005	Perd x val a valor raz act fin (val cto)
+    7000-005-006	7000-005-006	Perdida por resultado por posición mon
+    7000-005-007	7000-005-007	Otros gastos por venta de activos
+
+8000-000-000	8000-000-000	IMPUESTOS Y REPARTO SOBRE UTILIDADES
+  8000-001-000	8000-001-000	Impuesto Sobre la Renta (ISR)
+  8000-002-000	8000-002-000	Part de los Trab Sobre las Util (PTU)
+
+9000-000-000	9000-000-000	CUENTAS DE ORDEN
+  9000-100-000	9000-100-000	CUENTAS DE ORDEN NATURALEZA DEUDORA
+    9000-100-001	9000-100-001	Orden Deudora ##
+    9000-100-002	9000-100-002	UFIN
+    9000-100-003	9000-100-003	CUFIN
+    9000-100-004	9000-100-004	CUFIN de ejercicios anteriores
+    9000-100-005	9000-100-005	CUFINRE
+    9000-100-006	9000-100-006	CUFINRE de ejercicios anteriores
+    9000-100-007	9000-100-007	CUCA
+    9000-100-008	9000-100-008	CUCA de ejercicios anteriores
+    9000-100-009	9000-100-009	Ajuste anual por inflación acumulable
+    9000-100-010	9000-100-010	Ajuste anual por inflación deducible
+    9000-100-011	9000-100-011	Deducción de inversión
+    9000-100-012	9000-100-012	Util o pérdi fisc en venta y/o baj de ac
+    9000-100-013	9000-100-013	Util o pérd fisc en vta acc o part soc
+    9000-100-014	9000-100-014	Pérd fisc pendientes amort actdas ejer a
+    9000-100-015	9000-100-015	Mercancías recibidas en consignación
+    9000-100-016	9000-100-016	Créd fisc de IVA x import de merc
+    9000-100-017	9000-100-017	Créd fisc de IEPS x import de merc
+    9000-100-018	9000-100-018	Créd fisc de IVA x import de activo fijo
+    9000-100-019	9000-100-019	Créd fisc de IEPS x import de activo fij
+    9000-100-020	9000-100-020	Ventas cobradas (D)
+    9000-100-021	9000-100-021	Gastos no deducible (D)
+    9000-100-022	9000-100-022	Deducciones no autorizadas (D)
+
+  9000-600-000	9000-600-000	CUENTAS DE ORDEN NATURALEZA ACREEDORA
+    9000-600-001	9000-600-001	Orden Acreedora ##
+    9000-600-002	9000-600-002	Contra cuenta UFIN
+    9000-600-003	9000-600-003	Contra cuenta CUFIN
+    9000-600-004	9000-600-004	Contra cuenta CUFIN de ejercicios anteri
+    9000-600-005	9000-600-005	Contra cuenta CUFINRE
+    9000-600-006	9000-600-006	Contra cuenta CUFINRE de ejercicios ante
+    9000-600-007	9000-600-007	Contra cuenta CUCA
+    9000-600-008	9000-600-008	Contra cuenta CUCA de ejercicios anterio
+    9000-600-009	9000-600-009	Acumulación del ajuste anual inflacionar
+    9000-600-010	9000-600-010	Deducción del ajuste anual inflacionario
+    9000-600-011	9000-600-011	Contra cuenta deducción de inversiones
+    9000-600-012	9000-600-012	Cont cta util o pda fsc vent baj d actfi
+    9000-600-013	9000-600-013	Ctra cta uti perd fisc vent acnes o part
+    9000-600-014	9000-600-014	Act de pérd fisc pend amort de ejer  ant
+    9000-600-015	9000-600-015	Consignación de mercancías recibidas
+    9000-600-016	9000-600-016	Import de merc con apli de créd fisc IVA
+    9000-600-017	9000-600-017	Import d merc con apli de créd fisc IEPS
+    9000-600-018	9000-600-018	Imp d act fij con apl de créd fisc d IVA
+    9000-600-019	9000-600-019	Imp d act fij con ap de créd fisc d IEPS
+    9000-600-020	9000-600-020	Contra cta Ventas cobradas (A)
+    9000-600-021	9000-600-021	Contra cta Gastos no deducibles (A)
+    9000-600-022	9000-600-022	Contra cta Gast deducci o autordas (A)

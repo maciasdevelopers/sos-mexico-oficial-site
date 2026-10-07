@@ -17,7 +17,7 @@
   </p-tablist>
   <p-tabpanels>
     <p-tabpanel value="0">
-      <p-table [value]="usuarios_catalogo" showGridlines [resizableColumns]="true" columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+      <p-table [value]="usuarios_cat_general" showGridlines [resizableColumns]="true" columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
         <ng-template #header>
           <tr>
             <th class="ultimo"></th>
@@ -73,7 +73,7 @@
       </p-table>
     </p-tabpanel>
     <p-tabpanel value="1">
-      <p-table [value]="usuarios_activos" showGridlines [resizableColumns]="true" columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+      <p-table [value]="usuarios_cat_activos" showGridlines [resizableColumns]="true" columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
         <ng-template #header>
           <tr>
             <th class="ultimo"></th>
@@ -129,46 +129,29 @@
       </p-table>
     </p-tabpanel>
     <p-tabpanel value="2">
-      <p-table [value]="usuarios_elimiados" showGridlines [resizableColumns]="true" columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+      <p-table [value]="usuarios_cat_eliminados" showGridlines [resizableColumns]="true" columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
         <ng-template #header>
           <tr>
-            <th class="ultimo"></th>
             <th>folio</th>
             <th>Alias</th>
+            <th class="ultimo"></th>
             <th class="ultimo"></th>
           </tr>
         </ng-template>
         <ng-template #body let-user let-editing="editing">
           <tr>
-            <td class="ultimo">
-              @if (user.user_deleted) {
-                <a class="btn bg-gray-all rounded-3">
-                  <i class="fa-solid fa-info"></i>
-                </a>
-              } @else {
-                <a class="btn bg-blue-600" (click)="desgloseUsuario(user)">
-                  <i class="fa-solid fa-info"></i>
-                </a>
-              }
-            </td>
             <td>{{user.usuario_folio}}</td>
             <td>{{user.usuario_alias}}</td>
             <td class="ultimo">
-              @if (user.user_deleted) {
-                <a class="btn btn_extend bg-gray-all rounded-3">
-                  <i class="fa-solid fa-eraser"></i>&nbsp;Usuario eliminado
-                </a>
-              } @else {
-                @if (!user.usuario_has_pass) {
-                  <a class="btn btn_extend text-bg-success rounded-3" (click)="generaCodigosAccessAndPass(user);">
-                    <i class="fa-solid fa-pen-to-square"></i>&nbsp;Generar credenciales
-                  </a>
-                } @else {
-                  <a class="btn btn_extend text-bg-danger rounded-3" (click)="revocarCodigosAccessAndPass(user);">
-                    <i class="fa-solid fa-eraser"></i>&nbsp;Revocar credenciales
-                  </a>
-                }
-              }
+              <a class="btn btn_extend text-bg-success rounded-3"
+                (click)="restauraUsuario(user);">
+                <i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-danger rounded-3"> <!--(click)="rematarUsuario(user);"-->
+                <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+              </a>
             </td>
           </tr>
         </ng-template>
