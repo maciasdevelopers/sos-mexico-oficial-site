@@ -92,6 +92,10 @@ export class AcreedoresListaComponent implements OnInit{
   public rfcGenericoPF:string = "xaxx010101000";
   public rfcGenericoPM:string = "xax010101000";
   public rfcGenericoExt:string = "xexx010101000";
+  public user_vinc_bool:boolean = false;
+  public user_vinc_folio:string = "";
+  public user_vinc_email:string = "";
+
   @ViewChild('acrGralList') table_acr!: Table;
 
   constructor(
@@ -368,7 +372,7 @@ export class AcreedoresListaComponent implements OnInit{
             //this.formAcreedor.get('nombre_comercial')?.setValue(row.nombre_comercial);
             this.acreeModelo.nombre_comercial = row.nombre_comercial;
             //this.formAcreedor.get('correo_electronico')?.setValue(row.email);
-            this.acreeModelo.correo_electronico = row.email;
+            this.acreeModelo.correo_electronico = row.correo_electronico;
             //this.formAcreedor.get('habilita_reembolsos')?.setValue(row.habilita_reembolsos);
             this.acreeModelo.habilita_reembolsos = row.habilita_reembolsos;
             //this.formAcreedor.get('habilita_reembolsos')?.setValue(row.habilita_reembolsos);
@@ -380,6 +384,10 @@ export class AcreedoresListaComponent implements OnInit{
             this.acreeModelo.trabajador_vinculado = row.trabajador_vinculado;
             this.acreeModelo.proveedor_vinculado = row.proveedor_vinculado;
             this.acreeModelo.deudor_vinculado = row.deudor_vinculado;
+            this.acreeModelo.usuario_vinculado = row.usuario_vinculado_token;
+
+            this.user_vinc_bool = row.usuario_vinculado_token ? true : false;
+            this.user_vinc_email = row.usuario_vinculado_token ? row.usuario_vinculado_correo : '';
           });
           this.acreedor_desglose_view = true;
           if (this.listaRelationsNombres.length === 0) this.listando_personal();
@@ -430,6 +438,10 @@ export class AcreedoresListaComponent implements OnInit{
     return this.acreeModelo.tipoAcree === 'extranjero';
   }
 
+  keyPressNumerico(objetoKeyPress:KeyboardEvent){
+    this.validator.key_press_numbers_clave_sat(objetoKeyPress);
+  }
+
   limitarLongitudRfc(event: any, max: number): void {
     const input = event.target;
     if (input.value.length > max) {
@@ -437,61 +449,113 @@ export class AcreedoresListaComponent implements OnInit{
     }
   }
 
-  validaAcreeRfc(event:any,token_cat_acreedores:string){
-    const acreD = this.acreeDetalleData.find((acr:any) => acr.token_cat_acreedores === token_cat_acreedores);
+  validaAcreeRfc(event:any,acreD:any){
     this.acreeModelo.rfc = event.value;
     const v_rfc_fis = this.acreeModelo.subtipoAcree === 'acreeFisica' && this.validator.filtroRfcPersFisica(event.value);
     const v_rfc_mor = this.acreeModelo.subtipoAcree === 'acreeMoral' && this.validator.filtroRfcPersMoral(event.value);
-    const validacion = event.value != '' && (v_rfc_fis || v_rfc_mor) && typeof acreD !== 'undefined' && this.acreeModelo.rfc != acreD.rfc_acr;
+    const validacion = event.value != '' && (v_rfc_fis || v_rfc_mor) && this.acreeModelo.rfc != acreD.rfc_acr;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupverif_TaxIdAcree(event:any,token_cat_acreedores:string){
-    const acreD = this.acreeDetalleData.find((acr:any) => acr.token_cat_acreedores === token_cat_acreedores);
+  keyupverif_TaxIdAcree(event:any,acreD:any){
     this.acreeModelo.taxID = event.value;
-    const validacion = event.value != "" && event.value.length >= 9 && event.value.length <= 40 && this.validator.strFilEmp(event.value) && typeof acreD !== 'undefined' && this.acreeModelo.taxID != acreD.tax_id_acr;
+    const validacion = event.value != "" && event.value.length >= 9 && event.value.length <= 40 && this.validator.strFilEmp(event.value) && this.acreeModelo.taxID != acreD.tax_id_acr;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupNombreAcree(event:any,token_cat_acreedores:string){
-    const acreD = this.acreeDetalleData.find((acr:any) => acr.token_cat_acreedores === token_cat_acreedores);
+  keyupNombreAcree(event:any,acreD:any){
     this.acreeModelo.nombre = event.value;
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length > 4 && typeof acreD !== 'undefined' && this.acreeModelo.nombre != acreD.nombre;
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length > 4 && this.acreeModelo.nombre != acreD.nombre;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupNombreComercialAcree(event:any,token_cat_acreedores:string){
-    const acreD = this.acreeDetalleData.find((acr:any) => acr.token_cat_acreedores === token_cat_acreedores);
+  keyupNombreComercialAcree(event:any,acreD:any){
     this.acreeModelo.nombre_comercial = event.value;
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length > 4 && typeof acreD !== 'undefined' && this.acreeModelo.nombre_comercial != acreD.nombre_comercial;
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length > 4 && this.acreeModelo.nombre_comercial != acreD.nombre_comercial;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupMailAcree(event:any,token_cat_acreedores:string){
-    const acreD = this.acreeDetalleData.find((acr:any) => acr.token_cat_acreedores === token_cat_acreedores);
+  keyupMailAcree(event:any,acreD:any){
     this.acreeModelo.correo_electronico = event.value;
-    const validacion = event.value != "" && this.validator.filtroCorreo(event.value) && typeof acreD !== 'undefined' && this.acreeModelo.correo_electronico != acreD.correo_electronico;
+    const validacion = event.value != "" && this.validator.filtroCorreo(event.value) && this.acreeModelo.correo_electronico != acreD.correo_electronico;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupCuentaContableAcree(event:any,token_cat_acreedores:string){
-    const acreD = this.acreeDetalleData.find((acr:any) => acr.token_cat_acreedores === token_cat_acreedores);
+  keyupCuentaContableAcree(event:any,acreD:any){
     this.acreeModelo.cuenta_contable = event.value;
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length > 4 && typeof acreD !== 'undefined' && this.acreeModelo.cuenta_contable != acreD.cuenta_contable;
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length > 4 && this.acreeModelo.cuenta_contable != acreD.cuenta_contable;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  selectHabilitaReembolsos(event:any,token_cat_acreedores:string){
-    const acreD = this.acreeDetalleData.find((acr:any) => acr.token_cat_acreedores === token_cat_acreedores);
+  keyupFolioUserVincAcree(event:any){
+    const validacion = event.value != "" && this.validator.filtroNum(event.value) && event.value.length == 9;
+    this.user_vinc_folio = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  buscarUsuarioByfolio(acreD:any):void{
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: "warning",
+      confirmButtonColor: "#388E3C",
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: "#D32F2F",
+      customClass: {
+        popup: 'my-swal-zindex'
+      }
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.acreedServ.buscarUsuarioByFolio(this.user_vinc_folio).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              Swal.fire({
+                position:"center",
+                icon: "success",
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000,
+                customClass: {
+                  popup: 'my-swal-zindex'
+                }
+              });
+              this.acreeModelo.usuario_vinculado = response.user_found_token;
+              this.user_vinc_email = response.user_found_email;
+              this.user_vinc_bool = true;
+            }
+            if (response.status == "error") {
+              this.user_vinc_bool = false;
+              Swal.fire({
+                position:"top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000,
+                customClass: {
+                  popup: 'my-swal-zindex'
+                }
+              })
+            }
+          },
+          error => {
+            //console.log(error);
+          }
+        );
+      }
+    });
+  }
+
+  selectHabilitaReembolsos(event:any,acreD:any){
     this.acreeModelo.habilita_reembolsos = event.checked ? true : false;
   }
 
-  changeRegimenFiscal(opcion:any,token_cat_acreedores:string){
-    const acreD = this.acreeDetalleData.find((acr:any) => acr.token_cat_acreedores === token_cat_acreedores);
+  changeRegimenFiscal(opcion:any,acreD:any){
     var selectedFiscalRegimen = document.getElementById("selectedFiscalRegimen");
     const regfis = this.AllRegFisArray.find((row:any) => row.token_regimen_fiscal === opcion.token_regimen_fiscal);
     this.acreeModelo.regimen_fiscal = regfis.token_regimen_fiscal;
-    const validacion = opcion.token_regimen_fiscal != '' && typeof regfis !== 'undefined' && typeof acreD !== 'undefined' && this.acreeModelo.regimen_fiscal != acreD.regimen_fiscal_token;
+    const validacion = opcion.token_regimen_fiscal != '' && typeof regfis !== 'undefined' && this.acreeModelo.regimen_fiscal != acreD.regimen_fiscal_token;
     validacion ? this.validator.correctoInputRow(selectedFiscalRegimen) : this.validator.errorInputRow(selectedFiscalRegimen);
   }
 
@@ -499,12 +563,11 @@ export class AcreedoresListaComponent implements OnInit{
     event.checked ? $("#decideinfoDetWorker").removeClass("noneView") : $("#decideinfoDetWorker").addClass("noneView");
   }
 
-  vincula_select_trabajador(people_relacionado_token:any,token_cat_acreedores:string){
-    const acreD = this.acreeDetalleData.find((acr:any) => acr.token_cat_acreedores === token_cat_acreedores);
+  vincula_select_trabajador(people_relacionado_token:any,acreD:any){
     const names = this.listaRelationsNombres.find((row:any) => row.people_relacionado_token === people_relacionado_token);
     const trab = this.listaRelationsTrab.find((row:any) => row.people_relacionado_token === people_relacionado_token);
     this.acreeModelo.trabajador_vinculado = names.people_relacionado_token;
-    const validacion = typeof names !== 'undefined' && typeof trab !== 'undefined' && typeof acreD !== 'undefined' && this.acreeModelo.trabajador_vinculado != acreD.trabajador_vinculado;
+    const validacion = typeof names !== 'undefined' && typeof trab !== 'undefined' && this.acreeModelo.trabajador_vinculado != acreD.trabajador_vinculado;
     if (validacion) {
       this.listaRelationsTrab.forEach((trab:any) => {
         trab.selected = trab.people_relacionado_token === people_relacionado_token ? true : false;
@@ -516,12 +579,11 @@ export class AcreedoresListaComponent implements OnInit{
     event.checked ? $("#decideinfoDetProv").removeClass("noneView") : $("#decideinfoDetProv").addClass("noneView");
   }
 
-  vincula_select_proveedor(people_relacionado_token:any,token_cat_acreedores:string){
-    const acreD = this.acreeDetalleData.find((acr:any) => acr.token_cat_acreedores === token_cat_acreedores);
+  vincula_select_proveedor(people_relacionado_token:any,acreD:any){
     const names = this.listaRelationsNombres.find((row:any) => row.people_relacionado_token === people_relacionado_token);
     const trab = this.listaRelationsProv.find((row:any) => row.people_relacionado_token === people_relacionado_token);
     this.acreeModelo.proveedor_vinculado = names.people_relacionado_token;
-    const validacion = typeof names !== 'undefined' && typeof trab !== 'undefined' && typeof acreD !== 'undefined' && this.acreeModelo.proveedor_vinculado != acreD.proveedor_vinculado;
+    const validacion = typeof names !== 'undefined' && typeof trab !== 'undefined' && this.acreeModelo.proveedor_vinculado != acreD.proveedor_vinculado;
     if (validacion) {
       this.listaRelationsProv.forEach((trab:any) => {
         trab.selected = trab.people_relacionado_token === people_relacionado_token ? true : false;
@@ -533,12 +595,11 @@ export class AcreedoresListaComponent implements OnInit{
     event.checked ? $("#decideinfoDetDeu").removeClass("noneView") : $("#decideinfoDetDeu").addClass("noneView");
   }
 
-  vincula_select_deudor(people_relacionado_token:any,token_cat_acreedores:string){
-    const acreD = this.acreeDetalleData.find((acr:any) => acr.token_cat_acreedores === token_cat_acreedores);
+  vincula_select_deudor(people_relacionado_token:any,acreD:any){
     const names = this.listaRelationsNombres.find((row:any) => row.people_relacionado_token === people_relacionado_token);
     const trab = this.listaRelationsDeu.find((row:any) => row.people_relacionado_token === people_relacionado_token);
     this.acreeModelo.deudor_vinculado = names.people_relacionado_token;
-    const validacion = typeof names !== 'undefined' && typeof trab !== 'undefined' && typeof acreD !== 'undefined' && this.acreeModelo.deudor_vinculado != acreD.deudor_vinculado;
+    const validacion = typeof names !== 'undefined' && typeof trab !== 'undefined' && this.acreeModelo.deudor_vinculado != acreD.deudor_vinculado;
     if (validacion) {
       this.listaRelationsDeu.forEach((trab:any) => {
         trab.selected = trab.people_relacionado_token === people_relacionado_token ? true : false;
@@ -546,8 +607,7 @@ export class AcreedoresListaComponent implements OnInit{
     } 
   }
 
-  validaAcreedorRegistro(token_cat_acreedores:any):Boolean{
-    const acre_row = this.acreeDetalleData.find((row:any) => row.token_cat_acreedores === token_cat_acreedores);
+  validaAcreedorRegistro(acre_row:any):Boolean{
     const tipoAcree = this.acreeModelo.tipoAcree;
     const subtipoAcree = this.acreeModelo.subtipoAcree;
     const rfc = this.acreeModelo.rfc;
@@ -561,6 +621,7 @@ export class AcreedoresListaComponent implements OnInit{
     const trabajador_vinculado = this.acreeModelo.trabajador_vinculado;
     const proveedor_vinculado = this.acreeModelo.proveedor_vinculado;
     const deudor_vinculado = this.acreeModelo.deudor_vinculado;
+    const usuario_vinculado = this.acreeModelo.usuario_vinculado;
 
     const valida_tipoAcree = tipoAcree != "" && tipoAcree != acre_row.tipo;
     const valida_subtipoAcree = subtipoAcree != "" && subtipoAcree != acre_row.subtipo;
@@ -575,11 +636,12 @@ export class AcreedoresListaComponent implements OnInit{
     const valida_vinc_trabajador = trabajador_vinculado != "" && trabajador_vinculado != acre_row.trabajador_vinculado;
     const valida_vinc_proveedor = proveedor_vinculado != "" && proveedor_vinculado != acre_row.proveedor_vinculado;
     const valida_vinc_deudor = deudor_vinculado != "" && deudor_vinculado != acre_row.deudor_vinculado;
+    const valida_vinc_usuario = usuario_vinculado != "" && usuario_vinculado != acre_row.usuario_vinculado_token;
     return valida_tipoAcree || valida_subtipoAcree || valida_rfc || valida_taxID || valida_nombre || valida_nombre_comercial || valida_correo_electronico || valida_cuenta_contable || valida_habilita_reembolsos || 
-    valida_regimen_fiscal || valida_vinc_trabajador || valida_vinc_proveedor || valida_vinc_deudor;
+    valida_regimen_fiscal || valida_vinc_trabajador || valida_vinc_proveedor || valida_vinc_deudor || valida_vinc_usuario;
   }
 
-  actualizarAcreedor(token_cat_acreedores:any){
+  actualizarAcreedor(acreD:any ){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
@@ -593,7 +655,7 @@ export class AcreedoresListaComponent implements OnInit{
       }
     }).then((result) => {
       if (result.isConfirmed) {
-        this.acreedServ.actualizaAcreedor(token_cat_acreedores,this.acreeModelo).subscribe(
+        this.acreedServ.actualizaAcreedor(acreD.token_cat_acreedores,this.acreeModelo).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
@@ -610,7 +672,7 @@ export class AcreedoresListaComponent implements OnInit{
               this.lista_acreedores();
               this.lista_acreedores_mx();
               this.lista_acreedores_ext();
-              this.infoAcreeDetalle(token_cat_acreedores);
+              this.infoAcreeDetalle(acreD.token_cat_acreedores);
             }
             if (response.status == "error") {
               Swal.fire({

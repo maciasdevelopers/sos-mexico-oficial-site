@@ -400,7 +400,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
     })
   }
 
-  cargaXmlCompra(e: any, objeto: any): void {
+  cargaXmlUpdtCompra(e: any, objeto: any): void {
     const doc_xml = objeto.files[0];
     console.log(doc_xml.type);
     const validacion_xml = doc_xml.size <= 2000000 && doc_xml.type == 'text/xml'; 
@@ -817,7 +817,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
   }
 
   //Factura CFDI (PDF)
-  escanPdfCompra(e: any, objeto: any): void {
+  escanPdfUpdtCompra(e: any, objeto: any): void {
     const doc_pdf = objeto.files[0];
     const validacion_pdf = doc_pdf.size <= 2000000 && (doc_pdf.type == 'application/pdf');
     this.imagenEvidenciaPdf = validacion_pdf ? doc_pdf : null;

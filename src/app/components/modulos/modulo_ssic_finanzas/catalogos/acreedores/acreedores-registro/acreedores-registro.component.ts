@@ -67,8 +67,6 @@ export class AcreedoresRegistroComponent implements OnInit{
   public user_vinc_folio:string = "";
   public user_vinc_email:string = "";
 
-  private access_code_real:string = "";
-  private password_real:string = "";
   @ViewChild('formRegAcreedores') formRegAcreedores!: NgForm;
 
   constructor(
@@ -371,39 +369,6 @@ export class AcreedoresRegistroComponent implements OnInit{
     this.validator.limpiaInputRow(document.getElementById("verifNameComercialAcreedor")); 
     this.validator.limpiaInputRow(document.getElementById("verifNameEmailAcreedor")); 
     this.validator.limpiaInputRow(document.getElementById("verifccontableAcreedor"));
-  }
-
-  generaAccesoCode(){
-    const nombre = this.acreeModelo.nombre;
-    const correo_electronico = this.acreeModelo.correo_electronico;
-
-    var possible_letter = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
-    var possible_char = '.,#$%&/()=';
-    var stringDataCode = nombre + correo_electronico + "code_access";
-    var primerDataCode = this.encryptor.santoEncryptCode(stringDataCode).substring(0, 7);
-    for (let a = 0; a < 1; a++) {
-      primerDataCode = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataCode;
-    }
-    this.access_code_real = primerDataCode;
-    return this.encryptor.santoEncryptCode(primerDataCode);
-  }
-
-  generaPassword(){
-    const nombre = this.acreeModelo.nombre;
-    const correo_electronico = this.acreeModelo.correo_electronico;
-
-    var possible_letter = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
-    var possible_char = '.,#$%&/()=';
-    var stringDataPass = Math.random() + nombre + correo_electronico + "password";
-    var primerDataPass = this.encryptor.santoEncryptPass(stringDataPass).substring(0, 8);
-    for (let i = 0; i < 2; i++) {
-      primerDataPass = primerDataPass + possible_char.charAt(Math.floor(Math.random() * possible_char.length));
-    }
-    for (let j = 0; j < 1; j++) {
-      primerDataPass = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length)) + primerDataPass;
-    }
-    this.password_real = primerDataPass; 
-    return this.encryptor.santoEncryptPass(primerDataPass);
   }
 
   registrarAcreedor(form:NgForm):void{

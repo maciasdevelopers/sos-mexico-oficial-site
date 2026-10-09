@@ -10,7 +10,7 @@
     </div>
     
     <div id="fact_pdf_pago_input" class="field-group file_input_group">
-      <input type="file" #pdfPagoFileFact accept=".pdf" (change)="escanPdfCompra($event,$event.target);" hidden />
+      <input type="file" #pdfPagoFileFact accept=".pdf" (change)="escanPdfPagos($event,$event.target);" hidden />
       <button type="button" class="btn btn-custom" style="border-radius: 25px 0 0 25px !important;" [ngClass]="resultXml != 'validoXml' ? 'disabled' : ''" [attr.disabled]="resultXml != 'validoXml' ? true : null" 
         (click)="resultXml == 'validoXml' && pdfPagoFileFact.click()">
         <i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}
@@ -31,6 +31,7 @@
       <div class="col-12 explain" style="margin-bottom: 5px!important;">
         <h6 class="title">Informaci&oacute;n del CFDI</h6>
       </div>
+      
       @switch (resultXml) {
         @case ('validoXml') {
           <p-accordion value="0">

@@ -414,7 +414,7 @@ export class TercReemRegistrarComponent implements OnInit {
     this.extraeImporteTC();
   }
 
-  cargaXmlCompra(e: any, objeto: any): void {
+  cargaXmlReem(e: any, objeto: any): void {
     const doc_xml = objeto.files[0];
     console.log(doc_xml.name);
     const validacion_xml = doc_xml.size <= 2000000 && doc_xml.type == 'text/xml';
