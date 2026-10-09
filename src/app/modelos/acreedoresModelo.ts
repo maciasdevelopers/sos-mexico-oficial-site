@@ -13,6 +13,7 @@ export class acreedoresModelo{
         public regimen_fiscal_desc:string,
         public trabajador_vinculado:string,
         public proveedor_vinculado:string,
-        public deudor_vinculado:string
+        public deudor_vinculado:string,
+        public usuario_vinculado:string
     ){}
 }

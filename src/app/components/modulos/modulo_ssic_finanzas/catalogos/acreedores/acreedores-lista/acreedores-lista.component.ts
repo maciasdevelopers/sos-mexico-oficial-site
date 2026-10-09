@@ -106,7 +106,7 @@ export class AcreedoresListaComponent implements OnInit{
     private fb: FormBuilder,
     private cd: ChangeDetectorRef
   ){
-    this.acreeModelo = new acreedoresModelo("","","","","","","",false,"","","","","","");
+    this.acreeModelo = new acreedoresModelo("","","","","","","",false,"","","","","","","");
     this.formAcreedor = this.fb.group({
       regimen_fiscal: [this.acreeModelo.regimen_fiscal_desc || null],
     });
@@ -681,8 +681,11 @@ export class AcreedoresListaComponent implements OnInit{
     });
   }
 
-  lista_acredores_eliminados(){
+  ver_acredores_eliminados(){
     this.acreedores_deleted_view = true;
+  }
+
+  lista_acredores_eliminados(){
     this.acreedServ.acredoresEliminados().subscribe(
       response => {
         if (response.status == 'success') {
