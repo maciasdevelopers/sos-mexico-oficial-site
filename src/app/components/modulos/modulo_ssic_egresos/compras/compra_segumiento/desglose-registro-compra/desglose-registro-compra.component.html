@@ -48,7 +48,7 @@
                     [ngClass]="info.aplica_recepcion_facturas != 'Sí' ? 'disabled' : ''"
                     [attr.disabled]="info.aplica_recepcion_facturas != 'Sí' ? true : null"
                     [attr.aria-disabled]="info.aplica_recepcion_facturas != 'Sí' ? true : null"
-                    (change)="cargaXmlCompra($event,$event.target);" placeholder="XML" accept=".xml">
+                    (change)="cargaXmlUpdtCompra($event,$event.target);" placeholder="XML" accept=".xml">
                 </div>
               }
             </td>
@@ -66,7 +66,7 @@
                     [ngClass]="resultXml == '' || resultXml == 'errorXml' ? 'disabled' : ''"
                     [attr.disabled]="resultXml == '' || resultXml == 'errorXml' ? true : null"
                     [attr.aria-disabled]="resultXml == '' || resultXml == 'errorXml' ? true : null"
-                    (change)="resultXml != '' && resultXml == 'validoXml' && escanPdfCompra($event,$event.target);"
+                    (change)="resultXml != '' && resultXml == 'validoXml' && escanPdfUpdtCompra($event,$event.target);"
                     accept=".pdf" placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;">
                 </div>
               }

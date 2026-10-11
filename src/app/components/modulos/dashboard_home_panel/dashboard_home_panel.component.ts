@@ -1,8 +1,4 @@
 import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
-import { EmpresasServService } from '../../../servicios/ssic/empresas-serv.service';
-import { ChatServService } from '../../../servicios/ssic/chat-serv.service';
-import { SentinelArkManager } from '../../../servicios/sentinel-ark-manager';
-import { TranslateService } from '@ngx-translate/core';
 import { FnzsIndicadoresService } from '../../../servicios/ssic/fnzs-indicadores.service';
 import "bootstrap";
 import { SessionContextService } from '../../../servicios/session-context';
@@ -48,27 +44,24 @@ export class DashboardHomePanelComponent implements OnInit, OnDestroy {
 
   // Variable para el binding [(ngModel)]
   busqueda_empresa: string = '';
-
   arrayConversacionChat: any = [];
   private destroy$ = new Subject<void>();
 
-  constructor(private sentinela: SentinelArkManager,
-    private chatServ: ChatServService,
+  get empresa$() {
+    return this.sessionContext.empresa$();
+  }
+
+  constructor(
     private indicadores_serv: FnzsIndicadoresService,
     private cd: ChangeDetectorRef,
     private sessionContext: SessionContextService,
-    private empService: EmpresasServService,
-    public router: Router,
-    private translate: TranslateService) {
+    public router: Router) {
     //this.trans_late.use('es');
   }
 
   ngOnInit(): void {
     this.empresa$.pipe(takeUntil(this.destroy$)).subscribe(empresa => {
       if (empresa) {
-        this.sessionContext.loadModulosList();
-        this.sessionContext.startPollingModulos(30000);
-        this.sessionContext.loadSettingsList();
         this.lista_indicadores();
         this.listaChats();
       }
@@ -77,10 +70,6 @@ export class DashboardHomePanelComponent implements OnInit, OnDestroy {
     this.sessionContext.modulos$.pipe(takeUntil(this.destroy$)).subscribe(modulos => {
       this.generarAccesosDirectos(modulos);
     });
-  }
-
-  get empresa$() {
-    return this.sessionContext.empresa$();
   }
 
   generarAccesosDirectos(modulos: any[]) {

@@ -875,7 +875,7 @@ export class OpPagosCargaCFDI implements OnInit, OnDestroy {
     }
   }
 
-  escanPdfCompra(e: any, objeto: any): void {
+  escanPdfPagos(e: any, objeto: any): void {
     var pdf_input = document.getElementById("fact_pdf_pago_input");
     const doc_pdf = objeto.files[0];
     const pdf_name = doc_pdf.name;

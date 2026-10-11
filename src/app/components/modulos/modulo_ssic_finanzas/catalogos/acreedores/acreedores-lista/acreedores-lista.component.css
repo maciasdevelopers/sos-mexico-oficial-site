@@ -1,0 +1,32 @@
+.group_user .addon_text {
+	background-color: #2962ff;
+	width: 50px;
+	border-radius: 5px 0 0 5px !important;
+	display: flex;
+	justify-content: center;
+	/* align-content: center; */
+	align-items: center;
+	color: white;
+}
+
+.group_user input {
+  border-radius: 0!important;
+  width: calc(100% - 80px)!important;
+}
+
+.group_user .addon_search {
+	width: 30px;
+	border-radius: 0 5px 5px 0 !important;
+	display: flex;
+	justify-content: center;
+	/* align-content: center; */
+	align-items: center;
+	color: white;
+}
+
+.group_user .addon_search a{
+  background-color: #2962ff;
+	width: 30px;
+	height: 30px;
+	border-radius: 0 5px 5px 0 !important;
+}

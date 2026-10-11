@@ -9,13 +9,13 @@
     
     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
       <label for="cfdiTrasladoXML" class="activeInput"><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</label>
-      <input id="cfdiTrasladoXML" class="form-control" name="cfdiTrasladoXML" type="file" (change)="cargaXmlCompra($event,$event.target);" placeholder="XML" accept=".xml" style="padding: 0;line-height: 30px;width: 100%!important;">
+      <input id="cfdiTrasladoXML" class="form-control" name="cfdiTrasladoXML" type="file" (change)="cargaXmlTraslado($event,$event.target);" placeholder="XML" accept=".xml" style="padding: 0;line-height: 30px;width: 100%!important;">
     </div>
 
     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
       <label for="cfdiTrasladoPDF" class="activeInput"><i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}</label>
       @if (resultXml == 'validoXml') {
-        <input id="cfdiTrasladoPDF" class="form-control" name="cfdiTrasladoPDF" type="file" (change)="escanPdfCompra($event,$event.target);" accept=".pdf" placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;">
+        <input id="cfdiTrasladoPDF" class="form-control" name="cfdiTrasladoPDF" type="file" (change)="escanPdfTraslado($event,$event.target);" accept=".pdf" placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;">
       } @else {
         <input id="cfdiTrasladoPDF" class="form-control disabled" name="cfdiTrasladoPDF" type="file" disabled aria-disabled="true" accept=".pdf" placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;">
       }

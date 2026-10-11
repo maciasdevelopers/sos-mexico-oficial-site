@@ -13,7 +13,7 @@
         <label class="activeInput" for="newReportAsimPDF"><i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}</label>
         <input id="newReportAsimPDF" class="form-control" type="file" name="newReportAsimPDF" [ngClass]="resultXml == '' || resultXml == 'errorXml' ? 'disabled' : ''"
           [attr.disabled]="resultXml == '' || resultXml == 'errorXml' ? true : null" [attr.aria-disabled]="resultXml == '' || resultXml == 'errorXml' ? true : null"
-          (change)="resultXml != '' && resultXml == 'validoXml' && escanPdfCompra($event,$event.target);" accept=".pdf" placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;">
+          (change)="resultXml != '' && resultXml == 'validoXml' && escanPdfAsimilados($event,$event.target);" accept=".pdf" placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;">
       </div>
     </div>
     <p-divider />
