@@ -225,17 +225,17 @@
                               <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
                                 <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
                                   <a class="btn btn_extend bg-indigo-600"
-                                    [ngClass]="conceptList.articulo_homologado_token != '' ? 'disabled' : ''"
-                                    [attr.disabled]="conceptList.articulo_homologado_token != '' ? true : null"
-                                    [attr.aria-disabled]="conceptList.articulo_homologado_token != '' ? true : null"
+                                    [ngClass]="conceptList.partida_homologada_token != '' ? 'disabled' : ''"
+                                    [attr.disabled]="conceptList.partida_homologada_token != '' ? true : null"
+                                    [attr.aria-disabled]="conceptList.partida_homologada_token != '' ? true : null"
                                     (click)="cancelarArticuloCompra(conceptList);">
                                     <i class="fa-solid fa-xmark"></i>&nbsp;{{'swal_cancel' | translate}}
                                   </a>
                                   <a class="btn btn_extend bg-indigo-600"
-                                    [ngClass]="conceptList.articulo_guardar_tkn == '' || conceptList.articulo_guardar_identificador  == '' ? 'disabled' : ''"
-                                    [attr.disabled]="conceptList.articulo_guardar_tkn == '' || conceptList.articulo_guardar_identificador  == '' ? true : null"
-                                    [attr.aria-disabled]="conceptList.articulo_guardar_tkn == '' || conceptList.articulo_guardar_identificador  == '' ? true : null"
-                                    (click)="guardaArticuloCompraXML(conceptList,conceptList.articulo_guardar_tkn,conceptList.articulo_guardar_identificador,conceptList.NoIdentificacion);">
+                                    [ngClass]="conceptList.partida_guardar_tkn == '' || conceptList.partida_guardar_identificador  == '' ? 'disabled' : ''"
+                                    [attr.disabled]="conceptList.partida_guardar_tkn == '' || conceptList.partida_guardar_identificador  == '' ? true : null"
+                                    [attr.aria-disabled]="conceptList.partida_guardar_tkn == '' || conceptList.partida_guardar_identificador  == '' ? true : null"
+                                    (click)="guardaArticuloCompraXML(conceptList);">
                                     <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
                                   </a>
                                 </div>
