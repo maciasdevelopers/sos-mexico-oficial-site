@@ -31,8 +31,8 @@
   </div>
   
   <p-divider/>
-  <form method="post" class="row formCFDIPago" #formCFDIPago="ngForm" name="frmAddProv" enctype="multipart/form-data">
-    <!-- (ngSubmit)="habilitaBtnRegistro && validateRegistraCompraCFDI(formCFDIPago);"-->
+  <form method="post" class="row formCFDIPago" #formCFDIPago="ngForm" name="frmAddProv" enctype="multipart/form-data" (ngSubmit)="habilitaBtnSolicitud && solicitaDescuentoCompra(formCFDIPago);">
+    <!---->
     <div class="col-12 explain" style="margin-bottom: 5px!important;">
       <h6 class="title">Informaci&oacute;n del CFDI</h6>
     </div>
@@ -441,11 +441,11 @@
       <textarea id="compraCFDI_large_observ" class="validate" (keyup)="keyupObservacionVinculacion($event.target);"></textarea>
     </div>
     
-    <!--<div class="col-12 row" style="display: flex;justify-content: end;padding-top: 0;padding-bottom: 0;">
-      <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBtnRegistro ? 'disabled' : ''"
-        [attr.disabled]="!habilitaBtnRegistro ? true : null" [attr.aria-disabled]="!habilitaBtnRegistro ? true : null" name="btnAltaCompra1">
+    <div class="col-12 row" style="display: flex;justify-content: end;padding-top: 0;padding-bottom: 0;">
+      <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBtnSolicitud ? 'disabled' : ''"
+        [attr.disabled]="!habilitaBtnSolicitud ? true : null" [attr.aria-disabled]="!habilitaBtnSolicitud ? true : null" name="btnAltaCompra1">
         <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;{{'sav_cam' | translate}}
       </button>
-    </div>-->
+    </div>
   </form>
 </div>
