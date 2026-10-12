@@ -10,6 +10,7 @@ import numeral from 'numeral';
 import { MonedasService } from '../../../../../../servicios/monedas.service';
 import { ComprasServService } from '../../../../../../servicios/ssic/compras-serv.service';
 import Swal from 'sweetalert2';
+import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'app_interno_egresos_compras_descuentos_solicitar',
@@ -114,8 +115,11 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
 
   //extras
   public vinculacion_observaciones: string = '';
-
   private destruir$ = new Subject<void>();
+
+  public anexosDescuentoDocs: any[] = [];
+  public anexosDescuentoNames: any = [];
+  public cargandoSolicitud: string = '';
 
   constructor(
     private validator: ValidatorServService,
@@ -124,6 +128,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
     private cfdiServ: CFDIService,
     private _monedasServ: MonedasService,
     private sessionContext: SessionContextService,
+    private relInterna: ComunicacionInternaService,
     private _comprServ: ComprasServService,
     private primeAlerts: MessageService
   ){}
@@ -693,5 +698,97 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
     this.vinculacion_observaciones = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get habilitaBtnSolicitud(): Boolean {
+    const valida_cont_date = this.descuento_fecha_contab != "";
+    const validacion = this.documentoCFDIXml && this.documentoCFDIPdf && this.documentoCFDISATPdf && this.dataCFDI_emisor_rfc != '' && this.selectvalidatexmlArticulos && valida_cont_date;
+    return validacion;
+  }
+
+  solicitaDescuentoCompra(formSolicitud: any) {
+    var validateXmlCompras: any = '';
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.cargandoSolicitud = 'cargando';
+        !this.documentoCFDIXml ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe cargar la factura en formato xml correspondiente a esta compra' }) : null;
+        this.dataCFDI_comprobante_formaPago == "" ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Forma de pago no existe para esta compra' }) : null;
+        this.dataCFDI_comprobante_MetodoPago == "" ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Método de pago no existe para esta compra' }) : null;
+        this.dataCFDI_comprobante_Moneda == "" ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'No hay moneda seleccionada para esta compra' }) : null;
+        this.dataCFDI_receptor_UsoCFDI == "" ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Uso de cfdi no existe para esta compra' }) : null;
+        !this.documentoCFDISATPdf ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe cargar el documento de verificación de comprobante fiscal degital correspondiente a esta compra' }) : null;
+
+        
+        this._comprServ.registraCompraPorCFDI(
+          this.descuento_fecha_contab,
+          "",//compra_fecha_vencimiento,
+          this.dataCFDI_comprobante_obj,
+          this.compra_total,
+          this.dataCFDIRelacionados_obj,
+          this.dataCFDIEmisor_obj,
+          "",//dataCFDI_emisor_token
+          this.dataCFDIReceptor_obj,
+          this.dataCFDI_conceptos,
+          this.dataCFDI_impuestos_retenidos_lista,
+          this.dataCFDI_impuestos_trasladados_lista,
+          this.dataCFDIComplemento_obj,
+          "",//dataCFDIComplemento_carta_porte_obj
+          "",//compra_contado_credito
+          "",//proveedorAnticipoaplicado
+          "",//classRecibeArtPago
+          "",//tipoLugarRecepcion
+    
+          "",//compra_fecha_tentativa_salida
+          "",//tknLugarSalida
+          "",//compra_fecha_tentativa_recepcion
+          "",//tknLugarRecepcion
+    
+          this.documentoCFDIXml,
+          this.documentoCFDIPdf,
+          this.documentoCFDISATPdf,
+          this.vinculacion_observaciones,
+          this.anexosDescuentoDocs,
+          ""//pagar,
+        ).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              this.cargandoSolicitud = '';
+              Swal.fire({
+                position: 'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+              this.relInterna.mensajeComprasPagarRegistro("nuevo_registro", response.token_compras, response.token_proveedor, response.token_ordenPago);
+              location.reload();
+            }
+            if (response.status == 'error') {
+              this.cargandoSolicitud = 'fail';
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              });
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    })
   }
 }

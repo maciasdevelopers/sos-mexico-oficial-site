@@ -223,21 +223,23 @@
                               </p-table>
                               
                               <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
-                                <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-                                  <a class="btn btn_extend bg-indigo-600"
-                                    [ngClass]="conceptList.partida_homologada_token != '' ? 'disabled' : ''"
-                                    [attr.disabled]="conceptList.partida_homologada_token != '' ? true : null"
-                                    [attr.aria-disabled]="conceptList.partida_homologada_token != '' ? true : null"
-                                    (click)="cancelarArticuloCompra(conceptList);">
-                                    <i class="fa-solid fa-xmark"></i>&nbsp;{{'swal_cancel' | translate}}
-                                  </a>
-                                  <a class="btn btn_extend bg-indigo-600"
-                                    [ngClass]="conceptList.partida_guardar_tkn == '' || conceptList.partida_guardar_identificador  == '' ? 'disabled' : ''"
-                                    [attr.disabled]="conceptList.partida_guardar_tkn == '' || conceptList.partida_guardar_identificador  == '' ? true : null"
-                                    [attr.aria-disabled]="conceptList.partida_guardar_tkn == '' || conceptList.partida_guardar_identificador  == '' ? true : null"
-                                    (click)="guardaArticuloCompraXML(conceptList);">
-                                    <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
-                                  </a>
+                                <div>
+                                  <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
+                                    <a class="btn btn_extend bg-indigo-600"
+                                      [ngClass]="conceptList.partida_homologada_token != '' ? 'disabled' : ''"
+                                      [attr.disabled]="conceptList.partida_homologada_token != '' ? true : null"
+                                      [attr.aria-disabled]="conceptList.partida_homologada_token != '' ? true : null"
+                                      (click)="cancelarArticuloCompra(conceptList);">
+                                      <i class="fa-solid fa-xmark"></i>&nbsp;{{'swal_cancel' | translate}}
+                                    </a>
+                                    <a class="btn btn_extend bg-indigo-600"
+                                      [ngClass]="conceptList.partida_guardar_tkn == '' || conceptList.partida_guardar_identificador  == '' ? 'disabled' : ''"
+                                      [attr.disabled]="conceptList.partida_guardar_tkn == '' || conceptList.partida_guardar_identificador  == '' ? true : null"
+                                      [attr.aria-disabled]="conceptList.partida_guardar_tkn == '' || conceptList.partida_guardar_identificador  == '' ? true : null"
+                                      (click)="guardaArticuloCompraXML(conceptList);">
+                                      <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                                    </a>
+                                  </div>
                                 </div>
                               </div>
                             </p-dialog>

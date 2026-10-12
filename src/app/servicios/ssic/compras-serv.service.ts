@@ -698,6 +698,78 @@ export class ComprasServService {
   }
 
   //descuentos
+  registraCompraPorCFDI(
+    fecha_contabilizacion: any,
+    fecha_vencimiento: any,
+    cfdi_comprobante: any,
+    compra_total: any,
+    cfdi_relacionados: any,
+    cfdi_emisor: any,
+    tokenProveedor: any,
+    cfdi_receptor: any,
+    cfdi_conceptos: any,
+    cfdi_impuestos_retenidos: any,
+    cfdi_impuestos_trasladados: any,
+    cfdi_complemento: any,
+    cfdi_complemento_carta_porte: any,
+    compra_contado_credito: any,
+    anticipo_aplicado: any,
+    classRecibeArtPago: any,
+    tipoLugarRecepcion: any,
+
+    compra_fecha_tentativa_salida: any,
+    tknLugarSalida: any,
+    compra_fecha_tentativa_recepcion: any,
+    tknLugarRecepcion: any,
+
+    imagenEvidenciaXMl: File,
+    imagenEvidenciaPdf: File,
+    imagenEvidenciaVerificacion: File,
+    compra_observaciones: any,
+    compra_anexos: any,
+    pagar: any): Observable<any> {
+    const formdataCompra = new FormData();
+    console.log(cfdi_conceptos);
+
+    formdataCompra.append("fecha_contabilizacion", fecha_contabilizacion);
+    formdataCompra.append("fecha_vencimiento", fecha_vencimiento);
+    formdataCompra.append("total", compra_total);
+    formdataCompra.append("token_proveedor", tokenProveedor);
+    formdataCompra.append("compra_contado_credito", compra_contado_credito);
+    formdataCompra.append("anticipo_aplicado", anticipo_aplicado);
+    formdataCompra.append("classRecibeArtPago", classRecibeArtPago ? 'true' : 'false');
+
+    formdataCompra.append("tipoLugarEntrega", tipoLugarRecepcion);
+    formdataCompra.append("compra_fecha_tentativa_salida", compra_fecha_tentativa_salida);
+    formdataCompra.append("tknLugarSalida", tknLugarSalida);
+    formdataCompra.append("compra_fecha_tentativa_recepcion", compra_fecha_tentativa_recepcion);
+    formdataCompra.append("tknLugarRecepcion", tknLugarRecepcion);
+
+    formdataCompra.append("compra_observaciones", compra_observaciones);
+    formdataCompra.append("pagar", pagar);
+
+    formdataCompra.append("cfdi_comprobante", JSON.stringify(cfdi_comprobante));
+    formdataCompra.append("cfdi_relacionados", JSON.stringify(cfdi_relacionados));
+    formdataCompra.append("cfdi_emisor", JSON.stringify(cfdi_emisor));
+    formdataCompra.append("cfdi_receptor", JSON.stringify(cfdi_receptor));
+    formdataCompra.append("cfdi_conceptos", JSON.stringify(cfdi_conceptos));
+    formdataCompra.append("cfdi_impuestos_retenidos", JSON.stringify(cfdi_impuestos_retenidos));
+    formdataCompra.append("cfdi_impuestos_trasladados", JSON.stringify(cfdi_impuestos_trasladados));
+    formdataCompra.append("cfdi_complemento", JSON.stringify(cfdi_complemento));
+    formdataCompra.append("cfdi_complemento_carta_porte", JSON.stringify(cfdi_complemento_carta_porte));
+
+    imagenEvidenciaXMl ? formdataCompra.append('imagenEvidenciaXMl', imagenEvidenciaXMl, imagenEvidenciaXMl.name) : formdataCompra.append('imagenEvidenciaXMl', '');
+    imagenEvidenciaPdf ? formdataCompra.append('imagenEvidenciaPdf', imagenEvidenciaPdf, imagenEvidenciaPdf.name) : formdataCompra.append('imagenEvidenciaPdf', '');
+    imagenEvidenciaVerificacion ? formdataCompra.append('imagenEvidenciaVerificacion', imagenEvidenciaVerificacion, imagenEvidenciaVerificacion.name) : formdataCompra.append('imagenEvidenciaVerificacion', '');
+    for (var i = 0; i < compra_anexos.length; i++) {
+      formdataCompra.append("compra_anexos[]", compra_anexos[i]);
+    }
+
+    return this._httpClient.post(this.url + 'egresos_compras_registracompraByCFDI', formdataCompra).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
   comprasRegistrarDescuento(
     tipo_devolucion: any,
     compra: any,
