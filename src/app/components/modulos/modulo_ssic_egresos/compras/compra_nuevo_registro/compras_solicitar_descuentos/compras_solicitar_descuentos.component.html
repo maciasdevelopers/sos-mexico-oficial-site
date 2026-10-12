@@ -183,12 +183,12 @@
                                   <tr>
                                     <th class="ultimo"></th>
                                     <th class="ultimo"></th>
-                                    <th pSortableColumn="identificador">cdfi&nbsp;<p-sortIcon field="identificador" /></th>
+                                    <th pSortableColumn="cfdi_complementoUUID">cdfi&nbsp;<p-sortIcon field="cfdi_complementoUUID" /></th>
                                     <th pSortableColumn="identificador">identificador&nbsp;<p-sortIcon field="identificador" /></th>
                                     <th pSortableColumn="clasificacion">Clasificaci&oacute;n&nbsp;<p-sortIcon field="clasificacion" /></th>
-                                    <th pSortableColumn="sat">Unidad de Medida-SAT&nbsp;<p-sortIcon field="sat" /></th>
-                                    <th pSortableColumn="clave">Cat&aacute;logo SAT&nbsp;<p-sortIcon field="clave" /></th>
-                                    <th pSortableColumn="concepto">Concepto / Descripci&oacute;n&nbsp;<p-sortIcon field="concepto" /></th>
+                                    <th pSortableColumn="SatUnidad">Unidad de Medida-SAT&nbsp;<p-sortIcon field="SatUnidad" /></th>
+                                    <th pSortableColumn="SatCatalogo">Cat&aacute;logo SAT&nbsp;<p-sortIcon field="SatCatalogo" /></th>
+                                    <th pSortableColumn="Descripcion">Concepto / Descripci&oacute;n&nbsp;<p-sortIcon field="Descripcion" /></th>
                                   </tr>
                                 </ng-template>
                                 <ng-template #body let-lgProd let-i="rowIndex" let-expanded="expanded">
@@ -196,7 +196,7 @@
                                     <td>
                                       <div class="form-check radio_check">
                                         <input class="form-check-input" type="radio" name="artCatSelect" [checked]="lgProd.token_articulo == conceptList.articulo_guardar_tkn ? true : null"
-                                          (click)="seleccionaArticuloGralCompra(conceptList,lgProd.token_articulo,lgProd.identificador);">
+                                          (click)="seleccionaArticuloGralCompra(conceptList,lgProd);">
                                       </div>
                                     </td>
                                     <td class="img_dat">

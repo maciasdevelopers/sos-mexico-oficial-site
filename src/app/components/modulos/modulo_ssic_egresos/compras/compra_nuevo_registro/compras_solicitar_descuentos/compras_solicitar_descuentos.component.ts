@@ -610,59 +610,30 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
     row_cfdi_concept.articulo_homologado_view = !row_cfdi_concept.articulo_homologado_view ? true : false;
   }
 
-  seleccionaArticuloGralCompra(row_cfdi_concept: any, token_articulo: any, identificador: any) {
-    const valid_art = token_articulo != "" && identificador != "" && this.validator.filtroAlfaNumerico(identificador);
-
-    if (identificador == 'Producto') {
-      this._comprServ.verificaArticuloProd(this.dataCFDI_emisor_token, token_articulo, identificador).subscribe(
-        response => {
-          if (response.status == 'success') {
-            row_cfdi_concept.articulo_guardar_tkn = valid_art ? token_articulo : '';
-            row_cfdi_concept.articulo_guardar_identificador = valid_art ? identificador : '';
-          }
-
-          if (response.status == 'error') {
-            let translate_response = this.translate.instant(response.message);
-            this.functionValidaXmlContentArticulos(row_cfdi_concept);
-            Swal.fire({
-              position: 'top-end',
-              icon: 'warning',
-              title: translate_response,
-              showConfirmButton: false,
-              timer: 3000
-            })
-          }
-        },
-        error => {
-          console.log(error);
+  seleccionaArticuloGralCompra(row_cfdi_concept: any, lgProd: any) {
+    this._comprServ.verificaPartidaCompra(this.dataCFDI_emisor_token, lgProd.token_detcompra).subscribe(
+      response => {
+        if (response.status == 'success') {
+          //row_cfdi_concept.articulo_guardar_tkn = valid_art ? token_articulo : '';
+          //row_cfdi_concept.articulo_guardar_identificador = valid_art ? identificador : '';
         }
-      );
-    } else {
-      this._comprServ.verificaArticuloServ(this.dataCFDI_emisor_token, token_articulo, identificador).subscribe(
-        response => {
-          if (response.status == 'success') {
-            row_cfdi_concept.articulo_guardar_tkn = valid_art ? token_articulo : '';
-            row_cfdi_concept.articulo_guardar_identificador = valid_art ? identificador : '';
-          }
 
-          if (response.status == 'error') {
-            let translate_response = this.translate.instant(response.message);
-            //event.checked = false;
-            this.functionValidaXmlContentArticulos(row_cfdi_concept);
-            Swal.fire({
-              position: 'top-end',
-              icon: 'warning',
-              title: translate_response,
-              showConfirmButton: false,
-              timer: 3000
-            })
-          }
-        },
-        error => {
-          console.log(error);
+        if (response.status == 'error') {
+          let translate_response = this.translate.instant(response.message);
+          this.functionValidaXmlContentArticulos(row_cfdi_concept);
+          Swal.fire({
+            position: 'top-end',
+            icon: 'warning',
+            title: translate_response,
+            showConfirmButton: false,
+            timer: 3000
+          })
         }
-      );
-    }
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 
   functionValidaXmlContentArticulos(row_cfdi_concept: any) {
