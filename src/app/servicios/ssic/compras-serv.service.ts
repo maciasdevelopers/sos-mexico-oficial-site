@@ -575,7 +575,7 @@ export class ComprasServService {
   detailNoProrratea(token_compra: any): Observable<any> {
     let data = { "token_compra": token_compra };
     return this._httpClient.post(this.url + 'egresos_compras_detailegresosnoprorratefalse', data)
-      .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   listaProrrateos(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
@@ -605,13 +605,13 @@ export class ComprasServService {
   historialegresosprorrateos(token_prorrateo: any, token_detalle_prorrt: any): Observable<any> {
     let data = { "token_prorrateo": token_prorrateo, "token_detalle_prorrt": token_detalle_prorrt };
     return this._httpClient.post(this.url + 'egresos_compras_historialegresosprorrateos', data)
-      .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   deletehistorialegresosprorrateos(token_prorrateo: any, token_detalle_prorrt: any, token_rel_prort: any, token_detcompra: any): Observable<any> {
     let data = { "token_prorrateo": token_prorrateo, "token_detalle_prorrt": token_detalle_prorrt, "token_rel_prort": token_rel_prort, "token_detcompra": token_detcompra };
     return this._httpClient.post(this.url + 'egresos_compras_deletehistoricdetalleprorrat', data)
-      .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   guardarprorrateos(fecha_contabilizacion: string, prorrateo_moneda: string, arraySelectedProrrateos: any): Observable<any> {
@@ -687,6 +687,14 @@ export class ComprasServService {
     return this._httpClient.post(this.url + 'egresos_compras_recibefacturacompras', formdataCompra).pipe(
       catchError(this.handlerError)
     );
+  }
+
+  //CFDI relacionados
+  partidasComprasCFDIRelacionados(CFDIRelacionadosListUUID: any): Observable<any> {
+    let data = {"cfdi_relacionados_uuids": CFDIRelacionadosListUUID};
+    console.log(data);
+    return this._httpClient.post(this.url + 'egresos_compras_partidas_by_uuid_cfdi', data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   //descuentos
