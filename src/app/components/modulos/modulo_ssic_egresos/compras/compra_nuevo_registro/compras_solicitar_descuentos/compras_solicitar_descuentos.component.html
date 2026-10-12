@@ -161,12 +161,12 @@
                           <td>{{conceptList.num_lista}}</td>
                           <td class="text_large"><p class="large_text">{{conceptList.Descripcion}}</p></td>
                           <td class="ultimo">
-                            <a class="btn" [ngClass]="conceptList.articulo_homologado_token == '' ? 'bg-blue-600' : 'text-bg-success rounded-3'" style="border-radius: 50%!important;"
+                            <a class="btn" [ngClass]="conceptList.partida_homologada_token == '' ? 'bg-blue-600' : 'text-bg-success rounded-3'" style="border-radius: 50%!important;"
                               (click)="verConceptoXMLProductosYServicios(conceptList);">
                               <!--(click)="dataEmisor.length > 0 && verConceptoXMLProductosYServicios(conceptList);"-->
-                              <i class="fa-solid" [ngClass]="conceptList.articulo_homologado_token == '' ? 'fa-eye' : 'fa-check-double'"></i>
+                              <i class="fa-solid" [ngClass]="conceptList.partida_homologada_token == '' ? 'fa-eye' : 'fa-check-double'"></i>
                             </a>
-                            <p-dialog header="CATALOGO DE PRODUCTOS Y SERVICIOS" [(visible)]="conceptList.articulo_homologado_view" [style]="{ width: '95%' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+                            <p-dialog header="CATALOGO DE PRODUCTOS Y SERVICIOS" [(visible)]="conceptList.partida_homologada_view" [style]="{ width: '95%' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
                               <p-table #prodServCatGral [value]="CFDIRelacionadosListCompras" dataKey="listado" [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" 
                                 responsiveLayout="stack" [globalFilterFields]="['num_lista','token_articulo','identificador','clasificacion','sat','clave','concepto']">
                                 <ng-template #caption>
@@ -195,7 +195,7 @@
                                   <tr>
                                     <td>
                                       <div class="form-check radio_check">
-                                        <input class="form-check-input" type="radio" name="artCatSelect" [checked]="lgProd.token_articulo == conceptList.articulo_guardar_tkn ? true : null"
+                                        <input class="form-check-input" type="radio" name="artCatSelect" [checked]="lgProd.token_articulo == conceptList.partida_guardar_tkn ? true : null"
                                           (click)="seleccionaArticuloGralCompra(conceptList,lgProd);">
                                       </div>
                                     </td>
@@ -222,8 +222,23 @@
                                 </ng-template>
                               </p-table>
                               
-                              <div class="col-12 row">
-
+                              <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+                                <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
+                                  <a class="btn btn_extend bg-indigo-600"
+                                    [ngClass]="conceptList.articulo_homologado_token != '' ? 'disabled' : ''"
+                                    [attr.disabled]="conceptList.articulo_homologado_token != '' ? true : null"
+                                    [attr.aria-disabled]="conceptList.articulo_homologado_token != '' ? true : null"
+                                    (click)="cancelarArticuloCompra(conceptList);">
+                                    <i class="fa-solid fa-xmark"></i>&nbsp;{{'swal_cancel' | translate}}
+                                  </a>
+                                  <a class="btn btn_extend bg-indigo-600"
+                                    [ngClass]="conceptList.articulo_guardar_tkn == '' || conceptList.articulo_guardar_identificador  == '' ? 'disabled' : ''"
+                                    [attr.disabled]="conceptList.articulo_guardar_tkn == '' || conceptList.articulo_guardar_identificador  == '' ? true : null"
+                                    [attr.aria-disabled]="conceptList.articulo_guardar_tkn == '' || conceptList.articulo_guardar_identificador  == '' ? true : null"
+                                    (click)="guardaArticuloCompraXML(conceptList,conceptList.articulo_guardar_tkn,conceptList.articulo_guardar_identificador,conceptList.NoIdentificacion);">
+                                    <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                                  </a>
+                                </div>
                               </div>
                             </p-dialog>
                           </td>

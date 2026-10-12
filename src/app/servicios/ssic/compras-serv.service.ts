@@ -698,13 +698,6 @@ export class ComprasServService {
   }
 
   //descuentos
-  verificaPartidaCompra(proveedor_token:string,token_detcompra: any): Observable<any> {
-    let data = {"cfdi_relacionados_uuids": token_detcompra};
-    console.log(data);
-    return this._httpClient.post(this.url + 'egresos_compras_partidas_by_uuid_cfdi', data)
-    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
-  }
-
   comprasRegistrarDescuento(
     tipo_devolucion: any,
     compra: any,
