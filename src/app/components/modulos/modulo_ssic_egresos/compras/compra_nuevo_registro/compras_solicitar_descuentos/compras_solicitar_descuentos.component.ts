@@ -611,6 +611,10 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
   }
 
   seleccionaArticuloGralCompra(row_cfdi_concept: any, lgProd: any) {
+    if (this.dataCFDI_emisor_rfc == lgProd.proveedor_rfc) {
+      console.log("error");
+      return;
+    }
     this._comprServ.verificaPartidaCompra(this.dataCFDI_emisor_token, lgProd.token_detcompra).subscribe(
       response => {
         if (response.status == 'success') {
