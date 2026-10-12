@@ -540,7 +540,6 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
         partida_guardar_tkn: "",
         partida_guardar_identificador: "",
         //Articulo a homologar generales
-        partida_homologada_comprobacion: true,
         partida_homologada_token: "",
         partida_homologada_view: false,
         partida_homologada_nombre: "",
@@ -621,83 +620,23 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
   }
 
   cancelarArticuloCompra(row_cfdi_concept: any) {
-    row_cfdi_concept.articulo_guardar_tkn = '';
-    row_cfdi_concept.articulo_guardar_identificador = '';
-    row_cfdi_concept.articulo_homologado_view = false;
+    row_cfdi_concept.partida_guardar_tkn = '';
+    row_cfdi_concept.partida_guardar_identificador = '';
+    row_cfdi_concept.partida_homologada_view = false;
     console.log(this.dataCFDI_conceptos);
   }
 
-  guardaArticuloCompraXML(row_cfdi_concept: any, token_articulo: any, identificador: any, noIdentificacionXML: any) {
-    let gen_art_cat = this.prodservCatGeneral.find((row: any) => row.token_articulo === token_articulo);
-
-    console.log(identificador + " " + noIdentificacionXML);
-    if (identificador == 'Producto') {
-      this._comprServ.verificaArticuloProd(this.dataCFDI_emisor_token, token_articulo, identificador).subscribe(
-        response => {
-          if (response.status == 'success') {
-            console.log(row_cfdi_concept);
-            row_cfdi_concept.clasificacion = "";
-
-            row_cfdi_concept.articulo_homologado_serie_bool = response.bool_serie;
-            row_cfdi_concept.articulo_homologado_lote_bool = response.bool_lote;
-            row_cfdi_concept.articulo_homologado_pedimento_bool = response.bool_pedimento;
-            row_cfdi_concept.articulo_homologado_token = token_articulo;
-            row_cfdi_concept.articulo_homologado_identificador = response.identificador;
-            row_cfdi_concept.articulo_homologado_logotipo = gen_art_cat.imagen;
-            row_cfdi_concept.articulo_homologado_clasificacion = gen_art_cat.clasificacion;
-            row_cfdi_concept.articulo_homologado_view = false;
-            this.functionValidaXmlContentArticulos(row_cfdi_concept);
-          }
-
-          if (response.status == 'error') {
-            let translate_response = this.translate.instant(response.message);
-            this.functionValidaXmlContentArticulos(row_cfdi_concept);
-            Swal.fire({
-              position: 'top-end',
-              icon: 'warning',
-              title: translate_response,
-              showConfirmButton: false,
-              timer: 3000
-            })
-          }
-        },
-        error => {
-          console.log(error);
-        }
-      );
+  guardaArticuloCompraXML(row_cfdi_concept: any) {
+    if (row_cfdi_concept.identificador == 'Producto') {
+      row_cfdi_concept.partida_homologada_token = row_cfdi_concept.partida_guardar_tkn;
+      row_cfdi_concept.partida_homologada_view = false;
+      row_cfdi_concept.partida_homologada_nombre = row_cfdi_concept.Descripcion;
+      this.functionValidaXmlContentArticulos(row_cfdi_concept);
     } else {
-      this._comprServ.verificaArticuloServ(this.dataCFDI_emisor_token, token_articulo, identificador).subscribe(
-        response => {
-          if (response.status == 'success') {
-            console.log("gen_art_cat.listado " + gen_art_cat.listado)
-            console.log(row_cfdi_concept);
-            row_cfdi_concept.clasificacion = "";
-            row_cfdi_concept.articulo_homologado_token = token_articulo;
-            row_cfdi_concept.articulo_homologado_identificador = response.identificador;
-            row_cfdi_concept.articulo_homologado_logotipo = gen_art_cat.imagen;
-            row_cfdi_concept.articulo_homologado_clasificacion = gen_art_cat.clasificacion;
-            row_cfdi_concept.articulo_homologado_view = false;
-            console.log(row_cfdi_concept);
-            this.functionValidaXmlContentArticulos(row_cfdi_concept);
-          }
-
-          if (response.status == 'error') {
-            let translate_response = this.translate.instant(response.message);
-            //event.checked = false;
-            this.functionValidaXmlContentArticulos(row_cfdi_concept);
-            Swal.fire({
-              position: 'top-end',
-              icon: 'warning',
-              title: translate_response,
-              showConfirmButton: false,
-              timer: 3000
-            })
-          }
-        },
-        error => {
-          console.log(error);
-        }
-      );
+      row_cfdi_concept.partida_homologada_token = row_cfdi_concept.partida_guardar_tkn;
+      row_cfdi_concept.partida_homologada_view = false;
+      row_cfdi_concept.partida_homologada_nombre = row_cfdi_concept.Descripcion;
+      this.functionValidaXmlContentArticulos(row_cfdi_concept);
     }
     console.log(this.dataCFDI_conceptos);
   }
