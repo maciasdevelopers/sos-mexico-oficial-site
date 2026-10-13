@@ -152,7 +152,7 @@
                           <th pSortableColumn="Cantidad">cantidad&nbsp;<p-sortIcon field="Cantidad" /></th>
                           <th pSortableColumn="Descuento">descuento&nbsp;<p-sortIcon field="Descuento" /></th>
                           <th pSortableColumn="Importe">subtotal&nbsp;<p-sortIcon field="Importe" /></th>
-                          <th pSortableColumn="TotalRetenciones"><i class="fas fa-hand-holding-usd"></i>&nbsp;retenciones&nbsp;<p-sortIcon field="TotalRetenciones" /></th>
+                          <th pSortableColumn="TotalRetenciones" colspan="2"><i class="fas fa-hand-holding-usd"></i>&nbsp;retenciones&nbsp;<p-sortIcon field="TotalRetenciones" /></th>
                           <th pSortableColumn="TotalTraslados"><i class="fa-solid fa-right-left"></i>&nbsp;traslados&nbsp;<p-sortIcon field="TotalTraslados" /></th>
                           <th pSortableColumn="Subtotal">Total&nbsp;<p-sortIcon field="Subtotal" /></th>
                         </tr>
@@ -252,6 +252,15 @@
                           <td style="padding: 5px!important;height: 30px;">${{conceptList.Descuento}}</td>
                           <td style="padding: 5px!important;height: 30px;">${{conceptList.Importe}}</td>
                           <td style="padding: 5px!important;height: 30px;">${{conceptList.TotalRetenciones}}</td>
+                          <td class="ultimo">
+                            <a class="btn btn_extend" 
+                              (click)="verConceptoXMLRetenciones(conceptList);">
+                              ver
+                            </a>
+                            <p-dialog header="Retenciones" [(visible)]="conceptList.articulo_retenciones_modal" [attr.position]="'bottom'" [modal]="true" [style]="{ width: '50rem' }" 
+                              [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+                            </p-dialog>  
+                          </td>
                           <td style="padding: 5px!important;height: 30px;">${{conceptList.TotalTraslados}}</td>
                           <td style="padding: 5px!important;height: 30px;">${{conceptList.Subtotal}}</td>
                         </tr>
