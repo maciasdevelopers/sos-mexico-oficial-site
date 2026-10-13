@@ -546,8 +546,53 @@
         <p>Registre CFDI.</p>
       }
     }
-  
-
+    
+    <div class="col-12 field_file_drop">
+      <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedDescuento($event)" (onFileOver)="fileOverDescuento($event)" (onFileLeave)="fileLeaveDescuento($event)">
+        <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+          <a class="btn btn_load_file" type="button" style="color: #0782d0 !important;" (click)="openFileSelector()">
+            {{'load_files' | translate}} / {{'browse_files' | translate}}
+          </a>
+        </ng-template>
+      </ngx-file-drop>
+    
+      <p-table #docsList [value]="anexosDescuentoFiles" [globalFilterFields]="['relativePath']" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="docsList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th>{{'file' | translate}}</th>
+            <th class="ultimo"></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-item let-rowIndex="rowIndex">
+          <tr>
+            <td><strong>{{ item.relativePath }}</strong></td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteAnexosDescuento(rowIndex);">
+                <i class="fa-solid fa-xmark"></i>
+              </a>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="2" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
     
     <div class="col-12 input-group" style="margin-bottom: 10px!important;">
       <label class="activeInput">{{'observ' | translate}}</label>

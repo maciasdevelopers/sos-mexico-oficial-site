@@ -12,6 +12,7 @@ import { ComprasServService } from '../../../../../../servicios/ssic/compras-ser
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { comprasModeloFContabilizacion } from '../../../../../../modelos/compras/compra/comprasModeloFContabilizacion';
+import { NgxFileDropEntry } from 'ngx-file-drop';
 
 @Component({
   selector: 'app_interno_egresos_compras_descuentos_solicitar',
@@ -119,6 +120,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
   public vinculacion_observaciones: string = '';
   private destruir$ = new Subject<void>();
 
+  public anexosDescuentoFiles: NgxFileDropEntry[] = [];
   public anexosDescuentoDocs: any[] = [];
   public anexosDescuentoNames: any = [];
   public cargandoSolicitud: string = '';
@@ -762,6 +764,97 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
       if (capt_cfdi.type != 'application/pdf') mensajeError = this.translate.instant('err_file_must_be_pdf');
       this.primeAlerts.add({ severity: 'error', summary: this.translate.instant('sos_mexico_informa'), detail: mensajeError });
     }
+  }
+
+  public droppedDescuento(files: NgxFileDropEntry[]) {
+    // 1. Limpiamos estados para recibir el nuevo set de archivos
+    this.anexosDescuentoFiles = files;
+    this.anexosDescuentoNames = [];
+    this.anexosDescuentoDocs = [];
+
+    for (let i = 0; i < files.length; i++) {
+      const droppedFile = files[i];
+
+      if (droppedFile.fileEntry.isFile) {
+        const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
+
+        fileEntry.file((file: File) => {
+          const typoElement = file.type;
+          const nameFile = file.name;
+          const sizeFile = file.size;
+
+          // 2. Validación de tipos y tamaño (2MB)
+          const allowedTypes = ['application/pdf', 'text/xml', 'image/jpeg', 'image/jpg', 'image/png'];
+          const isAllowedType = allowedTypes.includes(typoElement);
+          const isAllowedSize = sizeFile <= 2000000;
+
+          if (isAllowedType && isAllowedSize) {
+            // 3. Inserción directa y limpia
+            // Ya no necesitamos el ciclo for (j...) porque limpiamos al inicio
+            this.anexosDescuentoNames.push({ "typoElement": typoElement, "nameFile": nameFile });
+            this.anexosDescuentoDocs.push(file);
+
+            console.log(`Archivo aceptado: ${nameFile}`);
+          } else {
+            // 4. Manejo de errores específico
+            let mensajeError = '';
+            if (!isAllowedSize) {
+              mensajeError = `El archivo ${nameFile} excede el tamaño permitido (2MB)`;
+            } else if (!isAllowedType) {
+              mensajeError = `El archivo ${nameFile} tiene un formato no permitido (PDF, XML, JPG, PNG)`;
+            }
+
+            Swal.fire({
+              position: 'top-end',
+              icon: 'warning',
+              title: mensajeError,
+              showConfirmButton: false,
+              timer: 3000
+            });
+
+            // Opcional: Remover de la lista de visualización si falló la validación técnica
+            const index = this.anexosDescuentoFiles.findIndex(f => f.relativePath === droppedFile.relativePath);
+            if (index > -1) this.anexosDescuentoFiles.splice(index, 1);
+          }
+        });
+      }
+    }
+  }
+
+  public fileOverDescuento(event: any) {
+    console.log(event);
+  }
+
+  public fileLeaveDescuento(event: any) {
+    console.log(event);
+  }
+
+  deleteAnexosDescuento(posicion: number) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: "¿Desea eliminar el archivo seleccionado?",
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_delete"), // Asegúrate de tener esta llave en tu i18n
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Eliminamos de los 3 arreglos usando el mismo índice
+        this.anexosDescuentoFiles.splice(posicion, 1);
+        this.anexosDescuentoNames.splice(posicion, 1);
+        this.anexosDescuentoDocs.splice(posicion, 1);
+
+        Swal.fire({
+          position: 'center',
+          icon: 'success',
+          title: 'Archivo eliminado correctamente',
+          showConfirmButton: false,
+          timer: 1500
+        });
+      }
+    });
   }
 
   keyupObservacionVinculacion(event: any) {
