@@ -1,6 +1,11 @@
 <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
   <label for="fechaAltaProd" class="activeInput">{{'fecha_cont' | translate}}</label>
-  <input class="validate datepicker" id="fechaContabilizacionCompra" name="fechaContabilizacionCompra" (change)="select_fecha_contabilizacion($event.target);">
+  <input class="validate datepicker" id="fechaContabilizacionCompra" name="fechaContabilizacionCompra" 
+    type="date" [class.disabled]="!fcontab_compra_modelo.view_cont ? 'disabled' : ''"
+    [attr.disabled]="!fcontab_compra_modelo.view_cont ? true : null"
+    [attr.aria-disabled]="!fcontab_compra_modelo.view_cont ? 'true' : null"
+    [attr.value]="fcontab_compra_modelo.fecha_contabilizacion != '' ? fcontab_compra_modelo.fecha_contabilizacion : null"
+    (change)="select_fecha_contabilizacion($event.target);">
 </div>
 
 <div class="col-12">

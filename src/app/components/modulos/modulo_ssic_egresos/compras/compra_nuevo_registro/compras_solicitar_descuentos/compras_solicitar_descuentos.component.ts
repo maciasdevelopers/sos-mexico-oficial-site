@@ -11,6 +11,7 @@ import { MonedasService } from '../../../../../../servicios/monedas.service';
 import { ComprasServService } from '../../../../../../servicios/ssic/compras-serv.service';
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { comprasModeloFContabilizacion } from '../../../../../../modelos/compras/compra/comprasModeloFContabilizacion';
 
 @Component({
   selector: 'app_interno_egresos_compras_descuentos_solicitar',
@@ -47,6 +48,7 @@ import { ComunicacionInternaService } from '../../../../../../servicios/comunica
   ]
 })
 export class ComprasSolicitarDescuentosComponent implements OnInit{
+  public fcontab_compra_modelo: comprasModeloFContabilizacion;
   public descuento_fecha_contab:string = ""; 
 
   public cargandoXml:boolean = false;
@@ -131,7 +133,9 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
     private relInterna: ComunicacionInternaService,
     private _comprServ: ComprasServService,
     private primeAlerts: MessageService
-  ){}
+  ){
+    this.fcontab_compra_modelo = new comprasModeloFContabilizacion('', false);
+  }
 
   ngOnInit(): void {
     this.monedasCatalogoApi();
@@ -417,6 +421,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
   }
 
   procesaCuerpoCFDI(xmlNode: any, childNodes: any) {
+    this.fcontab_compra_modelo.fecha_contabilizacion = xmlNode.getAttribute('Fecha') ? xmlNode.getAttribute('Fecha')?.split('T')[0] ?? '' : '';
     this.descuento_fecha_contab = xmlNode.getAttribute('Fecha') ? xmlNode.getAttribute('Fecha')?.split('T')[0] ?? '' : '';
     //this.compra_fecha_vencimiento = xmlNode.getAttribute('Fecha') ? xmlNode.getAttribute('Fecha')?.split('T')[0] ?? '' : '';
 
@@ -548,6 +553,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
         partida_guardar_identificador: "",
         //Articulo a homologar generales
         partida_homologada_token: "",
+        compra_homologada_token: "",
         partida_homologada_info: [],
         partida_homologada_view: false,
         partida_homologada_nombre: "",
@@ -639,6 +645,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
   guardaArticuloCompraXML(row_cfdi_concept: any) {
     let lgProd = this.CFDIRelacionadosListPartidas.find((row: any) => row.token_detcompra === row_cfdi_concept.partida_guardar_tkn);
     row_cfdi_concept.partida_homologada_token = row_cfdi_concept.partida_guardar_tkn;
+    row_cfdi_concept.compra_homologada_token = lgProd.token_compras;
     row_cfdi_concept.partida_homologada_info = lgProd;
     row_cfdi_concept.partida_homologada_view = false;
     row_cfdi_concept.partida_homologada_nombre = row_cfdi_concept.Descripcion;
