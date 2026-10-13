@@ -253,10 +253,12 @@
                           <td style="padding: 5px!important;height: 30px;">${{conceptList.Importe}}</td>
                           <td style="padding: 5px!important;height: 30px;">${{conceptList.TotalRetenciones}}</td>
                           <td class="ultimo">
-                            <a class="btn btn_extend" 
-                              (click)="verConceptoXMLRetenciones(conceptList);">
-                              ver
-                            </a>
+                            <a class="btn" [ngClass]="activaBotonRetencionesClass(conceptList)"
+                                  [attr.disabled]="!activaBotonRetencionesEnabled(conceptList) ? true : null"
+                                  [attr.aria-disabled]="!activaBotonRetencionesEnabled(conceptList) ? true : null"
+                                  (click)="activaBotonRetencionesEnabled(conceptList) && verConceptoXMLRetenciones(conceptList);">
+                                  <i class="fa-solid" [ngClass]="activaBotonRetencionesIcono(conceptList)"></i>
+                                </a>
                             <p-dialog header="Retenciones" [(visible)]="conceptList.articulo_retenciones_modal" [attr.position]="'bottom'" [modal]="true" [style]="{ width: '50rem' }" 
                               [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
                             </p-dialog>  

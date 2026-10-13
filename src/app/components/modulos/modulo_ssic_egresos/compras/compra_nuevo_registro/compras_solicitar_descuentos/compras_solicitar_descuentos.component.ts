@@ -649,6 +649,32 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
     console.log(this.dataCFDI_conceptos);
   }
 
+  //Retenciones
+  activaBotonRetencionesClass(row_cfdi_concept: any) {
+    var clase = "";
+    if (row_cfdi_concept.retenciones.length == 0) {
+      clase = "bg-blue-600 disabled";
+    } else {
+      clase = "bg-blue-600";
+    }
+    return clase;
+  }
+
+  activaBotonRetencionesEnabled(row_cfdi_concept: any) {
+    const valida_abre_tras = row_cfdi_concept.retenciones.length > 0;
+    return valida_abre_tras;
+  }
+
+  activaBotonRetencionesIcono(row_cfdi_concept: any) {
+    var clase = "";
+    if ( row_cfdi_concept.retenciones.length == 0) {
+      clase = "fa-ban";
+    } else {
+      clase = "fa-eye";
+    }
+    return clase;
+  }
+
   verConceptoXMLRetenciones(row_cfdi_concept: any){
     row_cfdi_concept.articulo_retenciones_modal = !row_cfdi_concept.articulo_retenciones_modal ? true : false ;
   }
