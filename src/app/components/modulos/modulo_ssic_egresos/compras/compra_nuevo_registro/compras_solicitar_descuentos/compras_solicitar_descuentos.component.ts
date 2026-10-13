@@ -665,6 +665,10 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
     row_cfdi_concept.articulo_retenciones_modal = !row_cfdi_concept.articulo_retenciones_modal ? true : false ;
   }
 
+  verConceptoXMLTraslados(row_cfdi_concept: any){
+    row_cfdi_concept.articulo_traslados_modal = !row_cfdi_concept.articulo_traslados_modal ? true : false ;
+  }
+
   functionValidaXmlContentArticulos(row_cfdi_concept: any) {
     try {
       var result_validacion: any = row_cfdi_concept.partida_homologada_token != '';
