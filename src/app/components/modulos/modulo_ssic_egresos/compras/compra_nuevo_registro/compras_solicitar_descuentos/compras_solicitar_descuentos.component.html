@@ -146,6 +146,7 @@
                         <tr>
                           <th class="ultimo" pSortableColumn="num_lista">&nbsp;<p-sortIcon field="num_lista" /></th>
                           <th pSortableColumn="Descripcion" colspan="2">Concepto / Descripci&oacute;n&nbsp;<p-sortIcon field="Descripcion" /></th>
+                          <th pSortableColumn="Unidad">Unidad de Medida-SAT&nbsp;<p-sortIcon field="Unidad" /></th>
                           <th pSortableColumn="ClaveProdServ">Cat&aacute;logo SAT&nbsp;<p-sortIcon field="ClaveProdServ" /></th>
                           <th pSortableColumn="ValorUnitario">Valor unitario&nbsp;<p-sortIcon field="ValorUnitario" /></th>
                           <th pSortableColumn="Cantidad">cantidad&nbsp;<p-sortIcon field="Cantidad" /></th>
@@ -244,6 +245,7 @@
                               </div>
                             </p-dialog>
                           </td>
+                          <td style="padding: 5px!important;height: 30px;">{{conceptList.Unidad}}</td>
                           <td style="padding: 5px!important;height: 30px;">{{conceptList.ClaveProdServ}}</td>
                           <td style="padding: 5px!important;height: 30px;">${{conceptList.ValorUnitario}}</td>
                           <td style="padding: 5px!important;height: 30px;">{{conceptList.Cantidad}}</td>
