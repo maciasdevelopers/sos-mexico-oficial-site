@@ -71,6 +71,7 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
   dataCFDIRelacionados_obj: any = {};
   CFDIRelacionadosListUUID:any = [];
   CFDIRelacionadosListCompras:any = [];
+  CFDIRelacionadosListPartidas:any = [];
 
   //cfdi:Comprobante//cfdi:Emisor
   dataCFDIEmisor_obj: any = {};
@@ -221,8 +222,9 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
     this._comprServ.partidasComprasCFDIRelacionados(this.CFDIRelacionadosListUUID).subscribe(
       response => {
         if (response.status == 'success') {
-          this.CFDIRelacionadosListCompras = response.partidas;
-          console.log(this.CFDIRelacionadosListCompras);
+          this.CFDIRelacionadosListCompras = response.compras_vinculadas;
+          this.CFDIRelacionadosListPartidas = response.partidas;
+          console.log(this.CFDIRelacionadosListPartidas);
         }
       }
     )
@@ -543,9 +545,11 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
         partida_homologada_iva: "",
         //Articulo para guardar
         partida_guardar_tkn: "",
+        //partida_guardar_info = [],
         partida_guardar_identificador: "",
         //Articulo a homologar generales
         partida_homologada_token: "",
+        partida_homologada_info: [],
         partida_homologada_view: false,
         partida_homologada_nombre: "",
       }
@@ -621,26 +625,37 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
     }
 
     row_cfdi_concept.partida_guardar_tkn = lgProd.token_detcompra;
+    row_cfdi_concept.partida_homologada_info = [];
     row_cfdi_concept.partida_guardar_identificador = lgProd.identificador;
   }
 
   cancelarArticuloCompra(row_cfdi_concept: any) {
     row_cfdi_concept.partida_guardar_tkn = '';
     row_cfdi_concept.partida_guardar_identificador = '';
+    row_cfdi_concept.partida_homologada_info = [];
     row_cfdi_concept.partida_homologada_view = false;
     console.log(this.dataCFDI_conceptos);
   }
 
   guardaArticuloCompraXML(row_cfdi_concept: any) {
+    let lgProd = this.CFDIRelacionadosListPartidas.find((row: any) => row.token_detcompra === row_cfdi_concept.partida_guardar_tkn);
     if (row_cfdi_concept.identificador == 'Producto') {
       row_cfdi_concept.partida_homologada_token = row_cfdi_concept.partida_guardar_tkn;
+      row_cfdi_concept.partida_homologada_info = lgProd;
       row_cfdi_concept.partida_homologada_view = false;
       row_cfdi_concept.partida_homologada_nombre = row_cfdi_concept.Descripcion;
+      
+      row_cfdi_concept.partida_guardar_tkn = '';
+      row_cfdi_concept.partida_guardar_identificador = '';
       this.functionValidaXmlContentArticulos(row_cfdi_concept);
     } else {
       row_cfdi_concept.partida_homologada_token = row_cfdi_concept.partida_guardar_tkn;
+      row_cfdi_concept.partida_homologada_info = lgProd;
       row_cfdi_concept.partida_homologada_view = false;
       row_cfdi_concept.partida_homologada_nombre = row_cfdi_concept.Descripcion;
+      
+      row_cfdi_concept.partida_guardar_tkn = '';
+      row_cfdi_concept.partida_guardar_identificador = '';
       this.functionValidaXmlContentArticulos(row_cfdi_concept);
     }
     console.log(this.dataCFDI_conceptos);
@@ -728,36 +743,24 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
         !this.documentoCFDISATPdf ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe cargar el documento de verificación de comprobante fiscal degital correspondiente a esta compra' }) : null;
 
         
-        this._comprServ.registraCompraPorCFDI(
+        this._comprServ.comprasRegistrarDescuentoSolicitud(
           this.descuento_fecha_contab,
-          "",//compra_fecha_vencimiento,
           this.dataCFDI_comprobante_obj,
           this.compra_total,
           this.dataCFDIRelacionados_obj,
           this.dataCFDIEmisor_obj,
-          "",//dataCFDI_emisor_token
           this.dataCFDIReceptor_obj,
+          this.CFDIRelacionadosListCompras,
           this.dataCFDI_conceptos,
           this.dataCFDI_impuestos_retenidos_lista,
           this.dataCFDI_impuestos_trasladados_lista,
           this.dataCFDIComplemento_obj,
-          "",//dataCFDIComplemento_carta_porte_obj
-          "",//compra_contado_credito
-          "",//proveedorAnticipoaplicado
-          "",//classRecibeArtPago
-          "",//tipoLugarRecepcion
-    
-          "",//compra_fecha_tentativa_salida
-          "",//tknLugarSalida
-          "",//compra_fecha_tentativa_recepcion
-          "",//tknLugarRecepcion
     
           this.documentoCFDIXml,
           this.documentoCFDIPdf,
           this.documentoCFDISATPdf,
           this.vinculacion_observaciones,
-          this.anexosDescuentoDocs,
-          ""//pagar,
+          this.anexosDescuentoDocs
         ).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);

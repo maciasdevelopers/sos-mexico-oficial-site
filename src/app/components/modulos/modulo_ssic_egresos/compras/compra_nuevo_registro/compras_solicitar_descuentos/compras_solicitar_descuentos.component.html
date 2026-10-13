@@ -167,7 +167,7 @@
                               <i class="fa-solid" [ngClass]="conceptList.partida_homologada_token == '' ? 'fa-eye' : 'fa-check-double'"></i>
                             </a>
                             <p-dialog header="CATALOGO DE PRODUCTOS Y SERVICIOS" [(visible)]="conceptList.partida_homologada_view" [style]="{ width: '95%' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-                              <p-table #prodServCatGral [value]="CFDIRelacionadosListCompras" dataKey="listado" [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" 
+                              <p-table #prodServCatGral [value]="CFDIRelacionadosListPartidas" dataKey="listado" [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" 
                                 responsiveLayout="stack" [globalFilterFields]="['num_lista','token_articulo','identificador','clasificacion','sat','clave','concepto']">
                                 <ng-template #caption>
                                   <div class="flex">
