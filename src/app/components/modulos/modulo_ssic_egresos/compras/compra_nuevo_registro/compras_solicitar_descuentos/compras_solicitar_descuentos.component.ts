@@ -75,7 +75,6 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
 
   //cfdi:Comprobante//cfdi:Emisor
   dataCFDIEmisor_obj: any = {};
-  dataEmisor: any = [];
   public dataCFDI_emisor_rfc: string = '';
 
   //cfdi:Comprobante//cfdi:Receptor
@@ -639,30 +638,45 @@ export class ComprasSolicitarDescuentosComponent implements OnInit{
 
   guardaArticuloCompraXML(row_cfdi_concept: any) {
     let lgProd = this.CFDIRelacionadosListPartidas.find((row: any) => row.token_detcompra === row_cfdi_concept.partida_guardar_tkn);
-    if (row_cfdi_concept.identificador == 'Producto') {
-      row_cfdi_concept.partida_homologada_token = row_cfdi_concept.partida_guardar_tkn;
-      row_cfdi_concept.partida_homologada_info = lgProd;
-      row_cfdi_concept.partida_homologada_view = false;
-      row_cfdi_concept.partida_homologada_nombre = row_cfdi_concept.Descripcion;
-      
-      row_cfdi_concept.partida_guardar_tkn = '';
-      row_cfdi_concept.partida_guardar_identificador = '';
-      this.functionValidaXmlContentArticulos(row_cfdi_concept);
-    } else {
-      row_cfdi_concept.partida_homologada_token = row_cfdi_concept.partida_guardar_tkn;
-      row_cfdi_concept.partida_homologada_info = lgProd;
-      row_cfdi_concept.partida_homologada_view = false;
-      row_cfdi_concept.partida_homologada_nombre = row_cfdi_concept.Descripcion;
-      
-      row_cfdi_concept.partida_guardar_tkn = '';
-      row_cfdi_concept.partida_guardar_identificador = '';
-      this.functionValidaXmlContentArticulos(row_cfdi_concept);
-    }
+    row_cfdi_concept.partida_homologada_token = row_cfdi_concept.partida_guardar_tkn;
+    row_cfdi_concept.partida_homologada_info = lgProd;
+    row_cfdi_concept.partida_homologada_view = false;
+    row_cfdi_concept.partida_homologada_nombre = row_cfdi_concept.Descripcion;
+    
+    row_cfdi_concept.partida_guardar_tkn = '';
+    row_cfdi_concept.partida_guardar_identificador = '';
+    this.functionValidaXmlContentArticulos(row_cfdi_concept);
     console.log(this.dataCFDI_conceptos);
   }
 
   verConceptoXMLRetenciones(row_cfdi_concept: any){
     row_cfdi_concept.articulo_retenciones_modal = !row_cfdi_concept.articulo_retenciones_modal ? true : false ;
+  }
+
+  //traslados
+  activaBotonTrasladosClass(row_cfdi_concept: any) {
+    var clase = "";
+    if (row_cfdi_concept.traslados.length == 0) {
+      clase = "bg-blue-600 disabled";
+    } else {
+      clase = "bg-blue-600";
+    }
+    return clase;
+  }
+
+  activaBotonTrasladosEnabled(row_cfdi_concept: any) {
+    const valida_abre_tras = row_cfdi_concept.traslados.length > 0;
+    return valida_abre_tras;
+  }
+
+  activaBotonTrasladosIcono(row_cfdi_concept: any) {
+    var clase = "";
+    if (row_cfdi_concept.traslados.length == 0) {
+      clase = "fa-ban";
+    } else {
+      clase = "fa-eye";
+    }
+    return clase;
   }
 
   verConceptoXMLTraslados(row_cfdi_concept: any){
