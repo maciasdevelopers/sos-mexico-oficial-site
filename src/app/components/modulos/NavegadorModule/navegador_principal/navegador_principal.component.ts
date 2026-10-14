@@ -108,6 +108,11 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
 
   private destruiyeNavBar$ = new Subject<void>();
 
+  get empresa$() {
+    //console.log(this.sessionContext.empresa$());empresa_to_access_modules
+    return this.sessionContext.empresa$();
+  }
+
   constructor(
     private routerr: Router,
     private translate: TranslateService,
@@ -129,11 +134,20 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.empresa$.pipe(takeUntil(this.destruiyeNavBar$)).subscribe(empresa => {
+      if (empresa) {
+        this.sessionContext.loadModulosList();
+        this.sessionContext.startPollingModulos(30000);
+        this.sessionContext.loadSettingsList();
+      }
+    });
+
     this.sessionContext.lenguaje$.pipe(takeUntil(this.destruiyeNavBar$)).subscribe(lang => {
       if (lang) {
         this.translate.use(lang);
       }
     });
+
     this.sessionContext.modulos$.subscribe(modulos => {
       this.listaModulos = modulos.map((m: any) => ({ ...m, expanded: false }));
     });
@@ -142,7 +156,6 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     });
     this.inicializaMenus();
     this.listenNotificaciones();
-    //this.servMouse.tiempo_inactivo_contador();
     this.listaEmpresasVinculadasUser();
     this.relojAutomatico();
     this.getPermLogin();
@@ -151,7 +164,6 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     contadorReloj.pipe(takeUntil(this.destruiyeNavBar$)).subscribe((n: any) => {
       this.relojAutomatico();
     });
-    //setInterval(() => this.notificaComprasPriodicasDia(), 300000);
   }
 
   listenNotificaciones() {
@@ -769,10 +781,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     ];
   }
 
-  get empresa$() {
-    //console.log(this.sessionContext.empresa$());empresa_to_access_modules
-    return this.sessionContext.empresa$();
-  }
+
 
   get empresa_data() {
     //console.log(this.sessionContext.empresa_data);
@@ -883,6 +892,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
   }
 
   cambiarEmpresa(empresa_token: any) {
+    this.sessionContext.stopPollingModulos();
     this.sessionContext.selectEmpresaVinc(empresa_token)
     .subscribe({
       next: (context) => {

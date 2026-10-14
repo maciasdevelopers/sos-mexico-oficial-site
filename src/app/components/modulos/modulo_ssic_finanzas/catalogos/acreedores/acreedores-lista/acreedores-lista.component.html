@@ -13,7 +13,7 @@
                 <i class="fa-solid fa-plus"></i>&nbsp;{{'acree_reg' | translate}}</a>
               <a class="btn btn_extend bg-indigo-600" (click)="lista_acreedores();lista_acreedores_mx();lista_acreedores_ext();">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}</a>
-              <a class="btn btn_extend bg-indigo-600" (click)="lista_acredores_eliminados();">
+              <a class="btn btn_extend bg-indigo-600" (click)="ver_acredores_eliminados();">
                 <i class="fa-solid fa-trash"></i>&nbsp;acreedores eliminados
               </a>
               <a class="btn btn_extend bg-green-600 descarga_lista_excel"
@@ -333,319 +333,332 @@
 
 <p-dialog header="Informaci&oacute;n del acreedor" [(visible)]="acreedor_desglose_view" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (acrInfo of acreeDetalleData; track $index) {
-    <div class="form data-reg row"><!-- noneView-->
-      <div class="col-12 explain">
-        <h6 class="title">{{'email' | translate}}</h6>
-        <h6 class="content">{{acrInfo.email}}</h6>
-      </div>
+    <form class="row formRegAcreedores" [formGroup]="formAcreedor" #formRegAcreedores="ngForm" autocomplete="off" name="formRegAcreedores" enctype="multipart/form-data" (ngSubmit)="actualizarAcreedor(acrInfo);">
       <div class="container col-12 row" style="padding: 0!important;margin: 0!important;">
-        <form class="row formRegAcreedores" [formGroup]="formAcreedor" #formRegAcreedores="ngForm" autocomplete="off" name="formRegAcreedores" enctype="multipart/form-data" (ngSubmit)="actualizarAcreedor(acrInfo.token_cat_acreedores);">
-          <!-- Tipo de acreedor -->
-          <div class="col-12">
-            <label class="activeInput">Tipo de acreedor</label>
-            <div class="col-12 form-check radio_check">
-              <input class="form-check-input" type="radio" [checked]="acrInfo.tipo == 'nacional'" (change)="tipoSeleccionado('nacional');" name="tipoAcree">
-              <label class="form-check-label">Nacional</label>
-            </div>
-            <div class="col-12 form-check radio_check">
-              <input class="form-check-input" type="radio" [checked]="acrInfo.tipo == 'extranjero'" (change)="tipoSeleccionado('extranjero');" name="tipoAcree">
-              <label class="form-check-label">Extranjero</label>
-            </div>
-          </div>
-
-          <!-- Subtipo (persona física o moral) *ngIf="formAcreedor.get('tipoAcree')?.value" -->
-          <div class="col-12">
-            <label class="activeInput">Tipo de persona</label>
-            <div class="col-12 form-check radio_check">
-              <input class="form-check-input" type="radio" [checked]="acrInfo.subtipo == 'acreeFisica'"
-                [ngClass]="!acreeModelo.tipoAcree ? 'disabled' : ''"
-                [attr.disabled]="!acreeModelo.tipoAcree ? true : null"
-                [attr.aria-disabled]="!acreeModelo.tipoAcree ? true : null"
-                (change)="acreeModelo.subtipoAcree = 'acreeFisica';" name="subtipoAcree">
-              <label class="form-check-label">Persona física</label>
-            </div>
-            <div class="col-12 form-check radio_check">
-              <input class="form-check-input" type="radio" [checked]="acrInfo.subtipo == 'acreeMoral'"
-                [ngClass]="!acreeModelo.tipoAcree ? 'disabled' : ''"
-                [attr.disabled]="!acreeModelo.tipoAcree ? true : null"
-                [attr.aria-disabled]="!acreeModelo.tipoAcree ? true : null"
-                (change)="acreeModelo.subtipoAcree = 'acreeMoral';" name="subtipoAcree">
-              <label class="form-check-label">Persona moral</label>
-            </div>
-          </div>
-
-          <div class="col-12 row">
-            <!-- RFC (solo nacional) -->
-            <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
-              <label class="activeInput form-label">RFC con Homoclave</label>
-              <input id="verif_rfcAcree" class="verif_rfc validate inputWthPass rfcMayus" type="text"
-                [value]="acrInfo.rfc_acr" placeholder="Ej. ABCD000000XXX" minlength="12" maxlength="13"
-                (input)="limitarLongitudRfc($event,13);validaAcreeRfc($event.target,acrInfo.token_cat_acreedores);">
-              <!--<div *ngIf="formAcreedor.get('rfc')?.invalid && formAcreedor.get('rfc')?.touched" class="text-danger">RFC inválido o faltante</div>-->
-            </div>
-
-            @if (esExtranjero) {
-            <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
-              <label class="activeInput form-label">Tax ID</label>
-              <input id="verif_taxIDAcree" type="text" class="verif_rfc validate inputWthPass rfcMayus" [value]="acrInfo.tax_id_acr" formControlName="taxID" placeholder="Ej. 123456789">
-              <!--<div *ngIf="formAcreedor.get('taxID')?.invalid && formAcreedor.get('taxID')?.touched" class="text-danger">Tax ID requerido (mínimo 9 caracteres)</div>-->
-            </div>
-            }
-
-            <!-- Nombre o razón social -->
-            <div class="input-group col-12">
-              <label class="activeInput form-label"><span class="obligatorio">Nombre / Raz&oacute;n social</span></label>
-              <input id="verifNameAcreedor" type="text" class="validate" [value]="acrInfo.nombre" (keyup)="keyupNombreAcree($event.target,acrInfo.token_cat_acreedores);">
-            </div>
-
-            <!-- Nombre o razón social -->
-            <div class="input-group col-12">
-              <label class="activeInput form-label"><span class="obligatorio">Nombre Comercial</span></label>
-              <input id="verifNameComercialAcreedor" type="text" class="validate" [value]="acrInfo.nombre_comercial" (keyup)="keyupNombreComercialAcree($event.target,acrInfo.token_cat_acreedores);">
-            </div>
-
-            <!-- Nombre o razón social -->
-            <div class="input-group col-12">
-              <label class="activeInput form-label">{{'email' | translate}}</label>
-              <input id="verifNameEmailAcreedor" type="email" class="validate" [value]="acrInfo.email" (keyup)="keyupMailAcree($event.target,acrInfo.token_cat_acreedores);">
-            </div>
-
-            <div class="input-group col-12">
-              <label for="fechaAltaProd" class="activeInput">Cuenta contable</label>
-              <input id="verifccontableAcreedor" class="validate" type="text" [value]="acrInfo.cuenta_contable" (keyup)="keyupCuentaContableAcree($event.target,acrInfo.token_cat_acreedores);">
-            </div>
-          </div>
-
-          <div class="col-12">
-            <label class="activeInput">Accesos</label>
-            <div class="col-12 form-check radio_check">
-              <input class="form-check-input" type="checkbox" [checked]="acrInfo.habilita_reembolsos" (click)="selectHabilitaReembolsos($event.target,acrInfo.token_cat_acreedores);"><!---->
-              <label class="form-check-label">Reembolsos</label>
-            </div>
-          </div>
-
-          <div class="input-group col-12">
-            <label class="activeInput"><span class="obligatorio">Regimen fiscal</span></label>
-            <p-select [ngClass]="acreeModelo.tipoAcree === '' || acreeModelo.subtipoAcree === '' || !acreeModelo.habilita_reembolsos ? 'disabled' : ''"
-              [disabled]="acreeModelo.tipoAcree === '' || acreeModelo.subtipoAcree === '' || !acreeModelo.habilita_reembolsos"
-              [attr.aria-disabled]="acreeModelo.tipoAcree === '' || acreeModelo.subtipoAcree === '' || !acreeModelo.habilita_reembolsos ? true : null"
-              [options]="acreeModelo.subtipoAcree == 'acreeFisica' ? PfAllRegFisArray : PmAllRegFisArray"
-              id="selectedFiscalRegimen" formControlName="regimen_fiscal" optionValue="regimen"
-              optionLabel="regimen" [filter]="true" filterBy="regimen" [showClear]="true"
-              [placeholder]="'opt_select' | translate" class="w-full md:w-56"
-              (onChange)="changeRegimenFiscal($event.value,acrInfo.token_cat_acreedores);">
-              <ng-template #selectedItem let-sel>
-                <div class="flex items-center gap-2">
-                  <div>{{sel.regimen}}</div>
-                </div>
-              </ng-template>
-              <ng-template let-reg #item>
-                <div class="flex items-center gap-2">
-                  <div>{{reg.regimen}}</div>
-                </div>
-              </ng-template>
-            </p-select>
-          </div>
-          <p-divider />
-          <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
-              <h6 class="title">Vincular trabajador</h6>
-            </div>
-            <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-              <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
-              <input class="form-check-input" type="checkbox" [checked]="acreeModelo.trabajador_vinculado != ''" (click)="decideVinculaTrab($event.target);">
-              <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
-            </div>
-            <div id="decideinfoDetWorker" class="col-12" [ngClass]="acreeModelo.trabajador_vinculado != '' ? '' : 'noneView'" style="padding: 0;">
-              <p-table #acrRelTrab [value]="listaRelationsTrab" [paginator]="true" [rows]="10"
-                [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
-                [globalFilterFields]="['people_relacionado_token','people_relacionado_folio','people_relacionado_nombre_completo','people_relacionado_comercial_nombre']">
-                <ng-template #caption>
-                  <div class="flex">
-                    <p-iconfield iconPosition="left" class="ml-auto">
-                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                      <input pInputText type="text"
-                        (input)="acrRelTrab.filterGlobal($event.target.value, 'contains')"
-                        placeholder="{{'bus_car' | translate}}" />
-                    </p-iconfield>
-                  </div>
-                </ng-template>
-                <ng-template #header>
-                  <tr>
-                    <th class="ultimo"></th>
-                    <th pSortableColumn="people_relacionado_folio">folio&nbsp;<p-sortIcon field="people_relacionado_folio" /></th>
-                    <th pSortableColumn="people_relacionado_nombre_completo">nombre&nbsp;<p-sortIcon field="people_relacionado_nombre_completo" /></th>
-                    <th pSortableColumn="people_relacionado_comercial_nombre">combre comercial&nbsp;<p-sortIcon field="people_relacionado_comercial_nombre" /></th>
-                  </tr>
-                </ng-template>
-                <ng-template #body let-trab>
-                  <tr>
-                    <td>
-                      <div class="form-check radio_check">
-                        <input class="form-check-input" type="radio" name="acrTrabSelect"
-                          [checked]="trab.people_relacionado_token == acrInfo.trabajador_vinculado"
-                          (click)="vincula_select_trabajador(trab.people_relacionado_token,acrInfo.token_cat_acreedores);">
-                      </div>
-                    </td>
-                    <td>{{trab.people_relacionado_folio}}</td>
-                    <td>{{trab.people_relacionado_nombre_completo}}</td>
-                    <td>{{trab.people_relacionado_comercial_nombre}}</td>
-                  </tr>
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                  <tr>
-                    <td colspan="4" class="text-center py-4">
-                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                        {{'no_rows' | translate}}
-                      </p>
-                    </td>
-                  </tr>
-                </ng-template>
-              </p-table>
-            </div>
-          </div>
-          <p-divider />
-          <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
-              <h6 class="title">Vincular proveedor</h6>
-            </div>
-            <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-              <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
-              <input class="form-check-input" type="checkbox" [checked]="acreeModelo.proveedor_vinculado != ''"
-                (click)="decideVinculaProv($event.target);">
-              <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
-            </div>
-            <div id="decideinfoDetProv" class="col-12" [ngClass]="acreeModelo.proveedor_vinculado != '' ? '' : 'noneView'" style="padding: 0;">
-              <p-table #acrRelProv [value]="listaRelationsProv" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
-                [globalFilterFields]="['people_relacionado_token','people_relacionado_folio','people_relacionado_nombre_completo','people_relacionado_comercial_nombre']">
-                <ng-template #caption>
-                  <div class="flex">
-                    <p-iconfield iconPosition="left" class="ml-auto">
-                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                      <input pInputText type="text"
-                        (input)="acrRelProv.filterGlobal($event.target.value, 'contains')"
-                        placeholder="{{'bus_car' | translate}}" />
-                    </p-iconfield>
-                  </div>
-                </ng-template>
-                <ng-template #header>
-                  <tr>
-                    <th class="ultimo"></th>
-                    <th pSortableColumn="people_relacionado_folio">folio&nbsp;<p-sortIcon field="people_relacionado_folio" /></th>
-                    <th pSortableColumn="people_relacionado_nombre_completo">nombre&nbsp;<p-sortIcon field="people_relacionado_nombre_completo" /></th>
-                    <th pSortableColumn="people_relacionado_comercial_nombre">combre comercial&nbsp;<p-sortIcon field="people_relacionado_comercial_nombre" /></th>
-                  </tr>
-                </ng-template>
-                <ng-template #body let-prov>
-                  <tr>
-                    <td>
-                      <div class="form-check radio_check">
-                        <input class="form-check-input" type="radio" name="acrProvSelect"
-                          [checked]="prov.people_relacionado_token == acrInfo.proveedor_vinculado"
-                          (click)="vincula_select_proveedor(prov.people_relacionado_token,acrInfo.token_cat_acreedores);">
-                      </div>
-                    </td>
-                    <td>{{prov.people_relacionado_folio}}</td>
-                    <td>{{prov.people_relacionado_nombre_completo}}</td>
-                    <td>{{prov.people_relacionado_comercial_nombre}}</td>
-                  </tr>
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                  <tr>
-                    <td colspan="4" class="text-center py-4">
-                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                        {{'no_rows' | translate}}
-                      </p>
-                    </td>
-                  </tr>
-                </ng-template>
-              </p-table>
-            </div>
-          </div>
-          <p-divider />
-          <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
-              <h6 class="title">Vincular deudor</h6>
-            </div>
-            <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-              <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
-              <input class="form-check-input" type="checkbox" [checked]="acreeModelo.deudor_vinculado != ''"
-                (click)="decideocupaDeudor($event.target);">
-              <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
-            </div>
-            <div id="decideinfoDetDeu" class="col-12" [ngClass]="acreeModelo.deudor_vinculado != '' ? '' : 'noneView'" style="padding: 0;">
-              <p-table #acrRelDeudor [value]="listaRelationsDeu" [paginator]="true" [rows]="10"
-                [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
-                [globalFilterFields]="['people_relacionado_token','people_relacionado_folio','people_relacionado_nombre_completo','people_relacionado_comercial_nombre']">
-                <ng-template #caption>
-                  <div class="flex">
-                    <p-iconfield iconPosition="left" class="ml-auto">
-                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                      <input pInputText type="text"
-                        (input)="acrRelDeudor.filterGlobal($event.target.value, 'contains')"
-                        placeholder="{{'bus_car' | translate}}" />
-                    </p-iconfield>
-                  </div>
-                </ng-template>
-                <ng-template #header>
-                  <tr>
-                    <th class="ultimo"></th>
-                    <th pSortableColumn="people_relacionado_folio">folio&nbsp;<p-sortIcon field="people_relacionado_folio" /></th>
-                    <th pSortableColumn="people_relacionado_nombre_completo">nombre&nbsp;<p-sortIcon field="people_relacionado_nombre_completo" /></th>
-                    <th pSortableColumn="people_relacionado_comercial_nombre">combre comercial&nbsp;<p-sortIcon field="people_relacionado_comercial_nombre" /></th>
-                    <th pSortableColumn="trab_nombre">empleado vinculado&nbsp;<p-sortIcon field="trab_nombre" /></th>
-                    <th pSortableColumn="prov_nombre">proveedor vinculado&nbsp;<p-sortIcon field="prov_nombre" /></th>
-                    <th pSortableColumn="acr_nombre">acreedor vinculado&nbsp;<p-sortIcon field="acr_nombre" /></th>
-                  </tr>
-                </ng-template>
-                <ng-template #body let-deu>
-                  <tr>
-                    <td>
-                      <div class="form-check radio_check">
-                        <input class="form-check-input" type="radio" name="acrDeuSelect"
-                          [checked]="deu.people_relacionado_token == acrInfo.deudor_vinculado"
-                          (click)="vincula_select_deudor(deu.people_relacionado_token,acrInfo.token_cat_acreedores);">
-                      </div>
-                    </td>
-                    <td>{{deu.people_relacionado_folio}}</td>
-                    <td>{{deu.people_relacionado_nombre_completo}}</td>
-                    <td>{{deu.people_relacionado_comercial_nombre}}</td>
-                    <td [ngClass]="deu.trab_nombre != 'N/A' ? 'name' : ''">{{deu.trab_folio != 'N/A' ? deu.trab_folio+" "+deu.trab_nombre : deu.trab_nombre}}</td>
-                    <td [ngClass]="deu.prov_nombre != 'N/A' ? 'name' : ''">{{deu.prov_folio != 'N/A' ? deu.prov_folio+" "+deu.prov_nombre : deu.prov_nombre}}</td>
-                    <td [ngClass]="deu.acr_nombre != 'N/A' ? 'name' : ''">{{deu.acr_folio != 'N/A' ? deu.acr_folio+" "+deu.acr_nombre : deu.acr_nombre}}</td>
-                  </tr>
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                  <tr>
-                    <td colspan="7" class="text-center py-4">
-                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                        {{'no_rows' | translate}}
-                      </p>
-                    </td>
-                  </tr>
-                </ng-template>
-              </p-table>
-            </div>
-          </div>
-
-          <!-- Botón enviar -->
-          <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
-            <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="padding: 0!important;display: flex;justify-content: end;">
-              <button id="btnBuscaProvDB" class="btn btn_extend text-bg-success rounded-3"
-                [ngClass]="!validaAcreedorRegistro(acrInfo.token_cat_acreedores) ? 'disabled' : ''"
-                [attr.disabled]="!validaAcreedorRegistro(acrInfo.token_cat_acreedores) ? true : null"
-                [attr.aria-disabled]="!validaAcreedorRegistro(acrInfo.token_cat_acreedores) ? true : null">
-                <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
-              </button>
-            </div>
-          </div>
-        </form>
       </div>
-    </div>
+      <!-- Tipo de acreedor -->
+      <div class="col-12">
+        <label class="activeInput">Tipo de acreedor</label>
+        <div class="col-12 form-check radio_check">
+          <input class="form-check-input" type="radio" [checked]="acrInfo.tipo == 'nacional'" (change)="tipoSeleccionado('nacional');" name="tipoAcree">
+          <label class="form-check-label">Nacional</label>
+        </div>
+        <div class="col-12 form-check radio_check">
+          <input class="form-check-input" type="radio" [checked]="acrInfo.tipo == 'extranjero'" (change)="tipoSeleccionado('extranjero');" name="tipoAcree">
+          <label class="form-check-label">Extranjero</label>
+        </div>
+      </div>
+
+      <!-- Subtipo (persona física o moral) *ngIf="formAcreedor.get('tipoAcree')?.value" -->
+      <div class="col-12">
+        <label class="activeInput">Tipo de persona</label>
+        <div class="col-12 form-check radio_check">
+          <input class="form-check-input" type="radio" [checked]="acrInfo.subtipo == 'acreeFisica'"
+            [ngClass]="!acreeModelo.tipoAcree ? 'disabled' : ''"
+            [attr.disabled]="!acreeModelo.tipoAcree ? true : null"
+            [attr.aria-disabled]="!acreeModelo.tipoAcree ? true : null"
+            (change)="acreeModelo.subtipoAcree = 'acreeFisica';" name="subtipoAcree">
+          <label class="form-check-label">Persona física</label>
+        </div>
+        <div class="col-12 form-check radio_check">
+          <input class="form-check-input" type="radio" [checked]="acrInfo.subtipo == 'acreeMoral'"
+            [ngClass]="!acreeModelo.tipoAcree ? 'disabled' : ''"
+            [attr.disabled]="!acreeModelo.tipoAcree ? true : null"
+            [attr.aria-disabled]="!acreeModelo.tipoAcree ? true : null"
+            (change)="acreeModelo.subtipoAcree = 'acreeMoral';" name="subtipoAcree">
+          <label class="form-check-label">Persona moral</label>
+        </div>
+      </div>
+
+      <!-- RFC (solo nacional) -->
+      <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
+        <label class="activeInput form-label">RFC con Homoclave</label>
+        <input id="verif_rfcAcree" class="verif_rfc validate inputWthPass rfcMayus" type="text"
+          [value]="acrInfo.rfc_acr" placeholder="Ej. ABCD000000XXX" minlength="12" maxlength="13"
+          (input)="limitarLongitudRfc($event,13);validaAcreeRfc($event.target,acrInfo);">
+        <!--<div *ngIf="formAcreedor.get('rfc')?.invalid && formAcreedor.get('rfc')?.touched" class="text-danger">RFC inválido o faltante</div>-->
+      </div>
+
+      @if (esExtranjero) {
+      <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
+        <label class="activeInput form-label">Tax ID</label>
+        <input id="verif_taxIDAcree" type="text" class="verif_rfc validate inputWthPass rfcMayus" [value]="acrInfo.tax_id_acr" formControlName="taxID" placeholder="Ej. 123456789">
+        <!--<div *ngIf="formAcreedor.get('taxID')?.invalid && formAcreedor.get('taxID')?.touched" class="text-danger">Tax ID requerido (mínimo 9 caracteres)</div>-->
+      </div>
+      }
+
+      <!-- Nombre o razón social -->
+      <div class="input-group col-12">
+        <label class="activeInput form-label"><span class="obligatorio">Nombre / Raz&oacute;n social</span></label>
+        <input id="verifNameAcreedor" type="text" class="validate" [value]="acrInfo.nombre" (keyup)="keyupNombreAcree($event.target,acrInfo);">
+      </div>
+
+      <!-- Nombre o razón social -->
+      <div class="input-group col-12">
+        <label class="activeInput form-label"><span class="obligatorio">Nombre Comercial</span></label>
+        <input id="verifNameComercialAcreedor" type="text" class="validate" [value]="acrInfo.nombre_comercial" (keyup)="keyupNombreComercialAcree($event.target,acrInfo);">
+      </div>
+
+      <!-- Nombre o razón social -->
+      <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
+        <label class="activeInput form-label">{{'email' | translate}}</label>
+        <input id="verifNameEmailAcreedor" type="email" class="validate" [value]="acrInfo.correo_electronico" (keyup)="keyupMailAcree($event.target,acrInfo);">
+      </div>
+
+      <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
+        <label for="fechaAltaProd" class="activeInput">Cuenta contable</label>
+        <input id="verifccontableAcreedor" class="validate" type="text" [value]="acrInfo.cuenta_contable" (keyup)="keyupCuentaContableAcree($event.target,acrInfo);">
+      </div>
+      
+      <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 group_user">
+        <label for="fechaAltaProd" class="activeInput">usuario relacionado</label>
+        <p-inputgroup style="width: 100%;display: flex;">
+          <p-inputgroup-addon class="text-xs addon_text">USER-</p-inputgroup-addon>
+          <input pInputText placeholder="000000001" maxlength="9" [value]="acrInfo.usuario_vinculado_folio" (keypress)="keyPressNumerico($event)" (keyup)="keyupFolioUserVincAcree($event.target);"/>
+          <p-inputgroup-addon class="addon_search">
+            <a class="btn" severity="secondary" variant="text" [ngClass]="user_vinc_bool ? 'text-bg-success rounded-3' : ''" [ngClass]="user_vinc_folio == '' ? 'disabled' : ''" [attr.disabled]="user_vinc_folio == '' ? true : null"
+              [attr.aria-disabled]="user_vinc_folio == '' ? true : null" (click)="buscarUsuarioByfolio(acrInfo);">
+              <i class="fa-solid" [ngClass]="user_vinc_bool ? 'fa-check-double' : 'fa-magnifying-glass'"></i>
+            </a>
+          </p-inputgroup-addon>
+        </p-inputgroup>
+        @if (user_vinc_bool) {
+          <p>{{"email del usuario vinculado: "+user_vinc_email}}</p>
+        }
+      </div>
+
+      <div class="col-12 row" style="padding-top:0!important;padding-bottom:0!important;">
+        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+          <h6 class="title">Acceso a reembolsos</h6>
+        </div>
+        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+          <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+          <input class="form-check-input" type="checkbox" [checked]="acrInfo.habilita_reembolsos" (click)="selectHabilitaReembolsos($event.target,acrInfo);">
+          <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+        </div>
+      </div>
+      <p-divider />
+
+      <div class="input-group col-12">
+        <label class="activeInput"><span class="obligatorio">Regimen fiscal</span></label>
+        <p-select [ngClass]="acreeModelo.tipoAcree === '' || acreeModelo.subtipoAcree === '' || !acreeModelo.habilita_reembolsos ? 'disabled' : ''"
+          [disabled]="acreeModelo.tipoAcree === '' || acreeModelo.subtipoAcree === '' || !acreeModelo.habilita_reembolsos"
+          [attr.aria-disabled]="acreeModelo.tipoAcree === '' || acreeModelo.subtipoAcree === '' || !acreeModelo.habilita_reembolsos ? true : null"
+          [options]="acreeModelo.subtipoAcree == 'acreeFisica' ? PfAllRegFisArray : PmAllRegFisArray"
+          id="selectedFiscalRegimen" formControlName="regimen_fiscal" optionValue="regimen"
+          optionLabel="regimen" [filter]="true" filterBy="regimen" [showClear]="true"
+          [placeholder]="'opt_select' | translate" class="w-full md:w-56"
+          (onChange)="changeRegimenFiscal($event.value,acrInfo);">
+          <ng-template #selectedItem let-sel>
+            <div class="flex items-center gap-2">
+              <div>{{sel.regimen}}</div>
+            </div>
+          </ng-template>
+          <ng-template let-reg #item>
+            <div class="flex items-center gap-2">
+              <div>{{reg.regimen}}</div>
+            </div>
+          </ng-template>
+        </p-select>
+      </div>
+      <p-divider />
+      <div class="col-12 row" style="padding:0!important;">
+        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+          <h6 class="title">Vincular trabajador</h6>
+        </div>
+        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+          <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+          <input class="form-check-input" type="checkbox" [checked]="acreeModelo.trabajador_vinculado != ''" (click)="decideVinculaTrab($event.target);">
+          <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+        </div>
+        <div id="decideinfoDetWorker" class="col-12" [ngClass]="acreeModelo.trabajador_vinculado != '' ? '' : 'noneView'" style="padding: 0;">
+          <p-table #acrRelTrab [value]="listaRelationsTrab" [paginator]="true" [rows]="10"
+            [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+            [globalFilterFields]="['people_relacionado_token','people_relacionado_folio','people_relacionado_nombre_completo','people_relacionado_comercial_nombre']">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text"
+                    (input)="acrRelTrab.filterGlobal($event.target.value, 'contains')"
+                    placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="people_relacionado_folio">folio&nbsp;<p-sortIcon field="people_relacionado_folio" /></th>
+                <th pSortableColumn="people_relacionado_nombre_completo">nombre&nbsp;<p-sortIcon field="people_relacionado_nombre_completo" /></th>
+                <th pSortableColumn="people_relacionado_comercial_nombre">combre comercial&nbsp;<p-sortIcon field="people_relacionado_comercial_nombre" /></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-trab>
+              <tr>
+                <td>
+                  <div class="form-check radio_check">
+                    <input class="form-check-input" type="radio" name="acrTrabSelect"
+                      [checked]="trab.people_relacionado_token == acrInfo.trabajador_vinculado"
+                      (click)="vincula_select_trabajador(trab.people_relacionado_token,acrInfo);">
+                  </div>
+                </td>
+                <td>{{trab.people_relacionado_folio}}</td>
+                <td>{{trab.people_relacionado_nombre_completo}}</td>
+                <td>{{trab.people_relacionado_comercial_nombre}}</td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="4" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+      <p-divider />
+      <div class="col-12 row" style="padding:0!important;">
+        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+          <h6 class="title">Vincular proveedor</h6>
+        </div>
+        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+          <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+          <input class="form-check-input" type="checkbox" [checked]="acreeModelo.proveedor_vinculado != ''"
+            (click)="decideVinculaProv($event.target);">
+          <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+        </div>
+        <div id="decideinfoDetProv" class="col-12" [ngClass]="acreeModelo.proveedor_vinculado != '' ? '' : 'noneView'" style="padding: 0;">
+          <p-table #acrRelProv [value]="listaRelationsProv" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+            [globalFilterFields]="['people_relacionado_token','people_relacionado_folio','people_relacionado_nombre_completo','people_relacionado_comercial_nombre']">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text"
+                    (input)="acrRelProv.filterGlobal($event.target.value, 'contains')"
+                    placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="people_relacionado_folio">folio&nbsp;<p-sortIcon field="people_relacionado_folio" /></th>
+                <th pSortableColumn="people_relacionado_nombre_completo">nombre&nbsp;<p-sortIcon field="people_relacionado_nombre_completo" /></th>
+                <th pSortableColumn="people_relacionado_comercial_nombre">combre comercial&nbsp;<p-sortIcon field="people_relacionado_comercial_nombre" /></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-prov>
+              <tr>
+                <td>
+                  <div class="form-check radio_check">
+                    <input class="form-check-input" type="radio" name="acrProvSelect"
+                      [checked]="prov.people_relacionado_token == acrInfo.proveedor_vinculado"
+                      (click)="vincula_select_proveedor(prov.people_relacionado_token,acrInfo);">
+                  </div>
+                </td>
+                <td>{{prov.people_relacionado_folio}}</td>
+                <td>{{prov.people_relacionado_nombre_completo}}</td>
+                <td>{{prov.people_relacionado_comercial_nombre}}</td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="4" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+      <p-divider />
+      <div class="col-12 row" style="padding:0!important;">
+        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+          <h6 class="title">Vincular deudor</h6>
+        </div>
+        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+          <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+          <input class="form-check-input" type="checkbox" [checked]="acreeModelo.deudor_vinculado != ''"
+            (click)="decideocupaDeudor($event.target);">
+          <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+        </div>
+        <div id="decideinfoDetDeu" class="col-12" [ngClass]="acreeModelo.deudor_vinculado != '' ? '' : 'noneView'" style="padding: 0;">
+          <p-table #acrRelDeudor [value]="listaRelationsDeu" [paginator]="true" [rows]="10"
+            [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+            [globalFilterFields]="['people_relacionado_token','people_relacionado_folio','people_relacionado_nombre_completo','people_relacionado_comercial_nombre']">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text"
+                    (input)="acrRelDeudor.filterGlobal($event.target.value, 'contains')"
+                    placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="people_relacionado_folio">folio&nbsp;<p-sortIcon field="people_relacionado_folio" /></th>
+                <th pSortableColumn="people_relacionado_nombre_completo">nombre&nbsp;<p-sortIcon field="people_relacionado_nombre_completo" /></th>
+                <th pSortableColumn="people_relacionado_comercial_nombre">combre comercial&nbsp;<p-sortIcon field="people_relacionado_comercial_nombre" /></th>
+                <th pSortableColumn="trab_nombre">empleado vinculado&nbsp;<p-sortIcon field="trab_nombre" /></th>
+                <th pSortableColumn="prov_nombre">proveedor vinculado&nbsp;<p-sortIcon field="prov_nombre" /></th>
+                <th pSortableColumn="acr_nombre">acreedor vinculado&nbsp;<p-sortIcon field="acr_nombre" /></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-deu>
+              <tr>
+                <td>
+                  <div class="form-check radio_check">
+                    <input class="form-check-input" type="radio" name="acrDeuSelect"
+                      [checked]="deu.people_relacionado_token == acrInfo.deudor_vinculado"
+                      (click)="vincula_select_deudor(deu.people_relacionado_token,acrInfo);">
+                  </div>
+                </td>
+                <td>{{deu.people_relacionado_folio}}</td>
+                <td>{{deu.people_relacionado_nombre_completo}}</td>
+                <td>{{deu.people_relacionado_comercial_nombre}}</td>
+                <td [ngClass]="deu.trab_nombre != 'N/A' ? 'name' : ''">{{deu.trab_folio != 'N/A' ? deu.trab_folio+" "+deu.trab_nombre : deu.trab_nombre}}</td>
+                <td [ngClass]="deu.prov_nombre != 'N/A' ? 'name' : ''">{{deu.prov_folio != 'N/A' ? deu.prov_folio+" "+deu.prov_nombre : deu.prov_nombre}}</td>
+                <td [ngClass]="deu.acr_nombre != 'N/A' ? 'name' : ''">{{deu.acr_folio != 'N/A' ? deu.acr_folio+" "+deu.acr_nombre : deu.acr_nombre}}</td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="7" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+
+      <!-- Botón enviar -->
+      <div class="col-12 row" style="padding:0!important;">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="padding: 0!important;display: flex;justify-content: end;">
+          <button id="btnBuscaProvDB" class="btn btn_extend text-bg-success rounded-3"
+            [ngClass]="!validaAcreedorRegistro(acrInfo) ? 'disabled' : ''"
+            [attr.disabled]="!validaAcreedorRegistro(acrInfo) ? true : null"
+            [attr.aria-disabled]="!validaAcreedorRegistro(acrInfo) ? true : null">
+            <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+          </button>
+        </div>
+      </div>
+    </form>
   }
 </p-dialog>
 

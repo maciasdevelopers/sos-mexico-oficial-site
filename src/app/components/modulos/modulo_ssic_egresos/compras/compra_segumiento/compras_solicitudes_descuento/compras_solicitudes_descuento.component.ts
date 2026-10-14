@@ -39,10 +39,14 @@ import { FormBuilder } from '@angular/forms';
 })
 export class ComprasSolicitudesDeDescuentoComponent implements OnInit, OnDestroy {
   //Descuentos
-  listaComprasDescuentos:any = [];
+  listaComprasSoliDescuentos:any = [];
   indicadorComprasDescuentos:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoComprasDescuentos: Date[] | undefined;
   loading = false;
+
+  public ver_soli_desc_desglose:boolean = false;
+  public soli_desc_folio:string = "";
+
   private destruir$ = new Subject<void>();
 
   constructor(
@@ -57,7 +61,7 @@ export class ComprasSolicitudesDeDescuentoComponent implements OnInit, OnDestroy
   }
 
   ngOnInit(): void {
-    if (this.listaComprasDescuentos.length === 0) this.verDescuentosCompras('hoy');
+    if (this.listaComprasSoliDescuentos.length === 0) this.verDescuentosCompras('hoy');
   }
 
   listarDescuentosCompras() {
@@ -96,7 +100,7 @@ export class ComprasSolicitudesDeDescuentoComponent implements OnInit, OnDestroy
       }
     }
  
-    this._comprServ.listaComprasDescuentos(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+    this._comprServ.comprasDescuentosSolicitudes(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
       next: (response) => this.procesarRespuesta(response),
       error: (err) => this.manejarError(err)
     });
@@ -105,17 +109,26 @@ export class ComprasSolicitudesDeDescuentoComponent implements OnInit, OnDestroy
   private procesarRespuesta(response: any) {
     this.loading = false;
     if (response.status === 'success') {
-      this.listaComprasDescuentos = response.descuentos;
+      this.listaComprasSoliDescuentos = response.descuentos;
+      console.log(this.listaComprasSoliDescuentos);
       this.cd.detectChanges(); // Forzamos detección de cambios si es necesario
     } else {
-      this.listaComprasDescuentos = []; // O manejar mensaje de "sin datos"
+      this.listaComprasSoliDescuentos = []; // O manejar mensaje de "sin datos"
     }
   }
 
   private manejarError(error: any) {
     this.loading = false;
     console.error('Error al cargar compras:', error);
-    this.listaComprasDescuentos = [];
+    this.listaComprasSoliDescuentos = [];
+  }
+
+  showCompraSeleccionadaDesglose(desc:any) {
+    this.ver_soli_desc_desglose = true;
+    this.soli_desc_folio = desc.folio_solicitud_descuento;
+    //token_solicitud_descuento
+    //folio_solicitud_descuento
+    this.relInterna.mensajeComprasDesglose("ver_desglose_compra",desc.token_solicitud_descuento);
   }
 
   ngOnDestroy() {

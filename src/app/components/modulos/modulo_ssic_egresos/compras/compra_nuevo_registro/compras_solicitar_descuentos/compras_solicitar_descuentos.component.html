@@ -1,0 +1,609 @@
+<div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
+  <label for="fechaAltaProd" class="activeInput">{{'fecha_cont' | translate}}</label>
+  <input class="validate datepicker" id="fechaContabilizacionCompra" name="fechaContabilizacionCompra" 
+    type="date" [class.disabled]="!fcontab_compra_modelo.view_cont ? 'disabled' : ''"
+    [attr.disabled]="!fcontab_compra_modelo.view_cont ? true : null"
+    [attr.aria-disabled]="!fcontab_compra_modelo.view_cont ? 'true' : null"
+    [attr.value]="fcontab_compra_modelo.fecha_contabilizacion != '' ? fcontab_compra_modelo.fecha_contabilizacion : null"
+    (change)="select_fecha_contabilizacion($event.target);">
+</div>
+
+<div class="col-12">
+  <p style="margin: 0;">Importa tus CFDI de descuento</p>
+</div>
+<div class="col-12">
+  <div id="fact_xml_pago_input" class="field-group file_input_group">
+    <input type="file" #xmlPagoFileFact accept=".xml" (change)="cargaXmlDescuento($event,$event.target)" hidden/>
+    <button type="button" class="btn btn-custom" (click)="xmlPagoFileFact.click()" style="border-radius: 25px 0 0 25px !important;"><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</button>
+    <span class="file-name" [class.has-file]="documentoCFDIXmlName">{{ documentoCFDIXmlName || 'Ningún archivo seleccionado.' }}</span>
+  </div>
+  
+  <div id="fact_pdf_pago_input" class="field-group file_input_group">
+    <input type="file" #pdfPagoFileFact accept=".pdf" (change)="escanPdfDescuento($event,$event.target);" hidden />
+    <button type="button" class="btn btn-custom" style="border-radius: 25px 0 0 25px !important;" [ngClass]="resultXml != 'validoXml' ? 'disabled' : ''" [attr.disabled]="resultXml != 'validoXml' ? true : null" 
+      (click)="resultXml == 'validoXml' && pdfPagoFileFact.click()">
+      <i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}
+    </button>
+    <span class="file-name" [class.has-file]="documentoCFDIPdfName">{{ documentoCFDIPdfName || 'Ningún archivo seleccionado.' }}</span>
+  </div>
+  
+  <div id="fact_sat_pdf_pago_input" class="field-group file_input_group">
+    <input type="file" #pdfPagoFileSAT accept=".pdf" (change)="capturaValidacionComprobante($event,$event.target);" hidden/>
+    <button type="button" class="btn btn-custom" style="border-radius: 25px 0 0 25px !important;" [ngClass]="resultXml != 'validoXml' ? 'disabled' : ''" [attr.disabled]="resultXml != 'validoXml' ? true : null" 
+      (click)="resultXml == 'validoXml' && pdfPagoFileSAT.click()">
+      <i class="fa-solid fa-file-pdf"></i>&nbsp;Verificaci&oacute;n de comprobantes fiscales por internet</button>
+    <span class="file-name" [class.has-file]="documentoCFDISATPdfName">{{ documentoCFDISATPdfName || 'Ningún archivo seleccionado.' }}</span>
+  </div>
+  
+  <p-divider/>
+  <form method="post" class="row formCFDIPago" #formCFDIPago="ngForm" name="frmAddProv" enctype="multipart/form-data" (ngSubmit)="habilitaBtnSolicitud && solicitaDescuentoCompra(formCFDIPago);">
+    <!---->
+    <div class="col-12 explain" style="margin-bottom: 5px!important;">
+      <h6 class="title">Informaci&oacute;n del CFDI</h6>
+    </div>
+    
+    @switch (resultXml) {
+      @case ('validoXml') {
+        <p-accordion value="0">
+          <p-accordion-panel value="0">
+            <p-accordion-header>
+              <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
+              <span class="flex items-center gap-2 w-full">Nodo Comprobante</span>
+            </p-accordion-header>
+            <p-accordion-content>
+              <div class="col-12">
+                @for (comp of dataCFDI_comprobante_obj | keyvalue: keepOrder; track $index) {
+                  <div [ngClass]="comp.key === 'sello' || comp.key === 'certificado' ? 'explain explain_column' : 'col-12 explain'">
+                    <h6 class="title">{{ formatLabel($any(comp.key)) }}</h6>
+                    <h6 class="content"
+                      [attr.style]="comp.key === 'sello' || comp.key === 'certificado' ? 'text-align: justify;word-wrap: break-word;max-width: 100%;' : ''">
+                      {{ comp.value }}</h6>
+                  </div>
+                }
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+          <p-accordion-panel value="1">
+            <p-accordion-header>
+              <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
+              <span class="flex items-center gap-2 w-full">Nodo Emisor</span>
+            </p-accordion-header>
+            <p-accordion-content>
+              <div class="col-12">
+                @for (emi of dataCFDIEmisor_obj | keyvalue: keepOrder; track $index) {
+                  <div class="explain">
+                    <ng-container>
+                      <h6 class="title">{{ formatLabel($any(emi.key)) }}</h6>
+                      <h6 class="content">{{ emi.value }}</h6>
+                    </ng-container>
+                  </div>
+                }
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+          <p-accordion-panel value="2">
+            <p-accordion-header>
+              <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
+              <span class="flex items-center gap-2 w-full">Nodo Receptor</span>
+            </p-accordion-header>
+            <p-accordion-content>
+              <div class="col-12">
+                @for (rec of dataCFDIReceptor_obj | keyvalue: keepOrder; track $index) {
+                  <div class="explain">
+                    <h6 class="title">{{ formatLabel($any(rec.key)) }}</h6>
+                    <h6 class="content">{{ rec.value }}</h6>
+                  </div>
+                }
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+          <p-accordion-panel value="3">
+            <p-accordion-header>
+              <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
+              <span class="flex items-center gap-2 w-full">Listado conceptos del CFDI</span>
+            </p-accordion-header>
+            <p-accordion-content>               
+              <div class="col-12">
+                <div class="card card_main card_especial_cfdi card_concil_montodif text-bg-info">
+                  <div class="card-header">CFDI relacionados</div>
+                  <div class="card-body">
+                    @for (rel of dataCFDIRelacionados_obj | keyvalue: keepOrder; track $index) {
+                      @if (rel.key != 'UUIDS') {
+                        <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain">
+                          <h6 class="title">{{ formatLabel($any(rel.key)) }}</h6>
+                          <h6 class="content">{{ rel.value }}</h6>
+                        </div>
+                      }    
+                      @if (rel.key == 'UUIDS') {
+                        <p-divider/>
+                        <div class="col-12 explain">
+                          <h6 class="title">UUIDs relacionados</h6>
+                        </div>
+                        @let relUuidList = $any(rel.value);
+                        <ul class="list-group">
+                          <!-- style="height: 20vh;max-height: 250px;overflow:overlay"-->
+                          <li class="list-group-item" *ngFor="let uu_id_rel of relUuidList"style="padding: 5px!important;border: none;border-bottom: 1px solid rgba(0,0,0,.125);">
+                            <div class="form-check form-switch form-check-reverse switch_primario" style="padding-right: 0!important;">
+                              <label class="form-check-label" for="flexSwitchCheckReverse" style="text-align: right;font-size: smaller;">{{uu_id_rel.UUID}}</label>
+                            </div>
+                          </li>
+                        </ul>
+                      }
+                    }
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-12">
+                <div class="card card_main card_especial_cfdi card_concil_montodif text-bg-info">
+                  <div class="card-header">Listado conceptos del CFDI</div>
+                  <div class="card-body">
+                    <p-table #conceptCFDIList [value]="dataCFDI_conceptos" [globalFilterFields]="dataCFDIBuscarConcepto" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
+                      <ng-template #caption>
+                        <div class="flex">
+                          <p-iconfield iconPosition="left" class="ml-auto">
+                            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                            <input pInputText type="text" (input)="conceptCFDIList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                          </p-iconfield>
+                        </div>
+                      </ng-template>
+                      <ng-template #header>
+                        <tr>
+                          <th class="ultimo" pSortableColumn="num_lista">&nbsp;<p-sortIcon field="num_lista" /></th>
+                          <th pSortableColumn="Descripcion" colspan="2">Concepto / Descripci&oacute;n&nbsp;<p-sortIcon field="Descripcion" /></th>
+                          <th pSortableColumn="Unidad">Unidad de Medida-SAT&nbsp;<p-sortIcon field="Unidad" /></th>
+                          <th pSortableColumn="ClaveProdServ">Cat&aacute;logo SAT&nbsp;<p-sortIcon field="ClaveProdServ" /></th>
+                          <th pSortableColumn="ValorUnitario">Valor unitario&nbsp;<p-sortIcon field="ValorUnitario" /></th>
+                          <th pSortableColumn="Cantidad">cantidad&nbsp;<p-sortIcon field="Cantidad" /></th>
+                          <th pSortableColumn="Descuento">descuento&nbsp;<p-sortIcon field="Descuento" /></th>
+                          <th pSortableColumn="Importe">subtotal&nbsp;<p-sortIcon field="Importe" /></th>
+                          <th pSortableColumn="TotalRetenciones" colspan="2"><i class="fas fa-hand-holding-usd"></i>&nbsp;retenciones&nbsp;<p-sortIcon field="TotalRetenciones" /></th>
+                          <th pSortableColumn="TotalTraslados" colspan="2"><i class="fa-solid fa-right-left"></i>&nbsp;traslados&nbsp;<p-sortIcon field="TotalTraslados" /></th>
+                          <th pSortableColumn="Subtotal">Total&nbsp;<p-sortIcon field="Subtotal" /></th>
+                        </tr>
+                      </ng-template>
+                      <ng-template #body let-conceptList>
+                        <tr>
+                          <td>{{conceptList.num_lista}}</td>
+                          <td class="text_large"><p class="large_text">{{conceptList.Descripcion}}</p></td>
+                          <td class="ultimo">
+                            <a class="btn" [ngClass]="conceptList.partida_homologada_token == '' ? 'bg-blue-600' : 'text-bg-success rounded-3'" style="border-radius: 50%!important;"
+                              (click)="verConceptoXMLProductosYServicios(conceptList);">
+                              <!--(click)="dataEmisor.length > 0 && verConceptoXMLProductosYServicios(conceptList);"-->
+                              <i class="fa-solid" [ngClass]="conceptList.partida_homologada_token == '' ? 'fa-eye' : 'fa-check-double'"></i>
+                            </a>
+                            <p-dialog header="CATALOGO DE PRODUCTOS Y SERVICIOS" [(visible)]="conceptList.partida_homologada_view" [style]="{ width: '95%' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+                              <p-table #prodServCatGral [value]="CFDIRelacionadosListPartidas" dataKey="listado" [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" 
+                                responsiveLayout="stack" [globalFilterFields]="['num_lista','token_articulo','identificador','clasificacion','sat','clave','concepto']">
+                                <ng-template #caption>
+                                  <div class="flex">
+                                    <p-iconfield iconPosition="left" class="ml-auto">
+                                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                      <input pInputText type="text"
+                                        (input)="prodServCatGral.filterGlobal($event.target.value, 'contains')"
+                                        placeholder="{{'bus_car' | translate}}" />
+                                    </p-iconfield>
+                                  </div>
+                                </ng-template>
+                                <ng-template #header>
+                                  <tr>
+                                    <th class="ultimo"></th>
+                                    <th class="ultimo"></th>
+                                    <th pSortableColumn="cfdi_complementoUUID">cdfi&nbsp;<p-sortIcon field="cfdi_complementoUUID" /></th>
+                                    <th pSortableColumn="identificador">identificador&nbsp;<p-sortIcon field="identificador" /></th>
+                                    <th pSortableColumn="clasificacion">Clasificaci&oacute;n&nbsp;<p-sortIcon field="clasificacion" /></th>
+                                    <th pSortableColumn="SatUnidad">Unidad de Medida-SAT&nbsp;<p-sortIcon field="SatUnidad" /></th>
+                                    <th pSortableColumn="SatCatalogo">Cat&aacute;logo SAT&nbsp;<p-sortIcon field="SatCatalogo" /></th>
+                                    <th pSortableColumn="Descripcion">Concepto / Descripci&oacute;n&nbsp;<p-sortIcon field="Descripcion" /></th>
+                                  </tr>
+                                </ng-template>
+                                <ng-template #body let-lgProd let-i="rowIndex" let-expanded="expanded">
+                                  <tr>
+                                    <td>
+                                      <div class="form-check radio_check">
+                                        <input class="form-check-input" type="radio" name="artCatSelect" [checked]="lgProd.token_articulo == conceptList.partida_guardar_tkn ? true : null"
+                                          (click)="seleccionaArticuloGralCompra(conceptList,lgProd);">
+                                      </div>
+                                    </td>
+                                    <td class="img_dat">
+                                      <div class="col-12"><img class="circle optimizedImage" fill ngSrc="{{lgProd.imagen}}" alt=""></div>
+                                    </td>
+                                    <td class="name">{{lgProd.cfdi_complementoUUID}}</td>
+                                    <td class="name">{{lgProd.identificador}}</td>
+                                    <td class="name">{{lgProd.clasificacion}}</td>
+                                    <td class="name">{{lgProd.SatUnidad}}</td>
+                                    <td class="name">{{lgProd.SatCatalogo}}</td>
+                                    <td class="name">{{lgProd.Descripcion}}</td>
+                                  </tr>
+                                </ng-template>
+                                <ng-template pTemplate="emptymessage">
+                                  <tr>
+                                    <td colspan="7" class="text-center py-4">
+                                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                        {{'no_rows' | translate}}
+                                      </p>
+                                    </td>
+                                  </tr>
+                                </ng-template>
+                              </p-table>
+                              
+                              <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+                                <div>
+                                  <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
+                                    <a class="btn btn_extend bg-indigo-600"
+                                      [ngClass]="conceptList.partida_homologada_token != '' ? 'disabled' : ''"
+                                      [attr.disabled]="conceptList.partida_homologada_token != '' ? true : null"
+                                      [attr.aria-disabled]="conceptList.partida_homologada_token != '' ? true : null"
+                                      (click)="cancelarArticuloCompra(conceptList);">
+                                      <i class="fa-solid fa-xmark"></i>&nbsp;{{'swal_cancel' | translate}}
+                                    </a>
+                                    <a class="btn btn_extend bg-indigo-600"
+                                      [ngClass]="conceptList.partida_guardar_tkn == '' || conceptList.partida_guardar_identificador  == '' ? 'disabled' : ''"
+                                      [attr.disabled]="conceptList.partida_guardar_tkn == '' || conceptList.partida_guardar_identificador  == '' ? true : null"
+                                      [attr.aria-disabled]="conceptList.partida_guardar_tkn == '' || conceptList.partida_guardar_identificador  == '' ? true : null"
+                                      (click)="guardaArticuloCompraXML(conceptList);">
+                                      <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                                    </a>
+                                  </div>
+                                </div>
+                              </div>
+                            </p-dialog>
+                          </td>
+                          <td style="padding: 5px!important;height: 30px;">{{conceptList.Unidad}}</td>
+                          <td style="padding: 5px!important;height: 30px;">{{conceptList.ClaveProdServ}}</td>
+                          <td style="padding: 5px!important;height: 30px;">${{conceptList.ValorUnitario}}</td>
+                          <td style="padding: 5px!important;height: 30px;">{{conceptList.Cantidad}}</td>
+                          <td style="padding: 5px!important;height: 30px;">${{conceptList.Descuento}}</td>
+                          <td style="padding: 5px!important;height: 30px;">${{conceptList.Importe}}</td>
+                          <td style="padding: 5px!important;height: 30px;">${{conceptList.TotalRetenciones}}</td>
+                          <td class="ultimo">
+                            <a class="btn" [ngClass]="activaBotonRetencionesClass(conceptList)"
+                              [attr.disabled]="!activaBotonRetencionesEnabled(conceptList) ? true : null"
+                              [attr.aria-disabled]="!activaBotonRetencionesEnabled(conceptList) ? true : null"
+                              (click)="activaBotonRetencionesEnabled(conceptList) && verConceptoXMLRetenciones(conceptList);">
+                              <i class="fa-solid" [ngClass]="activaBotonRetencionesIcono(conceptList)"></i>
+                            </a>
+                            <p-dialog header="Retenciones" [(visible)]="conceptList.articulo_retenciones_modal" [attr.position]="'bottom'" [modal]="true" [style]="{ width: '50rem' }" 
+                              [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+                              <p-table #impRetListOne [value]="conceptList.retenciones" dataKey="id" [resizableColumns]="true" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" responsiveLayout="stack"
+                                [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']">
+                                <ng-template #caption>
+                                  <div class="flex">
+                                    <p-iconfield iconPosition="left" class="ml-auto">
+                                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                      <input pInputText type="text" (input)="impRetListOne.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                                    </p-iconfield>
+                                  </div>
+                                </ng-template>
+                                <ng-template #header>
+                                  <tr>
+                                    <th style="width: 100px" pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
+                                    <th style="width: 100px" pSortableColumn="Impuesto">Impuesto&nbsp;<p-sortIcon field="Impuesto" /></th>
+                                    <th style="width: 120px" pSortableColumn="TipoFactor">TipoFactor&nbsp;<p-sortIcon field="TipoFactor" /></th>
+                                    <th style="width: 120px" pSortableColumn="TasaOCuota">TasaOCuota&nbsp;<p-sortIcon field="TasaOCuota" /></th>
+                                    <th style="width: 100px" pSortableColumn="Importe">Importe&nbsp;<p-sortIcon field="Importe" /></th>
+                                  </tr>
+                                </ng-template>
+                                <ng-template #body let-ret let-i="rowIndex" let-expandReten="expanded">
+                                  <tr>
+                                    <td>{{ret.Base}}</td>
+                                    <td>{{ret.Impuesto}}</td>
+                                    <td>{{ret.TipoFactor}}</td>
+                                    <td>{{ret.TasaOCuota}}</td>
+                                    <td>{{ret.Importe}}</td>
+                                  </tr>
+                                </ng-template>
+                                <ng-template pTemplate="emptymessage">
+                                  <tr>
+                                    <td colspan="5" class="text-center py-4">
+                                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                        {{'no_rows' | translate}}
+                                      </p>
+                                    </td>
+                                  </tr>
+                                </ng-template>
+                              </p-table>
+                            </p-dialog>  
+                          </td>
+                          <td style="padding: 5px!important;height: 30px;">${{conceptList.TotalTraslados}}</td>
+                          <td class="ultimo">
+                            <a class="btn" [ngClass]="activaBotonTrasladosClass(conceptList)"
+                              [attr.disabled]="!activaBotonTrasladosEnabled(conceptList) ? true : null"
+                              [attr.aria-disabled]="!activaBotonTrasladosEnabled(conceptList) ? true : null"
+                              (click)="activaBotonTrasladosEnabled(conceptList) && verConceptoXMLTraslados(conceptList);">
+                              <i class="fa-solid" [ngClass]="activaBotonTrasladosIcono(conceptList)"></i>
+                            </a>
+                            <p-dialog header="Traslados" [(visible)]="conceptList.articulo_traslados_modal" [attr.position]="'bottom'" [modal]="true" [style]="{ width: '50rem' }" 
+                              [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+                              <p-table #impTrasList [value]="conceptList.traslados" dataKey="id" [resizableColumns]="true" [paginator]="true"
+                                [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" responsiveLayout="stack"
+                                [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']">
+                                <ng-template #caption>
+                                  <div class="flex">
+                                    <p-iconfield iconPosition="left" class="ml-auto">
+                                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                                      <input pInputText type="text" (input)="impTrasList.filterGlobal($event.target.value, 'contains')"
+                                        placeholder="{{'bus_car' | translate}}" />
+                                    </p-iconfield>
+                                  </div>
+                                </ng-template>
+                                <ng-template #header>
+                                  <tr>
+                                    <th style="width: 100px" pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
+                                    <th style="width: 100px" pSortableColumn="Impuesto">Impuesto&nbsp;<p-sortIcon field="Impuesto" /></th>
+                                    <th style="width: 120px" pSortableColumn="TipoFactor">TipoFactor&nbsp;<p-sortIcon field="TipoFactor" /></th>
+                                    <th style="width: 120px" pSortableColumn="TasaOCuota">TasaOCuota&nbsp;<p-sortIcon field="TasaOCuota" /></th>
+                                    <th style="width: 100px" pSortableColumn="Importe">Importe&nbsp;<p-sortIcon field="Importe" /></th>
+                                  </tr>
+                                </ng-template>
+                                <ng-template #body let-tras let-i="rowIndex" let-expandedTras="expanded">
+                                  <tr>
+                                    <td>{{tras.Base}}</td>
+                                    <td>{{tras.Impuesto}}</td>
+                                    <td>{{tras.TipoFactor}}</td>
+                                    <td>{{tras.TasaOCuota}}</td>
+                                    <td>{{tras.Importe}}</td>
+                                  </tr>
+                                </ng-template>
+                                <ng-template pTemplate="emptymessage">
+                                  <tr>
+                                    <td colspan="5" class="text-center py-4">
+                                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                                        {{'no_rows' | translate}}
+                                      </p>
+                                    </td>
+                                  </tr>
+                                </ng-template>
+                              </p-table>
+                            </p-dialog>  
+                          </td>
+                          <td style="padding: 5px!important;height: 30px;">${{conceptList.Subtotal}}</td>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="emptymessage">
+                        <tr>
+                          <td colspan="10" class="text-center py-4">
+                            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                              {{'no_rows' | translate}}
+                            </p>
+                          </td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                    <!--<p-table [value]="articulos_nuevo_registro" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
+                      <ng-template pTemplate="footer" class="footer_importes">
+                        <tr>
+                          <td class="td_importes" colspan="13">
+                            <strong class="row">
+                              <div class="col data_totales_title">Subtotal:</div>
+                              <div class="col data_totales_cant">{{compra_subtotal | currency: dataCFDI_comprobante_Moneda}}</div>
+                            </strong>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="td_importes" colspan="13">
+                            <strong class="row">
+                              <div class="col data_totales_title">Descuentos:</div>
+                              <div class="col data_totales_cant">{{compra_descuento | currency: dataCFDI_comprobante_Moneda}}</div>
+                            </strong>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="td_importes" colspan="13">
+                            <strong class="row">
+                              <div class="col data_totales_title">Retenciones:</div>
+                              <div class="col data_totales_cant">{{compra_retenciones | currency: dataCFDI_comprobante_Moneda}}</div>
+                            </strong>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="td_importes" colspan="13">
+                            <strong class="row">
+                              <div class="col data_totales_title">Traslados:</div>
+                              <div class="col data_totales_cant">{{compra_traslados | currency: dataCFDI_comprobante_Moneda}}</div>
+                            </strong>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="td_importes" colspan="13">
+                            <strong class="row">
+                              <div class="col data_totales_title">Total:</div>
+                              <div class="col data_totales_cant">{{compra_total | currency: dataCFDI_comprobante_Moneda}}</div>
+                            </strong>
+                          </td>
+                        </tr>
+                      </ng-template>
+                    </p-table>-->
+                  </div>
+                </div>
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+          <p-accordion-panel value="4">
+            <p-accordion-header>
+              <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
+              <span class="flex items-center gap-2 w-full">Nodo Impuestos</span>
+            </p-accordion-header>
+            <p-accordion-content>
+              <div class="col-12 row">
+                <div class="col-12 explain">
+                  <h6 class="title">Retenciones</h6>
+                  <h6 class="content">Total&nbsp;{{dataCFDI_impuestos_retenidos_total | currency: dataCFDI_comprobante_Moneda}}</h6>
+                </div>
+                <p-table #retenLista [value]="dataCFDI_impuestos_retenidos_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
+                  [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+                  <ng-template #caption>
+                    <div class="flex">
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text" (input)="retenLista.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th style="width: 100px" pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
+                      <th style="width: 100px" pSortableColumn="Impuesto">Impuesto&nbsp;<p-sortIcon field="Impuesto" /></th>
+                      <th style="width: 120px" pSortableColumn="TipoFactor">TipoFactor&nbsp;<p-sortIcon field="TipoFactor" /></th>
+                      <th style="width: 120px" pSortableColumn="TasaOCuota">TasaOCuota&nbsp;<p-sortIcon field="TasaOCuota" /></th>
+                      <th style="width: 100px" pSortableColumn="Importe">Importe&nbsp;<p-sortIcon field="Importe" /></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-ret>
+                    <tr>
+                      <td>{{ret.Base}}</td>
+                      <td>{{ret.Impuesto}}</td>
+                      <td>{{ret.TipoFactor}}</td>
+                      <td>{{ret.TasaOCuota}}</td>
+                      <td>{{ret.Importe}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="5" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </div>
+              <div class="col-12 row">
+                <div class="col-12 explain">
+                  <h6 class="title">Traslados</h6>
+                  <h6 class="content">Total&nbsp;{{dataCFDI_impuestos_trasladados_total | currency: dataCFDI_comprobante_Moneda}}</h6>
+                </div>
+                <p-table #trasKLista [value]="dataCFDI_impuestos_trasladados_lista" [globalFilterFields]="['Base','Impuesto','TipoFactor','TasaOCuota','Importe']" datakey="id" [paginator]="true"
+                  [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+                  <ng-template #caption>
+                    <div class="flex">
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text" (input)="trasKLista.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th style="width: 100px" pSortableColumn="Base">Base&nbsp;<p-sortIcon field="Base" /></th>
+                      <th style="width: 100px" pSortableColumn="Impuesto">Impuesto&nbsp;<p-sortIcon field="Impuesto" /></th>
+                      <th style="width: 120px" pSortableColumn="TipoFactor">TipoFactor&nbsp;<p-sortIcon field="TipoFactor" /></th>
+                      <th style="width: 120px" pSortableColumn="TasaOCuota">TasaOCuota&nbsp;<p-sortIcon field="TasaOCuota" /></th>
+                      <th style="width: 100px" pSortableColumn="Importe">Importe&nbsp;<p-sortIcon field="Importe" /></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-tras>
+                    <tr>
+                      <td>{{tras.Base}}</td>
+                      <td>{{tras.Impuesto}}</td>
+                      <td>{{tras.TipoFactor}}</td>
+                      <td>{{tras.TasaOCuota}}</td>
+                      <td>{{tras.Importe}}</td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="5" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+          <p-accordion-panel value="5">
+            <p-accordion-header>
+              <ng-template #toggleicon let-active="active"><i class="fa-solid" [ngClass]="active ? 'fa-sort-up' : 'fa-sort-down'" style="margin-right: 3px!important;"></i></ng-template>
+              <span class="flex items-center gap-2 w-full">Nodo Complemento</span>
+            </p-accordion-header>
+            <p-accordion-content>
+              <div class="col-12 row">
+                @for (last of dataCFDIComplemento_obj | keyvalue: keepOrder; track $index) {
+                  <div [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'explain explain_column' : 'col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain'">
+                    <h6 class="title">{{ formatLabel($any(last.key)) }}</h6>
+                    <h6 class="content" [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'content_text_large' : ''">{{ last.value }}</h6>
+                  </div>
+                }
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+        </p-accordion>
+      }
+      @case ('errorXml') {
+        <p>CFDI Invalido.</p>
+      }
+      @default {
+        <p>Registre CFDI.</p>
+      }
+    }
+    
+    <div class="col-12 field_file_drop">
+      <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedDescuento($event)" (onFileOver)="fileOverDescuento($event)" (onFileLeave)="fileLeaveDescuento($event)">
+        <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+          <a class="btn btn_load_file" type="button" style="color: #0782d0 !important;" (click)="openFileSelector()">
+            {{'load_files' | translate}} / {{'browse_files' | translate}}
+          </a>
+        </ng-template>
+      </ngx-file-drop>
+    
+      <p-table #docsList [value]="anexosDescuentoFiles" [globalFilterFields]="['relativePath']" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
+        <ng-template #caption>
+          <div class="flex">
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="docsList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th>{{'file' | translate}}</th>
+            <th class="ultimo"></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-item let-rowIndex="rowIndex">
+          <tr>
+            <td><strong>{{ item.relativePath }}</strong></td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteAnexosDescuento(rowIndex);">
+                <i class="fa-solid fa-xmark"></i>
+              </a>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="2" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+    
+    <div class="col-12 input-group" style="margin-bottom: 10px!important;">
+      <label class="activeInput">{{'observ' | translate}}</label>
+      <textarea id="compraCFDI_large_observ" class="validate" (keyup)="keyupObservacionVinculacion($event.target);"></textarea>
+    </div>
+    
+    <div class="col-12 row" style="display: flex;justify-content: end;padding-top: 0;padding-bottom: 0;">
+      <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBtnSolicitud ? 'disabled' : ''"
+        [attr.disabled]="!habilitaBtnSolicitud ? true : null" [attr.aria-disabled]="!habilitaBtnSolicitud ? true : null" name="btnAltaCompra1">
+        <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;{{'sav_cam' | translate}}
+      </button>
+    </div>
+  </form>
+</div>

@@ -63,6 +63,10 @@ export class AcreedoresRegistroComponent implements OnInit{
   public rfcGenericoPF:string = "xaxx010101000";
   public rfcGenericoPM:string = "xax010101000";
   public rfcGenericoExt:string = "xexx010101000";
+  public user_vinc_bool:boolean = false;
+  public user_vinc_folio:string = "";
+  public user_vinc_email:string = "";
+
   @ViewChild('formRegAcreedores') formRegAcreedores!: NgForm;
 
   constructor(
@@ -75,12 +79,16 @@ export class AcreedoresRegistroComponent implements OnInit{
     private _regimen:RegimenFiscalService,
     private fb: FormBuilder
   ){
-    this.acreeModelo = new acreedoresModelo("","","","","","","",false,"","","","","","");
+    this.acreeModelo = new acreedoresModelo("","","","","","","",false,"","","","","","","");
   }
 
   ngOnInit(): void {
     this.listando_personal();
     this.getRegimenesFiscales();
+  }
+
+  keyPressNumerico(objetoKeyPress:KeyboardEvent){
+    this.validator.key_press_numbers_clave_sat(objetoKeyPress);
   }
 
   getRegimenesFiscales(){
@@ -194,6 +202,66 @@ export class AcreedoresRegistroComponent implements OnInit{
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
+  keyupFolioUserVincAcree(event:any){
+    const validacion = event.value != "" && this.validator.filtroNum(event.value) && event.value.length == 9;
+    this.user_vinc_folio = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  buscarUsuarioByfolio():void{
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: "warning",
+      confirmButtonColor: "#388E3C",
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: "#D32F2F",
+      customClass: {
+        popup: 'my-swal-zindex'
+      }
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.acreedServ.buscarUsuarioByFolio(this.user_vinc_folio).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              Swal.fire({
+                position:"center",
+                icon: "success",
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000,
+                customClass: {
+                  popup: 'my-swal-zindex'
+                }
+              });
+              this.acreeModelo.usuario_vinculado = response.user_found_token;
+              this.user_vinc_email = response.user_found_email;
+              this.user_vinc_bool = true;
+            }
+            if (response.status == "error") {
+              this.user_vinc_bool = false;
+              Swal.fire({
+                position:"top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000,
+                customClass: {
+                  popup: 'my-swal-zindex'
+                }
+              })
+            }
+          },
+          error => {
+            //console.log(error);
+          }
+        );
+      }
+    });
+  }
+
   selectHabilitaReembolsos(event:any){
     this.acreeModelo.habilita_reembolsos = event.checked ? true : false;
   }
@@ -290,7 +358,7 @@ export class AcreedoresRegistroComponent implements OnInit{
   }
 
   limpiaTodo(){
-    this.acreeModelo = new acreedoresModelo("","","","","","","",false,"","","","","","");
+    this.acreeModelo = new acreedoresModelo("","","","","","","",false,"","","","","","","");
     this.validator.limpiaInputRow(document.getElementById("verif_rfcAcree")); 
     if (this.esExtranjero) {
       this.validator.limpiaInputRow(document.getElementById("verif_taxIDAcree")); 
@@ -317,29 +385,7 @@ export class AcreedoresRegistroComponent implements OnInit{
       }
     }).then((result) => {
       if (result.isConfirmed) {
-        const nombre = this.acreeModelo.nombre;
-        const correo_electronico = this.acreeModelo.correo_electronico;
-
-        var possible_letter = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
-        var possible_char = '.,#$%&/()=';
-        var stringDataCode = correo_electronico+nombre+correo_electronico+"code_access";
-        var primerDataCode = this.encryptor.santoEncryptCode(stringDataCode).substring(0, 7);
-        for (let a = 0; a < 1; a++){
-          primerDataCode = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length))+primerDataCode;
-        }
-        var segundaDataCode = this.encryptor.santoEncryptCode(primerDataCode);
-
-        var stringDataPass = correo_electronico+Math.random()+nombre+"password"+correo_electronico;
-        var primerDataPass = this.encryptor.santoEncryptPass(stringDataPass).substring(0, 8);
-        for (let i = 0; i < 2; i++){
-          primerDataPass = primerDataPass+possible_char.charAt(Math.floor(Math.random() * possible_char.length));
-        }
-        for (let j = 0; j < 1; j++){
-          primerDataPass = possible_letter.charAt(Math.floor(Math.random() * possible_letter.length))+primerDataPass;
-        }
-        var segundaDataPass = this.encryptor.santoEncryptPass(primerDataPass);
-
-        this.acreedServ.registraAcreedor(this.acreeModelo,segundaDataCode,segundaDataPass).subscribe(
+        this.acreedServ.registraAcreedor(this.acreeModelo).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
@@ -354,50 +400,6 @@ export class AcreedoresRegistroComponent implements OnInit{
                 }
               });
 
-              if (correo_electronico != "") {
-                var contenidoHtml = '<html><head><title>titulo de la página</title></head>'+
-                '<body><div style="background-color: #d3d3d3;display:flex;justify-content:center">'+
-                    '<h4 style="width: 100%;font-size: 35px;font-weight: bold;"></h4>'+
-                    '<h6 style="width: 100%;font-weight: 600;"></h6><br>'+
-                    '<p style="width: 100%;margin: 0;padding: 20px;"></p>'+
-                    '<p style="width: 100%;margin: 0;padding-left: 20px;">Código de acceso: <strong>'+primerDataCode+'</strong></p>'+
-                    '<p style="width: 100%;margin: 0;padding-left: 20px;">Contraseña: <strong>'+primerDataPass+'</strong></p>'+
-                  '</div></body></html>';
-                const parametros = {
-                  from_name: 'SOPORTE SOS',
-                  from_email:'soporte@sos-mexico.com.mx',
-                  to_name:nombre+' <'+correo_electronico+'>',
-                  to_email:correo_electronico,
-                  access_code:primerDataCode,
-                  pass_code:primerDataPass,
-                  link:'https://sos-mexico.com.mx/clientes'
-                };
-  
-                //emailjs.send(user['email'],contenidoHtml,parametros,'')
-                emailjs.send('service_dejznyj','template_v1nh0fl',parametros,'H1Nl6vkZbsBm1MtNF')
-                .then((response) => {
-                  console.log("success",response.status,response.text);
-                  Swal.fire({
-                    position:'center',
-                    icon: 'success',
-                    title: response.text,
-                    showConfirmButton:false,
-                    timer: 3000
-                  });
-                  setTimeout(function(){
-                    window.location.reload();
-                  },3000);
-                },(err) => {
-                  console.log("falla",err);
-                  Swal.fire({
-                    position:'top-end',
-                    icon: 'warning',
-                    title: "falla "+err,
-                    showConfirmButton:false,
-                    timer: 3000
-                  })
-                }); 
-              }            
               form.resetForm();
               this.formRegAcreedores.resetForm();
               this.limpiaTodo();

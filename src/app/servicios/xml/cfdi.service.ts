@@ -215,7 +215,15 @@ export class CFDIService {
     let data = {"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total};
     let json = JSON.stringify({"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total});
     console.log(json);
-    return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_compras',data)
+    return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_pagos',data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
+  }
+
+  validaEstadoCFDIDescuentos(uuid:any,emisor:any,receptor:any,total:any):Observable<any>{
+    let data = {"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total};
+    let json = JSON.stringify({"emisor":emisor,"receptor":receptor,"uuid":uuid,"total":total});
+    console.log(json);
+    return this._httpClient.post(this.url+'cfdi_validacion_validaestadoxmlcfdi_descuentos_compras',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 

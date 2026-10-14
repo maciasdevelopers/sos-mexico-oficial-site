@@ -87,7 +87,7 @@ export class DashboardSelectWorkspaceComponent implements OnInit, OnDestroy {
     );
   }
 
-  cambiarEmpresa(empresa_token: any) {
+  seleccionarEmpresaEspacioTrabajo(empresa_token: any) {
     this.sessionContext.selectEmpresaVinc(empresa_token).subscribe({
       next: (context) => {
         console.log(context);
