@@ -474,26 +474,20 @@
   </div>
 </p-drawer>
 
-<p-dialog header="{{'company_vinc' | translate}}" [(visible)]="modalEmpresasVinculadasAlUsuarioVisible" [modal]="true" [dismissableMask]="true" [style]="{ width: '30vw' }" 
-  [contentStyle]="{ 'background-color': '#37526c', color: '#fff' }" [styleClass]="'modal_empresas_vinculadas'" [closable]="true">
-  <div class="col-12 row">
-    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-7">
-      <!--<img src="./assets/images/modals/modal_welcome.png" class="img-fluid" alt="..." style="height: 70%!important;">-->
-    </div>
-    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-5 select_emp_form">
-      <ul class="list-group">
-        <!-- style="height: 20vh;max-height: 250px;overflow:overlay"-->
-        <li class="list-group-item" *ngFor="let emplist of listEmpresasVinc"style="padding: 5px!important;border: none;border-bottom: 1px solid rgba(0,0,0,.125);">
-          <div class="form-check form-switch form-check-reverse switch_primario" style="padding-right: 0!important;">
-            <label class="form-check-label" for="flexSwitchCheckReverse" style="text-align: right;font-size: smaller;">{{emplist.name_abrev+" - "+emplist.company_name}}</label>
-            <input class="form-check-input" type="checkbox" [checked]="empresa_vinculada_token(emplist.empresa_token) ? true : false" [ngClass]="empresa_vinculada_token(emplist.empresa_token) ? 'disabled' : ''" 
-              [attr.disabled]="empresa_vinculada_token(emplist.empresa_token) ? true : null" [attr.aria-disabled]="empresa_vinculada_token(emplist.empresa_token) ? true : null" 
-              (click)="!empresa_vinculada_token(emplist.empresa_token) && cambiarEmpresa(emplist.empresa_token);">
-          </div>
-        </li>
-      </ul>
-    </div>
-  </div>
+<p-dialog header="{{'company_vinc' | translate}}" class="window_cancelacion" [(visible)]="modalEmpresasVinculadasAlUsuarioVisible" [modal]="true" [style]="{ width: '24rem' }" 
+  [contentStyle]="{ 'background-color': '#37526c', color: '#fff' }" [styleClass]="'modal_empresas_vinculadas'" [closable]="true">  
+
+  <ul class="list-group">
+    <!-- style="height: 20vh;max-height: 250px;overflow:overlay"-->
+    <li class="list-group-item" *ngFor="let emplist of listEmpresasVinc"style="padding: 5px!important;border: none;border-bottom: 1px solid rgba(0,0,0,.125);">
+      <div class="form-check form-switch form-check-reverse switch_primario" style="padding-right: 0!important;">
+        <label class="form-check-label" for="flexSwitchCheckReverse" style="text-align: right;font-size: smaller;">{{emplist.name_abrev+" - "+emplist.company_name}}</label>
+        <input class="form-check-input" type="checkbox" [checked]="empresa_vinculada_token(emplist.empresa_token) ? true : false" [ngClass]="empresa_vinculada_token(emplist.empresa_token) ? 'disabled' : ''" 
+          [attr.disabled]="empresa_vinculada_token(emplist.empresa_token) ? true : null" [attr.aria-disabled]="empresa_vinculada_token(emplist.empresa_token) ? true : null" 
+          (click)="!empresa_vinculada_token(emplist.empresa_token) && cambiarEmpresa(emplist.empresa_token);">
+      </div>
+    </li>
+  </ul>
 </p-dialog>
 
 <p-dialog header="Notificaciones" [(visible)]="modalNotificacionesAlUsuarioVisible" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">

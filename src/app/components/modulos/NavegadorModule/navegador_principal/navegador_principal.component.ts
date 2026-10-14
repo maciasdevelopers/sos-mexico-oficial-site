@@ -907,6 +907,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         this.listaEmpresasVinculadasUser();
         this.modalEmpresasVinculadasAlUsuarioVisible = false;
         this.cd.detectChanges();
+        window.location.reload();
       }
     });
   }

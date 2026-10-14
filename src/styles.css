@@ -1437,8 +1437,12 @@ div.prime_listbox{
   font-weight: bold;
   text-align: center;
   justify-content: end;
-  border-top-left-radius: 8px!important;
-  border-top-right-radius: 8px!important;
+  border-top-left-radius: 2px!important;
+  border-top-right-radius: 2px!important;
+}
+
+.modal_empresas_vinculadas .p-dialog-header .p-dialog-title{
+  color: #fff!important;
 }
 
 p-dialog.responsive div.ng-trigger .p-dialog-header button.p-button,
@@ -1455,28 +1459,10 @@ p-dialog.responsive div.ng-trigger .p-dialog-header button.p-button,
 }
 
 .modal_empresas_vinculadas .p-dialog-content{
-  background-image: url('assets/images/modals/modal_welcome.png');
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  background-size: contain;
-  background-position: left;
   width: 100%!important;
   height: 100%!important;
-  display: flex;
-  justify-content: center;
-  border-bottom-left-radius: 8px!important;
-  border-bottom-right-radius: 8px!important;
-  padding: 0!important;
-}
-
-@media screen and (max-width: 1200px) {
-  .modal_empresas_vinculadas .p-dialog-content{
-    background-image: none;
-    width: 100%!important;
-    height: 100%!important;
-    display: flex;
-    align-items: flex-start;
-  }
+  border-bottom-left-radius: 2px!important;
+  border-bottom-right-radius: 2px!important;
 }
 
 .modal_empresas_vinculadas .select_emp_form {
