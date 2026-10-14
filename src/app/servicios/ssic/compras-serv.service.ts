@@ -743,21 +743,16 @@ export class ComprasServService {
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
-  listaComprasDescuentos(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
-    let json = JSON.stringify({ "periodo": filtro, "periodo_inicio": periodo_inicio, "periodo_fin": periodo_fin });
-    console.log(json);
-    let data = {
-      "periodo": filtro,
-      "periodo_inicio": periodo_inicio,
-      "periodo_fin": periodo_fin
-    };
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    //let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'egresos_compras_listacomprasdescuentos', parametros, { headers: headers }).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+  comprasDescuentosSolicitudes(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
+    let data = {"periodo": filtro,"periodo_inicio": periodo_inicio,"periodo_fin": periodo_fin};
+    return this._httpClient.post(this.url + 'egresos_compras_solicitudes_descuento', data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
+  }
+
+  desgloseDescuentoSolicitud(token_solicitud_descuento:string): Observable<any> {
+    let data = {"token_solicitud_descuento":token_solicitud_descuento};
+    return this._httpClient.post(this.url + 'egresos_compras_desglose_solicitud_descuento', data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   autorizarComprasDescuentos(token_compras_descuentos: any): Observable<any> {
