@@ -74,7 +74,9 @@ export class SessionContextService {
         this.modulosSubject.next(res.listadoModulos);
       },
       error: (err) => {
-        console.error('Error al sincronizar módulos de acceso:', err);
+        if (err?.status !== 0) {
+          console.error('Error al sincronizar módulos de acceso:', err);
+        }
       }
     });
   }
@@ -88,8 +90,15 @@ export class SessionContextService {
 
   loadModulosList():void {
     const url_completa = this.url + 'modulos_principales_de_acceso';
-    this.http.get<any>(url_completa).subscribe(res => {
-      this.modulosSubject.next(res.listadoModulos);
+    this.http.get<any>(url_completa).subscribe({
+      next: (res) => {
+        this.modulosSubject.next(res.listadoModulos);
+      },
+      error: (err) => {
+        if (err?.status !== 0) {
+          console.error('Error al cargar lista de módulos:', err);
+        }
+      }
     });
   }
 
@@ -104,15 +113,21 @@ export class SessionContextService {
 
   loadSettingsList():void {
     const url_completa = this.url + 'settings_de_usuario';
-    this.http.get<any>(url_completa).subscribe(res => {
-      //console.log(res);
-      this.jerarquiaSubject.next(res.main_jerarquia);
-      this.lenguajeSubject.next(res.lenguaje);
-      this.privilegio_crearSubject.next(res.main_privilegio_crear);
-      this.privilegio_editarSubject.next(res.main_privilegio_editar);
-      this.privilegio_consultaSubject.next(res.main_privilegio_consulta);
-      this.privilegio_eliminaSubject.next(res.main_privilegio_elimina);
-      this.privilegio_ver_docsSubject.next(res.main_privilegio_ver_docs);
+    this.http.get<any>(url_completa).subscribe({
+      next: (res) => {
+        this.jerarquiaSubject.next(res.main_jerarquia);
+        this.lenguajeSubject.next(res.lenguaje);
+        this.privilegio_crearSubject.next(res.main_privilegio_crear);
+        this.privilegio_editarSubject.next(res.main_privilegio_editar);
+        this.privilegio_consultaSubject.next(res.main_privilegio_consulta);
+        this.privilegio_eliminaSubject.next(res.main_privilegio_elimina);
+        this.privilegio_ver_docsSubject.next(res.main_privilegio_ver_docs);
+      },
+      error: (err) => {
+        if (err?.status !== 0) {
+          console.error('Error al cargar settings de usuario:', err);
+        }
+      }
     });
   }
 
