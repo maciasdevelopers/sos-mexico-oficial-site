@@ -150,7 +150,7 @@ export class BuySoliDescDetalle implements OnInit, OnDestroy{
         this.dataCFDI_comprobante = row.dataCFDIComprobante;
         this.dataCFDIEmisor = row.dataCFDIEmisor;
         this.dataCFDIReceptor = row.dataCFDIReceptor;
-        this.dataCFDI_conceptos = row.dataCFDIconceptos;
+        this.dataCFDI_conceptos = row.dataCFDIConceptos;
         this.dataCFDIComplemento = row.dataCFDIComplemento;
         this.dataCFDIRelacionados = row.dataCFDIRelacionados;
 
