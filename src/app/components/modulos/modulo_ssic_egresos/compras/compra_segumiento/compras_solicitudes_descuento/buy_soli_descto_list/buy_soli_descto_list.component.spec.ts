@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ComprasSolicitudesDeDescuentoComponent } from './compras_solicitudes_descuento.component';
+import { ComprasSolicitudesDeDescuentoComponent } from './buy_soli_descto_list.component';
 
 describe('ComprasSolicitudesDeDescuentoComponent', () => {
   let component: ComprasSolicitudesDeDescuentoComponent;

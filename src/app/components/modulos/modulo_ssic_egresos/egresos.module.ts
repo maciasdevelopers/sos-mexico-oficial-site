@@ -91,7 +91,7 @@ import { DialogModule } from 'primeng/dialog';
 import { EEGRComisionesAvisosComponent } from '../modulo_ssic_compras_reembolsos/comisiones-avisos/comisiones-avisos.component';
 import { NgxMaterialIntlTelInputComponent } from 'ngx-material-intl-tel-input';
 import { ComprasSolicitarDescuentosComponent } from './compras/compra_nuevo_registro/compras_solicitar_descuentos/compras_solicitar_descuentos.component';
-import { ComprasSolicitudesDeDescuentoComponent } from './compras/compra_segumiento/compras_solicitudes_descuento/compras_solicitudes_descuento.component';
+import { ComprasSolicitudesDeDescuentoComponent } from './compras/compra_segumiento/compras_solicitudes_descuento/buy_soli_descto_list/buy_soli_descto_list.component';
 import { FacturacionproveedorComponent } from './compras/compra_nuevo_registro/compras_facturacion/facturacionproveedor.component';
 import { NotasCreditoProvAltaComponent } from './compras/compra_nuevo_registro/compras_notas_de_credito_prov/compras_notascreditoprvalta/compras_notascreditoprvalta.component';
 import { NotasCreditoProvListaComponent } from './compras/compra_nuevo_registro/compras_notas_de_credito_prov/compras_notascreditoprvlista/compras_notascreditoprvlista.component';
@@ -160,6 +160,7 @@ import { TreeModule } from 'primeng/tree';
 import { OrganizationChartModule } from 'primeng/organizationchart';
 import { ReclasificacionMain } from './reclasificacion_compras/reclasificacion-main/reclasificacion-main';
 import { ReclasificacionDesglose } from './reclasificacion_compras/reclasificacion-desglose/reclasificacion-desglose';
+import { BuySoliDescDetalle } from './compras/compra_segumiento/compras_solicitudes_descuento/buy-soli-desc-detalle/buy-soli-desc-detalle';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -235,6 +236,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     TextTruncatePipe,
     ReclasificacionMain,
     ReclasificacionDesglose,
+    BuySoliDescDetalle,
   ],
   imports: [
     //BrowserModule,

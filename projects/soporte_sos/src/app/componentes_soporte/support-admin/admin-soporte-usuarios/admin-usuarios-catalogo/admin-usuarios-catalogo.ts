@@ -49,6 +49,7 @@ export class AdminSoporteUsuarios implements OnInit{
 
   constructor(
     public validacion_serv:ValidationService,
+    private ark_security:SecurityArkManager,
     private cd: ChangeDetectorRef,
     private translate: TranslateService,
     private users:UsuariosService
@@ -162,6 +163,43 @@ export class AdminSoporteUsuarios implements OnInit{
   handleSinglePermissionUpdate(payload: any) {
     // Procesa actualizaciones individuales emitidas desde cualquiera de los 10 componentes
     console.log('Permiso cambiado:', payload);
+  }
+
+  recrearEmailAccess(user: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'question',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then(
+      (result) => {
+        if (result.isConfirmed) {
+          var possible_letter = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
+          var possible_char = '.,#$%&/()=';
+          //var email_encriptado = user.usuario_token + user.usuario_alias;
+          var email_encriptado = this.ark_security.creadentialEncryptCode(user.usuario_alias);
+
+          this.users.recrea_user_email_access(user.usuario_token,email_encriptado).subscribe(
+            response => {
+              if (response.status == 'success') {
+                this.listando_catalogo_de_usuarios();
+                  Swal.fire({
+                    position: 'center',
+                    icon: 'success',
+                    title: response.text,
+                    showConfirmButton: false,
+                    timer: 3000
+                  });
+              }
+            }, error => { console.log(error); }
+          );
+        }
+      }
+    );
   }
 
   generaCodigosAccessAndPass(user: any) {

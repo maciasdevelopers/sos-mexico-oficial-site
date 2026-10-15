@@ -2203,3 +2203,13 @@ div.file_input_group button:hover{
 	height: 30px!important;
   color: #353535 !important;
 }
+
+p-card.card_panel_main{
+  background-color: #e7e7ea!important;
+  color: #353535!important;
+  border-radius: 8px;
+	padding: 10px;
+  border: #353535 2px solid !important;
+  border-style: dashed !important;
+  /*box-shadow: 0 4px 20px -2px rgba(46, 49, 52, 0.6) !important;*/
+}

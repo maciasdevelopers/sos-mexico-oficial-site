@@ -24,6 +24,7 @@
             <th>folio</th>
             <th>Alias</th>
             <th class="ultimo"></th>
+            <th class="ultimo"></th>
           </tr>
         </ng-template>
         <ng-template #body let-user let-editing="editing">
@@ -47,6 +48,17 @@
                   <i class="fa-solid fa-eraser"></i>&nbsp;Usuario eliminado
                 </a>
               } @else {
+                <a class="btn btn_extend text-bg-success rounded-3" (click)="recrearEmailAccess(user);">
+                  <i class="fa-solid fa-pen-to-square"></i>&nbsp;Recrear email de acceso
+                </a>
+              }
+            </td>
+            <td class="ultimo">
+              @if (user.user_deleted) {
+                <a class="btn btn_extend bg-gray-all rounded-3">
+                  <i class="fa-solid fa-eraser"></i>&nbsp;Usuario eliminado
+                </a>
+              } @else {
                 @if (!user.usuario_has_pass) {
                   <a class="btn btn_extend text-bg-success rounded-3" (click)="generaCodigosAccessAndPass(user);">
                     <i class="fa-solid fa-pen-to-square"></i>&nbsp;Generar credenciales
@@ -62,7 +74,7 @@
         </ng-template>
         <ng-template pTemplate="emptymessage">
           <tr>
-            <td colspan="4" class="text-center py-4">
+            <td colspan="5" class="text-center py-4">
               <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
               <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                 {{'no_rows' | translate}}
@@ -80,6 +92,7 @@
             <th>folio</th>
             <th>Alias</th>
             <th class="ultimo"></th>
+            <th class="ultimo"></th>
           </tr>
         </ng-template>
         <ng-template #body let-user let-editing="editing">
@@ -103,6 +116,17 @@
                   <i class="fa-solid fa-eraser"></i>&nbsp;Usuario eliminado
                 </a>
               } @else {
+                <a class="btn btn_extend text-bg-success rounded-3" (click)="recrearEmailAccess(user);">
+                  <i class="fa-solid fa-pen-to-square"></i>&nbsp;Recrear email de acceso
+                </a>
+              }
+            </td>
+            <td class="ultimo">
+              @if (user.user_deleted) {
+                <a class="btn btn_extend bg-gray-all rounded-3">
+                  <i class="fa-solid fa-eraser"></i>&nbsp;Usuario eliminado
+                </a>
+              } @else {
                 @if (!user.usuario_has_pass) {
                   <a class="btn btn_extend text-bg-success rounded-3" (click)="generaCodigosAccessAndPass(user);">
                     <i class="fa-solid fa-pen-to-square"></i>&nbsp;Generar credenciales
@@ -118,7 +142,7 @@
         </ng-template>
         <ng-template pTemplate="emptymessage">
           <tr>
-            <td colspan="4" class="text-center py-4">
+            <td colspan="5" class="text-center py-4">
               <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
               <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                 {{'no_rows' | translate}}

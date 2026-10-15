@@ -39,6 +39,13 @@ export class UsuariosService {
     .pipe(catchError(this.handlerError));
   }
 
+  recrea_user_email_access(usuario_token:string,email_encriptado:string): Observable<any>{
+    let data = {"usuario_token":usuario_token,"email_encriptado":email_encriptado};
+    console.log(data);
+    return this.httpcliente.post(`${this.apiUrl}usuario_recrea_access_email`,data)
+    .pipe(catchError(this.handlerError));
+  }
+
   usuarios_eliminar_papelera(usuario_token:string): Observable<any>{
     let data = {"usuario_token":usuario_token}
     return this.httpcliente.post(`${this.apiUrl}usuario_eliminar_a_papelera`,data)

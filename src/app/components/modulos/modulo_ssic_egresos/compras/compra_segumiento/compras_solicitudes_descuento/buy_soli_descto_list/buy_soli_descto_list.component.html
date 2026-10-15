@@ -84,7 +84,9 @@
   </ng-template>
 </p-table>
 
-<p-dialog [header]="'Informaci&oacute;n de compras registradas (Datos generales) '+soli_desc_folio" [modal]="true" [(visible)]="ver_soli_desc_desglose" [style]="{ width: '50rem' }"
+<p-dialog [header]="'Solicitud de descuento '+soli_desc_folio" [modal]="true" [(visible)]="ver_soli_desc_desglose" [style]="{ width: '50rem' }"
   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <app-desglose-registro-compra></app-desglose-registro-compra>
+  @if (ver_soli_desc_desglose) {
+    <compras_solicitud_descuento_desglose [descuento_solicitud]="soli_desc_token"></compras_solicitud_descuento_desglose>
+  }
 </p-dialog>
