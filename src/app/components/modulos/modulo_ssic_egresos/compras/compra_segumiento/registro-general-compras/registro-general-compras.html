@@ -199,10 +199,10 @@
       </td>
       <td class="ultimo">
         <a class="btn btn_extend text-bg-success rounded-3"
-          [ngClass]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? 'disabled' : ''"
-          [attr.disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
-          [attr.aria-disabled]="cBuy.status_autorizacion && !cBuy.existe_orden_pago ? true : null"
-          (click)="(cBuy.status_autorizacion && cBuy.existe_orden_pago) && showCompraSeleccionadaSeguimientoOrdenPago(cBuy.token_compras,cBuy.folio_compra)">
+          [ngClass]="!cBuy.status_autorizacion || !cBuy.existe_orden_pago ? 'disabled' : ''"
+          [attr.disabled]="!cBuy.status_autorizacion || !cBuy.existe_orden_pago ? true : null"
+          [attr.aria-disabled]="!cBuy.status_autorizacion || !cBuy.existe_orden_pago ? true : null"
+          (click)="(cBuy.status_autorizacion && cBuy.existe_orden_pago) && showCompraSeleccionadaSeguimientoOrdenPago(cBuy)">
           <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
         </a>
       </td>
@@ -257,7 +257,9 @@
 <p-dialog [header]="'Informaci&oacute;n de compras registradas (Orden de pago) '+desglose_compra_folio" [modal]="true"
   [(visible)]="ver_seccion_compra_pagos" [style]="{ width: '50rem' }"
   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <app-seguimiento-ordenpago-registro-compra></app-seguimiento-ordenpago-registro-compra>
+  @if (ver_seccion_compra_pagos) {
+    <app-seguimiento-ordenpago-registro-compra [compra_token]="desglose_compra_token" [orden_de_pago_token]="compra_orden_pago_token"></app-seguimiento-ordenpago-registro-compra>
+  }
 </p-dialog>
 
 <p-dialog header="Cancelaci&oacute;n de compra {{cancelacion_compra_folio}}" class="window_cancelacion" [(visible)]="compra_window_cancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">

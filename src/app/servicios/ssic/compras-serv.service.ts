@@ -502,6 +502,12 @@ export class ComprasServService {
     ); // enviar las peticiones ajax
   }
 
+  seguimientoOrdenPagoCompra(token_compra: any, buy_ord_pago_token: any): Observable<any> {
+    let data = {"token_compras": token_compra,"buy_ord_pago_token": buy_ord_pago_token};
+    return this._httpClient.post(this.url + 'egresos_compras_seguimiento_orden_pago', data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
+  }
+
   cancelaCompra(token_compra: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compra });

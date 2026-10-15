@@ -51,11 +51,13 @@ export class RegistroGeneralCompras implements OnInit, OnDestroy {
   private destruir$ = new Subject<void>();
   //informacion desglose de compra
   public ver_seccion_compra_desglose:boolean = false;
+  public desglose_compra_token:string = "";
   public desglose_compra_folio:string = "";
   //informacion recepcion de compra
   public ver_seccion_compra_recepcion:boolean = false;
   //informacion pagos de compra
   public ver_seccion_compra_pagos:boolean = false;
+  public compra_orden_pago_token:string = "";
   //cancelación de compra
   public compra_window_cancelacion:boolean = false;
   public viewNewCancelacionForm:boolean = false;
@@ -396,10 +398,13 @@ export class RegistroGeneralCompras implements OnInit, OnDestroy {
     })
   }
 
-  showCompraSeleccionadaSeguimientoOrdenPago(token_compras:any,folio_compra:any) {
+  showCompraSeleccionadaSeguimientoOrdenPago(cBuy:any) {
+    //cBuy.token_compras,cBuy.folio_compra,cBuy.token_orden_pago
+    this.desglose_compra_token = cBuy.token_compras;
+    this.desglose_compra_folio = cBuy.folio_compra;
+    this.compra_orden_pago_token = cBuy.token_orden_pago;
     this.ver_seccion_compra_pagos = true;
-    this.desglose_compra_folio = folio_compra;
-    this.relInterna.mensajeComprasDesglose("ver_desglose_compra",token_compras);
+    //this.relInterna.mensajeComprasDesglose("ver_desglose_compra",token_compras);
   }
 
   //autorizacion o cancelacion de compra
