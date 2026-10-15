@@ -613,32 +613,27 @@
       </div>
     </form>-->
 
-    @for (cancd of ; track $index) {
-    @if () {
-      <p-divider />
-      <div class="col-12 explain">
-        <h6 class="title"></h6>
-      </div>
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
-        <label class="activeInput">{{'fecha_cont' | translate}}</label>
-        <input class="validate datepicker" id="" name="" type="date" (change)="();">
-      </div>
-      <div class="col-12 input-group" style="margin-bottom: 10px!important;">
-        <label for="stockmin_regCat" id="lblStockmin" class="activeInput">{{'observ' | translate}}</label>
-        <textarea class="validate" name="large_descript" (keyup)="();"></textarea>
-      </div>
-      <div class="col-12" style="display: flex !important;justify-content: end!important;">
-        <a class="btn btn_extend text-bg-success rounded-3" type="submit" name="btnAltaProducto2"
-          [ngClass]=""
-          [attr.disabled]=""
-          [attr.aria-disabled]=""
-          (click)="()&&();">
-          <i class="fa-solid fa-floppy-disk"
-            style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;{{'sav_cam' | translate}}
-        </a>
-      </div>
-    }
-    }
+    <p-divider />
+    <div class="col-12 explain">
+      <h6 class="title"></h6>
+    </div>
+    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+      <label class="activeInput">{{'fecha_cont' | translate}}</label>
+      <input class="validate datepicker" id="" name="" type="date">
+    </div>
+    <div class="col-12 input-group" style="margin-bottom: 10px!important;">
+      <label for="stockmin_regCat" id="lblStockmin" class="activeInput">{{'observ' | translate}}</label>
+      <textarea class="validate" name="large_descript"></textarea>
+    </div>
+    <div class="col-12" style="display: flex !important;justify-content: end!important;">
+      <a class="btn btn_extend text-bg-success rounded-3" type="submit" name="btnAltaProducto2"
+        [ngClass]=""
+        [attr.disabled]=""
+        [attr.aria-disabled]="" >
+        <i class="fa-solid fa-floppy-disk"
+          style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;{{'sav_cam' | translate}}
+      </a>
+    </div>
   
   </div>
 }

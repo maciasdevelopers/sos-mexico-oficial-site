@@ -96,6 +96,7 @@ import { TooltipModule } from 'primeng/tooltip';
 import { CargaMasivaCFDI } from './carga-masiva-cfdi/carga-masiva-cfdi';
 import { EsquemasImpuestos } from './catalogos/impuestos/esquemas-impuestos/esquemas-impuestos';
 import { CatGeneralImpuestos } from './catalogos/impuestos/cat-general-impuestos/cat-general-impuestos';
+import { PolizasDeDiario } from './registros_contables/polizas-de-diario/polizas-de-diario';
 
 // PrimeNG modules adicionales
 // import { CalendarModule } from 'primeng/calendar';
@@ -143,6 +144,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     CargaMasivaCFDI,
     EsquemasImpuestos,
     CatGeneralImpuestos,
+    PolizasDeDiario,
 
   ],
   imports: [
