@@ -97,6 +97,7 @@ import { CargaMasivaCFDI } from './carga-masiva-cfdi/carga-masiva-cfdi';
 import { EsquemasImpuestos } from './catalogos/impuestos/esquemas-impuestos/esquemas-impuestos';
 import { CatGeneralImpuestos } from './catalogos/impuestos/cat-general-impuestos/cat-general-impuestos';
 import { PolizasDeDiario } from './registros_contables/polizas-de-diario/polizas-de-diario';
+import { NgHeaderTemplateDirective } from '@ng-select/ng-select';
 
 // PrimeNG modules adicionales
 // import { CalendarModule } from 'primeng/calendar';
@@ -163,7 +164,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     //TooltipModule,
     NgxFileDropModule,
     BienvenidoModule,
-    LoaderModule, 
+    LoaderModule,
     DashboardModule,
     NavegadorPrincipalModule,
     FooterModule,
@@ -190,14 +191,16 @@ export function HttpLoaderFactory(http: HttpClient) {
     Toast,
     TooltipModule,
     TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: HttpLoaderFactory,
-        deps: [ HttpClient ]
-      }
+        loader: {
+            provide: TranslateLoader,
+            useFactory: HttpLoaderFactory,
+            deps: [HttpClient]
+        }
     })
     //SocketIoModule.forRoot(configSocket)
-  ],
+    ,
+    NgHeaderTemplateDirective
+],
   ///  InputTextareaModule,
   ///  AutoCompleteModule
   ///  //SocketIoModule.forRoot(configSocket)
