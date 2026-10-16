@@ -34,6 +34,7 @@ import { CargaMasivaCFDI } from "./carga-masiva-cfdi/carga-masiva-cfdi";
   import { CruceXmlinternosVsXmlsat } from './registros_fiscales/cruce-xmlinternos-vs-xmlsat/cruce-xmlinternos-vs-xmlsat';
 import { ReporteDeContabilidad } from "./reportes/reporte-de-contabilidad/reporte-de-contabilidad";
 import { ContabilidadGuard } from "../../../servicios/ssic_guards/contabilidad-guard";
+import { PolizasDeDiario } from "./registros_contables/polizas-de-diario/polizas-de-diario";
 
 
 //console.log(sessionStorage.length);//sessionStorage.length
@@ -51,7 +52,8 @@ const sosRutas: Routes = [
     //{path:'asientos_contables_consulta/:token_asiento',component:AsientosContablesConsultaComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
     {path:'ejecucion_de_depreciaciones_contables',component:ComingSoonComponent,canActivate:[AuthGuardService,ContabilidadGuard] }, 
     {path:'ejecucion_de_amortizaciones_contables',component:ComingSoonComponent,canActivate:[AuthGuardService,ContabilidadGuard] }, 
-    {path:'reconciliacion_interna_contables',component:ComingSoonComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
+    {path:'reconciliacion_interna_contables',component:ComingSoonComponent,canActivate:[AuthGuardService,ContabilidadGuard] }, 
+    {path:'registro_diario',component:PolizasDeDiario,canActivate:[AuthGuardService,ContabilidadGuard] },
   //Registros fiscales
 	  {path:'cruce_de_xml_internos_vs_xml_sat',component:CruceXmlinternosVsXmlsat,canActivate:[AuthGuardService,ContabilidadGuard] },
 	  {path:'ingresos_acumulables',component:ComingSoonComponent,canActivate:[AuthGuardService,ContabilidadGuard] },

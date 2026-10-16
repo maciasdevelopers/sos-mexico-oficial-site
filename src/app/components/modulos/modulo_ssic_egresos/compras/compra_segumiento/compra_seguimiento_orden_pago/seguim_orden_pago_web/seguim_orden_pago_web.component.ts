@@ -71,16 +71,36 @@ export class SeguimientoWebOrdenPagoCompraComponent implements OnInit, OnChanges
       'tercero_comercial_name', 'financeadoa_token', 'financeadoa_folio', 'financeadoa_name', 'financeadoa_comercial_name', 'concepto', 'personal_pago_token', 'personal_pago_folio', 'personal_pago_name', 'pago_autorizado',
       'fecha_pago_auth', 'personal_autoriza_token', 'personal_autoriza_folio', 'personal_autoriza_name', 'ordenes_relacionadas_lista', 'orden_factura_relacionada_typo', 'orden_factura_relacionada_token',
       'orden_factura_relacionada_string', 'desglose_pagos_medio', 'medio_pago_vinculado', 'doc_anterior_folio', 'doc_anterior_fecha_contabilizacion'];
+
+    this.route.queryParams.subscribe(params => {
+      //this.compra_token = params['compra'];
+      //this.orden_de_pago_token = params['orden_pago'];
+      console.log(params['compra']+" "+params['orden_pago']);
+      this._comprServ.seguimientoOrdenPagoCompra(params['compra'],params['orden_pago']).subscribe(
+        response => {
+          console.log(response.status);
+          if (response.status == 'success') {
+            this.compra_efectivo_seguimiento_pagos = response.seguimiento_orden_pago.map((lPay: any) => ({ ...lPay, autorizacion_pay_text: lPay.autorizacion_pay ? this.translate.instant('yes_auth') : this.translate.instant('not_auth') }));
+            this.compra_efectivo_pagos_historial = response.pagos_realizados;
+            console.log(this.compra_efectivo_seguimiento_pagos);
+          }
+        },
+        error => {
+          console.log(error);
+        }
+      );
+    });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    const idCompra = changes['compra_token'];
-    const cambioOrden = changes['orden_de_pago_token'];
-    if (idCompra || cambioOrden) {
-      if (this.compra_token && this.orden_de_pago_token) {
-        console.log(this.compra_token+" "+this.orden_de_pago_token);
-        this.ver_orden_pago(this.compra_token,this.orden_de_pago_token);
-      }
+    this.route.queryParams.subscribe(params => {
+      this.compra_token = params['compra'];
+      this.orden_de_pago_token = params['orden_pago'];
+    });
+
+    if (this.compra_token && this.orden_de_pago_token) {
+      console.log(this.compra_token+" "+this.orden_de_pago_token);
+      this.ver_orden_pago(this.compra_token,this.orden_de_pago_token);
     }
   }
   

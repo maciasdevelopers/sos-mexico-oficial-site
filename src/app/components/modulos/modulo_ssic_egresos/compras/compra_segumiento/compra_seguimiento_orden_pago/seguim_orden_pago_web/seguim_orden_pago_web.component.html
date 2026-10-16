@@ -1,176 +1,178 @@
-<p-table #opgen [value]="compra_efectivo_seguimiento_pagos" [globalFilterFields]="searchPagoGeneral" showGridlines
-  [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
-  [rowsPerPageOptions]="[10,20,30,50,100]">
-  <ng-template #caption>
-    <div class="flex">
-      <p-iconfield iconPosition="left" class="ml-auto">
-        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-        <input pInputText type="text" (input)="opgen.filterGlobal($event.target.value, 'contains')"
-          placeholder="{{'bus_car' | translate}}" />
-      </p-iconfield>
-    </div>
-  </ng-template>
-  <ng-template #header>
-    <tr>
-      <th rowspan="2" class="ultimo"></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="folio_ordenPago">folio&nbsp;<p-sortIcon field="folio_ordenPago" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_orden_pago">{{'fecha_cont_pay_order' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_orden_pago" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="factura_relacionada_string">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="factura_relacionada_string" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_doc_anterior">{{'fecha_cont_doc_ant' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_doc_anterior" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="orden_emisor_emp">{{'company_name' | translate}}&nbsp;<p-sortIcon field="orden_emisor_emp" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="autorizacion_pay">{{'autho_riza' | translate}}&nbsp;<p-sortIcon field="autorizacion_pay" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="fecha_autorizacion_pay">{{'date_autho_riza' | translate}}&nbsp;<p-sortIcon field="fecha_autorizacion_pay" /></th>
-      <th colspan="9" pResizableColumn>{{'payed' | translate}}</th>
-      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_total_inicial">{{'total_refund' | translate}}&nbsp;<p-sortIcon field="importe_total_inicial" /></th>
-      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_inicial_format">{{'total_refund_auth' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_inicial_format" /></th>
-      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_final">{{'total_refund_auth_converse' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_final" /></th>
-      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="debe_format">DEBE&nbsp;<p-sortIcon field="debe_format" /></th>
-    </tr>
-    <tr>
-      <th pResizableColumn pSortableColumn="pago_anticipado">{{'prepayment' | translate}}&nbsp;<p-sortIcon field="pago_anticipado" /></th>
-      <th class="ultimo"></th>
-      <th class="noneView"></th>
-      <th pResizableColumn pSortableColumn="pago_realizado_folio">folio&nbsp;<p-sortIcon field="pago_realizado_folio" /></th>
-      <th pResizableColumn pSortableColumn="pago_realizado_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="pago_realizado_fecha_contabilizacion" /></th>
-      <th pResizableColumn pSortableColumn="pago_realizado_forma_pago_vinculada">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="pago_realizado_forma_pago_vinculada" /></th>
-      <th pResizableColumn pSortableColumn="pago_realizado_forma_metodo_pago_cfdi">{{'f_m_pago_cfdi' | translate}}&nbsp;<p-sortIcon field="pago_realizado_forma_metodo_pago_cfdi" /></th>
-      <th pResizableColumn pSortableColumn="pago_realizado_monto">{{'total_import' | translate}}&nbsp;<p-sortIcon field="pago_realizado_monto" /></th>
-      <th pResizableColumn pSortableColumn="pago_realizado_tipo_cambio">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="pago_realizado_tipo_cambio" /></th>
-      <th pResizableColumn pSortableColumn="pago_realizado_observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_realizado_observaciones" /></th>
-    </tr>
-  </ng-template>
-  <ng-template #body let-lPay>
-    <tr>
-      <td class="ultimo">
-        <a class="btn bg-red-700" [ngClass]="lPay.factura_relacionada_typo == '---' ? 'disabled' : ''"
-          [attr.disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
-          [attr.aria-disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
-          [attr.target]="lPay.factura_relacionada_typo != '---' ? '_blank' : null"
-          [attr.href]="lPay.factura_relacionada_typo != '---' ? (lPay.factura_relacionada_typo == 'compras' ? 'https://downloads.sos-mexico.com.mx/compras_pdf/'+lPay.factura_relacionada_token : 
-            (lPay.factura_relacionada_typo == 'ventas' ? 'https://downloads.sos-mexico.com.mx/ventas_pdf/'+lPay.factura_relacionada_token : 'https://downloads.sos-mexico.com.mx/reembolso_pdf/'+lPay.factura_relacionada_token)) : null">
-          <i class="fa-solid fa-file-pdf"></i>
-        </a>
-      </td>
-      <td>{{lPay.folio_ordenPago}}</td>
-      <td>{{lPay.fecha_contabilizacion_orden_pago}}</td>
-      <td class="name">{{lPay.factura_relacionada_string}}</td>
-      <td>{{lPay.fecha_contabilizacion_doc_anterior}}</td>
-      <td>{{lPay.orden_emisor_emp}}</td>
-      <td>{{lPay.autorizacion_pay_text}}</td>
-      <td>{{lPay.fecha_autorizacion_pay}}</td>
-      <td class="td_importes">{{lPay.pago_anticipado}}</td>
-      <td class="noneView">{{lPay.status_pago_date}}</td>
-
-      <td class="ultimo">
-        <p class="btn text-bg-success rounded-3" [ngClass]="lPay.status_pago == true ? 'disabled' : ''"
-          [attr.disabled]="lPay.status_pago == true ? true : null"
-          [attr.aria-disabled]="lPay.status_pago == true ? true : null"
-          style="width: 100%!important;border-radius: 25px!important;padding: 3px;">
-          <i class="fa-solid fa-check-double"></i>{{lPay.status_pago_date}}
-        </p>
-      </td>
-      <td>{{lPay.pago_realizado_folio}}</td>
-      <td>{{lPay.pago_realizado_fecha_contabilizacion}}</td>
-      <td class="name">{{lPay.pago_realizado_forma_pago_vinculada}}</td>
-      <td class="name">{{lPay.pago_realizado_forma_metodo_pago_cfdi}}</td>
-      <td class="td_importes">{{lPay.pago_realizado_monto}}</td>
-      <td class="td_importes">{{lPay.pago_realizado_tipo_cambio}}</td>
-      <td class="name">{{lPay.pago_realizado_observaciones}}</td>
-
-      <td class="td_importes">{{lPay.importe_total_inicial}}</td>
-      <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
-      <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
-      <td class="td_importes">{{lPay.debe_format}}</td>
-    </tr>
-  </ng-template>
-  <ng-template pTemplate="emptymessage">
-    <tr>
-      <td colspan="22" class="text-center py-4">
-        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-          {{'no_rows' | translate}}
-        </p>
-      </td>
-    </tr>
-  </ng-template>
-</p-table>
-
-<p-table #lpagos_realizados id="pagos_done_lista_general" [value]="compra_efectivo_pagos_historial"
-  [globalFilterFields]="search_pagos_done" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
-  [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
-  <ng-template #caption>
-    <div class="flex">
-      <p-iconfield iconPosition="left" class="ml-auto">
-        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-        <input pInputText type="text" (input)="lpagos_realizados.filterGlobal($event.target.value, 'contains')"
-          placeholder="{{'bus_car' | translate}}" />
-      </p-iconfield>
-    </div>
-  </ng-template>
-  <ng-template #header>
-    <tr>
-      <th rowspan="2" class="ultimo"></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="folio_pagos">folio&nbsp;<p-sortIcon field="folio_pagos" />
-      </th>
-      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
-      <th colspan="2">{{'doc_ant' | translate}}</th>
-      <th colspan="3">status</th>
-
-      <th rowspan="2" pResizableColumn pSortableColumn="medio_pago_vinculado">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="medio_pago_vinculado" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="forma_metodo_pago_cfdi">{{'f_m_pago_cfdi' | translate}}&nbsp;<p-sortIcon field="forma_metodo_pago_cfdi" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="forma_metodo_pago_anticipos">medio de pago por anticipos&nbsp;<p-sortIcon field="forma_metodo_pago_anticipos" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="observacionesPago">{{'observ' | translate}}&nbsp;<p-sortIcon field="observacionesPago" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="p_moneda">{{'currency' | translate}}&nbsp;<p-sortIcon field="p_moneda" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="monto_pago_format">{{'total_import' | translate}}&nbsp;<p-sortIcon field="monto_pago_format" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="tipo_cambio_format">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="tipo_cambio_format" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="monto_pago_resultant">{{'total_import_resultant' | translate}}&nbsp;<p-sortIcon field="monto_pago_resultant" /></th>
-    </tr>
-    <tr>
-      <th pResizableColumn pSortableColumn="doc_anterior_folio">folio&nbsp;<p-sortIcon field="doc_anterior_folio" /></th>
-      <th pResizableColumn pSortableColumn="doc_anterior_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="doc_anterior_fecha_contabilizacion" /></th>
-
-      <th pResizableColumn pSortableColumn="pago_cancelado">status&nbsp;<p-sortIcon field="pago_cancelado" /></th>
-      <th pResizableColumn pSortableColumn="pago_folio_cancelacion">folio&nbsp;<p-sortIcon field="pago_folio_cancelacion" /></th>
-      <th pResizableColumn pSortableColumn="pago_fecha_contabilizacion_cancelacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="pago_fecha_contabilizacion_cancelacion" /></th>
-    </tr>
-  </ng-template>
-  <ng-template #body let-payDone let-i="rowIndex">
-    <tr>
-      <td class="ultimo">
-        <a class="btn text-bg-success rounded-3" [ngClass]="!payDone.status_pago ? 'disabled' : ''"
-          [attr.data-bs-toggle]="payDone.status_pago ? 'modal' : ''"
-          [attr.data-bs-target]="payDone.status_pago ? '#modalDesglosePagos' : ''">
-          <i class="fa-solid fa-file-invoice-dollar"></i>
-        </a>
-      </td>
-      <td>{{payDone.folio_pagos}}</td>
-      <td>{{payDone.fecha_contabilizacion}}</td>
-
-      <td class="name">{{payDone.doc_anterior_folio}}</td>
-      <td>{{payDone.doc_anterior_fecha_contabilizacion}}</td>
-
-      <td class="name">{{(payDone.pago_cancelado ? 'canceled_reg' : 'approved_reg') | translate}}</td>
-      <td class="name">{{payDone.pago_folio_cancelacion}}</td>
-      <td>{{payDone.pago_fecha_contabilizacion_cancelacion}}</td>
-
-      <td>{{payDone.medio_pago_vinculado}}</td>
-      <td class="name">{{payDone.forma_metodo_pago_cfdi}}</td>
-      <td [ngClass]="payDone.orden_factura_relacionada_typo == 'anticipos' ? 'name' : ''">{{payDone.orden_factura_relacionada_typo == 'anticipos' ? payDone.forma_pago_pago : ''}}</td>
-      <td class="name">{{payDone.observacionesPago}}</td>
-      <td>{{payDone.p_moneda}}</td>
-      <td class="td_importes">{{payDone.monto_pago_format}}</td>
-      <td class="td_importes">{{payDone.tipo_cambio_format}}</td>
-      <td class="td_importes">{{payDone.monto_pago_resultant}}</td>
-    </tr>
-  </ng-template>
-  <ng-template pTemplate="emptymessage">
-    <tr>
-      <td colspan="16" class="text-center py-4">
-        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-          {{'no_rows' | translate}}
-        </p>
-      </td>
-    </tr>
-  </ng-template>
-</p-table>
+<div class="col-12" style="padding: 20px!important;">
+  <p-table #opgen [value]="compra_efectivo_seguimiento_pagos" [globalFilterFields]="searchPagoGeneral" showGridlines
+    [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
+    [rowsPerPageOptions]="[10,20,30,50,100]">
+    <ng-template #caption>
+      <div class="flex">
+        <p-iconfield iconPosition="left" class="ml-auto">
+          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+          <input pInputText type="text" (input)="opgen.filterGlobal($event.target.value, 'contains')"
+            placeholder="{{'bus_car' | translate}}" />
+        </p-iconfield>
+      </div>
+    </ng-template>
+    <ng-template #header>
+      <tr>
+        <th rowspan="2" class="ultimo"></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="folio_ordenPago">folio&nbsp;<p-sortIcon field="folio_ordenPago" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_orden_pago">{{'fecha_cont_pay_order' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_orden_pago" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="factura_relacionada_string">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="factura_relacionada_string" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_doc_anterior">{{'fecha_cont_doc_ant' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_doc_anterior" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="orden_emisor_emp">{{'company_name' | translate}}&nbsp;<p-sortIcon field="orden_emisor_emp" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="autorizacion_pay">{{'autho_riza' | translate}}&nbsp;<p-sortIcon field="autorizacion_pay" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="fecha_autorizacion_pay">{{'date_autho_riza' | translate}}&nbsp;<p-sortIcon field="fecha_autorizacion_pay" /></th>
+        <th colspan="9" pResizableColumn>{{'payed' | translate}}</th>
+        <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_total_inicial">{{'total_refund' | translate}}&nbsp;<p-sortIcon field="importe_total_inicial" /></th>
+        <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_inicial_format">{{'total_refund_auth' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_inicial_format" /></th>
+        <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_final">{{'total_refund_auth_converse' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_final" /></th>
+        <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="debe_format">DEBE&nbsp;<p-sortIcon field="debe_format" /></th>
+      </tr>
+      <tr>
+        <th pResizableColumn pSortableColumn="pago_anticipado">{{'prepayment' | translate}}&nbsp;<p-sortIcon field="pago_anticipado" /></th>
+        <th class="ultimo"></th>
+        <th class="noneView"></th>
+        <th pResizableColumn pSortableColumn="pago_realizado_folio">folio&nbsp;<p-sortIcon field="pago_realizado_folio" /></th>
+        <th pResizableColumn pSortableColumn="pago_realizado_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="pago_realizado_fecha_contabilizacion" /></th>
+        <th pResizableColumn pSortableColumn="pago_realizado_forma_pago_vinculada">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="pago_realizado_forma_pago_vinculada" /></th>
+        <th pResizableColumn pSortableColumn="pago_realizado_forma_metodo_pago_cfdi">{{'f_m_pago_cfdi' | translate}}&nbsp;<p-sortIcon field="pago_realizado_forma_metodo_pago_cfdi" /></th>
+        <th pResizableColumn pSortableColumn="pago_realizado_monto">{{'total_import' | translate}}&nbsp;<p-sortIcon field="pago_realizado_monto" /></th>
+        <th pResizableColumn pSortableColumn="pago_realizado_tipo_cambio">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="pago_realizado_tipo_cambio" /></th>
+        <th pResizableColumn pSortableColumn="pago_realizado_observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_realizado_observaciones" /></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-lPay>
+      <tr>
+        <td class="ultimo">
+          <a class="btn bg-red-700" [ngClass]="lPay.factura_relacionada_typo == '---' ? 'disabled' : ''"
+            [attr.disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
+            [attr.aria-disabled]="lPay.factura_relacionada_typo == '---' ? true : null"
+            [attr.target]="lPay.factura_relacionada_typo != '---' ? '_blank' : null"
+            [attr.href]="lPay.factura_relacionada_typo != '---' ? (lPay.factura_relacionada_typo == 'compras' ? 'https://downloads.sos-mexico.com.mx/compras_pdf/'+lPay.factura_relacionada_token : 
+              (lPay.factura_relacionada_typo == 'ventas' ? 'https://downloads.sos-mexico.com.mx/ventas_pdf/'+lPay.factura_relacionada_token : 'https://downloads.sos-mexico.com.mx/reembolso_pdf/'+lPay.factura_relacionada_token)) : null">
+            <i class="fa-solid fa-file-pdf"></i>
+          </a>
+        </td>
+        <td>{{lPay.folio_ordenPago}}</td>
+        <td>{{lPay.fecha_contabilizacion_orden_pago}}</td>
+        <td class="name">{{lPay.factura_relacionada_string}}</td>
+        <td>{{lPay.fecha_contabilizacion_doc_anterior}}</td>
+        <td>{{lPay.orden_emisor_emp}}</td>
+        <td>{{lPay.autorizacion_pay_text}}</td>
+        <td>{{lPay.fecha_autorizacion_pay}}</td>
+        <td class="td_importes">{{lPay.pago_anticipado}}</td>
+        <td class="noneView">{{lPay.status_pago_date}}</td>
+  
+        <td class="ultimo">
+          <p class="btn text-bg-success rounded-3" [ngClass]="lPay.status_pago == true ? 'disabled' : ''"
+            [attr.disabled]="lPay.status_pago == true ? true : null"
+            [attr.aria-disabled]="lPay.status_pago == true ? true : null"
+            style="width: 100%!important;border-radius: 25px!important;padding: 3px;">
+            <i class="fa-solid fa-check-double"></i>{{lPay.status_pago_date}}
+          </p>
+        </td>
+        <td>{{lPay.pago_realizado_folio}}</td>
+        <td>{{lPay.pago_realizado_fecha_contabilizacion}}</td>
+        <td class="name">{{lPay.pago_realizado_forma_pago_vinculada}}</td>
+        <td class="name">{{lPay.pago_realizado_forma_metodo_pago_cfdi}}</td>
+        <td class="td_importes">{{lPay.pago_realizado_monto}}</td>
+        <td class="td_importes">{{lPay.pago_realizado_tipo_cambio}}</td>
+        <td class="name">{{lPay.pago_realizado_observaciones}}</td>
+  
+        <td class="td_importes">{{lPay.importe_total_inicial}}</td>
+        <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
+        <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
+        <td class="td_importes">{{lPay.debe_format}}</td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="22" class="text-center py-4">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+            {{'no_rows' | translate}}
+          </p>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+  
+  <p-table #lpagos_realizados id="pagos_done_lista_general" [value]="compra_efectivo_pagos_historial"
+    [globalFilterFields]="search_pagos_done" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
+    [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+    <ng-template #caption>
+      <div class="flex">
+        <p-iconfield iconPosition="left" class="ml-auto">
+          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+          <input pInputText type="text" (input)="lpagos_realizados.filterGlobal($event.target.value, 'contains')"
+            placeholder="{{'bus_car' | translate}}" />
+        </p-iconfield>
+      </div>
+    </ng-template>
+    <ng-template #header>
+      <tr>
+        <th rowspan="2" class="ultimo"></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="folio_pagos">folio&nbsp;<p-sortIcon field="folio_pagos" />
+        </th>
+        <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
+        <th colspan="2">{{'doc_ant' | translate}}</th>
+        <th colspan="3">status</th>
+  
+        <th rowspan="2" pResizableColumn pSortableColumn="medio_pago_vinculado">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="medio_pago_vinculado" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="forma_metodo_pago_cfdi">{{'f_m_pago_cfdi' | translate}}&nbsp;<p-sortIcon field="forma_metodo_pago_cfdi" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="forma_metodo_pago_anticipos">medio de pago por anticipos&nbsp;<p-sortIcon field="forma_metodo_pago_anticipos" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="observacionesPago">{{'observ' | translate}}&nbsp;<p-sortIcon field="observacionesPago" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="p_moneda">{{'currency' | translate}}&nbsp;<p-sortIcon field="p_moneda" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="monto_pago_format">{{'total_import' | translate}}&nbsp;<p-sortIcon field="monto_pago_format" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="tipo_cambio_format">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="tipo_cambio_format" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="monto_pago_resultant">{{'total_import_resultant' | translate}}&nbsp;<p-sortIcon field="monto_pago_resultant" /></th>
+      </tr>
+      <tr>
+        <th pResizableColumn pSortableColumn="doc_anterior_folio">folio&nbsp;<p-sortIcon field="doc_anterior_folio" /></th>
+        <th pResizableColumn pSortableColumn="doc_anterior_fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="doc_anterior_fecha_contabilizacion" /></th>
+  
+        <th pResizableColumn pSortableColumn="pago_cancelado">status&nbsp;<p-sortIcon field="pago_cancelado" /></th>
+        <th pResizableColumn pSortableColumn="pago_folio_cancelacion">folio&nbsp;<p-sortIcon field="pago_folio_cancelacion" /></th>
+        <th pResizableColumn pSortableColumn="pago_fecha_contabilizacion_cancelacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="pago_fecha_contabilizacion_cancelacion" /></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-payDone let-i="rowIndex">
+      <tr>
+        <td class="ultimo">
+          <a class="btn text-bg-success rounded-3" [ngClass]="!payDone.status_pago ? 'disabled' : ''"
+            [attr.data-bs-toggle]="payDone.status_pago ? 'modal' : ''"
+            [attr.data-bs-target]="payDone.status_pago ? '#modalDesglosePagos' : ''">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+          </a>
+        </td>
+        <td>{{payDone.folio_pagos}}</td>
+        <td>{{payDone.fecha_contabilizacion}}</td>
+  
+        <td class="name">{{payDone.doc_anterior_folio}}</td>
+        <td>{{payDone.doc_anterior_fecha_contabilizacion}}</td>
+  
+        <td class="name">{{(payDone.pago_cancelado ? 'canceled_reg' : 'approved_reg') | translate}}</td>
+        <td class="name">{{payDone.pago_folio_cancelacion}}</td>
+        <td>{{payDone.pago_fecha_contabilizacion_cancelacion}}</td>
+  
+        <td>{{payDone.medio_pago_vinculado}}</td>
+        <td class="name">{{payDone.forma_metodo_pago_cfdi}}</td>
+        <td [ngClass]="payDone.orden_factura_relacionada_typo == 'anticipos' ? 'name' : ''">{{payDone.orden_factura_relacionada_typo == 'anticipos' ? payDone.forma_pago_pago : ''}}</td>
+        <td class="name">{{payDone.observacionesPago}}</td>
+        <td>{{payDone.p_moneda}}</td>
+        <td class="td_importes">{{payDone.monto_pago_format}}</td>
+        <td class="td_importes">{{payDone.tipo_cambio_format}}</td>
+        <td class="td_importes">{{payDone.monto_pago_resultant}}</td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="16" class="text-center py-4">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+            {{'no_rows' | translate}}
+          </p>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
