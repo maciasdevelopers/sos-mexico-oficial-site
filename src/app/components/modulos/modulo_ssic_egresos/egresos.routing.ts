@@ -45,6 +45,7 @@ import { EgresosSolicitudesDeCancelacion } from "./egresos-solicitudes-de-cancel
 import { TercReemListasComponent } from "./seccion_empleados/terc_reem_lista/terc_reem_lista.component";
 import { EgresosGuard } from "../../../servicios/ssic_guards/egresos-guard";
 import { ReclasificacionMain } from './reclasificacion_compras/reclasificacion-main/reclasificacion-main';
+import { SeguimientoWebOrdenPagoCompraComponent } from "./compras/compra_segumiento/compra_seguimiento_orden_pago/seguim_orden_pago_web/seguim_orden_pago_web.component";
 
 //console.log(sessionStorage.length);//sessionStorage.length
 console.log(localStorage.length);
@@ -60,6 +61,7 @@ const sosRutas: Routes = [
   { path: 'compras/instruccion_compra', component: InstruccionCompraComponent, canActivate: [AuthGuardService,EgresosGuard]},
   //orden de compra
   { path: 'ordenes_de_compra', component: ComprasMainComponent, canActivate: [AuthGuardService,EgresosGuard]},
+  { path: 'ordenes_de_compra/seguimiento_orden_pago', component: SeguimientoWebOrdenPagoCompraComponent, canActivate: [AuthGuardService,EgresosGuard]},
   //Logistica de compras
   { path: 'logistica_de_compras', component: EgresosLogisticaDeCompras, canActivate: [AuthGuardService,EgresosGuard]},
   //{path:'catalogode_erogacionesygastos',component: AltaComprasComponent,canActivate:[AuthGuardService,EgresosGuard]},

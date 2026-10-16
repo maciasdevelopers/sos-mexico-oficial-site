@@ -119,7 +119,8 @@ import { ConciliacionCFDIComponent } from './compras/conciliacion-cfdi/conciliac
 import { CardModule } from 'primeng/card';
 import { FieldsetModule } from 'primeng/fieldset';
 import { DesgloseRegistroCompraComponent } from './compras/compra_segumiento/desglose-registro-compra/desglose-registro-compra.component';
-import { SeguimientoOrdenpagoRegistroCompraComponent } from './compras/compra_segumiento/seguimiento-ordenpago-registro-compra/seguimiento-ordenpago-registro-compra.component';
+import { SeguimientoInsideOrdenPagoCompraComponent } from './compras/compra_segumiento/compra_seguimiento_orden_pago/seguim_orden_pago_inside/seguim_orden_pago_inside.component'; 
+import { SeguimientoWebOrdenPagoCompraComponent } from './compras/compra_segumiento/compra_seguimiento_orden_pago/seguim_orden_pago_web/seguim_orden_pago_web.component';
 import { SeguimientoOrdenrecepcionRegistroCompraComponent } from './compras/compra_segumiento/seguimiento-ordenrecepcion-registro-compra/seguimiento-ordenrecepcion-registro-compra.component';
 import { DataViewModule } from 'primeng/dataview';
 import { PanelMenuModule } from 'primeng/panelmenu';
@@ -212,7 +213,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     NotasDebitoProvListaComponent,
     ConciliacionCFDIComponent,
     DesgloseRegistroCompraComponent,
-    SeguimientoOrdenpagoRegistroCompraComponent,
+    SeguimientoInsideOrdenPagoCompraComponent,
+    SeguimientoWebOrdenPagoCompraComponent,
     SeguimientoOrdenrecepcionRegistroCompraComponent,
     ProvVinculacionUsuarios,
     EgresosSolicitudesDeCancelacion,

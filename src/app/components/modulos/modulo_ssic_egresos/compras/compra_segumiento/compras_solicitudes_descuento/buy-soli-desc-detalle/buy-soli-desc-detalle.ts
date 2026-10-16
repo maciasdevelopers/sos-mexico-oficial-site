@@ -291,6 +291,13 @@ export class BuySoliDescDetalle implements OnInit, OnDestroy{
     this.compra_orden_pago_token = cBuy.token_orden_pago;
     this.ver_seccion_compra_pagos = true;
     //this.relInterna.mensajeComprasDesglose("ver_desglose_compra",token_compras);
+
+    const url = `plataformas/ssic/egresos/ordenes_de_compra/seguimiento_orden_pago?compra=${cBuy.token_compras}&orden_pago=${cBuy.token_orden_pago}`;
+    const nuevaVentana = window.open(url, '_blank', 'width=800,height=600');
+    
+    if (!nuevaVentana) {
+      console.warn('El navegador bloqueó la ventana emergente (pop-up).');
+    }
   }
 
   ngOnDestroy(): void {

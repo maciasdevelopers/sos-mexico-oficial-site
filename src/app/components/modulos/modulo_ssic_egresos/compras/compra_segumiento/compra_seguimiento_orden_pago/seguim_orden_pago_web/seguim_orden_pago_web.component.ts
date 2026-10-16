@@ -1,54 +1,56 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Subject } from 'rxjs';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { ComprasServService } from '../../../../../../servicios/ssic/compras-serv.service';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
+import { ComprasServService } from '../../../../../../../servicios/ssic/compras-serv.service';
+import { ComunicacionInternaService } from '../../../../../../../servicios/comunicacion-interna.service';
 import { FormBuilder } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
-  selector: 'app-seguimiento-ordenpago-registro-compra',
+  selector: 'seguim_orden_pago_web_compra',
   standalone: false,
   
-  templateUrl: './seguimiento-ordenpago-registro-compra.component.html',
+  templateUrl: './seguim_orden_pago_web.component.html',
   styleUrls: [
-    '../../../../../../styles/listas_ps.css',
-    '../../../../../../styles/datatable.css',
-    '../../../../../../styles/dropdown.css',
-    '../../../../../../styles/tabs.css',
-    '../../../../../../styles/input_group.css',
-    '../../../../../../styles/file_input.css',
-    '../../../../../../styles/buttons.css',
-    '../../../../../../styles/modals.css',
-    '../../../../../../styles/cabecera.css',
-    '../../../../../../styles/cards.css',
-    '../../../../../../styles/clientes.css',
-    '../../../../../../styles/collapsible.css',
-    '../../../../../../styles/row.css',
-    '../../../../../../styles/encabezados.css',
-    '../../../../../../styles/buscador.css',
-    '../../../../../../styles/radioButtons.css',
-    '../../../../../../styles/paginador.css',
-    '../../../../../../styles/landing.css',
-    '../../../../../../styles/colores.css',
-    '../../../../../../styles/div_explain.css',
-    '../../../../../../styles/switches.css',
-    '../../../egresos.css',
-    './seguimiento-ordenpago-registro-compra.component.css'
+    '../../../../../../../styles/listas_ps.css',
+    '../../../../../../../styles/datatable.css',
+    '../../../../../../../styles/dropdown.css',
+    '../../../../../../../styles/tabs.css',
+    '../../../../../../../styles/input_group.css',
+    '../../../../../../../styles/file_input.css',
+    '../../../../../../../styles/buttons.css',
+    '../../../../../../../styles/modals.css',
+    '../../../../../../../styles/cabecera.css',
+    '../../../../../../../styles/cards.css',
+    '../../../../../../../styles/clientes.css',
+    '../../../../../../../styles/collapsible.css',
+    '../../../../../../../styles/row.css',
+    '../../../../../../../styles/encabezados.css',
+    '../../../../../../../styles/buscador.css',
+    '../../../../../../../styles/radioButtons.css',
+    '../../../../../../../styles/paginador.css',
+    '../../../../../../../styles/landing.css',
+    '../../../../../../../styles/colores.css',
+    '../../../../../../../styles/div_explain.css',
+    '../../../../../../../styles/switches.css',
+    '../../../../egresos.css',
+    './seguim_orden_pago_web.component.css'
   ],
 })
-export class SeguimientoOrdenpagoRegistroCompraComponent implements OnInit, OnChanges, OnDestroy{
+export class SeguimientoWebOrdenPagoCompraComponent implements OnInit, OnChanges, OnDestroy{
   searchPagoGeneral: any = [];
   search_pagos_done: any = [];
   compra_efectivo_seguimiento_pagos: any = [];
   compra_efectivo_pagos_historial: any = [];
 
-  @Input() compra_token!: string;
-  @Input() orden_de_pago_token!: string;
+  compra_token:string | null = null;
+  orden_de_pago_token:string | null = null;
 
   private destruir$ = new Subject<void>();
 
   constructor(
+    private route: ActivatedRoute,
     private validator:ValidatorServService,
     private _comprServ: ComprasServService,
     private translate:TranslateService,
