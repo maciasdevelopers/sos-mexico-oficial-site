@@ -98,6 +98,7 @@ import { EsquemasImpuestos } from './catalogos/impuestos/esquemas-impuestos/esqu
 import { CatGeneralImpuestos } from './catalogos/impuestos/cat-general-impuestos/cat-general-impuestos';
 import { PolizasDeDiario } from './registros_contables/polizas-de-diario/polizas-de-diario';
 import { NgHeaderTemplateDirective } from '@ng-select/ng-select';
+import { CardModule } from 'primeng/card';
 
 // PrimeNG modules adicionales
 // import { CalendarModule } from 'primeng/calendar';
@@ -190,6 +191,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     AccordionModule,
     Toast,
     TooltipModule,
+    CardModule,
     TranslateModule.forRoot({
         loader: {
             provide: TranslateLoader,

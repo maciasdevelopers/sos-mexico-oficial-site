@@ -40,58 +40,56 @@ export class BuySoliDescDetalle implements OnInit, OnDestroy{
   public solicitud_descuento_token:string = "";
   loading = false;
   desglose_solicitud: any = [];
+  searchComprasGeneral:any = [];
 
   //Factura CFDI (XML)
-  public imagenEvidenciaXml: any;
-  public resultXml:string = '';
+    public imagenEvidenciaXml: any;
+    public resultXml:string = '';
 
-  //cfdi:Comprobante
-  dataCFDI_comprobante:any = [];
-  public dataCFDI_comprobante_TipoComprobante:string = '';
-  public dataCFDI_comprobante_TipoCambio: string = '1.00';
-  public dataCFDI_comprobante_Moneda:string = '';
-  public dataCFDI_comprobante_MoneDecimales: number = 2;
-  public dataCFDI_comprobante_Total:string = '';
-  public dataCFDI_comprobante_formaPago:string = '';
-  public dataCFDI_comprobante_MetodoPago:string = '';
-
-  //cfdi:Comprobante//cfdi:CfdiRelacionados
-  dataCFDIRelacionados:any = [];
-
-  //cfdi:Comprobante//cfdi:Emisor
-  public dataCFDI_emisor_Token:string = '';
-  public dataCFDI_emisor_Rfc:string = '';
-  public dataCFDI_emisor_Rfc_registrado: boolean = false;
-  public dataCFDI_emisor_new_registro: boolean = false;
-  dataCFDIEmisor:any = [];
-
-  //cfdi:Comprobante//cfdi:Receptor
-  public dataCFDI_receptor_Rfc:string = '';
-  dataCFDIReceptor:any = [];
-  public dataCFDI_receptor_UsoCFDI:string = '';
-
-  //cfdi:Comprobante//cfdi:Conceptos'
-  dataBuscarConceptoINTERNO:any = [];
-  dataConceptosINTERNO:any = [];
-  dataCFDI_conceptos:any = [];
-  dataINTERNO_seleccion_concepto:any = [];
-  concepto_cfdiSeleccionadoRetenciones: string = "";
-  concepto_cfdiSeleccionadoTraslados: string = "";
-  public articulo_homologado_view: boolean = false;
-  retencionSeleccionada: any;
-  trasladoSeleccionado: any;
-  public selectvalidatexmlArticulos: boolean = false;
-
- //impuestos //cfdi:Comprobante/cfdi:Impuestos
-  public dataCFDI_impuestos_retenidos_total:string = '';
-  dataCFDI_impuestos_retenidos_lista:any = [];
-  public dataCFDI_impuestos_trasladados_total:string = '';
-  dataCFDI_impuestos_trasladados_lista:any = [];
-
-  //cfdi:Comprobante//cfdi:Complemento//t:TimbreFiscalDigital
-  dataCFDIComplemento:any = [];
-  public dataCFDI_complemento_UUID:string = '';
-  public dataCFDI_complemento_SelloCFD:string = '';
+    //cfdi:Comprobante
+    dataCFDI_comprobante:any = [];
+    public dataCFDI_comprobante_TipoComprobante:string = '';
+    public dataCFDI_comprobante_TipoCambio: string = '1.00';
+    public dataCFDI_comprobante_Moneda:string = '';
+    public dataCFDI_comprobante_MoneDecimales: number = 2;
+    public dataCFDI_comprobante_Total:string = '';
+    public dataCFDI_comprobante_formaPago:string = '';
+    public dataCFDI_comprobante_MetodoPago:string = '';
+    
+    //cfdi:Comprobante//cfdi:CfdiRelacionados
+    dataCFDIRelacionados:any = [];
+    
+    //cfdi:Comprobante//cfdi:Emisor
+    public dataCFDI_emisor_Token:string = '';
+    public dataCFDI_emisor_Rfc:string = '';
+    public dataCFDI_emisor_Rfc_registrado: boolean = false;
+    public dataCFDI_emisor_new_registro: boolean = false;
+    dataCFDIEmisor:any = [];
+    
+    //cfdi:Comprobante//cfdi:Receptor
+    public dataCFDI_receptor_Rfc:string = '';
+    dataCFDIReceptor:any = [];
+    public dataCFDI_receptor_UsoCFDI:string = '';
+    
+    //cfdi:Comprobante//cfdi:Conceptos'
+    dataBuscarCFDIConcepto:any = [];
+    dataCFDI_conceptos:any = [];
+    concepto_cfdi_partida_vinculada:string = "";
+    concepto_cfdi_retenciones:string = "";
+    concepto_cfdi_traslados:string = "";
+    //partidas vinculadas
+    partidaVinculadaCFDIRetenciones: string = "";
+    partidaVinculadaCFDITraslados: string = "";
+    dataConceptosINTERNO:any = [];
+    
+    //impuestos //cfdi:Comprobante/cfdi:Impuestos
+    public dataCFDI_impuestos_retenidos_total:string = '';
+    dataCFDI_impuestos_retenidos_lista:any = [];
+    public dataCFDI_impuestos_trasladados_total:string = '';
+    dataCFDI_impuestos_trasladados_lista:any = [];
+    
+    //cfdi:Comprobante//cfdi:Complemento//t:TimbreFiscalDigital
+    dataCFDIComplemento:any = [];
 
   //Factura CFDI (PDF)
   public imagenEvidenciaPdf: any;
@@ -107,6 +105,10 @@ export class BuySoliDescDetalle implements OnInit, OnDestroy{
 
   //registro de compra
   public cargandoCompras:string = '';
+  public desglose_compra_token:string = "";
+  public desglose_compra_folio:string = "";
+  public ver_seccion_compra_pagos:boolean = false;
+  public compra_orden_pago_token:string = "";
 
   private subs: Subscription = new Subscription();
   private destruir$ = new Subject<void>();
@@ -121,6 +123,16 @@ export class BuySoliDescDetalle implements OnInit, OnDestroy{
   }
 
   ngOnInit(): void {
+    this.dataBuscarCFDIConcepto = ['Descripcion','articulo_homologado_folio','articulo_homologado_nombre','Unidad','ClaveProdServ','ValorUnitario','Cantidad',
+      'Descuento','Importe','TotalRetenciones','TotalTraslados','Subtotal'];
+
+    this.searchComprasGeneral = ['folio_compra','fecha_contabilizacion','proveedor_folio','proveedor_nombre','proveedor_nombre_comercial','compra_a_credito',
+      'fecha_vencimiento','compra_moneda','compra_subtotal','compra_descuento','compra_retenciones','compra_traslados','importe_total_compra','aplica_recepcion_facturas',
+      'recibeFactura','cfdi_comprobante_version','cfdi_comprobante_serie','cfdi_comprobante_folio','cfdi_comprobante_fecha','cfdi_comprobante_forma_de_pago','cfdi_comprobante_metodo_de_pago',
+      'cfdi_comprobante_subtotal','cfdi_comprobante_moneda','cfdi_comprobante_tipo_de_cambio','cfdi_comprobante_total','cfdi_comprobante_confirmacion','cfdi_comprobante_tipo_de_comprobante',
+      'cfdi_complementoFechaTimbrado','cfdi_complementoUUID','articulos_recibidos','total_articulos','lugarRecepcionTipo','lugarRecepcionTipo','lugarRecepcionDireccion','status_autorizacion',
+      'existe_orden_recepcion','proveedor_token','bloqueo_orden_recepcion','uuid_orden_recepcion','folio_orden_pago','fecha_contabilizacion_orden_pago','pagos_realizados_fecha_contabilizacion',
+      'pagos_realizados_fecha_contabilizacion','existe_orden_pago'];
   }
 
   @Input() set descuento_solicitud(value: string) {
@@ -161,19 +173,20 @@ export class BuySoliDescDetalle implements OnInit, OnDestroy{
         var totales_retenciones = 0;
         var totales_traslados = 0;
         var totales_total = 0;
-        this.dataConceptosINTERNO.forEach((int:any) => {
-          let limpios_Importe = int.Importe.replace(/[$,]/g, '');
-          let limpios_Descuento = int.Descuento.replace(/[$,]/g, '');
-          let limpios_TotalRetenciones = int.TotalRetenciones.replace(/[$,]/g, '');
-          let limpios_TotalTraslados = int.TotalTraslados.replace(/[$,]/g, '');
-          let limpios_Subtotal = int.Subtotal.replace(/[$,]/g, '');
+        //this.dataConceptosINTERNO.forEach((int:any) => {
+        //  let limpios_Importe = int.Importe.replace(/[$,]/g, '');
+        //  let limpios_Descuento = int.Descuento.replace(/[$,]/g, '');
+        //  let limpios_TotalRetenciones = int.TotalRetenciones.replace(/[$,]/g, '');
+        //  let limpios_TotalTraslados = int.TotalTraslados.replace(/[$,]/g, '');
+        //  let limpios_Subtotal = int.Subtotal.replace(/[$,]/g, '');
+        //
+        //  totales_subtotal += parseFloat(limpios_Importe);
+        //  totales_descuento += parseFloat(limpios_Descuento);
+        //  totales_retenciones += parseFloat(limpios_TotalRetenciones);
+        //  totales_traslados += parseFloat(limpios_TotalTraslados);
+        //  totales_total += parseFloat(limpios_Subtotal);
+        //});
 
-          totales_subtotal += parseFloat(limpios_Importe);
-          totales_descuento += parseFloat(limpios_Descuento);
-          totales_retenciones += parseFloat(limpios_TotalRetenciones);
-          totales_traslados += parseFloat(limpios_TotalTraslados);
-          totales_total += parseFloat(limpios_Subtotal);
-        });
         //this.compra_subtotal = numeral(totales_subtotal).format('2.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales));
         //this.compra_descuento = numeral(totales_descuento).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales));
         //this.compra_retenciones = numeral(totales_retenciones).format('0.' + '0'.repeat(this.dataCFDI_comprobante_MoneDecimales));
@@ -197,8 +210,8 @@ export class BuySoliDescDetalle implements OnInit, OnDestroy{
     this.desglose_solicitud = [];
   }
 
-  verConceptoXMLProductosYServicios(row_cfdi_concept: any) {
-    row_cfdi_concept.partida_homologada_view = !row_cfdi_concept.partida_homologada_view ? true : false;
+  verConceptoCFDIPartidaDetCompra(row: any) {
+    this.concepto_cfdi_partida_vinculada = this.concepto_cfdi_partida_vinculada === row ? null : row;
   }
 
   //Retenciones
@@ -227,8 +240,8 @@ export class BuySoliDescDetalle implements OnInit, OnDestroy{
     return clase;
   }
 
-  verConceptoXMLRetenciones(row_cfdi_concept: any){
-    row_cfdi_concept.articulo_retenciones_modal = !row_cfdi_concept.articulo_retenciones_modal ? true : false ;
+  verConceptoCFDIRetenciones(row_cfdi_concept: any){
+    this.concepto_cfdi_retenciones = this.concepto_cfdi_retenciones === row_cfdi_concept ? null : row_cfdi_concept;
   }
 
   //traslados
@@ -257,8 +270,27 @@ export class BuySoliDescDetalle implements OnInit, OnDestroy{
     return clase;
   }
 
-  verConceptoXMLTraslados(row_cfdi_concept: any){
-    row_cfdi_concept.articulo_traslados_modal = !row_cfdi_concept.articulo_traslados_modal ? true : false ;
+  verConceptoCFDITraslados(row_cfdi_concept: any){
+    this.concepto_cfdi_traslados = this.concepto_cfdi_traslados === row_cfdi_concept ? null : row_cfdi_concept;
+  }
+
+  PartidaDetCompraRetenciones(row: any) {
+    //this.limpiaSecciones();
+    this.partidaVinculadaCFDIRetenciones = this.partidaVinculadaCFDIRetenciones === row ? null : row;
+  }
+
+  PartidaDetCompraTraslados(row: any) {
+    //this.limpiaSecciones();
+    this.partidaVinculadaCFDITraslados = this.partidaVinculadaCFDITraslados === row ? null : row;
+  }
+
+  showCompraSeleccionadaSeguimientoOrdenPago(cBuy:any) {
+    //cBuy.token_compras,cBuy.folio_compra,cBuy.token_orden_pago
+    this.desglose_compra_token = cBuy.token_compras;
+    this.desglose_compra_folio = cBuy.folio_compra;
+    this.compra_orden_pago_token = cBuy.token_orden_pago;
+    this.ver_seccion_compra_pagos = true;
+    //this.relInterna.mensajeComprasDesglose("ver_desglose_compra",token_compras);
   }
 
   ngOnDestroy(): void {
