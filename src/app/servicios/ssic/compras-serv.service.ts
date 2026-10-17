@@ -761,14 +761,23 @@ export class ComprasServService {
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
-  autorizarComprasDescuentos(token_compras_descuentos: any): Observable<any> {
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compras_descuentos": token_compras_descuentos });
-    console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'egresos_compras_autorizarcomprasdescuentos', parametros, { headers: headers }).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+  autorizarComprasDescuentos(
+    soliDescToken: string,
+    soliDescDateCont: string,
+    soliDescAccion: string,
+    soliDescObserv: string,
+    soliDescComprasVinculadas:any
+  ): Observable<any> {
+    let data = { 
+      "soliDescToken": soliDescToken,
+      "soliDescDateCont": soliDescDateCont,
+      "soliDescAccion": soliDescAccion,
+      "soliDescObserv": soliDescObserv,
+      "soliDescComprasVinculadas": soliDescComprasVinculadas
+    };
+    console.log(data);
+    return this._httpClient.post(this.url + 'egresos_compras_aprobacion_solicitud_descuento', data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   cancelarComprasDescuentos(token_compras_descuentos: any): Observable<any> {

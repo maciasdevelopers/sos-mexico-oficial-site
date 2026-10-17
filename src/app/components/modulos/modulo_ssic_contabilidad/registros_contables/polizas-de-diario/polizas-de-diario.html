@@ -19,10 +19,14 @@
       </div>
     </div>
     <p-divider/>
-    Concepto General
+
+    <div class="col-12 explain explain_column">
+      <h6 class="title">Concepto General</h6>
+      <h6 class="content">txt3</h6>
+    </div>
   </p-card>
 
-  <p-table>
+  <p-table #conceptCFDIList [value]="desglose_poliza" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
     <tr>
       <th>Código de Cuenta</th>
       <th>Nombre de la Cuenta / Descripción</th>

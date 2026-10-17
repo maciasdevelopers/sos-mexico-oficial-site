@@ -1,0 +1,43 @@
+.btn_factura{
+  background-color: transparent !important;
+  color: #353535!important;
+	padding: 0 !important;
+	height: 20px!important;
+	padding-right: 3px !important;
+  margin-bottom: 3px;
+}
+
+.btn_factura i{
+  color: white!important;
+  height: 20px;
+  line-height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  font-size: .7rem;
+  box-shadow: 2px 2px 3px rgba(92, 99, 105, .8) !important;
+}
+
+.btn_factura:hover i{
+  box-shadow: 2px 2px 3px rgba(255, 255, 255, .8) !important;
+  height: 25px;
+  line-height: 25px;
+  width: 25px;
+}
+
+.btn_factura_xml:hover{
+  background-color: #2563eb !important;
+  color: white!important;
+}
+
+.btn_factura_xml i{
+  background-color: #2563eb !important;
+}
+
+.btn_factura_pdf:hover{
+  background-color: #842029 !important;
+  color: white!important;
+}
+
+.btn_factura_pdf i{
+  background-color: #842029 !important;
+}

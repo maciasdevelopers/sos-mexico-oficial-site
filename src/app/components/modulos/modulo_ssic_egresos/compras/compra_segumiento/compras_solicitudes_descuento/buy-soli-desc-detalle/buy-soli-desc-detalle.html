@@ -6,9 +6,21 @@
     <p class="m-0">Estado de solicitud:&nbsp;{{soli.estado}}</p>
     <p class="m-0">Autoriza:&nbsp;{{soli.usuario_autoriza}}</p>
     <p class="m-0">Observaciones sobre autorizaci&oacute;n:&nbsp;{{soli.comentarios_autorizacion}}</p>
-    <p class="m-0"><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}:&nbsp;{{soli.facturaXml}}</p>
-    <p class="m-0"><i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}:&nbsp;{{soli.facturaPdf}}</p>
-    <p class="m-0"><i class="fa-solid fa-file-pdf"></i>&nbsp;Verificaci&oacute;n de comprobantes fiscales por internet:&nbsp;{{soli.evidenciaSAT}}</p>
+    <p class="m-0">
+      <a class="btn btn_extend btn_factura btn_factura_xml" target="_blank" [href]="soli.urlFactXml">
+        <i class="fa-solid fa-file-code icon_xml"></i>&nbsp;{{soli.facturaXml}}
+      </a>
+    </p>
+    <p class="m-0">
+      <a class="btn btn_extend btn_factura btn_factura_pdf" target="_blank" [href]="soli.urlFactPdf">
+        <i class="fa-solid fa-file-pdf icon_pdf"></i>&nbsp;{{soli.facturaPdf}}
+      </a>
+    </p>
+    <p class="m-0">
+      <a class="btn btn_extend btn_factura btn_factura_pdf" target="_blank" [href]="soli.urlEvdSAT">
+        <i class="fa-solid fa-file-pdf icon_pdf"></i>&nbsp;{{soli.evidenciaSAT}}
+      </a>
+    </p>
     
     @if (soli.comprasVinculadas.length > 0) {
       <p-divider />
@@ -855,26 +867,39 @@
     }
 
     <p-divider />
-    <div class="col-12 explain">
-      <h6 class="title"></h6>
-    </div>
-    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
-      <label class="activeInput">{{'fecha_cont' | translate}}</label>
-      <input class="validate datepicker" id="" name="" type="date">
-    </div>
-    <div class="col-12 input-group" style="margin-bottom: 10px!important;">
-      <label for="stockmin_regCat" id="lblStockmin" class="activeInput">{{'observ' | translate}}</label>
-      <textarea class="validate" name="large_descript"></textarea>
-    </div>
-    <div class="col-12" style="display: flex !important;justify-content: end!important;">
-      <a class="btn btn_extend text-bg-success rounded-3" type="submit" name="btnAltaProducto2"
-        [ngClass]=""
-        [attr.disabled]=""
-        [attr.aria-disabled]="" >
-        <i class="fa-solid fa-floppy-disk"
-          style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;{{'sav_cam' | translate}}
-      </a>
-    </div>
-  
+
+    <form method="post" class="row formAprovDesc" #formAprovDesc="ngForm" name="frmAddProv" enctype="multipart/form-data" (ngSubmit)="enableBtnAprovDesc && aprovDescuentoCompra(formAprovDesc);">
+      <div class="col-12 explain">
+        <h6 class="title">Aprobaci&oacute;n de solicitud</h6>
+      </div>
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+        <label for="dateProcessDescuentoAction" class="activeInput">{{'fecha_cont' | translate}}</label>
+        <input class="validate datepicker" id="dateProcessDescuentoAction" name="dateProcessDescuentoAction" type="date" (change)="soliDescAprovDate($event.target);">
+      </div>
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+        <label for="tipoProcessDescuentoAction" class="activeInput"><span class="obligatorio">{{'med_trans' | translate}}</span></label>
+        <p-select [options]="procesos_descuento_solicitud" id="tipoProcessDescuentoAction" name="tipoProcessDescuentoAction" optionLabel="letrero" [filter]="true" filterBy="letrero" optionValue="valor" 
+          appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="soliDescAprovAction($event.value);">
+          <ng-template #selectedItem let-selectedOption>
+            <div class="flex items-center gap-2">
+              <div>{{selectedOption.letrero}}</div>
+            </div>
+          </ng-template>
+          <ng-template let-dep #item>
+            <div class="flex items-center gap-2"><div>{{dep.letrero}}</div></div>
+          </ng-template>
+        </p-select>
+      </div>
+      <div class="col-12 input-group">
+        <label for="commentsProcessDescuentoAction" class="activeInput">{{'observ' | translate}}</label>
+        <textarea id="commentsProcessDescuentoAction" class="validate" name="commentsProcessDescuentoAction" (keyup)="soliDescAprovObserva($event.target);"></textarea>
+      </div>
+      <div class="col-12" style="display: flex !important;justify-content: end!important;">
+        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!enableBtnAprovDesc ? 'disabled' : ''"
+          [attr.disabled]="!enableBtnAprovDesc ? true : null" [attr.aria-disabled]="!enableBtnAprovDesc ? true : null" name="btnAltaCompra1">
+          <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;{{'sav_cam' | translate}}
+        </button>
+      </div>
+    </form>
   </div>
 }

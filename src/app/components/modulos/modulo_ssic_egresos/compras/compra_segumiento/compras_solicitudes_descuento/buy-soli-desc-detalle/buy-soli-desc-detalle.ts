@@ -5,12 +5,13 @@ import { ComprasServService } from '../../../../../../../servicios/ssic/compras-
 import { TranslateService } from '@ngx-translate/core';
 import { ComunicacionInternaService } from '../../../../../../../servicios/comunicacion-interna.service';
 import { NgxFileDropEntry } from 'ngx-file-drop';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'compras_solicitud_descuento_desglose',
   standalone: false,
   templateUrl: './buy-soli-desc-detalle.html',
-    styleUrls: [
+  styleUrls: [
     '../../../../../../../styles/listas_ps.css',
     '../../../../../../../styles/datatable.css',
     '../../../../../../../styles/dropdown.css',
@@ -32,6 +33,7 @@ import { NgxFileDropEntry } from 'ngx-file-drop';
     '../../../../../../../styles/colores.css',
     '../../../../../../../styles/div_explain.css',
     '../../../../../../../styles/switches.css',
+    '../../../../../../../styles/docs_facturas.css',
     '../../../../egresos.css',
     './buy-soli-desc-detalle.css'
   ]
@@ -113,6 +115,17 @@ export class BuySoliDescDetalle implements OnInit, OnDestroy{
   private subs: Subscription = new Subscription();
   private destruir$ = new Subject<void>();
 
+  public procesos_descuento_solicitud: any = [
+    { letrero: 'Aprobar', valor: 'aprobado' },
+    { letrero: 'Rechazar', valor: 'rechazado' },
+    { letrero: 'Cancelar', valor: 'cancelado' }
+  ];
+
+  dataComprasVinculadas:any = [];
+  public procesos_descuento_solicitud_date_cont: string = "";
+  public procesos_descuento_solicitud_accion: string = "";
+  public procesos_descuento_solicitud_observ: string = "";
+
   constructor(
     private validator:ValidatorServService,
     private _comprServ: ComprasServService,
@@ -167,6 +180,7 @@ export class BuySoliDescDetalle implements OnInit, OnDestroy{
         this.dataCFDIRelacionados = row.dataCFDIRelacionados;
 
         this.dataConceptosINTERNO = row.descuentoDesglose;
+        this.dataComprasVinculadas = row.comprasVinculadas;
 
         var totales_subtotal = 0;
         var totales_descuento = 0;
@@ -298,6 +312,84 @@ export class BuySoliDescDetalle implements OnInit, OnDestroy{
     if (!nuevaVentana) {
       console.warn('El navegador bloqueó la ventana emergente (pop-up).');
     }
+  }
+
+  soliDescAprovDate(event: any) {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value);
+    this.procesos_descuento_solicitud_date_cont = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  soliDescAprovAction(tipo: any) {
+    var tipoProcessDescuentoAction = document.getElementById("tipoProcessDescuentoAction");
+    let option = this.procesos_descuento_solicitud.find((row: any) => row.valor === tipo);
+    const validacion = tipo != "" && this.validator.filtroAlfaNumerico(tipo) && typeof option !== 'undefined';
+    this.procesos_descuento_solicitud_accion = validacion ? tipo : '';
+    validacion ? this.validator.correctoSelectBrowser(tipoProcessDescuentoAction) : this.validator.errorSelectBrowser(tipoProcessDescuentoAction);
+  }
+
+  soliDescAprovObserva(event: any) {
+    const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
+    this.procesos_descuento_solicitud_observ = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(this.procesos_descuento_solicitud_observ);
+  }
+
+  get enableBtnAprovDesc(): Boolean {
+    const okAprovContDate = this.procesos_descuento_solicitud_date_cont != "" && this.validator.filtroFecha(this.procesos_descuento_solicitud_date_cont);
+    const okAprovAction = this.procesos_descuento_solicitud_accion != "" && this.validator.filtroAlfaNumerico(this.procesos_descuento_solicitud_accion);
+    const okAprovComments = this.procesos_descuento_solicitud_observ != "" && this.validator.filtroAlfaNumerico(this.procesos_descuento_solicitud_observ);
+    return okAprovContDate && okAprovAction && okAprovComments;
+  }
+
+  aprovDescuentoCompra(formSolicitud: any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this._comprServ.autorizarComprasDescuentos(
+          this.solicitud_descuento_token,
+          this.procesos_descuento_solicitud_date_cont,
+          this.procesos_descuento_solicitud_accion,
+          this.procesos_descuento_solicitud_observ,
+          this.dataComprasVinculadas
+        ).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position: 'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+              this.relInterna.mensajeComprasPagarRegistro("nuevo_registro", response.token_compras, response.token_proveedor, response.token_ordenPago);
+              location.reload();
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              });
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    })
   }
 
   ngOnDestroy(): void {
