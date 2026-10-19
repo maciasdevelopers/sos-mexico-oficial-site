@@ -658,6 +658,7 @@
   "monto_total": "Monto Total",
   "monto_total_autorizado": "Monto total autorizado",
   "monto_total_convertido": "Monto total convertido",
+  "descuento_auth": "Descuento autorizado",
   "mostra_vent": "ventas de mostrador",
   "mot": "motivo",
   "name": "nombre",

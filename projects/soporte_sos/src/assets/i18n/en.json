@@ -658,6 +658,7 @@
   "monto_total": "Total Amount",
   "monto_total_autorizado": "Total Authorized Amount",
   "monto_total_convertido": "Total Converted Amount",
+  "descuento_auth": "Authorized discount",
   "mostra_vent": "counter sales",
   "mot": "reason",
   "name": "name",

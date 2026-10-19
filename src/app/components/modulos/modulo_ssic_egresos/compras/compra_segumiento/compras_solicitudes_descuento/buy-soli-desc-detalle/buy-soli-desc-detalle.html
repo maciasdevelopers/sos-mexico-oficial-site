@@ -4,8 +4,11 @@
     <p class="m-0">Monto solicitado:&nbsp;{{soli.monto_solicitado}}</p>
     <p class="m-0">Motivo de solicitud:&nbsp;{{soli.motivo}}</p>
     <p class="m-0">Estado de solicitud:&nbsp;{{soli.estado}}</p>
-    <p class="m-0">Autoriza:&nbsp;{{soli.usuario_autoriza}}</p>
-    <p class="m-0">Observaciones sobre autorizaci&oacute;n:&nbsp;{{soli.comentarios_autorizacion}}</p>
+    @if (soli.estado == 'aprobado') {
+      <p class="m-0">Autoriza:&nbsp;{{soli.usuario_autoriza}}</p>
+      <p class="m-0">Observaciones sobre autorizaci&oacute;n:&nbsp;{{soli.comentarios_autorizacion}}</p>
+      <p class="m-0">Fecha de movimiento de aprobaci&oacute;n:&nbsp;{{soli.fecha_contabilizacion_mov_aprobacion}}</p>
+    }
     <p class="m-0">
       <a class="btn btn_extend btn_factura btn_factura_xml" target="_blank" [href]="soli.urlFactXml">
         <i class="fa-solid fa-file-code icon_xml"></i>&nbsp;{{soli.facturaXml}}
@@ -731,175 +734,175 @@
     </form>-->
 
     @if (soli.comprasVinculadas.length > 0) {
-      <div class="col-12">
-        <p-card class="card_panel_main max-w-sm w-full" header="Desglose de compras">
-          <p-table #conceptCFDIList [value]="soli.comprasVinculadas" [globalFilterFields]="searchComprasGeneral" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
-            <ng-template #caption>
-              <div class="flex">
-                <p-iconfield iconPosition="left" class="ml-auto">
-                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                  <input pInputText type="text" (input)="conceptCFDIList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
-                </p-iconfield>
-              </div>
-            </ng-template>
-            <ng-template #header>
-              <tr>
-                <th rowspan="2" pResizableColumn pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
-                <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
-                <th colspan="3" pResizableColumn>{{'prov' | translate}}</th>
-                <th colspan="2">Compra a cr&eacute;dito</th>
-                <th rowspan="2" pSortableColumn="compra_moneda">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="compra_moneda" /></th>
-                <th rowspan="2" pSortableColumn="compra_subtotal">Subtotal&nbsp;<p-sortIcon field="compra_subtotal" /></th>
-                <th rowspan="2" pSortableColumn="compra_descuento">Descuento&nbsp;<p-sortIcon field="compra_descuento" /></th>
-                <th rowspan="2" pSortableColumn="compra_retenciones">Retenciones&nbsp;<p-sortIcon field="compra_retenciones" /></th>
-                <th rowspan="2" pSortableColumn="compra_traslados">Traslados&nbsp;<p-sortIcon field="compra_traslados" /></th>
-                <th rowspan="2" pSortableColumn="importe_total_compra">Total&nbsp;<p-sortIcon field="importe_total_compra" /></th>
-                <th colspan="16">Facturas (CFDI)</th>
-                <th colspan="5"><i class="fa-solid fa-dolly"></i>&nbsp;Orden de recepci&oacute;n</th>
-                <th colspan="3"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
-              </tr>
-              <tr>
-                <th pResizableColumn pSortableColumn="proveedor_folio">folio&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
-                <th pResizableColumn pSortableColumn="proveedor_nombre">{{'prov' | translate}}&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
-                <th pResizableColumn pSortableColumn="proveedor_nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
-                <th pSortableColumn="compra_a_credito">Tipo&nbsp;<p-sortIcon field="compra_a_credito" /></th>
-                <th pSortableColumn="fecha_vencimiento">Fecha de vencimiento&nbsp;<p-sortIcon field="fecha_vencimiento" /></th>
-                <!--facturas CFDI-->
-                <th pSortableColumn="aplica_recepcion_facturas">Aplica recepci&oacute;n de facturas&nbsp;<p-sortIcon field="aplica_recepcion_facturas" /></th>
-                <th pSortableColumn="recibeFactura">recibi&oacute; Factura&nbsp;<p-sortIcon field="recibeFactura" /></th>
-                <th pSortableColumn="cfdi_comprobante_version">Versi&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_version" /></th>
-                <th pSortableColumn="cfdi_comprobante_serie">Serie&nbsp;<p-sortIcon field="cfdi_comprobante_serie" /></th>
-                <th pSortableColumn="cfdi_comprobante_folio">Folio&nbsp;<p-sortIcon field="cfdi_comprobante_folio" /></th>
-                <th pSortableColumn="cfdi_comprobante_fecha">Fecha&nbsp;<p-sortIcon field="cfdi_comprobante_fecha" /></th>
-                <th pSortableColumn="cfdi_comprobante_forma_de_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_forma_de_pago" /></th>
-                <th pSortableColumn="cfdi_comprobante_metodo_de_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_metodo_de_pago" /></th>
-                <th pSortableColumn="cfdi_comprobante_subtotal">Subtotal&nbsp;<p-sortIcon field="cfdi_comprobante_subtotal" /></th>
-                <th pSortableColumn="cfdi_comprobante_moneda">Moneda&nbsp;<p-sortIcon field="cfdi_comprobante_moneda" /></th>
-                <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">Tipo de cambio&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_cambio" /></th>
-                <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total" /></th>
-                <th pSortableColumn="cfdi_comprobante_confirmacion">Confirmaci&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_confirmacion" /></th>
-                <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_comprobante" /></th>
-                <th pSortableColumn="cfdi_complementoFechaTimbrado">Fecha de timbrado&nbsp;<p-sortIcon field="cfdi_complementoFechaTimbrado" /></th>
-                <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID" /></th>
-                <!--ordenes de recepción-->
-                <th pResizableColumn pSortableColumn="total_articulos">articulos recibidos&nbsp;<p-sortIcon field="total_articulos" /></th>
-                <th pResizableColumn pSortableColumn="lugarRecepcionTipo">lugar de recepci&oacute;n&nbsp;<p-sortIcon field="lugarRecepcionTipo" /></th>
-                <th pResizableColumn pSortableColumn="fecha_tentativa_recepcion">Fecha tentativa de recepci&oacute;n&nbsp;<p-sortIcon field="fecha_tentativa_recepcion" /></th>
-                <th pResizableColumn pSortableColumn="fecha_real_recepcion">Fecha real de recepci&oacute;n&nbsp;<p-sortIcon field="fecha_real_recepcion" /></th>
-                <th>Seguimiento</th>
-                <!--ordenes de pago-->
-                <th pSortableColumn="folio_orden_pago">Orden de pago&nbsp;<p-sortIcon field="folio_orden_pago" /></th>
-                <th pResizableColumn>Pago realizado</th>
-                <th class="ultimo"></th>
-              </tr>
-            </ng-template>
-            <ng-template #body let-cBuy>
-              <tr>
-                <td>{{cBuy.folio_compra}}</td>
-                <td>{{cBuy.fecha_contabilizacion}}</td>
-                <td>{{cBuy.proveedor_folio}}</td>
-                <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre}}</td>
-                <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre_comercial}}</td>
-                <td>{{cBuy.compra_a_credito}}</td>
-                <td>{{cBuy.fecha_vencimiento}}</td>
-                <td>{{cBuy.compra_moneda}}</td>
-                <td class="td_importes">{{cBuy.compra_subtotal}}</td>
-                <td class="td_importes">{{cBuy.compra_descuento}}</td>
-                <td class="td_importes">{{cBuy.compra_retenciones}}</td>
-                <td class="td_importes">{{cBuy.compra_traslados}}</td>
-                <td class="td_importes">{{cBuy.importe_total_compra}}</td>
-                <!--facturas CFDI-->
-                <td>{{cBuy.aplica_recepcion_facturas}}</td>
-                <td>{{cBuy.recibeFactura === true ? 'Antes' : 'Despues'}}</td>
-                <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_version}}</td>
-                <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_serie}}</td>
-                <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_folio}}</td>
-                <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_fecha}}</td>
-                <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_forma_de_pago}}</td>
-                <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_metodo_de_pago}}</td>
-                <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_subtotal}}</td>
-                <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_moneda}}</td>
-                <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_tipo_de_cambio}}</td>
-                <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_total}}</td>
-                <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_confirmacion}}</td>
-                <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_tipo_de_comprobante}} </td>
-                <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_complementoFechaTimbrado}} </td>
-                <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_complementoUUID}}</td>
-                <!--ordenes de recepción-->
-                <td>{{cBuy.articulos_recibidos+" / "+cBuy.total_articulos}}</td>
-                <td>{{cBuy.lugarRecepcionTipo == 'N/A' ? cBuy.lugarRecepcionTipo : cBuy.lugarRecepcionTipo+" "+cBuy.recepcion_estab_direccion}}</td>
-                <td>{{cBuy.fecha_tentativa_recepcion}}</td>
-                <td>{{cBuy.fecha_real_recepcion}}</td>
-                <td>
-                  @if (cBuy.existe_orden_recepcion) {
-                    {{'Orden ' + cBuy.folio_orden_recepcion}}
-                  } @else {
-                    Sin orden de recepci&oacute;n
-                  }
-                </td>
-                <!--ordenes de pago-->
-                <td class="name">{{cBuy.folio_orden_pago == '---' ? '---' : cBuy.folio_orden_pago+" "+cBuy.fecha_contabilizacion_orden_pago}}</td>
-                <td class="name">{{cBuy.pagos_realizados_folio == '---' ? '---' : cBuy.pagos_realizados_folio+" "+cBuy.pagos_realizados_fecha_contabilizacion}}</td>
-                <td class="ultimo">
-                  <a class="btn btn_extend text-bg-success rounded-3"
-                    [ngClass]="!cBuy.status_autorizacion || !cBuy.existe_orden_pago ? 'disabled' : ''"
-                    [attr.disabled]="!cBuy.status_autorizacion || !cBuy.existe_orden_pago ? true : null"
-                    [attr.aria-disabled]="!cBuy.status_autorizacion || !cBuy.existe_orden_pago ? true : null"
-                    (click)="(cBuy.status_autorizacion && cBuy.existe_orden_pago) && showCompraSeleccionadaSeguimientoOrdenPago(cBuy)">
-                    <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
-                  </a>
-                </td>
-              </tr>
-            </ng-template>
-            <ng-template pTemplate="emptymessage">
-              <tr>
-                <td colspan="14" class="text-center py-4">
-                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                    {{'no_rows' | translate}}
-                  </p>
-                </td>
-              </tr>
-            </ng-template>
-          </p-table>
-        </p-card>
-      </div>
-    }
-
-    <p-divider />
-
-    <form method="post" class="row formAprovDesc" #formAprovDesc="ngForm" name="frmAddProv" enctype="multipart/form-data" (ngSubmit)="enableBtnAprovDesc && aprovDescuentoCompra(formAprovDesc);">
-      <div class="col-12 explain">
-        <h6 class="title">Aprobaci&oacute;n de solicitud</h6>
-      </div>
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
-        <label for="dateProcessDescuentoAction" class="activeInput">{{'fecha_cont' | translate}}</label>
-        <input class="validate datepicker" id="dateProcessDescuentoAction" name="dateProcessDescuentoAction" type="date" (change)="soliDescAprovDate($event.target);">
-      </div>
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
-        <label for="tipoProcessDescuentoAction" class="activeInput"><span class="obligatorio">{{'med_trans' | translate}}</span></label>
-        <p-select [options]="procesos_descuento_solicitud" id="tipoProcessDescuentoAction" name="tipoProcessDescuentoAction" optionLabel="letrero" [filter]="true" filterBy="letrero" optionValue="valor" 
-          appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="soliDescAprovAction($event.value);">
-          <ng-template #selectedItem let-selectedOption>
-            <div class="flex items-center gap-2">
-              <div>{{selectedOption.letrero}}</div>
+      <p-card class="card_panel_main max-w-sm w-full" header="Desglose de compras" [attr.style]="'margin-top: 10px;'">
+        <p-table #conceptCFDIList [value]="soli.comprasVinculadas" [globalFilterFields]="searchComprasGeneral" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text" (input)="conceptCFDIList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
             </div>
           </ng-template>
-          <ng-template let-dep #item>
-            <div class="flex items-center gap-2"><div>{{dep.letrero}}</div></div>
+          <ng-template #header>
+            <tr>
+              <th rowspan="2" pResizableColumn pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
+              <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
+              <th colspan="3" pResizableColumn>{{'prov' | translate}}</th>
+              <th colspan="2">Compra a cr&eacute;dito</th>
+              <th rowspan="2" pSortableColumn="compra_moneda">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="compra_moneda" /></th>
+              <th rowspan="2" pSortableColumn="compra_subtotal">Subtotal&nbsp;<p-sortIcon field="compra_subtotal" /></th>
+              <th rowspan="2" pSortableColumn="compra_descuento">Descuento&nbsp;<p-sortIcon field="compra_descuento" /></th>
+              <th rowspan="2" pSortableColumn="compra_retenciones">Retenciones&nbsp;<p-sortIcon field="compra_retenciones" /></th>
+              <th rowspan="2" pSortableColumn="compra_traslados">Traslados&nbsp;<p-sortIcon field="compra_traslados" /></th>
+              <th rowspan="2" pSortableColumn="importe_total_compra">Total&nbsp;<p-sortIcon field="importe_total_compra" /></th>
+              <th colspan="16">Facturas (CFDI)</th>
+              <th colspan="5"><i class="fa-solid fa-dolly"></i>&nbsp;Orden de recepci&oacute;n</th>
+              <th colspan="3"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
+            </tr>
+            <tr>
+              <th pResizableColumn pSortableColumn="proveedor_folio">folio&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
+              <th pResizableColumn pSortableColumn="proveedor_nombre">{{'prov' | translate}}&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
+              <th pResizableColumn pSortableColumn="proveedor_nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
+              <th pSortableColumn="compra_a_credito">Tipo&nbsp;<p-sortIcon field="compra_a_credito" /></th>
+              <th pSortableColumn="fecha_vencimiento">Fecha de vencimiento&nbsp;<p-sortIcon field="fecha_vencimiento" /></th>
+              <!--facturas CFDI-->
+              <th pSortableColumn="aplica_recepcion_facturas">Aplica recepci&oacute;n de facturas&nbsp;<p-sortIcon field="aplica_recepcion_facturas" /></th>
+              <th pSortableColumn="recibeFactura">recibi&oacute; Factura&nbsp;<p-sortIcon field="recibeFactura" /></th>
+              <th pSortableColumn="cfdi_comprobante_version">Versi&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_version" /></th>
+              <th pSortableColumn="cfdi_comprobante_serie">Serie&nbsp;<p-sortIcon field="cfdi_comprobante_serie" /></th>
+              <th pSortableColumn="cfdi_comprobante_folio">Folio&nbsp;<p-sortIcon field="cfdi_comprobante_folio" /></th>
+              <th pSortableColumn="cfdi_comprobante_fecha">Fecha&nbsp;<p-sortIcon field="cfdi_comprobante_fecha" /></th>
+              <th pSortableColumn="cfdi_comprobante_forma_de_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_forma_de_pago" /></th>
+              <th pSortableColumn="cfdi_comprobante_metodo_de_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_metodo_de_pago" /></th>
+              <th pSortableColumn="cfdi_comprobante_subtotal">Subtotal&nbsp;<p-sortIcon field="cfdi_comprobante_subtotal" /></th>
+              <th pSortableColumn="cfdi_comprobante_moneda">Moneda&nbsp;<p-sortIcon field="cfdi_comprobante_moneda" /></th>
+              <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">Tipo de cambio&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_cambio" /></th>
+              <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total" /></th>
+              <th pSortableColumn="cfdi_comprobante_confirmacion">Confirmaci&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_confirmacion" /></th>
+              <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_comprobante" /></th>
+              <th pSortableColumn="cfdi_complementoFechaTimbrado">Fecha de timbrado&nbsp;<p-sortIcon field="cfdi_complementoFechaTimbrado" /></th>
+              <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID" /></th>
+              <!--ordenes de recepción-->
+              <th pResizableColumn pSortableColumn="total_articulos">articulos recibidos&nbsp;<p-sortIcon field="total_articulos" /></th>
+              <th pResizableColumn pSortableColumn="lugarRecepcionTipo">lugar de recepci&oacute;n&nbsp;<p-sortIcon field="lugarRecepcionTipo" /></th>
+              <th pResizableColumn pSortableColumn="fecha_tentativa_recepcion">Fecha tentativa de recepci&oacute;n&nbsp;<p-sortIcon field="fecha_tentativa_recepcion" /></th>
+              <th pResizableColumn pSortableColumn="fecha_real_recepcion">Fecha real de recepci&oacute;n&nbsp;<p-sortIcon field="fecha_real_recepcion" /></th>
+              <th>Seguimiento</th>
+              <!--ordenes de pago-->
+              <th pSortableColumn="folio_orden_pago">Orden de pago&nbsp;<p-sortIcon field="folio_orden_pago" /></th>
+              <th pResizableColumn>Pago realizado</th>
+              <th class="ultimo"></th>
+            </tr>
           </ng-template>
-        </p-select>
-      </div>
-      <div class="col-12 input-group">
-        <label for="commentsProcessDescuentoAction" class="activeInput">{{'observ' | translate}}</label>
-        <textarea id="commentsProcessDescuentoAction" class="validate" name="commentsProcessDescuentoAction" (keyup)="soliDescAprovObserva($event.target);"></textarea>
-      </div>
-      <div class="col-12" style="display: flex !important;justify-content: end!important;">
-        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!enableBtnAprovDesc ? 'disabled' : ''"
-          [attr.disabled]="!enableBtnAprovDesc ? true : null" [attr.aria-disabled]="!enableBtnAprovDesc ? true : null" name="btnAltaCompra1">
-          <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;{{'sav_cam' | translate}}
-        </button>
-      </div>
-    </form>
+          <ng-template #body let-cBuy>
+            <tr>
+              <td>{{cBuy.folio_compra}}</td>
+              <td>{{cBuy.fecha_contabilizacion}}</td>
+              <td>{{cBuy.proveedor_folio}}</td>
+              <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre}}</td>
+              <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre_comercial}}</td>
+              <td>{{cBuy.compra_a_credito}}</td>
+              <td>{{cBuy.fecha_vencimiento}}</td>
+              <td>{{cBuy.compra_moneda}}</td>
+              <td class="td_importes">{{cBuy.compra_subtotal}}</td>
+              <td class="td_importes">{{cBuy.compra_descuento}}</td>
+              <td class="td_importes">{{cBuy.compra_retenciones}}</td>
+              <td class="td_importes">{{cBuy.compra_traslados}}</td>
+              <td class="td_importes">{{cBuy.importe_total_compra}}</td>
+              <!--facturas CFDI-->
+              <td>{{cBuy.aplica_recepcion_facturas}}</td>
+              <td>{{cBuy.recibeFactura === true ? 'Antes' : 'Despues'}}</td>
+              <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_version}}</td>
+              <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_serie}}</td>
+              <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_folio}}</td>
+              <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_fecha}}</td>
+              <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_forma_de_pago}}</td>
+              <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_metodo_de_pago}}</td>
+              <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_subtotal}}</td>
+              <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_moneda}}</td>
+              <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_tipo_de_cambio}}</td>
+              <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_total}}</td>
+              <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_confirmacion}}</td>
+              <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_tipo_de_comprobante}} </td>
+              <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_complementoFechaTimbrado}} </td>
+              <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_complementoUUID}}</td>
+              <!--ordenes de recepción-->
+              <td>{{cBuy.articulos_recibidos+" / "+cBuy.total_articulos}}</td>
+              <td>{{cBuy.lugarRecepcionTipo == 'N/A' ? cBuy.lugarRecepcionTipo : cBuy.lugarRecepcionTipo+" "+cBuy.recepcion_estab_direccion}}</td>
+              <td>{{cBuy.fecha_tentativa_recepcion}}</td>
+              <td>{{cBuy.fecha_real_recepcion}}</td>
+              <td>
+                @if (cBuy.existe_orden_recepcion) {
+                  {{'Orden ' + cBuy.folio_orden_recepcion}}
+                } @else {
+                  Sin orden de recepci&oacute;n
+                }
+              </td>
+              <!--ordenes de pago-->
+              <td class="name">{{cBuy.folio_orden_pago == '---' ? '---' : cBuy.folio_orden_pago+" "+cBuy.fecha_contabilizacion_orden_pago}}</td>
+              <td class="name">{{cBuy.pagos_realizados_folio == '---' ? '---' : cBuy.pagos_realizados_folio+" "+cBuy.pagos_realizados_fecha_contabilizacion}}</td>
+              <td class="ultimo">
+                <a class="btn btn_extend text-bg-success rounded-3"
+                  [ngClass]="!cBuy.status_autorizacion || !cBuy.existe_orden_pago ? 'disabled' : ''"
+                  [attr.disabled]="!cBuy.status_autorizacion || !cBuy.existe_orden_pago ? true : null"
+                  [attr.aria-disabled]="!cBuy.status_autorizacion || !cBuy.existe_orden_pago ? true : null"
+                  (click)="(cBuy.status_autorizacion && cBuy.existe_orden_pago) && showCompraSeleccionadaSeguimientoOrdenPago(cBuy)">
+                  <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Seguimiento
+                </a>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="14" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </p-card>
+    }
+
+    @if (soli.estado != 'aprobado') {
+      <p-divider />
+  
+      <form method="post" class="row formAprovDesc" #formAprovDesc="ngForm" name="frmAddProv" enctype="multipart/form-data" (ngSubmit)="enableBtnAprovDesc && aprovDescuentoCompra(formAprovDesc);">
+        <div class="col-12 explain">
+          <h6 class="title">Aprobaci&oacute;n de solicitud</h6>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+          <label for="dateProcessDescuentoAction" class="activeInput">{{'fecha_cont' | translate}}</label>
+          <input class="validate datepicker" id="dateProcessDescuentoAction" name="dateProcessDescuentoAction" type="date" (change)="soliDescAprovDate($event.target);">
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+          <label for="tipoProcessDescuentoAction" class="activeInput"><span class="obligatorio">{{'med_trans' | translate}}</span></label>
+          <p-select [options]="procesos_descuento_solicitud" id="tipoProcessDescuentoAction" name="tipoProcessDescuentoAction" optionLabel="letrero" [filter]="true" filterBy="letrero" optionValue="valor" 
+            appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="soliDescAprovAction($event.value);">
+            <ng-template #selectedItem let-selectedOption>
+              <div class="flex items-center gap-2">
+                <div>{{selectedOption.letrero}}</div>
+              </div>
+            </ng-template>
+            <ng-template let-dep #item>
+              <div class="flex items-center gap-2"><div>{{dep.letrero}}</div></div>
+            </ng-template>
+          </p-select>
+        </div>
+        <div class="col-12 input-group">
+          <label for="commentsProcessDescuentoAction" class="activeInput">{{'observ' | translate}}</label>
+          <textarea id="commentsProcessDescuentoAction" class="validate" name="commentsProcessDescuentoAction" (keyup)="soliDescAprovObserva($event.target);"></textarea>
+        </div>
+        <div class="col-12" style="display: flex !important;justify-content: end!important;">
+          <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!enableBtnAprovDesc ? 'disabled' : ''"
+            [attr.disabled]="!enableBtnAprovDesc ? true : null" [attr.aria-disabled]="!enableBtnAprovDesc ? true : null" name="btnAltaCompra1">
+            <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;{{'sav_cam' | translate}}
+          </button>
+        </div>
+      </form>
+    }
   </div>
 }
