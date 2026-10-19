@@ -1,0 +1,72 @@
+<div class="col-12 poliza_diario" style="padding: 40px!important;">
+  <div class="header_poliza">
+    <div class="header_info">
+      <h3>Soluciones Oportunas Simples, S.A. de C.V.</h3>
+      <h6 style="text-align: left !important;">RFC:</h6>
+    </div>
+    <div class="header_folio">
+      <h6 class="info_folio">P&oacute;liza de diario</h6>
+      <h4 class="content_folio" style="text-align: right !important;">DIARIO #1</h4>
+    </div>
+  </div>
+  <p-divider/>
+  <p-card class="card_panel_main card_poliza_main max-w-sm w-full">
+    <p class="m-0">Fecha de Registro </p>
+    <div class="col-12 row">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column">
+        <h6 class="title">Fecha de Registro</h6>
+        <h6 class="content">txt1</h6>
+      </div>
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column">
+        <h6 class="title">Tipo de Movimiento</h6>
+        <h6 class="content">txt2</h6>
+      </div>
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column">
+        <h6 class="title">Moneda</h6>
+        <h6 class="content">txt3</h6>
+      </div>
+    </div>
+    <p-divider/>
+
+    <div class="col-12 explain explain_column">
+      <h6 class="title">Concepto General</h6>
+      <h6 class="content">txt3</h6>
+    </div>
+  </p-card>
+
+  <p-table #conceptCFDIList class="card_poliza_desglose" [value]="desglose_poliza" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
+    <ng-template #header>
+      <tr>
+        <th>C&oacute;digo de cuenta</th>
+        <th>Nombre de la Cuenta / Descripci&oacute;n</th>
+        <th>Debe ($)</th>
+        <th>Haber ($)</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-polRow>
+      <tr>
+        <td>{{polRow.cuenta_code}}</td>
+        <td>{{polRow.cuenta_descripcion}}</td>
+        <td class="td_importes">{{polRow.poliza_debe}}</td>
+        <td class="td_importes">{{polRow.poliza_haber}}</td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="4" class="text-center py-4">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+            {{'no_rows' | translate}}
+          </p>
+        </td>
+      </tr>
+    </ng-template>
+      <ng-template pTemplate="footer">
+        <tr>
+          <td class="td_importes" colspan="2"><strong>Sumas Iguales:</strong></td>
+          <td class="td_importes"><strong>0.00</strong></td>
+          <td class="td_importes"><strong>0.00</strong></td>
+        </tr>
+      </ng-template>
+  </p-table>
+</div>
