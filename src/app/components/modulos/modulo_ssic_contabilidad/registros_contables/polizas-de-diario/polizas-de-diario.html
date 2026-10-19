@@ -6,15 +6,15 @@
     <p class="m-0">Fecha de Registro </p>
     <div class="col-12 row">
       <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column">
-        <h6 class="title">texto1</h6>
+        <h6 class="title">Fecha de Registro</h6>
         <h6 class="content">txt1</h6>
       </div>
       <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column">
-        <h6 class="title">text2</h6>
+        <h6 class="title">Tipo de Movimiento</h6>
         <h6 class="content">txt2</h6>
       </div>
       <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column">
-        <h6 class="title">text3</h6>
+        <h6 class="title">Moneda</h6>
         <h6 class="content">txt3</h6>
       </div>
     </div>
@@ -27,12 +27,14 @@
   </p-card>
 
   <p-table #conceptCFDIList [value]="desglose_poliza" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
-    <tr>
-      <th>Código de Cuenta</th>
-      <th>Nombre de la Cuenta / Descripción</th>
-      <th>Debe ($)</th>
-      <th>Haber ($)</th>
-    </tr>
+    <ng-template #header>
+      <tr>
+        <th></th>
+        <th></th>
+        <th></th>
+        <th></th>
+      </tr>
+    </ng-template>
     <tr>
       <td></td>
     </tr>

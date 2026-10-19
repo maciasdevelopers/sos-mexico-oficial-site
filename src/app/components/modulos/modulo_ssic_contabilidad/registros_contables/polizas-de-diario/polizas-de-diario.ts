@@ -33,7 +33,7 @@ import { Component } from '@angular/core';
 export class PolizasDeDiario {
 
   public desglose_poliza: any = [
-    { cuenta_code: 'SGL1', cuenta_descripcion: 'Usuario Single', poliza_debe:'Puede crear registros nuevos', poliza_haber: "" },
+    { cuenta_code: 'Código de Cuenta', cuenta_descripcion: 'Nombre de la Cuenta / Descripción', poliza_debe:'Debe ($)', poliza_haber: "Haber ($)" },
   ];
 
 
