@@ -53,7 +53,7 @@ const sosRutas: Routes = [
     {path:'ejecucion_de_depreciaciones_contables',component:ComingSoonComponent,canActivate:[AuthGuardService,ContabilidadGuard] }, 
     {path:'ejecucion_de_amortizaciones_contables',component:ComingSoonComponent,canActivate:[AuthGuardService,ContabilidadGuard] }, 
     {path:'reconciliacion_interna_contables',component:ComingSoonComponent,canActivate:[AuthGuardService,ContabilidadGuard] }, 
-    {path:'registro_diario',component:PolizasDeDiario,canActivate:[AuthGuardService,ContabilidadGuard] },
+    {path:'registro_diario',component:ComingSoonComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
   //Registros fiscales
 	  {path:'cruce_de_xml_internos_vs_xml_sat',component:CruceXmlinternosVsXmlsat,canActivate:[AuthGuardService,ContabilidadGuard] },
 	  {path:'ingresos_acumulables',component:ComingSoonComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
