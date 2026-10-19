@@ -1,0 +1,38 @@
+.header_poliza {
+	padding: 0px !important;
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: row;
+	justify-content: space-between;
+	align-content: center;
+	align-items: baseline;
+}
+
+.header_folio{
+  background-color: #e7e7ea !important;
+  border-radius: 10px;
+  padding: 10px;
+  border: solid #d3d3d3 1px;
+}
+
+.info_folio {
+  color: gray;
+  font-size: 13px;
+  font-family: Ubuntu;
+}
+
+.content_folio {
+  color: #006aff;
+  font-family: roboto_bold;
+  font-size: 20px;
+}
+
+p-card.card_poliza_main {
+	background-color: #F6FFE8 !important;
+	color: #353535 !important;
+	border-radius: 8px;
+	padding: 10px;
+	border: gray 1px solid !important;
+  margin-bottom: 10px;
+}
+
