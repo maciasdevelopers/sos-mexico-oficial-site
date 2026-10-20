@@ -34,7 +34,6 @@ import { CargaMasivaCFDI } from "./carga-masiva-cfdi/carga-masiva-cfdi";
   import { CruceXmlinternosVsXmlsat } from './registros_fiscales/cruce-xmlinternos-vs-xmlsat/cruce-xmlinternos-vs-xmlsat';
 import { ReporteDeContabilidad } from "./reportes/reporte-de-contabilidad/reporte-de-contabilidad";
 import { ContabilidadGuard } from "../../../servicios/ssic_guards/contabilidad-guard";
-import { PolizasDeDiario } from "./registros_contables/polizas-de-diario/polizas-de-diario";
 
 
 //console.log(sessionStorage.length);//sessionStorage.length

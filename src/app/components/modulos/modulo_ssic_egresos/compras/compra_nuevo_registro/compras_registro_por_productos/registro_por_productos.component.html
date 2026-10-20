@@ -2211,6 +2211,10 @@
   <div class="col-12 row" style="margin-top: 5px!important;">
     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6"></div>
   </div>
+  
+  <div class="col-12">
+    <contab_poliza_diario_compras [poliza_fecha_registro]="fcontab_compra_modelo.fecha_contabilizacion" [poliza_moneda]="dataCFDI_comprobante_Moneda" [poliza_concepto]="compra_observaciones" [poliza_desglose]="desglose_poliza"></contab_poliza_diario_compras>
+  </div>
 
   <div class="col-12" style="display: flex !important;justify-content: end!important;padding: 0!important;margin-top: 5px!important; ">
     <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBtnRegistro ? 'disabled' : ''"

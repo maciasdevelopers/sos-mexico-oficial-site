@@ -155,6 +155,9 @@ export class DesgloseRegistroCompraComponent implements OnInit {
   public cargandoCompras:string = '';
   public compra_proceso_pago: boolean = false;
 
+  //póliza de diario
+  desglose_poliza:any = [];
+
   constructor(
     public _comprServ: ComprasServService,
     private translate: TranslateService,
@@ -252,6 +255,8 @@ export class DesgloseRegistroCompraComponent implements OnInit {
             this.descargaDataProvComprasList();
             this.listar_anticipos_proveedor();
           });
+
+          this.poliza_contable_diario();
         }
         if (response.status == 'error') {
           Swal.fire({
@@ -267,6 +272,42 @@ export class DesgloseRegistroCompraComponent implements OnInit {
         console.log(error);
       }
     )
+  }
+
+  poliza_contable_diario(){
+    this.desglose_poliza = [
+      // 1. Cargos a Inventarios o Gastos (según los conceptos/homologación de artículos)
+      ...this.dataConceptosINTERNO.map((concepto:any) => ({
+        cuenta_code: concepto.articulo_cuenta_contable || '1150-001-000',
+        cuenta_descripcion: concepto.Descripcion,
+        poliza_debe: concepto.Importe, // Subtotal por concepto
+        poliza_haber: 0.00
+      })),
+    
+      // 2. Cargos por Traslados (IVA / IEPS)
+      ...this.dataCFDI_impuestos_trasladados_lista.map((traslado:any) => ({
+        cuenta_code: traslado.cuenta_contable || '1180-001-000', // IVA Pendiente de Acreditar
+        cuenta_descripcion: `IVA Trasladado ${traslado.TasaOCuota * 100}%`,
+        poliza_debe: traslado.Importe,
+        poliza_haber: 0.00
+      })),
+    
+      // 3. Abonos por Retenciones (Si existen)
+      ...this.dataCFDI_impuestos_retenidos_lista.map((retencion:any) => ({
+        cuenta_code: retencion.cuenta_contable || '2160-001-000',
+        cuenta_descripcion: `Retención de Impuesto ${retencion.Impuesto}`,
+        poliza_debe: 0.00,
+        poliza_haber: retencion.Importe
+      })),
+    
+      // 4. Abono a Proveedores por el Gran Total (o Total menos Anticipo)
+      {
+        cuenta_code: this.dataCFDIEmisor[0]?.cuenta_proveedor || '2110-001-0001',
+        cuenta_descripcion: `Proveedor: ${this.dataCFDIEmisor['Nombre'] || 'Proveedor Nacional'}`,
+        poliza_debe: 0.00,
+        poliza_haber: this.compra_total// - (this.proveedorAnticipoAplicado || 0)
+      }
+    ];
   }
 
   listar_articulos_proveedor(token_cat_proveedores: any) {

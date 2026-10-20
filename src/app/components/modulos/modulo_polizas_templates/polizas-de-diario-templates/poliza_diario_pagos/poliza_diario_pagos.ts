@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-polizas-de-diario',
+  selector: 'contab_poliza_diario_pagos',
   standalone: false,
-  templateUrl: './polizas-de-diario.html',
+  templateUrl: './poliza_diario_pagos.html',
   styleUrls: [
     '../../../../../styles/listas_ps.css',
     '../../../../../styles/datatable.css',
@@ -26,11 +26,10 @@ import { Component } from '@angular/core';
     '../../../../../styles/colores.css',
     '../../../../../styles/div_explain.css',
     '../../../../../styles/switches.css',
-    '../../contabilidad.css',
-    './polizas-de-diario.css'
+    './poliza_diario_pagos.css'
   ]
 })
-export class PolizasDeDiario {
+export class PolizaDeDiarioPagos {
 
   public desglose_poliza: any = [
     { cuenta_code: '601-01', cuenta_descripcion: 'Gastos de Administración - Sueldos y Salarios', poliza_debe:'20,000.00', poliza_haber: "---" },

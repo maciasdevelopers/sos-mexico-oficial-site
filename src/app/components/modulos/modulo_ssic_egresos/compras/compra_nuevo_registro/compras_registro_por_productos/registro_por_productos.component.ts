@@ -26,8 +26,6 @@ import { ComunicacionInternaService } from '../../../../../../servicios/comunica
 import { comprasModeloFContabilizacion } from '../../../../../../modelos/compras/compra/comprasModeloFContabilizacion';
 import { loteAngularModelo } from '../../../../../../modelos/loteAngularModelo';
 import { pedimentoAngularModelo } from '../../../../../../modelos/pedimentoAngularModelo';
-import { activoFijoAngularModelo } from '../../../../../../modelos/activoFijoAngularModelo';
-import { activoIntangibleAngularModelo } from '../../../../../../modelos/activoIntangibleAngularModelo';
 import { NgForm } from '@angular/forms';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import { EstablecimientosService } from '../../../../../../servicios/establecimientos';
@@ -135,6 +133,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   dataCFDIBuscarRetenciones: any = [];
   dataCFDIBuscarTraslados: any = [];
   dataCFDI_conceptos: any = [];
+  desglose_poliza: any = [];
   dataCFDIBuscarConcepto: any = [];
   public selectvalidatexmlArticulos: boolean = false;
   public compra_subtotal: string = '0.00';

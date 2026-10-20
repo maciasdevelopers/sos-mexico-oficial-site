@@ -162,6 +162,7 @@ import { OrganizationChartModule } from 'primeng/organizationchart';
 import { ReclasificacionMain } from './reclasificacion_compras/reclasificacion-main/reclasificacion-main';
 import { ReclasificacionDesglose } from './reclasificacion_compras/reclasificacion-desglose/reclasificacion-desglose';
 import { BuySoliDescDetalle } from './compras/compra_segumiento/compras_solicitudes_descuento/buy-soli-desc-detalle/buy-soli-desc-detalle';
+import { PolizasTemplatesModule } from '../modulo_polizas_templates/polizasTemplates.module';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -315,6 +316,7 @@ export function HttpLoaderFactory(http: HttpClient) {
       }
     }),
     NavegadorPrincipalModule,
+    PolizasTemplatesModule,
     EstablecimientosModule,
     A11yModule
 ],

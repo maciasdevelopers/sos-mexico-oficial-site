@@ -96,7 +96,6 @@ import { TooltipModule } from 'primeng/tooltip';
 import { CargaMasivaCFDI } from './carga-masiva-cfdi/carga-masiva-cfdi';
 import { EsquemasImpuestos } from './catalogos/impuestos/esquemas-impuestos/esquemas-impuestos';
 import { CatGeneralImpuestos } from './catalogos/impuestos/cat-general-impuestos/cat-general-impuestos';
-import { PolizasDeDiario } from './registros_contables/polizas-de-diario/polizas-de-diario';
 import { NgHeaderTemplateDirective } from '@ng-select/ng-select';
 import { CardModule } from 'primeng/card';
 
@@ -145,9 +144,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ReportePagos,
     CargaMasivaCFDI,
     EsquemasImpuestos,
-    CatGeneralImpuestos,
-    PolizasDeDiario,
-
+    CatGeneralImpuestos
   ],
   imports: [
     CommonModule,
@@ -208,7 +205,7 @@ export function HttpLoaderFactory(http: HttpClient) {
   ///  //SocketIoModule.forRoot(configSocket)
   ///],
   exports:[
-    FormsModule,
+    FormsModule
   ],
   providers: [
     appRoutingProviders,
