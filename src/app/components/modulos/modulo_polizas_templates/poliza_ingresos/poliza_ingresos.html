@@ -5,13 +5,12 @@
       <h6 style="text-align: left !important;">RFC:</h6>
     </div>
     <div class="header_folio">
-      <h6 class="info_folio">P&oacute;liza de diario</h6>
-      <h4 class="content_folio" style="text-align: right !important;">DIARIO #1</h4>
+      <h6 class="info_folio">P&oacute;liza de ingresos</h6>
+      <h4 class="content_folio" style="text-align: right !important;">INGRESOS #1</h4>
     </div>
   </div>
   <p-divider/>
   <p-card class="card_panel_main card_poliza_main max-w-sm w-full">
-    <p class="m-0">Fecha de Registro </p>
     <div class="col-12 row">
       <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column">
         <h6 class="title">Fecha de Registro</h6>
@@ -34,7 +33,7 @@
     </div>
   </p-card>
 
-  <p-table #conceptCFDIList class="card_poliza_desglose" [value]="desglose_poliza" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
+  <p-table #conceptCFDIList class="card_poliza_ingresos_desglose" [value]="desglose_poliza" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
     <ng-template #header>
       <tr>
         <th>C&oacute;digo de cuenta</th>

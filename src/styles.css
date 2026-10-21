@@ -2214,12 +2214,17 @@ p-card.card_panel_main{
   /*box-shadow: 0 4px 20px -2px rgba(46, 49, 52, 0.6) !important;*/
 }
 
-.card_poliza_desglose .p-datatable-tbody > tr {
-	background-color: #F6FFE8 !important;
+.card_poliza_egresos_desglose .p-datatable-tfoot > tr > td {
+	background-color: #D9232E !important;
+	color: white !important;
 }
 
-.card_poliza_desglose .p-datatable-tfoot > tr > td {
-	background-color: #e7e7ea !important;
-	color: #353535 !important;
-  
+.card_poliza_ingresos_desglose .p-datatable-tfoot > tr > td {
+	background-color: #166534 !important;
+	color: white !important;
+}
+
+.card_poliza_diario_desglose .p-datatable-tfoot > tr > td {
+	background-color: #D97706 !important;
+	color: white !important;
 }

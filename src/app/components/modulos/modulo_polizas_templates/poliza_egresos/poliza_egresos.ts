@@ -1,37 +1,37 @@
-import { ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
-import { SessionContextService } from '../../../../../servicios/session-context';
+import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
+import { SessionContextService } from '../../../../servicios/session-context';
 
 @Component({
-  selector: 'contab_poliza_diario_compras',
+  selector: 'contab_poliza_egresos',
   standalone: false,
-  templateUrl: './poliza_diario_compras.html',
+  templateUrl: './poliza_egresos.html',
   styleUrls: [
-    '../../../../../styles/listas_ps.css',
-    '../../../../../styles/datatable.css',
-    '../../../../../styles/dropdown.css',
-    '../../../../../styles/tabs.css',
-    '../../../../../styles/input_group.css',
-    '../../../../../styles/file_input.css',
-    '../../../../../styles/buttons.css',
-    '../../../../../styles/modals.css',
-    '../../../../../styles/cabecera.css',
-    '../../../../../styles/cards.css',
-    '../../../../../styles/clientes.css',
-    '../../../../../styles/collapsible.css',
-    '../../../../../styles/row.css',
-    '../../../../../styles/encabezados.css',
-    '../../../../../styles/buscador.css',
-    '../../../../../styles/radioButtons.css',
-    '../../../../../styles/paginador.css',
-    '../../../../../styles/landing.css',
-    '../../../../../styles/colores.css',
-    '../../../../../styles/div_explain.css',
-    '../../../../../styles/switches.css',
-    './poliza_diario_compras.css'
+    '../../../../styles/listas_ps.css',
+    '../../../../styles/datatable.css',
+    '../../../../styles/dropdown.css',
+    '../../../../styles/tabs.css',
+    '../../../../styles/input_group.css',
+    '../../../../styles/file_input.css',
+    '../../../../styles/buttons.css',
+    '../../../../styles/modals.css',
+    '../../../../styles/cabecera.css',
+    '../../../../styles/cards.css',
+    '../../../../styles/clientes.css',
+    '../../../../styles/collapsible.css',
+    '../../../../styles/row.css',
+    '../../../../styles/encabezados.css',
+    '../../../../styles/buscador.css',
+    '../../../../styles/radioButtons.css',
+    '../../../../styles/paginador.css',
+    '../../../../styles/landing.css',
+    '../../../../styles/colores.css',
+    '../../../../styles/div_explain.css',
+    '../../../../styles/switches.css',
+    './poliza_egresos.css'
   ]
 })
-export class PolizaDeDiarioCompras implements OnInit, OnChanges, OnDestroy{
+export class PolizaDeEgresos implements OnInit, OnChanges, OnDestroy{
   private destruir$ = new Subject<void>();
   @Input() poliza_fecha_registro!: string;
   @Input() poliza_moneda!: string;

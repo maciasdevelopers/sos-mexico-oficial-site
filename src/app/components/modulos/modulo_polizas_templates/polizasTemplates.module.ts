@@ -53,8 +53,9 @@ import { Toast } from 'primeng/toast';
 
 // Asientos contables
 import { TooltipModule } from 'primeng/tooltip';
-import { PolizaDeDiarioCompras } from './polizas-de-diario-templates/poliza_diario_compras/poliza_diario_compras';
-import { PolizaDeDiarioPagos } from './polizas-de-diario-templates/poliza_diario_pagos/poliza_diario_pagos';
+import { PolizaDeDiario } from './poliza_diario/poliza_diario';
+import { PolizaDeEgresos } from './poliza_egresos/poliza_egresos';
+import { PolizaDeIngresos } from './poliza_ingresos/poliza_ingresos';
 import { NgHeaderTemplateDirective } from '@ng-select/ng-select';
 import { CardModule } from 'primeng/card';
 
@@ -71,8 +72,9 @@ export function HttpLoaderFactory(http: HttpClient) {
 
 @NgModule({
   declarations: [
-    PolizaDeDiarioCompras,
-    PolizaDeDiarioPagos
+    PolizaDeDiario,
+    PolizaDeEgresos,
+    PolizaDeIngresos
   ],
   imports: [
     CommonModule,
@@ -133,8 +135,9 @@ export function HttpLoaderFactory(http: HttpClient) {
   ///],
   exports:[
     FormsModule,
-    PolizaDeDiarioCompras,
-    PolizaDeDiarioPagos
+    PolizaDeDiario,
+    PolizaDeEgresos,
+    PolizaDeIngresos
   ],
   providers: [
     AuthGuardService,
