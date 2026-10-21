@@ -8,12 +8,26 @@
 		<input class="validate" name="conceptoDescuento" type="text" [disabled]="descuentosModelo.alias == ''" (keyup)="conceptoServDesc($event.target);">
 	</div>
 	<div class="input-group col-12" style="margin-top: 5px;">
-		<label for="producto_regCat" id="lblProducto" class="activeInput">* Aplicación</label>
-		<select (change)="cuotaPorcServDesc($event.target);" name="selectCotaPorcDescuento" [disabled]="descuentosModelo.concepto == ''">
+		<label for="selectedFormaAplicacion" id="lblProducto" class="activeInput">* Aplicación</label>
+		<!--<select (change)="cuotaPorcServDesc($event.target);" name="selectCotaPorcDescuento" [disabled]="descuentosModelo.concepto == ''">
 			<option value="" disabled selected>{{'opt_select' | translate}}</option>
 			<option value="cuota">Cuota</option>
 			<option value="porcentaje">Porcentaje</option>
-		</select>
+		</select>-->
+		
+		<p-select [options]="formas_aplicacion" id="selectedFormaAplicacion" name="selectedFormaAplicacion" optionLabel="forma_view" [filter]="true" filterBy="forma_view" [showClear]="true"
+			[placeholder]="'opt_select' | translate" class="w-full md:w-56" optionValue="forma_db" (onChange)="cuotaPorcServDesc($event.value);">
+			<ng-template #selectedItem let-selectedOption>
+				<div class="flex items-center gap-2">
+					<div>{{selectedOption.forma_view}}</div>
+				</div>
+			</ng-template>
+			<ng-template let-mon #item>
+				<div class="flex items-center gap-2">
+					<div>{{mon.forma_view}}</div>
+				</div>
+			</ng-template>
+		</p-select>
 	</div>
 	<div class="input-group col-12" style="margin-top: 5px;">
 		<label for="producto_regCat" id="lblProducto" class="activeInput">* Monto de aplicación</label>

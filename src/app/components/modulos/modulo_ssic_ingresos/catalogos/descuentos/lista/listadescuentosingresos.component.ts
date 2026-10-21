@@ -45,7 +45,6 @@ import { TranslateService } from '@ngx-translate/core';
 
 export class ListaDescuentosIngresosComponent implements OnInit {
   options = {};
-  public descuento_registro_window:boolean = false;
 
   listaDescuentos: InterfDescuentos[] = [];
   public view_lista_descuentos:boolean = false;
@@ -98,10 +97,6 @@ export class ListaDescuentosIngresosComponent implements OnInit {
     this.listasDescuentosVigentes();
     this.listasDescuentosDeshabilitados();
     this.listasDescuentosEliminados();
-  }
-
-  registrar_descuento_window(){
-    this.descuento_registro_window = true;
   }
 
   listasDescuentosVigentes(){

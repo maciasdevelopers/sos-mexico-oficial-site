@@ -36,6 +36,11 @@ import { Usuarios } from '../../../../../../modelos/Usuarios';
 
 export class AltaDescuentosIngresosComponent implements OnInit {
   options = {};
+  public formas_aplicacion: any = [
+    { forma_view: 'Cuota', forma_db: "cuota" },
+    { forma_view: 'Porcentaje', forma_db: "porcentaje" },
+  ];
+
   public descuentosModelo: descuentosAngularModelo;
   public boolRegistro:boolean = false;
   public usuario: Usuarios;
@@ -75,15 +80,12 @@ export class AltaDescuentosIngresosComponent implements OnInit {
     this.validaRegistro();
   }
 
-  cuotaPorcServDesc(event:any){
-    console.log(event.value);
-    if (event.value != '' && this.validator.strFilter(event.value) == true) {
-      this.validator.correctoSelectRow(event);
-      this.descuentosModelo.aplicacion = event.value;
-    } else {
-      this.validator.errorSelectRow(event);
-      this.descuentosModelo.aplicacion = '';
-    }
+  cuotaPorcServDesc(forma_aplicar:string){
+    console.log(forma_aplicar);
+    var selectedFormaAplicacion = document.getElementById("selectedFormaAplicacion");
+    const validacion = forma_aplicar != '' && this.validator.filtroAlfaNumerico(forma_aplicar);
+    this.descuentosModelo.aplicacion = validacion ? forma_aplicar : '';
+    validacion ? this.validator.correctoSelectBrowser(selectedFormaAplicacion) : this.validator.errorSelectBrowser(selectedFormaAplicacion);
     this.validaRegistro();
   }
 

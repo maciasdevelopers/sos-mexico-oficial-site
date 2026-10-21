@@ -8,7 +8,6 @@
 					<h4>CATALOGO DE DESCUENTOS</h4>
 					<div class="col-12">
 						<div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-							<a class="btn btn_extend bg-indigo-600" (click)="registrar_descuento_window();"><i class="fa-solid fa-plus"></i>&nbsp;Registrar nuevo descuento</a>
 							<a class="btn btn_extend bg-indigo-600" (click)="listasDescuentosVigentes();listasDescuentosDeshabilitados();"><i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}</a>
 							<a class="btn btn_extend bg-indigo-600" data-bs-toggle="modal" data-bs-target="#windowDescuentosEliminados" (click)="listasDescuentosEliminados();"><i class="fa-solid fa-trash"></i>&nbsp;Descuentos eliminados</a>
 						</div>
@@ -70,7 +69,7 @@
 								</div>
 							</p-tabpanel>
 							<p-tabpanel value="2"> 
-								
+								<ingr_catalogos_descuentos_registro style="display: flex;justify-content: center;flex-wrap: wrap;align-content: center;align-items: center;"></ingr_catalogos_descuentos_registro>
 							</p-tabpanel>
 						</p-tabpanels>
 					</p-tabs>
@@ -117,11 +116,3 @@
 		</div>
 	</div>
 </div>
-
-
-<p-dialog header="Cancelaci&oacute;n de dispersión de nomina en especie" 
-  [(visible)]="descuento_registro_window" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  @if (descuento_registro_window) {
-    <ingr_catalogos_descuentos_registro style="display: flex;justify-content: center;flex-wrap: wrap;align-content: center;align-items: center;"></ingr_catalogos_descuentos_registro>
-  }
-</p-dialog>
