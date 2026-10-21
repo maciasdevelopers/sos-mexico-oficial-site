@@ -81,6 +81,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
   public validateIdTaxBool: boolean = true;
   public validateFoundProv: boolean = false;
   public cuenta_contable_preliminar: string = "";
+  public cuenta_clave_anticipos_preliminar: string = "";
 
   public vClasificacionProv: string = "";
   public vSubClasificacionProv: string = "";
@@ -431,6 +432,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
           this.provModelo.name_prov = nombre;
           this.provModelo.name_prov_back = nombre;
           this.cuenta_contable_preliminar = response.cuenta_clave_preliminar;
+          this.cuenta_clave_anticipos_preliminar = response.cuenta_clave_anticipos;
           this.listandoRegimenFiscal();
           this.listarPaises();
         }
@@ -527,6 +529,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
               this.provModelo.name_prov = this.provModelo.name_prov_back;
               this.decisionEditNombre = false;
               this.cuenta_contable_preliminar = response.cuenta_clave_preliminar;
+              this.cuenta_clave_anticipos_preliminar = response.cuenta_clave_anticipos;
             }
             if (response.status == "error") {
               this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });

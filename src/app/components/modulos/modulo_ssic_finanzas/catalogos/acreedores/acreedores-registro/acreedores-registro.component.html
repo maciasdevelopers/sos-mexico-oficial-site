@@ -3,13 +3,11 @@
     <div class="col-12">
       <label class="activeInput">Tipo de acreedor</label>
       <div class="col-12 form-check radio_check">
-        <input class="form-check-input" type="radio" [checked]="acreeModelo.tipoAcree === 'nacional'"
-          (change)="tipoSeleccionado('nacional')" name="tipoAcree">
+        <input class="form-check-input" type="radio" [checked]="acreeModelo.tipoAcree === 'nacional'" (change)="tipoSeleccionado('nacional')" name="tipoAcree">
         <label class="form-check-label">Nacional</label>
       </div>
       <div class="col-12 form-check radio_check">
-        <input class="form-check-input" type="radio" [checked]="acreeModelo.tipoAcree === 'extranjero'"
-          (change)="tipoSeleccionado('extranjero')" name="tipoAcree">
+        <input class="form-check-input" type="radio" [checked]="acreeModelo.tipoAcree === 'extranjero'" (change)="tipoSeleccionado('extranjero')" name="tipoAcree">
         <label class="form-check-label">Extranjero</label>
       </div>
     </div>
@@ -18,18 +16,14 @@
       <label class="activeInput">Tipo de persona</label>
       <div class="col-12 form-check radio_check">
         <input class="form-check-input" type="radio" [ngClass]="!acreeModelo.tipoAcree ? 'disabled' : ''"
-          [attr.disabled]="!acreeModelo.tipoAcree ? true : null"
-          [attr.aria-disabled]="!acreeModelo.tipoAcree ? true : null"
-          [checked]="acreeModelo.subtipoAcree === 'acreeFisica'" (change)="acreeModelo.subtipoAcree = 'acreeFisica';"
-          name="subtipoAcree">
+          [attr.disabled]="!acreeModelo.tipoAcree ? true : null" [attr.aria-disabled]="!acreeModelo.tipoAcree ? true : null"
+          [checked]="acreeModelo.subtipoAcree === 'acreeFisica'" (change)="acreeModelo.subtipoAcree = 'acreeFisica';verCuentaContPrelim();" name="subtipoAcree">
         <label class="form-check-label">Persona física</label>
       </div>
       <div class="col-12 form-check radio_check">
         <input class="form-check-input" type="radio" [ngClass]="!acreeModelo.tipoAcree ? 'disabled' : ''"
-          [attr.disabled]="!acreeModelo.tipoAcree ? true : null"
-          [attr.aria-disabled]="!acreeModelo.tipoAcree ? true : null"
-          [checked]="acreeModelo.subtipoAcree === 'acreeMoral'" (change)="acreeModelo.subtipoAcree = 'acreeMoral';"
-          name="subtipoAcree">
+          [attr.disabled]="!acreeModelo.tipoAcree ? true : null" [attr.aria-disabled]="!acreeModelo.tipoAcree ? true : null"
+          [checked]="acreeModelo.subtipoAcree === 'acreeMoral'" (change)="acreeModelo.subtipoAcree = 'acreeMoral';verCuentaContPrelim();" name="subtipoAcree">
         <label class="form-check-label">Persona moral</label>
       </div>
     </div>
@@ -37,17 +31,15 @@
     <!-- RFC (solo nacional) -->
     <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
       <label class="activeInput form-label">RFC con Homoclave</label>
-      <input id="verif_rfcAcree" class="verif_rfc validate inputWthPass rfcMayus" type="text"
+      <input id="verif_rfcAcree" class="verif_rfc validate inputWthPass rfcMayus" type="text" name="rfc" minlength="12" maxlength="13"
         [placeholder]="acreeModelo.subtipoAcree != '' ? (acreeModelo.subtipoAcree === 'acreeFisica' ? 'Ej. ABCD000000XXX' : 'Ej. ABC000000XXX') : ''"
-        name="rfc" minlength="12" maxlength="13"
         (input)="limitarLongitudRfc($event,13);validaAcreeRfc($event.target);">
     </div>
   
     <!-- Tax ID (solo extranjero) *ngIf="esNacional || esExtranjero" -->
     <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" *ngIf="esExtranjero">
       <label class="activeInput form-label">Tax ID</label>
-      <input id="verif_taxIDAcree" type="text" class="verif_rfc validate inputWthPass rfcMayus"
-        placeholder="Ej. 123456789" name="taxID" (input)="keyupverif_TaxIdAcree($event.target);">
+      <input id="verif_taxIDAcree" type="text" class="verif_rfc validate inputWthPass rfcMayus" placeholder="Ej. 123456789" name="taxID" (input)="keyupverif_TaxIdAcree($event.target);">
       <!--<div *ngIf="formAcreedor.get('taxID')?.invalid && formAcreedor.get('taxID')?.touched" class="text-danger">Tax ID requerido (mínimo 9 caracteres)</div>-->
     </div>
   
@@ -70,8 +62,9 @@
     </div>
   
     <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
-      <label for="fechaAltaProd" class="activeInput">Cuenta contable</label>
-      <input id="verifccontableAcreedor" class="validate" type="text" name="cuenta_contable" (keyup)="keyupCuentaContableAcree($event.target);">
+      <label for="verifccontableAcreedor" class="activeInput">Cuenta contable (preliminar)</label>
+      <input id="verifccontableAcreedor" class="validate" type="text" name="verifccontableAcreedor" disabled [value]="cuenta_contable_preliminar">
+      <!--<input id="verifccontableAcreedor" class="validate" type="text" name="verifccontableAcreedor" (keyup)="keyupCuentaContableAcree($event.target);">-->
     </div>
   
     <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 group_user">

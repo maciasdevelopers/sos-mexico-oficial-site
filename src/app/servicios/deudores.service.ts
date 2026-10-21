@@ -22,6 +22,13 @@ export class DeudoresService {
     this.url = global.urlApi;
   }
 
+  deudorCuentaContablePreliminar(deuTipo:string,deuSubtipo:string):Observable<any>{
+    let data = {"deuTipo":deuTipo,"deuSubtipo":deuSubtipo};
+    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_cuenta_contable_preliminar',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
   deudoresNombresRelacionados():Observable<any>{
     const link = this.url + 'finanzas_catalogos_deudores_nombres_relacionados';
     const cacheKlave = link;

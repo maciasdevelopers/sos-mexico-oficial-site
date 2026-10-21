@@ -83,6 +83,7 @@
                       <th pResizableColumn pSortableColumn="rfc_prov">rfc&nbsp;<p-sortIcon field="rfc_prov" /></th>
                       <th pResizableColumn pSortableColumn="tax_id_prov">idTax&nbsp;<p-sortIcon field="tax_id_prov" /></th>
                       <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
+                      <th pResizableColumn pSortableColumn="cuenta_contable_anticipos">Cuenta contable de anticipos &nbsp;<p-sortIcon field="cuenta_contable_anticipos" /></th>
                       <th pResizableColumn pSortableColumn="autorizado">{{'yes_auth' | translate}} &nbsp;<p-sortIcon field="autorizado" /></th>
                       <th class="ultimo"></th>
                     </tr>
@@ -98,10 +99,11 @@
                       <td class="name">{{row_prov.nombre}}</td>
                       <td class="name">{{row_prov.nombre_comercial}}</td>
                       <td>{{row_prov.pais}}</td>
-                      <td>{{row_prov.rfc_generico}}</td>
-                      <td>{{row_prov.rfc_prov}}</td>
-                      <td>{{row_prov.tax_id_prov}}</td>
-                      <td>{{row_prov.cuenta_contable}}</td>
+                      <td class="name">{{row_prov.rfc_generico}}</td>
+                      <td [ngClass]="row_prov.rfc_prov != '---' ? 'name' : ''">{{row_prov.rfc_prov}}</td>
+                      <td [ngClass]="row_prov.tax_id_prov != '---' ? 'name' : ''">{{row_prov.tax_id_prov}}</td>
+                      <td class="name">{{row_prov.cuenta_contable}}</td>
+                      <td class="name">{{row_prov.cuenta_contable_anticipos}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend" [ngClass]="row_prov.autorizado == true ? 'text-bg-success rounded-3' : 'bg-blue-300'"
                           (click)="row_prov.autorizado == false && solicita_auth_prov(row_prov.token_cat_proveedores);">
@@ -122,7 +124,7 @@
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
                     <tr>
-                      <td colspan="11" class="text-center py-4">
+                      <td colspan="12" class="text-center py-4">
                         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                           {{'no_rows' | translate}}
@@ -179,6 +181,7 @@
                       <th pResizableColumn pSortableColumn="rfc_generico">rfc generico&nbsp;<p-sortIcon field="rfc_generico" /></th>
                       <th pResizableColumn pSortableColumn="rfc_prov">rfc&nbsp;<p-sortIcon field="rfc_prov" /></th>
                       <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
+                      <th pResizableColumn pSortableColumn="cuenta_contable_anticipos">Cuenta contable de anticipos &nbsp;<p-sortIcon field="cuenta_contable_anticipos" /></th>
                       <th pResizableColumn pSortableColumn="autorizado">{{'yes_auth' | translate}} &nbsp;<p-sortIcon field="autorizado" /></th>
                       <th class="ultimo"></th>
                     </tr>
@@ -195,8 +198,9 @@
                       <td class="name">{{provmx.nombre}}</td>
                       <td class="name">{{provmx.nombre_comercial}}</td>
                       <td>{{provmx.rfc_generico}}</td>
-                      <td>{{provmx.rfc_prov}}</td>
-                      <td>{{provmx.cuenta_contable}}</td>
+                      <td [ngClass]="provmx.rfc_prov != '---' ? 'name' : ''">{{provmx.rfc_prov}}</td>
+                      <td class="name">{{provmx.cuenta_contable}}</td>
+                      <td class="name">{{provmx.cuenta_contable_anticipos}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend"
                           [ngClass]="provmx.autorizado == true ? 'text-bg-success rounded-3' : 'bg-blue-300'"
@@ -218,7 +222,7 @@
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
                     <tr>
-                      <td colspan="9" class="text-center py-4">
+                      <td colspan="10" class="text-center py-4">
                         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                           {{'no_rows' | translate}}
@@ -277,6 +281,7 @@
                       <th pResizableColumn pSortableColumn="rfc_prov">rfc&nbsp;<p-sortIcon field="rfc_prov" /></th>
                       <th pResizableColumn pSortableColumn="tax_id_prov">idTax&nbsp;<p-sortIcon field="tax_id_prov" /></th>
                       <th pResizableColumn pSortableColumn="cuenta_contable">Cuenta contable &nbsp;<p-sortIcon field="cuenta_contable" /></th>
+                      <th pResizableColumn pSortableColumn="cuenta_contable_anticipos">Cuenta contable de anticipos &nbsp;<p-sortIcon field="cuenta_contable_anticipos" /></th>
                       <th pResizableColumn pSortableColumn="autorizado">{{'yes_auth' | translate}} &nbsp;<p-sortIcon field="autorizado" /></th>
                       <th class="ultimo"></th>
                     </tr>
@@ -294,9 +299,10 @@
                       <td class="name">{{prov_ext.nombre_comercial}}</td>
                       <td>{{prov_ext.pais}}</td>
                       <td>{{prov_ext.rfc_generico}}</td>
-                      <td>{{prov_ext.rfc_prov}}</td>
-                      <td>{{prov_ext.tax_id_prov}}</td>
-                      <td>{{prov_ext.cuenta_contable}}</td>
+                      <td [ngClass]="prov_ext.rfc_prov != '---' ? 'name' : ''">{{prov_ext.rfc_prov}}</td>
+                      <td [ngClass]="prov_ext.tax_id_prov != '---' ? 'name' : ''">{{prov_ext.tax_id_prov}}</td>
+                      <td class="name">{{prov_ext.cuenta_contable}}</td>
+                      <td class="name">{{prov_ext.cuenta_contable_anticipos}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend"
                           [ngClass]="prov_ext.autorizado == true ? 'text-bg-success rounded-3' : 'bg-blue-300'"
@@ -318,7 +324,7 @@
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
                     <tr>
-                      <td colspan="11" class="text-center py-4">
+                      <td colspan="12" class="text-center py-4">
                         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                           {{'no_rows' | translate}}

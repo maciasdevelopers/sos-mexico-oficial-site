@@ -22,6 +22,13 @@ export class AcreedoresService {
     this.url = global.urlApi;
   }
 
+  acreedorCuentaContablePreliminar(acreeTipo:string,acreeSubtipo:string):Observable<any>{
+    let data = {"acreeTipo":acreeTipo,"acreeSubtipo":acreeSubtipo};
+    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_cuenta_contable_preliminar',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
   acreedoresNombresRelacionados():Observable<any>{
     const link = this.url + 'finanzas_catalogos_acreedores_nombres_relacionados';
     const cacheKlave = link;

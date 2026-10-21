@@ -66,6 +66,8 @@ export class AcreedoresRegistroComponent implements OnInit{
   public user_vinc_bool:boolean = false;
   public user_vinc_folio:string = "";
   public user_vinc_email:string = "";
+  
+  public cuenta_contable_preliminar: string = "";
 
   @ViewChild('formRegAcreedores') formRegAcreedores!: NgForm;
 
@@ -127,10 +129,10 @@ export class AcreedoresRegistroComponent implements OnInit{
       letrero = "Escriba su rfc con Homoclave";
     } else {
       switch (this.acreeModelo.subtipoAcree) {
-        case 'provFisica':
+        case 'acreeFisica':
           letrero = "Escriba su rfc con Homoclave (13 caracteres)";
           break;
-        case 'provMoral':
+        case 'acreeMoral':
           letrero = "Escriba su rfc con Homoclave (12 caracteres)";
           break;
         default:
@@ -163,6 +165,23 @@ export class AcreedoresRegistroComponent implements OnInit{
     if (input.value.length > max) {
       input.value = input.value.slice(0, max);
     }
+  }
+
+  verCuentaContPrelim(){
+    this.acreedServ.acreedorCuentaContablePreliminar(this.acreeModelo.tipoAcree, this.acreeModelo.subtipoAcree).subscribe(
+      response => {
+        if (response.status == "success") {
+          console.log(response);
+          this.cuenta_contable_preliminar = response.cuenta_contable_preliminar;
+        }
+        if (response.status == "error") {
+          console.log(response);
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 
   validaAcreeRfc(event:any){

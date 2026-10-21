@@ -9,7 +9,7 @@
 
           <div class="col-12">
             <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
-              <a class="btn btn_extend bg-indigo-600" data-bs-toggle="modal" data-bs-target="#windowAcreedorRegistro" (click)="verWindowRegsitroAcreedor();">
+              <a class="btn btn_extend bg-indigo-600" (click)="verWindowRegsitroAcreedor();">
                 <i class="fa-solid fa-plus"></i>&nbsp;{{'acree_reg' | translate}}</a>
               <a class="btn btn_extend bg-indigo-600" (click)="lista_acreedores();lista_acreedores_mx();lista_acreedores_ext();">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}</a>
@@ -28,9 +28,9 @@
 
           <p-tabs value="0">
             <p-tablist>
-              <p-tab value="0">Catálogo general de acreedores</p-tab>
-              <p-tab value="1">Catálogo de acreedores nacionales</p-tab><!-- (click)="lista_acreedores_mx();"-->
-              <p-tab value="2">Catálogo de acreedores extranjeros</p-tab><!-- (click)="lista_acreedores_ext();"-->
+              <p-tab value="0">Cat&aacute;logo general de acreedores</p-tab>
+              <p-tab value="1">Cat&aacute;logo de acreedores nacionales</p-tab><!-- (click)="lista_acreedores_mx();"-->
+              <p-tab value="2">Cat&aacute;logo de acreedores extranjeros</p-tab><!-- (click)="lista_acreedores_ext();"-->
             </p-tablist>
             <p-tabpanels>
               <p-tabpanel value="0">
