@@ -42,9 +42,9 @@ export class AltaDescuentosIngresosComponent implements OnInit {
   ];
 
   public tipos_descuentos: any = [
-    { tipo_desc_view: 'Eventual',  tipo_desc_db: "cuota" },
-    { tipo_desc_view: 'Periodo Indeterminado',  tipo_desc_db: "porcentaje" },
-    { tipo_desc_view: 'Periodo Determinado',  tipo_desc_db: "cuota" },
+    { tipo_desc_view: 'Eventual',  tipo_desc_db: "eventual" },
+    { tipo_desc_view: 'Periodo Indeterminado',  tipo_desc_db: "pIndeterminado" },
+    { tipo_desc_view: 'Periodo Determinado',  tipo_desc_db: "pDeterminado" },
   ];
 
   public descuentosModelo: descuentosAngularModelo;
