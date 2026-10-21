@@ -46,12 +46,12 @@
 			[placeholder]="'opt_select' | translate" class="w-full md:w-56" optionValue="tipo_desc_db" (onChange)="tipoDescuentoServDesc($event.value);">
 			<ng-template #selectedItem let-selectedOption>
 				<div class="flex items-center gap-2">
-					<div>{{selectedOption.forma_view}}</div>
+					<div>{{selectedOption.tipo_desc_view}}</div>
 				</div>
 			</ng-template>
 			<ng-template let-mon #item>
 				<div class="flex items-center gap-2">
-					<div>{{mon.forma_view}}</div>
+					<div>{{mon.tipo_desc_view}}</div>
 				</div>
 			</ng-template>
 		</p-select>
