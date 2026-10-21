@@ -41,6 +41,12 @@ export class AltaDescuentosIngresosComponent implements OnInit {
     { forma_view: 'Porcentaje', forma_db: "porcentaje" },
   ];
 
+  public tipos_descuentos: any = [
+    { tipo_desc_view: 'Eventual',  tipo_desc_db: "cuota" },
+    { tipo_desc_view: 'Periodo Indeterminado',  tipo_desc_db: "porcentaje" },
+    { tipo_desc_view: 'Periodo Determinado',  tipo_desc_db: "cuota" },
+  ];
+
   public descuentosModelo: descuentosAngularModelo;
   public boolRegistro:boolean = false;
   public usuario: Usuarios;
@@ -101,7 +107,7 @@ export class AltaDescuentosIngresosComponent implements OnInit {
     this.validaRegistro();
   }
 
-  tipoDescuentoServDesc(event:any){
+  tipoDescuentoServDesc(tipo_descuento:string){
     if (event.value != '' && this.validator.strFilter(event.value) == true) {
       this.validator.correctoSelectRow(event);
       this.descuentosModelo.tipo = event.value;
@@ -109,6 +115,12 @@ export class AltaDescuentosIngresosComponent implements OnInit {
       this.validator.errorSelectRow(event);
       this.descuentosModelo.tipo = '';
     }
+    console.log(tipo_descuento);
+    var selectedTipoDescuento = document.getElementById("selectedTipoDescuento");
+    const validacion = tipo_descuento != '' && this.validator.filtroAlfaNumerico(tipo_descuento);
+    this.descuentosModelo.aplicacion = validacion ? tipo_descuento : '';
+    validacion ? this.validator.correctoSelectBrowser(selectedTipoDescuento) : this.validator.errorSelectBrowser(selectedTipoDescuento);
+    this.validaRegistro();
     this.validaRegistro();
     /*fechaInicio.value = '';
     fechaFin.value = '';
