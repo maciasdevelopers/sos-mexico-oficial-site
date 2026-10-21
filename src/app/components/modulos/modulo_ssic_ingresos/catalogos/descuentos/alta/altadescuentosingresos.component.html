@@ -42,7 +42,7 @@
 			<option value="pDeterminado">Periodo Determinado</option>
 		</select>-->
 
-		<p-select [options]="tipos_descuentos" id="selectedTipoDescuento" name="selectedTipoDescuento" optionLabel="forma_view" [filter]="true" filterBy="forma_view" [showClear]="true"
+		<p-select [options]="tipos_descuentos" id="selectedTipoDescuento" name="selectedTipoDescuento" optionLabel="tipo_desc_view" [filter]="true" filterBy="tipo_desc_view" [showClear]="true"
 			[placeholder]="'opt_select' | translate" class="w-full md:w-56" optionValue="tipo_desc_db" (onChange)="tipoDescuentoServDesc($event.value);">
 			<ng-template #selectedItem let-selectedOption>
 				<div class="flex items-center gap-2">
