@@ -313,7 +313,7 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
   }
 
   get validaRegistroCuenta():boolean{
-    const validacion_banco = this.cuentaBanc.token_banco != "" && this.cuentaBanc.clave_banco != "";
+    const validacion_banco = this.cuentaBanc.banco_token != "" && this.cuentaBanc.banco_clave != "" && this.cuentaBanc.banco_pais_origen != "";
     const validacion_contrato = this.cuentaBanc.contrato != '';
     const validacion_cuenta = this.cuentaBanc.cuenta != '';
     const validacion_clabe_inter = this.cuentaBanc.clabe_inter != '';
@@ -354,7 +354,7 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
               })
               form.reset();
               this.viewFormulario = true;
-              this.cuentaBanc = new cuentasModelo('','','','','','','','','','','',false,false,false,'');
+              this.cuentaBanc = new cuentasModelo('','','','','','','','','','','','',false,false,false,'');
               this.relInterna.mensajeCuentaInsert("registro aprobado");
             }
             if (response.status == 'error') {

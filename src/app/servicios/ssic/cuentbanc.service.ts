@@ -59,8 +59,9 @@ export class CuentbancService {
 
   registroCuentBanc(cuentasBanc:cuentasModelo):Observable<any>{
     let data = {
-      "token_banco":cuentasBanc.token_banco,
-      "clave_banco":cuentasBanc.clave_banco,
+      "token_banco":cuentasBanc.banco_token,
+      "clave_banco":cuentasBanc.banco_clave,
+      "pais_banco":cuentasBanc.banco_pais_origen,
       "contrato":cuentasBanc.contrato,
       "cuenta":cuentasBanc.cuenta,
       "clabe_inter":cuentasBanc.clabe_inter,

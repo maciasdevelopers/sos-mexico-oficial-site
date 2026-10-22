@@ -88,9 +88,9 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
     private cd: ChangeDetectorRef
   ) {
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
-      this.cuentaBanc = new cuentasModelo('','','','','','','','','','','',false,false,false,'');
+      this.cuentaBanc = new cuentasModelo('','','','','','','','','','','','',false,false,false,'');
       this.formCuentaBank = this.fb.group({
-        banco: [this.cuentaBanc.clave_banco || null],
+        banco: [this.cuentaBanc.banco_clave || null],
         moneda: [this.cuentaBanc.moneda_code || null],
       });
   }
@@ -216,8 +216,8 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
     this.infoCuentaRegistrada = [];
     this.arrayAdicionales = [];
     this.tokenCuentaRegistrada = "";
-    this.cuentaBanc.token_banco = "";
-    this.cuentaBanc.clave_banco = "";
+    this.cuentaBanc.banco_token = "";
+    this.cuentaBanc.banco_clave = "";
     this.cuentaBanc.contrato = "";
     this.cuentaBanc.cuenta = "";
     this.cuentaBanc.clabe_inter = "";
@@ -243,8 +243,8 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
           this.tokenCuentaRegistrada = token_cuenta;
           this.infoCuentaRegistrada.forEach((row:any) => {
             console.log(row.contrato);
-            this.cuentaBanc.token_banco = row.banco_token;
-            this.cuentaBanc.clave_banco = row.banco_clave;
+            this.cuentaBanc.banco_token = row.banco_token;
+            this.cuentaBanc.banco_clave = row.banco_clave;
             this.formCuentaBank.patchValue({banco: row.banco_clave});
 
             this.cuentaBanc.contrato = row.contrato;
@@ -281,9 +281,9 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
     const account = this.infoCuentaRegistrada.find((row:any) => row.token_cuenta === this.tokenCuentaRegistrada);
     var editBancoCuenta = document.getElementById("editBancoCuenta");
     const bank = this.catalogoBancos.find((row:any) => row.clave === clave);
-    this.cuentaBanc.token_banco = bank.token_bancos;
-    this.cuentaBanc.clave_banco = bank.clave;
-    const validacion = clave != '' && this.validator.filtroAlfaNumerico(clave) && typeof bank !== 'undefined' && typeof account !== 'undefined' && this.cuentaBanc.token_banco != account.banco_token;
+    this.cuentaBanc.banco_token = bank.token_bancos;
+    this.cuentaBanc.banco_clave = bank.clave;
+    const validacion = clave != '' && this.validator.filtroAlfaNumerico(clave) && typeof bank !== 'undefined' && typeof account !== 'undefined' && this.cuentaBanc.banco_token != account.banco_token;
     validacion ? this.validator.correctoSelectBrowser(editBancoCuenta) : this.validator.errorSelectBrowser(editBancoCuenta);
   }
 
@@ -464,8 +464,8 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
     if (this.infoCuentaRegistrada.length > 0) {
       const account = this.infoCuentaRegistrada.find((row:any) => row.token_cuenta === this.tokenCuentaRegistrada);
     
-      const bank = this.catalogoBancos.find((row:any) => row.token_bancos === this.cuentaBanc.token_banco);
-      const validacion_banco = this.cuentaBanc.token_banco != "" && this.cuentaBanc.clave_banco != "" && typeof bank !== 'undefined' && typeof account !== 'undefined' && this.cuentaBanc.token_banco != account.banco_token;
+      const bank = this.catalogoBancos.find((row:any) => row.token_bancos === this.cuentaBanc.banco_token);
+      const validacion_banco = this.cuentaBanc.banco_token != "" && this.cuentaBanc.banco_clave != "" && typeof bank !== 'undefined' && typeof account !== 'undefined' && this.cuentaBanc.banco_token != account.banco_token;
   
       const validacion_contrato = this.cuentaBanc.contrato != '' && typeof account !== 'undefined' && this.cuentaBanc.contrato != account.contrato;
       const validacion_cuenta = this.cuentaBanc.cuenta != '' && typeof account !== 'undefined' && this.cuentaBanc.cuenta != account.cuenta;
@@ -524,7 +524,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
         //let cuenta_cipher_titularCuenta:string = btoa(this.cuentaBanc.titularCuenta);
         //console.log(cuenta_cipher_contrado);
         this.cuentaBan.updateCuentBanc(token_cuenta,
-          this.cuentaBanc.token_banco,
+          this.cuentaBanc.banco_token,
           this.cuentaBanc.contrato,//cuenta_cipher_contrado,
           this.cuentaBanc.cuenta,//cuenta_cipher_cuenta,
           this.cuentaBanc.clabe_inter,//cuenta_cipher_clabe_inter,
