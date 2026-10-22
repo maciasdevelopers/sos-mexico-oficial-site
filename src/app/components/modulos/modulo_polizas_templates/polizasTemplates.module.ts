@@ -58,6 +58,10 @@ import { PolizaDeEgresos } from './poliza_egresos/poliza_egresos';
 import { PolizaDeIngresos } from './poliza_ingresos/poliza_ingresos';
 import { NgHeaderTemplateDirective } from '@ng-select/ng-select';
 import { CardModule } from 'primeng/card';
+import { PolizaVariacionCambiaria } from './poliza-variacion-cambiaria/poliza-variacion-cambiaria';
+import { PolizaGlobalVentIngr } from './poliza-global-vent-ingr/poliza-global-vent-ingr';
+import { PolizaIntercompanias } from './poliza-intercompanias/poliza-intercompanias';
+import { PolizaClosePerTrasp } from './poliza-close-per-trasp/poliza-close-per-trasp';
 
 // PrimeNG modules adicionales
 // import { CalendarModule } from 'primeng/calendar';
@@ -74,7 +78,11 @@ export function HttpLoaderFactory(http: HttpClient) {
   declarations: [
     PolizaDeDiario,
     PolizaDeEgresos,
-    PolizaDeIngresos
+    PolizaDeIngresos,
+    PolizaVariacionCambiaria,
+    PolizaGlobalVentIngr,
+    PolizaIntercompanias,
+    PolizaClosePerTrasp
   ],
   imports: [
     CommonModule,
@@ -137,7 +145,11 @@ export function HttpLoaderFactory(http: HttpClient) {
     FormsModule,
     PolizaDeDiario,
     PolizaDeEgresos,
-    PolizaDeIngresos
+    PolizaDeIngresos,
+    PolizaVariacionCambiaria,
+    PolizaGlobalVentIngr,
+    PolizaIntercompanias,
+    PolizaClosePerTrasp
   ],
   providers: [
     AuthGuardService,

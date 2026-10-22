@@ -21,8 +21,8 @@ import { DashboardModule } from '../dashboard.module';
 import { PuntoVentaAltaComponent } from './catalogos/punto_de_venta/alta/puntoventassocalta.component';
 import { PuntoVentaListaComponent } from './catalogos/punto_de_venta/lista/puntoventassoclista.component';
 
-import { ListaCuentasTesoreriaComponent } from './catalogos/cuentas/lista/tes_listacuentas.component';
-import { AltaCuentasTesoreriaComponent } from './catalogos/cuentas/alta/tes_altacuentas.component';
+import { ListaCuentasTesoreriaComponent } from './catalogos/cuentas_bancarias/lista/tes_listacuentas.component';
+import { AltaCuentasTesoreriaComponent } from './catalogos/cuentas_bancarias/alta/tes_altacuentas.component';
 import { ListaCajasTesoreriaComponent } from './catalogos/cajas/lista/tes_listacajas.component';
 import { AltaCajasTesoreriaComponent } from './catalogos/cajas/alta/tes_altacajas.component';
 import { ListaMonederoTesoreriaComponent } from './catalogos/monederos/lista/tes_listamon.component';

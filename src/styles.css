@@ -2228,3 +2228,23 @@ p-card.card_panel_main{
 	background-color: #D97706 !important;
 	color: white !important;
 }
+
+.card_poliza_cierre_traspaso_desglose .p-datatable-tfoot > tr > td {
+	background-color: #334155 !important;
+	color: white !important;
+}
+
+.card_poliza_global_ventas_ingresos_desglose .p-datatable-tfoot > tr > td {
+	background-color: #0d9488 !important;
+	color: white !important;
+}
+
+.card_poliza_intercompanias_desglose .p-datatable-tfoot > tr > td {
+	background-color: #475569 !important;
+	color: white !important;
+}
+
+.card_poliza_variacion_cambiaria_desglose .p-datatable-tfoot > tr > td {
+	background-color: #334155 !important;
+	color: white !important;
+}

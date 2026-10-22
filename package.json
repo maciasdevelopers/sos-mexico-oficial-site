@@ -75,6 +75,7 @@
     "axios": "^1.11.0",
     "bootstrap": "^5.3.8",
     "canvg": "^4.0.3",
+    "catalogmx": "^0.8.0",
     "chart.js": "^4.5.0",
     "constants": "^0.0.2",
     "convert": "^5.12.0",
