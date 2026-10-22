@@ -5,7 +5,7 @@ import { catchError } from 'rxjs/operators';
 import { InterfBancos } from '../../interfaces/interf-bancos';
 import { global } from '../global_ssic';
 //import { bancos } from 'catalogmx';
-import * as catalogmx from 'catalogmx';
+//import * as catalogmx from 'catalogmx';
 
 @Injectable({
   providedIn: 'root'
@@ -21,9 +21,10 @@ export class BancosServService {
     this.url = global.urlApi;
   }
 
-  getBancos() {
-    const catalogo = new catalogmx.BankCatalog();
-    return catalogo;//.all();
+  getCatalogMXBancos() {
+    //const catalogo = new catalogmx.BankCatalog();
+    //console.log(catalogo);
+    //return (catalogo as any).getAll();
   }
 
   // Método para buscar por clave de Banxico/SPEI (ej. '012')

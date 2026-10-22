@@ -135,6 +135,8 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
   }
 
   getCatalogoBancos(){
+    console.log(this.bancos.getCatalogMXBancos());
+
     this.bancos.getListaBancos().subscribe(
       response => {
          if (response.status == 'success') {
