@@ -1,7 +1,8 @@
 export class cuentasModelo {
 	constructor(
-		public token_banco: string,
-		public clave_banco: string,
+		public banco_token: string,
+		public banco_clave: string,
+		public banco_pais_origen:string,
 		public contrato: string,
 		public cuenta: string,
 		public clabe_inter: string,
