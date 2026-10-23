@@ -73,6 +73,8 @@
                   <th pSortableColumn="folio_cuenta">folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
                   <th pSortableColumn="banco_nombre_comercial">banco&nbsp;<p-sortIcon field="banco_nombre_comercial" /></th>
                   <th pSortableColumn="cuenta_bancaria">cuenta&nbsp;<p-sortIcon field="cuenta_bancaria" /></th>
+                  <th pSortableColumn="cuenta_moneda">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="cuenta_moneda" /></th>
+                  <th pSortableColumn="cuenta_contable">Cuenta contable&nbsp;<p-sortIcon field="cuenta_contable" /></th>
                   <th pSortableColumn="egresos">Egresos y cuentas por pagar&nbsp;<p-sortIcon field="egresos" /></th>
                   <th pSortableColumn="ingresos">Ingresos y cuentas por cobrar&nbsp;<p-sortIcon field="ingresos" /></th>
                   <th pSortableColumn="v_humano">Valor humano&nbsp;<p-sortIcon field="v_humano" /></th>
@@ -88,7 +90,7 @@
                     </a>
                   </td>
                   <td>{{ctaBank.folio_cuenta}}</td>
-                  <td>{{ctaBank.banco_clave+' '+ctaBank.banco_nombre_comercial}}</td>
+                  <td class="name">{{ctaBank.banco_clave+' - '+ctaBank.banco_nombre_comercial}}</td>
                   <td class="noneView">{{ctaBank.cuenta_bancaria}}</td>
                   <td>
                     <a class="btn btn_extend bg-blue-600" (click)="functCuentaNumber(ctaBank.token_cuenta);">
@@ -97,6 +99,8 @@
                       "+ctaBank.cuenta_time : ""}}
                     </a>
                   </td>
+                  <td>{{ctaBank.cuenta_moneda}}</td>
+                  <td>{{ctaBank.cuenta_contable}}</td>
                   <td>{{ctaBank.egresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
                   <td>{{ctaBank.ingresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
                   <td>{{ctaBank.v_humano ? ['enabled' | translate] : ['disabled' | translate]}}</td>
@@ -111,7 +115,7 @@
               </ng-template>
               <ng-template pTemplate="emptymessage">
                 <tr>
-                  <td colspan="8" class="text-center py-4">
+                  <td colspan="1'0" class="text-center py-4">
                     <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                     <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                       {{'no_rows' | translate}}

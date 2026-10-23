@@ -135,8 +135,6 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
   }
 
   getCatalogoBancos(){
-    console.log(this.bancos.getCatalogMXBancos());
-
     this.bancos.getApiListaBancos().subscribe(
       response => {
          if (response.status == 'success') {
@@ -155,8 +153,8 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
     var selectedBancoCuenta = document.getElementById("selectedBancoCuenta");
     const bank = this.catalogoBancos.find((row:any) => row.nombre_comercial === opcion.nombre_comercial);
     const validacion = opcion.nombre_comercial != '' && this.validator.filtroAlfaNumerico(opcion.nombre_comercial) && typeof bank !== 'undefined';
-    this.cuentaBanc.banco_token = validacion && typeof bank !== 'undefined' ? bank.token_bancos : '';
     this.cuentaBanc.banco_clave= validacion && typeof bank !== 'undefined' ? bank.clave : '';
+    this.cuentaBanc.banco_nombre_comercial = validacion && typeof bank !== 'undefined' ? bank.nombre_comercial : '';
     this.cuentaBanc.banco_pais_origen= validacion && typeof bank !== 'undefined' ? bank.pais_origen : '';
     validacion ? this.validator.correctoSelectBrowser(selectedBancoCuenta) : this.validator.errorSelectBrowser(selectedBancoCuenta);
   }
@@ -313,7 +311,7 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
   }
 
   get validaRegistroCuenta():boolean{
-    const validacion_banco = this.cuentaBanc.banco_token != "" && this.cuentaBanc.banco_clave != "" && this.cuentaBanc.banco_pais_origen != "";
+    const validacion_banco = this.cuentaBanc.banco_nombre_comercial != "" && this.cuentaBanc.banco_clave != "" && this.cuentaBanc.banco_pais_origen != "";
     const validacion_contrato = this.cuentaBanc.contrato != '';
     const validacion_cuenta = this.cuentaBanc.cuenta != '';
     const validacion_clabe_inter = this.cuentaBanc.clabe_inter != '';

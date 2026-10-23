@@ -59,9 +59,9 @@ export class CuentbancService {
 
   registroCuentBanc(cuentasBanc:cuentasModelo):Observable<any>{
     let data = {
-      "token_banco":cuentasBanc.banco_token,
       "clave_banco":cuentasBanc.banco_clave,
-      "pais_banco":cuentasBanc.banco_pais_origen,
+      "nombre_comercial":cuentasBanc.banco_nombre_comercial,
+      "banco_pais_origen":cuentasBanc.banco_pais_origen,
       "contrato":cuentasBanc.contrato,
       "cuenta":cuentasBanc.cuenta,
       "clabe_inter":cuentasBanc.clabe_inter,
@@ -75,6 +75,7 @@ export class CuentbancService {
       "areaValHumano":cuentasBanc.areaValHumano,
       "opciones_adicionales":cuentasBanc.opciones_adicionales,
     };
+    //console.log(data);
     return this.httpcliente.post(this.url+'finanzas_catalogos_registracuentabancaria',data).pipe(
       catchError(this.handlerError)
     );
