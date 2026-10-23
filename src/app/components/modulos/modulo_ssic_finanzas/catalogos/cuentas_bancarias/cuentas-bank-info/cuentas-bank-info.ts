@@ -413,7 +413,9 @@ export class CuentasBankInfo implements OnInit{
         //let cuenta_cipher_titularCuenta:string = btoa(this.cuentaBanc.titularCuenta);
         //console.log(cuenta_cipher_contrado);
         this.cuentaBan.updateCuentBanc(token_cuenta,
+          this.cuentaBanc.banco_clave,
           this.cuentaBanc.banco_nombre_comercial,
+          this.cuentaBanc.banco_pais_origen,
           this.cuentaBanc.contrato,//cuenta_cipher_contrado,
           this.cuentaBanc.cuenta,//cuenta_cipher_cuenta,
           this.cuentaBanc.clabe_inter,//cuenta_cipher_clabe_inter,
