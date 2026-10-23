@@ -1,5 +1,10 @@
 @for (cuentaDet of infoCuentaRegistrada; track $index) {
   <form class="row formDataCuentas" #formDataCuentas="ngForm" [formGroup]="formCuentaBank" autocomplete="off" (ngSubmit)="actualizaCuentaBan(cuentaDet.token_cuenta);">
+    <div class="col-12 explain explain_column">
+      <h6 class="title">Cuenta contable</h6>
+      <h6 class="content">{{cuentaDet.cuenta_contable}}</h6>
+    </div>
+
     <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
       <label class="activeInput">Banco</label>
       <p-select [options]="catalogoBancos" id="editBancoCuenta" formControlName="banco" optionValue="clave"
@@ -53,7 +58,7 @@
     <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
       <label class="activeInput">Titular de está cuenta</label>
       <input class="validate" name="clienteCuenta" type="text" required [value]="cuentaDet.titular"
-        (keyup)="validaTitular($event.target);">
+        (keyup)="validaTitular($event.target,cuentaDet);">
     </div>
     <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-2 col-xxl-2 input-group">
       <label class="activeInput">Sucursal</label>
@@ -65,7 +70,7 @@
       <p-select [options]="catalogoMonedasApi" id="editMonedaCuenta" formControlName="moneda" optionValue="code"
         optionLabel="_filtro_busqueda" [filter]="true" filterBy="_filtro_busqueda" [showClear]="true"
         [placeholder]="'opt_select' | translate" class="w-full md:w-56"
-        (onChange)="keyupValidateMonedaApi($event.value);">
+        (onChange)="keyupValidateMonedaApi($event.value,cuentaDet);">
         <ng-template #selectedItem let-selectedOption>
           <div class="flex items-center gap-2">
             <div>{{selectedOption.code+" "+selectedOption.langEN}}</div>
@@ -77,12 +82,6 @@
           </div>
         </ng-template>
       </p-select>
-    </div>
-
-    <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4">
-      <label class="activeInput">Cuenta contable</label>
-      <input class="validate" name="titularMonElectronico" type="text" required [value]="cuentaDet.cuenta_contable"
-        (keyup)="validaCuentaContable($event.target);">
     </div>
 
     <div class="col-12">

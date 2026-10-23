@@ -229,17 +229,15 @@ export class CuentasBankInfo implements OnInit{
     interbank.type = interbank.type === "password" ? "text" : "password";
   }
 
-  validaTitular(event:any){
-    const account = this.infoCuentaRegistrada.find((row:any) => row.token_cuenta === this.tokenCuentaRegistrada);
+  validaTitular(event:any,account:any){
     this.cuentaBanc.titularCuenta = event.value;
     const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value) && typeof account !== 'undefined' && this.cuentaBanc.titularCuenta != account.titular;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupValidateMonedaApi(code:any){
+  keyupValidateMonedaApi(code:any,account:any){
     var editMonedaCuenta = document.getElementById("editMonedaCuenta");
     console.log(code);
-    const account = this.infoCuentaRegistrada.find((row:any) => row.token_cuenta === this.tokenCuentaRegistrada);
     const mnd = this.catalogoMonedasApi.find((row: any) => row.code === code);
     this.cuentaBanc.moneda_code = mnd.code;
     this.cuentaBanc.moneda_decimales = mnd.decimales;
@@ -247,8 +245,7 @@ export class CuentasBankInfo implements OnInit{
     validacion ? this.validator.correctoSelectBrowser(editMonedaCuenta) : this.validator.errorSelectBrowser(editMonedaCuenta);
   }
 
-  validaCuentaContable(event:any){
-    const account = this.infoCuentaRegistrada.find((row:any) => row.token_cuenta === this.tokenCuentaRegistrada);
+  validaCuentaContable(event:any,account:any){
     this.cuentaBanc.cuenta_contable = event.value;
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length > 4 && typeof account !== 'undefined' && this.cuentaBanc.cuenta_contable != account.cuenta_contable;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
@@ -371,8 +368,6 @@ export class CuentasBankInfo implements OnInit{
       const currency = this.catalogoMonedasApi.find((row:any) => row.code === this.cuentaBanc.moneda_code);
       const validacion_moneda_code = this.cuentaBanc.moneda_code != "" && this.cuentaBanc.moneda_decimales != "" && typeof currency !== 'undefined' && typeof account !== 'undefined' && this.cuentaBanc.moneda_code != account.moneda_code;
       
-      const validacion_cuenta_contable = this.cuentaBanc.cuenta_contable != "" && this.validator.filtroAlfaNumerico(this.cuentaBanc.cuenta_contable) && this.cuentaBanc.cuenta_contable.length > 4 && typeof account !== 'undefined' && this.cuentaBanc.cuenta_contable != account.cuenta_contable;
-
       const validaAreaEgresos = this.cuentaBanc.areaEgresos != account.egresos;
       const validaAreaIngresos = this.cuentaBanc.areaIngresos != account.ingresos;
       const validaAreaVHumano = this.cuentaBanc.areaValHumano != account.v_humano;
@@ -388,7 +383,6 @@ export class CuentasBankInfo implements OnInit{
         validacion_sucursal || 
         validacion_titularCuenta || 
         validacion_moneda_code || 
-        validacion_cuenta_contable ||
         validaAreaEgresos || 
         validaAreaIngresos || 
         validaAreaVHumano || 
@@ -426,7 +420,6 @@ export class CuentasBankInfo implements OnInit{
           this.cuentaBanc.sucursal,//cuenta_cipher_sucursal,
           this.cuentaBanc.titularCuenta,//cuenta_cipher_titularCuenta,
           this.cuentaBanc.moneda_code,
-          this.cuentaBanc.cuenta_contable,
           this.cuentaBanc.areaEgresos,
           this.cuentaBanc.areaIngresos,
           this.cuentaBanc.areaValHumano,
