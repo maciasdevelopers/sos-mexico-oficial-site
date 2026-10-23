@@ -144,8 +144,10 @@ export class CuentasBankInfo implements OnInit{
           this.infoCuentaRegistrada = response.cuenta;
           this.infoCuentaRegistrada.forEach((row:any) => {
             console.log(row.contrato);
-            this.cuentaBanc.banco_nombre_comercial = row.banco_token;
+            
             this.cuentaBanc.banco_clave = row.banco_clave;
+            this.cuentaBanc.banco_nombre_comercial = row.banco_nombre_comercial;
+            this.cuentaBanc.banco_pais_origen = row.banco_pais_origen;
             this.formCuentaBank.patchValue({banco: row.banco_clave});
 
             this.cuentaBanc.contrato = row.contrato;
@@ -357,7 +359,7 @@ export class CuentasBankInfo implements OnInit{
       const account = this.infoCuentaRegistrada.find((row:any) => row.token_cuenta === this.tokenCuentaRegistrada);
     
       const bank = this.catalogoBancos.find((row:any) => row.token_bancos === this.cuentaBanc.banco_nombre_comercial);
-      const validacion_banco = this.cuentaBanc.banco_nombre_comercial != "" && this.cuentaBanc.banco_clave != "" && typeof bank !== 'undefined' && typeof account !== 'undefined' && this.cuentaBanc.banco_nombre_comercial != account.banco_token;
+      const validacion_banco = this.cuentaBanc.banco_nombre_comercial != "" && this.cuentaBanc.banco_clave != "" && typeof bank !== 'undefined' && typeof account !== 'undefined' && this.cuentaBanc.banco_clave != account.clave;
   
       const validacion_contrato = this.cuentaBanc.contrato != '' && typeof account !== 'undefined' && this.cuentaBanc.contrato != account.contrato;
       const validacion_cuenta = this.cuentaBanc.cuenta != '' && typeof account !== 'undefined' && this.cuentaBanc.cuenta != account.cuenta;
