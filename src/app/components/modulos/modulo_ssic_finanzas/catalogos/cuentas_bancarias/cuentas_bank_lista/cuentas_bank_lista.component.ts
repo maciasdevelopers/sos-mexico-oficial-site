@@ -82,6 +82,7 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
     this.verCuentasBancariaTRUE('hoy');
     this.listaCuentasBancariasDeleted();
     this.getRespuestaRegistro();
+    this.getRespuestaCuentaUpdate();
   }
 
   verVentanaNuevaCuentaBancaria(){
@@ -92,6 +93,14 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
     this.relInterna.mensajeInsertCUENTA$.subscribe(
       (mensaje:any) => {
         mensaje == "registro aprobado" ? this.listaCuentasBancariaTRUE() : null;
+      }
+    );
+  }
+
+  getRespuestaCuentaUpdate(){
+    this.relInterna.mensajeUpdateCUENTA$.subscribe(
+      (mensaje:any) => {
+        mensaje == "cuenta_actualizada" ? this.listaCuentasBancariaTRUE() : null;
       }
     );
   }
