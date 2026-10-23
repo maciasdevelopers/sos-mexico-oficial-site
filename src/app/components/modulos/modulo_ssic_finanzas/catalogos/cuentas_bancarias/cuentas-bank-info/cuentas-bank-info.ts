@@ -358,7 +358,7 @@ export class CuentasBankInfo implements OnInit{
     if (this.infoCuentaRegistrada.length > 0) {
       const account = this.infoCuentaRegistrada.find((row:any) => row.token_cuenta === this.tokenCuentaRegistrada);
     
-      const bank = this.catalogoBancos.find((row:any) => row.token_bancos === this.cuentaBanc.banco_nombre_comercial);
+      const bank = this.catalogoBancos.find((row:any) => row.clave === this.cuentaBanc.banco_clave);
       const validacion_banco = this.cuentaBanc.banco_nombre_comercial != "" && this.cuentaBanc.banco_clave != "" && typeof bank !== 'undefined' && typeof account !== 'undefined' && this.cuentaBanc.banco_clave != account.clave;
   
       const validacion_contrato = this.cuentaBanc.contrato != '' && typeof account !== 'undefined' && this.cuentaBanc.contrato != account.contrato;

@@ -83,6 +83,8 @@ export class ComunicacionInternaService {
   //cuentas bancarias
   private respuestaInsertCUENTA = new Subject<string>();
   mensajeInsertCUENTA$ = this.respuestaInsertCUENTA.asObservable();
+  private respuestaUpdateCUENTA = new Subject<string>();
+  mensajeUpdateCUENTA$ = this.respuestaUpdateCUENTA.asObservable();
 
   //dispositivos
   private respuestaInsertDEVICE = new Subject<string>();
@@ -305,6 +307,10 @@ export class ComunicacionInternaService {
   //cuentas bancarias
   mensajeCuentaInsert(mensaje: any) {
     this.respuestaInsertCUENTA.next(mensaje);
+  }
+
+  mensajeCuentaUpdate(mensaje: any) {
+    this.respuestaUpdateCUENTA.next(mensaje);
   }
 
   //dispositivos
