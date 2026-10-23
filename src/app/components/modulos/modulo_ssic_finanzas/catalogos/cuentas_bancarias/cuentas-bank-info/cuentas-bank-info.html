@@ -20,7 +20,7 @@
     <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input_group_pass">
       <label class="activeInput">No. de contrato</label>
       <input class="txtPasssContrato validate inputWthPass" id="contratoCuentaRegistrada" name="contratoCuenta"
-        type="password" required [value]="cuentaDet.contrato" (keyup)="validaNoContrato($event.target);">
+        type="password" required [value]="cuentaDet.contrato" (keyup)="validaNoContrato($event.target,cuentaDet);">
       <a class="btn" [ngClass]="cuentaBanc.contrato == '' ? 'disabled' : ''"
         [attr.disabled]="cuentaBanc.contrato == '' ? true : null"
         [attr.aria-disabled]="cuentaBanc.contrato == '' ? true : null"

@@ -188,8 +188,7 @@ export class CuentasBankInfo implements OnInit{
     validacion ? this.validator.correctoSelectBrowser(editBancoCuenta) : this.validator.errorSelectBrowser(editBancoCuenta);
   }
 
-  validaNoContrato(event:any){
-    const account = this.infoCuentaRegistrada.find((row:any) => row.token_cuenta === this.tokenCuentaRegistrada);
+  validaNoContrato(event:any,account:any){
     this.cuentaBanc.contrato = event.value;
     const validacion = event.value != '' && this.validator.filtroNum(event.value) == true && typeof account !== 'undefined' && this.cuentaBanc.contrato != account.contrato;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
