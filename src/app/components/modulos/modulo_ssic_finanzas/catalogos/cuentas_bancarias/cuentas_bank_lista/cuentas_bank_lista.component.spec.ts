@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ListaCuentasTesoreriaComponent } from './tes_listacuentas.component';
+import { ListaCuentasTesoreriaComponent } from './cuentas_bank_lista.component';
 
 describe('ListaCuentasTesoreriaComponent', () => {
   let component: ListaCuentasTesoreriaComponent;

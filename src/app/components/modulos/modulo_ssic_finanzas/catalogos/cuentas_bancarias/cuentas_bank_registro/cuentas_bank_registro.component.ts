@@ -19,8 +19,8 @@ import { MessageService } from 'primeng/api';
 
 
 @Component({
-  selector: 'app-nueva-cuenta-bancaria-finanzas',
-  templateUrl: './tes_altacuentas.component.html',
+  selector: 'fnzs_cuentas_bancarias_registro',
+  templateUrl: './cuentas_bank_registro.component.html',
   standalone:false,
   styleUrls: [
     '../../../../../../styles/listas_ps.css',
@@ -43,7 +43,7 @@ import { MessageService } from 'primeng/api';
     '../../../../../../styles/landing.css',
     '../../../../../../styles/explain.css',
     '../../../finanzas.css',
-    './tes_altacuentas.component.css']
+    './cuentas_bank_registro.component.css']
 })
 export class AltaCuentasTesoreriaComponent implements OnInit {
   public usuario:Usuarios;
@@ -71,7 +71,6 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
     { code: 'debitCard', title: 'Tarjetas de débito'},
     { code: 'bankToken', title: 'Portal bancario'},
   ];
-
 
   @ViewChild('txtbuscaBanco') txtbuscaBanco: ElementRef = {} as ElementRef;
   @ViewChild('noCuenta') noCuenta: ElementRef = {} as ElementRef;
@@ -153,9 +152,9 @@ export class AltaCuentasTesoreriaComponent implements OnInit {
     var selectedBancoCuenta = document.getElementById("selectedBancoCuenta");
     const bank = this.catalogoBancos.find((row:any) => row.nombre_comercial === opcion.nombre_comercial);
     const validacion = opcion.nombre_comercial != '' && this.validator.filtroAlfaNumerico(opcion.nombre_comercial) && typeof bank !== 'undefined';
-    this.cuentaBanc.banco_clave= validacion && typeof bank !== 'undefined' ? bank.clave : '';
+    this.cuentaBanc.banco_clave = validacion && typeof bank !== 'undefined' ? bank.clave : '';
     this.cuentaBanc.banco_nombre_comercial = validacion && typeof bank !== 'undefined' ? bank.nombre_comercial : '';
-    this.cuentaBanc.banco_pais_origen= validacion && typeof bank !== 'undefined' ? bank.pais_origen : '';
+    this.cuentaBanc.banco_pais_origen = validacion && typeof bank !== 'undefined' ? bank.pais_origen : '';
     validacion ? this.validator.correctoSelectBrowser(selectedBancoCuenta) : this.validator.errorSelectBrowser(selectedBancoCuenta);
   }
 

@@ -25,7 +25,7 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 		//puntos de venta
 		import { PuntoVentaListaComponent } from "./catalogos/punto_de_venta/lista/puntoventassoclista.component";
 		//cuentas
-		import { ListaCuentasTesoreriaComponent } from "./catalogos/cuentas_bancarias/lista/tes_listacuentas.component";
+		import { ListaCuentasTesoreriaComponent } from "./catalogos/cuentas_bancarias/cuentas_bank_lista/cuentas_bank_lista.component";
 		//cajas
 		import { ListaCajasTesoreriaComponent } from "./catalogos/cajas/lista/tes_listacajas.component";
 		//monederos

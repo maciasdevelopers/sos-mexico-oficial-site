@@ -21,8 +21,8 @@ import { DashboardModule } from '../dashboard.module';
 import { PuntoVentaAltaComponent } from './catalogos/punto_de_venta/alta/puntoventassocalta.component';
 import { PuntoVentaListaComponent } from './catalogos/punto_de_venta/lista/puntoventassoclista.component';
 
-import { ListaCuentasTesoreriaComponent } from './catalogos/cuentas_bancarias/lista/tes_listacuentas.component';
-import { AltaCuentasTesoreriaComponent } from './catalogos/cuentas_bancarias/alta/tes_altacuentas.component';
+import { ListaCuentasTesoreriaComponent } from './catalogos/cuentas_bancarias/cuentas_bank_lista/cuentas_bank_lista.component';
+import { AltaCuentasTesoreriaComponent } from './catalogos/cuentas_bancarias/cuentas_bank_registro/cuentas_bank_registro.component';
 import { ListaCajasTesoreriaComponent } from './catalogos/cajas/lista/tes_listacajas.component';
 import { AltaCajasTesoreriaComponent } from './catalogos/cajas/alta/tes_altacajas.component';
 import { ListaMonederoTesoreriaComponent } from './catalogos/monederos/lista/tes_listamon.component';
@@ -133,6 +133,7 @@ import { SoliCancelacionNominaEfectivo } from './finanzas-solicitudes-cancelacio
 import { SoliCancelacionNominaEspecie } from './finanzas-solicitudes-cancelacion/soli-cancelacion-nomina-especie/soli-cancelacion-nomina-especie';
 import { SoliCancelacionAnticipos } from './finanzas-solicitudes-cancelacion/soli-cancelacion-anticipos/soli-cancelacion-anticipos';
 import { TooltipModule } from 'primeng/tooltip';
+import { CuentasBankInfo } from './catalogos/cuentas_bancarias/cuentas-bank-info/cuentas-bank-info';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -221,6 +222,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     SoliCancelacionNominaEfectivo,
     SoliCancelacionNominaEspecie,
     SoliCancelacionAnticipos,
+    CuentasBankInfo,
   ],
   imports: [
     //BrowserModule,

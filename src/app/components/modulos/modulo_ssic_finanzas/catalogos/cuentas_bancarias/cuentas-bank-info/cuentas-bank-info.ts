@@ -1,24 +1,19 @@
-import { ChangeDetectorRef, Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
-import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
-import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
-import { cuentasModelo } from '../../../../../../modelos/cuentasModelo';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
+import { ChangeDetectorRef, Component, Input, OnInit, Renderer2 } from '@angular/core';
 import Swal from 'sweetalert2';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-//<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
-import { TranslateService } from '@ngx-translate/core';
-import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
-import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
-import { Table } from 'primeng/table';
-import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
+import { cuentasModelo } from '../../../../../../modelos/cuentasModelo';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
+import { MonedasService } from '../../../../../../servicios/monedas.service';
+import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
+import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { TranslateService } from '@ngx-translate/core';
+import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
 
 @Component({
-  selector: 'app-interno-tesoreria-catalogos',
-  templateUrl: './tes_listacuentas.component.html',
-  standalone:false,
+  selector: 'fnzs_cuentas_bancarias_info',
+  standalone: false,
+  templateUrl: './cuentas-bank-info.html',
   styleUrls: [
     '../../../../../../styles/loading.css',
     '../../../../../../styles/listas_ps.css',
@@ -43,35 +38,23 @@ import { FormBuilder, FormGroup } from '@angular/forms';
     '../../../../../../styles/switches.css',
     '../../../../../../styles/navegador.css',
     '../../../finanzas.css',
-  './tes_listacuentas.component.css'
+    './cuentas-bank-info.css'
   ]
 })
-export class ListaCuentasTesoreriaComponent implements OnInit {
-  public usuario:Usuarios;
+export class CuentasBankInfo implements OnInit{
   public cuentaBanc:cuentasModelo;
-
-  public viewModalNuevaCBancaria = false;
-
-  arrayCuentBanc:any = [];
-  indicadorCuentBanc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
-  rangoPeriodoCuentBanc: Date[] | undefined;
+  infoCuentaRegistrada:any = [];
+  tokenCuentaRegistrada:string = "";
 
   catalogoBancos:any = [];
   catalogoMonedasApi:any = [];
 
-  public verModalCuentaRegistrada = false;
-  infoCuentaRegistrada:any = [];
-  tokenCuentaRegistrada:string = "";
-  
   //manewjo de cuenta
   arrayAdicionales:any = [];
   public manejoCuentaTipo:string = "";
   public manejoCuentaReferencia:string = "";
   public manejoCuentaVigencia:string = "";
-  
-  public viewModalCuentBankDelet = false;
-  arrayCuentBankDelet:any = [];
-  @ViewChild('listCuentBanc') table_cbank!: Table;
+
   formCuentaBank!: FormGroup;
 
   constructor(
@@ -82,12 +65,10 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
     private validator:ValidatorServService,
     private relInterna:ComunicacionInternaService,
     private translate:TranslateService,
-    private servXlsx:DescargaExcel,
     private encryptor:ServEncryptService,
     private fb: FormBuilder,
     private cd: ChangeDetectorRef
   ) {
-      this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
       this.cuentaBanc = new cuentasModelo('','','','','','','','','','','','',false,false,false,'');
       this.formCuentaBank = this.fb.group({
         banco: [this.cuentaBanc.banco_clave || null],
@@ -96,31 +77,23 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.verCuentasBancariaTRUE('hoy');
-    this.listaCuentasBancariasDeleted();
     this.getCatalogoBancos();
     this.monedasCatalogoApi();
-    this.getRespuestaRegistro();
   }
 
-  verVentanaNuevaCuentaBancaria(){
-    this.viewModalNuevaCBancaria = true;
-  }
-
-  getRespuestaRegistro(){
-    this.relInterna.mensajeInsertCUENTA$.subscribe(
-      (mensaje:any) => {
-        mensaje == "registro aprobado" ? this.listaCuentasBancariaTRUE() : null;
-      }
-    );
+  @Input() set cuenta_bank_id(value: string) {
+    if (value) {
+      this.tokenCuentaRegistrada = value;
+      this.verCuentaInfo();
+    }
   }
 
   getCatalogoBancos(){
-    this.bancos.getListaBancos().subscribe(
+    this.bancos.getApiListaBancos().subscribe(
       response => {
          if (response.status == 'success') {
           console.log(response);
-           this.catalogoBancos = response.banco;
+          this.catalogoBancos = response.catalogo;
         }
       },
       error => {
@@ -143,79 +116,9 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
     );
   }
 
-  listaCuentasBancariaTRUE() {
-    this.verCuentasBancariaTRUE(this.indicadorCuentBanc);
-  }
-
-  verCuentasBancariaTRUE(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
-    this.indicadorCuentBanc = filtro;
-    let periodo_inicio = '';
-    let periodo_fin = '';
-
-    if (filtro == 'otras_fechas') {
-      var account_bank_otras_fechas = document.getElementById("account_bank_otras_fechas");
-      if (this.rangoPeriodoCuentBanc && this.rangoPeriodoCuentBanc[1]) {
-        const dateInicio = this.rangoPeriodoCuentBanc[0];
-        const dateFin = this.rangoPeriodoCuentBanc[1];
-        if (dateInicio && dateFin) {
-          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
-          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
-          if (validacionInicio && validacionFin) {
-            periodo_inicio = dateInicio.toISOString().split('T')[0];
-            periodo_fin = dateFin.toISOString().split('T')[0];
-            this.validator.correctoInputRow(account_bank_otras_fechas);
-          } else {
-            this.validator.errorInputRow(account_bank_otras_fechas);
-          }
-        } else {
-          this.validator.errorInputRow(account_bank_otras_fechas);
-          return;
-        }
-      } else {
-        this.validator.errorInputRow(account_bank_otras_fechas);
-      }
-    }
-
-    this.cuentaBan.catCuentasBancariasMain(filtro,periodo_inicio,periodo_fin).subscribe({
-      next: (response) => this.procesarRespuestaCuentasBank(response),
-      error: (err) => this.manejarErrorCuentasBank(err)
-    });
-  }
-
-  private procesarRespuestaCuentasBank(response: any) {
-    if (response.status === 'success') {
-      this.arrayCuentBanc = response.cuentas;
-      this.arrayCuentBanc = this.arrayCuentBanc.map((item:any) => ({
-        ...item,
-        banco_completo: item.banco_clave + ' ' + item.banco_nombre_comercial
-      }));
-      this.cd.detectChanges();
-    } else {
-      this.arrayCuentBanc = [];
-    }
-  }
-
-  private manejarErrorCuentasBank(error: any) {
-    console.error('Error al cargar cuentas bancarias:', error);
-    this.arrayCuentBanc = [];
-  }
-
-  descarga_excel_bancos(){
-    const columnas:ExcelColumnas[] = [
-      {label: "folio", field: "folio_cuenta", align: "center"},
-      {label: "banco", field: "banco_completo", align: "center"},
-      {label: "cuenta", field: "cuenta_bancaria", align: "center"},
-      {label: "Egresos y cuentas por pagar", field: "egresos", align: "center"},
-      {label: "Ingresos y cuentas por cobrar", field: "ingresos", align: "center"},
-      {label: "Valor humano", field: "v_humano", align: "center"},
-    ];
-    this.servXlsx.descarga_xlsx_documento(this.arrayCuentBanc,columnas,'Bancos','catálogo de bancos.xlsx');
-  }
-
   limpiaData(){
     this.infoCuentaRegistrada = [];
     this.arrayAdicionales = [];
-    this.tokenCuentaRegistrada = "";
     this.cuentaBanc.banco_nombre_comercial = "";
     this.cuentaBanc.banco_clave = "";
     this.cuentaBanc.contrato = "";
@@ -232,15 +135,13 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
     this.cuentaBanc.opciones_adicionales = [];
   }
 
-  functViewCuenta(token_cuenta:any){
+  verCuentaInfo(){
     this.limpiaData();
-    this.cuentaBan.detalleCuentaBancaria(token_cuenta).subscribe(
+    this.cuentaBan.detalleCuentaBancaria(this.tokenCuentaRegistrada).subscribe(
       response => {
         if (response.status == 'success') {
           console.log(response.cuenta);
-          this.verModalCuentaRegistrada = true;
           this.infoCuentaRegistrada = response.cuenta;
-          this.tokenCuentaRegistrada = token_cuenta;
           this.infoCuentaRegistrada.forEach((row:any) => {
             console.log(row.contrato);
             this.cuentaBanc.banco_nombre_comercial = row.banco_token;
@@ -275,15 +176,15 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
       }
     );
   }
-  
-  selectListaBanco(clave:any){
+
+  selectListaBanco(clave:any,account:any){
     console.log(clave);
-    const account = this.infoCuentaRegistrada.find((row:any) => row.token_cuenta === this.tokenCuentaRegistrada);
     var editBancoCuenta = document.getElementById("editBancoCuenta");
     const bank = this.catalogoBancos.find((row:any) => row.clave === clave);
-    this.cuentaBanc.banco_nombre_comercial = bank.token_bancos;
     this.cuentaBanc.banco_clave = bank.clave;
-    const validacion = clave != '' && this.validator.filtroAlfaNumerico(clave) && typeof bank !== 'undefined' && typeof account !== 'undefined' && this.cuentaBanc.banco_nombre_comercial != account.banco_token;
+    this.cuentaBanc.banco_nombre_comercial = bank.nombre_comercial;
+    this.cuentaBanc.banco_pais_origen = bank.pais_origen;
+    const validacion = clave != '' && this.validator.filtroAlfaNumerico(clave) && typeof bank !== 'undefined' && this.cuentaBanc.banco_clave != account.banco_clave;
     validacion ? this.validator.correctoSelectBrowser(editBancoCuenta) : this.validator.errorSelectBrowser(editBancoCuenta);
   }
 
@@ -549,8 +450,8 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
               })
               //$('#'+ventana).modal('hide');
               //$('.modal-backdrop').remove();
-              this.functViewCuenta(token_cuenta);
-              this.listaCuentasBancariaTRUE();
+              this.verCuentaInfo();
+              //this.listaCuentasBancariaTRUE();
             }
 
             if (response.status == 'error') {
@@ -564,223 +465,6 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
             }
           },
           error=> {
-            console.log(error);
-          }
-        );
-      }
-    });
-  }
-
-  functCuentaNumber(token_cuenta:any){
-    let account = this.arrayCuentBanc.find((row:any) => row.token_cuenta === token_cuenta);
-    account.cuenta_view = account.cuenta_view ? false : true;
-    var intervalo:any = null;
-    if (account.cuenta_view) {
-      this.cuentaBan.verCuentaBancariaCompleta(token_cuenta).subscribe(
-        response => {
-          if (response.status == 'success') {
-            account.cuenta_bancaria = response.cuenta_bancaria;
-            account.cuenta_time = 30;
-            intervalo = setInterval(() => {
-              account.cuenta_time = account.cuenta_time - 1;
-              if (account.cuenta_time == 0 || !account.cuenta_view) {
-                account.cuenta_view = false;
-                account.cuenta_time = 0;
-                clearInterval(intervalo);
-                this.cuentaBan.verCuentaBancaria4Digitos(token_cuenta).subscribe(
-                  response => {
-                    if (response.status == 'success') {
-                      account.cuenta_bancaria = response.cuenta_bancaria;
-                    }
-                  },
-                  error =>{
-                    console.log(error);
-                  }
-                );
-              }
-            },1000);
-          }
-        },
-        error =>{
-          console.log(error);
-        }
-      );
-    } else {
-      this.cuentaBan.verCuentaBancaria4Digitos(token_cuenta).subscribe(
-        response => {
-          if (response.status == 'success') {
-            account.cuenta_bancaria = response.cuenta_bancaria;
-          }
-        },
-        error =>{
-          console.log(error);
-        }
-      );
-      return;
-    }
-  }
-
-  functDeleteCuenta(token_cuenta:any){
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_delete"),
-      icon: 'warning',
-      confirmButtonColor: '#388E3C',
-      confirmButtonText: this.translate.instant("swal_yes_delete"),
-      showCancelButton: true,
-      cancelButtonColor: '#D32F2F',
-        cancelButtonText: this.translate.instant("swal_cancel"),
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.cuentaBan.deleteCuentaBancaria(token_cuenta).subscribe(
-          response => {
-            console.log(response.status);
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == 'success') {
-              this.listaCuentasBancariaTRUE();
-              this.listaCuentasBancariasDeleted();
-              Swal.fire({
-                position:'center',
-                icon: 'success',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              });
-            }
-            if (response.status == 'error') {
-              Swal.fire({
-                position:'top-end',
-                icon: 'warning',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-            }
-          },
-          error =>{
-            console.log(error);
-            Swal.fire({
-              position: 'top-end',
-              icon: 'error',
-              title: error,
-              showConfirmButton: false,
-              timer: 3000
-            });
-          }
-        );
-      }
-    });
-  }
-
-  verVentanaNuevaCBankDelet(){
-    this.viewModalCuentBankDelet = true;
-  }
-
-  listaCuentasBancariasDeleted(){
-    this.cuentaBan.cuentasDelete().subscribe(
-      response =>{
-        if (response.status == 'success') {
-          this.arrayCuentBankDelet = response.cuentas
-          console.log(response.cuentas);
-          for (let i = 0; i < response.cuentas.length; i++) {
-            console.log(response.cuentas[i]['cuenta']);
-            var cuuentaCifrado = this.encryptor.decryptBankAccount(response.cuentas[i]['cuenta']);
-            console.log(cuuentaCifrado);
-            this.arrayCuentBankDelet[i]['cuenta'] = cuuentaCifrado.replace(cuuentaCifrado.substring(cuuentaCifrado.length-4,0),'**** **** **** ');
-            //console.log(this.arrayCuentBankDelet[i]['cuenta']);
-          }
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    )
-  }
-
-  functRestauraCuenta(token_cuenta:any){
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_restore"),
-      icon: 'warning',
-      confirmButtonColor: '#388E3C',
-      confirmButtonText: this.translate.instant("swal_yes_restore"),
-      showCancelButton: true,
-      cancelButtonColor: '#D32F2F',
-        cancelButtonText: this.translate.instant("swal_cancel"),
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.cuentaBan.restauraCuentaBancaria(token_cuenta).subscribe(
-          response => {
-            console.log(response.status);
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == 'success') {
-              this.listaCuentasBancariaTRUE();
-              this.listaCuentasBancariasDeleted();
-              Swal.fire({
-                position:'center',
-                icon: 'success',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-            }
-            if (response.status == 'error') {
-              Swal.fire({
-                position:'top-end',
-                icon: 'warning',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-            }
-          },
-          error =>{
-            console.log(error);
-          }
-        );
-      }
-    });
-  }
-
-  functDeletPermCuenta(token_cuenta:any){
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_delete"),
-      icon: 'warning',
-      confirmButtonColor: '#388E3C',
-      confirmButtonText: this.translate.instant("swal_yes_delete"),
-      showCancelButton: true,
-      cancelButtonColor: '#D32F2F',
-        cancelButtonText: this.translate.instant("swal_cancel"),
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.cuentaBan.eliminaPermCuentaBancaria(token_cuenta).subscribe(
-          response => {
-            console.log(response.status);
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == 'success') {
-              this.listaCuentasBancariaTRUE();
-              this.listaCuentasBancariasDeleted();
-              Swal.fire({
-                position:'center',
-                icon: 'success',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-
-            }
-            if (response.status == 'error') {
-              Swal.fire({
-                position:'top-end',
-                icon: 'warning',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-            }
-          },
-          error =>{
             console.log(error);
           }
         );
