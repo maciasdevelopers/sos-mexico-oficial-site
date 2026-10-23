@@ -24,28 +24,28 @@
       <a class="btn" [ngClass]="cuentaBanc.contrato == '' ? 'disabled' : ''"
         [attr.disabled]="cuentaBanc.contrato == '' ? true : null"
         [attr.aria-disabled]="cuentaBanc.contrato == '' ? true : null"
-        (click)="cuentaBanc.contrato != '' && verContrato();">
+        (click)="cuentaBanc.contrato != '' && verContrato(cuentaDet);">
         <i class="fa-solid" [ngClass]="cuentaBanc.contrato != '' && cuentaDet.contrato_view ? 'fa-eye-slash' : 'fa-eye'"></i>
       </a>
     </div>
     <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input_group_pass">
       <label class="activeInput">No. de cuenta</label>
       <input class="txtPassCuenta validate inputWthPass" name="noCuenta" id="accountCuentaRegistrada" type="password"
-        required [value]="cuentaDet.cuenta" (keyup)="validaNoCuenta($event.target);">
+        required [value]="cuentaDet.cuenta" (keyup)="validaNoCuenta($event.target,cuentaDet);">
       <a class="btn" [ngClass]="cuentaBanc.cuenta == '' ? 'disabled' : ''"
         [attr.disabled]="cuentaBanc.cuenta == '' ? true : null"
-        [attr.aria-disabled]="cuentaBanc.cuenta == '' ? true : null" (click)="cuentaBanc.cuenta != '' && verCuenta();">
+        [attr.aria-disabled]="cuentaBanc.cuenta == '' ? true : null" (click)="cuentaBanc.cuenta != '' && verCuenta(cuentaDet);">
         <i class="fa-solid" [ngClass]="cuentaBanc.cuenta != '' && cuentaDet.cuenta_view ? 'fa-eye-slash' : 'fa-eye'"></i>
       </a>
     </div>
     <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input_group_pass">
       <label class="activeInput">Clabe interbancaria</label>
       <input class="txtPassClabeInter validate inputWthPass" name="clabeInterCuenta" id="clabeInterCuentaRegistrada"
-        type="password" [value]="cuentaDet.clabe_inter" maxlength="18" required (keyup)="validaClabeInter($event.target);">
+        type="password" [value]="cuentaDet.clabe_inter" maxlength="18" required (keyup)="validaClabeInter($event.target,cuentaDet);">
       <a class="btn" [ngClass]="cuentaBanc.clabe_inter == '' ? 'disabled' : ''"
         [attr.disabled]="cuentaBanc.clabe_inter == '' ? true : null"
         [attr.aria-disabled]="cuentaBanc.clabe_inter == '' ? true : null"
-        (click)="cuentaBanc.clabe_inter != '' && verClabeInter();">
+        (click)="cuentaBanc.clabe_inter != '' && verClabeInter(cuentaDet);">
         <i class="fa-solid"
           [ngClass]="cuentaBanc.clabe_inter != '' && cuentaDet.clabe_inter_view ? 'fa-eye-slash' : 'fa-eye'"></i>
       </a>

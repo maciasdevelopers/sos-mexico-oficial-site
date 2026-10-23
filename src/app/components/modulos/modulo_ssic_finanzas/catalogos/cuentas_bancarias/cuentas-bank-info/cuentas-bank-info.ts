@@ -195,31 +195,27 @@ export class CuentasBankInfo implements OnInit{
     console.log(this.cuentaBanc.contrato);
   }
 
-  verContrato(){
-    const account = this.infoCuentaRegistrada.find((row:any) => row.token_cuenta === this.tokenCuentaRegistrada);
+  verContrato(account:any){
     account.contrato_view = account.contrato_view ? false : true;
     var contrato:any = document.getElementById("contratoCuentaRegistrada");
     contrato.type = contrato.type === "password" ? "text" : "password";
   }
 
-  validaNoCuenta(event:any){
-    const account = this.infoCuentaRegistrada.find((row:any) => row.token_cuenta === this.tokenCuentaRegistrada);
+  validaNoCuenta(event:any,account:any){
     this.cuentaBanc.cuenta = event.value;
     const validacion = event.value != '' && this.validator.filtroCuenta(event.value) == true && typeof account !== 'undefined' && this.cuentaBanc.cuenta != account.cuenta;
     //console.log(this.encryptor.decryptBankAccount(this.cuentaBanc.cuenta));
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  verCuenta(){
-    const account = this.infoCuentaRegistrada.find((row:any) => row.token_cuenta === this.tokenCuentaRegistrada);
+  verCuenta(account:any){
     account.cuenta_view = account.cuenta_view ? false : true;
     var contrato:any = document.getElementById("accountCuentaRegistrada");
     contrato.type = contrato.type === "password" ? "text" : "password";
   }
 
-  validaClabeInter(event:any){
+  validaClabeInter(event:any,account:any){
     var inputSucursal:any = document.getElementById("sucursalCuentaRegistrada");
-    const account = this.infoCuentaRegistrada.find((row:any) => row.token_cuenta === this.tokenCuentaRegistrada);
     this.cuentaBanc.clabe_inter = event.value;
     const validacion = event.value != '' && this.validator.filtroCuenta(event.value) == true && typeof account !== 'undefined' && this.cuentaBanc.clabe_inter != account.clabe_inter;
     inputSucursal.value = validacion ? event.value.substring(3,6) : '';
@@ -227,8 +223,7 @@ export class CuentasBankInfo implements OnInit{
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  verClabeInter(){
-    const account = this.infoCuentaRegistrada.find((row:any) => row.token_cuenta === this.tokenCuentaRegistrada);
+  verClabeInter(account:any){
     account.clabe_inter_view = account.clabe_inter_view ? false : true;
     var interbank:any = document.getElementById("clabeInterCuentaRegistrada");
     interbank.type = interbank.type === "password" ? "text" : "password";
