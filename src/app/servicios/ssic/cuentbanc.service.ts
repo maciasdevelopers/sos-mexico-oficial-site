@@ -57,6 +57,15 @@ export class CuentbancService {
     );
   }
 
+  cuentaContablePreliminar(banco_pais_origen:string,moneda_code:string): Observable<any>{
+    let data = {
+      "banco_pais_origen":banco_pais_origen,"moneda_code":moneda_code
+    };
+    return this.httpcliente.post(this.url+'finanzas_catalogos_cuenta_bancaria_c_contable_preliminar',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
   registroCuentBanc(cuentasBanc:cuentasModelo):Observable<any>{
     let data = {
       "clave_banco":cuentasBanc.banco_clave,
