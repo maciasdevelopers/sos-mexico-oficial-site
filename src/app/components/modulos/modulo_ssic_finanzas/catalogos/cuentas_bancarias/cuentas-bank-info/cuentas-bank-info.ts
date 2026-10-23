@@ -442,7 +442,7 @@ export class CuentasBankInfo implements OnInit{
               //$('#'+ventana).modal('hide');
               //$('.modal-backdrop').remove();
               this.verCuentaInfo();
-              //this.listaCuentasBancariaTRUE();
+              this.relInterna.mensajeCuentaUpdate("cuenta_actualizada");
             }
 
             if (response.status == 'error') {
