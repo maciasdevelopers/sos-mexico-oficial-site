@@ -82,6 +82,7 @@ import { NotaRemisionRegistro } from './ventas/seguimiento_venta/notas_remision/
 import { NotasRemisionLista } from './ventas/seguimiento_venta/notas_remision/notas-remision-lista/notas-remision-lista';
 import { NotaDeVentaRegistro } from './ventas/seguimiento_venta/notas_de_venta/nota-de-venta-registro/nota-de-venta-registro';
 import { NotasDeVentaLista } from './ventas/seguimiento_venta/notas_de_venta/notas-de-venta-lista/notas-de-venta-lista';
+import { DescuentoInfo } from './catalogos/descuentos/descuento_info/descuento_info';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -113,6 +114,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     NotasRemisionLista,
     NotaDeVentaRegistro,
     NotasDeVentaLista,
+    DescuentoInfo,
   ],
   imports: [
     //BrowserModule,

@@ -94,9 +94,7 @@
                   <td class="noneView">{{ctaBank.cuenta_bancaria}}</td>
                   <td>
                     <a class="btn btn_extend bg-blue-600" (click)="functCuentaNumber(ctaBank.token_cuenta);">
-                      {{ctaBank.cuenta_bancaria}}&nbsp;<i class="fa-solid"
-                        [ngClass]="ctaBank.cuenta_view ? 'fa-user-clock' : 'fa-eye'"></i>&nbsp;{{ctaBank.cuenta_view ? "
-                      "+ctaBank.cuenta_time : ""}}
+                      {{ctaBank.cuenta_bancaria}}&nbsp;<i class="fa-solid" [ngClass]="ctaBank.cuenta_view ? 'fa-user-clock' : 'fa-eye'"></i>&nbsp;{{ctaBank.cuenta_view ? " "+ctaBank.cuenta_time : ""}}
                     </a>
                   </td>
                   <td>{{ctaBank.cuenta_moneda}}</td>
@@ -115,7 +113,7 @@
               </ng-template>
               <ng-template pTemplate="emptymessage">
                 <tr>
-                  <td colspan="1'0" class="text-center py-4">
+                  <td colspan="11" class="text-center py-4">
                     <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                     <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                       {{'no_rows' | translate}}
