@@ -20,14 +20,14 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { LenguajesService } from '../../../servicios/lenguajes.service';
 import { DashboardModule } from '../dashboard.module';
 
-import { ListaDescuentosIngresosComponent } from './catalogos/descuentos/lista/listadescuentosingresos.component';
-import { AltaDescuentosIngresosComponent } from './catalogos/descuentos/alta/altadescuentosingresos.component';
-import { ListaPromocionesIngresosComponent } from './catalogos/promociones/lista/listapromocionesingresos.component';
-import { AltaPromocionesIngresosComponent } from './catalogos/promociones/alta/altapromocionesingresos.component';
+import { ListaDescuentosIngresosComponent } from './catalogos/descuentos_ingresos/descuento_catalogo/descuento_catalogo.component';
+import { AltaDescuentosIngresosComponent } from './catalogos/descuentos_ingresos/descuento_alta/descuento_alta.component';
+import { ListaPromocionesIngresosComponent } from './catalogos/promociones_ingresos/lista/listapromocionesingresos.component';
+import { AltaPromocionesIngresosComponent } from './catalogos/promociones_ingresos/alta/altapromocionesingresos.component';
 //ListaProdIngresosComponent
 //ListaProdIngresosComponent
-import { ListaClientesIngresosComponent } from './catalogos/clientes/lista/listaclientesingresos.component';
-import { AltaClientesIngresosComponent } from './catalogos/clientes/alta/altaclientesingresos.component';
+import { ListaClientesIngresosComponent } from './catalogos/clientes_ingresos/lista/listaclientesingresos.component';
+import { AltaClientesIngresosComponent } from './catalogos/clientes_ingresos/alta/altaclientesingresos.component';
 
 import { VentasMainComponent } from './ventas/ventas-main/ventas-main.component';
 import { ListaPedidosIngresosComponent } from './ventas/seguimiento_venta/venta_pedidos_lista/listapedidosingresos.component'; 
@@ -82,7 +82,7 @@ import { NotaRemisionRegistro } from './ventas/seguimiento_venta/notas_remision/
 import { NotasRemisionLista } from './ventas/seguimiento_venta/notas_remision/notas-remision-lista/notas-remision-lista';
 import { NotaDeVentaRegistro } from './ventas/seguimiento_venta/notas_de_venta/nota-de-venta-registro/nota-de-venta-registro';
 import { NotasDeVentaLista } from './ventas/seguimiento_venta/notas_de_venta/notas-de-venta-lista/notas-de-venta-lista';
-import { DescuentoInfo } from './catalogos/descuentos/descuento_info/descuento_info';
+import { DescuentoInfo } from './catalogos/descuentos_ingresos/descuento_info/descuento_info';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {

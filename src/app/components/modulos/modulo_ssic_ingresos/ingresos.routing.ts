@@ -8,14 +8,12 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 //import { SoporteComponent }  from './tecinfo/soporte/soporte.component';
 
 // importacion de componentes
-	import { ListaDescuentosIngresosComponent } from "./catalogos/descuentos/lista/listadescuentosingresos.component";
-	import { AltaDescuentosIngresosComponent } from "./catalogos/descuentos/alta/altadescuentosingresos.component";
-	import { ListaPromocionesIngresosComponent } from "./catalogos/promociones/lista/listapromocionesingresos.component";
-	import { AltaPromocionesIngresosComponent } from "./catalogos/promociones/alta/altapromocionesingresos.component";
+	import { ListaDescuentosIngresosComponent } from "./catalogos/descuentos_ingresos/descuento_catalogo/descuento_catalogo.component";
+	import { ListaPromocionesIngresosComponent } from "./catalogos/promociones_ingresos/lista/listapromocionesingresos.component";
+	import { AltaPromocionesIngresosComponent } from "./catalogos/promociones_ingresos/alta/altapromocionesingresos.component";
 	//ListaProdIngresosComponent
 	//ListaProdIngresosComponent
-	import { ListaClientesIngresosComponent } from "./catalogos/clientes/lista/listaclientesingresos.component";
-	import { AltaClientesIngresosComponent } from "./catalogos/clientes/alta/altaclientesingresos.component";
+	import { ListaClientesIngresosComponent } from "./catalogos/clientes_ingresos/lista/listaclientesingresos.component";
 
 	//ventas
   import { VentasMainComponent } from './ventas/ventas-main/ventas-main.component';

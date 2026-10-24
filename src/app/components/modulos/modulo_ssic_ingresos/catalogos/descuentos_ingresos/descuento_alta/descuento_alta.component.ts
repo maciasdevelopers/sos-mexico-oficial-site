@@ -8,7 +8,7 @@ import { Usuarios } from '../../../../../../modelos/Usuarios';
 
 @Component({
   selector: 'ingr_catalogos_descuentos_registro',
-  templateUrl: './altadescuentosingresos.component.html',
+  templateUrl: './descuento_alta.component.html',
   standalone:false,
   styleUrls: [
     '../../../../../../styles/listas_ps.css',
@@ -31,7 +31,7 @@ import { Usuarios } from '../../../../../../modelos/Usuarios';
     '../../../../../../styles/paginador.css',
     '../../../../../../styles/landing.css',
     '../../../ingresos.css',
-    './altadescuentosingresos.component.css']
+    './descuento_alta.component.css']
 })
 
 export class AltaDescuentosIngresosComponent implements OnInit {

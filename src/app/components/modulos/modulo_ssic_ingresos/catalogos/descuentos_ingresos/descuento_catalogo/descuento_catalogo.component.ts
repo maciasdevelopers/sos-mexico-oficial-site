@@ -9,7 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'ingr_catalogos_descuentos_catalogo',
-  templateUrl: './listadescuentosingresos.component.html',
+  templateUrl: './descuento_catalogo.component.html',
   standalone:false,
   styleUrls: [
     '../../../../../../styles/listas_ps.css',
@@ -35,7 +35,7 @@ import { TranslateService } from '@ngx-translate/core';
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
     '../../../ingresos.css',
-    './listadescuentosingresos.component.css'
+    './descuento_catalogo.component.css'
   ]
 })
 

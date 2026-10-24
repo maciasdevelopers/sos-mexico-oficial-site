@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ListaDescuentosIngresosComponent } from './listadescuentosingresos.component';
+import { AltaDescuentosIngresosComponent } from './descuento_alta.component';
 
 describe('CatalogosComponent', () => {
-  let component: ListaDescuentosIngresosComponent;
-  let fixture: ComponentFixture<ListaDescuentosIngresosComponent>;
+  let component: AltaDescuentosIngresosComponent;
+  let fixture: ComponentFixture<AltaDescuentosIngresosComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ListaDescuentosIngresosComponent ]
+      declarations: [ AltaDescuentosIngresosComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ListaDescuentosIngresosComponent);
+    fixture = TestBed.createComponent(AltaDescuentosIngresosComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
