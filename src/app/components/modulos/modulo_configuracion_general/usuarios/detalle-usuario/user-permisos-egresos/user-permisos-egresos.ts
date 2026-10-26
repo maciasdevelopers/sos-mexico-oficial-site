@@ -8,7 +8,6 @@ import { UserEgresosService } from '../../../../../../servicios/soporte/usuarios
   standalone: false,
   templateUrl: './user-permisos-egresos.html',
   styleUrls: [
-    '../../../../../../styles/explain.css',
     '../../../../../../styles/input_group.css',
     '../../../../../../styles/file_input.css',
     '../../../../../../styles/loading.css',

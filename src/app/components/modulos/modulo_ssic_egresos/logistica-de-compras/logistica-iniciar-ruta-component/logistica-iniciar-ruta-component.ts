@@ -46,7 +46,6 @@ interface Hito {
     '../../../../../styles/paginador.css',
     '../../../../../styles/landing.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/div_explain.css',
     '../../../../../styles/explain.css',
     '../../../../../styles/switches.css',
     '../../../../../styles/navegador.css',

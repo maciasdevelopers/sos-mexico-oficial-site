@@ -9,7 +9,6 @@ import { ModulosUserService } from '../../../../../../servicios/soporte/usuarios
   templateUrl: './user-permisos-request.html',
 
   styleUrls: [
-    '../../../../../../styles/explain.css',
     '../../../../../../styles/input_group.css',
     '../../../../../../styles/file_input.css',
     '../../../../../../styles/loading.css',

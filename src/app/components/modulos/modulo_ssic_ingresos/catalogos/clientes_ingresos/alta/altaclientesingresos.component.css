@@ -45,7 +45,3 @@
 }
 
 span.error{height: 20px;line-height: 20px;width: 100%;border-radius: 5px;background-color: #D32F2F!important;color: #fff!important;padding-left: 1%;padding-right: 1%;}
-div.explain{padding: 0;display: flex;margin: 0;flex-wrap: wrap;justify-content: flex-start;align-items: center;align-content: center;}
-div.explain h6{font-size: 11px;text-align: left;color: #353535;white-space: break-spaces !important;}
-div.explain h6.title{width: max-content;}
-div.explain h6.content{margin: 0;margin-bottom: 2px;font-family: roboto_cr, FontAwesome;width: max-content;}

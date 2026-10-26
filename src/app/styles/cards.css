@@ -237,16 +237,6 @@
 	min-height: 25px !important;
 }
 
-.card_roboto div.explain {
-	padding: 0;
-	display: flex;
-	margin: 0;
-	flex-wrap: wrap;
-	justify-content: flex-start;
-	align-items: center;
-	align-content: center;
-}
-
 .card_roboto h6 {
 	font-size: 11px;
 	text-align: left;
@@ -255,13 +245,6 @@
 }
 
 .card_roboto h6.title {
-	width: max-content;
-}
-
-.card_roboto div.explain h6.content {
-	margin: 0;
-	margin-bottom: 2px;
-	font-family: roboto_cr, FontAwesome;
 	width: max-content;
 }
 

@@ -43,13 +43,6 @@ input, select, textarea {
   margin-top: 10px;
 }
 
-.explain .title {
-  font-weight: 600;
-  margin-top: 20px;
-  color: #333;
-  text-transform: uppercase;
-}
-
 .table thead th {
   background-color: #f8f9fa;
   font-weight: 600;

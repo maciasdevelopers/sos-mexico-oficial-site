@@ -9,7 +9,6 @@ import { UserContabilidadService } from '../../../../../../servicios/soporte/usu
   standalone: false,
   templateUrl: './user-permisos-contabilidad.html',
   styleUrls: [
-    '../../../../../../styles/explain.css',
     '../../../../../../styles/input_group.css',
     '../../../../../../styles/file_input.css',
     '../../../../../../styles/loading.css',

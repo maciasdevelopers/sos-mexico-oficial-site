@@ -92,7 +92,7 @@ const toIngles = new ToWords({
     '../../../../styles/navegador.css',
     '../../../../styles/colores.css',
     '../../../../styles/parallax.css',
-    '../../../../styles/div_explain.css',
+    '../../../../styles/explain.css',
     '../../../../styles/switches.css',
     '../../../../styles/totales.css',
   ],

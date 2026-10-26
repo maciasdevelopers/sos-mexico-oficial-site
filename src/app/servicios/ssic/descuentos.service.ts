@@ -140,6 +140,7 @@ export class DescuentosService {
 
     vincularServicioDesc(token_descuento:any,token_cat_servicios:any):Observable<any>{
       let data = {"token_descuento":token_descuento,"token_cat_servicios":token_cat_servicios};
+      console.log(data);
       return this._httpClient.post(this.url+'ingresos_catalogos_vincdescuentoservicio',data)
       .pipe(catchError(this.handlerError));
     }

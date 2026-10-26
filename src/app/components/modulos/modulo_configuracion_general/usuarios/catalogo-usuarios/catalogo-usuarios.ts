@@ -15,7 +15,6 @@ import { ConfirmationService, MessageService } from 'primeng/api';
   standalone: false,
   templateUrl: './catalogo-usuarios.html',
   styleUrls: [
-    '../../../../../styles/explain.css',
     '../../../../../styles/input_group.css',
     '../../../../../styles/file_input.css',
     '../../../../../styles/loading.css',

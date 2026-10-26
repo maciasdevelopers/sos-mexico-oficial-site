@@ -40,7 +40,3 @@ ul.collection_postales li.list-group-item div.busqueda div.field_buscar{padding:
 ul.collection_postales li.itemFor p{background-color: #1e88e5;margin-bottom: 3px;color: white;padding-left: 3px;border-radius: 25px;cursor: pointer;}
 ul.collection_postales li.itemColoniaSeleted{background-color: #353535;color: white;}
 
-div.explain{padding: 0;display: flex;margin: 0;flex-wrap: wrap;justify-content: flex-start;align-items: center;align-content: center;}
-div.explain h6{font-size: 11px;text-align: left;color: #353535;white-space: break-spaces !important;}
-div.explain h6.title{width: max-content;}
-div.explain h6.content{margin: 0;margin-bottom: 2px;font-family: roboto_cr, FontAwesome;width: max-content;}

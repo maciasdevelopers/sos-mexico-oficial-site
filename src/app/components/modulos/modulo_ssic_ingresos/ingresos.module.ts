@@ -83,6 +83,7 @@ import { NotasRemisionLista } from './ventas/seguimiento_venta/notas_remision/no
 import { NotaDeVentaRegistro } from './ventas/seguimiento_venta/notas_de_venta/nota-de-venta-registro/nota-de-venta-registro';
 import { NotasDeVentaLista } from './ventas/seguimiento_venta/notas_de_venta/notas-de-venta-lista/notas-de-venta-lista';
 import { DescuentoInfo } from './catalogos/descuentos_ingresos/descuento_info/descuento_info';
+import { CardModule } from 'primeng/card';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -160,6 +161,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     IconFieldModule,
     InputIconModule,
     DatePickerModule,
+    CardModule,
     TranslateModule.forRoot({
         loader: {
             provide: TranslateLoader,

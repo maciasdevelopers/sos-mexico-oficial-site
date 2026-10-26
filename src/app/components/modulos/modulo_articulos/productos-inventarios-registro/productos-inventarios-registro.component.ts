@@ -38,7 +38,6 @@ import { NgForm } from '@angular/forms';
     '../../../../styles/radioButtons.css',
     '../../../../styles/paginador.css',
     '../../../../styles/landing.css',
-    '../../../../styles/div_explain.css',
     '../../../../styles/switches.css',
     '../../modulo_ssic_inventarios/inventarios.css',
   ],

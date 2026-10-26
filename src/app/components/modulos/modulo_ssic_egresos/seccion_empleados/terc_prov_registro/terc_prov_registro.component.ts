@@ -41,6 +41,7 @@ import { NgForm } from '@angular/forms';
     '../../../../../styles/colores.css',
     '../../../../../styles/switches.css',
     '../../../../../styles/telefonos.css',
+    '../../../../../styles/explain.css',
     //'../../../terceros.component.css',
     '../../egresos.css',
     './terc_prov_registro.component.css'

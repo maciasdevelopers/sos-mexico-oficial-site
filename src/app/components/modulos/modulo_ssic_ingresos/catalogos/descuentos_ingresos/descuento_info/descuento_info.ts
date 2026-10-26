@@ -35,6 +35,7 @@ import Swal from 'sweetalert2';
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
     '../../../../../../styles/explain.css',
+    '../../../../../../styles/switches.css',
     '../../../ingresos.css',
     './descuento_info.css'
   ]
@@ -510,7 +511,7 @@ export class DescuentoInfo implements OnInit{
     })
   }
 
-  vincdescservdescuento(token_descuento:any,token_servicio:any){
+  vincdescservdescuento(token_servicio:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: "¿Desea vincular este servicio con el descuento seleccionado?",
@@ -522,7 +523,7 @@ export class DescuentoInfo implements OnInit{
         cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._descServ.vincularServicioDesc(token_descuento,token_servicio).subscribe(
+        this._descServ.vincularServicioDesc(this.ingr_descuento_token,token_servicio).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -556,7 +557,7 @@ export class DescuentoInfo implements OnInit{
     })
   }
 
-  unVincdescservdescuento(token_descuento:any,tokenDescDetalle:any,token_servicio:any){
+  unVincdescservdescuento(tokenDescDetalle:any,token_servicio:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: "¿Desea desvincular este descuento con el servicio seleccionado?",
@@ -568,7 +569,7 @@ export class DescuentoInfo implements OnInit{
         cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._descServ.desvincularServicioDesc(token_descuento,tokenDescDetalle,token_servicio).subscribe(
+        this._descServ.desvincularServicioDesc(this.ingr_descuento_token,tokenDescDetalle,token_servicio).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {

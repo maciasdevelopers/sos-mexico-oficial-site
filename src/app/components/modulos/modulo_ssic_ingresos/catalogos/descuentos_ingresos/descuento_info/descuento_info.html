@@ -2,27 +2,27 @@
   <div *ngIf="enabledAccess == null || enabledAccess == '' || detalleDescfor.validateVinculo == true">
     <div class="row rowServ" id="rowDescuentoAct">
 
-      <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
+      <div class="col-12 explain explain_column">
         <!--style="font-family: 'roboto_cr' !important;font-size: smaller;"-->
-        <h6 class="title"><span class="error">* Folio registrado</span></h6>
+        <h6 class="title_campo_obligatorio">Folio registrado</h6>
         <h6 class="content">{{detalleDescfor.folio_descuento}}</h6>
       </div>
-      <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
-        <h6 class="title"><span class="error">* Alias</span></h6>
+      <div class="col-12 explain explain_column">
+        <h6 class="title_campo_obligatorio">Alias</h6>
         <h6 class="content">{{detalleDescfor.alias_descuento}}</h6>
       </div>
 
-      <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
-        <h6 class="title"><span class="error">* Concepto</span></h6>
+      <div class="col-12 explain explain_column">
+        <h6 class="title_campo_obligatorio">Concepto</h6>
         <h6 class="content">{{detalleDescfor.concepto_descuento}}</h6>
       </div>
       <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
-        <h6 class="title"><span class="error">* Aplicación</span></h6>
+        <h6 class="title_campo_obligatorio">Aplicaci&oacute;n</h6>
         <h6 class="content">{{detalleDescfor.cuo_porc}}</h6>
       </div>
 
       <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
-        <h6 class="title"><span class="error">* Monto de aplicación</span></h6>
+        <h6 class="title_campo_obligatorio">Monto de aplicaci&oacute;n</h6>
         <h6 class="content">
           @if (detalleDescfor.cuo_porc == 'cuota') {
             ${{detalleDescfor.cantidad_base}}
@@ -33,12 +33,12 @@
       </div>
 
       <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
-        <h6 class="title"><span class="error">* Tipo de descuento</span></h6>
+        <h6 class="title_campo_obligatorio">Tipo de descuento</h6>
         <h6 class="content">{{detalleDescfor.aplicacion}}</h6>
       </div>
 
       <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
-        <h6 class="title"><span class="error">* Inicia descuento</span></h6>
+        <h6 class="title_campo_obligatorio">Inicia descuento</h6>
         <h6 class="content">
           @if (detalleDescfor.periodo_inicio != '') {
             {{detalleDescfor.periodo_inicio}}
@@ -48,7 +48,7 @@
         </h6>
       </div>
       <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
-        <h6 class="title"><span class="error">* Termina descuento</span></h6>
+        <h6 class="title_campo_obligatorio">Termina descuento</h6>
         <h6 class="content">
           @if (detalleDescfor.periodo_fin != '') {
             {{detalleDescfor.periodo_fin}}
@@ -202,524 +202,285 @@
 
     </div>
   </div>
-</div>
-<div class="col-12">
-  <div class="card">
-    <div class="card-header">
-      <h6>productos/mercancias</h6>
-    </div>
-    <div class="card-content white-text" *ngIf="enabledAccess == null || enabledAccess == '' || validateVinculo == true">
-      <ul class="collapsable" id="ulDescProm">
-        <li class="licollapsible">
-          <div class="collapsable-header"><div class="chip">Catalogo</div></div>
-          <div class="collapsable-body">
-            <div class="busqueda">
-              <div class="input-field">
-                <input class="validate" type="text" id="inputBuscaListaSD" disabled>
-                <label  for="first_name" id="infoListaServDesc">Busqueda...</label>
-              </div>
+  <p-tabs value="0">
+    <p-tablist>
+      <p-tab value="0">Productos / Mercanc&iacute;as</p-tab>
+      <p-tab value="1">Servicios</p-tab>
+    </p-tablist>
+    <p-tabpanels>
+      <p-tabpanel value="0">
+        <div class="col-12 explain"><h6 class="title">Cat&aacute;logo general</h6></div>
+        <p-table #PrdCatGralDesc [value]="prodDetalleDesc" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text" (input)="PrdCatGralDesc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
             </div>
-            <table id="theadListaServiciosVDescuentos" class="centered responsive-table tabThead">
-              <thead id="theadListaServiciosVDescuentos" class="theadLista">
-                <tr>
-                  <th class="ultimo"></th>
-                  <th>producto</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody *ngIf="prodDetalleDesc.length > 0">
-                <tr *ngFor="let serfdesc of prodDetalleDesc; index as i">
-                  <td class="img"><img style="margin-right: 5px;" src="{{serfdesc.imagen}}" alt="Contact Person"></td>
-                  <td>{{serfdesc.clasificacion+" "+serfdesc.producto}}</td>
-                  <td *ngIf="serfdesc.vincDescProd == true">vinculado</td>
-                  <td *ngIf="serfdesc.vincDescProd == false">no vinculado</td>
-                </tr>
-              </tbody>
-              <tbody *ngIf="prodDetalleDesc.length == 0">
-                <tr>
-                  <td colspan="3">{{'no_rows' | translate}}</td>
-                </tr>
-              </tbody>
-            </table>
-            <!--<paginado-controles class="paginador"
-              id="pageservDetalleDesc"
-              (pageChange)="pageservDetalleDesc = $event"
-              previousLabel="{{'prev' | translate}}"
-              nextLabel="{{'next' | translate}}">
-            </paginado-controles>-->
-          </div>
-        </li>
-        <li class="licollapsible">
-          <div class="collapsable-header"><div class="chip">vinculados</div></div>
-          <div class="collapsable-body">
-            <div class="busqueda">
-              <div class="input-field">
-                <input class="validate" type="text" id="inputBuscaListaSD" disabled>
-                <label  for="first_name" id="infoListaServDesc">Busqueda...</label>
-              </div>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th class="ultimo"></th>
+              <th pSortableColumn="producto">Producto&nbsp;<p-sortIcon field="producto" /></th>
+              <th pSortableColumn="vincDescProd"><p-sortIcon field="vincDescProd" /></th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-serfdesc>
+            <tr>
+              <td class="img"><img style="margin-right: 5px;" src="{{serfdesc.imagen}}" alt="Contact Person"></td>
+              <td>{{serfdesc.clasificacion+" "+serfdesc.producto}}</td>
+              <td [ngClass]="!serfdesc.vincDescProd ? 'ultimo' : ''">
+                @if (serfdesc.vincDescProd) {
+                  vinculado
+                } @else {
+                  <!--no vinculado-->
+                  <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                    <label class="form-check-label" for="flexSwitchCheckReverse">vincular/desvincular producto</label>
+                    <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" (click)="vincdescproddescuento($event.target,serfdesc.c_token);">
+                  </div>
+                }
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="3" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+        
+        <p-divider/>
+        <div class="col-12 explain"><h6 class="title">Productos vinculados</h6></div>    
+        <p-table #prdDescVinc [value]="prodDetalleVinculados" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text" (input)="prdDescVinc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
             </div>
-            <table id="theadListaServiciosVDescuentos" class="centered responsive-table tabThead">
-              <thead id="theadListaServiciosVDescuentos" class="theadLista">
-                <tr>
-                  <th class="ultimo"></th>
-                  <th>producto</th>
-                </tr>
-              </thead>
-              <tbody *ngIf="prodDetalleVinculados.length > 0">
-                <tr *ngFor="let serfdesc of prodDetalleVinculados; index as i">
-                  <td class="img"><img style="margin-right: 5px;" src="{{serfdesc.imagen}}" alt="Contact Person"></td>
-                  <td>{{serfdesc.clasificacion+" "+serfdesc.producto}}</td>
-                </tr>
-              </tbody>
-              <tbody *ngIf="prodDetalleVinculados.length == 0">
-                <tr>
-                  <td colspan="2">{{'no_rows' | translate}}</td>
-                </tr>
-              </tbody>
-            </table>
-            <!--<paginado-controles class="paginador"
-              id="pageservDetalleVinculados"
-              (pageChange)="pageservDetalleVinculados = $event"
-              previousLabel="{{'prev' | translate}}"
-              nextLabel="{{'next' | translate}}">
-            </paginado-controles>-->
-          </div>
-        </li>
-        <li class="licollapsible">
-          <div class="collapsable-header"><div class="chip">productos desvinculados recientemente</div></div>
-          <div class="collapsable-body">
-            <div class="busqueda">
-              <div class="input-field">
-                <input class="validate" type="text" id="inputBuscaListaSD" disabled>
-                <label  for="first_name" id="infoListaServDesc">Busqueda...</label>
-              </div>
-            </div>
-            <table id="theadListaServiciosVDescuentos" class="centered responsive-table tabThead">
-              <thead id="theadListaServiciosVDescuentos" class="theadLista">
-                <tr>
-                  <th class="ultimo"></th>
-                  <th>producto</th>
-                </tr>
-              </thead>
-              <tbody *ngIf="prodDetalleDeleted.length > 0">
-                <tr *ngFor="let serfdesc of prodDetalleDeleted; index as i">
-                  <td class="img"><img style="margin-right: 5px;" src="{{serfdesc.imagen}}" alt="Contact Person"></td>
-                  <td>{{serfdesc.clasificacion+" "+serfdesc.producto}}</td>
-                </tr>
-              </tbody>
-              <tbody *ngIf="prodDetalleDeleted.length == 0">
-                <tr><td colspan="2">{{'no_rows' | translate}}</td></tr>
-              </tbody>
-            </table>
-            <!--<paginado-controles class="paginador"
-              id="pageservDetalleVinculados"
-              (pageChange)="pageservDetalleVinculados = $event"
-              previousLabel="{{'prev' | translate}}"
-              nextLabel="{{'next' | translate}}">
-            </paginado-controles>-->
-          </div>
-        </li>
-      </ul>
-    </div>
-    <div class="card-content white-text" *ngIf="enabledAccess != null && enabledAccess != '' && validateVinculo == false">
-      <ul class="collapsable" id="ulDescProm">
-        <li class="licollapsible">
-          <div class="collapsable-header"><div class="chip">Catalogo</div></div>
-          <div class="collapsable-body">
-            <div class="busqueda">
-              <div class="input-field">
-                <input class="validate" type="text" id="inputBuscaListaSD" disabled>
-                <label  for="first_name" id="infoListaServDesc">Busqueda...</label>
-              </div>
-            </div>
-            <table id="theadListaServiciosVDescuentos" class="centered responsive-table tabThead">
-              <thead id="theadListaServiciosVDescuentos" class="theadLista">
-                <tr>
-                  <th class="ultimo"></th>
-                  <th>producto</th>
-                  <th class="ultimo"></th>
-                </tr>
-              </thead>
-              <tbody *ngIf="prodDetalleDesc.length > 0">
-                <tr *ngFor="let serfdesc of prodDetalleDesc; index as i">
-                  <td class="img"><img style="margin-right: 5px;" src="{{serfdesc.imagen}}" alt="Contact Person"></td>
-                  <td>{{serfdesc.clasificacion+" "+serfdesc.producto}}</td>
-                  <td *ngIf="serfdesc.vincDescProd == true">---</td>
-                  <td *ngIf="serfdesc.vincDescProd == false">
-                    <div class="switch">
-                      <label>
-                        <input class="selectSwitchProdDesc" name="selectImpServ" type="checkbox"
-                           (click)="vincdescproddescuento($event.target,serfdesc.c_token);" style="width: auto;">
-                        <span class="lever tooltipped" data-position="left" data-tooltip="vincular/desvincular producto"></span>
-                      </label>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-              <tbody *ngIf="prodDetalleDesc.length == 0">
-                <tr>
-                  <td colspan="3">{{'no_rows' | translate}}</td>
-                </tr>
-              </tbody>
-            </table>
-            <!--<paginado-controles class="paginador"
-              id="pageservDetalleDesc"
-              (pageChange)="pageservDetalleDesc = $event"
-              previousLabel="{{'prev' | translate}}"
-              nextLabel="{{'next' | translate}}">
-            </paginado-controles>-->
-          </div>
-        </li>
-        <li class="licollapsible">
-          <div class="collapsable-header"><div class="chip">vinculados</div></div>
-          <div class="collapsable-body">
-            <div class="busqueda">
-              <div class="input-field">
-                <input class="validate" type="text" id="inputBuscaListaSD" disabled>
-                <label  for="first_name" id="infoListaServDesc">Busqueda...</label>
-              </div>
-            </div>
-            <table id="theadListaServiciosVDescuentos" class="centered responsive-table tabThead">
-              <thead id="theadListaServiciosVDescuentos" class="theadLista">
-                <tr>
-                  <th class="ultimo"></th>
-                  <th>producto</th>
-                  <th class="ultimo"></th>
-                </tr>
-              </thead>
-              <tbody *ngIf="prodDetalleVinculados.length > 0">
-                <tr *ngFor="let serfdesc of prodDetalleVinculados; index as i">
-                  <td class="img"><img style="margin-right: 5px;" src="{{serfdesc.imagen}}" alt="Contact Person"></td>
-                  <td>{{serfdesc.clasificacion+" "+serfdesc.producto}}</td>
-                  <td>
-                    <div class="switch">
-                      <label>
-                        <input class="selectSwitchProdDesc" name="selectImpServ" type="checkbox" checked
-                           (click)="unVincdescproddescuento($event.target,serfdesc.tokenDescDetalle,serfdesc.c_token);" style="width: auto;">
-                        <span class="lever tooltipped" data-position="left" data-tooltip="vincular/desvincular producto"></span>
-                      </label>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-              <tbody *ngIf="prodDetalleVinculados.length == 0">
-                <tr>
-                  <td colspan="3">{{'no_rows' | translate}}</td>
-                </tr>
-              </tbody>
-            </table>
-            <!--<paginado-controles class="paginador"
-              id="pageservDetalleVinculados"
-              (pageChange)="pageservDetalleVinculados = $event"
-              previousLabel="{{'prev' | translate}}"
-              nextLabel="{{'next' | translate}}">
-            </paginado-controles>-->
-          </div>
-        </li>
-        <li class="licollapsible">
-          <div class="collapsable-header"><div class="chip">productos desvinculados recientemente</div></div>
-          <div class="collapsable-body">
-            <div class="busqueda">
-              <div class="input-field">
-                <input class="validate" type="text" id="inputBuscaListaSD" disabled>
-                <label  for="first_name" id="infoListaServDesc">Busqueda...</label>
-              </div>
-            </div>
-            <table id="theadListaServiciosVDescuentos" class="centered responsive-table tabThead">
-              <thead id="theadListaServiciosVDescuentos" class="theadLista">
-                <tr>
-                  <th class="ultimo"></th>
-                  <th>producto</th>
-                  <th class="ultimo"></th>
-                </tr>
-              </thead>
-              <tbody *ngIf="prodDetalleDeleted.length > 0">
-                <tr *ngFor="let serfdesc of prodDetalleDeleted; index as i">
-                  <td class="img"><img style="margin-right: 5px;" src="{{serfdesc.imagen}}" alt="Contact Person"></td>
-                  <td>{{serfdesc.clasificacion+" "+serfdesc.producto}}</td>
-                  <td>
-                    <div class="switch">
-                      <label>
-                        <input class="selectSwitchProdDesc" name="selectImpServ" type="checkbox" (click)="vincdescproddescuento($event.target,serfdesc.c_token);" style="width: auto;">
-                        <span class="lever tooltipped" data-position="left" data-tooltip="vincular/desvincular producto"></span>
-                      </label>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-              <tbody *ngIf="prodDetalleDeleted.length == 0">
-                <tr><td colspan="3">{{'no_rows' | translate}}</td></tr>
-              </tbody>
-            </table>
-            <!--<paginado-controles class="paginador"
-              id="pageservDetalleVinculados"
-              (pageChange)="pageservDetalleVinculados = $event"
-              previousLabel="{{'prev' | translate}}"
-              nextLabel="{{'next' | translate}}">
-            </paginado-controles>-->
-          </div>
-        </li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<div class="col-12">
-  <div class="card">
-    <div class="card-header">
-      <h6>servicios</h6>
-    </div>
-    <div class="card-content white-text" *ngIf="enabledAccess == null || enabledAccess == '' || validateVinculo == true">
-      <ul class="collapsable" id="ulDescProm">
-        <li class="licollapsible">
-          <div class="collapsable-header"><div class="chip">Catalogo</div></div>
-          <div class="collapsable-body">
-            <div class="busqueda">
-              <div class="input-field">
-                <input class="validate" type="text" id="inputBuscaListaSD" disabled>
-                <label  for="first_name" id="infoListaServDesc">Busqueda...</label>
-              </div>
-            </div>
-            <table id="theadListaServiciosVDescuentos" class="centered responsive-table tabThead">
-              <thead id="theadListaServiciosVDescuentos" class="theadLista">
-                <tr>
-                  <th class="ultimo"></th>
-                  <th>Servicio</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody *ngIf="servDetalleDesc.length > 0">
-                <tr *ngFor="let serfdesc of servDetalleDesc; index as i">
-                  <!--<td class="noneView">{{serfdesc.c_token}}</td>-->
-                  <td class="img"><img style="margin-right: 5px;" src="{{serfdesc.imagen}}" alt="Contact Person"></td>
-                  <td>{{serfdesc.clasificacion+" "+serfdesc.servicio}}</td>
-                  <td *ngIf="serfdesc.vincDescServ == true">vinculado</td>
-                  <td *ngIf="serfdesc.vincDescServ == false">no vinculado</td>
-                </tr>
-              </tbody>
-              <tbody *ngIf="servDetalleDesc.length == 0">
-                <tr>
-                  <td colspan="3">{{'no_rows' | translate}}</td>
-                </tr>
-              </tbody>
-            </table>
-            <!--<paginado-controles class="paginador"
-              id="pageprodDetalleDesc"
-              (pageChange)="pageprodDetalleDesc = $event"
-              previousLabel="{{'prev' | translate}}"
-              nextLabel="{{'next' | translate}}">
-            </paginado-controles>-->
-          </div>
-        </li>
-        <li class="licollapsible">
-          <div class="collapsable-header"><div class="chip">vinculados</div></div>
-          <div class="collapsable-body">
-            <div class="busqueda">
-              <div class="input-field">
-                <input class="validate" type="text" id="inputBuscaListaSD" disabled>
-                <label  for="first_name" id="infoListaServDesc">Busqueda...</label>
-              </div>
-            </div>
-            <table class="centered responsive-table tabThead">
-              <thead class="theadLista">
-                <tr>
-                  <th class="ultimo"></th>
-                  <th>Servicio</th>
-                </tr>
-              </thead>
-              <tbody *ngIf="servDetalleVinculados.length > 0">
-                <tr *ngFor="let serfdesc of servDetalleVinculados; index as i">
-                  <td class="img"><img style="margin-right: 5px;" src="{{serfdesc.imagen}}" alt="Contact Person"></td>
-                  <td>{{serfdesc.clasificacion+" "+serfdesc.servicio}}</td>
-                </tr>
-              </tbody>
-              <tbody *ngIf="servDetalleVinculados.length == 0">
-                <tr>
-                  <td colspan="2">{{'no_rows' | translate}}</td>
-                </tr>
-              </tbody>
-            </table>
-            <!--<paginado-controles class="paginador"
-              id="pageprodDetalleVinculados"
-              (pageChange)="pageprodDetalleVinculados = $event"
-              previousLabel="{{'prev' | translate}}"
-              nextLabel="{{'next' | translate}}">
-            </paginado-controles>-->
-          </div>
-        </li>
-        <li class="licollapsible">
-          <div class="collapsable-header"><div class="chip">servicios desvinculados recientemente</div></div>
-          <div class="collapsable-body">
-            <div class="busqueda">
-                <div class="input-field">
-                    <input class="validate" type="text" id="inputBuscaListaSD" disabled>
-                    <label  for="first_name" id="infoListaServDesc">Busqueda...</label>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th class="ultimo"></th>
+              <th pSortableColumn="producto">Producto&nbsp;<p-sortIcon field="producto" /></th>
+              <th class="ultimo"></th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-prdVinc>
+            <tr>
+              <td class="img"><img style="margin-right: 5px;" src="{{prdVinc.imagen}}" alt="Contact Person"></td>
+              <td>{{prdVinc.clasificacion+" "+prdVinc.producto}}</td>          
+              <td>
+                <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                  <label class="form-check-label" for="flexSwitchCheckReverse">desvincular producto</label>
+                  <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" checked (click)="unVincdescproddescuento($event.target,prdVinc.tokenDescDetalle,prdVinc.c_token);">
                 </div>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="3" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+        
+        <p-divider/>
+        <div class="col-12 explain"><h6 class="title">Productos desvinculados recientemente</h6></div> 
+        <p-table #prdDescUnVinc [value]="prodDetalleDeleted" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text" (input)="prdDescUnVinc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
             </div>
-            <table id="theadListaServiciosVDescuentos" class="centered responsive-table tabThead">
-              <thead id="theadListaServiciosVDescuentos" class="theadLista">
-                <tr>
-                  <th class="ultimo"></th>
-                  <th>Servicio</th>
-                </tr>
-              </thead>
-              <tbody *ngIf="servDetalleDeleted.length > 0">
-                <tr *ngFor="let serfdesc of servDetalleDeleted; index as i">
-                  <td class="img"><img style="margin-right: 5px;" src="{{serfdesc.imagen}}" alt="Contact Person"></td>
-                  <td>{{serfdesc.clasificacion+" "+serfdesc.servicio}}</td>
-                </tr>
-              </tbody>
-              <tbody *ngIf="servDetalleDeleted.length == 0"><tr><td colspan="2">{{'no_rows' | translate}}</td></tr></tbody>
-            </table>
-            <!--<paginado-controles class="paginador"
-              id="pageprodDetalleDeleted"
-              (pageChange)="pageprodDetalleDeleted = $event"
-              previousLabel="{{'prev' | translate}}"
-              nextLabel="{{'next' | translate}}">
-            </paginado-controles>-->
-          </div>
-        </li>
-      </ul>
-    </div>
-    <div class="card-content white-text" *ngIf="enabledAccess != null && enabledAccess != '' && validateVinculo == false">
-      <ul class="collapsable" id="ulDescProm">
-        <li class="licollapsible">
-          <div class="collapsable-header"><div class="chip">Catalogo</div></div>
-          <div class="collapsable-body">
-            <div class="busqueda">
-              <div class="input-field">
-                <input class="validate" type="text" id="inputBuscaListaSD" disabled>
-                <label  for="first_name" id="infoListaServDesc">Busqueda...</label>
-              </div>
-            </div>
-            <table id="theadListaServiciosVDescuentos" class="centered responsive-table tabThead">
-              <thead id="theadListaServiciosVDescuentos" class="theadLista">
-                <tr>
-                  <th class="ultimo"></th>
-                  <th>Servicio</th>
-                  <th class="ultimo"></th>
-                </tr>
-              </thead>
-              <tbody *ngIf="servDetalleDesc.length > 0">
-                <tr *ngFor="let serfdesc of servDetalleDesc; index as i">
-                  <!--<td class="noneView">{{serfdesc.c_token}}</td>-->
-                  <td class="img"><img style="margin-right: 5px;" src="{{serfdesc.imagen}}" alt="Contact Person"></td>
-                  <td>{{serfdesc.clasificacion+" "+serfdesc.servicio}}</td>
-                  <td *ngIf="serfdesc.vincDescServ == true" class="ultimo">---</td>
-                  <td *ngIf="serfdesc.vincDescServ == false" class="ultimo">
-                    <div class="switch">
-                      <label>
-                        <input class="selectSwitchProdDesc" name="selectImpServ" type="checkbox"
-                           (click)="vincdescservdescuento($event.target,serfdesc.c_token);" style="width: auto;">
-                        <span class="lever tooltipped" data-position="left" data-tooltip="vincular servicio"></span>
-                      </label>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-              <tbody *ngIf="servDetalleDesc.length == 0">
-                <tr>
-                  <td colspan="3">{{'no_rows' | translate}}</td>
-                </tr>
-              </tbody>
-            </table>
-            <!--<paginado-controles class="paginador"
-              id="pageprodDetalleDesc"
-              (pageChange)="pageprodDetalleDesc = $event"
-              previousLabel="{{'prev' | translate}}"
-              nextLabel="{{'next' | translate}}">
-            </paginado-controles>-->
-          </div>
-        </li>
-        <li class="licollapsible">
-          <div class="collapsable-header"><div class="chip">vinculados</div></div>
-          <div class="collapsable-body">
-            <div class="busqueda">
-              <div class="input-field">
-                <input class="validate" type="text" id="inputBuscaListaSD" disabled>
-                <label  for="first_name" id="infoListaServDesc">Busqueda...</label>
-              </div>
-            </div>
-            <table class="centered responsive-table tabThead">
-              <thead class="theadLista">
-                <tr>
-                  <th class="ultimo"></th>
-                  <th>Servicio</th>
-                  <th class="ultimo"></th>
-                </tr>
-              </thead>
-              <tbody *ngIf="servDetalleVinculados.length > 0">
-                <tr *ngFor="let serfdesc of servDetalleVinculados; index as i">
-                  <td class="img"><img style="margin-right: 5px;" src="{{serfdesc.imagen}}" alt="Contact Person"></td>
-                  <td>{{serfdesc.clasificacion+" "+serfdesc.servicio}}</td>
-                  <td>
-                    <div class="switch">
-                      <label>
-                        <input class="selectSwitchProdDesc" name="selectImpServ" type="checkbox" checked
-                          (click)="unVincdescservdescuento($event.target,serfdesc.tokenDescDetalle,serfdesc.c_token);" style="width: auto;">
-                        <span class="lever tooltipped" data-position="left" data-tooltip="desvincular servicio"></span>
-                      </label>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-              <tbody *ngIf="servDetalleVinculados.length == 0">
-                <tr>
-                  <td colspan="3">{{'no_rows' | translate}}</td>
-                </tr>
-              </tbody>
-            </table>
-            <!--<paginado-controles class="paginador"
-              id="pageprodDetalleVinculados"
-              (pageChange)="pageprodDetalleVinculados = $event"
-              previousLabel="{{'prev' | translate}}"
-              nextLabel="{{'next' | translate}}">
-            </paginado-controles>-->
-          </div>
-        </li>
-        <li class="licollapsible">
-          <div class="collapsable-header"><div class="chip">servicios desvinculados recientemente</div></div>
-          <div class="collapsable-body">
-            <div class="busqueda">
-                <div class="input-field">
-                    <input class="validate" type="text" id="inputBuscaListaSD" disabled>
-                    <label  for="first_name" id="infoListaServDesc">Busqueda...</label>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th class="ultimo"></th>
+              <th pSortableColumn="producto">Producto&nbsp;<p-sortIcon field="producto" /></th>
+              <th class="ultimo"></th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-prdUnVinc>
+            <tr>
+              <td class="img"><img style="margin-right: 5px;" src="{{prdUnVinc.imagen}}" alt="Contact Person"></td>
+              <td>{{prdUnVinc.clasificacion+" "+prdUnVinc.producto}}</td>
+              <td>
+                <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                  <label class="form-check-label" for="flexSwitchCheckReverse">vincular producto</label>
+                  <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" (click)="vincdescproddescuento($event.target,prdUnVinc.c_token);">
                 </div>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="14" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </p-tabpanel>
+      <p-tabpanel value="1">
+        <div class="col-12 explain"><h6 class="title">Cat&aacute;logo general</h6></div>
+        <p-table #servGralCatDesc [value]="servDetalleDesc" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text" (input)="servGralCatDesc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
             </div>
-            <table id="theadListaServiciosVDescuentos" class="centered responsive-table tabThead">
-              <thead id="theadListaServiciosVDescuentos" class="theadLista">
-                <tr>
-                  <th class="ultimo"></th>
-                  <th>Servicio</th>
-                  <th class="ultimo"></th>
-                </tr>
-              </thead>
-              <tbody *ngIf="servDetalleDeleted.length > 0">
-                <tr *ngFor="let serfdesc of servDetalleDeleted; index as i">
-                  <td class="img"><img style="margin-right: 5px;" src="{{serfdesc.imagen}}" alt="Contact Person"></td>
-                  <td>{{serfdesc.clasificacion+" "+serfdesc.servicio}}</td>
-                  <td *ngIf="serfdesc.vincDescServ == true" class="ultimo">---</td>
-                  <td *ngIf="serfdesc.vincDescServ == false" class="ultimo">
-                    <div class="switch">
-                      <label>
-                        <input class="selectSwitchProdDesc" name="selectImpServ" type="checkbox" (click)="vincdescservdescuento($event.target,serfdesc.c_token);" style="width: auto;">
-                        <span class="lever tooltipped" data-position="left" data-tooltip="vincular/desvincular producto"></span>
-                      </label>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-              <tbody *ngIf="servDetalleDeleted.length == 0"><tr><td colspan="3">{{'no_rows' | translate}}</td></tr></tbody>
-            </table>
-            <!--<paginado-controles class="paginador"
-              id="pageprodDetalleDeleted"
-              (pageChange)="pageprodDetalleDeleted = $event"
-              previousLabel="{{'prev' | translate}}"
-              nextLabel="{{'next' | translate}}">
-            </paginado-controles>-->
-          </div>
-        </li>
-      </ul>
-    </div>
-  </div>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th class="ultimo"></th>
+              <th pSortableColumn="servicio">Servicio&nbsp;<p-sortIcon field="servicio" /></th>
+              <th pSortableColumn="vincDescServ"><p-sortIcon field="vincDescServ" /></th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-servDesc>
+            <tr>
+              <td class="img"><img style="margin-right: 5px;" src="{{servDesc.imagen}}" alt="Contact Person"></td>
+              <td>{{servDesc.clasificacion+" "+servDesc.servicio}}</td>
+              <td style="width: 200px;">
+                @if (servDesc.vincDescServ) {
+                  vinculado
+                } @else {
+                  <!--no vinculado -->
+                  <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                    <label class="form-check-label" for="flexSwitchCheckReverse">vincular servicio</label>
+                    <input class="form-check-input selectSwitchProdDesc" name="selectImpServ" type="checkbox" (click)="vincdescservdescuento(servDesc.token_cat_servicios);">
+                  </div>
+                }
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="3" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+        
+        <p-divider/>
+        <div class="col-12 explain"><h6 class="title">Servicios vinculados</h6></div>
+        <p-table #conceptCFDIList [value]="servDetalleVinculados" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text" (input)="conceptCFDIList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
+            </div>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th class="ultimo"></th>
+              <th pSortableColumn="servicio">Servicio&nbsp;<p-sortIcon field="servicio" /></th>
+              <th pSortableColumn="vincDescServ"><p-sortIcon field="vincDescServ" /></th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-vincServ>
+            <tr>
+              <td class="img"><img style="margin-right: 5px;" src="{{vincServ.imagen}}" alt="Contact Person"></td>
+              <td>{{vincServ.clasificacion+" "+vincServ.servicio}}</td>
+              <td style="width: 200px;">
+                <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                  <label class="form-check-label" for="flexSwitchCheckReverse">desvincular servicio</label>
+                  <input class="form-check-input selectSwitchProdDesc" name="selectImpServ" type="checkbox" (click)="unVincdescservdescuento(vincServ.tokenDescDetalle,vincServ.token_cat_servicios);">
+                </div>
+                <!--@if (vincServ.vincDescServ) {
+                  vinculado
+                } @else {
+                  no vinculado 
+                }
+                -->
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="3" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+        
+        <p-divider/>
+        <div class="col-12 explain"><h6 class="title">Servicios desvinculados recientemente</h6></div>
+        <p-table #conceptCFDIList [value]="servDetalleDeleted" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+          <ng-template #caption>
+            <div class="flex">
+              <p-iconfield iconPosition="left" class="ml-auto">
+                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                <input pInputText type="text" (input)="conceptCFDIList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+              </p-iconfield>
+            </div>
+          </ng-template>
+          <ng-template #header>
+            <tr>
+              <th class="ultimo"></th>
+              <th pSortableColumn="servicio">Servicio&nbsp;<p-sortIcon field="servicio" /></th>
+              <th pSortableColumn="vincDescServ"><p-sortIcon field="vincDescServ" /></th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-srvUnVincDesc>
+            <tr>
+              <td class="img"><img style="margin-right: 5px;" src="{{srvUnVincDesc.imagen}}" alt="Contact Person"></td>
+              <td>{{srvUnVincDesc.clasificacion+" "+srvUnVincDesc.servicio}}</td>
+              <td style="width: 200px;">
+                @if (srvUnVincDesc.vincDescServ) {
+                  vinculado
+                } @else {
+                  <!--no vinculado -->
+                  <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                    <label class="form-check-label" for="flexSwitchCheckReverse">vincular servicio</label>
+                    <input class="form-check-input selectSwitchProdDesc" name="selectImpServ" type="checkbox" (click)="vincdescservdescuento(srvUnVincDesc.token_cat_servicios);">
+                  </div>
+                }
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="3" class="text-center py-4">
+                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                  {{'no_rows' | translate}}
+                </p>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </p-tabpanel>
+    </p-tabpanels>
+  </p-tabs>
 </div>

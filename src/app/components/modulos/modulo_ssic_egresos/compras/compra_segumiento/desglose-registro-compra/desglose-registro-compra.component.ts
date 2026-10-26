@@ -36,7 +36,6 @@ import { ProveedoresService } from '../../../../../../servicios/proveedores.serv
     '../../../../../../styles/paginador.css',
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
-    '../../../../../../styles/div_explain.css',
     '../../../../../../styles/explain.css',
     '../../../../../../styles/switches.css',
     '../../../../../../styles/totales.css',

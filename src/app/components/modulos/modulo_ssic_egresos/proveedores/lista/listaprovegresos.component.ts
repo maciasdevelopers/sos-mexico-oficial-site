@@ -48,6 +48,7 @@ import { Subject, takeUntil } from 'rxjs';
     '../../../../../styles/navegador.css',
     '../../../../../styles/switches.css',
     '../../../../../styles/ubicaciones.css',
+    '../../../../../styles/explain.css',
     '../../egresos.css',
     './listaprovegresos.component.css'
   ]

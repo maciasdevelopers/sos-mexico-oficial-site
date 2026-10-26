@@ -9,7 +9,6 @@ import { SessionContextService } from '../../../../../../servicios/session-conte
   standalone: false,
   templateUrl: './user-permisos-modules.html',
   styleUrls: [
-    '../../../../../../styles/explain.css',
     '../../../../../../styles/input_group.css',
     '../../../../../../styles/file_input.css',
     '../../../../../../styles/loading.css',

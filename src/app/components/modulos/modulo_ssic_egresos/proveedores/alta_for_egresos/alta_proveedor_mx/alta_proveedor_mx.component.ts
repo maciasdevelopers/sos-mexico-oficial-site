@@ -54,6 +54,7 @@ import { ConfirmationService, MessageService } from 'primeng/api';
     '../../../../../../styles/colores.css',
     '../../../../../../styles/switches.css',
     '../../../../../../styles/telefonos.css',
+    '../../../../../../styles/explain.css',
     '../../../egresos.css',
     './alta_proveedor_mx.component.css'
   ],

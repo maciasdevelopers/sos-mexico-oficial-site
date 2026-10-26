@@ -8,7 +8,6 @@ import { UserFinanzasService } from '../../../../../../servicios/soporte/usuario
   standalone: false,
   templateUrl: './user-permisos-finanzas.html',
   styleUrls: [
-    '../../../../../../styles/explain.css',
     '../../../../../../styles/input_group.css',
     '../../../../../../styles/file_input.css',
     '../../../../../../styles/loading.css',

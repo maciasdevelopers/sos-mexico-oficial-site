@@ -38,7 +38,7 @@ import { LogisticaService } from '../../../../servicios/ssic/logistica-service';
     '../../../../styles/paginador.css',
     '../../../../styles/landing.css',
     '../../../../styles/colores.css',
-    '../../../../styles/div_explain.css',
+    '../../../../styles/explain.css',
     '../../../../styles/switches.css',
     '../../../../styles/navegador.css',
     '../egresos.css',

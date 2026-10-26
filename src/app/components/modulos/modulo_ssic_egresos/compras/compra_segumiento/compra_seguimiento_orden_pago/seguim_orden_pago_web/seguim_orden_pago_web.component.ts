@@ -32,7 +32,7 @@ import { ActivatedRoute } from '@angular/router';
     '../../../../../../../styles/paginador.css',
     '../../../../../../../styles/landing.css',
     '../../../../../../../styles/colores.css',
-    '../../../../../../../styles/div_explain.css',
+    '../../../../../../../styles/explain.css',
     '../../../../../../../styles/switches.css',
     '../../../../egresos.css',
     './seguim_orden_pago_web.component.css'

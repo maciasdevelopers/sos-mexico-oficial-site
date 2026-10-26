@@ -614,10 +614,10 @@
               <div class="col-12 row">
                 @for (last of dataCFDIComplemento; track $index) {
                   @if (last.title == 'SelloCFD' || last.title == 'SelloSAT') {
-                  <div class="explain explain_column">
-                    <h6 class="title">{{last.title}}</h6>
-                    <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{last.content}}</h6>
-                  </div>
+                    <div class="explain explain_column">
+                      <h6 class="title">{{last.title}}</h6>
+                      <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{last.content}}</h6>
+                    </div>
                   } @else {
                     <div class="col-12 explain">
                       <h6 class="title">{{last.title}}</h6>
