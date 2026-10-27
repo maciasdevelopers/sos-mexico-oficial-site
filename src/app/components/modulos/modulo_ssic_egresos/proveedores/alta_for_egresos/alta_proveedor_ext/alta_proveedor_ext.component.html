@@ -50,19 +50,19 @@
       <form method="post" class="frmAddProv" #frmAddProv="ngForm" [formGroup]="phoneForm" name="frmAddProv" enctype="multipart/form-data" (ngSubmit)="validateToRegistro && solicitaRegistroProveedor(frmAddProv);">
         <div class="data-reg row">
           <div class="col-12 row" style="padding: 0;">
-            <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+            <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
               <h6 class="title">Clasificaci&oacute;n del proveedor</h6>
               <h6 class="content">{{vSubClasificacionProv == 'provFisica' ? 'Persona física' : 'Persona moral'}}</h6>
             </div>
-            <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+            <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
               <h6 class="title">Rfc</h6>
               <h6 class="content">{{provModelo.rfc != '' ? provModelo.rfc : '---'}}</h6>
             </div>
-            <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+            <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
               <h6 class="title">idTax</h6>
               <h6 class="content">{{provModelo.id_tax != '' ? provModelo.id_tax : '---'}}</h6>
             </div>
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
               <h6 class="title">Nombre completo / raz&oacute;n social del proveedor</h6>
               <h6 class="content" (click)="decideEditarDataProveedor();">{{provModelo.name_prov+" "}}
                 <i class="fa-solid" [ngClass]="!decisionEditNombre ? 'fa-pen-to-square fa-beat' : 'fa-solid fa-caret-up'"></i>
@@ -100,7 +100,7 @@
           @if (vSubClasificacionProv == 'provFisica') {
             <p-divider style="z-index: 1000 !important;"/>
             <div class="col-12 row" style="padding:0!important;">
-              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
                 <h6 class="title">¿Desea habilitar al proveedor para reembolsos?</h6>
               </div>
               <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -119,7 +119,7 @@
           }
           <p-divider style="z-index: 1000 !important;"/>
           <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
               <h6 class="title">DATOS GENERALES</h6>
             </div>
             
@@ -207,7 +207,7 @@
                 </div>
               }
               @default {
-                <div class="col-12 explain">
+                <div class="col-12 field_header">
                   <h6 class="title">Seleccione si su proveedor es persona f&iacute;sica o moral</h6>
                 </div>
               }
@@ -226,7 +226,7 @@
           <p-divider style="z-index: 1000 !important;"/>
 
           <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
               <h6 class="title">Utilizar informaci&oacute;n de contacto</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -373,7 +373,7 @@
           <p-divider style="z-index: 1000 !important;"/>
           
           <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
               <h6 class="title">¿Cuenta con documentaci&oacute;n fiscal?</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -672,7 +672,7 @@
           <p-divider style="z-index: 1000 !important;"/>
           
           <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
               <h6 class="title">¿Ofrece credito?</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -727,7 +727,7 @@
           <p-divider style="z-index: 1000 !important;"/>
           
           <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
               <h6 class="title">¿Tiene forma de pago?</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -891,7 +891,7 @@
           <p-divider style="z-index: 1000 !important;"/>
           
           <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
               <h6 class="title">¿Recibe factura antes o despues del pago?</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -903,7 +903,7 @@
           <p-divider style="z-index: 1000 !important;"/>
           
           <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
               <h6 class="title">¿Recibes el producto o servicio antes o despues del pago?</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -915,7 +915,7 @@
           <p-divider style="z-index: 1000 !important;"/>
           
           <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
               <h6 class="title">DIRECCIONES (UBICACI&Oacute;N)</h6>
             </div>
             <div class="col-12 row">

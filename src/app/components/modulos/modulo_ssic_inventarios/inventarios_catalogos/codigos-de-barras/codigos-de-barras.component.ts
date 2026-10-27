@@ -37,7 +37,7 @@ GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2
     '../../../../../styles/landing.css',
     '../../../../../styles/loading.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/navegador.css',
     '../../inventarios.css',
     './codigos-de-barras.component.css'

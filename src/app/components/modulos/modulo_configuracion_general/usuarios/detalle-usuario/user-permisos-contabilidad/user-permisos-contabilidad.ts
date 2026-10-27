@@ -31,7 +31,7 @@ import { UserContabilidadService } from '../../../../../../servicios/soporte/usu
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
     '../../../../../../styles/switches.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../tec_info.css',
     './user-permisos-contabilidad.css',
   ],

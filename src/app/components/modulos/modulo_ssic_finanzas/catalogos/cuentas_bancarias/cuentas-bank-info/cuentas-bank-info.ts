@@ -34,7 +34,7 @@ import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encryp
     '../../../../../../styles/paginador.css',
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/switches.css',
     '../../../../../../styles/navegador.css',
     '../../../finanzas.css',

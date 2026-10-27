@@ -89,39 +89,39 @@
 <p-dialog header="Informaci&oacute;n del deudor" [(visible)]="deudorDetalleVer" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (deuInfo of deudorDetalleData; track $index) {
     <div class="col-12 row">
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Folio</h6>
         <h6 class="content">{{deuInfo.folio}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Tipo de deudor</h6>
         <h6 class="content">{{deuInfo.tipo}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Tipo de persona</h6>
         <h6 class="content">{{deuInfo.subtipo}}</h6>
       </div>
-      <div class="col-12 explain" *ngIf="deuInfo.rfc_ddr != ''">
+      <div class="col-12 field_header" *ngIf="deuInfo.rfc_ddr != ''">
         <h6 class="title">RFC con Homoclave</h6>
         <h6 class="content">{{deuInfo.rfc_ddr}}</h6>
       </div>
-      <div class="col-12 explain" *ngIf="deuInfo.tax_id_ddr != ''">
+      <div class="col-12 field_header" *ngIf="deuInfo.tax_id_ddr != ''">
         <h6 class="title">Tax ID</h6>
         <h6 class="content">{{deuInfo.tax_id_ddr}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Nombre / Raz&oacute;n social</h6>
         <h6 class="content">{{deuInfo.nombre}}</h6>
       </div>
-      <div class="col-12 explain" *ngIf="deuInfo.nombre_comercial_deudor != ''">
+      <div class="col-12 field_header" *ngIf="deuInfo.nombre_comercial_deudor != ''">
         <h6 class="title">Nombre Comercial</h6>
         <h6 class="content">{{deuInfo.nombre_comercial_deudor}}</h6>
       </div>
-      <div class="col-12 explain" *ngIf="deuInfo.cuenta_contable != ''">
+      <div class="col-12 field_header" *ngIf="deuInfo.cuenta_contable != ''">
         <h6 class="title">Cuenta contable</h6>
         <h6 class="content">{{deuInfo.cuenta_contable}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Deuda al deudor</h6>
         <h6 class="content">{{deuInfo.deu_total_saldo}}</h6>
       </div>
@@ -513,19 +513,19 @@
                     </p-table>
                   </div>
                   <div class="col-12" *ngFor="let acreInfo of acreedorDetalleForCompensacion" [ngClass]="deu_pago_forma_pago == 'por-compensacion' ? '' : 'noneView'" style="margin-top: 5px!important;">
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">acreedor</h6>
                       <h6 class="content">{{acreInfo.folio+" "+acreInfo.nombre}}</h6>
                     </div>
-                    <div class="col-12 explain" *ngIf="acreInfo.nombre_comercial != ''">
+                    <div class="col-12 field_header" *ngIf="acreInfo.nombre_comercial != ''">
                       <h6 class="title">Nombre Comercial</h6>
                       <h6 class="content">{{acreInfo.nombre_comercial}}</h6>
                     </div>
-                    <div class="col-12 explain" *ngIf="acreInfo.cuenta_contable != ''">
+                    <div class="col-12 field_header" *ngIf="acreInfo.cuenta_contable != ''">
                       <h6 class="title">Cuenta contable</h6>
                       <h6 class="content">{{acreInfo.cuenta_contable}}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">Saldo</h6>
                       <h6 class="content">{{acreInfo.acr_total_saldo}}</h6>
                     </div>
@@ -534,7 +534,7 @@
                         <label for="fechaVencimientoCompra" class="activeInput">Anticipo aplicado:</label>
                         <input class="validate datepicker" id="fechaVencimientoCompra" name="fechaVencimientoCompra" type="number" (keyup)="aplicacion_saldo_acreedor($event.target,acreInfo.token_cat_acreedores);">
                       </div>
-                      <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-8 col-xxl-8 explain" style="margin: 0;justify-content: flex-end;padding: 10px;">
+                      <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-8 col-xxl-8 field_header" style="margin: 0;justify-content: flex-end;padding: 10px;">
                         <h6 class="title">Anticipo restante:</h6>
                         <h6 class="content">{{acreInfo.acr_total_saldo_restante}}</h6>
                       </div>

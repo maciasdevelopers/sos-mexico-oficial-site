@@ -52,7 +52,7 @@ import { SessionContextService } from '../../../../../servicios/session-context'
     '../../../../../styles/listas_ps.css',
     '../../../../../styles/landing.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
   ]
 })
 export class CotizacionesProveedoresRegistrarComponent implements OnInit {

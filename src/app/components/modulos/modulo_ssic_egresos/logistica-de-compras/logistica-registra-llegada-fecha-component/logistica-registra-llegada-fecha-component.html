@@ -6,89 +6,89 @@
     <div class="fw-bold mb-1">{{vUnidad.direccion_origen+" - "+vUnidad.direccion_destino_especifica}}</div>
     <p-divider [attr.style]="'margin-top: 15px!important; margin-bottom: 5px!important;'" />
     <div class="col-12 row">
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 field_header field_header_column" style="margin: 0!important;">
         <h6 class="title">Fecha de salida</h6>
         <h6 class="content">{{vUnidad.unidad_fecha_salida}}</h6>
       </div>
   
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 field_header field_header_column" style="margin: 0!important;">
         <h6 class="title">Fecha tentativa de arribo final</h6>
         <h6 class="content">{{vUnidad.unidad_fecha_tentativa_arribo}}</h6>
       </div>
   
-      <!--<div class="col-12 explain explain_column" style="margin: 0!important;">
+      <!--<div class="col-12 field_header field_header_column" style="margin: 0!important;">
         <h6 class="title">Especificaciones globales de salida</h6>
         <h6 class="content">{{vUnidad.observaciones_salida}}</h6>
       </div>-->
   
       @if (vUnidad.fecha_real_arribo_reg != '' && vUnidad.observaciones_arribo_reg != '') {
-        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 field_header field_header_column" style="margin: 0!important;">
           <h6 class="title">Fecha real de arribo</h6>
           <h6 class="content">{{vUnidad.fecha_real_arribo_reg}}</h6>
         </div>
   
-        <div class="col-12 explain explain_column" style="margin: 0!important;">
+        <div class="col-12 field_header field_header_column" style="margin: 0!important;">
           <h6 class="title">Comentarios de arribo</h6>
           <h6 class="content">{{vUnidad.observaciones_arribo_reg}}</h6>
         </div>
       }
       <p-divider [attr.style]="'margin-top: 15px!important; margin-bottom: 5px!important;'" />
-      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 field_header field_header_column" style="margin: 0!important;">
         <h6 class="title">Medio de transporte</h6>
         <h6 class="content">{{vUnidad.tipo_transporte_extend}}</h6>
       </div>
-      <div class="col-12 col-sm-12 col-md-3 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
+      <div class="col-12 col-sm-12 col-md-3 col-lg-6 col-xl-4 col-xxl-4 field_header field_header_column" style="margin: 0!important;">
         <h6 class="title">Nombre del Operador / L&iacute;nea</h6>
         <h6 class="content">{{vUnidad.operador_nombre}}</h6>
       </div>
 
-      <div class="col-12 col-sm-12 col-md-3 col-lg-6 col-xl-4 col-xxl-4 explain explain_column" style="margin: 0!important;">
+      <div class="col-12 col-sm-12 col-md-3 col-lg-6 col-xl-4 col-xxl-4 field_header field_header_column" style="margin: 0!important;">
         <h6 class="title">Tel&eacute;fono del Operador</h6>
         <h6 class="content">{{vUnidad.operador_telefono}}</h6>
       </div>
       <p-divider [attr.style]="'margin-top: 15px!important; margin-bottom: 5px!important;'" />
       @if (vUnidad.tipo_transporte === 'terrestre') {
-        <div class="col-12 col-md-4 explain explain_column" style="margin: 0!important;">
+        <div class="col-12 col-md-4 field_header field_header_column" style="margin: 0!important;">
           <h6 class="title">Placas del Camion / Tractor</h6>
           <h6 class="content">{{vUnidad.identificador_principal}}</h6>
         </div>
-        <div class="col-12 col-md-4 explain explain_column" style="margin: 0!important;">
+        <div class="col-12 col-md-4 field_header field_header_column" style="margin: 0!important;">
           <h6 class="title">Placas del Remolque / Caja</h6>
           <h6 class="content">{{vUnidad.identificador_secundario}}</h6>
         </div>
-        <div class="col-12 col-md-4 explain explain_column" style="margin: 0!important;">
+        <div class="col-12 col-md-4 field_header field_header_column" style="margin: 0!important;">
           <h6 class="title">Permiso SCT / SICT</h6>
           <h6 class="content">{{vUnidad.permiso_autorizacion}}</h6>
         </div>
       }
 
       @if (vUnidad.tipo_transporte === 'maritimo') {
-        <div class="col-12 col-md-6 explain explain_column" style="margin: 0!important;">
+        <div class="col-12 col-md-6 field_header field_header_column" style="margin: 0!important;">
           <h6 class="title">No. Contenedor (Container No.)</h6>
           <h6 class="content">{{vUnidad.identificador_principal}}</h6>
         </div>
-        <div class="col-12 col-md-6 explain explain_column" style="margin: 0!important;">
+        <div class="col-12 col-md-6 field_header field_header_column" style="margin: 0!important;">
           <h6 class="title">Booking Number / Reserva</h6>
           <h6 class="content">{{vUnidad.identificador_secundario}}</h6>
         </div>
       }
 
       @if (vUnidad.tipo_transporte === 'aereo') {
-        <div class="col-12 col-md-6 explain explain_column" style="margin: 0!important;">
+        <div class="col-12 col-md-6 field_header field_header_column" style="margin: 0!important;">
           <h6 class="title">N&uacute;mero de Gu&iacute;a A&eacute;rea (AWB)</h6>
           <h6 class="content">{{vUnidad.identificador_principal}}</h6>
         </div>
-        <div class="col-12 col-md-6 explain explain_column" style="margin: 0!important;">
+        <div class="col-12 col-md-6 field_header field_header_column" style="margin: 0!important;">
           <h6 class="title">C&oacute;digo de Vuelo</h6>
           <h6 class="content">{{vUnidad.identificador_secundario}}</h6>
         </div>
       }
 
-      <div class="col-12 explain explain_column" style="margin: 0!important;">
+      <div class="col-12 field_header field_header_column" style="margin: 0!important;">
         <h6 class="title">📍 Direcci&oacute;n de Origen (Despacho)</h6>
         <h6 class="content">{{vUnidad.direccion_origen}}</h6>
       </div>
-      <div class="col-12 explain explain_column" style="margin: 0!important;">
+      <div class="col-12 field_header field_header_column" style="margin: 0!important;">
         <h6 class="title">📍 Direcci&oacute;n de Destino (Paradero)</h6>
         <h6 class="content">{{vUnidad.direccion_destino_especifica}}</h6>
       </div>
@@ -134,7 +134,7 @@
     </div>
     
     @if (vUnidad.unidad_fecha_real_arribo_reg == '' && vUnidad.observaciones_arribo_reg == '') {
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Registrar llegada:</h6>
       </div>
       <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">

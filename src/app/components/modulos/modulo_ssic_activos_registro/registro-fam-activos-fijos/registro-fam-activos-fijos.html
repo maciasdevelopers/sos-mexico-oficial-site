@@ -16,7 +16,7 @@
         <input id="new_actf_cat_ccontable" name="new_actf_cat_ccontable" type="text" class="validate" (keyup)="catCuentaContable($event.target);" required>
       </div>
       <p-divider/>
-      <div class="col-12 explain"><h6 class="title">Depreciaci&oacute;n contable:</h6></div>
+      <div class="col-12 field_header"><h6 class="title">Depreciaci&oacute;n contable:</h6></div>
       <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-2 col-xxl-2 input-group">
         <label for="new_actf_depcont_tipo" class="activeInput">Tipo de depreciaci&oacute;n</label>
         <p-select [options]="depreciacion_tipos" id="new_actf_depcont_tipo" name="new_actf_depcont_tipo" optionLabel="valor" [filter]="true" filterBy="valor" optionValue="clave"
@@ -55,7 +55,7 @@
       </div>
 
       <p-divider/>
-      <div class="col-12 explain"><h6 class="title">Depreciaci&oacute;n fiscal:</h6></div>
+      <div class="col-12 field_header"><h6 class="title">Depreciaci&oacute;n fiscal:</h6></div>
       <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-2 col-xxl-2 input-group">
         <label for="new_actf_depfiscal_tipo" class="activeInput">Tipo de depreciaci&oacute;n</label>
         <p-select [options]="depreciacion_tipos" id="new_actf_depfiscal_tipo" name="new_actf_depfiscal_tipo" optionLabel="valor" [filter]="true" filterBy="valor" optionValue="clave"

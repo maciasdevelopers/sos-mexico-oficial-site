@@ -16,7 +16,7 @@ import numeral from 'numeral';
     '../../../../styles/input_group.css',
     '../../../../styles/buttons.css',
     '../../../../styles/encabezados.css',
-    '../../../../styles/explain.css',
+    '../../../../styles/field_header.css',
     '../../../../styles/listas_ps.css',
     '../../../../styles/page_landing_index.css',
     './visor-de-cfdi.css'

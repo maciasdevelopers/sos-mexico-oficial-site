@@ -11,7 +11,7 @@ import { Component, OnInit, ElementRef, Renderer2, ViewChild } from '@angular/co
     '../../../styles/cards.css',
     '../../../styles/input_group.css',
     '../../../styles/switches.css',
-    '../../../styles/explain.css',
+    '../../../styles/field_header.css',
     '../../../styles/listas_ps.css',
     '../../../styles/page_landing_index.css',
     './herramientas_ayuda.component.css'

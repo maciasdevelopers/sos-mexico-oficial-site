@@ -345,11 +345,11 @@
 
 <p-dialog header="Alta para centro de trabajo" class="mini_dialog" [modal]="true" [(visible)]="ctrab_alta_ver"
   [style]="{ width: '25rem' }" [attr.style]="'width:25rem !important'">
-  <div class="col-12 explain">
+  <div class="col-12 field_header">
     <h6 class="title">Motivo de baja</h6>
     <h6 class="content">{{cTrabBajaModel.baja_motivo}}</h6>
   </div>
-  <div class="col-12 explain">
+  <div class="col-12 field_header">
     <h6 class="title">Fecha de baja</h6>
     <h6 class="content">{{cTrabBajaModel.baja_fecha_contabilizacion}}</h6>
   </div>
@@ -401,7 +401,7 @@
         (keyup)="keyupCenTrabRPatronalIMSS($event.target,ctinfo.centrotrab_uuid);">
     </div>
     <div class="col-12 row">
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Cat&aacute;logo de actividades para la clasificaci&oacute;n de las empresas en el seguro de
           riesgos de trabajo</h6>
       </div>
@@ -465,7 +465,7 @@
           </ng-template>
         </p-select>
       </div>
-      <div class="col-12 explain" style="padding-left: 10px;">
+      <div class="col-12 field_header" style="padding-left: 10px;">
         <h6 class="content">{{"División "+centTrabModel.riesgo_division+", Grupo "+centTrabModel.riesgo_grupo+",
           Fraccion "+centTrabModel.riesgo_fraccion+", Clave "+centTrabModel.riesgo_clave}}</h6>
       </div>

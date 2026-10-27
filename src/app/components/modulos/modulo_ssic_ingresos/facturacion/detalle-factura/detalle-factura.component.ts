@@ -93,7 +93,7 @@ export class DetalleFacturaComponent implements OnInit {
   public emision_fecha: string;
   public emision_monto: string;
 
-  public explain_motivo_cancelacion: string;
+  public field_header_motivo_cancelacion: string;
   public folio_fiscal_sustituto: string;
   public html_view_documento: any;
 
@@ -131,7 +131,7 @@ export class DetalleFacturaComponent implements OnInit {
     this.emision_fecha = "";
     this.emision_monto = "";
 
-    this.explain_motivo_cancelacion = "";
+    this.field_header_motivo_cancelacion = "";
     this.folio_fiscal_sustituto = "";
     this.htmlToolInfoCfdi = "";
     this.htmlToolEmiFact = "";

@@ -19,7 +19,7 @@ import { TranslateService } from '@ngx-translate/core';
     '../../../../../../styles/listas_ps.css',
     '../../../../../../styles/datatable.css',
     '../../../../../../styles/dropdown.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/tabs.css',
     '../../../../../../styles/input_group.css',
     '../../../../../../styles/file_input.css',

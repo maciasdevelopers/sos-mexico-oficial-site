@@ -37,7 +37,7 @@ import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.serv
     '../../../../../../styles/listas_ps.css',
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/switches.css',
     '../../../finanzas.css',
     '../../estado-movim-financieros/estado-movimientos-financieros.component.css',

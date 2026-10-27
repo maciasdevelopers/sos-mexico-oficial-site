@@ -329,7 +329,7 @@
 <p-dialog header="Informaci&oacute;n del deudor" [(visible)]="deudor_desglose_view" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (deuInfo of deudorDetalleData; track $index) {
     <div class="form data-reg row"><!-- noneView-->
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">{{'email' | translate}}</h6>
         <h6 class="content">{{deuInfo.email}}</h6>
       </div>
@@ -454,7 +454,7 @@
           </div>
           <p-divider />
           <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Vincular trabajador</h6>
             </div>
             <div
@@ -519,7 +519,7 @@
           </div>
           <p-divider />
           <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Vincular proveedor</h6>
             </div>
             <div
@@ -584,7 +584,7 @@
           </div>
           <p-divider />
           <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Vincular deudor</h6>
             </div>
             <div

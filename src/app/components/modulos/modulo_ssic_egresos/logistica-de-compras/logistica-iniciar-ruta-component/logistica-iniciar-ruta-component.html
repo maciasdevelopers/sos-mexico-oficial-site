@@ -319,7 +319,7 @@
                   <textarea class="validate" id="direccionDeOrigen" name="direccionDeOrigen" (keyup)="salida_direccion_origen($event.target,transporte);" minlength="5" style="max-height: 80px!important;"></textarea>
                 </div>
                 <div class="col-12 row" style="padding:0!important;">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
                     <h6 class="title">¿Es entrega final al cliente?</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -353,68 +353,68 @@
                 </div>
 
                 @if (transporte.dataCFDIComplemento_carta_porte_obj.length == 1) {
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">{{'bill_of_lading' | translate}}</h6>
                   </div>
                   @for (cporte of transporte.dataCFDIComplemento_carta_porte_obj; track $index) {
                     <!--Version-->
-                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain" style="margin: 0!important;">
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header" style="margin: 0!important;">
                       <h6 class="title">Version</h6>
                       <h6 class="content">{{ cporte.Version }}</h6>
                     </div>
                     <!--IdCCP-->
-                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain" style="margin: 0!important;">
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header" style="margin: 0!important;">
                       <h6 class="title">IdCCP</h6>
                       <h6 class="content">{{ cporte.IdCCP }}</h6>
                     </div>
                     <!--TranspInternac-->
-                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain" style="margin: 0!important;">
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header" style="margin: 0!important;">
                       <h6 class="title">TranspInternac</h6>
                       <h6 class="content">{{ cporte.TranspInternac }}</h6>
                     </div>
                     <!--RegimenAduanero-->
-                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain" style="margin: 0!important;">
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header" style="margin: 0!important;">
                       <h6 class="title">RegimenAduanero</h6>
                       <h6 class="content">{{ cporte.RegimenAduanero }}</h6>
                     </div>
                     <!--EntradaSalidaMerc-->
-                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain" style="margin: 0!important;">
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header" style="margin: 0!important;">
                       <h6 class="title">EntradaSalidaMerc</h6>
                       <h6 class="content">{{ cporte.EntradaSalidaMerc }}</h6>
                     </div>
                     <!--PaisOrigenDestino-->
-                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain" style="margin: 0!important;">
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header" style="margin: 0!important;">
                       <h6 class="title">PaisOrigenDestino</h6>
                       <h6 class="content">{{ cporte.PaisOrigenDestino }}</h6>
                     </div>
                     <!--ViaEntradaSalida-->
-                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain" style="margin: 0!important;">
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header" style="margin: 0!important;">
                       <h6 class="title">ViaEntradaSalida</h6>
                       <h6 class="content">{{ cporte.ViaEntradaSalida }}</h6>
                     </div>
                     <!--TotalDistRec-->
-                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain" style="margin: 0!important;">
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header" style="margin: 0!important;">
                       <h6 class="title">TotalDistRec</h6>
                       <h6 class="content">{{ cporte.TotalDistRec }}</h6>
                     </div>
                     <!--RegistroISTMO-->
-                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain" style="margin: 0!important;">
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header" style="margin: 0!important;">
                       <h6 class="title">RegistroISTMO</h6>
                       <h6 class="content">{{ cporte.RegistroISTMO }}</h6>
                     </div>
                     <!--UbicacionPoloOrigen-->
-                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain" style="margin: 0!important;">
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header" style="margin: 0!important;">
                       <h6 class="title">UbicacionPoloOrigen</h6>
                       <h6 class="content">{{ cporte.UbicacionPoloOrigen }}</h6>
                     </div>
                     <!--UbicacionPoloDestino-->
-                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain" style="margin: 0!important;">
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header" style="margin: 0!important;">
                       <h6 class="title">UbicacionPoloDestino</h6>
                       <h6 class="content">{{ cporte.UbicacionPoloDestino }}</h6>
                     </div>
                     
                     <p-divider/>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">{{'locations' | translate}}</h6>
                     </div>
                     <p-table #conceptUbicaciones [value]="cporte.ubicaciones" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -477,20 +477,20 @@
                       </ng-template>
                     </p-table>
                     <p-divider/>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">{{'merchandise_pl' | translate}}</h6>
                     </div>
                     @let datosMercancia = cporte.mercancias;
                     @for (merc of datosMercancia; track $index) {
-                      <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                      <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
                         <h6 class="title">{{'total_gross_weight' | translate}}</h6>
                         <h6 class="content">{{ merc.PesoBrutoTotal }}</h6>
                       </div>
-                      <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                      <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
                         <h6 class="title">{{'weight_unit' | translate}}</h6>
                         <h6 class="content">{{ merc.UnidadPeso }}</h6>
                       </div>
-                      <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                      <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
                         <h6 class="title">{{'total_merchandise_num' | translate}}</h6>
                         <h6 class="content">{{ merc.NumTotalMercancias }}</h6>
                       </div>
@@ -535,7 +535,7 @@
                       </p-table>
                     }
                     <p-divider/>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">{{'autotransport' | translate}}</h6>
                     </div>
                     <p-table #conceptAutoTr [value]="cporte.Autotransporte" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -582,25 +582,25 @@
                             <td colspan="5">
                               <div class="col-12 row">
                                 @if (transpAuto.ConfigVehicular) {
-                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                     <h6 class="title">ConfigVehicular</h6>
                                     <h6 class="content">{{ transpAuto.ConfigVehicular }}</h6>
                                   </div>
                                 }
                                 @if (transpAuto.PesoBrutoVehicular) {
-                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                     <h6 class="title">PesoBrutoVehicular</h6>
                                     <h6 class="content">{{ transpAuto.PesoBrutoVehicular }}</h6>
                                   </div>
                                 }
                                 @if (transpAuto.PlacaVM) {
-                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                     <h6 class="title">PlacaVM</h6>
                                     <h6 class="content">{{ transpAuto.PlacaVM }}</h6>
                                   </div>
                                 }
                                 @if (transpAuto.AnioModeloVM) {
-                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                     <h6 class="title">AnioModeloVM</h6>
                                     <h6 class="content">{{ transpAuto.AnioModeloVM }}</h6>
                                   </div>
@@ -614,43 +614,43 @@
                             <td colspan="5">
                               <div class="col-12 row">
                                 @if (transpAuto.AseguraRespCivil) {
-                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                     <h6 class="title">AseguraRespCivil</h6>
                                     <h6 class="content">{{ transpAuto.AseguraRespCivil }}</h6>
                                   </div>
                                 }
                                 @if (transpAuto.PolizaRespCivil) {
-                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                     <h6 class="title">PolizaRespCivil</h6>
                                     <h6 class="content">{{ transpAuto.PolizaRespCivil }}</h6>
                                   </div>
                                 }
                                 @if (transpAuto.AseguraMedAmbiente) {
-                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                     <h6 class="title">AseguraMedAmbiente</h6>
                                     <h6 class="content">{{ transpAuto.AseguraMedAmbiente }}</h6>
                                   </div>
                                 }
                                 @if (transpAuto.PolizaMedAmbiente) {
-                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                     <h6 class="title">PolizaMedAmbiente</h6>
                                     <h6 class="content">{{ transpAuto.PolizaMedAmbiente }}</h6>
                                   </div>
                                 }
                                 @if (transpAuto.AseguraCarga) {
-                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                     <h6 class="title">AseguraCarga</h6>
                                     <h6 class="content">{{ transpAuto.AseguraCarga }}</h6>
                                   </div>
                                 }
                                 @if (transpAuto.PolizaCarga) {
-                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                     <h6 class="title">PolizaCarga</h6>
                                     <h6 class="content">{{ transpAuto.PolizaCarga }}</h6>
                                   </div>
                                 }
                                 @if (transpAuto.PrimaSeguro) {
-                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                     <h6 class="title">PrimaSeguro</h6>
                                     <h6 class="content">{{ transpAuto.PrimaSeguro }}</h6>
                                   </div>
@@ -712,7 +712,7 @@
                       </ng-template>
                     </p-table>
                     <p-divider/>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">{{'maritime_transport' | translate}}</h6>
                     </div>
                     <p-table #conceptTranspMar [value]="cporte.TransporteMaritimo" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -865,7 +865,7 @@
                       </ng-template>
                     </p-table>
                     <p-divider/>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">{{'air_transport' | translate}}</h6>
                     </div>
                     <p-table #conceptTranspAereo [value]="cporte.TransporteAereo" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -922,7 +922,7 @@
                       </ng-template>
                     </p-table>
                     <p-divider/>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">{{'rail_transport' | translate}}</h6>
                     </div>
                     <p-table #conceptTranspFerro [value]="cporte.TransporteFerroviario" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -1105,7 +1105,7 @@
                       </ng-template>
                     </p-table>
                     <p-divider/>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">{{'transport_parts' | translate}}</h6>
                     </div>
                     <p-table #conceptTranspAereo [value]="cporte.PartesTransporte" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -1142,7 +1142,7 @@
                       </ng-template>
                     </p-table>
                     <p-divider/>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">{{'transport_figure' | translate}}</h6>
                     </div>
                     <p-table #conceptMercancia [value]="cporte.FiguraTransporte" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"

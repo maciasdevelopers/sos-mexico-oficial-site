@@ -63,7 +63,7 @@ import { Popover } from 'primeng/popover';
     '../../../../../styles/colores.css',
     '../../../../../styles/switches.css',
     '../../../../../styles/telefonos.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../egresos.css',
     './egresos_alta_prov_reembolsos.component.css'
   ],

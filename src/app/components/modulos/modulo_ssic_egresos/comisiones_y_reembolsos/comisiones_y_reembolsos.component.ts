@@ -35,7 +35,7 @@ declare var zxcvbn:any;
     '../../../../styles/landing.css',
     '../../../../styles/colores.css',
     '../../../../styles/totales.css',
-    '../../../../styles/explain.css',
+    '../../../../styles/field_header.css',
     '../egresos.css',
   ]
 })

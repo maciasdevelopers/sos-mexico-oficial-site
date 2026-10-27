@@ -452,17 +452,17 @@
               <label class="activeInput" for="newReportAsimFechaCont">{{'fecha_cont' | translate}}</label>
               <input id="newReportAsimFechaCont" name="newReportAsimFechaCont" #newAsimFechaCont type="date" [value]="info_asim.asim_fecha_contabilizacion" (change)="select_fecha_contabilizacion($event.target);">
             </div>
-            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-4 col-xxl-4 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-4 col-xxl-4 field_header" style="margin: 0!important;">
               <h6 class="title"><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</h6>
               <h6 id="newReportAsimXML" class="content">{{info_asim.asim_factura_doc_xml}}</h6>
             </div>
-            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-4 col-xxl-4 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-4 col-xxl-4 field_header" style="margin: 0!important;">
               <h6 class="title"><i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}</h6>
               <h6 id="newReportAsimPDF" class="content">{{info_asim.asim_factura_doc_pdf}}</h6>
             </div>
           </div>
           <p-divider />
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Informaci&oacute;n del CFDI</h6>
           </div> 
           @switch (resultXml) {
@@ -477,7 +477,7 @@
                     <p-accordion-content>
                       <div class="col-12">
                         @for (comp of dataCFDI_comprobante_obj | keyvalue: keepOrder; track $index) {
-                          <div [ngClass]="comp.key === 'sello' || comp.key === 'certificado' ? 'explain explain_column' : 'col-12 explain'">
+                          <div [ngClass]="comp.key === 'sello' || comp.key === 'certificado' ? 'field_header field_header_column' : 'col-12 field_header'">
                             <h6 class="title">{{ formatLabel($any(comp.key)) }}</h6>
                             <h6 class="content"
                               [attr.style]="comp.key === 'sello' || comp.key === 'certificado' ? 'text-align: justify;word-wrap: break-word;max-width: 100%;' : ''">
@@ -495,7 +495,7 @@
                     <p-accordion-content>
                       <div class="col-12">
                         @for (emi of dataCFDIEmisor_obj | keyvalue: keepOrder; track $index) {
-                          <div class="explain">
+                          <div class="field_header">
                             <h6 class="title">{{ formatLabel($any(emi.key)) }}</h6>
                             <h6 class="content">{{ emi.value }}</h6>
                           </div>
@@ -511,7 +511,7 @@
                     <p-accordion-content>
                       <div class="col-12">
                         @for (rec of dataCFDIReceptor_obj | keyvalue: keepOrder; track $index) {
-                          <div class="explain">
+                          <div class="field_header">
                             <h6 class="title">{{ formatLabel($any(rec.key)) }}</h6>
                             <h6 class="content">{{ rec.value }}</h6>
                           </div>
@@ -577,7 +577,7 @@
                       </div>
                       <p-divider />
                       <div class="col-12">
-                        <div class="col-12 explain">
+                        <div class="col-12 field_header">
                           <h6 class="title">N&oacute;mina</h6>
                         </div>
                         <p-table [value]="asimilado_arreglo_vacio" dataKey="id" [paginator]="true" [rows]="10"
@@ -1009,7 +1009,7 @@
                     <p-accordion-content>
                       <div class="col-12 row">
                         @for (last of dataCFDIComplemento_obj | keyvalue: keepOrder; track $index) {
-                          <div [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'explain explain_column' : 'col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain'">
+                          <div [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'field_header field_header_column' : 'col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header'">
                             <h6 class="title">{{ formatLabel($any(last.key)) }}</h6>
                             <h6 class="content" [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'content_text_large' : ''">{{ last.value }}</h6>
                           </div>
@@ -1026,7 +1026,7 @@
                       <p-accordion-content>
                         @for (rel of dataCFDIRelacionados_obj | keyvalue: keepOrder; track $index) {
                           <div class="col-12">
-                            <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain">
+                            <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header">
                               <h6 class="title">{{ formatLabel($any(rel.key)) }}</h6>
                               <h6 class="content">{{ rel.value }}</h6>
                             </div>

@@ -26,7 +26,7 @@ import { SessionContextService } from '../../../../servicios/session-context';
     '../../../../styles/paginador.css',
     '../../../../styles/landing.css',
     '../../../../styles/colores.css',
-    '../../../../styles/explain.css',
+    '../../../../styles/field_header.css',
     '../../../../styles/switches.css',
     './poliza_egresos.css'
   ]

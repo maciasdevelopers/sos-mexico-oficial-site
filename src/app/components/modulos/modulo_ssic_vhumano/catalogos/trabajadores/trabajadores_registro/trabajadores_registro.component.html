@@ -75,7 +75,7 @@
               </ng-template>
             </p-select>
           </div>
-          <div class="col-12 explain" style="padding-left: 10px!important;">
+          <div class="col-12 field_header" style="padding-left: 10px!important;">
             <h6 class="title">Informaci&oacute;n de origen</h6>
           </div>
           <p-divider />
@@ -107,7 +107,7 @@
               </ng-template>
             </p-select>
           </div>
-          <div class="col-12 explain" style="padding-left: 10px!important;">
+          <div class="col-12 field_header" style="padding-left: 10px!important;">
             <h6 class="title">Identificaci&oacute;n Oficial</h6>
           </div>
           <p-divider />
@@ -223,7 +223,7 @@
       <p-accordion-header>Documentaci&oacute;n Internacional</p-accordion-header>
       <p-accordion-content>
         <div class="col-12 row">
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Pasaporte</h6>
           </div>
           <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
@@ -313,7 +313,7 @@
             </p-table>
           </div>
 
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">VISA</h6>
           </div>
           <p-divider />
@@ -456,7 +456,7 @@
           </div>
           @if (modeloTrab.documentacion_licencia_tiene && modeloTrab.documentacion_licencia_fecha_expedicion != ''
           &&!modeloTrab.documentacion_licencia_permanente) {
-          <div class="col-12 explain" style="margin: 0!important;">
+          <div class="col-12 field_header" style="margin: 0!important;">
             <h6 class="title">Fecha de vencimiento</h6>
             <h6 class="content">{{fechaVencimientoInformativa}}</h6>
           </div>
@@ -470,7 +470,7 @@
             </a>
           </div>
           <div class="col-12">
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
               <h6 class="title">Licencias para registrar</h6>
             </div>
             <p-table #empleLicen [value]="modeloTrab.documentacion_licencia_list_new" showGridlines
@@ -595,7 +595,7 @@
       <p-accordion-content>
         <div class="col-12 row">
           <div class="col-12">
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
               <h6 class="title">Centro de trabajo</h6>
             </div>
             <p-table #estabTrueList [value]="catalogo_centros_trabajo" dataKey="id" [paginator]="true" [rows]="10"
@@ -713,7 +713,7 @@
               (change)="changeTrabAltaEnEmpresaFecha($event.target);">
           </div>
 
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Informaci&oacute;n para n&oacute;minas</h6>
           </div>
           <p-divider />

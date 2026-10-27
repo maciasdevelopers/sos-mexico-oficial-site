@@ -33,7 +33,7 @@ import { DomSanitizer } from '@angular/platform-browser';
     '../../../../../styles/landing.css',
     '../../../../../styles/loading.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/navegador.css',
     '../../inventarios.css',
     './departamentos.component.css'

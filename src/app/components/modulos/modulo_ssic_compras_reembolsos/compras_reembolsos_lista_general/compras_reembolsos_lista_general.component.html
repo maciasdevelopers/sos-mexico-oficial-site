@@ -207,13 +207,13 @@
 <p-dialog header="Vinculación a compras {{folio_reembolso_main}} solicitud {{folio_reembolso_solicitud}}" [(visible)]="viewModalCompraVinculacion" 
   [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (byid of reembolsoPerfilCompraVinculacion; track $index) {
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">CFDI relacionado</h6>
       <h6 class="content">{{byid.factura_cfdi_uuid}}</h6>
     </div>
     <div class="col-12">
       @if (byid.compras_vinculadas.length > 0) {
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">{{byid.compras_vinculadas_total}}</h6>
         </div>
         <p-table #rComprasVinc [value]="byid.compras_vinculadas" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -258,7 +258,7 @@
           </ng-template>
         </p-table>
         <p-divider />
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Cancelaci&oacute;n de compras a reembolsos</h6>
         </div>
         <div class="col-12 input-group" style="margin-bottom: 10px!important;">
@@ -275,7 +275,7 @@
           </a>
         </div>
       } @else {
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Compra relacionada a esta factura</h6>
         </div>
         <p-table #reemBuyGralVincBuy [value]="reem_soli_compra_by_cfdi_relacionado" [globalFilterFields]="search_compras_vincular_cfdi" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">
@@ -335,7 +335,7 @@
           </ng-template>
         </p-table>
         <p-divider />
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Cat&aacute;logo general de compras</h6>
         </div>
         <p-table #reemBuyGralVincBuy [value]="reem_soli_compras_vincular" [globalFilterFields]="search_compras_vincular_cfdi" dataKey="id" [resizableColumns]="true" responsiveLayout="stack">

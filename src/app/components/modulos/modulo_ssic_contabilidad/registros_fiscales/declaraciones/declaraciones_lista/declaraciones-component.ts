@@ -40,7 +40,7 @@ import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
     '../../../../../../styles/colores.css',
     '../../../../../../styles/switches.css',
     '../../../../../../styles/navegador.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../contabilidad.css',
     './declaraciones-component.css'
   ],

@@ -2,7 +2,7 @@
   <h6 class="access_denied">{{'perm_denied' | translate}}</h6>
 } @else {
   <div class="col-12 row" style="padding: 0;">
-    <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4" [ngClass]="acree_dor_user.length == 1 ? 'explain' : 'input-group'">
+    <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4" [ngClass]="acree_dor_user.length == 1 ? 'field_header' : 'input-group'">
       @if (acree_dor_user.length == 1) {
         @if (newFaseUNO.usuario_acreedor_titular != '') {
           <h6 class="title">{{'acree_name' | translate}}</h6>

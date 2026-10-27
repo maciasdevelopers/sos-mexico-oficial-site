@@ -1,10 +1,10 @@
 <div class="col-12" *ngFor="let prm of datosDetallePromo">
   <div class="col-12">
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">Folio registrado</h6>
       <h6 class="content">{{prm.folio_promocion}}</h6>
     </div>
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">{{prm.status_activacion == true ? '* Última activación' : '* Última desactivación'}}</h6>
       <h6 class="content">
         <a class="btn btn_extend bg-blue-600" placement="top" [attr.tooltip]="prm.status_activacion == true ? 'Detener promoción' : 'Habilitar promoción'"
@@ -14,16 +14,16 @@
       <!-- placement="top" tooltip="retenciones"-->
       </h6>
     </div>
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">* Alias</h6>
       <input (keyup)="aliasServPromo($event.target);" value="{{prm.alias_promocion}}" class="validate" name="aliasPromocion" type="text">
     </div>
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">* Concepto</h6>
       <input class="validate" [ngClass]="promocionesModelo.alias == '' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.alias == '' ? true : null" [attr.aria-disabled]="promocionesModelo.alias == '' ? true : null"
         value="{{prm.concepto_promocion}}" name="conceptoPromocion" type="text" (keyup)="promocionesModelo.alias != '' && conceptoServPromo($event.target);">
     </div>
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">* Aplicación</h6>
       <select class="validate" [ngClass]="promocionesModelo.concepto == '' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.concepto == '' ? true : null" [attr.aria-disabled]="promocionesModelo.concepto == '' ? true : null"
         (change)="cuotaPorcServPromo($event.target);" name="selectCotaPorcPromocion">
@@ -32,13 +32,13 @@
         <option value="porcentaje" [attr.disabled]="prm.cuo_porc == true ? true : null" [attr.selected]="prm.cuo_porc == true ? true : null">Porcentaje</option>
       </select>
     </div>
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">* Monto de aplicación</h6>
       <h6 class="content">{{prm.cuo_porc == false ? '$'+prm.cantidad_base : prm.cantidad_base+'%'}}</h6>
       <input class="validate" [ngClass]="promocionesModelo.aplicacion == '' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.aplicacion == '' ? true : null"  [attr.aria-disabled]="promocionesModelo.aplicacion == '' ? true : null"
         value="{{prm.cantidad_base}}" type="number" name="cantidadBasePromocion" (keyup)="promocionesModelo.aplicacion != '' && cantidadBaseKeyUp($event.target);">
     </div>
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">* Tipo de descuento</h6>
       <select class="validate" [ngClass]="promocionesModelo.monto == '' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.monto == '' ? true : null" [attr.aria-disabled]="promocionesModelo.monto == '' ? true : null" 
         (change)="tipoDescuentoServPromo($event.target);" name="selectTipo" name="selectTipoPromocion">
@@ -48,14 +48,14 @@
         <option value="pDeterminado"  [attr.disabled]="prm.aplicacion == 'pDeterminado' ? true : null" [attr.selected]="prm.aplicacion == 'pDeterminado' ? true : null">Periodo Determinado</option>
       </select>
     </div>
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">* Inicia descuento</h6>
       <h6 class="content">{{prm.periodo_inicio == '' ? '---' : prm.periodo_inicio}}</h6>
       <input class="datepicker" [ngClass]="promocionesModelo.tipo == '' || promocionesModelo.tipo == 'eventual' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo == 'eventual' ? true : null" 
         [attr.aria-disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo == 'eventual' ? true : null" value="{{prm.periodo_inicio}}" name="fechaInicioDesc" type="date"
         (change)="(promocionesModelo.tipo != '' && promocionesModelo.tipo != 'eventual') && fechaInicioServPromo($event.target);">
     </div>
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">* Termina descuento</h6>
       <h6 class="content">{{prm.periodo_fin == '' ? '---' : prm.periodo_fin}}</h6>
       <input class="datepicker" [ngClass]="promocionesModelo.tipo == '' || promocionesModelo.tipo != 'pDeterminado' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo != 'pDeterminado' ? true : null" 

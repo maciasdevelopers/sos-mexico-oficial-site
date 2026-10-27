@@ -77,23 +77,23 @@
                         <div class="col-12 inside">
                           <div class="col-12" style="border-top: solid 1px lightgray!important;padding:0!important;">
                             <div class="col-12 row" style="padding: 0;">
-                              <div class="col-12 explain">
+                              <div class="col-12 field_header">
                                 <h6 class="title">Cotizaci&oacute;n</h6>
                                 <h6 class="content">{{dCot.cotizacion_folio}}</h6>
                               </div>
-                              <div class="col-12 explain">
+                              <div class="col-12 field_header">
                                 <h6 class="title">{{'aplicante' | translate}}</h6>
                                 <h6 class="content">{{dCot.cotizacion_persona+"
                                   "}}<strong>{{dCot.cotizacion_fecha}}</strong></h6>
                               </div>
-                              <div class="col-12 explain">
+                              <div class="col-12 field_header">
                                 <h6 class="title">{{dCot.cotizacion_auth_mensaje}}</h6>
                               </div>
-                              <div class="col-12 explain">
+                              <div class="col-12 field_header">
                                 <h6 class="title">Especificaciones</h6>
                                 <h6 class="content">{{dCot.coti_inside_especificaciones}}</h6>
                               </div>
-                              <div class="col-12 explain">
+                              <div class="col-12 field_header">
                                 <h6 class="title">Cantidad</h6>
                                 <h6 class="content">{{dCot.coti_inside_cantidad+", "}}<strong>Precio</strong>{{"
                                   "+dCot.coti_inside_precio+", "}}
@@ -101,52 +101,52 @@
                                   "}}<strong>Conversi&oacute;n</strong>{{" "+dCot.coti_inside_conversion}}
                                 </h6>
                               </div>
-                              <div class="col-12 explain">
+                              <div class="col-12 field_header">
                                 <h6 class="title">Calidad</h6>
                                 <h6 class="content">{{dCot.coti_inside_calidad+", "}}<strong>Servicio</strong>{{"
                                   "+dCot.coti_inside_servicio}}</h6>
                               </div>
-                              <div class="col-12 explain">
+                              <div class="col-12 field_header">
                                 <h6 class="title">Tipo y tiempo de entrega</h6>
                                 <h6 class="content">{{dCot.coti_inside_entrega_tipo_extend+"
                                   "+dCot.coti_inside_entrega_tiempo}}</h6>
                               </div>
-                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
                                 <h6 class="title">Descuento</h6>
                                 <h6 class="content">{{dCot.coti_inside_descuento == 'N/A' ? [0 |
                                   numeralFormat:'$0,0.00'] : dCot.coti_inside_descuento}}</h6>
                               </div>
-                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
                                 <h6 class="title">Retenciones</h6>
                                 <h6 class="content">{{dCot.coti_inside_retenciones}}</h6>
                               </div>
-                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
                                 <h6 class="title">Traslados</h6>
                                 <h6 class="content">{{dCot.coti_inside_traslados}}</h6>
                               </div>
-                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
                                 <h6 class="title">Cr&eacute;ditos</h6>
                                 <h6 class="content" *ngIf="dCot.coti_inside_credito_otorga == false">N/A</h6>
                                 <h6 class="content" *ngIf="dCot.coti_inside_credito_otorga == true">
                                   {{dCot.coti_inside_credito_time}}</h6>
                               </div>
-                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
                                 <h6 class="title">Garant&iacute;a</h6>
                                 <h6 class="content">{{dCot.coti_inside_garantia}}</h6>
                               </div>
-                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
                                 <h6 class="title">{{'uni_med' | translate}}</h6>
                                 <h6 class="content">{{dCot.coti_inside_umed_name}}</h6>
                               </div>
-                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
                                 <h6 class="title">Forma de pago</h6>
                                 <h6 class="content">{{dCot.coti_inside_fpay_forma}}</h6>
                               </div>
-                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
                                 <h6 class="title">M&eacute;todo de pago</h6>
                                 <h6 class="content">{{dCot.coti_inside_mpay_metodo}}</h6>
                               </div>
-                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+                              <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
                                 <h6 class="title">Valoraci&oacute;n</h6>
                                 <h6 class="content">{{dCot.coti_inside_valoracion}}</h6>
                               </div>
@@ -154,17 +154,17 @@
                           </div>
                           <div class="col-12" style="border-top: solid 1px lightgray!important;padding:0!important;">
                             <div class="col-12 row" style="padding: 0;">
-                              <div class="col-12 explain">
+                              <div class="col-12 field_header">
                                 <h6 class="title">Requisici&oacute;n</h6>
                                 <h6 class="content">{{dCot.requisicion_folio}}<strong>{{" "+dCot.requisicion_proyecto+"
                                     ("+dCot.requisicion_empresa+")"}}</strong></h6>
                               </div>
-                              <div class="col-12 explain">
+                              <div class="col-12 field_header">
                                 <h6 class="title">{{'aplicante' | translate}}</h6>
                                 <h6 class="content">{{dCot.requisicion_pers_requiere}}<strong>{{"
                                     "+dCot.requisicion_fecha_registro}}</strong></h6>
                               </div>
-                              <div class="col-12 explain">
+                              <div class="col-12 field_header">
                                 <h6 class="title">{{dCot.requi_necesidad_auth_mensaje}}</h6>
                               </div>
                             </div>
@@ -178,32 +178,32 @@
                                     "+prVd.nombre_proveedor_header}}</span>
                                   <div class="inside">
                                     <div class="col-12 row">
-                                      <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+                                      <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
                                         <h6 class="title">Clasificaci&oacute;n del proveedor</h6>
                                         <h6 class="content">{{prVd.subClasificacionAll}}</h6>
                                       </div>
-                                      <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+                                      <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
                                         <h6 class="title">Rfc/idTax</h6>
                                         <h6 class="content">{{prVd.identificador}}</h6>
                                       </div>
-                                      <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+                                      <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
                                         <h6 class="title">Nombre comercial</h6>
                                         <h6 class="content">{{prVd.nombre_comercial == "" ? ": Este proveedor no cuenta
                                           con nombre comercial" : " "+prVd.nombre_comercial}}</h6>
                                       </div>
-                                      <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+                                      <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
                                         <h6 class="title">Sitio web</h6>
                                         <h6 class="content">{{prVd.sitio_web == "" ? ": Este proveedor no tiene un sitio
                                           web" : " "+prVd.sitio_web}}</h6>
                                       </div>
-                                      <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+                                      <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
                                         <h6 class="title">R&eacute;gimen fiscal</h6>
                                         <h6 class="content">{{prVd.regimen_fiscal_descripcion}}</h6>
                                       </div>
                                     </div>
                                     <div class="col-12 row"
                                       style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                                      <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+                                      <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
                                         <h6 class="title">Utiliza informaci&oacute;n de contacto</h6>
                                       </div>
                                       <div
@@ -219,7 +219,7 @@
                                       <div id="decideinfocontacto" class="col-12"
                                         [ngClass]="prVd.tiene_contacto_registrado == false ? 'noneView' : ''"
                                         style="padding: 0;">
-                                        <div class="col-12 explain">
+                                        <div class="col-12 field_header">
                                           <h6 class="title">Contactos registrados</h6>
                                           <div class="col-12">
                                             <p-table #dt [value]="prVd.contacto_registrado" dataKey="id"
@@ -267,7 +267,7 @@
                                                 <tr *ngIf="cont === contactoSeleccionadoEmails">
                                                   <td colspan="8">
                                                     <div class="col-12">
-                                                      <div class="col-12 explain explain_column">
+                                                      <div class="col-12 field_header field_header_column">
                                                         <h6 class="title">{{'email_catalogo' | translate}}</h6>
                                                         <div class="col-12">
                                                           <div class="col-12 row">
@@ -320,7 +320,7 @@
                                     <tr *ngIf="cont === contactoSeleccionadoPhone">
                                       <td colspan="8">
                                         <div class="col-12">
-                                          <div class="col-12 explain explain_column">
+                                          <div class="col-12 field_header field_header_column">
                                             <h6 class="title">{{'phone_catalog' | translate}}</h6>
                                             <div class="col-12">
                                               <div class="col-12 row">
@@ -397,7 +397,7 @@
                     </div>
                     <div class="col-12" *ngIf="prVd.tiene_docs_fiscales == true"
                       style="border-top: solid 1px lightgray!important;padding: 0 !important;">
-                      <div class="col-12 explain">
+                      <div class="col-12 field_header">
                         <h6 class="title">¿Cuenta con documentaci&oacute;n fiscal?</h6>
                         <div class="col-12 row" style="padding: 0;">
                           <div class="col-12 row">
@@ -446,7 +446,7 @@
                       </div>
                     </div>
                     <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                      <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+                      <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
                         <h6 class="title">¿Ofrece credito?</h6>
                       </div>
                       <div
@@ -489,7 +489,7 @@
                     </div>
                     <div class="col-12" style="border-top: solid 1px lightgray!important;padding:0!important;">
                       <div class="col-12 row">
-                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
                           <h6 class="title">¿Cuenta con forma de pago?</h6>
                         </div>
                         <div
@@ -502,14 +502,14 @@
                       </div>
                       <div id="decideformapagoDetail" class="col-12"
                         [ngClass]="prVd.forma_pago_tiene_edit == false ? 'noneView' : ''" style="padding: 0;">
-                        <div class="col-12 explain">
+                        <div class="col-12 field_header">
                           <h6 class="title">Forma de cobro</h6>
                           <h6 class="content">{{prVd.forma_pago_tiene == true ? prVd.forma_pago_concepto : ''}}</h6>
                         </div>
                       </div>
                     </div>
                     <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                      <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+                      <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
                         <h6 class="title">¿Recibe factura antes o despues del pago?</h6>
                       </div>
                       <div
@@ -520,7 +520,7 @@
                       </div>
                     </div>
                     <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                      <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+                      <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
                         <h6 class="title">¿Recibes el producto o servicio antes o despues del pago?</h6>
                       </div>
                       <div
@@ -531,11 +531,11 @@
                       </div>
                     </div>
                     <div class="col-12" style="border-top: solid 1px lightgray!important;padding:0!important;">
-                      <div class="col-12 explain">
+                      <div class="col-12 field_header">
                         <h6 class="title">DIRECCIONES (UBICACI&Oacute;N)</h6>
                       </div>
                       <div class="col-12 row" style="padding: 0;" *ngFor="let dir of prVd.ubicaciones">
-                        <div class="col-12 explain">
+                        <div class="col-12 field_header">
                           <h6 class="title">Pa&iacute;s</h6>
                           <h6 class="content">{{(dir.pais == '118' ? 'México' : dir.pais)+' '}}<strong>Clase</strong>{{'
                             '+dir.clase+' '}}<strong>Tipo</strong>{{' '+dir.tipo_direccion}}</h6>
@@ -575,7 +575,7 @@
                         </div>
                         <div class="col-12" style="padding: 0 !important;" *ngIf="dir.pais != '118'">
                           <div class="col-12 row" style="padding: 0;">
-                            <div class="col-12 sm-6 lg-3 lx-3 explain">
+                            <div class="col-12 sm-6 lg-3 lx-3 field_header">
                               <h6 class="title">C&oacute;digo postal</h6>
                               <h6 class="content">{{dir.cod_postalext}}</h6>
                             </div>

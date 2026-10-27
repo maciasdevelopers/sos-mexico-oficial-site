@@ -78,7 +78,7 @@ a.btn{
   color: white!important;
 }
 
-.card .card_content_inside .explain:last-child .btn_menu_lateral{
+.card .card_content_inside .field_header:last-child .btn_menu_lateral{
   border-radius: 0 0 8px 8px!important;
 }
 

@@ -122,7 +122,7 @@
     <form class="row formRegAcreedores" [formGroup]="formCaja" #formRegAcreedores="ngForm" autocomplete="off"
       name="formRegAcreedores" enctype="multipart/form-data"
       (ngSubmit)="validaFormCaja && actualizaDataCaja(det.token_caja);">
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Folio:</h6>
         <h6 class="content">{{det.caja_folio}}</h6>
       </div>
@@ -182,7 +182,7 @@
       </div>
 
       <div class="col-12">
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">&Aacute;rea de servicio</h6>
         </div>
         <div class="col-12 form-check radio_check">
@@ -202,7 +202,7 @@
         </div>
       </div>
       <div class="col-12">
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Configuraci&oacute;n para ventas</h6>
         </div>
         <div class="col-12 form-check radio_check">

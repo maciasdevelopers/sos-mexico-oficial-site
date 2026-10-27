@@ -38,7 +38,7 @@ import { FormBuilder } from '@angular/forms';
     '../../../../../../../styles/radioButtons.css',
     '../../../../../../../styles/paginador.css',
     '../../../../../../../styles/landing.css',
-    '../../../../../../../styles/explain.css',
+    '../../../../../../../styles/field_header.css',
     '../../../../../../../styles/switches.css',
     '../../../../../../../styles/colores.css',
     '../../../../../../../styles/diseños_contables.css',

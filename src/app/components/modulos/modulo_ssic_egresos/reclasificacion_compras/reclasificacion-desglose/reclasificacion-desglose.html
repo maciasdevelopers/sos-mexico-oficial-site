@@ -63,7 +63,7 @@
     @if (conceptList === seccion_concepto_prod_and_serv) {
       <tr>
         <td colspan="13" style="padding: 0!important;">
-          <div class="col-12 explain" style="padding: 5px!important;">
+          <div class="col-12 field_header" style="padding: 5px!important;">
             <h6 class="title">Concepto del CFDI</h6>
           </div>
           <p-table #dt [value]="conceptList.conceptoCFDI_referido">
@@ -200,20 +200,20 @@
           </p-table>
         </td>
         <td colspan="19" style="padding: 0!important;">
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Uso del producto / servicio</h6>
             <h6 class="content">{{conceptList.articulo_homologado_uso}}</h6>
           </div>
           @if (conceptList.articulo_homologado_activoFijo_token != '') {
             <div class="col-12">
-              <div class="col-12 explain">
+              <div class="col-12 field_header">
                 <h6 class="title">Activos fijos</h6>
               </div>
-              <div class="col-12 explain">
+              <div class="col-12 field_header">
                 <h6 class="title">Folio</h6>
                 <h6 class="content">{{conceptList.articulo_homologado_activoFijo_folio}}</h6>
               </div>
-              <div class="col-12 explain">
+              <div class="col-12 field_header">
                 <h6 class="title">Categoria</h6>
                 <h6 class="content">{{conceptList.articulo_homologado_activoFijo_categoria}}</h6>
               </div>
@@ -221,14 +221,14 @@
           }
           @if (conceptList.articulo_homologado_activoIntangible_token != '') {
             <div class="col-12">
-              <div class="col-12 explain">
+              <div class="col-12 field_header">
                 <h6 class="title">Activos intangibles</h6>
               </div>
-              <div class="col-12 explain">
+              <div class="col-12 field_header">
                 <h6 class="title">Folio</h6>
                 <h6 class="content">{{conceptList.articulo_homologado_activoIntangible_folio}}</h6>
               </div>
-              <div class="col-12 explain">
+              <div class="col-12 field_header">
                 <h6 class="title">Categoria</h6>
                 <h6 class="content">{{conceptList.articulo_homologado_activoIntangible_categoria}}</h6>
               </div>

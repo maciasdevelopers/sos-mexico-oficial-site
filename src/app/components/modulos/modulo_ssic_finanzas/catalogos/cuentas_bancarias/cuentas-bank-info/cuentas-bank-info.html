@@ -1,6 +1,6 @@
 @for (cuentaDet of infoCuentaRegistrada; track $index) {
   <form class="row formDataCuentas" #formDataCuentas="ngForm" [formGroup]="formCuentaBank" autocomplete="off" (ngSubmit)="actualizaCuentaBan(cuentaDet.token_cuenta);">
-    <div class="col-12 explain explain_column">
+    <div class="col-12 field_header field_header_column">
       <h6 class="title">Cuenta contable</h6>
       <h6 class="content">{{cuentaDet.cuenta_contable}}</h6>
     </div>
@@ -85,7 +85,7 @@
     </div>
 
     <div class="col-12">
-      <div class="explain" style="margin-right: 5px;">&Aacute;rea de utilidad:</div>
+      <div class="field_header" style="margin-right: 5px;">&Aacute;rea de utilidad:</div>
       <div class="col-12 form-check radio_check">
         <input class="form-check-input" name="areaUtilEgresos" type="radio" value="egresos" [checked]="cuentaDet.egresos"
           (click)="validaAreaEgresos($event.target);">
@@ -106,7 +106,7 @@
     </div>
 
     <div class="col-12 row">
-      <div class="explain">
+      <div class="field_header">
         <h6 class="title">Medios de operaci&oacute;n para registrar</h6>
       </div>
       <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
@@ -176,7 +176,7 @@
       </div>
     </div>
     <div class="col-12 row">
-      <div class="explain">
+      <div class="field_header">
         <h6 class="title">Medios de operaci&oacute;n registrados</h6>
       </div>
       <p-table #dt [value]="cuentaBanc.opciones_adicionales" dataKey="id" [paginator]="true" [rows]="10"

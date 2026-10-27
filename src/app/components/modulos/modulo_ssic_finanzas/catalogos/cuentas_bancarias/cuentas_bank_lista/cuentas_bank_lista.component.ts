@@ -39,7 +39,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
     '../../../../../../styles/paginador.css',
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/switches.css',
     '../../../../../../styles/navegador.css',
     '../../../finanzas.css',

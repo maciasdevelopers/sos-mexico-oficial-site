@@ -91,32 +91,32 @@
 <p-dialog header="Informaci&oacute;n del trabajador" [(visible)]="trabajador_detail_ver" [modal]="true"
   [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (trab_info of trabajador_detail; track trab_info.id; let i = $index) {
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">Folio</h6>
       <h6 class="content">{{trab_info.folio_empleado}}</h6>
     </div>
     @if (trab_info.rfc != '') {
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">RFC con Homoclave</h6>
       <h6 class="content">{{trab_info.rfc}}</h6>
     </div>
     }
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">Nombre</h6>
       <h6 class="content">{{trab_info.nombre_completo}}</h6>
     </div>
     @if (trab_info.cuenta_contable) {
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Cuenta contable</h6>
         <h6 class="content">{{trab_info.cuenta_contable}}</h6>
       </div>
     }
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">Monto por dispersar</h6>
       <h6 class="content">{{trab_info.acr_total_saldo}}</h6>
     </div>
     <div class="col-12" style="padding: 0!important;margin-top: 5px!important;">
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Desglose de pagos</h6>
       </div>
       <p-table #acrEstCuenta [value]="trab_info.estado_de_cuenta" [tableStyle]="{ 'min-width': '50rem' }"

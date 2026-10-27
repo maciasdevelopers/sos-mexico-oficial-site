@@ -30,7 +30,7 @@ import { UserRoleService } from '../../../servicios/user-role.service';
     '../../../styles/tooltips.css',
     '../../../styles/modals.css',
     '../../../styles/switches.css',
-    '../../../styles/explain.css',
+    '../../../styles/field_header.css',
     '../../../styles/cards.css',
     '../../../styles/page_landing_index.css',
   ]

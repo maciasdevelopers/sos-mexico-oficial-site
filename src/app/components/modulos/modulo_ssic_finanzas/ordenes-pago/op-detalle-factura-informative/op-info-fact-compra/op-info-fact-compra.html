@@ -2,38 +2,38 @@
 <p-dialog header="Informaci&oacute;n de compras" [(visible)]="compra_info_view" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (detBuy of data_compra_detalle; track $index) {
     <div class="col-12 row">
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Datos generales de la compra</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Folio</h6>
         <h6 class="content">{{detBuy.folio}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">proveedor</h6>
         <h6 class="content">{{detBuy.proveedor_folio+" "+detBuy.proveedor_nombre}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">personal que realizó la compra</h6>
         <h6 class="content">{{detBuy.persCompra}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">fecha de registro</h6>
         <h6 class="content">{{detBuy.fecha_altaCompra}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">forma de pago</h6>
         <h6 class="content">{{detBuy.forma_pago}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">M&eacute;todo de pago</h6>
         <h6 class="content">{{detBuy.metodo_pago}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Recibi&oacute; factura</h6>
         <h6 class="content">{{detBuy.recibeFactura}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">{{'total_import' | translate}}</h6>
         <h6 class="content">{{detBuy.compra_total}}</h6>
       </div>

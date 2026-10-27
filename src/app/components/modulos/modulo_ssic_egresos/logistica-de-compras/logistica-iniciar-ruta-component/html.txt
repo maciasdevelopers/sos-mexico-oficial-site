@@ -1,4 +1,4 @@
-<div class="col-12 explain">
+<div class="col-12 field_header">
   <h6 class="title">Fecha tentativa de salida:</h6>
   <h6 class="content">{{compra_fecha_tentativa_salida}}</h6>
 </div>
@@ -36,7 +36,7 @@
       </div>
 
       <p-divider [attr.style]="'margin-top: 15px!important; margin-bottom: 5px!important;'" />
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Detalles operativos de la unidad:</h6>
       </div>
       
@@ -97,7 +97,7 @@
       </div>
 
       <p-divider [attr.style]="'margin-top: 10px!important;'" />
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Destino:</h6>
       </div>
       

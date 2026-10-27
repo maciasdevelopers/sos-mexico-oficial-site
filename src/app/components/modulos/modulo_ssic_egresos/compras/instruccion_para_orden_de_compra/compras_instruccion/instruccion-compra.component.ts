@@ -29,7 +29,7 @@ import { SessionContextService } from '../../../../../../servicios/session-conte
   standalone: false,
   templateUrl: './instruccion-compra.component.html',
   styleUrls: [
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/cards.css',
     '../../../../../../styles/tabs.css',
     '../../../../../../styles/datatable.css',

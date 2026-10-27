@@ -33,7 +33,7 @@ import Swal from 'sweetalert2';
     '../../../../../../styles/paginador.css',
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/switches.css',
     '../../../egresos.css',
     './registro-general-compras.css'

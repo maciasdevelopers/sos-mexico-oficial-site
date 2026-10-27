@@ -88,39 +88,39 @@
 <p-dialog header="Informaci&oacute;n del acreedor" [(visible)]="acreeDetalleVer" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (acrInfo of acreeDetalleData; track $index) {
     <div class="col-12 row">
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Folio</h6>
         <h6 class="content">{{acrInfo.folio}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Tipo de acreedor</h6>
         <h6 class="content">{{acrInfo.tipo}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Tipo de persona</h6>
         <h6 class="content">{{acrInfo.subtipo}}</h6>
       </div>
-      <div class="col-12 explain" *ngIf="acrInfo.rfc_acr != ''">
+      <div class="col-12 field_header" *ngIf="acrInfo.rfc_acr != ''">
         <h6 class="title">RFC con Homoclave</h6>
         <h6 class="content">{{acrInfo.rfc_acr}}</h6>
       </div>
-      <div class="col-12 explain" *ngIf="acrInfo.tax_id_acr != ''">
+      <div class="col-12 field_header" *ngIf="acrInfo.tax_id_acr != ''">
         <h6 class="title">Tax ID</h6>
         <h6 class="content">{{acrInfo.tax_id_acr}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Nombre / Raz&oacute;n social</h6>
         <h6 class="content">{{acrInfo.nombre}}</h6>
       </div>
-      <div class="col-12 explain" *ngIf="acrInfo.nombre_comercial != ''">
+      <div class="col-12 field_header" *ngIf="acrInfo.nombre_comercial != ''">
         <h6 class="title">Nombre Comercial</h6>
         <h6 class="content">{{acrInfo.nombre_comercial}}</h6>
       </div>
-      <div class="col-12 explain" *ngIf="acrInfo.cuenta_contable != ''">
+      <div class="col-12 field_header" *ngIf="acrInfo.cuenta_contable != ''">
         <h6 class="title">Cuenta contable</h6>
         <h6 class="content">{{acrInfo.cuenta_contable}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Deuda al acreedor</h6>
         <h6 class="content">{{acrInfo.acr_total_saldo}}</h6>
       </div>
@@ -517,19 +517,19 @@
 
                   @for (deuInfo of deudorDetalleForCompensacion; track $index) {
                     <div class="col-12" [ngClass]="acree_pago_forma_pago == 'por-compensacion' ? '' : 'noneView'" style="margin-top: 5px!important;">
-                      <div class="col-12 explain">
+                      <div class="col-12 field_header">
                         <h6 class="title">deudor</h6>
                         <h6 class="content">{{deuInfo.folio+" "+deuInfo.nombre}}</h6>
                       </div>
-                      <div class="col-12 explain" *ngIf="deuInfo.nombre_comercial_deudor != ''">
+                      <div class="col-12 field_header" *ngIf="deuInfo.nombre_comercial_deudor != ''">
                         <h6 class="title">Nombre Comercial</h6>
                         <h6 class="content">{{deuInfo.nombre_comercial_deudor}}</h6>
                       </div>
-                      <div class="col-12 explain" *ngIf="deuInfo.cuenta_contable != ''">
+                      <div class="col-12 field_header" *ngIf="deuInfo.cuenta_contable != ''">
                         <h6 class="title">Cuenta contable</h6>
                         <h6 class="content">{{deuInfo.cuenta_contable}}</h6>
                       </div>
-                      <div class="col-12 explain">
+                      <div class="col-12 field_header">
                         <h6 class="title">Saldo</h6>
                         <h6 class="content">{{deuInfo.deu_total_saldo}}</h6>
                       </div>
@@ -540,7 +540,7 @@
                             type="number"
                             (keyup)="aplicacion_saldo_deudor($event.target,deuInfo.token_cat_deudores);">
                         </div>
-                        <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-8 col-xxl-8 explain" style="margin: 0;justify-content: flex-end;padding: 10px;">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-8 col-xxl-8 field_header" style="margin: 0;justify-content: flex-end;padding: 10px;">
                           <h6 class="title">Anticipo restante:</h6>
                           <h6 class="content">{{deuInfo.deu_total_saldo_restante}}</h6>
                         </div>

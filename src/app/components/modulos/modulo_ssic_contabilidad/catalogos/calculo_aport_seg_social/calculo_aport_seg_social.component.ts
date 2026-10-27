@@ -44,7 +44,7 @@ import { ClientesService } from '../../../../../servicios/ssic/clientes.service'
     '../../../../../styles/listas_ps.css',
     '../../../../../styles/landing.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/switches.css',
     '../../contabilidad.css',
     './calculo_aport_seg_social.component.css'

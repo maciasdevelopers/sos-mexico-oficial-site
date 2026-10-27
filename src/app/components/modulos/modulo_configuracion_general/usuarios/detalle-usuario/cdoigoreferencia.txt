@@ -55,7 +55,7 @@
             <span class="card-title">Acceso a m&oacute;dulos</span>
             <div class="inside">
               <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                   <h6 class="title">SSIC</h6>
                 </div>
                 <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -65,7 +65,7 @@
                 </div>
               </div>
               <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                   <h6 class="title">Descarga de xml</h6>
                 </div>
                 <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -75,7 +75,7 @@
                 </div>
               </div>
               <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                   <h6 class="title">Log&iacute;stica</h6>
                 </div>
                 <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -85,7 +85,7 @@
                 </div>
               </div>
               <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                   <h6 class="title">Compras</h6>
                 </div>
                 <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -95,7 +95,7 @@
                 </div>
               </div>
               <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                   <h6 class="title">Proyectos</h6>
                 </div>
                 <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -105,7 +105,7 @@
                 </div>
               </div>
               <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                   <h6 class="title">Terceros</h6>
                 </div>
                 <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -116,7 +116,7 @@
               </div>
               <div class="col-12 row" style="padding: 0 !important;" *ngIf="info_usuario.outside_terceros">
                 <div class="col-12 row" style="padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain" style="padding-left: 20px!important;">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header" style="padding-left: 20px!important;">
                     <h6 class="title">Asociados</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -126,7 +126,7 @@
                   </div>
                 </div>
                 <div class="col-12 row" style="padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain" style="padding-left: 20px!important;">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header" style="padding-left: 20px!important;">
                     <h6 class="title">Clientes</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -136,7 +136,7 @@
                   </div>
                 </div>
                 <div class="col-12 row" style="padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain" style="padding-left: 20px!important;">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header" style="padding-left: 20px!important;">
                     <h6 class="title">Proveedores</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -146,7 +146,7 @@
                   </div>
                 </div>
                 <div class="col-12 row" style="padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain" style="padding-left: 20px!important;">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header" style="padding-left: 20px!important;">
                     <h6 class="title">Empleados</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -162,11 +162,11 @@
       </p-tabpanel>
       <p-tabpanel value="2">
         <div class="col-12 row" style="padding: 0;" *ngFor="let cfing of info_usuario.conf_ingresos">
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Permisos para ingresos</h6>
           </div>
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Acceso</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -177,7 +177,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Jerarqu&iacute;a</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -188,7 +188,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">CREAR</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -199,7 +199,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Editar/actualizar</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -210,7 +210,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Consulta</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -221,7 +221,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Eliminaci&oacute;n</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -232,7 +232,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Ver / descargar / eliminar documentos</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -246,7 +246,7 @@
             <ul class="list-group">
               <li class="list-group-item">
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Cat&aacute;logos</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -259,7 +259,7 @@
 
               <li class="list-group-item">
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Mercancias</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -270,7 +270,7 @@
                 </div>
                 <p-divider />
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Servicios</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -281,7 +281,7 @@
                 </div>
                 <p-divider />
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Lista de precios</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -294,7 +294,7 @@
 
               <li class="list-group-item">
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Descuentos</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -305,7 +305,7 @@
                 </div>
                 <p-divider />
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Promociones</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -316,7 +316,7 @@
                 </div>
                 <p-divider />
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Impuestos</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -327,7 +327,7 @@
                 </div>
                 <p-divider />
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Clientes</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -343,7 +343,7 @@
             <ul class="list-group">
               <li class="list-group-item" style="display: flex;justify-content: space-between;">
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Ventas</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -356,7 +356,7 @@
 
               <li class="list-group-item">
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Pedidos</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -368,7 +368,7 @@
                 <p-divider />
 
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Ventas</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -380,7 +380,7 @@
                 <p-divider />
 
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Seguimiento de ventas</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -393,7 +393,7 @@
               </li>
               <li class="list-group-item">
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Devoluciones</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -404,7 +404,7 @@
                 </div>
                 <p-divider />
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Facturaci&oacute;n</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -420,11 +420,11 @@
       </p-tabpanel>
       <p-tabpanel value="3">
         <div class="col-12 row" style="padding: 0;" *ngFor="let cfegr of info_usuario.conf_egresos">
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Permisos para egresos</h6>
           </div>
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Acceso</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -436,7 +436,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Jerarqu&iacute;a</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -447,7 +447,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">CREAR</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -458,7 +458,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Editar/actualizar</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -469,7 +469,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Consulta</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -480,7 +480,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Eliminaci&oacute;n</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -491,7 +491,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Ver / descargar / eliminar documentos</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -505,7 +505,7 @@
             <ul class="list-group">
               <li class="list-group-item">
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Cat&aacute;logos</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -518,7 +518,7 @@
 
               <li class="list-group-item">
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Productos</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -529,7 +529,7 @@
                 </div>
                 <p-divider />
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Servicios</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -540,7 +540,7 @@
                 </div>
                 <p-divider />
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Activos fijos</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -553,7 +553,7 @@
 
               <li class="list-group-item">
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Activos intangibles</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -564,7 +564,7 @@
                 </div>
                 <p-divider />
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Proveedores</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -575,7 +575,7 @@
                 </div>
                 <p-divider />
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Establecimientos</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -591,7 +591,7 @@
             <ul class="list-group">
               <li class="list-group-item">
                 <div class="col-12 row">
-                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
                     <h6 class="title">Compras</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -647,11 +647,11 @@
       </p-tabpanel>
       <p-tabpanel value="4">
         <div class="col-12 row" style="padding: 0;" *ngFor="let cfnzs of info_usuario.conf_finanzas">
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Permisos para finanzas</h6>
           </div>
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Acceso</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -662,7 +662,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Jerarquía</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -673,7 +673,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">CREAR</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -684,7 +684,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Editar/actualizar</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -696,7 +696,7 @@
 
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Consulta</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -707,7 +707,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Eliminación</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -718,7 +718,7 @@
           </div>
           <p-divider />
           <div class="col-12 row">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin: 0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
               <h6 class="title">Ver / descargar / eliminar documentos</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -835,7 +835,7 @@
       <p-tabpanel value="5">
         <div class="col-12 row" style="padding: 0;" *ngFor="let cvhum of info_usuario.conf_valor_humano">
           <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
               <h6 class="title" style="margin: 0!important;">Acceso</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -945,7 +945,7 @@
       <p-tabpanel value="6">
         <div class="col-12 row" style="padding: 0;" *ngFor="let ccont of info_usuario.conf_contabilidad">
           <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
               <h6 class="title" style="margin: 0!important;">Acceso</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -1057,7 +1057,7 @@
               <div class="inside">
                 <!-- Acceso y Jerarquía -->
                 <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                     <h6 class="title">Acceso</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -1068,7 +1068,7 @@
                 </div>
 
                 <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                     <h6 class="title">Jerarqu&iacute;a</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -1080,7 +1080,7 @@
 
                 <!-- Permisos CRUD -->
                 <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                     <h6 class="title">CREAR</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -1091,7 +1091,7 @@
                 </div>
 
                 <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                     <h6 class="title">Editar/actualizar</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -1102,7 +1102,7 @@
                 </div>
 
                 <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                     <h6 class="title">Consulta</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -1113,7 +1113,7 @@
                 </div>
 
                 <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                     <h6 class="title">Eliminaci&oacute;n</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -1124,7 +1124,7 @@
                 </div>
 
                 <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                     <h6 class="title">Ver / descargar / eliminar documentos</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -1136,7 +1136,7 @@
 
                 <!-- Funcionalidades adicionales -->
                 <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                     <h6 class="title">Apps complementarias</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -1147,7 +1147,7 @@
                 </div>
 
                 <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                     <h6 class="title">Soporte</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -1158,7 +1158,7 @@
                 </div>
 
                 <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                     <h6 class="title">Comunicaci&oacute;n</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -1169,7 +1169,7 @@
                 </div>
 
                 <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                     <h6 class="title">Publicaciones</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -1179,7 +1179,7 @@
                   </div>
                 </div>
                 <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                     <h6 class="title">Soporte</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -1190,7 +1190,7 @@
                 </div>
 
                 <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                     <h6 class="title">Comunicaci&oacute;n</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -1201,7 +1201,7 @@
                 </div>
 
                 <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                  <div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                     <h6 class="title">Publicaciones</h6>
                   </div>
                   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">

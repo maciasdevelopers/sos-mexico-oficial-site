@@ -38,7 +38,7 @@ import { DeclaracionesService } from '../../../../../../servicios/ssic/declaraci
     '../../../../../../styles/colores.css',
     '../../../../../../styles/switches.css',
     '../../../../../../styles/navegador.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../contabilidad.css',
     './declaraciones-registro.css'
   ],

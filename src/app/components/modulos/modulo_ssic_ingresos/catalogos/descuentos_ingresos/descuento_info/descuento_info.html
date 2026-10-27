@@ -10,26 +10,26 @@
         @if (prodDetalleVinculados.length > 0 || servDetalleVinculados.length > 0) {
           <div class="col-12 row">
       
-            <div class="col-12 explain explain_column">
+            <div class="col-12 field_header field_header_column">
               <!--style="font-family: 'roboto_cr' !important;font-size: smaller;"-->
               <h6 class="title_campo_obligatorio">Folio registrado</h6>
               <h6 class="content">{{detalleDescfor.folio_descuento}}</h6>
             </div>
-            <div class="col-12 explain explain_column">
+            <div class="col-12 field_header field_header_column">
               <h6 class="title_campo_obligatorio">Alias</h6>
               <h6 class="content">{{detalleDescfor.alias_descuento}}</h6>
             </div>
       
-            <div class="col-12 explain explain_column">
+            <div class="col-12 field_header field_header_column">
               <h6 class="title_campo_obligatorio">Concepto</h6>
               <h6 class="content">{{detalleDescfor.concepto_descuento}}</h6>
             </div>
-            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
               <h6 class="title_campo_obligatorio">Aplicaci&oacute;n</h6>
               <h6 class="content">{{detalleDescfor.cuo_porc}}</h6>
             </div>
       
-            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
               <h6 class="title_campo_obligatorio">Monto de aplicaci&oacute;n</h6>
               <h6 class="content">
                 @if (detalleDescfor.cuo_porc == 'cuota') {
@@ -40,12 +40,12 @@
               </h6>
             </div>
       
-            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
               <h6 class="title_campo_obligatorio">Tipo de descuento</h6>
               <h6 class="content">{{detalleDescfor.aplicacion}}</h6>
             </div>
       
-            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
               <h6 class="title_campo_obligatorio">Inicia descuento</h6>
               <h6 class="content">
                 @if (detalleDescfor.periodo_inicio != '') {
@@ -55,7 +55,7 @@
                 }
               </h6>
             </div>
-            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
               <h6 class="title_campo_obligatorio">Termina descuento</h6>
               <h6 class="content">
                 @if (detalleDescfor.periodo_fin != '') {
@@ -81,7 +81,7 @@
         } @else {
           <form class="formSoliFact" #formSoliFact="ngForm" [formGroup]="infoFormDesc" autocomplete="off" enctype="multipart/form-data" (ngSubmit)="updateDescuento(detalleDescfor);">
             <div class="col-12 row" style="display: flex;justify-content: center;">
-              <div class="col-12 explain explain_column">
+              <div class="col-12 field_header field_header_column">
                 <h6 class="title_campo_obligatorio">Folio registrado</h6>
                 <h6 class="content">{{detalleDescfor.folio_descuento}}</h6>
               </div>
@@ -198,7 +198,7 @@
         }
       </p-tabpanel>
       <p-tabpanel value="1">
-        <div class="col-12 explain"><h6 class="title">Cat&aacute;logo general</h6></div>
+        <div class="col-12 field_header"><h6 class="title">Cat&aacute;logo general</h6></div>
         <p-table #PrdCatGralDesc [value]="prodDetalleDesc" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>
             <div class="flex">
@@ -245,7 +245,7 @@
         </p-table>
         
         <p-divider/>
-        <div class="col-12 explain"><h6 class="title">Productos vinculados</h6></div>    
+        <div class="col-12 field_header"><h6 class="title">Productos vinculados</h6></div>    
         <p-table #prdDescVinc [value]="prodDetalleVinculados" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>
             <div class="flex">
@@ -287,7 +287,7 @@
         </p-table>
         
         <p-divider/>
-        <div class="col-12 explain"><h6 class="title">Productos desvinculados recientemente</h6></div> 
+        <div class="col-12 field_header"><h6 class="title">Productos desvinculados recientemente</h6></div> 
         <p-table #prdDescUnVinc [value]="prodDetalleDeleted" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>
             <div class="flex">
@@ -329,7 +329,7 @@
         </p-table>
       </p-tabpanel>
       <p-tabpanel value="2">
-        <div class="col-12 explain"><h6 class="title">Cat&aacute;logo general</h6></div>
+        <div class="col-12 field_header"><h6 class="title">Cat&aacute;logo general</h6></div>
         <p-table #servGralCatDesc [value]="servDetalleDesc" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>
             <div class="flex">
@@ -376,7 +376,7 @@
         </p-table>
         
         <p-divider/>
-        <div class="col-12 explain"><h6 class="title">Servicios vinculados</h6></div>
+        <div class="col-12 field_header"><h6 class="title">Servicios vinculados</h6></div>
         <p-table #conceptCFDIList [value]="servDetalleVinculados" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>
             <div class="flex">
@@ -424,7 +424,7 @@
         </p-table>
         
         <p-divider/>
-        <div class="col-12 explain"><h6 class="title">Servicios desvinculados recientemente</h6></div>
+        <div class="col-12 field_header"><h6 class="title">Servicios desvinculados recientemente</h6></div>
         <p-table #conceptCFDIList [value]="servDetalleDeleted" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>
             <div class="flex">

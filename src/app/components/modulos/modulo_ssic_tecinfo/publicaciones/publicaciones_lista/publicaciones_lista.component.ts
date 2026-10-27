@@ -12,7 +12,7 @@ import Swal from 'sweetalert2';
   templateUrl: './publicaciones_lista.component.html',
   standalone:false,
   styleUrls: [
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/input_group.css',
     '../../../../../styles/file_input.css',
     '../../../../../styles/loading.css',

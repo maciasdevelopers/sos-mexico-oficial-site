@@ -34,7 +34,7 @@ import { ContCuentaContableCatalogo } from '../../../../../../modelos/cuenta-uni
     '../../../../../../styles/colores.css',
     '../../../../../../styles/switches.css',
     '../../../../../../styles/telefonos.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../contabilidad.css',
     './cuentas_contables_registro.component.css'
   ]

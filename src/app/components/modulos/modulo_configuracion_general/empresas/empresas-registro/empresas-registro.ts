@@ -38,7 +38,7 @@ import { empRfcTipoModelo } from '../../../../../modelos/empRfcTipoModelo';
     '../../../../../styles/colores.css',
     '../../../../../styles/switches.css',
     '../../../../../styles/telefonos.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../tec_info.css',
     './empresas-registro.css'
   ],

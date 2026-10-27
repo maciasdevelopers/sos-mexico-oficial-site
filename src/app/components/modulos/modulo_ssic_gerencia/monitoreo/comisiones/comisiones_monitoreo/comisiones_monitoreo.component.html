@@ -182,27 +182,27 @@
                       <div class="col-12" *ngFor="let lPay of mComi.pagos_realizados">
                         <div class="col-12 card card_roboto">
                           <div class="col-12 row card-content card_content_inside">
-                            <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                            <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                               <h6 class="title">folio</h6>
                               <h6 class="content">{{lPay.pagos_folio}}</h6>
                             </div>
-                            <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                            <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                               <h6 class="title">{{'pag_date' | translate}}</h6>
                               <h6 class="content">{{lPay.pagos_f_reg}}</h6>
                             </div>
-                            <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                            <div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                               <h6 class="title">{{'observ' | translate}}</h6>
                               <h6 class="content">{{lPay.pagos_obser}}</h6>
                             </div>
-                            <div class="col-12 col-sm-2 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                            <div class="col-12 col-sm-2 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                               <h6 class="title">{{'total_import' | translate}}</h6>
                               <h6 class="content">{{lPay.pagos_monto+" "+lPay.pagos_monco}}</h6>
                             </div>
-                            <div class="col-12 col-sm-5 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                            <div class="col-12 col-sm-5 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                               <h6 class="title">{{'pag_realiza_pers' | translate}}</h6>
                               <h6 class="content">{{lPay.pagos_persp}}</h6>
                             </div>
-                            <div class="col-12 col-sm-5 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain">
+                            <div class="col-12 col-sm-5 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header">
                               <h6 class="title">{{'auth_by' | translate}}</h6>
                               <h6 class="content">{{lPay.pagos_persa+" "}}{{'date_autho_riza' | translate}}{{"
                                 "+lPay.pagos_fauth}}</h6>

@@ -834,62 +834,62 @@
 													<span class="card-title">Acceso a m&oacute;dulos</span>
 													<div class="inside">
 														<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-															<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain"><h6 class="title">SSIC</h6></div>
+															<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header"><h6 class="title">SSIC</h6></div>
 															<div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch" style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
 																<label>No<input type="checkbox" (click)="userAccesoModuloSsic(userList.emp_token,userList.user_token,userList.inside_ssic);" [checked]="userList.inside_ssic == true"><span class="lever" style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
 															</div>
 														</div>
 														<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-															<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain"><h6 class="title">Descarga de xml</h6></div>
+															<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header"><h6 class="title">Descarga de xml</h6></div>
 															<div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch" style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
 																<label>No<input type="checkbox" (click)="userAccesoModuloDescargaXml(userList.emp_token,userList.user_token,userList.outside_descarga_xml);" [checked]="userList.outside_descarga_xml == true"><span class="lever" style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
 															</div>
 														</div>
 														<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-															<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain"><h6 class="title">Log&iacute;stica</h6></div>
+															<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header"><h6 class="title">Log&iacute;stica</h6></div>
 															<div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch" style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
 																<label>No<input type="checkbox" (click)="userAccesoModuloLogistica(userList.emp_token,userList.user_token,userList.outside_logistica);" [checked]="userList.outside_logistica == true"><span class="lever" style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
 															</div>
 														</div>
 														<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-															<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain"><h6 class="title">Compras</h6></div>
+															<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header"><h6 class="title">Compras</h6></div>
 															<div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch" style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
 																<label>No<input type="checkbox" (click)="userAccesoModuloCompras(userList.emp_token,userList.user_token,userList.outside_compras);" [checked]="userList.outside_compras == true"><span class="lever" style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
 															</div>
 														</div>
 														<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-															<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain"><h6 class="title">Proyectos</h6></div>
+															<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header"><h6 class="title">Proyectos</h6></div>
 															<div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch" style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
 																<label>No<input type="checkbox" (click)="userAccesoModuloProyectos(userList.emp_token,userList.user_token,userList.outside_proyectos);" [checked]="userList.outside_proyectos == true"><span class="lever" style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
 															</div>
 														</div>
 														<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
-															<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain"><h6 class="title">Terceros</h6></div>
+															<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header"><h6 class="title">Terceros</h6></div>
 															<div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch" style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
 																<label>No<input type="checkbox" (click)="userAccesoModuloTerceros(userList.emp_token,userList.user_token,userList.outside_terceros);" [checked]="userList.outside_terceros == true"><span class="lever" style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
 															</div>
 														</div>
 														<div class="col-12 row" style="padding: 0 !important;" *ngIf="userList.outside_terceros == true">
 															<div class="col-12 row" style="padding: 0 !important;">
-																<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain" style="padding-left: 20px!important;"><h6 class="title">Asociados</h6></div>
+																<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header" style="padding-left: 20px!important;"><h6 class="title">Asociados</h6></div>
 																<div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch" style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
 																	<label>No<input type="checkbox" (click)="userAccesoModuloTercerosAssociates(userList.emp_token,userList.user_token,userList.outside_terceros_associates);" [checked]="userList.outside_terceros_associates == true"><span class="lever" style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
 																</div>
 															</div>
 															<div class="col-12 row" style="padding: 0 !important;">
-																<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain" style="padding-left: 20px!important;"><h6 class="title">Clientes</h6></div>
+																<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header" style="padding-left: 20px!important;"><h6 class="title">Clientes</h6></div>
 																<div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch" style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
 																	<label>No<input type="checkbox" (click)="userAccesoModuloTercerosClientes(userList.emp_token,userList.user_token,userList.outside_terceros_clientes);" [checked]="userList.outside_terceros_clientes == true"><span class="lever" style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
 																</div>
 															</div>
 															<div class="col-12 row" style="padding: 0 !important;">
-																<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain" style="padding-left: 20px!important;"><h6 class="title">Proveedores</h6></div>
+																<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header" style="padding-left: 20px!important;"><h6 class="title">Proveedores</h6></div>
 																<div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch" style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
 																	<label>No<input type="checkbox" (click)="userAccesoModuloTercerosProveedores(userList.emp_token,userList.user_token,userList.outside_terceros_proveedores);" [checked]="userList.outside_terceros_proveedores == true"><span class="lever" style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
 																</div>
 															</div>
 															<div class="col-12 row" style="padding: 0 !important;">
-																<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 explain" style="padding-left: 20px!important;"><h6 class="title">Empleados</h6></div>
+																<div class="col-12 col-sm-8 col-md-3 col-lg-2 col-xl-2 col-xxl-2 field_header" style="padding-left: 20px!important;"><h6 class="title">Empleados</h6></div>
 																<div class="col-12 col-sm-4 col-md-3 col-lg-2 col-xl-2 col-xxl-2 switch" style="height: 20px;line-height: 20px;margin: 0;padding: 0;display: flex;justify-content: end;">
 																	<label>No<input type="checkbox" (click)="userAccesoModuloTercerosEmpleados(userList.emp_token,userList.user_token,userList.outside_terceros_empleados);" [checked]="userList.outside_terceros_empleados == true"><span class="lever" style="margin: 5px!important;"></span>{{'yes' | translate}}</label>
 																</div>

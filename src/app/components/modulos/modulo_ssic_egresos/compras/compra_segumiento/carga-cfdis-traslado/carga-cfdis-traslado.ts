@@ -32,7 +32,7 @@ import Swal from 'sweetalert2';
     '../../../../../../styles/modals.css',
     '../../../../../../styles/cabecera.css',
     '../../../../../../styles/cards.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/clientes.css',
     '../../../../../../styles/collapsible.css',
     '../../../../../../styles/row.css',

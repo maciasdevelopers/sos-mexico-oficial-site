@@ -41,7 +41,7 @@ import { MessageService } from 'primeng/api';
     '../../../../../../styles/radioButtons.css',
     '../../../../../../styles/paginador.css',
     '../../../../../../styles/landing.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../finanzas.css',
     './cuentas_bank_registro.component.css']
 })

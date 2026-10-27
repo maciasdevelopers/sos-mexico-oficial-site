@@ -14,7 +14,7 @@ import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_
     '../../../../../styles/input_group.css',
     '../../../../../styles/login.css',
     '../../../../../styles/images.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/buttons.css',
     '../../../../../styles/loading.css',
     '../../../../../styles/collection.css',

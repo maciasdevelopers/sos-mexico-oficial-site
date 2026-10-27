@@ -55,7 +55,7 @@ import { MessageService } from 'primeng/api';
     '../../../../../styles/landing.css',
     '../../../../../styles/loading.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/navegador.css',
     '../../inventarios.css',
     './listaactivointangegresos.component.css'

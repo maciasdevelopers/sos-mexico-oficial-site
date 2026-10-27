@@ -38,7 +38,7 @@ import { TranslateService } from '@ngx-translate/core';
     '../../../../../styles/colores.css',
     '../../../../../styles/switches.css',
     '../../../../../styles/navegador.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     './ventas-main.component.css'],
 })
 export class VentasMainComponent implements OnInit {

@@ -40,7 +40,7 @@ import { ComunicacionInternaService } from '../../../../servicios/comunicacion-i
     '../../../../styles/loading.css',
     '../../../../styles/navegador.css',
     '../../../../styles/colores.css',
-    '../../../../styles/explain.css',
+    '../../../../styles/field_header.css',
     '../../../../styles/switches.css',
     '../../modulo_ssic_inventarios/inventarios.css',
     './invent-serv-compras-alta.component.css'

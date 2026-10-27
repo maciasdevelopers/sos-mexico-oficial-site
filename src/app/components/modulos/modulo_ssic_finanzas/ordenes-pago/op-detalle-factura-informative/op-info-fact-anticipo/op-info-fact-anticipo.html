@@ -1,43 +1,43 @@
 <p-dialog header="Informaci&oacute;n de anticipos" [(visible)]="anticipo_info_view" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (detBuy of data_anticipo_detalle; track $index) {
     <div class="col-12 row">
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Datos generales del anticipo</h6>
       </div>
-      <div class="col-12 explain explain_column">
+      <div class="col-12 field_header field_header_column">
         <h6 class="title">Folio</h6>
         <h6 class="content">{{detBuy.anticipo_folio}}</h6>
       </div>
       
-      <div class="col-12 explain explain_column">
+      <div class="col-12 field_header field_header_column">
         <h6 class="title">{{'prov' | translate}}</h6>
         <h6 class="content">{{detBuy.proveedor}}</h6>
       </div>
-      <div class="col-12 explain explain_column">
+      <div class="col-12 field_header field_header_column">
         <h6 class="title">{{'fecha_cont' | translate}}</h6>
         <h6 class="content">{{detBuy.anticipo_fecha_contabilizacion}}</h6>
       </div>
-      <div class="col-12 explain explain_column">
+      <div class="col-12 field_header field_header_column">
         <h6 class="title">{{'f_pago' | translate}}</h6>
         <h6 class="content">{{detBuy.anticipo_forma_pago}}</h6>
       </div>
-      <div class="col-12 explain explain_column">
+      <div class="col-12 field_header field_header_column">
         <h6 class="title">{{'mon_name' | translate}}</h6>
         <h6 class="content">{{detBuy.anticipo_moneda_code}}</h6>
       </div>
-      <div class="col-12 explain explain_column">
+      <div class="col-12 field_header field_header_column">
         <h6 class="title">{{'total_import' | translate}}</h6>
         <h6 class="content">{{detBuy.anticipo_cantidad_anticipo_format}}</h6>
       </div>
-      <div class="col-12 explain explain_column">
+      <div class="col-12 field_header field_header_column">
         <h6 class="title">{{'mon_tipo_cambio' | translate}}</h6>
         <h6 class="content">{{detBuy.anticipo_tipo_cambio_format}}</h6>
       </div>
-      <div class="col-12 explain explain_column">
+      <div class="col-12 field_header field_header_column">
         <h6 class="title">{{'total_import_resultant' | translate}}</h6>
         <h6 class="content">{{detBuy.anticipo_monto_real_format}}</h6>
       </div>
-      <div class="col-12 explain explain_column">
+      <div class="col-12 field_header field_header_column">
         <h6 class="title">{{'observ' | translate}}</h6>
         <h6 class="content">{{detBuy.anticipo_observaciones}}</h6>
       </div>

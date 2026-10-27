@@ -86,7 +86,7 @@
           </p-select>
         </div>
 
-        <div class="col-12 explain" style="padding-left: 10px!important;margin: 0!important;margin-top: 10px!important;">
+        <div class="col-12 field_header" style="padding-left: 10px!important;margin: 0!important;margin-top: 10px!important;">
         	<h6 class="title">N&uacute;mero de cuenta contable</h6>
         	<h6 class="content">{{cuenta_contable_codigo_completo}}</h6>
         </div>
@@ -151,7 +151,7 @@ import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.ser
     '../../../../../../styles/colores.css',
     '../../../../../../styles/switches.css',
     '../../../../../../styles/telefonos.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../contabilidad.css',
     './cuentas_contables_registro.component.css'
   ]
@@ -805,7 +805,7 @@ export class CuentaPadreComponent implements OnInit {
           </p-select>
         </div>
 
-        <div class="col-12 explain" style="padding-left: 10px!important;margin: 0!important;margin-top: 10px!important;">
+        <div class="col-12 field_header" style="padding-left: 10px!important;margin: 0!important;margin-top: 10px!important;">
         	<h6 class="title">N&uacute;mero de cuenta contable</h6>
         	<h6 class="content">{{cuenta_contable_codigo_completo}}</h6>
         </div>

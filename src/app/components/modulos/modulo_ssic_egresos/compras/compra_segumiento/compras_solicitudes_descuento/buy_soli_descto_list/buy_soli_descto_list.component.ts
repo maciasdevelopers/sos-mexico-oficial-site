@@ -31,7 +31,7 @@ import { FormBuilder } from '@angular/forms';
     '../../../../../../../styles/paginador.css',
     '../../../../../../../styles/landing.css',
     '../../../../../../../styles/colores.css',
-    '../../../../../../../styles/explain.css',
+    '../../../../../../../styles/field_header.css',
     '../../../../../../../styles/switches.css',
     '../../../../egresos.css',
     './buy_soli_descto_list.component.css'

@@ -54,45 +54,45 @@
         <span class="card-title">Portal para asociados</span>
         <div class="inside">
           <div class="col-12 row" *ngFor="let vnt of detalleVentaRegistrada">
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">Folio de esta venta registrada:</h6>
               <h6 class="content">{{vnt.folio_venta}}</h6>
             </div>
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">{{'kliente' | translate}}</h6>
               <h6 class="content">{{vnt.cliente}}</h6>
             </div>
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">Punto de venta</h6>
               <h6 class="content">{{vnt.punto_venta}}</h6>
             </div>
 
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">Subtotal</h6>
               <h6 class="content">{{vnt.mx_venta_subtotal+" "+vnt.moneda_code+" / "+vnt.cnvr_venta_subtotal+" "+vnt.moneda_conv_code}}</h6>
             </div>
 
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">Descuento total</h6>
               <h6 class="content">{{vnt.mx_venta_descuento+" "+vnt.moneda_code+" / "+vnt.cnvr_venta_descuento+" "+vnt.moneda_conv_code}}</h6>
             </div>
 
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">Impuestos trasladados</h6>
               <h6 class="content">{{vnt.mx_venta_traslados+" "+vnt.moneda_code+" / "+vnt.cnvr_venta_traslados+" "+vnt.moneda_conv_code}}</h6>
             </div>
 
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">Impuestos retenidos</h6>
               <h6 class="content">{{vnt.mx_venta_retenciones+" "+vnt.moneda_code+" / "+vnt.cnvr_venta_retenciones+" "+vnt.moneda_conv_code}}</h6>
             </div>
 
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">Importe total</h6>
               <h6 class="content">{{vnt.mx_venta_importe_total+" "+vnt.moneda_code+" / "+vnt.cnvr_venta_importe_total+" "+vnt.moneda_conv_code}}</h6>
             </div>
 
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">Punto de venta</h6>
               <h6 class="content">{{vnt.mx_venta_importe_string+" "+vnt.moneda_code+" / "+vnt.cnvr_venta_importe_string+" "+vnt.moneda_conv_code}}</h6>
             </div>

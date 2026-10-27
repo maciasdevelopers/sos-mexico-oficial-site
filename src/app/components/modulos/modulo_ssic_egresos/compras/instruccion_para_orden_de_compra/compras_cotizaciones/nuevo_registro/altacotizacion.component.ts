@@ -47,7 +47,7 @@ import { SessionContextService } from '../../../../../../../servicios/session-co
     '../../../../../../../styles/listas_ps.css',
     '../../../../../../../styles/landing.css',
     '../../../../../../../styles/colores.css',
-    '../../../../../../../styles/explain.css',
+    '../../../../../../../styles/field_header.css',
     '../../../../../../../styles/contraccion.css',
     '../../../../egresos.css',
     './altacotizacion.component.css'],

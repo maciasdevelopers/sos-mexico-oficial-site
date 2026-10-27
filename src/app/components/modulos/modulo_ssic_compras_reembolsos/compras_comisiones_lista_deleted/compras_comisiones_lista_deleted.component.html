@@ -71,68 +71,68 @@
 
 <p-dialog header="COMISION SELECCIONADA: {{folio_comision}}" [(visible)]="comi_viewModal" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (detcomi of arrayComisionDetalle; track $index) {
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">{{'Esta comisión no se puede editar por que fue eliminada'}}</h6>
     </div>
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">folio</h6>
       <h6 class="content">{{detcomi.folio_comision}}</h6>
     </div>
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">{{'fecha_reg' | translate}}</h6>
       <h6 class="content">{{detcomi.fecha_comision}}</h6>
     </div>
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">{{'proy' | translate}}</h6>
       <h6 class="content">{{detcomi.comision_proyecto}}</h6>
     </div>
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">{{'comi_sionado' | translate}}</h6>
       <h6 class="content">{{detcomi.comisionado_name}}</h6>
     </div>
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">{{'observ' | translate}}</h6>
       <h6 class="content">{{detcomi.especificaciones}}</h6>
     </div>
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">{{'comi_date' | translate}}</h6>
       <h6 class="content">{{detcomi.fecha_programada_html}}</h6>
     </div>
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">{{'comi_time' | translate}}</h6>
       <h6 class="content">{{detcomi.duracion}}</h6>
     </div>
     <p-divider />
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">{{'comi_recibe_dinero' | translate}}</h6>
       <h6 class="content">{{detcomi.recibe_dinero ? ['yes' | translate] : 'No'}}</h6>
     </div>
     @if (detcomi.recibe_dinero) {
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">{{'total_import' | translate}}</h6>
         <h6 class="content">{{detcomi.dinero_recibido}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">{{'mon_name' | translate}}</h6>
         <h6 class="content">{{detcomi.comision_moneda_name}}</h6>
       </div>
     }
     <p-divider />
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">{{'comi_valida_vhum' | translate}}</h6>
       <h6 class="content">{{detcomi.valor_humano ? ['yes' | translate] : 'No'}}</h6>
     </div>
     <p-divider />
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">{{'comi_valida_eegr' | translate}}</h6>
       <h6 class="content">{{detcomi.egresos ? ['yes' | translate] : 'No'}}</h6>
     </div>
     <p-divider />
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">{{'complete' | translate}}</h6>
       <h6 class="content">{{!detcomi.concluida_bool ? 'No' : ['yes' | translate]+" "+detcomi.concluida_fecha}}</h6>
     </div>
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">{{'ubica_loca' | translate}}</h6>
       <h6 class="content">{{detcomi.ubicacion_display_name != '' ? detcomi.ubicacion_display_name : detcomi.ubicacion_colonia+', '+detcomi.ubicacion_municipio+', '+detcomi.ubicacion_codigo_postal+', '+detcomi.ubicacion_estado}}</h6>
     </div>

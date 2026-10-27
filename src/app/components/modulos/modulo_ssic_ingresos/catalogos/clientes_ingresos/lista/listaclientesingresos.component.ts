@@ -51,7 +51,7 @@ import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
     '../../../../../../styles/listas_ps.css',
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/switches.css',
     '../../../../../../styles/navegador.css',
     '../../../../../../styles/ubicaciones.css',

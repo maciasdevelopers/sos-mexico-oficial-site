@@ -50,7 +50,7 @@ import { Popover } from 'primeng/popover';
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
     '../../../../../../styles/ubicaciones.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../ingresos.css',
     './altaclientesingresos.component.css'
   ],

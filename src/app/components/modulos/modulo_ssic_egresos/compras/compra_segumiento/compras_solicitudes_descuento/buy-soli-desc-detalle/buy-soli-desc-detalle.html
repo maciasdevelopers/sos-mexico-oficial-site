@@ -56,12 +56,12 @@
               <div class="col-12">
                 @for (comp of dataCFDI_comprobante; track $index) {
                   @if (comp.title == 'Sello' || comp.title == 'Certificado') {
-                    <div class="explain explain_column">
+                    <div class="field_header field_header_column">
                       <h6 class="title">{{comp.title}}</h6>
                       <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{comp.content}}</h6>
                     </div>
                   } @else {
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">{{comp.title}}</h6>
                       <h6 class="content">{{comp.content}}</h6>
                     </div>
@@ -78,7 +78,7 @@
             <p-accordion-content>
               <div class="col-12">
                 @for (emi of dataCFDIEmisor; track $index) {
-                  <div class="explain">
+                  <div class="field_header">
                     @if (emi.title != 'Rfc del emisor') {<h6 class="title">{{emi.title}}</h6>}
                     @if (emi.title != 'Rfc del emisor') {<h6 class="content">{{emi.content}}</h6>}
                   </div>
@@ -94,7 +94,7 @@
             <p-accordion-content>
               <div class="col-12">
                 @for (rec of dataCFDIReceptor; track $index) {
-                  <div class="explain">
+                  <div class="field_header">
                     <h6 class="title">{{rec.title}}</h6>
                     <h6 class="content">{{rec.content}}</h6>
                   </div>
@@ -196,7 +196,7 @@
                       @if (conceptList === concepto_cfdi_retenciones) {
                         <tr>
                           <td colspan="14" style="padding: 10px !important;">
-                            <div class="col-12 explain">
+                            <div class="col-12 field_header">
                               <h6 class="title">Impuestos retenidos relacionados con&nbsp;</h6>
                               <h6 class="content">{{conceptList.Descripcion}}</h6>
                             </div>
@@ -249,7 +249,7 @@
                       @if (conceptList === concepto_cfdi_traslados) {
                         <tr>
                           <td colspan="14" style="padding: 10px !important;">
-                            <div class="col-12 explain">
+                            <div class="col-12 field_header">
                               <h6 class="title">Impuestos trasladados relacionados con&nbsp;</h6>
                               <h6 class="content">{{conceptList.Descripcion}}</h6>
                             </div>
@@ -304,7 +304,7 @@
                       @if (conceptList === concepto_cfdi_partida_vinculada) {
                         <tr>
                           <td colspan="14" style="padding: 10px !important;">
-                            <div class="col-12 explain">
+                            <div class="col-12 field_header">
                               <h6 class="title">Partida relacionada con&nbsp;</h6>
                               <h6 class="content">{{conceptList.Descripcion}}</h6>
                             </div>
@@ -514,7 +514,7 @@
             </p-accordion-header>
             <p-accordion-content>
               <div class="col-12 row">
-                <div class="col-12 explain">
+                <div class="col-12 field_header">
                   <h6 class="title">Retenciones</h6>
                   <h6 class="content">Total&nbsp;{{dataCFDI_impuestos_retenidos_total | currency: dataCFDI_comprobante_Moneda}}</h6>
                 </div>
@@ -559,7 +559,7 @@
                 </p-table>
               </div>
               <div class="col-12 row">
-                <div class="col-12 explain">
+                <div class="col-12 field_header">
                   <h6 class="title">Traslados</h6>
                   <h6 class="content">Total&nbsp;{{dataCFDI_impuestos_trasladados_total | currency: dataCFDI_comprobante_Moneda}}</h6>
                 </div>
@@ -614,12 +614,12 @@
               <div class="col-12 row">
                 @for (last of dataCFDIComplemento; track $index) {
                   @if (last.title == 'SelloCFD' || last.title == 'SelloSAT') {
-                    <div class="explain explain_column">
+                    <div class="field_header field_header_column">
                       <h6 class="title">{{last.title}}</h6>
                       <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{last.content}}</h6>
                     </div>
                   } @else {
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">{{last.title}}</h6>
                       <h6 class="content">{{last.content}}</h6>
                     </div>
@@ -667,7 +667,7 @@
     
     <p-divider/>
     <form method="post" class="row formCFDIPago" #formCFDIPago="ngForm" name="frmAddProv" enctype="multipart/form-data" (ngSubmit)="habilitaBtnSolicitud && solicitaDescuentoCompra(formCFDIPago);">
-      <div class="col-12 explain" style="margin-bottom: 5px!important;">
+      <div class="col-12 field_header" style="margin-bottom: 5px!important;">
         <h6 class="title">Informaci&oacute;n del CFDI</h6>
       </div>
       
@@ -871,7 +871,7 @@
       <p-divider />
   
       <form method="post" class="row formAprovDesc" #formAprovDesc="ngForm" name="frmAddProv" enctype="multipart/form-data" (ngSubmit)="enableBtnAprovDesc && aprovDescuentoCompra(formAprovDesc);">
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Aprobaci&oacute;n de solicitud</h6>
         </div>
         <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">

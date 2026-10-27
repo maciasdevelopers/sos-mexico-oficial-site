@@ -79,7 +79,7 @@
 <p-dialog header="Información de usuarios registrados" [(visible)]="window_detalle_usuario" [modal]="true" [style]="{ width: '50rem' }" [maximizable]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
   @if (window_detalle_usuario) { 
     @if (selectedUser) {
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">usuario:</h6>
         <h6 class="content">{{selectedUser.usuario_alias}}</h6>
       </div>   

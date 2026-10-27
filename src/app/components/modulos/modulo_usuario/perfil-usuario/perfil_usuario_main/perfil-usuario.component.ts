@@ -22,7 +22,7 @@ import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_
     '../../../../../styles/clientes.css',
     '../../../../../styles/collapsible.css',
     '../../../../../styles/row.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/encabezados.css',
     '../../../../../styles/buscador.css',
     '../../../../../styles/radioButtons.css',

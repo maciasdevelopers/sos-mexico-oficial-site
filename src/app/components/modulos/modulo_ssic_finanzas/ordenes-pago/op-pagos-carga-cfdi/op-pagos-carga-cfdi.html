@@ -28,7 +28,7 @@
   
     <p-divider/>
     <form method="post" class="row formCFDIPago" #formCFDIPago="ngForm" name="frmAddProv" enctype="multipart/form-data" (ngSubmit)="habilitaBtnRegistro && validateRegistraCompraCFDI(formCFDIPago);">
-      <div class="col-12 explain" style="margin-bottom: 5px!important;">
+      <div class="col-12 field_header" style="margin-bottom: 5px!important;">
         <h6 class="title">Informaci&oacute;n del CFDI</h6>
       </div>
       
@@ -43,7 +43,7 @@
               <p-accordion-content>
                 <div class="col-12">
                   @for (comp of dataCFDI_comprobante_obj | keyvalue: keepOrder; track $index) {
-                    <div [ngClass]="comp.key === 'sello' || comp.key === 'certificado' ? 'explain explain_column' : 'col-12 explain'">
+                    <div [ngClass]="comp.key === 'sello' || comp.key === 'certificado' ? 'field_header field_header_column' : 'col-12 field_header'">
                       <h6 class="title">{{ formatLabel($any(comp.key)) }}</h6>
                       <h6 class="content"
                         [attr.style]="comp.key === 'sello' || comp.key === 'certificado' ? 'text-align: justify;word-wrap: break-word;max-width: 100%;' : ''">
@@ -61,7 +61,7 @@
               <p-accordion-content>
                 <div class="col-12">
                   @for (emi of dataCFDIEmisor_obj | keyvalue: keepOrder; track $index) {
-                    <div class="explain">
+                    <div class="field_header">
                       <ng-container>
                         <h6 class="title">{{ formatLabel($any(emi.key)) }}</h6>
                         <h6 class="content">{{ emi.value }}</h6>
@@ -79,7 +79,7 @@
               <p-accordion-content>
                 <div class="col-12">
                   @for (rec of dataCFDIReceptor_obj | keyvalue: keepOrder; track $index) {
-                    <div class="explain">
+                    <div class="field_header">
                       <h6 class="title">{{ formatLabel($any(rec.key)) }}</h6>
                       <h6 class="content">{{ rec.value }}</h6>
                     </div>
@@ -196,7 +196,7 @@
               </p-accordion-header>
               <p-accordion-content>
                 <div class="col-12 row">
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">Retenciones</h6>
                     <h6 class="content">Total&nbsp;{{dataCFDI_impuestos_retenidos_total | currency: dataCFDI_comprobante_Moneda}}</h6>
                   </div>
@@ -241,7 +241,7 @@
                   </p-table>
                 </div>
                 <div class="col-12 row">
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">Traslados</h6>
                     <h6 class="content">Total&nbsp;{{dataCFDI_impuestos_trasladados_total | currency: dataCFDI_comprobante_Moneda}}</h6>
                   </div>
@@ -295,7 +295,7 @@
               <p-accordion-content>
                 <div class="col-12 row">
                   @for (last of dataCFDIComplemento_obj | keyvalue: keepOrder; track $index) {
-                    <div [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'explain explain_column' : 'col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain'">
+                    <div [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'field_header field_header_column' : 'col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header'">
                       <h6 class="title">{{ formatLabel($any(last.key)) }}</h6>
                       <h6 class="content" [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'content_text_large' : ''">{{ last.value }}</h6>
                     </div>
@@ -311,7 +311,7 @@
               <p-accordion-content>
                 @for (rel of dataCFDIRelacionados_obj | keyvalue: keepOrder; track $index) {
                   <div class="col-12">
-                    <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain">
+                    <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header">
                       <h6 class="title">{{ formatLabel($any(rel.key)) }}</h6>
                       <h6 class="content">{{ rel.value }}</h6>
                     </div>
@@ -328,14 +328,14 @@
                 <div class="col-12">
                   @for (pag of dataCFDIComplemento_pagos_obj | keyvalue: keepOrder; track $index) {
                     @if (pag.key != 'Totales' && pag.key != 'Pago') {
-                      <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain">
+                      <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header">
                         <h6 class="title">{{ formatLabel($any(pag.key)) }}</h6>
                         <h6 class="content">{{ pag.value }}</h6>
                       </div>
                     }                        
                     @if (pag.key == 'Totales') {
                       <p-divider/>
-                      <div class="col-12 explain">
+                      <div class="col-12 field_header">
                         <h6 class="title">Totales</h6>
                       </div>
                       <p-table #conceptPagoTotales [value]="$any(pag.value)" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -376,37 +376,37 @@
                     }                        
                     @if (pag.key == 'Pago') {
                       <p-divider/>
-                      <div class="col-12 explain">
+                      <div class="col-12 field_header">
                         <h6 class="title">Pagos</h6>
                       </div>
                       @let pagosList = $any(pag.value);
                       @for (pago_data of pagosList; track $index) {
-                        <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
                           <h6 class="title">{{'pag_date' | translate}}</h6>
                           <h6 class="content">{{ pago_data.FechaPago }}</h6>
                         </div>
-                        <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
                           <h6 class="title">{{'f_pago' | translate}}</h6>
                           <h6 class="content">{{ pago_data.FormaDePagoP }}</h6>
                         </div>
-                        <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
                           <h6 class="title">{{'currency' | translate}}</h6>
                           <h6 class="content">{{ pago_data.MonedaP }}</h6>
                         </div>
-                        <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
                           <h6 class="title">{{'mon_tipo_cambio' | translate}}</h6>
                           <h6 class="content">{{ pago_data.TipoCambioP }}</h6>
                         </div>
-                        <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
                           <h6 class="title">{{'monto_total' | translate}}</h6>
                           <h6 class="content">{{ pago_data.Monto }}</h6>
                         </div>
-                        <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
                           <h6 class="title">Numero de operaci&oacute;n</h6>
                           <h6 class="content">{{ pago_data.NumOperacion }}</h6>
                         </div>
                         <!--@if (pago_data.key != 'DoctoRelacionado') {
-                          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain" style="margin: 0!important;">
+                          <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header" style="margin: 0!important;">
                             <h6 class="title">{{ formatLabel($any(pago_data.key)) }}</h6>
                             <h6 class="content">{{ pago_data.value }}</h6>
                           </div>

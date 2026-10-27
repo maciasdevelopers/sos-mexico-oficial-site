@@ -81,7 +81,7 @@
 								<input *ngIf="cnvr_venta_moneda_codigo == mx_venta_moneda_codigo" class="validate disabled" disabled aria-disabled="true" type="number" min="1" max="100000000000000" [value]="cnvr_venta_tipo_cambio_simple">
 								<input *ngIf="cnvr_venta_moneda_codigo != mx_venta_moneda_codigo" class="validate" type="number" min="1" max="100000000000000" id="vent_tipoCambioventa_selected" (keyup)="editTipoCambio($event.target);">
 							</div>
-							<div class="col-12 explain"><h6 class="title">Moneda configurada para venta</h6><h6 class="content">{{cnvr_venta_moneda_codigo+" - "+cnvr_venta_moneda_nombre+" Tipo de cambio "+cnvr_venta_tipo_cambio_format}}</h6></div>
+							<div class="col-12 field_header"><h6 class="title">Moneda configurada para venta</h6><h6 class="content">{{cnvr_venta_moneda_codigo+" - "+cnvr_venta_moneda_nombre+" Tipo de cambio "+cnvr_venta_tipo_cambio_format}}</h6></div>
 						</div>
 	
 						<div class="col-12 card card_main">
@@ -183,13 +183,13 @@
 													<tr id="trDataVentas" *ngIf="lv.impuestos_aplicados.length > 0" class="{{lv.relClientServ}}">
 														<td colspan="7" class="name" style="border-radius: 0!important;">
 															<div class="col-12" style="display: flex!important;flex-wrap: wrap!important;flex-direction: row!important;justify-content: flex-start!important;padding: 0!important;">
-																<div class="explain" style="height: 15px!important;" *ngFor="let imp of lv.impuestos_aplicados">
+																<div class="field_header" style="height: 15px!important;" *ngFor="let imp of lv.impuestos_aplicados">
 																	<h6 class="title">{{imp.abreviacion_impuesto}}</h6>
 																	<h6 class="title">Tipo</h6><h6 class="content">{{imp.tipo_impuesto+"("+imp.calculo+")"}}</h6>
 																	<h6 class="title">Importe</h6><h6 class="content">{{imp.valor_para_ventaFormat+"("+imp.txtimporte+")"}}|</h6>
 																</div>
 															</div>
-															<div class="explain" style="height: 15px!important;">
+															<div class="field_header" style="height: 15px!important;">
 																<h6 class="title">Total trasladados</h6><h6 class="content">{{lv.totalTrasladadosFormat}}</h6>
 																<h6 class="title">Total retenidos</h6><h6 class="content">{{lv.totalRetenidosFormat}}</h6>
 															</div>
@@ -201,23 +201,23 @@
 										<div class="col-12 row" style="margin-top: 10px!important;display: flex;flex-wrap: wrap;justify-content: flex-end;">
 											<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6"></div>
 											<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-3 col-xxl-3">
-												<div class="col-6 explain"><h6 class="title">Pesos Mexicanos</h6></div>
-												<div class="col-12 row"><div class="col-6 explain"><h6 class="title">Subtotal</h6></div><div class="col-6 explain"><h6 class="content content_importes">{{mx_venta_subtotal}}</h6></div></div>
-												<div class="col-12 row"><div class="col-6 explain"><h6 class="title">Descuento total</h6></div><div class="col-6 explain"><h6 class="content content_importes">{{mx_venta_descuento}}</h6></div></div>
-												<div class="col-12 row"><div class="col-6 explain"><h6 class="title">Impuestos trasladados</h6></div><div class="col-6 explain"><h6 class="content content_importes">{{mx_venta_traslados}}</h6></div></div>
-												<div class="col-12 row"><div class="col-6 explain"><h6 class="title">Impuestos retenidos</h6></div><div class="col-6 explain"><h6 class="content content_importes">{{mx_venta_retenciones}}</h6></div></div>
-												<div class="col-12 row"><div class="col-6 explain"><h6 class="title">Importe total</h6></div><div class="col-6 explain"><h6 class="content content_importes">{{mx_venta_importe_total}}</h6></div></div>
-												<div class="col-12 row"><div class="col-12 explain"><h6 class="title">{{mx_venta_importe_string}}</h6></div></div>
+												<div class="col-6 field_header"><h6 class="title">Pesos Mexicanos</h6></div>
+												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Subtotal</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{mx_venta_subtotal}}</h6></div></div>
+												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Descuento total</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{mx_venta_descuento}}</h6></div></div>
+												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Impuestos trasladados</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{mx_venta_traslados}}</h6></div></div>
+												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Impuestos retenidos</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{mx_venta_retenciones}}</h6></div></div>
+												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Importe total</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{mx_venta_importe_total}}</h6></div></div>
+												<div class="col-12 row"><div class="col-12 field_header"><h6 class="title">{{mx_venta_importe_string}}</h6></div></div>
 											</div>
 				
 											<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-3 col-xxl-3" *ngIf="cnvr_venta_moneda_codigo != mx_venta_moneda_codigo">
-												<div class="col-6 explain"><h6 class="content"><strong>Otra Moneda</strong>&nbsp;{{cnvr_venta_moneda_codigo+" Tipo de cambio "+cnvr_venta_tipo_cambio_format}}</h6></div>
-												<div class="col-12 row"><div class="col-6 explain"><h6 class="title">Subtotal</h6></div><div class="col-6 explain"><h6 class="content content_importes">{{cnvr_venta_subtotal}}</h6></div></div>
-												<div class="col-12 row"><div class="col-6 explain"><h6 class="title">Descuento total</h6></div><div class="col-6 explain"><h6 class="content content_importes">{{cnvr_venta_descuento}}</h6></div></div>
-												<div class="col-12 row"><div class="col-6 explain"><h6 class="title">Impuestos trasladados</h6></div><div class="col-6 explain"><h6 class="content content_importes">{{cnvr_venta_traslados}}</h6></div></div>
-												<div class="col-12 row"><div class="col-6 explain"><h6 class="title">Impuestos retenidos</h6></div><div class="col-6 explain"><h6 class="content content_importes">{{cnvr_venta_retenciones}}</h6></div></div>
-												<div class="col-12 row"><div class="col-6 explain"><h6 class="title">Importe total</h6></div><div class="col-6 explain"><h6 class="content content_importes">{{cnvr_venta_importe_total}}</h6></div></div>
-												<div class="col-12 row"><div class="col-12 explain"><h6 class="title">{{cnvr_venta_importe_string}}</h6></div></div>
+												<div class="col-6 field_header"><h6 class="content"><strong>Otra Moneda</strong>&nbsp;{{cnvr_venta_moneda_codigo+" Tipo de cambio "+cnvr_venta_tipo_cambio_format}}</h6></div>
+												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Subtotal</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{cnvr_venta_subtotal}}</h6></div></div>
+												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Descuento total</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{cnvr_venta_descuento}}</h6></div></div>
+												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Impuestos trasladados</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{cnvr_venta_traslados}}</h6></div></div>
+												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Impuestos retenidos</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{cnvr_venta_retenciones}}</h6></div></div>
+												<div class="col-12 row"><div class="col-6 field_header"><h6 class="title">Importe total</h6></div><div class="col-6 field_header"><h6 class="content content_importes">{{cnvr_venta_importe_total}}</h6></div></div>
+												<div class="col-12 row"><div class="col-12 field_header"><h6 class="title">{{cnvr_venta_importe_string}}</h6></div></div>
 											</div>
 										</div>
 										<div class="col-12 row" style="margin-top: 10px!important;padding: 0 !important;"><!---->
@@ -268,40 +268,40 @@
 												</div>
 											</div>
 											<div class="col-12 col-sm-6 col-md-6 col-lg-8 col-xl-7 col-xxl-7 row">
-												<div class="col-12 row explain" style="display: flex;height: 100%;justify-content: center;flex-wrap: wrap;flex-direction: row;align-items: center;">
-													<div class="col-12 explain" style="height: 20px;">
+												<div class="col-12 row field_header" style="display: flex;height: 100%;justify-content: center;flex-wrap: wrap;flex-direction: row;align-items: center;">
+													<div class="col-12 field_header" style="height: 20px;">
 														<h6 class="title">Tu punto de venta, tu aliado en cada transacción.</h6>
 													</div>
-													<div class="col-12 explain" style="height: 20px;"></div>
-													<div class="col-12 explain" style="height: 20px;">
+													<div class="col-12 field_header" style="height: 20px;"></div>
+													<div class="col-12 field_header" style="height: 20px;">
 														<h6 class="title">Folio de esta venta registrada:</h6>
 														<h6 class="content">{{folio_venta_generada}}</h6>
 													</div>
-													<div class="col-12 explain" style="height: 20px;">
+													<div class="col-12 field_header" style="height: 20px;">
 														<h6 class="title">{{'f_pago' | translate}}:</h6>
 														<h6 class="content">{{venta_cobro_forma_generada}}</h6>
 													</div>
-													<div class="col-12 explain" style="height: 20px;">
+													<div class="col-12 field_header" style="height: 20px;">
 														<h6 class="title">{{'pag_date' | translate}}:</h6>
 														<h6 class="content">{{venta_cobro_fecha}}</h6>
 													</div>
-													<div class="col-12 explain" style="height: 20px;" *ngIf="venta_cobro_forma_generada == 'Tarjeta de crédito' || venta_cobro_forma_generada == 'Tarjeta de débito'">
+													<div class="col-12 field_header" style="height: 20px;" *ngIf="venta_cobro_forma_generada == 'Tarjeta de crédito' || venta_cobro_forma_generada == 'Tarjeta de débito'">
 														<h6 class="title">{{'bank' | translate}}:</h6>
 														<h6 class="content">{{venta_cobro_banco}}</h6>
 													</div>
-													<div class="col-12 explain" style="height: 20px;" *ngIf="venta_cobro_forma_generada == 'Tarjeta de crédito' || venta_cobro_forma_generada == 'Tarjeta de débito'">
+													<div class="col-12 field_header" style="height: 20px;" *ngIf="venta_cobro_forma_generada == 'Tarjeta de crédito' || venta_cobro_forma_generada == 'Tarjeta de débito'">
 														<h6 class="title">{{'card_cred' | translate}} / {{'card_deb' | translate}} / {{'bank_cuent' | translate}}:</h6>
 														<h6 class="content">{{venta_cobro_cuenta_card_clabe}}</h6>
 													</div>
-													<div class="col-12 explain" style="height: 20px;" *ngIf="venta_cobro_forma_generada != '' && venta_cobro_forma_generada != 'Efectivo'">
+													<div class="col-12 field_header" style="height: 20px;" *ngIf="venta_cobro_forma_generada != '' && venta_cobro_forma_generada != 'Efectivo'">
 														<h6 class="title">{{'num_ref' | translate}}:</h6>
 														<h6 class="content">{{venta_cobro_clave_referencia}}</h6>
 													</div>
-													<div class="col-12 explain" *ngIf="venta_cambio != ''" style="height: 20px;">
+													<div class="col-12 field_header" *ngIf="venta_cambio != ''" style="height: 20px;">
 														<h6 class="title">{{'total_import' | translate}}:</h6>
 														<h6 class="content">{{venta_cobro_importe_format+" "+venta_cobro_moneda_code}}</h6>
 													</div>
-													<div class="col-12 explain" *ngIf="venta_cambio != ''" style="height: 20px;">
+													<div class="col-12 field_header" *ngIf="venta_cambio != ''" style="height: 20px;">
 														<h6 class="title">Cambio a devolver:</h6>
 														<h6 class="content">{{venta_cambio}}</h6>
 													</div>
@@ -311,7 +311,7 @@
 										<div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
 											<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
 											<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
-												<div class="col-12 explain"><h6 class="title">¿Desea generar factura?</h6></div>
+												<div class="col-12 field_header"><h6 class="title">¿Desea generar factura?</h6></div>
 												<div class="form-check radio_check">
 													<input class="form-check-input" type="radio" name="flexRadioDefault" (click)="decideGenerarFactura('false');">
 													<label class="form-check-label" for="flexRadioDefault1">

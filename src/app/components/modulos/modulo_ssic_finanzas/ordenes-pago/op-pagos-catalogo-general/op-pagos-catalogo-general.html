@@ -171,80 +171,80 @@
 <p-dialog header="Desglose de pagos realizados" [(visible)]="pago_desglose_view" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (info_pago of pago_desglose_info; track $index) {
     <div class="col-12">
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Folio</h6>
         <h6 class="content">{{info_pago.folio_pagos}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">{{'fecha_cont' | translate}}</h6>
         <h6 class="content">{{info_pago.fecha_contabilizacion}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">{{'total_import' | translate}}</h6>
         <h6 class="content">{{info_pago.monto_pago}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">{{'observ' | translate}}</h6>
         <h6 class="content">{{info_pago.observacionesPago}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">{{'mon_tipo_cambio' | translate}}</h6>
         <h6 class="content">{{info_pago.tipo_cambio}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">{{'mon_name' | translate}}</h6>
         <h6 class="content">{{info_pago.p_moneda}}</h6>
       </div>
       @if (info_pago.medio_pago_vinculado != '') {
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">{{'f_pago' | translate}}</h6>
           <h6 class="content">{{info_pago.medio_pago_vinculado}}</h6>
         </div>
       }
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">{{'f_m_pago_cfdi' | translate}}</h6>
         <h6 class="content">{{info_pago.forma_metodo_pago_cfdi}}</h6>
       </div>
       @if (info_pago.proveedor_token != '') {
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">{{'prov' | translate}}</h6>
           <h6 class="content">{{info_pago.proveedor_name}}</h6>
         </div>
       }
       @if (info_pago.cliente_token != '') {
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">{{'kliente' | translate}}</h6>
           <h6 class="content">{{info_pago.cliente_name}}</h6>
         </div>
       }
       @if (info_pago.empleado_token != '') {
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">{{'employ' | translate}}</h6>
           <h6 class="content">{{info_pago.empleado_name}}</h6>
         </div>
       }
       @if (info_pago.acreedor_token != '') {
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">{{'acree_name' | translate}}</h6>
           <h6 class="content">{{info_pago.acreedor_name}}</h6>
         </div>
       }
       @if (info_pago.deudor_token != '') {
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">{{'deudor_name' | translate}}</h6>
           <h6 class="content">{{info_pago.deudor_name}}</h6>
         </div>
       }
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">{{'autho_riza' | translate}}</h6>
         <h6 class="content">{{info_pago.personal_pago_folio+" "+info_pago.personal_pago_name}}</h6>
       </div>
-      <!--<div class="col-12 explain">
+      <!--<div class="col-12 field_header">
         <h6 class="title">{{'autho_riza' | translate}}</h6>
         <h6 class="content">{{info_pago.personal_autoriza_folio+" "+info_pago.personal_autoriza_name}}</h6>
       </div>-->
       <div class="col-12">
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Ordenes de pago vinculadas</h6>
         </div>
         <p-table #opRelacionadasLista [value]="info_pago.ordenes_relacionadas_lista"
@@ -314,7 +314,7 @@
       </div>
     
       <div class="col-12">
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Movimientos de pago</h6>
         </div>
         <p-table #opDesglosePagosMedio [value]="info_pago.desglose_pagos_medio" showGridlines

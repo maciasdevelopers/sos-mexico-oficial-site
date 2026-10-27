@@ -40,7 +40,7 @@ import { EstablecimientosService } from '../../../../../../servicios/establecimi
     '../../../../../../styles/radioButtons.css',
     '../../../../../../styles/paginador.css',
     '../../../../../../styles/landing.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../finanzas.css',
   './tes_altacajas.component.css']
 })

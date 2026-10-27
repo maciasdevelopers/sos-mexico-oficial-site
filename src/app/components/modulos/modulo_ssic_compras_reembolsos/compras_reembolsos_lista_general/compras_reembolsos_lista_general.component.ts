@@ -36,7 +36,7 @@ import { SessionContextService } from "../../../../servicios/session-context";
     '../../../../styles/landing.css',
     '../../../../styles/colores.css',
     '../../../../styles/totales.css',
-    '../../../../styles/explain.css',
+    '../../../../styles/field_header.css',
     '../../modulo_ssic_egresos/egresos.css',
     './compras_reembolsos_lista_general.component.css',
   ]
