@@ -41,18 +41,19 @@ import { TranslateService } from '@ngx-translate/core';
 
 export class ListaDescuentosIngresosComponent implements OnInit {
   public usuario: Usuarios;
-  listaDescuentos: any = [];
+
+  listaDescuentos:any = [];
   indicadorDescuentosEnabled:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoDescuentosEnabled: Date[] | undefined;
 
-  listaDescuentosDeshabilitados: any = [];
+  listaDescuentosDeshabilitados:any = [];
   indicadorDescuentosDisabled:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoDescuentosDisabled: Date[] | undefined;
 
   public windowDescuentosInfo:boolean = false;
   public tokenDescuentosInfo:string = "";
 
-  listaDescuentosEliminados: any = [];
+  listaDescuentosEliminados:any = [];
   public windowDescuentosDeleted:boolean = false;
 
   constructor(
@@ -127,7 +128,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
   }
 
   listaDescuentosDesHabilitados() {
-    this.verDescuentosDeshabilitados(this.indicadorDescuentosEnabled);
+    this.verDescuentosDeshabilitados(this.indicadorDescuentosDisabled);
   }
 
   verDescuentosDeshabilitados(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
@@ -187,8 +188,6 @@ export class ListaDescuentosIngresosComponent implements OnInit {
       }
     });
   }
-
-
 
   openDescuentoInfo(listaDesc:any){
     this.windowDescuentosInfo = true;

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ListaPromocionesIngresosComponent } from './listapromocionesingresos.component';
+import { ListaPromocionesIngresosComponent } from './promocion_catalogo.component';
 
 describe('CatalogosComponent', () => {
   let component: ListaPromocionesIngresosComponent;

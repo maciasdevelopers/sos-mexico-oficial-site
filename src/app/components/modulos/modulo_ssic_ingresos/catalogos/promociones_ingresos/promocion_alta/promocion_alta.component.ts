@@ -8,8 +8,8 @@ import { ValidatorServService } from '../../../../../../servicios/validator-serv
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 
 @Component({
-  selector: 'ingr_catalogos_promiociones_registro',
-  templateUrl: './altapromocionesingresos.component.html',
+  selector: 'ingr_catalogos_promociones_registro',
+  templateUrl: './promocion_alta.component.html',
   standalone:false,
   styleUrls: [
     '../../../../../../styles/listas_ps.css',
@@ -35,7 +35,7 @@ import { Usuarios } from '../../../../../../modelos/Usuarios';
     '../../../../../../styles/navegador.css',
     '../../../../../../styles/colores.css',
     '../../../ingresos.css',
-    './altapromocionesingresos.component.css']
+    './promocion_alta.component.css']
 })
 
 export class AltaPromocionesIngresosComponent implements OnInit {

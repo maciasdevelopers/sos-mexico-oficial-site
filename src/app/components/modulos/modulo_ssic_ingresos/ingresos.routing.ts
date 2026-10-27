@@ -9,7 +9,7 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 
 // importacion de componentes
 	import { ListaDescuentosIngresosComponent } from "./catalogos/descuentos_ingresos/descuento_catalogo/descuento_catalogo.component";
-	import { ListaPromocionesIngresosComponent } from "./catalogos/promociones_ingresos/promocion_catalogo/listapromocionesingresos.component";
+	import { ListaPromocionesIngresosComponent } from "./catalogos/promociones_ingresos/promocion_catalogo/promocion_catalogo.component";
 	//ListaProdIngresosComponent
 	//ListaProdIngresosComponent
 	import { ListaClientesIngresosComponent } from "./catalogos/clientes_ingresos/lista/listaclientesingresos.component";

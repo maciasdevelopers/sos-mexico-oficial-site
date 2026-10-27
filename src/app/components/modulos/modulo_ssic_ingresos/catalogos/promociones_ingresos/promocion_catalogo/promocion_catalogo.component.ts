@@ -1,4 +1,4 @@
-import { Component,OnInit, Renderer2 } from '@angular/core';
+import { ChangeDetectorRef, Component,OnInit, Renderer2 } from '@angular/core';
 import { InterfServicios } from '../../../../../../interfaces/intef-servicios';
 import Swal from 'sweetalert2';
 import { IntefPromociones } from '../../../../../../interfaces/intef-promociones';
@@ -11,9 +11,8 @@ import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encryp
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
-  selector: 'ingr_catalogos_promiociones_catalogo',
-  templateUrl:
-  './listapromocionesingresos.component.html',
+  selector: 'ingr_catalogos_promociones_catalogo',
+  templateUrl:'./promocion_catalogo.component.html',
   standalone:false,
   styleUrls: [
     '../../../../../../styles/listas_ps.css',
@@ -40,15 +39,25 @@ import { TranslateService } from '@ngx-translate/core';
     '../../../../../../styles/navegador.css',
     '../../../../../../styles/colores.css',
     '../../../ingresos.css',
-    './listapromocionesingresos.component.css']
+    './promocion_catalogo.component.css']
 })
 
 export class ListaPromocionesIngresosComponent implements OnInit {
   options = {};
   public usuario: Usuarios;
-  arrayPromociones: IntefPromociones[] = [];
-  arrayPromocionesdesact: IntefPromociones[] = [];
-  arrayPromocionesdelete: IntefPromociones[] = [];
+  arrayPromociones:any = [];
+  indicadorPromocionesEnabled:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoPromocionesEnabled: Date[] | undefined;
+
+  listPromocionesDisabled:any = [];
+  indicadorPromocionesDisabled:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoPromocionesDisabled: Date[] | undefined;
+  
+  public windowPromocionesInfo:boolean = false;
+  public tokenPromocionInfo:string = "";
+
+  arrayPromocionesDelete:any = [];
+  public windowPromocionesDeleted:boolean = false;
 
   constructor(
     private renderer: Renderer2,
@@ -56,18 +65,66 @@ export class ListaPromocionesIngresosComponent implements OnInit {
     private validator:ValidatorServService,
     private sentinela:SentinelArkManager,
     private encryptor:ServEncryptService,
-    private translate:TranslateService) {
+    private translate:TranslateService,
+    private cd: ChangeDetectorRef
+  ) {
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     }
 
   ngOnInit(): void {
-    var elems = document.querySelectorAll('.tooltipped');
-    this.listasPromociones();
+    this.verPromocionesHabilitadas('hoy');
     this.listasDesactPromociones();
     this.listasDeletedPromociones();
   }
 
-  listasPromociones(){
+  listaPromocionesHabilitadas() {
+    this.verPromocionesHabilitadas(this.indicadorPromocionesEnabled);
+  }
+
+  verPromocionesHabilitadas(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
+    this.indicadorPromocionesEnabled = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var promo_vig_otras_fechas = document.getElementById("promo_vig_otras_fechas");
+      if (this.rangoPeriodoPromocionesEnabled && this.rangoPeriodoPromocionesEnabled[1]) {
+        const dateInicio = this.rangoPeriodoPromocionesEnabled[0];
+        const dateFin = this.rangoPeriodoPromocionesEnabled[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(promo_vig_otras_fechas);
+          } else {
+            this.validator.errorInputRow(promo_vig_otras_fechas);
+          }
+        } else {
+          this.validator.errorInputRow(promo_vig_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(promo_vig_otras_fechas);
+      }
+    }
+    
+    //this._descServ.getListaDescuentos(filtro,periodo_inicio,periodo_fin).subscribe({
+    //  next: (response) => {        
+    //    if (response.status === 'success') {
+    //      this.listaDescuentos = response.descuentos;
+    //      this.cd.detectChanges();
+    //    } else {
+    //      this.listaDescuentos = [];
+    //    }
+    //  },
+    //  error: (err) => {
+    //    console.error('Error al cargar cuentas bancarias:', err);
+    //    this.listaDescuentos = [];
+    //  }
+    //});
+
     this._promoServ.getListaPromociones().subscribe((data: any) => {
       console.log(data);
       if (data.status == 'success') {        
@@ -76,11 +133,59 @@ export class ListaPromocionesIngresosComponent implements OnInit {
     });
   }
 
-  listasDesactPromociones(){
+  listaPromocionesDeshabilitadas() {
+    this.verPromocionesDeshabilitadas(this.indicadorPromocionesDisabled);
+  }
+
+  verPromocionesDeshabilitadas(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
+    this.indicadorPromocionesDisabled = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var promo_disabled_otras_fechas = document.getElementById("promo_disabled_otras_fechas");
+      if (this.rangoPeriodoPromocionesDisabled && this.rangoPeriodoPromocionesDisabled[1]) {
+        const dateInicio = this.rangoPeriodoPromocionesDisabled[0];
+        const dateFin = this.rangoPeriodoPromocionesDisabled[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(promo_disabled_otras_fechas);
+          } else {
+            this.validator.errorInputRow(promo_disabled_otras_fechas);
+          }
+        } else {
+          this.validator.errorInputRow(promo_disabled_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(promo_disabled_otras_fechas);
+      }
+    }
+
+    //this._descServ.getListadescuentosdesac(filtro,periodo_inicio,periodo_fin).subscribe({
+    //  next: (response) => {        
+    //    if (response.status === 'success') {
+    //      this.listaDescuentosDeshabilitados = response.descuentos;
+    //      this.cd.detectChanges();
+    //    } else {
+    //      this.listaDescuentosDeshabilitados = [];
+    //    }
+    //  },
+    //  error: (err) => {
+    //    console.error('Error al cargar cuentas bancarias:', err);
+    //    this.listaDescuentosDeshabilitados = [];
+    //  }
+    //});
+
+
     this._promoServ.getListapromocionesdesac().subscribe((data: any) => {
       console.log(data);
       if (data.status == 'success') {        
-        this.arrayPromocionesdesact = Object.values(data.promociones);
+        this.listPromocionesDisabled = Object.values(data.promociones);
       }
     });
   }
@@ -89,13 +194,17 @@ export class ListaPromocionesIngresosComponent implements OnInit {
     this._promoServ.getListapromocionesdelete().subscribe((data: any) => {
       console.log(data);
       if (data.status == 'success') {        
-        this.arrayPromocionesdelete = Object.values(data.promociones);
+        this.arrayPromocionesDelete = Object.values(data.promociones);
       }
     });
   }
 
   functViewPromocion(token_promocion:any){
 
+  }
+  openPromocionInfo(listaPromo:any){
+    this.windowPromocionesInfo = true;
+    this.tokenPromocionInfo = listaPromo.token_promocion;
   }
 
   eliminaPromocion(token_promocion:any){
@@ -121,7 +230,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
                 showConfirmButton:false,
                 timer: 3000
               });
-              this.listasPromociones();
+              this.listaPromocionesHabilitadas();
               this.listasDesactPromociones();
               this.listasDeletedPromociones();
             }
@@ -166,7 +275,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
                 showConfirmButton:false,
                 timer: 3000
               });
-              this.listasPromociones();
+              this.listaPromocionesHabilitadas();
               this.listasDesactPromociones();
               this.listasDeletedPromociones();
             }
@@ -211,7 +320,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
                 showConfirmButton:false,
                 timer: 3000
               });
-              this.listasPromociones();
+              this.listaPromocionesHabilitadas();
               this.listasDesactPromociones();
               this.listasDeletedPromociones();
             }

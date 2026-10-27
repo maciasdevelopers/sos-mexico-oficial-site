@@ -22,8 +22,8 @@ import { DashboardModule } from '../dashboard.module';
 
 import { ListaDescuentosIngresosComponent } from './catalogos/descuentos_ingresos/descuento_catalogo/descuento_catalogo.component';
 import { AltaDescuentosIngresosComponent } from './catalogos/descuentos_ingresos/descuento_alta/descuento_alta.component';
-import { ListaPromocionesIngresosComponent } from './catalogos/promociones_ingresos/promocion_catalogo/listapromocionesingresos.component';
-import { AltaPromocionesIngresosComponent } from './catalogos/promociones_ingresos/promocion_alta/altapromocionesingresos.component';
+import { ListaPromocionesIngresosComponent } from './catalogos/promociones_ingresos/promocion_catalogo/promocion_catalogo.component';
+import { AltaPromocionesIngresosComponent } from './catalogos/promociones_ingresos/promocion_alta/promocion_alta.component';
 //ListaProdIngresosComponent
 //ListaProdIngresosComponent
 import { ListaClientesIngresosComponent } from './catalogos/clientes_ingresos/lista/listaclientesingresos.component';

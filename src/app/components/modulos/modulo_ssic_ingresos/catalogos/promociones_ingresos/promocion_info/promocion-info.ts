@@ -1,4 +1,4 @@
-import { Component, Renderer2 } from '@angular/core';
+import { Component, Input, Renderer2 } from '@angular/core';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { PromocionesService } from '../../../../../../servicios/ssic/promociones.service';
@@ -6,7 +6,7 @@ import { promocionesAngularModelo } from '../../../../../../modelos/promocionesA
 import Swal from 'sweetalert2';
 
 @Component({
-  selector: 'app-promocion-info',
+  selector: 'ingr_catalogos_promociones_info',
   standalone: false,
   templateUrl: './promocion-info.html',
   styleUrl: './promocion-info.css'
@@ -34,13 +34,20 @@ export class PromocionInfo {
     this.promocionesModelo = new promocionesAngularModelo('','','','','','','');
   }
 
-  functViewPromocion(token_promocion:any){
-    this._promoServ.getViewPromociones(token_promocion).subscribe(
+  @Input() set desglose_promocion(value: string) {
+    if (value) {
+      this.tknPromocion = value;
+      this.verPromocionDesglose();
+    }
+  }
+
+  verPromocionDesglose(){
+    this._promoServ.getViewPromociones(this.tknPromocion).subscribe(
       response => {
         if (response.status == 'success') {
           console.log(response.datosPromocion);
           this.datosDetallePromo = response.datosPromocion;
-          this.tknPromocion = response.datosPromocion[0]['token_promocion'];
+          //this.tknPromocion = response.datosPromocion[0]['token_promocion'];
           this.promocionesModelo.alias = response.datosPromocion[0]['alias_promocion'];
           this.promocionesModelo.concepto = response.datosPromocion[0]['concepto_promocion'];
           this.promocionesModelo.aplicacion = response.datosPromocion[0]['cuo_porc'];
@@ -261,7 +268,7 @@ export class PromocionInfo {
               this.promocionesModelo.fecha_inicia = '';
               this.promocionesModelo.fecha_termina = '';
 
-              this.functViewPromocion(token_promocion);
+              this.verPromocionDesglose();
               //this.listasPromociones();
             }
             if (response.status == 'error') {
@@ -306,7 +313,7 @@ export class PromocionInfo {
                 showConfirmButton:false,
                 timer: 3000
               });
-              this.functViewPromocion(this.tknPromocion);
+              this.verPromocionDesglose();
               //this.listasPromociones();
             }
             if (response.status == 'error') {
@@ -350,7 +357,7 @@ export class PromocionInfo {
                 showConfirmButton:false,
                 timer: 3000
               });
-              this.functViewPromocion(this.tknPromocion);
+              this.verPromocionDesglose();
               //this.listasPromociones();
             }
             if (response.status == 'error') {
@@ -394,7 +401,7 @@ export class PromocionInfo {
                 showConfirmButton:false,
                 timer: 3000
               });
-              this.functViewPromocion(this.tknPromocion);
+              this.verPromocionDesglose();
               //this.listasPromociones();
             }
             if (response.status == 'error') {
@@ -438,7 +445,7 @@ export class PromocionInfo {
                 showConfirmButton:false,
                 timer: 3000
               });
-              this.functViewPromocion(this.tknPromocion);
+              this.verPromocionDesglose();
               //this.listasPromociones();
             }
             if (response.status == 'error') {
@@ -482,7 +489,7 @@ export class PromocionInfo {
                 showConfirmButton:false,
                 timer: 3000
               })
-              this.functViewPromocion(this.tknPromocion);
+              this.verPromocionDesglose();
               //this.listasPromociones();
             }
             if (response.status == 'error') {
@@ -526,7 +533,7 @@ export class PromocionInfo {
                 showConfirmButton:false,
                 timer: 3000
               });
-              this.functViewPromocion(this.tknPromocion);
+              this.verPromocionDesglose();
               //this.listasPromociones();
             }
             if (response.status == 'error') {
