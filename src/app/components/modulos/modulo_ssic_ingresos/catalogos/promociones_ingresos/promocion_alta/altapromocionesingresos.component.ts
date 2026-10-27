@@ -48,10 +48,11 @@ export class AltaPromocionesIngresosComponent implements OnInit {
     private renderer: Renderer2,
     private validator:ValidatorServService,
     private translate:TranslateService,
-    private _promoServ: PromocionesService) {
-      this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
-      this.promocionesModelo = new promocionesAngularModelo('','','','','','','');
-    }
+    private _promoServ: PromocionesService
+  ) {
+    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    this.promocionesModelo = new promocionesAngularModelo('','','','','','','');
+  }
 
   ngOnInit(): void {
     //$('.tooltipped').tooltip();

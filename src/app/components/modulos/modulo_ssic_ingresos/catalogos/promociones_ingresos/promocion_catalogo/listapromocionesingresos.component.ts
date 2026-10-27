@@ -45,45 +45,10 @@ import { TranslateService } from '@ngx-translate/core';
 
 export class ListaPromocionesIngresosComponent implements OnInit {
   options = {};
-
-  public isTrueCollapsed:boolean = true;
-  public isDisabledCollapsed:boolean = false;
-  public isDeletedCollapsed:boolean = false;
-
-  pagePromoVigentes:number = 1;
-  pagePromoDesact:number = 1;
-  pagePromoDeleted:number = 1;
-
-  public mayusAccess:boolean;
-  public numberAccess:boolean;
-  public symbolAccess:boolean;
-  public accessCode:any;
-  public enabledAccess:any;
-
-  public promocionesModelo: promocionesAngularModelo;
-
   public usuario: Usuarios;
-  arrayServiciosVig : InterfServicios[] = [];
-  public tknPromocion:string;
-
-  datosDetallePromo:any = [];
-
-  servDetallePromo:any = []; pageservDetallePromo:number = 1;
-  servDetalleVinculados:any = []; pageservDetalleVinculados:number = 1;
-  servDetalleDeleted:any = []; pageservDetalleDeleted:number = 1;
-
-  prodDetallePromo:any = []; pageprodDetallePromo:number = 1;
-  prodDetalleVinculados:any = []; pageprodDetalleVinculados:number = 1;
-  prodDetalleDeleted:any = []; pageprodDetalleDeleted:number = 1;
-
-  arrayServiciosDel : InterfServicios[] = [];
-
   arrayPromociones: IntefPromociones[] = [];
   arrayPromocionesdesact: IntefPromociones[] = [];
   arrayPromocionesdelete: IntefPromociones[] = [];
-  public view_lista_promociones:boolean = false;
-  public view_lista_promociones_deshabilitadas:boolean = false;
-  public view_lista_promociones_eliminadas:boolean = false;
 
   constructor(
     private renderer: Renderer2,
@@ -92,14 +57,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
     private sentinela:SentinelArkManager,
     private encryptor:ServEncryptService,
     private translate:TranslateService) {
-      this.promocionesModelo = new promocionesAngularModelo('','','','','','','');
       this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
-      this.tknPromocion = '';
-      this.mayusAccess = false;
-      this.numberAccess = false;
-      this.symbolAccess = false;
-      this.accessCode = null;
-      this.enabledAccess = null;
     }
 
   ngOnInit(): void {
@@ -110,9 +68,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
   }
 
   listasPromociones(){
-    this.view_lista_promociones = false;
     this._promoServ.getListaPromociones().subscribe((data: any) => {
-      this.view_lista_promociones = true;
       console.log(data);
       if (data.status == 'success') {        
         this.arrayPromociones = Object.values(data.promociones);
@@ -121,9 +77,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
   }
 
   listasDesactPromociones(){
-    this.view_lista_promociones_deshabilitadas = false;
     this._promoServ.getListapromocionesdesac().subscribe((data: any) => {
-      this.view_lista_promociones_deshabilitadas = true;
       console.log(data);
       if (data.status == 'success') {        
         this.arrayPromocionesdesact = Object.values(data.promociones);
@@ -132,9 +86,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
   }
 
   listasDeletedPromociones(){
-    this.view_lista_promociones_eliminadas = false;
     this._promoServ.getListapromocionesdelete().subscribe((data: any) => {
-      this.view_lista_promociones_eliminadas = true;
       console.log(data);
       if (data.status == 'success') {        
         this.arrayPromocionesdelete = Object.values(data.promociones);
@@ -142,100 +94,8 @@ export class ListaPromocionesIngresosComponent implements OnInit {
     });
   }
 
-  cerrarModal(modal:any){
-    $(modal).removeClass("open");
-    this.datosDetallePromo = [];
-    this.enabledAccess = null;
-  }
-
-  validateaccessCode(event:any){
-    if (event.value != '') {
-
-      if (this.validator.filterPasswordMayus(event.value[0]) == true) {
-        this.mayusAccess = true;//correctobtn(mayusConfirmacion);
-      } else {
-        this.mayusAccess = false;//correctobtn(mayusPrimera);
-      }
-
-      if (this.validator.filterPasswordNumber(event.value.trim()) == true) {
-        this.numberAccess = true;//correctobtn(numberConfirmacion);
-      } else {
-        this.numberAccess = false;//correctobtn(numberPrimera);
-      }
-
-      if (this.validator.filterPasswordSymbol(event.value) == true) {
-        this.symbolAccess = true;//correctobtn(symbolConfirmacion);
-      } else {
-        this.symbolAccess = false;//correctobtn(symbolConfirmacion);
-      }
-
-      if (this.mayusAccess == true && this.numberAccess == true && this.symbolAccess == true) {
-        if (this.validator.filterPassword(event.value) == true && event.value.length == 8) {
-          this.validator.correctoInput2(event,'&nbsp;&#xf023; Contraseña incorrecta');
-          this.accessCode = this.encryptor.santoEncryptPass(event.value);
-          //console.log(this.encryptor.)
-        } else {
-          this.accessCode = '';
-          this.validator.errorInput2(event,'&nbsp;&#xf023; Número de caracteres invalido');
-        }
-      } else {
-        this.accessCode = '';
-        this.validator.errorInput2(event,'&nbsp;&#xf023; código de acceso invalida');
-      }
-
-    } else {
-      this.accessCode = '';
-      this.validator.errorInput2(event,'&nbsp;&#xf023; Ingrese código de acceso');
-      this.mayusAccess = false;//errorbtn(mayusPrimera);
-      this.numberAccess = false;//errorbtn(numberPrimera);
-      this.symbolAccess = false;//errorbtn(symbolPrimera);
-    }
-  }
-
   functViewPromocion(token_promocion:any){
-    this._promoServ.getViewPromociones(token_promocion).subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response.datosPromocion);
-          this.datosDetallePromo = response.datosPromocion;
-          this.tknPromocion = response.datosPromocion[0]['token_promocion'];
-          this.promocionesModelo.alias = response.datosPromocion[0]['alias_promocion'];
-					this.promocionesModelo.concepto = response.datosPromocion[0]['concepto_promocion'];
-					this.promocionesModelo.aplicacion = response.datosPromocion[0]['cuo_porc'];
-					this.promocionesModelo.monto = response.datosPromocion[0]['cantidad_base'];
-					this.promocionesModelo.tipo = response.datosPromocion[0]['aplicacion'];
-					this.promocionesModelo.fecha_inicia = response.datosPromocion[0]['periodo_inicio'];
-					this.promocionesModelo.fecha_termina = response.datosPromocion[0]['periodo_fin'];
 
-          console.log(this.promocionesModelo.alias+" + "+response.datosPromocion[0]['alias_promocion']);
-
-          this.servDetallePromo = response.datosPromocion[0]['servicios'];
-          this.servDetalleVinculados = response.datosPromocion[0]['serviciosVinculados'];
-          this.servDetalleDeleted = response.datosPromocion[0]['serviciosDeleted'];
-          this.prodDetallePromo = response.datosPromocion[0]['productos'];
-          this.prodDetalleVinculados = response.datosPromocion[0]['productosVinculados'];
-          this.prodDetalleDeleted = response.datosPromocion[0]['productosDeleted'];
-
-          var porcentajeCarga = 0;
-          var intervalo = setInterval(() => {
-            porcentajeCarga = porcentajeCarga +1;
-            var porcentDiv = porcentajeCarga+'%';
-            $(".h6CargaModalPromo").html('cargando... '+porcentDiv);
-            if (porcentajeCarga == 100) {
-              clearInterval(intervalo);
-              setTimeout(function(){
-                $("#loadingmodalPromocion").fadeOut("slow");
-              },3000);
-            }
-          },30);
-
-        }
-
-      },
-      error => {
-        console.log(error);
-      }
-    )
   }
 
   eliminaPromocion(token_promocion:any){

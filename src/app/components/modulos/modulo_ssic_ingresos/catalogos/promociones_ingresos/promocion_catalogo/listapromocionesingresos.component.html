@@ -21,65 +21,61 @@
 						</p-tablist>
 						<p-tabpanels>
 							<p-tabpanel value="0">
-								<div class="col-12 row" *ngIf="view_lista_promociones == true" style="padding:0!important;">
-									<table id="table_ing_promociones_true" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
-                    <thead>
-                      <tr>
-                        <th>Folio</th>
-                        <th>Alias</th>
-                        <th>{{'concept' | translate}}</th>
-                        <th class="ultimo"></th>
-                        <th class="ultimo"></th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr *ngFor="let listaPromo of arrayPromociones; index as i">
-                        <td>{{listaPromo.folio}}</td>
-                        <td>{{listaPromo.alias}}</td>
-                        <td>{{listaPromo.concepto}}</td>
-                        <td>
-                          <a class="btn bg-blue-600" data-bs-toggle="modal" data-bs-target="#windowInfoPromocion" (click)="functViewPromocion(listaPromo.token_promocion);"><i class="fa-solid fa-info"></i></a>
-                        </td>
-                        <td>
-                          <a (click)="eliminaPromocion(listaPromo.token_promocion);" class="btn btn_extend text-bg-danger rounded-3">
-                            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                          </a>
-                        </td>
-                      </tr>
-                    </tbody>
-									</table>
-								</div>
+                <table id="table_ing_promociones_true" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+                  <thead>
+                    <tr>
+                      <th>Folio</th>
+                      <th>Alias</th>
+                      <th>{{'concept' | translate}}</th>
+                      <th class="ultimo"></th>
+                      <th class="ultimo"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let listaPromo of arrayPromociones; index as i">
+                      <td>{{listaPromo.folio}}</td>
+                      <td>{{listaPromo.alias}}</td>
+                      <td>{{listaPromo.concepto}}</td>
+                      <td>
+                        <a class="btn bg-blue-600" data-bs-toggle="modal" data-bs-target="#windowInfoPromocion" (click)="functViewPromocion(listaPromo.token_promocion);"><i class="fa-solid fa-info"></i></a>
+                      </td>
+                      <td>
+                        <a (click)="eliminaPromocion(listaPromo.token_promocion);" class="btn btn_extend text-bg-danger rounded-3">
+                          <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                        </a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
 							</p-tabpanel>
 							<p-tabpanel value="1">
-								<div class="col-12 row" *ngIf="view_lista_promociones_deshabilitadas == true" style="padding:0!important;">
-									<table id="table_ing_promociones_disabled" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
-                    <thead>
-                      <tr>
-                        <th>Folio</th>
-                        <th>Alias</th>
-                        <th>{{'f_delete' | translate}}</th>
-                        <th class="ultimo"></th>
-                        <th class="ultimo"></th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr *ngFor="let listaPromoDSact of arrayPromocionesdesact; index as i">
-                        <td class="noneView">{{listaPromoDSact.token_promocion}}</td>
-                        <td>{{listaPromoDSact.folio}}</td>
-                        <td>{{listaPromoDSact.alias}}</td>
-                        <td>{{listaPromoDSact.concepto}}</td>
-                        <td>
-                          <a class="btn bg-blue-600" data-bs-toggle="modal" data-bs-target="#windowInfoPromocion" (click)="functViewPromocion(listaPromoDSact.token_promocion);"><i class="fa-solid fa-info"></i></a>
-                        </td>
-                        <td>
-                          <a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaPromocion(listaPromoDSact.token_promocion);">
-                            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                          </a>
-                        </td>
-                      </tr>
-                    </tbody>
-									</table>
-								</div>
+                <table id="table_ing_promociones_disabled" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+                  <thead>
+                    <tr>
+                      <th>Folio</th>
+                      <th>Alias</th>
+                      <th>{{'f_delete' | translate}}</th>
+                      <th class="ultimo"></th>
+                      <th class="ultimo"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let listaPromoDSact of arrayPromocionesdesact; index as i">
+                      <td class="noneView">{{listaPromoDSact.token_promocion}}</td>
+                      <td>{{listaPromoDSact.folio}}</td>
+                      <td>{{listaPromoDSact.alias}}</td>
+                      <td>{{listaPromoDSact.concepto}}</td>
+                      <td>
+                        <a class="btn bg-blue-600" data-bs-toggle="modal" data-bs-target="#windowInfoPromocion" (click)="functViewPromocion(listaPromoDSact.token_promocion);"><i class="fa-solid fa-info"></i></a>
+                      </td>
+                      <td>
+                        <a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaPromocion(listaPromoDSact.token_promocion);">
+                          <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                        </a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
 							</p-tabpanel>
 						</p-tabpanels>
 					</p-tabs>
@@ -184,36 +180,34 @@
 									<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
 								</div>
 								<div class="modal-body">
-									<div class="col-12 row" *ngIf="view_lista_promociones_eliminadas == true" style="padding:0!important;">
-										<table id="table_ing_promociones_false" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
-                      <thead>
-                        <tr>
-                          <th>Folio</th>
-                          <th>Alias</th>
-                          <th>{{'f_delete' | translate}}</th>
-                          <th class="ultimo"></th>
-                          <th class="ultimo"></th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr *ngFor="let listaPromodel of arrayPromocionesdelete; index as i">
-                          <td>{{listaPromodel.folio}}</td>
-                          <td>{{listaPromodel.alias}}</td>
-                          <td>{{listaPromodel.concepto}}</td>
-                          <td>
-                            <a class="btn btn_extend text-bg-success rounded-3" (click)="restauraPromocion(listaPromodel.token_promocion);">
-                              <i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
-                            </a>
-                          </td>
-                          <td>
-                            <a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaPermPromocion(listaPromodel.token_promocion);">
-                              <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                            </a>
-                          </td>
-                        </tr>
-                      </tbody>
-										</table>
-									</div>
+                  <table id="table_ing_promociones_false" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
+                    <thead>
+                      <tr>
+                        <th>Folio</th>
+                        <th>Alias</th>
+                        <th>{{'f_delete' | translate}}</th>
+                        <th class="ultimo"></th>
+                        <th class="ultimo"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let listaPromodel of arrayPromocionesdelete; index as i">
+                        <td>{{listaPromodel.folio}}</td>
+                        <td>{{listaPromodel.alias}}</td>
+                        <td>{{listaPromodel.concepto}}</td>
+                        <td>
+                          <a class="btn btn_extend text-bg-success rounded-3" (click)="restauraPromocion(listaPromodel.token_promocion);">
+                            <i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
+                          </a>
+                        </td>
+                        <td>
+                          <a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaPermPromocion(listaPromodel.token_promocion);">
+                            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                          </a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
 								</div>
 								<div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
 							</div>

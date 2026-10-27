@@ -1,4 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, Renderer2 } from '@angular/core';
+import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { TranslateService } from '@ngx-translate/core';
+import { PromocionesService } from '../../../../../../servicios/ssic/promociones.service';
+import { promocionesAngularModelo } from '../../../../../../modelos/promocionesAngularModelo';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-promocion-info',
@@ -7,8 +12,27 @@ import { Component } from '@angular/core';
   styleUrl: './promocion-info.css'
 })
 export class PromocionInfo {
+  public promocionesModelo: promocionesAngularModelo;
+  public tknPromocion:string = "";
+
   datosDetallePromo:any = [];
 
+  servDetallePromo:any = [];
+  servDetalleVinculados:any = [];
+  servDetalleDeleted:any = [];
+
+  prodDetallePromo:any = [];
+  prodDetalleVinculados:any = [];
+  prodDetalleDeleted:any = [];
+
+  constructor(
+    private renderer: Renderer2,
+    private validator:ValidatorServService,
+    private translate:TranslateService,
+    private _promoServ: PromocionesService
+  ) {
+    this.promocionesModelo = new promocionesAngularModelo('','','','','','','');
+  }
 
   functViewPromocion(token_promocion:any){
     this._promoServ.getViewPromociones(token_promocion).subscribe(
@@ -238,7 +262,7 @@ export class PromocionInfo {
               this.promocionesModelo.fecha_termina = '';
 
               this.functViewPromocion(token_promocion);
-              this.listasPromociones();
+              //this.listasPromociones();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -283,7 +307,7 @@ export class PromocionInfo {
                 timer: 3000
               });
               this.functViewPromocion(this.tknPromocion);
-              this.listasPromociones();
+              //this.listasPromociones();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -327,7 +351,7 @@ export class PromocionInfo {
                 timer: 3000
               });
               this.functViewPromocion(this.tknPromocion);
-              this.listasPromociones();
+              //this.listasPromociones();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -371,7 +395,7 @@ export class PromocionInfo {
                 timer: 3000
               });
               this.functViewPromocion(this.tknPromocion);
-              this.listasPromociones();
+              //this.listasPromociones();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -415,7 +439,7 @@ export class PromocionInfo {
                 timer: 3000
               });
               this.functViewPromocion(this.tknPromocion);
-              this.listasPromociones();
+              //this.listasPromociones();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -459,7 +483,7 @@ export class PromocionInfo {
                 timer: 3000
               })
               this.functViewPromocion(this.tknPromocion);
-              this.listasPromociones();
+              //this.listasPromociones();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -503,7 +527,7 @@ export class PromocionInfo {
                 timer: 3000
               });
               this.functViewPromocion(this.tknPromocion);
-              this.listasPromociones();
+              //this.listasPromociones();
             }
             if (response.status == 'error') {
               Swal.fire({

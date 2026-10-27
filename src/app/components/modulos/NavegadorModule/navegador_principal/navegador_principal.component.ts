@@ -249,7 +249,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               { key: '0-1-2', label: 'menu_sales_services', link: './plataformas/ssic/ingresos/servicios_para_venta' },
               { key: '0-1-3', label: 'menu_sales_taxes', link: './plataformas/ssic/ingresos/impuestos_aplicables_a_ventas' },
               { key: '0-1-4', label: 'menu_discounts', link: './plataformas/ssic/ingresos/descuentos' },
-              { key: '0-1-5', label: 'menu_promotions', link: './plataformas/ssic/ingresos/catalogodepromociones' },
+              { key: '0-1-5', label: 'menu_promotions', link: './plataformas/ssic/ingresos/promociones' },
             ]
           },
           {
@@ -311,7 +311,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
             children: [
               { key: '1-1-0', label: 'clientes', link: './plataformas/ssic/ingresos/catalogodeclientes' },
               { key: '1-1-4', label: 'menu_discounts', link: './plataformas/ssic/ingresos/descuentos' },
-              { key: '1-1-5', label: 'menu_promotions', link: './plataformas/ssic/ingresos/catalogodepromociones' },
+              { key: '1-1-5', label: 'menu_promotions', link: './plataformas/ssic/ingresos/promociones' },
               { key: '1-1-6', label: 'menu_sales_taxes', link: './plataformas/ssic/contabilidad/catalogo_general_impuestos' },
             ]
           },
