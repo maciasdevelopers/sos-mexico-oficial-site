@@ -190,18 +190,6 @@ export class ListaPromocionesIngresosComponent implements OnInit {
     });
   }
 
-  listasDeletedPromociones(){
-    this._promoServ.getListapromocionesdelete().subscribe((data: any) => {
-      console.log(data);
-      if (data.status == 'success') {        
-        this.arrayPromocionesDelete = Object.values(data.promociones);
-      }
-    });
-  }
-
-  functViewPromocion(token_promocion:any){
-
-  }
   openPromocionInfo(listaPromo:any){
     this.windowPromocionesInfo = true;
     this.tokenPromocionInfo = listaPromo.token_promocion;
@@ -250,6 +238,19 @@ export class ListaPromocionesIngresosComponent implements OnInit {
         );
       }
     })
+  }
+
+  openWindowPromocionesEliminadas(){
+    this.windowPromocionesDeleted = true;
+  }
+
+  listasDeletedPromociones(){
+    this._promoServ.getListapromocionesdelete().subscribe((data: any) => {
+      console.log(data);
+      if (data.status == 'success') {        
+        this.arrayPromocionesDelete = Object.values(data.promociones);
+      }
+    });
   }
 
   restauraPromocion(token_promocion:any){
