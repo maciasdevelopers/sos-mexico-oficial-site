@@ -61,13 +61,15 @@ export class DescuentoInfo implements OnInit{
 
   arrayServiciosVig : InterfServicios[] = [];
 
-  servDetalleDesc:any = []; pageservDetalleDesc:number = 1;
-  servDetalleVinculados:any = []; pageservDetalleVinculados:number = 1;
-  servDetalleDeleted:any = []; pageservDetalleDeleted:number = 1;
+  ventasVincDescuentos:any = [];
 
-  prodDetalleDesc:any = []; pageprodDetalleDesc:number = 1;
-  prodDetalleVinculados:any = []; pageprodDetalleVinculados:number = 1;
-  prodDetalleDeleted:any = []; pageprodDetalleDeleted:number = 1;
+  servDetalleDesc:any = [];
+  servDetalleVinculados:any = [];
+  servDetalleDeleted:any = [];
+
+  prodDetalleDesc:any = [];
+  prodDetalleVinculados:any = [];
+  prodDetalleDeleted:any = [];
 
   arrayServiciosDel : InterfServicios[] = [];
   infoFormDesc: FormGroup;
@@ -118,6 +120,7 @@ export class DescuentoInfo implements OnInit{
             this.infoFormDesc.patchValue({forma_de_aplicacion: desc.cuo_porc});
             this.infoFormDesc.patchValue({tipo_de_descuento: desc.aplicacion});
   
+            this.ventasVincDescuentos = desc.ventas_vinculadas;
             this.servDetalleDesc = desc.servicios;
             this.servDetalleVinculados = desc.serviciosVinculados;
             this.servDetalleDeleted = desc.serviciosDeleted;
