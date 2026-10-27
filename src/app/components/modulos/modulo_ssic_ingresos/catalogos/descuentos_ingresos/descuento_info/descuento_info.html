@@ -4,10 +4,11 @@
       <p-tab value="0">Datos generales del descuento</p-tab>
       <p-tab value="1">Productos / Mercanc&iacute;as</p-tab>
       <p-tab value="2">Servicios</p-tab>
+      <p-tab value="3">Ventas relacionadas</p-tab>
     </p-tablist>
     <p-tabpanels>
       <p-tabpanel value="0">
-        @if (prodDetalleVinculados.length > 0 || servDetalleVinculados.length > 0) {
+        @if (ventasVincDescuentos.length > 0 || prodDetalleVinculados.length > 0 || servDetalleVinculados.length > 0) {
           <div class="col-12 row">
       
             <div class="col-12 field_header field_header_column">
@@ -468,6 +469,12 @@
               </td>
             </tr>
           </ng-template>
+        </p-table>
+      </p-tabpanel>
+      <p-tabpanel value="3">
+        <div class="col-12 field_header"><h6 class="title"></h6></div>
+        <p-table #ventasVinc [value]="ventasVincDescuentos" [globalFilterFields]="['']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+
         </p-table>
       </p-tabpanel>
     </p-tabpanels>
