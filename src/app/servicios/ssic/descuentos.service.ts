@@ -53,8 +53,9 @@ export class DescuentosService {
     .pipe(catchError(this.handlerError))
   }
 
-  registraDescuento(alias:string,concepto:string,aplicacion:string,monto:string,tipo:string,fecha_inicia:string,fecha_termina:string):Observable<any>{
+  registraDescuento(fecha_contab_desc:string,alias:string,concepto:string,aplicacion:string,monto:string,tipo:string,fecha_inicia:string,fecha_termina:string):Observable<any>{
     let data = {
+      "fecha_contab_desc":fecha_contab_desc,
       "alias":alias,
       "concepto":concepto,
       "aplicacion":aplicacion,
@@ -78,6 +79,7 @@ export class DescuentosService {
       "fecha_inicia":fecha_inicia,
       "fecha_termina":fecha_termina
     };
+    console.log(data);
     return this._httpClient.post(this.url+'ingresos_catalogos_updategeneralesdescuento',data)
     .pipe(catchError(this.handlerError));
   }

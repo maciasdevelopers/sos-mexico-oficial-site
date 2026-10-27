@@ -93,7 +93,7 @@
                 </div>
                 <div class="modal-body">
                   <div class="col-12">
-                    <div class="col-12" *ngFor="let prm of datosDetallePromo">
+                    <!--<div class="col-12" *ngFor="let prm of datosDetallePromo">
                       <div class="col-12">
                         <div class="col-12 explain">
                           <h6 class="title">Folio registrado</h6>
@@ -106,7 +106,7 @@
 													  	(click)="prm.status_activacion == true ? desactivaPromocion($event.target,prm.token_promocion) : activaPromocion($event.target,prm.token_promocion);">
 													  	{{prm.fecha_activacion+" "}}<i style="width: 10%!important;" class="fas" [ngClass]="prm.status_activacion == true ? 'fa-ban' : 'fa-bell'"></i>
 													  </a>
-                          <!-- placement="top" tooltip="retenciones"-->
+                          <!-_- placement="top" tooltip="retenciones"-_->
                           </h6>
                         </div>
                         <div class="col-12 explain">
@@ -161,14 +161,14 @@
                           <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
                           <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
                             <a class="btn btnRow text-bg-success rounded-3" [ngClass]="!validaBtnUpdatePromo() ? 'disabled' : ''" [attr.disabled]="!validaBtnUpdatePromo() ? true : null" 
-                              [attr.aria-disabled]="!validaBtnUpdatePromo() ? true : null" (click)="validaBtnUpdatePromo() && updatePromocion($event.target,prm.token_promocion);"><!--promocionesModelo.fecha_inicia > promocionesModelo.fecha_termina-->
+                              [attr.aria-disabled]="!validaBtnUpdatePromo() ? true : null" (click)="validaBtnUpdatePromo() && updatePromocion($event.target,prm.token_promocion);"><!-_-promocionesModelo.fecha_inicia > promocionesModelo.fecha_termina-_->
 															<i class="fas fa-sign-in-alt"></i>
 														</a>
                           </div>
                         </div>
                       </div>
                       <div class="col-12"></div>
-                    </div>
+                    </div>-->
                   </div>
                 </div>
                 <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>

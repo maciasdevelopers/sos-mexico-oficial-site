@@ -22,8 +22,8 @@ import { DashboardModule } from '../dashboard.module';
 
 import { ListaDescuentosIngresosComponent } from './catalogos/descuentos_ingresos/descuento_catalogo/descuento_catalogo.component';
 import { AltaDescuentosIngresosComponent } from './catalogos/descuentos_ingresos/descuento_alta/descuento_alta.component';
-import { ListaPromocionesIngresosComponent } from './catalogos/promociones_ingresos/lista/listapromocionesingresos.component';
-import { AltaPromocionesIngresosComponent } from './catalogos/promociones_ingresos/alta/altapromocionesingresos.component';
+import { ListaPromocionesIngresosComponent } from './catalogos/promociones_ingresos/promocion_catalogo/listapromocionesingresos.component';
+import { AltaPromocionesIngresosComponent } from './catalogos/promociones_ingresos/promocion_alta/altapromocionesingresos.component';
 //ListaProdIngresosComponent
 //ListaProdIngresosComponent
 import { ListaClientesIngresosComponent } from './catalogos/clientes_ingresos/lista/listaclientesingresos.component';
@@ -84,6 +84,7 @@ import { NotaDeVentaRegistro } from './ventas/seguimiento_venta/notas_de_venta/n
 import { NotasDeVentaLista } from './ventas/seguimiento_venta/notas_de_venta/notas-de-venta-lista/notas-de-venta-lista';
 import { DescuentoInfo } from './catalogos/descuentos_ingresos/descuento_info/descuento_info';
 import { CardModule } from 'primeng/card';
+import { PromocionInfo } from './catalogos/promociones_ingresos/promocion_info/promocion-info';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -116,6 +117,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     NotaDeVentaRegistro,
     NotasDeVentaLista,
     DescuentoInfo,
+    PromocionInfo,
   ],
   imports: [
     //BrowserModule,

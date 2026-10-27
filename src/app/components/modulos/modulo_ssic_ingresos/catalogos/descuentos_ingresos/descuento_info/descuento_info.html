@@ -1,214 +1,203 @@
-<div class="col-12" *ngFor="let detalleDescfor of datosDetalleDesc">
-  <div *ngIf="enabledAccess == null || enabledAccess == '' || detalleDescfor.validateVinculo == true">
-    <div class="row rowServ" id="rowDescuentoAct">
-
-      <div class="col-12 explain explain_column">
-        <!--style="font-family: 'roboto_cr' !important;font-size: smaller;"-->
-        <h6 class="title_campo_obligatorio">Folio registrado</h6>
-        <h6 class="content">{{detalleDescfor.folio_descuento}}</h6>
-      </div>
-      <div class="col-12 explain explain_column">
-        <h6 class="title_campo_obligatorio">Alias</h6>
-        <h6 class="content">{{detalleDescfor.alias_descuento}}</h6>
-      </div>
-
-      <div class="col-12 explain explain_column">
-        <h6 class="title_campo_obligatorio">Concepto</h6>
-        <h6 class="content">{{detalleDescfor.concepto_descuento}}</h6>
-      </div>
-      <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
-        <h6 class="title_campo_obligatorio">Aplicaci&oacute;n</h6>
-        <h6 class="content">{{detalleDescfor.cuo_porc}}</h6>
-      </div>
-
-      <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
-        <h6 class="title_campo_obligatorio">Monto de aplicaci&oacute;n</h6>
-        <h6 class="content">
-          @if (detalleDescfor.cuo_porc == 'cuota') {
-            ${{detalleDescfor.cantidad_base}}
-          } @else {
-            {{detalleDescfor.cantidad_base}}%
-          }
-        </h6>
-      </div>
-
-      <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
-        <h6 class="title_campo_obligatorio">Tipo de descuento</h6>
-        <h6 class="content">{{detalleDescfor.aplicacion}}</h6>
-      </div>
-
-      <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
-        <h6 class="title_campo_obligatorio">Inicia descuento</h6>
-        <h6 class="content">
-          @if (detalleDescfor.periodo_inicio != '') {
-            {{detalleDescfor.periodo_inicio}}
-          } @else {
-            ---
-          }
-        </h6>
-      </div>
-      <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
-        <h6 class="title_campo_obligatorio">Termina descuento</h6>
-        <h6 class="content">
-          @if (detalleDescfor.periodo_fin != '') {
-            {{detalleDescfor.periodo_fin}}
-          } @else {
-            ---
-          }
-        </h6>
-      </div>
-      <div class="col-12">
-        @if (detalleDescfor.status_activacion) {
-          <a class="btn btn_extend text-bg-danger rounded-3">
-            * &Uacute;ltima activaci&oacute;n&nbsp;{{detalleDescfor.fecha_activacion+" "}}&nbsp;<i class="fas fa-ban"></i>&nbsp;Detener descuento
-          </a>
-        } @else {
-          <a class="btn btn_extend text-bg-success rounded-3">
-            * &Uacute;ltima desactivaci&oacute;nn&nbsp;{{detalleDescfor.fecha_activacion+" "}}&nbsp;<i class="fas fa-bell"></i>&nbsp;Habilitar descuento
-          </a>
-        }
-      </div>
-
-    </div>
-  </div>
-  <div *ngIf="enabledAccess != null && enabledAccess != '' && detalleDescfor.validateVinculo == false">
-    <div class="row rowServ" id="rowDescuentoAct">
-
-      <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-        <h6 class="errorTh">* Folio registrado</h6>
-        <h6>{{detalleDescfor.folio_descuento}}</h6>
-      </div>
-      <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-        <h6 *ngIf="detalleDescfor.status_activacion == true" class="errorTh">* &Uacute;ltima activaci&oacute;n</h6>
-        <h6 *ngIf="detalleDescfor.status_activacion == false" class="errorTh">* &Uacute;ltima desactivaci&oacute;n</h6>
-        <a (click)="desactivaDescuento($event.target,detalleDescfor.token_descuentos);" style="width: 100%!important;"
-          class="btn btnGuardar btnStop waves-effect waves-light tooltipped"
-          *ngIf="detalleDescfor.status_activacion == true" data-position="top" data-tooltip="Detener descuento">
-          {{detalleDescfor.fecha_activacion+" "}}<i style="width: 10%!important;" class="fas fa-ban"></i>
-        </a>
-
-        <a (click)="activaDescuento($event.target,detalleDescfor.token_descuentos);" style="width: 100%!important;"
-          class="btn btnGuardar btnNotActiv waves-effect waves-light tooltipped"
-          *ngIf="detalleDescfor.status_activacion == false" data-position="top" data-tooltip="Habilitar descuento">
-          {{detalleDescfor.fecha_activacion+" "}}<i style="width: 10%!important;" class="fas fa-bell"></i>
-        </a>
-      </div>
-      <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-        <h6 class="errorTh">* Alias</h6>
-        <input (keyup)="aliasServDesc($event.target);" value="{{detalleDescfor.alias_descuento}}"
-           class="validate" name="aliasDescuento" type="text">
-      </div>
-
-      <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-        <h6 class="errorTh">* Concepto</h6>
-        <input *ngIf="descuentosModelo.alias == ''" value="{{detalleDescfor.concepto_descuento}}" class="validate" name="conceptoDescuento" type="text" disabled>
-        <input *ngIf="descuentosModelo.alias != ''" value="{{detalleDescfor.concepto_descuento}}" (keyup)="conceptoServDesc($event.target);" class="validate" name="conceptoDescuento" type="text">
-      </div>
-      <div class="col-12 col-sm-6 col-md-3 col-lg-2" *ngIf="descuentosModelo.concepto == ''">
-        <h6 class="errorTh">* Aplicación</h6>
-        <select name="selectCotaPorcDescuento" disabled>
-          <option value="" disabled selected>{{'opt_select' | translate}}</option>
-          <option *ngIf="detalleDescfor.cuo_porc == 'cuota'" value="cuota" disabled selected>Cuota</option>
-          <option *ngIf="detalleDescfor.cuo_porc == 'porcentaje'" value="cuota">Cuota</option>
-          <option *ngIf="detalleDescfor.cuo_porc == 'porcentaje'" value="porcentaje" disabled selected>Porcentaje</option>
-          <option *ngIf="detalleDescfor.cuo_porc == 'cuota'" value="porcentaje">Porcentaje</option>
-        </select>
-      </div>
-      <div class="col-12 col-sm-6 col-md-3 col-lg-2" *ngIf="descuentosModelo.concepto != ''">
-        <h6 class="errorTh">* Aplicación</h6>
-        <select (change)="cuotaPorcServDesc($event.target);" name="selectCotaPorcDescuento">
-          <option value="" disabled selected>{{'opt_select' | translate}}</option>
-          <option *ngIf="detalleDescfor.cuo_porc == 'cuota'" value="cuota" disabled selected>Cuota</option>
-          <option *ngIf="detalleDescfor.cuo_porc == 'porcentaje'" value="cuota">Cuota</option>
-          <option *ngIf="detalleDescfor.cuo_porc == 'porcentaje'" value="porcentaje" disabled selected>Porcentaje</option>
-          <option *ngIf="detalleDescfor.cuo_porc == 'cuota'" value="porcentaje">Porcentaje</option>
-        </select>
-      </div>
-
-      <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-        <h6 class="errorTh">* Monto de aplicación</h6>
-        <input value="{{detalleDescfor.cantidad_base}}" *ngIf="descuentosModelo.aplicacion == ''" type="number" name="cantidadBaseDescuento" disabled>
-        <input value="{{detalleDescfor.cantidad_base}}" *ngIf="descuentosModelo.aplicacion != ''" (keyup)="cantidadBaseKeyUp($event.target);" type="number" name="cantidadBaseDescuento">
-      </div>
-
-      <div class="col-12 col-sm-6 col-md-3 col-lg-2" *ngIf="descuentosModelo.monto == ''">
-        <h6 class="errorTh">* Tipo de descuento</h6>
-        <select name="selectTipo" class="validate" name="selectTipoDescuento" disabled>
-          <option >{{'opt_select' | translate}}</option>
-          <option *ngIf="detalleDescfor.aplicacion == 'eventual'" value="eventual" disabled selected>Eventual</option>
-          <option *ngIf="detalleDescfor.aplicacion != 'eventual'" value="eventual">Eventual</option>
-          <option *ngIf="detalleDescfor.aplicacion == 'indeterminado'" value="pIndeterminado" disabled selected>Periodo Indeterminado</option>
-          <option *ngIf="detalleDescfor.aplicacion != 'indeterminado'" value="pIndeterminado">Periodo Indeterminado</option>
-          <option *ngIf="detalleDescfor.aplicacion == 'determinado'" value="pDeterminado" disabled selected>Periodo Determinado</option>
-          <option *ngIf="detalleDescfor.aplicacion != 'determinado'" value="pDeterminado">Periodo Determinado</option>
-        </select>
-      </div>
-      <div class="col-12 col-sm-6 col-md-3 col-lg-2" *ngIf="descuentosModelo.monto != ''">
-        <h6 class="errorTh">* Tipo de descuento</h6>
-        <select name="selectTipo" (change)="tipoDescuentoServDesc($event.target);" class="validate" name="selectTipoDescuento">
-          <option >{{'opt_select' | translate}}</option>
-          <option *ngIf="detalleDescfor.aplicacion == 'usa'" value="eventual" disabled selected>Eventual</option>
-          <option *ngIf="detalleDescfor.aplicacion != 'usa'" value="eventual">Eventual</option>
-          <option *ngIf="detalleDescfor.aplicacion == 'ind'" value="pIndeterminado" disabled selected>Periodo Indeterminado</option>
-          <option *ngIf="detalleDescfor.aplicacion != 'ind'" value="pIndeterminado">Periodo Indeterminado</option>
-          <option *ngIf="detalleDescfor.aplicacion == 'det'" value="pDeterminado" disabled selected>Periodo Determinado</option>
-          <option *ngIf="detalleDescfor.aplicacion != 'det'" value="pDeterminado">Periodo Determinado</option>
-        </select>
-      </div>
-
-      <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-        <h6 class="errorTh">* Inicia descuento</h6>
-        <input *ngIf="descuentosModelo.tipo == '' || descuentosModelo.tipo == 'eventual'"
-          value="{{detalleDescfor.periodo_inicio}}" class="datepicker" name="fechaInicioDesc" type="date" disabled>
-        <input *ngIf="descuentosModelo.tipo != '' && descuentosModelo.tipo != 'eventual'"
-          value="{{detalleDescfor.periodo_inicio}}" (change)="fechaInicioServDesc($event.target);" class="datepicker" name="fechaInicioDesc" type="date">
-      </div>
-      <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-        <h6 class="errorTh">* Termina descuento</h6>
-        <input *ngIf="descuentosModelo.tipo == '' || descuentosModelo.tipo != 'pDeterminado'"
-          value="{{detalleDescfor.periodo_fin}}" class="datepicker" name="fechaFinDesc" type="date" disabled>
-        <input id="asfechaFinDesc" *ngIf="descuentosModelo.tipo != '' && descuentosModelo.tipo == 'pDeterminado'"
-          value="{{detalleDescfor.periodo_fin}}" (keyup)="fechaFinServDesc($event.target);" class="datepicker" name="fechaFinDesc" type="date">
-      </div>
-
-      <div class="col-12">
-        <div class="col-12 col-sm-3 col-md-3 col-lg-2 col-xl-2 col-xxl-2"></div>
-        <div class="col-12 col-sm-6 col-md-3 col-lg-2 col-xl-2 col-xxl-2">
-          <a *ngIf="descuentosModelo.alias == detalleDescfor.alias_descuento &&
-            descuentosModelo.concepto == detalleDescfor.concepto_descuento &&
-            descuentosModelo.aplicacion == detalleDescfor.cuo_porc &&
-            descuentosModelo.monto == detalleDescfor.cantidad_base &&
-            descuentosModelo.tipo == detalleDescfor.aplicacion &&
-            descuentosModelo.fecha_inicia == detalleDescfor.periodo_inicio &&
-            descuentosModelo.fecha_termina == detalleDescfor.periodo_fin"
-            class="btn btnRow btnGuardar text-bg-success rounded-3" disabled><!--descuentosModelo.fecha_inicia > descuentosModelo.fecha_termina-->
-            <i class="fas fa-sign-in-alt"></i>
-          </a>
-
-          <a *ngIf="descuentosModelo.alias != detalleDescfor.alias_descuento ||
-            descuentosModelo.concepto != detalleDescfor.concepto_descuento ||
-            descuentosModelo.aplicacion != detalleDescfor.cuo_porc ||
-            descuentosModelo.monto != detalleDescfor.cantidad_base ||
-            descuentosModelo.tipo != detalleDescfor.aplicacion ||
-            descuentosModelo.fecha_inicia != detalleDescfor.periodo_inicio ||
-            descuentosModelo.fecha_termina != detalleDescfor.periodo_fin"
-            (click)="updateDescuento($event.target,detalleDescfor.token_descuentos);"
-            class="btn btnRow btnGuardar text-bg-success rounded-3">
-            <i class="fas fa-sign-in-alt"></i>
-          </a>
-        </div>
-        <div class="col-12 col-sm-3 col-md-3 col-lg-2 col-xl-2 col-xxl-2"></div>
-      </div>
-
-    </div>
-  </div>
+<div class="col-12" *ngFor="let detalleDescfor of datosDetalleDesc">  
   <p-tabs value="0">
     <p-tablist>
-      <p-tab value="0">Productos / Mercanc&iacute;as</p-tab>
-      <p-tab value="1">Servicios</p-tab>
+      <p-tab value="0">Datos generales del descuento</p-tab>
+      <p-tab value="1">Productos / Mercanc&iacute;as</p-tab>
+      <p-tab value="2">Servicios</p-tab>
     </p-tablist>
     <p-tabpanels>
       <p-tabpanel value="0">
+        @if (prodDetalleVinculados.length > 0 || servDetalleVinculados.length > 0) {
+          <div class="col-12 row">
+      
+            <div class="col-12 explain explain_column">
+              <!--style="font-family: 'roboto_cr' !important;font-size: smaller;"-->
+              <h6 class="title_campo_obligatorio">Folio registrado</h6>
+              <h6 class="content">{{detalleDescfor.folio_descuento}}</h6>
+            </div>
+            <div class="col-12 explain explain_column">
+              <h6 class="title_campo_obligatorio">Alias</h6>
+              <h6 class="content">{{detalleDescfor.alias_descuento}}</h6>
+            </div>
+      
+            <div class="col-12 explain explain_column">
+              <h6 class="title_campo_obligatorio">Concepto</h6>
+              <h6 class="content">{{detalleDescfor.concepto_descuento}}</h6>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
+              <h6 class="title_campo_obligatorio">Aplicaci&oacute;n</h6>
+              <h6 class="content">{{detalleDescfor.cuo_porc}}</h6>
+            </div>
+      
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
+              <h6 class="title_campo_obligatorio">Monto de aplicaci&oacute;n</h6>
+              <h6 class="content">
+                @if (detalleDescfor.cuo_porc == 'cuota') {
+                  ${{detalleDescfor.cantidad_base}}
+                } @else {
+                  {{detalleDescfor.cantidad_base}}%
+                }
+              </h6>
+            </div>
+      
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
+              <h6 class="title_campo_obligatorio">Tipo de descuento</h6>
+              <h6 class="content">{{detalleDescfor.aplicacion}}</h6>
+            </div>
+      
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
+              <h6 class="title_campo_obligatorio">Inicia descuento</h6>
+              <h6 class="content">
+                @if (detalleDescfor.periodo_inicio != '') {
+                  {{detalleDescfor.periodo_inicio}}
+                } @else {
+                  ---
+                }
+              </h6>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 explain explain_column">
+              <h6 class="title_campo_obligatorio">Termina descuento</h6>
+              <h6 class="content">
+                @if (detalleDescfor.periodo_fin != '') {
+                  {{detalleDescfor.periodo_fin}}
+                } @else {
+                  ---
+                }
+              </h6>
+            </div>
+            <div class="col-12">
+              @if (detalleDescfor.status_activacion) {
+                <a class="btn btn_extend text-bg-danger rounded-3">
+                  * &Uacute;ltima activaci&oacute;n&nbsp;{{detalleDescfor.fecha_activacion+" "}}
+                </a>
+              } @else {
+                <a class="btn btn_extend text-bg-success rounded-3">
+                  * &Uacute;ltima desactivaci&oacute;nn&nbsp;{{detalleDescfor.fecha_activacion+" "}}
+                </a>
+              }
+            </div>
+      
+          </div>
+        } @else {
+          <form class="formSoliFact" #formSoliFact="ngForm" [formGroup]="infoFormDesc" autocomplete="off" enctype="multipart/form-data" (ngSubmit)="updateDescuento(detalleDescfor);">
+            <div class="col-12 row" style="display: flex;justify-content: center;">
+              <div class="col-12 explain explain_column">
+                <h6 class="title_campo_obligatorio">Folio registrado</h6>
+                <h6 class="content">{{detalleDescfor.folio_descuento}}</h6>
+              </div>
+              
+              <div class="col-12">
+                @if (detalleDescfor.status_activacion) {
+                  <a class="btn btn_extend text-bg-danger rounded-3" (click)="desactivaDescuento($event.target,detalleDescfor.token_descuentos);">
+                    * &Uacute;ltima activaci&oacute;n&nbsp;{{detalleDescfor.fecha_activacion+" "}}&nbsp;<i class="fas fa-ban"></i>&nbsp;Detener descuento
+                  </a>
+                } @else {
+                  <a class="btn btn_extend text-bg-success rounded-3" (click)="activaDescuento($event.target,detalleDescfor.token_descuentos);">
+                    * &Uacute;ltima desactivaci&oacute;nn&nbsp;{{detalleDescfor.fecha_activacion+" "}}&nbsp;<i class="fas fa-bell"></i>&nbsp;Habilitar descuento
+                  </a>
+                }
+              </div>
+    
+              <div class="col-12 col-sm-8 col-md-8 col-lg-6 col-xl-6 col-xxl-6">
+                <div class="input-group col-12">
+                  <label for="producto_regCat" id="lblProducto" class="activeInput">* Alias</label>
+                  <input (keyup)="aliasServDesc($event.target);" value="{{detalleDescfor.alias_descuento}}" class="validate" name="aliasDescuento" type="text">
+                </div>
+            
+                <div class="input-group col-12">
+                  <label for="producto_regCat" id="lblProducto" class="activeInput">* Concepto</label>
+                  <input value="{{detalleDescfor.concepto_descuento}}" (keyup)="conceptoServDesc($event.target);" class="validate" name="conceptoDescuento" type="text">
+                </div>
+    
+                <div class="input-group col-12">
+                  <label for="selectedFormaAplicacion" id="lblProducto" class="activeInput">* Aplicación</label>
+                  <!--<select (change)="cuotaPorcServDesc($event.target);" name="selectCotaPorcDescuento">
+                    <option value="" disabled selected>{{'opt_select' | translate}}</option>
+                    <option *ngIf="detalleDescfor.cuo_porc == 'cuota'" value="cuota" disabled selected>Cuota</option>
+                    <option *ngIf="detalleDescfor.cuo_porc == 'porcentaje'" value="cuota">Cuota</option>
+                    <option *ngIf="detalleDescfor.cuo_porc == 'porcentaje'" value="porcentaje" disabled selected>Porcentaje</option>
+                    <option *ngIf="detalleDescfor.cuo_porc == 'cuota'" value="porcentaje">Porcentaje</option>
+                  </select>-->
+                  
+                  <p-select [options]="formas_aplicacion" id="selectedFormaAplicacion" formControlName="forma_de_aplicacion" name="selectedFormaAplicacion" optionLabel="forma_view" [filter]="true" filterBy="forma_view" [showClear]="true"
+                    [placeholder]="'opt_select' | translate" class="w-full md:w-56" optionValue="forma_db" (onChange)="cuotaPorcServDesc($event.value);">
+                    <ng-template #selectedItem let-selectedOption>
+                      <div class="flex items-center gap-2">
+                        <div>{{selectedOption.forma_view}}</div>
+                      </div>
+                    </ng-template>
+                    <ng-template let-mon #item>
+                      <div class="flex items-center gap-2">
+                        <div>{{mon.forma_view}}</div>
+                      </div>
+                    </ng-template>
+                  </p-select>
+                </div>
+            
+                <div class="input-group col-12">
+                  <label for="producto_regCat" id="lblProducto" class="activeInput">* Monto de aplicación</label>
+                  <input [disabled]="descuentosModelo.aplicacion == ''" value="{{detalleDescfor.cantidad_base}}" (keyup)="cantidadBaseKeyUp($event.target);" type="number" name="cantidadBaseDescuento">
+                </div>
+            
+                <div class="input-group col-12">
+                  <label for="producto_regCat" id="lblProducto" class="activeInput">* Tipo de descuento</label>
+                  <!--<select name="selectTipo" (change)="tipoDescuentoServDesc($event.target);" class="validate" name="selectTipoDescuento">
+                    <option >{{'opt_select' | translate}}</option>
+                    <option *ngIf="detalleDescfor.aplicacion == 'usa'" value="eventual" disabled selected>Eventual</option>
+                    <option *ngIf="detalleDescfor.aplicacion != 'usa'" value="eventual">Eventual</option>
+                    <option *ngIf="detalleDescfor.aplicacion == 'ind'" value="pIndeterminado" disabled selected>Periodo Indeterminado</option>
+                    <option *ngIf="detalleDescfor.aplicacion != 'ind'" value="pIndeterminado">Periodo Indeterminado</option>
+                    <option *ngIf="detalleDescfor.aplicacion == 'det'" value="pDeterminado" disabled selected>Periodo Determinado</option>
+                    <option *ngIf="detalleDescfor.aplicacion != 'det'" value="pDeterminado">Periodo Determinado</option>
+                  </select>-->
+                  
+                  <p-select [options]="tipos_descuentos" id="selectedTipoDescuento" formControlName="tipo_de_descuento" name="selectedTipoDescuento" optionLabel="tipo_desc_view" [filter]="true" filterBy="tipo_desc_view" [showClear]="true"
+                    [placeholder]="'opt_select' | translate" class="w-full md:w-56" optionValue="tipo_desc_db" (onChange)="tipoDescuentoServDesc($event.value);">
+                    <ng-template #selectedItem let-selectedOption>
+                      <div class="flex items-center gap-2">
+                        <div>{{selectedOption.tipo_desc_view}}</div>
+                      </div>
+                    </ng-template>
+                    <ng-template let-mon #item>
+                      <div class="flex items-center gap-2">
+                        <div>{{mon.tipo_desc_view}}</div>
+                      </div>
+                    </ng-template>
+                  </p-select>
+                </div>
+            
+                <div class="input-group col-12">
+                  <label for="producto_regCat" id="lblProducto" class="activeInput">* Inicia descuento</label>
+                  <input [disabled]="descuentosModelo.tipo == '' || descuentosModelo.tipo == 'eventual'" [value]="detalleDescfor.periodo_inicio" (change)="fechaInicioServDesc($event.target);" class="datepicker" name="fechaInicioDesc" type="date">
+                </div>
+                <div class="input-group col-12">
+                  <label for="producto_regCat" id="lblProducto" class="activeInput">* Termina descuento</label>
+                  <input [disabled]="descuentosModelo.tipo == '' || descuentosModelo.tipo == 'eventual' || descuentosModelo.tipo == 'pIndeterminado'" [value]="detalleDescfor.periodo_fin" (keyup)="fechaFinServDesc($event.target);" class="datepicker" name="fechaFinDesc" type="date">
+                </div>
+            
+                <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+                  <!--@if (habilitaBotonUpdateDescuento(detalleDescfor)) {
+                    <a class="btn btn_extend text-bg-success rounded-3" (click)="updateDescuento($event.target,detalleDescfor.token_descuentos);">
+                      <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                    </a>
+                  } @else {
+                    <a class="btn btn_extend text-bg-success rounded-3 disabled" disabled aria-disabled="true">
+                      <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                    </a>
+                  }-->
+
+                  <button type="submit" class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBotonUpdateDescuento(detalleDescfor) ? 'disabled' : ''"
+                    [attr.disabled]="!habilitaBotonUpdateDescuento(detalleDescfor) ? true : null"
+                    [attr.aria-disabled]="!habilitaBotonUpdateDescuento(detalleDescfor) ? true : null">
+                    <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        }
+      </p-tabpanel>
+      <p-tabpanel value="1">
         <div class="col-12 explain"><h6 class="title">Cat&aacute;logo general</h6></div>
         <p-table #PrdCatGralDesc [value]="prodDetalleDesc" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>
@@ -339,7 +328,7 @@
           </ng-template>
         </p-table>
       </p-tabpanel>
-      <p-tabpanel value="1">
+      <p-tabpanel value="2">
         <div class="col-12 explain"><h6 class="title">Cat&aacute;logo general</h6></div>
         <p-table #servGralCatDesc [value]="servDetalleDesc" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
           <ng-template #caption>

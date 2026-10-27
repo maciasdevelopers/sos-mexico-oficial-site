@@ -9,8 +9,8 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 
 // importacion de componentes
 	import { ListaDescuentosIngresosComponent } from "./catalogos/descuentos_ingresos/descuento_catalogo/descuento_catalogo.component";
-	import { ListaPromocionesIngresosComponent } from "./catalogos/promociones_ingresos/lista/listapromocionesingresos.component";
-	import { AltaPromocionesIngresosComponent } from "./catalogos/promociones_ingresos/alta/altapromocionesingresos.component";
+	import { ListaPromocionesIngresosComponent } from "./catalogos/promociones_ingresos/promocion_catalogo/listapromocionesingresos.component";
+	import { AltaPromocionesIngresosComponent } from "./catalogos/promociones_ingresos/promocion_alta/altapromocionesingresos.component";
 	//ListaProdIngresosComponent
 	//ListaProdIngresosComponent
 	import { ListaClientesIngresosComponent } from "./catalogos/clientes_ingresos/lista/listaclientesingresos.component";
@@ -40,7 +40,7 @@ const sosRutas: Routes = [
 		//clientes
 		{path:'catalogodeclientes',component: ListaClientesIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
 		//{path:'altadeclientes',component: AltaClientesIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
-		{path:'catalogodedescuentos',component: ListaDescuentosIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'descuentos',component: ListaDescuentosIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
 		//{path:'altadedescuentos',component: AltaDescuentosIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
 		{path:'catalogodepromociones',component: ListaPromocionesIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
 		//{path:'altadepromociones',component: AltaPromocionesIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
