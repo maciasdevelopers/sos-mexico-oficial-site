@@ -11,7 +11,7 @@
 							<a class="btn btn_extend bg-indigo-600">
                 <i class="fa-solid fa-plus"></i>&nbsp;Registrar nueva promoci&oacute;n
               </a>
-							<a class="btn btn_extend bg-indigo-600" (click)="listaPromocionesHabilitadas();listasDesactPromociones();">
+							<a class="btn btn_extend bg-indigo-600" (click)="listaPromocionesHabilitadas();listaPromocionesDeshabilitadas();">
                 <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
               </a>
 							<a class="btn btn_extend bg-indigo-600" data-bs-toggle="modal" data-bs-target="#windowPromocionesEliminadas" (click)="listasDeletedPromociones();">
@@ -23,7 +23,7 @@
 					<p-tabs value="0">
 						<p-tablist>
 							<p-tab value="0" (click)="listaPromocionesHabilitadas();">Promociones vigentes</p-tab>
-							<p-tab value="1" (click)="listasDesactPromociones();">Promociones deshabilitadas</p-tab>
+							<p-tab value="1" (click)="listaPromocionesDeshabilitadas();">Promociones deshabilitadas</p-tab>
 							<p-tab value="2"><i class="fa-solid fa-plus"></i>&nbsp;Registrar nueva promoci&oacute;n</p-tab>
 						</p-tablist>
 						<p-tabpanels>

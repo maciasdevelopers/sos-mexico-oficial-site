@@ -73,7 +73,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
 
   ngOnInit(): void {
     this.verPromocionesHabilitadas('hoy');
-    this.listasDesactPromociones();
+    this.verPromocionesDeshabilitadas('hoy');
     this.listasDeletedPromociones();
   }
 
@@ -231,7 +231,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
                 timer: 3000
               });
               this.listaPromocionesHabilitadas();
-              this.listasDesactPromociones();
+              this.listaPromocionesDeshabilitadas();
               this.listasDeletedPromociones();
             }
             if (response.status == 'error') {
@@ -276,7 +276,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
                 timer: 3000
               });
               this.listaPromocionesHabilitadas();
-              this.listasDesactPromociones();
+              this.listaPromocionesDeshabilitadas();
               this.listasDeletedPromociones();
             }
             if (response.status == 'error') {
@@ -321,7 +321,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
                 timer: 3000
               });
               this.listaPromocionesHabilitadas();
-              this.listasDesactPromociones();
+              this.listaPromocionesDeshabilitadas();
               this.listasDeletedPromociones();
             }
             if (response.status == 'error') {
