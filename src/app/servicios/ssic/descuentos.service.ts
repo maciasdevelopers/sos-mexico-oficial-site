@@ -2,9 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable,throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { InterfDescuentos } from '../../interfaces/descuentos';
 import { global } from '../global_ssic';
-import { Usuarios } from '../../modelos/Usuarios';
 
 @Injectable({
   providedIn: 'root'
@@ -44,16 +42,25 @@ export class DescuentosService {
 
   getViewDescuento(token_descuento:any):Observable<any>{
     let data = {"token_descuento":token_descuento};
-    return this._httpClient.post<InterfDescuentos[]>(this.url+'ingresos_catalogos_descuentosselected',data)
+    return this._httpClient.post(this.url+'ingresos_catalogos_descuentosselected',data)
     .pipe(catchError(this.handlerError))
   }
 
-  getListadescuentosdelete():Observable<InterfDescuentos[]>{
-    return this._httpClient.post<InterfDescuentos[]>(this.url+'ingresos_catalogos_descuentosdelete',null)
+  getListadescuentosdelete():Observable<any>{
+    return this._httpClient.post(this.url+'ingresos_catalogos_descuentosdelete',null)
     .pipe(catchError(this.handlerError))
   }
 
-  registraDescuento(fecha_contab_desc:string,alias:string,concepto:string,aplicacion:string,monto:string,tipo:string,fecha_inicia:string,fecha_termina:string):Observable<any>{
+  registraDescuento(
+    fecha_contab_desc:string,
+    alias:string,
+    concepto:string,
+    aplicacion:string,
+    monto:string,
+    tipo:string,
+    fecha_inicia:string,
+    fecha_termina:string
+  ):Observable<any>{
     let data = {
       "fecha_contab_desc":fecha_contab_desc,
       "alias":alias,

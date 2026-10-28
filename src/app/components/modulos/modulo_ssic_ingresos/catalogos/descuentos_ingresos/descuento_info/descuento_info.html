@@ -1,482 +1,517 @@
-<div class="col-12" *ngFor="let detalleDescfor of datosDetalleDesc">  
-  <p-tabs value="0">
-    <p-tablist>
-      <p-tab value="0">Datos generales del descuento</p-tab>
-      <p-tab value="1">Productos / Mercanc&iacute;as</p-tab>
-      <p-tab value="2">Servicios</p-tab>
-      <p-tab value="3">Ventas relacionadas</p-tab>
-    </p-tablist>
-    <p-tabpanels>
-      <p-tabpanel value="0">
-        @if (ventasVincDescuentos.length > 0 || prodDetalleVinculados.length > 0 || servDetalleVinculados.length > 0) {
-          <div class="col-12 row">
-      
-            <div class="col-12 field_header field_header_column">
-              <!--style="font-family: 'roboto_cr' !important;font-size: smaller;"-->
-              <h6 class="title_campo_obligatorio">Folio registrado</h6>
-              <h6 class="content">{{detalleDescfor.folio_descuento}}</h6>
-            </div>
-            <div class="col-12 field_header field_header_column">
-              <h6 class="title_campo_obligatorio">Alias</h6>
-              <h6 class="content">{{detalleDescfor.alias_descuento}}</h6>
-            </div>
-      
-            <div class="col-12 field_header field_header_column">
-              <h6 class="title_campo_obligatorio">Concepto</h6>
-              <h6 class="content">{{detalleDescfor.concepto_descuento}}</h6>
-            </div>
-            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
-              <h6 class="title_campo_obligatorio">Aplicaci&oacute;n</h6>
-              <h6 class="content">{{detalleDescfor.cuo_porc}}</h6>
-            </div>
-      
-            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
-              <h6 class="title_campo_obligatorio">Monto de aplicaci&oacute;n</h6>
-              <h6 class="content">
-                @if (detalleDescfor.cuo_porc == 'cuota') {
-                  ${{detalleDescfor.cantidad_base}}
-                } @else {
-                  {{detalleDescfor.cantidad_base}}%
-                }
-              </h6>
-            </div>
-      
-            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
-              <h6 class="title_campo_obligatorio">Tipo de descuento</h6>
-              <h6 class="content">{{detalleDescfor.aplicacion}}</h6>
-            </div>
-      
-            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
-              <h6 class="title_campo_obligatorio">Inicia descuento</h6>
-              <h6 class="content">
-                @if (detalleDescfor.periodo_inicio != '') {
-                  {{detalleDescfor.periodo_inicio}}
-                } @else {
-                  ---
-                }
-              </h6>
-            </div>
-            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
-              <h6 class="title_campo_obligatorio">Termina descuento</h6>
-              <h6 class="content">
-                @if (detalleDescfor.periodo_fin != '') {
-                  {{detalleDescfor.periodo_fin}}
-                } @else {
-                  ---
-                }
-              </h6>
-            </div>
-            <div class="col-12">
-              @if (detalleDescfor.status_activacion) {
-                <a class="btn btn_extend text-bg-danger rounded-3">
-                  * &Uacute;ltima activaci&oacute;n&nbsp;{{detalleDescfor.fecha_activacion+" "}}
-                </a>
-              } @else {
-                <a class="btn btn_extend text-bg-success rounded-3">
-                  * &Uacute;ltima desactivaci&oacute;nn&nbsp;{{detalleDescfor.fecha_activacion+" "}}
-                </a>
-              }
-            </div>
-      
-          </div>
-        } @else {
-          <form class="formSoliFact" #formSoliFact="ngForm" [formGroup]="infoFormDesc" autocomplete="off" enctype="multipart/form-data" (ngSubmit)="updateDescuento(detalleDescfor);">
-            <div class="col-12 row" style="display: flex;justify-content: center;">
+@for (detalleDescfor of datosDetalleDesc; track $index) {
+  <div class="col-12">  
+    <p-tabs value="0">
+      <p-tablist>
+        <p-tab value="0">Datos generales del descuento</p-tab>
+        <p-tab value="1">Productos / Mercanc&iacute;as</p-tab>
+        <p-tab value="2">Servicios</p-tab>
+        <p-tab value="3">Ventas relacionadas</p-tab>
+      </p-tablist>
+      <p-tabpanels>
+        <p-tabpanel value="0">
+          @if (ventasVincDescuentos.length > 0 || prodDetalleVinculados.length > 0 || servDetalleVinculados.length > 0) {
+            <div class="col-12 row">
+        
               <div class="col-12 field_header field_header_column">
+                <!--style="font-family: 'roboto_cr' !important;font-size: smaller;"-->
                 <h6 class="title_campo_obligatorio">Folio registrado</h6>
                 <h6 class="content">{{detalleDescfor.folio_descuento}}</h6>
               </div>
-              
+              <div class="col-12 field_header field_header_column">
+                <h6 class="title_campo_obligatorio">Alias</h6>
+                <h6 class="content">{{detalleDescfor.alias_descuento}}</h6>
+              </div>
+        
+              <div class="col-12 field_header field_header_column">
+                <h6 class="title_campo_obligatorio">Concepto</h6>
+                <h6 class="content">{{detalleDescfor.concepto_descuento}}</h6>
+              </div>
+              <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
+                <h6 class="title_campo_obligatorio">Aplicaci&oacute;n</h6>
+                <h6 class="content">{{detalleDescfor.cuo_porc}}</h6>
+              </div>
+        
+              <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
+                <h6 class="title_campo_obligatorio">Monto de aplicaci&oacute;n</h6>
+                <h6 class="content">
+                  @if (detalleDescfor.cuo_porc == 'cuota') {
+                    ${{detalleDescfor.cantidad_base}}
+                  } @else {
+                    {{detalleDescfor.cantidad_base}}%
+                  }
+                </h6>
+              </div>
+        
+              <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
+                <h6 class="title_campo_obligatorio">Tipo de descuento</h6>
+                <h6 class="content">{{detalleDescfor.aplicacion}}</h6>
+              </div>
+        
+              <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
+                <h6 class="title_campo_obligatorio">Inicia descuento</h6>
+                <h6 class="content">
+                  @if (detalleDescfor.periodo_inicio != '') {
+                    {{detalleDescfor.periodo_inicio}}
+                  } @else {
+                    ---
+                  }
+                </h6>
+              </div>
+              <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
+                <h6 class="title_campo_obligatorio">Termina descuento</h6>
+                <h6 class="content">
+                  @if (detalleDescfor.periodo_fin != '') {
+                    {{detalleDescfor.periodo_fin}}
+                  } @else {
+                    ---
+                  }
+                </h6>
+              </div>
               <div class="col-12">
                 @if (detalleDescfor.status_activacion) {
-                  <a class="btn btn_extend text-bg-danger rounded-3" (click)="desactivaDescuento($event.target,detalleDescfor.token_descuentos);">
-                    * &Uacute;ltima activaci&oacute;n&nbsp;{{detalleDescfor.fecha_activacion+" "}}&nbsp;<i class="fas fa-ban"></i>&nbsp;Detener descuento
+                  <a class="btn btn_extend text-bg-danger rounded-3">
+                    * &Uacute;ltima activaci&oacute;n&nbsp;{{detalleDescfor.fecha_activacion+" "}}
                   </a>
                 } @else {
-                  <a class="btn btn_extend text-bg-success rounded-3" (click)="activaDescuento($event.target,detalleDescfor.token_descuentos);">
-                    * &Uacute;ltima desactivaci&oacute;nn&nbsp;{{detalleDescfor.fecha_activacion+" "}}&nbsp;<i class="fas fa-bell"></i>&nbsp;Habilitar descuento
+                  <a class="btn btn_extend text-bg-success rounded-3">
+                    * &Uacute;ltima desactivaci&oacute;nn&nbsp;{{detalleDescfor.fecha_activacion+" "}}
                   </a>
                 }
               </div>
-    
-              <div class="col-12 col-sm-8 col-md-8 col-lg-6 col-xl-6 col-xxl-6">
-                <div class="input-group col-12">
-                  <label for="producto_regCat" id="lblProducto" class="activeInput">* Alias</label>
-                  <input (keyup)="aliasServDesc($event.target);" value="{{detalleDescfor.alias_descuento}}" class="validate" name="aliasDescuento" type="text">
+        
+            </div>
+          } @else {
+            <form class="formSoliFact" #formSoliFact="ngForm" [formGroup]="infoFormDesc" autocomplete="off" enctype="multipart/form-data" (ngSubmit)="updateDescuento(detalleDescfor);">
+              <div class="col-12 row" style="display: flex;justify-content: center;">
+                <div class="col-12 field_header field_header_column">
+                  <h6 class="title_campo_obligatorio">Folio registrado</h6>
+                  <h6 class="content">{{detalleDescfor.folio_descuento}}</h6>
                 </div>
-            
-                <div class="input-group col-12">
-                  <label for="producto_regCat" id="lblProducto" class="activeInput">* Concepto</label>
-                  <input value="{{detalleDescfor.concepto_descuento}}" (keyup)="conceptoServDesc($event.target);" class="validate" name="conceptoDescuento" type="text">
-                </div>
-    
-                <div class="input-group col-12">
-                  <label for="selectedFormaAplicacion" id="lblProducto" class="activeInput">* Aplicación</label>
-                  <!--<select (change)="cuotaPorcServDesc($event.target);" name="selectCotaPorcDescuento">
-                    <option value="" disabled selected>{{'opt_select' | translate}}</option>
-                    <option *ngIf="detalleDescfor.cuo_porc == 'cuota'" value="cuota" disabled selected>Cuota</option>
-                    <option *ngIf="detalleDescfor.cuo_porc == 'porcentaje'" value="cuota">Cuota</option>
-                    <option *ngIf="detalleDescfor.cuo_porc == 'porcentaje'" value="porcentaje" disabled selected>Porcentaje</option>
-                    <option *ngIf="detalleDescfor.cuo_porc == 'cuota'" value="porcentaje">Porcentaje</option>
-                  </select>-->
-                  
-                  <p-select [options]="formas_aplicacion" id="selectedFormaAplicacion" formControlName="forma_de_aplicacion" name="selectedFormaAplicacion" optionLabel="forma_view" [filter]="true" filterBy="forma_view" [showClear]="true"
-                    [placeholder]="'opt_select' | translate" class="w-full md:w-56" optionValue="forma_db" (onChange)="cuotaPorcServDesc($event.value);">
-                    <ng-template #selectedItem let-selectedOption>
-                      <div class="flex items-center gap-2">
-                        <div>{{selectedOption.forma_view}}</div>
-                      </div>
-                    </ng-template>
-                    <ng-template let-mon #item>
-                      <div class="flex items-center gap-2">
-                        <div>{{mon.forma_view}}</div>
-                      </div>
-                    </ng-template>
-                  </p-select>
-                </div>
-            
-                <div class="input-group col-12">
-                  <label for="producto_regCat" id="lblProducto" class="activeInput">* Monto de aplicación</label>
-                  <input [disabled]="descuentosModelo.aplicacion == ''" value="{{detalleDescfor.cantidad_base}}" (keyup)="cantidadBaseKeyUp($event.target);" type="number" name="cantidadBaseDescuento">
-                </div>
-            
-                <div class="input-group col-12">
-                  <label for="producto_regCat" id="lblProducto" class="activeInput">* Tipo de descuento</label>
-                  <!--<select name="selectTipo" (change)="tipoDescuentoServDesc($event.target);" class="validate" name="selectTipoDescuento">
-                    <option >{{'opt_select' | translate}}</option>
-                    <option *ngIf="detalleDescfor.aplicacion == 'usa'" value="eventual" disabled selected>Eventual</option>
-                    <option *ngIf="detalleDescfor.aplicacion != 'usa'" value="eventual">Eventual</option>
-                    <option *ngIf="detalleDescfor.aplicacion == 'ind'" value="pIndeterminado" disabled selected>Periodo Indeterminado</option>
-                    <option *ngIf="detalleDescfor.aplicacion != 'ind'" value="pIndeterminado">Periodo Indeterminado</option>
-                    <option *ngIf="detalleDescfor.aplicacion == 'det'" value="pDeterminado" disabled selected>Periodo Determinado</option>
-                    <option *ngIf="detalleDescfor.aplicacion != 'det'" value="pDeterminado">Periodo Determinado</option>
-                  </select>-->
-                  
-                  <p-select [options]="tipos_descuentos" id="selectedTipoDescuento" formControlName="tipo_de_descuento" name="selectedTipoDescuento" optionLabel="tipo_desc_view" [filter]="true" filterBy="tipo_desc_view" [showClear]="true"
-                    [placeholder]="'opt_select' | translate" class="w-full md:w-56" optionValue="tipo_desc_db" (onChange)="tipoDescuentoServDesc($event.value);">
-                    <ng-template #selectedItem let-selectedOption>
-                      <div class="flex items-center gap-2">
-                        <div>{{selectedOption.tipo_desc_view}}</div>
-                      </div>
-                    </ng-template>
-                    <ng-template let-mon #item>
-                      <div class="flex items-center gap-2">
-                        <div>{{mon.tipo_desc_view}}</div>
-                      </div>
-                    </ng-template>
-                  </p-select>
-                </div>
-            
-                <div class="input-group col-12">
-                  <label for="producto_regCat" id="lblProducto" class="activeInput">* Inicia descuento</label>
-                  <input [disabled]="descuentosModelo.tipo == '' || descuentosModelo.tipo == 'eventual'" [value]="detalleDescfor.periodo_inicio" (change)="fechaInicioServDesc($event.target);" class="datepicker" name="fechaInicioDesc" type="date">
-                </div>
-                <div class="input-group col-12">
-                  <label for="producto_regCat" id="lblProducto" class="activeInput">* Termina descuento</label>
-                  <input [disabled]="descuentosModelo.tipo == '' || descuentosModelo.tipo == 'eventual' || descuentosModelo.tipo == 'pIndeterminado'" [value]="detalleDescfor.periodo_fin" (keyup)="fechaFinServDesc($event.target);" class="datepicker" name="fechaFinDesc" type="date">
-                </div>
-            
-                <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
-                  <!--@if (habilitaBotonUpdateDescuento(detalleDescfor)) {
-                    <a class="btn btn_extend text-bg-success rounded-3" (click)="updateDescuento($event.target,detalleDescfor.token_descuentos);">
-                      <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                
+                <div class="col-12">
+                  @if (detalleDescfor.status_activacion) {
+                    <a class="btn btn_extend text-bg-danger rounded-3" (click)="desactivaDescuento(detalleDescfor.token_descuentos);">
+                      * &Uacute;ltima activaci&oacute;n&nbsp;{{detalleDescfor.fecha_activacion+" "}}&nbsp;<i class="fas fa-ban"></i>&nbsp;Detener descuento
                     </a>
                   } @else {
-                    <a class="btn btn_extend text-bg-success rounded-3 disabled" disabled aria-disabled="true">
-                      <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                    <a class="btn btn_extend text-bg-success rounded-3" (click)="activaDescuento(detalleDescfor.token_descuentos);">
+                      * &Uacute;ltima desactivaci&oacute;nn&nbsp;{{detalleDescfor.fecha_activacion+" "}}&nbsp;<i class="fas fa-bell"></i>&nbsp;Habilitar descuento
                     </a>
-                  }-->
-
-                  <button type="submit" class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBotonUpdateDescuento(detalleDescfor) ? 'disabled' : ''"
-                    [attr.disabled]="!habilitaBotonUpdateDescuento(detalleDescfor) ? true : null"
-                    [attr.aria-disabled]="!habilitaBotonUpdateDescuento(detalleDescfor) ? true : null">
-                    <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
-                  </button>
+                  }
+                </div>
+      
+                <div class="col-12 col-sm-8 col-md-8 col-lg-6 col-xl-6 col-xxl-6">
+                  <div class="input-group col-12">
+                    <label for="producto_regCat" id="lblProducto" class="activeInput">* Alias</label>
+                    <input (keyup)="aliasServDesc($event.target);" [value]="detalleDescfor.alias_descuento" class="validate" name="aliasDescuento" type="text">
+                  </div>
+              
+                  <div class="input-group col-12">
+                    <label for="producto_regCat" id="lblProducto" class="activeInput">* Concepto</label>
+                    <input class="validate" name="conceptoDescuento" type="text" [value]="detalleDescfor.concepto_descuento" (keyup)="conceptoServDesc($event.target);">
+                  </div>
+      
+                  <div class="input-group col-12">
+                    <label for="selectedFormaAplicacion" id="lblProducto" class="activeInput">* Aplicación</label>
+                    <!--<select (change)="cuotaPorcServDesc($event.target);" name="selectCotaPorcDescuento">
+                      <option value="" disabled selected>{{'opt_select' | translate}}</option>
+                      <option *ngIf="detalleDescfor.cuo_porc == 'cuota'" value="cuota" disabled selected>Cuota</option>
+                      <option *ngIf="detalleDescfor.cuo_porc == 'porcentaje'" value="cuota">Cuota</option>
+                      <option *ngIf="detalleDescfor.cuo_porc == 'porcentaje'" value="porcentaje" disabled selected>Porcentaje</option>
+                      <option *ngIf="detalleDescfor.cuo_porc == 'cuota'" value="porcentaje">Porcentaje</option>
+                    </select>-->
+                    
+                    <p-select [options]="formas_aplicacion" id="selectedFormaAplicacion" formControlName="forma_de_aplicacion" name="selectedFormaAplicacion" optionLabel="forma_view" [filter]="true" filterBy="forma_view" [showClear]="true"
+                      [placeholder]="'opt_select' | translate" class="w-full md:w-56" optionValue="forma_db" (onChange)="cuotaPorcServDesc($event.value);">
+                      <ng-template #selectedItem let-selectedOption>
+                        <div class="flex items-center gap-2">
+                          <div>{{selectedOption.forma_view}}</div>
+                        </div>
+                      </ng-template>
+                      <ng-template let-mon #item>
+                        <div class="flex items-center gap-2">
+                          <div>{{mon.forma_view}}</div>
+                        </div>
+                      </ng-template>
+                    </p-select>
+                  </div>
+              
+                  <div class="input-group col-12">
+                    <label for="producto_regCat" id="lblProducto" class="activeInput">* Monto de aplicación</label>
+                    <input [disabled]="descuentosModelo.aplicacion == ''" [value]="detalleDescfor.cantidad_base" (keyup)="cantidadBaseKeyUp($event.target);" type="number" name="cantidadBaseDescuento">
+                  </div>
+              
+                  <div class="input-group col-12">
+                    <label for="producto_regCat" id="lblProducto" class="activeInput">* Tipo de descuento</label>
+                    <!--<select name="selectTipo" (change)="tipoDescuentoServDesc($event.target);" class="validate" name="selectTipoDescuento">
+                      <option >{{'opt_select' | translate}}</option>
+                      <option *ngIf="detalleDescfor.aplicacion == 'usa'" value="eventual" disabled selected>Eventual</option>
+                      <option *ngIf="detalleDescfor.aplicacion != 'usa'" value="eventual">Eventual</option>
+                      <option *ngIf="detalleDescfor.aplicacion == 'ind'" value="pIndeterminado" disabled selected>Periodo Indeterminado</option>
+                      <option *ngIf="detalleDescfor.aplicacion != 'ind'" value="pIndeterminado">Periodo Indeterminado</option>
+                      <option *ngIf="detalleDescfor.aplicacion == 'det'" value="pDeterminado" disabled selected>Periodo Determinado</option>
+                      <option *ngIf="detalleDescfor.aplicacion != 'det'" value="pDeterminado">Periodo Determinado</option>
+                    </select>-->
+                    
+                    <p-select [options]="tipos_descuentos" id="selectedTipoDescuento" formControlName="tipo_de_descuento" name="selectedTipoDescuento" optionLabel="tipo_desc_view" [filter]="true" filterBy="tipo_desc_view" [showClear]="true"
+                      [placeholder]="'opt_select' | translate" class="w-full md:w-56" optionValue="tipo_desc_db" (onChange)="tipoDescuentoServDesc($event.value);">
+                      <ng-template #selectedItem let-selectedOption>
+                        <div class="flex items-center gap-2">
+                          <div>{{selectedOption.tipo_desc_view}}</div>
+                        </div>
+                      </ng-template>
+                      <ng-template let-mon #item>
+                        <div class="flex items-center gap-2">
+                          <div>{{mon.tipo_desc_view}}</div>
+                        </div>
+                      </ng-template>
+                    </p-select>
+                  </div>
+              
+                  <div class="input-group col-12">
+                    <label for="producto_regCat" id="lblProducto" class="activeInput">* Inicia descuento</label>
+                    <input [disabled]="descuentosModelo.tipo == '' || descuentosModelo.tipo == 'eventual'" [value]="detalleDescfor.periodo_inicio" (change)="fechaInicioServDesc($event.target);" class="datepicker" name="fechaInicioDesc" type="date">
+                  </div>
+                  <div class="input-group col-12">
+                    <label for="producto_regCat" id="lblProducto" class="activeInput">* Termina descuento</label>
+                    <input [disabled]="descuentosModelo.tipo == '' || descuentosModelo.tipo == 'eventual' || descuentosModelo.tipo == 'pIndeterminado'" [value]="detalleDescfor.periodo_fin" (keyup)="fechaFinServDesc($event.target);" class="datepicker" name="fechaFinDesc" type="date">
+                  </div>
+              
+                  <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+                    <!--@if (habilitaBotonUpdateDescuento(detalleDescfor)) {
+                      <a class="btn btn_extend text-bg-success rounded-3" (click)="updateDescuento($event.target,detalleDescfor.token_descuentos);">
+                        <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                      </a>
+                    } @else {
+                      <a class="btn btn_extend text-bg-success rounded-3 disabled" disabled aria-disabled="true">
+                        <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                      </a>
+                    }-->
+  
+                    <button type="submit" class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBotonUpdateDescuento(detalleDescfor) ? 'disabled' : ''"
+                      [attr.disabled]="!habilitaBotonUpdateDescuento(detalleDescfor) ? true : null"
+                      [attr.aria-disabled]="!habilitaBotonUpdateDescuento(detalleDescfor) ? true : null">
+                      <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          </form>
-        }
-      </p-tabpanel>
-      <p-tabpanel value="1">
-        <div class="col-12 field_header"><h6 class="title">Cat&aacute;logo general</h6></div>
-        <p-table #PrdCatGralDesc [value]="prodDetalleDesc" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
-          <ng-template #caption>
-            <div class="flex">
-              <p-iconfield iconPosition="left" class="ml-auto">
-                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                <input pInputText type="text" (input)="PrdCatGralDesc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
-              </p-iconfield>
-            </div>
-          </ng-template>
-          <ng-template #header>
-            <tr>
-              <th class="ultimo"></th>
-              <th pSortableColumn="producto">Producto&nbsp;<p-sortIcon field="producto" /></th>
-              <th pSortableColumn="vincDescProd"><p-sortIcon field="vincDescProd" /></th>
-            </tr>
-          </ng-template>
-          <ng-template #body let-serfdesc>
-            <tr>
-              <td class="img"><img style="margin-right: 5px;" src="{{serfdesc.imagen}}" alt="Contact Person"></td>
-              <td>{{serfdesc.clasificacion+" "+serfdesc.producto}}</td>
-              <td [ngClass]="!serfdesc.vincDescProd ? 'ultimo' : ''">
-                @if (serfdesc.vincDescProd) {
-                  vinculado
-                } @else {
-                  <!--no vinculado-->
+            </form>
+          }
+        </p-tabpanel>
+        <p-tabpanel value="1">
+          <div class="col-12 field_header"><h6 class="title">Cat&aacute;logo general</h6></div>
+          <p-table #PrdCatGralDesc [value]="prodDetalleDesc" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="PrdCatGralDesc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="producto">Producto&nbsp;<p-sortIcon field="producto" /></th>
+                <th pSortableColumn="vincDescProd"><p-sortIcon field="vincDescProd" /></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-serfdesc>
+              <tr>
+                <td class="img"><img style="margin-right: 5px;" src="{{serfdesc.imagen}}" alt="Contact Person"></td>
+                <td>{{serfdesc.clasificacion+" "+serfdesc.producto}}</td>
+                <td [ngClass]="!serfdesc.vincDescProd ? 'ultimo' : ''">
+                  @if (serfdesc.vincDescProd) {
+                    vinculado
+                  } @else {
+                    <!--no vinculado-->
+                    <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">vincular/desvincular producto</label>
+                      <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" (click)="vincdescproddescuento($event.target,serfdesc.c_token);">
+                    </div>
+                  }
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="3" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+          
+          <p-divider/>
+          <div class="col-12 field_header"><h6 class="title">Productos vinculados</h6></div>    
+          <p-table #prdDescVinc [value]="prodDetalleVinculados" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="prdDescVinc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="producto">Producto&nbsp;<p-sortIcon field="producto" /></th>
+                <th class="ultimo"></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-prdVinc>
+              <tr>
+                <td class="img"><img style="margin-right: 5px;" src="{{prdVinc.imagen}}" alt="Contact Person"></td>
+                <td>{{prdVinc.clasificacion+" "+prdVinc.producto}}</td>          
+                <td>
                   <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
-                    <label class="form-check-label" for="flexSwitchCheckReverse">vincular/desvincular producto</label>
-                    <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" (click)="vincdescproddescuento($event.target,serfdesc.c_token);">
+                    <label class="form-check-label" for="flexSwitchCheckReverse">desvincular producto</label>
+                    <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" checked (click)="unVincdescproddescuento($event.target,prdVinc.tokenDescDetalle,prdVinc.c_token);">
                   </div>
-                }
-              </td>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="emptymessage">
-            <tr>
-              <td colspan="3" class="text-center py-4">
-                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                  {{'no_rows' | translate}}
-                </p>
-              </td>
-            </tr>
-          </ng-template>
-        </p-table>
-        
-        <p-divider/>
-        <div class="col-12 field_header"><h6 class="title">Productos vinculados</h6></div>    
-        <p-table #prdDescVinc [value]="prodDetalleVinculados" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
-          <ng-template #caption>
-            <div class="flex">
-              <p-iconfield iconPosition="left" class="ml-auto">
-                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                <input pInputText type="text" (input)="prdDescVinc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
-              </p-iconfield>
-            </div>
-          </ng-template>
-          <ng-template #header>
-            <tr>
-              <th class="ultimo"></th>
-              <th pSortableColumn="producto">Producto&nbsp;<p-sortIcon field="producto" /></th>
-              <th class="ultimo"></th>
-            </tr>
-          </ng-template>
-          <ng-template #body let-prdVinc>
-            <tr>
-              <td class="img"><img style="margin-right: 5px;" src="{{prdVinc.imagen}}" alt="Contact Person"></td>
-              <td>{{prdVinc.clasificacion+" "+prdVinc.producto}}</td>          
-              <td>
-                <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
-                  <label class="form-check-label" for="flexSwitchCheckReverse">desvincular producto</label>
-                  <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" checked (click)="unVincdescproddescuento($event.target,prdVinc.tokenDescDetalle,prdVinc.c_token);">
-                </div>
-              </td>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="emptymessage">
-            <tr>
-              <td colspan="3" class="text-center py-4">
-                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                  {{'no_rows' | translate}}
-                </p>
-              </td>
-            </tr>
-          </ng-template>
-        </p-table>
-        
-        <p-divider/>
-        <div class="col-12 field_header"><h6 class="title">Productos desvinculados recientemente</h6></div> 
-        <p-table #prdDescUnVinc [value]="prodDetalleDeleted" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
-          <ng-template #caption>
-            <div class="flex">
-              <p-iconfield iconPosition="left" class="ml-auto">
-                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                <input pInputText type="text" (input)="prdDescUnVinc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
-              </p-iconfield>
-            </div>
-          </ng-template>
-          <ng-template #header>
-            <tr>
-              <th class="ultimo"></th>
-              <th pSortableColumn="producto">Producto&nbsp;<p-sortIcon field="producto" /></th>
-              <th class="ultimo"></th>
-            </tr>
-          </ng-template>
-          <ng-template #body let-prdUnVinc>
-            <tr>
-              <td class="img"><img style="margin-right: 5px;" src="{{prdUnVinc.imagen}}" alt="Contact Person"></td>
-              <td>{{prdUnVinc.clasificacion+" "+prdUnVinc.producto}}</td>
-              <td>
-                <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
-                  <label class="form-check-label" for="flexSwitchCheckReverse">vincular producto</label>
-                  <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" (click)="vincdescproddescuento($event.target,prdUnVinc.c_token);">
-                </div>
-              </td>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="emptymessage">
-            <tr>
-              <td colspan="14" class="text-center py-4">
-                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                  {{'no_rows' | translate}}
-                </p>
-              </td>
-            </tr>
-          </ng-template>
-        </p-table>
-      </p-tabpanel>
-      <p-tabpanel value="2">
-        <div class="col-12 field_header"><h6 class="title">Cat&aacute;logo general</h6></div>
-        <p-table #servGralCatDesc [value]="servDetalleDesc" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
-          <ng-template #caption>
-            <div class="flex">
-              <p-iconfield iconPosition="left" class="ml-auto">
-                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                <input pInputText type="text" (input)="servGralCatDesc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
-              </p-iconfield>
-            </div>
-          </ng-template>
-          <ng-template #header>
-            <tr>
-              <th class="ultimo"></th>
-              <th pSortableColumn="servicio">Servicio&nbsp;<p-sortIcon field="servicio" /></th>
-              <th pSortableColumn="vincDescServ"><p-sortIcon field="vincDescServ" /></th>
-            </tr>
-          </ng-template>
-          <ng-template #body let-servDesc>
-            <tr>
-              <td class="img"><img style="margin-right: 5px;" src="{{servDesc.imagen}}" alt="Contact Person"></td>
-              <td>{{servDesc.clasificacion+" "+servDesc.servicio}}</td>
-              <td style="width: 200px;">
-                @if (servDesc.vincDescServ) {
-                  vinculado
-                } @else {
-                  <!--no vinculado -->
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="3" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+          
+          <p-divider/>
+          <div class="col-12 field_header"><h6 class="title">Productos desvinculados recientemente</h6></div> 
+          <p-table #prdDescUnVinc [value]="prodDetalleDeleted" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="prdDescUnVinc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="producto">Producto&nbsp;<p-sortIcon field="producto" /></th>
+                <th class="ultimo"></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-prdUnVinc>
+              <tr>
+                <td class="img"><img style="margin-right: 5px;" src="{{prdUnVinc.imagen}}" alt="Contact Person"></td>
+                <td>{{prdUnVinc.clasificacion+" "+prdUnVinc.producto}}</td>
+                <td>
                   <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
-                    <label class="form-check-label" for="flexSwitchCheckReverse">vincular servicio</label>
-                    <input class="form-check-input selectSwitchProdDesc" name="selectImpServ" type="checkbox" (click)="vincdescservdescuento(servDesc.token_cat_servicios);">
+                    <label class="form-check-label" for="flexSwitchCheckReverse">vincular producto</label>
+                    <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" (click)="vincdescproddescuento($event.target,prdUnVinc.c_token);">
                   </div>
-                }
-              </td>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="emptymessage">
-            <tr>
-              <td colspan="3" class="text-center py-4">
-                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                  {{'no_rows' | translate}}
-                </p>
-              </td>
-            </tr>
-          </ng-template>
-        </p-table>
-        
-        <p-divider/>
-        <div class="col-12 field_header"><h6 class="title">Servicios vinculados</h6></div>
-        <p-table #conceptCFDIList [value]="servDetalleVinculados" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
-          <ng-template #caption>
-            <div class="flex">
-              <p-iconfield iconPosition="left" class="ml-auto">
-                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                <input pInputText type="text" (input)="conceptCFDIList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
-              </p-iconfield>
-            </div>
-          </ng-template>
-          <ng-template #header>
-            <tr>
-              <th class="ultimo"></th>
-              <th pSortableColumn="servicio">Servicio&nbsp;<p-sortIcon field="servicio" /></th>
-              <th pSortableColumn="vincDescServ"><p-sortIcon field="vincDescServ" /></th>
-            </tr>
-          </ng-template>
-          <ng-template #body let-vincServ>
-            <tr>
-              <td class="img"><img style="margin-right: 5px;" src="{{vincServ.imagen}}" alt="Contact Person"></td>
-              <td>{{vincServ.clasificacion+" "+vincServ.servicio}}</td>
-              <td style="width: 200px;">
-                <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
-                  <label class="form-check-label" for="flexSwitchCheckReverse">desvincular servicio</label>
-                  <input class="form-check-input selectSwitchProdDesc" name="selectImpServ" type="checkbox" (click)="unVincdescservdescuento(vincServ.tokenDescDetalle,vincServ.token_cat_servicios);">
-                </div>
-                <!--@if (vincServ.vincDescServ) {
-                  vinculado
-                } @else {
-                  no vinculado 
-                }
-                -->
-              </td>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="emptymessage">
-            <tr>
-              <td colspan="3" class="text-center py-4">
-                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                  {{'no_rows' | translate}}
-                </p>
-              </td>
-            </tr>
-          </ng-template>
-        </p-table>
-        
-        <p-divider/>
-        <div class="col-12 field_header"><h6 class="title">Servicios desvinculados recientemente</h6></div>
-        <p-table #conceptCFDIList [value]="servDetalleDeleted" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
-          <ng-template #caption>
-            <div class="flex">
-              <p-iconfield iconPosition="left" class="ml-auto">
-                <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-                <input pInputText type="text" (input)="conceptCFDIList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
-              </p-iconfield>
-            </div>
-          </ng-template>
-          <ng-template #header>
-            <tr>
-              <th class="ultimo"></th>
-              <th pSortableColumn="servicio">Servicio&nbsp;<p-sortIcon field="servicio" /></th>
-              <th pSortableColumn="vincDescServ"><p-sortIcon field="vincDescServ" /></th>
-            </tr>
-          </ng-template>
-          <ng-template #body let-srvUnVincDesc>
-            <tr>
-              <td class="img"><img style="margin-right: 5px;" src="{{srvUnVincDesc.imagen}}" alt="Contact Person"></td>
-              <td>{{srvUnVincDesc.clasificacion+" "+srvUnVincDesc.servicio}}</td>
-              <td style="width: 200px;">
-                @if (srvUnVincDesc.vincDescServ) {
-                  vinculado
-                } @else {
-                  <!--no vinculado -->
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="14" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </p-tabpanel>
+        <p-tabpanel value="2">
+          <div class="col-12 field_header"><h6 class="title">Cat&aacute;logo general</h6></div>
+          <p-table #servGralCatDesc [value]="servDetalleDesc" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="servGralCatDesc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="servicio">Servicio&nbsp;<p-sortIcon field="servicio" /></th>
+                <th pSortableColumn="vincDescServ"><p-sortIcon field="vincDescServ" /></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-servDesc>
+              <tr>
+                <td class="img"><img style="margin-right: 5px;" src="{{servDesc.imagen}}" alt="Contact Person"></td>
+                <td>{{servDesc.clasificacion+" "+servDesc.servicio}}</td>
+                <td style="width: 200px;">
+                  @if (servDesc.vincDescServ) {
+                    vinculado
+                  } @else {
+                    <!--no vinculado -->
+                    <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">vincular servicio</label>
+                      <input class="form-check-input selectSwitchProdDesc" name="selectImpServ" type="checkbox" (click)="vincdescservdescuento(servDesc.token_cat_servicios);">
+                    </div>
+                  }
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="3" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+          
+          <p-divider/>
+          <div class="col-12 field_header"><h6 class="title">Servicios vinculados</h6></div>
+          <p-table #conceptCFDIList [value]="servDetalleVinculados" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="conceptCFDIList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="servicio">Servicio&nbsp;<p-sortIcon field="servicio" /></th>
+                <th pSortableColumn="vincDescServ"><p-sortIcon field="vincDescServ" /></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-vincServ>
+              <tr>
+                <td class="img"><img style="margin-right: 5px;" src="{{vincServ.imagen}}" alt="Contact Person"></td>
+                <td>{{vincServ.clasificacion+" "+vincServ.servicio}}</td>
+                <td style="width: 200px;">
                   <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
-                    <label class="form-check-label" for="flexSwitchCheckReverse">vincular servicio</label>
-                    <input class="form-check-input selectSwitchProdDesc" name="selectImpServ" type="checkbox" (click)="vincdescservdescuento(srvUnVincDesc.token_cat_servicios);">
+                    <label class="form-check-label" for="flexSwitchCheckReverse">desvincular servicio</label>
+                    <input class="form-check-input selectSwitchProdDesc" name="selectImpServ" type="checkbox" (click)="unVincdescservdescuento(vincServ.tokenDescDetalle,vincServ.token_cat_servicios);">
                   </div>
-                }
-              </td>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="emptymessage">
-            <tr>
-              <td colspan="3" class="text-center py-4">
-                <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                  {{'no_rows' | translate}}
-                </p>
-              </td>
-            </tr>
-          </ng-template>
-        </p-table>
-      </p-tabpanel>
-      <p-tabpanel value="3">
-        <div class="col-12 field_header"><h6 class="title"></h6></div>
-        <p-table #ventasVinc [value]="ventasVincDescuentos" [globalFilterFields]="['']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
-
-        </p-table>
-      </p-tabpanel>
-    </p-tabpanels>
-  </p-tabs>
-</div>
+                  <!--@if (vincServ.vincDescServ) {
+                    vinculado
+                  } @else {
+                    no vinculado 
+                  }
+                  -->
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="3" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+          
+          <p-divider/>
+          <div class="col-12 field_header"><h6 class="title">Servicios desvinculados recientemente</h6></div>
+          <p-table #conceptCFDIList [value]="servDetalleDeleted" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="conceptCFDIList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="servicio">Servicio&nbsp;<p-sortIcon field="servicio" /></th>
+                <th pSortableColumn="vincDescServ"><p-sortIcon field="vincDescServ" /></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-srvUnVincDesc>
+              <tr>
+                <td class="img"><img style="margin-right: 5px;" src="{{srvUnVincDesc.imagen}}" alt="Contact Person"></td>
+                <td>{{srvUnVincDesc.clasificacion+" "+srvUnVincDesc.servicio}}</td>
+                <td style="width: 200px;">
+                  @if (srvUnVincDesc.vincDescServ) {
+                    vinculado
+                  } @else {
+                    <!--no vinculado -->
+                    <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">vincular servicio</label>
+                      <input class="form-check-input selectSwitchProdDesc" name="selectImpServ" type="checkbox" (click)="vincdescservdescuento(srvUnVincDesc.token_cat_servicios);">
+                    </div>
+                  }
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="3" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </p-tabpanel>
+        <p-tabpanel value="3">
+          <div class="col-12 field_header"><h6 class="title"></h6></div>
+          <p-table #ventasVinc [value]="ventasVincDescuentos" [globalFilterFields]="['folio_vent_general','folio_vent_serie','fecha']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="ventasVinc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="folio_vent_general">folio&nbsp;<p-sortIcon field="folio_vent_general" /></th>
+                <th pSortableColumn="folio_vent_serie">Serie&nbsp;<p-sortIcon field="folio_vent_serie" /></th>
+                <th pSortableColumn="fecha">fecha de registro&nbsp;<p-sortIcon field="fecha" /></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-sell>
+              <tr>
+                <td class="ultimo"></td>
+                <td>{{sell.folio_vent_general}}</td>
+                <td>{{sell.folio_vent_serie}}</td>
+                <td>{{sell.fecha}}</td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="4" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </p-tabpanel>
+      </p-tabpanels>
+    </p-tabs>
+  </div>
+}

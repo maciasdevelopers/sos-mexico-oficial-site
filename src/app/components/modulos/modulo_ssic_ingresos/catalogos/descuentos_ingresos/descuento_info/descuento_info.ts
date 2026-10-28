@@ -283,7 +283,7 @@ export class DescuentoInfo implements OnInit{
 
   }
 
-  activaDescuento(event:any,token_descuento:any){
+  activaDescuento(token_descuento:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: "¿Desea desactivar el descuento seleccionado?",
@@ -329,7 +329,7 @@ export class DescuentoInfo implements OnInit{
     })
   }
 
-  desactivaDescuento(event:any,token_descuento:any){
+  desactivaDescuento(token_descuento:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: "¿Desea activar el descuento seleccionado?",
