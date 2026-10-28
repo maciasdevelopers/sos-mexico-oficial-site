@@ -27,7 +27,9 @@ import { AltaPromocionesIngresosComponent } from './catalogos/promociones_ingres
 //ListaProdIngresosComponent
 //ListaProdIngresosComponent
 import { ListaClientesIngresosComponent } from './catalogos/clientes_ingresos/lista/listaclientesingresos.component';
-import { AltaClientesIngresosComponent } from './catalogos/clientes_ingresos/alta/altaclientesingresos.component';
+import { AltaClientesIngresosMAINComponent } from './catalogos/clientes_ingresos/alta/alta_clientes_main/alta_clientes_main.component';
+import { AltaClienteMxComponent } from './catalogos/clientes_ingresos/alta/alta_cliente_mx/alta_cliente_mx.component';
+import { AltaClienteExtComponent } from './catalogos/clientes_ingresos/alta/alta_cliente_ext/alta_cliente_ext.component';
 
 import { VentasMainComponent } from './ventas/ventas-main/ventas-main.component';
 import { ListaPedidosIngresosComponent } from './ventas/seguimiento_venta/venta_pedidos_lista/listapedidosingresos.component'; 
@@ -98,7 +100,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     ListaPromocionesIngresosComponent,
     AltaPromocionesIngresosComponent,
     ListaClientesIngresosComponent,
-    AltaClientesIngresosComponent,
+    AltaClientesIngresosMAINComponent,
+    AltaClienteMxComponent,
+    AltaClienteExtComponent,
 
     VentasMainComponent,
     ListaPedidosIngresosComponent,
