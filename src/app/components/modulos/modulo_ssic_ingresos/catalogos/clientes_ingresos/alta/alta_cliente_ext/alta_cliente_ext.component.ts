@@ -140,14 +140,24 @@ export class AltaClienteExtComponent implements OnInit {
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.modeloCliente = new clienteModelo(
-      "extranjero", "", "xexx010101000", "", "", "", "", "", "",
+      //datos generales
+      "nacional", "", "", "", "", "", "", "", "",
+      //datos comerciales
       "", "", "", "", "", "",
+      //contacto
       false, [],
+      //informacion fiscal
       false, "", null, null, null, null, null, null, null, null, null,
+      //credito
       false, "bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4", 0, numeral("0.00").format('$0,0.00'), 0, "",
+      //forma de pago
       false, null, null, null, "", "", "", "", "", "", "000-000-00000000000-0",
+      //emite_factura
       false, false,
-      "", "", "---", "---", "---", [], "", "---", "---", "---", "---", "", [], [{ "id": 1 }]
+      //ubicacion
+      "",
+      //dipomex
+      "---","---","---",[],"","---","---","---","---","",[],[{ "id": 1 }]
     );
     this.phoneForm = this.fb.group({
       phone: ['', Validators.required]
@@ -417,14 +427,24 @@ export class AltaClienteExtComponent implements OnInit {
     this.validateUbicacion = false;
 
     this.modeloCliente = new clienteModelo(
-      "extranjero", "", "xexx010101000", "", "", "", "", "", "",
+      //datos generales
+      "nacional", "", "", "", "", "", "", "", "",
+      //datos comerciales
       "", "", "", "", "", "",
+      //contacto
       false, [],
+      //informacion fiscal
       false, "", null, null, null, null, null, null, null, null, null,
+      //credito
       false, "bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4", 0, numeral("0.00").format('$0,0.00'), 0, "",
+      //forma de pago
       false, null, null, null, "", "", "", "", "", "", "000-000-00000000000-0",
+      //emite_factura
       false, false,
-      "", "", "", "", [], "", "", "", "", "", [], [{ "id": 1 }]
+      //ubicacion
+      "",
+      //dipomex
+      "---","---","---",[],"","---","---","---","---","",[],[{ "id": 1 }]
     );
   }
 
@@ -842,11 +862,11 @@ export class AltaClienteExtComponent implements OnInit {
             this.modeloCliente.decideinfocontacto,
             this.modeloCliente.listaContactoPersonal,
             false,
-            null,
+            this.modeloCliente.docSituacionFiscal,
             "",
-            null,
+            this.modeloCliente.docCumplimientoObFiscales,
             "",
-            null,
+            this.modeloCliente.docContratos,
             "",
             this.files_anexos,
             "",
@@ -883,5 +903,39 @@ export class AltaClienteExtComponent implements OnInit {
         }
       });
     }
+  }
+
+  activaLineaCreditoClient(event: any) {
+    this.modeloCliente.decideaceptcredito = event.checked ? true : false;
+    event.checked ? $("#decidecredito").removeClass("noneView") : $("#decidecredito").addClass("noneView");
+    if (this.modeloCliente.decideaceptcredito && this.catalogo_monedas_api.length === 0) this.listarMonedas();
+  }
+
+  monedaChange(opcion: any) {
+    var creditoMonedaClient = document.getElementById("creditoMonedaClient");
+    const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
+    this.modeloCliente.token_monedaOrden = typeof mnd !== 'undefined' ? mnd.code : '';
+    this.modeloCliente.decimales_monedaOrden = typeof mnd !== 'undefined' ? mnd.decimales : '';
+    typeof mnd !== 'undefined' ? this.validator.correctoSelectBrowser(creditoMonedaClient) : this.validator.errorSelectBrowser(creditoMonedaClient);
+  }
+  
+  keyupLimiteCredito(event: any) {
+    const validacion = event.value != "" && this.validator.filtroNum(event.value);
+    this.modeloCliente.limite_credito = validacion ? numeral(event.value).format('$0,0.00') : numeral("0.00").format('$0,0.00');
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  keyupDiasPagoCredito(event: any) {
+    const validacion = event.value != '' && this.validator.filtroNum(event.value);
+    this.modeloCliente.dias_pago_credito = validacion ? event.value : 0;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  changeComienzaPagoClient(valor: any) {
+    var creditoComiCompDeDiasDeCredClient = document.getElementById("creditoComiCompDeDiasDeCredClient");
+    const c_pago = this.cred_comienza_cobro.find((row: any) => row.valor === valor);
+    const validacion = valor != "" && typeof c_pago !== 'undefined' && this.validator.filtroAlfaNumerico(c_pago?.clave);
+    this.modeloCliente.comienzacomputo_credito = validacion ? valor : '';
+    validacion ? this.validator.correctoSelectBrowser(creditoComiCompDeDiasDeCredClient) : this.validator.errorSelectBrowser(creditoComiCompDeDiasDeCredClient);
   }
 }

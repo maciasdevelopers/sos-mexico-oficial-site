@@ -142,14 +142,24 @@ export class AltaClienteMxComponent implements OnInit {
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.modeloCliente = new clienteModelo(
+      //datos generales
       "nacional", "", "", "", "", "", "", "", "",
+      //datos comerciales
       "", "", "", "", "", "",
+      //contacto
       false, [],
+      //informacion fiscal
       false, "", null, null, null, null, null, null, null, null, null,
+      //credito
       false, "bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4", 0, numeral("0.00").format('$0,0.00'), 0, "",
+      //forma de pago
       false, null, null, null, "", "", "", "", "", "", "000-000-00000000000-0",
+      //emite_factura
       false, false,
-      "", "", "---", "---", "---", [], "", "---", "---", "---", "---", "", [], [{ "id": 1 }]
+      //ubicacion
+      "",
+      //dipomex
+      "---","---","---",[],"","---","---","---","---","",[],[{ "id": 1 }]
     );
     this.phoneForm = this.fb.group({
       phone: ['', Validators.required]
@@ -504,14 +514,24 @@ export class AltaClienteMxComponent implements OnInit {
     this.validateUbicacion = false;
 
     this.modeloCliente = new clienteModelo(
+      //datos generales
       "nacional", "", "", "", "", "", "", "", "",
+      //datos comerciales
       "", "", "", "", "", "",
+      //contacto
       false, [],
+      //informacion fiscal
       false, "", null, null, null, null, null, null, null, null, null,
+      //credito
       false, "bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4", 0, numeral("0.00").format('$0,0.00'), 0, "",
+      //forma de pago
       false, null, null, null, "", "", "", "", "", "", "000-000-00000000000-0",
+      //emite_factura
       false, false,
-      "", "", "", "", [], "", "", "", "", "", [], [{ "id": 1 }]
+      //ubicacion
+      "",
+      //dipomex
+      "---","---","---",[],"","---","---","---","---","",[],[{ "id": 1 }]
     );
   }
 

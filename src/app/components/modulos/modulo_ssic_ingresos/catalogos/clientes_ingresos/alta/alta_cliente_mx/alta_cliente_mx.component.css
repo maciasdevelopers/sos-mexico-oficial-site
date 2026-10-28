@@ -1,1 +1,38 @@
-/* Custom styles for national client registration */
+.fase_uno_nac{padding: 0!important;padding-right: 2px!important;}
+.fase_uno_ext{padding: 0!important;padding-left: 2px!important;}
+.card_fase_uno{
+  box-shadow: none!important;
+  background-color: dodgerblue;
+  background-color: darkgoldenrod;
+  height: 100%;
+  min-height: 230px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+}
+
+.seccion_form{height: 100%;margin: 0;border-radius: 0 8px 8px 0;}
+.seccion_form .header_text{font-family: 'modernsans';font-weight: bold;text-transform: capitalize;text-align: left;}
+
+.seccion_form .chip:hover,.seccion_form .list_opciones li{height: 25px!important;padding: 0;padding-left: 5px;font-family: lato;font-size: medium;}
+.seccion_form .chip:hover,.seccion_form .active_chip{background-color: darkgoldenrod!important;color: white!important;}
+.seccion_form .formulario_verificacion{padding: 0!important;}
+
+@media screen and (max-width: 600px) {
+  .seccion_form{border-radius: 0 0 8px 8px;}
+  .seccion_form .formulario_verificacion{padding: 0!important;margin-top: 5px!important;}
+}
+
+span.error{height: 20px;line-height: 20px;width: 100%;border-radius: 5px;background-color: #D32F2F!important;color: #fff!important;padding-left: 1%;padding-right: 1%;}
+ul.collection_postales{border-radius: 8px;padding: 0;}
+ul.collection_postales li.list-group-item{padding: 5px;color: #353535;font-family: 'roboto_medium';}
+ul.collection_postales li.list-group-item div.busqueda h6{padding: 0;margin: 0;height: 30px;line-height: 30px;font-family: 'roboto_bold';}
+ul.collection_postales li.list-group-item div.busqueda div.field_buscar{padding: 0;margin: 0;}
+ul.collection_postales li.itemFor p{background-color: #1e88e5;margin-bottom: 3px;color: white;padding-left: 3px;border-radius: 25px;cursor: pointer;}
+ul.collection_postales li.itemColoniaSeleted{background-color: #353535;color: white;}
+
+p-table#newdireccionNac_nuevo_registro .p-datatable-table-container .p-datatable-table,
+p-table#listnewdireccionNac .p-datatable-table-container .p-datatable-table{
+  margin: 0!important;
+}

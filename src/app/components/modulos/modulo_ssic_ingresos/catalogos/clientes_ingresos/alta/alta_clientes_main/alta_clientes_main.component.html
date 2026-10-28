@@ -1,4 +1,4 @@
-<div class="col-12 row" style="margin-top: 30px !important;">
+<div class="col-12 row">
   <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-2 col-xxl-2 seccion_buttons" style="padding: 0;">
     <div class="col-12">
       <a class="btn btn_extend btn_fase_uno" [ngClass]="window_cliente_tipo === 'nacional' ? 'btn_fase_uno_selected' : ''" (click)="seleccionaTipoClienteForm('nacional');">
@@ -19,7 +19,7 @@
     } @else if (window_cliente_tipo === 'extranjero') {
       <ingresos_registro_de_clientes_alta_extranjeros></ingresos_registro_de_clientes_alta_extranjeros>
     } @else {
-      <p class="prov_no_selected" style="text-align: center; padding: 50px; font-size: 1.2rem; color: #6b7280;">
+      <p class="client_no_selected"><!-- style="text-align: center; padding: 50px; font-size: 1.2rem; color: #6b7280;"-->
         Seleccione clasificaci&oacute;n del cliente
       </p>
     }

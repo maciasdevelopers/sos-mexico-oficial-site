@@ -12,62 +12,51 @@
   </ng-template>
 </p-confirmpopup>
 
-<div class="form data-reg row" style="margin-top:10px!important;">
+<div class="form data-reg row">
   @if (!validateFoundClient) {
-    <div class="col-12 row" style="padding: 0;margin-bottom: 20px !important;">
-      <div class="col-12 fase_uno_nac">
-        <div class="card card_fase_uno row">
-          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 seccion_logo_tipo" style="padding: 0;">
-            <img src="../assets/images/mx_logo.png" alt="México">
-          </div>
-          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 seccion_form" style="display: flex;flex-wrap: wrap;flex-direction: column;justify-content: space-between;">
-            <div class="col-12">
-              <h6 class="header_text">Cliente nacional</h6>
-              <ul class="list-group list_opciones">
-                <li id="nacFisBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'nacional','clientFisica','nacFisBtn');especificacionesInputRfcClient();">
-                  <i class="fa-solid fa-person"></i>&nbsp;Persona f&iacute;sica
-                </li>
-                <li id="nacMorBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'nacional','clientMoral','nacMorBtn');especificacionesInputRfcClient();">
-                  <i class="fa-solid fa-people-group"></i>&nbsp;Persona moral
-                </li>
-              </ul>
-            </div>
-            <div class="col-12 formulario_verificacion">
-              <div class="col-12" style="padding:0!important;">
-                <div class="input-group rfcMayus">
-                  @if (modeloCliente.subtipoClient == '') {
-                    <label class="activeInput">Escriba su rfc con Homoclave</label>
-                    <input id="verif_rfcClient" class="validate" name="verif_rfcClientMx" type="text" placeholder="Ej. ABCD000000XXX" disabled>
-                  } @else if (modeloCliente.subtipoClient == 'clientFisica') {
-                    <label class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
-                    <input id="verif_rfcClient" class="verif_rfc validate inputWthPass" name="verif_rfcClientMx" type="text" autocomplete="off" data-length="13" placeholder="Ej. ABCD000000XXX" maxlength="13" (keyup)="keyupverif_rfcClient($event.target);">
-                  } @else if (modeloCliente.subtipoClient == 'clientMoral') {
-                    <label class="activeInput">Escriba su rfc con Homoclave (12 caracteres)</label>
-                    <input id="verif_rfcClient" class="verif_rfc validate inputWthPass" name="verif_rfcClientMx" type="text" autocomplete="off" data-length="12" placeholder="Ej. ABC000000XXX" maxlength="12" (keyup)="keyupverif_rfcClient($event.target);">
-                  }
-                </div>
-              </div>
-              <div class="col-12" style="padding:0!important;">
-                <div class="input-group rfcMayus">
-                  <label class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente</label>
-                  <input id="verifNameCliente_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off"
-                    [disabled]="modeloCliente.subtipoClient == '' || modeloCliente.rfc == ''"
-                    (keyup)="checkNombreClient($event.target);">
-                </div>
-              </div>
-              <div class="col-12 row" style="padding:0!important;">
-                <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
-                <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="margin-top: 3px!important;margin-bottom: 3px!important;padding:0!important;display:flex;justify-content:end;">
-                  <a class="btn btn_extend bg-blue-300" id="btnBuscaClientDB"
-                    [ngClass]="modeloCliente.subtipoClient == '' || modeloCliente.rfc == '' || modeloCliente.name_client == '' ? 'disabled' : ''"
-                    [attr.disabled]="modeloCliente.subtipoClient == '' || modeloCliente.rfc == '' || modeloCliente.name_client == '' ? true : null"
-                    (click)="modeloCliente.subtipoClient != '' && modeloCliente.name_client != '' && modeloCliente.rfc != '' ? funtcBuscaClientDBNac() : null">
-                    Comprobar registro
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+    <div class="col-12 seccion_form">
+      <h6 class="header_text">Cliente nacional</h6>
+      <ul class="list-group list_opciones">
+        <li id="nacFisBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'nacional','clientFisica','nacFisBtn');especificacionesInputRfcClient();">
+          <i class="fa-solid fa-person"></i>&nbsp;Persona f&iacute;sica
+        </li>
+        <li id="nacMorBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'nacional','clientMoral','nacMorBtn');especificacionesInputRfcClient();">
+          <i class="fa-solid fa-people-group"></i>&nbsp;Persona moral
+        </li>
+      </ul>
+    </div>
+    <div class="col-12 formulario_verificacion">
+      <div class="col-12" style="padding:0!important;">
+        <div class="input-group rfcMayus">
+          @if (modeloCliente.subtipoClient == '') {
+            <label class="activeInput">Escriba su rfc con Homoclave</label>
+            <input id="verif_rfcClient" class="validate" name="verif_rfcClientMx" type="text" placeholder="Ej. ABCD000000XXX" disabled>
+          } @else if (modeloCliente.subtipoClient == 'clientFisica') {
+            <label class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
+            <input id="verif_rfcClient" class="verif_rfc validate inputWthPass" name="verif_rfcClientMx" type="text" autocomplete="off" data-length="13" placeholder="Ej. ABCD000000XXX" maxlength="13" (keyup)="keyupverif_rfcClient($event.target);">
+          } @else if (modeloCliente.subtipoClient == 'clientMoral') {
+            <label class="activeInput">Escriba su rfc con Homoclave (12 caracteres)</label>
+            <input id="verif_rfcClient" class="verif_rfc validate inputWthPass" name="verif_rfcClientMx" type="text" autocomplete="off" data-length="12" placeholder="Ej. ABC000000XXX" maxlength="12" (keyup)="keyupverif_rfcClient($event.target);">
+          }
+        </div>
+      </div>
+      <div class="col-12" style="padding:0!important;">
+        <div class="input-group rfcMayus">
+          <label class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente</label>
+          <input id="verifNameCliente_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off"
+            [disabled]="modeloCliente.subtipoClient == '' || modeloCliente.rfc == ''"
+            (keyup)="checkNombreClient($event.target);">
+        </div>
+      </div>
+      <div class="col-12 row" style="padding:0!important;">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="margin-top: 3px!important;margin-bottom: 3px!important;padding:0!important;display:flex;justify-content:end;">
+          <a class="btn btn_extend bg-blue-300" id="btnBuscaClientDB"
+            [ngClass]="modeloCliente.subtipoClient == '' || modeloCliente.rfc == '' || modeloCliente.name_client == '' ? 'disabled' : ''"
+            [attr.disabled]="modeloCliente.subtipoClient == '' || modeloCliente.rfc == '' || modeloCliente.name_client == '' ? true : null"
+            (click)="modeloCliente.subtipoClient != '' && modeloCliente.name_client != '' && modeloCliente.rfc != '' ? funtcBuscaClientDBNac() : null">
+            Comprobar registro
+          </a>
         </div>
       </div>
     </div>

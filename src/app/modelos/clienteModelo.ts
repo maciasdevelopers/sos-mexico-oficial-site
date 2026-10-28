@@ -1,21 +1,22 @@
 export class clienteModelo{
-    constructor(
-        public tipoClient:string,
-        public subtipoClient:string,
-        public rfc_generico:string,
-        public rfc:string,
-        public rfc_back:string,
-        public id_tax:string,
-        public id_tax_back:string,
-        public name_client:string,
-        public name_client_back:string,
-
-        public comercial_nombre:string,
-        public curp:string,
-        public sitio_web:string,
-        public paistoken:string,
-        public tknRegimenFiscal:string,
-        public cuenta_contable:string,
+	constructor(
+		//datos generales
+    public tipoClient:string,
+    public subtipoClient:string,
+    public rfc_generico:string,
+    public rfc:string,
+    public rfc_back:string,
+    public id_tax:string,
+    public id_tax_back:string,
+    public name_client:string,
+    public name_client_back:string,
+		//datos comerciales
+    public comercial_nombre:string,
+    public curp:string,
+    public sitio_web:string,
+    public paistoken:string,
+    public tknRegimenFiscal:string,
+    public cuenta_contable:string,
 		//contacto
 		public decideinfocontacto:boolean, 
 		public listaContactoPersonal:any[],
@@ -25,11 +26,9 @@ export class clienteModelo{
 		public docSituacionFiscal:any,
 		public htmlSituacionFiscal:any,
 		public typoSituacionFiscal:any,
-		
 		public docCumplimientoObFiscales:any,
 		public htmlCumplimientoObFiscales:any,
 		public typoCumplimientoObFiscales:any,
-
 		public docContratos:any,
 		public htmlContratos:any,
 		public typoContratos:any,

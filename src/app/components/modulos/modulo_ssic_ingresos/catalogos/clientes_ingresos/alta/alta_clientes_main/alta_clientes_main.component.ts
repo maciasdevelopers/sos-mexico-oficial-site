@@ -1,29 +1,29 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
+import { Usuarios } from '../../../../../../../modelos/Usuarios';
 
 @Component({
   selector: 'ingresos_registro_de_clientes',
   templateUrl: './alta_clientes_main.component.html',
   standalone: false,
   styleUrls: [
-    '../../../../../../styles/datatable.css',
-    '../../../../../../styles/input_group.css',
-    '../../../../../../styles/buttons.css',
-    '../../../../../../styles/modals.css',
-    '../../../../../../styles/clientes.css',
-    '../../../../../../styles/collapsible.css',
-    '../../../../../../styles/row.css',
-    '../../../../../../styles/encabezados.css',
-    '../../../../../../styles/div_busqueda.css',
-    '../../../../../../styles/radioButtons.css',
-    '../../../../../../styles/switches.css',
-    '../../../../../../styles/loading.css',
-    '../../../../../../styles/listas_ps.css',
-    '../../../../../../styles/landing.css',
-    '../../../../../../styles/colores.css',
-    '../../../../../../styles/ubicaciones.css',
-    '../../../../../../styles/field_header.css',
-    '../../../ingresos.css',
+    '../../../../../../../styles/datatable.css',
+    '../../../../../../../styles/input_group.css',
+    '../../../../../../../styles/buttons.css',
+    '../../../../../../../styles/modals.css',
+    '../../../../../../../styles/clientes.css',
+    '../../../../../../../styles/collapsible.css',
+    '../../../../../../../styles/row.css',
+    '../../../../../../../styles/encabezados.css',
+    '../../../../../../../styles/div_busqueda.css',
+    '../../../../../../../styles/radioButtons.css',
+    '../../../../../../../styles/switches.css',
+    '../../../../../../../styles/loading.css',
+    '../../../../../../../styles/listas_ps.css',
+    '../../../../../../../styles/landing.css',
+    '../../../../../../../styles/colores.css',
+    '../../../../../../../styles/ubicaciones.css',
+    '../../../../../../../styles/field_header.css',
+    '../../../../ingresos.css',
     './alta_clientes_main.component.css'
   ],
   encapsulation: ViewEncapsulation.None
