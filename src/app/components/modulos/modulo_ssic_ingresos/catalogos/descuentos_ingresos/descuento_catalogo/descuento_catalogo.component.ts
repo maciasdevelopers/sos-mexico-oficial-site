@@ -181,10 +181,25 @@ export class ListaDescuentosIngresosComponent implements OnInit {
   }
 
   listasDescuentosEliminados(){
-    this._descServ.getListadescuentosdelete().subscribe((data: any) => {
-      console.log(data);
-      if (data.status == 'success') {
-        this.listaDescuentosEliminados = Object.values(data.descuentos);
+    //this._descServ.getListadescuentosdelete().subscribe((data: any) => {
+    //  console.log(data);
+    //  if (data.status == 'success') {
+    //    this.listaDescuentosEliminados = Object.values(data.descuentos);
+    //  }
+    //});
+
+    this._descServ.getListadescuentosdelete().subscribe({
+      next: (response) => {        
+        if (response.status === 'success') {
+          this.listaDescuentosEliminados = response.descuentos;
+          this.cd.detectChanges();
+        } else {
+          this.listaDescuentosEliminados = [];
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar descuentos:', err);
+        this.listaDescuentosEliminados = [];
       }
     });
   }
@@ -220,6 +235,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
               this.listaDescuentosHabilitados();
               this.listaDescuentosDesHabilitados();
               this.listasDescuentosEliminados();
+              this.cd.detectChanges();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -265,6 +281,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
               this.listaDescuentosHabilitados();
               this.listaDescuentosDesHabilitados();
               this.listasDescuentosEliminados();
+              this.cd.detectChanges();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -310,6 +327,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
               this.listaDescuentosHabilitados();
               this.listaDescuentosDesHabilitados();
               this.listasDescuentosEliminados();
+              this.cd.detectChanges();
             }
             if (response.status == 'error') {
               Swal.fire({
