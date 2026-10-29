@@ -28,8 +28,12 @@
         </h6>
       </div>
       <div class="col-12 field_header">
-        <h6 class="title">Saldo</h6>
-        <h6 class="content">${{pay_order_importe != 0 ? calculaTotalSaldo() : '0.00'}}</h6>
+        <h6 class="title">Deuda restante</h6>
+        <h6 class="content">${{pay_order_importe != 0 ? calculaDeudaRestante() : '0.00'}}</h6>
+      </div>
+      <div class="col-12 field_header">
+        <h6 class="title">PAGO EN EXCESO</h6>
+        <h6 class="content">${{pay_order_importe != 0 ? calculaPagoEnExceso() : '0.00'}}</h6>
       </div>
 
       <div class="col-12 row" style="margin: 0!important;">
@@ -63,7 +67,7 @@
         </div>
         <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
           <label for="fechaAltaProd" class="activeInput">{{'f_pago' | translate}}</label>
-          <select id="pagos_forma_pago" class="browser-default" [ngClass]="pay_order_moneda_code == '' ? 'disabled' : ''" [attr.disabled]="pay_order_moneda_code == '' ? true : null"
+          <!--<select id="pagos_forma_pago" class="browser-default" [ngClass]="pay_order_moneda_code == '' ? 'disabled' : ''" [attr.disabled]="pay_order_moneda_code == '' ? true : null"
             [attr.aria-disabled]="pay_order_moneda_code == '' ? true : null" (change)="pay_order_moneda_code != '' && selectFormaPagoSave($event.target);">
             <option value="" disabled selected>{{'bus_car_por' | translate}}</option>
             @if (listaCajasRegistradas.length > 0) {<option value="por-caja">por caja</option>}
@@ -71,7 +75,17 @@
             @if (listaCuentasMonederoElectronico.length > 0) {<option value="por-monedero-electronico">por monedero electr&oacute;nico</option>}
             @if (proveedorAnticipoTotal > 0) {<option value="por-anticipos">por anticipos</option>}
             @if (ordenes_pago_listaProceso_prv_saldos_a_favor.length > 0) {<option value="por-saldos">por saldos</option>}
-          </select>
+          </select>-->
+          
+          <!--[(ngModel)]="formaPagoSeleccionada"-->
+          <p-select id="pagos_forma_pago"
+            [options]="formasPagoOpciones" 
+            optionLabel="label" 
+            optionValue="value"
+            [placeholder]="'bus_car_por' | translate"
+            [disabled]="pay_order_moneda_code === ''"
+            (onChange)="selectFormaPagoSave($event.value)">
+          </p-select>
         </div>
       </div>
       <p-divider />
@@ -404,7 +418,7 @@
             <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalImporteRestante() : '0.00'}}</strong></td>
 
             <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalPagandoFormat() : '0.00'}}</strong></td>
-            <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalSaldo() : '0.00'}}</strong></td>
+            <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaDeudaRestante() : '0.00'}}</strong></td>
           </tr>
         </ng-template>
         <ng-template pTemplate="emptymessage">

@@ -110,25 +110,18 @@ export class ListaPromocionesIngresosComponent implements OnInit {
       }
     }
     
-    //this._descServ.getListaDescuentos(filtro,periodo_inicio,periodo_fin).subscribe({
-    //  next: (response) => {        
-    //    if (response.status === 'success') {
-    //      this.listaDescuentos = response.descuentos;
-    //      this.cd.detectChanges();
-    //    } else {
-    //      this.listaDescuentos = [];
-    //    }
-    //  },
-    //  error: (err) => {
-    //    console.error('Error al cargar cuentas bancarias:', err);
-    //    this.listaDescuentos = [];
-    //  }
-    //});
-
-    this._promoServ.getListaPromociones().subscribe((data: any) => {
-      console.log(data);
-      if (data.status == 'success') {        
-        this.arrayPromociones = Object.values(data.promociones);
+    this._promoServ.getListaPromociones(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => {        
+        if (response.status === 'success') {
+          this.arrayPromociones = response.promociones;
+          this.cd.detectChanges();
+        } else {
+          this.arrayPromociones = [];
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar promociones:', err);
+        this.arrayPromociones = [];
       }
     });
   }
@@ -166,42 +159,22 @@ export class ListaPromocionesIngresosComponent implements OnInit {
       }
     }
 
-    //this._descServ.getListadescuentosdesac(filtro,periodo_inicio,periodo_fin).subscribe({
-    //  next: (response) => {        
-    //    if (response.status === 'success') {
-    //      this.listaDescuentosDeshabilitados = response.descuentos;
-    //      this.cd.detectChanges();
-    //    } else {
-    //      this.listaDescuentosDeshabilitados = [];
-    //    }
-    //  },
-    //  error: (err) => {
-    //    console.error('Error al cargar cuentas bancarias:', err);
-    //    this.listaDescuentosDeshabilitados = [];
-    //  }
-    //});
-
-
-    this._promoServ.getListapromocionesdesac().subscribe((data: any) => {
-      console.log(data);
-      if (data.status == 'success') {        
-        this.listPromocionesDisabled = Object.values(data.promociones);
+    this._promoServ.getListapromocionesdesac(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => {        
+        if (response.status === 'success') {
+          this.listPromocionesDisabled = response.promociones;
+          this.cd.detectChanges();
+        } else {
+          this.listPromocionesDisabled = [];
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar promociones:', err);
+        this.listPromocionesDisabled = [];
       }
     });
   }
 
-  listasDeletedPromociones(){
-    this._promoServ.getListapromocionesdelete().subscribe((data: any) => {
-      console.log(data);
-      if (data.status == 'success') {        
-        this.arrayPromocionesDelete = Object.values(data.promociones);
-      }
-    });
-  }
-
-  functViewPromocion(token_promocion:any){
-
-  }
   openPromocionInfo(listaPromo:any){
     this.windowPromocionesInfo = true;
     this.tokenPromocionInfo = listaPromo.token_promocion;
@@ -250,6 +223,19 @@ export class ListaPromocionesIngresosComponent implements OnInit {
         );
       }
     })
+  }
+
+  openWindowPromocionesEliminadas(){
+    this.windowPromocionesDeleted = true;
+  }
+
+  listasDeletedPromociones(){
+    this._promoServ.getListapromocionesdelete().subscribe((data: any) => {
+      console.log(data);
+      if (data.status == 'success') {        
+        this.arrayPromocionesDelete = Object.values(data.promociones);
+      }
+    });
   }
 
   restauraPromocion(token_promocion:any){

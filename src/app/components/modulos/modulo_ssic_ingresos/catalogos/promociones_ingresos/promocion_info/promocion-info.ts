@@ -4,34 +4,81 @@ import { TranslateService } from '@ngx-translate/core';
 import { PromocionesService } from '../../../../../../servicios/ssic/promociones.service';
 import { promocionesAngularModelo } from '../../../../../../modelos/promocionesAngularModelo';
 import Swal from 'sweetalert2';
+import { FormBuilder, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'ingr_catalogos_promociones_info',
   standalone: false,
   templateUrl: './promocion-info.html',
-  styleUrl: './promocion-info.css'
+  styleUrls: [
+    '../../../../../../styles/listas_ps.css',
+    '../../../../../../styles/datatable.css',
+    '../../../../../../styles/dropdown.css',
+    '../../../../../../styles/tabs.css',
+    '../../../../../../styles/input_group.css',
+    '../../../../../../styles/file_input.css',
+    '../../../../../../styles/buttons.css',
+    '../../../../../../styles/modals.css',
+    '../../../../../../styles/cabecera.css',
+    '../../../../../../styles/cards.css',
+    '../../../../../../styles/clientes.css',
+    '../../../../../../styles/collapsible.css',
+    '../../../../../../styles/row.css',
+    '../../../../../../styles/encabezados.css',
+    '../../../../../../styles/buscador.css',
+    '../../../../../../styles/radioButtons.css',
+    '../../../../../../styles/paginador.css',
+    '../../../../../../styles/loading.css',
+    '../../../../../../styles/navegador.css',
+    '../../../../../../styles/listas_ps.css',
+    '../../../../../../styles/landing.css',
+    '../../../../../../styles/colores.css',
+    '../../../../../../styles/field_header.css',
+    '../../../../../../styles/switches.css',
+    '../../../ingresos.css',
+    './promocion-info.css'
+  ]
 })
 export class PromocionInfo {
   public promocionesModelo: promocionesAngularModelo;
+
+  public formas_aplicacion: any = [
+    { forma_view: 'Cuota', forma_db: "cuota" },
+    { forma_view: 'Porcentaje', forma_db: "porcentaje" },
+  ];
+
+  public tipos_descuentos: any = [
+    { tipo_desc_view: 'Eventual',  tipo_desc_db: "eventual" },
+    { tipo_desc_view: 'Periodo Indeterminado',  tipo_desc_db: "pIndeterminado" },
+    { tipo_desc_view: 'Periodo Determinado',  tipo_desc_db: "pDeterminado" },
+  ];
+
   public tknPromocion:string = "";
 
   datosDetallePromo:any = [];
-
-  servDetallePromo:any = [];
-  servDetalleVinculados:any = [];
-  servDetalleDeleted:any = [];
 
   prodDetallePromo:any = [];
   prodDetalleVinculados:any = [];
   prodDetalleDeleted:any = [];
 
+  servDetallePromo:any = [];
+  servDetalleVinculados:any = [];
+  servDetalleDeleted:any = [];
+  ventasVincPromocion:any = [];
+  infoFormDesc: FormGroup;
+
   constructor(
+    private fb: FormBuilder,
     private renderer: Renderer2,
     private validator:ValidatorServService,
     private translate:TranslateService,
     private _promoServ: PromocionesService
   ) {
-    this.promocionesModelo = new promocionesAngularModelo('','','','','','','');
+    this.promocionesModelo = new promocionesAngularModelo('','','','','','','','');
+    this.infoFormDesc = this.fb.group({
+      forma_de_aplicacion: [null],
+      tipo_de_descuento: [null],
+    });
   }
 
   @Input() set desglose_promocion(value: string) {
@@ -110,14 +157,20 @@ export class PromocionInfo {
     }
   }
 
-  cuotaPorcServPromo(event:any){
-    if (event.value == '' || !this.validator.strFilter(event.value) == true) {
-      this.validator.errorSelectRow(event);
-      this.promocionesModelo.aplicacion = '';
-    } else {
-      this.validator.correctoSelectRow(event);
-      this.promocionesModelo.aplicacion = event.value;
-    }
+  cuotaPorcServPromo(forma_aplicar:string){
+    console.log(forma_aplicar);
+    var selectedFormaAplicacion = document.getElementById("selectedFormaAplicacion");
+    const validacion = forma_aplicar != '' && this.validator.filtroAlfaNumerico(forma_aplicar);
+    this.promocionesModelo.aplicacion = validacion ? forma_aplicar : '';
+    validacion ? this.validator.correctoSelectBrowser(selectedFormaAplicacion) : this.validator.errorSelectBrowser(selectedFormaAplicacion);
+
+    //if (event.value == '' || !this.validator.strFilter(event.value) == true) {
+    //  this.validator.errorSelectRow(event);
+    //  this.promocionesModelo.aplicacion = '';
+    //} else {
+    //  this.validator.correctoSelectRow(event);
+    //  this.promocionesModelo.aplicacion = event.value;
+    //}
   }
 
   cantidadBaseKeyUp(event:any){
@@ -146,14 +199,21 @@ export class PromocionInfo {
     }
   }
 
-  tipoDescuentoServPromo(event:any){
-    if (event.value == '' || !this.validator.strFilter(event.value) == true) {
-      this.validator.errorSelectRow(event);
-      this.promocionesModelo.tipo = '';
-    } else {
-      this.validator.correctoSelectRow(event);
-      this.promocionesModelo.tipo = event.value;
-    }
+  tipoDescuentoServPromo(tipo_promocion:string){
+    console.log(tipo_promocion);
+    var selectedTipoDescuento = document.getElementById("selectedTipoDescuento");
+    const validacion = tipo_promocion != '' && this.validator.filtroAlfaNumerico(tipo_promocion);
+    this.promocionesModelo.tipo = validacion ? tipo_promocion : '';
+    validacion ? this.validator.correctoSelectBrowser(selectedTipoDescuento) : this.validator.errorSelectBrowser(selectedTipoDescuento);
+
+
+    //if (event.value == '' || !this.validator.strFilter(event.value) == true) {
+    //  this.validator.errorSelectRow(event);
+    //  this.promocionesModelo.tipo = '';
+    //} else {
+    //  this.validator.correctoSelectRow(event);
+    //  this.promocionesModelo.tipo = event.value;
+    //}
 
     /*fechaInicio.value = '';
     fechaFin.value = '';
@@ -215,19 +275,19 @@ export class PromocionInfo {
     }
   }
 
-  validaBtnUpdatePromo(): boolean{
-    return (
-      this.promocionesModelo.alias != this.datosDetallePromo[0]["alias_promocion"] ||
-      this.promocionesModelo.concepto != this.datosDetallePromo[0]["concepto_promocion"] ||
-      this.promocionesModelo.aplicacion != this.datosDetallePromo[0]["cuo_porc"] ||
-      this.promocionesModelo.monto != this.datosDetallePromo[0]["cantidad_base"] ||
-      this.promocionesModelo.tipo != this.datosDetallePromo[0]["aplicacion"] ||
-      this.promocionesModelo.fecha_inicia != this.datosDetallePromo[0]["periodo_inicio"] ||
-      this.promocionesModelo.fecha_termina != this.datosDetallePromo[0]["periodo_fin"]
-    );
+  habilitaBotonUpdatePromocion(prm:any):boolean{
+    const okAlias = this.promocionesModelo.alias != prm.alias_promocion;
+    const okConcepto = this.promocionesModelo.concepto != prm.concepto_promocion;
+    const okAplicacion = this.promocionesModelo.aplicacion != prm.cuo_porc;
+    const okMonto = this.promocionesModelo.monto != prm.cantidad_base;
+    const okTipo = this.promocionesModelo.tipo != prm.aplicacion;
+    const okFecha_inicia = this.promocionesModelo.fecha_inicia != prm.periodo_inicio;
+    const okFecha_termina = this.promocionesModelo.fecha_termina != prm.periodo_fin;
+
+    return okAlias || okConcepto || okAplicacion || okMonto || okTipo || okFecha_inicia || okFecha_termina;
   }
 
-  updatePromocion(event:any,token_promocion:any){
+  updatePromocion(prm:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: "¿Desea actualizar los datos generales de este descuento?",
@@ -247,7 +307,7 @@ export class PromocionInfo {
           this.promocionesModelo.tipo,
           this.promocionesModelo.fecha_inicia,
           this.promocionesModelo.fecha_termina,
-          token_promocion
+          prm.token_promocion
         ).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
@@ -290,7 +350,7 @@ export class PromocionInfo {
 
   }
 
-  activaPromocion(event:any,token_promocion:any){
+  activaPromocion(token_promocion:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: "¿Desea activar la promoción seleccionada?",
@@ -334,7 +394,7 @@ export class PromocionInfo {
     })
   }
 
-  desactivaPromocion(event:any,token_promocion:any){
+  desactivaPromocion(token_promocion:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: "¿Desea desactivar la promoción seleccionada?",
@@ -466,7 +526,7 @@ export class PromocionInfo {
     })
   }
 
-  vincserviciopromocion(event:any,token_servicio:any){
+  vincserviciopromocion(token_cat_servicios:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: "¿Desea vincular este servicio con la promoción seleccionada?",
@@ -478,7 +538,7 @@ export class PromocionInfo {
         cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._promoServ.vincularServicioPromo(this.tknPromocion,token_servicio).subscribe(
+        this._promoServ.vincularServicioPromo(this.tknPromocion,token_cat_servicios).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -510,7 +570,7 @@ export class PromocionInfo {
     })
   }
 
-  unVincserviciopromocion(event:any,tokenPromoDetalle:any,token_servicio:any){
+  unVincserviciopromocion(tokenPromoDetalle:any,token_cat_servicios:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: "¿Desea desvincular este descuento con el servicio seleccionado?",
@@ -522,7 +582,7 @@ export class PromocionInfo {
         cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._promoServ.desvincularServicioPromo(this.tknPromocion,tokenPromoDetalle,token_servicio).subscribe(
+        this._promoServ.desvincularServicioPromo(this.tknPromocion,tokenPromoDetalle,token_cat_servicios).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {

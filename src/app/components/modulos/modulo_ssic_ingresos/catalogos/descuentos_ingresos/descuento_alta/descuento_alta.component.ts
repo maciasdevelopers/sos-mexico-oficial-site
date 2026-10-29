@@ -71,13 +71,13 @@ export class AltaDescuentosIngresosComponent implements OnInit {
   }
 
   aliasServDesc(event:any){
-    const validacion = event.value != '' && this.validator.strFilter(event.value) && event.value.length >= 4;
+    const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
     this.descuentosModelo.alias = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   conceptoServDesc(event:any){
-    const validacion = event.value != '' && this.validator.strFilter(event.value) && event.value.length >= 5;
+    const validacion = event.value != '' && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 5;
     this.descuentosModelo.concepto = validacion ? event.value : '';
     validacion ?  this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
@@ -110,21 +110,6 @@ export class AltaDescuentosIngresosComponent implements OnInit {
     const validacion = tipo_descuento != '' && this.validator.filtroAlfaNumerico(tipo_descuento);
     this.descuentosModelo.tipo = validacion ? tipo_descuento : '';
     validacion ? this.validator.correctoSelectBrowser(selectedTipoDescuento) : this.validator.errorSelectBrowser(selectedTipoDescuento);
-    /*fechaInicio.value = '';
-    fechaFin.value = '';
-    if (tipoDescuento.value === 'eventual' || !strFilter.test(tipoDescuento.value)) {
-      $(fechaInicio).attr("disabled",true);
-      $(fechaFin).attr("disabled",true);
-      $(btnRegistro).removeAttr('disabled');
-    } else if(tipoDescuento.value === 'pIndeterminado' || !strFilter.test(tipoDescuento.value)){
-      $(fechaInicio).removeAttr("disabled");
-      $(fechaFin).attr("disabled",true);
-      $(btnRegistro).attr("disabled",true);
-    } else if(tipoDescuento.value === 'pDeterminado' || !strFilter.test(tipoDescuento.value)){
-      $(fechaInicio).removeAttr("disabled");
-      $(fechaFin).attr("disabled",true);
-      $(btnRegistro).attr("disabled",true);
-    }*/
   }
 
   fechaInicioServDesc(event:any){
@@ -132,14 +117,14 @@ export class AltaDescuentosIngresosComponent implements OnInit {
     this.descuentosModelo.fecha_inicia = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     /*fechaInicio.classList.remove("error");
-    if (tipoDescuento.value === 'eventual' || !strFilter.test(tipoDescuento.value)) {
+    if (tipoDescuento.value === 'eventual' || !filtroAlfaNumerico.test(tipoDescuento.value)) {
         $(fechaInicio).attr("disabled",true);
         fechaInicio.value = '';
         $(btnRegistro).removeAttr('disabled');
-    } else if(tipoDescuento.value === 'pIndeterminado' || !strFilter.test(tipoDescuento.value)){
+    } else if(tipoDescuento.value === 'pIndeterminado' || !filtroAlfaNumerico.test(tipoDescuento.value)){
         $(fechaFin).attr("disabled",true);
         $(btnRegistro).removeAttr('disabled');
-    } else if(tipoDescuento.value === 'pDeterminado' || !strFilter.test(tipoDescuento.value)){
+    } else if(tipoDescuento.value === 'pDeterminado' || !filtroAlfaNumerico.test(tipoDescuento.value)){
         $(fechaFin).removeAttr("disabled");
         $(btnRegistro).attr("disabled",true);
     }*/
@@ -149,34 +134,35 @@ export class AltaDescuentosIngresosComponent implements OnInit {
     const validacion = event.value != '' && this.validator.filtroFecha(event.value);
     this.descuentosModelo.fecha_termina = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    /*if (tipoDescuento.value === 'eventual' || !strFilter.test(tipoDescuento.value)) {
+    /*if (tipoDescuento.value === 'eventual' || !filtroAlfaNumerico.test(tipoDescuento.value)) {
         $(fechaFin).attr("disabled",true);
         fechaFin.value = '';
         $(btnRegistro).removeAttr('disabled');
-    } else if(tipoDescuento.value === 'pIndeterminado' || !strFilter.test(tipoDescuento.value)){
+    } else if(tipoDescuento.value === 'pIndeterminado' || !filtroAlfaNumerico.test(tipoDescuento.value)){
         $(fechaFin).attr("disabled",true);
         fechaFin.value = '';
         $(btnRegistro).removeAttr('disabled');
-    } else if(tipoDescuento.value === 'pDeterminado' || !strFilter.test(tipoDescuento.value)){
+    } else if(tipoDescuento.value === 'pDeterminado' || !filtroAlfaNumerico.test(tipoDescuento.value)){
         $(btnRegistro).removeAttr('disabled');
     }*/
   }
 
   get validaRegistro():Boolean{
-    const valido_alias = this.descuentosModelo.alias != '' && this.validator.strFilter(this.descuentosModelo.alias) == true && this.descuentosModelo.alias.length >= 4;
-    const valido_concepto = this.descuentosModelo.concepto != '' && this.validator.strFilter(this.descuentosModelo.concepto) == true && this.descuentosModelo.concepto.length >= 5;
-    const valido_aplicacion = this.descuentosModelo.aplicacion != '' && this.validator.strFilter(this.descuentosModelo.aplicacion) == true;
+    const valido_f_cont = this.descuentosModelo.fecha_contab_desc != '' && this.validator.filtroFecha(this.descuentosModelo.fecha_contab_desc);
+    const valido_alias = this.descuentosModelo.alias != '' && this.validator.filtroAlfaNumerico(this.descuentosModelo.alias) && this.descuentosModelo.alias.length >= 4;
+    const valido_concepto = this.descuentosModelo.concepto != '' && this.validator.filtroAlfaNumerico(this.descuentosModelo.concepto) && this.descuentosModelo.concepto.length >= 5;
+    const valido_aplicacion = this.descuentosModelo.aplicacion != '' && this.validator.filtroAlfaNumerico(this.descuentosModelo.aplicacion);
     const valido_monto = this.descuentosModelo.monto != '' && (
-      (this.descuentosModelo.aplicacion == 'cuota' && this.validator.filtroCosto(this.descuentosModelo.monto) == true) || 
-      (this.descuentosModelo.aplicacion == 'porcentaje' && this.validator.filtroPorcentaje(this.descuentosModelo.monto) == true)
+      (this.descuentosModelo.aplicacion == 'cuota' && this.validator.filtroCosto(this.descuentosModelo.monto)) || 
+      (this.descuentosModelo.aplicacion == 'porcentaje' && this.validator.filtroPorcentaje(this.descuentosModelo.monto))
     );
-    const valido_tipo = this.descuentosModelo.tipo != '' && this.validator.strFilter(this.descuentosModelo.tipo) == true; 
-    const valido_fecha_inicia = this.descuentosModelo.fecha_inicia != '' && this.validator.filtroFecha(this.descuentosModelo.fecha_inicia) == true;
-    const valido_fecha_termina = this.descuentosModelo.fecha_termina != '' && this.validator.filtroFecha(this.descuentosModelo.fecha_termina) == true;
+    const valido_tipo = this.descuentosModelo.tipo != '' && this.validator.filtroAlfaNumerico(this.descuentosModelo.tipo); 
+    const valido_fecha_inicia = this.descuentosModelo.fecha_inicia != '' && this.validator.filtroFecha(this.descuentosModelo.fecha_inicia);
+    const valido_fecha_termina = this.descuentosModelo.fecha_termina != '' && this.validator.filtroFecha(this.descuentosModelo.fecha_termina);
     const valido_pIndeterminado = this.descuentosModelo.tipo == 'pIndeterminado' && valido_fecha_inicia;
     const valido_pDeterminado = this.descuentosModelo.tipo == 'pDeterminado' && valido_fecha_inicia && valido_fecha_termina;
     //boolRegistro validaRegistro
-    return valido_alias && valido_concepto && valido_aplicacion && valido_monto && valido_tipo && (this.descuentosModelo.tipo == 'eventual' || valido_pIndeterminado || valido_pDeterminado);
+    return valido_f_cont && valido_alias && valido_concepto && valido_aplicacion && valido_monto && valido_tipo && (this.descuentosModelo.tipo == 'eventual' || valido_pIndeterminado || valido_pDeterminado);
   }
 
   guardaDescuentoEnArray(){
@@ -213,13 +199,7 @@ export class AltaDescuentosIngresosComponent implements OnInit {
                 timer: 3000
               })
 
-              this.descuentosModelo.alias = '';
-              this.descuentosModelo.concepto = '';
-              this.descuentosModelo.aplicacion = '';
-              this.descuentosModelo.monto = '';
-              this.descuentosModelo.tipo = '';
-              this.descuentosModelo.fecha_inicia = '';
-              this.descuentosModelo.fecha_termina = '';
+              this.descuentosModelo = new descuentosAngularModelo('','','','','','','','');
               this.ver_form_registro = true;
             }
             if (response.status == 'error') {

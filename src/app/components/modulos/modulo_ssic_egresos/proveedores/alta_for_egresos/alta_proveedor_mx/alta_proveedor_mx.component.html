@@ -30,20 +30,20 @@
       <div class="col-12" style="padding:0!important;">
         <div class="input-group rfcMayus">
           @if (provModelo.tipoProv == '' || provModelo.subtipoProv == '') {
-            <label for="first_name" class="activeInput">Escriba su rfc con Homoclave</label>
+            <label for="verif_rfcProv" class="activeInput">Escriba su rfc con Homoclave</label>
             <input id="verif_rfcProv" class="validate" name="verif_rfcProvMx" type="text" placeholder="Ej. ABCD000000XXX" disabled>
           } @else if (provModelo.tipoProv != '' && provModelo.tipoProv == 'nacional' && provModelo.subtipoProv != '' && provModelo.subtipoProv == 'provFisica') {
-            <label for="first_name" class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
+            <label for="verif_rfcProv" class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
             <input id="verif_rfcProv" class="verif_rfc validate inputWthPass" name="verif_rfcProvMx" type="text" autocomplete="off" data-length="13" placeholder="Ej. ABCD000000XXX" maxlength="13" (keyup)="keyupverif_rfcProv($event.target);">
           } @else if (provModelo.tipoProv != '' && provModelo.tipoProv == 'nacional' && provModelo.subtipoProv != '' && provModelo.subtipoProv == 'provMoral') {
-            <label for="first_name" class="activeInput">Escriba su rfc con Homoclave (12 caracteres)</label>
+            <label for="verif_rfcProv" class="activeInput">Escriba su rfc con Homoclave (12 caracteres)</label>
             <input id="verif_rfcProv" class="verif_rfc validate inputWthPass" name="verif_rfcProvMx" type="text" autocomplete="off" data-length="12" placeholder="Ej. ABC000000XXX" maxlength="12" (keyup)="keyupverif_rfcProv($event.target);">
           }
         </div>
       </div>
       <div class="col-12" style="padding:0!important;">
         <div class="input-group rfcMayus">
-          <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
+          <label for="verifNameProvidder_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
           <input id="verifNameProvidder_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" 
             [disabled]="provModelo.tipoProv == '' || provModelo.subtipoProv == '' || provModelo.rfc == ''" 
             (keyup)="checkNombreProv($event.target);">

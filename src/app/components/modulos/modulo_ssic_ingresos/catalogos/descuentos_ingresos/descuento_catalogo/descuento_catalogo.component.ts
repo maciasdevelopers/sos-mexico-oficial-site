@@ -121,7 +121,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar cuentas bancarias:', err);
+        console.error('Error al cargar descuentos:', err);
         this.listaDescuentos = [];
       }
     });
@@ -170,7 +170,7 @@ export class ListaDescuentosIngresosComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error al cargar cuentas bancarias:', err);
+        console.error('Error al cargar descuentos:', err);
         this.listaDescuentosDeshabilitados = [];
       }
     });
