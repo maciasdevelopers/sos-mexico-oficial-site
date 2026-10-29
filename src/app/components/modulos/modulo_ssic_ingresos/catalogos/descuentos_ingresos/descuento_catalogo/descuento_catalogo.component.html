@@ -153,7 +153,7 @@
 											<td>{{listaDesc.folio}}</td>
 											<td>{{listaDesc.alias}}</td>
 											<td>{{listaDesc.concepto}}</td>
-											<td class="ultimo"><a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaDescuento(listaDesc.c_token);"><i class="fa-solid fa-trash"></i>&nbsp;{{'delete_row' | translate}}</a></td>
+											<td class="ultimo"><a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaDescuento(listaDesc.token_descuentos);"><i class="fa-solid fa-trash"></i>&nbsp;{{'delete_row' | translate}}</a></td>
 										</tr>
 									</ng-template>
 									<ng-template pTemplate="emptymessage">
@@ -215,12 +215,12 @@
 				<td>{{listaDescdel.alias}}</td>
 				<td>{{listaDescdel.concepto}}</td>
 				<td class="ultimo">
-					<a class="btn bg-teal-700 btn_extend" (click)="restauraDescuento(listaDescdel.c_token);">
+					<a class="btn bg-teal-700 btn_extend" (click)="restauraDescuento(listaDescdel.token_descuentos);">
 						<i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
 					</a>
 				</td>
 				<td class="ultimo">
-					<a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaDescuento(listaDescdel.c_token);">
+					<a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaDescuento(listaDescdel.token_descuentos);">
 						<i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
 					</a>
 				</td>
