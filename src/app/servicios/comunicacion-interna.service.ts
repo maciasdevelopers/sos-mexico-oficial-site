@@ -8,6 +8,10 @@ export class ComunicacionInternaService {
   private respuestaLoginUser = new Subject<string>();
   mensajeLoginUser$ = this.respuestaLoginUser.asObservable();
 
+  //ingresos
+  private respuestaRegistroClienteIngresos = new Subject<string>();
+  mensajeClienteIngresos$ = this.respuestaRegistroClienteIngresos.asObservable();
+
   private respuestaRegistroProductoInventarios = new Subject<string>();
   mensajeProdInvent$ = this.respuestaRegistroProductoInventarios.asObservable();
 
@@ -203,6 +207,14 @@ export class ComunicacionInternaService {
     this.respuestaLoginUser.next(mensaje);
     //private respuestaLoginUser = new Subject<string>();
     //mensajeLoginUser$ = this.respuestaLoginUser.asObservable();
+  }
+
+  //ingresos
+  mensajeClienteRegistro(mensaje: any) {
+    this.respuestaRegistroClienteIngresos.next(mensaje);
+
+  //private respuestaRegistroClienteIngresos = new Subject<string>();
+  //mensajeClienteIngresos$ = this.respuestaRegistroClienteIngresos.asObservable();
   }
 
   mensajeRegistroProdInvent(mensaje: any) {

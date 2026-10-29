@@ -158,7 +158,11 @@
       </div>
       <div class="col-12 field_header">
         <h6 class="title">Saldo</h6>
-        <h6 class="content">${{pay_order_importe != 0 ? calculaTotalSaldo() : '0.00'}}</h6>
+        <h6 class="content">${{pay_order_importe != 0 ? calculaDeudaRestante() : '0.00'}}</h6>
+      </div>
+      <div class="col-12 field_header">
+        <h6 class="title">PAGO EN EXCESO</h6>
+        <h6 class="content">${{pay_order_importe != 0 ? calculaPagoEnExceso() : '0.00'}}</h6>
       </div>
 
       <div class="col-12 row" style="margin: 0!important;">
@@ -533,7 +537,7 @@
             <td class="td_importes"><strong>${{calculaTotalImporteRestante()}}</strong></td>
 
             <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalPagandoFormat() : '0.00'}}</strong></td>
-            <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalSaldo() : '0.00'}}</strong></td>
+            <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaDeudaRestante() : '0.00'}}</strong></td>
           </tr>
         </ng-template>
         <ng-template pTemplate="emptymessage">

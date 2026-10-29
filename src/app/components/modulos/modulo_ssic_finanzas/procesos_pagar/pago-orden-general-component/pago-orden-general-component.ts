@@ -55,6 +55,8 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
   @Input() orden_de_pago_token!: string;
   @Input() orden_de_pago_partida!: any;
 
+  public formasPagoOpciones: any[] = [];
+
   //anticipos proveedor  
   ordenes_pago_anticipo_total: number = 0;
   search_prv_saldos_a_favor: any = [];
@@ -157,6 +159,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
         this.getCuentasBancarias();
         this.getMonederosElectronicos();
         this.monedas_lista();
+        this.cargarFormasPago();
       }
     }
   }
@@ -211,6 +214,26 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
         console.log(error);
       }
     );
+  }
+  
+  cargarFormasPago() {
+    this.formasPagoOpciones = [];
+  
+    if (this.listaCajasRegistradas.length > 0) {
+      this.formasPagoOpciones.push({ label: 'por caja', value: 'por-caja' });
+    }
+    if (this.listaCuentasBancarias.length > 0) {
+      this.formasPagoOpciones.push({ label: 'por cuenta bancaria', value: 'por-cuenta-bancaria' });
+    }
+    if (this.listaCuentasMonederoElectronico.length > 0) {
+      this.formasPagoOpciones.push({ label: 'por monedero electrónico', value: 'por-monedero-electronico' });
+    }
+    if (this.proveedorAnticipoTotal > 0) {
+      this.formasPagoOpciones.push({ label: 'por anticipos', value: 'por-anticipos' });
+    }
+    if (this.ordenes_pago_listaProceso_prv_saldos_a_favor.length > 0) {
+      this.formasPagoOpciones.push({ label: 'por saldos', value: 'por-saldos' });
+    }
   }
 
   ordenes_pago_adeudoFormat() {
@@ -352,7 +375,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     return numeral(total_importe_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
-  calculaTotalSaldo() {
+  calculaDeudaRestante() {
     var deuda_total = 0;
     var pagos_previos = 0;
     var total_por_pagar = 0;
@@ -368,11 +391,11 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     });
 
     var deuda_total_actualizada = deuda_total - pagos_previos;
-    var saldo_restante = deuda_total_actualizada - total_por_pagar;//parseFloat(this.pay_order_importe.toString()) - total_por_pagar
-    return numeral(saldo_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
+    var deuda_restante = deuda_total_actualizada - total_por_pagar;//parseFloat(this.pay_order_importe.toString()) - total_por_pagar
+    return numeral(deuda_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
-  calculaTotalSaldoSimple() {
+  calculaDeudaRestanteSimple() {
     var deuda_total = 0;
     var pagos_previos = 0;
     var total_por_pagar = 0;
@@ -388,8 +411,40 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     });
 
     var deuda_total_actualizada = deuda_total - pagos_previos;
-    var saldo_restante = deuda_total_actualizada - total_por_pagar;//parseFloat(this.pay_order_importe.toString()) - total_por_pagar
-    return numeral(saldo_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales)));
+    var deuda_restante = deuda_total_actualizada - total_por_pagar;//parseFloat(this.pay_order_importe.toString()) - total_por_pagar
+    return numeral(deuda_restante).format('0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales)));
+  }
+
+  calculaPagoEnExceso() {
+    var total_por_pagar = 0;
+    var moneda_autorizada = "";
+    var moneda_autorizada_decimales = "";
+    this.ordenes_pago_listaProceso.forEach((row: any) => {
+      total_por_pagar += parseFloat(row.importe_por_pagar);
+      moneda_autorizada = row.orden_moneda_final_autorizada_name;
+      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.orden_moneda_final_autorizada_name);
+      moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
+    });
+
+    var importe_pago_registrado = this.pay_order_importe;
+    var saldo_a_favor = importe_pago_registrado - total_por_pagar;
+    return numeral(saldo_a_favor).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
+  }
+
+  calculaPagoEnExcesoSimple() {
+    var total_por_pagar = 0;
+    var moneda_autorizada = "";
+    var moneda_autorizada_decimales = "";
+    this.ordenes_pago_listaProceso.forEach((row: any) => {
+      total_por_pagar += parseFloat(row.importe_por_pagar);
+      moneda_autorizada = row.orden_moneda_final_autorizada_name;
+      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.orden_moneda_final_autorizada_name);
+      moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
+    });
+
+    var importe_pago_registrado = this.pay_order_importe;
+    var saldo_a_favor = importe_pago_registrado - total_por_pagar;
+    return numeral(saldo_a_favor).format('0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales)));
   }
 
   ordenes_pago_adeudo() {
@@ -456,6 +511,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     this.pay_order_moneda_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
     this.pay_order_tipo_cambio = typeof mnd !== 'undefined' && mnd.code == "MXN" ? 1.00 : 0;
     typeof mnd !== 'undefined' ? this.validator.correctoSelectBrowser(selectedMonedaCode) : this.validator.errorSelectBrowser(selectedMonedaCode);
+    this.cargarFormasPago();
   }
 
   editTipoCambio(event: any) {
@@ -464,10 +520,11 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  selectFormaPagoSave(event: any) {
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    this.pay_order_forma_pago = validacion ? event.value : '';
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  selectFormaPagoSave(forma_pago: string) {
+    var pagos_forma_pago = document.getElementById("pagos_forma_pago");
+    const validacion = forma_pago != "" && this.validator.filtroAlfaNumerico(forma_pago);
+    this.pay_order_forma_pago = validacion ? forma_pago : '';
+    validacion ? this.validator.correctoSelectBrowser(pagos_forma_pago) : this.validator.errorSelectBrowser(pagos_forma_pago);
   }
 
   selectCajaDisp(event: any, token_caja: string) {
@@ -786,7 +843,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.orden_pago_simple_form = false;
+        //this.orden_pago_simple_form = false;
         const caja_list = this.listaCajasRegistradas.filter((row: any) => row.select_for_pagos === true);
         const cuent_list = this.listaCuentasBancarias.filter((row: any) => row.select_for_pagos === true);
         const moned_list = this.listaCuentasMonederoElectronico.filter((row: any) => row.select_for_pagos === true);
@@ -802,7 +859,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
           //proveedor
           this.ordenes_pago_listaProceso_prv_token,
           //calculo_total
-          this.calculaTotalSaldoSimple(),
+          this.calculaPagoEnExcesoSimple(),
           this.pay_order_moneda_code,
           this.pay_order_tipo_cambio,
           this.pay_order_forma_pago,
@@ -822,7 +879,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
                   })
                 }, 1000);
                 //setTimeout(function(e:any){e.reembolsosLista();},3000);
-                this.calculaTotalSaldo();
+                this.calculaDeudaRestante();
                 this.relInterna.mensajePagoRealizado("pago_orden_general_realizado");
                 this.orden_pago_simple_form = true;
               }

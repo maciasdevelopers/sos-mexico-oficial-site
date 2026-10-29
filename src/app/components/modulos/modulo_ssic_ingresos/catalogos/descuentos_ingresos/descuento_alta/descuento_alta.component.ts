@@ -199,13 +199,7 @@ export class AltaDescuentosIngresosComponent implements OnInit {
                 timer: 3000
               })
 
-              this.descuentosModelo.alias = '';
-              this.descuentosModelo.concepto = '';
-              this.descuentosModelo.aplicacion = '';
-              this.descuentosModelo.monto = '';
-              this.descuentosModelo.tipo = '';
-              this.descuentosModelo.fecha_inicia = '';
-              this.descuentosModelo.fecha_termina = '';
+              this.descuentosModelo = new descuentosAngularModelo('','','','','','','','');
               this.ver_form_registro = true;
             }
             if (response.status == 'error') {

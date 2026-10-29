@@ -1,5 +1,9 @@
 <div class="col-12 col-sm-8 col-md-8 col-lg-6 col-xl-6 col-xxl-6">
 	<form class="formSoliFact" #formSoliFact="ngForm" autocomplete="off" enctype="multipart/form-data" (ngSubmit)="validaRegistro && guardaPromocion();">
+		<div class="input-group col-12">
+			<label class="activeInput" for="deprecNewFechaCont">{{'fecha_cont' | translate}}</label>
+			<input id="deprecNewFechaCont" class="validate" type="date" name="deprecNewFechaCont" (change)="fechaContabPromo($event.target);">
+		</div>
 		<div class="input-group col-12" style="margin-top: 5px;">
 			<label for="producto_regCat" id="lblProducto" class="activeInput">* Alias</label>
 			<input (keyup)="aliasServPromo($event.target);" value="{{promocionesModelo.alias}}" class="validate" name="aliasPromocion" type="text">
@@ -64,11 +68,13 @@
 		<div class="input-group col-12" style="margin-top: 5px;">
 			<label for="producto_regCat" id="lblProducto" class="activeInput">* Termina promoci&oacute;n</label>
 			<input [disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo == 'pIndeterminado'" (keyup)="fechaFinServPromo($event.target)" class="datepicker" name="fechaFinProm" type="date">
-		</div> 
-	
-			<a class="btn btnRow text-bg-success rounded-3" [ngClass]="!validaRegistro ? 'disabled' : ''" [attr.disabled]="!validaRegistro ? true : null" [attr.aria-disabled]="!validaRegistro ? true : null"
-				(click)="validaRegistro && guardaPromocion();">
-				<i class="fas fa-sign-in-alt"></i>
-			</a>
+		</div>  
+		<div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+			<button type="submit" class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegistro ? 'disabled' : ''"
+				[attr.disabled]="!validaRegistro ? true : null"
+				[attr.aria-disabled]="!validaRegistro ? true : null">
+				<i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+			</button>
+		</div>
 	</form>
 </div>

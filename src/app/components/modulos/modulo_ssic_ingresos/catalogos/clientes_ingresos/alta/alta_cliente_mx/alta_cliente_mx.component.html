@@ -29,22 +29,22 @@
       <div class="col-12" style="padding:0!important;">
         <div class="input-group rfcMayus">
           @if (modeloCliente.subtipoClient == '') {
-            <label class="activeInput">Escriba su rfc con Homoclave</label>
+            <label for="verif_rfcClient" class="activeInput">Escriba su rfc con Homoclave</label>
             <input id="verif_rfcClient" class="validate" name="verif_rfcClientMx" type="text" placeholder="Ej. ABCD000000XXX" disabled>
           } @else if (modeloCliente.subtipoClient == 'clientFisica') {
-            <label class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
+            <label for="verif_rfcClient" class="activeInput">Escriba su rfc con Homoclave (13 caracteres)</label>
             <input id="verif_rfcClient" class="verif_rfc validate inputWthPass" name="verif_rfcClientMx" type="text" autocomplete="off" data-length="13" placeholder="Ej. ABCD000000XXX" maxlength="13" (keyup)="keyupverif_rfcClient($event.target);">
           } @else if (modeloCliente.subtipoClient == 'clientMoral') {
-            <label class="activeInput">Escriba su rfc con Homoclave (12 caracteres)</label>
+            <label for="verif_rfcClient" class="activeInput">Escriba su rfc con Homoclave (12 caracteres)</label>
             <input id="verif_rfcClient" class="verif_rfc validate inputWthPass" name="verif_rfcClientMx" type="text" autocomplete="off" data-length="12" placeholder="Ej. ABC000000XXX" maxlength="12" (keyup)="keyupverif_rfcClient($event.target);">
           }
         </div>
       </div>
       <div class="col-12" style="padding:0!important;">
         <div class="input-group rfcMayus">
-          <label class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente</label>
+          <label for="verifNameCliente_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente</label>
           <input id="verifNameCliente_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off"
-            [disabled]="modeloCliente.subtipoClient == '' || modeloCliente.rfc == ''"
+            [disabled]="modeloCliente.tipoClient == '' || modeloCliente.subtipoClient == '' || modeloCliente.rfc == ''"
             (keyup)="checkNombreClient($event.target);">
         </div>
       </div>
@@ -52,9 +52,9 @@
         <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
         <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="margin-top: 3px!important;margin-bottom: 3px!important;padding:0!important;display:flex;justify-content:end;">
           <a class="btn btn_extend bg-blue-300" id="btnBuscaClientDB"
-            [ngClass]="modeloCliente.subtipoClient == '' || modeloCliente.rfc == '' || modeloCliente.name_client == '' ? 'disabled' : ''"
-            [attr.disabled]="modeloCliente.subtipoClient == '' || modeloCliente.rfc == '' || modeloCliente.name_client == '' ? true : null"
-            (click)="modeloCliente.subtipoClient != '' && modeloCliente.name_client != '' && modeloCliente.rfc != '' ? funtcBuscaClientDBNac() : null">
+            [ngClass]="modeloCliente.tipoClient == '' || modeloCliente.subtipoClient == '' || modeloCliente.rfc == '' || modeloCliente.name_client == '' ? 'disabled' : ''"
+            [attr.disabled]="modeloCliente.tipoClient == '' || modeloCliente.subtipoClient == '' || modeloCliente.rfc == '' || modeloCliente.name_client == '' ? true : null"
+            (click)="modeloCliente.tipoClient != '' || modeloCliente.subtipoClient != '' && modeloCliente.name_client != '' && modeloCliente.rfc != '' ? funtcBuscaClientDBNac() : null">
             Comprobar registro
           </a>
         </div>
@@ -62,7 +62,7 @@
     </div>
   } @else {
     <div class="col-12" style="border-top: solid 1px lightgray!important;padding: 0 !important;">
-      <form method="post" class="frmAddClient" id="frmAddClient" name="frmAddClient" enctype="multipart/form-data">
+      <form method="post" class="frmAddClient" #frmAddClient="ngForm" id="frmAddClient" name="frmAddClient" enctype="multipart/form-data" (ngSubmit)="validateToRegistro && solicitaRegistroCliente(frmAddClient);">
         <div class="data-reg row">
           <div class="col-12 row" style="padding: 0;">
             <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
@@ -413,8 +413,9 @@
 
           <!-- BOTON REGISTRAR -->
           <div class="col-12 row" style="display: flex;justify-content: end;">
-            <button class="btn btn_extend text-bg-success rounded-3" [disabled]="!validateToRegistro" (click)="solicitaRegistroCliente();">
-              <i class="fa-solid fa-floppy-disk"></i>&nbsp;Guardar Cliente Nacional
+            <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validateToRegistro ? 'disabled' : ''"
+              [attr.disabled]="!validateToRegistro ? true : null" [attr.aria-disabled]="!validateToRegistro ? true : null">
+              <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
             </button>
           </div>
         </div>

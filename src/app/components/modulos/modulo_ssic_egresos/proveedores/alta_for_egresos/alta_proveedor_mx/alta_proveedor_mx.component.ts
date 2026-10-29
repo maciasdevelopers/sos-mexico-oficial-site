@@ -3,7 +3,6 @@ import { proveedorModelo } from '../../../../../../modelos/proveedorModelo';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 import { global } from '../../../../../../servicios/global_ssic';
-import { InterfPais } from '../../../../../../interfaces/interf-pais';
 import { PaisService } from '../../../../../../servicios/ssic/pais.service';
 
 import { ProveedoresService } from '../../../../../../servicios/proveedores.service';
@@ -115,6 +114,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
   public txtPhonePersonalAll: string = "";
   public txtPhoneExtPersonal: string = "";
   contPersTelefonoList: any = [];
+  
   //informacion fiscal
   public files: NgxFileDropEntry[] = [];
   public files_anexos: any[] = [];
@@ -130,10 +130,10 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
   @ViewChild('popOverPhone') popOverPhone!: Popover;
 
   constructor(
+    private _pais: PaisService,
     private translate: TranslateService,
     private validator: ValidatorServService,
     private dirServ: DireccionesService,
-    private _pais: PaisService,
     private _monedasServ: MonedasService,
     private _fpago: FormaPagoService,
     private sanitizer: DomSanitizer,

@@ -1,7 +1,6 @@
-import { Component, OnInit, Renderer2, ViewChild, ViewEncapsulation } from "@angular/core";
+import { Component, OnInit, ViewChild, ViewEncapsulation } from "@angular/core";
 import { Usuarios } from "../../../../../../../modelos/Usuarios";
 import { global } from "../../../../../../../servicios/global_ssic";
-import { HttpCancelService } from "../../../../../../../servicios/ssic/http-cancel.service";
 import { ClientesService } from "../../../../../../../servicios/ssic/clientes.service";
 import { InterfPais } from "../../../../../../../interfaces/interf-pais";
 import { PaisService } from "../../../../../../../servicios/ssic/pais.service";
@@ -9,15 +8,12 @@ import { DireccionesService } from "../../../../../../../servicios/ssic/direccio
 import { MonedasService } from "../../../../../../../servicios/monedas.service";
 import { InterfPagoForma } from "../../../../../../../interfaces/interf-pago-forma";
 import { FormaPagoService } from "../../../../../../../servicios/ssic/forma-pago.service";
-import { MetodoPagoServService } from "../../../../../../../servicios/ssic/metodo-pago-serv.service";
 import { InterfMetodoPago } from "../../../../../../../interfaces/interf-metodo-pago";
 import { ValidatorServService } from "../../../../../../../servicios/validator-serv.service";
-import { ServEncryptService } from "../../../../../../../servicios/ssic/serv-encrypt.service";
 import { TranslateService } from "@ngx-translate/core";
 import { clienteModelo } from "../../../../../../../modelos/clienteModelo";
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from "ngx-file-drop";
 import Swal from "sweetalert2";
-import { Router } from "@angular/router";
 import { DomSanitizer } from "@angular/platform-browser";
 import numeral from 'numeral';
 import { Html5QrcodeScanner, Html5Qrcode } from "html5-qrcode";
@@ -26,6 +22,7 @@ import { CountryISO } from 'ngx-material-intl-tel-input';
 import { RegimenFiscalService } from "../../../../../../../servicios/regimen-fiscal.service";
 import { ConfirmationService, MessageService } from "primeng/api";
 import { Popover } from 'primeng/popover';
+import { ComunicacionInternaService } from "../../../../../../../servicios/comunicacion-interna.service";
 
 @Component({
   selector: 'ingresos_registro_de_clientes_alta_nacional',
@@ -74,8 +71,10 @@ export class AltaClienteMxComponent implements OnInit {
   public validateRfcExtBool: boolean = true;
   public validateIdTaxBool: boolean = true;
   public validateFoundClient: boolean = false;
+  public cuenta_contable_preliminar: string = "";
+  public cuenta_clave_anticipos_preliminar: string = "";
 
-  public vClasificacionClient: string = "nacional";
+  public vClasificacionClient: string = "";
   public vSubClasificacionClient: string = "";
   public validatePersonales: boolean = false;
   public validateUbicacion: boolean = false;
@@ -86,6 +85,7 @@ export class AltaClienteMxComponent implements OnInit {
   // rfcs
   public rfcGenericoPF: string = "xaxx010101000";
   public rfcGenericoPM: string = "xax010101000";
+  public rfcGenericoExt: string = "xexx010101000";
 
   // contacto
   separateDialCode = false;
@@ -117,25 +117,21 @@ export class AltaClienteMxComponent implements OnInit {
   public popUpAccept: string = "";
   public popUpReject: string = "";
   options = {};
-  @ViewChild('frmAddProv') formAddProv!: NgForm;
+  @ViewChild('frmAddClient') frmAddClient!: NgForm;
   @ViewChild('popOverMails') popOverMails!: Popover;
   @ViewChild('popOverPhone') popOverPhone!: Popover;
 
   constructor(
-    public renderer: Renderer2,
-    public _fcobro: FormaPagoService,
-    public _metPago: MetodoPagoServService,
-    private routerr: Router,
+    public _pais: PaisService,
     private translate: TranslateService,
     private validator: ValidatorServService,
-    private encryptor: ServEncryptService,
-    private httpCancelServ: HttpCancelService,
-    private _client: ClientesService,
     private dirServ: DireccionesService,
-    public _pais: PaisService,
     public _monedasServ: MonedasService,
-    private _regimen: RegimenFiscalService,
+    public _fcobro: FormaPagoService,
     private sanitizer: DomSanitizer,
+    private _client: ClientesService,
+    private _regimen: RegimenFiscalService,
+    private relInterna: ComunicacionInternaService,
     private fb: FormBuilder,
     private confirmationService: ConfirmationService,
     private messageService: MessageService
@@ -143,7 +139,7 @@ export class AltaClienteMxComponent implements OnInit {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.modeloCliente = new clienteModelo(
       //datos generales
-      "nacional", "", "", "", "", "", "", "", "",
+      "", "", "", "", "", "", "", "", "",
       //datos comerciales
       "", "", "", "", "", "",
       //contacto
@@ -182,18 +178,19 @@ export class AltaClienteMxComponent implements OnInit {
       { clave: 'El producto salga de nuestras bodegas', valor: 'producto.sale.nuestras.bodegas' },
       { clave: 'El producto es entregado en las bodegas del cliente', valor: 'producto.entregado.bodegas.proveedor' },
     ];
-
-    this.listandoRegimenFiscal();
   }
 
   listarMonedas() {
     this._monedasServ.getApiMonedasCatalogo().subscribe(
       response => {
         if (response.status == 'success') {
+          console.log(response.monedas);
           this.catalogo_monedas_api = response.monedas;
         }
       },
-      error => console.log(error)
+      error => {
+        console.log(error);
+      }
     );
   }
 
@@ -202,25 +199,28 @@ export class AltaClienteMxComponent implements OnInit {
       if (data.status == 'success') {
         this.AllRegFisArray = data.listRegFisc;
       }
+      console.log(this.AllRegFisArray);
     });
 
     this._regimen.getPfRegimenFiscal().subscribe((data) => {
       if (data.status == 'success') {
         this.PfAllRegFisArray = data.listRegFisc;
       }
+      console.log(this.PfAllRegFisArray);
     });
 
     this._regimen.getPmRegimenFiscal().subscribe((data) => {
       if (data.status == 'success') {
         this.PmAllRegFisArray = data.listRegFisc;
       }
+      console.log(this.PmAllRegFisArray);
     });
   }
 
   buscaCodPostalDipomex(event: any) {
     if (event.value != "" && event.value.length == 5) {
       this.validator.correctoInputRow(event);
-      this.modeloCliente.dipomex_cod_postal_colonias.length = 0;
+      this.modeloCliente.dipomex_cod_postal_colonias = [];
       this.modeloCliente.dipomex_cod_postal_estado = "";
       this.modeloCliente.dipomex_cod_postal_municipio = "";
       this.modeloCliente.dipomex_cod_postal_cp = "";
@@ -229,6 +229,7 @@ export class AltaClienteMxComponent implements OnInit {
       this.dirServ.postCodPostalDipomex(event.value).subscribe(
         response => {
           if (response.status == "success") {
+            console.log(response.cod_postal);
             this.modeloCliente.dipomex_cod_postal_estado = response.cod_postal["estado"] + " (" + response.cod_postal["estado_abreviatura"] + ")";
             this.modeloCliente.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
             this.modeloCliente.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
@@ -241,7 +242,7 @@ export class AltaClienteMxComponent implements OnInit {
             }
           } else {
             this.validateUbicacion = false;
-            Swal.fire({ position: "top-end", icon: "warning", title: this.translate.instant(response.message), showConfirmButton: false, timer: 3000 });
+            Swal.fire({ position: "top-end", icon: "warning", title: this.translate.instant(response.message), showConfirmButton: false, timer: 3000, customClass: { popup: 'my-swal-zindex' } })
             if (response.message == "postal_empty") {
               this.modeloCliente.dipomex_cod_postal_estado = this.translate.instant("unk_nown");
               this.modeloCliente.dipomex_cod_postal_municipio = this.translate.instant("unk_nown");
@@ -249,24 +250,20 @@ export class AltaClienteMxComponent implements OnInit {
             }
           }
         },
-        error => console.log(error)
-      );
+        error => {
+          //console.log(error);
+        }
+      )
     } else {
-      this.validator.errorInputRow(event);
+      this.validator.errorInputRow(event)
     }
   }
 
   seleccionaColoniaCPDipomex(colonia_name: any) {
-    if (colonia_name != "") {
-      for (let i = 0; i < this.modeloCliente.dipomex_cod_postal_colonias.length; i++) {
-        if (this.modeloCliente.dipomex_cod_postal_colonias[i] == colonia_name) {
-          this.modeloCliente.dipomex_cod_postal_colonia_vinculada = colonia_name;
-          this.validateUbicacion = true;
-        }
-      }
-    } else {
-      this.validateUbicacion = false;
-    }
+    const col_vinc = this.modeloCliente.dipomex_cod_postal_colonias.find((col: any) => col === colonia_name);
+    const validacion = colonia_name != "" && this.validator.filtroAlfaNumerico(colonia_name) && typeof col_vinc !== 'undefined';
+    this.modeloCliente.dipomex_cod_postal_colonia_vinculada = validacion ? colonia_name : '';
+    this.validateUbicacion = validacion ? true : false;
   }
 
   tipoNacionalidadSelectClient(event: any, tipoClient: any, subtipoClient: any, botonAction: any) {
@@ -1379,7 +1376,7 @@ export class AltaClienteMxComponent implements OnInit {
     return this.validatePersonales && v_contacto && v_fiscales && v_credito && v_fpag && this.validateUbicacion;
   }
 
-  solicitaRegistroCliente() {
+  solicitaRegistroCliente(form:{reset:() => void;}): void {
     if (this.validatePersonales == true && this.validateUbicacion == true) {
       Swal.fire({
         title: this.translate.instant("swal_attenc"),
@@ -1435,12 +1432,17 @@ export class AltaClienteMxComponent implements OnInit {
             this.modeloCliente.listnewdireccionNac
           ).subscribe(
             response => {
+              console.log(response.message);
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {
-                Swal.fire({ position: "center", icon: "success", title: translate_response, showConfirmButton: false, timer: 3000 });
+                this.messageService.add({ severity: 'success', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
                 this.comeBackPrincipalMenu();
-              } else {
-                Swal.fire({ position: "top-end", icon: "warning", title: translate_response, showConfirmButton: false, timer: 3000 });
+                form.reset();
+                this.frmAddClient.resetForm();
+                this.relInterna.mensajeClienteRegistro("registro aprobado");
+              }
+              if (response.status == "error") {
+                this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: translate_response, life: 3000 });
               }
             },
             error => console.log(error)

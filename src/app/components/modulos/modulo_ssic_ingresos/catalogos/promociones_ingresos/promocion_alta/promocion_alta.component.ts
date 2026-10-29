@@ -40,6 +40,7 @@ import { Usuarios } from '../../../../../../modelos/Usuarios';
 
 export class AltaPromocionesIngresosComponent implements OnInit {
   options = {};
+  public ver_form_registro: boolean = true;
   public promocionesModelo: promocionesAngularModelo;
   public usuario: Usuarios;
 
@@ -208,6 +209,7 @@ export class AltaPromocionesIngresosComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
+        this.ver_form_registro = false;
         this._promoServ.registraPromocion(
           this.promocionesModelo.fecha_contab_promo,
           this.promocionesModelo.alias,
@@ -229,13 +231,8 @@ export class AltaPromocionesIngresosComponent implements OnInit {
                 timer: 3000
               })
 
-              this.promocionesModelo.alias = '';
-              this.promocionesModelo.concepto = '';
-              this.promocionesModelo.aplicacion = '';
-              this.promocionesModelo.monto = '';
-              this.promocionesModelo.tipo = '';
-              this.promocionesModelo.fecha_inicia = '';
-              this.promocionesModelo.fecha_termina = '';
+              this.promocionesModelo = new promocionesAngularModelo('','','','','','','','');
+              this.ver_form_registro = true;
             }
             if (response.status == 'error') {
               Swal.fire({

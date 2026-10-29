@@ -13,54 +13,45 @@
 
 <div class="form data-reg row" style="margin-top:10px!important;">
   @if (!validateFoundClient) {
-    <div class="col-12 row" style="padding: 0;margin-bottom: 20px !important;">
-      <div class="col-12 fase_uno_ext">
-        <div class="card card_fase_uno row">
-          <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 seccion_logo_tipo" style="padding: 0;">
-            <i class="fa-solid fa-globe" style="font-size: 3rem;"></i>
+    <div class="col-12 seccion_form">
+      <div class="col-12">
+        <h6 class="header_text">Cliente extranjero</h6>
+        <ul class="list-group list_opciones">
+          <li id="extFisBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'extranjero','clientFisica','extFisBtn');">
+            <i class="fa-solid fa-person"></i>&nbsp;Persona f&iacute;sica
+          </li>
+          <li id="extMorBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'extranjero','clientMoral','extMorBtn');">
+            <i class="fa-solid fa-people-group"></i>&nbsp;Persona moral
+          </li>
+        </ul>
+      </div>
+      <div class="col-12 formulario_verificacion">
+        <div class="col-12">
+          <div class="input-group rfcMayus">
+            <label class="activeInput">Escriba su RFC (Opcional)</label>
+            <input id="verif_rfcClientExt" class="verif_rfc validate" name="verif_rfcClientExt" autocomplete="off" type="text" placeholder="Ej. XEXX010101000" [disabled]="vSubClasificacionClient == ''" (keyup)="keyupverif_rfcExtClient($event.target);">
           </div>
-          <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 seccion_form" style="display: flex;flex-wrap: wrap;flex-direction: row;">
-            <div class="col-12">
-              <h6 class="header_text">Cliente extranjero</h6>
-              <ul class="list-group list_opciones">
-                <li id="extFisBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'extranjero','clientFisica','extFisBtn');">
-                  <i class="fa-solid fa-person"></i>&nbsp;Persona f&iacute;sica
-                </li>
-                <li id="extMorBtn" class="list-group-item" (click)="tipoNacionalidadSelectClient($event.target,'extranjero','clientMoral','extMorBtn');">
-                  <i class="fa-solid fa-people-group"></i>&nbsp;Persona moral
-                </li>
-              </ul>
-            </div>
-            <div class="col-12 formulario_verificacion">
-              <div class="col-12" style="padding:0!important;">
-                <div class="input-group rfcMayus">
-                  <label class="activeInput">Escriba su RFC (Opcional)</label>
-                  <input id="verif_rfcClientExt" class="verif_rfc validate" name="verif_rfcClientExt" autocomplete="off" type="text" placeholder="Ej. XEXX010101000" [disabled]="vSubClasificacionClient == ''" (keyup)="keyupverif_rfcExtClient($event.target);">
-                </div>
-                <div class="input-group rfcMayus">
-                  <label class="activeInput">Escriba Tax ID del cliente *</label>
-                  <input id="verif_idTaxClient" class="verif_rfc validate" name="verif_idTaxClient" type="text" minlength="9" maxlength="40" autocomplete="off"
-                    [disabled]="vSubClasificacionClient == ''" (keyup)="keyupverif_TaxIdClient($event.target);">
-                </div>
-              </div>
-              <div class="col-12" style="padding:0!important;">
-                <div class="input-group rfcMayus">
-                  <label class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente *</label>
-                  <input id="verifNameClienteExt_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off"
-                    [disabled]="vSubClasificacionClient == ''" (keyup)="checkNombreClient($event.target);">
-                </div>
-              </div>
-              <div class="col-12 row" style="padding:0!important;">
-                <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
-                <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;padding: 0!important;margin-bottom: 5px !important;">
-                  <a class="btn btn_extend bg-blue-300" id="btnBuscaClientDBExt"
-                    [ngClass]="vSubClasificacionClient == '' || modeloCliente.name_client == '' ? 'disabled' : ''"
-                    (click)="vSubClasificacionClient != '' && modeloCliente.name_client != '' ? funtcBuscaClientDBExt() : null">
-                    Comprobar registro
-                  </a>
-                </div>
-              </div>
-            </div>
+          <div class="input-group rfcMayus">
+            <label class="activeInput">Escriba Tax ID del cliente *</label>
+            <input id="verif_idTaxClient" class="verif_rfc validate" name="verif_idTaxClient" type="text" minlength="9" maxlength="40" autocomplete="off"
+              [disabled]="vSubClasificacionClient == ''" (keyup)="keyupverif_TaxIdClient($event.target);">
+          </div>
+        </div>
+        <div class="col-12" style="padding:0!important;">
+          <div class="input-group rfcMayus">
+            <label class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente *</label>
+            <input id="verifNameClienteExt_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off"
+              [disabled]="vSubClasificacionClient == ''" (keyup)="checkNombreClient($event.target);">
+          </div>
+        </div>
+        <div class="col-12 row" style="padding:0!important;">
+          <div class="col-12 col-sm-12 col-md-6 col-lg-8 col-xl-8 col-xxl-8"></div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;padding: 0!important;margin-bottom: 5px !important;">
+            <a class="btn btn_extend bg-blue-300" id="btnBuscaClientDBExt"
+              [ngClass]="vSubClasificacionClient == '' || modeloCliente.name_client == '' ? 'disabled' : ''"
+              (click)="vSubClasificacionClient != '' && modeloCliente.name_client != '' ? funtcBuscaClientDBExt() : null">
+              Comprobar registro
+            </a>
           </div>
         </div>
       </div>

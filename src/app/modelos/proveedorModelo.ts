@@ -1,7 +1,6 @@
-import { NgxFileDropEntry } from "ngx-file-drop";
-
 export class proveedorModelo{
   constructor(
+		//datos generales
     public tipoProv:string,
     public subtipoProv:string,
     public rfc_generico:string,
