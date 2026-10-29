@@ -71,6 +71,7 @@ export class DescuentosService {
       "fecha_inicia":fecha_inicia,
       "fecha_termina":fecha_termina
     };
+    console.log(data);
     return this._httpClient.post(this.url+'ingresos_catalogos_registranuevodescuento',data)
     .pipe(catchError(this.handlerError));
   }

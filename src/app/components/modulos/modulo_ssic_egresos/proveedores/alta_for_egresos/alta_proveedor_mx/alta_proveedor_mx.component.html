@@ -775,7 +775,7 @@
               <div class="input-group col-12">
                 <label class="activeInput">Forma de pago</label>
                 <datalist id="fpago_listReem">
-                  <option *ngFor="let fpago of arraYFormaPago" [value]="fpago.forma">{{"clave "+fpago.clave}}</option>
+                  <option *ngFor="let fpago of arraYFormaPago" [value]="fpago.forma">{{"clave "+fpago.clave+", forma "+fpago.forma}}</option>
                 </datalist>
                 <input list="fpago_listReem" name="browser" type="text" (change)="changeFormaPagoAltaProv($event.target);">
               </div>

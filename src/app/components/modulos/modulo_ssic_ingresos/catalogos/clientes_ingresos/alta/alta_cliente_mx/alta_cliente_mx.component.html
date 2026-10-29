@@ -346,10 +346,13 @@
                       </a>
                     </td>
                     <td class="ultimo">
-                      <button pButton icon="pi pi-trash" class="btn btn_extend text-bg-danger rounded-3" [disabled]="modeloCliente.htmlCumplimientoObFiscales == ''" (click)="deleteDocCumplimientoObFiscales();"></button>
-                        <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteDocCumplimientoObFiscales();">
-                          <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                        </a>
+                      <a class="btn text-bg-danger rounded-3" 
+                        [ngClass]="!modeloCliente.htmlCumplimientoObFiscales ? 'disabled' : ''"
+                        [attr.disabled]="!modeloCliente.htmlCumplimientoObFiscales ? true : null"
+                        [attr.aria-disabled]="!modeloCliente.htmlCumplimientoObFiscales ? true : null" 
+                        (click)="deleteDocCumplimientoObFiscales();">
+                        <i class="fa-solid fa-eraser"></i>
+                      </a>
                     </td>
                   </tr>
                   <tr id="trDocContratos">
@@ -365,10 +368,13 @@
                       </a>
                     </td>
                     <td class="ultimo">
-                      <button pButton icon="pi pi-trash" class="p-button-danger p-button-sm" [disabled]="modeloCliente.htmlContratos == ''" (click)="deleteDocContratos();"></button>
-                        <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteDocContratos();">
-                          <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                        </a>
+                      <a class="btn text-bg-danger rounded-3" 
+                        [ngClass]="!modeloCliente.htmlContratos ? 'disabled' : ''"  
+                        [attr.disabled]="!modeloCliente.htmlContratos ? true : null"  
+                        [attr.aria-disabled]="!modeloCliente.htmlContratos ? true : null" 
+                        (click)="deleteDocContratos();">
+                        <i class="fa-solid fa-eraser"></i>
+                      </a>
                     </td>
                   </tr>
                 </tbody>
@@ -421,7 +427,7 @@
             <div id="decideformapago" class="col-12 noneView" style="padding: 0;">
               <div class="input-group col-12">
                 <label class="activeInput">Forma de cobro</label>
-                <datalist id="fpago_listReem"><option *ngFor="let fpago of listaFormasCobro" [value]="fpago.forma">{{"clave "+fpago.clave}}</option></datalist>
+                <datalist id="fpago_listReem"><option *ngFor="let fpago of listaFormasCobro" [value]="fpago.forma">{{"clave "+fpago.clave+", forma "+fpago.forma}}</option></datalist>
                 <input list="fpago_listReem" name="browser" type="text" (change)="changeFormaCobroAltaClient($event.target);">
               </div>
             </div>

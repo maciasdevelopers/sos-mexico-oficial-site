@@ -37,7 +37,7 @@ const sosRutas: Routes = [
 		{path:'solicitudes_de_cancelacion',component: IngresosSolicitudesCancelacion,canActivate:[AuthGuardService,IngresosGuard]},
   	//catalogos
 		//clientes
-		{path:'catalogodeclientes',component: ListaClientesIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'clientes',component: ListaClientesIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
 		//{path:'altadeclientes',component: AltaClientesIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
 		{path:'descuentos',component: ListaDescuentosIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
 		{path:'promociones',component: ListaPromocionesIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
