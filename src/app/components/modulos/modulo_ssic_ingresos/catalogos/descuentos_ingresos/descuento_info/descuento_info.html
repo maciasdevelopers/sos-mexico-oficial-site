@@ -174,7 +174,7 @@
                   </div>
                   <div class="input-group col-12">
                     <label for="producto_regCat" id="lblProducto" class="activeInput">* Termina descuento</label>
-                    <input [disabled]="descuentosModelo.tipo == '' || descuentosModelo.tipo == 'eventual' || descuentosModelo.tipo == 'pIndeterminado'" [value]="detalleDescfor.periodo_fin" (keyup)="fechaFinServDesc($event.target);" class="datepicker" name="fechaFinDesc" type="date">
+                    <input [disabled]="descuentosModelo.tipo == '' || descuentosModelo.tipo == 'eventual' || descuentosModelo.tipo == 'pIndeterminado'" [value]="detalleDescfor.periodo_fin" (change)="fechaFinServDesc($event.target);" class="datepicker" name="fechaFinDesc" type="date">
                   </div>
               
                   <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
