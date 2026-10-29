@@ -37,7 +37,7 @@
 			</div>
 			<div class="input-group col-12" style="margin-top: 5px;">
 				<label for="producto_regCat" id="lblProducto" class="activeInput">* Monto de aplicación</label>
-				<input [disabled]="descuentosModelo.aplicacion == ''" (keyup)="cantidadBaseKeyUp($event.target);" type="number" name="cantidadBaseDescuento">
+				<input [disabled]="descuentosModelo.aplicacion == ''" (keyup)="cantidadBaseKeyUp($event.target);" (change)="cantidadBaseKeyUp($event.target);" type="number" name="cantidadBaseDescuento">
 			</div>
 			<div class="input-group col-12" style="margin-top: 5px;">
 				<label for="producto_regCat" id="lblProducto" class="activeInput">* Tipo de descuento</label>
