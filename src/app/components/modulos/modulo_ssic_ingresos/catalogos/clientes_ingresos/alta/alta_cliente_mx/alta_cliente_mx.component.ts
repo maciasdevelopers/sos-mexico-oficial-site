@@ -107,6 +107,10 @@ export class AltaClienteMxComponent implements OnInit {
   public txtPhoneExtPersonal: string = "";
   contPersTelefonoList: any = [];
 
+  
+  public viewConstanciaSitFiscal: boolean = false;
+  public viewConstanciaCumplimObligFisc: boolean = false;
+  public viewConstanciaContratos: boolean = false;
   // informacion fiscal
   public files: NgxFileDropEntry[] = [];
   public files_anexos: any[] = [];
@@ -936,6 +940,10 @@ export class AltaClienteMxComponent implements OnInit {
     }
   }
 
+  verModalDocSitFiscal() {
+    this.viewConstanciaSitFiscal = true;
+  }
+
   regresaHtmlSitfiscal(text_document: any) {
     this.modeloCliente.htmlSituacionFiscal = this.sanitizer.bypassSecurityTrustResourceUrl(text_document);
   }
@@ -964,6 +972,61 @@ export class AltaClienteMxComponent implements OnInit {
 
   onScanError(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
 
+  cargaDocscumplimiento(e: any) {
+    var local = this;
+    for (let i = 0; i < e.target.files.length; i++) {
+      const document = e.target.files[i];
+      let reader = new FileReader();
+      reader.readAsDataURL(document);
+      if (document.size <= 2000000 && this.validator.filtroTipoArchivo(document.type) == true) {
+        this.modeloCliente.typoCumplimientoObFiscales = document.type;
+        this.validator.correctoTR("#trDocCumplimientoObFiscales");
+        this.modeloCliente.docCumplimientoObFiscales = document;
+        reader.onload = function () {
+          local.regresaHtmlCumplimientoObFiscales(reader.result);
+        };
+      } else {
+        this.validator.errorTR("#trDocCumplimientoObFiscales");
+        this.modeloCliente.htmlCumplimientoObFiscales = "";
+        if (document.size > 2000000) {
+          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
+        }
+      }
+    }
+  }
+
+  verModalDocCumplimObligFisc() {
+    this.viewConstanciaCumplimObligFisc = true;
+  }
+
+  regresaHtmlCumplimientoObFiscales(text_document: any) {
+    this.modeloCliente.htmlCumplimientoObFiscales = this.sanitizer.bypassSecurityTrustResourceUrl(text_document);
+  }
+
+  deleteDocCumplimientoObFiscales() {
+    var file_cumplimiento_obfisc = document.getElementById("file_cumplimiento_obfisc");
+    this.modeloCliente.htmlCumplimientoObFiscales = "";
+    this.modeloCliente.docCumplimientoObFiscales = "";
+    this.validator.limpiaTR("#trDocCumplimientoObFiscales");
+    this.validator.limpiaInputRow(file_cumplimiento_obfisc);
+  }
+
+  clickEscannercumplimiento() {
+    let config: any = { fps: 10, qrbox: { width: 250, height: 250 } };
+    let codeQrstfiscal: any = new Html5QrcodeScanner("readerOpinionCumplimientoClient", config, false);
+    codeQrstfiscal.render(this.scanYesCumplimiento, this.onScanErrorCumplim);
+  }
+
+  scanYesCumplimiento(decodedText: any, decodedResult: any) {
+    global.imagenUrlClFrvQrCumplim = decodedText;
+    $("#divImgClassCumplimientoObFiscalClient").removeClass("btnError");
+    let imgPerfil = '<iframe id="frameimagenAltaCumplimientoObFiscalClient" style="width: 100%!important; height: 100%!important;border-radius: 8px;position: relative;z-index: 0;" src="' + decodedText + '" frameborder="0"></iframe>';
+    $("#divImgClassCumplimientoObFiscalClient").html(imgPerfil);
+    Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
+  }
+
+  onScanErrorCumplim(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+
   cargaDocsContratos(e: any) {
     var local = this;
     for (let i = 0; i < e.target.files.length; i++) {
@@ -985,6 +1048,10 @@ export class AltaClienteMxComponent implements OnInit {
         }
       }
     }
+  }
+
+  verModalConstanciaContratos() {
+    this.viewConstanciaContratos = true;
   }
 
   regresaHtmlContratos(text_document: any) {
@@ -1054,57 +1121,6 @@ export class AltaClienteMxComponent implements OnInit {
       }
     });
   }
-
-  cargaDocscumplimiento(e: any) {
-    var local = this;
-    for (let i = 0; i < e.target.files.length; i++) {
-      const document = e.target.files[i];
-      let reader = new FileReader();
-      reader.readAsDataURL(document);
-      if (document.size <= 2000000 && this.validator.filtroTipoArchivo(document.type) == true) {
-        this.modeloCliente.typoCumplimientoObFiscales = document.type;
-        this.validator.correctoTR("#trDocCumplimientoObFiscales");
-        this.modeloCliente.docCumplimientoObFiscales = document;
-        reader.onload = function () {
-          local.regresaHtmlCumplimientoObFiscales(reader.result);
-        };
-      } else {
-        this.validator.errorTR("#trDocCumplimientoObFiscales");
-        this.modeloCliente.htmlCumplimientoObFiscales = "";
-        if (document.size > 2000000) {
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
-        }
-      }
-    }
-  }
-
-  regresaHtmlCumplimientoObFiscales(text_document: any) {
-    this.modeloCliente.htmlCumplimientoObFiscales = this.sanitizer.bypassSecurityTrustResourceUrl(text_document);
-  }
-
-  deleteDocCumplimientoObFiscales() {
-    var file_cumplimiento_obfisc = document.getElementById("file_cumplimiento_obfisc");
-    this.modeloCliente.htmlCumplimientoObFiscales = "";
-    this.modeloCliente.docCumplimientoObFiscales = "";
-    this.validator.limpiaTR("#trDocCumplimientoObFiscales");
-    this.validator.limpiaInputRow(file_cumplimiento_obfisc);
-  }
-
-  clickEscannercumplimiento() {
-    let config: any = { fps: 10, qrbox: { width: 250, height: 250 } };
-    let codeQrstfiscal: any = new Html5QrcodeScanner("readerOpinionCumplimientoClient", config, false);
-    codeQrstfiscal.render(this.scanYesCumplimiento, this.onScanErrorCumplim);
-  }
-
-  scanYesCumplimiento(decodedText: any, decodedResult: any) {
-    global.imagenUrlClFrvQrCumplim = decodedText;
-    $("#divImgClassCumplimientoObFiscalClient").removeClass("btnError");
-    let imgPerfil = '<iframe id="frameimagenAltaCumplimientoObFiscalClient" style="width: 100%!important; height: 100%!important;border-radius: 8px;position: relative;z-index: 0;" src="' + decodedText + '" frameborder="0"></iframe>';
-    $("#divImgClassCumplimientoObFiscalClient").html(imgPerfil);
-    Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
-  }
-
-  onScanErrorCumplim(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
 
   // credito
   activaLineaCreditoClient(event: any) {
