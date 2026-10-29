@@ -13,7 +13,7 @@
 </p-confirmpopup>
 
 <div class="form data-reg row">
-  @if (validateFoundClient) {
+  @if (!validateFoundClient) {
     <div class="col-12 seccion_form">
       <h6 class="header_text">Cliente nacional</h6>
       <ul class="list-group list_opciones">
@@ -436,7 +436,10 @@
 
           <!-- DIRECCIONES / UBICACION -->
           <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 field_header"><h6 class="title">DIRECCIONES (UBICACI&Oacute;N)</h6></div>
+            <div class="col-12 field_header">
+              <h6 class="title">DIRECCIONES (UBICACI&Oacute;N)</h6>
+            </div>
+
             <div class="col-12 row" style="padding: 0;">
               <ul class="list-group collection_postales" style="margin-top: 0;">
                 <li class="list-group-item">
@@ -448,7 +451,7 @@
                 <li class="list-group-item">Estado: {{modeloCliente.dipomex_cod_postal_estado}}</li>
                 <li class="list-group-item">Municipio: {{modeloCliente.dipomex_cod_postal_municipio}}</li>
                 <li class="list-group-item">C&oacute;digo postal: {{modeloCliente.dipomex_cod_postal_cp}}</li>
-                <li class="list-group-item">Colonias:
+                <li class="list-group-item itemFor">Colonias:
                   @for (col of modeloCliente.dipomex_cod_postal_colonias; track $index) {
                     <p (click)="seleccionaColoniaCPDipomex(col);">{{col}}</p>
                   }

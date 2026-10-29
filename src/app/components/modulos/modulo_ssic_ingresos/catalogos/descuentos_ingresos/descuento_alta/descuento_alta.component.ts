@@ -105,11 +105,24 @@ export class AltaDescuentosIngresosComponent implements OnInit {
   }
 
   tipoDescuentoServDesc(tipo_descuento:string){
+    var fechaInicioDesc = document.getElementById("fechaInicioDesc");
+    var fechaFinDesc = document.getElementById("fechaFinDesc");
     console.log(tipo_descuento);
     var selectedTipoDescuento = document.getElementById("selectedTipoDescuento");
     const validacion = tipo_descuento != '' && this.validator.filtroAlfaNumerico(tipo_descuento);
     this.descuentosModelo.tipo = validacion ? tipo_descuento : '';
+
     validacion ? this.validator.correctoSelectBrowser(selectedTipoDescuento) : this.validator.errorSelectBrowser(selectedTipoDescuento);
+
+    if (tipo_descuento === 'eventual') {
+        this.descuentosModelo.fecha_inicia = '';
+        this.descuentosModelo.fecha_termina = '';
+        this.validator.limpiaInputRow(fechaInicioDesc);
+        this.validator.limpiaInputRow(fechaFinDesc);
+    } else if(tipo_descuento === 'pIndeterminado'){
+        this.descuentosModelo.fecha_termina = '';
+        this.validator.limpiaInputRow(fechaFinDesc);
+    }
   }
 
   fechaInicioServDesc(event:any){

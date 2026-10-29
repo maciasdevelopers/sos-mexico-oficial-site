@@ -360,8 +360,8 @@ export class AltaClienteMxComponent implements OnInit {
   funtcBuscaClientDBNac() {
     let verif_rfcClient: any = document.getElementById("verif_rfcClient");
     let verifNameCliente_reg: any = document.getElementById("verifNameCliente_reg");
-
     var frc_novacio: any = this.modeloCliente.rfc != "" ? this.modeloCliente.rfc : this.modeloCliente.rfc_generico;
+
     var cdna1ClientFis = frc_novacio.substring(0, 4);
     var cdna2ClientFis = frc_novacio.substring(4, 10);
     var cdna3ClientFis = frc_novacio.substring(10, 13);
@@ -433,6 +433,7 @@ export class AltaClienteMxComponent implements OnInit {
           this.modeloCliente.rfc_back = rfc;
           this.modeloCliente.id_tax_back = id_tax;
           this.modeloCliente.name_client_back = nombre;
+          this.listandoRegimenFiscal();
         } else {
           Swal.fire({ position: "top-end", icon: "warning", title: translate_response, showConfirmButton: false, timer: 3000 });
         }
