@@ -64,11 +64,7 @@ export class AltaPromocionesIngresosComponent implements OnInit {
     this.promocionesModelo = new promocionesAngularModelo('','','','','','','','');
   }
 
-  ngOnInit(): void {
-    //$('.tooltipped').tooltip();
-    var elems = document.querySelectorAll('.tooltipped');
-    //var instances = M.Tooltip.init(elems, this.options);
-  }
+  ngOnInit(): void {}
 
   fechaContabPromo(event:any){
     const validacion = event.value != '' && this.validator.filtroFecha(event.value);
@@ -94,13 +90,6 @@ export class AltaPromocionesIngresosComponent implements OnInit {
     const validacion = forma_aplicar != '' && this.validator.filtroAlfaNumerico(forma_aplicar);
     this.promocionesModelo.aplicacion = validacion ? forma_aplicar : '';
     validacion ? this.validator.correctoSelectBrowser(promoFormaAplicacion) : this.validator.errorSelectBrowser(promoFormaAplicacion);
-
-    //if (event.value != '' && this.validator.filtroAlfaNumerico(event.value) == true) {
-    //  this.validator.correctoSelectRow(event);
-    //} else {
-    //  this.validator.errorSelectRow(event);
-    //  this.promocionesModelo.aplicacion = '';
-    //}
   }
 
   cantidadBaseKeyUp(event:any){
@@ -146,37 +135,12 @@ export class AltaPromocionesIngresosComponent implements OnInit {
     const validacion = event.value != '' && this.validator.filtroFecha(event.value);
     this.promocionesModelo.fecha_inicia = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-
-    /*fechaInicio.classList.remove("error");
-    if (tipoDescuento.value === 'eventual' || !filtroAlfaNumerico.test(tipoDescuento.value)) {
-        $(fechaInicio).attr("disabled",true);
-        fechaInicio.value = '';
-        $(btnRegistro).removeAttr('disabled');
-    } else if(tipoDescuento.value === 'pIndeterminado' || !filtroAlfaNumerico.test(tipoDescuento.value)){
-        $(fechaFin).attr("disabled",true);
-        $(btnRegistro).removeAttr('disabled');
-    } else if(tipoDescuento.value === 'pDeterminado' || !filtroAlfaNumerico.test(tipoDescuento.value)){
-        $(fechaFin).removeAttr("disabled");
-        $(btnRegistro).attr("disabled",true);
-    }*/
   }
 
   fechaFinServPromo(event:any){
     const validacion = event.value != '' && this.validator.filtroFecha(event.value);
     this.promocionesModelo.fecha_termina = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    
-    /*if (tipoDescuento.value === 'eventual' || !filtroAlfaNumerico.test(tipoDescuento.value)) {
-        $(fechaFin).attr("disabled",true);
-        fechaFin.value = '';
-        $(btnRegistro).removeAttr('disabled');
-    } else if(tipoDescuento.value === 'pIndeterminado' || !filtroAlfaNumerico.test(tipoDescuento.value)){
-        $(fechaFin).attr("disabled",true);
-        fechaFin.value = '';
-        $(btnRegistro).removeAttr('disabled');
-    } else if(tipoDescuento.value === 'pDeterminado' || !filtroAlfaNumerico.test(tipoDescuento.value)){
-        $(btnRegistro).removeAttr('disabled');
-    }*/
   }
 
   get validaRegistro():Boolean{
@@ -200,13 +164,13 @@ export class AltaPromocionesIngresosComponent implements OnInit {
   guardaPromocion(){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
-      text: "¿Desea registrar esta promoción?",
-      icon: 'warning',
+      text: this.translate.instant("swal_insert"),
+      icon: 'question',
       confirmButtonColor: '#388E3C',
-      confirmButtonText: 'Sí, desviuncular',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
       showCancelButton: true,
       cancelButtonColor: '#D32F2F',
-        cancelButtonText: this.translate.instant("swal_cancel"),
+      cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
         this.ver_form_registro = false;

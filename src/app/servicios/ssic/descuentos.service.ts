@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable,throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { global } from '../global_ssic';
+import { descuentosAngularModelo } from '../../modelos/descuentosAngularModelo';
 
 @Injectable({
   providedIn: 'root'
@@ -51,25 +52,16 @@ export class DescuentosService {
     .pipe(catchError(this.handlerError))
   }
 
-  registraDescuento(
-    fecha_contab_desc:string,
-    alias:string,
-    concepto:string,
-    aplicacion:string,
-    monto:string,
-    tipo:string,
-    fecha_inicia:string,
-    fecha_termina:string
-  ):Observable<any>{
+  registraDescuento(descuentosModelo:descuentosAngularModelo):Observable<any>{
     let data = {
-      "fecha_contab_desc":fecha_contab_desc,
-      "alias":alias,
-      "concepto":concepto,
-      "aplicacion":aplicacion,
-      "monto":monto,
-      "tipo":tipo,
-      "fecha_inicia":fecha_inicia,
-      "fecha_termina":fecha_termina
+      "fecha_contab_desc":descuentosModelo.fecha_contab_desc,
+      "alias":descuentosModelo.alias,
+      "concepto":descuentosModelo.concepto,
+      "aplicacion":descuentosModelo.aplicacion,
+      "monto":descuentosModelo.monto,
+      "tipo":descuentosModelo.tipo,
+      "fecha_inicia":descuentosModelo.fecha_inicia,
+      "fecha_termina":descuentosModelo.fecha_termina
     };
     console.log(data);
     return this._httpClient.post(this.url+'ingresos_catalogos_registranuevodescuento',data)

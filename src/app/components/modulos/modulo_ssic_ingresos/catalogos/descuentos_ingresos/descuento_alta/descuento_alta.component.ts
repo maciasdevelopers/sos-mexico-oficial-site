@@ -115,13 +115,13 @@ export class AltaDescuentosIngresosComponent implements OnInit {
     validacion ? this.validator.correctoSelectBrowser(selectedTipoDescuento) : this.validator.errorSelectBrowser(selectedTipoDescuento);
 
     if (tipo_descuento === 'eventual') {
-        this.descuentosModelo.fecha_inicia = '';
-        this.descuentosModelo.fecha_termina = '';
-        this.validator.limpiaInputRow(fechaInicioDesc);
-        this.validator.limpiaInputRow(fechaFinDesc);
+      this.descuentosModelo.fecha_inicia = '';
+      this.descuentosModelo.fecha_termina = '';
+      this.validator.limpiaInputRow(fechaInicioDesc);
+      this.validator.limpiaInputRow(fechaFinDesc);
     } else if(tipo_descuento === 'pIndeterminado'){
-        this.descuentosModelo.fecha_termina = '';
-        this.validator.limpiaInputRow(fechaFinDesc);
+      this.descuentosModelo.fecha_termina = '';
+      this.validator.limpiaInputRow(fechaFinDesc);
     }
   }
 
@@ -129,35 +129,12 @@ export class AltaDescuentosIngresosComponent implements OnInit {
     const validacion = event.value != '' && this.validator.filtroFecha(event.value);
     this.descuentosModelo.fecha_inicia = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    /*fechaInicio.classList.remove("error");
-    if (tipoDescuento.value === 'eventual' || !filtroAlfaNumerico.test(tipoDescuento.value)) {
-        $(fechaInicio).attr("disabled",true);
-        fechaInicio.value = '';
-        $(btnRegistro).removeAttr('disabled');
-    } else if(tipoDescuento.value === 'pIndeterminado' || !filtroAlfaNumerico.test(tipoDescuento.value)){
-        $(fechaFin).attr("disabled",true);
-        $(btnRegistro).removeAttr('disabled');
-    } else if(tipoDescuento.value === 'pDeterminado' || !filtroAlfaNumerico.test(tipoDescuento.value)){
-        $(fechaFin).removeAttr("disabled");
-        $(btnRegistro).attr("disabled",true);
-    }*/
   }
 
   fechaFinServDesc(event:any){
     const validacion = event.value != '' && this.validator.filtroFecha(event.value);
     this.descuentosModelo.fecha_termina = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    /*if (tipoDescuento.value === 'eventual' || !filtroAlfaNumerico.test(tipoDescuento.value)) {
-        $(fechaFin).attr("disabled",true);
-        fechaFin.value = '';
-        $(btnRegistro).removeAttr('disabled');
-    } else if(tipoDescuento.value === 'pIndeterminado' || !filtroAlfaNumerico.test(tipoDescuento.value)){
-        $(fechaFin).attr("disabled",true);
-        fechaFin.value = '';
-        $(btnRegistro).removeAttr('disabled');
-    } else if(tipoDescuento.value === 'pDeterminado' || !filtroAlfaNumerico.test(tipoDescuento.value)){
-        $(btnRegistro).removeAttr('disabled');
-    }*/
   }
 
   get validaRegistro():Boolean{
@@ -181,26 +158,17 @@ export class AltaDescuentosIngresosComponent implements OnInit {
   guardaDescuentoEnArray(){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
-      text: "¿Desea registrar este descuento?",
-      icon: 'warning',
+      text: this.translate.instant("swal_insert"),
+      icon: 'question',
       confirmButtonColor: '#388E3C',
       confirmButtonText: this.translate.instant("swal_yes_insert"),
       showCancelButton: true,
       cancelButtonColor: '#D32F2F',
-        cancelButtonText: this.translate.instant("swal_cancel"),
+      cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
         this.ver_form_registro = false;
-        this._descServ.registraDescuento(
-          this.descuentosModelo.fecha_contab_desc,
-          this.descuentosModelo.alias,
-          this.descuentosModelo.concepto,
-          this.descuentosModelo.aplicacion,
-          this.descuentosModelo.monto,
-          this.descuentosModelo.tipo,
-          this.descuentosModelo.fecha_inicia,
-          this.descuentosModelo.fecha_termina
-        ).subscribe(
+        this._descServ.registraDescuento(this.descuentosModelo).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
