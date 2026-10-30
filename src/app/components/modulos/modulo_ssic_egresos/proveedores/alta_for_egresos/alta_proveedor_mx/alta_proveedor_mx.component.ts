@@ -181,7 +181,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
       null,//typoContratos:any,
       //credito
       false,//decideaceptcredito:boolean, 
-      "bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4",//token_monedaOrden:string,
+      "MXN",//token_monedaOrden:string,
       0,//decimales_monedaOrden:number,
       numeral("0.00").format('$0,0.00'),//limite_credito:string,
       0,//dias_pago_credito:number,
@@ -505,7 +505,10 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     const name_frc_moral = this.vSubClasificacionProv == "provMoral" && this.validator.filtroRfcPersMoral(frc_novacio) && frc_novacio.length == 12;
 
     //if (this.vClasificacionProv == "") this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Seleccione proveedor nacional', life: 3000 });
-    if (this.vSubClasificacionProv == "") this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Seleccione persona física o moral', life: 3000 });
+    if (this.vSubClasificacionProv == "") {
+      this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Seleccione persona física o moral', life: 3000 });
+      return;
+    }
 
     if (this.vClasificacionProv != "" && this.vSubClasificacionProv != "" && this.vClasificacionProv == "nacional") {
       const valida_rfc_gral = frc_novacio != "" && (name_frc_fisica || name_frc_moral);
@@ -547,7 +550,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     }
   }
 
-  validaProvMySQL(rfc_generico: any, rfc: any, nombre: any) {
+  validaProvMySQL(rfc_generico:string,rfc:string,nombre:string) {
     this._provServ.comprobarRegistroProveedorMXByAllData(this.vClasificacionProv, this.vSubClasificacionProv, rfc_generico, rfc, nombre).subscribe(
       response => {
         let translate_response = this.translate.instant(response.message);
@@ -577,7 +580,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
   }
 
   validaNewNombreProv(valor: any) {
-    const validacion = valor.value != "" && valor.value.length >= 4 && this.validator.strFilter(valor.value) == true && valor.value != this.provModelo.name_prov;
+    const validacion = valor.value != "" && valor.value.length >= 4 && this.validator.strFilter(valor.value) && valor.value != this.provModelo.name_prov;
     this.provModelo.name_prov_back = validacion ? valor.value : "";
     validacion ? this.validator.correctoInput(valor, "Nombre completo / razón social del proveedor") : this.validator.errorInput(valor, "Ingresa nombre completo / razón social del proveedor");
   }
@@ -590,7 +593,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     }
 
     if (this.vSubClasificacionProv == "provMoral") {
-      const validacion = event.value != "" && this.validator.filtroRfcPersFisica(event.value) && event.value.length == 12;
+      const validacion = event.value != "" && this.validator.filtroRfcPersMoral(event.value) && event.value.length == 12;
       this.provModelo.rfc_back = validacion ? event.value : "";
       validacion ? this.validator.correctoInput(event, "Escriba su rfc con Homoclave") : this.validator.errorInput(event, "Rfc incorrecto (12 caracteres Ej. ABC000000XXX)");
     }
@@ -627,7 +630,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
             }
           },
           error => {
-            //console.log(error);
+            console.log(error);
           }
         )
 
@@ -657,7 +660,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
       //informacion fiscal
       false, "", null, null, null, null, null, null, null, null, null,
       //credito
-      false, "bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4", 0, numeral("0.00").format('$0,0.00'), 0, "",
+      false, "MXN", 0, numeral("0.00").format('$0,0.00'), 0, "",
       //forma de pago
       false, null, null, null, "", "", "", "", "", "", "000-000-00000000000-0",
       //recibe_factura
@@ -690,15 +693,14 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
   }
 
   keyupCurp(event: any) { //txt_curp
-    if (this.vClasificacionProv == "nacional") {
-      const validacion = event.value != "" && /^[a-zA-Z0-9]+$/.test(event.value) && event.value.length == 18;
-      this.provModelo.curp = validacion ? event.value : "";
-      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    } else {
-      const validacion = event.value === "" && /^[a-zA-Z0-9]+$/.test(event.value) && event.value.length >= 40;
-      this.provModelo.curp = validacion ? event.value : "";
-      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    }
+    const validacion = event.value != "" && /^[a-zA-Z0-9]+$/.test(event.value) && event.value.length == 18;
+    this.provModelo.curp = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    //if (this.vClasificacionProv != "nacional") {
+    //  const validacion = event.value === "" && /^[a-zA-Z0-9]+$/.test(event.value) && event.value.length >= 40;
+    //  this.provModelo.curp = validacion ? event.value : "";
+    //  validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    //}
     this.validateAllPersonales();
   }
 
@@ -781,21 +783,21 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
   }
 
   keyupPersContPaterno(event: any) {
-    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4;
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 2;
     this.txtContactoPaternoProvv_reg = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   keyupPersContMaterno(event: any) {
-    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4;
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 2;
     this.txtContactoMaternoProvv_reg = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   keyupPersContNombres(event: any) {
-    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 3;
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 2;
     this.txtContactoNombresProvv_reg = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
@@ -820,21 +822,23 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
   }
 
   keyupPersContEmail(event: any) {
-    const validacion = event.value != '' && this.validator.filtroCorreo(event.value) == true;
+    const validacion = event.value != '' && this.validator.filtroCorreo(event.value);
     this.txtMailPersonalProvv_reg = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   addMailContacto() {
     var contPersEmail: any = document.getElementById("contPersProvEmail");
-    const validacion = this.txtMailPersonalProvv_reg != '' && this.validator.filtroCorreo(this.txtMailPersonalProvv_reg) == true;
+    const validacion = this.txtMailPersonalProvv_reg != '' && this.validator.filtroCorreo(this.txtMailPersonalProvv_reg);
     if (validacion) {
       this.contPersMailList.push(this.txtMailPersonalProvv_reg);
-      console.log(this.contPersMailList);
       this.txtMailPersonalProvv_reg = '';
+      this.validator.limpiaInputRow(contPersEmail);
+      this.validaMailTelContacto();
+    } else {
+      this.validator.errorInputRow(contPersEmail);
+      this.validaMailTelContacto();
     }
-    validacion ? this.validator.limpiaInputRow(contPersEmail) : this.validator.errorInputRow(contPersEmail);
-    this.validaMailTelContacto();
     this.validaFormContacto();
   }
 
@@ -887,21 +891,21 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
   telefonoKeyupNumeroCont_reg(event: any) {
     const phoneNumber = this.phoneForm.get('telefono')?.value;
     console.log(event.value);
-    const validacion = event.value != "" && event.value.length >= 5 && this.validator.filtroPhone(event.value) == true && this.phoneForm.valid;
+    const validacion = event.value != "" && event.value.length >= 5 && this.validator.filtroPhone(event.value) && this.phoneForm.valid;
     this.txtPhonePersonalAll = validacion ? phoneNumber : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   telefonoKeyupExtension_reg(event: any) {
-    const validacion = event.value != "" && event.value.length >= 1 && this.validator.filtroNum(event.value) == true;
+    const validacion = event.value != "" && event.value.length >= 1 && this.validator.filtroNum(event.value);
     this.txtPhoneExtPersonal = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   get validaPhoneContacto(): Boolean {
-    const valida_etiqueta = this.txtEtiquetaPersonal != '' && this.validator.strFilter(this.txtEtiquetaPersonal) == true;
+    const valida_etiqueta = this.txtEtiquetaPersonal != '' && this.validator.strFilter(this.txtEtiquetaPersonal);
     const valida_Phone = this.txtPhonePersonalAll != '';
     const valida_Ext = this.txtPhoneExtPersonal == '' || (this.txtPhoneExtPersonal != '' && this.validator.filtroPhone(this.txtPhoneExtPersonal));
     return valida_etiqueta && valida_Phone && valida_Ext;
@@ -961,9 +965,9 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
         if (this.contPersTelefonoList.length == 0) {
           this.validaMailTelContacto();
         }
+        this.validaFormContacto();
       }
     });
-    this.validaFormContacto();
   }
 
   validaFormContacto() {
@@ -973,27 +977,27 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     var contPersArea: any = document.getElementById("contPersProvArea");
     var contPersCargo: any = document.getElementById("contPersProvCargo");
 
-    const validacionContactoPaterno = this.txtContactoPaternoProvv_reg != "" && this.validator.strFilter(this.txtContactoPaternoProvv_reg) == true && this.txtContactoPaternoProvv_reg.length >= 4;
-    const validacionContactoMaterno = this.txtContactoMaternoProvv_reg != "" && this.validator.strFilter(this.txtContactoMaternoProvv_reg) == true && this.txtContactoMaternoProvv_reg.length >= 4;
-    const validacionContactoNombres = this.txtContactoNombresProvv_reg != "" && this.validator.strFilter(this.txtContactoNombresProvv_reg) == true && this.txtContactoNombresProvv_reg.length >= 3;
-    const validacionContactoArea = this.txtContactoAreaProvv_reg != "" && this.validator.strFilEmp(this.txtContactoAreaProvv_reg) == true;
-    const validacionContactoCargo = this.txtContactoCargoProvv_reg != "" && this.validator.strFilEmp(this.txtContactoCargoProvv_reg) == true;
+    const validacionContactoPaterno = this.txtContactoPaternoProvv_reg != "" && this.validator.strFilter(this.txtContactoPaternoProvv_reg) && this.txtContactoPaternoProvv_reg.length >= 2;
+    const validacionContactoMaterno = this.txtContactoMaternoProvv_reg != "" && this.validator.strFilter(this.txtContactoMaternoProvv_reg) && this.txtContactoMaternoProvv_reg.length >= 2;
+    const validacionContactoNombres = this.txtContactoNombresProvv_reg != "" && this.validator.strFilter(this.txtContactoNombresProvv_reg) && this.txtContactoNombresProvv_reg.length >= 2;
+    const validacionContactoArea = this.txtContactoAreaProvv_reg != "" && this.validator.strFilEmp(this.txtContactoAreaProvv_reg);
+    const validacionContactoCargo = this.txtContactoCargoProvv_reg != "" && this.validator.strFilEmp(this.txtContactoCargoProvv_reg);
     const validacionContactoMailTelefono = this.contPersMailList.length > 0 || this.contPersTelefonoList.length > 0;
 
-    !validacionContactoPaterno ? this.validator.errorInputRow(contPersPaterno) : null;
-    !validacionContactoMaterno ? this.validator.errorInputRow(contPersMaterno) : null;
-    !validacionContactoNombres ? this.validator.errorInputRow(contPersNombres) : null;
-    !validacionContactoArea ? this.validator.errorInputRow(contPersArea) : null;
-    !validacionContactoCargo ? this.validator.errorInputRow(contPersCargo) : null;
-    !validacionContactoMailTelefono ? this.validaMailTelContacto() : null;
+    if (!validacionContactoPaterno) this.validator.errorInputRow(contPersPaterno);
+    if (!validacionContactoMaterno) this.validator.errorInputRow(contPersMaterno);
+    if (!validacionContactoNombres) this.validator.errorInputRow(contPersNombres);
+    if (!validacionContactoArea) this.validator.errorInputRow(contPersArea);
+    if (!validacionContactoCargo) this.validator.errorInputRow(contPersCargo);
+    if (!validacionContactoMailTelefono) this.validaMailTelContacto();
   }
 
   get enableBtnContacto(): Boolean {
-    const validacionContactoPaterno = this.txtContactoPaternoProvv_reg != "" && this.validator.strFilter(this.txtContactoPaternoProvv_reg) == true && this.txtContactoPaternoProvv_reg.length >= 4;
-    const validacionContactoMaterno = this.txtContactoMaternoProvv_reg != "" && this.validator.strFilter(this.txtContactoMaternoProvv_reg) == true && this.txtContactoMaternoProvv_reg.length >= 4;
-    const validacionContactoNombres = this.txtContactoNombresProvv_reg != "" && this.validator.strFilter(this.txtContactoNombresProvv_reg) == true && this.txtContactoNombresProvv_reg.length >= 3;
-    const validacionContactoArea = this.txtContactoAreaProvv_reg != '' && this.validator.strFilEmp(this.txtContactoAreaProvv_reg) == true;
-    const validacionContactoCargo = this.txtContactoCargoProvv_reg != '' && this.validator.strFilEmp(this.txtContactoCargoProvv_reg) == true;
+    const validacionContactoPaterno = this.txtContactoPaternoProvv_reg != "" && this.validator.strFilter(this.txtContactoPaternoProvv_reg) && this.txtContactoPaternoProvv_reg.length >= 2;
+    const validacionContactoMaterno = this.txtContactoMaternoProvv_reg != "" && this.validator.strFilter(this.txtContactoMaternoProvv_reg) && this.txtContactoMaternoProvv_reg.length >= 2;
+    const validacionContactoNombres = this.txtContactoNombresProvv_reg != "" && this.validator.strFilter(this.txtContactoNombresProvv_reg) && this.txtContactoNombresProvv_reg.length >= 2;
+    const validacionContactoArea = this.txtContactoAreaProvv_reg != '' && this.validator.strFilEmp(this.txtContactoAreaProvv_reg);
+    const validacionContactoCargo = this.txtContactoCargoProvv_reg != '' && this.validator.strFilEmp(this.txtContactoCargoProvv_reg);
     const validacionContactoMailTelefono = this.contPersMailList.length > 0 || this.contPersTelefonoList.length > 0;
     return validacionContactoPaterno && validacionContactoMaterno && validacionContactoNombres && validacionContactoArea && validacionContactoCargo && validacionContactoMailTelefono;
   }
@@ -1402,11 +1406,10 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
   }
 
   monedaChange(opcion: any) {
-    console.log(opcion._filtro_busqueda);
     var creditoMonedaProv = document.getElementById("creditoMonedaProv");
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
-    this.provModelo.token_monedaOrden = typeof mnd !== 'undefined' ? mnd.code : '';
-    this.provModelo.decimales_monedaOrden = typeof mnd !== 'undefined' ? mnd.decimales : '';
+    this.provModelo.moneda_code = typeof mnd !== 'undefined' ? mnd.code : '';
+    this.provModelo.moneda_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
     //this.pay_order_tipo_cambio = typeof mnd !== 'undefined' && mnd.code == "MXN" ? 1.00 : 0;
     typeof mnd !== 'undefined' ? this.validator.correctoSelectBrowser(creditoMonedaProv) : this.validator.errorSelectBrowser(creditoMonedaProv);
   }
@@ -1543,13 +1546,12 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
 
   onScanErrorEstadoCuenta(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
 
-
   decideTipoReferenciaPago(event: any, referenciaPago: any) {
     $("#txtClabeInt").prop("checked", false);
     $("#txtConvenio").prop("checked", false);
     $("#txtLineaCap").prop("checked", false);
 
-    if (referenciaPago != '' && this.validator.strFilEmp(referenciaPago) == true) {
+    if (referenciaPago != '' && this.validator.strFilEmp(referenciaPago)) {
       if (referenciaPago == "clabeInterbancaria") {
         this.provModelo.tipoReferenciaPago = 'ci';
       } else if (referenciaPago == "convenio") {
@@ -1690,31 +1692,31 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     });
   }
 
-  addListPostal() {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: "¿Desea agregar la dirección registrada?",
-      icon: 'warning',
-      confirmButtonColor: '#388E3C',
-      confirmButtonText: 'Sí, agregar',
-      showCancelButton: true,
-      cancelButtonColor: '#D32F2F',
-      cancelButtonText: this.translate.instant("swal_cancel"),
-      customClass: {
-        popup: 'my-swal-zindex'
-      }
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.provModelo.listnewdireccionNac.push({
-          "estado": this.provModelo.new_cod_postal_estado_name,
-          "municipio": this.provModelo.new_cod_postal_municipio,
-          "codigo_postal": this.provModelo.new_cod_postal_cp,
-          "colonia": this.provModelo.new_cod_postal_colonia_vinculada
-        });
-        console.log(this.provModelo.listnewdireccionNac);
-      }
-    });
-  }
+  //addListPostal() {
+  //  Swal.fire({
+  //    title: this.translate.instant("swal_attenc"),
+  //    text: "¿Desea agregar la dirección registrada?",
+  //    icon: 'warning',
+  //    confirmButtonColor: '#388E3C',
+  //    confirmButtonText: 'Sí, agregar',
+  //    showCancelButton: true,
+  //    cancelButtonColor: '#D32F2F',
+  //    cancelButtonText: this.translate.instant("swal_cancel"),
+  //    customClass: {
+  //      popup: 'my-swal-zindex'
+  //    }
+  //  }).then((result) => {
+  //    if (result.isConfirmed) {
+  //      this.provModelo.listnewdireccionNac.push({
+  //        "estado": this.provModelo.new_cod_postal_estado_name,
+  //        "municipio": this.provModelo.new_cod_postal_municipio,
+  //        "codigo_postal": this.provModelo.new_cod_postal_cp,
+  //        "colonia": this.provModelo.new_cod_postal_colonia_vinculada
+  //      });
+  //      console.log(this.provModelo.listnewdireccionNac);
+  //    }
+  //  });
+  //}
 
   deleteListCPostal(event: Event, posicion: any) {
     this.popUpAccept = this.translate.instant("swal_yes_delete");
@@ -1743,7 +1745,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     const v_reembolsos = !this.provModelo.habilitado_para_reembolsos || (this.provModelo.habilitado_para_reembolsos && this.provModelo.email_para_reembolsos != '' && this.validator.filtroCorreo(this.provModelo.email_para_reembolsos));
     const v_contacto = !this.provModelo.decideinfocontacto || (this.provModelo.decideinfocontacto && this.provModelo.listaContactoPersonal.length > 0);
     const v_fiscales = !this.provModelo.tiene_docs_fiscales || this.provModelo.tiene_docs_fiscales && this.provModelo.docSituacionFiscal != null && this.provModelo.docCumplimientoObFiscales != null;
-    const v_credito = !this.provModelo.decideaceptcredito || (this.provModelo.decideaceptcredito && this.provModelo.token_monedaOrden != "" && this.provModelo.limite_credito != "" && this.provModelo.dias_pago_credito != 0 && this.validator.filtroNum(this.provModelo.dias_pago_credito));
+    const v_credito = !this.provModelo.decideaceptcredito || (this.provModelo.decideaceptcredito && this.provModelo.moneda_code != "" && this.provModelo.limite_credito != "" && this.provModelo.dias_pago_credito != 0 && this.validator.filtroNum(this.provModelo.dias_pago_credito));
     const v_fpag = !this.provModelo.decideformapago || (this.provModelo.decideformapago && this.provModelo.tknFormaPagoProv != "" && this.provModelo.docEstadoCuenta != null && this.provModelo.docSituacionFiscal != null && this.provModelo.tipoReferenciaPago != '' &&
       this.validator.strFilEmp(this.provModelo.tipoReferenciaPago));
 
@@ -1794,7 +1796,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
             this.provModelo.noCargaDocsFiscalesRazon,
 
             this.provModelo.decideaceptcredito,
-            this.provModelo.token_monedaOrden,
+            this.provModelo.moneda_code,
             this.provModelo.limite_credito,
             this.provModelo.dias_pago_credito,
             this.provModelo.comienzacomputo_credito,

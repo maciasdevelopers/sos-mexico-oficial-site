@@ -17,7 +17,7 @@
   @if (!validateFoundProv) {
     <div class="col-12 seccion_form">
       <div class="col-12">
-        <h6 class="header_text">proveedor extranjero</h6>
+        <h6 class="header_text">Proveedor extranjero</h6>
         <ul class="list-group list_opciones">
           <li id="extFisBtn" class="list-group-item" (click)="tipoNacionalidadSelectProv($event.target,'extranjero','provFisica','extFisBtn');especificacionesInputRfcProv();">
             <i class="fa-solid fa-person"></i>&nbsp;Persona f&iacute;sica
@@ -28,11 +28,9 @@
         </ul>
       </div>
       <div class="col-12 formulario_verificacion">
-        <div class="col-12">
-          <div class="input-group rfcMayus">
-            <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
-            <input id="verifNameProvidderExt_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" [disabled]="provModelo.tipoProv == '' || provModelo.subtipoProv == ''" (keyup)="checkNombreProv($event.target);">
-          </div>
+        <div class="col-12 input-group rfcMayus">
+          <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
+          <input id="verifNameProvidderExt_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" [disabled]="provModelo.tipoProv == '' || provModelo.subtipoProv == ''" (keyup)="checkNombreProv($event.target);">
         </div>
         <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;padding: 0!important;margin-bottom: 5px !important;">
           <a class="btn btn_extend text-bg-success rounded-3" id="btnBuscaProvDB"
@@ -169,10 +167,10 @@
               <input id="txtsitWebPF_reg" class="validate" name="txtSitioWebPF" type="text" (change)="changeSitioWeb($event.target);">
             </div>
   
-            @switch (vSubClasificacionProv) {
-              @case ('provFisica') {
-                <div class="input-group col-12">
-                  <label for="selRegimenFiscal" class="activeInput"><span class="obligatorio">{{'reg_fis' | translate}}</span></label>
+            <div class="input-group col-12">
+              <label for="selRegimenFiscal" class="activeInput"><span class="obligatorio">{{'reg_fis' | translate}}</span></label>
+              @switch (vSubClasificacionProv) {
+                @case ('provFisica') {
                   <p-select [options]="PfAllRegFisArray" id="selRegimenFiscal" name="selRegimenFiscal" optionLabel="regimen" [filter]="true" filterBy="regimen" optionValue="token_regimen_fiscal" 
                     appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="changeRegimenFiscal($event.value);">
                     <ng-template #selectedItem let-selRegFis>
@@ -186,11 +184,8 @@
                       </div>
                     </ng-template>
                   </p-select>
-                </div>
-              }
-              @case ('provMoral') {
-                <div class="input-group col-12">
-                  <label for="selRegimenFiscal" class="activeInput"><span class="obligatorio">{{'reg_fis' | translate}}</span></label>
+                }
+                @case ('provMoral') {
                   <p-select [options]="PmAllRegFisArray" id="selRegimenFiscal" name="selRegimenFiscal" optionLabel="regimen" [filter]="true" filterBy="regimen" optionValue="token_regimen_fiscal" 
                     appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="changeRegimenFiscal($event.value);">
                     <ng-template #selectedItem let-selRegFis>
@@ -204,14 +199,13 @@
                       </div>
                     </ng-template>
                   </p-select>
-                </div>
+                }
+                @default {
+                  <p-select [options]="PmAllRegFisArray" id="selRegimenFiscal" class="disabled" disabled name="selRegimenFiscal" optionLabel="regimen" [filter]="true" filterBy="regimen" 
+                    appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56"></p-select>
+                }
               }
-              @default {
-                <div class="col-12 field_header">
-                  <h6 class="title">Seleccione si su proveedor es persona f&iacute;sica o moral</h6>
-                </div>
-              }
-            }
+            </div>
   
             <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
               <label for="cuentaContableProv" class="activeInput">Cuenta contable (preliminar)</label>

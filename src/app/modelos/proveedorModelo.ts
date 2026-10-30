@@ -39,8 +39,8 @@ export class proveedorModelo{
 
 		//credito
 		public decideaceptcredito:boolean, 
-		public token_monedaOrden:string,
-		public decimales_monedaOrden:number,
+		public moneda_code:string,
+		public moneda_decimales:number,
 		public limite_credito:string,
 		public dias_pago_credito:number,
 		public comienzacomputo_credito:string,

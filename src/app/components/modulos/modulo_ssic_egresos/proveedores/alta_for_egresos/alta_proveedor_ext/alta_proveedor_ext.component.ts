@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation,  ViewChild } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation,  ViewChild, ChangeDetectorRef } from '@angular/core';
 import { proveedorModelo } from '../../../../../../modelos/proveedorModelo';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
@@ -93,8 +93,6 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
   public decisionEditNombre: boolean = false;
 
   //rfcs
-  public rfcGenericoPF: string = "xaxx010101000";
-  public rfcGenericoPM: string = "xax010101000";
   public rfcGenericoExt: string = "xexx010101000";
 
   //contacto
@@ -143,6 +141,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     private relInterna: ComunicacionInternaService,
     private fb: FormBuilder,
     private confirmationService: ConfirmationService,
+    private cd: ChangeDetectorRef,
     private messageService: MessageService
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
@@ -182,7 +181,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
       null,//typoContratos:any,
       //credito
       false,//decideaceptcredito:boolean, 
-      "bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4",//token_monedaOrden:string,
+      "MXN",//token_monedaOrden:string,
       0,//decimales_monedaOrden:number,
       numeral("0.00").format('$0,0.00'),//limite_credito:string,
       0,//dias_pago_credito:number,
@@ -285,21 +284,10 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     });
   }
 
-  seleccionaColoniaCPDipomex(colonia_name: any) {
-    const col_vinc = this.provModelo.dipomex_cod_postal_colonias.find((col: any) => col === colonia_name);
-    const validacion = colonia_name != "" && this.validator.filtroAlfaNumerico(colonia_name) && typeof col_vinc !== 'undefined';
-    this.provModelo.dipomex_cod_postal_colonia_vinculada = validacion ? colonia_name : '';
-    this.validateUbicacion = validacion ? true : false;
-  }
-
   tipoNacionalidadSelectProv(event: any, tipoProv: any, subtipoProv: any, botonAction: any) {
-    $("#nacFisBtn").removeClass("active_chip");
-    $("#nacMorBtn").removeClass("active_chip");
     $("#extFisBtn").removeClass("active_chip");
     $("#extMorBtn").removeClass("active_chip");
 
-    $("#nacFisBtn").prop("disabled", false);
-    $("#nacMorBtn").prop("disabled", false);
     $("#extFisBtn").prop("disabled", false);
     $("#extMorBtn").prop("disabled", false);
 
@@ -311,6 +299,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     this.vClasificacionProv = "extranjero";
     this.provModelo.tipoProv = "extranjero";
     this.provModelo.rfc_generico = this.rfcGenericoExt;
+
     if (subtipoProv == "provFisica") {
       this.vSubClasificacionProv = "provFisica";
       this.provModelo.subtipoProv = "provFisica";
@@ -320,28 +309,10 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
       this.vSubClasificacionProv = "provMoral";
       this.provModelo.subtipoProv = "provMoral";
     }
-    //this.provModelo.subtipoProv = "";
+    
     this.provModelo.rfc = "";
     this.provModelo.id_tax = "";
     this.provModelo.name_prov = "";
-  }
-
-  checksubtipoProv(event: any, subtipoProv: any) {
-    if (this.vClasificacionProv != "") {
-      this.provModelo.rfc_generico = this.rfcGenericoExt;
-      if (subtipoProv == "provFisica") {
-        this.vSubClasificacionProv = "provFisica";
-        this.provModelo.subtipoProv = "provFisica";
-      }
-
-      if (subtipoProv == "provMoral") {
-        this.vSubClasificacionProv = "provMoral";
-        this.provModelo.subtipoProv = "provMoral";
-      }
-      //this.provModelo.rfc = "";
-      //this.provModelo.id_tax = "";
-      //this.provModelo.name_prov = "";
-    }
   }
 
   checkNombreProv(valor: any) {
@@ -422,7 +393,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     }
   }
 
-  validaProvMySQL(rfc_generico: any, nombre: any) {
+  validaProvMySQL(rfc_generico:any,nombre:any) {
     this._provServ.comprobarRegistroProveedorEXTByAllData(this.vClasificacionProv, this.vSubClasificacionProv, rfc_generico, nombre).subscribe(
       response => {
         let translate_response = this.translate.instant(response.message);
@@ -550,8 +521,6 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     this.validateFoundProv = false;
     this.vClasificacionProv = "";
     this.vSubClasificacionProv = "";
-    this.rfcGenericoPF = "xaxx010101000";
-    this.rfcGenericoPM = "xax010101000";
     this.rfcGenericoExt = "xexx010101000";
     this.validateRfcExtBool = true;
     this.validateIdTaxBool = true;
@@ -567,7 +536,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
       //informacion fiscal
       false, "", null, null, null, null, null, null, null, null, null,
       //credito
-      false, "bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4", 0, numeral("0.00").format('$0,0.00'), 0, "",
+      false, "MXN", 0, numeral("0.00").format('$0,0.00'), 0, "",
       //forma de pago
       false, null, null, null, "", "", "", "", "", "", "000-000-00000000000-0",
       //recibe_factura
@@ -1323,8 +1292,8 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     console.log(opcion._filtro_busqueda);
     var creditoMonedaProv = document.getElementById("creditoMonedaProv");
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
-    this.provModelo.token_monedaOrden = typeof mnd !== 'undefined' ? mnd.code : '';
-    this.provModelo.decimales_monedaOrden = typeof mnd !== 'undefined' ? mnd.decimales : '';
+    this.provModelo.moneda_code = typeof mnd !== 'undefined' ? mnd.code : '';
+    this.provModelo.moneda_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
     //this.pay_order_tipo_cambio = typeof mnd !== 'undefined' && mnd.code == "MXN" ? 1.00 : 0;
     typeof mnd !== 'undefined' ? this.validator.correctoSelectBrowser(creditoMonedaProv) : this.validator.errorSelectBrowser(creditoMonedaProv);
   }
@@ -1552,7 +1521,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     const v_reembolsos = !this.provModelo.habilitado_para_reembolsos || (this.provModelo.habilitado_para_reembolsos && this.provModelo.email_para_reembolsos != '' && this.validator.filtroCorreo(this.provModelo.email_para_reembolsos));
     const v_contacto = !this.provModelo.decideinfocontacto || (this.provModelo.decideinfocontacto && this.provModelo.listaContactoPersonal.length > 0);
     const v_fiscales = !this.provModelo.tiene_docs_fiscales || this.provModelo.tiene_docs_fiscales && this.provModelo.docSituacionFiscal != null && this.provModelo.docCumplimientoObFiscales != null;
-    const v_credito = !this.provModelo.decideaceptcredito || (this.provModelo.decideaceptcredito && this.provModelo.token_monedaOrden != "" && this.provModelo.limite_credito != "" && this.provModelo.dias_pago_credito != 0 && this.validator.filtroNum(this.provModelo.dias_pago_credito));
+    const v_credito = !this.provModelo.decideaceptcredito || (this.provModelo.decideaceptcredito && this.provModelo.moneda_code != "" && this.provModelo.limite_credito != "" && this.provModelo.dias_pago_credito != 0 && this.validator.filtroNum(this.provModelo.dias_pago_credito));
     const v_fpag = !this.provModelo.decideformapago || (this.provModelo.decideformapago && this.provModelo.tknFormaPagoProv != "" && this.provModelo.docEstadoCuenta != null && this.provModelo.docSituacionFiscal != null && this.provModelo.tipoReferenciaPago != '' &&
       this.validator.strFilEmp(this.provModelo.tipoReferenciaPago));
 
@@ -1604,7 +1573,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
             this.provModelo.noCargaDocsFiscalesRazon,
 
             this.provModelo.decideaceptcredito,
-            this.provModelo.token_monedaOrden,
+            this.provModelo.moneda_code,
             this.provModelo.limite_credito,
             this.provModelo.dias_pago_credito,
             this.provModelo.comienzacomputo_credito,
