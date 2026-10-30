@@ -174,16 +174,7 @@ export class AltaPromocionesIngresosComponent implements OnInit {
     }).then((result) => {
       if (result.isConfirmed) {
         this.ver_form_registro = false;
-        this._promoServ.registraPromocion(
-          this.promocionesModelo.fecha_contab_promo,
-          this.promocionesModelo.alias,
-          this.promocionesModelo.concepto,
-          this.promocionesModelo.aplicacion,
-          this.promocionesModelo.monto,
-          this.promocionesModelo.tipo,
-          this.promocionesModelo.fecha_inicia,
-          this.promocionesModelo.fecha_termina
-        ).subscribe(
+        this._promoServ.registraPromocion(this.promocionesModelo).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {

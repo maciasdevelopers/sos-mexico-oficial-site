@@ -206,6 +206,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
               this.listaPromocionesHabilitadas();
               this.listaPromocionesDeshabilitadas();
               this.listasDeletedPromociones();
+              this.cd.detectChanges();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -230,10 +231,18 @@ export class ListaPromocionesIngresosComponent implements OnInit {
   }
 
   listasDeletedPromociones(){
-    this._promoServ.getListapromocionesdelete().subscribe((data: any) => {
-      console.log(data);
-      if (data.status == 'success') {        
-        this.arrayPromocionesDelete = Object.values(data.promociones);
+   this._promoServ.getListapromocionesdelete().subscribe({
+      next: (response) => {        
+        if (response.status === 'success') {
+          this.arrayPromocionesDelete = response.promociones;
+          this.cd.detectChanges();
+        } else {
+          this.arrayPromocionesDelete = [];
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar descuentos:', err);
+        this.arrayPromocionesDelete = [];
       }
     });
   }
@@ -264,6 +273,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
               this.listaPromocionesHabilitadas();
               this.listaPromocionesDeshabilitadas();
               this.listasDeletedPromociones();
+              this.cd.detectChanges();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -309,6 +319,7 @@ export class ListaPromocionesIngresosComponent implements OnInit {
               this.listaPromocionesHabilitadas();
               this.listaPromocionesDeshabilitadas();
               this.listasDeletedPromociones();
+              this.cd.detectChanges();
             }
             if (response.status == 'error') {
               Swal.fire({

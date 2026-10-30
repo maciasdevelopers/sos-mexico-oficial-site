@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable,throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { global } from '../global_ssic';
+import { promocionesAngularModelo } from '../../modelos/promocionesAngularModelo';
 
 @Injectable({
   providedIn: 'root'
@@ -51,25 +52,16 @@ export class PromocionesService {
     .pipe(catchError(this.handlerError))
   }
 
-  registraPromocion(
-    fecha_contab_promo:string,
-    alias:string,
-    concepto:string,
-    aplicacion:string,
-    monto:string,
-    tipo:string,
-    fecha_inicia:string,
-    fecha_termina:string
-  ):Observable<any>{
+  registraPromocion(promocionesModelo:promocionesAngularModelo):Observable<any>{
     let data = {
-      "fecha_contab_promo":fecha_contab_promo,
-      "alias":alias,
-      "concepto":concepto,
-      "aplicacion":aplicacion,
-      "monto":monto,
-      "tipo":tipo,
-      "fecha_inicia":fecha_inicia,
-      "fecha_termina":fecha_termina
+      "fecha_contab_promo":promocionesModelo.fecha_contab_promo,
+      "alias":promocionesModelo.alias,
+      "concepto":promocionesModelo.concepto,
+      "aplicacion":promocionesModelo.aplicacion,
+      "monto":promocionesModelo.monto,
+      "tipo":promocionesModelo.tipo,
+      "fecha_inicia":promocionesModelo.fecha_inicia,
+      "fecha_termina":promocionesModelo.fecha_termina
     };
     return this._httpClient.post(this.url+'ingresos_catalogos_registranuevopromocion',data)
     .pipe(catchError(this.handlerError));

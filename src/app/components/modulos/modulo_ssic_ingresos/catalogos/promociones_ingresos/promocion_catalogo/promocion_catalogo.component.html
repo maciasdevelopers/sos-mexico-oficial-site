@@ -245,5 +245,15 @@
         </td>
       </tr>
     </tbody>
+		<ng-template pTemplate="emptymessage">
+			<tr>
+				<td colspan="6" class="text-center py-4">
+					<i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+					<p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+						{{'no_rows' | translate}}
+					</p>
+				</td>
+			</tr>
+		</ng-template>
   </table>
 </p-dialog>
