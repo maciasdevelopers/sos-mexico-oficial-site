@@ -64,11 +64,11 @@
 			</div>
 			<div class="input-group col-12" style="margin-top: 5px;">
 				<label for="producto_regCat" id="lblProducto" class="activeInput">* Inicia promoci&oacute;n</label>
-				<input class="datepicker" name="fechaInicioProm" type="date" [disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo == 'eventual'" (change)="fechaInicioServPromo($event.target);">
+				<input id="fechaInicioProm" class="datepicker" name="fechaInicioProm" type="date" [disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo == 'eventual'" (change)="fechaInicioServPromo($event.target);">
 			</div>
 			<div class="input-group col-12" style="margin-top: 5px;">
 				<label for="producto_regCat" id="lblProducto" class="activeInput">* Termina promoci&oacute;n</label>
-				<input class="datepicker" name="fechaFinProm" type="date" [disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo == 'pIndeterminado'" (change)="fechaFinServPromo($event.target)">
+				<input id="fechaFinProm" class="datepicker" name="fechaFinProm" type="date" [disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo == 'eventual' || promocionesModelo.tipo == 'pIndeterminado'" (change)="fechaFinServPromo($event.target)">
 			</div>  
 			<div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
 				<button type="submit" class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegistro ? 'disabled' : ''"
