@@ -34,7 +34,7 @@ export class ClientesService {
   //registro para cliente MX 
   comprobarRegistroClienteMXAllData(radioClient:any,subtipoClient:any,rfc_generico:any,client_rfc:any,nombre:any):Observable<any>{
     let data = {"radioClient":radioClient,"subtipoClient":subtipoClient,"rfc_generico":rfc_generico,"client_rfc":client_rfc,"nombre":nombre};
-    return this._httpClient.post(this.url+'ingresos_catalogos_verify_exist_cliente_one',data)
+    return this._httpClient.post(this.url+'ingresos_catalogos_cliente_mx_verify_exist',data)
     .pipe(catchError(this.handlerError));
   }
 
