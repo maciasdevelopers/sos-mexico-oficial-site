@@ -68,7 +68,7 @@
 			</div>
 			<div class="input-group col-12" style="margin-top: 5px;">
 				<label for="producto_regCat" id="lblProducto" class="activeInput">* Termina descuento</label>
-				<input id="fechaFinDesc" class="datepicker" name="fechaFinDesc" type="date" [disabled]="descuentosModelo.tipo == '' || descuentosModelo.tipo == 'eventual' || descuentosModelo.tipo == 'pIndeterminado'" (keyup)="fechaFinServDesc($event.target)">
+				<input id="fechaFinDesc" class="datepicker" name="fechaFinDesc" type="date" [disabled]="descuentosModelo.tipo == '' || descuentosModelo.tipo == 'eventual' || descuentosModelo.tipo == 'pIndeterminado'" (change)="fechaFinServDesc($event.target)">
 			</div> 
 			<div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
 				<button type="submit" class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegistro ? 'disabled' : ''"
