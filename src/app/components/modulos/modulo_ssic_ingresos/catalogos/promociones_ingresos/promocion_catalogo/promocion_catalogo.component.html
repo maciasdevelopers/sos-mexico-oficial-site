@@ -218,33 +218,46 @@
 </p-dialog>
 
 <p-dialog header="Descuentos eliminados" [(visible)]="windowPromocionesDeleted" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-	<table id="table_ing_promociones_false" class="display nowrap mdl-data-table white centered" style="width:100%!important;margin:0!important;">
-    <thead>
-      <tr>
-        <th>Folio</th>
-        <th>Alias</th>
-        <th>{{'f_delete' | translate}}</th>
-        <th class="ultimo"></th>
-        <th class="ultimo"></th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let listaPromodel of arrayPromocionesDelete; index as i">
-        <td>{{listaPromodel.folio}}</td>
+  <p-table #listDeletedPromo id="table_ing_promociones_false" [value]="arrayPromocionesDelete" dataKey="id" [paginator]="true"
+		[rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
+		[globalFilterFields]="['folio','fecha_delete','alias','concepto']">
+		<ng-template #caption>
+			<div class="flex">
+        <p-iconfield iconPosition="left" class="ml-auto">
+					<p-inputicon><i class="pi pi-search"></i></p-inputicon>
+					<input pInputText type="text" (input)="listDeletedPromo.filterGlobal($event.target.value, 'contains')"
+						placeholder="{{'bus_car' | translate}}" />
+				</p-iconfield>
+			</div>
+		</ng-template>
+		<ng-template #header>
+			<tr>
+				<th pSortableColumn="folio">Folio&nbsp;<p-sortIcon field="folio" /></th>
+				<th pSortableColumn="fecha_delete">{{'f_delete' | translate}}&nbsp;<p-sortIcon field="fecha_delete" /></th>
+				<th pSortableColumn="alias">Alias&nbsp;<p-sortIcon field="alias" /></th>
+				<th pSortableColumn="concepto">{{'concept' | translate}}&nbsp;<p-sortIcon field="concepto" /></th>
+				<th class="ultimo"></th>
+				<th class="ultimo"></th>
+			</tr>
+		</ng-template>
+		<ng-template #body let-listaPromodel>
+			<tr>
+				<td>{{listaPromodel.folio}}</td>
+				<td>{{listaPromodel.fecha_delete}}</td>
         <td>{{listaPromodel.alias}}</td>
         <td>{{listaPromodel.concepto}}</td>
-        <td>
+				<td class="ultimo">
           <a class="btn btn_extend text-bg-success rounded-3" (click)="restauraPromocion(listaPromodel.token_promocion);">
             <i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
           </a>
-        </td>
-        <td>
+				</td>
+				<td class="ultimo">
           <a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaPermPromocion(listaPromodel.token_promocion);">
             <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
           </a>
-        </td>
-      </tr>
-    </tbody>
+				</td>
+			</tr>
+		</ng-template>
 		<ng-template pTemplate="emptymessage">
 			<tr>
 				<td colspan="6" class="text-center py-4">
@@ -255,5 +268,5 @@
 				</td>
 			</tr>
 		</ng-template>
-  </table>
+	</p-table>
 </p-dialog>
