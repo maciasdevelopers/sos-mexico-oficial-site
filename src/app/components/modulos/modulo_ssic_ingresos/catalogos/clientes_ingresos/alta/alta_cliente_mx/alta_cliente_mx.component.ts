@@ -29,7 +29,6 @@ import { ComunicacionInternaService } from "../../../../../../../servicios/comun
   templateUrl: './alta_cliente_mx.component.html',
   standalone: false,
   styleUrls: [
-    '../../../../../../../styles/datatable.css',
     '../../../../../../../styles/input_group.css',
     '../../../../../../../styles/buttons.css',
     '../../../../../../../styles/modals.css',

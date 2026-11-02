@@ -6,7 +6,6 @@ import { Usuarios } from '../../../../../../../modelos/Usuarios';
   templateUrl: './alta_clientes_main.component.html',
   standalone: false,
   styleUrls: [
-    '../../../../../../../styles/datatable.css',
     '../../../../../../../styles/input_group.css',
     '../../../../../../../styles/buttons.css',
     '../../../../../../../styles/modals.css',

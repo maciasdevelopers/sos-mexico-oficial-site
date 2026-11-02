@@ -130,7 +130,6 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
   @ViewChild('popOverPhone') popOverPhone!: Popover;
 
   constructor(
-    private _pais: PaisService,
     private translate: TranslateService,
     private validator: ValidatorServService,
     private dirServ: DireccionesService,

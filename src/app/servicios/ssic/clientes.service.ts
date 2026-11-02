@@ -98,46 +98,65 @@ export class ClientesService {
       formData.append("files_anexos[]", data_files_anexos[i]);
     }
 
-    let json_registro = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
-      "rfc_generico":data_rfc_generico,
-      "client_rfc":data_rfc_real,
-      "radioClient":data_tipoClient,
-      "subtipoClient":data_subtipoClient,
-      "name_cliente":data_name_cliente,
-      "comercial_nombre":data_nombre_comercial,
-      "curp":data_curp,
-      "sitio_web":data_sitWeb,
-      "tknRegimenFiscal":data_tknRegimenFiscal,
-      "decideinfocontacto":data_decideinfocontacto,
-      "arrayContactoPersonal":listaContactoPersonal,
-      "tiene_docs_fiscales":data_tiene_docs_fiscales,
-      "valnoCargaDocsFiscalesRazon":data_valnoCargaDocsFiscalesRazon,
-      "creditoAsignado":data_decideaceptcredito,
-      "data_moneda_code":data_moneda_code,
-      "txtlimiteCredito":data_limite_credito,
-      "txtdiasCobroCredit":data_dias_cobro_credito,
-      "comienzaCobroClient":data_comienzacomputo_credito,
-      "decideformaCobro":data_decideformacobro,
-      "formaCobroAltaClient":data_token_forma_cobro,
-      "tipoReferenciaCobro":data_tipoReferenciacobro,
-      "clabeInterbancariaBanco":data_clabeInterbancariaBanco,
-      "emisionFacturas":data_EmitirFactura,
-      "classRecibeArtcobro":data_classRecibeArtcobro,
-      "dipomex_cod_postal_estado":data_dipomex_cod_postal_estado,
-      "dipomex_cod_postal_municipio":data_dipomex_cod_postal_municipio,
-      "dipomex_cod_postal_cp":data_dipomex_cod_postal_cp,
-      "dipomex_cod_postal_colonia_vinculada":data_dipomex_cod_postal_colonia_vinculada,
-      "listnewdireccionNac":data_listnewdireccionNac
-    });
+    formData.append('rfc_generico',data_rfc_generico);
+    formData.append('client_rfc',data_rfc_real);
+    formData.append('radioClient',data_tipoClient);
+    formData.append('subtipoClient',data_subtipoClient);
+    formData.append('name_cliente',data_name_cliente);
+    formData.append('comercial_nombre',data_nombre_comercial);
+    formData.append('curp',data_curp);
+    formData.append('sitio_web',data_sitWeb);
+    formData.append('tknRegimenFiscal',data_tknRegimenFiscal);
+
+    formData.append('decideinfocontacto',data_decideinfocontacto ? 'true' : 'false');
+    if (listaContactoPersonal) {
+      listaContactoPersonal.forEach((cont:any, c:any) => {
+        formData.append(`arrayContactoPersonal[${c}][num_lista]`, cont.num_lista);
+        formData.append(`arrayContactoPersonal[${c}][paterno]`, cont.paterno);
+        formData.append(`arrayContactoPersonal[${c}][materno]`, cont.materno);
+        formData.append(`arrayContactoPersonal[${c}][nombre]`, cont.nombre);
+        formData.append(`arrayContactoPersonal[${c}][area]`, cont.area);
+        formData.append(`arrayContactoPersonal[${c}][cargo]`, cont.cargo);
+        formData.append(`arrayContactoPersonal[${c}][emails]`, cont.emails);
+        formData.append(`arrayContactoPersonal[${c}][telefonos]`, cont.telefonos);
+      });
+    }
+    
+    formData.append('tiene_docs_fiscales',data_tiene_docs_fiscales ? 'true' : 'false');
+    formData.append('valnoCargaDocsFiscalesRazon',data_valnoCargaDocsFiscalesRazon);
+
+    formData.append('creditoAsignado',data_decideaceptcredito ? 'true' : 'false');
+    formData.append('data_moneda_code',data_moneda_code);
+    formData.append('txtlimiteCredito',data_limite_credito);
+    formData.append('txtdiasCobroCredit',data_dias_cobro_credito);
+    formData.append('comienzaCobroClient',data_comienzacomputo_credito);
+
+    formData.append('decideformaCobro',data_decideformacobro ? 'true' : 'false');
+    formData.append('formaCobroAltaClient',data_token_forma_cobro);
+    formData.append('tipoReferenciaCobro',data_tipoReferenciacobro);
+    formData.append('clabeInterbancariaBanco',data_clabeInterbancariaBanco);
+
+    formData.append('emisionFacturas',data_EmitirFactura ? 'true' : 'false');
+    formData.append('classRecibeArtcobro',data_classRecibeArtcobro ? 'true' : 'false');
+
+    formData.append('dipomex_cod_postal_estado',data_dipomex_cod_postal_estado);
+    formData.append('dipomex_cod_postal_municipio',data_dipomex_cod_postal_municipio);
+    formData.append('dipomex_cod_postal_cp',data_dipomex_cod_postal_cp);
+    formData.append('dipomex_cod_postal_colonia_vinculada',data_dipomex_cod_postal_colonia_vinculada);
+
+    if (data_listnewdireccionNac) {
+      data_listnewdireccionNac.forEach((nac:any, n:any) => {
+        formData.append(`listnewdireccionNac[${n}][estado]`, nac.estado);
+        formData.append(`listnewdireccionNac[${n}][municipio]`, nac.municipio);
+        formData.append(`listnewdireccionNac[${n}][codigo_postal]`, nac.codigo_postal);
+        formData.append(`listnewdireccionNac[${n}][colonia]`, nac.colonia);
+      });
+    }
 
     console.log(data_name_cliente);
-    console.log(json_registro);
-    formData.append('cliente',json_registro);
     console.log(formData);
-    return this._httpClient.post(this.url+'ingresos_catalogos_registrar_cliente',formData).pipe(
-      catchError(this.handlerError)
-    );
+    return this._httpClient.post(this.url+'ingresos_catalogos_cliente_mx_registrar',formData)
+    .pipe(catchError(this.handlerError));
   }
 
   //registro para cliente MX

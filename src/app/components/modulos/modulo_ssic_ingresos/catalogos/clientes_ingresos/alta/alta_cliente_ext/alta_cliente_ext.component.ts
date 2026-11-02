@@ -32,7 +32,6 @@ import { Popover } from 'primeng/popover';
   templateUrl: './alta_cliente_ext.component.html',
   standalone: false,
   styleUrls: [
-    '../../../../../../../styles/datatable.css',
     '../../../../../../../styles/input_group.css',
     '../../../../../../../styles/buttons.css',
     '../../../../../../../styles/modals.css',

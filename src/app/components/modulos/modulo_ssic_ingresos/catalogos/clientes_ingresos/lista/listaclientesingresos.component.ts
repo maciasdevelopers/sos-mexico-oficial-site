@@ -34,11 +34,10 @@ import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
   templateUrl: './listaclientesingresos.component.html',
   standalone:false,
   styleUrls: [
-    '../../../../../../styles/datatable.css',
     '../../../../../../styles/input_group.css',
     '../../../../../../styles/buttons.css',
     '../../../../../../styles/modals.css',
-    '../../../../../../styles/clientes.css',
+    '../../../../../../styles/proveedores.css',
     '../../../../../../styles/collapsible.css',
     '../../../../../../styles/row.css',
     '../../../../../../styles/cards.css',
@@ -51,10 +50,10 @@ import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
     '../../../../../../styles/listas_ps.css',
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
-    '../../../../../../styles/field_header.css',
-    '../../../../../../styles/switches.css',
     '../../../../../../styles/navegador.css',
+    '../../../../../../styles/switches.css',
     '../../../../../../styles/ubicaciones.css',
+    '../../../../../../styles/field_header.css',
     '../../../ingresos.css',
     './listaclientesingresos.component.css']
 })
