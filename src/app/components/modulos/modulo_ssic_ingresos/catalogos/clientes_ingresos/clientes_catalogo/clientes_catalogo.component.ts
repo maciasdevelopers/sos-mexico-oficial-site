@@ -82,6 +82,9 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
   indicador_clientes_ext:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoClientesEXT: Date[] | undefined;
 
+  public windowInfoCliente:boolean = false;
+  public tokenInfoCliente:string = "";
+
   detalleClienteArray:any = [];
   //contacto
     separateDialCode = false;
@@ -441,12 +444,15 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
 
   onScanErrorRfcCliente(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
 
-  functViewClienteData(token_cliente:any){
+  functViewClienteData(clientGen:any){
+    this.windowInfoCliente = true;
+    this.tokenInfoCliente = clientGen.token_cat_clientes;
+
     const phoneUtil = PhoneNumberUtil.getInstance();
     const parsedPhone = phoneUtil.parseAndKeepRawInput(this.existingPhoneNumber);
     const formattedPhone = phoneUtil.format(parsedPhone, PhoneNumberFormat.E164);
     this.detalleClienteArray = [];
-    this._clientServ.getViewcliente(token_cliente).subscribe(
+    this._clientServ.getViewcliente(clientGen.token_cat_clientes).subscribe(
       response => {
         if (response.status == 'success') {
           console.log(response.datosCliente);
