@@ -87,6 +87,7 @@ import { NotasDeVentaLista } from './ventas/seguimiento_venta/notas_de_venta/not
 import { DescuentoInfo } from './catalogos/descuentos_ingresos/descuento_info/descuento_info';
 import { CardModule } from 'primeng/card';
 import { PromocionInfo } from './catalogos/promociones_ingresos/promocion_info/promocion-info';
+import { ClientesInfo } from './catalogos/clientes_ingresos/clientes-info/clientes-info';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -122,6 +123,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     NotasDeVentaLista,
     DescuentoInfo,
     PromocionInfo,
+    ClientesInfo,
   ],
   imports: [
     //BrowserModule,
