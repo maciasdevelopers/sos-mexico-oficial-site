@@ -202,11 +202,10 @@ export class ClientesService {
   }
 
   getViewcliente(token_clientes:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_clientes":token_clientes});
-    console.log(json);
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'ingresos_catalogos_verclientes',params,{headers: headers})
+    
+    let data = {"token_clientes":token_clientes};
+    console.log(data);
+    return this._httpClient.post(this.url+'ingresos_catalogos_verclientes',data)
     .pipe(catchError(this.handlerError))
   }
 
