@@ -26,7 +26,7 @@ import { ListaPromocionesIngresosComponent } from './catalogos/promociones_ingre
 import { AltaPromocionesIngresosComponent } from './catalogos/promociones_ingresos/promocion_alta/promocion_alta.component';
 //ListaProdIngresosComponent
 //ListaProdIngresosComponent
-import { ListaClientesIngresosComponent } from './catalogos/clientes_ingresos/lista/listaclientesingresos.component';
+import { ListaClientesIngresosComponent } from './catalogos/clientes_ingresos/clientes_catalogo/clientes_catalogo.component';
 import { AltaClientesIngresosMAINComponent } from './catalogos/clientes_ingresos/alta/alta_clientes_main/alta_clientes_main.component';
 import { AltaClienteMxComponent } from './catalogos/clientes_ingresos/alta/alta_cliente_mx/alta_cliente_mx.component';
 import { AltaClienteExtComponent } from './catalogos/clientes_ingresos/alta/alta_cliente_ext/alta_cliente_ext.component';

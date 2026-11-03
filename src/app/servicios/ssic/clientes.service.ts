@@ -202,7 +202,6 @@ export class ClientesService {
   }
 
   getViewcliente(token_clientes:any):Observable<any>{
-    
     let data = {"token_clientes":token_clientes};
     console.log(data);
     return this._httpClient.post(this.url+'ingresos_catalogos_verclientes',data)

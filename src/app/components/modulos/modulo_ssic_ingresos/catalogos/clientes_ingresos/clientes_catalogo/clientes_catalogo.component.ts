@@ -31,7 +31,7 @@ import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 
 @Component({
   selector: 'ingresos_catalogo_de_clientes',
-  templateUrl: './listaclientesingresos.component.html',
+  templateUrl: './clientes_catalogo.component.html',
   standalone:false,
   styleUrls: [
     '../../../../../../styles/input_group.css',
@@ -55,7 +55,7 @@ import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
     '../../../../../../styles/ubicaciones.css',
     '../../../../../../styles/field_header.css',
     '../../../ingresos.css',
-    './listaclientesingresos.component.css']
+    './clientes_catalogo.component.css']
 })
 
 export class ListaClientesIngresosComponent implements OnInit, OnDestroy {

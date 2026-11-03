@@ -12,7 +12,7 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 	import { ListaPromocionesIngresosComponent } from "./catalogos/promociones_ingresos/promocion_catalogo/promocion_catalogo.component";
 	//ListaProdIngresosComponent
 	//ListaProdIngresosComponent
-	import { ListaClientesIngresosComponent } from "./catalogos/clientes_ingresos/lista/listaclientesingresos.component";
+	import { ListaClientesIngresosComponent } from "./catalogos/clientes_ingresos/clientes_catalogo/clientes_catalogo.component";
 
 	//ventas
   import { VentasMainComponent } from './ventas/ventas-main/ventas-main.component';
