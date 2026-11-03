@@ -465,14 +465,6 @@
                           <div class="col-12 field_header field_header_column">
                             <h6 class="title">{{'phone_catalog' | translate}}</h6>
                             <div class="col-12">
-                              <div class="buscador row" style="margin-bottom: 10px!important">
-                                <div class="content content_light">
-                                  <div class="col-12 row_buscador">
-                                    <input class="datasearch" type="text" [(ngModel)]="searchTelefonos"
-                                      autocomplete="on" placeholder="{{'bus_car' | translate}}">
-                                  </div>
-                                </div>
-                              </div>
                               <div class="col-12 row">
                                 <!--[value]="cont.telefonos | filter:searchTelefonos"-->
                                 <p-table #dt [value]="cont.telefonos" dataKey="idPhone" [paginator]="true"
@@ -572,14 +564,6 @@
         <div class="col-12 field_header">
           <h6 class="title">¿Cuenta con documentaci&oacute;n fiscal?</h6>
           <div class="col-12 row" style="padding: 0;">
-            <div class="buscador row" style="margin-bottom: 10px!important">
-              <div class="content content_light">
-                <div class="col-12 row_buscador">
-                  <input class="datasearch" type="text" [(ngModel)]="searchDocs" autocomplete="on"
-                    placeholder="{{'bus_car' | translate}}">
-                </div>
-              </div>
-            </div>
             <div class="col-12 row">
               <!--[value]="clientRow.docs_adjuntos | filter:searchDocs"-->
               <p-table #dt [value]="clientRow.docs_adjuntos" dataKey="id" [paginator]="true" [rows]="10"
