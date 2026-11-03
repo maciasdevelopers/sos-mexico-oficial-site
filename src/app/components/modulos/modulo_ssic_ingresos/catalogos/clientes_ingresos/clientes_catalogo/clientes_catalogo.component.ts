@@ -85,7 +85,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
   public windowInfoCliente:boolean = false;
   public tokenInfoCliente:string = "";
 
-  detalleClienteArray:any = [];
+
   //contacto
     separateDialCode = false;
     CountryISO = CountryISO.Mexico;
@@ -526,15 +526,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     );
   }
 
-  validaNewNombreClient(valor:any){
-    let pos_cero = this.detalleClienteArray[0];
-    pos_cero["nombre_cliente_edit"] = valor.value;
-    if (valor.value != "" && valor.value.length >= 4 && this.validator.strFilter(valor.value) == true && valor.value != pos_cero.nombre_cliente) {
-      this.validator.correctoInput(valor,"Nombre completo / razón social del cliente");
-    } else {
-      this.validator.errorInput(valor,"Ingresa nombre completo / razón social del cliente");
-    }
-  }
+
 
   validaNewRfcClient(event:any){
     console.log(event.value.length);

@@ -9,6 +9,8 @@ import { Component, Input, OnInit } from '@angular/core';
 export class ClientesInfo implements OnInit{
   public tokenInfoCliente:string = "";
 
+  detalleClienteArray:any = [];
+
   constructor(){}
 
   @Input() set desglose_info_cliente(valor: string){
@@ -99,5 +101,15 @@ export class ClientesInfo implements OnInit{
         console.log(error);
       }
     );
+  }
+
+  validaNewNombreClient(valor:any){
+    let pos_cero = this.detalleClienteArray[0];
+    pos_cero["nombre_cliente_edit"] = valor.value;
+    if (valor.value != "" && valor.value.length >= 4 && this.validator.strFilter(valor.value) == true && valor.value != pos_cero.nombre_cliente) {
+      this.validator.correctoInput(valor,"Nombre completo / razón social del cliente");
+    } else {
+      this.validator.errorInput(valor,"Ingresa nombre completo / razón social del cliente");
+    }
   }
 }
