@@ -278,10 +278,9 @@ export class ClientesInfo implements OnInit{
     );
   }
 
-  validaNewNombreClient(valor:any){
-    let pos_cero = this.detalleClienteArray[0];
-    pos_cero["nombre_cliente_edit"] = valor.value;
-    if (valor.value != "" && valor.value.length >= 4 && this.validator.strFilter(valor.value) == true && valor.value != pos_cero.nombre_cliente) {
+  validaNewNombreClient(valor:any,clientInfo:any){
+    clientInfo.nombre_cliente_edit = valor.value;
+    if (valor.value != "" && valor.value.length >= 4 && this.validator.strFilter(valor.value) == true && valor.value != clientInfo.nombre_cliente) {
       this.validator.correctoInput(valor,"Nombre completo / razón social del cliente");
     } else {
       this.validator.errorInput(valor,"Ingresa nombre completo / razón social del cliente");
