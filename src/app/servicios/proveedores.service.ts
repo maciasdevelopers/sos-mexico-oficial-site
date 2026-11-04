@@ -195,6 +195,7 @@ export class ProveedoresService {
       "regimen_fiscal":regimen_fiscal,
       "cuenta_contable":cuenta_contable
     };
+    console.log(data);
     return this.httpClient.post(this.url+'egresos_catalogos_proveedor_update_generales',data)
     .pipe(catchError(this.handlerError));
   }

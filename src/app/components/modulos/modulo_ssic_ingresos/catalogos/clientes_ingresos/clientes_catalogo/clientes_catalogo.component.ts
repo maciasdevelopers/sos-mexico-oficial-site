@@ -1,31 +1,9 @@
-import { Component,OnInit, Input, ElementRef, Renderer2, ViewChild, OnDestroy, ChangeDetectorRef } from '@angular/core';
-import { InterfPais } from '../../../../../../interfaces/interf-pais';
-import { PaisService } from '../../../../../../servicios/ssic/pais.service';
-import { ServiciosService } from '../../../../../../servicios/ssic/servicios.service';
-import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { InterfUmedida } from '../../../../../../interfaces/interf-umedida';
-import { UniMedServService } from '../../../../../../servicios/uni-med-serv.service';
-import { DescuentosService } from '../../../../../../servicios/ssic/descuentos.service';
-import { DireccionesService } from '../../../../../../servicios/ssic/direcciones.service';
-import { PromocionesService } from '../../../../../../servicios/ssic/promociones.service';
-import { CatSatServService } from '../../../../../../servicios/ssic/cat-sat-serv.service';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
-import { DomSanitizer } from '@angular/platform-browser';
-import { InterfPagoForma } from '../../../../../../interfaces/interf-pago-forma';
-import { FormaPagoService } from '../../../../../../servicios/ssic/forma-pago.service';
+import { Component,OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { ClientesService } from '../../../../../../servicios/ssic/clientes.service';
 import Swal from 'sweetalert2';
-
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
-// To use Html5Qrcode (more info below)
-//<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { TranslateService } from '@ngx-translate/core';
-import { FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
-
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-
-//import { parsePhoneNumber } from 'libphonenumber-js';
-import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal.service';
 import { Subject, takeUntil } from 'rxjs';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 
@@ -55,7 +33,8 @@ import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
     '../../../../../../styles/ubicaciones.css',
     '../../../../../../styles/field_header.css',
     '../../../ingresos.css',
-    './clientes_catalogo.component.css']
+    './clientes_catalogo.component.css'
+  ]
 })
 
 export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
@@ -78,50 +57,12 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
   public view_bool_deleted_catalogos:boolean = false;
   catClientEliminados:any = [];
 
-
-
-
-  @ViewChild('buscaClaveSat') buscaClaveSat: ElementRef = {} as ElementRef;
-
-
-
-
-
-
-
-
-
-  nuevoRegistro = { apellidoPaterno: '', apellidoMaterno: '', nombres: '', area: '', cargo: '' };
-  
-  
-
-  
-
-
-
-
-
-
   private destruir$ = new Subject<void>();
 
   constructor(
-    private renderer: Renderer2,
-    private dirServ:DireccionesService,
-    private _pais:PaisService,
-    private _servicioServ:ServiciosService,
-    private monedasServ: MonedasService,
-    private _medidasServ: UniMedServService,
-    private _descServ: DescuentosService,
-    private _promoServ: PromocionesService,
-    private _catSat: CatSatServService,
-    private _fpago: FormaPagoService,
-    private sanitizer:DomSanitizer,
     private translate:TranslateService,
     private _clientServ: ClientesService,
     private validator: ValidatorServService,
-    private _monedasServ: MonedasService,
-    private _regimen:RegimenFiscalService,
-    private fb: FormBuilder,
     private cd: ChangeDetectorRef
   ) {
   }
@@ -318,8 +259,8 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
   }
 
   scanYesRfcCliente(decodedText:any, decodedResult:any) {
-    let funciones:any = this;
-    console.log(`Scan result: ${decodedText}`, decodedResult);
+    //let funciones:any = this;
+    //console.log(`Scan result: ${decodedText}`, decodedResult);
     this.validateQRcodeCliente = true;
     this.windowInfoCliente = true;
     this.tokenInfoCliente = decodedText;
@@ -327,14 +268,12 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
 
   onScanErrorRfcCliente(errorMessage:any) {console.log(`Code scan error = ${errorMessage}`);}
 
-  functViewClienteData(clientGen:any){
+  functViewClienteData(clienteData:any){
     this.windowInfoCliente = true;
-    this.tokenInfoCliente = clientGen.token_cat_clientes;
+    this.tokenInfoCliente = clienteData.token_cat_clientes;
   }
 
-
-
-  solicitarValidacionCliente(token_cat_clientes:any){
+  solicitarValidacionCliente(clienteData:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_delete"),
@@ -346,7 +285,7 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._clientServ.solicitaValidacionCliente(token_cat_clientes).subscribe(
+        this._clientServ.solicitaValidacionCliente(clienteData.token_cat_clientes).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -378,48 +317,49 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
     });
   }
 
-  savePapeleraCliente(token_cat_clientes:any){
+  moveToPapeleraCliente(clienteData:any) {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_delete"),
-      icon: 'warning',
-      confirmButtonColor: '#388E3C',
+      icon: "warning",
+      confirmButtonColor: "#388E3C",
       confirmButtonText: this.translate.instant("swal_yes_delete"),
       showCancelButton: true,
-      cancelButtonColor: '#D32F2F',
+      cancelButtonColor: "#D32F2F",
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._clientServ.eliminaCliente(token_cat_clientes).subscribe(
-          response => {
+        this._clientServ.eliminaCliente(clienteData.token_cat_clientes).subscribe(
+          (response: any) => {
             let translate_response = this.translate.instant(response.message);
-            if (response.status == 'success') {
-              setTimeout(function(){
-                Swal.fire({
-                  position:'center',
-                  icon: 'success',
-                  title: translate_response,
-                  showConfirmButton:false,
-                  timer: 3000
-                })
-              },1000);
-            }
-            if (response.status == 'error') {
+            if (response.status == "success") {
               Swal.fire({
-                position:'top-end',
-                icon: 'warning',
+                position: "center",
+                icon: "success",
                 title: translate_response,
-                showConfirmButton:false,
+                showConfirmButton: false,
+                timer: 3000
+              });
+              this.listaGeneralClientes();
+              this.listaMXClientes();
+              this.listaEXTClientes();
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position: "top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton: false,
                 timer: 3000
               })
             }
           },
-          error => {
+          (error: any) => {
             console.log(error);
           }
-        )
+        );
       }
-    });
+    })
   }
 
   listaClientesEliminados(){
@@ -533,51 +473,6 @@ export class ListaClientesIngresosComponent implements OnInit, OnDestroy {
 
   viewDocumentoLink(event:any){
     window.open(event, '_blank');
-  }
-
-  matarCliente(token_cat_clientes: any) {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_delete"),
-      icon: "warning",
-      confirmButtonColor: "#388E3C",
-      confirmButtonText: this.translate.instant("swal_yes_delete"),
-      showCancelButton: true,
-      cancelButtonColor: "#D32F2F",
-      cancelButtonText: this.translate.instant("swal_cancel"),
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this._clientServ.eliminaCliente(token_cat_clientes).subscribe(
-          (response: any) => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == "success") {
-              Swal.fire({
-                position: "center",
-                icon: "success",
-                title: translate_response,
-                showConfirmButton: false,
-                timer: 3000
-              });
-              this.listaGeneralClientes();
-              this.listaMXClientes();
-              this.listaEXTClientes();
-            }
-            if (response.status == "error") {
-              Swal.fire({
-                position: "top-end",
-                icon: "warning",
-                title: translate_response,
-                showConfirmButton: false,
-                timer: 3000
-              })
-            }
-          },
-          (error: any) => {
-            console.log(error);
-          }
-        );
-      }
-    })
   }
 
   verClientesEliminados(){

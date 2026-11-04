@@ -100,21 +100,27 @@
                       <td>{{clientGen.tax_id_client}}</td>
                       <td>{{clientGen.cuenta_contable}}</td>
                       <td class="ultimo">
-                        <a class="btn btn_extend"
-                          [ngClass]="clientGen.autorizado == true ? 'text-bg-success rounded-3' : 'bg-blue-300'"
-                          (click)="clientGen.autorizado == false && solicitarValidacionCliente(clientGen.token_cat_clientes);">
-                          <i class="fa-solid"
-                            [ngClass]="clientGen.autorizado == true ? 'fa-check-double' : 'fa-check'"></i>
-                          {{clientGen.autorizado == true ? clientGen.auth_fecha : ['auth_solicita' | translate]}}
-                        </a>
+                        @if (clientGen.autorizado) {
+                          <a class="btn btn_extend text-bg-success rounded-3">
+                            <i class="fa-solid fa-check-double"></i>
+                            {{clientGen.auth_fecha}}
+                          </a>
+                        } @else {
+                          <a class="btn btn_extend bg-blue-300" (click)="solicitarValidacionCliente(clientGen);">
+                            <i class="fa-solid fa-check"></i>{{'auth_solicita' | translate}}
+                          </a>
+                        }
                       </td>
                       <td class="ultimo">
-                        <a class="btn btn_extend text-bg-danger rounded-3" [class.disabled]="clientGen.utilizado"
-                          [attr.disabled]="clientGen.utilizado ? true : null"
-                          [attr.aria-disabled]="clientGen.utilizado ? 'true' : null"
-                          (click)="!clientGen.utilizado && matarCliente(clientGen.token_cat_clientes);"><i
-                            class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                        </a>
+                        @if (clientGen.utilizado) {
+                          <a class="btn btn_extend text-bg-danger rounded-3 disabled" disabled="true" aria-disabled="true">
+                            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                          </a>
+                        } @else {
+                          <a class="btn btn_extend text-bg-danger rounded-3" (click)="moveToPapeleraCliente(clientGen);">
+                            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                          </a>
+                        }
                       </td>
                     </tr>
                   </ng-template>
@@ -195,21 +201,27 @@
                       <td>{{clientMx.rfc_client}}</td>
                       <td>{{clientMx.cuenta_contable}}</td>
                       <td class="ultimo">
-                        <a class="btn btn_extend"
-                          [ngClass]="clientMx.autorizado == true ? 'text-bg-success rounded-3' : 'bg-blue-300'"
-                          (click)="clientMx.autorizado == false && solicitarValidacionCliente(clientMx.token_cat_clientes);">
-                          <i class="fa-solid"
-                            [ngClass]="clientMx.autorizado == true ? 'fa-check-double' : 'fa-check'"></i>
-                          {{clientMx.autorizado == true ? clientMx.auth_fecha : ['auth_solicita' | translate]}}
-                        </a>
+                        @if (clientMx.autorizado) {
+                          <a class="btn btn_extend text-bg-success rounded-3">
+                            <i class="fa-solid fa-check-double"></i>
+                            {{clientMx.auth_fecha}}
+                          </a>
+                        } @else {
+                          <a class="btn btn_extend bg-blue-300" (click)="solicitarValidacionCliente(clientMx);">
+                            <i class="fa-solid fa-check"></i>{{'auth_solicita' | translate}}
+                          </a>
+                        }
                       </td>
                       <td class="ultimo">
-                        <a class="btn btn_extend text-bg-danger rounded-3" [class.disabled]="clientMx.utilizado"
-                          [attr.disabled]="clientMx.utilizado ? true : null"
-                          [attr.aria-disabled]="clientMx.utilizado ? 'true' : null"
-                          (click)="!clientMx.utilizado && matarCliente(clientMx.token_cat_clientes);"><i
-                            class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                        </a>
+                        @if (clientMx.utilizado) {
+                          <a class="btn btn_extend text-bg-danger rounded-3 disabled" disabled="true" aria-disabled="true">
+                            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                          </a>
+                        } @else {
+                          <a class="btn btn_extend text-bg-danger rounded-3" (click)="moveToPapeleraCliente(clientMx);">
+                            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                          </a>
+                        }
                       </td>
                     </tr>
                   </ng-template>
@@ -294,21 +306,27 @@
                       <td>{{clientExt.tax_id_client}}</td>
                       <td>{{clientExt.cuenta_contable}}</td>
                       <td class="ultimo">
-                        <a class="btn btn_extend"
-                          [ngClass]="clientExt.autorizado == true ? 'text-bg-success rounded-3' : 'bg-blue-300'"
-                          (click)="clientExt.autorizado == false && solicitarValidacionCliente(clientExt.token_cat_clientes);">
-                          <i class="fa-solid"
-                            [ngClass]="clientExt.autorizado == true ? 'fa-check-double' : 'fa-check'"></i>
-                          {{clientExt.autorizado == true ? clientExt.auth_fecha : ['auth_solicita' | translate]}}
-                        </a>
+                        @if (clientExt.autorizado) {
+                          <a class="btn btn_extend text-bg-success rounded-3">
+                            <i class="fa-solid fa-check-double"></i>
+                            {{clientExt.auth_fecha}}
+                          </a>
+                        } @else {
+                          <a class="btn btn_extend bg-blue-300" (click)="solicitarValidacionCliente(clientExt);">
+                            <i class="fa-solid fa-check"></i>{{'auth_solicita' | translate}}
+                          </a>
+                        }
                       </td>
                       <td class="ultimo">
-                        <a class="btn btn_extend text-bg-danger rounded-3" [class.disabled]="clientExt.utilizado"
-                          [attr.disabled]="clientExt.utilizado ? true : null"
-                          [attr.aria-disabled]="clientExt.utilizado ? 'true' : null"
-                          (click)="!clientExt.utilizado && matarCliente(clientExt.token_cat_clientes);"><i
-                            class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                        </a>
+                        @if (clientExt.utilizado) {
+                          <a class="btn btn_extend text-bg-danger rounded-3 disabled" disabled="true" aria-disabled="true">
+                            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                          </a>
+                        } @else {
+                          <a class="btn btn_extend text-bg-danger rounded-3" (click)="moveToPapeleraCliente(clientExt);">
+                            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                          </a>
+                        }
                       </td>
                     </tr>
                   </ng-template>
@@ -332,7 +350,7 @@
           
           <p-dialog header="Informaci&oacute;n del cliente" [(visible)]="windowInfoCliente" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
             @if (windowInfoCliente) {
-              <ingresos_cliente_info></ingresos_cliente_info>
+              <ingresos_cliente_info [desglose_info_cliente]="tokenInfoCliente"></ingresos_cliente_info>
             }
           </p-dialog>
                                     

@@ -17,12 +17,36 @@ import { InterfPagoForma } from '../../../../../../interfaces/interf-pago-forma'
 import { InterfUmedida } from '../../../../../../interfaces/interf-umedida';
 import { InterfPais } from '../../../../../../interfaces/interf-pais';
 import numeral from 'numeral';
+//<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 
 @Component({
   selector: 'ingresos_cliente_info',
   standalone: false,
   templateUrl: './clientes-info.html',
-  styleUrl: './clientes-info.css'
+  styleUrls: [
+    '../../../../../../styles/input_group.css',
+    '../../../../../../styles/buttons.css',
+    '../../../../../../styles/modals.css',
+    '../../../../../../styles/proveedores.css',
+    '../../../../../../styles/collapsible.css',
+    '../../../../../../styles/row.css',
+    '../../../../../../styles/cards.css',
+    '../../../../../../styles/encabezados.css',
+    '../../../../../../styles/div_busqueda.css',
+    '../../../../../../styles/radioButtons.css',
+    '../../../../../../styles/paginador.css',
+    '../../../../../../styles/tabs.css',
+    '../../../../../../styles/loading.css',
+    '../../../../../../styles/listas_ps.css',
+    '../../../../../../styles/landing.css',
+    '../../../../../../styles/colores.css',
+    '../../../../../../styles/navegador.css',
+    '../../../../../../styles/switches.css',
+    '../../../../../../styles/ubicaciones.css',
+    '../../../../../../styles/field_header.css',
+    '../../../ingresos.css',
+    './clientes-info.css'
+  ]
 })
 export class ClientesInfo implements OnInit{
   AllRegFisArray:any = [];
@@ -44,6 +68,7 @@ export class ClientesInfo implements OnInit{
   detalleClienteArray:any = [];
 
   //contacto
+  nuevoRegistro = { apellidoPaterno: '', apellidoMaterno: '', nombres: '', area: '', cargo: '' };
   public personal_contacto_paterno:string = "";
   public personal_contacto_materno:string = "";
   public personal_contacto_nombres:string = "";
@@ -67,7 +92,7 @@ export class ClientesInfo implements OnInit{
   separateDialCode = false;
   CountryISO = CountryISO.Mexico;
   preferredCountries: CountryISO[] = [CountryISO.Mexico, CountryISO.UnitedStates];
-  formPhone: FormGroup;
+  formInsideData: FormGroup;
   existingPhoneNumber: string = '+1234567890';
 
   //creditos
@@ -106,8 +131,9 @@ export class ClientesInfo implements OnInit{
     private fb: FormBuilder,
     private cd: ChangeDetectorRef
   ) {
-    this.formPhone = this.fb.group({
-      phone: ['', [Validators.required]]
+    this.formInsideData = this.fb.group({
+      phone: ['', [Validators.required]],
+      regimen_fiscal: null,
     });
   }
 
@@ -171,69 +197,78 @@ export class ClientesInfo implements OnInit{
         if (response.status == 'success') {
           console.log(response.datosCliente);
           this.detalleClienteArray = response.datosCliente;
-          this.imagenPerfilPdfFiscal = this.sanitizer.bypassSecurityTrustHtml(this.detalleClienteArray[0]['const_sit_fiscal']);
-          this.imagenPerfilPdfEstCuenta = this.sanitizer.bypassSecurityTrustHtml(this.detalleClienteArray[0]['forma_cobro_preferencial'][0]['doc_estado_cuenta']);
 
-          console.log(this.detalleClienteArray[0]['nombre_cliente_edit'].length);
-          for (let a = 0; a < this.detalleClienteArray[0]["contacto_registrado"].length; a++) {
-            const cont = this.detalleClienteArray[0]["contacto_registrado"][a];
-            for (let b = 0; b < cont.telefonos.length; b++) {
-              const tel = cont.telefonos[b];
-              console.log(tel["telefono"]);
-              tel["phoneForm"] = this.fb.group({phone: [formattedPhone, [Validators.required]]});
-              tel["phoneForm"].get('phone')?.setValue(tel["telefono"]);
-            }
-          }
+          this.detalleClienteArray.forEach((cli:any) => {
+            //this.imagenPerfilPdfFiscal = this.sanitizer.bypassSecurityTrustHtml(cli.const_sit_fiscal);
+            //this.imagenPerfilPdfEstCuenta = this.sanitizer.bypassSecurityTrustHtml(cli.forma_cobro_preferencial[0]['doc_estado_cuenta']);
 
-          this.detalleClienteArray[0]["tiene_contacto_registrado"] == true ? $("#decideinfocontacto").removeClass("noneView") : $("#decideinfocontacto").addClass("noneView");
-          this.detalleClienteArray[0]["tieneCreditoAsignado"] == true ? $("#decidecredito").removeClass("noneView") : $("#decidecredito").addClass("noneView");
-          this.detalleClienteArray[0]["forma_cobro_pref_tiene"] == true ? $("#decideformacobroDetail").removeClass("noneView") : $("#decideformacobroDetail").addClass("noneView");
+           this.formInsideData.patchValue({
+              regimen_fiscal: cli.regimen_fiscal_token// prv.regimen_fiscal_descripcion
+            });
+            
+            console.log(cli.nombre_cliente_edit.length);
+            cli.contacto_registrado.forEach((cont:any) => {
+              cont.telefonos.forEach((tels:any) => {
+                console.log(tels.telefono);
+                tels.phoneForm = this.fb.group({phone: [formattedPhone, [Validators.required]]});
+                tels.phoneForm.get('phone')?.setValue(tels.telefono);
+              });
+              for (let b = 0; b < cont.telefonos.length; b++) {
+                const tel = cont.telefonos[b];
+              }
+            });
+  
+            cli.tiene_contacto_registrado ? $("#decideinfocontacto").removeClass("noneView") : $("#decideinfocontacto").addClass("noneView");
+            cli.tieneCreditoAsignado ? $("#decidecredito").removeClass("noneView") : $("#decidecredito").addClass("noneView");
+            cli.forma_cobro_pref_tiene ? $("#decideformacobroDetail").removeClass("noneView") : $("#decideformacobroDetail").addClass("noneView");
+  
+            cli.ubicaciones.forEach((ubica:any) => {
+              if (ubica.adicional == "api") {
+                this.dipomex_cod_postal_colonias.length = 0;
+                this.dipomex_cod_postal_estado = "";
+                this.dipomex_cod_postal_municipio = "";
+                this.dipomex_cod_postal_cp = "";
+                this.dipomex_cod_postal_colonia_vinculada = "";
+                this.dipomexGetCodPostal(ubica.c_postal_edit,ubica.colonia_edit);
+              }
+            });
+          });
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
+  }
 
-          for (let a = 0; a < this.detalleClienteArray[0]["ubicaciones"].length; a++) {
-            const ubica = this.detalleClienteArray[0]["ubicaciones"][a];
-            if (ubica["adicional"] == "api") {
-              this.dipomex_cod_postal_colonias.length = 0;
-              this.dipomex_cod_postal_estado = "";
-              this.dipomex_cod_postal_municipio = "";
-              this.dipomex_cod_postal_cp = "";
+  dipomexGetCodPostal(c_postal_edit:any,colonia_edit:any){
+    this.dirServ.postCodPostalDipomex(c_postal_edit).subscribe(
+      response => {
+        if (response.status == "success") {
+          console.log(response.cod_postal);
+          response.cod_postal.forEach((postalCode:any) => {
+            this.dipomex_cod_postal_estado = postalCode.estado+" ("+postalCode.estado_abreviatura+")";
+            this.dipomex_cod_postal_municipio = postalCode.municipio != '---' ? postalCode.municipio : this.translate.instant("unk_nown");
+            this.dipomex_cod_postal_cp = postalCode.codigo_postal;
+  
+            this.dipomex_cod_postal_colonia_vinculada = postalCode.colonias.find((col:any) => col === colonia_edit);
+  
+            this.dipomex_cod_postal_colonias = postalCode.colonias;
+            if (postalCode.colonias.length == 1) {
+              this.dipomex_cod_postal_colonia_vinculada = postalCode.colonias[0];
+              this.validateDipoMexUbica = true;
+            } else {
               this.dipomex_cod_postal_colonia_vinculada = "";
-              this.dirServ.postCodPostalDipomex(ubica["c_postal_edit"]).subscribe(
-                response => {
-                  if (response.status == "success") {
-                    console.log(response.cod_postal);
-                    this.dipomex_cod_postal_estado = response.cod_postal["estado"]+" ("+response.cod_postal["estado_abreviatura"]+")";
-                    this.dipomex_cod_postal_municipio = response.cod_postal["municipio"] != '---' ? response.cod_postal["municipio"] : this.translate.instant("unk_nown");
-                    this.dipomex_cod_postal_cp = response.cod_postal["codigo_postal"];
-  
-                    for (let b = 0; b < response.cod_postal["colonias"].length; b++) {
-                      const col = response.cod_postal["colonias"][b];
-                      if (col == ubica["colonia_edit"]) {
-                        this.dipomex_cod_postal_colonia_vinculada = col;
-                      }
-                    }
-  
-                    this.dipomex_cod_postal_colonias = response.cod_postal["colonias"];
-                    if (response.cod_postal["colonias"].length == 1) {
-                      this.dipomex_cod_postal_colonia_vinculada = response.cod_postal["colonias"][0];
-                      this.validateDipoMexUbica = true;
-                    } else {
-                      this.validateDipoMexUbica = false;
-                    }
-                  } else {
-                    this.validateDipoMexUbica = false;
-                    Swal.fire({position:"top-end",icon: "warning",title: this.translate.instant(response.message),showConfirmButton:false,timer: 3000})
-                    if (response.message == "postal_empty") {
-                      this.dipomex_cod_postal_estado = this.translate.instant("unk_nown");
-                      this.dipomex_cod_postal_municipio = this.translate.instant("unk_nown");
-                      this.dipomex_cod_postal_cp = this.translate.instant("unk_nown");
-                    }
-                  }
-                },
-                error => {
-                  //console.log(error);
-                }
-              );
+              this.validateDipoMexUbica = false;
             }
+          });
+        } else {
+          this.validateDipoMexUbica = false;
+          Swal.fire({position:"top-end",icon: "warning",title: this.translate.instant(response.message),showConfirmButton:false,timer: 3000})
+          if (response.message == "postal_empty") {
+            this.dipomex_cod_postal_estado = this.translate.instant("unk_nown");
+            this.dipomex_cod_postal_municipio = this.translate.instant("unk_nown");
+            this.dipomex_cod_postal_cp = this.translate.instant("unk_nown");
           }
         }
       },
@@ -305,23 +340,13 @@ export class ClientesInfo implements OnInit{
     }
   }
 
-  changeRegimenFiscal(event:any){
-    let pos_cero = this.detalleClienteArray[0];
-    if (event.value != "") {
-      for (let i = 0; i < this.AllRegFisArray.length; i++) {
-        const row = this.AllRegFisArray[i];
-        if (row["token_regimen_fiscal"] == event.value) {
-          pos_cero["regimen_fiscal_token_edit"] = row["token_regimen_fiscal"];
-          if (pos_cero["regimen_fiscal_token_edit"] != pos_cero["regimen_fiscal_token"]) {
-            this.validator.correctoSelectBrowser(event);
-          } else {
-            this.validator.errorSelectBrowser(event);            
-          }
-        }
-      }
-    } else {
-      this.validator.errorSelectBrowser(event);
-    }
+  changeRegimenFiscal(token_regimen_fiscal:any,clientInfo:any){
+    var selRegimenFiscal = document.getElementById("selRegimenFiscal");
+    const regfis = this.AllRegFisArray.find((row:any) => row.token_regimen_fiscal === token_regimen_fiscal);
+    clientInfo.regimen_fiscal_token_edit = regfis.token_regimen_fiscal;
+
+    const validacion = token_regimen_fiscal != "" && this.validator.filtroAlfaNumerico(regfis?.regimen) && typeof regfis !== 'undefined' && clientInfo.regimen_fiscal_token_edit != clientInfo.regimen_fiscal_token;
+    validacion ? this.validator.correctoSelectBrowser(selRegimenFiscal) : this.validator.errorSelectBrowser(selRegimenFiscal);
   }
 
   validaGeneralesCliente(){
@@ -486,15 +511,15 @@ export class ClientesInfo implements OnInit{
   }
 
   probarNewTextPhone(){
-    if (this.formPhone.valid) {
-      const phoneNumber = this.formPhone.get('phone')?.value;
+    if (this.formInsideData.valid) {
+      const phoneNumber = this.formInsideData.get('phone')?.value;
       console.log('Número de teléfono registrado:',phoneNumber);
     }
   }
 
   contNewTelefonoNumero(event:any){
-    if (event.value != "" && event.value.length >= 5 && this.validator.filtroPhone(event.value) == true && this.formPhone.valid) {
-      const phoneNumber = this.formPhone.get('phone')?.value;
+    if (event.value != "" && event.value.length >= 5 && this.validator.filtroPhone(event.value) == true && this.formInsideData.valid) {
+      const phoneNumber = this.formInsideData.get('phone')?.value;
       this.validator.correctoInputRow(event);
       this.personal_contacto_phone_numero = phoneNumber;
       console.log(this.personal_contacto_phone_numero);
@@ -798,15 +823,15 @@ export class ClientesInfo implements OnInit{
   }
 
   probarTextNewPhone(){
-    if (this.formPhone.valid) {
-      const phoneNumber = this.formPhone.get('phone')?.value;
+    if (this.formInsideData.valid) {
+      const phoneNumber = this.formInsideData.get('phone')?.value;
       console.log('Número de teléfono registrado:',phoneNumber);
     }
   }
 
   telefonoKeyupNewNumeroCont_reg(event:any){
-    if (event.value != "" && event.value.length >= 5 && this.validator.filtroPhone(event.value) == true && this.formPhone.valid) {
-      const phoneNumber = this.formPhone.get('phone')?.value;
+    if (event.value != "" && event.value.length >= 5 && this.validator.filtroPhone(event.value) == true && this.formInsideData.valid) {
+      const phoneNumber = this.formInsideData.get('phone')?.value;
       this.validator.correctoInputRow(event);
       this.txtPhonePersonalAll = phoneNumber;
       console.log(this.txtPhonePersonalAll);
