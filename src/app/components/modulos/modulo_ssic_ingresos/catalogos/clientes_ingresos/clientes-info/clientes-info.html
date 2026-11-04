@@ -18,7 +18,7 @@
           <div class="col-12 col-sm-12 col-md-11 col-lg-11 col-xl-11 col-xxl-11 row" style="padding: 0;" *ngIf="clientInfo.clasificacion == 'nacional'">
             <div class="input-group rfcMayus col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="padding-left: 0;">
               <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del cliente</label>
-              <input id="verifNameClientee_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" [attr.value]="clientInfo.nombre_cliente" (keyup)="validaNewNombreClient($event.target);">
+              <input id="verifNameClientee_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" [attr.value]="clientInfo.nombre_cliente" (keyup)="validaNewNombreClient($event.target, clientInfo);">
             </div>
             <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="padding-left: 0;">
               <div class="input-group rfcMayus">
