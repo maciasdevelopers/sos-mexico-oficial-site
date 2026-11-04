@@ -27,7 +27,7 @@
                   [attr.value]="clientInfo.rfc_client"
                   [attr.data-length]="clientInfo.subClasificacionSimple == 'PF' ? 13 : 12"
                   [attr.maxlength]="clientInfo.subClasificacionSimple == 'PF' ? 13 : 12"
-                  placeholder="Ej. ABC000000XXX" (keyup)="validaNewRfcClient($event.target);">
+                  placeholder="Ej. ABC000000XXX" (keyup)="validaNewRfcClient($event.target, clientInfo);">
               </div>
             </div>
           </div>
@@ -44,26 +44,26 @@
                   [attr.value]="clientInfo.rfc_client"
                   [attr.data-length]="clientInfo.subClasificacionSimple == 'PF' ? 13 : 12"
                   [attr.maxlength]="clientInfo.subClasificacionSimple == 'PF' ? 13 : 12"
-                  placeholder="Ej. ABC000000XXX" (keyup)="validaNewRfcClient($event.target);">
+                  placeholder="Ej. ABC000000XXX" (keyup)="validaNewRfcClient($event.target, clientInfo);">
               </div>
             </div>
             <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus">
               <label for="first_name" class="activeInput">Escriba Tax ID del cliente</label>
               <input id="verif_idTaxClient" class="verif_rfc validate" name="verif_rfcClientMx"
                 type="text" minlength="9" maxlength="40" autocomplete="off"
-                (keyup)="validaNewTaxIdClient($event.target);">
+                (keyup)="validaNewTaxIdClient($event.target, clientInfo);">
             </div>
           </div>
   
           <div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
             <label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">Nombre comercial{{clientInfo.nombre_comercial == "---" ? " Este cliente no cuenta con nombre comercial" : " "+clientInfo.nombre_comercial}}</label>
             <input class="validate" name="txtNomComercialPF" type="text" [attr.value]="clientInfo.nombre_comercial != '---' ? clientInfo.nombre_comercial : ''" 
-              (keyup)="keyupComercialName($event.target);" id="txtnomCom_regPF">
+              (keyup)="keyupComercialName($event.target, clientInfo);" id="txtnomCom_regPF">
           </div>
           <div class="input-group input-field-website col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
             <label for="txtsitWeb_reg" class="activeInput" id="lblSitioWeb">Sitio web{{clientInfo.sitio_web == "---" ? " Este cliente no tiene un sitio web" : " "+clientInfo.sitio_web}}</label>
             <input class="validate" name="txtSitioWebPF" type="text" [attr.value]="clientInfo.sitio_web != '---' ? clientInfo.sitio_web : ''"
-              (change)="changeSitioWeb($event.target);" id="txtsitWebPF_reg">
+              (change)="changeSitioWeb($event.target, clientInfo);" id="txtsitWebPF_reg">
           </div>
           <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
             <label for="selRegimenFiscal" class="active activeInput obligatorios">R&eacute;gimen fiscal{{" "+clientInfo.regimen_fiscal_descripcion+" "}}<span class="obligatorio">* Obligatorio</span></label>
@@ -122,9 +122,9 @@
             <div class="input-group col-12 col-sm-12 col-md-8 col-lg-8 col-xl-9 col-xxl-9"></div>
             <div class="input-group col-12 col-sm-12 col-md-4 col-lg-4 col-xl-3 col-xxl-3" style="display: flex;margin-top: 3px;margin-bottom: 3px;justify-content: end;">
               <a class="btn btn_extend text-bg-success rounded-3"
-                [ngClass]="validaGeneralesCliente() ? 'disabled' : ''"
-                [attr.disabled]="validaGeneralesCliente() ? true : null"
-                [attr.aria-disabled]="validaGeneralesCliente() ? true : null" (click)="!validaGeneralesCliente() && guardaNew_DataCliente(clientInfo.token_cliente,clientInfo.tipoClient,clientInfo.subClasificacionSimple,clientInfo.rfc_client_edit,clientInfo.tax_id_client,clientInfo.nombre_cliente_edit,
+                [ngClass]="validaGeneralesCliente(clientInfo) ? 'disabled' : ''"
+                [attr.disabled]="validaGeneralesCliente(clientInfo) ? true : null"
+                [attr.aria-disabled]="validaGeneralesCliente(clientInfo) ? true : null" (click)="!validaGeneralesCliente(clientInfo) && guardaNew_DataCliente(clientInfo.token_cliente,clientInfo.tipoClient,clientInfo.subClasificacionSimple,clientInfo.rfc_client_edit,clientInfo.tax_id_client,clientInfo.nombre_cliente_edit,
                   clientInfo.nombre_comercial_edit,clientInfo.sitio_web_edit,clientInfo.regimen_fiscal_token_edit);">
                 <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}</a>
             </div>
