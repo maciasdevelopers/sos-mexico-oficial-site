@@ -309,7 +309,7 @@ export class ClientesInfo implements OnInit{
 
   validaNewTaxIdClient(event:any,clientInfo:any){
     clientInfo.tax_id_client_edit = event.value;
-    if (event.value != "" && event.value.length >= 9 && event.value.length <= 40 && this.validator.strFilEmp(event.value) == true && event.value != clientInfo.tax_id_client) {
+    if (event.value != "" && event.value.length >= 9 && event.value.length <= 40 && this.validator.strFilEmp(event.value) && event.value != clientInfo.tax_id_client) {
       this.validator.correctoInput(event,"Escriba Tax ID del cliente");
     } else {
       this.validator.errorInput(event,"Tax ID del cliente no es correcto");

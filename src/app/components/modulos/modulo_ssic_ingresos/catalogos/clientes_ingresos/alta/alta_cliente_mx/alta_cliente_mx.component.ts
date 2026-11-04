@@ -678,19 +678,25 @@ export class AltaClienteMxComponent implements OnInit {
 
   probarTextPhone() {
     if (this.phoneForm.valid) {
-      const phoneNumber = this.phoneForm.get('telefono')?.value;
-      const dialCode = phoneNumber?.number;
-      console.log('Número de teléfono registrado:', phoneNumber + " " + dialCode);
-      // Aquí puedes manejar el número de teléfono según tus necesidades
+      console.log(this.phoneForm);
+      //const phone = this.phoneForm.get('telefono')?.value;
+      console.log(this.phoneForm.value.telefono);
+      const phone = this.phoneForm.value.telefono;
+      if (phone) {
+        console.log('Número internacional:', phone.internationalNumber);
+        console.log('Número nacional:', phone.nationalNumber);
+        console.log('Código de país:', phone.countryCode);
+        console.log('Dial code:', phone.dialCode);
+      }
     }
   }
 
   telefonoKeyupNumeroCont_reg(event: any) {
-    const phoneNumber = this.phoneForm.get('phone')?.value;
-    console.log(event.value);
-    const validacion = event.value != "" && event.value.length >= 5 && this.validator.filtroPhone(event.value) && this.phoneForm.valid;
-    this.txtPhonePersonalAll = validacion ? phoneNumber : '';
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    var telefonoCliente = document.getElementById("txtTelefonoCont_regCliente");
+    const phone = this.phoneForm.value.phone;
+    const validacion = this.phoneForm.valid && phone.length >= 5 && this.validator.filtroPhone(phone);
+    this.txtPhonePersonalAll = validacion ? phone : '';
+    validacion ? this.validator.correctoTelefonos(telefonoCliente) : this.validator.errorTelefonos(telefonoCliente);
     this.validaFormContacto();
   }
 
@@ -784,7 +790,7 @@ export class AltaClienteMxComponent implements OnInit {
     var btnModalPersMailMain = document.getElementById("btnModalPersMailMain");
     var btnModalPersTelMain = document.getElementById("btnModalPersTelMain");
     this.contPersMailList.length > 0 ? this.validator.contactoCorrectoBtn(btnModalPersMailMain) : this.validator.contactoErrorBtn(btnModalPersMailMain);
-    this.contPersTelefonoList.length ? this.validator.contactoCorrectoBtn(btnModalPersTelMain) : this.validator.contactoErrorBtn(btnModalPersTelMain);
+    this.contPersTelefonoList.length > 0 ? this.validator.contactoCorrectoBtn(btnModalPersTelMain) : this.validator.contactoErrorBtn(btnModalPersTelMain);
   }
 
   clickfunctionaddInfoContacto() {

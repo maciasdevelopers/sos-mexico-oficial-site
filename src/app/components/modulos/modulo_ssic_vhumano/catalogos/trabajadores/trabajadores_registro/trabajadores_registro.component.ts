@@ -456,7 +456,7 @@ export class VHTrabajadoresRegistroComponent implements OnInit {
   keyupTrabContTelefonoNumero(event:any){
     var trabContTelefono = document.getElementById("trabContTelefono");
     const phone = this.phoneForm.value.telefono;
-    const validacion =  this.phoneForm.valid && phone.length >= 5 && this.validator.filtroPhone(phone);
+    const validacion = this.phoneForm.valid && phone.length >= 5 && this.validator.filtroPhone(phone);
     this.modeloTrab.contacto_telefono_numero = validacion ? phone : '';
     validacion ? this.validator.correctoTelefonos(trabContTelefono) : this.validator.errorTelefonos(trabContTelefono);
   }

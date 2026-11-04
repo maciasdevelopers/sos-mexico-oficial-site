@@ -13,7 +13,7 @@
 </p-confirmpopup>
 
 <div class="form data-reg row">
-  @if (!validateFoundClient) {
+  @if (validateFoundClient) {
     <div class="col-12 seccion_form">
       <h6 class="header_text">Cliente nacional</h6>
       <ul class="list-group list_opciones">
@@ -228,8 +228,8 @@
                 </div>
 
                 <div class="flex gap-2 mt-3" style="display: flex; gap: 10px; align-items: center;justify-content: end;">
-                  <a pButton type="button" label="Gestionar Correos ({{contPersMailList.length}})" icon="pi pi-envelope" class="btn btn_extend p-button-outlined p-button-info" (click)="verModalContEmail();"></a>
-                  <a pButton type="button" label="Gestionar Teléfonos ({{contPersTelefonoList.length}})" icon="pi pi-phone" class="btn btn_extend p-button-outlined p-button-info" (click)="verModalContTelefono();"></a>
+                  <a id="btnModalPersMailMain" pButton type="button" label="Gestionar Correos ({{contPersMailList.length}})" icon="pi pi-envelope" class="btn btn_extend p-button-outlined p-button-info" (click)="verModalContEmail();"></a>
+                  <a id="btnModalPersTelMain" pButton type="button" label="Gestionar Teléfonos ({{contPersTelefonoList.length}})" icon="pi pi-phone" class="btn btn_extend p-button-outlined p-button-info" (click)="verModalContTelefono();"></a>
                   <a pButton type="button" id="addInfoContactoP" label="Agregar Contacto a la Lista" icon="pi pi-plus" class="btn btn_extend text-bg-success rounded-3 p-button-success" [attr.disabled]="!enableBtnContacto" (click)="enableBtnContacto && clickfunctionaddInfoContacto();"></a>
                 </div>
               </p-card>
@@ -273,7 +273,7 @@
                         [disabled]="contClient.telefonos.length == 0" (onClick)="contClient.telefonos.length > 0 && togglePhone($event)"></p-button>
                     </td>
                     <td class="ultimo">
-                      <a pButton type="button" icon="pi pi-trash" label="Eliminar" class="p-button-danger p-button-sm" (click)="clickfunctiondeleteRegCont(contClient.num_lista)"></a>
+                      <a pButton type="button" icon="pi pi-trash" label="Eliminar" class="btn btn_extend text-bg-danger rounded-3" (click)="clickfunctiondeleteRegCont(contClient.num_lista)"></a>
                     </td>
                   </tr>
                 </ng-template>
@@ -722,7 +722,16 @@
             </div>
             <div class="col-4 input-group">
               <label class="activeInput">Tel&eacute;fono</label>
-              <ngx-material-intl-tel-input id="txtTelefonoCont_regCliente" [fieldControl]="phoneForm.get('phone')" [preferredCountries]="preferredCountries" name="phone" (input)="probarTextPhone();telefonoKeyupNumeroCont_reg($event.target);"></ngx-material-intl-tel-input>
+              <ngx-material-intl-tel-input 
+                id="txtTelefonoCont_regCliente" 
+                [fieldControl]="phoneForm.get('phone')" 
+                [preferredCountries]="preferredCountries" 
+                [enablePlaceholder]="true" 
+                maxLength="15" 
+                name="phone" 
+                (input)="probarTextPhone();telefonoKeyupNumeroCont_reg($event);"
+              >
+              </ngx-material-intl-tel-input>
             </div>
             <div class="col-4 input-group">
               <label class="activeInput">Extensi&oacute;n</label>

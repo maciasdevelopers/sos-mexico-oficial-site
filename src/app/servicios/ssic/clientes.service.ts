@@ -278,7 +278,7 @@ export class ClientesService {
       "regimen_fiscal":clientInfo.regimen_fiscal_token_edit
     };
     console.log(data);
-    return this._httpClient.post(this.url+'ingresos_catalogos_verify_exist_cliente_two',data).pipe(
+    return this._httpClient.post(this.url+'ingresos_catalogos_cliente_update_generales',data).pipe(
       catchError(this.handlerError)
     );
   }
