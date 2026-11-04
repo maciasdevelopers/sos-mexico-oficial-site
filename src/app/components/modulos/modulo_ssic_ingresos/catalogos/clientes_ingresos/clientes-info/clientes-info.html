@@ -118,15 +118,12 @@
             </select>-->
           </div>
   
-          <div class="col-12 row">
-            <div class="input-group col-12 col-sm-12 col-md-8 col-lg-8 col-xl-9 col-xxl-9"></div>
-            <div class="input-group col-12 col-sm-12 col-md-4 col-lg-4 col-xl-3 col-xxl-3" style="display: flex;margin-top: 3px;margin-bottom: 3px;justify-content: end;">
-              <a class="btn btn_extend text-bg-success rounded-3"
-                [ngClass]="validaGeneralesCliente(clientInfo) ? 'disabled' : ''"
-                [attr.disabled]="validaGeneralesCliente(clientInfo) ? true : null"
-                [attr.aria-disabled]="validaGeneralesCliente(clientInfo) ? true : null" (click)="!validaGeneralesCliente(clientInfo) && guardaNew_DataCliente(clientInfo);">
-                <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}</a>
-            </div>
+          <div class="col-12 row" style="display: flex;margin-top: 3px;margin-bottom: 3px;justify-content: end;">
+            <a class="btn btn_extend text-bg-success rounded-3"
+              [ngClass]="validaGeneralesCliente(clientInfo) ? 'disabled' : ''"
+              [attr.disabled]="validaGeneralesCliente(clientInfo) ? true : null"
+              [attr.aria-disabled]="validaGeneralesCliente(clientInfo) ? true : null" (click)="!validaGeneralesCliente(clientInfo) && guardaNew_DataCliente(clientInfo);">
+              <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}</a>
           </div>
   
         </div>
