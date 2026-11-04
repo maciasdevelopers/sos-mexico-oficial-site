@@ -265,13 +265,20 @@ export class ClientesService {
     );
   }
 
-  updateGeneralesCliente(token_cliente:any,radioClient:any,subtipoClient:any,client_rfc:any,id_tax:any,nombre:any,nombre_comercial:any,sitio_web:any,regimen_fiscal:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cliente":token_cliente,"radioClient":radioClient,
-      "subtipoClient":subtipoClient,"client_rfc":client_rfc,"id_tax":id_tax,"nombre":nombre,"nombre_comercial":nombre_comercial,"sitio_web":sitio_web,"regimen_fiscal":regimen_fiscal});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'ingresos_catalogos_verify_exist_cliente_two',parametros, {headers: headers}).pipe(
+  updateGeneralesCliente(clientInfo:any):Observable<any>{
+    let data = {
+      "token_cliente":clientInfo.token_cliente,
+      "radioClient":clientInfo.tipoClient,
+      "subtipoClient":clientInfo.subClasificacionSimple,
+      "client_rfc":clientInfo.rfc_client_edit,
+      "id_tax":clientInfo.tax_id_client,
+      "nombre":clientInfo.nombre_cliente_edit,
+      "nombre_comercial":clientInfo.nombre_comercial_edit,
+      "sitio_web":clientInfo.sitio_web_edit,
+      "regimen_fiscal":clientInfo.regimen_fiscal_token_edit
+    };
+    console.log(data);
+    return this._httpClient.post(this.url+'ingresos_catalogos_verify_exist_cliente_two',data).pipe(
       catchError(this.handlerError)
     );
   }

@@ -124,8 +124,7 @@
               <a class="btn btn_extend text-bg-success rounded-3"
                 [ngClass]="validaGeneralesCliente(clientInfo) ? 'disabled' : ''"
                 [attr.disabled]="validaGeneralesCliente(clientInfo) ? true : null"
-                [attr.aria-disabled]="validaGeneralesCliente(clientInfo) ? true : null" (click)="!validaGeneralesCliente(clientInfo) && guardaNew_DataCliente(clientInfo.token_cliente,clientInfo.tipoClient,clientInfo.subClasificacionSimple,clientInfo.rfc_client_edit,clientInfo.tax_id_client,clientInfo.nombre_cliente_edit,
-                  clientInfo.nombre_comercial_edit,clientInfo.sitio_web_edit,clientInfo.regimen_fiscal_token_edit);">
+                [attr.aria-disabled]="validaGeneralesCliente(clientInfo) ? true : null" (click)="!validaGeneralesCliente(clientInfo) && guardaNew_DataCliente(clientInfo);">
                 <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}</a>
             </div>
           </div>

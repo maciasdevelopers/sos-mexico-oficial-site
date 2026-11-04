@@ -367,7 +367,7 @@ export class ClientesInfo implements OnInit{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._clientServ.updateGeneralesCliente(token_cliente,clasificacion,subClasificacion,rfc_client,tax_id_client,nombre_cliente_edit,nombre_comercial_edit,sitio_web_edit,regimen_fiscal_token_edit).subscribe(
+        this._clientServ.updateGeneralesCliente(clientInfo).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
