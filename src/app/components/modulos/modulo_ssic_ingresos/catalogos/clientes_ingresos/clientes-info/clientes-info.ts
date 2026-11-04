@@ -287,20 +287,18 @@ export class ClientesInfo implements OnInit{
     }
   }
 
-  validaNewRfcClient(event:any){
-    console.log(event.value.length);
-    let pos_cero = this.detalleClienteArray[0];
-    if (pos_cero["subClasificacionSimple"] == "PF") {
-      pos_cero["rfc_client_edit"] = event.value;
-      if (event.value != "" && this.validator.filtroRFCGeneral(event.value) == true && event.value.length == 13 && event.value != pos_cero["rfc_client"]) {
+  validaNewRfcClient(event:any,clientInfo:any){
+    if (clientInfo.subClasificacionSimple == "PF") {
+      clientInfo.rfc_client_edit = event.value;
+      if (event.value != "" && this.validator.filtroRFCGeneral(event.value) == true && event.value.length == 13 && event.value != clientInfo.rfc_client) {
         this.validator.correctoInput(event,"Escriba su rfc con Homoclave");
       } else {
         this.validator.errorInput(event,"Rfc incorrecto (13 caracteres Ej. ABCD000000XXX)");
       }
     }
-    if (pos_cero["subClasificacionSimple"] == "PM") {
-      pos_cero["rfc_client_edit"] = event.value;
-      if (event.value != "" && this.validator.filtroRFCGeneral(event.value) == true && event.value.length == 12 && event.value != pos_cero["rfc_client"]) {
+    if (clientInfo.subClasificacionSimple == "PM") {
+      clientInfo.rfc_client_edit = event.value;
+      if (event.value != "" && this.validator.filtroRFCGeneral(event.value) == true && event.value.length == 12 && event.value != clientInfo.rfc_client) {
         this.validator.correctoInput(event,"Escriba su rfc con Homoclave");
       }
       else{
@@ -309,30 +307,27 @@ export class ClientesInfo implements OnInit{
     }
   }
 
-  validaNewTaxIdClient(event:any){
-    let pos_cero = this.detalleClienteArray[0];
-    pos_cero["tax_id_client_edit"] = event.value;
-    if (event.value != "" && event.value.length >= 9 && event.value.length <= 40 && this.validator.strFilEmp(event.value) == true && event.value != pos_cero["tax_id_client"]) {
+  validaNewTaxIdClient(event:any,clientInfo:any){
+    clientInfo.tax_id_client_edit = event.value;
+    if (event.value != "" && event.value.length >= 9 && event.value.length <= 40 && this.validator.strFilEmp(event.value) == true && event.value != clientInfo.tax_id_client) {
       this.validator.correctoInput(event,"Escriba Tax ID del cliente");
     } else {
       this.validator.errorInput(event,"Tax ID del cliente no es correcto");
     }
   }
 
-  keyupComercialName(event:any){
-    let pos_cero = this.detalleClienteArray[0];
-    pos_cero["nombre_comercial_edit"] = event.value;
-    if (event.value != "" && this.validator.strFilEmp(event.value) == true && event.value != pos_cero["nombre_comercial"]) {
+  keyupComercialName(event:any,clientInfo:any){
+    clientInfo.nombre_comercial_edit = event.value;
+    if (event.value != "" && this.validator.strFilEmp(event.value) && event.value != clientInfo.nombre_comercial) {
       this.validator.correctoInputRow(event);
     } else {
       this.validator.errorInputRow(event);
     }
   }
 
-  changeSitioWeb(event:any){
-    let pos_cero = this.detalleClienteArray[0];
-    pos_cero["sitio_web_edit"] = event.value;
-    if (event.value != "" && this.validator.filtroUrl("https://"+event.value) == true && event.value != pos_cero["sitio_web"]) {
+  changeSitioWeb(event:any,clientInfo:any){
+    clientInfo.sitio_web_edit = event.value;
+    if (event.value != "" && this.validator.filtroUrl("https://"+event.value) && event.value != clientInfo.sitio_web) {
       this.validator.correctoInputRow(event);
     } else {
       this.validator.errorInputRow(event);
@@ -348,19 +343,19 @@ export class ClientesInfo implements OnInit{
     validacion ? this.validator.correctoSelectBrowser(selRegimenFiscal) : this.validator.errorSelectBrowser(selRegimenFiscal);
   }
 
-  validaGeneralesCliente(){
-    let pos_client = this.detalleClienteArray[0];
+  validaGeneralesCliente(clientInfo:any){
     return (
-      (pos_client["nombre_cliente_edit"] == '' || pos_client["nombre_cliente_edit"] == pos_client["nombre_cliente"]) &&
-      (pos_client["rfc_client"] == pos_client["rfc_client_edit"]) && 
-      (pos_client["id_tax_back"] == '' || pos_client["id_tax"] == pos_client["id_tax_back"]) &&
-      (pos_client["nombre_comercial_edit"] == '' || pos_client["nombre_comercial_edit"] == pos_client["nombre_comercial"]) &&
-      (pos_client["sitio_web_edit"] == '' || pos_client["sitio_web_edit"] == pos_client["sitio_web"]) &&
-      (pos_client["regimen_fiscal_token_edit"] == '' || pos_client["regimen_fiscal_token_edit"] == pos_client["regimen_fiscal_token"])
+      (clientInfo.nombre_cliente_edit == '' || clientInfo.nombre_cliente_edit == clientInfo.nombre_cliente) &&
+      (clientInfo.rfc_client == clientInfo.rfc_client_edit) && 
+      (clientInfo.id_tax_back == '' || clientInfo.id_tax == clientInfo.id_tax_back) &&
+      (clientInfo.nombre_comercial_edit == '' || clientInfo.nombre_comercial_edit == clientInfo.nombre_comercial) &&
+      (clientInfo.sitio_web_edit == '' || clientInfo.sitio_web_edit == clientInfo.sitio_web) &&
+      (clientInfo.regimen_fiscal_token_edit == '' || clientInfo.regimen_fiscal_token_edit == clientInfo.regimen_fiscal_token)
     );
   }
 
-  guardaNew_DataCliente(token_cliente:any,clasificacion:any,subClasificacion:any,rfc_client:any,tax_id_client:any,nombre_cliente_edit:any,nombre_comercial_edit:any,sitio_web_edit:any,regimen_fiscal_token_edit:any){
+  guardaNew_DataCliente(clientInfo:any){
+    //token_cliente:any,clasificacion:any,subClasificacion:any,rfc_client:any,tax_id_client:any,nombre_cliente_edit:any,nombre_comercial_edit:any,sitio_web_edit:any,regimen_fiscal_token_edit:any
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
