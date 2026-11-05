@@ -11,7 +11,7 @@ import { FormaPagoService } from "../../../../../../../servicios/ssic/forma-pago
 import { InterfMetodoPago } from "../../../../../../../interfaces/interf-metodo-pago";
 import { ValidatorServService } from "../../../../../../../servicios/validator-serv.service";
 import { TranslateService } from "@ngx-translate/core";
-import { clienteModelo } from "../../../../../../../modelos/clienteModelo";
+import { clienteModelo } from "../../../../../../../modelos/clientes/clienteModelo";
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from "ngx-file-drop";
 import Swal from "sweetalert2";
 import { DomSanitizer } from "@angular/platform-browser";
@@ -23,6 +23,7 @@ import { RegimenFiscalService } from "../../../../../../../servicios/regimen-fis
 import { ConfirmationService, MessageService } from "primeng/api";
 import { Popover } from 'primeng/popover';
 import { ComunicacionInternaService } from "../../../../../../../servicios/comunicacion-interna.service";
+import { contactoDatosModelo } from "../../../../../../../modelos/clientes/contactoDatosModelo";
 
 @Component({
   selector: 'ingresos_registro_de_clientes_alta_nacional',
@@ -92,21 +93,11 @@ export class AltaClienteMxComponent implements OnInit {
   preferredCountries: CountryISO[] = [CountryISO.Mexico, CountryISO.UnitedStates];
   phoneForm: FormGroup;
   tipos_telefonos: any = [];
-  public viewMailContModal: boolean = false;
-  public txtContactoPaternoClient_reg: string = "";
-  public txtContactoMaternoClient_reg: string = "";
-  public txtContactoNombresClient_reg: string = "";
-  public txtContactoAreaClient_reg: string = "";
-  public txtContactoCargoClient_reg: string = "";
-  public txtMailPersonalClient_reg: string = "";
-  contPersMailList: any = [];
-  public viewTelefonoContModal: boolean = false;
-  public txtEtiquetaPersonal: string = "";
-  public txtPhonePersonalAll: string = "";
-  public txtPhoneExtPersonal: string = "";
-  contPersTelefonoList: any = [];
 
-  
+  public viewMailContModal: boolean = false;
+  public viewTelefonoContModal: boolean = false;
+  public modeloContactoCL: contactoDatosModelo;
+
   public viewConstanciaSitFiscal: boolean = false;
   public viewConstanciaCumplimObligFisc: boolean = false;
   public viewConstanciaContratos: boolean = false;
@@ -141,6 +132,7 @@ export class AltaClienteMxComponent implements OnInit {
     private messageService: MessageService
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    this.modeloContactoCL = new contactoDatosModelo('','','','','','',[],'','','',[]);
     this.modeloCliente = new clienteModelo(
       //datos generales
       "", "", "", "", "", "", "", "", "",
@@ -584,35 +576,35 @@ export class AltaClienteMxComponent implements OnInit {
 
   keyupPersContPaterno(event: any) {
     const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 2;
-    this.txtContactoPaternoClient_reg = validacion ? event.value : '';
+    this.modeloContactoCL.contactoPaterno = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   keyupPersContMaterno(event: any) {
     const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 2;
-    this.txtContactoMaternoClient_reg = validacion ? event.value : '';
+    this.modeloContactoCL.contactoMaterno = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   keyupPersContNombres(event: any) {
     const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 2;
-    this.txtContactoNombresClient_reg = validacion ? event.value : '';
+    this.modeloContactoCL.contactoNombres = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   keyupPersContArea(event: any) {
     const validacion = event.value != '' && this.validator.strFilEmp(event.value);
-    this.txtContactoAreaClient_reg = validacion ? event.value : '';
+    this.modeloContactoCL.contactoArea = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   keyupPersContCargo(event: any) {
     const validacion = event.value != '' && this.validator.strFilEmp(event.value);
-    this.txtContactoCargoClient_reg = validacion ? event.value : '';
+    this.modeloContactoCL.contactoCargo = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
@@ -623,16 +615,16 @@ export class AltaClienteMxComponent implements OnInit {
 
   keyupPersContEmail(event: any) {
     const validacion = event.value != '' && this.validator.filtroCorreo(event.value);
-    this.txtMailPersonalClient_reg = validacion ? event.value : '';
+    this.modeloContactoCL.emailContactoReg = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   addMailContacto() {
     var contPersEmail: any = document.getElementById("contPersClientEmail");
-    const validacion = this.txtMailPersonalClient_reg != '' && this.validator.filtroCorreo(this.txtMailPersonalClient_reg);
+    const validacion = this.modeloContactoCL.emailContactoReg != '' && this.validator.filtroCorreo(this.modeloContactoCL.emailContactoReg);
     if (validacion) {
-      this.contPersMailList.push(this.txtMailPersonalClient_reg);
-      this.txtMailPersonalClient_reg = '';
+      this.modeloContactoCL.contactoListMail.push(this.modeloContactoCL.emailContactoReg);
+      this.modeloContactoCL.emailContactoReg = '';
       this.validator.limpiaInputRow(contPersEmail);
       this.validaMailTelContacto();
     } else {
@@ -654,8 +646,8 @@ export class AltaClienteMxComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.contPersMailList.splice(position, 1);
-        if (this.contPersMailList.length == 0) {
+        this.modeloContactoCL.contactoListMail.splice(position, 1);
+        if (this.modeloContactoCL.contactoListMail.length == 0) {
           this.validaMailTelContacto();
         }
         this.validaFormContacto();
@@ -671,7 +663,7 @@ export class AltaClienteMxComponent implements OnInit {
     var etiquetaCont_regClient = document.getElementById("etiquetaCont_regClient");
     const tip_tel = this.tipos_telefonos.find((row:any) => row.valor === valor);
     const validacion = valor != "" && this.validator.filtroAlfaNumerico(tip_tel?.valor) && typeof tip_tel !== 'undefined';
-    this.txtEtiquetaPersonal = validacion ? tip_tel.valor : '';
+    this.modeloContactoCL.phoneContactoEtiqueta = validacion ? tip_tel.valor : '';
     validacion ? this.validator.correctoSelectBrowser(etiquetaCont_regClient) : this.validator.errorSelectBrowser(etiquetaCont_regClient);
     this.validaFormContacto();
   }
@@ -695,22 +687,22 @@ export class AltaClienteMxComponent implements OnInit {
     var telefonoCliente = document.getElementById("txtTelefonoCont_regCliente");
     const phone = this.phoneForm.value.phone;
     const validacion = this.phoneForm.valid && phone.length >= 5 && this.validator.filtroPhone(phone);
-    this.txtPhonePersonalAll = validacion ? phone : '';
+    this.modeloContactoCL.phoneContactoPhoneNumber = validacion ? phone : '';
     validacion ? this.validator.correctoTelefonos(telefonoCliente) : this.validator.errorTelefonos(telefonoCliente);
     this.validaFormContacto();
   }
 
   telefonoKeyupExtension_reg(event: any) {
     const validacion = event.value != "" && event.value.length >= 1 && this.validator.filtroNum(event.value);
-    this.txtPhoneExtPersonal = validacion ? event.value : '';
+    this.modeloContactoCL.phoneContactoExtension = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   get validaPhoneContacto(): Boolean {
-    const valida_etiqueta = this.txtEtiquetaPersonal != '' && this.validator.strFilter(this.txtEtiquetaPersonal);
-    const valida_Phone = this.txtPhonePersonalAll != '';
-    const valida_Ext = this.txtPhoneExtPersonal == '' || (this.txtPhoneExtPersonal != '' && this.validator.filtroPhone(this.txtPhoneExtPersonal));
+    const valida_etiqueta = this.modeloContactoCL.phoneContactoEtiqueta != '' && this.validator.strFilter(this.modeloContactoCL.phoneContactoEtiqueta);
+    const valida_Phone = this.modeloContactoCL.phoneContactoPhoneNumber != '';
+    const valida_Ext = this.modeloContactoCL.phoneContactoExtension == '' || (this.modeloContactoCL.phoneContactoExtension != '' && this.validator.filtroPhone(this.modeloContactoCL.phoneContactoExtension));
     return valida_etiqueta && valida_Phone && valida_Ext;
   }
 
@@ -718,14 +710,14 @@ export class AltaClienteMxComponent implements OnInit {
     var etiquetaCont_regClient: any = document.getElementById("etiquetaCont_regClient");
     var txtTelefonoCont_reg: any = document.getElementById("txtTelefonoCont_regClient");
     var txtExtension_reg: any = document.getElementById("txtExtension_regClient");
-    this.contPersTelefonoList.push({
-      "etiqueta": this.txtEtiquetaPersonal,
-      "telefono_complete": this.txtPhonePersonalAll,
-      "extension": this.txtPhoneExtPersonal,
+    this.modeloContactoCL.contactoListTelefono.push({
+      "etiqueta": this.modeloContactoCL.phoneContactoEtiqueta,
+      "telefono_complete": this.modeloContactoCL.phoneContactoPhoneNumber,
+      "extension": this.modeloContactoCL.phoneContactoExtension,
     });
-    this.txtEtiquetaPersonal = '';
-    this.txtPhonePersonalAll = '';
-    this.txtPhoneExtPersonal = '';
+    this.modeloContactoCL.phoneContactoEtiqueta = '';
+    this.modeloContactoCL.phoneContactoPhoneNumber = '';
+    this.modeloContactoCL.phoneContactoExtension = '';
     this.validator.limpiaSelect(etiquetaCont_regClient);
     this.validator.limpiaInputRow(txtTelefonoCont_reg);
     this.validator.limpiaInputRow(txtExtension_reg);
@@ -745,8 +737,8 @@ export class AltaClienteMxComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.contPersTelefonoList.splice(position, 1);
-        if (this.contPersTelefonoList.length == 0) {
+        this.modeloContactoCL.contactoListTelefono.splice(position, 1);
+        if (this.modeloContactoCL.contactoListTelefono.length == 0) {
           this.validaMailTelContacto();
         }
         this.validaFormContacto();
@@ -761,12 +753,12 @@ export class AltaClienteMxComponent implements OnInit {
     var contPersArea: any = document.getElementById("contPersClientArea");
     var contPersCargo: any = document.getElementById("contPersClientCargo");
 
-    const validacionContactoPaterno = this.txtContactoPaternoClient_reg != "" && this.validator.strFilter(this.txtContactoPaternoClient_reg) && this.txtContactoPaternoClient_reg.length >= 2;
-    const validacionContactoMaterno = this.txtContactoMaternoClient_reg != "" && this.validator.strFilter(this.txtContactoMaternoClient_reg) && this.txtContactoMaternoClient_reg.length >= 2;
-    const validacionContactoNombres = this.txtContactoNombresClient_reg != "" && this.validator.strFilter(this.txtContactoNombresClient_reg) && this.txtContactoNombresClient_reg.length >= 2;
-    const validacionContactoArea = this.txtContactoAreaClient_reg != "" && this.validator.strFilEmp(this.txtContactoAreaClient_reg);
-    const validacionContactoCargo = this.txtContactoCargoClient_reg != "" && this.validator.strFilEmp(this.txtContactoCargoClient_reg);
-    const validacionContactoMailTelefono = this.contPersMailList.length > 0 || this.contPersTelefonoList.length > 0;
+    const validacionContactoPaterno = this.modeloContactoCL.contactoPaterno != "" && this.validator.strFilter(this.modeloContactoCL.contactoPaterno) && this.modeloContactoCL.contactoPaterno.length >= 2;
+    const validacionContactoMaterno = this.modeloContactoCL.contactoMaterno != "" && this.validator.strFilter(this.modeloContactoCL.contactoMaterno) && this.modeloContactoCL.contactoMaterno.length >= 2;
+    const validacionContactoNombres = this.modeloContactoCL.contactoNombres != "" && this.validator.strFilter(this.modeloContactoCL.contactoNombres) && this.modeloContactoCL.contactoNombres.length >= 2;
+    const validacionContactoArea = this.modeloContactoCL.contactoArea != "" && this.validator.strFilEmp(this.modeloContactoCL.contactoArea);
+    const validacionContactoCargo = this.modeloContactoCL.contactoCargo != "" && this.validator.strFilEmp(this.modeloContactoCL.contactoCargo);
+    const validacionContactoMailTelefono = this.modeloContactoCL.contactoListMail.length > 0 || this.modeloContactoCL.contactoListTelefono.length > 0;
 
     if (!validacionContactoPaterno) this.validator.errorInputRow(contPersPaterno);
     if (!validacionContactoMaterno) this.validator.errorInputRow(contPersMaterno);
@@ -777,20 +769,20 @@ export class AltaClienteMxComponent implements OnInit {
   }
 
   get enableBtnContacto(): Boolean {
-    const validacionContactoPaterno = this.txtContactoPaternoClient_reg != "" && this.validator.strFilter(this.txtContactoPaternoClient_reg) && this.txtContactoPaternoClient_reg.length >= 2;
-    const validacionContactoMaterno = this.txtContactoMaternoClient_reg != "" && this.validator.strFilter(this.txtContactoMaternoClient_reg) && this.txtContactoMaternoClient_reg.length >= 2;
-    const validacionContactoNombres = this.txtContactoNombresClient_reg != "" && this.validator.strFilter(this.txtContactoNombresClient_reg) && this.txtContactoNombresClient_reg.length >= 2;
-    const validacionContactoArea = this.txtContactoAreaClient_reg != '' && this.validator.strFilEmp(this.txtContactoAreaClient_reg);
-    const validacionContactoCargo = this.txtContactoCargoClient_reg != '' && this.validator.strFilEmp(this.txtContactoCargoClient_reg);
-    const validacionContactoMailTelefono = this.contPersMailList.length > 0 || this.contPersTelefonoList.length > 0;
+    const validacionContactoPaterno = this.modeloContactoCL.contactoPaterno != "" && this.validator.strFilter(this.modeloContactoCL.contactoPaterno) && this.modeloContactoCL.contactoPaterno.length >= 2;
+    const validacionContactoMaterno = this.modeloContactoCL.contactoMaterno != "" && this.validator.strFilter(this.modeloContactoCL.contactoMaterno) && this.modeloContactoCL.contactoMaterno.length >= 2;
+    const validacionContactoNombres = this.modeloContactoCL.contactoNombres != "" && this.validator.strFilter(this.modeloContactoCL.contactoNombres) && this.modeloContactoCL.contactoNombres.length >= 2;
+    const validacionContactoArea = this.modeloContactoCL.contactoArea != '' && this.validator.strFilEmp(this.modeloContactoCL.contactoArea);
+    const validacionContactoCargo = this.modeloContactoCL.contactoCargo != '' && this.validator.strFilEmp(this.modeloContactoCL.contactoCargo);
+    const validacionContactoMailTelefono = this.modeloContactoCL.contactoListMail.length > 0 || this.modeloContactoCL.contactoListTelefono.length > 0;
     return validacionContactoPaterno && validacionContactoMaterno && validacionContactoNombres && validacionContactoArea && validacionContactoCargo && validacionContactoMailTelefono;
   }
 
   validaMailTelContacto() {
     var btnModalPersMailMain = document.getElementById("btnModalPersMailMain");
     var btnModalPersTelMain = document.getElementById("btnModalPersTelMain");
-    this.contPersMailList.length > 0 ? this.validator.contactoCorrectoBtn(btnModalPersMailMain) : this.validator.contactoErrorBtn(btnModalPersMailMain);
-    this.contPersTelefonoList.length > 0 ? this.validator.contactoCorrectoBtn(btnModalPersTelMain) : this.validator.contactoErrorBtn(btnModalPersTelMain);
+    this.modeloContactoCL.contactoListMail.length > 0 ? this.validator.contactoCorrectoBtn(btnModalPersMailMain) : this.validator.contactoErrorBtn(btnModalPersMailMain);
+    this.modeloContactoCL.contactoListTelefono.length > 0 ? this.validator.contactoCorrectoBtn(btnModalPersTelMain) : this.validator.contactoErrorBtn(btnModalPersTelMain);
   }
 
   clickfunctionaddInfoContacto() {
@@ -812,26 +804,20 @@ export class AltaClienteMxComponent implements OnInit {
       if (result.isConfirmed) {
         this.modeloCliente.listaContactoPersonal.push({
           "num_lista": this.modeloCliente.listaContactoPersonal.length + 1,
-          "paterno": this.txtContactoPaternoClient_reg,
-          "materno": this.txtContactoMaternoClient_reg,
-          "nombre": this.txtContactoNombresClient_reg,
-          "area": this.txtContactoAreaClient_reg,
-          "cargo": this.txtContactoCargoClient_reg,
-          "emails": [...this.contPersMailList],
-          "telefonos": [...this.contPersTelefonoList],
+          "paterno": this.modeloContactoCL.contactoPaterno,
+          "materno": this.modeloContactoCL.contactoMaterno,
+          "nombre": this.modeloContactoCL.contactoNombres,
+          "area": this.modeloContactoCL.contactoArea,
+          "cargo": this.modeloContactoCL.contactoCargo,
+          "emails": [...this.modeloContactoCL.contactoListMail],
+          "telefonos": [...this.modeloContactoCL.contactoListTelefono],
         });
         this.validator.limpiaInputRow(contPersPaterno);
         this.validator.limpiaInputRow(contPersMaterno);
         this.validator.limpiaInputRow(contPersNombres);
         this.validator.limpiaInputRow(contPersArea);
         this.validator.limpiaInputRow(contPersCargo);
-        this.txtContactoPaternoClient_reg = "";
-        this.txtContactoMaternoClient_reg = "";
-        this.txtContactoNombresClient_reg = "";
-        this.txtContactoAreaClient_reg = "";
-        this.txtContactoCargoClient_reg = "";
-        this.contPersMailList = [];
-        this.contPersTelefonoList = [];
+        this.modeloContactoCL = new contactoDatosModelo('','','','','','',[],'','','',[]);
       }
     });
   }

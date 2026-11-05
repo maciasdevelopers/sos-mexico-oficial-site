@@ -102,20 +102,6 @@
                 <div></div>
               }
             }
-            <!--<select *ngIf="clientInfo.subClasificacionSimple == 'PF'" id="selRegimenFiscal" class="browser-default" name="selRegimenFiscal" (change)="changeRegimenFiscal($event.target);">
-              <option value="" disabled selected>{{'opt_select' | translate}}</option>
-              <option *ngFor="let ltrfis of PfAllRegFisArray" value="{{ltrfis.token_regimen_fiscal}}" 
-                [attr.disabled]="clientInfo.regimen_fiscal_token == ltrfis.token_regimen_fiscal ? true : null"
-                [attr.selected]="clientInfo.regimen_fiscal_token == ltrfis.token_regimen_fiscal ? true : null">
-                {{ltrfis.regimen}}</option>
-            </select>
-            <select *ngIf="clientInfo.subClasificacionSimple == 'PM'" id="selRegimenFiscal" class="browser-default" name="selRegimenFiscal" (change)="changeRegimenFiscal($event.target);">
-              <option value="" disabled selected>{{'opt_select' | translate}}</option>
-              <option *ngFor="let ltrfis of PmAllRegFisArray" value="{{ltrfis.token_regimen_fiscal}}"
-                [attr.disabled]="clientInfo.regimen_fiscal_token == ltrfis.token_regimen_fiscal ? true : null"
-                [attr.selected]="clientInfo.regimen_fiscal_token == ltrfis.token_regimen_fiscal ? true : null">
-                {{ltrfis.regimen}}</option>
-            </select>-->
           </div>
   
           <div class="col-12 row" style="display: flex;margin-top: 3px;margin-bottom: 3px;justify-content: end;">
@@ -123,466 +109,415 @@
               [ngClass]="validaGeneralesCliente(clientInfo) ? 'disabled' : ''"
               [attr.disabled]="validaGeneralesCliente(clientInfo) ? true : null"
               [attr.aria-disabled]="validaGeneralesCliente(clientInfo) ? true : null" (click)="!validaGeneralesCliente(clientInfo) && guardaNew_DataCliente(clientInfo);">
-              <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}</a>
+              <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+            </a>
           </div>
   
         </div>
       </div>
     </div>
-    <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
+    <p-divider/>
+    <div class="col-12 row" style="padding:0!important;">
       <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
-        <h6 class="title">Utiliza informaci&oacute;n de contacto</h6>
+        <h6 class="title">REGISTRAR INFORMACI&Oacute;N DE CONTACTO</h6>
       </div>
       <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
-        <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
-        <input class="form-check-input" type="checkbox"
-          [checked]="clientInfo.tiene_contacto_registrado == true"
-          (click)="decideocupaContacto($event.target);">
-        <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+        <label class="form-check-label">No</label>
+        <input class="form-check-input" type="checkbox" [checked]="clientInfo.tiene_contacto_registrado" (click)="decideocupaContacto($event.target);">
+        <label class="form-check-label">{{'yes' | translate}}</label>
       </div>
   
       <!-- *ngIf="clientInfo.contacto_registrado.length > 0"-->
-      <div id="decideinfocontacto" class="col-12" [ngClass]="clientInfo.tiene_contacto_registrado_edit == false ? 'noneView' : ''" style="padding: 0;">
-        <div class="col-12 card card_main" style="margin-bottom: 5px!important;">
-          <div class="card-content">
-            <span class="card-title">Registrar nuevo contacto</span>
-            <div class="inside">
-              <p-table #dt [value]="nuevo_contacto_form" dataKey="id">
-                <ng-template pTemplate="header">
-                  <tr>
-                    <th>Apellido Paterno</th>
-                    <th>Apellido Materno</th>
-                    <th>Nombre(s)</th>
-                    <th>&Aacute;rea</th>
-                    <th>Cargo</th>
-                    <th class="ultimo"></th>
-                    <th class="ultimo"></th>
-                    <th class="ultimo"></th>
-                  </tr>
-                </ng-template>
-                <ng-template pTemplate="body" let-cont let-editing="editing">
-                  <tr>
-                    <td><input id="contPersClientPaterno" class="validate" type="text" (keyup)="keyupPersNewContPaterno($event.target);" [(ngModel)]="cont.apellidoPaterno"></td>
-                    <td><input id="contPersClientMaterno" class="validate" type="text" (keyup)="keyupPersNewContMaterno($event.target);" [(ngModel)]="cont.apellidoMaterno"></td>
-                    <td><input id="contPersClientNombres" class="validate" type="text" (keyup)="keyupPersNewContNombres($event.target);" [(ngModel)]="cont.nombres"></td>
-                    <td><input id="contPersClientArea" class="validate" type="text" (keyup)="keyupPersNewContArea($event.target);" [(ngModel)]="cont.area"></td>
-                    <td><input id="contPersClientCargo" class="validate" type="text" (keyup)="keyupPersNewContCargo($event.target);" [(ngModel)]="cont.cargo"></td>
-                    <td class="ultimo">
-                      <a class="btn btn_extend bg-indigo-600" (click)="verNewEmailsReg(cont);">
-                        <i class="fa-solid fa-at" style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>
-                        &nbsp;{{'email_reg' | translate}}
-                      </a>
-                    </td>
-                    <td class="ultimo">
-                      <a class="btn btn_extend bg-indigo-600" (click)="verNewTelefonosReg(cont);">
-                        <i class="fa-solid fa-phone" style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>
-                        &nbsp;{{'phone_reg' | translate}}
-                      </a>
-                    </td>
-                    <td class="ultimo">
-                      <a class="btn btn_extend text-bg-success rounded-3"
-                        [ngClass]="!enableBtnContacto() ? 'disabled' : ''"
-                        [attr.disabled]="!enableBtnContacto() ? true : null"
-                        [attr.aria-disabled]="!enableBtnContacto() ? true : null"
-                        (click)="enableBtnContacto() && registraNuevoContacto(clientInfo.token_cliente);">
-                        <i class="fa-solid fa-plus"></i>&nbsp;{{'btn_add' | translate}}
-                      </a>
-                    </td>
-                  </tr>
-                  <tr *ngIf="cont === nuevoContactoEmails">
-                    <td colspan="8">
-                      <div class="col-12">
-                        <ol class="list-group list-group-numbered">
-                          <li class="list-group-item">
-                            <div class="col-12 row">
-                              <div
-                                class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
-                                <label for="fechaAltaProd" class="activeInput">{{'email' |
-                                  translate}}</label>
-                                <input id="contPersClientNewEmail" class="validate" type="email"
-                                  style="text-transform: lowercase!important;"
-                                  (keyup)="keyupPersNewContEmail($event.target);">
-                              </div>
-                              <div
-                                class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6"
-                                style="display: flex;margin-top: 5px;justify-content: end;">
-                                <a class="btn btn_extend text-bg-success rounded-3"
-                                  [ngClass]="personal_contacto_email == '' ? 'disabled' : ''"
-                                  [attr.disabled]="personal_contacto_email == '' ? true : null"
-                                  [attr.aria-disabled]="personal_contacto_email == '' ? true : null"
-                                  (click)="personal_contacto_email != '' && addMailNewContacto();">
-                                  <i class="fa-solid fa-plus"></i>&nbsp;{{'btn_add' | translate}}
-                                </a>
-                              </div>
+      <div id="decideinfocontacto" class="col-12" [ngClass]="!clientInfo.tiene_contacto_registrado_edit ? 'noneView' : ''" style="padding: 0;">
+        <p-card class="card_panel_main max-w-sm w-full" header="Contactos registrados" styleClass="mt-2 mb-3 shadow-1">
+          <p-table #dt [value]="clientInfo.contacto_registrado" dataKey="id" [paginator]="true"
+            [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
+            [globalFilterFields]="['nombre']">
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="paterno">Apellido Paterno&nbsp;<p-sortIcon field="paterno" /></th>
+                <th pSortableColumn="materno">Apellido Materno&nbsp;<p-sortIcon field="materno" /></th>
+                <th pSortableColumn="nombre">Nombre(s)&nbsp;<p-sortIcon field="nombre" /></th>
+                <th pSortableColumn="area_contacto">&Aacute;rea&nbsp;<p-sortIcon field="area_contacto" /></th>
+                <th pSortableColumn="cargo_contacto">Cargo&nbsp;<p-sortIcon field="cargo_contacto" /></th>
+                <th class="ultimo"></th>
+                <th class="ultimo"></th>
+                <th class="ultimo"></th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-cont>
+              <tr>
+                <td><input id="contPersClientPaterno" class="validate" [value]="cont.paterno" type="text" (keyup)="contRegistradoApePaterno(cont,$event.target);"></td>
+                <td><input id="contPersClientMaterno" class="validate" [value]="cont.materno" type="text" (keyup)="contRegistradoApeMaterno(cont,$event.target);"></td>
+                <td><input id="contPersClientNombres" class="validate" [value]="cont.nombre" type="text" (keyup)="contRegistradoNombres(cont,$event.target);"></td>
+                <td><input id="contPersClientArea" class="validate" [value]="cont.area_contacto" type="text" (keyup)="contRegistradoArea(cont,$event.target);"></td>
+                <td><input id="contPersClientArea" class="validate" [value]="cont.cargo_contacto" type="text" (keyup)="contRegistradoCargo(cont,$event.target);"></td>
+                <td>
+                  <a class="btn btn_extend text-bg-success rounded-3"
+                    [ngClass]="!validaBtnUpdateContPers(cont) ? 'disabled' : ''"
+                    [attr.disabled]="!validaBtnUpdateContPers(cont) ? true : null"
+                    [attr.aria-disabled]="!validaBtnUpdateContPers(cont) ? true : null"
+                    (click)="validaBtnUpdateContPers(cont) && guardaNombresContacto(clientInfo.token_cliente,cont.token_contacto,cont.paterno_edit,cont.materno_edit,cont.nombre_edit,cont.area_contacto_edit,cont.cargo_contacto_edit);">
+                    <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}</a>
+                </td>
+                <td>
+                  <a class="btn btn_extend bg-indigo-600" (click)="verEmails(cont);">
+                    <i class="fa-solid fa-at" style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>&nbsp;{{'email_catalogo' | translate}}
+                  </a>
+                  <p-dialog [header]="'email_catalogo' | translate" class="responsive" [(visible)]="cont.ver_correos" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+                    <div class="col-12 field_header field_header_column">
+                      <h6 class="title">{{'email_reg' | translate}}</h6>
+                    </div>
+                    <div class="col-12 input-group input_group_pass">
+                      <input id="contPersClientEmail" class="validate" type="email" style="text-transform: lowercase!important;" (keyup)="contRegistradoNewEmail($event.target);">
+                      @if (clientContactoRegistNewEMail == '') {
+                        <a class="btn btn_extend text-bg-success rounded-3 disabled" disabled aria-disabled="true">
+                          <i class="fa-solid fa-plus"></i>
+                        </a>
+                      } @else {
+                        <a class="btn btn_extend text-bg-success rounded-3" (click)="addMailContacto(clientInfo.token_cliente,cont.token_contacto);">
+                          <i class="fa-solid fa-plus"></i>
+                        </a>
+                      }
+                    </div>
+                    <div class="col-12 field_header field_header_column">
+                      <h6 class="title">{{'email_catalogo' | translate}}</h6>
+                    </div>
+                    <p-table #de [value]="cont.correos" dataKey="idEmails" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
+                      <ng-template pTemplate="header">
+                        <tr>
+                          <th class="ultimo">No.</th>
+                          <th pSortableColumn="correo">email&nbsp;<p-sortIcon field="correo" /></th>
+                          <th class="ultimo"></th>
+                          <th class="ultimo"></th>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="body" let-mail let-i="rowIndex">
+                        <tr>
+                          <td>{{i+1}}</td>
+                          <td>
+                            <input class="validate" [value]="mail.correo" type="email" style="text-transform: lowercase!important;" (keyup)="contactoEmailListMailEdit(mail,$event.target);">
+                          </td>
+                          <td class="ultimo">
+                            <a class="btn btn_extend text-bg-success rounded-3"
+                              [ngClass]="mail.correo_edit == mail.correo ? 'disabled' : ''"
+                              [attr.disabled]="mail.correo_edit == mail.correo ? true : null"
+                              [attr.aria-disabled]="mail.correo_edit == mail.correo ? true : null"
+                              (click)="mail.correo_edit != mail.correo && updateEMailContacto(clientInfo.token_cliente,cont.token_contacto,mail.token_correo,mail.correo_edit);">
+                              <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                            </a>
+                          </td>
+                          <td class="ultimo">
+                            <a class="btn btn_extend deleteRegCont text-bg-danger rounded-3"
+                              (click)="deleteEMailContacto(clientInfo.token_cliente,cont.token_contacto,mail.token_correo);">
+                              <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                            </a>
+                          </td>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="emptymessage">
+                        <tr>
+                          <td colspan="4" class="text-center py-4">
+                            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                              {{'no_rows' | translate}}
+                            </p>
+                          </td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                  </p-dialog>
+                </td>
+                <td>
+                  <a class="btn btn_extend bg-indigo-600" (click)="verTelefonos(cont);">
+                    <i class="fa-solid fa-phone" style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>&nbsp;{{'phone_catalog' | translate}}
+                  </a>
+                  
+                  <p-dialog [header]="'phone_catalog' | translate" [(visible)]="cont.ver_telefonos" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+                    <div class="grid p-fluid row mb-3">
+                      <div class="col-4 input-group">
+                        <label class="activeInput">Tipo de tel&eacute;fono</label>
+                        <p-select [options]="tipos_telefonos" id="newTelContRegistradoEtiqueta" name="newTelContRegistradoEtiqueta" optionLabel="clave" [filter]="true" filterBy="clave" optionValue="valor" 
+                          appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="contRegistradoNewPhoneTipo($event.value);">
+                          <ng-template #selectedItem let-selEtq>
+                            <div class="flex items-center gap-2">
+                              <div>{{selEtq.clave}}</div>
                             </div>
-                          </li>
-                          <li class="list-group-item d-flex justify-content-between align-items-start"
-                            *ngFor="let mailPers of personal_contacto_email_lista;index as i">
-                            <div class="ms-2 me-auto">
-                              <div class="fw-bold">{{mailPers}}</div>
+                          </ng-template>
+                          <ng-template let-ltEtq #item>
+                            <div class="flex items-center gap-2">
+                              <div>{{ltEtq.clave}}</div>
                             </div>
-                            <a (click)="deleteMailNewContacto(i); enableBtnContacto();"
-                              class="btn btn_extend deleteRegCont text-bg-danger rounded-3 badge"><i
-                                class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
-                          </li>
-                        </ol>
+                          </ng-template>
+                        </p-select>
                       </div>
-                    </td>
-                  </tr>
-                  <tr *ngIf="cont === nuevoContactoPhone">
-                    <td colspan="8">
-                      <ol class="list-group list-group-numbered">
-                        <li class="list-group-item">
-                          <div class="col-12 row">
-                            <div class="input-group col-12">
-                              <ngx-material-intl-tel-input [fieldControl]="formInsideData.get('phone')"
-                                [preferredCountries]="preferredCountries" [enablePlaceholder]="true"
-                                maxLength="15" name="phone"
-                                (keyup)="probarNewTextPhone();contNewTelefonoNumero($event.target);enableBtnContacto();"
-                                id="txtTelefonoNewCont_regClient">
+                      <div class="col-4 input-group">
+                        <label class="activeInput">Tel&eacute;fono</label>
+                        <ngx-material-intl-tel-input 
+                          id="txtTelefonoForContRegClient" 
+                          [fieldControl]="formInsideData.get('phone')"
+                          [preferredCountries]="preferredCountries" 
+                          [enablePlaceholder]="true"
+                          maxLength="15" 
+                          name="phone"
+                          (keyup)="contRegistradoNewPhoneProbar();contRegistradoNewPhoneNumero($event.target);"
+                        >
+                        </ngx-material-intl-tel-input>
+                      </div>
+                      <div class="col-4 input-group">
+                        <label class="activeInput">Extensi&oacute;n</label>
+                        <input class="validate" type="number" id="txtExtensionNewCont_regClient" (keyup)="contRegistradoNewPhoneExtension($event.target);">
+                      </div>
+                      <div class="col-12" style="display: flex;justify-content: end;">
+                        <a pButton type="button" label="Agregar" icon="pi pi-plus" class="btn btn_extend p-button-success" 
+                          [ngClass]="clientContactoRegistNewPhoneEtiqueta == '' || clientContactoRegistNewPhoneNumero == '' ? 'disabled' : ''"
+                          [attr.disabled]="clientContactoRegistNewPhoneEtiqueta == '' || clientContactoRegistNewPhoneNumero == '' ? true : null"
+                          [attr.aria-disabled]="clientContactoRegistNewPhoneEtiqueta == '' || clientContactoRegistNewPhoneNumero == '' ? true : null"
+                          (click)="(clientContactoRegistNewPhoneEtiqueta != '' && clientContactoRegistNewPhoneNumero != '') && addPhoneContacto(clientInfo.token_cliente,cont.token_contacto);">
+                        </a>
+                      </div>
+                    </div>                    
+                    <p-table #dt [value]="cont.telefonos" dataKey="idPhone" [paginator]="true"
+                      [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
+                      [globalFilterFields]="['etiqueta']">
+                      <ng-template pTemplate="header">
+                        <tr>
+                          <th>No.</th>
+                          <th pSortableColumn="etiqueta">Etiqueta&nbsp;<p-sortIcon field="etiqueta" /></th>
+                          <th>{{'teléfono'}}</th>
+                          <th>{{'extensión'}}</th>
+                          <th class="ultimo"></th>
+                          <th class="ultimo"></th>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="body" let-tel let-i="rowIndex">
+                        <tr>
+                          <td>{{i+1}}</td>
+                          <td>
+                            <select class="browser-default" name="txtEtiquetaFiscal" [id]="'contactoEtiquetaEditar'+i" (change)="contactoPhoneListTipoEdit(tel,$event.target);"
+                              style="width: 100%!important;height: 30px!important;font-size: 1rem!important;line-height: 30px!important;">
+                              <option value="" disabled selected>{{'opt_select' | translate}}</option>
+                              <option value="casa" [attr.disabled]="tel.etiqueta == 'casa' ? true : null" [attr.selected]="tel.etiqueta == 'casa' ? true : null">casa</option>
+                              <option value="movil" [attr.disabled]="tel.etiqueta == 'movil' ? true : null" [attr.selected]="tel.etiqueta == 'movil' ? true : null">movil</option>
+                              <option value="trabajo" [attr.disabled]="tel.etiqueta == 'trabajo' ? true : null" [attr.selected]="tel.etiqueta == 'trabajo' ? true : null">Trabajo</option>
+                              <option value="fax" [attr.disabled]="tel.etiqueta == 'fax' ? true : null" [attr.selected]="tel.etiqueta == 'fax' ? true : null">fax</option>
+                              <option value="otro" [attr.disabled]="tel.etiqueta == 'otro' ? true : null" [attr.selected]="tel.etiqueta == 'otro' ? true : null">otro</option>
+                            </select>
+                          </td>
+                          <td>
+                            <form #f="ngForm">
+                              <ngx-material-intl-tel-input [id]="'contactoTelefonoEditar'+i" [fieldControl]="tel.phoneForm.get('phone')"
+                                [preferredCountries]="tel.preferredCountries" [enablePlaceholder]="true"
+                                (keyup)="contactoPhoneListProbar(tel);contactoPhoneListNumeroEdit(tel,$event.target,i);"
+                                maxLength="15" name="phone">
                               </ngx-material-intl-tel-input>
-                            </div>
-                            <div
-                              class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
-                              <label for="fechaAltaProd" class="activeInput">Tipo de
-                                tel&eacute;fono</label>
-                              <select class="browser-default" name="txtEtiquetaFiscal"
-                                id="etiquetaNewCont_regClient"
-                                (change)="contNewTelefonoTipoChange($event.target);">
-                                <option value="" disabled selected>{{'opt_select' | translate}}
-                                </option>
-                                <option value="casa">casa</option>
-                                <option value="movil">movil</option>
-                                <option value="trabajo">Trabajo</option>
-                                <option value="fax">fax</option>
-                                <option value="otro">otro</option>
-                              </select>
-                            </div>
-                            <div
-                              class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
-                              <label for="fechaAltaProd" class="activeInput">Extensi&oacute;n</label>
-                              <input class="validate" type="number"
-                                (keyup)="contNewTelefonoExtension($event.target);"
-                                (keyup)="enableBtnContacto();" id="txtExtensionNewCont_regClient">
-                            </div>
-                          </div>
-                          <div class="col-12 row">
-                            <div
-                              class="input-group col-12 col-sm-12 col-md-8 col-lg-8 col-xl-9 col-xxl-9">
-                            </div>
-                            <div
-                              class="input-group col-12 col-sm-12 col-md-4 col-lg-4 col-xl-3 col-xxl-3"
-                              style="display: flex;margin-top: 5px;justify-content: end;">
-                              <a class="btn btn_extend text-bg-success rounded-3"
-                                [ngClass]="personal_contacto_phone_etiqueta == '' || personal_contacto_phone_numero == '' ? 'disabled' : ''"
-                                [attr.disabled]="personal_contacto_phone_etiqueta == '' || personal_contacto_phone_numero == '' ? true : null"
-                                [attr.aria-disabled]="personal_contacto_phone_etiqueta == '' || personal_contacto_phone_numero == '' ? true : null"
-                                (click)="(personal_contacto_phone_etiqueta != '' && personal_contacto_phone_numero != '') && addPhoneNewContacto();">
-                                <i class="fa-solid fa-plus"></i>&nbsp;{{'btn_add' | translate}}</a>
-                            </div>
-                          </div>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-start"
-                          *ngFor="let telPers of personal_contacto_telefono_lista;index as position">
-                          <div class="ms-2 me-auto">
-                            <div class="fw-bold">{{telPers.telefono_complete}}</div>
-                            {{telPers.etiqueta+" Ext."+telPers.extension}}
-                          </div>
-                          <a (click)="deleteNewPhoneContacto(position); enableBtnContacto();"
-                            class="btn btn_extend deleteRegCont text-bg-danger rounded-3 badge"><i
-                              class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
-                        </li>
-                      </ol>
-                    </td>
-                  </tr>
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                  <tr>
-                    <td colspan="8" class="text-center py-4">
-                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                        {{'no_rows' | translate}}
-                      </p>
-                    </td>
-                  </tr>
-                </ng-template>
-              </p-table>
+                            </form>
+                          </td>
+                          <td>
+                            <input class="validate" type="number" [value]="tel.extension != '---' ? tel.extension : ''" (keyup)="contactoPhoneListExtensionEdit(tel,$event.target);">
+                          </td>
+                          <td class="ultimo">
+                            <a class="btn btn_extend text-bg-success rounded-3"
+                              [ngClass]="!validaBtnUpdateTelContPers(tel) ? 'disabled' : ''"
+                              [attr.disabled]="!validaBtnUpdateTelContPers(tel) ? true : null"
+                              [attr.aria-disabled]="!validaBtnUpdateTelContPers(tel) ? true : null"
+                              (click)="validaBtnUpdateTelContPers(tel) && updatePhoneContacto(clientInfo.token_cliente,cont.token_contacto,tel.token_telefono,tel.etiqueta_edit,tel.telefono_edit,tel.extension_edit);">
+                              <i class="fa-solid fa-floppy-disk" style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>
+                              &nbsp;{{'sav_cam' | translate}}
+                            </a>
+                          </td>
+                          <td class="ultimo">
+                            <a class="btn btn_extend deleteRegCont text-bg-danger rounded-3" (click)="deletePhoneContacto(clientInfo.token_cliente,cont.token_contacto,tel.token_telefono);">
+                              <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                            </a>
+                          </td>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="emptymessage">
+                        <tr>
+                          <td colspan="6" class="text-center py-4">
+                            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                              {{'no_rows' | translate}}
+                            </p>
+                          </td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                  </p-dialog>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="8" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </p-card>
+        <p-divider/>
+        <p-card class="card_panel_main max-w-sm w-full" header="Registro de personal de contacto" styleClass="mt-2 mb-3 shadow-1">
+          <div class="grid p-fluid row">
+            <div class="col-12 col-md-4 mb-2 input-group">
+              <label class="activeInput">Apellido Paterno *</label>
+              <input id="contPersClientPaterno" class="validate" type="text" (keyup)="nuevoContactoClienteApePaterno($event.target);"><!-- [(ngModel)]="cont.apellidoPaterno"-->
+            </div>
+            <div class="col-12 col-md-4 mb-2 input-group">
+              <label class="activeInput">Apellido Materno *</label>
+              <input id="contPersClientMaterno" class="validate" type="text" (keyup)="nuevoContactoClienteApeMaterno($event.target);"><!-- [(ngModel)]="cont.apellidoMaterno"-->
+            </div>
+            <div class="col-12 col-md-4 mb-2 input-group">
+              <label class="activeInput">Nombre(s) *</label>
+              <input id="contPersClientNombres" class="validate" type="text" (keyup)="nuevoContactoClienteNombres($event.target);"><!-- [(ngModel)]="cont.nombres"-->
+            </div>
+            <div class="col-12 col-md-6 mb-2 input-group">
+              <label class="activeInput">&Aacute;rea / Departamento *</label>
+              <input id="contPersClientArea" class="validate" type="text" (keyup)="nuevoContactoClienteArea($event.target);"><!-- [(ngModel)]="cont.area"-->
+            </div>
+            <div class="col-12 col-md-6 mb-2 input-group">
+              <label class="activeInput">Cargo *</label>
+              <input id="contPersClientCargo" class="validate" type="text" (keyup)="nuevoContactoClienteCargo($event.target);"><!-- [(ngModel)]="cont.cargo"-->
             </div>
           </div>
-        </div>
-  
-        <div class="col-12 card card_main">
-          <div class="card-content">
-            <span class="card-title">Contactos registrados</span>
-            <div class="inside">
-              <p-table #dt [value]="clientInfo.contacto_registrado" dataKey="id" [paginator]="true"
-                [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
-                [globalFilterFields]="['nombre']">
-                <ng-template pTemplate="header">
-                  <tr>
-                    <th pSortableColumn="paterno">Apellido Paterno&nbsp;<p-sortIcon field="paterno" /></th>
-                    <th pSortableColumn="materno">Apellido Materno&nbsp;<p-sortIcon field="materno" /></th>
-                    <th pSortableColumn="nombre">Nombre(s)&nbsp;<p-sortIcon field="nombre" /></th>
-                    <th pSortableColumn="area_contacto">&Aacute;rea&nbsp;<p-sortIcon field="area_contacto" /></th>
-                    <th pSortableColumn="cargo_contacto">Cargo&nbsp;<p-sortIcon field="cargo_contacto" /></th>
-                    <th class="ultimo"></th>
-                    <th class="ultimo"></th>
-                    <th class="ultimo"></th>
-                  </tr>
+          
+          <div class="flex gap-2 mt-3" style="display: flex; gap: 10px; align-items: center;justify-content: end;">
+            <a id="btnModalPersMailMain" pButton type="button" label="Gestionar Correos ({{modeloContactoCL.contactoListMail.length}})" icon="pi pi-envelope" class="btn btn_extend p-button-outlined p-button-info" (click)="verModalContEmail();"></a>
+            <a id="btnModalPersTelMain" pButton type="button" label="Gestionar Teléfonos ({{modeloContactoCL.contactoListTelefono.length}})" icon="pi pi-phone" class="btn btn_extend p-button-outlined p-button-info" (click)="verModalContTelefono();"></a>
+            <a pButton type="button" id="addInfoContactoP" label="Agregar Contacto a la Lista" icon="pi pi-plus" class="btn btn_extend text-bg-success rounded-3 p-button-success" [attr.disabled]="!enableBtnContacto" (click)="enableBtnContacto && registraNuevoContacto(clientInfo.token_cliente);"></a>
+          </div>
+        </p-card>
+
+        <!-- MODAL CORREOS -->
+        <p-dialog header="Email de contacto" class="responsive" [(visible)]="viewMailContModal" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+          <div class="p-inputgroup mb-3 input-group input_group_pass">
+            <input pInputText id="contPersClientNewEmail" type="email" placeholder="correo@ejemplo.com" (keyup)="nuevoContactoClienteEmail($event.target);">
+            <!--<button pButton type="button" label="Agregar" icon="pi pi-plus" class="p-button-success" [disabled]="clientContactoRegistNewEMail == ''" (click)="addMailContacto();"></button>-->
+            <a pButton type="button" icon="pi pi-plus" class="btn waves-light blue darken-2 p-button-success" [attr.disabled]="clientContactoRegistNewEMail == ''" (click)="nuevoContactoClienteAddEmail();"></a>
+          </div>
+          <p-table #listEmailContList [value]="modeloContactoCL.contactoListMail" dataKey="id" [globalFilterFields]="['paterno','materno','nombre','area','cargo']">
+            <ng-template #caption>
+              <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
+                <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="listEmailContList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th>Correo Registrado</th>
+                <th class="ultimo"></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-mailPers let-index="rowIndex">
+              <tr>
+                <td>{{mailPers}}</td>
+                <td class="ultimo">
+                  <a class="btn btn_extend text-bg-danger rounded-3" (click)="nuevoContactoClienteDeleteEmail(index);">
+                    <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                  </a>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="2" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </p-dialog>
+
+        <!-- MODAL TELEFONOS -->
+        <p-dialog header="Teléfonos de contacto" [(visible)]="viewTelefonoContModal" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+          <div class="grid p-fluid row mb-3">
+            <div class="col-4 input-group">
+              <label class="activeInput">Tipo de tel&eacute;fono</label>
+              <p-select [options]="tipos_telefonos" id="etiquetaCont_regClient" name="etiquetaCont_regClient" optionLabel="clave" [filter]="true" filterBy="clave" optionValue="valor" 
+                appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="nuevoContactoClienteTelefonoTipo($event.value);">
+                <ng-template #selectedItem let-selEtq>
+                  <div class="flex items-center gap-2">
+                    <div>{{selEtq.clave}}</div>
+                  </div>
                 </ng-template>
-                <ng-template pTemplate="body" let-cont>
-                  <tr>
-                    <td><input id="contPersClientPaterno" class="validate" [value]="cont.paterno" type="text" (keyup)="keyupPersListContPaterno(cont.token_contacto,$event.target);"></td>
-                    <td><input id="contPersClientMaterno" class="validate" [value]="cont.materno" type="text" (keyup)="keyupPersListContMaterno(cont.token_contacto,$event.target);"></td>
-                    <td><input id="contPersClientNombres" class="validate" [value]="cont.nombre" type="text" (keyup)="keyupPersListContNombres(cont.token_contacto,$event.target);"></td>
-                    <td><input id="contPersClientArea" class="validate" [value]="cont.area_contacto" type="text" (keyup)="keyupPersListContArea(cont.token_contacto,$event.target);"></td>
-                    <td><input id="contPersClientArea" class="validate" [value]="cont.cargo_contacto" type="text" (keyup)="keyupPersListContCargo(cont.token_contacto,$event.target);"></td>
-                    <td>
-                      <a class="btn btn_extend text-bg-success rounded-3"
-                        [ngClass]="!validaBtnUpdateContPers(cont.token_contacto) ? 'disabled' : ''"
-                        [attr.disabled]="!validaBtnUpdateContPers(cont.token_contacto) ? true : null"
-                        [attr.aria-disabled]="!validaBtnUpdateContPers(cont.token_contacto) ? true : null"
-                        (click)="validaBtnUpdateContPers(cont.token_contacto) && guardaNombresContacto(clientInfo.token_cliente,cont.token_contacto,cont.paterno_edit,cont.materno_edit,cont.nombre_edit,cont.area_contacto_edit,cont.cargo_contacto_edit);">
-                        <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}</a>
-                    </td>
-                    <td>
-                      <a class="btn btn_extend bg-indigo-600" (click)="verEmails(cont);">
-                        <i class="fa-solid fa-at" style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>&nbsp;{{'email_catalogo' | translate}}
-                      </a>
-                    </td>
-                    <td>
-                      <a class="btn btn_extend bg-indigo-600" (click)="verTelefonos(cont);">
-                        <i class="fa-solid fa-phone" style="width: 25px !important;height: 25px !important;line-height: 25px !important;font-size: 15px;text-align: center;"></i>&nbsp;{{'phone_catalog' | translate}}
-                      </a>
-                    </td>
-                  </tr>
-                  <tr *ngIf="cont === contactoSeleccionadoEmails">
-                    <td colspan="8">
-                      <div class="col-12">
-                        <div class="col-12 field_header field_header_column">
-                          <h6 class="title">{{'email_reg' | translate}}</h6>
-                          <div class="col-12 row">
-                            <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6">
-                              <label for="fechaAltaProd" class="activeInput">{{'email' | translate}}</label>
-                              <input id="contPersClientEmail" class="validate" type="email" style="text-transform: lowercase!important;" (keyup)="keyupPersContNewEmail($event.target);">
-                            </div>
-                            <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="display: flex;margin-top: 5px;justify-content: end;align-items: flex-end;">
-                              <a class="btn btn_extend text-bg-success rounded-3"
-                                [ngClass]="txtMailPersonalClient_reg == '' ? 'disabled' : ''"
-                                [attr.disabled]="txtMailPersonalClient_reg == '' ? true : null"
-                                [attr.aria-disabled]="txtMailPersonalClient_reg == '' ? true : null"
-                                (click)="txtMailPersonalClient_reg != '' && addMailContacto(clientInfo.token_cliente,cont.token_contacto);">
-                                <i class="fa-solid fa-plus"></i>&nbsp;{{'btn_add' | translate}}
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-  
-                        <div class="col-12 field_header field_header_column">
-                          <h6 class="title">{{'email_catalogo' | translate}}</h6>
-                          <div class="col-12">
-                            <div class="buscador row" style="margin-bottom: 10px!important">
-                              <div class="content content_light">
-                                <div class="col-12 row_buscador">
-                                  <input class="datasearch" type="text"
-                                    [(ngModel)]="cont.filtro_correos" autocomplete="on"
-                                    placeholder="{{'bus_car' | translate}}">
-                                </div>
-                              </div>
-                            </div>
-                            <div class="col-12 row">
-                              <!--[value]="cont.correos | filter:cont.filtro_correos"-->
-                              <p-table #de [value]="cont.correos" dataKey="idEmails" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
-                                <ng-template pTemplate="header">
-                                  <tr>
-                                    <th>No.</th>
-                                    <th pSortableColumn="correo">email&nbsp;<p-sortIcon field="correo" /></th>
-                                    <th class="ultimo"></th>
-                                    <th class="ultimo"></th>
-                                  </tr>
-                                </ng-template>
-                                <ng-template pTemplate="body" let-mail let-i="rowIndex">
-                                  <tr>
-                                    <td>{{i+1}}</td>
-                                    <td>
-                                      <input class="validate" [value]="mail.correo" type="email" style="text-transform: lowercase!important;" (keyup)="keyupPersContEmail(cont.token_contacto,mail.token_correo,$event.target);">
-                                    </td>
-                                    <td class="ultimo">
-                                      <a class="btn btn_extend text-bg-success rounded-3"
-                                        [ngClass]="mail.correo_edit == mail.correo ? 'disabled' : ''"
-                                        [attr.disabled]="mail.correo_edit == mail.correo ? true : null"
-                                        [attr.aria-disabled]="mail.correo_edit == mail.correo ? true : null"
-                                        (click)="mail.correo_edit != mail.correo && updateEMailContacto(clientInfo.token_cliente,cont.token_contacto,mail.token_correo,mail.correo_edit);">
-                                        <i class="fa-solid fa-floppy-disk" style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;{{'sav_cam' | translate}}
-                                      </a>
-                                    </td>
-                                    <td class="ultimo">
-                                      <a class="btn btn_extend deleteRegCont text-bg-danger rounded-3 badge"
-                                        (click)="deleteEMailContacto(clientInfo.token_cliente,cont.token_contacto,mail.token_correo);">
-                                        <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                                      </a>
-                                    </td>
-                                  </tr>
-                                </ng-template>
-                                <ng-template pTemplate="emptymessage">
-                                  <tr>
-                                    <td colspan="4" class="text-center py-4">
-                                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                                        {{'no_rows' | translate}}
-                                      </p>
-                                    </td>
-                                  </tr>
-                                </ng-template>
-                              </p-table>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr *ngIf="cont === contactoSeleccionadoPhone">
-                    <td colspan="8">
-                      <div class="col-12">
-                        <div class="col-12 field_header field_header_column">
-                          <h6 class="title">{{'phone_reg' | translate}}</h6>
-                          <div class="col-12">
-                            <div class="col-12 row">
-                              <div class="input-group col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4">
-                                <ngx-material-intl-tel-input [fieldControl]="formInsideData.get('phone')"
-                                  [preferredCountries]="preferredCountries" [enablePlaceholder]="true"
-                                  (keyup)="probarTextNewPhone();telefonoKeyupNewNumeroCont_reg($event.target);"
-                                  maxLength="15" name="phone">
-                                </ngx-material-intl-tel-input>
-                              </div>
-                              <div class="input-group col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-                                <label for="fechaAltaProd" class="activeInput">Tipo de tel&eacute;fono</label>
-                                <select class="browser-default" name="txtEtiquetaFiscal" id="etiquetaCont_regClient" (change)="telefonoTipoNewCont_regChange($event.target);"
-                                  style="width: 100%!important;height: 30px!important;font-size: 1rem!important;line-height: 30px!important;">
-                                  <option value="" disabled selected>{{'opt_select' | translate}}</option>
-                                  <option value="casa">casa</option>
-                                  <option value="movil">movil</option>
-                                  <option value="trabajo">Trabajo</option>
-                                  <option value="fax">fax</option>
-                                  <option value="otro">otro</option>
-                                </select>
-                              </div>
-                              <div class="input-group col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-                                <label for="fechaAltaProd" class="activeInput">Extensi&oacute;n</label>
-                                <input class="validate" type="number" (keyup)="telefonoKeyupNewExtension_reg($event.target);">
-                              </div>
-                            </div>
-                            <div class="col-12 row">
-                              <div class="input-group col-12 col-sm-12 col-md-8 col-lg-8 col-xl-9 col-xxl-9">
-                              </div>
-                              <div class="input-group col-12 col-sm-12 col-md-4 col-lg-4 col-xl-3 col-xxl-3" style="display: flex;margin-top: 5px;justify-content: end;">
-                                <a class="btn btn_extend text-bg-success rounded-3"
-                                  [ngClass]="txtEtiquetaPersonal == '' || txtPhonePersonalAll == '' ? 'disabled' : ''"
-                                  [attr.disabled]="txtEtiquetaPersonal == '' || txtPhonePersonalAll == '' ? true : null"
-                                  [attr.aria-disabled]="txtEtiquetaPersonal == '' || txtPhonePersonalAll == '' ? true : null"
-                                  (click)="(txtEtiquetaPersonal != '' && txtPhonePersonalAll != '') && addPhoneContacto(clientInfo.token_cliente,cont.token_contacto);">
-                                  <i class="fa-solid fa-plus"></i>&nbsp;{{'btn_add' | translate}}</a>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-  
-                        <div class="col-12 field_header field_header_column">
-                          <h6 class="title">{{'phone_catalog' | translate}}</h6>
-                          <div class="col-12">
-                            <div class="col-12 row">
-                              <!--[value]="cont.telefonos | filter:searchTelefonos"-->
-                              <p-table #dt [value]="cont.telefonos" dataKey="idPhone" [paginator]="true"
-                                [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
-                                [globalFilterFields]="['etiqueta']">
-                                <ng-template pTemplate="header">
-                                  <tr>
-                                    <th>No.</th>
-                                    <th pSortableColumn="etiqueta">Etiqueta&nbsp;<p-sortIcon field="etiqueta" /></th>
-                                    <th>{{'teléfono'}}</th>
-                                    <th>{{'extensión'}}</th>
-                                    <th class="ultimo"></th>
-                                    <th class="ultimo"></th>
-                                  </tr>
-                                </ng-template>
-                                <ng-template pTemplate="body" let-tel let-i="rowIndex">
-                                  <tr>
-                                    <td>{{i+1}}</td>
-                                    <td>
-                                      <select class="browser-default" name="txtEtiquetaFiscal" id="etiquetaCont_regClient" (change)="telefonoTipoCont_regChange(cont.token_contacto,tel.token_telefono,$event.target);"
-                                        style="width: 100%!important;height: 30px!important;font-size: 1rem!important;line-height: 30px!important;">
-                                        <option value="" disabled selected>{{'opt_select' | translate}}</option>
-                                        <option value="casa" [attr.disabled]="tel.etiqueta == 'casa' ? true : null" [attr.selected]="tel.etiqueta == 'casa' ? true : null">casa</option>
-                                        <option value="movil" [attr.disabled]="tel.etiqueta == 'movil' ? true : null" [attr.selected]="tel.etiqueta == 'movil' ? true : null">movil</option>
-                                        <option value="trabajo" [attr.disabled]="tel.etiqueta == 'trabajo' ? true : null" [attr.selected]="tel.etiqueta == 'trabajo' ? true : null">Trabajo</option>
-                                        <option value="fax" [attr.disabled]="tel.etiqueta == 'fax' ? true : null" [attr.selected]="tel.etiqueta == 'fax' ? true : null">fax</option>
-                                        <option value="otro" [attr.disabled]="tel.etiqueta == 'otro' ? true : null" [attr.selected]="tel.etiqueta == 'otro' ? true : null">otro</option>
-                                      </select>
-                                    </td>
-                                    <td>
-                                      <form #f="ngForm">
-                                        <ngx-material-intl-tel-input [fieldControl]="tel.phoneForm.get('phone')"
-                                          [preferredCountries]="tel.preferredCountries" [enablePlaceholder]="true"
-                                          (keyup)="probarTextPhone(cont.token_contacto,tel.token_telefono);telefonoKeyupNumeroCont_reg(cont.token_contacto,tel.token_telefono,$event.target);"
-                                          maxLength="15" name="phone">
-                                        </ngx-material-intl-tel-input>
-                                      </form>
-                                    </td>
-                                    <td>
-                                      <input class="validate" type="number"
-                                        [value]="tel.extension != '---' ? tel.extension : ''"
-                                        (keyup)="telefonoKeyupExtension_reg(cont.token_contacto,tel.token_telefono,$event.target);">
-                                    </td>
-                                    <td class="ultimo">
-                                      <a class="btn btn_extend text-bg-success rounded-3 badge"
-                                        [ngClass]="!validaBtnUpdateTelContPers(cont.token_contacto,tel.token_telefono) ? 'disabled' : ''"
-                                        [attr.disabled]="!validaBtnUpdateTelContPers(cont.token_contacto,tel.token_telefono) ? true : null"
-                                        [attr.aria-disabled]="!validaBtnUpdateTelContPers(cont.token_contacto,tel.token_telefono) ? true : null"
-                                        (click)="validaBtnUpdateTelContPers(cont.token_contacto,tel.token_telefono) && updatePhoneContacto(clientInfo.token_cliente,cont.token_contacto,tel.token_telefono,tel.etiqueta_edit,tel.telefono_edit,tel.extension_edit);">
-                                        <i class="fa-solid fa-floppy-disk"
-                                          style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;{{'sav_cam'
-                                        | translate}}
-                                      </a>
-                                    </td>
-                                    <td class="ultimo">
-                                      <a (click)="deletePhoneContacto(clientInfo.token_cliente,cont.token_contacto,tel.token_telefono);"
-                                        class="btn btn_extend deleteRegCont text-bg-danger rounded-3 badge"><i
-                                          class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}</a>
-                                    </td>
-                                  </tr>
-                                </ng-template>
-                                <ng-template pTemplate="emptymessage">
-                                  <tr>
-                                    <td colspan="6" class="text-center py-4">
-                                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                                        {{'no_rows' | translate}}
-                                      </p>
-                                    </td>
-                                  </tr>
-                                </ng-template>
-                              </p-table>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
+                <ng-template let-ltEtq #item>
+                  <div class="flex items-center gap-2">
+                    <div>{{ltEtq.clave}}</div>
+                  </div>
                 </ng-template>
-                <ng-template pTemplate="emptymessage">
-                  <tr>
-                    <td colspan="8" class="text-center py-4">
-                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-                        {{'no_rows' | translate}}
-                      </p>
-                    </td>
-                  </tr>
-                </ng-template>
-              </p-table>
+              </p-select>
+            </div>
+            <div class="col-4 input-group">
+              <label class="activeInput">Tel&eacute;fono</label>
+              <ngx-material-intl-tel-input 
+                id="txtTelefonoNewCont_regClient" 
+                [fieldControl]="formInsideData.get('phone')" 
+                [preferredCountries]="preferredCountries" 
+                [enablePlaceholder]="true" 
+                maxLength="15" 
+                name="phone" 
+                (input)="probarNewTextPhone();nuevoContactoClienteTelefonoNumero($event);"
+              >
+              </ngx-material-intl-tel-input>
+            </div>
+            <div class="col-4 input-group">
+              <label class="activeInput">Extensi&oacute;n</label>
+              <input class="validate" type="number" id="txtExtensionNewCont_regClient" (keyup)="nuevoContactoClienteTelefonoExtension($event.target);">
+            </div>
+            <div class="col-12" style="display: flex;justify-content: end;">
+              <a pButton type="button" label="Agregar" icon="pi pi-plus" class="btn btn_extend p-button-success" [attr.disabled]="!validaPhoneContacto" (click)="validaPhoneContacto && addPhoneNewContacto();"></a>
             </div>
           </div>
-        </div>
+          <p-table #listPhoneContList [value]="modeloContactoCL.contactoListTelefono" dataKey="nomina_clave" [globalFilterFields]="['etiqueta','telefono_complete','extension']">
+            <ng-template #caption>
+              <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
+                <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="listPhoneContList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th pSortableColumn="etiqueta">Tipo&nbsp;<p-sortIcon field="etiqueta"/></th>
+                <th pSortableColumn="telefono_complete">Tel&eacute;fono&nbsp;<p-sortIcon field="telefono_complete"/></th>
+                <th pSortableColumn="extension">Extensi&oacute;n&nbsp;<p-sortIcon field="extension"/></th>
+                <th class="ultimo"></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-telPers let-index="rowIndex">
+              <tr>
+                <td>{{telPers.etiqueta}}</td>
+                <td>{{telPers.telefono_complete}}</td>
+                <td>{{telPers.extension}}</td>
+                <td class="ultimo">
+                  <a class="btn_extend btn text-bg-danger rounded-3" (click)="deleteNewPhoneContacto(index);">
+                    <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                  </a>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="4" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </p-dialog>
       </div>
     </div>
     <div class="col-12" *ngIf="clientInfo.tiene_docs_fiscales == true" style="border-top: solid 1px lightgray!important;padding: 0 !important;">
@@ -623,6 +558,104 @@
         </div>
       </div>
     </div>
+
+          <div class="col-12 row" style="padding:0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
+              <h6 class="title">¿Cuenta con documentaci&oacute;n fiscal?</h6>
+            </div>
+            <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+              <label class="form-check-label">No</label>
+              <input class="form-check-input" type="checkbox" (click)="decide_docs_fiscales($event.target);">
+              <label class="form-check-label">{{'yes' | translate}}</label>
+            </div>
+            <div id="decidedocs_fiscales" class="col-12 noneView" style="padding: 0;">
+              <table class="centered white">
+                <thead>
+                  <tr>
+                    <th style="width: 400px!important;">Documento</th>
+                    <th>{{'file_name' | translate}}</th>
+                    <th class="ultimo">Escanear</th>
+                    <th class="ultimo">Ver</th>
+                    <th class="ultimo">Eliminar</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr id="trDocSitFiscal">
+                    <td>Constancia de situaci&oacute;n fiscal</td>
+                    <td><input class="form-control" type="file" id="file_situacion_fiscal" (change)="cargaDocssitfiscal($event);"></td>
+                    <td class="ultimo">
+                      <a class="btn text-bg-primary disabled" disabled (click)="clickEscannersitfiscal();">
+                        <i class="fa-solid fa-qrcode"></i>
+                      </a>
+                    </td>
+                    <td class="ultimo">
+                      <a pButton icon="pi pi-eye" class="btn text-bg-primary" 
+                        [ngClass]="!modeloDocFiscalesCL.htmlSituacionFiscal ? 'disabled' : ''" 
+                        [attr.disabled]="!modeloDocFiscalesCL.htmlSituacionFiscal ? true : null"
+                        [attr.aria-disabled]="!modeloDocFiscalesCL.htmlSituacionFiscal ? true : null" 
+                        (click)="verModalDocSitFiscal();">
+                      </a>
+                    </td>
+                    <td class="ultimo">
+                      <a class="btn text-bg-danger rounded-3"
+                        [ngClass]="!modeloDocFiscalesCL.htmlSituacionFiscal ? 'disabled' : ''" 
+                        [attr.disabled]="!modeloDocFiscalesCL.htmlSituacionFiscal ? true : null"
+                        [attr.aria-disabled]="!modeloDocFiscalesCL.htmlSituacionFiscal ? true : null"  
+                        (click)="deleteDocSitfiscal();">
+                        <i class="fa-solid fa-eraser"></i>
+                      </a>
+                    </td>
+                  </tr>
+                  <tr id="trDocCumplimientoObFiscales">
+                    <td>Constancia de cumplimiento de obligaciones fiscales</td>
+                    <td><input class="form-control" type="file" id="file_cumplimiento_obfisc" (change)="cargaDocscumplimiento($event);"></td>
+                    <td class="ultimo"><a class="btn text-bg-primary disabled" disabled (click)="clickEscannercumplimiento();"><i class="fa-solid fa-qrcode"></i></a></td>
+                    <td class="ultimo">
+                      <a pButton icon="pi pi-eye" class="btn text-bg-primary" 
+                        [ngClass]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? 'disabled' : ''"
+                        [attr.disabled]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? true : null"
+                        [attr.aria-disabled]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? true : null" 
+                        (click)="verModalDocCumplimObligFisc();">
+                      </a>
+                    </td>
+                    <td class="ultimo">
+                      <a class="btn text-bg-danger rounded-3" 
+                        [ngClass]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? 'disabled' : ''"
+                        [attr.disabled]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? true : null"
+                        [attr.aria-disabled]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? true : null" 
+                        (click)="deleteDocCumplimientoObFiscales();">
+                        <i class="fa-solid fa-eraser"></i>
+                      </a>
+                    </td>
+                  </tr>
+                  <tr id="trDocContratos">
+                    <td>Contratos</td>
+                    <td><input class="form-control" type="file" id="file_contratos" (change)="cargaDocsContratos($event);"></td>
+                    <td class="ultimo"><a class="btn text-bg-primary disabled" disabled (click)="clickEscannercontratos();"><i class="fa-solid fa-qrcode"></i></a></td>
+                    <td class="ultimo">
+                      <a pButton icon="pi pi-eye" class="btn text-bg-primary" 
+                        [ngClass]="!modeloDocFiscalesCL.htmlContratos ? 'disabled' : ''"  
+                        [attr.disabled]="!modeloDocFiscalesCL.htmlContratos ? true : null"  
+                        [attr.aria-disabled]="!modeloDocFiscalesCL.htmlContratos ? true : null" 
+                        (click)="verModalConstanciaContratos();">
+                      </a>
+                    </td>
+                    <td class="ultimo">
+                      <a class="btn text-bg-danger rounded-3" 
+                        [ngClass]="!modeloDocFiscalesCL.htmlContratos ? 'disabled' : ''"  
+                        [attr.disabled]="!modeloDocFiscalesCL.htmlContratos ? true : null"  
+                        [attr.aria-disabled]="!modeloDocFiscalesCL.htmlContratos ? true : null" 
+                        (click)="deleteDocContratos();">
+                        <i class="fa-solid fa-eraser"></i>
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p-divider style="z-index: 1000 !important;"/>
+
     <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
       <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
         <h6 class="title">¿Tiene una l&iacute;nea de cr&eacute;dito activa?</h6>

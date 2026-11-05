@@ -14,7 +14,7 @@ import { InterfMetodoPago } from "../../../../../../../interfaces/interf-metodo-
 import { ValidatorServService } from "../../../../../../../servicios/validator-serv.service";
 import { ServEncryptService } from "../../../../../../../servicios/ssic/serv-encrypt.service";
 import { TranslateService } from "@ngx-translate/core";
-import { clienteModelo } from "../../../../../../../modelos/clienteModelo";
+import { clienteModelo } from "../../../../../../../modelos/clientes/clienteModelo";
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from "ngx-file-drop";
 import Swal from "sweetalert2";
 import { Router } from "@angular/router";

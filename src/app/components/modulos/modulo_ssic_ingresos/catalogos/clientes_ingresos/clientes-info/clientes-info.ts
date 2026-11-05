@@ -17,6 +17,12 @@ import { InterfPagoForma } from '../../../../../../interfaces/interf-pago-forma'
 import { InterfUmedida } from '../../../../../../interfaces/interf-umedida';
 import { InterfPais } from '../../../../../../interfaces/interf-pais';
 import numeral from 'numeral';
+import { contactoDatosModelo } from '../../../../../../modelos/clientes/contactoDatosModelo';
+import { MessageService } from 'primeng/api';
+import { Html5QrcodeScanner, Html5Qrcode } from "html5-qrcode";
+import { global } from '../../../../../../servicios/global_ssic';
+import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from "ngx-file-drop";
+import { clientesDocFiscalModelo } from '../../../../../../modelos/clientesDocFiscalModelo';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 
 @Component({
@@ -68,26 +74,27 @@ export class ClientesInfo implements OnInit{
   detalleClienteArray:any = [];
 
   //contacto
-  nuevoRegistro = { apellidoPaterno: '', apellidoMaterno: '', nombres: '', area: '', cargo: '' };
-  public personal_contacto_paterno:string = "";
-  public personal_contacto_materno:string = "";
-  public personal_contacto_nombres:string = "";
-  public personal_contacto_area:string = "";
-  public personal_contacto_cargo:string = "";
-  public personal_contacto_email:string = "";
-  personal_contacto_email_lista:any = []; 
+  tipos_telefonos: any = [];
+  public viewMailContModal: boolean = false;
+  public viewTelefonoContModal: boolean = false;
 
-  public personal_contacto_phone_etiqueta:string = "";
-  public personal_contacto_phone_numero:string = "";
-  public personal_contacto_phone_extension:string = "";
-  personal_contacto_telefono_lista:any = []; 
-  contactoSeleccionadoPhone:string = "";
-  contactoSeleccionadoEmails:string = "";
+  public modeloContactoCL: contactoDatosModelo;
+  //public personal_contacto_paterno:string = "";
+  //public personal_contacto_materno:string = "";
+  //public personal_contacto_nombres:string = "";
+  //public personal_contacto_area:string = "";
+  //public personal_contacto_cargo:string = "";
+  //public personal_contacto_email:string = "";
+  //contPersMailList:any = []; 
+  //public personal_contacto_phone_etiqueta:string = "";
+  //public personal_contacto_phone_numero:string = "";
+  //public personal_contacto_phone_extension:string = "";
+  //contPersTelefonoList:any = []; 
 
-  public txtEtiquetaPersonal:string = "";
-  public txtPhonePersonalAll:string = "";
-  public txtPhoneExtPersonal:string = "";
-  public txtMailPersonalClient_reg:string = "";
+  public clientContactoRegistNewEMail:string = "";
+  public clientContactoRegistNewPhoneEtiqueta:string = "";
+  public clientContactoRegistNewPhoneNumero:string = "";
+  public clientContactoRegistNewPhoneExtension:string = "";
 
   separateDialCode = false;
   CountryISO = CountryISO.Mexico;
@@ -95,8 +102,15 @@ export class ClientesInfo implements OnInit{
   formInsideData: FormGroup;
   existingPhoneNumber: string = '+1234567890';
 
+  //documentación fiscal 
+  public modeloDocFiscalesCL: clientesDocFiscalModelo;
+  // informacion fiscal
+  public files: NgxFileDropEntry[] = [];
+  public files_anexos: any[] = [];
+
   //creditos
   public decideaceptcredito:boolean = false; 
+  cred_comienza_cobro: any = [];
 
   public decideformacobroDetail:boolean = false;
   public bool_valida_creditos:boolean = false;
@@ -129,8 +143,11 @@ export class ClientesInfo implements OnInit{
     private _monedasServ: MonedasService,
     private _regimen:RegimenFiscalService,
     private fb: FormBuilder,
-    private cd: ChangeDetectorRef
+    private cd: ChangeDetectorRef,
+    private messageService: MessageService
   ) {
+    this.modeloContactoCL = new contactoDatosModelo('','','','','','',[],'','','',[]);
+    this.modeloDocFiscalesCL = new clientesDocFiscalModelo(false, "", null, null, null, null, null, null, null, null, null);
     this.formInsideData = this.fb.group({
       phone: ['', [Validators.required]],
       regimen_fiscal: null,
@@ -148,8 +165,24 @@ export class ClientesInfo implements OnInit{
     this.listFormaCobro();
     this.listarMonedas();
     this.reg_fiscal_all();
-    this.reg_fiscal_pf()
+    this.reg_fiscal_pf();
     this.reg_fiscal_pm();
+    
+    this.tipos_telefonos = [
+      { clave: 'Casa', valor: 'casa' },
+      { clave: 'Móvil', valor: 'movil' },
+      { clave: 'Trabajo', valor: 'trabajo' },
+      { clave: 'Fax', valor: 'fax' },
+      { clave: 'Otro', valor: 'otro' }
+    ];
+
+    this.cred_comienza_cobro = [
+      { clave: 'Cada inicio de mes', valor: 'cada.inicio.mes' },
+      { clave: 'Se emite/envía orden de cobro', valor: 'sistem.emite.orden.cobro' },
+      { clave: 'Se emite factura al cliente', valor: 'seemite.facturaal.cliente' },
+      { clave: 'El producto salga de nuestras bodegas', valor: 'producto.sale.nuestras.bodegas' },
+      { clave: 'El producto es entregado en las bodegas del cliente', valor: 'producto.entregado.bodegas.cliente' },
+    ];
   }
 
   reg_fiscal_all(){
@@ -280,58 +313,38 @@ export class ClientesInfo implements OnInit{
 
   validaNewNombreClient(valor:any,clientInfo:any){
     clientInfo.nombre_cliente_edit = valor.value;
-    if (valor.value != "" && valor.value.length >= 4 && this.validator.strFilter(valor.value) == true && valor.value != clientInfo.nombre_cliente) {
-      this.validator.correctoInput(valor,"Nombre completo / razón social del cliente");
-    } else {
-      this.validator.errorInput(valor,"Ingresa nombre completo / razón social del cliente");
-    }
+    const validacion = valor.value != "" && valor.value.length >= 4 && this.validator.strFilter(valor.value) && valor.value != clientInfo.nombre_cliente; 
+    validacion ? this.validator.correctoInput(valor,"Nombre completo / razón social del cliente") : this.validator.errorInput(valor,"Ingresa nombre completo / razón social del cliente");
   }
 
   validaNewRfcClient(event:any,clientInfo:any){
+    clientInfo.rfc_client_edit = event.value;
     if (clientInfo.subClasificacionSimple == "PF") {
-      clientInfo.rfc_client_edit = event.value;
-      if (event.value != "" && this.validator.filtroRFCGeneral(event.value) == true && event.value.length == 13 && event.value != clientInfo.rfc_client) {
-        this.validator.correctoInput(event,"Escriba su rfc con Homoclave");
-      } else {
-        this.validator.errorInput(event,"Rfc incorrecto (13 caracteres Ej. ABCD000000XXX)");
-      }
+      const validacion = event.value != "" && this.validator.filtroRFCGeneral(event.value) && event.value.length == 13 && event.value != clientInfo.rfc_client;
+      validacion ? this.validator.correctoInput(event,"Escriba su rfc con Homoclave") : this.validator.errorInput(event,"Rfc incorrecto (13 caracteres Ej. ABCD000000XXX)");
     }
     if (clientInfo.subClasificacionSimple == "PM") {
-      clientInfo.rfc_client_edit = event.value;
-      if (event.value != "" && this.validator.filtroRFCGeneral(event.value) == true && event.value.length == 12 && event.value != clientInfo.rfc_client) {
-        this.validator.correctoInput(event,"Escriba su rfc con Homoclave");
-      }
-      else{
-        this.validator.errorInput(event,"Rfc incorrecto (12 caracteres Ej. ABC000000XXX)");
-      }
+      const validacion = event.value != "" && this.validator.filtroRFCGeneral(event.value) && event.value.length == 12 && event.value != clientInfo.rfc_client;
+      validacion ? this.validator.correctoInput(event,"Escriba su rfc con Homoclave") : this.validator.errorInput(event,"Rfc incorrecto (12 caracteres Ej. ABC000000XXX)");
     }
   }
 
   validaNewTaxIdClient(event:any,clientInfo:any){
     clientInfo.tax_id_client_edit = event.value;
-    if (event.value != "" && event.value.length >= 9 && event.value.length <= 40 && this.validator.strFilEmp(event.value) && event.value != clientInfo.tax_id_client) {
-      this.validator.correctoInput(event,"Escriba Tax ID del cliente");
-    } else {
-      this.validator.errorInput(event,"Tax ID del cliente no es correcto");
-    }
+    const validacion = event.value != "" && event.value.length >= 9 && event.value.length <= 40 && this.validator.strFilEmp(event.value) && event.value != clientInfo.tax_id_client;
+    validacion ? this.validator.correctoInput(event,"Escriba Tax ID del cliente") : this.validator.errorInput(event,"Tax ID del cliente no es correcto");
   }
 
   keyupComercialName(event:any,clientInfo:any){
     clientInfo.nombre_comercial_edit = event.value;
-    if (event.value != "" && this.validator.strFilEmp(event.value) && event.value != clientInfo.nombre_comercial) {
-      this.validator.correctoInputRow(event);
-    } else {
-      this.validator.errorInputRow(event);
-    }
+    const validacion = event.value != "" && this.validator.strFilEmp(event.value) && event.value != clientInfo.nombre_comercial;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   changeSitioWeb(event:any,clientInfo:any){
     clientInfo.sitio_web_edit = event.value;
-    if (event.value != "" && this.validator.filtroUrl("https://"+event.value) && event.value != clientInfo.sitio_web) {
-      this.validator.correctoInputRow(event);
-    } else {
-      this.validator.errorInputRow(event);
-    }
+    const validacion = event.value != "" && this.validator.filtroUrl("https://"+event.value) && event.value != clientInfo.sitio_web;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   changeRegimenFiscal(token_regimen_fiscal:any,clientInfo:any){
@@ -406,363 +419,44 @@ export class ClientesInfo implements OnInit{
     this.detalleClienteArray[0]["tiene_contacto_registrado_edit"] = event.checked == true ? true : false;
   }
 
-  keyupPersNewContPaterno(event:any){
-    if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4) {
-      this.personal_contacto_paterno = event.value;
-      this.validator.correctoInputRow(event);
-    } else {
-      this.personal_contacto_paterno = "";
-      this.validator.errorInputRow(event);
-    }
+  //contactos registrados
+  contRegistradoApePaterno(contacto:any,event:any){
+    contacto.paterno_edit = event.value;
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4 && event.value != contacto.paterno;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupPersNewContMaterno(event:any){
-    if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4) {
-      this.personal_contacto_materno = event.value;
-      this.validator.correctoInputRow(event);
-    } else {
-      this.personal_contacto_materno = "";
-      this.validator.errorInputRow(event);
-    }
+  contRegistradoApeMaterno(contacto:any,event:any){
+    contacto.materno_edit = event.value;
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4 && event.value != contacto.materno;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupPersNewContNombres(event:any){
-    if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 3) {
-      this.personal_contacto_nombres = event.value;
-      this.validator.correctoInputRow(event);
-    } else {
-      this.personal_contacto_nombres = "";
-      this.validator.errorInputRow(event);
-    }
+  contRegistradoNombres(contacto:any,event:any){
+    contacto.nombre_edit = event.value;
+    const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 3 && event.value != contacto.nombre;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupPersNewContArea(event:any){
-    if (event.value != '' && this.validator.strFilEmp(event.value) == true) {
-      this.personal_contacto_area = event.value;
-      this.validator.correctoInputRow(event);
-    } else {
-      this.personal_contacto_area = "";
-      this.validator.errorInputRow(event);
-    }
+  contRegistradoArea(contacto:any,event:any){
+    contacto.area_contacto_edit = event.value;
+    const validacion = event.value != '' && this.validator.strFilEmp(event.value) == true && event.value != contacto.area_contacto;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupPersNewContCargo(event:any){
-    if (event.value != '' && this.validator.strFilEmp(event.value) == true) {
-      this.personal_contacto_cargo = event.value;
-      this.validator.correctoInputRow(event);
-    } else {
-      this.personal_contacto_cargo = "";
-      this.validator.errorInputRow(event);
-    }
+  contRegistradoCargo(contacto:any,event:any){
+    contacto.cargo_contacto_edit = event.value;
+    const validacion = event.value != '' && this.validator.strFilEmp(event.value) == true && event.value != contacto.cargo_contacto;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupPersNewContEmail(event:any){
-    if (event.value != '' && this.validator.filtroCorreo(event.value) == true) {
-      this.personal_contacto_email = event.value;
-      this.validator.correctoInputRow(event);
-    } else {
-      this.personal_contacto_email = "";
-      this.validator.errorInputRow(event);
-    }
-  }
-
-  addMailNewContacto(){
-    var contPersEmail:any = document.getElementById("contPersClientNewEmail");
-    if (this.personal_contacto_email != '' && this.validator.filtroCorreo(this.personal_contacto_email) == true) {
-      this.personal_contacto_email_lista.push(this.personal_contacto_email);
-      console.log(this.personal_contacto_email_lista);
-      this.personal_contacto_email = '';
-      this.validator.limpiaInputRow(contPersEmail);
-      this.validaMailTelContacto();
-    } else {
-      this.validator.errorInputRow(contPersEmail);
-      this.validaMailTelContacto();
-    }
-  }
-
-  deleteMailNewContacto(position:any) {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_delete"),
-      icon: 'warning',
-      confirmButtonColor: '#388E3C',
-      confirmButtonText: this.translate.instant("swal_yes_delete"),
-      showCancelButton: true,
-      cancelButtonColor: '#D32F2F',
-      cancelButtonText: this.translate.instant("swal_cancel"),
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.personal_contacto_email_lista.splice(position,1);
-        if (this.personal_contacto_email_lista.length == 0) {
-          this.validaMailTelContacto();
-        }
-      }
-    });
-  }
-
-  contNewTelefonoTipoChange(event:any){
-    this.personal_contacto_phone_etiqueta = event.value != '' && this.validator.filtroAlfaNumerico(event.value) ? event.value : "";
-  }
-
-  probarNewTextPhone(){
-    if (this.formInsideData.valid) {
-      const phoneNumber = this.formInsideData.get('phone')?.value;
-      console.log('Número de teléfono registrado:',phoneNumber);
-    }
-  }
-
-  contNewTelefonoNumero(event:any){
-    if (event.value != "" && event.value.length >= 5 && this.validator.filtroPhone(event.value) == true && this.formInsideData.valid) {
-      const phoneNumber = this.formInsideData.get('phone')?.value;
-      this.validator.correctoInputRow(event);
-      this.personal_contacto_phone_numero = phoneNumber;
-      console.log(this.personal_contacto_phone_numero);
-    } else {
-      this.personal_contacto_phone_numero = "";
-      this.validator.errorInputRow(event);
-    }
-  }
-
-  contNewTelefonoExtension(event:any){
-    if (event.value != "" && event.value.length >= 1 && this.validator.filtroNum(event.value) == true) {
-      this.validator.correctoInputRow(event);
-      this.personal_contacto_phone_extension = event.value;
-    } else {
-      this.personal_contacto_phone_extension = "";
-      this.validator.errorInputRow(event);
-    }
-  }
-
-  addPhoneNewContacto() {
-    var etiquetaCont_regClient:any = document.getElementById("etiquetaNewCont_regClient");
-    var txtTelefonoCont_reg:any = document.getElementById("txtTelefonoNewCont_regClient");
-    var txtExtension_reg:any = document.getElementById("txtExtensionNewCont_regClient");
-    if ((this.personal_contacto_phone_etiqueta != '' && this.validator.strFilter(this.personal_contacto_phone_etiqueta) == true) && this.personal_contacto_phone_numero != '') {
-      this.validaMailTelContacto();
-      if ((this.personal_contacto_phone_extension == '') || (this.personal_contacto_phone_extension != '' && this.personal_contacto_phone_extension.length >= 1 && this.validator.filtroNum(this.personal_contacto_phone_extension) == true)) {
-        this.personal_contacto_telefono_lista.push({
-          "etiqueta":this.personal_contacto_phone_etiqueta,
-          "telefono_complete":this.personal_contacto_phone_numero,
-          "extension":this.personal_contacto_phone_extension,
-        });
-        this.personal_contacto_phone_etiqueta = '';
-        this.personal_contacto_phone_numero = '';
-        this.personal_contacto_phone_extension = '';
-        this.validator.limpiaSelect(etiquetaCont_regClient);
-        this.validator.limpiaInputRow(txtTelefonoCont_reg);
-        this.validator.limpiaInputRow(txtExtension_reg);
-      } else {
-        this.validator.errorInputRow(txtExtension_reg);
-      }
-      console.log(this.personal_contacto_telefono_lista);
-    } else {
-      this.validaMailTelContacto();
-      //M.toast({html: "Complete los campos vacios", classes: 'rounded'});
-      if(this.personal_contacto_phone_etiqueta == '' || this.validator.strFilter(this.personal_contacto_phone_etiqueta) == false){
-        this.validator.errorInputRow(etiquetaCont_regClient);
-      }
-      if(this.personal_contacto_phone_numero == ''){
-        this.validator.errorInputRow(txtTelefonoCont_reg);
-      }
-    }
-  }
-
-  deleteNewPhoneContacto(position:any) {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_delete"),
-      icon: 'warning',
-      confirmButtonColor: '#388E3C',
-      confirmButtonText: this.translate.instant("swal_yes_insert"),
-      showCancelButton: true,
-      cancelButtonColor: '#D32F2F',
-      cancelButtonText: this.translate.instant("swal_cancel"),
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.personal_contacto_telefono_lista.splice(position,1);
-        if (this.personal_contacto_telefono_lista.length == 0) {
-          this.validaMailTelContacto();
-        }
-      }
-    });
-  }
-
-  enableBtnContacto(){
+  validaBtnUpdateContPers(contacto:any): boolean{
     return (
-      (this.personal_contacto_paterno != '' && this.validator.strFilter(this.personal_contacto_paterno) == true && this.personal_contacto_paterno.length >= 4) &&
-      (this.personal_contacto_materno != '' && this.validator.strFilter(this.personal_contacto_materno) == true && this.personal_contacto_materno.length >= 4) &&
-      (this.personal_contacto_nombres != '' && this.validator.strFilter(this.personal_contacto_nombres) == true && this.personal_contacto_nombres.length >= 3) &&
-      (this.personal_contacto_area != '' && this.validator.strFilter(this.personal_contacto_area) == true && this.personal_contacto_area.length >= 5) &&
-      (this.personal_contacto_cargo != '' && this.validator.strFilter(this.personal_contacto_cargo) == true && this.personal_contacto_cargo.length >= 5) &&
-      (this.personal_contacto_email_lista.length > 0 || this.personal_contacto_telefono_lista.length > 0)
-    );
-  }
-
-  validaMailTelContacto(){
-    if (this.personal_contacto_email_lista.length > 0 && this.personal_contacto_telefono_lista.length > 0) {
-      $("#btnModalPersMailTelMain").removeClass("btnError");
-    } else {
-      $("#btnModalPersMailTelMain").addClass("btnError");
-    }
-  }
-
-  registraNuevoContacto(token_cliente:any) {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: "¿Desea agregar este personal de contacto?",
-      icon: 'warning',
-      confirmButtonColor: '#388E3C',
-      confirmButtonText: this.translate.instant("swal_yes_insert"),
-      showCancelButton: true,
-      cancelButtonColor: '#D32F2F',
-      cancelButtonText: this.translate.instant("swal_cancel"),
-    }).then((result) => {
-      if (result.isConfirmed) {
-        if ((this.personal_contacto_paterno != '' && this.validator.strFilter(this.personal_contacto_paterno) == true && this.personal_contacto_paterno.length >= 4) &&
-          (this.personal_contacto_materno != '' && this.validator.strFilter(this.personal_contacto_materno) == true && this.personal_contacto_materno.length >= 4) &&
-          (this.personal_contacto_nombres != '' && this.validator.strFilter(this.personal_contacto_nombres) == true && this.personal_contacto_nombres.length >= 3) &&
-          (this.personal_contacto_area != '' && this.validator.strFilter(this.personal_contacto_area) == true && this.personal_contacto_area.length >= 5) &&
-          (this.personal_contacto_cargo != '' && this.validator.strFilter(this.personal_contacto_cargo) == true && this.personal_contacto_cargo.length >= 5) &&
-          (this.personal_contacto_email_lista.length != 0 || this.personal_contacto_telefono_lista.length != 0)) {
-          
-          this._clientServ.registraNuevoContactoCliente(
-            token_cliente,
-            this.personal_contacto_paterno,
-            this.personal_contacto_materno,
-            this.personal_contacto_nombres,
-            this.personal_contacto_area,
-            this.personal_contacto_cargo,
-            this.personal_contacto_email_lista,
-            this.personal_contacto_telefono_lista).subscribe(
-            response => {
-              let translate_response = this.translate.instant(response.message);
-              if (response.status == "success") {
-                Swal.fire({
-                  position:"center",
-                  icon: "success",
-                  title: translate_response,
-                  showConfirmButton:false,
-                  timer: 3000
-                });
-                //this.listaGeneralClientes();
-                //this.listaMXClientes();
-                //this.listaEXTClientes();
-                this.extraerClienteData();
-
-                this.personal_contacto_paterno = "";
-                this.personal_contacto_materno = "";
-                this.personal_contacto_nombres = "";
-                this.personal_contacto_area = "";
-                this.personal_contacto_cargo = "";
-                this.personal_contacto_email_lista = []; 
-                this.personal_contacto_telefono_lista = [];
-              }
-              if (response.status == "error") {
-                Swal.fire({
-                  position:"top-end",
-                  icon: "warning",
-                  title: translate_response,
-                  showConfirmButton:false,
-                  timer: 3000
-                })
-              }
-            },
-            error => {console.log(error);}
-          );
-
-        } else {
-          Swal.fire({
-            position:'top-end',
-            icon: 'warning',
-            title: 'complete los campos vacios',
-            showConfirmButton:false,
-            timer: 3000
-          })
-        }
-      }
-    })
-  }
-
-  verNewTelefonosReg(contacto:any) {
-    this.nuevoContactoPhone = this.nuevoContactoPhone === contacto ? null : contacto;
-  }
-
-  verNewEmailsReg(contacto:any) {
-    this.nuevoContactoEmails = this.nuevoContactoEmails === contacto ? null : contacto;
-  }
-
-  verTelefonos(contacto:any) {
-    this.contactoSeleccionadoPhone = this.contactoSeleccionadoPhone === contacto ? null : contacto;
-  }
-
-  verEmails(contacto:any) {
-    this.contactoSeleccionadoEmails = this.contactoSeleccionadoEmails === contacto ? null : contacto;
-  }
-
-  keyupPersListContPaterno(token_contacto:any,event:any){
-    const index = this.detalleClienteArray[0]["contacto_registrado"].findIndex((cont:any) => cont.token_contacto === token_contacto);
-    let pos_contacto = this.detalleClienteArray[0]["contacto_registrado"][index];
-    pos_contacto["paterno_edit"] = event.value;
-    if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4 && event.value != pos_contacto["paterno"]) {
-      this.validator.correctoInputRow(event);
-    } else {
-      this.validator.errorInputRow(event);
-    }
-  }
-
-  keyupPersListContMaterno(token_contacto:any,event:any){
-    const index = this.detalleClienteArray[0]["contacto_registrado"].findIndex((cont:any) => cont.token_contacto === token_contacto);
-    let pos_contacto = this.detalleClienteArray[0]["contacto_registrado"][index];
-    pos_contacto["materno_edit"] = event.value;
-    if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4 && event.value != pos_contacto["materno"]) {
-      this.validator.correctoInputRow(event);
-    } else {
-      this.validator.errorInputRow(event);
-    }
-  }
-
-  keyupPersListContNombres(token_contacto:any,event:any){
-    const index = this.detalleClienteArray[0]["contacto_registrado"].findIndex((cont:any) => cont.token_contacto === token_contacto);
-    let pos_contacto = this.detalleClienteArray[0]["contacto_registrado"][index];
-    pos_contacto["nombre_edit"] = event.value;
-    if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 3 && event.value != pos_contacto["nombre"]) {
-      this.validator.correctoInputRow(event);
-    } else {
-      this.validator.errorInputRow(event);
-    }
-  }
-
-  keyupPersListContArea(token_contacto:any,event:any){
-    const index = this.detalleClienteArray[0]["contacto_registrado"].findIndex((cont:any) => cont.token_contacto === token_contacto);
-    let pos_contacto = this.detalleClienteArray[0]["contacto_registrado"][index];
-    pos_contacto["area_contacto_edit"] = event.value;
-    if (event.value != '' && this.validator.strFilEmp(event.value) == true && event.value != pos_contacto["area_contacto"]) {
-      this.validator.correctoInputRow(event);
-    } else {
-      this.validator.errorInputRow(event);
-    }
-  }
-
-  keyupPersListContCargo(token_contacto:any,event:any){
-    const index = this.detalleClienteArray[0]["contacto_registrado"].findIndex((cont:any) => cont.token_contacto === token_contacto);
-    let pos_contacto = this.detalleClienteArray[0]["contacto_registrado"][index];
-    pos_contacto["cargo_contacto_edit"] = event.value;
-    if (event.value != '' && this.validator.strFilEmp(event.value) == true && event.value != pos_contacto["cargo_contacto"]) {
-      this.validator.correctoInputRow(event);
-    } else {
-      this.validator.errorInputRow(event);
-    }
-  }
-
-  validaBtnUpdateContPers(token_contacto:any): boolean{
-    const index = this.detalleClienteArray[0]["contacto_registrado"].findIndex((cont:any) => cont.token_contacto === token_contacto);
-    let pos_contacto = this.detalleClienteArray[0]["contacto_registrado"][index];
-    return (
-      pos_contacto["paterno_edit"] != pos_contacto["paterno"] ||
-      pos_contacto["materno_edit"] != pos_contacto["materno"] ||
-      pos_contacto["nombre_edit"] != pos_contacto["nombre"] ||
-      pos_contacto["area_contacto_edit"] != pos_contacto["area_contacto"] ||
-      pos_contacto["cargo_contacto_edit"] != pos_contacto["cargo_contacto"]
+      contacto.paterno_edit != contacto.paterno ||
+      contacto.materno_edit != contacto.materno ||
+      contacto.nombre_edit != contacto.nombre ||
+      contacto.area_contacto_edit != contacto.area_contacto ||
+      contacto.cargo_contacto_edit != contacto.cargo_contacto
     );
   }
 
@@ -812,37 +506,199 @@ export class ClientesInfo implements OnInit{
     })  
   }
 
-  telefonoTipoNewCont_regChange(event:any){
-    this.txtEtiquetaPersonal = event.value != '' && this.validator.filtroAlfaNumerico(event.value) ? event.value : "";
+  verEmails(contacto:any) {
+    contacto.ver_correos = contacto.ver_correos ? false : true;
   }
 
-  probarTextNewPhone(){
+  contRegistradoNewEmail(event:any){
+    const validacion = event.value != '' && this.validator.filtroCorreo(event.value);
+    this.clientContactoRegistNewEMail = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  addMailContacto(token_cliente:any,token_contacto:any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this._clientServ.agregaEMailContactoCliente(token_cliente,token_contacto,this.clientContactoRegistNewEMail).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              Swal.fire({
+                position:"center",
+                icon: "success",
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              });
+              //this.listaGeneralClientes();
+              //this.listaMXClientes();
+              //this.listaEXTClientes();
+              this.extraerClienteData();
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position:"top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            //console.log(error);
+          }
+        );
+      }
+    });
+  }
+
+  contactoEmailListMailEdit(mail:any,event:any){
+    mail.correo_edit = event.value;
+    const validacion = event.value != '' && this.validator.filtroCorreo(event.value) == true && event.value != mail.correo;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  updateEMailContacto(token_cliente:any,token_contacto:any,token_correo:any,correo:any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this._clientServ.updateEMailContactoCliente(token_cliente,token_contacto,token_correo,correo).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              Swal.fire({
+                position:"center",
+                icon: "success",
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              });
+              //this.listaGeneralClientes();
+              //this.listaMXClientes();
+              //this.listaEXTClientes();
+              this.extraerClienteData();
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position:"top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            //console.log(error);
+          }
+        );
+      }
+    });
+  }
+
+  deleteEMailContacto(token_cliente:any,token_contacto:any,token_correo:any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_delete"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_delete"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this._clientServ.deleteEMailContactoCliente(token_cliente,token_contacto,token_correo).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              Swal.fire({
+                position:"center",
+                icon: "success",
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              });
+              //this.listaGeneralClientes();
+              //this.listaMXClientes();
+              //this.listaEXTClientes();
+              this.extraerClienteData();
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position:"top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            //console.log(error);
+          }
+        );
+      }
+    });
+  }
+
+  verTelefonos(contacto:any) {
+    contacto.ver_telefonos = contacto.ver_telefonos ? false : true;
+  }
+
+  contRegistradoNewPhoneTipo(valor:any){
+    var newTelContRegistradoEtiqueta = document.getElementById("newTelContRegistradoEtiqueta");
+    const tip_tel = this.tipos_telefonos.find((row:any) => row.valor === valor);
+    const validacion = valor != "" && this.validator.filtroAlfaNumerico(tip_tel?.valor) && typeof tip_tel !== 'undefined';
+    this.clientContactoRegistNewPhoneEtiqueta = validacion ? tip_tel.valor : '';
+    validacion ? this.validator.correctoSelectBrowser(newTelContRegistradoEtiqueta) : this.validator.errorSelectBrowser(newTelContRegistradoEtiqueta);
+  }
+
+  contRegistradoNewPhoneProbar(){
     if (this.formInsideData.valid) {
-      const phoneNumber = this.formInsideData.get('phone')?.value;
-      console.log('Número de teléfono registrado:',phoneNumber);
+      console.log(this.formInsideData);
+      //const phone = this.formInsideData.get('telefono')?.value;
+      console.log(this.formInsideData.value.telefono);
+      const phone = this.formInsideData.value.telefono;
+      if (phone) {
+        console.log('Número internacional:', phone.internationalNumber);
+        console.log('Número nacional:', phone.nationalNumber);
+        console.log('Código de país:', phone.countryCode);
+        console.log('Dial code:', phone.dialCode);
+      }
     }
   }
 
-  telefonoKeyupNewNumeroCont_reg(event:any){
-    if (event.value != "" && event.value.length >= 5 && this.validator.filtroPhone(event.value) == true && this.formInsideData.valid) {
-      const phoneNumber = this.formInsideData.get('phone')?.value;
-      this.validator.correctoInputRow(event);
-      this.txtPhonePersonalAll = phoneNumber;
-      console.log(this.txtPhonePersonalAll);
-    } else {
-      this.txtPhonePersonalAll = "";
-      this.validator.errorInputRow(event);
-    }
+  contRegistradoNewPhoneNumero(event:any){
+    var txtTelefonoForContRegClient = document.getElementById("txtTelefonoForContRegClient");
+    const phone = this.formInsideData.value.phone;
+    const validacion = this.formInsideData.valid && phone.length >= 5 && this.validator.filtroPhone(phone);
+    this.clientContactoRegistNewPhoneNumero = validacion ? phone : '';
+    validacion ? this.validator.correctoTelefonos(txtTelefonoForContRegClient) : this.validator.errorTelefonos(txtTelefonoForContRegClient);
   }
 
-  telefonoKeyupNewExtension_reg(event:any){
-    if (event.value != "" && event.value.length >= 1 && this.validator.filtroNum(event.value) == true) {
-      this.validator.correctoInputRow(event);
-      this.txtPhoneExtPersonal = event.value;
-    } else {
-      this.txtPhoneExtPersonal = "";
-      this.validator.errorInputRow(event);
-    }
+  contRegistradoNewPhoneExtension(event:any){
+    const validacion = event.value != "" && event.value.length >= 1 && this.validator.filtroNum(event.value);
+    this.clientContactoRegistNewPhoneExtension = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   addPhoneContacto(token_cliente:any,token_contacto:any) {
@@ -860,10 +716,10 @@ export class ClientesInfo implements OnInit{
         var etiquetaCont_regClient:any = document.getElementById("etiquetaCont_regClient");
         var txtTelefonoCont_reg:any = document.getElementById("txtTelefonoCont_regClient");
         var txtExtension_reg:any = document.getElementById("txtExtension_regClient");
-        if ((this.txtEtiquetaPersonal != '' && this.validator.strFilter(this.txtEtiquetaPersonal) == true) && this.txtPhonePersonalAll != '' && 
-          ((this.txtPhoneExtPersonal == '') || (this.txtPhoneExtPersonal != '' && this.txtPhoneExtPersonal.length >= 1 && this.validator.filtroNum(this.txtPhoneExtPersonal) == true))) {
+        if ((this.clientContactoRegistNewPhoneEtiqueta != '' && this.validator.strFilter(this.clientContactoRegistNewPhoneEtiqueta) == true) && this.clientContactoRegistNewPhoneNumero != '' && 
+          ((this.clientContactoRegistNewPhoneExtension == '') || (this.clientContactoRegistNewPhoneExtension != '' && this.clientContactoRegistNewPhoneExtension.length >= 1 && this.validator.filtroNum(this.clientContactoRegistNewPhoneExtension) == true))) {
 
-          this._clientServ.agregaPhoneContactoCliente(token_cliente,token_contacto,this.txtEtiquetaPersonal,this.txtPhonePersonalAll,this.txtPhoneExtPersonal).subscribe(
+          this._clientServ.agregaPhoneContactoCliente(token_cliente,token_contacto,this.clientContactoRegistNewPhoneEtiqueta,this.clientContactoRegistNewPhoneNumero,this.clientContactoRegistNewPhoneExtension).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == "success") {
@@ -874,9 +730,9 @@ export class ClientesInfo implements OnInit{
                   showConfirmButton:false,
                   timer: 3000
                 });
-                this.txtEtiquetaPersonal = '';
-                this.txtPhonePersonalAll = '';
-                this.txtPhoneExtPersonal = '';
+                this.clientContactoRegistNewPhoneEtiqueta = '';
+                this.clientContactoRegistNewPhoneNumero = '';
+                this.clientContactoRegistNewPhoneExtension = '';
                 this.validator.limpiaSelect(etiquetaCont_regClient);
                 this.validator.limpiaInputRow(txtTelefonoCont_reg);
                 this.validator.limpiaInputRow(txtExtension_reg);
@@ -901,10 +757,10 @@ export class ClientesInfo implements OnInit{
           );
 
         } else {
-          if(this.txtEtiquetaPersonal == '' || this.validator.strFilter(this.txtEtiquetaPersonal) == false){
+          if(this.clientContactoRegistNewPhoneEtiqueta == '' || this.validator.strFilter(this.clientContactoRegistNewPhoneEtiqueta) == false){
             this.validator.errorInputRow(etiquetaCont_regClient);
           }
-          if(this.txtPhonePersonalAll == ''){
+          if(this.clientContactoRegistNewPhoneNumero == ''){
             this.validator.errorInputRow(txtTelefonoCont_reg);
           }
         }
@@ -912,69 +768,42 @@ export class ClientesInfo implements OnInit{
     });
   }
 
-  telefonoTipoCont_regChange(token_contacto:any,token_telefono:any,event:any){
-    const p = this.detalleClienteArray[0]["contacto_registrado"].findIndex((cont:any) => cont.token_contacto === token_contacto);
-    let pos_contacto = this.detalleClienteArray[0]["contacto_registrado"][p];
-    const t = pos_contacto["telefonos"].findIndex((tel:any) => tel.token_telefono === token_telefono);
-    let tel = pos_contacto["telefonos"][t];
-    tel["etiqueta_edit"] = event.value;
-    if (event.value != "" && event.value.length >= 1 && this.validator.filtroAlfaNumerico(event.value) && event.value != tel["etiqueta"]) {
-      this.validator.correctoInputRow(event);
-    } else {
-      this.validator.errorInputRow(event);
-    }
+  contactoPhoneListTipoEdit(tel:any,event:any){
+    tel.etiqueta_edit = event.value;
+    const validacion = event.value != "" && event.value.length >= 1 && this.validator.filtroAlfaNumerico(event.value) && event.value != tel.etiqueta;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  probarTextPhone(token_contacto:any,token_telefono:any){
-    const p = this.detalleClienteArray[0]["contacto_registrado"].findIndex((cont:any) => cont.token_contacto === token_contacto);
-    let pos_contacto = this.detalleClienteArray[0]["contacto_registrado"][p];
-    const t = pos_contacto["telefonos"].findIndex((tel:any) => tel.token_telefono === token_telefono);
-    let tel = pos_contacto["telefonos"][t];
-    const phoneNumber = tel["phoneForm"].get('phone')?.value;
-    tel["telefono_edit"] = phoneNumber;
+  contactoPhoneListProbar(tel:any){
+    const phoneNumber = tel.phoneForm.get('phone')?.value;
+    tel.telefono_edit = phoneNumber;
 
-    if (tel["phoneForm"].valid) {
-      const phoneNumber = tel["phoneForm"].get('phone')?.value;
+    if (tel.phoneForm.valid) {
+      const phoneNumber = tel.phoneForm.get('phone')?.value;
       console.log('Número de teléfono registrado:',phoneNumber);
     }
   }
 
-  telefonoKeyupNumeroCont_reg(token_contacto:any,token_telefono:any,event:any){
-    const p = this.detalleClienteArray[0]["contacto_registrado"].findIndex((cont:any) => cont.token_contacto === token_contacto);
-    let pos_contacto = this.detalleClienteArray[0]["contacto_registrado"][p];
-    const t = pos_contacto["telefonos"].findIndex((tel:any) => tel.token_telefono === token_telefono);
-    let tel = pos_contacto["telefonos"][t];
-    const phoneNumber = tel["phoneForm"].get('phone')?.value;
-    tel["telefono_edit"] = phoneNumber;
-    if (event.value != "" && event.value.length >= 5 && this.validator.filtroPhone(event.value) == true && tel["phoneForm"].valid && tel["telefono_edit"] != tel["telefono"]) {
-      this.validator.correctoInputRow(event);
-    } else {
-      this.validator.errorInputRow(event);
-    }
+  contactoPhoneListNumeroEdit(tel:any,event:any,index:number){
+    var telefonoCliente = document.getElementById("contactoTelefonoEditar"+index);
+    const phoneNumber = tel.phoneForm.get('phone')?.value;
+    tel.telefono_edit = phoneNumber;
+
+    const validacion = event.value != "" && event.value.length >= 5 && this.validator.filtroPhone(event.value) == true && tel.phoneForm.valid && tel.telefono_edit != tel.telefono;
+    validacion ? this.validator.correctoTelefonos(telefonoCliente) : this.validator.errorTelefonos(telefonoCliente);
   }
 
-  telefonoKeyupExtension_reg(token_contacto:any,token_telefono:any,event:any){
-    const p = this.detalleClienteArray[0]["contacto_registrado"].findIndex((cont:any) => cont.token_contacto === token_contacto);
-    let pos_contacto = this.detalleClienteArray[0]["contacto_registrado"][p];
-    const t = pos_contacto["telefonos"].findIndex((tel:any) => tel.token_telefono === token_telefono);
-    let tel = pos_contacto["telefonos"][t];
-    tel["extension_edit"] = event.value;
-    if (event.value != "" && event.value.length >= 1 && this.validator.filtroNum(event.value) == true && event.value != tel["extension"]) {
-      this.validator.correctoInputRow(event);
-    } else {
-      this.validator.errorInputRow(event);
-    }
+  contactoPhoneListExtensionEdit(tel:any,event:any){
+    tel.extension_edit = event.value;
+    const validacion = event.value != "" && event.value.length >= 1 && this.validator.filtroNum(event.value) == true && event.value != tel.extension;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  validaBtnUpdateTelContPers(token_contacto:any,token_telefono:any): boolean{
-    const p = this.detalleClienteArray[0]["contacto_registrado"].findIndex((cont:any) => cont.token_contacto === token_contacto);
-    let pos_contacto = this.detalleClienteArray[0]["contacto_registrado"][p];
-    const t = pos_contacto["telefonos"].findIndex((tel:any) => tel.token_telefono === token_telefono);
-    let tel = pos_contacto["telefonos"][t];
+  validaBtnUpdateTelContPers(tel:any): boolean{
     return (
-      tel["etiqueta_edit"] != tel["etiqueta"] ||
-      tel["telefono_edit"] != tel["telefono"] ||
-      tel["extension_edit"] != tel["extension"]
+      tel.etiqueta_edit != tel.etiqueta ||
+      tel.telefono_edit != tel.telefono ||
+      tel.extension_edit != tel.extension
     );
   }
 
@@ -1070,131 +899,60 @@ export class ClientesInfo implements OnInit{
     });
   }
 
-  keyupPersContNewEmail(event:any){
-    if (event.value != '' && this.validator.filtroCorreo(event.value) == true) {
-      this.txtMailPersonalClient_reg = event.value;
-      this.validator.correctoInputRow(event);
+  //registro de nuevos contactos
+  nuevoContactoClienteApePaterno(event:any){
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 2;
+    this.modeloContactoCL.contactoPaterno = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  nuevoContactoClienteApeMaterno(event:any){
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 2;
+    this.modeloContactoCL.contactoMaterno = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  nuevoContactoClienteNombres(event:any){
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 2;
+    this.modeloContactoCL.contactoNombres = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  nuevoContactoClienteArea(event:any){
+    const validacion = event.value != '' && this.validator.strFilEmp(event.value);
+    this.modeloContactoCL.contactoArea = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  nuevoContactoClienteCargo(event:any){
+    const validacion = event.value != '' && this.validator.strFilEmp(event.value);
+    this.modeloContactoCL.contactoCargo = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  verModalContEmail() {
+    this.viewMailContModal = true;
+  }
+
+  nuevoContactoClienteEmail(event:any){
+    const validacion = event.value != '' && this.validator.filtroCorreo(event.value);
+    this.modeloContactoCL.emailContactoReg = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  nuevoContactoClienteAddEmail(){
+    var contPersEmail:any = document.getElementById("contPersClientNewEmail");
+    const validacion = this.modeloContactoCL.emailContactoReg != '' && this.validator.filtroCorreo(this.modeloContactoCL.emailContactoReg);
+    if (validacion) {
+      this.modeloContactoCL.contactoListMail.push(this.modeloContactoCL.emailContactoReg);
+      this.modeloContactoCL.emailContactoReg = '';
+      this.validator.limpiaInputRow(contPersEmail);
     } else {
-      this.validator.errorInputRow(event);
+      this.validator.errorInputRow(contPersEmail);
     }
   }
 
-  addMailContacto(token_cliente:any,token_contacto:any) {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_update"),
-      icon: 'warning',
-      confirmButtonColor: '#388E3C',
-      confirmButtonText: this.translate.instant("swal_yes_update"),
-      showCancelButton: true,
-      cancelButtonColor: '#D32F2F',
-      cancelButtonText: this.translate.instant("swal_cancel"),
-    }).then((result) => {
-      if (result.isConfirmed) {
-
-        /* &&
-          (this.txtMailPersonalClient_reg.toLowerCase().includes('gmail.com') || this.txtMailPersonalClient_reg.toLowerCase().includes('hotmail.com') ||
-          this.txtMailPersonalClient_reg.toLowerCase().includes('outlook.com') || this.txtMailPersonalClient_reg.toLowerCase().includes('yahoo.com') )*/
-
-        var contPersEmail:any = document.getElementById("contPersClientEmail");
-        if (this.txtMailPersonalClient_reg != '' && this.validator.filtroCorreo(this.txtMailPersonalClient_reg) == true) {
-          this._clientServ.agregaEMailContactoCliente(token_cliente,token_contacto,this.txtMailPersonalClient_reg).subscribe(
-            response => {
-              let translate_response = this.translate.instant(response.message);
-              if (response.status == "success") {
-                Swal.fire({
-                  position:"center",
-                  icon: "success",
-                  title: translate_response,
-                  showConfirmButton:false,
-                  timer: 3000
-                });
-                //this.listaGeneralClientes();
-                //this.listaMXClientes();
-                //this.listaEXTClientes();
-                this.extraerClienteData();
-              }
-              if (response.status == "error") {
-                Swal.fire({
-                  position:"top-end",
-                  icon: "warning",
-                  title: translate_response,
-                  showConfirmButton:false,
-                  timer: 3000
-                })
-              }
-            },
-            error => {
-              //console.log(error);
-            }
-          );
-        } else {
-          this.validator.errorInputRow(contPersEmail);
-        }
-      }
-    });
-  }
-
-  keyupPersContEmail(token_contacto:any,token_correo:any,event:any){
-    const p = this.detalleClienteArray[0]["contacto_registrado"].findIndex((cont:any) => cont.token_contacto === token_contacto);
-    let pos_contacto = this.detalleClienteArray[0]["contacto_registrado"][p];
-    const m = pos_contacto["correos"].findIndex((tel:any) => tel.token_correo === token_correo);
-    let mail = pos_contacto["correos"][m];
-    mail["correo_edit"] = event.value;
-    if (event.value != '' && this.validator.filtroCorreo(event.value) == true && event.value != mail["correo"]) {
-      this.validator.correctoInputRow(event);
-    } else {
-      this.validator.errorInputRow(event);
-    }
-  }
-
-  updateEMailContacto(token_cliente:any,token_contacto:any,token_correo:any,correo:any) {
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_update"),
-      icon: 'warning',
-      confirmButtonColor: '#388E3C',
-      confirmButtonText: this.translate.instant("swal_yes_update"),
-      showCancelButton: true,
-      cancelButtonColor: '#D32F2F',
-      cancelButtonText: this.translate.instant("swal_cancel"),
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this._clientServ.updateEMailContactoCliente(token_cliente,token_contacto,token_correo,correo).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == "success") {
-              Swal.fire({
-                position:"center",
-                icon: "success",
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              });
-              //this.listaGeneralClientes();
-              //this.listaMXClientes();
-              //this.listaEXTClientes();
-              this.extraerClienteData();
-            }
-            if (response.status == "error") {
-              Swal.fire({
-                position:"top-end",
-                icon: "warning",
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-            }
-          },
-          error => {
-            //console.log(error);
-          }
-        );
-      }
-    });
-  }
-
-  deleteEMailContacto(token_cliente:any,token_contacto:any,token_correo:any) {
+  nuevoContactoClienteDeleteEmail(position:any) {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_delete"),
@@ -1206,7 +964,125 @@ export class ClientesInfo implements OnInit{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this._clientServ.deleteEMailContactoCliente(token_cliente,token_contacto,token_correo).subscribe(
+        this.modeloContactoCL.contactoListMail.splice(position,1);
+      }
+    });
+  }
+
+  verModalContTelefono() {
+    this.viewTelefonoContModal = true;
+  }
+
+  nuevoContactoClienteTelefonoTipo(valor:any){
+    var etiquetaCont_regClient = document.getElementById("etiquetaCont_regClient");
+    const tip_tel = this.tipos_telefonos.find((row:any) => row.valor === valor);
+    const validacion = valor != "" && this.validator.filtroAlfaNumerico(tip_tel?.valor) && typeof tip_tel !== 'undefined';
+    this.modeloContactoCL.phoneContactoEtiqueta = validacion ? tip_tel.valor : '';
+    validacion ? this.validator.correctoSelectBrowser(etiquetaCont_regClient) : this.validator.errorSelectBrowser(etiquetaCont_regClient);
+  }
+
+  probarNewTextPhone(){
+    if (this.formInsideData.valid) {
+      console.log(this.formInsideData);
+      //const phone = this.formInsideData.get('telefono')?.value;
+      console.log(this.formInsideData.value.telefono);
+      const phone = this.formInsideData.value.telefono;
+      if (phone) {
+        console.log('Número internacional:', phone.internationalNumber);
+        console.log('Número nacional:', phone.nationalNumber);
+        console.log('Código de país:', phone.countryCode);
+        console.log('Dial code:', phone.dialCode);
+      }
+    }
+  }
+
+  nuevoContactoClienteTelefonoNumero(event:any){
+    var telefonoCliente = document.getElementById("txtTelefonoNewCont_regClient");
+    const phone = this.formInsideData.value.phone;
+    const validacion = this.formInsideData.valid && phone.length >= 5 && this.validator.filtroPhone(phone);
+    this.modeloContactoCL.phoneContactoPhoneNumber = validacion ? phone : '';
+    validacion ? this.validator.correctoTelefonos(telefonoCliente) : this.validator.errorTelefonos(telefonoCliente);
+  }
+
+  nuevoContactoClienteTelefonoExtension(event:any){
+    const validacion = event.value != "" && event.value.length >= 1 && this.validator.filtroNum(event.value);
+    this.modeloContactoCL.phoneContactoExtension = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaPhoneContacto(): Boolean {
+    const valida_etiqueta = this.modeloContactoCL.phoneContactoEtiqueta != '' && this.validator.strFilter(this.modeloContactoCL.phoneContactoEtiqueta);
+    const valida_Phone = this.modeloContactoCL.phoneContactoPhoneNumber != '';
+    const valida_Ext = this.modeloContactoCL.phoneContactoExtension == '' || (this.modeloContactoCL.phoneContactoExtension != '' && this.validator.filtroPhone(this.modeloContactoCL.phoneContactoExtension));
+    return valida_etiqueta && valida_Phone && valida_Ext;
+  }
+
+  addPhoneNewContacto() {
+    var etiquetaCont_regClient:any = document.getElementById("etiquetaNewCont_regClient");
+    var txtTelefonoCont_reg:any = document.getElementById("txtTelefonoNewCont_regClient");
+    var txtExtension_reg:any = document.getElementById("txtExtensionNewCont_regClient");
+    this.modeloContactoCL.contactoListTelefono.push({
+      "etiqueta":this.modeloContactoCL.phoneContactoEtiqueta,
+      "telefono_complete":this.modeloContactoCL.phoneContactoPhoneNumber,
+      "extension":this.modeloContactoCL.phoneContactoExtension,
+    });
+    this.modeloContactoCL.phoneContactoEtiqueta = '';
+    this.modeloContactoCL.phoneContactoPhoneNumber = '';
+    this.modeloContactoCL.phoneContactoExtension = '';
+    this.validator.limpiaSelect(etiquetaCont_regClient);
+    this.validator.limpiaInputRow(txtTelefonoCont_reg);
+    this.validator.limpiaInputRow(txtExtension_reg);
+  }
+
+  deleteNewPhoneContacto(position:any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_delete"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.modeloContactoCL.contactoListTelefono.splice(position,1);
+      }
+    });
+  }
+
+  get enableBtnContacto(): Boolean {
+    const validacionContactoPaterno = this.modeloContactoCL.contactoPaterno != "" && this.validator.strFilter(this.modeloContactoCL.contactoPaterno) && this.modeloContactoCL.contactoPaterno.length >= 2;
+    const validacionContactoMaterno = this.modeloContactoCL.contactoMaterno != "" && this.validator.strFilter(this.modeloContactoCL.contactoMaterno) && this.modeloContactoCL.contactoMaterno.length >= 2;
+    const validacionContactoNombres = this.modeloContactoCL.contactoNombres != "" && this.validator.strFilter(this.modeloContactoCL.contactoNombres) && this.modeloContactoCL.contactoNombres.length >= 2;
+    const validacionContactoArea = this.modeloContactoCL.contactoArea != '' && this.validator.strFilEmp(this.modeloContactoCL.contactoArea);
+    const validacionContactoCargo = this.modeloContactoCL.contactoCargo != '' && this.validator.strFilEmp(this.modeloContactoCL.contactoCargo);
+    const validacionContactoMailTelefono = this.modeloContactoCL.contactoListMail.length > 0 || this.modeloContactoCL.contactoListTelefono.length > 0;
+    return validacionContactoPaterno && validacionContactoMaterno && validacionContactoNombres && validacionContactoArea && validacionContactoCargo && validacionContactoMailTelefono;
+  }
+
+  registraNuevoContacto(token_cliente:any) {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: "¿Desea agregar este personal de contacto?",
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this._clientServ.registraNuevoContactoCliente(
+          token_cliente,
+          this.modeloContactoCL.contactoPaterno,
+          this.modeloContactoCL.contactoMaterno,
+          this.modeloContactoCL.contactoNombres,
+          this.modeloContactoCL.contactoArea,
+          this.modeloContactoCL.contactoCargo,
+          this.modeloContactoCL.contactoListMail,
+          this.modeloContactoCL.contactoListTelefono
+        ).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == "success") {
@@ -1221,6 +1097,8 @@ export class ClientesInfo implements OnInit{
               //this.listaMXClientes();
               //this.listaEXTClientes();
               this.extraerClienteData();
+
+              this.modeloContactoCL = new contactoDatosModelo('','','','','','',[],'','','',[]);
             }
             if (response.status == "error") {
               Swal.fire({
@@ -1232,13 +1110,234 @@ export class ClientesInfo implements OnInit{
               })
             }
           },
-          error => {
-            //console.log(error);
-          }
+          error => {console.log(error);}
         );
       }
-    });
+    })
   }
+
+  verNewTelefonosReg(contacto:any) {
+    this.nuevoContactoPhone = this.nuevoContactoPhone === contacto ? null : contacto;
+  }
+
+  verNewEmailsReg(contacto:any) {
+    this.nuevoContactoEmails = this.nuevoContactoEmails === contacto ? null : contacto;
+  }
+
+  // informacion fiscal
+  decide_docs_fiscales(event: any) {
+    this.detalleClienteArray[0]["tiene_docs_fiscales_edit"] = event.checked == true ? true : false;
+    event.checked ? $("#decidedocs_fiscales").removeClass("noneView") : $("#decidedocs_fiscales").addClass("noneView");
+  }
+  
+    cargaDocssitfiscal(e: any) {
+      var local = this;
+      for (let i = 0; i < e.target.files.length; i++) {
+        const document = e.target.files[i];
+        let reader = new FileReader();
+        reader.readAsDataURL(document);
+        if (document.size <= 2000000 && this.validator.filtroTipoArchivo(document.type) == true) {
+          this.modeloDocFiscalesCL.typoSituacionFiscal = document.type;
+          this.validator.correctoTR("#trDocSitFiscal");
+          this.modeloDocFiscalesCL.docSituacionFiscal = document;
+          reader.onload = function () {
+            local.regresaHtmlSitfiscal(reader.result);
+          };
+        } else {
+          this.validator.errorTR("#trDocSitFiscal");
+          this.modeloDocFiscalesCL.typoSituacionFiscal = "";
+          this.modeloDocFiscalesCL.htmlSituacionFiscal = "";
+          if (e.target.files[0].size > 2000000) {
+            this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
+          }
+          if (this.validator.filtroTipoArchivo(document.type) == false) {
+            this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
+          }
+        }
+      }
+    }
+  
+    verModalDocSitFiscal() {
+      //this.viewConstanciaSitFiscal = true;
+    }
+  
+    regresaHtmlSitfiscal(text_document: any) {
+      this.modeloDocFiscalesCL.htmlSituacionFiscal = this.sanitizer.bypassSecurityTrustResourceUrl(text_document);
+    }
+  
+    deleteDocSitfiscal() {
+      var file_situacion_fiscal = document.getElementById("file_situacion_fiscal");
+      this.modeloDocFiscalesCL.htmlSituacionFiscal = "";
+      this.modeloDocFiscalesCL.docSituacionFiscal = "";
+      this.validator.limpiaTR("#trDocSitFiscal");
+      this.validator.limpiaInputRow(file_situacion_fiscal);
+    }
+  
+    clickEscannersitfiscal() {
+      let config: any = { fps: 10, qrbox: { width: 250, height: 250 } };
+      let codeQrstfiscal: any = new Html5QrcodeScanner("readerSitFiscalClient", config, false);
+      codeQrstfiscal.render(this.scanYesSitFiscal, this.onScanError);
+    }
+  
+    scanYesSitFiscal(decodedText: any, decodedResult: any) {
+      global.imagenUrlClFrvQrFiscal = decodedText;
+      $("#divImgClassSitfiscalClient").removeClass("btnError");
+      let imgPerfil = '<iframe id="frameimagenAltaPdfFiscal" style="width: 100%!important; height: 100%!important;border-radius: 8px;position: relative;z-index: 0;" src="' + decodedText + '" frameborder="0"></iframe>';
+      $("#divImgClassSitfiscalClient").html(imgPerfil);
+      Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
+    }
+  
+    onScanError(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  
+    cargaDocscumplimiento(e: any) {
+      var local = this;
+      for (let i = 0; i < e.target.files.length; i++) {
+        const document = e.target.files[i];
+        let reader = new FileReader();
+        reader.readAsDataURL(document);
+        if (document.size <= 2000000 && this.validator.filtroTipoArchivo(document.type) == true) {
+          this.modeloDocFiscalesCL.typoCumplimientoObFiscales = document.type;
+          this.validator.correctoTR("#trDocCumplimientoObFiscales");
+          this.modeloDocFiscalesCL.docCumplimientoObFiscales = document;
+          reader.onload = function () {
+            local.regresaHtmlCumplimientoObFiscales(reader.result);
+          };
+        } else {
+          this.validator.errorTR("#trDocCumplimientoObFiscales");
+          this.modeloDocFiscalesCL.htmlCumplimientoObFiscales = "";
+          if (document.size > 2000000) {
+            this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
+          }
+        }
+      }
+    }
+  
+    verModalDocCumplimObligFisc() {
+      //this.viewConstanciaCumplimObligFisc = true;
+    }
+  
+    regresaHtmlCumplimientoObFiscales(text_document: any) {
+      this.modeloDocFiscalesCL.htmlCumplimientoObFiscales = this.sanitizer.bypassSecurityTrustResourceUrl(text_document);
+    }
+  
+    deleteDocCumplimientoObFiscales() {
+      var file_cumplimiento_obfisc = document.getElementById("file_cumplimiento_obfisc");
+      this.modeloDocFiscalesCL.htmlCumplimientoObFiscales = "";
+      this.modeloDocFiscalesCL.docCumplimientoObFiscales = "";
+      this.validator.limpiaTR("#trDocCumplimientoObFiscales");
+      this.validator.limpiaInputRow(file_cumplimiento_obfisc);
+    }
+  
+    clickEscannercumplimiento() {
+      let config: any = { fps: 10, qrbox: { width: 250, height: 250 } };
+      let codeQrstfiscal: any = new Html5QrcodeScanner("readerOpinionCumplimientoClient", config, false);
+      codeQrstfiscal.render(this.scanYesCumplimiento, this.onScanErrorCumplim);
+    }
+  
+    scanYesCumplimiento(decodedText: any, decodedResult: any) {
+      global.imagenUrlClFrvQrCumplim = decodedText;
+      $("#divImgClassCumplimientoObFiscalClient").removeClass("btnError");
+      let imgPerfil = '<iframe id="frameimagenAltaCumplimientoObFiscalClient" style="width: 100%!important; height: 100%!important;border-radius: 8px;position: relative;z-index: 0;" src="' + decodedText + '" frameborder="0"></iframe>';
+      $("#divImgClassCumplimientoObFiscalClient").html(imgPerfil);
+      Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
+    }
+  
+    onScanErrorCumplim(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  
+    cargaDocsContratos(e: any) {
+      var local = this;
+      for (let i = 0; i < e.target.files.length; i++) {
+        const document = e.target.files[i];
+        let reader = new FileReader();
+        reader.readAsDataURL(document);
+        if (document.size <= 2000000 && this.validator.filtroTipoArchivo(document.type) == true) {
+          this.modeloDocFiscalesCL.typoContratos = document.type;
+          this.validator.correctoTR("#trDocContratos");
+          this.modeloDocFiscalesCL.docContratos = document;
+          reader.onload = function () {
+            local.regresaHtmlContratos(reader.result);
+          };
+        } else {
+          this.validator.errorTR("#trDocContratos");
+          this.modeloDocFiscalesCL.htmlContratos = "";
+          if (document.size > 2000000) {
+            this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
+          }
+        }
+      }
+    }
+  
+    verModalConstanciaContratos() {
+      //this.viewConstanciaContratos = true;
+    }
+  
+    regresaHtmlContratos(text_document: any) {
+      this.modeloDocFiscalesCL.htmlContratos = this.sanitizer.bypassSecurityTrustResourceUrl(text_document);
+    }
+  
+    deleteDocContratos() {
+      var file_contratos = document.getElementById("file_contratos");
+      this.modeloDocFiscalesCL.htmlContratos = "";
+      this.modeloDocFiscalesCL.docContratos = "";
+      this.validator.limpiaTR("#trDocContratos");
+      this.validator.limpiaInputRow(file_contratos);
+    }
+  
+    clickEscannercontratos() {
+      let config: any = { fps: 10, qrbox: { width: 250, height: 250 } };
+      let codeQrstfiscal: any = new Html5QrcodeScanner("readerContratosClient", config, false);
+      codeQrstfiscal.render(this.scanYesContratos, this.onScanErrorContratos);
+    }
+  
+    scanYesContratos(decodedText: any, decodedResult: any) {
+      global.imagenUrlClFrvQrContratos = decodedText;
+      $("#divImgClassContratosClient").removeClass("btnError");
+      let imgPerfil = '<iframe id="frameimagenAltaContratosClient" style="width: 100%!important; height: 100%!important;border-radius: 8px;position: relative;z-index: 0;" src="' + decodedText + '" frameborder="0"></iframe>';
+      $("#divImgClassContratosClient").html(imgPerfil);
+      Swal.fire({ position: 'center', icon: 'success', title: 'escaneo completado', showConfirmButton: false, timer: 3000 });
+    }
+  
+    onScanErrorContratos(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+  
+    public dropped(files: NgxFileDropEntry[]) {
+      this.files = files;
+      for (let i = 0; i < files.length; i++) {
+        const droppedFile = files[i];
+        if (droppedFile.fileEntry.isFile) {
+          const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
+          fileEntry.file((file: File) => {
+            if (file.size <= 2000000 && this.validator.filtroTipoArchivo(file.type) == true) {
+              this.files_anexos.push(file);
+            } else {
+              Swal.fire({ position: 'top-end', icon: 'warning', title: 'Archivo no permitido o excede 2MB', showConfirmButton: false, timer: 3000 });
+              this.files_anexos.splice(i, 1);
+              this.files.splice(i, 1);
+            }
+          });
+        }
+      }
+    }
+  
+    public fileOver(event: any) {}
+    public fileLeave(event: any) {}
+  
+    deleteAnexos(posicion: any) {
+      Swal.fire({
+        title: this.translate.instant("swal_attenc"),
+        text: "¿Desea eliminar el archivo seleccionado?",
+        icon: 'question',
+        confirmButtonColor: '#388E3C',
+        confirmButtonText: this.translate.instant("swal_yes_delete"),
+        showCancelButton: true,
+        cancelButtonColor: '#D32F2F',
+        cancelButtonText: this.translate.instant("swal_cancel"),
+      }).then((result) => {
+        if (result.isConfirmed) {
+          this.files_anexos.splice(posicion, 1);
+          this.files.splice(posicion, 1);
+        }
+      });
+    }
 
 //creditos
   aceptaCreditoClient(event:any){

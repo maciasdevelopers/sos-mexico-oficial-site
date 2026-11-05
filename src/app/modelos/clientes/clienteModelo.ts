@@ -71,5 +71,5 @@ export class clienteModelo{
 		public new_cod_postal_colonia_vinculada:string,
 		public listnewdireccionNac:any[],
 		public newdireccionNac_nuevo_registro:any[],
-    ){}
+  ){}
 }

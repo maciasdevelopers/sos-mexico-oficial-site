@@ -268,7 +268,7 @@ export class ClientesService {
   updateGeneralesCliente(clientInfo:any):Observable<any>{
     let data = {
       "token_cliente":clientInfo.token_cliente,
-      "radioClient":clientInfo.tipoClient,
+      "radioClient":clientInfo.clasificacion,
       "subtipoClient":clientInfo.subClasificacionSimple,
       "client_rfc":clientInfo.rfc_client_edit,
       "id_tax":clientInfo.tax_id_client,
@@ -284,9 +284,7 @@ export class ClientesService {
   }
 
   registraNuevoContactoCliente(token_cliente:any,paterno_edit:any,materno_edit:any,nombre_edit:any,area_contacto_edit:any,cargo_contacto_edit:any,lista_emails:any,lista_telefonos:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token":sessionStorage.getItem('inside_session_code'),
+    let data = {
       "token_cliente":token_cliente,
       "paterno":paterno_edit,
       "materno":materno_edit,
@@ -295,10 +293,8 @@ export class ClientesService {
       "cargo_contacto":cargo_contacto_edit,
       "emails_contacto":lista_emails,
       "telefonos_contacto":lista_telefonos
-    });
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'ingresos_catalogos_cliente_registra_contacto',parametros, {headers: headers}).pipe(
+    };
+    return this._httpClient.post(this.url+'ingresos_catalogos_cliente_registra_contacto',data).pipe(
       catchError(this.handlerError)
     );
   }
@@ -315,11 +311,14 @@ export class ClientesService {
   }
 
   agregaPhoneContactoCliente(token_cliente:any,token_contacto:any,etiqueta:any,numero_telefono:any,extension:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cliente":token_cliente,"token_contacto":token_contacto,"etiqueta":etiqueta,"numero_telefono":numero_telefono,"extension":extension});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'ingresos_catalogos_clientes_contacto_telefono_agregar',parametros, {headers: headers}).pipe(
+    let data = {
+      "token_cliente":token_cliente,
+      "token_contacto":token_contacto,
+      "etiqueta":etiqueta,
+      "numero_telefono":numero_telefono,
+      "extension":extension
+    };
+    return this._httpClient.post(this.url+'ingresos_catalogos_clientes_contacto_telefono_agregar',data).pipe(
       catchError(this.handlerError)
     );
   }

@@ -13,7 +13,7 @@
 </p-confirmpopup>
 
 <div class="form data-reg row">
-  @if (validateFoundClient) {
+  @if (!validateFoundClient) {
     <div class="col-12 seccion_form">
       <h6 class="header_text">Cliente nacional</h6>
       <ul class="list-group list_opciones">
@@ -194,7 +194,7 @@
           <!-- SECCION DATOS DE CONTACTO MEJORADA -->
           <div class="col-12 row" style="padding:0!important;">
             <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
-              <h6 class="title">INFORMACI&Oacute;N DE CONTACTO</h6>
+              <h6 class="title">REGISTRAR INFORMACI&Oacute;N DE CONTACTO</h6>
             </div>
             <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
               <label class="form-check-label">No</label>
@@ -228,8 +228,8 @@
                 </div>
 
                 <div class="flex gap-2 mt-3" style="display: flex; gap: 10px; align-items: center;justify-content: end;">
-                  <a id="btnModalPersMailMain" pButton type="button" label="Gestionar Correos ({{contPersMailList.length}})" icon="pi pi-envelope" class="btn btn_extend p-button-outlined p-button-info" (click)="verModalContEmail();"></a>
-                  <a id="btnModalPersTelMain" pButton type="button" label="Gestionar Teléfonos ({{contPersTelefonoList.length}})" icon="pi pi-phone" class="btn btn_extend p-button-outlined p-button-info" (click)="verModalContTelefono();"></a>
+                  <a id="btnModalPersMailMain" pButton type="button" label="Gestionar Correos ({{modeloContactoCL.contactoListMail.length}})" icon="pi pi-envelope" class="btn btn_extend p-button-outlined p-button-info" (click)="verModalContEmail();"></a>
+                  <a id="btnModalPersTelMain" pButton type="button" label="Gestionar Teléfonos ({{modeloContactoCL.contactoListTelefono.length}})" icon="pi pi-phone" class="btn btn_extend p-button-outlined p-button-info" (click)="verModalContTelefono();"></a>
                   <a pButton type="button" id="addInfoContactoP" label="Agregar Contacto a la Lista" icon="pi pi-plus" class="btn btn_extend text-bg-success rounded-3 p-button-success" [attr.disabled]="!enableBtnContacto" (click)="enableBtnContacto && clickfunctionaddInfoContacto();"></a>
                 </div>
               </p-card>
@@ -660,10 +660,10 @@
         <p-dialog header="Email de contacto" class="responsive" [(visible)]="viewMailContModal" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
           <div class="p-inputgroup mb-3 input-group input_group_pass">
             <input pInputText id="contPersClientEmail" type="email" placeholder="correo@ejemplo.com" (keyup)="keyupPersContEmail($event.target);">
-            <!--<button pButton type="button" label="Agregar" icon="pi pi-plus" class="p-button-success" [disabled]="txtMailPersonalClient_reg == ''" (click)="addMailContacto();"></button>-->
-            <a pButton type="button" icon="pi pi-plus" class="btn waves-light blue darken-2 p-button-success" [attr.disabled]="txtMailPersonalClient_reg == ''" (click)="addMailContacto();"></a>
+            <!--<button pButton type="button" label="Agregar" icon="pi pi-plus" class="p-button-success" [disabled]="modeloContactoCL.emailContactoReg == ''" (click)="addMailContacto();"></button>-->
+            <a pButton type="button" icon="pi pi-plus" class="btn waves-light blue darken-2 p-button-success" [attr.disabled]="modeloContactoCL.emailContactoReg == ''" (click)="addMailContacto();"></a>
           </div>
-          <p-table #listEmailContList [value]="contPersMailList" dataKey="id" [globalFilterFields]="['paterno','materno','nombre','area','cargo']">
+          <p-table #listEmailContList [value]="modeloContactoCL.contactoListMail" dataKey="id" [globalFilterFields]="['paterno','materno','nombre','area','cargo']">
             <ng-template #caption>
               <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
                 <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
@@ -741,7 +741,7 @@
               <a pButton type="button" label="Agregar" icon="pi pi-plus" class="btn btn_extend p-button-success" [attr.disabled]="!validaPhoneContacto" (click)="validaPhoneContacto && addPhoneContacto();"></a>
             </div>
           </div>
-          <p-table #listPhoneContList [value]="contPersTelefonoList" dataKey="nomina_clave" [globalFilterFields]="['etiqueta','telefono_complete','extension']">
+          <p-table #listPhoneContList [value]="modeloContactoCL.contactoListTelefono" dataKey="nomina_clave" [globalFilterFields]="['etiqueta','telefono_complete','extension']">
             <ng-template #caption>
               <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
                 <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
