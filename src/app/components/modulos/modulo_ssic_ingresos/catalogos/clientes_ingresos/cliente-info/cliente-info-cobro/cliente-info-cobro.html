@@ -4,8 +4,7 @@
   </div>
   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
     <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
-    <input class="form-check-input" type="checkbox" [checked]="clientInfo.forma_cobro_pref_tiene == true"
-      (click)="tieneFormaCobroClient($event.target,clientInfo);">
+    <input class="form-check-input" type="checkbox" [checked]="clientInfo.forma_cobro_pref_tiene == true" (click)="tieneFormaCobroClient($event.target,clientInfo);">
     <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
   </div>
   <div id="decideformacobroDetail" class="col-12" [ngClass]="clientInfo.forma_cobro_pref_tiene_edit == false ? 'noneView' : ''" style="padding: 0;">
@@ -18,50 +17,58 @@
     </div>
     
     @if (clientInfo.forma_cobro_pref_token_edit == 'RkxGMTRidG44ZWJJYVh0dUlDK1o4Zz09OjoxMjM0NTY3ODEyMzQ1Njc4') {
-      <table class="centered white" style="width: 100%!important;">
-        <thead>
-          <tr>
-            <th colspan="4">Estado de cuenta reciente</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <div class="mb-3" style="margin: 0!important;">
-                <input class="form-control" type="file" id="file_estado_cuenta" (change)="cargaDocsEstadoCuenta($event);" placeholder="ESTADO DE CUENTA" style="padding: 0;line-height: 30px;width: 100%!important;">
-              </div>
-            </td>
-            <td class="ultimo">
-              <a class="btn btn_extend text-bg-primary" data-bs-toggle="modal" (click)="clickEscannerEstadoCuenta();" data-bs-target="#scannerEstadoCuentaProv">
-                <i class="fa-solid fa-qrcode"></i>
-              </a>
-            </td>
-            @if (modeloFormasCobro.htmlEstadoCuenta != '') {
-              <td class="ultimo">
-                <a class="btn btn_extend text-bg-primary" data-bs-toggle="modal" data-bs-target="#windowEstadoCuenta">
-                  <i class="fa-regular fa-hand-pointer"></i>
-                </a>
+      <p-card class="card_panel_main max-w-sm w-full" header="Estado de cuenta registrado">
+        <p class="m-0">
+          <a class="btn btn_extend btn_factura btn_factura_pdf" target="_blank" [href]="clientInfo.forma_cobro_pref_estado_cuenta_doc_url">
+            <i class="fa-solid fa-file-pdf icon_pdf"></i>&nbsp;{{clientInfo.forma_cobro_pref_estado_cuenta_doc_nombre+" "+modeloFormasCobro.nameEstadoCuenta}}
+          </a>
+        </p>
+        <table class="centered white" style="width: 100%!important;">
+          <thead>
+            <tr>
+              <th colspan="4">Cargar estado de cuenta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="mb-3" style="margin: 0!important;">
+                  <input class="form-control" type="file" id="file_estado_cuenta" (change)="cargaDocsEstadoCuenta($event);" placeholder="ESTADO DE CUENTA" style="padding: 0;line-height: 30px;width: 100%!important;">
+                </div>
               </td>
               <td class="ultimo">
-                <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteDocEstadoCuenta();">
-                  <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                <a class="btn btn_extend text-bg-primary" data-bs-toggle="modal" (click)="clickEscannerEstadoCuenta();" data-bs-target="#scannerEstadoCuentaProv">
+                  <i class="fa-solid fa-qrcode"></i>
                 </a>
               </td>
-            } @else {
-              <td class="ultimo">
-                <a class="btn btn_extend text-bg-primary rounded-4 disabled" disabled aria-disabled="true">
-                  <i class="fa-regular fa-hand-pointer"></i>
-                </a>
-              </td>
-              <td class="ultimo">
-                <a class="btn btn_extend text-bg-danger rounded-3 disabled" disabled aria-disabled="true">
-                  <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                </a>
-              </td>
-            }
-          </tr>
-        </tbody>
-      </table>
+              @if (modeloFormasCobro.htmlEstadoCuenta != '') {
+                <td class="ultimo">
+                  <a class="btn btn_extend text-bg-primary" data-bs-toggle="modal" data-bs-target="#windowEstadoCuenta">
+                    <i class="fa-regular fa-hand-pointer"></i>
+                  </a>
+                </td>
+                <td class="ultimo">
+                  <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteDocEstadoCuenta();">
+                    <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                  </a>
+                </td>
+              } @else {
+                <td class="ultimo">
+                  <a class="btn btn_extend text-bg-primary rounded-4 disabled" disabled aria-disabled="true">
+                    <i class="fa-regular fa-hand-pointer"></i>
+                  </a>
+                </td>
+                <td class="ultimo">
+                  <a class="btn btn_extend text-bg-danger rounded-3 disabled" disabled aria-disabled="true">
+                    <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                  </a>
+                </td>
+              }
+            </tr>
+          </tbody>
+        </table>
+      </p-card>
+
       <p-divider/>
 
       <table class="centered white" style="width: 100%!important;">
@@ -75,7 +82,7 @@
             <td>Por clabe interbancaria</td>
             <td class="ultimo">
               <div class="form-check radio_check" style="display: flex;justify-content: center;">
-                <input class="form-check-input" id="txtClabeInt" name="clabeInt" type="radio"
+                <input class="form-check-input" id="txtClabeInt" name="clabeInt" type="radio" [checked]="clientInfo.forma_cobro_pref_tipo_referencia_edit == 'ci'"
                   (click)="decideTipoReferenciaPago($event.target,'clabeInterbancaria',clientInfo);">
               </div>
             </td>
@@ -84,7 +91,7 @@
             <td>Por convenio</td>
             <td class="ultimo">
               <div class="form-check radio_check" style="display: flex;justify-content: center;">
-                <input class="form-check-input" id="txtConvenio" name="convenio" type="radio"
+                <input class="form-check-input" id="txtConvenio" name="convenio" type="radio" [checked]="clientInfo.forma_cobro_pref_tipo_referencia_edit == 'co'"
                   (click)="decideTipoReferenciaPago($event.target,'convenio',clientInfo);">
               </div>
             </td>
@@ -93,7 +100,7 @@
             <td>Por linea de captura</td>
             <td class="ultimo">
               <div class="form-check radio_check" style="display: flex;justify-content: center;">
-                <input class="form-check-input" id="txtLineaCap" name="lineaCap" type="radio"
+                <input class="form-check-input" id="txtLineaCap" name="lineaCap" type="radio" [checked]="clientInfo.forma_cobro_pref_tipo_referencia_edit == 'lc'"
                   (click)="decideTipoReferenciaPago($event.target,'lineaCaptura',clientInfo);">
               </div>
             </td>
@@ -118,14 +125,12 @@
       </div>
     }
     <!--*ngIf="(clientInfo.forma_cobro_pref_tiene_edit != clientInfo.forma_cobro_pref_tiene) || (clientInfo.forma_cobro_pref_tiene_edit == true && clientInfo.forma_cobro_pref_tiene == true)"-->
-    @if (clientInfo.forma_cobro_pref_token_edit != clientInfo.forma_cobro_pref_token) {
-      <div class="col-12 row" style="display: flex;justify-content: end;" >
-        <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaFormaCobro(clientInfo) ? 'disabled' : ''"
-          [attr.disabled]="!validaFormaCobro(clientInfo) ? true : null" [attr.aria-disabled]="!validaFormaCobro(clientInfo) ? true : null"
-          (click)="validaFormaCobro(clientInfo) && saveFormaCobroCliente(clientInfo);">
-          <i class="fa-solid" [ngClass]="clientInfo.forma_cobro_pref_tiene == true ? 'fa-floppy-disk' : 'fa-plus'"></i>&nbsp;{{clientInfo.forma_cobro_pref_tiene == true ? ['sav_cam' | translate] : ['btn_add' | translate]}}
-        </a>
-      </div>
-    }
+    <div class="col-12 row" style="display: flex;justify-content: end;" >
+      <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaFormaCobro(clientInfo) ? 'disabled' : ''"
+        [attr.disabled]="!validaFormaCobro(clientInfo) ? true : null" [attr.aria-disabled]="!validaFormaCobro(clientInfo) ? true : null"
+        (click)="validaFormaCobro(clientInfo) && saveFormaCobroCliente(clientInfo);">
+        <i class="fa-solid" [ngClass]="clientInfo.forma_cobro_pref_tiene == true ? 'fa-floppy-disk' : 'fa-plus'"></i>&nbsp;{{clientInfo.forma_cobro_pref_tiene == true ? ['sav_cam' | translate] : ['btn_add' | translate]}}
+      </a>
+    </div>
   </div>
 </div>

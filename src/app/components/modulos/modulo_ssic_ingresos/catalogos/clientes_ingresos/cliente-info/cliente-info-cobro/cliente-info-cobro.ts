@@ -16,7 +16,31 @@ import { global } from '../../../../../../../servicios/global_ssic';
   selector: 'ingresos_cliente_info_cobro',
   standalone: false,
   templateUrl: './cliente-info-cobro.html',
-  styleUrl: './cliente-info-cobro.css'
+  styleUrls: [
+    '../../../../../../../styles/input_group.css',
+    '../../../../../../../styles/buttons.css',
+    '../../../../../../../styles/modals.css',
+    '../../../../../../../styles/proveedores.css',
+    '../../../../../../../styles/collapsible.css',
+    '../../../../../../../styles/row.css',
+    '../../../../../../../styles/cards.css',
+    '../../../../../../../styles/encabezados.css',
+    '../../../../../../../styles/div_busqueda.css',
+    '../../../../../../../styles/radioButtons.css',
+    '../../../../../../../styles/paginador.css',
+    '../../../../../../../styles/tabs.css',
+    '../../../../../../../styles/loading.css',
+    '../../../../../../../styles/listas_ps.css',
+    '../../../../../../../styles/landing.css',
+    '../../../../../../../styles/colores.css',
+    '../../../../../../../styles/navegador.css',
+    '../../../../../../../styles/switches.css',
+    '../../../../../../../styles/ubicaciones.css',
+    '../../../../../../../styles/field_header.css',
+    '../../../../../../../styles/docs_facturas.css',
+    '../../../../ingresos.css',
+    './cliente-info-cobro.css'
+  ]
 })
 export class ClienteInfoCobro implements OnInit{
   clientInfoSig = input<any>();
@@ -38,11 +62,12 @@ export class ClienteInfoCobro implements OnInit{
     private cd: ChangeDetectorRef,
     private messageService: MessageService
   ) {
-    this.modeloFormasCobro = new clienteFormasCobroModelo(null, null, null, "", "", "", "", "", "", "000-000-00000000000-0");
+    this.modeloFormasCobro = new clienteFormasCobroModelo(null, null, null, "","", "", "", "", "", "", "000-000-00000000000-0");
   }
 
   ngOnInit(): void {
     if (this.clientInfo.forma_cobro_pref_tiene_edit && this.listaFormasCobroIn.length === 0) this.listFormaCobro();
+    this.modeloFormasCobro.nameEstadoCuenta = this.clientInfo.forma_cobro_pref_estado_cuenta_doc_nombre;
   }
 
   listFormaCobro(){
@@ -68,63 +93,6 @@ export class ClienteInfoCobro implements OnInit{
     if (!validacion) this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'forma de cobro invalida, revisa tu información o comunicate a soporte', life: 3000 });
   }
 
-  validaFormaCobro(clientInfo:any){
-    return (
-      (clientInfo.forma_cobro_pref_tiene && !clientInfo.forma_cobro_pref_tiene_edit == false) ||
-      (!clientInfo.forma_cobro_pref_tiene && clientInfo.forma_cobro_pref_tiene_edit && clientInfo.forma_cobro_pref_token_edit != clientInfo.forma_cobro_pref_token) ||
-      (clientInfo.forma_cobro_pref_tiene && clientInfo.forma_cobro_pref_tiene_edit && clientInfo.forma_cobro_pref_token_edit != clientInfo.forma_cobro_pref_token)
-    );
-  }
-
-  saveFormaCobroCliente(clientInfo:any){
-    Swal.fire({
-      title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_update"),
-      icon: 'warning',
-      confirmButtonColor: '#388E3C',
-      confirmButtonText: this.translate.instant("swal_yes_update"),
-      showCancelButton: true,
-      cancelButtonColor: '#D32F2F',
-      cancelButtonText: this.translate.instant("swal_cancel"),
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this._clientServ.actualizaFormaCobroCliente(clientInfo.token_cliente,clientInfo.forma_cobro_pref_tiene_edit,clientInfo.forma_cobro_pref_token_edit).subscribe(
-          response => {
-            console.log(response.message);
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == "success") {
-              setTimeout(function(){
-                Swal.fire({
-                  position:"center",
-                  icon: "success",
-                  title: translate_response,
-                  showConfirmButton:false,
-                  timer: 3000
-                })
-              },1000);
-              //this.listaGeneralClientes();
-              //this.listaMXClientes();
-              //this.listaEXTClientes();
-              //this.extraerClienteData();
-            }
-            if (response.status == "error") {
-              Swal.fire({
-                position:"top-end",
-                icon: "warning",
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
-            }
-          },
-          error => {
-            //console.log(error);
-          }
-        );
-      }
-    })
-  }
-
   cargaDocsEstadoCuenta(e: any) {
     var local = this;
     for (let i = 0; i < e.target.files.length; i++) {
@@ -133,6 +101,7 @@ export class ClienteInfoCobro implements OnInit{
       reader.readAsDataURL(document);
       if (document.size <= 2000000 && this.validator.filtroTipoArchivo(document.type) == true) {
         this.modeloFormasCobro.typoEstadoCuenta = document.type;
+        this.modeloFormasCobro.nameEstadoCuenta = document.name;
         this.validator.correctoTR("#trDocEstadoCuenta");
         this.modeloFormasCobro.docEstadoCuenta = document;
         reader.onload = function () {
@@ -252,5 +221,95 @@ export class ClienteInfoCobro implements OnInit{
     if (!/^[0-9]*$/.test(clave)) {
       this.validator.deten(event);
     }
+  }
+
+  validaFormaCobro(clientInfo:any): boolean {
+    if (!clientInfo.forma_cobro_pref_tiene) {
+      return false;
+    }
+    
+    // 2. Validar que el concepto/forma de cobro tenga texto
+    const conceptoValido = clientInfo.forma_cobro_pref_concepto && clientInfo.forma_cobro_pref_concepto.trim() !== '';
+    if (!conceptoValido) {
+      return false;
+    }
+
+    if (clientInfo.forma_cobro_pref_token_edit == clientInfo.forma_cobro_pref_token) {
+      return false;
+    }
+
+    if (clientInfo.forma_cobro_pref_token_edit == "RkxGMTRidG44ZWJJYVh0dUlDK1o4Zz09OjoxMjM0NTY3ODEyMzQ1Njc4") {
+      if (this.modeloFormasCobro.nameEstadoCuenta == clientInfo.forma_cobro_pref_estado_cuenta_doc_nombre) {
+        return false;
+      }
+    }
+    
+    // 3. Si el tipo de referencia es CLABE interbancaria ('ci')
+    if (clientInfo.forma_cobro_pref_tipo_referencia_edit === 'ci') {
+      // Puedes verificar que la cadena de la CLABE interbancaria completa tenga la longitud correcta (ej. 18 dígitos)
+      const clabe = clientInfo.forma_cobro_pref_clabe_interbancaria_edit;
+      const esClabeValida = clabe && clabe.length === 18; // Ajusta según tu lógica de armado
+      
+      return esClabeValida;
+    }
+  
+    // Si pasa las validaciones generales básicas
+    return true;
+  }
+
+  saveFormaCobroCliente(clientInfo:any){
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this._clientServ.actualizaFormaCobroCliente(
+          clientInfo.token_cliente,
+          clientInfo.forma_cobro_pref_tiene_edit,
+          clientInfo.forma_cobro_pref_token_edit,
+          clientInfo.forma_cobro_pref_tipo_referencia_edit,
+          clientInfo.forma_cobro_pref_clabe_interbancaria_edit,
+          this.modeloFormasCobro.docEstadoCuenta
+        ).subscribe(
+          response => {
+            console.log(response.message);
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == "success") {
+              setTimeout(function(){
+                Swal.fire({
+                  position:"center",
+                  icon: "success",
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                })
+              },1000);
+              //this.listaGeneralClientes();
+              //this.listaMXClientes();
+              //this.listaEXTClientes();
+              //this.extraerClienteData();
+            }
+            if (response.status == "error") {
+              Swal.fire({
+                position:"top-end",
+                icon: "warning",
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            //console.log(error);
+          }
+        );
+      }
+    })
   }
 }

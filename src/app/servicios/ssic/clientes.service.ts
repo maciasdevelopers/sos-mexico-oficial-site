@@ -90,7 +90,6 @@ export class ClientesService {
     docContratos ? formData.append('docContratos',docContratos,docContratos.name) : formData.append('docContratos','');
     formData.append('base64AltaPdfContratos',data_base64CodeContratos);
 
-
     docEstadoCuenta ? formData.append('docEstadoCuenta',docEstadoCuenta,docEstadoCuenta.name) : formData.append('docEstadoCuenta','');
 
     for (var i = 0; i < data_files_anexos.length; i++) {
@@ -108,18 +107,19 @@ export class ClientesService {
     formData.append('tknRegimenFiscal',data_tknRegimenFiscal);
 
     formData.append('decideinfocontacto',data_decideinfocontacto ? 'true' : 'false');
-    if (listaContactoPersonal) {
-      listaContactoPersonal.forEach((cont:any, c:any) => {
-        formData.append(`arrayContactoPersonal[${c}][num_lista]`, cont.num_lista);
-        formData.append(`arrayContactoPersonal[${c}][paterno]`, cont.paterno);
-        formData.append(`arrayContactoPersonal[${c}][materno]`, cont.materno);
-        formData.append(`arrayContactoPersonal[${c}][nombre]`, cont.nombre);
-        formData.append(`arrayContactoPersonal[${c}][area]`, cont.area);
-        formData.append(`arrayContactoPersonal[${c}][cargo]`, cont.cargo);
-        formData.append(`arrayContactoPersonal[${c}][emails]`, cont.emails);
-        formData.append(`arrayContactoPersonal[${c}][telefonos]`, cont.telefonos);
-      });
-    }
+    formData.append("arrayContactoPersonal", JSON.stringify(listaContactoPersonal));
+    //if (listaContactoPersonal) {
+    //  listaContactoPersonal.forEach((cont:any, c:any) => {
+    //    formData.append(`arrayContactoPersonal[${c}][num_lista]`, cont.num_lista);
+    //    formData.append(`arrayContactoPersonal[${c}][paterno]`, cont.paterno);
+    //    formData.append(`arrayContactoPersonal[${c}][materno]`, cont.materno);
+    //    formData.append(`arrayContactoPersonal[${c}][nombre]`, cont.nombre);
+    //    formData.append(`arrayContactoPersonal[${c}][area]`, cont.area);
+    //    formData.append(`arrayContactoPersonal[${c}][cargo]`, cont.cargo);
+    //    formData.append(`arrayContactoPersonal[${c}][emails]`, cont.emails);
+    //    formData.append(`arrayContactoPersonal[${c}][telefonos]`, cont.telefonos);
+    //  });
+    //}
     
     formData.append('tiene_docs_fiscales',data_tiene_docs_fiscales ? 'true' : 'false');
     formData.append('valnoCargaDocsFiscalesRazon',data_valnoCargaDocsFiscalesRazon);
@@ -143,14 +143,15 @@ export class ClientesService {
     formData.append('dipomex_cod_postal_cp',data_dipomex_cod_postal_cp);
     formData.append('dipomex_cod_postal_colonia_vinculada',data_dipomex_cod_postal_colonia_vinculada);
 
-    if (data_listnewdireccionNac) {
-      data_listnewdireccionNac.forEach((nac:any, n:any) => {
-        formData.append(`listnewdireccionNac[${n}][estado]`, nac.estado);
-        formData.append(`listnewdireccionNac[${n}][municipio]`, nac.municipio);
-        formData.append(`listnewdireccionNac[${n}][codigo_postal]`, nac.codigo_postal);
-        formData.append(`listnewdireccionNac[${n}][colonia]`, nac.colonia);
-      });
-    }
+    formData.append("listnewdireccionNac", JSON.stringify(data_listnewdireccionNac));
+    //if (data_listnewdireccionNac) {
+    //  data_listnewdireccionNac.forEach((nac:any, n:any) => {
+    //    formData.append(`listnewdireccionNac[${n}][estado]`, nac.estado);
+    //    formData.append(`listnewdireccionNac[${n}][municipio]`, nac.municipio);
+    //    formData.append(`listnewdireccionNac[${n}][codigo_postal]`, nac.codigo_postal);
+    //    formData.append(`listnewdireccionNac[${n}][colonia]`, nac.colonia);
+    //  });
+    //}
 
     console.log(data_name_cliente);
     console.log(formData);
@@ -384,9 +385,23 @@ export class ClientesService {
     .pipe(catchError(this.handlerError));
   }
 
-  actualizaFormaCobroCliente(token_cliente:any,data_tiene_forma_cobro:any,data_token_forma_cobro:any):Observable<any>{
-    let data = {"token_cliente":token_cliente,"tiene_forma_cobro":data_tiene_forma_cobro,"formaCobroAltaClient":data_token_forma_cobro};
-    return this._httpClient.post(this.url+'ingresos_catalogos_clientes_fcobro_update',data)
+  actualizaFormaCobroCliente(
+    token_cliente:any,
+    data_tiene_forma_cobro:any,
+    data_token_forma_cobro:any,
+    data_tipoReferenciacobro:any,
+    data_clabeInterbancariaBanco:any,
+    docEstadoCuenta:File,
+  ):Observable<any>{
+    const formData = new FormData();
+    formData.append('token_cliente',token_cliente);
+    formData.append('tiene_forma_cobro',data_tiene_forma_cobro);
+    formData.append('formaCobroAltaClient',data_token_forma_cobro);
+    formData.append('tipoReferenciaCobro',data_tipoReferenciacobro);
+    formData.append('clabeInterbancariaBanco',data_clabeInterbancariaBanco);
+    docEstadoCuenta ? formData.append('docEstadoCuenta',docEstadoCuenta,docEstadoCuenta.name) : formData.append('docEstadoCuenta','');
+
+    return this._httpClient.post(this.url+'ingresos_catalogos_clientes_fcobro_update',formData)
     .pipe(catchError(this.handlerError));
   }
 

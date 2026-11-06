@@ -623,7 +623,9 @@ export class AltaClienteMxComponent implements OnInit {
     var contPersEmail: any = document.getElementById("contPersClientEmail");
     const validacion = this.modeloContactoCL.emailContactoReg != '' && this.validator.filtroCorreo(this.modeloContactoCL.emailContactoReg);
     if (validacion) {
-      this.modeloContactoCL.contactoListMail.push(this.modeloContactoCL.emailContactoReg);
+      this.modeloContactoCL.contactoListMail.push({
+        "email":this.modeloContactoCL.emailContactoReg
+      });
       this.modeloContactoCL.emailContactoReg = '';
       this.validator.limpiaInputRow(contPersEmail);
       this.validaMailTelContacto();
@@ -1346,7 +1348,7 @@ export class AltaClienteMxComponent implements OnInit {
   //  const v_fpag = !this.modeloCliente.decideformacobro || (this.modeloCliente.decideformacobro && this.modeloCliente.tknFormaCobroClient != "" && this.modeloCliente.docEstadoCuenta != null && this.modeloCliente.docSituacionFiscal != null && this.modeloCliente.tipoReferenciaPago != '' && this.validator.strFilEmp(this.modeloCliente.tipoReferenciaPago));
   //  return this.validatePersonales && v_contacto && v_fiscales && v_credito && v_fpag && this.validateUbicacion;
   //}
-  get validateToRegistro(): Boolean {
+  /*get validateToRegistro(): Boolean {
     if (!this.validatePersonales) {
       return false;
     }
@@ -1383,8 +1385,51 @@ export class AltaClienteMxComponent implements OnInit {
     }
 
     return true;
+  }*/
+  get validateToRegistro(): boolean {
+    // 1. Validaciones base generales
+    const baseValido = this.validatePersonales && this.validateUbicacion;
+    if (!baseValido) return false;
+  
+    // 2. Bloque de contacto
+    const v_contacto = !this.modeloCliente.decideinfocontacto || 
+      (this.modeloCliente.listaContactoPersonal.length > 0);
+  
+    // 3. Bloque fiscal (incluyendo docContratos que estaba en la opción 2)
+    const v_fiscales = !this.modeloCliente.tiene_docs_fiscales ||  (
+      this.modeloCliente.docSituacionFiscal != null || 
+      this.modeloCliente.docCumplimientoObFiscales != null || 
+      this.modeloCliente.docContratos != null
+    );
+  
+    // 4. Bloque de crédito
+    const v_credito = !this.modeloCliente.decideaceptcredito || (
+      this.modeloCliente.moneda_code !== "" && 
+      this.modeloCliente.limite_credito > 0 && 
+      this.modeloCliente.dias_pago_credito !== 0 && 
+      this.validator.filtroNum(this.modeloCliente.dias_pago_credito)
+    );
+  
+    // 5. Bloque de forma de cobro / pago (con la regla especial del token)
+    let v_fpag = true;
+    if (this.modeloCliente.decideformacobro) {
+      if (this.modeloCliente.tknFormaCobroClient === "") {
+        v_fpag = false;
+      } else if (this.modeloCliente.tknFormaCobroClient === "RkxGMTRidG44ZWJJYVh0dUlDK1o4Zz09OjoxMjM0NTY3ODEyMzQ1Njc4") {
+        const tipoReferenciaValido = this.modeloCliente.tipoReferenciaPago !== '' && 
+          this.validator.strFilEmp(this.modeloCliente.tipoReferenciaPago);
+        
+        const clabeValida = this.modeloCliente.tipoReferenciaPago !== 'ci' || 
+          this.modeloCliente.clabeInterbancariaPago !== '';
+  
+        v_fpag = Boolean(this.modeloCliente.docEstadoCuenta) && tipoReferenciaValido && clabeValida;
+      }
+    }
+  
+    // Resultado final consolidado
+    return v_contacto && v_fiscales && v_credito && v_fpag;
   }
-
+  
   solicitaRegistroCliente(form:{reset:() => void;}): void {
     if (this.validatePersonales && this.validateUbicacion) {
       Swal.fire({
