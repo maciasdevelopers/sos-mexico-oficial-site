@@ -87,7 +87,12 @@ import { NotasDeVentaLista } from './ventas/seguimiento_venta/notas_de_venta/not
 import { DescuentoInfo } from './catalogos/descuentos_ingresos/descuento_info/descuento_info';
 import { CardModule } from 'primeng/card';
 import { PromocionInfo } from './catalogos/promociones_ingresos/promocion_info/promocion-info';
-import { ClientesInfo } from './catalogos/clientes_ingresos/clientes-info/clientes-info';
+import { ClientesInfo } from './catalogos/clientes_ingresos/cliente-info/cliente-info-main/cliente-info-main';
+import { ClienteInfoContactos } from './catalogos/clientes_ingresos/cliente-info/cliente-info-contactos/cliente-info-contactos';
+import { ClienteInfoDocFiscales } from './catalogos/clientes_ingresos/cliente-info/cliente-info-doc-fiscales/cliente-info-doc-fiscales';
+import { ClienteInfoCreditos } from './catalogos/clientes_ingresos/cliente-info/cliente-info-creditos/cliente-info-creditos';
+import { ClienteInfoCobro } from './catalogos/clientes_ingresos/cliente-info/cliente-info-cobro/cliente-info-cobro';
+import { ClienteInfoLocation } from './catalogos/clientes_ingresos/cliente-info/cliente-info-location/cliente-info-location';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -124,6 +129,11 @@ export function HttpLoaderFactory(http: HttpClient) {
     DescuentoInfo,
     PromocionInfo,
     ClientesInfo,
+    ClienteInfoContactos,
+    ClienteInfoDocFiscales,
+    ClienteInfoCreditos,
+    ClienteInfoCobro,
+    ClienteInfoLocation,
   ],
   imports: [
     //BrowserModule,

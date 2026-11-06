@@ -403,7 +403,7 @@
             <div id="decidecredito" class="col-12 row noneView" style="padding: 0;">
               <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
                 <label for="creditoMonedaClient" class="activeInput">Moneda</label>
-                <p-select [options]="catalogo_monedas_api" id="creditoMonedaClient" name="creditoMonedaClient" [(ngModel)]="prorrateo_moneda_opcion" optionLabel="_filtro_busqueda" [filter]="true" filterBy="_filtro_busqueda" [showClear]="true" placeholder="Seleccione moneda" class="w-full md:w-56" (onChange)="monedaChange($event.value);"></p-select>
+                <p-select [options]="catalogo_monedas_api" id="creditoMonedaClient" name="creditoMonedaClient" [(ngModel)]="prorrateo_moneda_opcion" optionLabel="_filtro_busqueda" [filter]="true" filterBy="_filtro_busqueda" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="monedaChange($event.value);"></p-select>
               </div>
               <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
                 <label for="creditoLimiteClient" class="activeInput">L&iacute;mite de crédito</label>

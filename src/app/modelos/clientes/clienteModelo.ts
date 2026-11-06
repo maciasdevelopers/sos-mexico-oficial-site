@@ -37,7 +37,7 @@ export class clienteModelo{
 		public decideaceptcredito:boolean, 
 		public moneda_code:string,
 		public moneda_decimales:number,
-		public limite_credito:string,
+		public limite_credito:number,
 		public dias_pago_credito:number,
 		public comienzacomputo_credito:string,
 	//forma de pago

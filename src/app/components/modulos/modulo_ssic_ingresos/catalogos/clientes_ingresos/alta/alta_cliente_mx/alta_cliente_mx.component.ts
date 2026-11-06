@@ -143,7 +143,7 @@ export class AltaClienteMxComponent implements OnInit {
       //informacion fiscal
       false, "", null, null, null, null, null, null, null, null, null,
       //credito
-      false, "MXN", 0, numeral("0.00").format('$0,0.00'), 0, "",
+      false, "MXN", 0, 0, 0, "",
       //forma de pago
       false, null, null, null, "", "", "", "", "", "", "000-000-00000000000-0",
       //emite_factura
@@ -479,7 +479,7 @@ export class AltaClienteMxComponent implements OnInit {
       //informacion fiscal
       false, "", null, null, null, null, null, null, null, null, null,
       //credito
-      false, "MXN", 0, numeral("0.00").format('$0,0.00'), 0, "",
+      false, "MXN", 0, 0, 0, "",
       //forma de pago
       false, null, null, null, "", "", "", "", "", "", "000-000-00000000000-0",
       //emite_factura
@@ -891,7 +891,7 @@ export class AltaClienteMxComponent implements OnInit {
   deleteDocSitfiscal() {
     var file_situacion_fiscal = document.getElementById("file_situacion_fiscal");
     this.modeloCliente.htmlSituacionFiscal = "";
-    this.modeloCliente.docSituacionFiscal = "";
+    this.modeloCliente.docSituacionFiscal = null;
     this.validator.limpiaTR("#trDocSitFiscal");
     this.validator.limpiaInputRow(file_situacion_fiscal);
   }
@@ -946,7 +946,7 @@ export class AltaClienteMxComponent implements OnInit {
   deleteDocCumplimientoObFiscales() {
     var file_cumplimiento_obfisc = document.getElementById("file_cumplimiento_obfisc");
     this.modeloCliente.htmlCumplimientoObFiscales = "";
-    this.modeloCliente.docCumplimientoObFiscales = "";
+    this.modeloCliente.docCumplimientoObFiscales = null;
     this.validator.limpiaTR("#trDocCumplimientoObFiscales");
     this.validator.limpiaInputRow(file_cumplimiento_obfisc);
   }
@@ -1001,7 +1001,7 @@ export class AltaClienteMxComponent implements OnInit {
   deleteDocContratos() {
     var file_contratos = document.getElementById("file_contratos");
     this.modeloCliente.htmlContratos = "";
-    this.modeloCliente.docContratos = "";
+    this.modeloCliente.docContratos = null;
     this.validator.limpiaTR("#trDocContratos");
     this.validator.limpiaInputRow(file_contratos);
   }
@@ -1079,7 +1079,7 @@ export class AltaClienteMxComponent implements OnInit {
 
   keyupLimiteCredito(event: any) {
     const validacion = event.value != "" && this.validator.filtroNum(event.value);
-    this.modeloCliente.limite_credito = validacion ? numeral(event.value).format('$0,0.00') : numeral("0.00").format('$0,0.00');
+    this.modeloCliente.limite_credito = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -1160,7 +1160,7 @@ export class AltaClienteMxComponent implements OnInit {
   deleteDocEstadoCuenta() {
     var file_estado_cuenta = document.getElementById("file_estado_cuenta");
     this.modeloCliente.htmlEstadoCuenta = "";
-    this.modeloCliente.docEstadoCuenta = "";
+    this.modeloCliente.docEstadoCuenta = null;
     this.validator.limpiaTR("#trDocCumplimientoObFiscales");
     this.validator.limpiaInputRow(file_estado_cuenta);
   }
@@ -1339,13 +1339,50 @@ export class AltaClienteMxComponent implements OnInit {
   }
 
   // registro final
+  //get validateToRegistro(): Boolean {
+  //  const v_contacto = !this.modeloCliente.decideinfocontacto || (this.modeloCliente.decideinfocontacto && this.modeloCliente.listaContactoPersonal.length > 0);
+  //  const v_fiscales = !this.modeloCliente.tiene_docs_fiscales || (this.modeloCliente.tiene_docs_fiscales && this.modeloCliente.docSituacionFiscal != null && this.modeloCliente.docCumplimientoObFiscales != null);
+  //  const v_credito = !this.modeloCliente.decideaceptcredito || (this.modeloCliente.decideaceptcredito && this.modeloCliente.moneda_code != "" && this.modeloCliente.limite_credito > 0 && this.modeloCliente.dias_pago_credito != 0 && this.validator.filtroNum(this.modeloCliente.dias_pago_credito));
+  //  const v_fpag = !this.modeloCliente.decideformacobro || (this.modeloCliente.decideformacobro && this.modeloCliente.tknFormaCobroClient != "" && this.modeloCliente.docEstadoCuenta != null && this.modeloCliente.docSituacionFiscal != null && this.modeloCliente.tipoReferenciaPago != '' && this.validator.strFilEmp(this.modeloCliente.tipoReferenciaPago));
+  //  return this.validatePersonales && v_contacto && v_fiscales && v_credito && v_fpag && this.validateUbicacion;
+  //}
   get validateToRegistro(): Boolean {
-    const v_contacto = !this.modeloCliente.decideinfocontacto || (this.modeloCliente.decideinfocontacto && this.modeloCliente.listaContactoPersonal.length > 0);
-    const v_fiscales = !this.modeloCliente.tiene_docs_fiscales || (this.modeloCliente.tiene_docs_fiscales && this.modeloCliente.docSituacionFiscal != null && this.modeloCliente.docCumplimientoObFiscales != null);
-    const v_credito = !this.modeloCliente.decideaceptcredito || (this.modeloCliente.decideaceptcredito && this.modeloCliente.moneda_code != "" && this.modeloCliente.limite_credito != "" && this.modeloCliente.dias_pago_credito != 0 && this.validator.filtroNum(this.modeloCliente.dias_pago_credito));
-    const v_fpag = !this.modeloCliente.decideformacobro || (this.modeloCliente.decideformacobro && this.modeloCliente.tknFormaCobroClient != "" && this.modeloCliente.docEstadoCuenta != null && this.modeloCliente.docSituacionFiscal != null && this.modeloCliente.tipoReferenciaPago != '' && this.validator.strFilEmp(this.modeloCliente.tipoReferenciaPago));
+    if (!this.validatePersonales) {
+      return false;
+    }
 
-    return this.validatePersonales && v_contacto && v_fiscales && v_credito && v_fpag && this.validateUbicacion;
+    if (this.modeloCliente.decideinfocontacto && this.modeloCliente.listaContactoPersonal.length == 0) {
+      return false;
+    }
+
+    if (this.modeloCliente.tiene_docs_fiscales && !this.modeloCliente.docSituacionFiscal && !this.modeloCliente.docCumplimientoObFiscales && !this.modeloCliente.docContratos) {
+      return false;
+    }
+
+    if (this.modeloCliente.decideaceptcredito && (this.modeloCliente.moneda_code == "" || this.modeloCliente.limite_credito == 0 || this.modeloCliente.dias_pago_credito == 0 || !this.validator.filtroNum(this.modeloCliente.dias_pago_credito))) {
+      return false;
+    }
+
+    if (this.modeloCliente.decideformacobro && this.modeloCliente.tknFormaCobroClient == "") {
+      return false;
+    }
+
+    if (this.modeloCliente.decideformacobro && this.modeloCliente.tknFormaCobroClient == "RkxGMTRidG44ZWJJYVh0dUlDK1o4Zz09OjoxMjM0NTY3ODEyMzQ1Njc4") {
+      const tipoReferencia = this.modeloCliente.tipoReferenciaPago != '' && this.validator.strFilEmp(this.modeloCliente.tipoReferenciaPago);
+      //this.modeloCliente.clabeInterbancariaPago = "000-000-00000000000-0";
+      if (!this.modeloCliente.docEstadoCuenta || !tipoReferencia) {
+        return false;
+      }
+      if (this.modeloCliente.tipoReferenciaPago == 'ci' && this.modeloCliente.clabeInterbancariaPago == '') {
+        return false;
+      }
+    }
+
+    if (!this.validateUbicacion) {
+      return false;
+    }
+
+    return true;
   }
 
   solicitaRegistroCliente(form:{reset:() => void;}): void {
@@ -1395,6 +1432,7 @@ export class AltaClienteMxComponent implements OnInit {
             this.modeloCliente.tknFormaCobroClient,
             this.modeloCliente.tipoReferenciaPago,
             this.modeloCliente.clabeInterbancariaPago,
+            this.modeloCliente.docEstadoCuenta,//
             this.modeloCliente.emitirFactura,
             this.modeloCliente.classEntregaArtPago,
 

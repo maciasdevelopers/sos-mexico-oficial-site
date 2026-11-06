@@ -153,7 +153,7 @@ export class AltaClienteExtComponent implements OnInit {
       //informacion fiscal
       false, "", null, null, null, null, null, null, null, null, null,
       //credito
-      false, "MXN", 0, numeral("0.00").format('$0,0.00'), 0, "",
+      false, "MXN", 0, 0, 0, "",
       //forma de pago
       false, null, null, null, "", "", "", "", "", "", "000-000-00000000000-0",
       //emite_factura
@@ -402,7 +402,7 @@ export class AltaClienteExtComponent implements OnInit {
       //informacion fiscal
       false, "", null, null, null, null, null, null, null, null, null,
       //credito
-      false, "MXN", 0, numeral("0.00").format('$0,0.00'), 0, "",
+      false, "MXN", 0, 0, 0, "",
       //forma de pago
       false, null, null, null, "", "", "", "", "", "", "000-000-00000000000-0",
       //emite_factura
@@ -1030,7 +1030,7 @@ export class AltaClienteExtComponent implements OnInit {
   
   keyupLimiteCredito(event: any) {
     const validacion = event.value != "" && this.validator.filtroNum(event.value);
-    this.modeloCliente.limite_credito = validacion ? numeral(event.value).format('$0,0.00') : numeral("0.00").format('$0,0.00');
+    this.modeloCliente.limite_credito = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -1211,7 +1211,7 @@ export class AltaClienteExtComponent implements OnInit {
   // registro final
   get validateToRegistro(): Boolean {
     const v_contacto = !this.modeloCliente.decideinfocontacto || (this.modeloCliente.decideinfocontacto && this.modeloCliente.listaContactoPersonal.length > 0);
-    const v_credito = !this.modeloCliente.decideaceptcredito || (this.modeloCliente.decideaceptcredito && this.modeloCliente.moneda_code != "" && this.modeloCliente.limite_credito != "" && this.modeloCliente.dias_pago_credito != 0 && this.validator.filtroNum(this.modeloCliente.dias_pago_credito));
+    const v_credito = !this.modeloCliente.decideaceptcredito || (this.modeloCliente.decideaceptcredito && this.modeloCliente.moneda_code != "" && this.modeloCliente.limite_credito > 0 && this.modeloCliente.dias_pago_credito != 0 && this.validator.filtroNum(this.modeloCliente.dias_pago_credito));
 
     return this.validatePersonales && v_contacto && v_credito && this.validateUbicacion;
   }

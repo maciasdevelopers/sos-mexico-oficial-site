@@ -1,0 +1,131 @@
+<div class="col-12 row" style="padding: 0 !important;">
+  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
+    <h6 class="title">¿Cuenta con forma de cobro preferencial?</h6>
+  </div>
+  <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+    <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+    <input class="form-check-input" type="checkbox" [checked]="clientInfo.forma_cobro_pref_tiene == true"
+      (click)="tieneFormaCobroClient($event.target,clientInfo);">
+    <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+  </div>
+  <div id="decideformacobroDetail" class="col-12" [ngClass]="clientInfo.forma_cobro_pref_tiene_edit == false ? 'noneView' : ''" style="padding: 0;">
+    <h6 class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="margin: 0;height: 30px;line-height: 30px;">{{clientInfo.forma_cobro_pref_clabe_interbancaria_edit}}</h6>
+    
+    <div class="input-group col-12">
+      <label class="activeInput">Forma de cobro</label>
+      <datalist id="fpago_listReem"><option *ngFor="let fpago of listaFormasCobroIn" [value]="fpago.forma">{{"clave "+fpago.clave+", forma "+fpago.forma}}</option></datalist>
+      <input list="fpago_listReem" name="browser" type="text" [value]="clientInfo.forma_cobro_pref_tiene == true ? clientInfo.forma_cobro_pref_concepto : ''" (change)="changeFormaCobroAltaClient($event.target,clientInfo);">
+    </div>
+    
+    @if (clientInfo.forma_cobro_pref_token_edit == 'RkxGMTRidG44ZWJJYVh0dUlDK1o4Zz09OjoxMjM0NTY3ODEyMzQ1Njc4') {
+      <table class="centered white" style="width: 100%!important;">
+        <thead>
+          <tr>
+            <th colspan="4">Estado de cuenta reciente</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="mb-3" style="margin: 0!important;">
+                <input class="form-control" type="file" id="file_estado_cuenta" (change)="cargaDocsEstadoCuenta($event);" placeholder="ESTADO DE CUENTA" style="padding: 0;line-height: 30px;width: 100%!important;">
+              </div>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-primary" data-bs-toggle="modal" (click)="clickEscannerEstadoCuenta();" data-bs-target="#scannerEstadoCuentaProv">
+                <i class="fa-solid fa-qrcode"></i>
+              </a>
+            </td>
+            @if (modeloFormasCobro.htmlEstadoCuenta != '') {
+              <td class="ultimo">
+                <a class="btn btn_extend text-bg-primary" data-bs-toggle="modal" data-bs-target="#windowEstadoCuenta">
+                  <i class="fa-regular fa-hand-pointer"></i>
+                </a>
+              </td>
+              <td class="ultimo">
+                <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteDocEstadoCuenta();">
+                  <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                </a>
+              </td>
+            } @else {
+              <td class="ultimo">
+                <a class="btn btn_extend text-bg-primary rounded-4 disabled" disabled aria-disabled="true">
+                  <i class="fa-regular fa-hand-pointer"></i>
+                </a>
+              </td>
+              <td class="ultimo">
+                <a class="btn btn_extend text-bg-danger rounded-3 disabled" disabled aria-disabled="true">
+                  <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                </a>
+              </td>
+            }
+          </tr>
+        </tbody>
+      </table>
+      <p-divider/>
+
+      <table class="centered white" style="width: 100%!important;">
+        <thead>
+          <tr id="trDocEstadoCuenta">
+            <th colspan="2">referencia de pago</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Por clabe interbancaria</td>
+            <td class="ultimo">
+              <div class="form-check radio_check" style="display: flex;justify-content: center;">
+                <input class="form-check-input" id="txtClabeInt" name="clabeInt" type="radio"
+                  (click)="decideTipoReferenciaPago($event.target,'clabeInterbancaria',clientInfo);">
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Por convenio</td>
+            <td class="ultimo">
+              <div class="form-check radio_check" style="display: flex;justify-content: center;">
+                <input class="form-check-input" id="txtConvenio" name="convenio" type="radio"
+                  (click)="decideTipoReferenciaPago($event.target,'convenio',clientInfo);">
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Por linea de captura</td>
+            <td class="ultimo">
+              <div class="form-check radio_check" style="display: flex;justify-content: center;">
+                <input class="form-check-input" id="txtLineaCap" name="lineaCap" type="radio"
+                  (click)="decideTipoReferenciaPago($event.target,'lineaCaptura',clientInfo);">
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    }
+
+    @if (clientInfo.forma_cobro_pref_tipo_referencia_edit == 'ci') {
+      <div class="col-12">
+        <div class="input-group col-12" style="display: flex;justify-content: start;align-items: center;">
+          <label class="activeInput" style="margin-right:5px;"><span class="obligatorio">Clabe interbancaria</span></label>
+          <input class="validate" type="text" (keyup)="keyupClabeIntBanc_banco($event.target,clientInfo)" (keypress)="keypressClabeIntBanc($event);" maxlength="3" style="border-radius: 8px!important;width: 60px;">
+          <label class="activeInput" style="font-size: 20px;font-weight: bold;width: 20px;color: #353535;text-align: center;">-</label>
+          <input class="validate" type="text" (keyup)="keyupClabeIntBanc_plaza($event.target,clientInfo)" (keypress)="keypressClabeIntBanc($event);" maxlength="3" style="border-radius: 8px!important;width: 60px;">
+          <label class="activeInput" style="font-size: 20px;font-weight: bold;width: 20px;color: #353535;text-align: center;">-</label>
+          <input class="validate" name="txtClabeIntBanc" type="text" style="border-radius: 8px!important;width: 150px;" (keyup)="keyupClabeIntBanc_cuenta($event.target,clientInfo)" (keypress)="keypressClabeIntBanc($event);" maxlength="11">
+          <label class="activeInput" style="font-size: 20px;font-weight: bold;width: 20px;color: #353535;text-align: center;">-</label>
+          <input class="validate" name="txtClabeIntBanc" type="text" style="border-radius: 8px!important;width: 60px;" (keyup)="keyupClabeIntBanc_control($event.target,clientInfo)" (keypress)="keypressClabeIntBanc($event);" maxlength="1">
+        </div>
+        <h6 class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="margin: 0;height: 30px;line-height: 30px;">{{clientInfo.forma_cobro_pref_clabe_interbancaria_edit}}</h6>
+      </div>
+    }
+    <!--*ngIf="(clientInfo.forma_cobro_pref_tiene_edit != clientInfo.forma_cobro_pref_tiene) || (clientInfo.forma_cobro_pref_tiene_edit == true && clientInfo.forma_cobro_pref_tiene == true)"-->
+    @if (clientInfo.forma_cobro_pref_token_edit != clientInfo.forma_cobro_pref_token) {
+      <div class="col-12 row" style="display: flex;justify-content: end;" >
+        <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaFormaCobro(clientInfo) ? 'disabled' : ''"
+          [attr.disabled]="!validaFormaCobro(clientInfo) ? true : null" [attr.aria-disabled]="!validaFormaCobro(clientInfo) ? true : null"
+          (click)="validaFormaCobro(clientInfo) && saveFormaCobroCliente(clientInfo);">
+          <i class="fa-solid" [ngClass]="clientInfo.forma_cobro_pref_tiene == true ? 'fa-floppy-disk' : 'fa-plus'"></i>&nbsp;{{clientInfo.forma_cobro_pref_tiene == true ? ['sav_cam' | translate] : ['btn_add' | translate]}}
+        </a>
+      </div>
+    }
+  </div>
+</div>

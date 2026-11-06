@@ -1,0 +1,128 @@
+<div class="col-12 row" style="padding:0!important;">
+  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
+    <h6 class="title">¿Cuenta con documentaci&oacute;n fiscal?</h6>
+  </div>
+  <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+    <label class="form-check-label">No</label>
+    <input class="form-check-input" type="checkbox" [checked]="clientInfo.tiene_docs_fiscales" (click)="decide_docs_fiscales($event.target,clientInfo);">
+    <label class="form-check-label">{{'yes' | translate}}</label>
+  </div>
+  <div id="decidedocs_fiscales" class="col-12" [ngClass]="!clientInfo.tiene_docs_fiscales_edit ? 'noneView' : ''" style="padding: 0;">
+    <p-card class="card_panel_main max-w-sm w-full" header="Documento registrados" styleClass="mt-2 mb-3 shadow-1">
+      <p-table #dt [value]="clientInfo.docs_adjuntos" dataKey="id" [paginator]="true" [rows]="10"
+        [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>No.</th>
+            <th>{{'file_name' | translate}}</th>
+            <th class="ultimo"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-docs let-i="rowIndex">
+          <tr>
+            <td>{{i+1}}</td>
+            <td>{{docs.tipo_documento+" ("+docs.name_documento+")"}}</td>
+            <td class="ultimo"><a class="btn btn_extend text-bg-primary rounded-4" href="{{docs.url}}"
+                target="_blank"><i class="fa-solid fa-globe"></i></a></td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="3" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-card>
+    <p-divider/>
+    <p-card class="card_panel_main max-w-sm w-full" header="Cargar documentos" styleClass="mt-2 mb-3 shadow-1">
+      <table class="centered white" style="width: 100%!important;">
+        <thead>
+          <tr>
+            <th style="width: 400px!important;">Documento</th>
+            <th>{{'file_name' | translate}}</th>
+            <th class="ultimo">Escanear</th>
+            <th class="ultimo">Ver</th>
+            <th class="ultimo">Eliminar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="trDocSitFiscal">
+            <td>Constancia de situaci&oacute;n fiscal</td>
+            <td><input class="form-control" type="file" id="file_situacion_fiscal" (change)="cargaDocssitfiscal($event);"></td>
+            <td class="ultimo">
+              <a class="btn text-bg-primary disabled" disabled (click)="clickEscannersitfiscal();">
+                <i class="fa-solid fa-qrcode"></i>
+              </a>
+            </td>
+            <td class="ultimo">
+              <a pButton icon="pi pi-eye" class="btn text-bg-primary" 
+                [ngClass]="!modeloDocFiscalesCL.htmlSituacionFiscal ? 'disabled' : ''" 
+                [attr.disabled]="!modeloDocFiscalesCL.htmlSituacionFiscal ? true : null"
+                [attr.aria-disabled]="!modeloDocFiscalesCL.htmlSituacionFiscal ? true : null" 
+                (click)="verModalDocSitFiscal();">
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn text-bg-danger rounded-3"
+                [ngClass]="!modeloDocFiscalesCL.htmlSituacionFiscal ? 'disabled' : ''" 
+                [attr.disabled]="!modeloDocFiscalesCL.htmlSituacionFiscal ? true : null"
+                [attr.aria-disabled]="!modeloDocFiscalesCL.htmlSituacionFiscal ? true : null"  
+                (click)="deleteDocSitfiscal();">
+                <i class="fa-solid fa-eraser"></i>
+              </a>
+            </td>
+          </tr>
+          <tr id="trDocCumplimientoObFiscales">
+            <td>Constancia de cumplimiento de obligaciones fiscales</td>
+            <td><input class="form-control" type="file" id="file_cumplimiento_obfisc" (change)="cargaDocscumplimiento($event);"></td>
+            <td class="ultimo"><a class="btn text-bg-primary disabled" disabled (click)="clickEscannercumplimiento();"><i class="fa-solid fa-qrcode"></i></a></td>
+            <td class="ultimo">
+              <a pButton icon="pi pi-eye" class="btn text-bg-primary" 
+                [ngClass]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? 'disabled' : ''"
+                [attr.disabled]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? true : null"
+                [attr.aria-disabled]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? true : null" 
+                (click)="verModalDocCumplimObligFisc();">
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn text-bg-danger rounded-3" 
+                [ngClass]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? 'disabled' : ''"
+                [attr.disabled]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? true : null"
+                [attr.aria-disabled]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? true : null" 
+                (click)="deleteDocCumplimientoObFiscales();">
+                <i class="fa-solid fa-eraser"></i>
+              </a>
+            </td>
+          </tr>
+          <tr id="trDocContratos">
+            <td>Contratos</td>
+            <td><input class="form-control" type="file" id="file_contratos" (change)="cargaDocsContratos($event);"></td>
+            <td class="ultimo"><a class="btn text-bg-primary disabled" disabled (click)="clickEscannercontratos();"><i class="fa-solid fa-qrcode"></i></a></td>
+            <td class="ultimo">
+              <a pButton icon="pi pi-eye" class="btn text-bg-primary" 
+                [ngClass]="!modeloDocFiscalesCL.htmlContratos ? 'disabled' : ''"  
+                [attr.disabled]="!modeloDocFiscalesCL.htmlContratos ? true : null"  
+                [attr.aria-disabled]="!modeloDocFiscalesCL.htmlContratos ? true : null" 
+                (click)="verModalConstanciaContratos();">
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn text-bg-danger rounded-3" 
+                [ngClass]="!modeloDocFiscalesCL.htmlContratos ? 'disabled' : ''"  
+                [attr.disabled]="!modeloDocFiscalesCL.htmlContratos ? true : null"  
+                [attr.aria-disabled]="!modeloDocFiscalesCL.htmlContratos ? true : null" 
+                (click)="deleteDocContratos();">
+                <i class="fa-solid fa-eraser"></i>
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </p-card>
+  </div>
+</div>

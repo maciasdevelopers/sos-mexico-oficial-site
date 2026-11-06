@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ClientesInfo } from './clientes-info';
+import { ClienteInfoDocFiscales } from './cliente-info-doc-fiscales';
 
-describe('ClientesInfo', () => {
-  let component: ClientesInfo;
-  let fixture: ComponentFixture<ClientesInfo>;
+describe('ClienteInfoDocFiscales', () => {
+  let component: ClienteInfoDocFiscales;
+  let fixture: ComponentFixture<ClienteInfoDocFiscales>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ClientesInfo]
+      declarations: [ClienteInfoDocFiscales]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ClientesInfo);
+    fixture = TestBed.createComponent(ClienteInfoDocFiscales);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
