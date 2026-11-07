@@ -48,6 +48,7 @@
             <th class="ultimo">Escanear</th>
             <th class="ultimo">Ver</th>
             <th class="ultimo">Eliminar</th>
+            <th class="ultimo"></th>
           </tr>
         </thead>
         <tbody>
@@ -61,19 +62,28 @@
             </td>
             <td class="ultimo">
               <a pButton icon="pi pi-eye" class="btn text-bg-primary" 
-                [ngClass]="!modeloDocFiscalesCL.htmlSituacionFiscal ? 'disabled' : ''" 
-                [attr.disabled]="!modeloDocFiscalesCL.htmlSituacionFiscal ? true : null"
-                [attr.aria-disabled]="!modeloDocFiscalesCL.htmlSituacionFiscal ? true : null" 
+                [ngClass]="(!modeloDocFiscalesCL.htmlSituacionFiscalPdf && !modeloDocFiscalesCL.htmlSituacionFiscalImg) ? 'disabled' : ''" 
+                [attr.disabled]="(!modeloDocFiscalesCL.htmlSituacionFiscalPdf && !modeloDocFiscalesCL.htmlSituacionFiscalImg) ? true : null"
+                [attr.aria-disabled]="(!modeloDocFiscalesCL.htmlSituacionFiscalPdf && !modeloDocFiscalesCL.htmlSituacionFiscalImg) ? true : null" 
                 (click)="verModalDocSitFiscal();">
               </a>
             </td>
             <td class="ultimo">
               <a class="btn text-bg-danger rounded-3"
-                [ngClass]="!modeloDocFiscalesCL.htmlSituacionFiscal ? 'disabled' : ''" 
-                [attr.disabled]="!modeloDocFiscalesCL.htmlSituacionFiscal ? true : null"
-                [attr.aria-disabled]="!modeloDocFiscalesCL.htmlSituacionFiscal ? true : null"  
+                [ngClass]="(!modeloDocFiscalesCL.htmlSituacionFiscalPdf && !modeloDocFiscalesCL.htmlSituacionFiscalImg) ? 'disabled' : ''" 
+                [attr.disabled]="(!modeloDocFiscalesCL.htmlSituacionFiscalPdf && !modeloDocFiscalesCL.htmlSituacionFiscalImg) ? true : null"
+                [attr.aria-disabled]="(!modeloDocFiscalesCL.htmlSituacionFiscalPdf && !modeloDocFiscalesCL.htmlSituacionFiscalImg) ? true : null"  
                 (click)="deleteDocSitfiscal();">
                 <i class="fa-solid fa-eraser"></i>
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="(!modeloDocFiscalesCL.htmlSituacionFiscalPdf && !modeloDocFiscalesCL.htmlSituacionFiscalImg) ? 'disabled' : ''" 
+                [attr.disabled]="(!modeloDocFiscalesCL.htmlSituacionFiscalPdf && !modeloDocFiscalesCL.htmlSituacionFiscalImg) ? true : null"
+                [attr.aria-disabled]="(!modeloDocFiscalesCL.htmlSituacionFiscalPdf && !modeloDocFiscalesCL.htmlSituacionFiscalImg) ? true : null"  
+                (click)="saveDocSituacionFiscal(clientInfo);">
+                <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
               </a>
             </td>
           </tr>
@@ -83,19 +93,28 @@
             <td class="ultimo"><a class="btn text-bg-primary disabled" disabled (click)="clickEscannercumplimiento();"><i class="fa-solid fa-qrcode"></i></a></td>
             <td class="ultimo">
               <a pButton icon="pi pi-eye" class="btn text-bg-primary" 
-                [ngClass]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? 'disabled' : ''"
-                [attr.disabled]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? true : null"
-                [attr.aria-disabled]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? true : null" 
+                [ngClass]="(!modeloDocFiscalesCL.htmlCumplimientoObFiscalesPdf && !modeloDocFiscalesCL.htmlCumplimientoObFiscalesImg) ? 'disabled' : ''"
+                [attr.disabled]="(!modeloDocFiscalesCL.htmlCumplimientoObFiscalesPdf && !modeloDocFiscalesCL.htmlCumplimientoObFiscalesImg) ? true : null"
+                [attr.aria-disabled]="(!modeloDocFiscalesCL.htmlCumplimientoObFiscalesPdf && !modeloDocFiscalesCL.htmlCumplimientoObFiscalesImg) ? true : null" 
                 (click)="verModalDocCumplimObligFisc();">
               </a>
             </td>
             <td class="ultimo">
               <a class="btn text-bg-danger rounded-3" 
-                [ngClass]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? 'disabled' : ''"
-                [attr.disabled]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? true : null"
-                [attr.aria-disabled]="!modeloDocFiscalesCL.htmlCumplimientoObFiscales ? true : null" 
+                [ngClass]="(!modeloDocFiscalesCL.htmlCumplimientoObFiscalesPdf && !modeloDocFiscalesCL.htmlCumplimientoObFiscalesImg) ? 'disabled' : ''"
+                [attr.disabled]="(!modeloDocFiscalesCL.htmlCumplimientoObFiscalesPdf && !modeloDocFiscalesCL.htmlCumplimientoObFiscalesImg) ? true : null"
+                [attr.aria-disabled]="(!modeloDocFiscalesCL.htmlCumplimientoObFiscalesPdf && !modeloDocFiscalesCL.htmlCumplimientoObFiscalesImg) ? true : null" 
                 (click)="deleteDocCumplimientoObFiscales();">
                 <i class="fa-solid fa-eraser"></i>
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3" 
+                [ngClass]="(!modeloDocFiscalesCL.htmlCumplimientoObFiscalesPdf && !modeloDocFiscalesCL.htmlCumplimientoObFiscalesImg) ? 'disabled' : ''"
+                [attr.disabled]="(!modeloDocFiscalesCL.htmlCumplimientoObFiscalesPdf && !modeloDocFiscalesCL.htmlCumplimientoObFiscalesImg) ? true : null"
+                [attr.aria-disabled]="(!modeloDocFiscalesCL.htmlCumplimientoObFiscalesPdf && !modeloDocFiscalesCL.htmlCumplimientoObFiscalesImg) ? true : null" 
+                (click)="saveDocCumplimientoObFiscales(clientInfo);">
+                <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
               </a>
             </td>
           </tr>
@@ -105,24 +124,93 @@
             <td class="ultimo"><a class="btn text-bg-primary disabled" disabled (click)="clickEscannercontratos();"><i class="fa-solid fa-qrcode"></i></a></td>
             <td class="ultimo">
               <a pButton icon="pi pi-eye" class="btn text-bg-primary" 
-                [ngClass]="!modeloDocFiscalesCL.htmlContratos ? 'disabled' : ''"  
-                [attr.disabled]="!modeloDocFiscalesCL.htmlContratos ? true : null"  
-                [attr.aria-disabled]="!modeloDocFiscalesCL.htmlContratos ? true : null" 
+                [ngClass]="(!modeloDocFiscalesCL.htmlContratosPdf && !modeloDocFiscalesCL.htmlContratosImg) ? 'disabled' : ''"  
+                [attr.disabled]="(!modeloDocFiscalesCL.htmlContratosPdf && !modeloDocFiscalesCL.htmlContratosImg) ? true : null"  
+                [attr.aria-disabled]="(!modeloDocFiscalesCL.htmlContratosPdf && !modeloDocFiscalesCL.htmlContratosImg) ? true : null" 
                 (click)="verModalConstanciaContratos();">
               </a>
             </td>
             <td class="ultimo">
               <a class="btn text-bg-danger rounded-3" 
-                [ngClass]="!modeloDocFiscalesCL.htmlContratos ? 'disabled' : ''"  
-                [attr.disabled]="!modeloDocFiscalesCL.htmlContratos ? true : null"  
-                [attr.aria-disabled]="!modeloDocFiscalesCL.htmlContratos ? true : null" 
+                [ngClass]="(!modeloDocFiscalesCL.htmlContratosPdf && !modeloDocFiscalesCL.htmlContratosImg) ? 'disabled' : ''"  
+                [attr.disabled]="(!modeloDocFiscalesCL.htmlContratosPdf && !modeloDocFiscalesCL.htmlContratosImg) ? true : null"  
+                [attr.aria-disabled]="(!modeloDocFiscalesCL.htmlContratosPdf && !modeloDocFiscalesCL.htmlContratosImg) ? true : null" 
                 (click)="deleteDocContratos();">
                 <i class="fa-solid fa-eraser"></i>
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3" 
+                [ngClass]="(!modeloDocFiscalesCL.htmlContratosPdf && !modeloDocFiscalesCL.htmlContratosImg) ? 'disabled' : ''"  
+                [attr.disabled]="(!modeloDocFiscalesCL.htmlContratosPdf && !modeloDocFiscalesCL.htmlContratosImg) ? true : null"  
+                [attr.aria-disabled]="(!modeloDocFiscalesCL.htmlContratosPdf && !modeloDocFiscalesCL.htmlContratosImg) ? true : null" 
+                (click)="saveDocContratos(clientInfo);">
+                <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
               </a>
             </td>
           </tr>
         </tbody>
       </table>
     </p-card>
+
+    <p-dialog header="Constancia de situaci&oacute;n fiscal" [(visible)]="viewConstanciaSitFiscal" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+      <!--@if (modeloDocFiscalesCL.typoSituacionFiscal == 'application/pdf') {
+        <iframe id="framedocSituacionFiscal" style="width: 100%!important; height: 60vh!important;border-radius: 8px;position: relative;z-index: 0;" [src]="modeloDocFiscalesCL.htmlSituacionFiscal" frameborder="0"></iframe>
+      } @else {
+        <img class="responsive-img" style="width: 100% !important;max-width: 100% !important;height: 100% !important;border-radius: 8px;position: relative;z-index: 0;" [src]="modeloDocFiscalesCL.htmlSituacionFiscal">
+      }-->
+
+      @if (modeloDocFiscalesCL.typoSituacionFiscal == 'application/pdf') {
+        @if (modeloDocFiscalesCL.htmlSituacionFiscalPdf) {
+          <iframe id="framedocSituacionFiscal" 
+            style="width: 100%!important; height: 60vh!important; border-radius: 8px; position: relative; z-index: 0;" 
+            [src]="modeloDocFiscalesCL.htmlSituacionFiscalPdf" 
+            frameborder="0">
+          </iframe>
+        }
+      } @else {
+        @if (modeloDocFiscalesCL.htmlSituacionFiscalImg) {
+          <img class="responsive-img" 
+            style="width: 100% !important; max-width: 100% !important; height: 100% !important; border-radius: 8px; position: relative; z-index: 0;" 
+            [src]="modeloDocFiscalesCL.htmlSituacionFiscalImg">
+        }
+      }
+    </p-dialog>
+
+    <p-dialog header="Constancia de opini&oacute;n de cumplimiento de obligaciones fiscales" [(visible)]="viewConstanciaCumplimObligFisc" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+      @if (modeloDocFiscalesCL.typoCumplimientoObFiscales == 'application/pdf') {
+        @if (modeloDocFiscalesCL.htmlCumplimientoObFiscalesPdf) {
+          <iframe id="framedocSituacionFiscal" 
+            style="width: 100%!important; height: 60vh!important; border-radius: 8px; position: relative; z-index: 0;" 
+            [src]="modeloDocFiscalesCL.htmlCumplimientoObFiscalesPdf" 
+            frameborder="0">
+          </iframe>
+        }
+      } @else {
+        @if (modeloDocFiscalesCL.htmlCumplimientoObFiscalesImg) {
+          <img class="responsive-img" 
+            style="width: 100% !important; max-width: 100% !important; height: 100% !important; border-radius: 8px; position: relative; z-index: 0;" 
+            [src]="modeloDocFiscalesCL.htmlCumplimientoObFiscalesImg">
+        }
+      }
+    </p-dialog>
+
+    <p-dialog header="Contratos" [(visible)]="viewConstanciaContratos" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+      @if (modeloDocFiscalesCL.typoContratos == 'application/pdf') {
+        @if (modeloDocFiscalesCL.htmlContratosPdf) {
+          <iframe id="framedocSituacionFiscal" 
+            style="width: 100%!important; height: 60vh!important; border-radius: 8px; position: relative; z-index: 0;" 
+            [src]="modeloDocFiscalesCL.htmlContratosPdf" 
+            frameborder="0">
+          </iframe>
+        }
+      } @else {
+        @if (modeloDocFiscalesCL.htmlContratosImg) {
+          <img class="responsive-img" 
+            style="width: 100% !important; max-width: 100% !important; height: 100% !important; border-radius: 8px; position: relative; z-index: 0;" 
+            [src]="modeloDocFiscalesCL.htmlContratosImg">
+        }
+      }
+    </p-dialog>
   </div>
 </div>

@@ -34,6 +34,9 @@ export class ClienteInfoLocation implements OnInit{
   options = {};
   public validateDipoMexUbica:boolean = false;
 
+  // Salidas (Outputs para notificar al componente padre si es necesario recargar)
+  ubicacionActualizada = output<void>();
+
   constructor(
     //private renderer: Renderer2,
     private dirServ:DireccionesService,
@@ -98,7 +101,8 @@ export class ClienteInfoLocation implements OnInit{
 
   //ubicacion nacional
   verEditUbicacion(ubicacion:any) {
-    this.editUbicacionSeccion = this.editUbicacionSeccion === ubicacion ? null : ubicacion;
+    console.log(ubicacion);
+    ubicacion.verDireccion = !ubicacion.verDireccion ? true : false;
   }
   
   buscaCodPostalDipomex(event:any){
@@ -180,10 +184,7 @@ export class ClienteInfoLocation implements OnInit{
                   timer: 3000
                 })
               },1000);
-              //this.listaGeneralClientes();
-              //this.listaMXClientes();
-              //this.listaEXTClientes();
-              //this.extraerClienteData();
+              this.ubicacionActualizada.emit();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -268,11 +269,7 @@ export class ClienteInfoLocation implements OnInit{
                   timer: 3000
                 })
               },1000);
-              //this.listaGeneralClientes();
-              //this.listaMXClientes();
-              //this.listaEXTClientes();
-              //this.extraerClienteData();
-
+              this.ubicacionActualizada.emit();
             }
             if (response.status == 'error') {
               Swal.fire({

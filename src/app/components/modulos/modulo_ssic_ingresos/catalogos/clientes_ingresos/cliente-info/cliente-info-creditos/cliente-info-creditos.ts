@@ -24,6 +24,9 @@ export class ClienteInfoCreditos implements OnInit{
     return this.formInsideDataSig();
   }
 
+  // Salidas (Outputs para notificar al componente padre si es necesario recargar)
+  creditoActualizado = output<void>();
+
   catalogo_monedas_api:any = [];
   cred_comienza_cobro: any = [
     { clave: 'Cada inicio de mes', valor: 'cada.inicio.mes' },
@@ -165,10 +168,7 @@ export class ClienteInfoCreditos implements OnInit{
                   timer: 3000
                 })
               },1000);
-              //this.listaGeneralClientes();
-              //this.listaMXClientes();
-              //this.listaEXTClientes();
-              //this.extraerClienteData();
+              this.creditoActualizado.emit();
             }
             if (response.status == "error") {
               Swal.fire({
@@ -209,11 +209,8 @@ export class ClienteInfoCreditos implements OnInit{
                     timer: 3000
                   })
                 },1000);
-                //this.listaGeneralClientes();
-                //this.listaMXClientes();
-                //this.listaEXTClientes();
                 this.bool_valida_creditos = false;
-                //this.extraerClienteData();
+                this.creditoActualizado.emit();
               }
               if (response.status == "error") {
                 Swal.fire({
@@ -260,10 +257,7 @@ export class ClienteInfoCreditos implements OnInit{
                   timer: 3000
                 })
               },1000);
-              //this.listaGeneralClientes();
-              //this.listaMXClientes();
-              //this.listaEXTClientes();
-              //this.extraerClienteData();
+              this.creditoActualizado.emit();
             }
             if (response.status == "error") {
               Swal.fire({

@@ -307,14 +307,16 @@ export class ValidatorServService {
     var cdna1 = valor.substring(0,4);
     var cdna2 = valor.substring(4,10);
     var cdna3 = valor.substring(10,13);
-    return /^[a-zA-Z]+$/.test(cdna1) && /^[0-9]+$/.test(cdna2) && /^[a-zA-Z0-9]+$/.test(cdna3) && valor.length == 13 ? true : false;
+    //return /^[a-zA-Z]+$/.test(cdna1) && /^[0-9]+$/.test(cdna2) && /^[a-zA-Z0-9]+$/.test(cdna3) && valor.length == 13 ? true : false;
+    return /^[A-ZÑ&]+$/.test(cdna1) && /^[0-9]+$/.test(cdna2) && /^[A-Z0-9]+$/.test(cdna3) && valor.length === 13 ? true : false;
   }
 
   filtroRfcPersMoral(valor:any){
     var cdna1 = valor.substring(0,3);
     var cdna2 = valor.substring(3,9);
     var cdna3 = valor.substring(9,12);
-    return /^[a-zA-Z]+$/.test(cdna1) && /^[0-9]+$/.test(cdna2) && /^[a-zA-Z0-9]+$/.test(cdna3) && valor.length == 12 ? true : false;
+    //return /^[a-zA-Z]+$/.test(cdna1) && /^[0-9]+$/.test(cdna2) && /^[a-zA-Z0-9]+$/.test(cdna3) && valor.length === 12 ? true : false;
+    return /^[A-ZÑ&]+$/.test(cdna1) && /^[0-9]+$/.test(cdna2) && /^[A-Z0-9]+$/.test(cdna3) && valor.length === 12 ? true : false;
   }
 
   //input

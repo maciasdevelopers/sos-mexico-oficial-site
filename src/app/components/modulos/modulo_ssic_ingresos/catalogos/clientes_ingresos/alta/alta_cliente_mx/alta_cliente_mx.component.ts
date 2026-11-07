@@ -14,7 +14,7 @@ import { TranslateService } from "@ngx-translate/core";
 import { clienteModelo } from "../../../../../../../modelos/clientes/clienteModelo";
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from "ngx-file-drop";
 import Swal from "sweetalert2";
-import { DomSanitizer } from "@angular/platform-browser";
+import { DomSanitizer, SafeResourceUrl, SafeUrl } from "@angular/platform-browser";
 import numeral from 'numeral';
 import { Html5QrcodeScanner, Html5Qrcode } from "html5-qrcode";
 import { FormGroup, Validators, FormBuilder, NgForm } from '@angular/forms';
@@ -56,13 +56,10 @@ export class AltaClienteMxComponent implements OnInit {
   public usuario: Usuarios;
   public modeloCliente: clienteModelo;
 
-  contactoCollapsed: boolean = true;
-
   // nuevo registro
   AllRegFisArray: any = [];
   PfAllRegFisArray: any = [];
   PmAllRegFisArray: any = [];
-  pageAltaPostales: number = 1;
   arraYpais: InterfPais[] = [];
   catalogo_monedas_api: any = [];
   prorrateo_moneda_opcion = null;
@@ -104,9 +101,9 @@ export class AltaClienteMxComponent implements OnInit {
   // informacion fiscal
   public files: NgxFileDropEntry[] = [];
   public files_anexos: any[] = [];
-  // forma de pago
+  // forma de cobro
   listaFormasCobro: InterfPagoForma[] = [];
-  arraYMetodoPago: InterfMetodoPago[] = [];
+  public viewEstadoCuentaDoc: boolean = false;
 
   public popUpAccept: string = "";
   public popUpReject: string = "";
@@ -135,17 +132,20 @@ export class AltaClienteMxComponent implements OnInit {
     this.modeloContactoCL = new contactoDatosModelo('','','','','','',[],'','','',[]);
     this.modeloCliente = new clienteModelo(
       //datos generales
-      "", "", "", "", "", "", "", "", "",
+      "nacional", "", "", "", "", "", "", "", "",
       //datos comerciales
       "", "", "", "", "", "",
       //contacto
       false, [],
       //informacion fiscal
-      false, "", null, null, null, null, null, null, null, null, null,
+      false, "", 
+      null, null, undefined as SafeResourceUrl | undefined, undefined as SafeUrl | undefined,
+      null, null, undefined as SafeResourceUrl | undefined, undefined as SafeUrl | undefined,
+      null, null, undefined as SafeResourceUrl | undefined, undefined as SafeUrl | undefined,
       //credito
       false, "MXN", 0, 0, 0, "",
       //forma de pago
-      false, null, null, null, "", "", "", "", "", "", "000-000-00000000000-0",
+      false, null, null, undefined as SafeResourceUrl | undefined, undefined as SafeUrl | undefined, "", "", "", "", "", "", "000-000-00000000000-0",
       //emite_factura
       false, false,
       //ubicacion
@@ -477,11 +477,14 @@ export class AltaClienteMxComponent implements OnInit {
       //contacto
       false, [],
       //informacion fiscal
-      false, "", null, null, null, null, null, null, null, null, null,
+      false, "", 
+      null, null, undefined as SafeResourceUrl | undefined, undefined as SafeUrl | undefined,
+      null, null, undefined as SafeResourceUrl | undefined, undefined as SafeUrl | undefined,
+      null, null, undefined as SafeResourceUrl | undefined, undefined as SafeUrl | undefined,
       //credito
       false, "MXN", 0, 0, 0, "",
       //forma de pago
-      false, null, null, null, "", "", "", "", "", "", "000-000-00000000000-0",
+      false, null, null, undefined as SafeResourceUrl | undefined, undefined as SafeUrl | undefined, "", "", "", "", "", "", "000-000-00000000000-0",
       //emite_factura
       false, false,
       //ubicacion
@@ -522,19 +525,11 @@ export class AltaClienteMxComponent implements OnInit {
     this.validateAllPersonales();
   }
 
-  keyupValidateCuentaContableClient(event: any) {
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    this.modeloCliente.cuenta_contable = validacion ? event.value : "";
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    this.validateAllPersonales();
-  }
-
   validateAllPersonales() {
     var txtComercial_name: any = document.getElementById("txtnomCom_regPF");
     var txt_curp: any = document.getElementById("txtcurpPF_reg");
     var txtsitWebPF_reg: any = document.getElementById("txtsitWebPF_reg");
     var selRegimenFiscal: any = document.getElementById("selRegimenFiscal");
-    var cuentaContableClient: any = document.getElementById("cuentaContableClient");
 
     this.validatePersonales = true;
 
@@ -561,11 +556,6 @@ export class AltaClienteMxComponent implements OnInit {
       this.validator.errorSelectBrowser(selRegimenFiscal);
       this.validatePersonales = false;
     }
-
-    //if (!this.validator.filtroAlfaNumerico(this.modeloCliente.cuenta_contable)) {
-    //  this.validator.errorInputRow(cuentaContableClient);
-    //  this.validatePersonales = false;
-    //}
   }
 
   // contacto
@@ -795,7 +785,7 @@ export class AltaClienteMxComponent implements OnInit {
     var contPersCargo: any = document.getElementById("contPersClientCargo");
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
-      text: "¿Desea agregar este personal de contacto?",
+      text: this.translate.instant("swal_insert"),
       icon: 'warning',
       confirmButtonColor: '#388E3C',
       confirmButtonText: this.translate.instant("swal_yes_insert"),
@@ -856,26 +846,26 @@ export class AltaClienteMxComponent implements OnInit {
   }
 
   cargaDocssitfiscal(e: any) {
-    var local = this;
     for (let i = 0; i < e.target.files.length; i++) {
-      const document = e.target.files[i];
-      let reader = new FileReader();
-      reader.readAsDataURL(document);
-      if (document.size <= 2000000 && this.validator.filtroTipoArchivo(document.type) == true) {
-        this.modeloCliente.typoSituacionFiscal = document.type;
+      const archivoSitFiscal = e.target.files[i];
+      if (archivoSitFiscal.size <= 2000000 && this.validator.filtroTipoArchivo(archivoSitFiscal.type) == true) {
+        this.modeloCliente.typoSituacionFiscal = archivoSitFiscal.type;
         this.validator.correctoTR("#trDocSitFiscal");
-        this.modeloCliente.docSituacionFiscal = document;
-        reader.onload = function () {
-          local.regresaHtmlSitfiscal(reader.result);
-        };
+        this.modeloCliente.docSituacionFiscal = archivoSitFiscal;
+        const objectUrl = URL.createObjectURL(archivoSitFiscal);
+
+        setTimeout(() => {
+          this.regresaHtmlSitfiscal(objectUrl);
+        });
       } else {
         this.validator.errorTR("#trDocSitFiscal");
         this.modeloCliente.typoSituacionFiscal = "";
-        this.modeloCliente.htmlSituacionFiscal = "";
-        if (e.target.files[0].size > 2000000) {
+        this.modeloCliente.htmlSituacionFiscalPdf = null;
+        this.modeloCliente.htmlSituacionFiscalImg = null;
+        if (archivoSitFiscal.size > 2000000) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
         }
-        if (this.validator.filtroTipoArchivo(document.type) == false) {
+        if (this.validator.filtroTipoArchivo(archivoSitFiscal.type)) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
         }
       }
@@ -886,13 +876,24 @@ export class AltaClienteMxComponent implements OnInit {
     this.viewConstanciaSitFiscal = true;
   }
 
-  regresaHtmlSitfiscal(text_document: any) {
-    this.modeloCliente.htmlSituacionFiscal = this.sanitizer.bypassSecurityTrustResourceUrl(text_document);
+  regresaHtmlSitfiscal(objectUrl: string) {
+    //this.modeloCliente.htmlSituacionFiscal = this.sanitizer.bypassSecurityTrustResourceUrl(text_document);
+    if (this.modeloCliente.typoSituacionFiscal === 'application/pdf') {
+      // Contexto de Resource URL para el <iframe>
+      this.modeloCliente.htmlSituacionFiscalPdf = this.sanitizer.bypassSecurityTrustResourceUrl(objectUrl);
+      this.modeloCliente.htmlSituacionFiscalImg = null;
+    } else {
+      // Contexto de URL normal para la etiqueta <img> (jpg, png, etc.)
+      this.modeloCliente.htmlSituacionFiscalImg = this.sanitizer.bypassSecurityTrustUrl(objectUrl);
+      this.modeloCliente.htmlSituacionFiscalPdf = null;
+    }
+    this.cd.detectChanges();
   }
 
   deleteDocSitfiscal() {
     var file_situacion_fiscal = document.getElementById("file_situacion_fiscal");
-    this.modeloCliente.htmlSituacionFiscal = "";
+    this.modeloCliente.htmlSituacionFiscalPdf = null;
+    this.modeloCliente.htmlSituacionFiscalImg = null;
     this.modeloCliente.docSituacionFiscal = null;
     this.validator.limpiaTR("#trDocSitFiscal");
     this.validator.limpiaInputRow(file_situacion_fiscal);
@@ -915,22 +916,22 @@ export class AltaClienteMxComponent implements OnInit {
   onScanError(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
 
   cargaDocscumplimiento(e: any) {
-    var local = this;
     for (let i = 0; i < e.target.files.length; i++) {
-      const document = e.target.files[i];
-      let reader = new FileReader();
-      reader.readAsDataURL(document);
-      if (document.size <= 2000000 && this.validator.filtroTipoArchivo(document.type) == true) {
-        this.modeloCliente.typoCumplimientoObFiscales = document.type;
+      const archivoCumpObFisc = e.target.files[i];
+      if (archivoCumpObFisc.size <= 2000000 && this.validator.filtroTipoArchivo(archivoCumpObFisc.type) == true) {
+        this.modeloCliente.typoCumplimientoObFiscales = archivoCumpObFisc.type;
         this.validator.correctoTR("#trDocCumplimientoObFiscales");
-        this.modeloCliente.docCumplimientoObFiscales = document;
-        reader.onload = function () {
-          local.regresaHtmlCumplimientoObFiscales(reader.result);
-        };
+        this.modeloCliente.docCumplimientoObFiscales = archivoCumpObFisc;
+        const objectCumpObFiscUrl = URL.createObjectURL(archivoCumpObFisc);
+
+        setTimeout(() => {
+          this.regresaHtmlCumplimientoObFiscales(objectCumpObFiscUrl);
+        });
       } else {
         this.validator.errorTR("#trDocCumplimientoObFiscales");
-        this.modeloCliente.htmlCumplimientoObFiscales = "";
-        if (document.size > 2000000) {
+        this.modeloCliente.htmlCumplimientoObFiscalesPdf = null;
+        this.modeloCliente.htmlCumplimientoObFiscalesImg = null;
+        if (archivoCumpObFisc.size > 2000000) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
         }
       }
@@ -941,13 +942,23 @@ export class AltaClienteMxComponent implements OnInit {
     this.viewConstanciaCumplimObligFisc = true;
   }
 
-  regresaHtmlCumplimientoObFiscales(text_document: any) {
-    this.modeloCliente.htmlCumplimientoObFiscales = this.sanitizer.bypassSecurityTrustResourceUrl(text_document);
+  regresaHtmlCumplimientoObFiscales(objectUrl: string) {
+    if (this.modeloCliente.typoCumplimientoObFiscales === 'application/pdf') {
+      // Contexto de Resource URL para el <iframe>
+      this.modeloCliente.htmlCumplimientoObFiscalesPdf = this.sanitizer.bypassSecurityTrustResourceUrl(objectUrl);
+      this.modeloCliente.htmlCumplimientoObFiscalesImg = null;
+    } else {
+      // Contexto de URL normal para la etiqueta <img> (jpg, png, etc.)
+      this.modeloCliente.htmlCumplimientoObFiscalesImg = this.sanitizer.bypassSecurityTrustUrl(objectUrl);
+      this.modeloCliente.htmlCumplimientoObFiscalesPdf = null;
+    }
+    this.cd.detectChanges();
   }
 
   deleteDocCumplimientoObFiscales() {
     var file_cumplimiento_obfisc = document.getElementById("file_cumplimiento_obfisc");
-    this.modeloCliente.htmlCumplimientoObFiscales = "";
+    this.modeloCliente.htmlCumplimientoObFiscalesPdf = null;
+    this.modeloCliente.htmlCumplimientoObFiscalesImg = null;
     this.modeloCliente.docCumplimientoObFiscales = null;
     this.validator.limpiaTR("#trDocCumplimientoObFiscales");
     this.validator.limpiaInputRow(file_cumplimiento_obfisc);
@@ -972,20 +983,20 @@ export class AltaClienteMxComponent implements OnInit {
   cargaDocsContratos(e: any) {
     var local = this;
     for (let i = 0; i < e.target.files.length; i++) {
-      const document = e.target.files[i];
-      let reader = new FileReader();
-      reader.readAsDataURL(document);
-      if (document.size <= 2000000 && this.validator.filtroTipoArchivo(document.type) == true) {
-        this.modeloCliente.typoContratos = document.type;
+      const archivoContratos = e.target.files[i];
+      if (archivoContratos.size <= 2000000 && this.validator.filtroTipoArchivo(archivoContratos.type) == true) {
+        this.modeloCliente.typoContratos = archivoContratos.type;
         this.validator.correctoTR("#trDocContratos");
-        this.modeloCliente.docContratos = document;
-        reader.onload = function () {
-          local.regresaHtmlContratos(reader.result);
-        };
+        this.modeloCliente.docContratos = archivoContratos;
+        const objectUrl = URL.createObjectURL(archivoContratos);
+        setTimeout(() => {
+          this.regresaHtmlContratos(objectUrl);
+        });
       } else {
         this.validator.errorTR("#trDocContratos");
-        this.modeloCliente.htmlContratos = "";
-        if (document.size > 2000000) {
+        this.modeloCliente.htmlContratosPdf = null;
+        this.modeloCliente.htmlContratosImg = null;
+        if (archivoContratos.size > 2000000) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
         }
       }
@@ -996,13 +1007,23 @@ export class AltaClienteMxComponent implements OnInit {
     this.viewConstanciaContratos = true;
   }
 
-  regresaHtmlContratos(text_document: any) {
-    this.modeloCliente.htmlContratos = this.sanitizer.bypassSecurityTrustResourceUrl(text_document);
+  regresaHtmlContratos(objectUrl: string) {
+    if (this.modeloCliente.typoContratos === 'application/pdf') {
+      // Contexto de Resource URL para el <iframe>
+      this.modeloCliente.htmlContratosPdf = this.sanitizer.bypassSecurityTrustResourceUrl(objectUrl);
+      this.modeloCliente.htmlContratosImg = null;
+    } else {
+      // Contexto de URL normal para la etiqueta <img> (jpg, png, etc.)
+      this.modeloCliente.htmlContratosImg = this.sanitizer.bypassSecurityTrustUrl(objectUrl);
+      this.modeloCliente.htmlContratosPdf = null;
+    }
+    this.cd.detectChanges();
   }
 
   deleteDocContratos() {
     var file_contratos = document.getElementById("file_contratos");
-    this.modeloCliente.htmlContratos = "";
+    this.modeloCliente.htmlContratosPdf = null;
+    this.modeloCliente.htmlContratosImg = null;
     this.modeloCliente.docContratos = null;
     this.validator.limpiaTR("#trDocContratos");
     this.validator.limpiaInputRow(file_contratos);
@@ -1129,39 +1150,53 @@ export class AltaClienteMxComponent implements OnInit {
   }
 
   cargaDocsEstadoCuenta(e: any) {
-    var local = this;
     for (let i = 0; i < e.target.files.length; i++) {
-      const document = e.target.files[i];
-      let reader = new FileReader();
-      reader.readAsDataURL(document);
-      if (document.size <= 2000000 && this.validator.filtroTipoArchivo(document.type) == true) {
-        this.modeloCliente.typoEstadoCuenta = document.type;
+      const archivoEstadoCuenta = e.target.files[i];
+      if (archivoEstadoCuenta.size <= 2000000 && this.validator.filtroTipoArchivo(archivoEstadoCuenta.type) == true) {
+        this.modeloCliente.typoEstadoCuenta = archivoEstadoCuenta.type;
         this.validator.correctoTR("#trDocEstadoCuenta");
-        this.modeloCliente.docEstadoCuenta = document;
-        reader.onload = function () {
-          local.regresaHtmlEstadoCuenta(reader.result);
-        };
+        this.modeloCliente.docEstadoCuenta = archivoEstadoCuenta;
+        const objectUrl = URL.createObjectURL(archivoEstadoCuenta);
+
+        setTimeout(() => {
+          this.regresaHtmlEstadoCuenta(objectUrl);
+        });
       } else {
         this.validator.errorTR("#trDocEstadoCuenta");
         this.modeloCliente.typoEstadoCuenta = "";
-        this.modeloCliente.htmlEstadoCuenta = "";
+        this.modeloCliente.htmlEstadoCuentaPdf = null;
+        this.modeloCliente.htmlEstadoCuentaImg = null;
         if (e.target.files[0].size > 2000000) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
         }
-        if (document.type != 'image/jpeg' && document.type != 'image/jpg' && document.type != 'image/png') {
+        if (archivoEstadoCuenta.type != 'image/jpeg' && archivoEstadoCuenta.type != 'image/jpg' && archivoEstadoCuenta.type != 'image/png') {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
         }
       }
     }
   }
 
-  regresaHtmlEstadoCuenta(text_document: any) {
-    this.modeloCliente.htmlEstadoCuenta = this.sanitizer.bypassSecurityTrustResourceUrl(text_document);
+  regresaHtmlEstadoCuenta(objectUrl: string) {
+    if (this.modeloCliente.typoEstadoCuenta === 'application/pdf') {
+      // Contexto de Resource URL para el <iframe>
+      this.modeloCliente.htmlEstadoCuentaPdf = this.sanitizer.bypassSecurityTrustResourceUrl(objectUrl);
+      this.modeloCliente.htmlEstadoCuentaImg = null;
+    } else {
+      // Contexto de URL normal para la etiqueta <img> (jpg, png, etc.)
+      this.modeloCliente.htmlEstadoCuentaImg = this.sanitizer.bypassSecurityTrustUrl(objectUrl);
+      this.modeloCliente.htmlEstadoCuentaPdf = null;
+    }
+    this.cd.detectChanges();
+  }
+
+  verModalDocEstadoCuenta() {
+    this.viewEstadoCuentaDoc = true;
   }
 
   deleteDocEstadoCuenta() {
     var file_estado_cuenta = document.getElementById("file_estado_cuenta");
-    this.modeloCliente.htmlEstadoCuenta = "";
+    this.modeloCliente.htmlEstadoCuentaPdf = null;
+    this.modeloCliente.htmlEstadoCuentaImg = null;
     this.modeloCliente.docEstadoCuenta = null;
     this.validator.limpiaTR("#trDocCumplimientoObFiscales");
     this.validator.limpiaInputRow(file_estado_cuenta);
@@ -1434,7 +1469,7 @@ export class AltaClienteMxComponent implements OnInit {
     if (this.validatePersonales && this.validateUbicacion) {
       Swal.fire({
         title: this.translate.instant("swal_attenc"),
-        text: "¿Desea registrar este cliente?",
+        text: this.translate.instant("swal_insert"),
         icon: "warning",
         confirmButtonColor: "#388E3C",
         confirmButtonText: this.translate.instant("swal_yes_insert"),
@@ -1460,10 +1495,13 @@ export class AltaClienteMxComponent implements OnInit {
             this.modeloCliente.tiene_docs_fiscales,
             this.modeloCliente.docSituacionFiscal,
             global.imagenUrlClFrvQrFiscal,
+
             this.modeloCliente.docCumplimientoObFiscales,
             global.imagenUrlClFrvQrCumplim,
+
             this.modeloCliente.docContratos,
             global.imagenUrlClFrvQrContratos,
+            
             this.files_anexos,
             this.modeloCliente.noCargaDocsFiscalesRazon,
 

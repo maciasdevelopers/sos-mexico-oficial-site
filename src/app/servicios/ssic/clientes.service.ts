@@ -20,12 +20,6 @@ export class ClientesService {
     this.url = global.urlApi;
   }
 
-  verificaExistsAllCliente(radioClient:any,subtipoClient:any,rfc_generico:any,client_rfc:any,id_tax:any,nombre:any):Observable<any>{
-    let data = {"radioClient":radioClient,"subtipoClient":subtipoClient,"rfc_generico":rfc_generico,"client_rfc":client_rfc,"id_tax":id_tax,"nombre":nombre};
-    return this._httpClient.post(this.url+'ingresos_catalogos_verify_exist_cliente_one',data)
-    .pipe(catchError(this.handlerError));
-  }
-
   //registro para cliente MX 
   comprobarRegistroClienteMXAllData(radioClient:any,subtipoClient:any,rfc_generico:any,client_rfc:any,nombre:any):Observable<any>{
     let data = {"radioClient":radioClient,"subtipoClient":subtipoClient,"rfc_generico":rfc_generico,"client_rfc":client_rfc,"nombre":nombre};
@@ -108,18 +102,6 @@ export class ClientesService {
 
     formData.append('decideinfocontacto',data_decideinfocontacto ? 'true' : 'false');
     formData.append("arrayContactoPersonal", JSON.stringify(listaContactoPersonal));
-    //if (listaContactoPersonal) {
-    //  listaContactoPersonal.forEach((cont:any, c:any) => {
-    //    formData.append(`arrayContactoPersonal[${c}][num_lista]`, cont.num_lista);
-    //    formData.append(`arrayContactoPersonal[${c}][paterno]`, cont.paterno);
-    //    formData.append(`arrayContactoPersonal[${c}][materno]`, cont.materno);
-    //    formData.append(`arrayContactoPersonal[${c}][nombre]`, cont.nombre);
-    //    formData.append(`arrayContactoPersonal[${c}][area]`, cont.area);
-    //    formData.append(`arrayContactoPersonal[${c}][cargo]`, cont.cargo);
-    //    formData.append(`arrayContactoPersonal[${c}][emails]`, cont.emails);
-    //    formData.append(`arrayContactoPersonal[${c}][telefonos]`, cont.telefonos);
-    //  });
-    //}
     
     formData.append('tiene_docs_fiscales',data_tiene_docs_fiscales ? 'true' : 'false');
     formData.append('valnoCargaDocsFiscalesRazon',data_valnoCargaDocsFiscalesRazon);
@@ -144,14 +126,6 @@ export class ClientesService {
     formData.append('dipomex_cod_postal_colonia_vinculada',data_dipomex_cod_postal_colonia_vinculada);
 
     formData.append("listnewdireccionNac", JSON.stringify(data_listnewdireccionNac));
-    //if (data_listnewdireccionNac) {
-    //  data_listnewdireccionNac.forEach((nac:any, n:any) => {
-    //    formData.append(`listnewdireccionNac[${n}][estado]`, nac.estado);
-    //    formData.append(`listnewdireccionNac[${n}][municipio]`, nac.municipio);
-    //    formData.append(`listnewdireccionNac[${n}][codigo_postal]`, nac.codigo_postal);
-    //    formData.append(`listnewdireccionNac[${n}][colonia]`, nac.colonia);
-    //  });
-    //}
 
     console.log(data_name_cliente);
     console.log(formData);
@@ -159,12 +133,110 @@ export class ClientesService {
     .pipe(catchError(this.handlerError));
   }
 
-  //registro para cliente MX
+  //registro para cliente EXT
   comprobarRegistroClienteEXTByAllData(radioClient:any,subtipoClient:any,rfc_generico:any,nombre:any):Observable<any>{
     let data = {"radioClient":radioClient,"subtipoClient":subtipoClient,"rfc_generico":rfc_generico,"nombre":nombre};
-    return this._httpClient.post(this.url+'ingresos_catalogos_verify_exist_cliente_one',data)
+    return this._httpClient.post(this.url+'ingresos_catalogos_cliente_ext_verify_exist',data)
     .pipe(catchError(this.handlerError));
   } 
+
+  clienteEXTRegistrar(
+    data_rfc_generico:any,
+    data_rfc_real:any,
+    data_id_tax:any,
+    data_tipoClient:any,
+    data_subtipoClient:any,
+    data_name_cliente:any,
+    
+    data_nombre_comercial:any,
+    data_pais:any,
+    data_sitWeb:any,
+    data_tknRegimenFiscal:any,
+
+    data_decideinfocontacto:any,
+    listaContactoPersonal:any,
+
+    data_tiene_docs_fiscales:any,
+    data_docSituacionFiscal:File,
+    data_base64CodeSitFical:any,
+    data_docCumplimientoObFiscales:File,
+    data_base64CodeCumplimientoObFiscales:any,
+    docContratos:File,
+    data_base64CodeContratos:any,
+    data_files_anexos:any,
+    data_valnoCargaDocsFiscalesRazon:any,
+
+    data_decideaceptcredito:any,
+    data_moneda_code:any,
+    data_limite_credito:any,
+    data_dias_cobro_credito:any,
+    data_comienzacomputo_credito:any,
+
+    data_decideformacobro:any,
+    data_token_forma_cobro:any,
+    data_tipoReferenciacobro:any,
+    data_clabeInterbancariaBanco:any,
+    docEstadoCuenta:File,
+    data_EmitirFactura:any,
+    data_classRecibeArtcobro:any,
+    data_cod_postal:any
+  ):Observable<any>{
+    const formData = new FormData();
+    console.log(data_docSituacionFiscal+" "+data_docCumplimientoObFiscales);
+    console.log(data_base64CodeSitFical);
+
+    data_docSituacionFiscal ? formData.append('docSituacionFiscal',data_docSituacionFiscal,data_docSituacionFiscal.name) : formData.append('docSituacionFiscal','');
+    formData.append('base64AltaPdfFiscal',data_base64CodeSitFical);
+    
+    data_docCumplimientoObFiscales ? formData.append('docCumplimientoObFiscales',data_docCumplimientoObFiscales,data_docCumplimientoObFiscales.name) : formData.append('docCumplimientoObFiscales','');
+    formData.append('base64AltaPdfCumplimientoObFiscales',data_base64CodeCumplimientoObFiscales);
+    
+    docContratos ? formData.append('docContratos',docContratos,docContratos.name) : formData.append('docContratos','');
+    formData.append('base64AltaPdfContratos',data_base64CodeContratos);
+
+    for (var i = 0; i < data_files_anexos.length; i++) {
+      formData.append("files_anexos[]", data_files_anexos[i]);
+    }
+
+    formData.append('rfc_generico',data_rfc_generico);
+    formData.append('client_rfc',data_rfc_real);
+    formData.append('id_tax',data_id_tax);
+    formData.append('radioClient',data_tipoClient);
+    formData.append('subtipoClient',data_subtipoClient);
+    formData.append('name_cliente',data_name_cliente);
+    formData.append('comercial_nombre',data_nombre_comercial);
+    formData.append('paistoken',data_pais);
+    formData.append('sitio_web',data_sitWeb);
+    formData.append('tknRegimenFiscal',data_tknRegimenFiscal);
+
+    formData.append('decideinfocontacto',data_decideinfocontacto ? 'true' : 'false');
+    formData.append("arrayContactoPersonal", JSON.stringify(listaContactoPersonal));
+    
+    formData.append('tiene_docs_fiscales',data_tiene_docs_fiscales ? 'true' : 'false');
+    formData.append('valnoCargaDocsFiscalesRazon',data_valnoCargaDocsFiscalesRazon);
+
+    formData.append('creditoAsignado',data_decideaceptcredito ? 'true' : 'false');
+    formData.append('data_moneda_code',data_moneda_code);
+    formData.append('txtlimiteCredito',data_limite_credito);
+    formData.append('txtdiasCobroCredit',data_dias_cobro_credito);
+    formData.append('comienzaCobroClient',data_comienzacomputo_credito);
+
+    formData.append('decideformaCobro',data_decideformacobro ? 'true' : 'false');
+    formData.append('formaCobroAltaClient',data_token_forma_cobro);
+    formData.append('tipoReferenciaCobro',data_tipoReferenciacobro);
+    formData.append('clabeInterbancariaBanco',data_clabeInterbancariaBanco);
+
+    formData.append('emisionFacturas',data_EmitirFactura ? 'true' : 'false');
+    formData.append('classRecibeArtcobro',data_classRecibeArtcobro ? 'true' : 'false');
+
+    formData.append('cod_postal',data_cod_postal ? 'true' : 'false');
+
+    console.log(data_name_cliente);
+    console.log(formData);
+    return this._httpClient.post(this.url+'ingresos_catalogos_cliente_ext_registrar',formData).pipe(
+      catchError(this.handlerError)
+    );
+  }
 
   catalogoClientesGeneral(filtro:any,periodo_inicio:string = '',periodo_fin:string = '') :Observable<any>{
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
@@ -335,6 +407,42 @@ export class ClientesService {
     .pipe(catchError(this.handlerError));
   }
 
+  actualizaDocSituacionFiscal(
+    token_cliente:any,
+    docSituacionFiscal:File,
+  ):Observable<any>{
+    const formData = new FormData();
+    formData.append('token_cliente',token_cliente);
+    docSituacionFiscal ? formData.append('docSituacionFiscal',docSituacionFiscal,docSituacionFiscal.name) : formData.append('docSituacionFiscal','');
+
+    return this._httpClient.post(this.url+'ingresos_catalogos_clientes_fiscales_update_situacion_fiscal',formData)
+    .pipe(catchError(this.handlerError));
+  }
+
+  actualizaDocCumplimientoObFiscales(
+    token_cliente:any,
+    docCumplimientoObFiscales:File,
+  ):Observable<any>{
+    const formData = new FormData();
+    formData.append('token_cliente',token_cliente);
+    docCumplimientoObFiscales ? formData.append('docCumplimientoObFiscales',docCumplimientoObFiscales,docCumplimientoObFiscales.name) : formData.append('docCumplimientoObFiscales','');
+
+    return this._httpClient.post(this.url+'ingresos_catalogos_clientes_fiscales_update_cumplimiento_ob_fiscales',formData)
+    .pipe(catchError(this.handlerError));
+  }
+
+  actualizaDocContratos(
+    token_cliente:any,
+    docContratos:File,
+  ):Observable<any>{
+    const formData = new FormData();
+    formData.append('token_cliente',token_cliente);
+    docContratos ? formData.append('docContratos',docContratos,docContratos.name) : formData.append('docContratos','');
+
+    return this._httpClient.post(this.url+'ingresos_catalogos_clientes_fiscales_update_contratos',formData)
+    .pipe(catchError(this.handlerError));
+  }
+
   actualizaCreditosCliente(
     token_cliente:any,
     token_creditos:any,
@@ -395,11 +503,12 @@ export class ClientesService {
   ):Observable<any>{
     const formData = new FormData();
     formData.append('token_cliente',token_cliente);
-    formData.append('tiene_forma_cobro',data_tiene_forma_cobro);
+    formData.append('tiene_forma_cobro',data_tiene_forma_cobro ? 'true' : 'false');
     formData.append('formaCobroAltaClient',data_token_forma_cobro);
     formData.append('tipoReferenciaCobro',data_tipoReferenciacobro);
     formData.append('clabeInterbancariaBanco',data_clabeInterbancariaBanco);
     docEstadoCuenta ? formData.append('docEstadoCuenta',docEstadoCuenta,docEstadoCuenta.name) : formData.append('docEstadoCuenta','');
+    console.log(formData);
 
     return this._httpClient.post(this.url+'ingresos_catalogos_clientes_fcobro_update',formData)
     .pipe(catchError(this.handlerError));
@@ -445,115 +554,6 @@ export class ClientesService {
     let data = {"token_cat_clientes":token_cat_clientes,"token_direccion":token_direccion,"estado":estado,"municipio":municipio,"codigo_postal":codigo_postal,"colonia":colonia,"api":"no_api_found"};
     return this._httpClient.post(this.url+'ingresos_catalogos_clientes_update_ubicacion_no_api',data)
     .pipe(catchError(this.handlerError));
-  }
-
-  registraCliente(
-    data_rfc_generico:any,
-    data_rfc_real:any,
-    data_id_tax:any,
-    data_tipoClient:any,
-    data_subtipoClient:any,
-    data_name_cliente:any,
-    data_cuenta_contable:any,
-
-    data_nombre_comercial:any,
-    data_curp:any,
-    data_pais:any,
-    data_sitWeb:any,
-    data_tknRegimenFiscal:any,
-
-    data_decideinfocontacto:any,
-    data_arrayContactoPersonalClient_reg:any,
-
-    data_tiene_docs_fiscales:any,
-    data_docSituacionFiscal:File,
-    data_base64CodeSitFical:any,
-    data_docCumplimientoObFiscales:File,
-    data_base64CodeCumplimientoObFiscales:any,
-    docContratos:File,
-    data_base64CodeContratos:any,
-    data_files_anexos:any,
-    data_valnoCargaDocsFiscalesRazon:any,
-
-    data_decideaceptcredito:any,
-    data_moneda_code:any,
-    data_moneda_decimales:any,
-    data_limite_credito:any,
-    data_dias_cobro_credito:any,
-    data_comienzacomputo_credito:any,
-
-    data_decideformacobro:any,
-    data_token_forma_cobro:any,
-    data_tipoReferenciacobro:any,
-    data_clabeInterbancariaBanco:any,
-    data_receptFactura:any,
-    data_classRecibeArtcobro:any,
-    data_cod_postal:any,
-    data_dipomex_cod_postal_estado:any,
-    data_dipomex_cod_postal_municipio:any,
-    data_dipomex_cod_postal_cp:any,
-    data_dipomex_cod_postal_colonia_vinculada:any,
-    data_listnewdireccionNac:any
-  ):Observable<any>{
-    const formData = new FormData();
-    console.log(data_docSituacionFiscal+" "+data_docCumplimientoObFiscales);
-    console.log(data_base64CodeSitFical);
-
-    data_docSituacionFiscal ? formData.append('imagenAltaPdfFiscal',data_docSituacionFiscal,data_docSituacionFiscal.name) : formData.append('imagenAltaPdfFiscal','');
-    formData.append('base64AltaPdfFiscal',data_base64CodeSitFical);
-    
-    data_docCumplimientoObFiscales ? formData.append('imagenAltaPdfCumplimientoObFiscales',data_docCumplimientoObFiscales,data_docCumplimientoObFiscales.name) : formData.append('imagenAltaPdfCumplimientoObFiscales','');
-    formData.append('base64AltaPdfCumplimientoObFiscales',data_base64CodeCumplimientoObFiscales);
-    
-    docContratos ? formData.append('imagenAltaContratos',docContratos,docContratos.name) : formData.append('imagenAltaContratos','');
-    formData.append('base64AltaPdfContratos',data_base64CodeContratos);
-
-    for (var i = 0; i < data_files_anexos.length; i++) {
-      formData.append("files_anexos[]", data_files_anexos[i]);
-    }
-
-    let json_registro = JSON.stringify({
-      "rfc_generico":data_rfc_generico,
-      "client_rfc":data_rfc_real,
-      "id_tax":data_id_tax,
-      "radioClient":data_tipoClient,
-      "subtipoClient":data_subtipoClient,
-      "name_cliente":data_name_cliente,
-      "cuenta_contable":data_cuenta_contable,
-      "comercial_nombre":data_nombre_comercial,
-      "curp":data_curp,
-      "paistoken":data_pais,
-      "sitio_web":data_sitWeb,
-      "tknRegimenFiscal":data_tknRegimenFiscal,
-      "decideinfocontacto":data_decideinfocontacto,
-      "arrayContactoPersonal":data_arrayContactoPersonalClient_reg,
-      "tiene_docs_fiscales":data_tiene_docs_fiscales,
-      "valnoCargaDocsFiscalesRazon":data_valnoCargaDocsFiscalesRazon,
-      "creditoAsignado":data_decideaceptcredito,
-      "data_moneda_code":data_moneda_code,
-      "data_moneda_decimales":data_moneda_decimales,
-      "txtlimiteCredito":data_limite_credito,
-      "txtdiasCobroCredit":data_dias_cobro_credito,
-      "selectComienzaCobroClient":data_comienzacomputo_credito,
-      "decideformaCobro":data_decideformacobro,
-      "formaCobroAltaClient":data_token_forma_cobro,
-      "receptFactura":data_receptFactura,
-      "classRecibeArtcobro":data_classRecibeArtcobro,
-      "cod_postal":data_cod_postal,
-      "dipomex_cod_postal_estado":data_dipomex_cod_postal_estado,
-      "dipomex_cod_postal_municipio":data_dipomex_cod_postal_municipio,
-      "dipomex_cod_postal_cp":data_dipomex_cod_postal_cp,
-      "dipomex_cod_postal_colonia_vinculada":data_dipomex_cod_postal_colonia_vinculada,
-      "listnewdireccionNac":data_listnewdireccionNac
-    });
-
-    console.log(data_name_cliente);
-    console.log(json_registro);
-    formData.append('cliente',json_registro);
-    console.log(formData);
-    return this._httpClient.post(this.url+'ingresos_catalogos_registrar_cliente',formData).pipe(
-      catchError(this.handlerError)
-    );
   }
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){

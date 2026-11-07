@@ -141,6 +141,31 @@ export class ClientesInfo implements OnInit{
       //
     });
   }
+  
+  onContactoActualizado(): void {
+    console.log('El contacto cambió, actualizando información general...');
+    this.extraerClienteData(); 
+  }
+  
+  onFiscalesActualizado(): void {
+    console.log('Documento fiscal modificado. Refrescando datos...');
+    this.extraerClienteData(); 
+  }
+  
+  onCreditoActualizado(): void {
+    console.log('Línea de crédito modificada. Refrescando datos...');
+    this.extraerClienteData(); 
+  }
+  
+  onCobroActualizado(): void {
+    console.log('Forma de cobro preferencial modificada. Refrescando datos...');
+    this.extraerClienteData(); 
+  }
+  
+  onLocationUpdated(): void {
+    console.log('Ubicación modificada. Refrescando datos...');
+    this.extraerClienteData(); 
+  }
 
   extraerClienteData(){
     const phoneUtil = PhoneNumberUtil.getInstance();

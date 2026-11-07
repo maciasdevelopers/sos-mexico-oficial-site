@@ -562,10 +562,17 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
 
   //personales
   validaExtRfcProv(event: any) {
-    const validacion = event.value != "" && this.validator.strFilter(event.value);
-    this.validateRfcExtBool = validacion ? true : false;
-    this.provModelo.rfc = validacion ? event.value : "xexx010101000";
-    validacion ? this.validator.correctoInput(event, "Escriba su rfc") : this.validator.errorInput(event, "Rfc incorrecto");
+    if (this.vSubClasificacionProv == "provFisica") {
+      const validacion = event.value != "" && this.validator.filtroRfcPersFisica(event.value) && event.value.length == 13
+      this.provModelo.rfc = validacion ? event.value : "xexx010101000";
+      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    } 
+    
+    if (this.vSubClasificacionProv == "provFisica") {
+      const validacion = event.value != "" && this.validator.filtroRfcPersMoral(event.value) && event.value.length == 12;
+      this.provModelo.rfc = validacion ? event.value : "xexx010101000";
+      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    }
   }
 
   validaExtTaxIdProv(event: any) {
@@ -900,7 +907,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     var contPersCargo: any = document.getElementById("contPersProvCargo");
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
-      text: "¿Desea agregar este personal de contacto?",
+      text: this.translate.instant("swal_insert"),
       icon: 'warning',
       confirmButtonColor: '#388E3C',
       confirmButtonText: this.translate.instant("swal_yes_insert"),

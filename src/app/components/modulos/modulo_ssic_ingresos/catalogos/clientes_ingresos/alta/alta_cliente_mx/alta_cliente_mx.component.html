@@ -180,10 +180,6 @@
               </div>
             }
 
-            <!--<div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
-              <label for="cuentaContableClient" class="activeInput">Cuenta contable</label>
-              <input id="cuentaContableClient" name="cuentaContableClient" class="validate" type="text" maxlength="50" autocomplete="off" (keyup)="keyupValidateCuentaContableClient($event.target);">
-            </div>-->
             <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
               <label for="cuentaContableProv" class="activeInput">Cuenta contable (preliminar)</label>
               <input id="cuentaContableProv" name="cuentaContableProv" class="validate" type="text" disabled [value]="cuenta_contable_preliminar">
@@ -322,17 +318,17 @@
                     </td>
                     <td class="ultimo">
                       <a pButton icon="pi pi-eye" class="btn text-bg-primary" 
-                        [ngClass]="!modeloCliente.htmlSituacionFiscal ? 'disabled' : ''" 
-                        [attr.disabled]="!modeloCliente.htmlSituacionFiscal ? true : null"
-                        [attr.aria-disabled]="!modeloCliente.htmlSituacionFiscal ? true : null" 
+                        [ngClass]="(!modeloCliente.htmlSituacionFiscalPdf && !modeloCliente.htmlSituacionFiscalImg) ? 'disabled' : ''" 
+                        [attr.disabled]="(!modeloCliente.htmlSituacionFiscalPdf && !modeloCliente.htmlSituacionFiscalImg) ? true : null"
+                        [attr.aria-disabled]="(!modeloCliente.htmlSituacionFiscalPdf && !modeloCliente.htmlSituacionFiscalImg) ? true : null" 
                         (click)="verModalDocSitFiscal();">
                       </a>
                     </td>
                     <td class="ultimo">
                       <a class="btn text-bg-danger rounded-3"
-                        [ngClass]="!modeloCliente.htmlSituacionFiscal ? 'disabled' : ''" 
-                        [attr.disabled]="!modeloCliente.htmlSituacionFiscal ? true : null"
-                        [attr.aria-disabled]="!modeloCliente.htmlSituacionFiscal ? true : null"  
+                        [ngClass]="(!modeloCliente.htmlSituacionFiscalPdf && !modeloCliente.htmlSituacionFiscalImg) ? 'disabled' : ''" 
+                        [attr.disabled]="(!modeloCliente.htmlSituacionFiscalPdf && !modeloCliente.htmlSituacionFiscalImg) ? true : null"
+                        [attr.aria-disabled]="(!modeloCliente.htmlSituacionFiscalPdf && !modeloCliente.htmlSituacionFiscalImg) ? true : null"  
                         (click)="deleteDocSitfiscal();">
                         <i class="fa-solid fa-eraser"></i>
                       </a>
@@ -344,17 +340,17 @@
                     <td class="ultimo"><a class="btn text-bg-primary disabled" disabled (click)="clickEscannercumplimiento();"><i class="fa-solid fa-qrcode"></i></a></td>
                     <td class="ultimo">
                       <a pButton icon="pi pi-eye" class="btn text-bg-primary" 
-                        [ngClass]="!modeloCliente.htmlCumplimientoObFiscales ? 'disabled' : ''"
-                        [attr.disabled]="!modeloCliente.htmlCumplimientoObFiscales ? true : null"
-                        [attr.aria-disabled]="!modeloCliente.htmlCumplimientoObFiscales ? true : null" 
+                        [ngClass]="(!modeloCliente.htmlCumplimientoObFiscalesPdf && !modeloCliente.htmlCumplimientoObFiscalesImg) ? 'disabled' : ''"
+                        [attr.disabled]="(!modeloCliente.htmlCumplimientoObFiscalesPdf && !modeloCliente.htmlCumplimientoObFiscalesImg) ? true : null"
+                        [attr.aria-disabled]="(!modeloCliente.htmlCumplimientoObFiscalesPdf && !modeloCliente.htmlCumplimientoObFiscalesImg) ? true : null" 
                         (click)="verModalDocCumplimObligFisc();">
                       </a>
                     </td>
                     <td class="ultimo">
                       <a class="btn text-bg-danger rounded-3" 
-                        [ngClass]="!modeloCliente.htmlCumplimientoObFiscales ? 'disabled' : ''"
-                        [attr.disabled]="!modeloCliente.htmlCumplimientoObFiscales ? true : null"
-                        [attr.aria-disabled]="!modeloCliente.htmlCumplimientoObFiscales ? true : null" 
+                        [ngClass]="(!modeloCliente.htmlCumplimientoObFiscalesPdf && !modeloCliente.htmlCumplimientoObFiscalesImg) ? 'disabled' : ''"
+                        [attr.disabled]="(!modeloCliente.htmlCumplimientoObFiscalesPdf && !modeloCliente.htmlCumplimientoObFiscalesImg) ? true : null"
+                        [attr.aria-disabled]="(!modeloCliente.htmlCumplimientoObFiscalesPdf && !modeloCliente.htmlCumplimientoObFiscalesImg) ? true : null" 
                         (click)="deleteDocCumplimientoObFiscales();">
                         <i class="fa-solid fa-eraser"></i>
                       </a>
@@ -366,17 +362,17 @@
                     <td class="ultimo"><a class="btn text-bg-primary disabled" disabled (click)="clickEscannercontratos();"><i class="fa-solid fa-qrcode"></i></a></td>
                     <td class="ultimo">
                       <a pButton icon="pi pi-eye" class="btn text-bg-primary" 
-                        [ngClass]="!modeloCliente.htmlContratos ? 'disabled' : ''"  
-                        [attr.disabled]="!modeloCliente.htmlContratos ? true : null"  
-                        [attr.aria-disabled]="!modeloCliente.htmlContratos ? true : null" 
+                        [ngClass]="(!modeloCliente.htmlContratosPdf && !modeloCliente.htmlContratosImg) ? 'disabled' : ''"  
+                        [attr.disabled]="(!modeloCliente.htmlContratosPdf && !modeloCliente.htmlContratosImg) ? true : null"  
+                        [attr.aria-disabled]="(!modeloCliente.htmlContratosPdf && !modeloCliente.htmlContratosImg) ? true : null" 
                         (click)="verModalConstanciaContratos();">
                       </a>
                     </td>
                     <td class="ultimo">
                       <a class="btn text-bg-danger rounded-3" 
-                        [ngClass]="!modeloCliente.htmlContratos ? 'disabled' : ''"  
-                        [attr.disabled]="!modeloCliente.htmlContratos ? true : null"  
-                        [attr.aria-disabled]="!modeloCliente.htmlContratos ? true : null" 
+                        [ngClass]="(!modeloCliente.htmlContratosPdf && !modeloCliente.htmlContratosImg) ? 'disabled' : ''"  
+                        [attr.disabled]="(!modeloCliente.htmlContratosPdf && !modeloCliente.htmlContratosImg) ? true : null"  
+                        [attr.aria-disabled]="(!modeloCliente.htmlContratosPdf && !modeloCliente.htmlContratosImg) ? true : null" 
                         (click)="deleteDocContratos();">
                         <i class="fa-solid fa-eraser"></i>
                       </a>
@@ -477,29 +473,23 @@
                           <i class="fa-solid fa-qrcode"></i>
                         </a>
                       </td>
-                      @if (modeloCliente.htmlEstadoCuenta != '') {
-                        <td class="ultimo">
-                          <a class="btn btn_extend text-bg-primary" data-bs-toggle="modal" data-bs-target="#windowEstadoCuenta">
-                            <i class="fa-regular fa-hand-pointer"></i>
-                          </a>
-                        </td>
-                        <td class="ultimo">
-                          <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteDocEstadoCuenta();">
-                            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                          </a>
-                        </td>
-                      } @else {
-                        <td class="ultimo">
-                          <a class="btn btn_extend text-bg-primary rounded-4 disabled" disabled aria-disabled="true">
-                            <i class="fa-regular fa-hand-pointer"></i>
-                          </a>
-                        </td>
-                        <td class="ultimo">
-                          <a class="btn btn_extend text-bg-danger rounded-3 disabled" disabled aria-disabled="true">
-                            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
-                          </a>
-                        </td>
-                      }
+                      <td class="ultimo">
+                        <a pButton icon="pi pi-eye" class="btn text-bg-primary" 
+                          [ngClass]="(!modeloCliente.htmlEstadoCuentaPdf && !modeloCliente.htmlEstadoCuentaImg) ? 'disabled' : ''" 
+                          [attr.disabled]="(!modeloCliente.htmlEstadoCuentaPdf && !modeloCliente.htmlEstadoCuentaImg) ? true : null"
+                          [attr.aria-disabled]="(!modeloCliente.htmlEstadoCuentaPdf && !modeloCliente.htmlEstadoCuentaImg) ? true : null" 
+                          (click)="verModalDocEstadoCuenta();">
+                        </a>
+                      </td>
+                      <td class="ultimo">
+                        <a class="btn btn_extend text-bg-danger rounded-3" 
+                          [ngClass]="(!modeloCliente.htmlEstadoCuentaPdf && !modeloCliente.htmlEstadoCuentaImg) ? 'disabled' : ''" 
+                          [attr.disabled]="(!modeloCliente.htmlEstadoCuentaPdf && !modeloCliente.htmlEstadoCuentaImg) ? true : null"
+                          [attr.aria-disabled]="(!modeloCliente.htmlEstadoCuentaPdf && !modeloCliente.htmlEstadoCuentaImg) ? true : null" 
+                          (click)="deleteDocEstadoCuenta();">
+                          <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                        </a>
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -808,25 +798,73 @@
         <!-- MODAL CONSTANCIAS -->
         <p-dialog header="Constancia de situaci&oacute;n fiscal" [(visible)]="viewConstanciaSitFiscal" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
           @if (modeloCliente.typoSituacionFiscal == 'application/pdf') {
-            <iframe id="framedocSituacionFiscal" style="width: 100%!important; height: 60vh!important;border-radius: 8px;position: relative;z-index: 0;" [src]="modeloCliente.htmlSituacionFiscal" frameborder="0"></iframe>
+            @if (modeloCliente.htmlSituacionFiscalPdf) {
+              <iframe id="framedocSituacionFiscal" 
+                style="width: 100%!important; height: 60vh!important; border-radius: 8px; position: relative; z-index: 0;" 
+                [src]="modeloCliente.htmlSituacionFiscalPdf" 
+                frameborder="0">
+              </iframe>
+            }
           } @else {
-            <img class="responsive-img" style="width: 100% !important;max-width: 100% !important;height: 100% !important;border-radius: 8px;position: relative;z-index: 0;" [src]="modeloCliente.htmlSituacionFiscal">
+            @if (modeloCliente.htmlSituacionFiscalImg) {
+              <img class="responsive-img" 
+                style="width: 100% !important; max-width: 100% !important; height: 100% !important; border-radius: 8px; position: relative; z-index: 0;" 
+                [src]="modeloCliente.htmlSituacionFiscalImg">
+            }
           }
         </p-dialog>
 
         <p-dialog header="Constancia de opini&oacute;n de cumplimiento de obligaciones fiscales" [(visible)]="viewConstanciaCumplimObligFisc" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
           @if (modeloCliente.typoCumplimientoObFiscales == 'application/pdf') {
-            <iframe style="width: 100%!important; height: 60vh!important;border-radius: 8px;position: relative;z-index: 0;" [src]="modeloCliente.htmlCumplimientoObFiscales" frameborder="0"></iframe>
+            @if (modeloCliente.htmlCumplimientoObFiscalesPdf) {
+              <iframe id="framedocSituacionFiscal" 
+                style="width: 100%!important; height: 60vh!important; border-radius: 8px; position: relative; z-index: 0;" 
+                [src]="modeloCliente.htmlCumplimientoObFiscalesPdf" 
+                frameborder="0">
+              </iframe>
+            }
           } @else {
-            <img class="responsive-img" style="width: 100% !important;max-width: 100% !important;height: 100% !important;border-radius: 8px;position: relative;z-index: 0;" [src]="modeloCliente.htmlCumplimientoObFiscales">
+            @if (modeloCliente.htmlCumplimientoObFiscalesImg) {
+              <img class="responsive-img" 
+                style="width: 100% !important; max-width: 100% !important; height: 100% !important; border-radius: 8px; position: relative; z-index: 0;" 
+                [src]="modeloCliente.htmlCumplimientoObFiscalesImg">
+            }
           }
         </p-dialog>
 
         <p-dialog header="Contratos" [(visible)]="viewConstanciaContratos" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
           @if (modeloCliente.typoContratos == 'application/pdf') {
-            <iframe style="width: 100%!important; height: 60vh!important;border-radius: 8px;position: relative;z-index: 0;" [src]="modeloCliente.htmlContratos" frameborder="0"></iframe>
+            @if (modeloCliente.htmlContratosPdf) {
+              <iframe id="framedocSituacionFiscal" 
+                style="width: 100%!important; height: 60vh!important; border-radius: 8px; position: relative; z-index: 0;" 
+                [src]="modeloCliente.htmlContratosPdf" 
+                frameborder="0">
+              </iframe>
+            }
           } @else {
-            <img class="responsive-img" style="width: 100% !important;max-width: 100% !important;height: 100% !important;border-radius: 8px;position: relative;z-index: 0;" [src]="modeloCliente.htmlContratos">
+            @if (modeloCliente.htmlContratosImg) {
+              <img class="responsive-img" 
+                style="width: 100% !important; max-width: 100% !important; height: 100% !important; border-radius: 8px; position: relative; z-index: 0;" 
+                [src]="modeloCliente.htmlContratosImg">
+            }
+          }
+        </p-dialog>
+
+        <p-dialog header="Estado de cuenta" [(visible)]="viewEstadoCuentaDoc" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+          @if (modeloCliente.docEstadoCuenta == 'application/pdf') {
+            @if (modeloCliente.htmlEstadoCuentaPdf) {
+              <iframe id="framedocSituacionFiscal" 
+                style="width: 100%!important; height: 60vh!important; border-radius: 8px; position: relative; z-index: 0;" 
+                [src]="modeloCliente.htmlEstadoCuentaPdf" 
+                frameborder="0">
+              </iframe>
+            }
+          } @else {
+            @if (modeloCliente.htmlEstadoCuentaImg) {
+              <img class="responsive-img" 
+                style="width: 100% !important; max-width: 100% !important; height: 100% !important; border-radius: 8px; position: relative; z-index: 0;" 
+                [src]="modeloCliente.htmlEstadoCuentaImg">
+            }
           }
         </p-dialog>
       </form>

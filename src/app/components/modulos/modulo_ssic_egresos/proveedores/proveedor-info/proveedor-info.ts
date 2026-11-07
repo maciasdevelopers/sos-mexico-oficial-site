@@ -679,7 +679,7 @@ export class ProveedorInfo implements OnInit{
   registraNuevoContacto(token_cat_proveedores: any) {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
-      text: "¿Desea agregar este personal de contacto?",
+      text: this.translate.instant("swal_insert"),
       icon: 'warning',
       confirmButtonColor: '#388E3C',
       confirmButtonText: this.translate.instant("swal_yes_insert"),

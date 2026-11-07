@@ -521,12 +521,14 @@
     <ingresos_cliente_info_contactos 
       [clientInfoSig]="clientInfo" 
       [formInsideDataSig]="formInsideData"
-      [preferredCountriesSig]="preferredCountries">
+      [preferredCountriesSig]="preferredCountries"
+      (contactoActualizado)="onContactoActualizado()">
     </ingresos_cliente_info_contactos>
     <p-divider/>
 
     <ingresos_cliente_info_doc_fiscales 
       [clientInfoSig]="clientInfo"
+      (docsFiscalesActualizados)="onFiscalesActualizado()"
     >
     </ingresos_cliente_info_doc_fiscales>
     <p-divider/>
@@ -534,12 +536,14 @@
     <ingresos_cliente_info_creditos 
       [clientInfoSig]="clientInfo" 
       [formInsideDataSig]="formInsideData"
+      (creditoActualizado)="onCreditoActualizado()"
     >
     </ingresos_cliente_info_creditos>
     <p-divider/>
 
     <ingresos_cliente_info_cobro 
       [clientInfoSig]="clientInfo"
+      (datosCobroActualizados)="onCobroActualizado()"
     >
     </ingresos_cliente_info_cobro>
     <p-divider/>
@@ -570,6 +574,7 @@
 
     <ingresos_cliente_info_location 
       [clientInfoSig]="clientInfo"
+      (ubicacionActualizada)="onLocationUpdated()"
     >
     </ingresos_cliente_info_location>
   </form>

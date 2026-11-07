@@ -48,6 +48,8 @@ export class ClienteInfoCobro implements OnInit{
     return this.clientInfoSig();
   }
 
+  datosCobroActualizados = output<void>();
+
   listaFormasCobroIn: InterfPagoForma[] = [];
 
   public modeloFormasCobro: clienteFormasCobroModelo;
@@ -213,7 +215,7 @@ export class ClienteInfoCobro implements OnInit{
     const valida_clabeIntbCuenta = fCob.clabeInterbancariaCuenta != '' && this.validator.filtroCuenta(fCob.clabeInterbancariaCuenta) && fCob.clabeInterbancariaCuenta.length == 11;
     const valida_clabeIntbControl = fCob.clabeInterbancariaControl != '' && this.validator.filtroCuenta(fCob.clabeInterbancariaControl) && fCob.clabeInterbancariaControl.length == 1;
     const allClabeInterbancaria = valida_clabeIntbBanco && valida_clabeIntbPlaza && valida_clabeIntbCuenta && valida_clabeIntbControl;
-    clientInfo.forma_cobro_pref_clabe_interbancaria_edit = allClabeInterbancaria ? fCob.clabeInterbancariaBanco + '-' + fCob.clabeInterbancariaPlaza + '-' + fCob.clabeInterbancariaCuenta + '-' + fCob.clabeInterbancariaControl : "000-000-00000000000-0";
+    clientInfo.forma_cobro_pref_clabe_interbancaria_edit = allClabeInterbancaria ? fCob.clabeInterbancariaBanco + '-' + fCob.clabeInterbancariaPlaza + '-' + fCob.clabeInterbancariaCuenta + '-' + fCob.clabeInterbancariaControl : "";
   }
 
   keypressClabeIntBanc(event: any) {
@@ -234,27 +236,30 @@ export class ClienteInfoCobro implements OnInit{
       return false;
     }
 
-    if (clientInfo.forma_cobro_pref_token_edit == clientInfo.forma_cobro_pref_token) {
-      return false;
+    // 2. Detectar si hubo cambios reales en los campos editables comparados con los originales
+    const tokenCambiado = clientInfo.forma_cobro_pref_token_edit !== clientInfo.forma_cobro_pref_token;
+    const conceptoCambiado = clientInfo.forma_cobro_pref_concepto_edit !== clientInfo.forma_cobro_pref_concepto; // (Asegúrate de tener esta propiedad si aplica)
+    const tipoRefCambiado = clientInfo.forma_cobro_pref_tipo_referencia_edit !== clientInfo.forma_cobro_pref_tipo_referencia;
+
+    let archivoCambiado = false;
+    if (clientInfo.forma_cobro_pref_token_edit == "RkxGMTRidG44ZWJJYVh0dUlDK1o4Zz09OjoxMjM0NTY3ODEyMzQ1Njc4") {
+      archivoCambiado = this.modeloFormasCobro.nameEstadoCuenta !== clientInfo.forma_cobro_pref_estado_cuenta_doc_nombre;
     }
 
-    if (clientInfo.forma_cobro_pref_token_edit == "RkxGMTRidG44ZWJJYVh0dUlDK1o4Zz09OjoxMjM0NTY3ODEyMzQ1Njc4") {
-      if (this.modeloFormasCobro.nameEstadoCuenta == clientInfo.forma_cobro_pref_estado_cuenta_doc_nombre) {
-        return false;
-      }
-    }
-    
-    // 3. Si el tipo de referencia es CLABE interbancaria ('ci')
+    let clabeCambiadaOValida = false;
     if (clientInfo.forma_cobro_pref_tipo_referencia_edit === 'ci') {
-      // Puedes verificar que la cadena de la CLABE interbancaria completa tenga la longitud correcta (ej. 18 dígitos)
       const clabe = clientInfo.forma_cobro_pref_clabe_interbancaria_edit;
-      const esClabeValida = clabe && clabe.length === 18; // Ajusta según tu lógica de armado
+      const esClabeValida = clabe && clabe.length === 21;
+      const clabeOriginal = clientInfo.forma_cobro_pref_clabe_interbancaria || '';
+      const clabeCambiada = clabe !== clabeOriginal;
       
-      return esClabeValida;
+      clabeCambiadaOValida = esClabeValida && clabeCambiada;
     }
   
-    // Si pasa las validaciones generales básicas
-    return true;
+    // 3. La función retorna TRUE si al menos uno de los elementos principales sufrió un cambio y es válido
+    const huboCambios = tokenCambiado || archivoCambiado || clabeCambiadaOValida || tipoRefCambiado;
+
+    return huboCambios;
   }
 
   saveFormaCobroCliente(clientInfo:any){
@@ -290,10 +295,7 @@ export class ClienteInfoCobro implements OnInit{
                   timer: 3000
                 })
               },1000);
-              //this.listaGeneralClientes();
-              //this.listaMXClientes();
-              //this.listaEXTClientes();
-              //this.extraerClienteData();
+              this.datosCobroActualizados.emit();
             }
             if (response.status == "error") {
               Swal.fire({

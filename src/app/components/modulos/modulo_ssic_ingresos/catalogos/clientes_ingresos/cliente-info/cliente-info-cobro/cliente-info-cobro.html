@@ -20,7 +20,7 @@
       <p-card class="card_panel_main max-w-sm w-full" header="Estado de cuenta registrado">
         <p class="m-0">
           <a class="btn btn_extend btn_factura btn_factura_pdf" target="_blank" [href]="clientInfo.forma_cobro_pref_estado_cuenta_doc_url">
-            <i class="fa-solid fa-file-pdf icon_pdf"></i>&nbsp;{{clientInfo.forma_cobro_pref_estado_cuenta_doc_nombre+" "+modeloFormasCobro.nameEstadoCuenta}}
+            <i class="fa-solid fa-file-pdf icon_pdf"></i>&nbsp;{{clientInfo.forma_cobro_pref_estado_cuenta_doc_nombre}}
           </a>
         </p>
         <table class="centered white" style="width: 100%!important;">
@@ -121,7 +121,10 @@
           <label class="activeInput" style="font-size: 20px;font-weight: bold;width: 20px;color: #353535;text-align: center;">-</label>
           <input class="validate" name="txtClabeIntBanc" type="text" style="border-radius: 8px!important;width: 60px;" (keyup)="keyupClabeIntBanc_control($event.target,clientInfo)" (keypress)="keypressClabeIntBanc($event);" maxlength="1">
         </div>
-        <h6 class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="margin: 0;height: 30px;line-height: 30px;">{{clientInfo.forma_cobro_pref_clabe_interbancaria_edit}}</h6>
+        <div class="col-12 field_header field_header_column">
+          <h6 class="title">Clabe generada</h6>
+          <h6 class="content">{{clientInfo.forma_cobro_pref_clabe_interbancaria_edit ? clientInfo.forma_cobro_pref_clabe_interbancaria_edit : '000-000-00000000000-0'}}</h6>
+        </div>
       </div>
     }
     <!--*ngIf="(clientInfo.forma_cobro_pref_tiene_edit != clientInfo.forma_cobro_pref_tiene) || (clientInfo.forma_cobro_pref_tiene_edit == true && clientInfo.forma_cobro_pref_tiene == true)"-->

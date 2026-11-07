@@ -23,15 +23,21 @@ export class clienteModelo{
 		//informacion fiscal
 		public tiene_docs_fiscales:boolean,
 		public noCargaDocsFiscalesRazon:string, 
+		
 		public docSituacionFiscal:any,
-		public htmlSituacionFiscal:any,
 		public typoSituacionFiscal:any,
+		public htmlSituacionFiscalPdf:any,
+		public htmlSituacionFiscalImg:any,
+
 		public docCumplimientoObFiscales:any,
-		public htmlCumplimientoObFiscales:any,
 		public typoCumplimientoObFiscales:any,
+		public htmlCumplimientoObFiscalesPdf:any,
+		public htmlCumplimientoObFiscalesImg:any,
+		
 		public docContratos:any,
-		public htmlContratos:any,
 		public typoContratos:any,
+		public htmlContratosPdf:any,
+		public htmlContratosImg:any,
 
 		//credito
 		public decideaceptcredito:boolean, 
@@ -43,8 +49,9 @@ export class clienteModelo{
 	//forma de pago
 		public decideformacobro:boolean,
 		public docEstadoCuenta:any,
-		public htmlEstadoCuenta:any,
 		public typoEstadoCuenta:any,
+		public htmlEstadoCuentaPdf:any,
+		public htmlEstadoCuentaImg:any,
 		public tknFormaCobroClient:string,
 		public tipoReferenciaPago:string,
 		public clabeInterbancariaBanco:string,

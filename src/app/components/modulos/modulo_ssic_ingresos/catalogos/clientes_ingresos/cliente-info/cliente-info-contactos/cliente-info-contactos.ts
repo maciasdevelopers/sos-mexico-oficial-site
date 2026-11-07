@@ -49,7 +49,6 @@ export class ClienteInfoContactos {
   public viewMailContModal: boolean = false;
   public viewTelefonoContModal: boolean = false;
 
-
   // Salidas (Outputs para notificar al componente padre si es necesario recargar)
   contactoActualizado = output<void>();
 
@@ -156,10 +155,7 @@ export class ClienteInfoContactos {
                 showConfirmButton:false,
                 timer: 3000
               });
-              //this.listaGeneralClientes();
-              //this.listaMXClientes();
-              //this.listaEXTClientes();
-              //this.extraerClienteData();
+              this.contactoActualizado.emit();
             }
             if (response.status == "error") {
               Swal.fire({
@@ -212,10 +208,7 @@ export class ClienteInfoContactos {
                 showConfirmButton:false,
                 timer: 3000
               });
-              //this.listaGeneralClientes();
-              //this.listaMXClientes();
-              //this.listaEXTClientes();
-              //this.extraerClienteData();
+              this.contactoActualizado.emit();
             }
             if (response.status == "error") {
               Swal.fire({
@@ -264,10 +257,7 @@ export class ClienteInfoContactos {
                 showConfirmButton:false,
                 timer: 3000
               });
-              //this.listaGeneralClientes();
-              //this.listaMXClientes();
-              //this.listaEXTClientes();
-              //this.extraerClienteData();
+              this.contactoActualizado.emit();
             }
             if (response.status == "error") {
               Swal.fire({
@@ -310,10 +300,7 @@ export class ClienteInfoContactos {
                 showConfirmButton:false,
                 timer: 3000
               });
-              //this.listaGeneralClientes();
-              //this.listaMXClientes();
-              //this.listaEXTClientes();
-              //this.extraerClienteData();
+              this.contactoActualizado.emit();
             }
             if (response.status == "error") {
               Swal.fire({
@@ -409,10 +396,7 @@ export class ClienteInfoContactos {
                 this.validator.limpiaSelect(etiquetaCont_regClient);
                 this.validator.limpiaInputRow(txtTelefonoCont_reg);
                 this.validator.limpiaInputRow(txtExtension_reg);
-                //this.listaGeneralClientes();
-                //this.listaMXClientes();
-                //this.listaEXTClientes();
-                //this.extraerClienteData();
+                this.contactoActualizado.emit();
               }
               if (response.status == "error") {
                 Swal.fire({
@@ -511,10 +495,7 @@ export class ClienteInfoContactos {
                 showConfirmButton:false,
                 timer: 3000
               });
-              //this.listaGeneralClientes();
-              //this.listaMXClientes();
-              //this.listaEXTClientes();
-              //this.extraerClienteData();
+              this.contactoActualizado.emit();
             }
             if (response.status == "error") {
               Swal.fire({
@@ -557,10 +538,7 @@ export class ClienteInfoContactos {
                 showConfirmButton:false,
                 timer: 3000
               });
-              //this.listaGeneralClientes();
-              //this.listaMXClientes();
-              //this.listaEXTClientes();
-              //this.extraerClienteData();
+              this.contactoActualizado.emit();
             }
             if (response.status == "error") {
               Swal.fire({
@@ -745,7 +723,7 @@ export class ClienteInfoContactos {
   registraNuevoContacto(token_cliente:any) {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
-      text: "¿Desea agregar este personal de contacto?",
+      text: this.translate.instant("swal_insert"),
       icon: 'warning',
       confirmButtonColor: '#388E3C',
       confirmButtonText: this.translate.instant("swal_yes_insert"),
@@ -774,10 +752,7 @@ export class ClienteInfoContactos {
                 showConfirmButton:false,
                 timer: 3000
               });
-              //this.listaGeneralClientes();
-              //this.listaMXClientes();
-              //this.listaEXTClientes();
-              //this.extraerClienteData();
+              this.contactoActualizado.emit();
 
               this.modeloContactoCL = new contactoDatosModelo('','','','','','',[],'','','',[]);
             }
