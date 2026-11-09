@@ -128,7 +128,7 @@
       </div>
     }
     <!--*ngIf="(clientInfo.forma_cobro_pref_tiene_edit != clientInfo.forma_cobro_pref_tiene) || (clientInfo.forma_cobro_pref_tiene_edit == true && clientInfo.forma_cobro_pref_tiene == true)"-->
-    <div class="col-12 row" style="display: flex;justify-content: end;" >
+    <div class="col-12 row" style="display: flex;justify-content: end;">
       <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaFormaCobro(clientInfo) ? 'disabled' : ''"
         [attr.disabled]="!validaFormaCobro(clientInfo) ? true : null" [attr.aria-disabled]="!validaFormaCobro(clientInfo) ? true : null"
         (click)="validaFormaCobro(clientInfo) && saveFormaCobroCliente(clientInfo);">

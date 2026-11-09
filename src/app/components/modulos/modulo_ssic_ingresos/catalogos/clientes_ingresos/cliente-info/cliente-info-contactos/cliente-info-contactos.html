@@ -276,7 +276,7 @@
       <p-dialog header="Email de contacto" class="responsive" [(visible)]="viewMailContModal" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
         <div class="p-inputgroup mb-3 input-group input_group_pass">
           <input pInputText id="contPersClientNewEmail" type="email" placeholder="correo@ejemplo.com" (keyup)="nuevoContactoClienteEmail($event.target);">
-          <a pButton type="button" icon="pi pi-plus" class="btn waves-light blue darken-2 p-button-success" [attr.disabled]="clientContactoRegistNewEMail == ''" (click)="nuevoContactoClienteAddEmail();"></a>
+          <a pButton type="button" icon="pi pi-plus" class="btn waves-light blue darken-2 p-button-success" [attr.disabled]="modeloContactoCL.emailContactoReg == ''" (click)="nuevoContactoClienteAddEmail();"></a>
         </div>
         <p-table #listEmailContList [value]="modeloContactoCL.contactoListMail" dataKey="id" [globalFilterFields]="['paterno','materno','nombre','area','cargo']">
           <ng-template #caption>

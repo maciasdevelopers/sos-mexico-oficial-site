@@ -562,6 +562,7 @@ export class AltaClienteExtComponent implements OnInit {
       this.validator.errorInputRow(contPersEmail);
       this.validaMailTelContacto();
     }
+    this.cd.detectChanges();
     this.validaFormContacto();
   }
 
@@ -578,6 +579,7 @@ export class AltaClienteExtComponent implements OnInit {
     }).then((result) => {
       if (result.isConfirmed) {
         this.modeloContactoCL.contactoListMail.splice(position, 1);
+        this.cd.detectChanges();
         if (this.modeloContactoCL.contactoListMail.length == 0) {
           this.validaMailTelContacto();
         }
@@ -653,6 +655,7 @@ export class AltaClienteExtComponent implements OnInit {
     this.validator.limpiaSelect(etiquetaCont_regClient);
     this.validator.limpiaInputRow(txtTelefonoCont_reg);
     this.validator.limpiaInputRow(txtExtension_reg);
+    this.cd.detectChanges();
     this.validaMailTelContacto();
     this.validaFormContacto();
   }
@@ -670,6 +673,7 @@ export class AltaClienteExtComponent implements OnInit {
     }).then((result) => {
       if (result.isConfirmed) {
         this.modeloContactoCL.contactoListTelefono.splice(position, 1);
+        this.cd.detectChanges();
         if (this.modeloContactoCL.contactoListTelefono.length == 0) {
           this.validaMailTelContacto();
         }
@@ -751,6 +755,7 @@ export class AltaClienteExtComponent implements OnInit {
         this.validator.limpiaInputRow(contPersArea);
         this.validator.limpiaInputRow(contPersCargo);
         this.modeloContactoCL = new contactoDatosModelo('','','','','','',[],'','','',[]);
+        this.cd.detectChanges();
       }
     });
   }
@@ -763,7 +768,7 @@ export class AltaClienteExtComponent implements OnInit {
     this.popOverPhone.toggle(event);
   }
 
-  clickfunctiondeleteRegCont(num_lista: any) {
+  clickfunctiondeleteRegCont(index:number) {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_delete"),
@@ -775,7 +780,8 @@ export class AltaClienteExtComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.modeloCliente.listaContactoPersonal.splice(num_lista - 1, 1);
+        this.modeloCliente.listaContactoPersonal.splice(index, 1);
+        this.cd.detectChanges();
       }
     });
   }

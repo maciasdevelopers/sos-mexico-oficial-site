@@ -1,0 +1,231 @@
+@for (prVd of provDetalleData; track $index) {
+  <div class="col-12 field_header">
+    <h6 class="title">{{prVd.folio_proveedor+" "+prVd.nombre_proveedor_header}}</h6>
+  </div>
+  <p-tabs value="0">
+    <p-tablist>
+      <p-tab value="0">Datos generales del proveedor</p-tab>
+      <p-tab value="1">Pagos en exceso {{provDetalleSaldoTotalAFavor}}</p-tab>
+      <p-tab value="2">Anticipos {{provDetalleAnticipoTotal}}</p-tab>
+    </p-tablist>
+    <p-tabpanels>
+      <p-tabpanel value="0">
+        <div class="col-12 field_header">
+          <h6 class="title">Clasificaci&oacute;n del proveedor</h6>
+          <h6 class="content">{{prVd.subClasificacionAll}}</h6>
+        </div>
+        <div class="col-12 field_header">
+          <h6 class="title">Rfc/idTax</h6>
+          <h6 class="content">{{prVd.identificador+" "}}<i class="fa-solid fa-pen-to-square fa-beat"></i>
+          </h6>
+        </div>
+        <form #f="ngForm" [formGroup]="formInsideData">
+          <div class="col-12 row" style="padding: 0 !important;">
+            @if (prVd.subClasificacionSimple == 'PF') {
+              <p-divider />
+              <div class="col-12 row" style="padding:0!important;">
+                <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
+                  <h6 class="title">¿Desea habilitar al proveedor para reembolsos?</h6>
+                </div>
+                <div
+                  class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                  <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                  <input class="form-check-input" type="checkbox" [checked]="prVd.habilitado_para_reembolsos"
+                    (click)="habilita_para_reembolsos($event.target);">
+                  <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+                </div>
+  
+                <div id="infoemail_det_reembolsos" class="col-12"
+                  [ngClass]="prVd.habilitado_para_reembolsos ? '' : 'noneView'" style="padding: 0;">
+                  <div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
+                    <label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">{{'email' |
+                      translate}}</label>
+                    <input class="validate" type="email" style="text-transform: lowercase!important;"
+                      (keyup)="keyupEmailForReembolsos($event.target);">
+                  </div>
+                </div>
+  
+                <div class="col-12 row" style="display: flex;justify-content: end;">
+                  <a class="btn btn_extend text-bg-success rounded-3"
+                    [ngClass]="email_para_reembolsos == '' ? 'disabled' : ''"
+                    [attr.disabled]="email_para_reembolsos == '' ? true : null"
+                    [attr.aria-disabled]="email_para_reembolsos == '' ? true : null"
+                    (click)="habilitar_prov_para_reembolsos(prVd.token_proveedor);">
+                    <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                  </a>
+                </div>
+              </div>
+            }
+            @if (prVd.clasificacion == 'nacional') {
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group rfcMayus">
+                <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
+                <input id="verifNameClientee_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" [attr.value]="prVd.nombre_proveedor" (keyup)="validaNewNombreProv($event.target);">
+              </div>
+              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 input-group">
+                <label class="activeInput">{{prVd.subClasificacionSimple == 'PF' ? 'Escriba su rfc con Homoclave (13 caracteres)' :'Escriba su rfc con Homoclave (12 caracteres)'}}</label>
+                <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off"
+                  [attr.value]="prVd.rfc_prov" [attr.data-length]="prVd.subClasificacionSimple == 'PF' ? 13 : 12"
+                  [attr.maxlength]="prVd.subClasificacionSimple == 'PF' ? 13 : 12" placeholder="Ej. ABC000000XXX"
+                  (keyup)="validaNewRfcProv($event.target);">
+              </div>
+            }
+            @if (prVd.clasificacion == 'extranjero') {
+              <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus" style="padding-left: 0;">
+                <label for="txtMaternoPF_reg" class="activeInput" id="lblMaterno">Nombre completo / raz&oacute;n social del proveedor</label>
+                <input id="verifNameClientee_reg" class="validate" name="verifRfcMaterno" type="text" autocomplete="off" [attr.value]="prVd.nombre_proveedor" (keyup)="validaNewNombreProv($event.target);">
+              </div>
+              <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4" style="padding-left: 0;">
+                <div class="input-group rfcMayus">
+                  <label class="activeInput">{{prVd.subClasificacionSimple == 'PF' ? 'Escriba su rfc con Homoclave (13 caracteres)' :'Escriba su rfc con Homoclave (12 caracteres)'}}</label>
+                  <input class="verif_rfc validate inputWthPass" type="text" autocomplete="off"
+                    [attr.value]="prVd.rfc_prov"
+                    [attr.data-length]="prVd.subClasificacionSimple == 'PF' ? 13 : 12"
+                    [attr.maxlength]="prVd.subClasificacionSimple == 'PF' ? 13 : 12"
+                    placeholder="Ej. ABC000000XXX" (keyup)="validaNewRfcProv($event.target);">
+                </div>
+              </div>
+              <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 input-group rfcMayus">
+                <label for="first_name" class="activeInput">Escriba Tax ID del proveedor</label>
+                <input id="verif_idTaxClient" class="verif_rfc validate" name="verif_rfcClientMx" type="text"
+                  minlength="9" maxlength="40" autocomplete="off" (keyup)="validaNewTaxIdProv($event.target);">
+              </div>
+            }
+  
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 input-group">
+              <label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">Nombre comercial{{prVd.nombre_comercial == "" ? ": Este proveedor no cuenta con nombre comercial" : " "+prVd.nombre_comercial}}</label>
+              <input class="validate" name="txtNomComercialPF" type="text" [attr.value]="prVd.nombre_comercial != '' ? prVd.nombre_comercial : ''" (keyup)="keyupComercialName($event.target);" id="txtnomCom_regPF">
+            </div>
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 input-group input-field-website">
+              <label for="txtsitWeb_reg" class="activeInput" id="lblSitioWeb">Sitio web{{prVd.sitio_web == "" ? ": Este proveedor no tiene un sitio web" : " "+prVd.sitio_web}}</label>
+              <input class="validate" name="txtSitioWebPF" type="text" [attr.value]="prVd.sitio_web != '' ? prVd.sitio_web : ''" (change)="changeSitioWeb($event.target);" id="txtsitWebPF_reg">
+            </div>
+            <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
+              <label for="selRegimenFiscal" class="active activeInput obligatorios">R&eacute;gimen fiscal{{" "+prVd.regimen_fiscal_descripcion+" "}}<span class="obligatorio">* Obligatorio</span></label>
+              @switch (prVd.subClasificacionSimple) {
+                @case ('PF') {
+                  <p-select [options]="PfAllRegFisArray" formControlName="regimen_fiscal" id="selRegimenFiscal" name="selRegimenFiscal" optionLabel="regimen" [filter]="true" filterBy="regimen" optionValue="token_regimen_fiscal" 
+                    appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="changeRegimenFiscal($event.value,prVd);">
+                    <ng-template #selectedItem let-selRegFis>
+                      <div class="flex items-center gap-2">
+                        <div>{{selRegFis.regimen}}</div>
+                      </div>
+                    </ng-template>
+                    <ng-template let-ltrfis #item>
+                      <div class="flex items-center gap-2">
+                        <div>{{ltrfis.regimen}}</div>
+                      </div>
+                    </ng-template>
+                  </p-select>
+                }
+                @case ('PM') {
+                  <p-select [options]="PmAllRegFisArray" formControlName="regimen_fiscal" id="selRegimenFiscal" name="selRegimenFiscal" optionLabel="regimen" [filter]="true" filterBy="regimen" optionValue="token_regimen_fiscal" 
+                    appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="changeRegimenFiscal($event.value,prVd);">
+                    <ng-template #selectedItem let-selRegFis>
+                      <div class="flex items-center gap-2">
+                        <div>{{selRegFis.regimen}}</div>
+                      </div>
+                    </ng-template>
+                    <ng-template let-ltrfis #item>
+                      <div class="flex items-center gap-2">
+                        <div>{{ltrfis.regimen}}</div>
+                      </div>
+                    </ng-template>
+                  </p-select>
+                }
+                @default {
+                  <div></div>
+                }
+              }
+            </div>
+            <div class="input-group col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3">
+              <label for="cuentaContableProd" class="activeInput">Cuenta contable</label>
+              <input id="cuentaContableProd" class="validate" name="cuentaContableProd" type="text" [attr.value]="prVd.cuenta_contable != '' ? prVd.cuenta_contable : ''" (keyup)="keyupValidateCuentaContable($event.target);">
+            </div>
+  
+            <div class="col-12 row" style="display: flex;justify-content: end;">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="validaGeneralesPrv() ? 'disabled' : ''"
+                [attr.disabled]="validaGeneralesPrv() ? true : null"
+                [attr.aria-disabled]="validaGeneralesPrv() ? true : null"
+                (click)="!validaGeneralesPrv() && guardaNew_DataPrv(prVd.token_proveedor,prVd.clasificacion,prVd.subClasificacionSimple,prVd.rfc_prov_edit,prVd.tax_id_prov,prVd.nombre_proveedor_edit,
+                  prVd.nombre_comercial_edit,prVd.sitio_web_edit,prVd.regimen_fiscal_token_edit,prVd.cuenta_contable_edit);">
+                <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+              </a>
+            </div>
+          </div>
+          <p-divider />
+
+          <egresos_proveedor_info_contactos 
+            [provInfoSig]="prVd" 
+            [formInsideDataSig]="formInsideData"
+            [preferredCountriesSig]="preferredCountries"
+            (contactoProvActualizado)="onContactoActualizado()"
+          ></egresos_proveedor_info_contactos>
+
+          <egresos_proveedor_info_doc_fiscales 
+            [provInfoSig]="prVd"
+            (docsFiscalesProvActualizados)="onFiscalesActualizado()"
+          ></egresos_proveedor_info_doc_fiscales>
+          <p-divider />
+
+          <egresos_proveedor_info_creditos 
+            [provInfoSig]="prVd" 
+            [formInsideDataSig]="formInsideData"
+            (creditoProvActualizado)="onCreditoActualizado()"
+          ></egresos_proveedor_info_creditos>
+          <p-divider />
+
+          <egresos_proveedor_info_pago 
+            [provInfoSig]="prVd" 
+            (datosPagoActualizados)="onPagoActualizado()"
+          ></egresos_proveedor_info_pago>
+          <p-divider />
+
+          <div class="col-12 row" style="padding:0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
+              <h6 class="title">¿Recibe factura antes o despues del pago?</h6>
+            </div>
+            <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+              <label class="form-check-label" for="flexSwitchCheckReverse">Despues</label>
+              <input class="form-check-input" type="checkbox"
+                (click)="recibeFactAntesDespues(prVd.token_proveedor,$event.target);" [checked]="prVd.emisionFacturas == true">
+              <label class="form-check-label" for="flexSwitchCheckReverse">Antes</label>
+            </div>
+          </div>
+          <p-divider />
+          <div class="col-12 row" style="padding:0!important;">
+            <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
+              <h6 class="title">¿Recibes el producto o servicio antes o despues del pago?</h6>
+            </div>
+            <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+              <label class="form-check-label" for="flexSwitchCheckReverse">Despues</label>
+              <input class="form-check-input" type="checkbox"
+                (click)="recibeProdAntesDespues(prVd.token_proveedor,$event.target);" [checked]="prVd.envioArtAfterCobro == true">
+              <label class="form-check-label" for="flexSwitchCheckReverse">Antes</label>
+            </div>
+          </div>
+          <p-divider />
+
+          <egresos_proveedor_info_location 
+            [provInfoSig]="prVd"
+            (ubicacionActualizada)="onLocationUpdated()"
+          ></egresos_proveedor_info_location>
+        </form>
+      </p-tabpanel>
+      <p-tabpanel value="1">
+        <egresos_proveedor_info_pexceso [provDetalleSaldoAFavorSig]="provDetalleSaldoAFavor"></egresos_proveedor_info_pexceso>
+      </p-tabpanel>
+      <p-tabpanel value="2">
+        
+        <div class="col-12">
+          <div class="btn-group lista_botones col" role="group" aria-label="ejemplo">
+            <a class="btn btn_extend bg-indigo-600" (click)="infoProvDetalleSaldoAFavor();">
+              <i class="fa-solid fa-rotate" style="margin-left: 5px;"></i>&nbsp;{{'list_updt' | translate}}
+            </a>
+          </div>
+        </div>
+        <egresos_proveedor_info_anticipos [provDetalleAnticipoSig]="provDetalleAnticipo"></egresos_proveedor_info_anticipos>
+      </p-tabpanel>
+    </p-tabpanels>
+  </p-tabs>
+}

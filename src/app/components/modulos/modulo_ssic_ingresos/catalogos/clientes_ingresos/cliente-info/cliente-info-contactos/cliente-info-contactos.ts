@@ -1,5 +1,4 @@
 import { Component, input, output } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder } from '@angular/forms';
 import { DireccionesService } from '../../../../../../../servicios/ssic/direcciones.service';
 import { ClientesService } from '../../../../../../../servicios/ssic/clientes.service';
@@ -17,7 +16,6 @@ import Swal from 'sweetalert2';
 })
 export class ClienteInfoContactos {
   public modeloContactoCL: contactoDatosModelo;
-  //clientInfo = input.required<any>();
   
   clientInfoSig = input<any>();
   get clientInfo(): any {
@@ -771,12 +769,4 @@ export class ClienteInfoContactos {
       }
     })
   }
-
-  //verNewTelefonosReg(contacto:any) {
-  //  this.nuevoContactoPhone = this.nuevoContactoPhone === contacto ? null : contacto;
-  //}
-
-  //verNewEmailsReg(contacto:any) {
-  //  this.nuevoContactoEmails = this.nuevoContactoEmails === contacto ? null : contacto;
-  //}
 }

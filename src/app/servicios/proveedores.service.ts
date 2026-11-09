@@ -292,6 +292,42 @@ export class ProveedoresService {
     );
   }
 
+  actualizaDocSituacionFiscal(
+    token_proveedor:any,
+    docSituacionFiscal:File,
+  ):Observable<any>{
+    const formData = new FormData();
+    formData.append('token_proveedor',token_proveedor);
+    docSituacionFiscal ? formData.append('docSituacionFiscal',docSituacionFiscal,docSituacionFiscal.name) : formData.append('docSituacionFiscal','');
+
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_fiscales_update_situacion_fiscal',formData)
+    .pipe(catchError(this.handlerError));
+  }
+
+  actualizaDocCumplimientoObFiscales(
+    token_proveedor:any,
+    docCumplimientoObFiscales:File,
+  ):Observable<any>{
+    const formData = new FormData();
+    formData.append('token_proveedor',token_proveedor);
+    docCumplimientoObFiscales ? formData.append('docCumplimientoObFiscales',docCumplimientoObFiscales,docCumplimientoObFiscales.name) : formData.append('docCumplimientoObFiscales','');
+
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_fiscales_update_cumplimiento_ob_fiscales',formData)
+    .pipe(catchError(this.handlerError));
+  }
+
+  actualizaDocContratos(
+    token_proveedor:any,
+    docContratos:File,
+  ):Observable<any>{
+    const formData = new FormData();
+    formData.append('token_proveedor',token_proveedor);
+    docContratos ? formData.append('docContratos',docContratos,docContratos.name) : formData.append('docContratos','');
+
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_fiscales_update_contratos',formData)
+    .pipe(catchError(this.handlerError));
+  }
+
   actualizaCreditosProv(
     token_cat_proveedores:any,
     token_creditos:any,

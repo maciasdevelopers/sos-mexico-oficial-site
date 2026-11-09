@@ -1,0 +1,100 @@
+<div class="col-12 row" style="padding:0!important;">
+  <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
+    <h6 class="title">¿Ofrece credito?</h6>
+  </div>
+  <div
+    class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+    <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+    <input class="form-check-input" type="checkbox" [checked]="provInfo.tieneCreditoAsignado"
+      (click)="aceptaCreditoProv($event.target,provInfo);">
+    <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+  </div>
+  <div id="decidecredito" class="col-12" [ngClass]="provInfo.tieneCreditoAsignado_edit == false ? 'noneView' : ''" style="padding: 0;">
+    <div class="col-12 row" style="margin-bottom: 5px!important;">
+      <p-table #prvGralList [value]="provInfo.creditos" showGridlines [resizableColumns]="true" columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+        [globalFilterFields]="['moneda_code','limite','dias','comienza']">
+        <ng-template #caption>
+          <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+            <p-iconfield iconPosition="left" class="ml-auto">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="prvGralList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th pResizableColumn pSortableColumn="moneda_code">Moneda&nbsp;<p-sortIcon field="moneda_code" /></th>
+            <th pResizableColumn pSortableColumn="limite">L&iacute;mite de credito&nbsp;<p-sortIcon field="limite" /></th>
+            <th pResizableColumn pSortableColumn="dias">D&iacute;as de pago&nbsp;<p-sortIcon field="dias" /></th>
+            <th pResizableColumn pSortableColumn="comienza">Comienzo del computo de d&iacute;as de cr&eacute;dito&nbsp;<p-sortIcon field="comienza" /></th>
+            <th class="ultimo"></th>
+            <th class="ultimo"></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-crd>
+          <tr>
+            <td>
+              <datalist id="inputListMonClient">
+                @for (arraMon of catalogo_monedas_api; track $index) {
+                  <option [value]="arraMon.langEN">{{"código "+arraMon.code+", "+arraMon.decimales+" decimales"}}</option>
+                }
+              </datalist>
+              <input class="validate" list="inputListMonClient" type="text" [value]="crd.acepta == true ? crd.moneda_code : ''" (change)="credMonedaChange(crd.token_creditos,$event.target);">
+            </td>
+            <td><input class="validate" name="txtlimiteCredito" type="number" pattern="[0-9]*" [value]="crd.acepta == true ? crd.limite : ''" (keyup)="credLimiteCredito(crd.token_creditos,$event.target);"></td>
+            <td><input class="validate" name="txtdiaspagoCredit" type="number" [value]="crd.acepta == true ? crd.dias : ''" (keyup)="credDiasPagoCredito(crd.token_creditos,$event.target);"></td>
+            <td>
+              <select name="selectComienzaPago" class="browser-default" (change)="credComienzaPagoProv(crd.token_creditos,$event.target);" style="width: 100%!important;height: 30px!important;font-size: 1rem!important;line-height: 30px!important;">
+                <option value="" disabled selected>SELECCIONE UNA OPCIÓN</option>
+                <option value="cada.inicio.mes" [attr.disabled]="crd.comienza == 'cada.inicio.mes' ? true : null" [attr.selected]="crd.comienza == 'cada.inicio.mes' ? true : null">
+                  Cada inicio de mes
+                </option>
+                <option value="sistem.emite.orden.pago" [attr.disabled]="crd.comienza == 'sistem.emite.orden.pago' ? true : null" [attr.selected]="crd.comienza == 'sistem.emite.orden.pago' ? true : null">
+                  Se emite/env&iacute;a orden de pago
+                </option>
+                <option value="serecibe.facturadel.proveedor" [attr.disabled]="crd.comienza == 'serecibe.facturadel.proveedor' ? true : null" [attr.selected]="crd.comienza == 'serecibe.facturadel.proveedor' ? true : null">
+                  Se recibe factura del proveedor
+                </option>
+                <option value="producto.sale.bodegas.proveedor" [attr.disabled]="crd.comienza == 'producto.sale.bodegas.proveedor' ? true : null" [attr.selected]="crd.comienza == 'producto.sale.bodegas.proveedor' ? true : null">
+                  El producto salga de las bodegas del proveedor
+                </option>
+                <option value="producto.recibido.nuestras.bodegas" [attr.disabled]="crd.comienza == 'producto.recibido.nuestras.bodegas' ? true : null" [attr.selected]="crd.comienza == 'producto.recibido.nuestras.bodegas' ? true : null">
+                  El producto es recibido en nuestras bodegas
+                </option>
+              </select>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-success rounded-3"
+                [ngClass]="!creditosValidate(crd.token_creditos) ? 'disabled' : ''"
+                [attr.disabled]="!creditosValidate(crd.token_creditos) ? true : null"
+                [attr.aria-disabled]="!creditosValidate(crd.token_creditos) ? true : null"
+                (click)="creditosValidate(crd.token_creditos) && seccionCreditosProv(provInfo);">
+                <i class="fa-solid" [ngClass]="crd.token_creditos != '' ? 'fa-floppy-disk' : 'fa-plus'"
+                  style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;
+                {{provInfo.token_creditos != '' ? ['sav_cam' | translate] : ['btn_add' | translate]}}
+              </a>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-danger rounded-3" [ngClass]="provInfo.token_creditos == '' ? 'disabled' : ''"
+                [attr.disabled]="provInfo.token_creditos == '' ? true : null"
+                [attr.aria-disabled]="provInfo.token_creditos == '' ? true : null"
+                (click)="provInfo.token_creditos != '' && elimninaCreditosProv(provInfo.token_proveedor,provInfo.token_creditos);">
+                <i class="fa-solid fa-solid fa-eraser"></i>&nbsp;cr&eacute;dito
+              </a>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="6" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>

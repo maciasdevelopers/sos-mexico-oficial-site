@@ -35,7 +35,7 @@
               <p-tabpanel value="0">
                 <p-table #prvGralList [value]="list_clientes_general" showGridlines [resizableColumns]="true"
                   columnResizeMode="expand" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
-                  [globalFilterFields]="['token_cat_clientes','folio','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','autorizado','auth_fecha']">
+                  [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','autorizado','auth_fecha']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
                       <a class="btn btn_extend" [ngClass]="indicador_clientes_general == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCatGeneralClientes('hoy');">
@@ -72,7 +72,7 @@
                   <ng-template #header>
                     <tr>
                       <th class="ultimo"></th>
-                      <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
+                      <th pResizableColumn pSortableColumn="folio_client">folio&nbsp;<p-sortIcon field="folio_client" /></th>
                       <th pResizableColumn pSortableColumn="nombre">{{'client' | translate}} &nbsp;<p-sortIcon field="nombre" /></th>
                       <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
                       <th pResizableColumn pSortableColumn="pais">pais&nbsp;<p-sortIcon field="pais" /></th>
@@ -96,7 +96,7 @@
                       <td class="name">{{clientGen.nombre_comercial}}</td>
                       <td>{{clientGen.pais}}</td>
                       <td>{{clientGen.rfc_generico}}</td>
-                      <td>{{clientGen.rfc}}</td>
+                      <td>{{clientGen.rfc_client}}</td>
                       <td>{{clientGen.tax_id_client}}</td>
                       <td>{{clientGen.cuenta_contable}}</td>
                       <td class="ultimo">
@@ -140,7 +140,7 @@
                 <p-table #mxListProvs [value]="list_clientes_mx" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
-                  [globalFilterFields]="['token_cat_clientes','folio','nombre','nombre_comercial','rfc_generico','rfc_client','cuenta_contable','autorizado','auth_fecha']">
+                  [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','rfc_generico','rfc_client','cuenta_contable','autorizado','auth_fecha']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
                       <a class="btn btn_extend" [ngClass]="indicador_clientes_mx == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMXClientes('hoy');">
@@ -177,7 +177,7 @@
                   <ng-template #header>
                     <tr>
                       <th class="ultimo"></th>
-                      <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
+                      <th pResizableColumn pSortableColumn="folio_client">folio&nbsp;<p-sortIcon field="folio_client" /></th>
                       <th pResizableColumn pSortableColumn="nombre">{{'client' | translate}} &nbsp;<p-sortIcon field="nombre" /></th>
                       <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
                       <th pResizableColumn pSortableColumn="rfc_generico">rfc generico&nbsp;<p-sortIcon field="rfc_generico" /></th>
@@ -194,7 +194,7 @@
                           <i class="fa-solid fa-info"></i>
                         </a>
                       </td>
-                      <td>{{clientMx.folio}}</td>
+                      <td>{{clientMx.folio_client}}</td>
                       <td class="name">{{clientMx.nombre}}</td>
                       <td class="name">{{clientMx.nombre_comercial}}</td>
                       <td>{{clientMx.rfc_generico}}</td>
@@ -241,7 +241,7 @@
                 <p-table #extListProvs [value]="list_clientes_ext" showGridlines [resizableColumns]="true"
                   [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
                   [rowsPerPageOptions]="[10,20,30,50,100]"
-                  [globalFilterFields]="['token_cat_clientes','folio','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','autorizado','auth_fecha']">
+                  [globalFilterFields]="['token_cat_clientes','folio_client','nombre','nombre_comercial','pais','rfc_generico','rfc_client','tax_id_client','cuenta_contable','autorizado','auth_fecha']">
                   <ng-template #caption>
                     <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
                       <a class="btn btn_extend" [ngClass]="indicador_clientes_ext == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verEXTClientes('hoy');">
@@ -278,7 +278,7 @@
                   <ng-template #header>
                     <tr>
                       <th class="ultimo"></th>
-                      <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
+                      <th pResizableColumn pSortableColumn="folio_client">folio&nbsp;<p-sortIcon field="folio_client" /></th>
                       <th pResizableColumn pSortableColumn="nombre">{{'client' | translate}} &nbsp;<p-sortIcon field="nombre" /></th>
                       <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="nombre_comercial" /></th>
                       <th pResizableColumn pSortableColumn="pais">pais&nbsp;<p-sortIcon field="pais" /></th>
@@ -297,7 +297,7 @@
                           <i class="fa-solid fa-info"></i>
                         </a>
                       </td>
-                      <td>{{clientExt.folio}}</td>
+                      <td>{{clientExt.folio_client}}</td>
                       <td class="name">{{clientExt.nombre}}</td>
                       <td class="name">{{clientExt.nombre_comercial}}</td>
                       <td>{{clientExt.pais}}</td>

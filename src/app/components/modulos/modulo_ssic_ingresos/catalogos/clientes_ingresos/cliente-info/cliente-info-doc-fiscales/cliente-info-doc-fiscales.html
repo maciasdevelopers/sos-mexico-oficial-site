@@ -10,7 +10,7 @@
   <div id="decidedocs_fiscales" class="col-12" [ngClass]="!clientInfo.tiene_docs_fiscales_edit ? 'noneView' : ''" style="padding: 0;">
     <p-card class="card_panel_main max-w-sm w-full" header="Documento registrados" styleClass="mt-2 mb-3 shadow-1">
       <p-table #dt [value]="clientInfo.docs_adjuntos" dataKey="id" [paginator]="true" [rows]="10"
-        [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
+        [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['tipo_documento','name_documento']">
         <ng-template pTemplate="header">
           <tr>
             <th>No.</th>
@@ -22,8 +22,11 @@
           <tr>
             <td>{{i+1}}</td>
             <td>{{docs.tipo_documento+" ("+docs.name_documento+")"}}</td>
-            <td class="ultimo"><a class="btn btn_extend text-bg-primary rounded-4" href="{{docs.url}}"
-                target="_blank"><i class="fa-solid fa-globe"></i></a></td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-primary rounded-4" href="{{docs.url}}" target="_blank">
+                <i class="fa-solid fa-globe"></i>
+              </a>
+            </td>
           </tr>
         </ng-template>
         <ng-template pTemplate="emptymessage">

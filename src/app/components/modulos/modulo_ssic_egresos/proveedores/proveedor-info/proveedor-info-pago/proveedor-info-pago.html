@@ -1,0 +1,137 @@
+<div class="col-12" style="padding:0!important;">
+  <div class="col-12 row" style="padding: 0!important;">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
+      <h6 class="title">¿Cuenta con forma de pago?</h6>
+    </div>
+    <div
+      class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+      <input class="form-check-input" type="checkbox" [checked]="provInfo.forma_pago_tiene == true"
+        (click)="tieneFormaPagoProv($event.target,provInfo);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+    </div>
+  </div>
+  <div id="decideformapagoDetail" class="col-12" [ngClass]="provInfo.forma_pago_tiene_edit == false ? 'noneView' : ''" style="padding: 0;">
+    <div class="input-group col-12">
+      <label class="activeInput">Forma de pago</label>
+      <datalist id="fpago_listReem">
+        @for (fpago of listaFormasPagoIn; track $index) {
+          <option [value]="fpago.forma">{{"clave "+fpago.clave}}</option>
+        }
+      </datalist>
+      <input list="fpago_listReem" name="browser" type="text" [value]="provInfo.forma_pago_tiene == true ? provInfo.forma_pago_concepto : ''" (change)="changeFormaPagoAltaProv($event.target,provInfo);">
+    </div>
+
+    @if (provInfo.forma_pago_token == 'RkxGMTRidG44ZWJJYVh0dUlDK1o4Zz09OjoxMjM0NTY3ODEyMzQ1Njc4') {
+      <table class="centered white">
+        <thead>
+          <tr>
+            <th colspan="4">Estado de cuenta reciente</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="mb-3" style="margin: 0!important;">
+                <input class="form-control" type="file" id="file_estado_cuenta" (change)="cargaDocsEstadoCuenta($event);" placeholder="ESTADO DE CUENTA" style="padding: 0;line-height: 30px;width: 100%!important;">
+              </div>
+            </td>
+            <td class="ultimo">
+              <a class="btn btn_extend text-bg-primary" data-bs-toggle="modal" (click)="clickEscannerEstadoCuenta();"
+                data-bs-target="#scannerEstadoCuentaProv"><i class="fa-solid fa-qrcode"></i></a>
+            </td>
+            <td class="ultimo">
+              @if (htmlEstadoCuenta != '') {
+              <a class="btn btn_extend text-bg-primary" data-bs-toggle="modal" data-bs-target="#windowEstadoCuenta">
+                <i class="fa-regular fa-hand-pointer"></i>
+              </a>
+              } @else {
+                <a class="btn btn_extend text-bg-primary rounded-4 disabled" disabled aria-disabled="true">
+                  <i class="fa-regular fa-hand-pointer"></i>
+                </a>
+              }
+            </td>
+            <td class="ultimo">
+              @if (htmlEstadoCuenta != '') {
+              <a class="btn btn_extend text-bg-danger rounded-3" (click)="deleteDocEstadoCuenta();">
+                <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+              </a>
+              } @else {
+                <a class="btn btn_extend text-bg-danger rounded-3 disabled" disabled aria-disabled="true">
+                  <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                </a>
+              }
+            </td>
+          </tr>
+        </tbody>
+      </table>
+  
+      <table class="centered white">
+        <thead>
+          <tr id="trDocEstadoCuenta">
+            <th colspan="2">referencia de pago</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Por clabe interbancaria</td>
+            <td class="ultimo">
+              <div class="form-check radio_check" style="display: flex;justify-content: center;">
+                <input class="form-check-input" id="txtClabeInt" name="clabeInt" type="radio"
+                  (click)="decideTipoReferenciaPago($event.target,'clabeInterbancaria',provInfo);">
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Por convenio</td>
+            <td class="ultimo">
+              <div class="form-check radio_check" style="display: flex;justify-content: center;">
+                <input class="form-check-input" id="txtConvenio" name="convenio" type="radio"
+                  (click)="decideTipoReferenciaPago($event.target,'convenio',provInfo);">
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Por linea de captura</td>
+            <td class="ultimo">
+              <div class="form-check radio_check" style="display: flex;justify-content: center;">
+                <input class="form-check-input" id="txtLineaCap" name="lineaCap" type="radio"
+                  (click)="decideTipoReferenciaPago($event.target,'lineaCaptura',provInfo);">
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    }
+
+    @if (provInfo.forma_pago_tipo_referencia == 'ci') {
+      <div class="col-12">
+        <div class="input-group col-12" style="display: flex;justify-content: start;align-items: center;">
+          <label class="activeInput" style="margin-right:5px;"><span class="obligatorio">Clabe interbancaria</span></label>
+          <input class="validate" type="text" (keyup)="keyupClabeIntBanc_banco($event.target)" (keypress)="keypressClabeIntBanc($event);" maxlength="3" style="border-radius: 8px!important;width: 60px;">
+          <label class="activeInput" style="font-size: 20px;font-weight: bold;width: 20px;color: #353535;text-align: center;">-</label>
+          <input class="validate" type="text" (keyup)="keyupClabeIntBanc_plaza($event.target)" (keypress)="keypressClabeIntBanc($event);" maxlength="3" style="border-radius: 8px!important;width: 60px;">
+          <label class="activeInput" style="font-size: 20px;font-weight: bold;width: 20px;color: #353535;text-align: center;">-</label>
+          <input class="validate" name="txtClabeIntBanc" type="text" style="border-radius: 8px!important;width: 150px;" (keyup)="keyupClabeIntBanc_cuenta($event.target)" (keypress)="keypressClabeIntBanc($event);" maxlength="11">
+          <label class="activeInput" style="font-size: 20px;font-weight: bold;width: 20px;color: #353535;text-align: center;">-</label>
+          <input class="validate" name="txtClabeIntBanc" type="text" style="border-radius: 8px!important;width: 60px;" (keyup)="keyupClabeIntBanc_control($event.target)" (keypress)="keypressClabeIntBanc($event);" maxlength="1">
+        </div>
+        <h6 class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="margin: 0;height: 30px;line-height: 30px;">{{clabeInterbancariaPago}}</h6>
+      </div>
+    }
+  </div>
+  @if ((provInfo.forma_pago_tiene_edit != provInfo.forma_pago_tiene) || (provInfo.forma_pago_tiene_edit == true && provInfo.forma_pago_tiene == true)) {
+    <div class="col-12 row" style="margin-bottom: 5px!important;">
+      <div class="input-group col-12 col-sm-12 col-md-8 col-lg-8 col-xl-9 col-xxl-9"></div>
+      <div class="input-group col-12 col-sm-12 col-md-4 col-lg-4 col-xl-3 col-xxl-3" style="display: flex;margin-top: 5px;justify-content: end;">
+        <a class="btn btn_extend text-bg-success rounded-3"
+          [ngClass]="!validaFormaPago(provInfo.token_proveedor) ? 'disabled' : ''"
+          [attr.disabled]="!validaFormaPago(provInfo.token_proveedor) ? true : null"
+          [attr.aria-disabled]="!validaFormaPago(provInfo.token_proveedor) ? true : null"
+          (click)="validaFormaPago(provInfo.token_proveedor) && saveFormaPagoProv(provInfo);">
+          <i class="fa-solid" [ngClass]="provInfo.forma_pago_tiene == true ? 'fa-floppy-disk' : 'fa-plus'"></i>&nbsp;{{provInfo.forma_pago_tiene == true ? ['sav_cam' | translate] : ['btn_add' | translate]}}
+        </a>
+      </div>
+    </div>
+  }
+</div>

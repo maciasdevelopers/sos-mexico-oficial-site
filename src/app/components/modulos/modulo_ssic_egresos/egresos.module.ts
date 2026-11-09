@@ -163,7 +163,14 @@ import { ReclasificacionMain } from './reclasificacion_compras/reclasificacion-m
 import { ReclasificacionDesglose } from './reclasificacion_compras/reclasificacion-desglose/reclasificacion-desglose';
 import { BuySoliDescDetalle } from './compras/compra_segumiento/compras_solicitudes_descuento/buy-soli-desc-detalle/buy-soli-desc-detalle';
 import { PolizasTemplatesModule } from '../modulo_polizas_templates/polizasTemplates.module';
-import { ProveedorInfo } from './proveedores/proveedor-info/proveedor-info';
+import { ProveedorInfo } from './proveedores/proveedor-info/proveedor-info-main/proveedor-info-main';
+import { ProveedorInfoPago } from './proveedores/proveedor-info/proveedor-info-pago/proveedor-info-pago';
+import { ProveedorInfoContactos } from './proveedores/proveedor-info/proveedor-info-contactos/proveedor-info-contactos';
+import { ProveedorInfoCreditos } from './proveedores/proveedor-info/proveedor-info-creditos/proveedor-info-creditos';
+import { ProveedorInfoDocFiscales } from './proveedores/proveedor-info/proveedor-info-doc-fiscales/proveedor-info-doc-fiscales';
+import { ProveedorInfoPagosEnExceso } from './proveedores/proveedor-info/proveedor-info-pexceso/proveedor-info-pexceso';
+import { ProveedorInfoAnticipos } from './proveedores/proveedor-info/proveedor-info-anticipos/proveedor-info-anticipos';
+import { ProveedorInfoLocation } from './proveedores/proveedor-info/proveedor-info-location/proveedor-info-location';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -242,6 +249,13 @@ export function HttpLoaderFactory(http: HttpClient) {
     ReclasificacionDesglose,
     BuySoliDescDetalle,
     ProveedorInfo,
+    ProveedorInfoPago,
+    ProveedorInfoContactos,
+    ProveedorInfoCreditos,
+    ProveedorInfoDocFiscales,
+    ProveedorInfoPagosEnExceso,
+    ProveedorInfoAnticipos,
+    ProveedorInfoLocation,
   ],
   imports: [
     //BrowserModule,
