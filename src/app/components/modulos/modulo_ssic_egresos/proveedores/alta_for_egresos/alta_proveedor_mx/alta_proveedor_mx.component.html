@@ -929,7 +929,7 @@
                 <li class="list-group-item">Municipio: {{provModelo.dipomex_cod_postal_municipio}}</li>
                 <li class="list-group-item">C&oacute;digo postal: {{provModelo.dipomex_cod_postal_cp}}</li>
                 @if (provModelo.dipomex_cod_postal_colonias.length == 0) {
-                  <li class="list-group-item">Colonias: ---</li>
+                  <li class="list-group-item">Colonias: --- </li>
                 } @else {
                   <li class="list-group-item itemFor">Colonias: 
                     @for (col of provModelo.dipomex_cod_postal_colonias; track $index) {

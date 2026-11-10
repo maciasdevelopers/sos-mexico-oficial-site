@@ -465,7 +465,7 @@ export class PagoNominaEfectivoComponent implements OnInit, OnChanges, OnDestroy
     console.log(this.pay_order_fecha_contabilizacion);
   }
 
-  keyupMonedaPagoSave(opcion: any) {
+  changeMonedaPagoSave(opcion: any) {
     console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("selectedMonedaCode");
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);

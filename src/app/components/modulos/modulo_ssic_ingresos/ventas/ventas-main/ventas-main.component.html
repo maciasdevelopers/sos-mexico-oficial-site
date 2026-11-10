@@ -11,7 +11,7 @@
             <div class="col-12 field_header">
               <h6 class="title">Ventas registradas</h6>
             </div>
-            <app_interno_ingresos_orden_de_venta_lista_general></app_interno_ingresos_orden_de_venta_lista_general>
+            <ingresos_ventas_lista_general></ingresos_ventas_lista_general>
           </div>
           <div class="col-12" *ngIf="seccion_ventas == 'app_interno_egresos_ventas_productos_entrega'">
             <div class="col-12 field_header">
@@ -31,11 +31,17 @@
             </div>
             <!--<app_compras_registro_productos></app_compras_registro_productos>-->
           </div>
-          <div class="col-12" *ngIf="seccion_ventas == 'ventas_registro_directo'">
+          <div class="col-12" *ngIf="seccion_ventas == 'ventas_registro_directo_publico_general'">
             <div class="col-12 field_header">
-              <h6 class="title">Registro directo de ventas</h6>
+              <h6 class="title">Registro directo de ventas (P&uacute;blico general)</h6>
             </div>
-            <app_interno_ingresos_orden_de_venta_registro></app_interno_ingresos_orden_de_venta_registro>
+            <ingresos_ventas_registro_orden_publico_general></ingresos_ventas_registro_orden_publico_general>
+          </div>
+          <div class="col-12" *ngIf="seccion_ventas == 'ventas_registro_directo_clientes_selected'">
+            <div class="col-12 field_header">
+              <h6 class="title">Registro directo de ventas (Clientes seleccionados)</h6>
+            </div>
+            <ingresos_ventas_registro_orden_cliente_selected></ingresos_ventas_registro_orden_cliente_selected>
           </div>
           <div class="col-12" *ngIf="seccion_ventas == 'ventas_registro_mostrador'">
             <div class="col-12 field_header">

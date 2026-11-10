@@ -305,7 +305,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
       {
         key: '1', label: 'ssic_menu_ing', data: 'folder_monitoreo', disabled:!acceso_ingresos,styleClass: acceso_ingresos ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
-          { key: '1-0', label: 'menu_sales', link: './plataformas/ssic/ingresos/registro_de_ventas' },
+          { key: '1-0', label: 'menu_sales', link: './plataformas/ssic/ingresos/ventas' },
           {
             key: '1-1', label: 'menu_catalogs',
             children: [

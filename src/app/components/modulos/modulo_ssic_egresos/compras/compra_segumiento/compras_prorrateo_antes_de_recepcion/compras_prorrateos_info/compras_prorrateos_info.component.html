@@ -26,7 +26,7 @@
       <label for="prorrateables" class="activeInput">{{'mon_name' | translate}}</label>
       <p-select [options]="catalogo_monedas_api" [(ngModel)]="prorrateo_moneda_opcion" name="prorrateo_moneda_opcion" id="selectedMonedaCode" optionLabel="_filtro_busqueda" [filter]="true"
         filterBy="_filtro_busqueda" [showClear]="true" [placeholder]="'opt_select' | translate"
-        class="w-full md:w-56" (onChange)="keyupMonedaPagoSave($event.value);">
+        class="w-full md:w-56" (onChange)="changeMonedaPagoSave($event.value);">
         <ng-template #selectedItem let-selectedOption>
           <div class="flex items-center gap-2">
             <div>{{selectedOption.code+" "+selectedOption.langEN}}</div>

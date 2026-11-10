@@ -13,7 +13,7 @@ import numeral from 'numeral';
 import Swal from 'sweetalert2';
 
 @Component({
-  selector: 'app_interno_ingresos_orden_de_venta_registro',
+  selector: 'ingresos_ventas_registro',
   templateUrl: './venta_orden_alta.component.html',
   standalone:false,
   styleUrls: [

@@ -50,7 +50,7 @@
           [showClear]="true"
           [placeholder]="'opt_select' | translate"
           class="w-full md:w-56" 
-          (onChange)="credComienzaPagoClient($event.value,clientInfo);"
+          (onChange)="credComienzaCobroClient($event.value,clientInfo);"
         ></p-select>
       </div>
       <div class="col-12 row" style="display: flex;justify-content: end;">
@@ -59,19 +59,16 @@
             <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!creditosValidate(clientInfo) ? 'disabled' : ''"
               [attr.disabled]="!creditosValidate(clientInfo) ? true : null"
               [attr.aria-disabled]="!creditosValidate(clientInfo) ? true : null"
-              (click)="creditosValidate(clientInfo) && seccionCreditosCliente(clientInfo);">
+              (click)="creditosValidate(clientInfo) && actualizaCreditosCliente(clientInfo);">
               <i class="fa-solid fa-floppy-disk"></i>&nbsp;
               {{'sav_cam' | translate}}
             </a>
-            <a class="btn btn_extend text-bg-success rounded-3" (click)="elimninaCreditosCliente(clientInfo.token_cliente,clientInfo.creditos_token_creditos);">
+            <a class="btn btn_extend text-bg-success rounded-3" (click)="eliminaCreditosCliente(clientInfo.token_cliente,clientInfo.creditos_token_creditos);">
               <i class="fa-solid fa-solid fa-eraser"></i>&nbsp;eliminar cr&eacute;dito
             </a>
           </div>
         </div>
         
-      </div>
-  
-      <div class="col-12 row" style="display: flex;justify-content: end;" *ngIf="clientInfo.creditos_token_creditos != ''">
       </div>
     </div>
   </div>

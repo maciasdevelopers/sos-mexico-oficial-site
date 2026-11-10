@@ -79,7 +79,7 @@ export class DashboardHomePanelComponent implements OnInit, OnDestroy {
     const shortcuts_pool = [
       { link: './plataformas/ssic/egresos/ordenes_de_compra', letrero: 'Compras', icon: 'fas fa-shopping-cart', modulo: 'ssic' },
       { link: './plataformas/ssic/finanzas/ordenes_de_pago', letrero: 'Ordenes de pago', icon: 'fas fa-money-bill-wave', modulo: 'ssic' },
-      { link: './plataformas/ssic/ingresos/registro_de_ventas', letrero: 'Ventas', icon: 'fas fa-cash-register', modulo: 'ssic' },
+      { link: './plataformas/ssic/ingresos/ventas', letrero: 'Ventas', icon: 'fas fa-cash-register', modulo: 'ssic' },
       { link: './plataformas/ssic/inventarios/ordenes_de_recepcion', letrero: 'Inventarios', icon: 'fas fa-boxes', modulo: 'ssic' },
       { link: './plataformas/gestion_de_proyectos/catalogo_proyectos', letrero: 'Proyectos', icon: 'fas fa-project-diagram', modulo: 'gestion_proyectos' },
       { link: './plataformas/logistica/dashboard_principal', letrero: 'Logística', icon: 'fas fa-truck', modulo: 'logistica' }

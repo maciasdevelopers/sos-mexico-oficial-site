@@ -106,7 +106,7 @@ export class ClienteInfoCreditos implements OnInit{
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  credComienzaPagoClient(valor: any,clientInfo:any){
+  credComienzaCobroClient(valor: any,clientInfo:any){
     var creditoComiCompDeDiasDeCredClient = document.getElementById("creditoComiCompDeDiasDeCredClient");
     const c_cobro = this.cred_comienza_cobro.find((row: any) => row.valor === valor);
     const valida_c_cob = valor != "" && typeof c_cobro !== 'undefined' && this.validator.filtroAlfaNumerico(c_cobro?.clave);
@@ -133,7 +133,7 @@ export class ClienteInfoCreditos implements OnInit{
     }
   }
 
-  seccionCreditosCliente(clientInfo:any){
+  actualizaCreditosCliente(clientInfo:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -231,7 +231,7 @@ export class ClienteInfoCreditos implements OnInit{
     })
   }
 
-  elimninaCreditosCliente(token_cliente:string,creditos_token_creditos:any){
+  eliminaCreditosCliente(token_cliente:string,creditos_token_creditos:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),

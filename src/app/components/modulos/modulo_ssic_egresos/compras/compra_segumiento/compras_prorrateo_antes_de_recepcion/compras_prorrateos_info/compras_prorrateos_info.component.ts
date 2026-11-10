@@ -189,7 +189,7 @@ export class ComprasProrrateosInfoComponent implements OnInit, OnDestroy {
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupMonedaPagoSave(opcion: any) {
+  changeMonedaPagoSave(opcion: any) {
     const selectedMonedaCode = document.getElementById("selectedMonedaCode");
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
     this.prorrateo_moneda_code = typeof mnd !== 'undefined' ? mnd.code : '';

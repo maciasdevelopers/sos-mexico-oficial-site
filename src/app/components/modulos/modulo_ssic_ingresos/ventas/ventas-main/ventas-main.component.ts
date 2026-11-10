@@ -36,9 +36,9 @@ import { TranslateService } from '@ngx-translate/core';
     '../../../../../styles/paginador.css',
     '../../../../../styles/landing.css',
     '../../../../../styles/colores.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/switches.css',
     '../../../../../styles/navegador.css',
-    '../../../../../styles/field_header.css',
     './ventas-main.component.css'],
 })
 export class VentasMainComponent implements OnInit {
@@ -71,7 +71,7 @@ export class VentasMainComponent implements OnInit {
             {
               label: 'Seguimiento de ventas',
               items: [
-                {label: 'Ventas registradas',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('app_interno_egresos_ventas_lista')},
+                {label: 'Registro general de ventas realizadas',icon: 'pi pi-list',command: (event:any) => this.onMenuItemClick('app_interno_egresos_ventas_lista')},
                 {label: 'Entrega de productos al cliente', icon: 'pi pi-box',command: (event:any) => this.onMenuItemClick('app_interno_egresos_ventas_productos_entrega')},
                 {label: 'Devengación de servicios al cliente', icon: 'pi pi-box',command: (event:any) => this.onMenuItemClick('app_interno_egresos_ventas_servicios_devengacion')},
                 {label: 'Devoluciones sobre ventas', icon: 'pi pi-reply',command: (event:any) => this.onMenuItemClick('app_interno_egresos_ventas_devoluciones')},
@@ -80,7 +80,8 @@ export class VentasMainComponent implements OnInit {
             {
               label: 'Nuevo registro',
               items: [
-                { label: 'Venta directa', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('ventas_registro_directo')},
+                { label: 'Venta directa a público general', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('ventas_registro_directo_publico_general')},
+                { label: 'Venta directa a clientes seleccionados', icon: 'pi pi-plus',command: (event:any) => this.onMenuItemClick('ventas_registro_directo_clientes_selected')},
                 { label: 'Nueva nota de mostrador', icon: 'pi pi-file',command: (event:any) => this.onMenuItemClick('ventas_registro_mostrador')},
               ]
             },

@@ -155,6 +155,7 @@ export class ProveedoresService {
 
   verDetalleProveedor(token_proveedor:any):Observable<any>{
     let data = {"token_proveedor":token_proveedor};
+    console.log(data);
     return this.httpClient.post(this.url+'egresos_catalogos_detalle_proveedores',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
@@ -331,7 +332,6 @@ export class ProveedoresService {
   actualizaCreditosProv(
     token_cat_proveedores:any,
     token_creditos:any,
-    acepta:any,
     data_moneda_code:any,
     data_moneda_decimales:any,
     data_limite_credito:any,
@@ -341,7 +341,7 @@ export class ProveedoresService {
     let data = {
       "token_cat_proveedores":token_cat_proveedores,
       "token_creditos":token_creditos,
-      "aceptcredito":acepta,
+      //"aceptcredito":acepta,
       "data_moneda_code":data_moneda_code,
       "data_moneda_decimales":data_moneda_decimales,
       "txtlimiteCredito":data_limite_credito,

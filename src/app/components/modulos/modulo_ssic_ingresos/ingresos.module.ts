@@ -93,6 +93,8 @@ import { ClienteInfoDocFiscales } from './catalogos/clientes_ingresos/cliente-in
 import { ClienteInfoCreditos } from './catalogos/clientes_ingresos/cliente-info/cliente-info-creditos/cliente-info-creditos';
 import { ClienteInfoCobro } from './catalogos/clientes_ingresos/cliente-info/cliente-info-cobro/cliente-info-cobro';
 import { ClienteInfoLocation } from './catalogos/clientes_ingresos/cliente-info/cliente-info-location/cliente-info-location';
+import { VentaOrdenRegPg } from './ventas/nuevo_registro_venta/venta-orden-reg-pg/venta-orden-reg-pg';
+import { VentaOrdenRegCls } from './ventas/nuevo_registro_venta/venta-orden-reg-cls/venta-orden-reg-cls';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -134,6 +136,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     ClienteInfoCreditos,
     ClienteInfoCobro,
     ClienteInfoLocation,
+    VentaOrdenRegPg,
+    VentaOrdenRegCls,
   ],
   imports: [
     //BrowserModule,

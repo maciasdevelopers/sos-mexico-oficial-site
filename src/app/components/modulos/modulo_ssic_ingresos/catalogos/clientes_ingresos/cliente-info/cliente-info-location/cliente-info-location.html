@@ -60,7 +60,7 @@
                 <li class="list-group-item">Municipio: {{dipomex_cod_postal_municipio}}</li>
                 <li class="list-group-item">C&oacute;digo postal: {{dipomex_cod_postal_cp}}</li>
                 @if (dipomex_cod_postal_colonias.length == 0) {
-                  <li class="list-group-item">Colonias: ---</li>
+                  <li class="list-group-item">Colonias: --- </li>
                 } @else {
                   <li class="list-group-item itemFor">Colonias:
                     @for (col of dipomex_cod_postal_colonias; track $index) {
@@ -136,9 +136,6 @@
             <label for="selPaisExtPF_reg" class="active activeSelect" id="lblselPaisExtPF_reg">{{'dir_complete' | translate}}<span class="obligatorio">* Obligatorio</span></label>
             <textarea id="txtCodPostalUbicacionExt" class="materialize-textarea validate" name="txtCodPostalSucExt" minlength="5"></textarea>
           </div>
-          
-          <p-dialog header="Email de contacto (Extranjero)" class="responsive" [(visible)]="dir.verDireccion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
-          </p-dialog>
         }
       </p-card>
       @if ($index < (clientInfo.ubicaciones.length - 1)) {

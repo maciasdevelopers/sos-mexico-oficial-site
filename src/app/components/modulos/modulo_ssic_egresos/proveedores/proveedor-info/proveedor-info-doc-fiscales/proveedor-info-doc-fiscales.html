@@ -4,7 +4,7 @@
   </div>
   <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
     <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
-    <input class="form-check-input" type="checkbox" [checked]="provInfo.tieneCreditoAsignado_edit" (click)="decide_docs_fiscales($event.target,provInfo);">
+    <input class="form-check-input" type="checkbox" [checked]="provInfo.tiene_docs_fiscales" (click)="decide_docs_fiscales($event.target,provInfo);">
     <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
   </div>
 
