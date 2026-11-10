@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { NgModule,LOCALE_ID } from '@angular/core';
 //import { BrowserModule } from '@angular/platform-browser';
 import { routing, appRoutingProviders } from './ingresos.routing';
@@ -184,6 +184,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     InputIconModule,
     DatePickerModule,
     CardModule,
+    NgOptimizedImage,
     TranslateModule.forRoot({
         loader: {
             provide: TranslateLoader,

@@ -38,9 +38,10 @@
   <p-table [value]="articulosParaVentaLista" [paginator]="true" [rows]="10" [globalFilterFields]="['cancel_soli_cancel_realizada','cancel_soli_cancel_realizada','cancel_soli_folio']" [showCurrentPageReport]="true">
     <ng-template pTemplate="header">
       <tr>
-        <th></th>
+        <th class="ultimo"></th>
         <th>Producto/Servicio</th>
-        <th style="width: 100px;">Series/Lotes</th>
+        <th class="ultimo">Series</th>
+        <th class="ultimo">Lotes</th>
         <th style="width: 120px;">Precio con Imp.</th>
         <th style="width: 120px;">Precio sin Imp.</th>
         <th style="width: 100px;">Cantidad</th>
@@ -52,18 +53,24 @@
     </ng-template>
     <ng-template pTemplate="body" let-listaPVentas>
       <tr>
-        <td class="noneView">{{listaPVentas.token_articulo}}</td>
-        <td>
-          <div class="d-flex align-items-center">
-            <img [src]="listaPVentas.imagen" alt="Producto" style="width: 40px; height: 40px; object-fit: cover;" class="me-2 rounded">
-            <span>{{listaPVentas.clasificacion}} {{listaPVentas.sat}} {{listaPVentas.clave}} {{listaPVentas.concepto}}</span>
+        <!--<td class="noneView">{{listaPVentas.token_articulo}}</td>-->
+        <td class="img_dat">
+          <div class="col-12">
+            <img class="circle optimizedImage" fill ngSrc="{{listaPVentas.imagen}}" alt="">
           </div>
         </td>
+        <td class="name">{{listaPVentas.clasificacion+" "+listaPVentas.sat+" "+listaPVentas.clave+" "+listaPVentas.concepto}}</td>
         <td>
-          <button *ngIf="listaPVentas.arraySerieLoteImport.length == 0" pButton pRipple type="button" icon="pi pi-tags" class="p-button-rounded p-button-secondary p-button-sm" disabled></button>
-          <button *ngIf="listaPVentas.arraySerieLoteImport.length != 0" pButton pRipple type="button" icon="pi pi-tags" class="p-button-rounded p-button-primary p-button-sm" (click)="mostrarModalSeriesLotes(listaPVentas)">
-            <span class="badge bg-danger ms-1">{{listaPVentas.arraySerieLoteImport.existKardex}}</span>
-          </button>
+          @if (listaPVentas.arraySerieLoteImport.length == 0) {
+            <!--<button pButton pRipple type="button" icon="pi pi-tags" class="p-button-rounded p-button-secondary p-button-sm" disabled></button>-->
+            <a pButton type="button" icon="pi pi-tags" class="btn p-button-rounded bg-green-300" (click)="mostrarModalSeriesLotes(listaPVentas)">
+              <span class="badge bg-danger ms-1">{{listaPVentas.arraySerieLoteImport.existKardex}}</span>
+            </a>
+          } @else {
+            <a pButton pRipple type="button" icon="pi pi-tags" class="p-button-rounded p-button-primary p-button-sm" (click)="mostrarModalSeriesLotes(listaPVentas)">
+              <span class="badge bg-danger ms-1">{{listaPVentas.arraySerieLoteImport.existKardex}}</span>
+            </a>
+          }
         </td>
         <td>${{listaPVentas.precioBaseConImp}}</td>
         <td>${{listaPVentas.precioBase}}</td>

@@ -378,14 +378,14 @@
                                                 <tr>
                                                   <td>
                                                     @if (lgProd.prov_relacionado_rfc == dataCFDI_emisor_Rfc) {
-                                                    <div class="form-check radio_check">
-                                                      <input class="form-check-input" type="radio" name="artCatSelect" [checked]="lgProd.token_articulo == conceptList.articulo_guardar_tkn ? true : null"
-                                                        (click)="seleccionaArticuloGralCompra(conceptList,lgProd.token_articulo,lgProd.identificador);">
-                                                    </div>
+                                                      <div class="form-check radio_check">
+                                                        <input class="form-check-input" type="radio" name="artCatSelect" [checked]="lgProd.token_articulo == conceptList.articulo_guardar_tkn ? true : null"
+                                                          (click)="seleccionaArticuloGralCompra(conceptList,lgProd.token_articulo,lgProd.identificador);">
+                                                      </div>
                                                     } @else {
-                                                    <a class="btn bg-blue-600" [pRowToggler]="lgProd">
-                                                      <i class="fa-solid" [ngClass]="expanded ? 'fa-angle-up' : 'fa-angle-down'"></i>
-                                                    </a>
+                                                      <a class="btn bg-blue-600" [pRowToggler]="lgProd">
+                                                        <i class="fa-solid" [ngClass]="expanded ? 'fa-angle-up' : 'fa-angle-down'"></i>
+                                                      </a>
                                                     }
                                                   </td>
                                                   <td class="img_dat">
