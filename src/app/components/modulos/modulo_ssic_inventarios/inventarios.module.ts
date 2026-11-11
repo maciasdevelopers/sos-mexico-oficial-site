@@ -69,9 +69,6 @@ import { ListaActivoDiferidoInventariosComponent } from "./inventarios_catalogos
 //Establecimientos
 import { EstablecimientosInventariosComponent } from './inventarios_catalogos/establecimientos/listaestablecimiento.component';
 
-//lista de precios
-import { ListaPreciosComponent } from './inventarios_catalogos/lista-precios/lista-precios.component';
-
 import { ListaGastoEgresosComponent } from './inventarios_catalogos/gastos/lista/listagastoegresos.component';
 import { AltaGastoEgresosComponent } from './inventarios_catalogos/gastos/alta/altagastoegresos.component';
 
@@ -179,8 +176,6 @@ export function HttpLoaderFactory(http: HttpClient) {
 
     //Establecimientos
     EstablecimientosInventariosComponent,
-    //lista de precios
-    ListaPreciosComponent,
     UnidadesMedidaComponent,
     ListaGastoEgresosComponent,
     AltaGastoEgresosComponent,

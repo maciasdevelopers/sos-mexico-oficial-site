@@ -63,11 +63,11 @@
         <td>
           @if (listaPVentas.arraySerieLoteImport.length == 0) {
             <!--<button pButton pRipple type="button" icon="pi pi-tags" class="p-button-rounded p-button-secondary p-button-sm" disabled></button>-->
-            <a pButton type="button" icon="pi pi-tags" class="btn p-button-rounded bg-green-300" (click)="mostrarModalSeriesLotes(listaPVentas)">
+            <a pButton type="button" icon="pi pi-tags" class="btn p-button-rounded bg-green-300 disabled" disabled>
               <span class="badge bg-danger ms-1">{{listaPVentas.arraySerieLoteImport.existKardex}}</span>
             </a>
           } @else {
-            <a pButton pRipple type="button" icon="pi pi-tags" class="p-button-rounded p-button-primary p-button-sm" (click)="mostrarModalSeriesLotes(listaPVentas)">
+            <a pButton type="button" icon="pi pi-tags" class="btn p-button-rounded bg-green-300" (click)="mostrarModalSeriesLotes(listaPVentas)">
               <span class="badge bg-danger ms-1">{{listaPVentas.arraySerieLoteImport.existKardex}}</span>
             </a>
           }

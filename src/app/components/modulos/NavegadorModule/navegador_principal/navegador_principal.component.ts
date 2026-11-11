@@ -400,8 +400,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               { key: '3-1-8', label: 'menu_fixed_assets', link: './plataformas/ssic/inventarios/activos_fijos' },
               { key: '3-1-9', label: 'menu_deferred_assets', link: './plataformas/ssic/inventarios/activos_diferidos' },
               { key: '3-1-10', label: 'menu_establishments', link: './plataformas/ssic/inventarios/establecimientos' },
-              { key: '3-1-10', label: 'menu_price_lists', link: './plataformas/ssic/inventarios/lista_de_precios' },
-              { key: '3-1-10', label: 'menu_units_of_measure', link: './plataformas/ssic/inventarios/unidades_de_medida' },
+              { key: '3-1-11', label: 'menu_units_of_measure', link: './plataformas/ssic/inventarios/unidades_de_medida' },
             ]
           },
           {

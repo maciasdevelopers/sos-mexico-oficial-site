@@ -75,6 +75,7 @@ export class VentasMainComponent implements OnInit {
                 {label: 'Entrega de productos al cliente', icon: 'pi pi-box',command: (event:any) => this.onMenuItemClick('app_interno_egresos_ventas_productos_entrega')},
                 {label: 'Devengación de servicios al cliente', icon: 'pi pi-box',command: (event:any) => this.onMenuItemClick('app_interno_egresos_ventas_servicios_devengacion')},
                 {label: 'Devoluciones sobre ventas', icon: 'pi pi-reply',command: (event:any) => this.onMenuItemClick('app_interno_egresos_ventas_devoluciones')},
+                {label: 'Listas de precios', icon: 'pi pi-reply',command: (event:any) => this.onMenuItemClick('ventas_lista_precios')},
               ]
             },
             {

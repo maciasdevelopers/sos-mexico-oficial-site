@@ -9,7 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 
 @Component({
-  selector: 'app-lista-precios',
+  selector: 'ingresos_ventas_lista_precios',
   templateUrl: './lista-precios.component.html',
   standalone:false,
   styleUrls: [
@@ -32,7 +32,7 @@ import Swal from 'sweetalert2';
     '../../../../../styles/paginador.css',
     '../../../../../styles/landing.css',
     '../../../../../styles/navegador.css',
-    '../../inventarios.css',
+    '../../ingresos.css',
     './lista-precios.component.css'
   ]
 })
