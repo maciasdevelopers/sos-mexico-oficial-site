@@ -30,13 +30,13 @@
               <th class="ultimo"></th>
             </tr>
           </ng-template>
-          <ng-template #body let-cont>
+          <ng-template #body let-cont let-rowIndex="rowIndex">
             <tr>
-              <td><input id="contPersClientPaterno" class="validate" [value]="cont.paterno" type="text" (keyup)="keyupPersListContPaterno(cont.token_contacto,$event.target);"></td>
-              <td><input id="contPersClientMaterno" class="validate" [value]="cont.materno" type="text" (keyup)="keyupPersListContMaterno(cont.token_contacto,$event.target);"></td>
-              <td><input id="contPersClientNombres" class="validate" [value]="cont.nombre" type="text" (keyup)="keyupPersListContNombres(cont.token_contacto,$event.target);"></td>
-              <td><input id="contPersClientArea" class="validate" [value]="cont.area_contacto" type="text" (keyup)="keyupPersListContArea(cont.token_contacto,$event.target);"></td>
-              <td><input id="contPersClientArea" class="validate" [value]="cont.cargo_contacto" type="text" (keyup)="keyupPersListContCargo(cont.token_contacto,$event.target);"></td>
+              <td><input id="newPersProvPaterno" class="validate" [value]="cont.paterno" type="text" (keyup)="keyupPersListContPaterno(cont.token_contacto,$event.target);"></td>
+              <td><input id="newPersProvMaterno" class="validate" [value]="cont.materno" type="text" (keyup)="keyupPersListContMaterno(cont.token_contacto,$event.target);"></td>
+              <td><input id="newPersProvNombres" class="validate" [value]="cont.nombre" type="text" (keyup)="keyupPersListContNombres(cont.token_contacto,$event.target);"></td>
+              <td><input id="newPersProvArea" class="validate" [value]="cont.area_contacto" type="text" (keyup)="keyupPersListContArea(cont.token_contacto,$event.target);"></td>
+              <td><input id="newPersProvCargo" class="validate" [value]="cont.cargo_contacto" type="text" (keyup)="keyupPersListContCargo(cont.token_contacto,$event.target);"></td>
               <td>
                 <a class="btn btn_extend text-bg-success rounded-3"
                   [ngClass]="!validaBtnUpdateContPers(cont.token_contacto) ? 'disabled' : ''"
@@ -56,7 +56,7 @@
                     <h6 class="title">{{'email_reg' | translate}}</h6>
                   </div>
                   <div class="col-12 input-group input_group_pass">
-                    <input id="contPersClientEmail" class="validate" type="email" style="text-transform: lowercase!important;" (keyup)="contProvRegistradoNewEmail($event.target);">
+                    <input [id]="'listContactProvNewEmail'+rowIndex" class="validate" type="email" style="text-transform: lowercase!important;" (keyup)="contProvRegistradoNewEmail($event.target);">
                     @if (provContactoRegistNewEMail == '') {
                       <a class="btn btn_extend text-bg-success rounded-3 disabled" disabled aria-disabled="true">
                         <i class="fa-solid fa-plus"></i>
@@ -124,8 +124,8 @@
                   <div class="grid p-fluid row mb-3">
                     <div class="col-4 input-group">
                       <label class="activeInput">Tipo de tel&eacute;fono</label>
-                      <p-select [options]="tipos_telefonos" id="newTelContRegistradoEtiqueta" name="newTelContRegistradoEtiqueta" optionLabel="clave" [filter]="true" filterBy="clave" optionValue="valor" 
-                        appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="contRegistradoNewPhoneTipo($event.value);">
+                      <p-select [options]="tipos_telefonos" [id]="'listContactProvNewTelEtiqueta'+rowIndex" name="newTelContRegistradoEtiqueta" optionLabel="clave" [filter]="true" filterBy="clave" optionValue="valor" 
+                        appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="contRegistradoNewPhoneTipo($event.value,rowIndex);">
                         <ng-template #selectedItem let-selEtq>
                           <div class="flex items-center gap-2">
                             <div>{{selEtq.clave}}</div>
@@ -141,19 +141,19 @@
                     <div class="col-4 input-group">
                       <label class="activeInput">Tel&eacute;fono</label>
                       <ngx-material-intl-tel-input 
-                        id="txtTelefonoForContRegClient" 
+                        [id]="'listContactProvNewTelNumber'+rowIndex"
                         [fieldControl]="formInsideData.get('phone')"
                         [preferredCountries]="preferredCountries" 
                         [enablePlaceholder]="true"
                         maxLength="15" 
                         name="phone"
-                        (keyup)="contRegistradoNewPhoneProbar();contRegistradoNewPhoneNumero($event.target);"
+                        (keyup)="contRegistradoNewPhoneProbar();contRegistradoNewPhoneNumero(rowIndex);"
                       >
                       </ngx-material-intl-tel-input>
                     </div>
                     <div class="col-4 input-group">
                       <label class="activeInput">Extensi&oacute;n</label>
-                      <input class="validate" type="number" id="txtExtensionNewCont_regClient" (keyup)="contRegistradoNewPhoneExtension($event.target);">
+                      <input class="validate" type="number" [id]="'listContactProvNewTelExtension'+rowIndex" (keyup)="contRegistradoNewPhoneExtension($event.target);">
                     </div>
                     <div class="col-12" style="display: flex;justify-content: end;">
                       <a pButton type="button" label="Agregar" icon="pi pi-plus" class="btn btn_extend p-button-success" 
@@ -250,23 +250,23 @@
         <div class="grid p-fluid row">
           <div class="col-12 col-md-4 mb-2 input-group">
             <label class="activeInput">Apellido Paterno *</label>
-            <input id="contPersClientPaterno" class="validate" type="text" (keyup)="nuevoContactoProveedorApePaterno($event.target);"><!-- [(ngModel)]="cont.apellidoPaterno"-->
+            <input id="contPersProvPaterno" class="validate" type="text" (keyup)="nuevoContactoProveedorApePaterno($event.target);"><!-- [(ngModel)]="cont.apellidoPaterno"-->
           </div>
           <div class="col-12 col-md-4 mb-2 input-group">
             <label class="activeInput">Apellido Materno *</label>
-            <input id="contPersClientMaterno" class="validate" type="text" (keyup)="nuevoContactoProveedorApeMaterno($event.target);"><!-- [(ngModel)]="cont.apellidoMaterno"-->
+            <input id="contPersProvMaterno" class="validate" type="text" (keyup)="nuevoContactoProveedorApeMaterno($event.target);"><!-- [(ngModel)]="cont.apellidoMaterno"-->
           </div>
           <div class="col-12 col-md-4 mb-2 input-group">
             <label class="activeInput">Nombre(s) *</label>
-            <input id="contPersClientNombres" class="validate" type="text" (keyup)="nuevoContactoProveedorNombres($event.target);"><!-- [(ngModel)]="cont.nombres"-->
+            <input id="contPersProvNombres" class="validate" type="text" (keyup)="nuevoContactoProveedorNombres($event.target);"><!-- [(ngModel)]="cont.nombres"-->
           </div>
           <div class="col-12 col-md-6 mb-2 input-group">
             <label class="activeInput">&Aacute;rea / Departamento *</label>
-            <input id="contPersClientArea" class="validate" type="text" (keyup)="nuevoContactoProveedorArea($event.target);"><!-- [(ngModel)]="cont.area"-->
+            <input id="contPersProvArea" class="validate" type="text" (keyup)="nuevoContactoProveedorArea($event.target);"><!-- [(ngModel)]="cont.area"-->
           </div>
           <div class="col-12 col-md-6 mb-2 input-group">
             <label class="activeInput">Cargo *</label>
-            <input id="contPersClientCargo" class="validate" type="text" (keyup)="nuevoContactoProveedorCargo($event.target);"><!-- [(ngModel)]="cont.cargo"-->
+            <input id="contPersProvCargo" class="validate" type="text" (keyup)="nuevoContactoProveedorCargo($event.target);"><!-- [(ngModel)]="cont.cargo"-->
           </div>
         </div>
         
@@ -280,7 +280,7 @@
         <!-- MODAL CORREOS -->
         <p-dialog header="Email de contacto" class="responsive" [(visible)]="viewMailContModal" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
           <div class="p-inputgroup mb-3 input-group input_group_pass">
-            <input pInputText id="contPersClientNewEmail" type="email" placeholder="correo@ejemplo.com" (keyup)="nuevoContactoClienteEmail($event.target);">
+            <input pInputText id="newContactProvEmailNew" type="email" placeholder="correo@ejemplo.com" (keyup)="nuevoContactoClienteEmail($event.target);">
             <a pButton type="button" icon="pi pi-plus" class="btn waves-light blue darken-2 p-button-success" [attr.disabled]="modeloContactoProv.emailContactoReg == ''" (click)="nuevoContactoProveedorAddEmail();"></a>
           </div>
           <p-table #listEmailContList [value]="modeloContactoProv.contactoListMail" dataKey="id" [globalFilterFields]="['paterno','materno','nombre','area','cargo']">
@@ -326,7 +326,7 @@
           <div class="grid p-fluid row mb-3">
             <div class="col-4 input-group">
               <label class="activeInput">Tipo de tel&eacute;fono</label>
-              <p-select [options]="tipos_telefonos" id="etiquetaCont_regProv" name="etiquetaCont_regProv" optionLabel="clave" [filter]="true" filterBy="clave" optionValue="valor" 
+              <p-select [options]="tipos_telefonos" id="newContactProvPhoneNewEtiqueta" name="etiquetaCont_regProv" optionLabel="clave" [filter]="true" filterBy="clave" optionValue="valor" 
                 appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="nuevoContactoClienteTelefonoTipo($event.value);">
                 <ng-template #selectedItem let-selEtq>
                   <div class="flex items-center gap-2">
@@ -343,7 +343,7 @@
             <div class="col-4 input-group">
               <label class="activeInput">Tel&eacute;fono</label>
               <ngx-material-intl-tel-input 
-                id="txtTelefonoNewCont_regProv" 
+                id="newContactProvPhoneNewNumero" 
                 [fieldControl]="formInsideData.get('phone')" 
                 [preferredCountries]="preferredCountries" 
                 [enablePlaceholder]="true" 
@@ -355,7 +355,7 @@
             </div>
             <div class="col-4 input-group">
               <label class="activeInput">Extensi&oacute;n</label>
-              <input class="validate" type="number" id="txtExtensionNewCont_regClient" (keyup)="nuevoContactoProveedorTelefonoExtension($event.target);">
+              <input class="validate" type="number" id="newContactProvPhoneNewExtension" (keyup)="nuevoContactoProveedorTelefonoExtension($event.target);">
             </div>
             <div class="col-12" style="display: flex;justify-content: end;">
               <a pButton type="button" label="Agregar" icon="pi pi-plus" class="btn btn_extend p-button-success" [attr.disabled]="!validaPhoneContacto" (click)="validaPhoneContacto && addPhoneNewContacto();"></a>
