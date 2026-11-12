@@ -225,8 +225,8 @@ export class VentaOrdenRegPg implements OnInit{
     this.verPedimentosArticulo = true;
   }
 
-  mostrarModalDescuentos(producto: any){
-    this.articuloSeleccionado = producto;
+  mostrarModalDescuentos(articulo: any){
+    this.articuloSeleccionado = articulo;
     this.modalDescuentosVisible = true;
   }
 

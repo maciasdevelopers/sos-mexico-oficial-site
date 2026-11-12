@@ -46,7 +46,7 @@
         <th style="width: 120px;">Precio con Imp.</th>
         <th style="width: 120px;">Precio sin Imp.</th>
         <th style="width: 100px;">Cantidad</th>
-        <th style="width: 80px;">Desc.</th>
+        <th class="ultimo">Desc.</th>
         <th style="width: 80px;">Promo.</th>
         <th style="width: 120px;">Importe</th>
         <th style="width: 80px;">Agregar</th>
@@ -63,33 +63,33 @@
         <td class="name">{{listaPVentas.clasificacion+" "+listaPVentas.sat+" "+listaPVentas.clave+" "+listaPVentas.concepto}}</td>
         <td>
           @if (listaPVentas.series.length == 0) {
-            <a pButton type="button" class="btn p-button-rounded bg-green-300 disabled" disabled>
+            <a pButton type="button" class="btn p-button-rounded bg-blue-600 disabled" disabled>
               <i class="fa-solid fa-layer-group"></i>
             </a>
           } @else {
-            <a pButton type="button" class="btn p-button-rounded bg-green-300" (click)="mostrarModalSeries(listaPVentas)">
+            <a pButton type="button" class="btn p-button-rounded bg-blue-600" (click)="mostrarModalSeries(listaPVentas)">
               <i class="fa-solid fa-layer-group"></i>
             </a>
           }
         </td>
         <td>
           @if (listaPVentas.lotes.length == 0) {
-            <a pButton type="button" class="btn p-button-rounded bg-green-300 disabled" disabled>
+            <a pButton type="button" class="btn p-button-rounded bg-blue-600 disabled" disabled>
               <i class="fa-solid fa-boxes-stacked"></i>
             </a>
           } @else {
-            <a pButton type="button" class="btn p-button-rounded bg-green-300" (click)="mostrarModalLotes(listaPVentas)">
+            <a pButton type="button" class="btn p-button-rounded bg-blue-600" (click)="mostrarModalLotes(listaPVentas)">
               <i class="fa-solid fa-boxes-stacked"></i>
             </a>
           }
         </td>
         <td>
           @if (listaPVentas.pedimentos_aduanales.length == 0) {
-            <a pButton type="button" class="btn p-button-rounded bg-green-300 disabled" disabled>
+            <a pButton type="button" class="btn p-button-rounded bg-blue-600 disabled" disabled>
               <i class="fa-solid fa-file-signature"></i>
             </a>
           } @else {
-            <a pButton type="button" class="btn p-button-rounded bg-green-300" (click)="mostrarModalPedimentosAduanales(listaPVentas)">
+            <a pButton type="button" class="btn p-button-rounded bg-blue-600" (click)="mostrarModalPedimentosAduanales(listaPVentas)">
               <i class="fa-solid fa-file-signature"></i>
             </a>
           }
@@ -100,12 +100,22 @@
           <input pInputText type="number" [(ngModel)]="listaPVentas.dataCantidad" (keyup)="cantidadKeyup($event)" class="form-control form-control-sm"/>
         </td>
         <td>
-          <button *ngIf="listaPVentas.arrayDescuentos.length == 0" pButton pRipple type="button" icon="pi pi-tags" class="p-button-rounded p-button-secondary p-button-sm" disabled></button>
-          <button *ngIf="listaPVentas.arrayDescuentos.length != 0" pButton pRipple type="button" icon="pi pi-tags" class="p-button-rounded p-button-warning p-button-sm" (click)="mostrarModalDescuentos(listaPVentas)">
-            <span class="badge bg-danger ms-1">{{listaPVentas.arrayDescuentos.length}}</span>
-          </button>
+          @if (listaPVentas.arrayDescuentos.length == 0) {
+            <a pButton type="button" class="btn p-button-rounded bg-blue-600 disabled" disabled>
+              <i class="fa-solid fa-tags"></i>
+            </a>
+          } @else {
+            <a pButton type="button" class="btn p-button-rounded bg-blue-600 spanButton" (click)="mostrarModalDescuentos(listaPVentas)">
+<span class="spanIcon fa-stack" style="font-size: 0.65em;">
+  <i class="fa-solid fa-bag-shopping fa-stack-2x"></i>
+  <i class="fa-solid fa-percent fa-stack-1x" style="color: #2962ff; top: 3px; font-size: 0.85em;"></i>
+</span>
+              <span class="spanNotificacion bg-danger">{{listaPVentas.arrayDescuentos.length}}</span>
+            </a>
+          }
         </td>
         <td>
+
           <button *ngIf="listaPVentas.arrayPromociones.length == 0" pButton pRipple type="button" icon="pi pi-award" class="p-button-rounded p-button-secondary p-button-sm" disabled></button>
           <button *ngIf="listaPVentas.arrayPromociones.length != 0" pButton pRipple type="button" icon="pi pi-award" class="p-button-rounded p-button-warning p-button-sm" (click)="mostrarModalPromociones(listaPVentas)">
             <span class="badge bg-danger ms-1">{{listaPVentas.arrayPromociones.length}}</span>
@@ -127,14 +137,6 @@
 
 <!-- Modal para Series -->
 <p-dialog header="Series" [(visible)]="verSeriesArticulo" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
-  <!--<div class="row mb-3">
-    <div class="col-12">
-      <div class="alert alert-info">
-        <strong>Existencia:</strong> {{articuloSeleccionado?.existKardex}}
-      </div>
-    </div>
-  </div>-->
-
   @if (articuloSeleccionado) {
     <p-table [value]="articuloSeleccionado.series" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
       <ng-template pTemplate="header">
@@ -234,12 +236,12 @@
   <div class="row mb-3">
     <div class="col-12">
       <div class="alert alert-info">
-        <strong>Importe de descuento:</strong> {{descuentoSeleccionado?.importeTdescuento}}
+        <strong>Importe de descuento:</strong> {{articuloSeleccionado?.importeTdescuento}}
       </div>
     </div>
   </div>
 
-  <p-table [value]="descuentoSeleccionado?.arrayDescuentos" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
+  <p-table [value]="articuloSeleccionado?.arrayDescuentos" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
     <ng-template pTemplate="header">
       <tr>
         <th>Folio</th>
