@@ -229,6 +229,36 @@
               <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
             </div>
             <div id="decideinfocontacto" class="col-12 noneView" style="padding: 0;">
+              <p-card class="card_panel_main max-w-sm w-full" header="Registro de personal de contacto" styleClass="mt-2 mb-3 shadow-1">
+                <div class="grid p-fluid row">
+                  <div class="col-12 col-md-4 mb-2 input-group">
+                    <label class="activeInput">Apellido Paterno *</label>
+                    <input pInputText id="contPersProvPaterno" class="p-inputtext p-component" type="text" placeholder="Ej. Pérez" (keyup)="keyupPersContPaterno($event.target);">
+                  </div>
+                  <div class="col-12 col-md-4 mb-2 input-group">
+                    <label class="activeInput">Apellido Materno *</label>
+                    <input pInputText id="contPersProvMaterno" class="p-inputtext p-component" type="text" placeholder="Ej. López" (keyup)="keyupPersContMaterno($event.target);">
+                  </div>
+                  <div class="col-12 col-md-4 mb-2 input-group">
+                    <label class="activeInput">Nombre(s) *</label>
+                    <input pInputText id="contPersProvNombres" class="p-inputtext p-component" type="text" placeholder="Ej. Juan" (keyup)="keyupPersContNombres($event.target);">
+                  </div>
+                  <div class="col-12 col-md-6 mb-2 input-group">
+                    <label class="activeInput">&Aacute;rea / Departamento *</label>
+                    <input pInputText id="contPersProvArea" class="p-inputtext p-component" type="text" placeholder="Ej. Ventas / Facturación" (keyup)="keyupPersContArea($event.target);">
+                  </div>
+                  <div class="col-12 col-md-6 mb-2 input-group">
+                    <label class="activeInput">Cargo *</label>
+                    <input pInputText id="contPersProvCargo" class="p-inputtext p-component" type="text" placeholder="Ej. Gerente de Compras" (keyup)="keyupPersContCargo($event.target);">
+                  </div>
+                </div>
+
+                <div class="flex gap-2 mt-3" style="display: flex; gap: 10px; align-items: center;justify-content: end;">
+                  <a id="btnModalPersMailMain" pButton type="button" label="Gestionar Correos ({{contPersMailList.length}})" icon="pi pi-envelope" class="btn btn_extend p-button-outlined p-button-info" (click)="verModalContEmail();"></a>
+                  <a id="btnModalPersTelMain" pButton type="button" label="Gestionar Teléfonos ({{modeloContactoCL.contactoListTelefono.length}})" icon="pi pi-phone" class="btn btn_extend p-button-outlined p-button-info" (click)="verModalContTelefono();"></a>
+                  <a pButton type="button" id="addInfoContactoP" label="Agregar Contacto a la Lista" icon="pi pi-plus" class="btn btn_extend text-bg-success rounded-3 p-button-success" [attr.disabled]="!enableBtnContacto" (click)="enableBtnContacto && clickfunctionaddInfoContacto();"></a>
+                </div>
+              </p-card>
               <p-table #listContList [value]="provModelo.listaContactoPersonal" dataKey="nomina_clave" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" 
                 [globalFilterFields]="['paterno','materno','nombre','area','cargo']">
                 <ng-template #caption>
