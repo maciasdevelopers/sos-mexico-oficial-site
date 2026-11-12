@@ -25,6 +25,7 @@ import { CountryISO } from 'ngx-material-intl-tel-input';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { Popover } from 'primeng/popover';
 import { ConfirmationService, MessageService } from 'primeng/api';
+import { contactoDatosModelo } from '../../../../../../modelos/clientes/contactoDatosModelo';
 
 @Component({
   selector: 'egresos_catalogos_proveedores_alta_nacional',
@@ -102,19 +103,24 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
   phoneForm: FormGroup;
   tipos_telefonos: any = [];
   public viewMailContModal: boolean = false;
-  public txtContactoPaternoProvv_reg: string = "";
-  public txtContactoMaternoProvv_reg: string = "";
-  public txtContactoNombresProvv_reg: string = "";
-  public txtContactoAreaProvv_reg: string = "";
-  public txtContactoCargoProvv_reg: string = "";
-  public txtMailPersonalProvv_reg: string = "";
-  contPersMailList: any = [];
   public viewTelefonoContModal: boolean = false;
-  public txtEtiquetaPersonal: string = "";
-  public txtPhonePersonalAll: string = "";
-  public txtPhoneExtPersonal: string = "";
-  contPersTelefonoList: any = [];
+  public modeloContactoPRV: contactoDatosModelo;
   
+  //public txtContactoPaternoProvv_reg: string = "";
+  //public txtContactoMaternoProvv_reg: string = "";
+  //public txtContactoNombresProvv_reg: string = "";
+  //public txtContactoAreaProvv_reg: string = "";
+  //public txtContactoCargoProvv_reg: string = "";
+  //public txtMailPersonalProvv_reg: string = "";
+  //contPersMailList: any = [];
+  //public txtEtiquetaPersonal: string = "";
+  //public txtPhonePersonalAll: string = "";
+  //public txtPhoneExtPersonal: string = "";
+  //contPersTelefonoList: any = [];
+  
+  public viewConstanciaSitFiscal: boolean = false;
+  public viewConstanciaCumplimObligFisc: boolean = false;
+  public viewConstanciaContratos: boolean = false;
   //informacion fiscal
   public files: NgxFileDropEntry[] = [];
   public files_anexos: any[] = [];
@@ -144,6 +150,7 @@ export class AltaProvEgresosNacionalComponent implements OnInit {
     private messageService: MessageService
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    this.modeloContactoPRV = new contactoDatosModelo('','','','','','',[],'','','',[]);
     this.provModelo = new proveedorModelo(
       "",//tipoProv
       "",//subtipoProv
