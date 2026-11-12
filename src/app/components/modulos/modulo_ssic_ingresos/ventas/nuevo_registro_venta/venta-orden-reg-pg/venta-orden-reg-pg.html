@@ -42,6 +42,7 @@
         <th>Producto/Servicio</th>
         <th class="ultimo">Series</th>
         <th class="ultimo">Lotes</th>
+        <th class="ultimo">Pedimientos aduanales</th>
         <th style="width: 120px;">Precio con Imp.</th>
         <th style="width: 120px;">Precio sin Imp.</th>
         <th style="width: 100px;">Cantidad</th>
@@ -61,14 +62,35 @@
         </td>
         <td class="name">{{listaPVentas.clasificacion+" "+listaPVentas.sat+" "+listaPVentas.clave+" "+listaPVentas.concepto}}</td>
         <td>
-          @if (listaPVentas.arraySerieLoteImport.length == 0) {
-            <!--<button pButton pRipple type="button" icon="pi pi-tags" class="p-button-rounded p-button-secondary p-button-sm" disabled></button>-->
-            <a pButton type="button" icon="pi pi-tags" class="btn p-button-rounded bg-green-300 disabled" disabled>
-              <span class="badge bg-danger ms-1">{{listaPVentas.arraySerieLoteImport.existKardex}}</span>
+          @if (listaPVentas.series.length == 0) {
+            <a pButton type="button" class="btn p-button-rounded bg-green-300 disabled" disabled>
+              <i class="fa-solid fa-layer-group"></i>
             </a>
           } @else {
-            <a pButton type="button" icon="pi pi-tags" class="btn p-button-rounded bg-green-300" (click)="mostrarModalSeriesLotes(listaPVentas)">
-              <span class="badge bg-danger ms-1">{{listaPVentas.arraySerieLoteImport.existKardex}}</span>
+            <a pButton type="button" class="btn p-button-rounded bg-green-300" (click)="mostrarModalSeries(listaPVentas)">
+              <i class="fa-solid fa-layer-group"></i>
+            </a>
+          }
+        </td>
+        <td>
+          @if (listaPVentas.lotes.length == 0) {
+            <a pButton type="button" class="btn p-button-rounded bg-green-300 disabled" disabled>
+              <i class="fa-solid fa-boxes-stacked"></i>
+            </a>
+          } @else {
+            <a pButton type="button" class="btn p-button-rounded bg-green-300" (click)="mostrarModalLotes(listaPVentas)">
+              <i class="fa-solid fa-boxes-stacked"></i>
+            </a>
+          }
+        </td>
+        <td>
+          @if (listaPVentas.pedimentos_aduanales.length == 0) {
+            <a pButton type="button" class="btn p-button-rounded bg-green-300 disabled" disabled>
+              <i class="fa-solid fa-file-signature"></i>
+            </a>
+          } @else {
+            <a pButton type="button" class="btn p-button-rounded bg-green-300" (click)="mostrarModalPedimentosAduanales(listaPVentas)">
+              <i class="fa-solid fa-file-signature"></i>
             </a>
           }
         </td>
@@ -103,97 +125,107 @@
   </p-table>
 </p-card>
 
-<!-- Modal para Series, Lotes y Pedimentos -->
-<p-dialog header="Series, Lotes y Pedimentos Aduanales" [(visible)]="modalSeriesLotesVisible" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
-  <div class="row mb-3">
+<!-- Modal para Series -->
+<p-dialog header="Series" [(visible)]="verSeriesArticulo" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
+  <!--<div class="row mb-3">
     <div class="col-12">
       <div class="alert alert-info">
-        <strong>Existencia:</strong> {{productoSeleccionado?.arraySerieLoteImport?.existKardex}}
+        <strong>Existencia:</strong> {{articuloSeleccionado?.existKardex}}
       </div>
     </div>
-  </div>
+  </div>-->
 
-  <!-- Series -->
-  <div class="mb-3" *ngIf="productoSeleccionado?.arraySerieLoteImport?.serie?.length > 0">
-    <h6>SERIES</h6>
-    <p-table [value]="productoSeleccionado.arraySerieLoteImport.serie" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
+  @if (articuloSeleccionado) {
+    <p-table [value]="articuloSeleccionado.series" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
       <ng-template pTemplate="header">
         <tr>
           <th>Serie</th>
           <th>Existencia</th>
-          <th style="width: 80px;">Seleccionar</th>
+          <th class="ultimo"></th>
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-ventSerie>
         <tr>
-          <td>{{ventSerie.num_serie}}</td>
-          <td>{{ventSerie.existencia}}</td>
+          <td>{{ventSerie.serie_codigo}}</td>
+          <td>{{ventSerie.serie_existencia}}</td>
           <td>
             <div class="form-check radio_check">
-              <input class="form-check-input" type="radio" name="artCatSelect" [value]="ventSerie.token_detalle_almacen" [(ngModel)]="seriesSeleccionadas">
+              <input class="form-check-input" type="radio" name="artCatSelect" [value]="ventSerie.serie_token" [(ngModel)]="seriesSeleccionadas">
               <!-- (click)="selectCliente(listClient);"-->
             </div>
           </td>
         </tr>
       </ng-template>
     </p-table>
-  </div>
+  }
 
-  <!-- Lotes -->
-  <div class="mb-3" *ngIf="productoSeleccionado?.arraySerieLoteImport?.lote?.length > 0">
-    <h6>LOTES</h6>
-    <p-table [value]="productoSeleccionado.arraySerieLoteImport.lote" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
+  <ng-template pTemplate="footer">
+    <a pButton type="button" label="Cancelar" icon="pi pi-times" class="btn btn_extend text-bg-danger rounded-3" (click)="verSeriesArticulo = false"></a>
+    <a pButton type="button" label="Aceptar" icon="pi pi-check" class="btn btn_extend text-bg-success rounded-3" (click)="confirmarSeriesLotes()"></a>
+  </ng-template>
+</p-dialog>
+
+<!-- Modal para Lotes -->
+<p-dialog header="Lotes" [(visible)]="verLotesArticulo" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
+  @if (articuloSeleccionado) {
+    <p-table [value]="articuloSeleccionado.lotes" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
       <ng-template pTemplate="header">
         <tr>
           <th>Lote</th>
           <th>Existencia</th>
-          <th style="width: 80px;">Seleccionar</th>
+          <th class="ultimo"></th>
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-ventLote>
         <tr>
-          <td>{{ventLote.num_lote}}</td>
-          <td>{{ventLote.existencia}}</td>
+          <td>{{ventLote.lote_folio+" "+ventLote.lote_num}}</td>
+          <td>{{ventLote.lote_existencia}}</td>
           <td>
             <div class="form-check radio_check">
-              <input class="form-check-input" type="radio" name="artCatSelect" [value]="ventLote.token_lote" [(ngModel)]="lotesSeleccionados">
+              <input class="form-check-input" type="radio" name="artCatSelect" [value]="ventLote.lote_token" [(ngModel)]="lotesSeleccionados">
               <!-- (click)="selectCliente(listClient);"-->
             </div>
           </td>
         </tr>
       </ng-template>
     </p-table>
-  </div>
+  }
 
-  <!-- Pedimentos Aduanales -->
-  <div class="mb-3" *ngIf="productoSeleccionado?.arraySerieLoteImport?.pedimento?.length > 0">
-    <h6>PEDIMENTOS ADUANALES</h6>
-    <p-table [value]="productoSeleccionado.arraySerieLoteImport.pedimento" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
+  <ng-template pTemplate="footer">
+    <a pButton type="button" label="Cancelar" icon="pi pi-times" class="btn btn_extend text-bg-danger rounded-3" (click)="verLotesArticulo = false"></a>
+    <a pButton type="button" label="Aceptar" icon="pi pi-check" class="btn btn_extend text-bg-success rounded-3" (click)="confirmarSeriesLotes()"></a>
+  </ng-template>
+</p-dialog>
+
+<!-- Modal para Pedimentos -->
+<p-dialog header="Pedimentos Aduanales" [(visible)]="verPedimentosArticulo" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
+  @if (articuloSeleccionado) {
+    <p-table [value]="articuloSeleccionado.pedimentos_aduanales" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
       <ng-template pTemplate="header">
         <tr>
           <th>Número de Pedimento</th>
           <th>Existencia</th>
-          <th style="width: 80px;">Seleccionar</th>
+          <th class="ultimo"></th>
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-ventAduanal>
         <tr>
-          <td>{{ventAduanal.numero_pedimento}}</td>
-          <td>{{ventAduanal.existencia}}</td>
+          <td>{{ventAduanal.pedimento_folio+" "+ventAduanal.pedimento_numero}}</td>
+          <td>{{ventAduanal.pedimento_existencia}}</td>
           <td>
             <div class="form-check radio_check">
-              <input class="form-check-input" type="radio" name="artCatSelect" [value]="ventAduanal.token_pedimento" [(ngModel)]="pedimentosSeleccionados">
+              <input class="form-check-input" type="radio" name="artCatSelect" [value]="ventAduanal.pedimento_token" [(ngModel)]="pedimentosSeleccionados">
               <!-- (click)="selectCliente(listClient);"-->
             </div>
           </td>
         </tr>
       </ng-template>
     </p-table>
-  </div>
+  }
 
   <ng-template pTemplate="footer">
-    <button pButton pRipple type="button" label="Cancelar" icon="pi pi-times" class="p-button-secondary" (click)="modalSeriesLotesVisible = false"></button>
-    <button pButton pRipple type="button" label="Aceptar" icon="pi pi-check" class="p-button-primary" (click)="confirmarSeriesLotes()"></button>
+    <a pButton type="button" label="Cancelar" icon="pi pi-times" class="btn btn_extend text-bg-danger rounded-3" (click)="verPedimentosArticulo = false"></a>
+    <a pButton type="button" label="Aceptar" icon="pi pi-check" class="btn btn_extend text-bg-success rounded-3" (click)="confirmarSeriesLotes()"></a>
   </ng-template>
 </p-dialog>
 
@@ -219,7 +251,7 @@
         <th>Fecha Inicio</th>
         <th>Fecha Término</th>
         <th>Importe</th>
-        <th style="width: 80px;">Seleccionar</th>
+        <th class="ultimo"></th>
       </tr>
     </ng-template>
     <ng-template pTemplate="body" let-ventDesc>
@@ -267,7 +299,7 @@
         <th>Fecha Inicio</th>
         <th>Fecha Término</th>
         <th>Importe</th>
-        <th style="width: 80px;">Seleccionar</th>
+        <th class="ultimo"></th>
       </tr>
     </ng-template>
     <ng-template pTemplate="body" let-ventPromo>

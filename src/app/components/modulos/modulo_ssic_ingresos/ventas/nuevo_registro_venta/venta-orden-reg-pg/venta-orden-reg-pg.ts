@@ -67,7 +67,9 @@ export class VentaOrdenRegPg implements OnInit{
   listFpagoCheque:any = [];
   listFpagoValeDesp:any = [];
 
-  modalSeriesLotesVisible: boolean = false;
+  verSeriesArticulo: boolean = false;
+  verLotesArticulo: boolean = false;
+  verPedimentosArticulo: boolean = false;
   modalDescuentosVisible: boolean = false;
   modalPromocionesVisible: boolean = false;
 
@@ -88,7 +90,7 @@ export class VentaOrdenRegPg implements OnInit{
 
   articulosParaVentaLista:any = [];
 
-  productoSeleccionado: any;
+  articuloSeleccionado: any;
   descuentoSeleccionado: any;
   promocionSeleccionada: any;
   seriesSeleccionadas: any[] = [];
@@ -200,26 +202,36 @@ export class VentaOrdenRegPg implements OnInit{
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  mostrarModalSeriesLotes(producto: any){
-    this.productoSeleccionado = producto;
+  mostrarModalSeries(articulo: any){
+    this.articuloSeleccionado = articulo;
     this.seriesSeleccionadas = [];
-    this.lotesSeleccionados = [];
-    this.pedimentosSeleccionados = [];
-    this.modalSeriesLotesVisible = true;
+    this.verSeriesArticulo = true;
   }
 
   confirmarSeriesLotes(){
-    this.modalSeriesLotesVisible = false;
-    this.agregarArticuloAlDesglose(null, this.productoSeleccionado);
+    this.verSeriesArticulo = false;
+    this.agregarArticuloAlDesglose(null, this.articuloSeleccionado);
+  }
+
+  mostrarModalLotes(articulo: any){
+    this.articuloSeleccionado = articulo;
+    this.lotesSeleccionados = [];
+    this.verLotesArticulo = true;
+  }
+
+  mostrarModalPedimentosAduanales(articulo: any){
+    this.articuloSeleccionado = articulo;
+    this.pedimentosSeleccionados = [];
+    this.verPedimentosArticulo = true;
   }
 
   mostrarModalDescuentos(producto: any){
-    this.productoSeleccionado = producto;
+    this.articuloSeleccionado = producto;
     this.modalDescuentosVisible = true;
   }
 
   mostrarModalPromociones(producto: any){
-    this.productoSeleccionado = producto;
+    this.articuloSeleccionado = producto;
     this.modalPromocionesVisible = true;
   }
 
@@ -375,16 +387,13 @@ export class VentaOrdenRegPg implements OnInit{
       importePartida.html(conteoPartida.format('$0,0.00'));
   }
 
-  descargaArticulo(event:any, producto: any){
-    this.productoSeleccionado = producto;
+  descargaArticulo(event:any, articulo: any){
+    this.articuloSeleccionado = articulo;
     
-    if (producto.arraySerieLoteImport && 
-        (producto.arraySerieLoteImport.serie.length > 0 || 
-         producto.arraySerieLoteImport.lote.length > 0 ||
-         producto.arraySerieLoteImport.pedimento.length > 0)) {
-      this.mostrarModalSeriesLotes(producto);
+    if (articulo.series.length > 0 || articulo.lotes.length > 0 || articulo.pedimentos_aduanales.length > 0) {
+      //this.mostrarModalSeriesLotes(articulo);
     } else {
-      this.agregarArticuloAlDesglose(event, producto);
+      this.agregarArticuloAlDesglose(event, articulo);
     }
   }
 
