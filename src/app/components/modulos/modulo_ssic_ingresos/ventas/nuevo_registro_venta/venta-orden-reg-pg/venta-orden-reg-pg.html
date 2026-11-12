@@ -106,20 +106,28 @@
             </a>
           } @else {
             <a pButton type="button" class="btn p-button-rounded bg-blue-600 spanButton" (click)="mostrarModalDescuentos(listaPVentas)">
-<span class="spanIcon fa-stack" style="font-size: 0.65em;">
-  <i class="fa-solid fa-bag-shopping fa-stack-2x"></i>
-  <i class="fa-solid fa-percent fa-stack-1x" style="color: #2962ff; top: 3px; font-size: 0.85em;"></i>
-</span>
+              <i class="fa-solid fa-tags"></i>
               <span class="spanNotificacion bg-danger">{{listaPVentas.arrayDescuentos.length}}</span>
             </a>
           }
         </td>
         <td>
-
-          <button *ngIf="listaPVentas.arrayPromociones.length == 0" pButton pRipple type="button" icon="pi pi-award" class="p-button-rounded p-button-secondary p-button-sm" disabled></button>
-          <button *ngIf="listaPVentas.arrayPromociones.length != 0" pButton pRipple type="button" icon="pi pi-award" class="p-button-rounded p-button-warning p-button-sm" (click)="mostrarModalPromociones(listaPVentas)">
-            <span class="badge bg-danger ms-1">{{listaPVentas.arrayPromociones.length}}</span>
-          </button>
+          @if (listaPVentas.arrayPromociones.length == 0) {
+            <a pButton type="button" class="btn p-button-rounded bg-blue-600 disabled" disabled>
+              <span class="spanIcon fa-stack" style="font-size: 0.65em;">
+                <i class="fa-solid fa-bag-shopping fa-stack-2x"></i>
+                <i class="fa-solid fa-percent fa-stack-1x" style="color: #2962ff; top: 3px; font-size: 0.85em;"></i>
+              </span>
+            </a>
+          } @else {
+            <a pButton type="button" class="btn p-button-rounded bg-blue-600 spanButton" (click)="mostrarModalPromociones(listaPVentas)">
+              <span class="spanIcon fa-stack" style="font-size: 0.65em;">
+                <i class="fa-solid fa-bag-shopping fa-stack-2x"></i>
+                <i class="fa-solid fa-percent fa-stack-1x" style="color: #2962ff; top: 3px; font-size: 0.85em;"></i>
+              </span>
+              <span class="badge bg-danger ms-1">{{listaPVentas.arrayPromociones.length}}</span>
+            </a>
+          }
         </td>
         <td class="tdImportePartida">${{listaPVentas.importePartida}}</td>
         <td>
