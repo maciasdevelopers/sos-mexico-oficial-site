@@ -6,7 +6,7 @@ import { AuthGuardService } from '../../../servicios/auth-guard.service';
 import { DisAuthGuardService } from '../../../servicios/disauth-guard.service';
 //import { NgxSearchFilterModule } from 'ngx-search-filter';
 //import { Ng2SearchPipeModule } from '@ngx-maintenance/ng2-search-filter';
-//import { TooltipModule } from 'ng2-tooltip-directive-ng13fix';
+import { TooltipModule } from 'primeng/tooltip';
 import { RouterModule } from '@angular/router';
 
 import { HttpClientModule, HttpClient, HTTP_INTERCEPTORS } from '@angular/common/http';
@@ -156,7 +156,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgxCaptureModule,
     //NgxSearchFilterModule,
     //Ng2SearchPipeModule,
-    //TooltipModule,
+    TooltipModule,
     NgxFileDropModule,
     //RouterModule.forChild(routing),
     BienvenidoModule,

@@ -124,7 +124,7 @@
               </a>
             </div>
           </div>
-          <p-divider style="z-index: 1000 !important;"/>
+          <p-divider/>
 
           <div class="col-12 row" style="border-top: solid 2px lightgray!important;padding: 0 !important;">
             <div class="col-12 field_header">
@@ -185,7 +185,7 @@
               <input id="cuentaContableProv" name="cuentaContableProv" class="validate" type="text" disabled [value]="cuenta_contable_preliminar">
             </div>
           </div>
-          <p-divider style="z-index: 1000 !important;"/>
+          <p-divider/>
 
           <!-- SECCION DATOS DE CONTACTO MEJORADA -->
           <div class="col-12 row" style="padding:0!important;">
@@ -277,14 +277,16 @@
                   <tr>
                     <td colspan="8" class="text-center py-4">
                       <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">Sin contactos agregados</p>
+                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                        {{'no_rows' | translate}}
+                      </p>
                     </td>
                   </tr>
                 </ng-template>
               </p-table>
             </div>
           </div>
-          <p-divider style="z-index: 1000 !important;"/>
+          <p-divider/>
 
           <!-- DOCUMENTOS FISCALES -->
           <div class="col-12 row" style="padding:0!important;">
@@ -304,7 +306,7 @@
                     <th>{{'file_name' | translate}}</th>
                     <th class="ultimo">Escanear</th>
                     <th class="ultimo">Ver</th>
-                    <th class="ultimo">Eliminar</th>
+                    <th class="ultimo">{{'delete_row' | translate}}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -382,7 +384,7 @@
               </table>
             </div>
           </div>
-          <p-divider style="z-index: 1000 !important;"/>
+          <p-divider/>
 
           <!-- LINEA DE CREDITO -->
           <div class="col-12 row" style="padding:0!important;">
@@ -401,7 +403,7 @@
                   [options]="catalogo_monedas_api" 
                   id="creditoMonedaClient" 
                   name="creditoMonedaClient" 
-                  [(ngModel)]="prorrateo_moneda_opcion" 
+                  [(ngModel)]="credito_moneda_opcion" 
                   optionLabel="_filtro_busqueda" 
                   [filter]="true" 
                   filterBy="_filtro_busqueda" 
@@ -409,11 +411,21 @@
                   appendTo="body" 
                   [placeholder]="'opt_select' | translate" 
                   class="w-full md:w-56" 
-                  (onChange)="monedaChange($event.value);"
-                ></p-select>
+                  (onChange)="monedaChange($event.value);">
+                  <ng-template #selectedItem let-selectedOption>
+                    <div class="flex items-center gap-2">
+                      <div>{{selectedOption.code+" "+selectedOption.langEN}}</div>
+                    </div>
+                  </ng-template>
+                  <ng-template let-mon #item>
+                    <div class="flex items-center gap-2">
+                      <div>{{mon.code+" "+mon.langEN}}</div>
+                    </div>
+                  </ng-template>
+                </p-select>
               </div>
               <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
-                <label for="creditoLimiteClient" class="activeInput">L&iacute;mite de crédito</label>
+                <label for="creditoLimiteClient" class="activeInput">L&iacute;mite de cr&eacute;dito</label>
                 <input id="creditoLimiteClient" class="validate" name="creditoLimiteClient" type="number" (keyup)="keyupLimiteCredito($event.target);">
               </div>
               <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
@@ -427,15 +439,28 @@
                   id="creditoComiCompDeDiasDeCredClient" 
                   name="creditoComiCompDeDiasDeCredClient" 
                   optionLabel="clave" 
-                  optionValue="valor"
-                  appendTo="body"  
-                  class="w-full md:w-56" 
-                  (onChange)="changeComienzaPagoClient($event.value);"
-                ></p-select>
+                  [filter]="true" 
+                  filterBy="clave" 
+                  optionValue="valor" 
+                  appendTo="body" 
+                  [showClear]="true" 
+                  [placeholder]="'opt_select' | translate" 
+                  (onChange)="changeComienzaPagoClient($event.value);">
+                  <ng-template #selectedItem let-selComi>
+                    <div class="flex items-center gap-2">
+                      <div>{{selComi.clave}}</div>
+                    </div>
+                  </ng-template>
+                  <ng-template let-ltComi #item>
+                    <div class="flex items-center gap-2">
+                      <div>{{ltComi.clave}}</div>
+                    </div>
+                  </ng-template>
+                </p-select>
               </div>
             </div>
           </div>
-          <p-divider style="z-index: 1000 !important;"/>
+          <p-divider/>
 
           <!-- FORMA DE COBRO -->
           <div class="col-12 row" style="padding:0!important;">
@@ -544,13 +569,12 @@
                     <label class="activeInput" style="font-size: 20px;font-weight: bold;width: 20px;color: #353535;text-align: center;">-</label>
                     <input class="validate" name="txtClabeIntBanc" type="text" style="border-radius: 8px!important;width: 60px;" (keyup)="keyupClabeIntBanc_control($event.target)" (keypress)="keypressClabeIntBanc($event);" maxlength="1">
                   </div>
-                  <h6 class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4"
-                    style="margin: 0;height: 30px;line-height: 30px;">{{modeloCliente.clabeInterbancariaPago}}</h6>
+                  <h6 class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4" style="margin: 0;height: 30px;line-height: 30px;">{{modeloCliente.clabeInterbancariaPago}}</h6>
                 </div>
               }
             </div>
           </div>
-          <p-divider style="z-index: 1000 !important;"/>
+          <p-divider/>
 
           <!-- FACTURACIÓN -->
           <div class="col-12 row" style="padding:0!important;">
@@ -563,7 +587,7 @@
               <label class="form-check-label" for="flexSwitchCheckReverse">Antes</label>
             </div>
           </div>
-          <p-divider style="z-index: 1000 !important;"/>
+          <p-divider/>
 
           <!-- DIRECCIONES / UBICACION -->
           <div class="col-12 row" style="padding:0!important;">
@@ -582,11 +606,18 @@
                 <li class="list-group-item">Estado: {{modeloCliente.dipomex_cod_postal_estado}}</li>
                 <li class="list-group-item">Municipio: {{modeloCliente.dipomex_cod_postal_municipio}}</li>
                 <li class="list-group-item">C&oacute;digo postal: {{modeloCliente.dipomex_cod_postal_cp}}</li>
-                <li class="list-group-item itemFor">Colonias:
-                  @for (col of modeloCliente.dipomex_cod_postal_colonias; track $index) {
-                    <p (click)="seleccionaColoniaCPDipomex(col);">{{col}}</p>
-                  }
-                </li>
+                @if (modeloCliente.dipomex_cod_postal_colonias.length == 0) {
+                  <li class="list-group-item">Colonias: --- </li>
+                } @else {
+                  <li class="list-group-item itemFor">Colonias: 
+                    @for (col of modeloCliente.dipomex_cod_postal_colonias; track $index) {
+                      <p (click)="seleccionaColoniaCPDipomex(col);">{{col}}</p>
+                    }
+                  </li>
+                }
+                @if (modeloCliente.dipomex_cod_postal_colonia_vinculada != '') {
+                  <li class="list-group-item itemColoniaSeleted">Colonia seleccionada:{{modeloCliente.dipomex_cod_postal_colonia_vinculada}}</li>
+                }
               </ul>
 
               @if (modeloCliente.dipomex_cod_postal_cp != '' && modeloCliente.dipomex_cod_postal_cp == ('unk_nown' | translate)) {
@@ -657,7 +688,7 @@
               }
             </div>
           </div>
-          <p-divider style="z-index: 1000 !important;"/>
+          <p-divider/>
 
           <!-- BOTON REGISTRAR -->
           <div class="col-12 row" style="display: flex;justify-content: end;">

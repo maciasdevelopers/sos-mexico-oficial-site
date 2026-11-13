@@ -13,7 +13,7 @@ import { InterfPagoForma } from '../../../../../../interfaces/interf-pago-forma'
 import { FormaPagoService } from '../../../../../../servicios/ssic/forma-pago.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
-import { DomSanitizer } from '@angular/platform-browser';
+import { DomSanitizer, SafeResourceUrl, SafeUrl } from '@angular/platform-browser';
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from 'ngx-file-drop';
@@ -26,6 +26,7 @@ import { CountryISO } from 'ngx-material-intl-tel-input';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { Popover } from 'primeng/popover';
 import { ConfirmationService, MessageService } from 'primeng/api';
+import { contactoDatosModelo } from '../../../../../../modelos/clientes/contactoDatosModelo';
 
 @Component({
   selector: 'egresos_catalogos_proveedores_alta_extranjeros',
@@ -75,7 +76,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
   pageAltaPostales: number = 1;
   arraYpais: InterfPais[] = [];
   catalogo_monedas_api: any = [];
-  prorrateo_moneda_opcion = null;
+  credito_moneda_opcion = null;
   cred_comienza_pago: any = [];
 
   public validateRfcExtBool: boolean = true;
@@ -102,24 +103,18 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
   phoneForm: FormGroup;
   tipos_telefonos: any = [];
   public viewMailContModal: boolean = false;
-  public txtContactoPaternoProvv_reg: string = "";
-  public txtContactoMaternoProvv_reg: string = "";
-  public txtContactoNombresProvv_reg: string = "";
-  public txtContactoAreaProvv_reg: string = "";
-  public txtContactoCargoProvv_reg: string = "";
-  public txtMailPersonalProvv_reg: string = "";
-  contPersMailList: any = [];
   public viewTelefonoContModal: boolean = false;
-  public txtEtiquetaPersonal: string = "";
-  public txtPhonePersonalAll: string = "";
-  public txtPhoneExtPersonal: string = "";
-  contPersTelefonoList: any = [];
+  public modeloContactoPRV: contactoDatosModelo;
+
+  public viewConstanciaSitFiscal: boolean = false;
+  public viewConstanciaCumplimObligFisc: boolean = false;
+  public viewConstanciaContratos: boolean = false;
   //informacion fiscal
   public files: NgxFileDropEntry[] = [];
   public files_anexos: any[] = [];
   //forma de pago
   arraYFormaPago: InterfPagoForma[] = [];
-  arraYMetodoPago: InterfMetodoPago[] = [];
+  public viewEstadoCuentaDoc: boolean = false;
 
   public popUpAccept: string = "";
   public popUpReject: string = "";
@@ -145,6 +140,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     private messageService: MessageService
   ) {
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
+    this.modeloContactoPRV = new contactoDatosModelo('','','','','','',[],'','','',[]);
     this.provModelo = new proveedorModelo(
       "",//tipoProv
       "",//subtipoProv
@@ -171,25 +167,34 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
       false,//tiene_docs_fiscales:boolean,
       "",//noCargaDocsFiscalesRazon:string, 
       null,//docSituacionFiscal:any,
-      null,//htmlSituacionFiscal:any,
       null,//typoSituacionFiscal:any,
+      undefined as SafeResourceUrl | undefined,//htmlSituacionFiscal:any,
+      undefined as SafeUrl | undefined,//htmlSituacionFiscal:any,
+      
       null,//docCumplimientoObFiscales:any,
-      null,//htmlCumplimientoObFiscales:any,
       null,//typoCumplimientoObFiscales:any,
+      undefined as SafeResourceUrl | undefined,//htmlCumplimientoObFiscales:any,
+      undefined as SafeUrl | undefined,//htmlCumplimientoObFiscales:any,
+
       null,//docContratos:any,
-      null,//htmlContratos:any,
       null,//typoContratos:any,
+      undefined as SafeResourceUrl | undefined,//htmlContratos:any,
+      undefined as SafeUrl | undefined,//htmlContratos:any,
+
       //credito
       false,//decideaceptcredito:boolean, 
       "MXN",//token_monedaOrden:string,
       0,//decimales_monedaOrden:number,
-      numeral("0.00").format('$0,0.00'),//limite_credito:string,
+      0,//limite_credito:string,
       0,//dias_pago_credito:number,
       "",//comienzacomputo_credito:string,
       //forma de pago
       false,//decideformapago:boolean,
       null,//docEstadoCuenta:any,
-      null,//htmlEstadoCuenta:any,
+      
+      undefined as SafeResourceUrl | undefined,//htmlEstadoCuenta:any,
+      undefined as SafeUrl | undefined,//htmlEstadoCuenta:any,
+
       null,//typoEstadoCuenta:any,
       "",//tknFormaPagoProv:string,
       "",//tipoReferenciaPago:string,
@@ -534,11 +539,16 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
       false,
       [],
       //informacion fiscal
-      false, "", null, null, null, null, null, null, null, null, null,
+      false, "", 
+      null, null, undefined as SafeResourceUrl | undefined, undefined as SafeUrl | undefined, 
+      null, null, undefined as SafeResourceUrl | undefined, undefined as SafeUrl | undefined, 
+      null, null, undefined as SafeResourceUrl | undefined, undefined as SafeUrl | undefined,
       //credito
-      false, "MXN", 0, numeral("0.00").format('$0,0.00'), 0, "",
+      false, "MXN", 0, 0, 0, "",
       //forma de pago
-      false, null, null, null, "", "", "", "", "", "", "000-000-00000000000-0",
+      false, null, null, 
+      undefined as SafeResourceUrl | undefined, undefined as SafeUrl | undefined, 
+      "", "", "", "", "", "", "000-000-00000000000-0",
       //recibe_factura
       false, false,
       //ubicacion
@@ -675,36 +685,36 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
   }
 
   keyupPersContPaterno(event: any) {
-    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4;
-    this.txtContactoPaternoProvv_reg = validacion ? event.value : '';
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 2;
+    this.modeloContactoPRV.contactoPaterno = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   keyupPersContMaterno(event: any) {
-    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 4;
-    this.txtContactoMaternoProvv_reg = validacion ? event.value : '';
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 2;
+    this.modeloContactoPRV.contactoMaterno = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   keyupPersContNombres(event: any) {
-    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 3;
-    this.txtContactoNombresProvv_reg = validacion ? event.value : '';
+    const validacion = event.value != "" && this.validator.strFilter(event.value) && event.value.length >= 2;
+    this.modeloContactoPRV.contactoNombres = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   keyupPersContArea(event: any) {
     const validacion = event.value != '' && this.validator.strFilEmp(event.value);
-    this.txtContactoAreaProvv_reg = validacion ? event.value : '';
+    this.modeloContactoPRV.contactoArea = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   keyupPersContCargo(event: any) {
     const validacion = event.value != '' && this.validator.strFilEmp(event.value);
-    this.txtContactoCargoProvv_reg = validacion ? event.value : '';
+    this.modeloContactoPRV.contactoCargo = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
@@ -714,21 +724,26 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
   }
 
   keyupPersContEmail(event: any) {
-    const validacion = event.value != '' && this.validator.filtroCorreo(event.value) == true;
-    this.txtMailPersonalProvv_reg = validacion ? event.value : '';
+    const validacion = event.value != '' && this.validator.filtroCorreo(event.value);
+    this.modeloContactoPRV.emailContactoReg = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   addMailContacto() {
     var contPersEmail: any = document.getElementById("contPersProvEmail");
-    const validacion = this.txtMailPersonalProvv_reg != '' && this.validator.filtroCorreo(this.txtMailPersonalProvv_reg) == true;
+    const validacion = this.modeloContactoPRV.emailContactoReg != '' && this.validator.filtroCorreo(this.modeloContactoPRV.emailContactoReg);
     if (validacion) {
-      this.contPersMailList.push(this.txtMailPersonalProvv_reg);
-      console.log(this.contPersMailList);
-      this.txtMailPersonalProvv_reg = '';
+      this.modeloContactoPRV.contactoListMail.push({
+        "email":this.modeloContactoPRV.emailContactoReg
+      });
+      this.modeloContactoPRV.emailContactoReg = '';
+      this.validator.limpiaInputRow(contPersEmail);
+      this.validaMailTelContacto();
+    } else {
+      this.validator.errorInputRow(contPersEmail);
+      this.validaMailTelContacto();
     }
-    validacion ? this.validator.limpiaInputRow(contPersEmail) : this.validator.errorInputRow(contPersEmail);
-    this.validaMailTelContacto();
+    this.cd.detectChanges();
     this.validaFormContacto();
   }
 
@@ -747,8 +762,9 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
       }
     }).then((result) => {
       if (result.isConfirmed) {
-        this.contPersMailList.splice(position, 1);
-        if (this.contPersMailList.length == 0) {
+        this.modeloContactoPRV.contactoListMail.splice(position, 1);
+        this.cd.detectChanges();
+        if (this.modeloContactoPRV.contactoListMail.length == 0) {
           this.validaMailTelContacto();
         }
         this.validaFormContacto();
@@ -764,40 +780,46 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     var etiquetaCont_regProv = document.getElementById("etiquetaCont_regProv");
     const tip_tel = this.tipos_telefonos.find((row:any) => row.valor === valor);
     const validacion = valor != "" && this.validator.filtroAlfaNumerico(tip_tel?.valor) && typeof tip_tel !== 'undefined';
-    this.txtEtiquetaPersonal = validacion ? tip_tel.valor : '';
+    this.modeloContactoPRV.phoneContactoEtiqueta = validacion ? tip_tel.valor : '';
     validacion ? this.validator.correctoSelectBrowser(etiquetaCont_regProv) : this.validator.errorSelectBrowser(etiquetaCont_regProv);
     this.validaFormContacto();
   }
 
   probarTextPhone() {
     if (this.phoneForm.valid) {
-      const phoneNumber = this.phoneForm.get('telefono')?.value;
-      const dialCode = phoneNumber?.number;
-      console.log('Número de teléfono registrado:', phoneNumber + " " + dialCode);
-      // Aquí puedes manejar el número de teléfono según tus necesidades
+      console.log(this.phoneForm);
+      //const phone = this.phoneForm.get('telefono')?.value;
+      console.log(this.phoneForm.value.telefono);
+      const phone = this.phoneForm.value.telefono;
+      if (phone) {
+        console.log('Número internacional:', phone.internationalNumber);
+        console.log('Número nacional:', phone.nationalNumber);
+        console.log('Código de país:', phone.countryCode);
+        console.log('Dial code:', phone.dialCode);
+      }
     }
   }
 
   telefonoKeyupNumeroCont_reg(event: any) {
     const phoneNumber = this.phoneForm.get('telefono')?.value;
     console.log(event.value);
-    const validacion = event.value != "" && event.value.length >= 5 && this.validator.filtroPhone(event.value) == true && this.phoneForm.valid;
-    this.txtPhonePersonalAll = validacion ? phoneNumber : '';
+    const validacion = event.value != "" && event.value.length >= 5 && this.validator.filtroPhone(event.value) && this.phoneForm.valid;
+    this.modeloContactoPRV.phoneContactoPhoneNumber = validacion ? phoneNumber : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   telefonoKeyupExtension_reg(event: any) {
-    const validacion = event.value != "" && event.value.length >= 1 && this.validator.filtroNum(event.value) == true;
-    this.txtPhoneExtPersonal = validacion ? event.value : '';
+    const validacion = event.value != "" && event.value.length >= 1 && this.validator.filtroNum(event.value);
+    this.modeloContactoPRV.phoneContactoExtension = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     this.validaFormContacto();
   }
 
   get validaPhoneContacto(): Boolean {
-    const valida_etiqueta = this.txtEtiquetaPersonal != '' && this.validator.strFilter(this.txtEtiquetaPersonal) == true;
-    const valida_Phone = this.txtPhonePersonalAll != '';
-    const valida_Ext = this.txtPhoneExtPersonal == '' || (this.txtPhoneExtPersonal != '' && this.validator.filtroPhone(this.txtPhoneExtPersonal));
+    const valida_etiqueta = this.modeloContactoPRV.phoneContactoEtiqueta != '' && this.validator.strFilter(this.modeloContactoPRV.phoneContactoEtiqueta);
+    const valida_Phone = this.modeloContactoPRV.phoneContactoPhoneNumber != '';
+    const valida_Ext = this.modeloContactoPRV.phoneContactoExtension == '' || (this.modeloContactoPRV.phoneContactoExtension != '' && this.validator.filtroPhone(this.modeloContactoPRV.phoneContactoExtension));
     return valida_etiqueta && valida_Phone && valida_Ext;
   }
 
@@ -819,14 +841,14 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
         var etiquetaCont_regProv: any = document.getElementById("etiquetaCont_regProv");
         var txtTelefonoCont_reg: any = document.getElementById("txtTelefonoCont_regProv");
         var txtExtension_reg: any = document.getElementById("txtExtension_regProv");
-        this.contPersTelefonoList.push({
-          "etiqueta": this.txtEtiquetaPersonal,
-          "telefono_complete": this.txtPhonePersonalAll,
-          "extension": this.txtPhoneExtPersonal,
+        this.modeloContactoPRV.contactoListTelefono.push({
+          "etiqueta": this.modeloContactoPRV.phoneContactoEtiqueta,
+          "telefono_complete": this.modeloContactoPRV.phoneContactoPhoneNumber,
+          "extension": this.modeloContactoPRV.phoneContactoExtension,
         });
-        this.txtEtiquetaPersonal = '';
-        this.txtPhonePersonalAll = '';
-        this.txtPhoneExtPersonal = '';
+        this.modeloContactoPRV.phoneContactoEtiqueta = '';
+        this.modeloContactoPRV.phoneContactoPhoneNumber = '';
+        this.modeloContactoPRV.phoneContactoExtension = '';
         this.validator.limpiaSelect(etiquetaCont_regProv);
         this.validator.limpiaInputRow(txtTelefonoCont_reg);
         this.validator.limpiaInputRow(txtExtension_reg);
@@ -851,13 +873,13 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
       }
     }).then((result) => {
       if (result.isConfirmed) {
-        this.contPersTelefonoList.splice(position, 1);
-        if (this.contPersTelefonoList.length == 0) {
+        this.modeloContactoPRV.contactoListTelefono.splice(position, 1);
+        if (this.modeloContactoPRV.contactoListTelefono.length == 0) {
           this.validaMailTelContacto();
         }
+        this.validaFormContacto();
       }
     });
-    this.validaFormContacto();
   }
 
   validaFormContacto() {
@@ -867,36 +889,36 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     var contPersArea: any = document.getElementById("contPersProvArea");
     var contPersCargo: any = document.getElementById("contPersProvCargo");
 
-    const validacionContactoPaterno = this.txtContactoPaternoProvv_reg != "" && this.validator.strFilter(this.txtContactoPaternoProvv_reg) == true && this.txtContactoPaternoProvv_reg.length >= 4;
-    const validacionContactoMaterno = this.txtContactoMaternoProvv_reg != "" && this.validator.strFilter(this.txtContactoMaternoProvv_reg) == true && this.txtContactoMaternoProvv_reg.length >= 4;
-    const validacionContactoNombres = this.txtContactoNombresProvv_reg != "" && this.validator.strFilter(this.txtContactoNombresProvv_reg) == true && this.txtContactoNombresProvv_reg.length >= 3;
-    const validacionContactoArea = this.txtContactoAreaProvv_reg != "" && this.validator.strFilEmp(this.txtContactoAreaProvv_reg) == true;
-    const validacionContactoCargo = this.txtContactoCargoProvv_reg != "" && this.validator.strFilEmp(this.txtContactoCargoProvv_reg) == true;
-    const validacionContactoMailTelefono = this.contPersMailList.length > 0 || this.contPersTelefonoList.length > 0;
+    const validacionContactoPaterno = this.modeloContactoPRV.contactoPaterno != "" && this.validator.strFilter(this.modeloContactoPRV.contactoPaterno) && this.modeloContactoPRV.contactoPaterno.length >= 2;
+    const validacionContactoMaterno = this.modeloContactoPRV.contactoMaterno != "" && this.validator.strFilter(this.modeloContactoPRV.contactoMaterno) && this.modeloContactoPRV.contactoMaterno.length >= 2;
+    const validacionContactoNombres = this.modeloContactoPRV.contactoNombres != "" && this.validator.strFilter(this.modeloContactoPRV.contactoNombres) && this.modeloContactoPRV.contactoNombres.length >= 2;
+    const validacionContactoArea = this.modeloContactoPRV.contactoArea != "" && this.validator.strFilEmp(this.modeloContactoPRV.contactoArea);
+    const validacionContactoCargo = this.modeloContactoPRV.contactoCargo != "" && this.validator.strFilEmp(this.modeloContactoPRV.contactoCargo);
+    const validacionContactoMailTelefono = this.modeloContactoPRV.contactoListMail.length > 0 || this.modeloContactoPRV.contactoListTelefono.length > 0;
 
-    !validacionContactoPaterno ? this.validator.errorInputRow(contPersPaterno) : null;
-    !validacionContactoMaterno ? this.validator.errorInputRow(contPersMaterno) : null;
-    !validacionContactoNombres ? this.validator.errorInputRow(contPersNombres) : null;
-    !validacionContactoArea ? this.validator.errorInputRow(contPersArea) : null;
-    !validacionContactoCargo ? this.validator.errorInputRow(contPersCargo) : null;
-    !validacionContactoMailTelefono ? this.validaMailTelContacto() : null;
+    if (!validacionContactoPaterno) this.validator.errorInputRow(contPersPaterno);
+    if (!validacionContactoMaterno) this.validator.errorInputRow(contPersMaterno);
+    if (!validacionContactoNombres) this.validator.errorInputRow(contPersNombres);
+    if (!validacionContactoArea) this.validator.errorInputRow(contPersArea);
+    if (!validacionContactoCargo) this.validator.errorInputRow(contPersCargo);
+    if (!validacionContactoMailTelefono) this.validaMailTelContacto();
   }
 
   get enableBtnContacto(): Boolean {
-    const validacionContactoPaterno = this.txtContactoPaternoProvv_reg != "" && this.validator.strFilter(this.txtContactoPaternoProvv_reg) == true && this.txtContactoPaternoProvv_reg.length >= 4;
-    const validacionContactoMaterno = this.txtContactoMaternoProvv_reg != "" && this.validator.strFilter(this.txtContactoMaternoProvv_reg) == true && this.txtContactoMaternoProvv_reg.length >= 4;
-    const validacionContactoNombres = this.txtContactoNombresProvv_reg != "" && this.validator.strFilter(this.txtContactoNombresProvv_reg) == true && this.txtContactoNombresProvv_reg.length >= 3;
-    const validacionContactoArea = this.txtContactoAreaProvv_reg != '' && this.validator.strFilEmp(this.txtContactoAreaProvv_reg) == true;
-    const validacionContactoCargo = this.txtContactoCargoProvv_reg != '' && this.validator.strFilEmp(this.txtContactoCargoProvv_reg) == true;
-    const validacionContactoMailTelefono = this.contPersMailList.length > 0 || this.contPersTelefonoList.length > 0;
+    const validacionContactoPaterno = this.modeloContactoPRV.contactoPaterno != "" && this.validator.strFilter(this.modeloContactoPRV.contactoPaterno) && this.modeloContactoPRV.contactoPaterno.length >= 2;
+    const validacionContactoMaterno = this.modeloContactoPRV.contactoMaterno != "" && this.validator.strFilter(this.modeloContactoPRV.contactoMaterno) && this.modeloContactoPRV.contactoMaterno.length >= 2;
+    const validacionContactoNombres = this.modeloContactoPRV.contactoNombres != "" && this.validator.strFilter(this.modeloContactoPRV.contactoNombres) && this.modeloContactoPRV.contactoNombres.length >= 2;
+    const validacionContactoArea = this.modeloContactoPRV.contactoArea != '' && this.validator.strFilEmp(this.modeloContactoPRV.contactoArea);
+    const validacionContactoCargo = this.modeloContactoPRV.contactoCargo != '' && this.validator.strFilEmp(this.modeloContactoPRV.contactoCargo);
+    const validacionContactoMailTelefono = this.modeloContactoPRV.contactoListMail.length > 0 || this.modeloContactoPRV.contactoListTelefono.length > 0;
     return validacionContactoPaterno && validacionContactoMaterno && validacionContactoNombres && validacionContactoArea && validacionContactoCargo && validacionContactoMailTelefono;
   }
 
   validaMailTelContacto() {
     var btnModalPersMailMain = document.getElementById("btnModalPersMailMain");
     var btnModalPersTelMain = document.getElementById("btnModalPersTelMain");
-    this.contPersMailList.length > 0 ? this.validator.contactoCorrectoBtn(btnModalPersMailMain) : this.validator.contactoErrorBtn(btnModalPersMailMain);
-    this.contPersTelefonoList.length ? this.validator.contactoCorrectoBtn(btnModalPersTelMain) : this.validator.contactoErrorBtn(btnModalPersTelMain);
+    this.modeloContactoPRV.contactoListMail.length > 0 ? this.validator.contactoCorrectoBtn(btnModalPersMailMain) : this.validator.contactoErrorBtn(btnModalPersMailMain);
+    this.modeloContactoPRV.contactoListTelefono.length ? this.validator.contactoCorrectoBtn(btnModalPersTelMain) : this.validator.contactoErrorBtn(btnModalPersTelMain);
   }
 
   clickfunctionaddInfoContacto() {
@@ -921,27 +943,21 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
       if (result.isConfirmed) {
         this.provModelo.listaContactoPersonal.push({
           "num_lista": this.provModelo.listaContactoPersonal.length + 1,
-          "paterno": this.txtContactoPaternoProvv_reg,
-          "materno": this.txtContactoMaternoProvv_reg,
-          "nombre": this.txtContactoNombresProvv_reg,
-          "area": this.txtContactoAreaProvv_reg,
-          "cargo": this.txtContactoCargoProvv_reg,
-          "emails": this.contPersMailList,
-          "telefonos": this.contPersTelefonoList,
+          "paterno": this.modeloContactoPRV.contactoPaterno,
+          "materno": this.modeloContactoPRV.contactoMaterno,
+          "nombre": this.modeloContactoPRV.contactoNombres,
+          "area": this.modeloContactoPRV.contactoArea,
+          "cargo": this.modeloContactoPRV.contactoCargo,
+          "emails": [...this.modeloContactoPRV.contactoListMail],
+          "telefonos": [...this.modeloContactoPRV.contactoListTelefono],
         });
         this.validator.limpiaInputRow(contPersPaterno);
         this.validator.limpiaInputRow(contPersMaterno);
         this.validator.limpiaInputRow(contPersNombres);
         this.validator.limpiaInputRow(contPersArea);
         this.validator.limpiaInputRow(contPersCargo);
-        this.txtContactoPaternoProvv_reg = "";
-        this.txtContactoMaternoProvv_reg = "";
-        this.txtContactoNombresProvv_reg = "";
-        this.txtContactoAreaProvv_reg = "";
-        this.txtContactoCargoProvv_reg = "";
-        this.contPersMailList = [];
-        this.contPersTelefonoList = [];
-        console.log(this.provModelo.listaContactoPersonal);
+        this.modeloContactoPRV = new contactoDatosModelo('','','','','','',[],'','','',[]);
+        this.cd.detectChanges();
       }
     })
   }
@@ -981,29 +997,26 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
   }
 
   cargaDocssitfiscal(e: any) {
-    var local = this;
     for (let i = 0; i < e.target.files.length; i++) {
-      const document = e.target.files[i];
-      let reader = new FileReader();
-      reader.readAsDataURL(document);
-      if (document.size <= 2000000 && this.validator.filtroTipoArchivo(document.type) == true) {
-        this.provModelo.typoSituacionFiscal = document.type;
+      const archivoSitFiscal = e.target.files[i];
+      if (archivoSitFiscal.size <= 2000000 && this.validator.filtroTipoArchivo(archivoSitFiscal.type)) {
+        this.provModelo.typoSituacionFiscal = archivoSitFiscal.type;
         this.validator.correctoTR("#trDocSitFiscal");
-        this.provModelo.docSituacionFiscal = document;
-        //
-        reader.onload = function (this) {
-          //let imgPerfil = '<img class="responsive-img" style="width: 100%!important; height: 100%!important;border-radius: 8px;position: relative;z-index: 0;" src="'+reader.result+'">';
-          //let imgPerfil = '<iframe id="framedocSituacionFiscal" style="width: 100%!important; height: 100%!important;border-radius: 8px;position: relative;z-index: 0;" src="'+reader.result+'" frameborder="0"></iframe>';
-          local.regresaHtmlSitfiscal(reader.result);
-        }
+        this.provModelo.docSituacionFiscal = archivoSitFiscal;
+        const objectUrl = URL.createObjectURL(archivoSitFiscal);
+
+        setTimeout(() => {
+          this.regresaHtmlSitfiscal(objectUrl);
+        });
       } else {
         this.validator.errorTR("#trDocSitFiscal");
         this.provModelo.typoSituacionFiscal = "";
-        this.provModelo.htmlSituacionFiscal = "";
-        if (e.target.files[0].size > 2000000) {
+        this.provModelo.htmlSituacionFiscalPdf = null;
+        this.provModelo.htmlSituacionFiscalImg = null;
+        if (archivoSitFiscal.size > 2000000) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
         }
-        if (this.validator.filtroTipoArchivo(document.type) == false) {
+        if (!this.validator.filtroTipoArchivo(archivoSitFiscal.type)) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
         }
       }
@@ -1011,13 +1024,28 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     }
   }
 
-  regresaHtmlSitfiscal(text_document: any) {
-    this.provModelo.htmlSituacionFiscal = this.sanitizer.bypassSecurityTrustResourceUrl(text_document);
+  verModalDocSitFiscal() {
+    this.viewConstanciaSitFiscal = true;
+  }
+
+  regresaHtmlSitfiscal(objectUrl: string) {
+    //this.provModelo.htmlSituacionFiscal = this.sanitizer.bypassSecurityTrustResourceUrl(text_document);
+    if (this.provModelo.typoSituacionFiscal === 'application/pdf') {
+      // Contexto de Resource URL para el <iframe>
+      this.provModelo.htmlSituacionFiscalPdf = this.sanitizer.bypassSecurityTrustResourceUrl(objectUrl);
+      this.provModelo.htmlSituacionFiscalImg = null;
+    } else {
+      // Contexto de URL normal para la etiqueta <img> (jpg, png, etc.)
+      this.provModelo.htmlSituacionFiscalImg = this.sanitizer.bypassSecurityTrustUrl(objectUrl);
+      this.provModelo.htmlSituacionFiscalPdf = null;
+    }
+    this.cd.detectChanges();
   }
 
   deleteDocSitfiscal() {
     var file_situacion_fiscal = document.getElementById("file_situacion_fiscal");
-    this.provModelo.htmlSituacionFiscal = "";
+    this.provModelo.htmlSituacionFiscalPdf = null;
+    this.provModelo.htmlSituacionFiscalImg = null;
     this.provModelo.docSituacionFiscal = "";
     this.validator.limpiaTR("#trDocSitFiscal");
     this.validator.limpiaInputRow(file_situacion_fiscal);
@@ -1059,41 +1087,140 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
 
   onScanError(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
 
-  cargaDocsContratos(e: any) {
-    var local = this;
+  cargaDocscumplimiento(e: any) {
     for (let i = 0; i < e.target.files.length; i++) {
-      const document = e.target.files[i];
-      let reader = new FileReader();
-      reader.readAsDataURL(document);
-      if (document.size <= 2000000 && this.validator.filtroTipoArchivo(document.type) == true) {
-        this.provModelo.typoContratos = document.type;
-        this.validator.correctoTR("#trDocContratos");
-        this.provModelo.docContratos = document
-        reader.onload = function () {
-          //let imgPerfil = '<img class="responsive-img" style="width: 100%!important; height: 100%!important;border-radius: 8px;position: relative;z-index: 0;" src="'+reader.result+'">';
-          //let imgPerfil = '<iframe id="frameimagenAltaCumplimientoObFiscalProv" style="width: 100%!important; height: 100%!important;border-radius: 8px;position: relative;z-index: 0;" src="'+reader.result+'" frameborder="0"></iframe>';
-          local.regresaHtmlContratos(reader.result);
-        };
+      const archivoCumpObFisc = e.target.files[i];
+      if (archivoCumpObFisc.size <= 2000000 && this.validator.filtroTipoArchivo(archivoCumpObFisc.type)) {
+        this.provModelo.typoCumplimientoObFiscales = archivoCumpObFisc.type;
+        this.validator.correctoTR("#trDocCumplimientoObFiscales");
+        this.provModelo.docCumplimientoObFiscales = archivoCumpObFisc;
+        const objectCumpObFiscUrl = URL.createObjectURL(archivoCumpObFisc);
+
+        setTimeout(() => {
+          this.regresaHtmlCumplimientoObFiscales(objectCumpObFiscUrl);
+        });
       } else {
-        this.validator.errorTR("#trDocContratos");
-        this.provModelo.htmlContratos = "";
-        if (document.size > 2000000) {
+        this.validator.errorTR("#trDocCumplimientoObFiscales");
+        this.provModelo.htmlCumplimientoObFiscalesPdf = null;
+        this.provModelo.htmlCumplimientoObFiscalesImg = null;
+        if (archivoCumpObFisc.size > 2000000) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
         }
-        if (document.type != 'image/jpeg' && document.type != 'image/jpg' && document.type != 'image/png') {
+        if (!this.validator.filtroTipoArchivo(archivoCumpObFisc.type)) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
         }
       }
     }
   }
 
-  regresaHtmlContratos(text_document: any) {
-    this.provModelo.htmlContratos = this.sanitizer.bypassSecurityTrustResourceUrl(text_document);
+  verModalDocCumplimObligFisc() {
+    this.viewConstanciaCumplimObligFisc = true;
+  }
+
+  regresaHtmlCumplimientoObFiscales(objectUrl: string) {
+    if (this.provModelo.typoCumplimientoObFiscales === 'application/pdf') {
+      // Contexto de Resource URL para el <iframe>
+      this.provModelo.htmlCumplimientoObFiscalesPdf = this.sanitizer.bypassSecurityTrustResourceUrl(objectUrl);
+      this.provModelo.htmlCumplimientoObFiscalesImg = null;
+    } else {
+      // Contexto de URL normal para la etiqueta <img> (jpg, png, etc.)
+      this.provModelo.htmlCumplimientoObFiscalesImg = this.sanitizer.bypassSecurityTrustUrl(objectUrl);
+      this.provModelo.htmlCumplimientoObFiscalesPdf = null;
+    }
+    this.cd.detectChanges();
+  }
+
+  deleteDocCumplimientoObFiscales() {
+    var file_cumplimiento_obfisc = document.getElementById("file_cumplimiento_obfisc");
+    this.provModelo.htmlCumplimientoObFiscalesPdf = null;
+    this.provModelo.htmlCumplimientoObFiscalesImg = null;
+    this.provModelo.docCumplimientoObFiscales = "";
+    this.validator.limpiaTR("#trDocCumplimientoObFiscales");
+    this.validator.limpiaInputRow(file_cumplimiento_obfisc);
+  }
+
+  clickEscannercumplimiento() {//readerSitFiscalProv
+    var cameraId: any = '';
+    Html5Qrcode.getCameras().then(devices => {
+      if (devices && devices.length) {
+        cameraId = devices[0].id;
+        //console.log(cameraId);
+      }
+    }).catch(err => {
+      // handle err
+    });
+    let config: any = { fps: 10, qrbox: { width: 250, height: 250 } };
+    let codeQrstfiscal: any = new Html5QrcodeScanner("readerOpinionCumplimientoProv", config, false);
+    codeQrstfiscal.render(this.scanYesCumplimiento, this.onScanErrorCumplim);
+  }
+
+  scanYesCumplimiento(decodedText: any, decodedResult: any) {
+    //console.log(`Scan result: ${decodedText}`, decodedResult);
+    global.imagenUrlClFrvQrCumplim = decodedText;
+    $("#divImgClassCumplimientoObFiscalProv").removeClass("btnError");
+    let imgPerfil = '<iframe id="frameimagenAltaCumplimientoObFiscalProv" style="width: 100%!important; height: 100%!important;border-radius: 8px;position: relative;z-index: 0;" src="' + decodedText + '" frameborder="0"></iframe>';
+    $("#divImgClassCumplimientoObFiscalProv").html(imgPerfil);
+    Swal.fire({
+      position: 'center',
+      icon: 'success',
+      title: 'escaneo completado',
+      showConfirmButton: false,
+      timer: 3000,
+      customClass: {
+        popup: 'my-swal-zindex'
+      }
+    })
+  }
+
+  onScanErrorCumplim(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
+
+  cargaDocsContratos(e: any) {
+    for (let i = 0; i < e.target.files.length; i++) {
+      const archivoContratos = e.target.files[i];
+      if (archivoContratos.size <= 2000000 && this.validator.filtroTipoArchivo(archivoContratos.type)) {
+        this.provModelo.typoContratos = archivoContratos.type;
+        this.validator.correctoTR("#trDocContratos");
+        this.provModelo.docContratos = archivoContratos;
+        const objectUrl = URL.createObjectURL(archivoContratos);
+
+        setTimeout(() => {
+          this.regresaHtmlContratos(objectUrl);
+        });
+      } else {
+        this.validator.errorTR("#trDocContratos");
+        this.provModelo.htmlContratosPdf = null;
+        this.provModelo.htmlContratosImg = null;
+        if (archivoContratos.size > 2000000) {
+          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
+        }
+        if (!this.validator.filtroTipoArchivo(archivoContratos.type)) {
+          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
+        }
+      }
+    }
+  }
+
+  verModalConstanciaContratos() {
+    this.viewConstanciaContratos = true;
+  }
+
+  regresaHtmlContratos(objectUrl: string) {
+    if (this.provModelo.typoContratos === 'application/pdf') {
+      // Contexto de Resource URL para el <iframe>
+      this.provModelo.htmlContratosPdf = this.sanitizer.bypassSecurityTrustResourceUrl(objectUrl);
+      this.provModelo.htmlContratosImg = null;
+    } else {
+      // Contexto de URL normal para la etiqueta <img> (jpg, png, etc.)
+      this.provModelo.htmlContratosImg = this.sanitizer.bypassSecurityTrustUrl(objectUrl);
+      this.provModelo.htmlContratosPdf = null;
+    }
+    this.cd.detectChanges();
   }
 
   deleteDocContratos() {
     var file_contratos = document.getElementById("file_contratos");
-    this.provModelo.htmlContratos = "";
+    this.provModelo.htmlContratosPdf = null;
+    this.provModelo.htmlContratosImg = null;
     this.provModelo.docContratos = "";
     this.validator.limpiaTR("#trDocContratos");
     this.validator.limpiaInputRow(file_contratos);
@@ -1213,81 +1340,6 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
     );
   }
 
-  cargaDocscumplimiento(e: any) {
-    var local = this;
-    for (let i = 0; i < e.target.files.length; i++) {
-      const document = e.target.files[i];
-      let reader = new FileReader();
-      reader.readAsDataURL(document);
-      if (document.size <= 2000000 && this.validator.filtroTipoArchivo(document.type) == true) {
-        this.provModelo.typoCumplimientoObFiscales = document.type;
-        this.validator.correctoTR("#trDocCumplimientoObFiscales");
-        this.provModelo.docCumplimientoObFiscales = document
-        reader.onload = function () {
-          //let imgPerfil = '<img class="responsive-img" style="width: 100%!important; height: 100%!important;border-radius: 8px;position: relative;z-index: 0;" src="'+reader.result+'">';
-          //let imgPerfil = '<iframe id="frameimagenAltaCumplimientoObFiscalProv" style="width: 100%!important; height: 100%!important;border-radius: 8px;position: relative;z-index: 0;" src="'+reader.result+'" frameborder="0"></iframe>';
-          local.regresaHtmlCumplimientoObFiscales(reader.result);
-        };
-      } else {
-        this.validator.errorTR("#trDocCumplimientoObFiscales");
-        this.provModelo.htmlCumplimientoObFiscales = "";
-        if (document.size > 2000000) {
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
-        }
-        if (document.type != 'image/jpeg' && document.type != 'image/jpg' && document.type != 'image/png') {
-          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
-        }
-      }
-    }
-  }
-
-  regresaHtmlCumplimientoObFiscales(text_document: any) {
-    this.provModelo.htmlCumplimientoObFiscales = this.sanitizer.bypassSecurityTrustResourceUrl(text_document);
-  }
-
-  deleteDocCumplimientoObFiscales() {
-    var file_cumplimiento_obfisc = document.getElementById("file_cumplimiento_obfisc");
-    this.provModelo.htmlCumplimientoObFiscales = "";
-    this.provModelo.docCumplimientoObFiscales = "";
-    this.validator.limpiaTR("#trDocCumplimientoObFiscales");
-    this.validator.limpiaInputRow(file_cumplimiento_obfisc);
-  }
-
-  clickEscannercumplimiento() {//readerSitFiscalProv
-    var cameraId: any = '';
-    Html5Qrcode.getCameras().then(devices => {
-      if (devices && devices.length) {
-        cameraId = devices[0].id;
-        //console.log(cameraId);
-      }
-    }).catch(err => {
-      // handle err
-    });
-    let config: any = { fps: 10, qrbox: { width: 250, height: 250 } };
-    let codeQrstfiscal: any = new Html5QrcodeScanner("readerOpinionCumplimientoProv", config, false);
-    codeQrstfiscal.render(this.scanYesCumplimiento, this.onScanErrorCumplim);
-  }
-
-  scanYesCumplimiento(decodedText: any, decodedResult: any) {
-    //console.log(`Scan result: ${decodedText}`, decodedResult);
-    global.imagenUrlClFrvQrCumplim = decodedText;
-    $("#divImgClassCumplimientoObFiscalProv").removeClass("btnError");
-    let imgPerfil = '<iframe id="frameimagenAltaCumplimientoObFiscalProv" style="width: 100%!important; height: 100%!important;border-radius: 8px;position: relative;z-index: 0;" src="' + decodedText + '" frameborder="0"></iframe>';
-    $("#divImgClassCumplimientoObFiscalProv").html(imgPerfil);
-    Swal.fire({
-      position: 'center',
-      icon: 'success',
-      title: 'escaneo completado',
-      showConfirmButton: false,
-      timer: 3000,
-      customClass: {
-        popup: 'my-swal-zindex'
-      }
-    })
-  }
-
-  onScanErrorCumplim(errorMessage: any) { console.log(`Code scan error = ${errorMessage}`); }
-
   //credito
   aceptaCreditoProv(event: any) {
     this.provModelo.decideaceptcredito = event.checked ? true : false;
@@ -1307,7 +1359,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
 
   keyupLimiteCredito(event: any) {
     const validacion = event.value != "" && this.validator.filtroNum(event.value);
-    this.provModelo.limite_credito = validacion ? numeral(event.value).format('$0,0.00') : numeral("0.00").format('$0,0.00');
+    this.provModelo.limite_credito = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -1361,43 +1413,53 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
   }
 
   cargaDocsEstadoCuenta(e: any) {
-    var local = this;
     for (let i = 0; i < e.target.files.length; i++) {
-      const document = e.target.files[i];
-      let reader = new FileReader();
-      reader.readAsDataURL(document);
-      if (document.size <= 2000000 && this.validator.filtroTipoArchivo(document.type) == true) {
-        this.provModelo.typoEstadoCuenta = document.type;
+      const archivoEstadoCuenta = e.target.files[i];
+      if (archivoEstadoCuenta.size <= 2000000 && this.validator.filtroTipoArchivo(archivoEstadoCuenta.type) == true) {
+        this.provModelo.typoEstadoCuenta = archivoEstadoCuenta.type;
         this.validator.correctoTR("#trDocEstadoCuenta");
-        this.provModelo.docEstadoCuenta = document;
+        this.provModelo.docEstadoCuenta = archivoEstadoCuenta;
+        const objectUrl = URL.createObjectURL(archivoEstadoCuenta);
 
-        reader.onload = function (this) {
-          //let imgPerfil = '<img class="responsive-img" style="width: 100%!important; height: 100%!important;border-radius: 8px;position: relative;z-index: 0;" src="'+reader.result+'">';
-          //let imgPerfil = '<iframe id="framedocSituacionFiscal" style="width: 100%!important; height: 100%!important;border-radius: 8px;position: relative;z-index: 0;" src="'+reader.result+'" frameborder="0"></iframe>';
-          local.regresaHtmlEstadoCuenta(reader.result);
-        }
+        setTimeout(() => {
+          this.regresaHtmlEstadoCuenta(objectUrl);
+        });
       } else {
         this.validator.errorTR("#trDocEstadoCuenta");
         this.provModelo.typoEstadoCuenta = "";
-        this.provModelo.htmlEstadoCuenta = "";
-        if (e.target.files[0].size > 2000000) {
+        this.provModelo.htmlEstadoCuentaPdf = null;
+        this.provModelo.htmlEstadoCuentaImg = null;
+        if (archivoEstadoCuenta.size > 2000000) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
         }
-        if (document.type != 'image/jpeg' && document.type != 'image/jpg' && document.type != 'image/png') {
+        if (!this.validator.filtroTipoArchivo(archivoEstadoCuenta.type)) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
         }
       }
-      console.log(this.provModelo.htmlEstadoCuenta);
     }
   }
 
-  regresaHtmlEstadoCuenta(text_document: any) {
-    this.provModelo.htmlEstadoCuenta = this.sanitizer.bypassSecurityTrustResourceUrl(text_document);
+  verModalDocEstadoCuenta() {
+    this.viewEstadoCuentaDoc = true;
+  }
+
+  regresaHtmlEstadoCuenta(objectUrl: string) {
+    if (this.provModelo.typoEstadoCuenta === 'application/pdf') {
+      // Contexto de Resource URL para el <iframe>
+      this.provModelo.htmlEstadoCuentaPdf = this.sanitizer.bypassSecurityTrustResourceUrl(objectUrl);
+      this.provModelo.htmlEstadoCuentaImg = null;
+    } else {
+      // Contexto de URL normal para la etiqueta <img> (jpg, png, etc.)
+      this.provModelo.htmlEstadoCuentaImg = this.sanitizer.bypassSecurityTrustUrl(objectUrl);
+      this.provModelo.htmlEstadoCuentaPdf = null;
+    }
+    this.cd.detectChanges();
   }
 
   deleteDocEstadoCuenta() {
     var file_estado_cuenta = document.getElementById("file_estado_cuenta");
-    this.provModelo.htmlEstadoCuenta = "";
+    this.provModelo.htmlEstadoCuentaPdf = null;
+    this.provModelo.htmlEstadoCuentaImg = null;
     this.provModelo.docEstadoCuenta = "";
     this.validator.limpiaTR("#trDocCumplimientoObFiscales");
     this.validator.limpiaInputRow(file_estado_cuenta);
@@ -1524,15 +1586,58 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
   }
 
   //funciones de registro
-  get validateToRegistro():Boolean {
-    const v_reembolsos = !this.provModelo.habilitado_para_reembolsos || (this.provModelo.habilitado_para_reembolsos && this.provModelo.email_para_reembolsos != '' && this.validator.filtroCorreo(this.provModelo.email_para_reembolsos));
-    const v_contacto = !this.provModelo.decideinfocontacto || (this.provModelo.decideinfocontacto && this.provModelo.listaContactoPersonal.length > 0);
-    const v_fiscales = !this.provModelo.tiene_docs_fiscales || this.provModelo.tiene_docs_fiscales && this.provModelo.docSituacionFiscal != null && this.provModelo.docCumplimientoObFiscales != null;
-    const v_credito = !this.provModelo.decideaceptcredito || (this.provModelo.decideaceptcredito && this.provModelo.moneda_code != "" && this.provModelo.limite_credito != "" && this.provModelo.dias_pago_credito != 0 && this.validator.filtroNum(this.provModelo.dias_pago_credito));
-    const v_fpag = !this.provModelo.decideformapago || (this.provModelo.decideformapago && this.provModelo.tknFormaPagoProv != "" && this.provModelo.docEstadoCuenta != null && this.provModelo.docSituacionFiscal != null && this.provModelo.tipoReferenciaPago != '' &&
-      this.validator.strFilEmp(this.provModelo.tipoReferenciaPago));
-
-    return this.validatePersonales && v_reembolsos && v_contacto && v_fiscales && v_credito && v_fpag && this.validateUbicacion;
+  //get validateToRegistro():Boolean {
+  //  const v_reembolsos = !this.provModelo.habilitado_para_reembolsos || (this.provModelo.habilitado_para_reembolsos && this.provModelo.email_para_reembolsos != '' && this.validator.filtroCorreo(this.provModelo.email_para_reembolsos));
+  //  const v_contacto = !this.provModelo.decideinfocontacto || (this.provModelo.decideinfocontacto && this.provModelo.listaContactoPersonal.length > 0);
+  //  const v_fiscales = !this.provModelo.tiene_docs_fiscales || this.provModelo.tiene_docs_fiscales && this.provModelo.docSituacionFiscal != null && this.provModelo.docCumplimientoObFiscales != null;
+  //  const v_credito = !this.provModelo.decideaceptcredito || (this.provModelo.decideaceptcredito && this.provModelo.moneda_code != "" && this.provModelo.limite_credito != "" && this.provModelo.dias_pago_credito != 0 && this.validator.filtroNum(this.provModelo.dias_pago_credito));
+  //  const v_fpag = !this.provModelo.decideformapago || (this.provModelo.decideformapago && this.provModelo.tknFormaPagoProv != "" && this.provModelo.docEstadoCuenta != null && this.provModelo.docSituacionFiscal != null && this.provModelo.tipoReferenciaPago != '' &&
+  //    this.validator.strFilEmp(this.provModelo.tipoReferenciaPago));
+  //
+  //  return this.validatePersonales && v_reembolsos && v_contacto && v_fiscales && v_credito && v_fpag && this.validateUbicacion;
+  //}
+  get validateToRegistro(): boolean {
+    // 1. Validaciones base generales
+    const baseValido = this.validatePersonales && this.validateUbicacion;
+    if (!baseValido) return false;
+  
+    // 2. Bloque de contacto
+    const v_contacto = !this.provModelo.decideinfocontacto || 
+      (this.provModelo.listaContactoPersonal.length > 0);
+  
+    // 3. Bloque fiscal (incluyendo docContratos que estaba en la opción 2)
+    const v_fiscales = !this.provModelo.tiene_docs_fiscales ||  (
+      this.provModelo.docSituacionFiscal != null || 
+      this.provModelo.docCumplimientoObFiscales != null || 
+      this.provModelo.docContratos != null
+    );
+  
+    // 4. Bloque de crédito
+    const v_credito = !this.provModelo.decideaceptcredito || (
+      this.provModelo.moneda_code !== "" && 
+      this.provModelo.limite_credito > 0 && 
+      this.provModelo.dias_pago_credito !== 0 && 
+      this.validator.filtroNum(this.provModelo.dias_pago_credito)
+    );
+  
+    // 5. Bloque de forma de cobro / pago (con la regla especial del token)
+    let v_fpag = true;
+    if (this.provModelo.decideformapago) {
+      if (this.provModelo.tknFormaPagoProv === "") {
+        v_fpag = false;
+      } else if (this.provModelo.tknFormaPagoProv === "RkxGMTRidG44ZWJJYVh0dUlDK1o4Zz09OjoxMjM0NTY3ODEyMzQ1Njc4") {
+        const tipoReferenciaValido = this.provModelo.tipoReferenciaPago !== '' && 
+          this.validator.strFilEmp(this.provModelo.tipoReferenciaPago);
+        
+        const clabeValida = this.provModelo.tipoReferenciaPago !== 'ci' || 
+          this.provModelo.clabeInterbancariaPago !== '';
+  
+        v_fpag = tipoReferenciaValido && clabeValida;
+      }
+    }
+  
+    // Resultado final consolidado
+    return v_contacto && v_fiscales && v_credito && v_fpag;
   }
 
   solicitaRegistroProveedor(form:{reset:() => void;}): void {
@@ -1563,9 +1668,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
             this.provModelo.comercial_nombre,
             this.provModelo.paistoken,
             this.provModelo.sitio_web,
-            [],
             this.provModelo.tknRegimenFiscal,
-            this.provModelo.cuenta_contable,
 
             this.provModelo.decideinfocontacto,
             this.provModelo.listaContactoPersonal,
@@ -1576,6 +1679,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
             this.provModelo.docCumplimientoObFiscales,
             global.imagenUrlClFrvQrCumplim,
             this.provModelo.docContratos,
+            global.imagenUrlClFrvQrContratos,
             this.files_anexos,
             this.provModelo.noCargaDocsFiscalesRazon,
 
@@ -1609,7 +1713,7 @@ export class AltaProvEgresosExtranjerosComponent implements OnInit {
               }
             },
             error => {
-              //console.log(error);
+              console.log(error);
             }
           )
         }

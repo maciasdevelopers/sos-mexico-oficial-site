@@ -40,16 +40,21 @@
       <tr>
         <th class="ultimo"></th>
         <th>Producto/Servicio</th>
-        <th class="ultimo">Series</th>
-        <th class="ultimo">Lotes</th>
-        <th class="ultimo">Pedimientos aduanales</th>
-        <th style="width: 120px;">Precio con Imp.</th>
-        <th style="width: 120px;">Precio sin Imp.</th>
+        <th class="ultimo" pTooltip="Series" tooltipPosition="top"><i class="fa-solid fa-layer-group"></i></th>
+        <th class="ultimo" pTooltip="Lotes" tooltipPosition="top"><i class="fa-solid fa-boxes-stacked"></i></th>
+        <th class="ultimo" pTooltip="Pedimientos aduanales" tooltipPosition="top"><i class="fa-solid fa-file-signature"></i></th>
+        <th style="width: 120px;">Precio sin impuestos</th>
+        <th style="width: 120px;">Precio con impuestos</th>
         <th style="width: 100px;">Cantidad</th>
-        <th class="ultimo">Desc.</th>
-        <th style="width: 80px;">Promo.</th>
+        <th class="ultimo" pTooltip="Descuentos" tooltipPosition="top"><i class="fa-solid fa-tags"></i></th>
+        <th class="ultimo" pTooltip="Promociones" tooltipPosition="top">
+          <span class="spanIcon fa-stack" style="font-size: 0.65em;">
+            <i class="fa-solid fa-bag-shopping fa-stack-2x"></i>
+            <i class="fa-solid fa-percent fa-stack-1x" style="color: #2962ff; top: 3px; font-size: 0.85em;"></i>
+          </span>
+        </th>
         <th style="width: 120px;">Importe</th>
-        <th style="width: 80px;">Agregar</th>
+        <th class="ultimo"></th>
       </tr>
     </ng-template>
     <ng-template pTemplate="body" let-listaPVentas>
@@ -61,57 +66,61 @@
           </div>
         </td>
         <td class="name">{{listaPVentas.clasificacion+" "+listaPVentas.sat+" "+listaPVentas.clave+" "+listaPVentas.concepto}}</td>
-        <td>
+        <td class="ultimo">
           @if (listaPVentas.series.length == 0) {
             <a pButton type="button" class="btn p-button-rounded bg-blue-600 disabled" disabled>
-              <i class="fa-solid fa-layer-group"></i>
+              <i class="fa-solid fa-ban"></i>
             </a>
           } @else {
             <a pButton type="button" class="btn p-button-rounded bg-blue-600" (click)="mostrarModalSeries(listaPVentas)">
-              <i class="fa-solid fa-layer-group"></i>
+              <!--<i class="fa-solid" [ngClass]="conceptList.articulo_homologado_token == '' ? 'fa-eye' : 'fa-check-double'"></i>-->
+              <i class="fa-solid fa-eye"></i>
             </a>
           }
         </td>
-        <td>
+        <td class="ultimo">
           @if (listaPVentas.lotes.length == 0) {
             <a pButton type="button" class="btn p-button-rounded bg-blue-600 disabled" disabled>
-              <i class="fa-solid fa-boxes-stacked"></i>
+              <i class="fa-solid fa-ban"></i>
             </a>
           } @else {
             <a pButton type="button" class="btn p-button-rounded bg-blue-600" (click)="mostrarModalLotes(listaPVentas)">
-              <i class="fa-solid fa-boxes-stacked"></i>
+              <!--<i class="fa-solid" [ngClass]="conceptList.articulo_homologado_token == '' ? 'fa-eye' : 'fa-check-double'"></i>-->
+              <i class="fa-solid fa-eye"></i>
             </a>
           }
         </td>
-        <td>
+        <td class="ultimo">
           @if (listaPVentas.pedimentos_aduanales.length == 0) {
             <a pButton type="button" class="btn p-button-rounded bg-blue-600 disabled" disabled>
-              <i class="fa-solid fa-file-signature"></i>
+              <i class="fa-solid fa-ban"></i>
             </a>
           } @else {
             <a pButton type="button" class="btn p-button-rounded bg-blue-600" (click)="mostrarModalPedimentosAduanales(listaPVentas)">
-              <i class="fa-solid fa-file-signature"></i>
+              <!--<i class="fa-solid" [ngClass]="conceptList.articulo_homologado_token == '' ? 'fa-eye' : 'fa-check-double'"></i>-->
+              <i class="fa-solid fa-eye"></i>
             </a>
           }
         </td>
-        <td>${{listaPVentas.precioBaseConImp}}</td>
         <td>${{listaPVentas.precioBase}}</td>
+        <td>${{listaPVentas.precioBaseConImp}}</td>
         <td>
           <input pInputText type="number" [(ngModel)]="listaPVentas.dataCantidad" (keyup)="cantidadKeyup($event)" class="form-control form-control-sm"/>
         </td>
-        <td>
+        <td class="ultimo">
           @if (listaPVentas.arrayDescuentos.length == 0) {
             <a pButton type="button" class="btn p-button-rounded bg-blue-600 disabled" disabled>
-              <i class="fa-solid fa-tags"></i>
+              <i class="fa-solid fa-ban"></i>
             </a>
           } @else {
             <a pButton type="button" class="btn p-button-rounded bg-blue-600 spanButton" (click)="mostrarModalDescuentos(listaPVentas)">
-              <i class="fa-solid fa-tags"></i>
+              <!--<i class="fa-solid" [ngClass]="conceptList.articulo_homologado_token == '' ? 'fa-eye' : 'fa-check-double'"></i>-->
+              <i class="fa-solid fa-eye"></i>
               <span class="spanNotificacion bg-danger">{{listaPVentas.arrayDescuentos.length}}</span>
             </a>
           }
         </td>
-        <td>
+        <td class="ultimo">
           @if (listaPVentas.arrayPromociones.length == 0) {
             <a pButton type="button" class="btn p-button-rounded bg-blue-600 disabled" disabled>
               <span class="spanIcon fa-stack" style="font-size: 0.65em;">
@@ -130,8 +139,10 @@
           }
         </td>
         <td class="tdImportePartida">${{listaPVentas.importePartida}}</td>
-        <td>
-          <button pButton pRipple type="button" icon="pi pi-shopping-cart" class="p-button-rounded p-button-success p-button-sm" (click)="descargaArticulo($event, listaPVentas)"></button>
+        <td class="ultimo">
+          <a pButton type="button" class="btn text-bg-success rounded-3" (click)="descargaArticulo($event, listaPVentas)">
+            <i class="fa-solid fa-cart-plus"></i>
+          </a>
         </td>
       </tr>
     </ng-template>

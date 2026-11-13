@@ -62,7 +62,7 @@ export class AltaClienteMxComponent implements OnInit {
   PmAllRegFisArray: any = [];
   arraYpais: InterfPais[] = [];
   catalogo_monedas_api: any = [];
-  prorrateo_moneda_opcion = null;
+  credito_moneda_opcion = null;
   cred_comienza_cobro: any = [];
 
   public validateRfcExtBool: boolean = true;
@@ -854,7 +854,7 @@ export class AltaClienteMxComponent implements OnInit {
   cargaDocssitfiscal(e: any) {
     for (let i = 0; i < e.target.files.length; i++) {
       const archivoSitFiscal = e.target.files[i];
-      if (archivoSitFiscal.size <= 2000000 && this.validator.filtroTipoArchivo(archivoSitFiscal.type) == true) {
+      if (archivoSitFiscal.size <= 2000000 && this.validator.filtroTipoArchivo(archivoSitFiscal.type)) {
         this.modeloCliente.typoSituacionFiscal = archivoSitFiscal.type;
         this.validator.correctoTR("#trDocSitFiscal");
         this.modeloCliente.docSituacionFiscal = archivoSitFiscal;
@@ -871,7 +871,7 @@ export class AltaClienteMxComponent implements OnInit {
         if (archivoSitFiscal.size > 2000000) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
         }
-        if (this.validator.filtroTipoArchivo(archivoSitFiscal.type)) {
+        if (!this.validator.filtroTipoArchivo(archivoSitFiscal.type)) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
         }
       }
@@ -924,7 +924,7 @@ export class AltaClienteMxComponent implements OnInit {
   cargaDocscumplimiento(e: any) {
     for (let i = 0; i < e.target.files.length; i++) {
       const archivoCumpObFisc = e.target.files[i];
-      if (archivoCumpObFisc.size <= 2000000 && this.validator.filtroTipoArchivo(archivoCumpObFisc.type) == true) {
+      if (archivoCumpObFisc.size <= 2000000 && this.validator.filtroTipoArchivo(archivoCumpObFisc.type)) {
         this.modeloCliente.typoCumplimientoObFiscales = archivoCumpObFisc.type;
         this.validator.correctoTR("#trDocCumplimientoObFiscales");
         this.modeloCliente.docCumplimientoObFiscales = archivoCumpObFisc;
@@ -939,6 +939,9 @@ export class AltaClienteMxComponent implements OnInit {
         this.modeloCliente.htmlCumplimientoObFiscalesImg = null;
         if (archivoCumpObFisc.size > 2000000) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
+        }
+        if (!this.validator.filtroTipoArchivo(archivoCumpObFisc.type)) {
+          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
         }
       }
     }
@@ -990,11 +993,12 @@ export class AltaClienteMxComponent implements OnInit {
     var local = this;
     for (let i = 0; i < e.target.files.length; i++) {
       const archivoContratos = e.target.files[i];
-      if (archivoContratos.size <= 2000000 && this.validator.filtroTipoArchivo(archivoContratos.type) == true) {
+      if (archivoContratos.size <= 2000000 && this.validator.filtroTipoArchivo(archivoContratos.type)) {
         this.modeloCliente.typoContratos = archivoContratos.type;
         this.validator.correctoTR("#trDocContratos");
         this.modeloCliente.docContratos = archivoContratos;
         const objectUrl = URL.createObjectURL(archivoContratos);
+        
         setTimeout(() => {
           this.regresaHtmlContratos(objectUrl);
         });
@@ -1004,6 +1008,9 @@ export class AltaClienteMxComponent implements OnInit {
         this.modeloCliente.htmlContratosImg = null;
         if (archivoContratos.size > 2000000) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
+        }
+        if (!this.validator.filtroTipoArchivo(archivoContratos.type)) {
+          this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
         }
       }
     }
@@ -1172,10 +1179,10 @@ export class AltaClienteMxComponent implements OnInit {
         this.modeloCliente.typoEstadoCuenta = "";
         this.modeloCliente.htmlEstadoCuentaPdf = null;
         this.modeloCliente.htmlEstadoCuentaImg = null;
-        if (e.target.files[0].size > 2000000) {
+        if (archivoEstadoCuenta.size > 2000000) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Este documento excede el tamaño permitido (2MB)', life: 3000 });
         }
-        if (archivoEstadoCuenta.type != 'image/jpeg' && archivoEstadoCuenta.type != 'image/jpg' && archivoEstadoCuenta.type != 'image/png') {
+        if (!this.validator.filtroTipoArchivo(archivoEstadoCuenta.type)) {
           this.messageService.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Formato de documento es incorrecto, debe ser Pdf ó imagenes tipo jpg o png', life: 3000 });
         }
       }
@@ -1463,7 +1470,7 @@ export class AltaClienteMxComponent implements OnInit {
         const clabeValida = this.modeloCliente.tipoReferenciaPago !== 'ci' || 
           this.modeloCliente.clabeInterbancariaPago !== '';
   
-        v_fpag = Boolean(this.modeloCliente.docEstadoCuenta) && tipoReferenciaValido && clabeValida;
+        v_fpag = tipoReferenciaValido && clabeValida;
       }
     }
   
