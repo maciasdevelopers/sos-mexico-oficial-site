@@ -1,15 +1,15 @@
 import { Component,OnInit, ElementRef, Renderer2, ViewChild, Input } from '@angular/core';
-import { ListaPreciosServiceService } from '../../../../../servicios/ssic/lista-precios-service.service';
-import { ProductosService } from '../../../../../servicios/ssic/productos.service';
-import { ServiciosService } from '../../../../../servicios/ssic/servicios.service';
+import { ListaPreciosServiceService } from '../../src/app/servicios/ssic/lista-precios-service.service';
+import { ProductosService } from '../../src/app/servicios/ssic/productos.service';
+import { ServiciosService } from '../../src/app/servicios/ssic/servicios.service';
 import { ActivatedRoute } from '@angular/router';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { ImpuestosServService } from '../../../../../servicios/ssic/impuestos-serv.service';
+import { ValidatorServService } from '../../src/app/servicios/validator-serv.service';
+import { ImpuestosServService } from '../../src/app/servicios/ssic/impuestos-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 
 @Component({
-  selector: 'app-lista-precios',
+  selector: 'ingresos_ventas_lista_precios',
   templateUrl: './lista-precios.component.html',
   standalone:false,
   styleUrls: [
@@ -32,7 +32,7 @@ import Swal from 'sweetalert2';
     '../../../../../styles/paginador.css',
     '../../../../../styles/landing.css',
     '../../../../../styles/navegador.css',
-    '../../inventarios.css',
+    '../../ingresos.css',
     './lista-precios.component.css'
   ]
 })

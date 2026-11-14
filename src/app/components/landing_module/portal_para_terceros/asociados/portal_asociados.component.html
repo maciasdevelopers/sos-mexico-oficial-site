@@ -186,7 +186,7 @@
                           <li class="list-group-item">Estado: {{dirModelo.dipomex_cod_postal_estado}}</li>
                           <li class="list-group-item">Municipio: {{dirModelo.dipomex_cod_postal_municipio}}</li>
                           <li class="list-group-item">C&oacute;digo postal: {{dirModelo.dipomex_cod_postal_cp}}</li>
-                          <li class="list-group-item" *ngIf="dirModelo.dipomex_cod_postal_colonias.length == 0">Colonias: ---</li>
+                          <li class="list-group-item" *ngIf="dirModelo.dipomex_cod_postal_colonias.length == 0">Colonias: --- </li>
                           <li class="list-group-item itemFor" *ngIf="dirModelo.dipomex_cod_postal_colonias.length > 0">Colonias: <p *ngFor="let col of dirModelo.dipomex_cod_postal_colonias" (click)="soliFactura_ColoniaCP(col);">{{col}}</p></li>
                           <li class="list-group-item itemColoniaSeleted" *ngIf="dirModelo.dipomex_cod_postal_colonia_vinculada != ''">Colonia seleccionada: {{dirModelo.dipomex_cod_postal_colonia_vinculada}}</li>
                         </ul>

@@ -274,7 +274,7 @@ export class PagoOrdenForCompraComponent implements OnInit {
     validacion_xml ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupMonedaPagoSave(opcion: any) {
+  changeMonedaPagoSave(opcion: any) {
     console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("selectedMonedaCode");
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);

@@ -373,12 +373,12 @@ export class ProveedorInfoContactos {
     contacto.ver_telefonos = contacto.ver_telefonos ? false : true;
   }
 
-  contRegistradoNewPhoneTipo(valor:any){
-    var newTelContRegistradoEtiqueta = document.getElementById("newTelContRegistradoEtiqueta");
+  contRegistradoNewPhoneTipo(valor:any,index:number){
+    var listContactProvNewTelEtiqueta = document.getElementById("listContactProvNewTelEtiqueta"+index);
     const tip_tel = this.tipos_telefonos.find((row:any) => row.valor === valor);
     const validacion = valor != "" && this.validator.filtroAlfaNumerico(tip_tel?.valor) && typeof tip_tel !== 'undefined';
     this.provContactoRegistNewPhoneEtiqueta = validacion ? tip_tel.valor : '';
-    validacion ? this.validator.correctoSelectBrowser(newTelContRegistradoEtiqueta) : this.validator.errorSelectBrowser(newTelContRegistradoEtiqueta);
+    validacion ? this.validator.correctoSelectBrowser(listContactProvNewTelEtiqueta) : this.validator.errorSelectBrowser(listContactProvNewTelEtiqueta);
   }
 
   contRegistradoNewPhoneProbar(){
@@ -396,12 +396,12 @@ export class ProveedorInfoContactos {
     }
   }
 
-  contRegistradoNewPhoneNumero(event:any){
-    var txtTelefonoForContRegClient = document.getElementById("txtTelefonoForContRegClient");
+  contRegistradoNewPhoneNumero(index:number){
+    var listContactProvNewTelNumber = document.getElementById("listContactProvNewTelNumber"+index);
     const phone = this.formInsideData.value.phone;
     const validacion = this.formInsideData.valid && phone.length >= 5 && this.validator.filtroPhone(phone);
     this.provContactoRegistNewPhoneNumero = validacion ? phone : '';
-    validacion ? this.validator.correctoTelefonos(txtTelefonoForContRegClient) : this.validator.errorTelefonos(txtTelefonoForContRegClient);
+    validacion ? this.validator.correctoTelefonos(listContactProvNewTelNumber) : this.validator.errorTelefonos(listContactProvNewTelNumber);
   }
 
   contRegistradoNewPhoneExtension(event:any){
@@ -658,14 +658,14 @@ export class ProveedorInfoContactos {
   }
 
   nuevoContactoProveedorAddEmail() {
-    var contPersEmail:any = document.getElementById("contPersClientNewEmail");
+    var newContactProvEmailNew:any = document.getElementById("newContactProvEmailNew");
     const validacion = this.modeloContactoProv.emailContactoReg != '' && this.validator.filtroCorreo(this.modeloContactoProv.emailContactoReg);
     if (validacion) {
       this.modeloContactoProv.contactoListMail.push(this.modeloContactoProv.emailContactoReg);
       this.modeloContactoProv.emailContactoReg = '';
-      this.validator.limpiaInputRow(contPersEmail);
+      this.validator.limpiaInputRow(newContactProvEmailNew);
     } else {
-      this.validator.errorInputRow(contPersEmail);
+      this.validator.errorInputRow(newContactProvEmailNew);
     }
   }
 
@@ -691,11 +691,11 @@ export class ProveedorInfoContactos {
   }
 
   nuevoContactoClienteTelefonoTipo(valor:any){
-    var etiquetaCont_regProv = document.getElementById("etiquetaCont_regProv");
+    var newContactProvPhoneNewEtiqueta = document.getElementById("newContactProvPhoneNewEtiqueta");
     const tip_tel = this.tipos_telefonos.find((row:any) => row.valor === valor);
     const validacion = valor != "" && this.validator.filtroAlfaNumerico(tip_tel?.valor) && typeof tip_tel !== 'undefined';
     this.modeloContactoProv.phoneContactoEtiqueta = validacion ? tip_tel.valor : '';
-    validacion ? this.validator.correctoSelectBrowser(etiquetaCont_regProv) : this.validator.errorSelectBrowser(etiquetaCont_regProv);
+    validacion ? this.validator.correctoSelectBrowser(newContactProvPhoneNewEtiqueta) : this.validator.errorSelectBrowser(newContactProvPhoneNewEtiqueta);
   }
 
   probarNewTextPhone() {
@@ -714,11 +714,11 @@ export class ProveedorInfoContactos {
   }
 
   nuevoContactoProveedorTelefonoNumero(event: any) {
-    var telefonoCliente = document.getElementById("txtTelefonoNewCont_regProv");
+    var newContactProvPhoneNewNumero = document.getElementById("newContactProvPhoneNewNumero");
     const phone = this.formInsideData.value.phone;
     const validacion = this.formInsideData.valid && phone.length >= 5 && this.validator.filtroPhone(phone);
     this.modeloContactoProv.phoneContactoPhoneNumber = validacion ? phone : '';
-    validacion ? this.validator.correctoTelefonos(telefonoCliente) : this.validator.errorTelefonos(telefonoCliente);
+    validacion ? this.validator.correctoTelefonos(newContactProvPhoneNewNumero) : this.validator.errorTelefonos(newContactProvPhoneNewNumero);
   }
 
   nuevoContactoProveedorTelefonoExtension(event: any) {
@@ -735,9 +735,9 @@ export class ProveedorInfoContactos {
   }
 
   addPhoneNewContacto() {
-    var etiquetaCont_regClient: any = document.getElementById("etiquetaNewCont_regClient");
-    var txtTelefonoCont_reg: any = document.getElementById("txtTelefonoNewCont_regProv");
-    var txtExtension_reg: any = document.getElementById("txtExtensionNewCont_regClient");
+    var etiquetaCont_regClient: any = document.getElementById("newContactProvPhoneNewEtiqueta");
+    var txtTelefonoCont_reg: any = document.getElementById("newContactProvPhoneNewNumero");
+    var txtExtension_reg: any = document.getElementById("newContactProvPhoneNewExtension");
     
     this.modeloContactoProv.contactoListTelefono.push({
       "etiqueta":this.modeloContactoProv.phoneContactoEtiqueta,

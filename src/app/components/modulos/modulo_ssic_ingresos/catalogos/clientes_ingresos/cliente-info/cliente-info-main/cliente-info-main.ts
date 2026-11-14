@@ -187,9 +187,7 @@ export class ClientesInfo implements OnInit{
               creditos_moneda: cli.creditos_moneda_code,
               comienza_cobro: cli.creditos_comienza
             });
-            
-            this.formInsideData.patchValue({
-            });
+
             console.log(cli.nombre_cliente_edit.length);
             cli.contacto_registrado.forEach((cont:any) => {
               cont.telefonos.forEach((tels:any) => {

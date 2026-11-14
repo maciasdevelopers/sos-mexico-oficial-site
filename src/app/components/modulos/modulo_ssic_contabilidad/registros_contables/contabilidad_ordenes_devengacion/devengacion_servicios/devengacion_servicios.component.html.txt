@@ -360,7 +360,7 @@ if ($insertCompra) {
       <label for="prorrateables" class="activeInput">{{'mon_name' | translate}}</label>
       <p-select [options]="catalogo_monedas_api" [(ngModel)]="prorrateo_moneda_opcion" name="prorrateo_moneda_opcion" id="selectedMonedaCode" optionLabel="_filtro_busqueda" [filter]="true"
         filterBy="_filtro_busqueda" [showClear]="true" [placeholder]="'opt_select' | translate"
-        class="w-full md:w-56" (onChange)="keyupMonedaPagoSave($event.value);">
+        class="w-full md:w-56" (onChange)="changeMonedaPagoSave($event.value);">
         <ng-template #selectedItem let-selectedOption>
           <div class="flex items-center gap-2">
             <div>{{selectedOption.code+" "+selectedOption.langEN}}</div>
@@ -918,7 +918,7 @@ export class ComprasProrrateosInfoComponent implements OnInit {
     console.log(this.prorrateo_fecha_contabilizacion);
   }
 
-  keyupMonedaPagoSave(opcion: any) {
+  changeMonedaPagoSave(opcion: any) {
     console.log(opcion._filtro_busqueda);
     var selectedMonedaCode = document.getElementById("selectedMonedaCode");
     const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);

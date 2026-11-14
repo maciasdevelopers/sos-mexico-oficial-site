@@ -531,7 +531,7 @@
 																					<li class="collection-item">Estado: {{dipomex_cod_postal_estado}}</li>
 																					<li class="collection-item">Municipio: {{dipomex_cod_postal_municipio}}</li>
 																					<li class="collection-item">C&oacute;digo postal: {{dipomex_cod_postal_cp}}</li>
-																					<li class="collection-item" *ngIf="dipomex_cod_postal_colonias.length == 0">Colonias: ---</li>
+																					<li class="collection-item" *ngIf="dipomex_cod_postal_colonias.length == 0">Colonias: --- </li>
 																					<li class="collection-item itemFor" *ngIf="dipomex_cod_postal_colonias.length > 0">Colonias: <p *ngFor="let col of dipomex_cod_postal_colonias" (click)="seleccionaColoniaCPDipomex(col);">{{col}}</p></li>
 																					<li class="collection-item itemColoniaSeleted" *ngIf="dipomex_cod_postal_colonia_vinculada != ''">Colonia seleccionada: {{dipomex_cod_postal_colonia_vinculada}}</li>
 																				</ul>

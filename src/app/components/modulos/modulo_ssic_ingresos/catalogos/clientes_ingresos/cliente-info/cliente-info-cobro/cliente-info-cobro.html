@@ -12,17 +12,23 @@
     
     <div class="input-group col-12">
       <label class="activeInput">Forma de cobro</label>
-      <datalist id="fpago_listReem"><option *ngFor="let fpago of listaFormasCobroIn" [value]="fpago.forma">{{"clave "+fpago.clave+", forma "+fpago.forma}}</option></datalist>
+      <datalist id="fpago_listReem">
+        @for (fpago of listaFormasCobroIn; track $index) {
+          <option [value]="fpago.forma">{{"clave "+fpago.clave+", forma "+fpago.forma}}</option>
+        }
+      </datalist>
       <input list="fpago_listReem" name="browser" type="text" [value]="clientInfo.forma_cobro_pref_tiene == true ? clientInfo.forma_cobro_pref_concepto : ''" (change)="changeFormaCobroAltaClient($event.target,clientInfo);">
     </div>
     
     @if (clientInfo.forma_cobro_pref_token_edit == 'RkxGMTRidG44ZWJJYVh0dUlDK1o4Zz09OjoxMjM0NTY3ODEyMzQ1Njc4') {
       <p-card class="card_panel_main max-w-sm w-full" header="Estado de cuenta registrado">
-        <p class="m-0">
-          <a class="btn btn_extend btn_factura btn_factura_pdf" target="_blank" [href]="clientInfo.forma_cobro_pref_estado_cuenta_doc_url">
-            <i class="fa-solid fa-file-pdf icon_pdf"></i>&nbsp;{{clientInfo.forma_cobro_pref_estado_cuenta_doc_nombre}}
-          </a>
-        </p>
+        @if (clientInfo.forma_cobro_pref_estado_cuenta_doc_nombre) {
+          <p class="m-0">
+            <a class="btn btn_extend btn_factura btn_factura_pdf" target="_blank" [href]="clientInfo.forma_cobro_pref_estado_cuenta_doc_url">
+              <i class="fa-solid fa-file-pdf icon_pdf"></i>&nbsp;{{clientInfo.forma_cobro_pref_estado_cuenta_doc_nombre}}
+            </a>
+          </p>
+        }
         <table class="centered white" style="width: 100%!important;">
           <thead>
             <tr>

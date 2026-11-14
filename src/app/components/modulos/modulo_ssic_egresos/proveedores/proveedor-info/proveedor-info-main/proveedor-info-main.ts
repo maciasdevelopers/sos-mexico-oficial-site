@@ -17,6 +17,7 @@ import Swal from 'sweetalert2';
 import numeral from 'numeral';
 import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
 import { global } from '../../../../../../servicios/global_ssic';
+import { PhoneNumberFormat, PhoneNumberUtil } from 'google-libphonenumber';
 
 @Component({
   selector: 'egresos_catalogos_proveedor_info',
@@ -70,6 +71,7 @@ export class ProveedorInfo implements OnInit{
   CountryISO = CountryISO.Mexico;
   preferredCountries: CountryISO[] = [CountryISO.Mexico, CountryISO.UnitedStates];
   formInsideData: FormGroup;
+    existingPhoneNumber: string = '+1234567890';
 
   //documentación fiscal
   public imagenPerfilPdfFiscal: any;
@@ -91,6 +93,8 @@ export class ProveedorInfo implements OnInit{
     this.formInsideData = this.fb.group({
       phone: ['', [Validators.required]],
       regimen_fiscal: null,
+      creditos_moneda: null,
+      comienza_pago: null
     });
   }
 
@@ -167,6 +171,9 @@ export class ProveedorInfo implements OnInit{
   }
 
   verDetalleProveedor() {
+    const phoneUtil = PhoneNumberUtil.getInstance();
+    const parsedPhone = phoneUtil.parseAndKeepRawInput(this.existingPhoneNumber);
+    const formattedPhone = phoneUtil.format(parsedPhone, PhoneNumberFormat.E164);
     this.proveedorServ.verDetalleProveedor(this.tokenInfoProveedor).subscribe(
       response => {
         if (response.status == 'success') {
@@ -176,9 +183,26 @@ export class ProveedorInfo implements OnInit{
             this.decision_para_reembolsos = prv.habilitado_para_reembolsos;
             
             this.formInsideData.patchValue({
-              regimen_fiscal: prv.regimen_fiscal_token// prv.regimen_fiscal_descripcion
+              regimen_fiscal: prv.regimen_fiscal_tokenregimen_fiscal_token,// prv.regimen_fiscal_descripcion
+              creditos_moneda: prv.creditos_moneda_code,
+              comienza_pago: prv.creditos_comienza
             });
             prv.habilitado_para_reembolsos ? $("#infoemail_det_reembolsos").removeClass("noneView") : $("#infoemail_det_reembolsos").addClass("noneView");
+
+            prv.contacto_registrado.forEach((cont:any) => {
+              cont.telefonos.forEach((tels:any) => {
+                console.log(tels.telefono);
+                tels.phoneForm = this.fb.group({phone: [formattedPhone, [Validators.required]]});
+                tels.phoneForm.get('phone')?.setValue(tels.telefono);
+              });
+              for (let b = 0; b < cont.telefonos.length; b++) {
+                const tel = cont.telefonos[b];
+              }
+            });
+  
+            prv.tiene_contacto_registrado ? $("#decideinfocontacto").removeClass("noneView") : $("#decideinfocontacto").addClass("noneView");
+            prv.tieneCreditoAsignado ? $("#decidecredito").removeClass("noneView") : $("#decidecredito").addClass("noneView");
+            prv.forma_cobro_pref_tiene ? $("#decideformacobroDetail").removeClass("noneView") : $("#decideformacobroDetail").addClass("noneView");
           });
         }
       },

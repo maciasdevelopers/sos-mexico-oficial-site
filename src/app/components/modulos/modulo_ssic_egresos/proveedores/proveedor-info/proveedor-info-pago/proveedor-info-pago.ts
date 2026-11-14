@@ -36,6 +36,7 @@ import { global } from '../../../../../../servicios/global_ssic';
     '../../../../../../styles/switches.css',
     '../../../../../../styles/ubicaciones.css',
     '../../../../../../styles/field_header.css',
+    '../../../../../../styles/docs_facturas.css',
     '../../../egresos.css',
     './proveedor-info-pago.css'
   ]

@@ -19,16 +19,22 @@ export class ListaPreciosServiceService {
     this.url = global.urlApi;
   }
 
-  getListaPrecios():Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post(this.url+'ingresos_catalogos_getlistaprecios',parametros, {headers: headers})
+  getCatalogoListaPrecios():Observable<any>{
+    return this._httpClient.post(this.url+'ingresos_catalogos_getlistaprecios',null)
+    .pipe(catchError(this.handlerError));
+  }
+
+  getGralListaPrecios():Observable<any>{
+    return this._httpClient.post(this.url+'ingresos_catalogos_lista_precios_general',null)
     .pipe(catchError(this.handlerError));
   }
 
   //mercancias
+    getProductosListaPrecios():Observable<any>{
+      return this._httpClient.post(this.url+'ingresos_catalogos_lista_precios_general',null)
+      .pipe(catchError(this.handlerError));
+    }
+
     registraListaPrecios(token_cat_productos:any,token_lista_precios:any,precio_detalle:any,arrayImpuestos:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_productos":token_cat_productos,
@@ -49,6 +55,11 @@ export class ListaPreciosServiceService {
     }
 
   //servicios
+    getServiciosListaPrecios():Observable<any>{
+      return this._httpClient.post(this.url+'ingresos_catalogos_lista_precios_general',null)
+      .pipe(catchError(this.handlerError));
+    }
+
     simulaprecioservicio(token_cat_servicios:any,precio_base:any):Observable<any>{
       let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
       let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_servicios":token_cat_servicios,"precio_base":precio_base});
@@ -65,15 +76,6 @@ export class ListaPreciosServiceService {
       console.log(json);
       let parametros = 'json='+json;
       return this._httpClient.post(this.url+'ingresos_catalogos_registralistapreciosserv',parametros, {headers: headers})
-      .pipe(catchError(this.handlerError));
-    }
-
-    updateListaPreciosServ():Observable<any>{
-      let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-      let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-      console.log(json);
-      let parametros = 'json='+json;
-      return this._httpClient.post(this.url+'ingresos_catalogos_getlistaprecios',parametros, {headers: headers})
       .pipe(catchError(this.handlerError));
     }
 

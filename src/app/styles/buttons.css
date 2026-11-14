@@ -18,6 +18,15 @@ button.btn{
   font-family:'roboto_cr'!important;
 }
 
+a.btn i,
+p.btn i,
+p.spanButton i,
+p-button.btn i,
+button.btn i{
+	width: 20px;
+	font-size: 15px;
+}
+
 p-button.btn,
 a.btn{
   width: 25px;
@@ -144,6 +153,47 @@ p.spanButton span{
   font-size: 15px;
   font-weight: bold;
   text-align: center;
+}
+
+a.spanButton {
+  position: static; /* Convierte al botón en el ancla del span absoluto */
+  z-index: auto;      /* Evita crear un contexto de apilamiento innecesario o usa 1 si lo requieres */
+}
+
+.spanIcon{
+	font-size: 0.65em;
+	color: #353535;
+	position: relative !important;
+	height: 25px !important;
+	line-height: 25px !important;
+	width: 25px !important;
+	text-align: center;
+}
+
+.spanIcon i:first-child{
+	width: 100%;
+	height: 25px;
+	display: flex;
+	justify-content: center;
+	align-content: center;
+	align-items: center;
+}
+
+a.spanButton span.spanNotificacion{
+  width: 15px !important;
+  height: 15px !important;
+  line-height: 15px !important;
+  font-size: 10px;
+  font-weight: bold;
+  text-align: center;
+  
+  /* Posicionamiento absoluto respecto al enlace */
+  position: absolute;
+  border-radius: 50%;
+  margin-left: 20px;
+  margin-top: -20px;
+  
+  /*z-index: 1001;  Lo manda al frente de su propio botón */
 }
 
 .btnBlueHead{

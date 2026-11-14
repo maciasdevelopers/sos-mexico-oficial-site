@@ -33,7 +33,7 @@ import { IngresosGuard } from "../../../servicios/ssic_guards/ingresos-guard";
 console.log(localStorage.length);
 const sosRutas: Routes = [
 		//ventas
-		{path:'registro_de_ventas',component: VentasMainComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'ventas',component: VentasMainComponent,canActivate:[AuthGuardService,IngresosGuard]},
 		{path:'solicitudes_de_cancelacion',component: IngresosSolicitudesCancelacion,canActivate:[AuthGuardService,IngresosGuard]},
   	//catalogos
 		//clientes

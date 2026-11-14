@@ -155,6 +155,7 @@ export class ProveedoresService {
 
   verDetalleProveedor(token_proveedor:any):Observable<any>{
     let data = {"token_proveedor":token_proveedor};
+    console.log(data);
     return this.httpClient.post(this.url+'egresos_catalogos_detalle_proveedores',data)
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
@@ -331,7 +332,6 @@ export class ProveedoresService {
   actualizaCreditosProv(
     token_cat_proveedores:any,
     token_creditos:any,
-    acepta:any,
     data_moneda_code:any,
     data_moneda_decimales:any,
     data_limite_credito:any,
@@ -341,7 +341,7 @@ export class ProveedoresService {
     let data = {
       "token_cat_proveedores":token_cat_proveedores,
       "token_creditos":token_creditos,
-      "aceptcredito":acepta,
+      //"aceptcredito":acepta,
       "data_moneda_code":data_moneda_code,
       "data_moneda_decimales":data_moneda_decimales,
       "txtlimiteCredito":data_limite_credito,
@@ -1391,12 +1391,10 @@ export class ProveedoresService {
     data_nombre_comercial:any,
     data_curp:any,
     data_sitWeb:any,
-    data_redesSociales:any,
     data_tknRegimenFiscal:any,
-    data_cuenta_contable:any,
 
     data_decideinfocontacto:any,
-    data_arrayContactoPersonalProvv_reg:any,
+    listaContactoPersonal:any,
 
     data_tiene_docs_fiscales:any,
     data_docSituacionFiscal:File,
@@ -1404,18 +1402,19 @@ export class ProveedoresService {
     data_docCumplimientoObFiscales:File,
     data_base64CodeCumplimientoObFiscales:any,
     docContratos:File,
+    data_base64CodeContratos:any,
     data_files_anexos:any,
     data_valnoCargaDocsFiscalesRazon:any,
 
     data_decideaceptcredito:any,
-    data_token_moneda:any,
+    data_moneda_code:any,
     data_limite_credito:any,
     data_dias_pago_credito:any,
     data_comienzacomputo_credito:any,
 
     data_decideformapago:any,
     data_token_forma_pago:any,
-    data_docEstadoCuenta:File,
+    docEstadoCuenta:File,
     data_base64CodeEstadoCuenta:any,
     data_tipoReferenciaPago:any,
     data_clabeInterbancariaBanco:any,
@@ -1428,19 +1427,19 @@ export class ProveedoresService {
     data_listnewdireccionNac:any
   ):Observable<any>{
     const formData = new FormData();
-    console.log(data_docSituacionFiscal+" "+data_docEstadoCuenta+" "+data_docCumplimientoObFiscales);
+    console.log(data_docSituacionFiscal+" "+docEstadoCuenta+" "+data_docCumplimientoObFiscales);
     console.log(data_base64CodeSitFical);
 
-    data_docSituacionFiscal ? formData.append('imagenAltaPdfFiscal',data_docSituacionFiscal,data_docSituacionFiscal.name) : formData.append('imagenAltaPdfFiscal','');
+    data_docSituacionFiscal ? formData.append('docSituacionFiscal',data_docSituacionFiscal,data_docSituacionFiscal.name) : formData.append('docSituacionFiscal','');
     formData.append('base64AltaPdfFiscal',data_base64CodeSitFical);
     
-    console.log(data_base64CodeCumplimientoObFiscales);
-    data_docCumplimientoObFiscales ? formData.append('imagenAltaPdfCumplimientoObFiscales',data_docCumplimientoObFiscales,data_docCumplimientoObFiscales.name) : formData.append('imagenAltaPdfCumplimientoObFiscales','');
+    data_docCumplimientoObFiscales ? formData.append('docCumplimientoObFiscales',data_docCumplimientoObFiscales,data_docCumplimientoObFiscales.name) : formData.append('docCumplimientoObFiscales','');
     formData.append('base64AltaPdfCumplimientoObFiscales',data_base64CodeCumplimientoObFiscales);
     
-    docContratos ? formData.append('imagenAltaContratos',docContratos,docContratos.name) : formData.append('imagenAltaContratos','');
+    docContratos ? formData.append('docContratos',docContratos,docContratos.name) : formData.append('docContratos','');
+    formData.append('base64AltaPdfContratos',data_base64CodeContratos);
 
-    data_docEstadoCuenta ? formData.append('imagenAltaPdfEstCuenta',data_docEstadoCuenta,data_docEstadoCuenta.name) : formData.append('imagenAltaPdfEstCuenta','');
+    docEstadoCuenta ? formData.append('docEstadoCuenta',docEstadoCuenta,docEstadoCuenta.name) : formData.append('docEstadoCuenta','');
     formData.append('base64AltaPdfEstCuenta',data_base64CodeEstadoCuenta);
 
     for (var i = 0; i < data_files_anexos.length; i++) {
@@ -1458,30 +1457,15 @@ export class ProveedoresService {
     formData.append('comercial_nombre',data_nombre_comercial);
     formData.append('curp',data_curp);
     formData.append('sitio_web',data_sitWeb);
-    formData.append('redesSociales',data_redesSociales);
     formData.append('tknRegimenFiscal',data_tknRegimenFiscal);
-    formData.append('cuenta_contable',data_cuenta_contable);
 
     formData.append('decideinfocontacto',data_decideinfocontacto ? 'true' : 'false');
-
-    //formData.append('arrayContactoPersonalProvv_reg',data_arrayContactoPersonalProvv_reg);
-    if (data_arrayContactoPersonalProvv_reg) {
-      data_arrayContactoPersonalProvv_reg.forEach((cont:any, c:any) => {
-        formData.append(`arrayContactoPersonalProvv_reg[${c}][num_lista]`, cont.num_lista);
-        formData.append(`arrayContactoPersonalProvv_reg[${c}][paterno]`, cont.paterno);
-        formData.append(`arrayContactoPersonalProvv_reg[${c}][materno]`, cont.materno);
-        formData.append(`arrayContactoPersonalProvv_reg[${c}][nombre]`, cont.nombre);
-        formData.append(`arrayContactoPersonalProvv_reg[${c}][area]`, cont.area);
-        formData.append(`arrayContactoPersonalProvv_reg[${c}][cargo]`, cont.cargo);
-        formData.append(`arrayContactoPersonalProvv_reg[${c}][emails]`, cont.emails);
-        formData.append(`arrayContactoPersonalProvv_reg[${c}][telefonos]`, cont.telefonos);
-      });
-    }
+    formData.append("arrayContactoPersonal", JSON.stringify(listaContactoPersonal));
 
     formData.append('tiene_docs_fiscales',data_tiene_docs_fiscales ? 'true' : 'false');
     formData.append('valnoCargaDocsFiscalesRazon',data_valnoCargaDocsFiscalesRazon);
     formData.append('aceptaCredito',data_decideaceptcredito ? 'true' : 'false');
-    formData.append('txtMoneda',data_token_moneda);
+    formData.append('data_moneda_code',data_moneda_code);
     formData.append('txtlimiteCredito',data_limite_credito);
     formData.append('txtdiaspagoCredit',data_dias_pago_credito);
     formData.append('selectComienzaPagoProv',data_comienzacomputo_credito);
@@ -1534,12 +1518,10 @@ export class ProveedoresService {
     data_nombre_comercial:any,
     data_pais:any,
     data_sitWeb:any,
-    data_redesSociales:any,
     data_tknRegimenFiscal:any,
-    data_cuenta_contable:any,
 
     data_decideinfocontacto:any,
-    data_arrayContactoPersonalProvv_reg:any,
+    listaContactoPersonal:any,
 
     data_tiene_docs_fiscales:any,
     data_docSituacionFiscal:File,
@@ -1547,18 +1529,19 @@ export class ProveedoresService {
     data_docCumplimientoObFiscales:File,
     data_base64CodeCumplimientoObFiscales:any,
     docContratos:File,
+    data_base64CodeContratos:any,
     data_files_anexos:any,
     data_valnoCargaDocsFiscalesRazon:any,
 
     data_decideaceptcredito:any,
-    data_token_moneda:any,
+    data_moneda_code:any,
     data_limite_credito:any,
     data_dias_pago_credito:any,
     data_comienzacomputo_credito:any,
 
     data_decideformapago:any,
     data_token_forma_pago:any,
-    data_docEstadoCuenta:File,
+    docEstadoCuenta:File,
     data_base64CodeEstadoCuenta:any,
     data_tipoReferenciaPago:any,
     data_clabeInterbancariaBanco:any,
@@ -1567,19 +1550,19 @@ export class ProveedoresService {
     data_cod_postal:any
   ):Observable<any>{
     const formData = new FormData();
-    console.log(data_docSituacionFiscal+" "+data_docEstadoCuenta+" "+data_docCumplimientoObFiscales);
+    console.log(data_docSituacionFiscal+" "+docEstadoCuenta+" "+data_docCumplimientoObFiscales);
     console.log(data_base64CodeSitFical);
 
-    data_docSituacionFiscal ? formData.append('imagenAltaPdfFiscal',data_docSituacionFiscal,data_docSituacionFiscal.name) : formData.append('imagenAltaPdfFiscal','');
+    data_docSituacionFiscal ? formData.append('docSituacionFiscal',data_docSituacionFiscal,data_docSituacionFiscal.name) : formData.append('docSituacionFiscal','');
     formData.append('base64AltaPdfFiscal',data_base64CodeSitFical);
     
-    console.log(data_base64CodeCumplimientoObFiscales);
-    data_docCumplimientoObFiscales ? formData.append('imagenAltaPdfCumplimientoObFiscales',data_docCumplimientoObFiscales,data_docCumplimientoObFiscales.name) : formData.append('imagenAltaPdfCumplimientoObFiscales','');
+    data_docCumplimientoObFiscales ? formData.append('docCumplimientoObFiscales',data_docCumplimientoObFiscales,data_docCumplimientoObFiscales.name) : formData.append('docCumplimientoObFiscales','');
     formData.append('base64AltaPdfCumplimientoObFiscales',data_base64CodeCumplimientoObFiscales);
     
-    docContratos ? formData.append('imagenAltaContratos',docContratos,docContratos.name) : formData.append('imagenAltaContratos','');
+    docContratos ? formData.append('docContratos',docContratos,docContratos.name) : formData.append('docContratos','');
+    formData.append('base64AltaPdfContratos',data_base64CodeContratos);
 
-    data_docEstadoCuenta ? formData.append('imagenAltaPdfEstCuenta',data_docEstadoCuenta,data_docEstadoCuenta.name) : formData.append('imagenAltaPdfEstCuenta','');
+    docEstadoCuenta ? formData.append('docEstadoCuenta',docEstadoCuenta,docEstadoCuenta.name) : formData.append('docEstadoCuenta','');
     formData.append('base64AltaPdfEstCuenta',data_base64CodeEstadoCuenta);
 
     for (var i = 0; i < data_files_anexos.length; i++) {
@@ -1598,30 +1581,15 @@ export class ProveedoresService {
     formData.append('comercial_nombre',data_nombre_comercial);
     formData.append('paistoken',data_pais);
     formData.append('sitio_web',data_sitWeb);
-    formData.append('redesSociales',data_redesSociales);
     formData.append('tknRegimenFiscal',data_tknRegimenFiscal);
-    formData.append('cuenta_contable',data_cuenta_contable);
 
     formData.append('decideinfocontacto',data_decideinfocontacto ? 'true' : 'false');
-
-    //formData.append('arrayContactoPersonalProvv_reg',data_arrayContactoPersonalProvv_reg);
-    if (data_arrayContactoPersonalProvv_reg) {
-      data_arrayContactoPersonalProvv_reg.forEach((cont:any, c:any) => {
-        formData.append(`arrayContactoPersonalProvv_reg[${c}][num_lista]`, cont.num_lista);
-        formData.append(`arrayContactoPersonalProvv_reg[${c}][paterno]`, cont.paterno);
-        formData.append(`arrayContactoPersonalProvv_reg[${c}][materno]`, cont.materno);
-        formData.append(`arrayContactoPersonalProvv_reg[${c}][nombre]`, cont.nombre);
-        formData.append(`arrayContactoPersonalProvv_reg[${c}][area]`, cont.area);
-        formData.append(`arrayContactoPersonalProvv_reg[${c}][cargo]`, cont.cargo);
-        formData.append(`arrayContactoPersonalProvv_reg[${c}][emails]`, cont.emails);
-        formData.append(`arrayContactoPersonalProvv_reg[${c}][telefonos]`, cont.telefonos);
-      });
-    }
+    formData.append("arrayContactoPersonal", JSON.stringify(listaContactoPersonal));
 
     formData.append('tiene_docs_fiscales',data_tiene_docs_fiscales ? 'true' : 'false');
     formData.append('valnoCargaDocsFiscalesRazon',data_valnoCargaDocsFiscalesRazon);
     formData.append('aceptaCredito',data_decideaceptcredito ? 'true' : 'false');
-    formData.append('txtMoneda',data_token_moneda);
+    formData.append('data_moneda_code',data_moneda_code);
     formData.append('txtlimiteCredito',data_limite_credito);
     formData.append('txtdiaspagoCredit',data_dias_pago_credito);
     formData.append('selectComienzaPagoProv',data_comienzacomputo_credito);

@@ -47,9 +47,6 @@ import { ListaActivoDiferidoInventariosComponent } from './inventarios_catalogos
 //Establecimientos
 import { EstablecimientosInventariosComponent } from './inventarios_catalogos/establecimientos/listaestablecimiento.component';
 
-//lista de precios
-import { ListaPreciosComponent } from './inventarios_catalogos/lista-precios/lista-precios.component';
-
 //unidades de medida
 import { UnidadesMedidaComponent } from './inventarios_catalogos/unidades-medida/unidades-medida.component';
 import { InventKardexComponent } from "./inventarios_reportes/inventarios_kardex/inventarios_kardex.component";
@@ -91,8 +88,6 @@ const sosRutas: Routes = [
   { path: 'activos_diferidos', component: ListaActivoDiferidoInventariosComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //Establecimientos
   { path: 'establecimientos', component: EstablecimientosInventariosComponent, canActivate: [AuthGuardService,InventariosGuard] },
-  //lista de precios
-  { path: 'lista_de_precios', component: ListaPreciosComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //unidades de medida
   { path: 'unidades_de_medida', component: UnidadesMedidaComponent, canActivate: [AuthGuardService,InventariosGuard] },
   //{path:'catalogodegastos',component:ListaGastoEgresosComponent,canActivate:[AuthGuardService]},

@@ -157,15 +157,10 @@
     </p-card>
 
     <p-dialog header="Constancia de situaci&oacute;n fiscal" [(visible)]="viewConstanciaSitFiscal" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
-      <!--@if (modeloDocFiscalesCL.typoSituacionFiscal == 'application/pdf') {
-        <iframe id="framedocSituacionFiscal" style="width: 100%!important; height: 60vh!important;border-radius: 8px;position: relative;z-index: 0;" [src]="modeloDocFiscalesCL.htmlSituacionFiscal" frameborder="0"></iframe>
-      } @else {
-        <img class="responsive-img" style="width: 100% !important;max-width: 100% !important;height: 100% !important;border-radius: 8px;position: relative;z-index: 0;" [src]="modeloDocFiscalesCL.htmlSituacionFiscal">
-      }-->
 
       @if (modeloDocFiscalesCL.typoSituacionFiscal == 'application/pdf') {
         @if (modeloDocFiscalesCL.htmlSituacionFiscalPdf) {
-          <iframe id="framedocSituacionFiscal" 
+          <iframe 
             style="width: 100%!important; height: 60vh!important; border-radius: 8px; position: relative; z-index: 0;" 
             [src]="modeloDocFiscalesCL.htmlSituacionFiscalPdf" 
             frameborder="0">
@@ -183,7 +178,7 @@
     <p-dialog header="Constancia de opini&oacute;n de cumplimiento de obligaciones fiscales" [(visible)]="viewConstanciaCumplimObligFisc" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
       @if (modeloDocFiscalesCL.typoCumplimientoObFiscales == 'application/pdf') {
         @if (modeloDocFiscalesCL.htmlCumplimientoObFiscalesPdf) {
-          <iframe id="framedocSituacionFiscal" 
+          <iframe 
             style="width: 100%!important; height: 60vh!important; border-radius: 8px; position: relative; z-index: 0;" 
             [src]="modeloDocFiscalesCL.htmlCumplimientoObFiscalesPdf" 
             frameborder="0">
@@ -201,7 +196,7 @@
     <p-dialog header="Contratos" [(visible)]="viewConstanciaContratos" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
       @if (modeloDocFiscalesCL.typoContratos == 'application/pdf') {
         @if (modeloDocFiscalesCL.htmlContratosPdf) {
-          <iframe id="framedocSituacionFiscal" 
+          <iframe 
             style="width: 100%!important; height: 60vh!important; border-radius: 8px; position: relative; z-index: 0;" 
             [src]="modeloDocFiscalesCL.htmlContratosPdf" 
             frameborder="0">

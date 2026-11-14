@@ -305,7 +305,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
       {
         key: '1', label: 'ssic_menu_ing', data: 'folder_monitoreo', disabled:!acceso_ingresos,styleClass: acceso_ingresos ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
-          { key: '1-0', label: 'menu_sales', link: './plataformas/ssic/ingresos/registro_de_ventas' },
+          { key: '1-0', label: 'menu_sales', link: './plataformas/ssic/ingresos/ventas' },
           {
             key: '1-1', label: 'menu_catalogs',
             children: [
@@ -400,8 +400,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               { key: '3-1-8', label: 'menu_fixed_assets', link: './plataformas/ssic/inventarios/activos_fijos' },
               { key: '3-1-9', label: 'menu_deferred_assets', link: './plataformas/ssic/inventarios/activos_diferidos' },
               { key: '3-1-10', label: 'menu_establishments', link: './plataformas/ssic/inventarios/establecimientos' },
-              { key: '3-1-10', label: 'menu_price_lists', link: './plataformas/ssic/inventarios/lista_de_precios' },
-              { key: '3-1-10', label: 'menu_units_of_measure', link: './plataformas/ssic/inventarios/unidades_de_medida' },
+              { key: '3-1-11', label: 'menu_units_of_measure', link: './plataformas/ssic/inventarios/unidades_de_medida' },
             ]
           },
           {
