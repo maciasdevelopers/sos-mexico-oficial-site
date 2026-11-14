@@ -37,13 +37,13 @@ import Swal from 'sweetalert2';
   ]
 })
 export class ListaPreciosComponent implements OnInit {
-  pageProd:number = 1;
-  pageServ:number = 1;
-  arrayListaPrecios:any = [];
-  arrayMercancias:any = [];
-  arrayServiciosVig:any = [];
-  impuestosVigentesArray:any = [];
+  catalogo_listas_precios:any = [];
+  lista_precios_general:any = [];
+  lista_precios_mercancias:any = [];
+  lista_precios_servicios:any = [];
 
+  impuestosIngresos:any = [];
+  impuesto_selected: any = null;
 
   constructor(
     private router:ActivatedRoute,
@@ -56,17 +56,18 @@ export class ListaPreciosComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.getListaPrecios();
-    this.getProductosLista();
-    this.getServiciosLista();
+    this.catalogoListaPrecios();
+    this.catalogoGralListaPrecios();
+    this.catalogoProductosListaPrecios();
+    this.catalogoServiciosListaPrecios();
     this.getCatalogoGeneralImpuestos();
   }
 
-  getListaPrecios(){
-    this.precServ.getListaPrecios().subscribe(
+  catalogoListaPrecios(){
+    this.precServ.getCatalogoListaPrecios().subscribe(
       response => {
         if (response.status == 'success') {
-          this.arrayListaPrecios = response.price_list;
+          this.catalogo_listas_precios = response.price_list;
         }
       },
       error => {
@@ -75,12 +76,11 @@ export class ListaPreciosComponent implements OnInit {
     );
   }
 
-  getProductosLista(){
-    this._prodService.prodMercancias().subscribe(
+  catalogoGralListaPrecios(){
+    this.precServ.getGralListaPrecios().subscribe(
       response => {
         if (response.status == 'success') {
-          this.arrayMercancias = response.datosProducto;
-          console.log(this.arrayMercancias);
+          this.lista_precios_general = response.price_list;
         }
       },
       error => {
@@ -89,12 +89,26 @@ export class ListaPreciosComponent implements OnInit {
     );
   }
 
-  getServiciosLista(){
-    this._servicioServ.servVigentes().subscribe(
+  catalogoProductosListaPrecios(){
+    this.precServ.getProductosListaPrecios().subscribe(
       response => {
         if (response.status == 'success') {
-          this.arrayServiciosVig = response.datosServicio;
-          console.log(this.arrayServiciosVig);
+          this.lista_precios_mercancias = response.datosProducto;
+          console.log(this.lista_precios_mercancias);
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
+  }
+
+  catalogoServiciosListaPrecios(){
+    this.precServ.getServiciosListaPrecios().subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.lista_precios_servicios = response.datosServicio;
+          console.log(this.lista_precios_servicios);
         }
       },
       error => {
@@ -104,11 +118,11 @@ export class ListaPreciosComponent implements OnInit {
   }
 
   getCatalogoGeneralImpuestos(){
-    this._catImp.catalogoGeneralImpuestosTrue('all_partidas','','').subscribe(
+    this._catImp.catalogoImpuestosTrueIngresos().subscribe(
       response => {
         if (response.status == 'success') {
-          this.impuestosVigentesArray = response.catImpuesto;
-          console.log(this.impuestosVigentesArray); 
+          this.impuestosIngresos = response.impuestos;
+          console.log(this.impuestosIngresos); 
         }
       },
       error => {
@@ -116,6 +130,17 @@ export class ListaPreciosComponent implements OnInit {
       }
     );
   }
+
+  changeDesgPayConcepto(token_catalogo_impuesto: any,index:number) {
+    console.log(token_catalogo_impuesto);
+    var desgPayConcepto = document.getElementById("selectLPImpuestos"+index);
+    let impList = this.impuestosIngresos.find((row: any) => row.token_catalogo_impuesto === token_catalogo_impuesto);
+    const validacion = token_catalogo_impuesto != '' && typeof impList !== 'undefined';
+    //this.modelDeclaracionPagar.concepto_de_pago_token = validacion ? impList.token_catalogo_impuesto : '';
+    //this.modelDeclaracionPagar.concepto_de_pago_name = validacion ? impList.folio_impuesto + ' ' + impList.concepto_impuesto + ' (' + impList.abreviacion_impuesto + ')' : '';
+    validacion ? this.validator.correctoSelectBrowser(desgPayConcepto) : this.validator.errorSelectBrowser(desgPayConcepto);
+  }
+
 
   //mercancias
     vinculaImpuestoproducto(event:any,token_cat_impuestos:any,token_cat_productos:any){
@@ -130,8 +155,8 @@ export class ListaPreciosComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
       }).then((result) => {
         if (result.isConfirmed) {
-          for (let i = 0; i < this.arrayMercancias.length; i++) {
-            const mercancia = this.arrayMercancias[i];
+          for (let i = 0; i < this.lista_precios_mercancias.length; i++) {
+            const mercancia = this.lista_precios_mercancias[i];
             if (mercancia['c_token'] == token_cat_productos) {
               //var simulated = mercancia['simulated'];
               for (let position2 = 0; position2 < mercancia['arrayListaPrecios'].length; position2++) {
@@ -146,8 +171,8 @@ export class ListaPreciosComponent implements OnInit {
                   }
                 }
 
-                for (let index = 0; index < this.impuestosVigentesArray.length; index++) {
-                  const impuestoo = this.impuestosVigentesArray[index];
+                for (let index = 0; index < this.impuestosIngresos.length; index++) {
+                  const impuestoo = this.impuestosIngresos[index];
                   if (impuestoo['c_token'] == token_cat_impuestos) {
                     var tipo = '';
 
@@ -214,15 +239,15 @@ export class ListaPreciosComponent implements OnInit {
       }).then((result) => {
         if (result.isConfirmed) {
           var modalContentImpuestos = $(event).parents(".modalContentImpuestos").find(".tabimpuestosLista");
-          for (let index = 0; index < this.impuestosVigentesArray.length; index++) {
-            const impuestoo = this.impuestosVigentesArray[index];
+          for (let index = 0; index < this.impuestosIngresos.length; index++) {
+            const impuestoo = this.impuestosIngresos[index];
             if (impuestoo['c_token'] == token_cat_impuestos) {
               var radioButton = $(modalContentImpuestos).find("input.checkboxImp").eq(index);
               radioButton.attr("checked");
               radioButton.removeAttr("disabled");
 
-              for (let i = 0; i < this.arrayMercancias.length; i++) {
-                const mercancia = this.arrayMercancias[i];
+              for (let i = 0; i < this.lista_precios_mercancias.length; i++) {
+                const mercancia = this.lista_precios_mercancias[i];
                 if (mercancia['c_token'] == token_cat_productos) {
 
                   for (let position2 = 0; position2 < mercancia['arrayListaPrecios'].length; position2++) {
@@ -252,8 +277,8 @@ export class ListaPreciosComponent implements OnInit {
     validaPrecioLista(event:any,token_cat_productos:any,position2:any){
       if (event.value != '' && this.validator.filtroCosto(event.value) == true) {
         this.validator.correctoInputRow(event);
-        for (let i = 0; i < this.arrayMercancias.length; i++) {
-          const mercancia = this.arrayMercancias[i];
+        for (let i = 0; i < this.lista_precios_mercancias.length; i++) {
+          const mercancia = this.lista_precios_mercancias[i];
           if (mercancia['c_token'] == token_cat_productos) {
             mercancia['arrayListaPrecios'][position2]['precio_detalle'] = event.value;
 
@@ -263,8 +288,8 @@ export class ListaPreciosComponent implements OnInit {
 
             for (let imp = 0; imp <  mercancia['arrayListaPrecios'][position2]['impuestoArray'].length; imp++) {
               const implist =  mercancia['arrayListaPrecios'][position2]['impuestoArray'][imp];
-              for (let index = 0; index < this.impuestosVigentesArray.length; index++) {
-                const impuestoo = this.impuestosVigentesArray[index];
+              for (let index = 0; index < this.impuestosIngresos.length; index++) {
+                const impuestoo = this.impuestosIngresos[index];
                 if (impuestoo['c_token'] == implist['token_cat_impuestos']) {
                   var importe_imp:any = 0;
                   if (impuestoo['por_cuo'] == 'cuota') {
@@ -290,11 +315,11 @@ export class ListaPreciosComponent implements OnInit {
             
           }
         }
-        console.log(this.arrayMercancias);
+        console.log(this.lista_precios_mercancias);
       } else {
         this.validator.errorInputRow(event);
-        for (let i = 0; i < this.arrayMercancias.length; i++) {
-          const mercancia = this.arrayMercancias[i];
+        for (let i = 0; i < this.lista_precios_mercancias.length; i++) {
+          const mercancia = this.lista_precios_mercancias[i];
           if (mercancia['c_token'] == token_cat_productos) {
             mercancia['arrayListaPrecios'][position2]['precio_detalle'] = '';
           }
@@ -314,8 +339,8 @@ export class ListaPreciosComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
       }).then((result) => {
         if (result.isConfirmed) {
-          for (let i = 0; i < this.arrayMercancias.length; i++) {
-            const mercancia = this.arrayMercancias[i];
+          for (let i = 0; i < this.lista_precios_mercancias.length; i++) {
+            const mercancia = this.lista_precios_mercancias[i];
             if (mercancia['c_token'] == token_cat_productos) {
               var precio_detalle = mercancia['arrayListaPrecios'][position2]['precio_detalle'];
               var simulacion = mercancia['arrayListaPrecios'][position2]['simulacion'];
@@ -328,8 +353,8 @@ export class ListaPreciosComponent implements OnInit {
                 }
               }
 
-              for (let index = 0; index < this.impuestosVigentesArray.length; index++) {
-                const impuestoo = this.impuestosVigentesArray[index];
+              for (let index = 0; index < this.impuestosIngresos.length; index++) {
+                const impuestoo = this.impuestosIngresos[index];
                 if (impuestoo['c_token'] == token_cat_impuestos) {
                   var tipo = '';
 
@@ -396,15 +421,15 @@ export class ListaPreciosComponent implements OnInit {
       }).then((result) => {
         if (result.isConfirmed) {
           var modalContentImpuestos = $(event).parents(".modalContentImpuestos").find(".tabimpuestosLista");
-          for (let index = 0; index < this.impuestosVigentesArray.length; index++) {
-            const impuestoo = this.impuestosVigentesArray[index];
+          for (let index = 0; index < this.impuestosIngresos.length; index++) {
+            const impuestoo = this.impuestosIngresos[index];
             if (impuestoo['c_token'] == token_cat_impuestos) {
               var radioButton = $(modalContentImpuestos).find("input.checkboxImp").eq(index);
               radioButton.attr("checked");
               radioButton.removeAttr("disabled");
 
-              for (let i = 0; i < this.arrayMercancias.length; i++) {
-                const mercancia = this.arrayMercancias[i];
+              for (let i = 0; i < this.lista_precios_mercancias.length; i++) {
+                const mercancia = this.lista_precios_mercancias[i];
                 if (mercancia['c_token'] == token_cat_productos) {
 
                   for (let im = 0; im < mercancia['arrayListaPrecios'][position2]['impuestoArray'].length; im++) {
@@ -429,8 +454,8 @@ export class ListaPreciosComponent implements OnInit {
     }
 
     revinculaImpproducto(token_cat_productos:any,position2:any){
-      for (let i = 0; i < this.arrayMercancias.length; i++) {
-        const mercancia = this.arrayMercancias[i];
+      for (let i = 0; i < this.lista_precios_mercancias.length; i++) {
+        const mercancia = this.lista_precios_mercancias[i];
         if (mercancia['c_token'] == token_cat_productos) {
           var precio_detalle = mercancia['arrayListaPrecios'][position2]['precio_detalle'];
           var simulacion = mercancia['arrayListaPrecios'][position2]['simulacion'];
@@ -439,8 +464,8 @@ export class ListaPreciosComponent implements OnInit {
 
           for (let ar = 0; ar < mercancia['arrayListaPrecios'][position2]['impuestoArray'].length; ar++) {
             const relista = mercancia['arrayListaPrecios'][position2]['impuestoArray'][ar];
-            for (let index = 0; index < this.impuestosVigentesArray.length; index++) {
-              const impuestoo = this.impuestosVigentesArray[index];
+            for (let index = 0; index < this.impuestosIngresos.length; index++) {
+              const impuestoo = this.impuestosIngresos[index];
               if (impuestoo['c_token'] == relista['token_cat_impuestos']) {
                 var importe_imp:any = 0;
                 if (impuestoo['por_cuo'] == 'cuota') {
@@ -479,8 +504,8 @@ export class ListaPreciosComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
       }).then((result) => {
         if (result.isConfirmed) {
-          for (let i = 0; i < this.arrayMercancias.length; i++) {
-            const mercancias = this.arrayMercancias[i];
+          for (let i = 0; i < this.lista_precios_mercancias.length; i++) {
+            const mercancias = this.lista_precios_mercancias[i];
             if (mercancias['c_token'] == token_cat_productos && mercancias['arrayListaPrecios'][position2]['token_lista_precios'] == token_lista_precios) {
               var precio_detalle = mercancias['arrayListaPrecios'][position2]['precio_detalle'];
               var arrayImpuestos = mercancias['arrayListaPrecios'][position2]['impuestoArray'];
@@ -495,9 +520,9 @@ export class ListaPreciosComponent implements OnInit {
                       showConfirmButton:false,
                       timer: 3000
                     });
-                    this.getListaPrecios();
-                    this.getProductosLista();
-                    this.getServiciosLista();
+                    //this.getListaPrecios();
+                    //this.getProductosLista();
+                    //this.getServiciosLista();
                     this.getCatalogoGeneralImpuestos();
                   }
                   if (response.status == 'error') {
@@ -533,15 +558,15 @@ export class ListaPreciosComponent implements OnInit {
       if (event.value != '' && this.validator.filtroCosto(event.value) == true) {
         this.validator.correctoInputRow(event);
 
-        for (let i = 0; i < this.arrayServiciosVig.length; i++) {
-          const serv = this.arrayServiciosVig[i];
+        for (let i = 0; i < this.lista_precios_servicios.length; i++) {
+          const serv = this.lista_precios_servicios[i];
           if (serv['c_token'] == token_cat_servicios) {
-            this.arrayServiciosVig[i]['arrayListaPrecios'][position2]['precio_detalle'] = event.value;
-            console.log(this.arrayServiciosVig[i]);
-            this.precServ.simulaprecioservicio(this.arrayServiciosVig[i]['c_token'],event.value).subscribe(
+            this.lista_precios_servicios[i]['arrayListaPrecios'][position2]['precio_detalle'] = event.value;
+            console.log(this.lista_precios_servicios[i]);
+            this.precServ.simulaprecioservicio(this.lista_precios_servicios[i]['c_token'],event.value).subscribe(
               response => {
                 if (response.status == 'success') {
-                  this.arrayServiciosVig[i]['arrayListaPrecios'][position2]['simulacion'] = response.simulacion;
+                  this.lista_precios_servicios[i]['arrayListaPrecios'][position2]['simulacion'] = response.simulacion;
                 }
                 if (response.status == 'error') {
                   let translate_response = this.translate.instant(response.message);
@@ -562,11 +587,11 @@ export class ListaPreciosComponent implements OnInit {
         }
       } else {
         this.validator.errorInputRow(event);
-        for (let i = 0; i < this.arrayServiciosVig.length; i++) {
-          const serv = this.arrayServiciosVig[i];
+        for (let i = 0; i < this.lista_precios_servicios.length; i++) {
+          const serv = this.lista_precios_servicios[i];
           if (serv['c_token'] == token_cat_servicios) {
-            this.arrayServiciosVig[i]['arrayListaPrecios'][position2]['precio_detalle'] = '';
-            console.log(this.arrayServiciosVig[i]);
+            this.lista_precios_servicios[i]['arrayListaPrecios'][position2]['precio_detalle'] = '';
+            console.log(this.lista_precios_servicios[i]);
           }
         }
       }
@@ -587,10 +612,10 @@ export class ListaPreciosComponent implements OnInit {
         if (result.isConfirmed) {
 
           if (token_cat_servicios != '') {
-            for (let i = 0; i < this.arrayServiciosVig.length; i++) {
-              const serv = this.arrayServiciosVig[i];
-              if (serv['c_token'] == token_cat_servicios && this.arrayServiciosVig[i]['arrayListaPrecios'][position2]['token_lista_precios'] == token_lista_precios) {
-                var precio_detalle = this.arrayServiciosVig[i]['arrayListaPrecios'][position2]['precio_detalle'];
+            for (let i = 0; i < this.lista_precios_servicios.length; i++) {
+              const serv = this.lista_precios_servicios[i];
+              if (serv['c_token'] == token_cat_servicios && this.lista_precios_servicios[i]['arrayListaPrecios'][position2]['token_lista_precios'] == token_lista_precios) {
+                var precio_detalle = this.lista_precios_servicios[i]['arrayListaPrecios'][position2]['precio_detalle'];
                 this.precServ.registraListaPreciosServ(token_cat_servicios,token_lista_precios,precio_detalle).subscribe(
                   response => {
                     let translate_response = this.translate.instant(response.message);
@@ -602,9 +627,9 @@ export class ListaPreciosComponent implements OnInit {
                         showConfirmButton:false,
                         timer: 3000
                       });
-                      this.getListaPrecios();
-                      this.getProductosLista();
-                      this.getServiciosLista();
+                      //this.getListaPrecios();
+                      //this.getProductosLista();
+                      //this.getServiciosLista();
                       this.getCatalogoGeneralImpuestos();
                     }
                     if (response.status == 'error') {

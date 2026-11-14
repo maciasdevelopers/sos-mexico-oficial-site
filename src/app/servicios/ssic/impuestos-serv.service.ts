@@ -146,6 +146,11 @@ export class ImpuestosServService {
     .pipe(catchError(this.handlerError))
   }
 
+  catalogoImpuestosTrueIngresos():Observable<any>{
+    return this._httpClient.post(this.url+'contabilidad_catalogo_impuestos_ingresos',null)
+    .pipe(catchError(this.handlerError))
+  }
+
   catalogoGeneralImpuestosRetencionesTrue(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''):Observable<any>{
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
     return this._httpClient.post(this.url+'contabilidad_catalogo_general_impuestos_retenciones',data)

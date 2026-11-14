@@ -290,12 +290,14 @@
                     <td>{{contProv.area}}</td>
                     <td>{{contProv.cargo}}</td>
                     <td>
-                      <p-button type="button" class="btn bg-blue-600"
+                      <p-button type="button" icon="pi pi-envelope" 
+                        [badge]="contProv.emails.length.toString()" 
                         [ngClass]="contProv.emails.length == 0 ? 'disabled' : ''"
-                        [attr.disabled]="contProv.emails.length == 0 ? true : null"
-                        [attr.aria-disabled]="contProv.emails.length == 0 ? true : null"
-                        (onClick)="contProv.emails.length > 0 && toggleMails($event)">
-                        <i class="fa-solid fa-at"></i>
+                        severity="info"
+                        [disabled]="contProv.emails.length == 0 ? true : null"
+                        [aria-disabled]="contProv.emails.length == 0 ? true : null"
+                        (onClick)="contProv.emails.length > 0 && 
+                        toggleMails($event)">
                       </p-button>
                       <p-popover #popOverMails>
                         <div class="flex flex-col gap-4">
@@ -304,7 +306,7 @@
                             <ul class="list-group">
                               <li *ngFor="let mailPers of contProv.emails;index as positionCont" class="list-group-item">
                                 <div>
-                                  <span class="font-medium">{{mailPers}}</span>
+                                  <span class="font-medium">{{mailPers.email}}</span>
                                 </div>
                               </li>
                             </ul>
@@ -313,12 +315,13 @@
                       </p-popover>
                     </td>
                     <td>
-                      <p-button type="button" class="btn bg-blue-600"
+                      <p-button type="button" icon="pi pi-phone" 
+                        [badge]="contProv.telefonos.length.toString()"
                         [ngClass]="contProv.telefonos.length == 0 ? 'disabled' : ''"
-                        [attr.disabled]="contProv.telefonos.length == 0 ? true : null"
-                        [attr.aria-disabled]="contProv.telefonos.length == 0 ? true : null"
+                        severity="info"
+                        [disabled]="contProv.telefonos.length == 0 ? true : null"
+                        [aria-disabled]="contProv.telefonos.length == 0 ? true : null"
                         (onClick)="contProv.telefonos.length > 0 && togglePhone($event)">
-                        <i class="fa-solid fa-phone"></i>
                       </p-button>
                       <p-popover #popOverPhone>
                         <div class="flex flex-col gap-4">
@@ -495,7 +498,7 @@
                 </ngx-file-drop>
   
                 <div class="upload-table">
-                  <table class="centered white">
+                  <table class="centered white" style="width: 100%!important;">
                     <thead>
                       <tr>
                         <th>{{'file' | translate}}</th>
