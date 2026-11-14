@@ -1,0 +1,29 @@
+<div class="col-12">
+  <p-table [value]="provDetalleSaldoAFavor" [tableStyle]="{ 'min-width': '50rem' }" dataKey="id" [paginator]="true"
+    [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="fecha_de_registro">{{'fecha_reg' | translate}}&nbsp;<p-sortIcon field="fecha_de_registro" /></th>
+        <th pSortableColumn="fecha_aplicacion">{{'fecha_aplica' | translate}}&nbsp;<p-sortIcon field="fecha_aplicacion" /></th>
+        <th pSortableColumn="monto_real_format">{{'total_import' | translate}}&nbsp;<p-sortIcon field="monto_real_format" /></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-sald>
+      <tr>
+        <td>{{sald.fecha_de_registro}}</td>
+        <td>{{sald.fecha_aplicacion}}</td>
+        <td class="td_importes">{{sald.monto_real_format}}</td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="3" class="text-center py-4">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+            {{'no_rows' | translate}}
+          </p>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

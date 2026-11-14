@@ -1,0 +1,35 @@
+<p-table [value]="provDetalleAnticipo" [tableStyle]="{ 'min-width': '50rem' }" dataKey="id" [paginator]="true"
+  [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]" [globalFilterFields]="['nombre']">
+  <ng-template #header>
+    <tr>
+      <th pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
+      <th pSortableColumn="fecha_registro">{{'fecha_reg' | translate}}&nbsp;<p-sortIcon field="fecha_registro" /></th>
+      <th pSortableColumn="fecha_aplicacion">{{'fecha_aplica' | translate}}&nbsp;<p-sortIcon field="fecha_aplicacion" /></th>
+      <th pSortableColumn="forma_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="forma_pago" /></th>
+      <th pSortableColumn="tipo_cambio">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="tipo_cambio" /></th>
+      <th pSortableColumn="cantidad_anticipo_format">{{'total_import' | translate}}&nbsp;<p-sortIcon field="cantidad_anticipo_format" /></th>
+      <th pSortableColumn="observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="observaciones" /></th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-ant>
+    <tr>
+      <td>{{ant.folio}}</td>
+      <td>{{ant.fecha_registro}}</td>
+      <td>{{ant.fecha_aplicacion}}</td>
+      <td>{{ant.forma_pago}}</td>
+      <td class="td_importes">{{ant.tipo_cambio}}</td>
+      <td class="td_importes">{{ant.cantidad_anticipo_format}}</td>
+      <td>{{ant.observaciones}}</td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="7" class="text-center py-4">
+        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+          {{'no_rows' | translate}}
+        </p>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

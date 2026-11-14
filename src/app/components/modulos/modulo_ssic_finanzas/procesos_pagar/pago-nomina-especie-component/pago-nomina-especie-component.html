@@ -1,20 +1,20 @@
 @if (orden_pago_nomina_especie_form) {
   <form class="formRegistroPagoESNomina" #formRegistroPagoESNomina="ngForm" autocomplete="off" name="formRegistroPagoESNomina" enctype="multipart/form-data" (ngSubmit)="validate_pago_for_nomina_especie && onSavePagoNominaEspecie(formRegistroPagoESNomina);">
     <div class="col-12">
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Deuda total</h6>
         <h6 class="content">{{ordenPagoAdeudoNomiEspecieFormat()}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Pagos anteriormente registrados</h6>
         <h6 class="content">{{pagos_anteriores()}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Deuda actualizada</h6>
         <h6 class="content">{{deuda_menos_pagos()}}</h6>
       </div>
       <p-divider />
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Pago total para aplicar</h6>
         <h6 class="content">{{calculaTotalParaAplicar()}}
           @if (pay_order_importe > 0 && pay_order_importe <= importe_total_deuda_restante) {
@@ -24,7 +24,7 @@
           }
         </h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Pago cubierto</h6>
         <h6 class="content">${{pay_order_importe != 0 ? calculaTotalPagandoEspecieNomina() : '0.00'}}</h6>
         <h6 class="content">${{pay_order_importe != 0 ? calculaTotalPagandoEspecieNominaFormat() : '0.00'}}
@@ -35,7 +35,7 @@
           }
         </h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Saldo</h6>
         <h6 class="content">${{pay_order_importe != 0 ? calculaTotalEspecieNominaSaldo() : '0.00 '+pay_order_moneda_code}}</h6>
       </div>

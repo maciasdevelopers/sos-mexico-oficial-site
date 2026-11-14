@@ -36,7 +36,7 @@ import { ComunicacionInternaService } from '../../../../../../servicios/comunica
     '../../../../../../styles/paginador.css',
     '../../../../../../styles/landing.css',
     '../../../../../../styles/switches.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../finanzas.css',
     './tes_altamon.component.css']
 })

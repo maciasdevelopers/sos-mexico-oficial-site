@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CuentasContablesService } from '../../../../../../servicios/ssic/cuentas-contables-service.service';
 import { TreeNode } from 'primeng/api';
-import { TableModule } from 'primeng/table';
-import { TreeTableModule } from 'primeng/treetable';
+//import { TableModule } from 'primeng/table';
+//import { TreeTableModule } from 'primeng/treetable';
 
 @Component({
   selector: 'app_contabilidad_catalogo_cuentas_contables_lista',
@@ -29,14 +29,14 @@ import { TreeTableModule } from 'primeng/treetable';
     '../../../../../../styles/paginador.css',
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/switches.css',
     '../../../contabilidad.css',
     './cuentas_contables_lista.component.css'
   ],
   providers: [
-    TableModule,
-    TreeTableModule,
+    //TableModule,
+    //TreeTableModule,
     //appRoutingProviders,
     //AuthGuardService,
     //DisAuthGuardService,
@@ -45,6 +45,7 @@ import { TreeTableModule } from 'primeng/treetable';
   ],
 })
 export class CuentasContablesListaComponent implements OnInit {
+  public window_registro_cuenta_contable:boolean = false;
   search_cuentas_contables_general_view:any;
   list_cuentas_contables_general: TreeNode[] = [];
   cuentaDetalleData:any = [];
@@ -57,15 +58,16 @@ export class CuentasContablesListaComponent implements OnInit {
     this.lista_cuentas_contables();
   }
 
+  ver_window_registro_ccontable() {
+    this.window_registro_cuenta_contable = true;
+  }
+
   lista_cuentas_contables(){
     this.c_contable_serv.catalogoCuentaContable().subscribe(
       response => {
         if (response.status == 'success') {
           console.log(response)
-          this.list_cuentas_contables_general = response.cuentas_contables.map((cuenta:any) => ({
-            data: cuenta,
-            children: [] // si no tiene hijos, queda vacío
-          }));
+          this.list_cuentas_contables_general = response.cuentas_contables;
         }
       },
       error => {

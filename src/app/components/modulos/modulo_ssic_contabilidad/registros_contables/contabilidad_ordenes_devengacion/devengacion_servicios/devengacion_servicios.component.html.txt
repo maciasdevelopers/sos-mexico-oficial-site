@@ -141,7 +141,7 @@ if ($insertCompra) {
     </p-accordion-panel>
   </p-accordion>
 
-<div class="col-12 explain mb-3">
+<div class="col-12 field_header mb-3">
   <h6 class="title">Partidas pendientes por verificar y recibir</h6>
 </div>
 
@@ -333,20 +333,20 @@ if ($insertCompra) {
 }
 
 @for (detailprort of detalleProrrateo; track $index) {
-  <div class="col-12 explain">
+  <div class="col-12 field_header">
     <h6 class="title">fecha de registro:</h6>
     <h6 class="content">{{detailprort.fecha_sistema_prorrateo}}</h6>
   </div>
-  <div class="col-12 explain">
+  <div class="col-12 field_header">
     <h6 class="title">folio de compra:</h6>
     <h6 class="content">{{detailprort.folio_compra}}</h6>
   </div>
-  <div class="col-12 explain">
+  <div class="col-12 field_header">
     <h6 class="title">folio de prorrateo:</h6>
     <h6 class="content">{{detailprort.folio_prorrateo}}</h6>
   </div>
   <p-divider />
-  <div class="col-12 explain">
+  <div class="col-12 field_header">
     <h6 class="title">Gastos por distribuir:</h6>
   </div>
 
@@ -767,7 +767,7 @@ import { ComunicacionInternaService } from '../../../../../../../servicios/comun
     '../../../../../../../styles/radioButtons.css',
     '../../../../../../../styles/paginador.css',
     '../../../../../../../styles/landing.css',
-    '../../../../../../../styles/explain.css',
+    '../../../../../../../styles/field_header.css',
     '../../../../../../../styles/switches.css',
     '../../../../../../../styles/colores.css',
     '../../../../../../../styles/diseños_contables.css',
@@ -1466,40 +1466,40 @@ export class ComprasProrrateosInfoComponent implements OnInit {
   </div>
   <div id="soli_cot_registros" class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9">
     <div class="col-12 row" *ngFor="let detBuy of arrayDetalleCompra">
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Datos generales de la compra</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Folio</h6>
         <h6 class="content">{{detBuy.folio}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">proveedor</h6>
         <h6 class="content">{{detBuy.proveedor_folio+" "+detBuy.proveedor_nombre}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">personal que realizó la compra</h6>
         <h6 class="content">{{detBuy.persCompra}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">fecha de registro</h6>
         <h6 class="content">{{detBuy.fecha_altaCompra}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">forma de pago</h6>
         <h6 class="content">{{detBuy.forma_pago}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">M&eacute;todo de pago</h6>
         <h6 class="content">{{detBuy.metodo_pago}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Recibi&oacute; factura</h6>
         <h6 class="content">{{detBuy.recibeFactura}}</h6>
       </div>
 
       <div class="col-12 row" style="margin-top: 10px!important;">
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">articulos comprados</h6>
         </div>
 
@@ -1553,7 +1553,7 @@ export class ComprasProrrateosInfoComponent implements OnInit {
             <tr *ngIf="artList === seccionImpuestosUno">
               <td colspan="11">
                 <div class="col-12">
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">impuestos relacionados</h6>
                   </div>
                   <p-table [value]="artList.impuestos_det_buy" [paginator]="true" [rows]="10"
@@ -1595,7 +1595,7 @@ export class ComprasProrrateosInfoComponent implements OnInit {
       <tr *ngIf="artList === seccionRechazos">
         <td colspan="11">
           <div class="col-12">
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
               <h6 class="title">historial de cancelaci&oacute;n de recepci&oacute;n</h6>
             </div>
         <th>{{'observ' | translate}}</th>
@@ -1675,7 +1675,7 @@ export class ComprasProrrateosInfoComponent implements OnInit {
   </div>
 
   <div class="col-12 row" style="margin-top: 10px!important;">
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">articulos recibidos</h6>
     </div>
 

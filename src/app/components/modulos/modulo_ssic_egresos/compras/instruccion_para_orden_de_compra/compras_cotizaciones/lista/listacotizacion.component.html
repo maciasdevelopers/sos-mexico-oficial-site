@@ -42,7 +42,7 @@
 
                   <div class="col-12 card card_cotizacion_main" style="padding: 0!important;height:auto!important;">
                     <div class="col-12 row">
-                      <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+                      <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
                         <h6 class="title" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_bold';font-size: 13px;text-align: left;color: #353535;">Cotizaciones</h6>
                       </div>
                       <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -51,7 +51,7 @@
                       </div>
                     </div>
 
-                    <div class="col-12 explain" style="display: flex;justify-content: space-between;" *ngFor="let rowHead of inside.cotizacionesHeaders">
+                    <div class="col-12 field_header" style="display: flex;justify-content: space-between;" *ngFor="let rowHead of inside.cotizacionesHeaders">
                       <a class="btn btn_extend text-bg-danger rounded-3" target="_blank" [href]="rowHead.url_pdf" style="width: 50px;height: 20px;">
                         <i class="fa-solid fa-file-pdf" style="font-size: 15px;"></i>
                       </a>
@@ -448,7 +448,7 @@
 	
 													<div class="col-12 card card_cotizacion_main" style="padding: 0!important;height:auto!important;">
 														<div class="col-12 row">
-															<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain">
+															<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
 																<h6 class="title" style="width: 100%;margin: 3px;height: auto;text-transform: uppercase;font-family: 'roboto_bold';font-size: 13px;text-align: left;color: #353535;">Cotizaciones</h6>
 															</div>
 															<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -457,7 +457,7 @@
                               </div>
 														</div>
 	
-														<div class="col-12 explain" style="display: flex;justify-content: space-between;" *ngFor="let rowHead of inside.cotizacionesHeaders">
+														<div class="col-12 field_header" style="display: flex;justify-content: space-between;" *ngFor="let rowHead of inside.cotizacionesHeaders">
 															<a class="btn btn_extend text-bg-danger rounded-3" target="_blank" [href]="rowHead.url_pdf" style="width: 50px;height: 20px;">
 																<i class="fa-solid fa-file-pdf" style="font-size: 15px;"></i>
 															</a>

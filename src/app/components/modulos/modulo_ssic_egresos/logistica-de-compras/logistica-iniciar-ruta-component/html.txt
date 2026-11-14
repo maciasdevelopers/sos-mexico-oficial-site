@@ -1,4 +1,4 @@
-<div class="col-12 explain">
+<div class="col-12 field_header">
   <h6 class="title">Fecha tentativa de salida:</h6>
   <h6 class="content">{{compra_fecha_tentativa_salida}}</h6>
 </div>
@@ -25,18 +25,18 @@
       
       <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
         <label for="fact_xml_traslado" class="activeInput">{{'cfdi_xml_import' | translate}}</label>
-        <input class="form-control" id="fact_xml_traslado" name="fact_xml_traslado" type="file" placeholder="XML" accept=".xml" (change)="cargaXmlCompra($event,$event.target);" style="padding: 0;line-height: 30px;width: 100%!important;">
+        <input class="form-control" id="fact_xml_traslado" name="fact_xml_traslado" type="file" placeholder="XML" accept=".xml" (change)="cargaXml_Compra($event,$event.target);" style="padding: 0;line-height: 30px;width: 100%!important;">
       </div>
   
       <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
         <label for="tipoTransporte" class="activeInput">{{'cfdi_pdf_import' | translate}}</label>
         <input class="form-control" id="facturapdf" id="facturapdf" type="file" name="facturaCompraPdf" [ngClass]="resultXml != 'validoXml' ? 'disabled' : ''" style="padding: 0;line-height: 30px;width: 100%!important;"
           [attr.disabled]="resultXml != 'validoXml' ? true : null" [attr.aria-disabled]="resultXml != 'validoXml' ? true : null"
-          accept=".pdf" placeholder="PDF" (change)="resultXml == 'validoXml' && escanPdfCompra($event,$event.target);">
+          accept=".pdf" placeholder="PDF" (change)="resultXml == 'validoXml' && escanPdf_Compra($event,$event.target);">
       </div>
 
       <p-divider [attr.style]="'margin-top: 15px!important; margin-bottom: 5px!important;'" />
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Detalles operativos de la unidad:</h6>
       </div>
       
@@ -97,7 +97,7 @@
       </div>
 
       <p-divider [attr.style]="'margin-top: 10px!important;'" />
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Destino:</h6>
       </div>
       

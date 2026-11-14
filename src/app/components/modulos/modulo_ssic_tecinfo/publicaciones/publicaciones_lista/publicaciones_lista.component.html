@@ -85,7 +85,7 @@
 <p-dialog header="Ver publicaci&oacute;n" [(visible)]="window_ver_publicacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (dPub of publicacion_completa; track $index) {
     <div class="col-12 row">
-      <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 explain" style="margin-right: 0!important;">
+      <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin-right: 0!important;">
         <h6 class="title">Editar</h6>
       </div>
       <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
@@ -144,7 +144,7 @@
               <textarea id="resenaNews" name="resenaNews" class="validate" (keyup)="publicacionResena($event.target)"></textarea>
             </div>
             
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
               <h6 class="title">Contenido</h6>
             </div>
             <p-divider />
@@ -163,7 +163,7 @@
               </a>
             </div>
             
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
                <h6 class="title">Fuentes de Consulta</h6>
             </div>
             <p-divider />

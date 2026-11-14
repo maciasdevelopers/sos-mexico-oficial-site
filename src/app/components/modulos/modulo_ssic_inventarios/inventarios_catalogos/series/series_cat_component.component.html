@@ -63,23 +63,23 @@
                       <tr *ngIf="mSer === serieSelected">
                         <td colspan="6">
                           <div class="col-12" *ngFor="let det of mSer.detalle">
-                            <div class="col-12 explain">
+                            <div class="col-12 field_header">
                               <h6 class="title">{{'fecha_reg' | translate}}</h6>
                               <h6 class="content">{{det.serie_fecha_registro}}</h6>
                             </div>
 
-                            <div class="col-12 explain">
+                            <div class="col-12 field_header">
                               <h6 class="title">Serie</h6>
                               <h6 class="content">{{det.serie_codigo}}</h6>
                             </div>
 
-                            <div class="col-12 explain">
+                            <div class="col-12 field_header">
                               <h6 class="title">Uso unico</h6>
                               <h6 class="content">{{det.uso_unico ? ['enabled' | translate] : ['disabled' | translate]}}
                               </h6>
                             </div>
 
-                            <div class="col-12 explain">
+                            <div class="col-12 field_header">
                               <h6 class="title">{{'observ' | translate}}</h6>
                               <h6 class="content">{{det.comentarios != null ? det.comentarios : '---'}}</h6>
                             </div>

@@ -1,0 +1,663 @@
+@for (prm of datosDetallePromo; track $index) {
+  <div class="col-12">  
+    <p-tabs value="0">
+      <p-tablist>
+        <p-tab value="0">Datos generales de la promoci&oacute;n</p-tab>
+        <p-tab value="1">Productos / Mercanc&iacute;as</p-tab>
+        <p-tab value="2">Servicios</p-tab>
+        <p-tab value="3">Ventas relacionadas</p-tab>
+      </p-tablist>
+      <p-tabpanels>
+        <p-tabpanel value="0">
+          @if (ventasVincPromocion.length > 0 || prodDetalleVinculados.length > 0 || servDetalleVinculados.length > 0) {
+            <div class="col-12 row">
+        
+              <div class="col-12 field_header field_header_column">
+                <!--style="font-family: 'roboto_cr' !important;font-size: smaller;"-->
+                <h6 class="title_campo_obligatorio">Folio registrado</h6>
+                <h6 class="content">{{prm.folio_promocion}}</h6>
+              </div>
+              <div class="col-12 field_header field_header_column">
+                <h6 class="title_campo_obligatorio">Alias</h6>
+                <h6 class="content">{{prm.alias_promocion}}</h6>
+              </div>
+        
+              <div class="col-12 field_header field_header_column">
+                <h6 class="title_campo_obligatorio">Concepto</h6>
+                <h6 class="content">{{prm.concepto_promocion}}</h6>
+              </div>
+              <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
+                <h6 class="title_campo_obligatorio">Aplicaci&oacute;n</h6>
+                <h6 class="content">{{prm.cuo_porc}}</h6>
+              </div>
+        
+              <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
+                <h6 class="title_campo_obligatorio">Monto de aplicaci&oacute;n</h6>
+                <h6 class="content">
+                  @if (prm.cuo_porc == 'cuota') {
+                    ${{prm.cantidad_base}}
+                  } @else {
+                    {{prm.cantidad_base}}%
+                  }
+                </h6>
+              </div>
+        
+              <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
+                <h6 class="title_campo_obligatorio">Tipo de descuento</h6>
+                <h6 class="content">{{prm.aplicacion}}</h6>
+              </div>
+        
+              <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
+                <h6 class="title_campo_obligatorio">Inicia descuento</h6>
+                <h6 class="content">
+                  @if (prm.periodo_inicio != '') {
+                    {{prm.periodo_inicio}}
+                  } @else {
+                    ---
+                  }
+                </h6>
+              </div>
+              <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column">
+                <h6 class="title_campo_obligatorio">Termina descuento</h6>
+                <h6 class="content">
+                  @if (prm.periodo_fin != '') {
+                    {{prm.periodo_fin}}
+                  } @else {
+                    ---
+                  }
+                </h6>
+              </div>
+              <div class="col-12">
+                @if (prm.status_activacion) {
+                  <a class="btn btn_extend text-bg-danger rounded-3">
+                    * &Uacute;ltima activaci&oacute;n&nbsp;{{prm.fecha_activacion+" "}}
+                  </a>
+                } @else {
+                  <a class="btn btn_extend text-bg-success rounded-3">
+                    * &Uacute;ltima desactivaci&oacute;nn&nbsp;{{prm.fecha_activacion+" "}}
+                  </a>
+                }
+              </div>
+        
+            </div>
+          } @else {
+            <form class="formSoliFact" #formSoliFact="ngForm" [formGroup]="infoFormDesc" autocomplete="off" enctype="multipart/form-data" (ngSubmit)="updatePromocion(prm);">
+              <div class="col-12 row" style="display: flex;justify-content: center;">
+                <div class="col-12 field_header field_header_column">
+                  <h6 class="title_campo_obligatorio">Folio registrado</h6>
+                  <h6 class="content">{{prm.folio_promocion}}</h6>
+                </div>
+                
+                <div class="col-12">
+                  @if (prm.status_activacion) {
+                    <a class="btn btn_extend text-bg-danger rounded-3" (click)="desactivaPromocion(prm.token_promocion);">
+                      * &Uacute;ltima activaci&oacute;n&nbsp;{{prm.fecha_activacion+" "}}&nbsp;<i class="fas fa-ban"></i>&nbsp;Detener descuento
+                    </a>
+                  } @else {
+                    <a class="btn btn_extend text-bg-success rounded-3" (click)="activaPromocion(prm.token_promocion);">
+                      * &Uacute;ltima desactivaci&oacute;nn&nbsp;{{prm.fecha_activacion+" "}}&nbsp;<i class="fas fa-bell"></i>&nbsp;Habilitar descuento
+                    </a>
+                  }
+                </div>
+      
+                <div class="col-12 col-sm-8 col-md-8 col-lg-6 col-xl-6 col-xxl-6">
+                  <div class="input-group col-12">
+                    <label for="producto_regCat" id="lblProducto" class="activeInput">* Alias</label>
+                    <input class="validate" name="aliasPromocion" type="text" [value]="prm.alias_promocion" (keyup)="aliasServPromo($event.target);">
+                  </div>
+              
+                  <div class="input-group col-12">
+                    <label for="producto_regCat" id="lblProducto" class="activeInput">* Concepto</label>
+                    <input class="validate" name="conceptoPromocion" type="text" [value]="prm.concepto_promocion" (keyup)="conceptoServPromo($event.target);">
+                  </div>
+      
+                  <div class="input-group col-12">
+                    <label for="selectedFormaAplicacion" id="lblProducto" class="activeInput">* Aplicación</label>
+                    <!--<select (change)="cuotaPorcServDesc($event.target);" name="selectCotaPorcDescuento">
+                      <option value="" disabled selected>{{'opt_select' | translate}}</option>
+                      <option *ngIf="prm.cuo_porc == 'cuota'" value="cuota" disabled selected>Cuota</option>
+                      <option *ngIf="prm.cuo_porc == 'porcentaje'" value="cuota">Cuota</option>
+                      <option *ngIf="prm.cuo_porc == 'porcentaje'" value="porcentaje" disabled selected>Porcentaje</option>
+                      <option *ngIf="prm.cuo_porc == 'cuota'" value="porcentaje">Porcentaje</option>
+                    </select>-->
+                    
+                    <p-select [options]="formas_aplicacion" id="selectedFormaAplicacion" formControlName="forma_de_aplicacion" name="selectedFormaAplicacion" optionLabel="forma_view" [filter]="true" filterBy="forma_view" [showClear]="true"
+                      [placeholder]="'opt_select' | translate" class="w-full md:w-56" optionValue="forma_db" (onChange)="cuotaPorcServPromo($event.value);">
+                      <ng-template #selectedItem let-selectedOption>
+                        <div class="flex items-center gap-2">
+                          <div>{{selectedOption.forma_view}}</div>
+                        </div>
+                      </ng-template>
+                      <ng-template let-mon #item>
+                        <div class="flex items-center gap-2">
+                          <div>{{mon.forma_view}}</div>
+                        </div>
+                      </ng-template>
+                    </p-select>
+                  </div>
+              
+                  <div class="input-group col-12">
+                    <label for="producto_regCat" id="lblProducto" class="activeInput">* Monto de aplicación</label>
+                    <input [disabled]="promocionesModelo.aplicacion == ''" [value]="prm.cantidad_base" (keyup)="cantidadBaseKeyUp($event.target);" type="number" name="cantidadBaseDescuento">
+                  </div>
+              
+                  <div class="input-group col-12">
+                    <label for="producto_regCat" id="lblProducto" class="activeInput">* Tipo de descuento</label>
+                    <!--<select name="selectTipo" (change)="tipoDescuentoServDesc($event.target);" class="validate" name="selectTipoDescuento">
+                      <option >{{'opt_select' | translate}}</option>
+                      <option *ngIf="detalleDescfor.aplicacion == 'usa'" value="eventual" disabled selected>Eventual</option>
+                      <option *ngIf="detalleDescfor.aplicacion != 'usa'" value="eventual">Eventual</option>
+                      <option *ngIf="detalleDescfor.aplicacion == 'ind'" value="pIndeterminado" disabled selected>Periodo Indeterminado</option>
+                      <option *ngIf="detalleDescfor.aplicacion != 'ind'" value="pIndeterminado">Periodo Indeterminado</option>
+                      <option *ngIf="detalleDescfor.aplicacion == 'det'" value="pDeterminado" disabled selected>Periodo Determinado</option>
+                      <option *ngIf="detalleDescfor.aplicacion != 'det'" value="pDeterminado">Periodo Determinado</option>
+                    </select>-->
+                    
+                    <p-select [options]="tipos_descuentos" id="selectedTipoDescuento" formControlName="tipo_de_descuento" name="selectedTipoDescuento" optionLabel="tipo_desc_view" [filter]="true" filterBy="tipo_desc_view" [showClear]="true"
+                      [placeholder]="'opt_select' | translate" class="w-full md:w-56" optionValue="tipo_desc_db" (onChange)="tipoDescuentoServPromo($event.value);">
+                      <ng-template #selectedItem let-selectedOption>
+                        <div class="flex items-center gap-2">
+                          <div>{{selectedOption.tipo_desc_view}}</div>
+                        </div>
+                      </ng-template>
+                      <ng-template let-mon #item>
+                        <div class="flex items-center gap-2">
+                          <div>{{mon.tipo_desc_view}}</div>
+                        </div>
+                      </ng-template>
+                    </p-select>
+                  </div>
+              
+                  <div class="input-group col-12">
+                    <label for="producto_regCat" id="lblProducto" class="activeInput">* Inicia descuento</label>
+                    <input [disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo == 'eventual'" [value]="prm.periodo_inicio" (change)="fechaInicioServPromo($event.target);" class="datepicker" name="fechaInicioDesc" type="date">
+                  </div>
+                  <div class="input-group col-12">
+                    <label for="producto_regCat" id="lblProducto" class="activeInput">* Termina descuento</label>
+                    <input [disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo == 'eventual' || promocionesModelo.tipo == 'pIndeterminado'" [value]="prm.periodo_fin" (keyup)="fechaFinServPromo($event.target);" class="datepicker" name="fechaFinDesc" type="date">
+                  </div>
+              
+                  <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+                    <button type="submit" class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBotonUpdatePromocion(prm) ? 'disabled' : ''"
+                      [attr.disabled]="!habilitaBotonUpdatePromocion(prm) ? true : null"
+                      [attr.aria-disabled]="!habilitaBotonUpdatePromocion(prm) ? true : null">
+                      <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          }
+        </p-tabpanel>
+        <p-tabpanel value="1">
+          <div class="col-12 field_header"><h6 class="title">Cat&aacute;logo general</h6></div>
+          <p-table #PrdCatGralDesc [value]="prodDetallePromo" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="PrdCatGralDesc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="producto">Producto&nbsp;<p-sortIcon field="producto" /></th>
+                <th pSortableColumn="vincDescProd"><p-sortIcon field="vincDescProd" /></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-serfdesc>
+              <tr>
+                <td class="img"><img style="margin-right: 5px;" src="{{serfdesc.imagen}}" alt="Contact Person"></td>
+                <td>{{serfdesc.clasificacion+" "+serfdesc.producto}}</td>
+                <td [ngClass]="!serfdesc.vincDescProd ? 'ultimo' : ''">
+                  @if (serfdesc.vincDescProd) {
+                    vinculado
+                  } @else {
+                    <!--no vinculado-->
+                    <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">vincular/desvincular producto</label>
+                      <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" (click)="vincproductopromocion($event.target,serfdesc.token_producto);">
+                    </div>
+                  }
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="3" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+          
+          <p-divider/>
+          <div class="col-12 field_header"><h6 class="title">Productos vinculados</h6></div>    
+          <p-table #prdDescVinc [value]="prodDetalleVinculados" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="prdDescVinc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="producto">Producto&nbsp;<p-sortIcon field="producto" /></th>
+                <th class="ultimo"></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-prdVinc>
+              <tr>
+                <td class="img"><img style="margin-right: 5px;" src="{{prdVinc.imagen}}" alt="Contact Person"></td>
+                <td>{{prdVinc.clasificacion+" "+prdVinc.producto}}</td>          
+                <td>
+                  <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                    <label class="form-check-label" for="flexSwitchCheckReverse">desvincular producto</label>
+                    <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" checked (click)="unVincproductopromocion($event.target,prdVinc.tokenDescDetalle,prdVinc.c_token);">
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="3" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+          
+          <p-divider/>
+          <div class="col-12 field_header"><h6 class="title">Productos desvinculados recientemente</h6></div> 
+          <p-table #prdDescUnVinc [value]="prodDetalleDeleted" [globalFilterFields]="['dataBuscarCFDIConcepto']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="prdDescUnVinc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="producto">Producto&nbsp;<p-sortIcon field="producto" /></th>
+                <th class="ultimo"></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-prdUnVinc>
+              <tr>
+                <td class="img"><img style="margin-right: 5px;" src="{{prdUnVinc.imagen}}" alt="Contact Person"></td>
+                <td>{{prdUnVinc.clasificacion+" "+prdUnVinc.producto}}</td>
+                <td>
+                  <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                    <label class="form-check-label" for="flexSwitchCheckReverse">vincular producto</label>
+                    <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" (click)="vincproductopromocion($event.target,prdUnVinc.c_token);">
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="14" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </p-tabpanel>
+        <p-tabpanel value="2">
+          <div class="col-12 field_header"><h6 class="title">Cat&aacute;logo general</h6></div>
+          <p-table #servGralCatDesc [value]="servDetallePromo" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="servGralCatDesc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="servicio">Servicio&nbsp;<p-sortIcon field="servicio" /></th>
+                <th pSortableColumn="vincDescServ"><p-sortIcon field="vincDescServ" /></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-servDesc>
+              <tr>
+                <td class="img"><img style="margin-right: 5px;" src="{{servDesc.imagen}}" alt="Contact Person"></td>
+                <td>{{servDesc.clasificacion+" "+servDesc.servicio}}</td>
+                <td style="width: 200px;">
+                  @if (servDesc.vincDescServ) {
+                    vinculado
+                  } @else {
+                    <!--no vinculado -->
+                    <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">vincular servicio</label>
+                      <input class="form-check-input selectSwitchProdDesc" name="selectImpServ" type="checkbox" (click)="vincserviciopromocion(servDesc.token_cat_servicios);">
+                    </div>
+                  }
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="3" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+          
+          <p-divider/>
+          <div class="col-12 field_header"><h6 class="title">Servicios vinculados</h6></div>
+          <p-table #conceptCFDIList [value]="servDetalleVinculados" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="conceptCFDIList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="servicio">Servicio&nbsp;<p-sortIcon field="servicio" /></th>
+                <th pSortableColumn="vincDescServ"><p-sortIcon field="vincDescServ" /></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-vincServ>
+              <tr>
+                <td class="img"><img style="margin-right: 5px;" src="{{vincServ.imagen}}" alt="Contact Person"></td>
+                <td>{{vincServ.clasificacion+" "+vincServ.servicio}}</td>
+                <td style="width: 200px;">
+                  <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                    <label class="form-check-label" for="flexSwitchCheckReverse">desvincular servicio</label>
+                    <input class="form-check-input selectSwitchProdDesc" name="selectImpServ" type="checkbox" (click)="unVincserviciopromocion(vincServ.tokenDescDetalle,vincServ.token_cat_servicios);">
+                  </div>
+                  <!--@if (vincServ.vincDescServ) {
+                    vinculado
+                  } @else {
+                    no vinculado 
+                  }
+                  -->
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="3" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+          
+          <p-divider/>
+          <div class="col-12 field_header"><h6 class="title">Servicios desvinculados recientemente</h6></div>
+          <p-table #conceptCFDIList [value]="servDetalleDeleted" [globalFilterFields]="['servicio']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="conceptCFDIList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="servicio">Servicio&nbsp;<p-sortIcon field="servicio" /></th>
+                <th pSortableColumn="vincDescServ"><p-sortIcon field="vincDescServ" /></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-srvUnVincDesc>
+              <tr>
+                <td class="img"><img style="margin-right: 5px;" src="{{srvUnVincDesc.imagen}}" alt="Contact Person"></td>
+                <td>{{srvUnVincDesc.clasificacion+" "+srvUnVincDesc.servicio}}</td>
+                <td style="width: 200px;">
+                  @if (srvUnVincDesc.vincDescServ) {
+                    vinculado
+                  } @else {
+                    <!--no vinculado -->
+                    <div class="form-check form-switch form-check-reverse switch_primario" style="justify-content: center;flex-direction: column;">
+                      <label class="form-check-label" for="flexSwitchCheckReverse">vincular servicio</label>
+                      <input class="form-check-input selectSwitchProdDesc" name="selectImpServ" type="checkbox" (click)="vincserviciopromocion(srvUnVincDesc.token_cat_servicios);">
+                    </div>
+                  }
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="3" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </p-tabpanel>
+        <p-tabpanel value="3">
+          <div class="col-12 field_header"><h6 class="title"></h6></div>
+          <p-table #ventasVinc [value]="ventasVincPromocion" [globalFilterFields]="['folio_vent_general','folio_vent_serie','fecha']" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <ng-template #caption>
+              <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                  <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                  <input pInputText type="text" (input)="ventasVinc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                </p-iconfield>
+              </div>
+            </ng-template>
+            <ng-template #header>
+              <tr>
+                <th class="ultimo"></th>
+                <th pSortableColumn="folio_vent_general">folio&nbsp;<p-sortIcon field="folio_vent_general" /></th>
+                <th pSortableColumn="folio_vent_serie">Serie&nbsp;<p-sortIcon field="folio_vent_serie" /></th>
+                <th pSortableColumn="fecha">fecha de registro&nbsp;<p-sortIcon field="fecha" /></th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-sell>
+              <tr>
+                <td class="ultimo"></td>
+                <td>{{sell.folio_vent_general}}</td>
+                <td>{{sell.folio_vent_serie}}</td>
+                <td>{{sell.fecha}}</td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="4" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </p-tabpanel>
+      </p-tabpanels>
+    </p-tabs>
+  </div>
+}
+
+
+<!--<div class="col-12" *ngFor="let prm of datosDetallePromo">
+  <div class="col-12">
+    <div class="col-12 field_header">
+      <h6 class="title">Folio registrado</h6>
+      <h6 class="content">{{prm.folio_promocion}}</h6>
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">{{prm.status_activacion == true ? '* Última activación' : '* Última desactivación'}}</h6>
+      <h6 class="content">
+        <a class="btn btn_extend bg-blue-600" placement="top" [attr.tooltip]="prm.status_activacion == true ? 'Detener promoción' : 'Habilitar promoción'"
+          (click)="prm.status_activacion == true ? desactivaPromocion(prm.token_promocion) : activaPromocion(prm.token_promocion);">
+          {{prm.fecha_activacion+" "}}<i style="width: 10%!important;" class="fas" [ngClass]="prm.status_activacion == true ? 'fa-ban' : 'fa-bell'"></i>
+        </a>
+      <!-_- placement="top" tooltip="retenciones"-_->
+      </h6>
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">* Alias</h6>
+      <input (keyup)="aliasServPromo($event.target);" value="{{prm.alias_promocion}}" class="validate" name="aliasPromocion" type="text">
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">* Concepto</h6>
+      <input class="validate" [ngClass]="promocionesModelo.alias == '' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.alias == '' ? true : null" [attr.aria-disabled]="promocionesModelo.alias == '' ? true : null"
+        value="{{prm.concepto_promocion}}" name="conceptoPromocion" type="text" (keyup)="promocionesModelo.alias != '' && conceptoServPromo($event.target);">
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">* Aplicación</h6>
+      <select class="validate" [ngClass]="promocionesModelo.concepto == '' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.concepto == '' ? true : null" [attr.aria-disabled]="promocionesModelo.concepto == '' ? true : null"
+        (change)="cuotaPorcServPromo($event.target);" name="selectCotaPorcPromocion">
+        <option value="" disabled selected>SELECIONA UNA OPCION</option>
+        <option value="cuota" [attr.disabled]="prm.cuo_porc == false ? true : null" [attr.selected]="prm.cuo_porc == false ? true : null">Cuota</option>
+        <option value="porcentaje" [attr.disabled]="prm.cuo_porc == true ? true : null" [attr.selected]="prm.cuo_porc == true ? true : null">Porcentaje</option>
+      </select>
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">* Monto de aplicación</h6>
+      <h6 class="content">{{prm.cuo_porc == false ? '$'+prm.cantidad_base : prm.cantidad_base+'%'}}</h6>
+      <input class="validate" [ngClass]="promocionesModelo.aplicacion == '' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.aplicacion == '' ? true : null"  [attr.aria-disabled]="promocionesModelo.aplicacion == '' ? true : null"
+        value="{{prm.cantidad_base}}" type="number" name="cantidadBasePromocion" (keyup)="promocionesModelo.aplicacion != '' && cantidadBaseKeyUp($event.target);">
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">* Tipo de descuento</h6>
+      <select class="validate" [ngClass]="promocionesModelo.monto == '' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.monto == '' ? true : null" [attr.aria-disabled]="promocionesModelo.monto == '' ? true : null" 
+        (change)="tipoDescuentoServPromo($event.target);" name="selectTipo" name="selectTipoPromocion">
+        <option >{{'opt_select' | translate}}</option>
+        <option value="eventual"  [attr.disabled]="prm.aplicacion == 'eventual' ? true : null" [attr.selected]="prm.aplicacion == 'eventual' ? true : null">Eventual</option>
+        <option value="pIndeterminado"  [attr.disabled]="prm.aplicacion == 'pIndeterminado' ? true : null" [attr.selected]="prm.aplicacion == 'pIndeterminado' ? true : null">Periodo Indeterminado</option>
+        <option value="pDeterminado"  [attr.disabled]="prm.aplicacion == 'pDeterminado' ? true : null" [attr.selected]="prm.aplicacion == 'pDeterminado' ? true : null">Periodo Determinado</option>
+      </select>
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">* Inicia descuento</h6>
+      <h6 class="content">{{prm.periodo_inicio == '' ? '---' : prm.periodo_inicio}}</h6>
+      <input class="datepicker" [ngClass]="promocionesModelo.tipo == '' || promocionesModelo.tipo == 'eventual' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo == 'eventual' ? true : null" 
+        [attr.aria-disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo == 'eventual' ? true : null" value="{{prm.periodo_inicio}}" name="fechaInicioDesc" type="date"
+        (change)="(promocionesModelo.tipo != '' && promocionesModelo.tipo != 'eventual') && fechaInicioServPromo($event.target);">
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">* Termina descuento</h6>
+      <h6 class="content">{{prm.periodo_fin == '' ? '---' : prm.periodo_fin}}</h6>
+      <input class="datepicker" [ngClass]="promocionesModelo.tipo == '' || promocionesModelo.tipo != 'pDeterminado' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo != 'pDeterminado' ? true : null" 
+        [attr.aria-disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo != 'pDeterminado' ? true : null" value="{{prm.periodo_fin}}" name="fechaFinDesc" type="date" 
+        (keyup)="(promocionesModelo.tipo != '' && promocionesModelo.tipo == 'pDeterminado') && fechaFinServPromo($event.target);">
+    </div>
+    <div class="col-12 row" style="border-top: solid 1px lightgray!important;padding:10px!important;">
+      <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
+      <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
+        <a class="btn btnRow text-bg-success rounded-3" [ngClass]="!validaBtnUpdatePromo() ? 'disabled' : ''" [attr.disabled]="!validaBtnUpdatePromo() ? true : null" 
+          [attr.aria-disabled]="!validaBtnUpdatePromo() ? true : null" (click)="validaBtnUpdatePromo() && updatePromocion(prm.token_promocion);"><!-_-promocionesModelo.fecha_inicia > promocionesModelo.fecha_termina-_->
+          <i class="fas fa-sign-in-alt"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="col-12"></div>
+</div>-->
+
+<!--<div class="col-12" *ngFor="let prm of datosDetallePromo">
+  <div class="col-12">
+    <div class="col-12 field_header">
+      <h6 class="title">Folio registrado</h6>
+      <h6 class="content">{{prm.folio_promocion}}</h6>
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">{{prm.status_activacion == true ? '* Última activación' : '* Última desactivación'}}</h6>
+      <h6 class="content">
+        <a class="btn btn_extend bg-blue-600" placement="top" [attr.tooltip]="prm.status_activacion == true ? 'Detener promoción' : 'Habilitar promoción'"
+          (click)="prm.status_activacion == true ? desactivaPromocion($event.target,prm.token_promocion) : activaPromocion($event.target,prm.token_promocion);">
+          {{prm.fecha_activacion+" "}}<i style="width: 10%!important;" class="fas" [ngClass]="prm.status_activacion == true ? 'fa-ban' : 'fa-bell'"></i>
+        </a>
+      <!-_- placement="top" tooltip="retenciones"-_->
+      </h6>
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">* Alias</h6>
+      <input (keyup)="aliasServPromo($event.target);" value="{{prm.alias_promocion}}" class="validate" name="aliasPromocion" type="text">
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">* Concepto</h6>
+      <input class="validate" [ngClass]="promocionesModelo.alias == '' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.alias == '' ? true : null" [attr.aria-disabled]="promocionesModelo.alias == '' ? true : null"
+        value="{{prm.concepto_promocion}}" name="conceptoPromocion" type="text" (keyup)="promocionesModelo.alias != '' && conceptoServPromo($event.target);">
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">* Aplicación</h6>
+      <select class="validate" [ngClass]="promocionesModelo.concepto == '' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.concepto == '' ? true : null" [attr.aria-disabled]="promocionesModelo.concepto == '' ? true : null"
+        (change)="cuotaPorcServPromo($event.target);" name="selectCotaPorcPromocion">
+        <option value="" disabled selected>SELECIONA UNA OPCION</option>
+        <option value="cuota" [attr.disabled]="prm.cuo_porc == false ? true : null" [attr.selected]="prm.cuo_porc == false ? true : null">Cuota</option>
+        <option value="porcentaje" [attr.disabled]="prm.cuo_porc == true ? true : null" [attr.selected]="prm.cuo_porc == true ? true : null">Porcentaje</option>
+      </select>
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">* Monto de aplicación</h6>
+      <h6 class="content">{{prm.cuo_porc == false ? '$'+prm.cantidad_base : prm.cantidad_base+'%'}}</h6>
+      <input class="validate" [ngClass]="promocionesModelo.aplicacion == '' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.aplicacion == '' ? true : null"  [attr.aria-disabled]="promocionesModelo.aplicacion == '' ? true : null"
+        value="{{prm.cantidad_base}}" type="number" name="cantidadBasePromocion" (keyup)="promocionesModelo.aplicacion != '' && cantidadBaseKeyUp($event.target);">
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">* Tipo de descuento</h6>
+      <select class="validate" [ngClass]="promocionesModelo.monto == '' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.monto == '' ? true : null" [attr.aria-disabled]="promocionesModelo.monto == '' ? true : null" 
+        (change)="tipoDescuentoServPromo($event.target);" name="selectTipo" name="selectTipoPromocion">
+        <option >{{'opt_select' | translate}}</option>
+        <option value="eventual"  [attr.disabled]="prm.aplicacion == 'eventual' ? true : null" [attr.selected]="prm.aplicacion == 'eventual' ? true : null">Eventual</option>
+        <option value="pIndeterminado"  [attr.disabled]="prm.aplicacion == 'pIndeterminado' ? true : null" [attr.selected]="prm.aplicacion == 'pIndeterminado' ? true : null">Periodo Indeterminado</option>
+        <option value="pDeterminado"  [attr.disabled]="prm.aplicacion == 'pDeterminado' ? true : null" [attr.selected]="prm.aplicacion == 'pDeterminado' ? true : null">Periodo Determinado</option>
+      </select>
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">* Inicia descuento</h6>
+      <h6 class="content">{{prm.periodo_inicio == '' ? '---' : prm.periodo_inicio}}</h6>
+      <input class="datepicker" [ngClass]="promocionesModelo.tipo == '' || promocionesModelo.tipo == 'eventual' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo == 'eventual' ? true : null" 
+        [attr.aria-disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo == 'eventual' ? true : null" value="{{prm.periodo_inicio}}" name="fechaInicioDesc" type="date"
+        (change)="(promocionesModelo.tipo != '' && promocionesModelo.tipo != 'eventual') && fechaInicioServPromo($event.target);">
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">* Termina descuento</h6>
+      <h6 class="content">{{prm.periodo_fin == '' ? '---' : prm.periodo_fin}}</h6>
+      <input class="datepicker" [ngClass]="promocionesModelo.tipo == '' || promocionesModelo.tipo != 'pDeterminado' ? 'disabled' : ''" [attr.disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo != 'pDeterminado' ? true : null" 
+        [attr.aria-disabled]="promocionesModelo.tipo == '' || promocionesModelo.tipo != 'pDeterminado' ? true : null" value="{{prm.periodo_fin}}" name="fechaFinDesc" type="date" 
+        (keyup)="(promocionesModelo.tipo != '' && promocionesModelo.tipo == 'pDeterminado') && fechaFinServPromo($event.target);">
+    </div>
+    <div class="col-12 row" style="border-top: solid 1px lightgray!important;padding:10px!important;">
+      <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9"></div>
+      <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3">
+        <a class="btn btnRow text-bg-success rounded-3" [ngClass]="!validaBtnUpdatePromo() ? 'disabled' : ''" [attr.disabled]="!validaBtnUpdatePromo() ? true : null" 
+          [attr.aria-disabled]="!validaBtnUpdatePromo() ? true : null" (click)="validaBtnUpdatePromo() && updatePromocion($event.target,prm.token_promocion);"><!-_-promocionesModelo.fecha_inicia > promocionesModelo.fecha_termina-_->
+          <i class="fas fa-sign-in-alt"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="col-12"></div>
+</div>
+-->

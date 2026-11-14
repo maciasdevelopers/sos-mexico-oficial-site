@@ -32,7 +32,7 @@ import { SessionContextService } from '../../../../servicios/session-context';
     '../../../../styles/listas_ps.css',
     '../../../../styles/landing.css',
     '../../../../styles/colores.css',
-    '../../../../styles/explain.css',
+    '../../../../styles/field_header.css',
     '../../../../styles/switches.css',
     '../finanzas.css',
     './lista-ordenes-pago.component.css',
@@ -45,6 +45,7 @@ export class ListaOrdenesPagoComponent implements OnInit, AfterViewInit {
   public fnzs_privilegio_consulta: boolean = false;
   public fnzs_privilegio_crear: boolean = false;
   public fnzs_privilegio_editar: boolean = false;
+  public fnzs_privilegio_cancelar: boolean = false;
   public fnzs_privilegio_elimina: boolean = false;
   public fnzs_privilegio_ver_docs: boolean = false;
   //graficas
@@ -83,24 +84,28 @@ export class ListaOrdenesPagoComponent implements OnInit, AfterViewInit {
   private async cambia_permisos() {
     const conf_finanzas = this.sessionContext.empresa_data?.conf_finanzas;
     conf_finanzas.forEach((fnzs: any) => {
-      if (this.fnzs_privilegio_crear != fnzs.bool_fnzs_perm_crear) {
-        this.fnzs_privilegio_crear = fnzs.bool_fnzs_perm_crear;
+      if (this.fnzs_privilegio_crear != fnzs.bool_perm_crear) {
+        this.fnzs_privilegio_crear = fnzs.bool_perm_crear;
       }
 
-      if (this.fnzs_privilegio_editar != fnzs.bool_fnzs_perm_editar) {
-        this.fnzs_privilegio_editar = fnzs.bool_fnzs_perm_editar;
+      if (this.fnzs_privilegio_editar != fnzs.bool_perm_editar) {
+        this.fnzs_privilegio_editar = fnzs.bool_perm_editar;
       }
 
-      if (this.fnzs_privilegio_consulta != fnzs.bool_fnzs_perm_consulta) {
-        this.fnzs_privilegio_consulta = fnzs.bool_fnzs_perm_consulta;
+      if (this.fnzs_privilegio_consulta != fnzs.bool_perm_consulta) {
+        this.fnzs_privilegio_consulta = fnzs.bool_perm_consulta;
       }
   
-      if (this.fnzs_privilegio_elimina != fnzs.bool_fnzs_perm_elimina) {
-        this.fnzs_privilegio_elimina = fnzs.bool_fnzs_perm_elimina;
+      if (this.fnzs_privilegio_cancelar != fnzs.bool_perm_cancelar) {
+        this.fnzs_privilegio_cancelar = fnzs.bool_perm_cancelar;
       }
   
-      if (this.fnzs_privilegio_ver_docs != fnzs.bool_fnzs_perm_ver_docs) {
-        this.fnzs_privilegio_ver_docs = fnzs.bool_fnzs_perm_ver_docs;
+      if (this.fnzs_privilegio_elimina != fnzs.bool_perm_elimina) {
+        this.fnzs_privilegio_elimina = fnzs.bool_perm_elimina;
+      }
+  
+      if (this.fnzs_privilegio_ver_docs != fnzs.bool_perm_ver_docs) {
+        this.fnzs_privilegio_ver_docs = fnzs.bool_perm_ver_docs;
       }
     });
   }

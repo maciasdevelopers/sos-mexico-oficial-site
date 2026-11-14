@@ -35,7 +35,7 @@ import { FedEstMunService } from '../../../../../../../servicios/ssic/fed-est-mu
     '../../../../../../../styles/paginador.css',
     '../../../../../../../styles/landing.css',
     '../../../../../../../styles/colores.css',
-    '../../../../../../../styles/explain.css',
+    '../../../../../../../styles/field_header.css',
     '../../../../../../../styles/switches.css',
     '../../../../../../../styles/navegador.css',
     '../../../../vhumano.css',

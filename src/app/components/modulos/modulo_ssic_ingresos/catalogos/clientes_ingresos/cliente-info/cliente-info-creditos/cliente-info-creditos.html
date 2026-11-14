@@ -1,0 +1,78 @@
+<form #f="ngForm" [formGroup]="formInsideData">
+  <div class="col-12 row" style="padding: 0 !important;">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
+      <h6 class="title">¿Tiene una l&iacute;nea de cr&eacute;dito activa?</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+      <input class="form-check-input" type="checkbox" [checked]="clientInfo.tieneCreditoAsignado == true" (click)="aceptaCreditoClient($event.target,clientInfo);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+    </div>
+    <div id="decidecredito" class="col-12 row" [ngClass]="clientInfo.tieneCreditoAsignado_edit == false ? 'noneView' : ''" style="padding: 0;">
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+        <label for="creditoMonedaClient" class="activeInput">{{'mon_name' | translate}}</label>
+        <p-select 
+          [options]="catalogo_monedas_api" 
+          formControlName="creditos_moneda"
+          optionValue="code"
+          appendTo="body"
+          id="creditoMonedaClient" 
+          name="creditoMonedaClient"  
+          optionLabel="_filtro_busqueda" 
+          [filter]="true" 
+          filterBy="_filtro_busqueda" 
+          [showClear]="true" 
+          [placeholder]="'opt_select' | translate" 
+          class="w-full md:w-56" 
+          (onChange)="credMonedaChange($event.value,clientInfo);"
+        ></p-select>
+      </div>
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+        <label for="creditoLimiteClient" class="activeInput">L&iacute;mite de crédito</label>
+        <input class="validate" name="txtlimiteCredito" type="number" pattern="[0-9]*" [value]="clientInfo.tieneCreditoAsignado == true ? clientInfo.creditos_limite : ''" (keyup)="credLimiteCredito($event.target,clientInfo);">
+      </div>
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+        <label for="creditoDiasDePagoClient" class="activeInput">D&iacute;as de pago</label>
+        <input class="validate" name="txtdiaspagoCredit" type="number" [value]="clientInfo.tieneCreditoAsignado == true ? clientInfo.creditos_dias : ''" (keyup)="credDiasPagoCredito($event.target,clientInfo);">
+      </div>
+      <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+        <label for="creditoComiCompDeDiasDeCredClient" class="activeInput">Comienzo de c&oacute;mputo</label>
+        <p-select 
+          [options]="cred_comienza_cobro" 
+          formControlName="comienza_cobro"
+          optionValue="valor"
+          appendTo="body" 
+          id="creditoComiCompDeDiasDeCredClient" 
+          name="creditoComiCompDeDiasDeCredClient" 
+          optionLabel="clave" 
+          [filter]="true"
+          filterBy="clave"
+          [showClear]="true"
+          [placeholder]="'opt_select' | translate"
+          class="w-full md:w-56" 
+          (onChange)="credComienzaPagoClient($event.value,clientInfo);"
+        ></p-select>
+      </div>
+      <div class="col-12 row" style="display: flex;justify-content: end;">
+        <div style="width: max-content;padding: 0;">
+          <div class="btn-group lista_botones col" role="group" aria-label="Basic example" style="width: max-content;padding: 0;">
+            <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!creditosValidate(clientInfo) ? 'disabled' : ''"
+              [attr.disabled]="!creditosValidate(clientInfo) ? true : null"
+              [attr.aria-disabled]="!creditosValidate(clientInfo) ? true : null"
+              (click)="creditosValidate(clientInfo) && seccionCreditosCliente(clientInfo);">
+              <i class="fa-solid fa-floppy-disk"></i>&nbsp;
+              {{'sav_cam' | translate}}
+            </a>
+            <a class="btn btn_extend text-bg-success rounded-3" (click)="elimninaCreditosCliente(clientInfo.token_cliente,clientInfo.creditos_token_creditos);">
+              <i class="fa-solid fa-solid fa-eraser"></i>&nbsp;eliminar cr&eacute;dito
+            </a>
+          </div>
+        </div>
+        
+      </div>
+  
+      <div class="col-12 row" style="display: flex;justify-content: end;" *ngIf="clientInfo.creditos_token_creditos != ''">
+      </div>
+    </div>
+  </div>
+</form>

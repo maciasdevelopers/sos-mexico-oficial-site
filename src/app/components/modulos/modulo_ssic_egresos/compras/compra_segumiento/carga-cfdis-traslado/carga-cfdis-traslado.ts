@@ -32,7 +32,7 @@ import Swal from 'sweetalert2';
     '../../../../../../styles/modals.css',
     '../../../../../../styles/cabecera.css',
     '../../../../../../styles/cards.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/clientes.css',
     '../../../../../../styles/collapsible.css',
     '../../../../../../styles/row.css',
@@ -184,7 +184,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  async cargaXmlCompra(e: any, objeto: any): Promise<void> {
+  async cargaXmlTraslado(e: any, objeto: any): Promise<void> {
     const doc_xml = objeto.files[0];
 
     const xml_tipo = doc_xml.type == 'text/xml' && doc_xml.name.toLowerCase().endsWith('.xml');
@@ -1219,7 +1219,7 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
     this.compra_total = numeral(total).format(formato);
   }
 
-  escanPdfCompra(e: any, objeto: any): void {
+  escanPdfTraslado(e: any, objeto: any): void {
     const doc_pdf = objeto.files[0];
     const validacion_pdf = doc_pdf.size <= 2000000 && (doc_pdf.type == 'application/pdf');
     this.imagenEvidenciaPdf = validacion_pdf ? doc_pdf : null;

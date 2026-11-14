@@ -9,7 +9,7 @@ import { NgForm } from '@angular/forms';
   templateUrl: './apps_complementarias.component.html',
   standalone: false,
   styleUrls: [
-    '../../../../styles/explain.css',
+    '../../../../styles/field_header.css',
     '../../../../styles/cards.css',
     '../../../../styles/buttons.css',
     './apps_complementarias.component.css'

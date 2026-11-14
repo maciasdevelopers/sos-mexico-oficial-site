@@ -138,11 +138,9 @@ export class ServEncryptService {
   }
 
   santoEncryptCode(codigo:any){
-    //var cifradoOf = CryptoJS.SHA512(CryptoJS.SHA256(CryptoJS.MD5(codigo))).toString();
     var md5 = CryptoJS.MD5(codigo).toString();
     var sha256 = CryptoJS.SHA256(md5).toString();
     var cifradoOf = CryptoJS.SHA512(sha256).toString();
-    //console.log(cifradoOf);
     return cifradoOf;
   }
 

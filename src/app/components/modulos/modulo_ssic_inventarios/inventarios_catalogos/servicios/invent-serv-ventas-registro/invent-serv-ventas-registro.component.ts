@@ -39,7 +39,7 @@ import { MonedasService } from '../../../../../../servicios/monedas.service';
     '../../../../../../styles/landing.css',
     '../../../../../../styles/loading.css',
     '../../../../../../styles/colores.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/switches.css',
     '../../../inventarios.css',
     './invent-serv-ventas-registro.component.css'

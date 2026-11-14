@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { EmpresasServService } from '../../../../../servicios/ssic/empresas-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { UsuariosService } from '../../../../../servicios/serv_user.service';
+import { UsuariosService } from '../../../../../servicios/soporte/usuarios/serv_user.service';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -11,7 +11,7 @@ import Swal from 'sweetalert2';
 
   templateUrl: './empresas_catalogos.component.html',
   styleUrls: [
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/input_group.css',
     '../../../../../styles/file_input.css',
     '../../../../../styles/loading.css',

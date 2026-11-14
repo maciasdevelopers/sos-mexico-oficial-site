@@ -1,0 +1,91 @@
+<p-confirmpopup #cp>
+  <ng-template #headless let-message>
+    <div class="rounded p-4">
+      <i class="fa-solid fa-circle-info"></i>&nbsp;
+      <span>{{ message.message }}</span>
+      <div class="flex items-center gap-2 mt-4">
+        <p-button id="popUpAccept" class="accept" (onClick)="cp.onAccept()" [label]="popUpAccept" size="small" />
+        <p-button id="popUpReject" class="reject" (onClick)="cp.onReject()" [label]="popUpReject" [text]="true" size="small" severity="secondary" />
+      </div>
+    </div>
+  </ng-template>
+</p-confirmpopup>
+
+@for (prdProc of permisosArea; track $index) {
+  <div class="col-12 row">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
+      <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+      <input class="form-check-input" type="checkbox" [checked]="prdProc.bool_acceso" (click)="userProdProcessPermAcceso(prdProc,$event);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+    </div>
+  </div>
+  <p-divider />
+  <div class="col-12 row">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
+      <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+      <input class="form-check-input" type="checkbox" [checked]="prdProc.bool_perm_crear" (click)="userProdProcessPermCrear(prdProc,$event);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+    </div>
+  </div>
+  <p-divider />
+  <div class="col-12 row">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
+      <h6 class="title">Modificaci&oacute;n de registros</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+      <input class="form-check-input" type="checkbox" [checked]="prdProc.bool_perm_editar" (click)="userProdProcessPermEditar(prdProc,$event);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+    </div>
+  </div>
+  <p-divider />
+  <div class="col-12 row">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
+      <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+      <input class="form-check-input" type="checkbox" [checked]="prdProc.bool_perm_consulta" (click)="userProdProcessPermConsultar(prdProc,$event);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+    </div>
+  </div>
+  <p-divider />
+  <div class="col-12 row">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
+      <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+      <input class="form-check-input" type="checkbox" [checked]="prdProc.bool_perm_cancelar" (click)="userProdProcessPermCancelar(prdProc,$event);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+    </div>
+  </div>
+  <p-divider />
+  <div class="col-12 row">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
+      <h6 class="title">Borrado definitivo del sistema</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+      <input class="form-check-input" type="checkbox" [checked]="prdProc.bool_perm_elimina" (click)="userProdProcessPermEliminar(prdProc,$event);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+    </div>
+  </div>
+  <p-divider />
+  <div class="col-12 row">
+    <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header" style="margin: 0!important;">
+      <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+    </div>
+    <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'no' | translate}}</label>
+      <input class="form-check-input" type="checkbox" [checked]="prdProc.bool_perm_ver_docs" (click)="userProdProcessPermVerDocs(prdProc,$event);">
+      <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+    </div>
+  </div>
+}

@@ -9,13 +9,13 @@
     
     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
       <label for="cfdiTrasladoXML" class="activeInput"><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</label>
-      <input id="cfdiTrasladoXML" class="form-control" name="cfdiTrasladoXML" type="file" (change)="cargaXmlCompra($event,$event.target);" placeholder="XML" accept=".xml" style="padding: 0;line-height: 30px;width: 100%!important;">
+      <input id="cfdiTrasladoXML" class="form-control" name="cfdiTrasladoXML" type="file" (change)="cargaXmlTraslado($event,$event.target);" placeholder="XML" accept=".xml" style="padding: 0;line-height: 30px;width: 100%!important;">
     </div>
 
     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
       <label for="cfdiTrasladoPDF" class="activeInput"><i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}</label>
       @if (resultXml == 'validoXml') {
-        <input id="cfdiTrasladoPDF" class="form-control" name="cfdiTrasladoPDF" type="file" (change)="escanPdfCompra($event,$event.target);" accept=".pdf" placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;">
+        <input id="cfdiTrasladoPDF" class="form-control" name="cfdiTrasladoPDF" type="file" (change)="escanPdfTraslado($event,$event.target);" accept=".pdf" placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;">
       } @else {
         <input id="cfdiTrasladoPDF" class="form-control disabled" name="cfdiTrasladoPDF" type="file" disabled aria-disabled="true" accept=".pdf" placeholder="PDF" style="padding: 0;line-height: 30px;width: 100%!important;">
       }
@@ -31,7 +31,7 @@
     </div>
     <p-divider/>
 
-    <div class="col-12 explain explain_column">
+    <div class="col-12 field_header field_header_column">
       <h6 class="title">Informaci&oacute;n del CFDI</h6>
       @if (resultXml == 'errorXml') {
         <h6 class="content">CFDI Invalido.</h6>
@@ -50,7 +50,7 @@
           <p-accordion-content>
             <div class="col-12">
               @for (comp of modeloTrasladoCFDI.dataCFDI_comprobante_obj | keyvalue: keepOrder; track $index) {
-                <div [ngClass]="comp.key === 'sello' || comp.key === 'certificado' ? 'explain explain_column' : 'col-12 explain'">
+                <div [ngClass]="comp.key === 'sello' || comp.key === 'certificado' ? 'field_header field_header_column' : 'col-12 field_header'">
                   <h6 class="title">{{ formatLabel($any(comp.key)) }}</h6>
                   <h6 class="content"
                     [attr.style]="comp.key === 'sello' || comp.key === 'certificado' ? 'text-align: justify;word-wrap: break-word;max-width: 100%;' : ''">
@@ -67,7 +67,7 @@
           </p-accordion-header>
           <p-accordion-content>
             <div class="col-12">
-              <!--<div class="explain">
+              <!--<div class="field_header">
                 <h6 class="title" [ngClass]="!modeloTrasladoCFDI.dataCFDI_emisor_Rfc_registrado ? 'error' : ''">rfc del emisor</h6>
                 <h6 class="content" [ngClass]="!modeloTrasladoCFDI.dataCFDI_emisor_Rfc_registrado ? 'error' : ''">{{modeloTrasladoCFDI.dataCFDI_emisor_Rfc}}</h6>
                 @if (!modeloTrasladoCFDI.dataCFDI_emisor_Rfc_registrado) {
@@ -80,7 +80,7 @@
               </div>-->
 
               @for (emi of modeloTrasladoCFDI.dataCFDIEmisor_obj | keyvalue: keepOrder; track $index) {
-                <div class="explain">
+                <div class="field_header">
                   <ng-container>
                     <h6 class="title">{{ formatLabel($any(emi.key)) }}</h6>
                     <h6 class="content">{{ emi.value }}</h6>
@@ -91,12 +91,12 @@
               <!--<p-dialog header="REGISTRO DE PROVEEDORES" [modal]="true" [(visible)]="modeloTrasladoCFDI.dataCFDI_emisor_new_registro" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
                 <div class="col-12">
                   @for (emi of modeloTrasladoCFDI.dataCFDIEmisor_obj | keyvalue: keepOrder; track $index) {
-                    <div class="explain">
+                    <div class="field_header">
                       <h6 class="title">{{ formatLabel($any(emi.key)) }}</h6>
                       <h6 class="content">{{ emi.value }}</h6>
                     </div>
                   }
-                  <app-interno-egresos-catalogos-altaprov></app-interno-egresos-catalogos-altaprov>
+                  <egresos_catalogos_proveedores_alta_main></egresos_catalogos_proveedores_alta_main>
                 </div>
               </p-dialog>-->
             </div>
@@ -110,7 +110,7 @@
           <p-accordion-content>
             <div class="col-12">
               @for (rec of modeloTrasladoCFDI.dataCFDIReceptor_obj | keyvalue: keepOrder; track $index) {
-                <div class="explain">
+                <div class="field_header">
                   <h6 class="title">{{ formatLabel($any(rec.key)) }}</h6>
                   <h6 class="content">{{ rec.value }}</h6>
                 </div>
@@ -212,7 +212,7 @@
           </p-accordion-header>
           <p-accordion-content>
             <div class="col-12 row">
-              <div class="col-12 explain">
+              <div class="col-12 field_header">
                 <h6 class="title">Retenciones</h6>
                 <h6 class="content">Total&nbsp;{{modeloTrasladoCFDI.dataCFDI_impuestos_retenidos_total | currency: modeloTrasladoCFDI.dataCFDI_comprobante_Moneda}}</h6>
               </div>
@@ -257,7 +257,7 @@
               </p-table>
             </div>
             <div class="col-12 row">
-              <div class="col-12 explain">
+              <div class="col-12 field_header">
                 <h6 class="title">Traslados</h6>
                 <h6 class="content">Total&nbsp;{{modeloTrasladoCFDI.dataCFDI_impuestos_trasladados_total | currency: modeloTrasladoCFDI.dataCFDI_comprobante_Moneda}}</h6>
               </div>
@@ -311,7 +311,7 @@
           <p-accordion-content>
             <div class="col-12 row">
               @for (last of modeloTrasladoCFDI.dataCFDIComplemento_obj | keyvalue: keepOrder; track $index) {
-                <div [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'explain explain_column' : 'col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain'">
+                <div [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'field_header field_header_column' : 'col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header'">
                   <h6 class="title">{{ formatLabel($any(last.key)) }}</h6>
                   <h6 class="content" [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'content_text_large' : ''">{{ last.value }}</h6>
                 </div>
@@ -337,14 +337,14 @@
                   cporte.key != 'PartesTransporte' && 
                   cporte.key != 'FiguraTransporte'
                 ) {
-                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain" style="margin: 0!important;">
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header" style="margin: 0!important;">
                     <h6 class="title">{{ formatLabel($any(cporte.key)) }}</h6>
                     <h6 class="content">{{ cporte.value }}</h6>
                   </div>
                 }
                 @if (cporte.key == 'ubicaciones') {
                   <p-divider/>
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">Ubicaciones</h6>
                   </div>
                   <p-table #conceptUbicaciones [value]="$any(cporte.value)" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -409,20 +409,20 @@
                 }
                 @if (cporte.key == 'mercancias') {
                   <p-divider/>
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">Mercancias</h6>
                   </div>
                   @let datosMercancia = $any(cporte.value);
                   @for (merc of datosMercancia; track $index) {
-                    <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
                       <h6 class="title">Peso Bruto Total</h6>
                       <h6 class="content">{{ merc.PesoBrutoTotal }}</h6>
                     </div>
-                    <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
                       <h6 class="title">Unidad Peso</h6>
                       <h6 class="content">{{ merc.UnidadPeso }}</h6>
                     </div>
-                    <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 explain" style="margin: 0!important;">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
                       <h6 class="title">Núm. Total Mercancías</h6>
                       <h6 class="content">{{ merc.NumTotalMercancias }}</h6>
                     </div>
@@ -469,7 +469,7 @@
                 }
                 @if (cporte.key == 'Autotransporte') {
                   <p-divider/>
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">AutoTransporte</h6>
                   </div>
                   @let datosAutoTransporte = $any(cporte.value);
@@ -517,25 +517,25 @@
                           <td colspan="5">
                             <div class="col-12 row">
                               @if (transpAuto.ConfigVehicular) {
-                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                   <h6 class="title">ConfigVehicular</h6>
                                   <h6 class="content">{{ transpAuto.ConfigVehicular }}</h6>
                                 </div>
                               }
                               @if (transpAuto.PesoBrutoVehicular) {
-                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                   <h6 class="title">PesoBrutoVehicular</h6>
                                   <h6 class="content">{{ transpAuto.PesoBrutoVehicular }}</h6>
                                 </div>
                               }
                               @if (transpAuto.PlacaVM) {
-                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                   <h6 class="title">PlacaVM</h6>
                                   <h6 class="content">{{ transpAuto.PlacaVM }}</h6>
                                 </div>
                               }
                               @if (transpAuto.AnioModeloVM) {
-                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                   <h6 class="title">AnioModeloVM</h6>
                                   <h6 class="content">{{ transpAuto.AnioModeloVM }}</h6>
                                 </div>
@@ -549,43 +549,43 @@
                           <td colspan="5">
                             <div class="col-12 row">
                               @if (transpAuto.AseguraRespCivil) {
-                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                   <h6 class="title">AseguraRespCivil</h6>
                                   <h6 class="content">{{ transpAuto.AseguraRespCivil }}</h6>
                                 </div>
                               }
                               @if (transpAuto.PolizaRespCivil) {
-                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                   <h6 class="title">PolizaRespCivil</h6>
                                   <h6 class="content">{{ transpAuto.PolizaRespCivil }}</h6>
                                 </div>
                               }
                               @if (transpAuto.AseguraMedAmbiente) {
-                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                   <h6 class="title">AseguraMedAmbiente</h6>
                                   <h6 class="content">{{ transpAuto.AseguraMedAmbiente }}</h6>
                                 </div>
                               }
                               @if (transpAuto.PolizaMedAmbiente) {
-                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                   <h6 class="title">PolizaMedAmbiente</h6>
                                   <h6 class="content">{{ transpAuto.PolizaMedAmbiente }}</h6>
                                 </div>
                               }
                               @if (transpAuto.AseguraCarga) {
-                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                   <h6 class="title">AseguraCarga</h6>
                                   <h6 class="content">{{ transpAuto.AseguraCarga }}</h6>
                                 </div>
                               }
                               @if (transpAuto.PolizaCarga) {
-                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                   <h6 class="title">PolizaCarga</h6>
                                   <h6 class="content">{{ transpAuto.PolizaCarga }}</h6>
                                 </div>
                               }
                               @if (transpAuto.PrimaSeguro) {
-                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 explain explain_column" style="margin: 0!important;">
+                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 field_header field_header_column" style="margin: 0!important;">
                                   <h6 class="title">PrimaSeguro</h6>
                                   <h6 class="content">{{ transpAuto.PrimaSeguro }}</h6>
                                 </div>
@@ -649,7 +649,7 @@
                 }
                 @if (cporte.key == 'TransporteMaritimo') {
                   <p-divider/>
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">Transporte Maritimo</h6>
                   </div>
                   @let datosTransporteMaritimo = $any(cporte.value);
@@ -805,7 +805,7 @@
                 }
                 @if (cporte.key == 'TransporteAereo') {
                   <p-divider/>
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">Transporte Aereo</h6>
                   </div>
                   @let datosTransporteAereo = $any(cporte.value);
@@ -865,7 +865,7 @@
                 }
                 @if (cporte.key == 'TransporteFerroviario') {
                   <p-divider/>
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">Transporte Ferroviario</h6>
                   </div>
                   @let datosTransporteFerroviario = $any(cporte.value);
@@ -1051,7 +1051,7 @@
                 }
                 @if (cporte.key == 'PartesTransporte') {
                   <p-divider/>
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">PartesTransporte</h6>
                   </div>
                   @let datosPartesTransporte = $any(cporte.value);
@@ -1092,7 +1092,7 @@
 
                 @if (cporte.key == 'FiguraTransporte') {
                   <p-divider/>
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">FiguraTransporte</h6>
                   </div>
                   @let datosFigura = $any(cporte.value);
@@ -1146,7 +1146,7 @@
           <p-accordion-content>
             @for (rel of modeloTrasladoCFDI.dataCFDIRelacionados_obj | keyvalue: keepOrder; track $index) {
               <div class="col-12">
-                <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain">
+                <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header">
                   <h6 class="title">{{ formatLabel($any(rel.key)) }}</h6>
                   <h6 class="content">{{ rel.value }}</h6>
                 </div>

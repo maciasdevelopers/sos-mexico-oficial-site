@@ -35,7 +35,7 @@ import Swal from 'sweetalert2';
     '../../../../../../styles/colores.css',
     '../../../../../../styles/switches.css',
     '../../../../../../styles/navegador.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../contabilidad.css',
     './asientos_contables_consulta.component.css'
   ],

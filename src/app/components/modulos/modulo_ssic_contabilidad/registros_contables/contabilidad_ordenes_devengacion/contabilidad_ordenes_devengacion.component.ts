@@ -25,7 +25,7 @@ import { OrdenesDevengacionService } from '../../../../../servicios/ssic/ordenes
     '../../../../../styles/tabs.css',
     '../../../../../styles/listas_ps.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/switches.css',
     '../../../../../styles/navegador.css',
     '../../contabilidad.css',

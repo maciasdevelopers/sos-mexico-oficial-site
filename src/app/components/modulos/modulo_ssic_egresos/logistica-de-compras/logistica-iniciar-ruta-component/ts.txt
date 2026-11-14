@@ -37,8 +37,7 @@ import { CountryISO } from 'ngx-material-intl-tel-input';
     '../../../../../styles/paginador.css',
     '../../../../../styles/landing.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/div_explain.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/switches.css',
     '../../../../../styles/navegador.css',
     '../../egresos.css',
@@ -131,7 +130,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     validacion ? this.validator.correctoSelectBrowser(tipoTransporte) : this.validator.errorSelectBrowser(tipoTransporte);
   }
 
-  async cargaXmlCompra(e: any, objeto: any): Promise<void> {
+  async cargaXml_Compra(e: any, objeto: any): Promise<void> {
     const doc_xml = objeto.files[0];
 
     const xml_tipo = doc_xml.type == 'text/xml' && doc_xml.name.toLowerCase().endsWith('.xml');
@@ -149,7 +148,7 @@ export class LogisticaIniciarTransitoComponent implements OnInit, OnDestroy{
     }
   }
 
-  escanPdfCompra(e: any, objeto: any): void {
+  escanPdf_Compra(e: any, objeto: any): void {
     const doc_pdf = objeto.files[0];
     const validacion_pdf = doc_pdf.size <= 2000000 && (doc_pdf.type == 'application/pdf');
     this.imagenEvidenciaPdf = validacion_pdf ? doc_pdf : null;

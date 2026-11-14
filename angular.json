@@ -108,7 +108,10 @@
               "buildTarget": "sos_angular_v20:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          }
         },
         "extract-i18n": {
           "builder": "@angular/build:extract-i18n"
@@ -125,6 +128,143 @@
             ],
             "styles": [
               "src/styles.css"
+            ]
+          }
+        }
+      }
+    },
+    "soporte_sos": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "standalone": false
+        },
+        "@schematics/angular:directive": {
+          "standalone": false
+        },
+        "@schematics/angular:pipe": {
+          "standalone": false
+        }
+      },
+      "root": "projects/soporte_sos",
+      "sourceRoot": "projects/soporte_sos/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/soporte_sos",
+            "baseHref": "/soporte_sos/",
+            "browser": "projects/soporte_sos/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/soporte_sos/tsconfig.app.json",
+            "allowedCommonJsDependencies": [
+              "crypto-js",
+              "canvg",
+              "raf",
+              "rgbcolor",
+              "html2canvas",
+              "google-libphonenumber",
+              "sweetalert2",
+              "numeral",
+              "tesseract.js",
+              "to-words",
+              "jquery",
+              "exceljs",
+              "file-saver",
+              "@xmldom/xmldom",
+              "core-js"
+            ],
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/soporte_sos/public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/soporte_sos/src/assets",
+                "output": "assets"
+              }
+            ],
+            "styles": [
+              "node_modules/primeicons/primeicons.css",
+              "node_modules/primeflex/primeflex.css",
+              "node_modules/@syncfusion/ej2-material-theme/styles/material.css",
+              "node_modules/datatables.net-dt/css/dataTables.dataTables.min.css",
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "node_modules/bootstrap/dist/css/bootstrap-grid.min.css",
+              "projects/soporte_sos/src/styles.css"
+            ],
+            "scripts": [
+              "node_modules/jquery/dist/jquery.js",
+              "node_modules/hammerjs/hammer.js",
+              "node_modules/crypto-js/crypto-js.js",
+              "node_modules/datatables.net/js/dataTables.min.js",
+              "node_modules/jquery/dist/jquery.min.js",
+              "node_modules/@popperjs/core/dist/umd/popper.min.js",
+              "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "1GB",
+                  "maximumError": "1GB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                 "maximumWarning": "1GB",
+                  "maximumError": "1GB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 4201
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "soporte_sos:build:production"
+            },
+            "development": {
+              "buildTarget": "soporte_sos:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/soporte_sos/tsconfig.spec.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/soporte_sos/public"
+              }
+            ],
+            "styles": [
+              "projects/soporte_sos/src/styles.css"
             ]
           }
         }

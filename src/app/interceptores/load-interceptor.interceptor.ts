@@ -17,9 +17,10 @@ export class LoadInterceptorInterceptor implements HttpInterceptor {
 
   constructor(
     private readonly loaderServ:LoaderServService,
-    private readonly HttpCancel:HttpCancelService,) {
-      this.url = global.urlApi;
-    }
+    private readonly HttpCancel:HttpCancelService
+  ) {
+    this.url = global.urlApi;
+  }
 
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     if (localStorage.length == 0) {
@@ -29,6 +30,7 @@ export class LoadInterceptorInterceptor implements HttpInterceptor {
       if (
         request.url != this.url+"usuario_recupera_user_empresa" &&
         request.url != this.url+"dtalgnpacc" &&
+        //request.url != this.url+"modulos_principales_de_acceso" &&
         request.url != this.url+"permisos_acceso_menu" &&
         request.url != this.url+"permisos_acceso_ingresos" &&
         request.url != this.url+"all_user_config_ssic" &&

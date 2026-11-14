@@ -1,0 +1,27 @@
+<div class="welcome-container" [class.fade-out]="estaSaliendo">
+  <div class="welcome-card">
+    <div class="welcome-header">
+      <div class="avatar-circle">
+        <i class="fa-solid fa-user-check"></i>
+      </div>
+      <h2>¡Bienvenido al Sistema!</h2>
+      <p class="user-name">{{ nombreUsuario }}</p>
+    </div>
+
+    <div class="welcome-body">
+      <!-- Badge de estado del entorno -->
+      <div class="environment-badge" [ngClass]="entornoActual">
+        <i class="fa-solid" [ngClass]="entornoActual === 'testing' ? 'fa-vial' : 'fa-shield-halved'"></i>
+        <span>Entorno: <strong>{{ entornoActual === 'testing' ? 'Base de Datos de Pruebas' : 'Base de Datos Real' }}</strong></span>
+      </div>
+
+      <!-- Barra de progreso y porcentaje -->
+      <div class="progress-section">
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" [style.width.%]="progreso"></div>
+        </div>
+        <span class="progress-text">{{ progreso | number:'1.0-0' }}%</span>
+      </div>
+    </div>
+  </div>
+</div>

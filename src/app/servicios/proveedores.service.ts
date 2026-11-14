@@ -195,7 +195,8 @@ export class ProveedoresService {
       "regimen_fiscal":regimen_fiscal,
       "cuenta_contable":cuenta_contable
     };
-    return this.httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_two',data)
+    console.log(data);
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedor_update_generales',data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -289,6 +290,42 @@ export class ProveedoresService {
     return this.httpClient.post(this.url+'egresos_catalogos_proveedores_contacto_correo_delete',parametros, {headers: headers}).pipe(
       catchError(this.handlerError)
     );
+  }
+
+  actualizaDocSituacionFiscal(
+    token_proveedor:any,
+    docSituacionFiscal:File,
+  ):Observable<any>{
+    const formData = new FormData();
+    formData.append('token_proveedor',token_proveedor);
+    docSituacionFiscal ? formData.append('docSituacionFiscal',docSituacionFiscal,docSituacionFiscal.name) : formData.append('docSituacionFiscal','');
+
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_fiscales_update_situacion_fiscal',formData)
+    .pipe(catchError(this.handlerError));
+  }
+
+  actualizaDocCumplimientoObFiscales(
+    token_proveedor:any,
+    docCumplimientoObFiscales:File,
+  ):Observable<any>{
+    const formData = new FormData();
+    formData.append('token_proveedor',token_proveedor);
+    docCumplimientoObFiscales ? formData.append('docCumplimientoObFiscales',docCumplimientoObFiscales,docCumplimientoObFiscales.name) : formData.append('docCumplimientoObFiscales','');
+
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_fiscales_update_cumplimiento_ob_fiscales',formData)
+    .pipe(catchError(this.handlerError));
+  }
+
+  actualizaDocContratos(
+    token_proveedor:any,
+    docContratos:File,
+  ):Observable<any>{
+    const formData = new FormData();
+    formData.append('token_proveedor',token_proveedor);
+    docContratos ? formData.append('docContratos',docContratos,docContratos.name) : formData.append('docContratos','');
+
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedores_fiscales_update_contratos',formData)
+    .pipe(catchError(this.handlerError));
   }
 
   actualizaCreditosProv(
@@ -916,16 +953,9 @@ export class ProveedoresService {
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
-  verificaExistsAllProveedor(radioProv:any,subtipoProv:any,rfc_generico:any,prov_rfc:any,id_tax:any,nombre:any):Observable<any>{
-    let data = {
-      "radioProv":radioProv,
-      "subtipoProv":subtipoProv,
-      "rfc_generico":rfc_generico,
-      "prov_rfc":prov_rfc,
-      "id_tax":id_tax,
-      "nombre":nombre
-    };
-    return this.httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_one',data)
+  comprobarRegistroProveedorByAllData(radioProv:any,subtipoProv:any,rfc_generico:any,prov_rfc:any,id_tax:any,nombre:any):Observable<any>{
+    let data = {"radioProv":radioProv,"subtipoProv":subtipoProv,"rfc_generico":rfc_generico,"prov_rfc":prov_rfc,"id_tax":id_tax,"nombre":nombre};
+    return this.httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_by_all_data',data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -936,27 +966,7 @@ export class ProveedoresService {
     );
   }
 
-  buscaProvExtranjero(proveedorrfc:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"proveedorrfc":proveedorrfc});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'egresos_catalogos_egresos_busquedaextproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  buscaProvMySQLPF(rfcPaterno:any,rfcMaterno:any,rfcNombre:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"rfcPaterno":rfcPaterno,"rfcMaterno":rfcMaterno,"rfcNombre":rfcNombre});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpClient.post(this.url+'egresos_catalogos_egresos_busquedapfextproveedor',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  proveedor_registrar__compras(
+  proveedor_registrar_for_cotizaciones(
     rfc_generico:any,
     prov_rfc:any,
     id_tax:any,
@@ -1358,6 +1368,277 @@ export class ProveedoresService {
     console.log(data_name_prov)
     console.log(formData);
     return this.httpClient.post(this.url+'egresos_catalogos_egresos_registraproveedor',formData).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
+  comprobarRegistroProveedorMXByAllData(radioProv:any,subtipoProv:any,rfc_generico:any,prov_rfc:any,nombre:any):Observable<any>{
+    let data = {"radioProv":radioProv,"subtipoProv":subtipoProv,"rfc_generico":rfc_generico,"prov_rfc":prov_rfc,"nombre":nombre};
+    console.log(data);
+    return this.httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_mx_by_all_data',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  registraProveedorMX(
+    data_rfc_generico:any,
+    data_rfc_real:any,
+    data_tipoProv:any,
+    data_subtipoProv:any,
+    data_name_prov:any,
+    data_habilitado_para_reembolsos:boolean,
+    data_email_para_reembolsos:any,
+
+    data_nombre_comercial:any,
+    data_curp:any,
+    data_sitWeb:any,
+    data_redesSociales:any,
+    data_tknRegimenFiscal:any,
+    data_cuenta_contable:any,
+
+    data_decideinfocontacto:any,
+    data_arrayContactoPersonalProvv_reg:any,
+
+    data_tiene_docs_fiscales:any,
+    data_docSituacionFiscal:File,
+    data_base64CodeSitFical:any,
+    data_docCumplimientoObFiscales:File,
+    data_base64CodeCumplimientoObFiscales:any,
+    docContratos:File,
+    data_files_anexos:any,
+    data_valnoCargaDocsFiscalesRazon:any,
+
+    data_decideaceptcredito:any,
+    data_token_moneda:any,
+    data_limite_credito:any,
+    data_dias_pago_credito:any,
+    data_comienzacomputo_credito:any,
+
+    data_decideformapago:any,
+    data_token_forma_pago:any,
+    data_docEstadoCuenta:File,
+    data_base64CodeEstadoCuenta:any,
+    data_tipoReferenciaPago:any,
+    data_clabeInterbancariaBanco:any,
+    data_receptFactura:any,
+    data_classRecibeArtPago:any,
+    data_dipomex_cod_postal_estado:any,
+    data_dipomex_cod_postal_municipio:any,
+    data_dipomex_cod_postal_cp:any,
+    data_dipomex_cod_postal_colonia_vinculada:any,
+    data_listnewdireccionNac:any
+  ):Observable<any>{
+    const formData = new FormData();
+    console.log(data_docSituacionFiscal+" "+data_docEstadoCuenta+" "+data_docCumplimientoObFiscales);
+    console.log(data_base64CodeSitFical);
+
+    data_docSituacionFiscal ? formData.append('imagenAltaPdfFiscal',data_docSituacionFiscal,data_docSituacionFiscal.name) : formData.append('imagenAltaPdfFiscal','');
+    formData.append('base64AltaPdfFiscal',data_base64CodeSitFical);
+    
+    console.log(data_base64CodeCumplimientoObFiscales);
+    data_docCumplimientoObFiscales ? formData.append('imagenAltaPdfCumplimientoObFiscales',data_docCumplimientoObFiscales,data_docCumplimientoObFiscales.name) : formData.append('imagenAltaPdfCumplimientoObFiscales','');
+    formData.append('base64AltaPdfCumplimientoObFiscales',data_base64CodeCumplimientoObFiscales);
+    
+    docContratos ? formData.append('imagenAltaContratos',docContratos,docContratos.name) : formData.append('imagenAltaContratos','');
+
+    data_docEstadoCuenta ? formData.append('imagenAltaPdfEstCuenta',data_docEstadoCuenta,data_docEstadoCuenta.name) : formData.append('imagenAltaPdfEstCuenta','');
+    formData.append('base64AltaPdfEstCuenta',data_base64CodeEstadoCuenta);
+
+    for (var i = 0; i < data_files_anexos.length; i++) {
+      formData.append("files_anexos[]", data_files_anexos[i]);
+    }
+
+    formData.append('rfc_generico',data_rfc_generico);
+    formData.append('prov_rfc',data_rfc_real);
+    formData.append('radioProv',data_tipoProv);
+    formData.append('subtipoProv',data_subtipoProv);
+    formData.append('name_prov',data_name_prov);
+    formData.append('habilitado_para_reembolsos',data_habilitado_para_reembolsos ? 'true' : 'false');
+    formData.append('email_para_reembolsos',data_habilitado_para_reembolsos ? data_email_para_reembolsos : '');
+    formData.append('info_comparativa',data_habilitado_para_reembolsos ? this.encryptor.santoEncryptCode(data_email_para_reembolsos) : '');
+    formData.append('comercial_nombre',data_nombre_comercial);
+    formData.append('curp',data_curp);
+    formData.append('sitio_web',data_sitWeb);
+    formData.append('redesSociales',data_redesSociales);
+    formData.append('tknRegimenFiscal',data_tknRegimenFiscal);
+    formData.append('cuenta_contable',data_cuenta_contable);
+
+    formData.append('decideinfocontacto',data_decideinfocontacto ? 'true' : 'false');
+
+    //formData.append('arrayContactoPersonalProvv_reg',data_arrayContactoPersonalProvv_reg);
+    if (data_arrayContactoPersonalProvv_reg) {
+      data_arrayContactoPersonalProvv_reg.forEach((cont:any, c:any) => {
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][num_lista]`, cont.num_lista);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][paterno]`, cont.paterno);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][materno]`, cont.materno);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][nombre]`, cont.nombre);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][area]`, cont.area);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][cargo]`, cont.cargo);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][emails]`, cont.emails);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][telefonos]`, cont.telefonos);
+      });
+    }
+
+    formData.append('tiene_docs_fiscales',data_tiene_docs_fiscales ? 'true' : 'false');
+    formData.append('valnoCargaDocsFiscalesRazon',data_valnoCargaDocsFiscalesRazon);
+    formData.append('aceptaCredito',data_decideaceptcredito ? 'true' : 'false');
+    formData.append('txtMoneda',data_token_moneda);
+    formData.append('txtlimiteCredito',data_limite_credito);
+    formData.append('txtdiaspagoCredit',data_dias_pago_credito);
+    formData.append('selectComienzaPagoProv',data_comienzacomputo_credito);
+      
+    formData.append('decideformapago',data_decideformapago ? 'true' : 'false');
+    formData.append('formaPagoAltaProv',data_token_forma_pago);
+    formData.append('tipoReferenciaPago',data_tipoReferenciaPago);
+    formData.append('clabeIntBanc',data_clabeInterbancariaBanco);
+
+    formData.append('receptFactura',data_receptFactura ? 'true' : 'false');
+    formData.append('classRecibeArtPago',data_classRecibeArtPago ? 'true' : 'false');
+    formData.append('dipomex_cod_postal_estado',data_dipomex_cod_postal_estado);
+    formData.append('dipomex_cod_postal_municipio',data_dipomex_cod_postal_municipio);
+    formData.append('dipomex_cod_postal_cp',data_dipomex_cod_postal_cp);
+    formData.append('dipomex_cod_postal_colonia_vinculada',data_dipomex_cod_postal_colonia_vinculada);
+    //formData.append('listnewdireccionNac',data_listnewdireccionNac);
+
+    if (data_listnewdireccionNac) {
+      data_listnewdireccionNac.forEach((nac:any, n:any) => {
+        formData.append(`listnewdireccionNac[${n}][estado]`, nac.estado);
+        formData.append(`listnewdireccionNac[${n}][municipio]`, nac.municipio);
+        formData.append(`listnewdireccionNac[${n}][codigo_postal]`, nac.codigo_postal);
+        formData.append(`listnewdireccionNac[${n}][colonia]`, nac.colonia);
+      });
+    }
+
+    console.log(data_name_prov)
+    console.log(formData);
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedor_registro_mx',formData).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
+  comprobarRegistroProveedorEXTByAllData(radioProv:any,subtipoProv:any,rfc_generico:any,nombre:any):Observable<any>{
+    let data = {"radioProv":radioProv,"subtipoProv":subtipoProv,"rfc_generico":rfc_generico,"nombre":nombre};
+    return this.httpClient.post(this.url+'egresos_catalogos_verify_exist_proveedor_ext_by_all_data',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  registraProveedorEXT(
+    data_rfc_generico:any,
+    data_rfc_real:any,
+    data_id_tax:any,
+    data_tipoProv:any,
+    data_subtipoProv:any,
+    data_name_prov:any,
+    data_habilitado_para_reembolsos:boolean,
+    data_email_para_reembolsos:any,
+
+    data_nombre_comercial:any,
+    data_pais:any,
+    data_sitWeb:any,
+    data_redesSociales:any,
+    data_tknRegimenFiscal:any,
+    data_cuenta_contable:any,
+
+    data_decideinfocontacto:any,
+    data_arrayContactoPersonalProvv_reg:any,
+
+    data_tiene_docs_fiscales:any,
+    data_docSituacionFiscal:File,
+    data_base64CodeSitFical:any,
+    data_docCumplimientoObFiscales:File,
+    data_base64CodeCumplimientoObFiscales:any,
+    docContratos:File,
+    data_files_anexos:any,
+    data_valnoCargaDocsFiscalesRazon:any,
+
+    data_decideaceptcredito:any,
+    data_token_moneda:any,
+    data_limite_credito:any,
+    data_dias_pago_credito:any,
+    data_comienzacomputo_credito:any,
+
+    data_decideformapago:any,
+    data_token_forma_pago:any,
+    data_docEstadoCuenta:File,
+    data_base64CodeEstadoCuenta:any,
+    data_tipoReferenciaPago:any,
+    data_clabeInterbancariaBanco:any,
+    data_receptFactura:any,
+    data_classRecibeArtPago:any,
+    data_cod_postal:any
+  ):Observable<any>{
+    const formData = new FormData();
+    console.log(data_docSituacionFiscal+" "+data_docEstadoCuenta+" "+data_docCumplimientoObFiscales);
+    console.log(data_base64CodeSitFical);
+
+    data_docSituacionFiscal ? formData.append('imagenAltaPdfFiscal',data_docSituacionFiscal,data_docSituacionFiscal.name) : formData.append('imagenAltaPdfFiscal','');
+    formData.append('base64AltaPdfFiscal',data_base64CodeSitFical);
+    
+    console.log(data_base64CodeCumplimientoObFiscales);
+    data_docCumplimientoObFiscales ? formData.append('imagenAltaPdfCumplimientoObFiscales',data_docCumplimientoObFiscales,data_docCumplimientoObFiscales.name) : formData.append('imagenAltaPdfCumplimientoObFiscales','');
+    formData.append('base64AltaPdfCumplimientoObFiscales',data_base64CodeCumplimientoObFiscales);
+    
+    docContratos ? formData.append('imagenAltaContratos',docContratos,docContratos.name) : formData.append('imagenAltaContratos','');
+
+    data_docEstadoCuenta ? formData.append('imagenAltaPdfEstCuenta',data_docEstadoCuenta,data_docEstadoCuenta.name) : formData.append('imagenAltaPdfEstCuenta','');
+    formData.append('base64AltaPdfEstCuenta',data_base64CodeEstadoCuenta);
+
+    for (var i = 0; i < data_files_anexos.length; i++) {
+      formData.append("files_anexos[]", data_files_anexos[i]);
+    }
+
+    formData.append('rfc_generico',data_rfc_generico);
+    formData.append('prov_rfc',data_rfc_real);
+    formData.append('id_tax',data_id_tax);
+    formData.append('radioProv',data_tipoProv);
+    formData.append('subtipoProv',data_subtipoProv);
+    formData.append('name_prov',data_name_prov);
+    formData.append('habilitado_para_reembolsos',data_habilitado_para_reembolsos ? 'true' : 'false');
+    formData.append('email_para_reembolsos',data_habilitado_para_reembolsos ? data_email_para_reembolsos : '');
+    formData.append('info_comparativa',data_habilitado_para_reembolsos ? this.encryptor.santoEncryptCode(data_email_para_reembolsos) : '');
+    formData.append('comercial_nombre',data_nombre_comercial);
+    formData.append('paistoken',data_pais);
+    formData.append('sitio_web',data_sitWeb);
+    formData.append('redesSociales',data_redesSociales);
+    formData.append('tknRegimenFiscal',data_tknRegimenFiscal);
+    formData.append('cuenta_contable',data_cuenta_contable);
+
+    formData.append('decideinfocontacto',data_decideinfocontacto ? 'true' : 'false');
+
+    //formData.append('arrayContactoPersonalProvv_reg',data_arrayContactoPersonalProvv_reg);
+    if (data_arrayContactoPersonalProvv_reg) {
+      data_arrayContactoPersonalProvv_reg.forEach((cont:any, c:any) => {
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][num_lista]`, cont.num_lista);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][paterno]`, cont.paterno);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][materno]`, cont.materno);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][nombre]`, cont.nombre);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][area]`, cont.area);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][cargo]`, cont.cargo);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][emails]`, cont.emails);
+        formData.append(`arrayContactoPersonalProvv_reg[${c}][telefonos]`, cont.telefonos);
+      });
+    }
+
+    formData.append('tiene_docs_fiscales',data_tiene_docs_fiscales ? 'true' : 'false');
+    formData.append('valnoCargaDocsFiscalesRazon',data_valnoCargaDocsFiscalesRazon);
+    formData.append('aceptaCredito',data_decideaceptcredito ? 'true' : 'false');
+    formData.append('txtMoneda',data_token_moneda);
+    formData.append('txtlimiteCredito',data_limite_credito);
+    formData.append('txtdiaspagoCredit',data_dias_pago_credito);
+    formData.append('selectComienzaPagoProv',data_comienzacomputo_credito);
+      
+    formData.append('decideformapago',data_decideformapago ? 'true' : 'false');
+    formData.append('formaPagoAltaProv',data_token_forma_pago);
+    formData.append('tipoReferenciaPago',data_tipoReferenciaPago);
+    formData.append('clabeIntBanc',data_clabeInterbancariaBanco);
+
+    formData.append('receptFactura',data_receptFactura ? 'true' : 'false');
+    formData.append('classRecibeArtPago',data_classRecibeArtPago ? 'true' : 'false');
+    formData.append('cod_postal',data_cod_postal);
+    //formData.append('listnewdireccionNac',data_listnewdireccionNac);
+
+    console.log(data_name_prov)
+    console.log(formData);
+    return this.httpClient.post(this.url+'egresos_catalogos_proveedor_registro_ext',formData).pipe(
       catchError(this.handlerError)
     );
   }

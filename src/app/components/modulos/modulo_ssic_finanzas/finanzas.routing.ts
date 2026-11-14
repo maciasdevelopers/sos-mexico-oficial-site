@@ -25,7 +25,7 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 		//puntos de venta
 		import { PuntoVentaListaComponent } from "./catalogos/punto_de_venta/lista/puntoventassoclista.component";
 		//cuentas
-		import { ListaCuentasTesoreriaComponent } from "./catalogos/cuentas/lista/tes_listacuentas.component";
+		import { ListaCuentasTesoreriaComponent } from "./catalogos/cuentas_bancarias/cuentas_bank_lista/cuentas_bank_lista.component";
 		//cajas
 		import { ListaCajasTesoreriaComponent } from "./catalogos/cajas/lista/tes_listacajas.component";
 		//monederos
@@ -45,65 +45,66 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 	//cancelaciones
 		import { FinanzasSolicitudesDeCancelacion } from "./finanzas-solicitudes-cancelacion/cancelacion_lista_solicitudes/cancelacion_lista_solicitudes";
 import { pagosGuard } from "../../../seguridad_escudo/pagos-guard";
+import { FinanzasGuard } from "../../../servicios/ssic_guards/finanzas-guard";
 
 
 //console.log(sessionStorage.length);//sessionStorage.length
 console.log(localStorage.length);
 const sosRutas: Routes = [
   //ordenes de cobro
-		{path:'ordenes_de_cobro',component:ComingSoonComponent,canActivate:[AuthGuardService]},
-		//{path:'ordenes_de_cobro',component:ListaOrdenesCobroComponent,canActivate:[AuthGuardService]},
-		//{path:'ordendepago_prov_detalle/:token_ordenPago',component:OrdenPagoProvDetTesComponent,canActivate:[AuthGuardService]},
-		//{path:'ordendepago_client_detalle/:token_ordenPago',component:OrdenPagoClientDetTesComponent,canActivate:[AuthGuardService]},
-		//{path:'ordendepago_reem_detalle/:tknReem',component:OrdenPagoReemDetTesComponent,canActivate:[AuthGuardService]},
-		//{path:'ordendepago_just_detalle/:tknJust',component:OrdenPagoJustDetTesComponent,canActivate:[AuthGuardService]},
+		{path:'ordenes_de_cobro',component:ComingSoonComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		//{path:'ordenes_de_cobro',component:ListaOrdenesCobroComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		//{path:'ordendepago_prov_detalle/:token_ordenPago',component:OrdenPagoProvDetTesComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		//{path:'ordendepago_client_detalle/:token_ordenPago',component:OrdenPagoClientDetTesComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		//{path:'ordendepago_reem_detalle/:tknReem',component:OrdenPagoReemDetTesComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		//{path:'ordendepago_just_detalle/:tknJust',component:OrdenPagoJustDetTesComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 	//ordenes de pagos
 		{path:'ordenes_de_pago',component:ListaOrdenesPagoComponent,canActivate:[AuthGuardService,pagosGuard]},
-		//{path:'ordendepago_prov_detalle/:token_ordenPago',component:OrdenPagoProvDetTesComponent,canActivate:[AuthGuardService]},
-		//{path:'ordendepago_client_detalle/:token_ordenPago',component:OrdenPagoClientDetTesComponent,canActivate:[AuthGuardService]},
-		//{path:'ordendepago_reem_detalle/:tknReem',component:OrdenPagoReemDetTesComponent,canActivate:[AuthGuardService]},
-		//{path:'ordendepago_just_detalle/:tknJust',component:OrdenPagoJustDetTesComponent,canActivate:[AuthGuardService]},
+		//{path:'ordendepago_prov_detalle/:token_ordenPago',component:OrdenPagoProvDetTesComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		//{path:'ordendepago_client_detalle/:token_ordenPago',component:OrdenPagoClientDetTesComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		//{path:'ordendepago_reem_detalle/:tknReem',component:OrdenPagoReemDetTesComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		//{path:'ordendepago_just_detalle/:tknJust',component:OrdenPagoJustDetTesComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 	//ordenes de pagos
-		{path:'ordenes_de_dispersion_de_nomina',component:DispersionNominasComponent,canActivate:[AuthGuardService]},
+		{path:'ordenes_de_dispersion_de_nomina',component:DispersionNominasComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 	//Registro de movimientos financieros
-		{path:'registro_de_entrada_de_dinero',component:ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'registro_de_salida_de_dinero',component:ComingSoonComponent,canActivate:[AuthGuardService]},
-		//{path:'control_movimientos_en_efectivo',component:ControlMovEfectComponent,canActivate:[AuthGuardService]},
-		{path:'movimientos_entre_cuentas_propias',component:MovimientosCuentasPropiasComponent,canActivate:[AuthGuardService]},
-		//{path:'control_movimientos_bancarios',component:ControlMovBancComponent,canActivate:[AuthGuardService]},
-		{path:'reconciliacion_interna_financiera',component:ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'registro_manual_de_ajustes',component:ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'corte_financiero_de_punto_de_notas_de_venta_mostrador',component:ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'conciliacion_de_fondo_de_caja',component:ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'conciliacion_bancaria',component:ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'conciliacion_de_monederos_electronicos',component:ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'conciliacion_de_plataformas_electronicas',component:ComingSoonComponent,canActivate:[AuthGuardService]},
+		{path:'registro_de_entrada_de_dinero',component:ComingSoonComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		{path:'registro_de_salida_de_dinero',component:ComingSoonComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		//{path:'control_movimientos_en_efectivo',component:ControlMovEfectComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		{path:'movimientos_entre_cuentas_propias',component:MovimientosCuentasPropiasComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		//{path:'control_movimientos_bancarios',component:ControlMovBancComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		{path:'reconciliacion_interna_financiera',component:ComingSoonComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		{path:'registro_manual_de_ajustes',component:ComingSoonComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		{path:'corte_financiero_de_punto_de_notas_de_venta_mostrador',component:ComingSoonComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		{path:'conciliacion_de_fondo_de_caja',component:ComingSoonComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		{path:'conciliacion_bancaria',component:ComingSoonComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		{path:'conciliacion_de_monederos_electronicos',component:ComingSoonComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		{path:'conciliacion_de_plataformas_electronicas',component:ComingSoonComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 	//catalogos
-		{path:'acreedores',component:AcreedoresListaComponent,canActivate:[AuthGuardService]},
-		{path:'deudores',component:DeudoresListaComponent,canActivate:[AuthGuardService]},
+		{path:'acreedores',component:AcreedoresListaComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		{path:'deudores',component:DeudoresListaComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 		//puntos de venta
-		{path:'punto_de_venta',component:PuntoVentaListaComponent,canActivate:[AuthGuardService]},
+		{path:'punto_de_venta',component:PuntoVentaListaComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 		//cajas
-		{path:'cajas',component:ListaCajasTesoreriaComponent,canActivate:[AuthGuardService]},
+		{path:'cajas',component:ListaCajasTesoreriaComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 		//cuentas
-		{path:'cuentas_bancarias',component:ListaCuentasTesoreriaComponent,canActivate:[AuthGuardService]},
+		{path:'cuentas_bancarias',component:ListaCuentasTesoreriaComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 		//dispositivos
-		{path:'dispositivos',component:ListaDevicesTesoreriaComponent,canActivate:[AuthGuardService]},
+		{path:'dispositivos',component:ListaDevicesTesoreriaComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 		//monederos electrónicos
-		{path:'monederos_electronicos',component:ListaMonederoTesoreriaComponent,canActivate:[AuthGuardService]},
+		{path:'monederos_electronicos',component:ListaMonederoTesoreriaComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 		//plataformas electrónicas
-		{path:'plataformas_electronicas',component:ComingSoonComponent,canActivate:[AuthGuardService]},
+		{path:'plataformas_electronicas',component:ComingSoonComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 		//federación estados y municipios
-		{path:'federacion_estados_y_municipios',component:FederacionEstadosMunicipios,canActivate:[AuthGuardService]},
+		{path:'federacion_estados_y_municipios',component:FederacionEstadosMunicipios,canActivate:[AuthGuardService,FinanzasGuard]},
 		//Indicadores económicos
-		{path:'indicadores_economicos',component:IndicadoresEconomicosComponent,canActivate:[AuthGuardService]},
+		{path:'indicadores_economicos',component:IndicadoresEconomicosComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 		//Monedas y divisas
-		{path:'monedas_y_divisas',component:ComingSoonComponent,canActivate:[AuthGuardService]},
+		{path:'monedas_y_divisas',component:ComingSoonComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 	//Reportes
 		//Estado de movimientos financieros
-		{path:'estado_de_movimientos_financieros',component:EstadoMovimientosFinancierosComponent,canActivate:[AuthGuardService]},
+		{path:'estado_de_movimientos_financieros',component:EstadoMovimientosFinancierosComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 	//cancelaciones
-		{path:'solicitudes_de_cancelacion',component:FinanzasSolicitudesDeCancelacion,canActivate:[AuthGuardService]},
+		{path:'solicitudes_de_cancelacion',component:FinanzasSolicitudesDeCancelacion,canActivate:[AuthGuardService,FinanzasGuard]},
 ];
 
 NgModule({

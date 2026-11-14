@@ -34,7 +34,7 @@ import { forkJoin, Subject, takeUntil } from 'rxjs';
     '../../../../../styles/landing.css',
     '../../../../../styles/loading.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/navegador.css',
     '../../contabilidad.css',
     './cont-act-fijos-component.css'

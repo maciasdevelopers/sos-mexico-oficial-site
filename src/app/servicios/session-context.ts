@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, catchError, map, Observable, of, tap } from 'rxjs';
+import { BehaviorSubject, catchError, map, Observable, of, Subscription, switchMap, tap, timer } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { global } from './global_ssic';
 import { EmpresaContext } from '../modelos/empresa/empresa-context.model';
@@ -21,6 +21,9 @@ export class SessionContextService {
   private privilegio_ver_docsSubject = new BehaviorSubject<any>(null);
 
   public lenguaje$ = this.lenguajeSubject.asObservable();
+
+  // Variable para controlar la suscripción del temporizador
+  private modulosPollingSub?: Subscription;
 
   constructor(private http: HttpClient) {
     this.url = global.urlApi;
@@ -55,10 +58,47 @@ export class SessionContextService {
 
   modulos$ = this.modulosSubject.asObservable();
 
+  startPollingModulos(intervalMs: number = 30000): void {//polling es periodica
+    // Si ya hay un polling corriendo, lo detiene para evitar duplicar peticiones
+    this.stopPollingModulos();
+
+    const url_completa = this.url + 'modulos_principales_de_acceso';
+
+    // timer(0, intervalMs) ejecuta la consulta inmediatamente (0ms) y luego cada intervalMs
+    this.modulosPollingSub = timer(0, intervalMs)
+    .pipe(
+      switchMap(() => this.http.get<any>(url_completa))
+    )
+    .subscribe({
+      next: (res) => {
+        this.modulosSubject.next(res.listadoModulos);
+      },
+      error: (err) => {
+        if (err?.status !== 0) {
+          console.error('Error al sincronizar módulos de acceso:', err);
+        }
+      }
+    });
+  }
+
+  stopPollingModulos(): void {
+    if (this.modulosPollingSub) {
+      this.modulosPollingSub.unsubscribe();
+      this.modulosPollingSub = undefined;
+    }
+  }
+
   loadModulosList():void {
-    const url_completa = this.url + 'modulos_de_acceso';
-    this.http.get<any>(url_completa).subscribe(res => {
-      this.modulosSubject.next(res.listadoModulos);
+    const url_completa = this.url + 'modulos_principales_de_acceso';
+    this.http.get<any>(url_completa).subscribe({
+      next: (res) => {
+        this.modulosSubject.next(res.listadoModulos);
+      },
+      error: (err) => {
+        if (err?.status !== 0) {
+          console.error('Error al cargar lista de módulos:', err);
+        }
+      }
     });
   }
 
@@ -73,15 +113,21 @@ export class SessionContextService {
 
   loadSettingsList():void {
     const url_completa = this.url + 'settings_de_usuario';
-    this.http.get<any>(url_completa).subscribe(res => {
-      //console.log(res);
-      this.jerarquiaSubject.next(res.main_jerarquia);
-      this.lenguajeSubject.next(res.lenguaje);
-      this.privilegio_crearSubject.next(res.main_privilegio_crear);
-      this.privilegio_editarSubject.next(res.main_privilegio_editar);
-      this.privilegio_consultaSubject.next(res.main_privilegio_consulta);
-      this.privilegio_eliminaSubject.next(res.main_privilegio_elimina);
-      this.privilegio_ver_docsSubject.next(res.main_privilegio_ver_docs);
+    this.http.get<any>(url_completa).subscribe({
+      next: (res) => {
+        this.jerarquiaSubject.next(res.main_jerarquia);
+        this.lenguajeSubject.next(res.lenguaje);
+        this.privilegio_crearSubject.next(res.main_privilegio_crear);
+        this.privilegio_editarSubject.next(res.main_privilegio_editar);
+        this.privilegio_consultaSubject.next(res.main_privilegio_consulta);
+        this.privilegio_eliminaSubject.next(res.main_privilegio_elimina);
+        this.privilegio_ver_docsSubject.next(res.main_privilegio_ver_docs);
+      },
+      error: (err) => {
+        if (err?.status !== 0) {
+          console.error('Error al cargar settings de usuario:', err);
+        }
+      }
     });
   }
 

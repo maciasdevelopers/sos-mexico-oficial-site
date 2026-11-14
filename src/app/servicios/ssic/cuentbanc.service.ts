@@ -57,10 +57,20 @@ export class CuentbancService {
     );
   }
 
+  cuentaContablePreliminar(banco_pais_origen:string,moneda_code:string): Observable<any>{
+    let data = {
+      "banco_pais_origen":banco_pais_origen,"moneda_code":moneda_code
+    };
+    return this.httpcliente.post(this.url+'finanzas_catalogos_cuenta_bancaria_c_contable_preliminar',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
   registroCuentBanc(cuentasBanc:cuentasModelo):Observable<any>{
     let data = {
-      "token_banco":cuentasBanc.token_banco,
-      "clave_banco":cuentasBanc.clave_banco,
+      "clave_banco":cuentasBanc.banco_clave,
+      "nombre_comercial":cuentasBanc.banco_nombre_comercial,
+      "banco_pais_origen":cuentasBanc.banco_pais_origen,
       "contrato":cuentasBanc.contrato,
       "cuenta":cuentasBanc.cuenta,
       "clabe_inter":cuentasBanc.clabe_inter,
@@ -72,7 +82,9 @@ export class CuentbancService {
       "areaEgresos":cuentasBanc.areaEgresos,
       "areaIngresos":cuentasBanc.areaIngresos,
       "areaValHumano":cuentasBanc.areaValHumano,
+      "opciones_adicionales":cuentasBanc.opciones_adicionales,
     };
+    //console.log(data);
     return this.httpcliente.post(this.url+'finanzas_catalogos_registracuentabancaria',data).pipe(
       catchError(this.handlerError)
     );
@@ -98,30 +110,32 @@ export class CuentbancService {
   }
 
   updateCuentBanc(
-    token_cuenta:any,
-    token_banco:any,
-    contrato:any,
-    cuenta:any,
-    clabe_inter:any,
-    sucursal:any,
-    titularCuenta:any,
-    moneda_code:any,
-    cuenta_contable:any,
-    areaEgresos:any,
-    areaIngresos:any,
-    areaValHumano:any,
+    token_cuenta:string,
+    banco_clave:string,
+    banco_nombre_comercial:string,
+    banco_pais_origen:string,
+    contrato:string,
+    cuenta:string,
+    clabe_inter:string,
+    sucursal:string,
+    titularCuenta:string,
+    moneda_code:string,
+    areaEgresos:boolean,
+    areaIngresos:boolean,
+    areaValHumano:boolean,
     eliminacion_proceso:any,
     medios_operacion:any):Observable<any>{
     let data = {
       "token_cuenta":token_cuenta,
-      "token_banco":token_banco,
+      "clave_banco":banco_clave,
+      "nombre_comercial":banco_nombre_comercial,
+      "banco_pais_origen":banco_pais_origen,
       "contrato":contrato,
       "cuenta":cuenta,
       "clabe_inter":clabe_inter,
       "sucursal":sucursal,
       "titularCuenta":titularCuenta,
       "moneda_code":moneda_code,
-      "cuenta_contable":cuenta_contable,
       "areaEgresos":areaEgresos,
       "areaIngresos":areaIngresos,
       "areaValHumano":areaValHumano,

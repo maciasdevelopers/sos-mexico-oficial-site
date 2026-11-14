@@ -42,7 +42,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
     '../../../../../../styles/navegador.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/switches.css',
     '../../../finanzas.css',
     './tes_listamon.component.css']

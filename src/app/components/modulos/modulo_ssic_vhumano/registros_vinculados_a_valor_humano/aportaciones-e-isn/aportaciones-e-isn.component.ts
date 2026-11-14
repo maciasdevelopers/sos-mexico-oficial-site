@@ -26,7 +26,7 @@ import { TranslateService } from '@ngx-translate/core';
     '../../../../../styles/paginador.css',
     '../../../../../styles/landing.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/switches.css',
     '../../../../../styles/navegador.css',
     '../../vhumano.css',

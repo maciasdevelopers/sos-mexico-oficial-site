@@ -68,28 +68,28 @@
                           <tr *ngIf="ltrow === loteSelected">
                             <td colspan="5">
                               <div class="col-12" *ngFor="let det of ltrow.contenido">
-                                <div class="col-12 explain">
+                                <div class="col-12 field_header">
                                   <h6 class="title">Folio de lote</h6>
                                   <h6 class="content">{{det.folio_lote}}</h6>
                                 </div>
 
-                                <div class="col-12 explain">
+                                <div class="col-12 field_header">
                                   <h6 class="title">Fecha de lote</h6>
                                   <h6 class="content">{{det.fecha_lote}}</h6>
                                 </div>
 
-                                <div class="col-12 explain">
+                                <div class="col-12 field_header">
                                   <h6 class="title">N&uacute;mero de lote</h6>
                                   <h6 class="content">{{det.numero_lote}}</h6>
                                 </div>
 
-                                <div class="col-12 explain">
+                                <div class="col-12 field_header">
                                   <h6 class="title">{{'observ' | translate}}</h6>
                                   <h6 class="content">{{det.comentarios}}</h6>
                                 </div>
 
                                 <div class="col-12" *ngFor="let evd of det.evidencia_file">
-                                  <div class="col-12 explain">
+                                  <div class="col-12 field_header">
                                     <h6 class="title">Documento</h6>
                                     <h6 class="content">{{evd.name_documento}}</h6>
                                   </div>

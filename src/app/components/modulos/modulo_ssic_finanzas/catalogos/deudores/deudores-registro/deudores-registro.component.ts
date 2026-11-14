@@ -40,7 +40,7 @@ import { RegimenFiscalService } from '../../../../../../servicios/regimen-fiscal
     '../../../../../../styles/colores.css',
     '../../../../../../styles/switches.css',
     '../../../../../../styles/telefonos.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../finanzas.css',
     './deudores-registro.component.css'
   ],
@@ -63,6 +63,9 @@ export class DeudoresRegistroComponent implements OnInit{
   public rfcGenericoPF:string = "xaxx010101000";
   public rfcGenericoPM:string = "xax010101000";
   public rfcGenericoExt:string = "xexx010101000";
+  
+  public cuenta_contable_preliminar: string = "";
+  
   @ViewChild('formRegDeudores') formRegDeudores!: NgForm;
 
   constructor(
@@ -155,6 +158,23 @@ export class DeudoresRegistroComponent implements OnInit{
     if (input.value.length > max) {
       input.value = input.value.slice(0, max);
     }
+  }
+
+  verCuentaContPrelim(){
+    this.deudorServ.deudorCuentaContablePreliminar(this.deudorModelo.tipoDeudor, this.deudorModelo.subtipoDeudor).subscribe(
+      response => {
+        if (response.status == "success") {
+          console.log(response);
+          this.cuenta_contable_preliminar = response.cuenta_contable_preliminar;
+        }
+        if (response.status == "error") {
+          console.log(response);
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 
   validaDeudorRfc(event:any){

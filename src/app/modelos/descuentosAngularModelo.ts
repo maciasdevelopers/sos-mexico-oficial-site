@@ -1,5 +1,6 @@
 export class descuentosAngularModelo{
     constructor(
+        public fecha_contab_desc:string,
         public alias:string,
         public concepto:string,
         public aplicacion:string,

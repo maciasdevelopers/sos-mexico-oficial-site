@@ -11,7 +11,7 @@
         <input id="new_actd_cat_ccontable" name="new_actd_cat_ccontable" type="text" class="validate" (keyup)="catCuentaContable($event.target);" required>
       </div>
       <p-divider/>
-      <div class="col-12 explain"><h6 class="title">Amortizaci&oacute;n contable:</h6></div>
+      <div class="col-12 field_header"><h6 class="title">Amortizaci&oacute;n contable:</h6></div>
       
 			<div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-2 col-xxl-2 input-group">
         <label for="new_actd_amortcont_periodo" class="activeInput">Periodo de amortizaci&oacute;n</label>
@@ -39,7 +39,7 @@
       </div>
 
       <p-divider/>
-      <div class="col-12 explain"><h6 class="title">Amortizaci&oacute;n fiscal:</h6></div>
+      <div class="col-12 field_header"><h6 class="title">Amortizaci&oacute;n fiscal:</h6></div>
       <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-2 col-xxl-2 input-group">
         <label for="new_actd_amortfiscal_periodo" class="activeInput">Periodo de amortizaci&oacute;n</label>
         <p-select [options]="amortizacion_periodos" id="new_actd_amortfiscal_periodo" name="new_actd_amortfiscal_periodo" optionLabel="valor" [filter]="true" filterBy="valor" optionValue="clave"

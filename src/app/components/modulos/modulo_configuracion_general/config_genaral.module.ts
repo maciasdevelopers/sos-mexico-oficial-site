@@ -11,7 +11,7 @@ import { HttpClientModule, HttpClient, HTTP_INTERCEPTORS } from '@angular/common
 import { JwtInterceptorInterceptor } from '../../../interceptores/jwt-interceptor.interceptor';
 import { LoadInterceptorInterceptor } from '../../../interceptores/load-interceptor.interceptor';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { TRANSLATE_HTTP_LOADER_CONFIG, TranslateHttpLoader } from '@ngx-translate/http-loader';
 
 //import { SocketIoModule, SocketIoConfig } from 'ngx-socket-io';
 //import { ServLandCSSService } from './serv-land-css.service';
@@ -41,7 +41,7 @@ import { TableModule } from 'primeng/table';
 //import { TooltipModule } from 'ng2-tooltip-directive-ng13fix';
 import { ConfigGralEmpresasComponent } from './empresas/empresas_catalogos/empresas_catalogos.component';
 import { ConfigGralEmpresasRegistroComponent } from './empresas/empresas-registro/empresas-registro';
-import { ConfigGralUsuariosComponent } from './teci-perfiles-usuarios/teci-perfiles-usuarios.component';
+import { ConfigGralUsuariosComponent } from './usuarios/catalogo-usuarios/catalogo-usuarios';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { SelectModule } from 'primeng/select';
 import { DialogModule } from 'primeng/dialog';
@@ -49,9 +49,27 @@ import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { InputTextModule } from 'primeng/inputtext';
 import { Toast } from 'primeng/toast';
+import { ToastModule } from 'primeng/toast';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ButtonModule } from 'primeng/button';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { AdminGuardService } from '../../../servicios/admin-guard.service';
+//import { CatalogoUsuarios } from './usuarios/teci-perfiles-usuarios.component';
+import { RegistroUsuarios } from './usuarios/registro-usuarios/registro-usuarios';
+import { DetalleEmpresa } from './empresas/detalle-empresa/detalle-empresa';
+import { UserDatosGrales } from './usuarios/detalle-usuario/user-datos-grales/user-datos-grales';
+import { UserPermisosGerencia } from './usuarios/detalle-usuario/user-permisos-gerencia/user-permisos-gerencia';
+import { UserPermisosIngresos } from './usuarios/detalle-usuario/user-permisos-ingresos/user-permisos-ingresos';
+import { UserPermisosEgresos } from './usuarios/detalle-usuario/user-permisos-egresos/user-permisos-egresos';
+import { UserPermisosInventarios } from './usuarios/detalle-usuario/user-permisos-inventarios/user-permisos-inventarios';
+import { UserPermisosProdprocess } from './usuarios/detalle-usuario/user-permisos-prodprocess/user-permisos-prodprocess';
+import { UserPermisosFinanzas } from './usuarios/detalle-usuario/user-permisos-finanzas/user-permisos-finanzas';
+import { UserPermisosVhumano } from './usuarios/detalle-usuario/user-permisos-vhumano/user-permisos-vhumano';
+import { UserPermisosContabilidad } from './usuarios/detalle-usuario/user-permisos-contabilidad/user-permisos-contabilidad';
+import { UserPermisosTecInfo } from './usuarios/detalle-usuario/user-permisos-tec-info/user-permisos-tec-info';
+import { UserPermisosModules } from './usuarios/detalle-usuario/user-permisos-modules/user-permisos-modules';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { UserPermisosRequest } from './usuarios/detalle-usuario/user-permisos-request/user-permisos-request';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -65,6 +83,21 @@ export function HttpLoaderFactory(http: HttpClient) {
     ConfigGralEmpresasComponent,
     ConfigGralUsuariosComponent,
     ConfigGralEmpresasRegistroComponent,
+    //CatalogoUsuarios,
+    RegistroUsuarios,
+    DetalleEmpresa,
+    UserDatosGrales,
+    UserPermisosGerencia,
+    UserPermisosIngresos,
+    UserPermisosEgresos,
+    UserPermisosInventarios,
+    UserPermisosProdprocess,
+    UserPermisosFinanzas,
+    UserPermisosVhumano,
+    UserPermisosContabilidad,
+    UserPermisosTecInfo,
+    UserPermisosModules,
+    UserPermisosRequest,
   ],
   imports: [
     //BrowserModule,
@@ -101,8 +134,11 @@ export function HttpLoaderFactory(http: HttpClient) {
     InputIconModule,
     InputTextModule,
     Toast,
+    ToastModule,
     ConfirmPopupModule,
     ButtonModule,
+    ProgressSpinnerModule,
+    ConfirmDialogModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -117,6 +153,13 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgbAccordionModule,
   ],
   providers: [
+    {
+      provide: TRANSLATE_HTTP_LOADER_CONFIG,
+      useValue: {
+        prefix: './assets/i18n/',
+        suffix: '.json'
+      }
+    },
     appRoutingProviders,
     AuthGuardService,
     DisAuthGuardService,

@@ -1,0 +1,149 @@
+<div class="col-12" style="padding:0!important;">
+  <div class="col-12 field_header">
+    <h6 class="title">DIRECCIONES (UBICACI&Oacute;N)</h6>
+  </div>
+  @for (dir of clientInfo.ubicaciones; track $index) {
+    <div class="col-12 row" style="padding: 0;">
+      <p-card class="card_panel_main max-w-sm w-full" [header]="dir.tipo_direccion">
+        <p class="m-0">Pa&iacute;s:&nbsp;{{dir.pais}}</p>
+        <p class="m-0">Clase:&nbsp;{{dir.clase}}</p>
+        @if (dir.pais == 'México') {
+          <p-table #dt [value]="nuevo_contacto_form" dataKey="id">
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="estado_main">Estado&nbsp;<p-sortIcon field="estado_main" /></th>
+                <th pSortableColumn="municipio_main">Municipio&nbsp;<p-sortIcon field="municipio_main" /></th>
+                <th pSortableColumn="c_postal_main">C&oacute;digo postal&nbsp;<p-sortIcon field="c_postal_main" /></th>
+                <th pSortableColumn="colonia_main">Colonia&nbsp;<p-sortIcon field="colonia_main" /></th>
+                <th class="ultimo"></th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-ubi let-editing="editing">
+              <tr>
+                <td>{{dir.estado_main}}</td>
+                <td>{{dir.municipio_main}}</td>
+                <td>{{dir.c_postal_main}}</td>
+                <td>{{dir.colonia_main}}</td>
+                <td class="ultimo">
+                  <a class="btn btn_extend bg-indigo-600" (click)="verEditUbicacion(dir);">
+                    <i class="fa-solid fa-pen-to-square"></i>&nbsp;{{'perm_edit' | translate}}
+                  </a>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="5" class="text-center py-4">
+                  <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                  <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                    {{'no_rows' | translate}}
+                  </p>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+    
+          <p-dialog header="Email de contacto (México)" class="responsive" [(visible)]="dir.verDireccion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+            <div class="col-12 row" style="padding: 0;">
+              <ul class="list-group collection_postales" style="margin-bottom: 5px!important;">
+                <li class="list-group-item" style="padding: 0;">
+                  <div class="busqueda row">
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6" style="display: flex;justify-content: flex-start;margin: auto;padding: 0;height: 30px;line-height: 30px;">
+                      <h6>C&oacute;digo postal: </h6>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-6 col-xxl-6 field_buscar">
+                      <input class="validate" type="text" placeholder="{{'bus_car' | translate}}" (keyup)="buscaCodPostalDipomex($event.target);">
+                    </div>
+                  </div>
+                </li>
+                <li class="list-group-item">Estado: {{dipomex_cod_postal_estado}}</li>
+                <li class="list-group-item">Municipio: {{dipomex_cod_postal_municipio}}</li>
+                <li class="list-group-item">C&oacute;digo postal: {{dipomex_cod_postal_cp}}</li>
+                @if (dipomex_cod_postal_colonias.length == 0) {
+                  <li class="list-group-item">Colonias: ---</li>
+                } @else {
+                  <li class="list-group-item itemFor">Colonias:
+                    @for (col of dipomex_cod_postal_colonias; track $index) {
+                      <p [ngClass]="dir.colonia_edit == col ? 'disabledView' : ''" 
+                        [attr.disabled]="dir.colonia_edit == col ? true : null"
+                        [attr.aria-disabled]="dir.colonia_edit == col ? true : null" 
+                        (click)="dir.colonia_edit != col && seleccionaColoniaCPDipomex(col);">
+                        {{col}}
+                      </p>
+                    }
+                  </li>
+                }
+                @if (dipomex_cod_postal_colonia_vinculada != '') {
+                  <li class="list-group-item itemColoniaSeleted">Colonia seleccionada:{{dipomex_cod_postal_colonia_vinculada}}</li>
+                }
+              </ul>
+
+              <div class="col-12" style="padding: 0!important;display: flex;justify-content: end;">
+                <a class="btn btn_extend text-bg-success rounded-3"
+                  [ngClass]="!validateDipoMexUbica ? 'disabled' : ''"
+                  [attr.disabled]="!validateDipoMexUbica ? true : null"
+                  [attr.aria-disabled]="!validateDipoMexUbica ? true : null"
+                  (click)="validateDipoMexUbica && actualizaUbicaDipoMexCliente(clientInfo.token_cliente,dir.token_direccion);">
+                  <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                </a>
+              </div>
+            </div>
+            @if (dipomex_cod_postal_cp != '' && dipomex_cod_postal_cp == ('unk_nown' | translate)) {
+              <p-table #dt [value]="nuevo_contacto_form" dataKey="id">
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th pSortableColumn="estado_main">Estado&nbsp;<p-sortIcon field="estado_main" /></th>
+                    <th pSortableColumn="municipio_main">Municipio&nbsp;<p-sortIcon field="municipio_main" /></th>
+                    <th pSortableColumn="c_postal_main">C&oacute;digo postal&nbsp;<p-sortIcon field="c_postal_main" /></th>
+                    <th pSortableColumn="colonia_main">Colonia&nbsp;<p-sortIcon field="colonia_main" /></th>
+                    <th class="ultimo"></th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-ubica let-editing="editing">
+                  <tr>
+                    <td><input id="newDipoMexEstado" class="validate" type="text" [value]="dir.estado_main" (keyup)="keyupCPostal_EstName($event.target,dir);"></td>
+                    <td><input id="newDipoMexMunicipio" class="validate" type="text" [value]="dir.municipio_main" (keyup)="keyupCPostal_Municipio($event.target,dir);"></td>
+                    <td><input id="newDipoMexCP" class="validate" type="text" [value]="dir.c_postal_main" (keyup)="keyupCPostal_CP($event.target,dir);"></td>
+                    <td><input id="newDipoMexColonia" class="validate" type="text" [value]="dir.colonia_main" (keyup)="keyupCPostal_Colonia($event.target,dir);"></td>
+                    <td class="ultimo">
+                      <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validatecPostal(dir) ? 'disabled' : ''"
+                        [attr.disabled]="!validatecPostal(dir) ? true : null" [attr.aria-disabled]="!validatecPostal(dir) ? true : null"
+                        (click)="validatecPostal(dir) && actualizaUbicacionCliente(clientInfo,dir);">
+                        <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                      </a>
+                    </td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="5" class="text-center py-4">
+                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                        {{'no_rows' | translate}}
+                      </p>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            }
+          </p-dialog>
+        } @else {
+          <div class="col-12 sm-6 lg-3 lx-3 field_header">
+            <h6 class="title">C&oacute;digo postal</h6>
+            <h6 class="content">{{dir.cod_postalext}}</h6>
+          </div>
+          <div class="input-group col-12 row" style="padding: 0!important;">
+            <label for="selPaisExtPF_reg" class="active activeSelect" id="lblselPaisExtPF_reg">{{'dir_complete' | translate}}<span class="obligatorio">* Obligatorio</span></label>
+            <textarea id="txtCodPostalUbicacionExt" class="materialize-textarea validate" name="txtCodPostalSucExt" minlength="5"></textarea>
+          </div>
+          
+          <p-dialog header="Email de contacto (Extranjero)" class="responsive" [(visible)]="dir.verDireccion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+          </p-dialog>
+        }
+      </p-card>
+      @if ($index < (clientInfo.ubicaciones.length - 1)) {
+        <p-divider/>
+      }
+    </div>
+  }
+</div>

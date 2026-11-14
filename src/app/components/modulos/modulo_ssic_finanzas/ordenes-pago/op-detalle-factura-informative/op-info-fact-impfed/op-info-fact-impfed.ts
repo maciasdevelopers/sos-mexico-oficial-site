@@ -34,7 +34,7 @@ import { declaracionesModelo } from '../../../../../../modelos/declaraciones/dec
     '../../../../../../styles/listas_ps.css',
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/switches.css',
     '../../../finanzas.css',
     './op-info-fact-impfed.css',

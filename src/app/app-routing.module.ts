@@ -8,7 +8,6 @@ import { ErrorComponent } from "./components/error/error.component";
 import { RaizComponent } from './components/index_component/index_component.component';
 import { PortalAsociadosComponent } from './components/landing_module/portal_para_terceros/asociados/portal_asociados.component';
 
-
 const routes: Routes = [
   {path:'',component: RaizComponent,canActivate:[DisAuthGuardService]},
   {path:'asociados',component: PortalAsociadosComponent},

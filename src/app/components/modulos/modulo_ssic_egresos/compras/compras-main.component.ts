@@ -29,7 +29,7 @@ import { ConnectableObservable } from 'rxjs';
     '../../../../styles/paginador.css',
     '../../../../styles/landing.css',
     '../../../../styles/colores.css',
-    '../../../../styles/div_explain.css',
+    '../../../../styles/field_header.css',
     '../../../../styles/switches.css',
     '../../../../styles/navegador.css',
     '../egresos.css',

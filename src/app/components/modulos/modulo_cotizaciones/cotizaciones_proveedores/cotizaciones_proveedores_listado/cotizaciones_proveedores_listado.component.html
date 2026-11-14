@@ -40,49 +40,49 @@
                               <div class="col-12 inside">
                                 <div class="col-12" style="border-top: solid 1px lightgray!important;padding: 0 !important;">
                                   <div class="col-12 row" style="padding: 0;">
-                                    <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+                                    <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
                                       <h6 class="title">Clasificaci&oacute;n del proveedor</h6>
                                       <h6 class="content">{{prv.subClasificacion}}</h6>
                                     </div>
-                                    <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+                                    <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
                                       <h6 class="title">Rfc/idTax</h6>
                                       <h6 class="content">{{prv.identificador}}</h6>
                                     </div>
-                                    <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain" *ngIf="prv.nombre_comercial != ''">
+                                    <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header" *ngIf="prv.nombre_comercial != ''">
                                       <h6 class="title">nombre comercial</h6>
                                       <h6 class="content">{{prv.nombre_comercial}}</h6>
                                     </div>
-                                    <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain" *ngIf="prv.sitio_web != ''">
+                                    <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header" *ngIf="prv.sitio_web != ''">
                                       <h6 class="title">sitio web</h6>
                                       <h6 class="content">{{prv.sitio_web}}</h6>
                                     </div>
                                   </div>
                                 </div>
                                 <div class="col-12" *ngIf="prv.personal.length > 0" style="border-top: solid 1px lightgray!important;padding: 0 !important;">
-                                  <div class="col-12 explain"><h6 class="title">Informaci&oacute;n de contacto</h6></div>
+                                  <div class="col-12 field_header"><h6 class="title">Informaci&oacute;n de contacto</h6></div>
                                   <div class="col-12 row" style="padding: 0;" *ngFor="let cont of prv.personal">
                                     <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 card card_main" style="padding: 0;margin: 0!important;height: 100%;background-color: cornsilk;">
                                       <div class="card-content" style="flex-direction: column!important;align-items: start!important;padding: 2px;">
                                         <div class="inside">
                                           <div class="col-12" style="padding: 0 !important;">
                                             <div class="col-12 row" style="padding: 0;">
-                                              <div class="col-12 explain">
+                                              <div class="col-12 field_header">
                                                 <h6 class="title">Nombre</h6>
                                                 <h6 class="content">{{cont.paterno+" "+cont.materno+" "+cont.nombre}}</h6>
                                               </div>
-                                              <div class="col-12 explain">
+                                              <div class="col-12 field_header">
                                                 <h6 class="title">Area</h6>
                                                 <h6 class="content">{{cont.areaemp}}</h6>
                                               </div>
-                                              <div class="col-12 explain">
+                                              <div class="col-12 field_header">
                                                 <h6 class="title">Cargo</h6>
                                                 <h6 class="content">{{cont.cargo}}</h6>
                                               </div>
-                                              <div class="col-12 explain explain_column">
+                                              <div class="col-12 field_header field_header_column">
                                                 <h6 class="title">Correos</h6>
                                                 <h6 class="content" style="text-transform: lowercase!important;" *ngFor="let mail of cont.correo">{{mail.correo}}</h6>
                                               </div>
-                                              <div class="col-12 explain explain_column">
+                                              <div class="col-12 field_header field_header_column">
                                                 <h6 class="title">Telefonos</h6>
                                                 <h6 class="content" style="text-transform: lowercase!important;" *ngFor="let tel of cont.telefono">{{tel.telefono+" Extensión "+tel.extension}}</h6>
                                               </div>
@@ -94,7 +94,7 @@
                                   </div>
                                 </div>
                                 <div class="col-12" *ngIf="prv.tiene_docs_fiscales == true" style="border-top: solid 1px lightgray!important;padding: 0 !important;">
-                                  <div class="col-12 explain">
+                                  <div class="col-12 field_header">
                                     <h6 class="title">Documentaci&oacute;n fiscal</h6>
                                   </div>
                                   <div class="col-12 row" style="padding: 0;">
@@ -140,27 +140,27 @@
                                   </div>
                                 </div>
                                 <div class="col-12" *ngIf="prv.creditos.length > 0" style="border-top: solid 1px lightgray!important;padding:0!important;">
-                                  <div class="col-12 explain">
+                                  <div class="col-12 field_header">
                                     <h6 class="title">Cr&eacute;ditos</h6>
                                   </div>
                                   <div class="col-12 row" style="padding: 0;" *ngFor="let cred of prv.creditos">
-                                    <div class="col-12 explain">
+                                    <div class="col-12 field_header">
                                       <h6 class="title">Acepta cr&eacute;dito</h6>
                                       <h6 class="content" *ngIf="cred.acepta == true">{{'yes' | translate}}</h6><h6 class="content" *ngIf="cred.acepta == false">no</h6>
                                     </div>
-                                    <div class="col-12 sm-4 lg-2 xl-2 explain {{cred.class_disabled}}">
+                                    <div class="col-12 sm-4 lg-2 xl-2 field_header {{cred.class_disabled}}">
                                       <h6 class="title">Moneda</h6>
                                       <h6 class="content">{{cred.codigo_moneda+" "+cred.moneda}}</h6>
                                     </div>
-                                    <div class="col-12 sm-4 lg-2 xl-2 explain {{cred.class_disabled}}">
+                                    <div class="col-12 sm-4 lg-2 xl-2 field_header {{cred.class_disabled}}">
                                       <h6 class="title">L&iacute;mite de credito</h6>
                                       <h6 class="content">{{cred.limite}}</h6>
                                     </div>
-                                    <div class="col-12 sm-4 lg-2 xl-2 explain {{cred.class_disabled}}">
+                                    <div class="col-12 sm-4 lg-2 xl-2 field_header {{cred.class_disabled}}">
                                       <h6 class="title">D&iacute;as de pago</h6>
                                       <h6 class="content">{{cred.dias}}</h6>
                                     </div>
-                                    <div class="col-12 sm-12 lg-6 xl-6 explain {{cred.class_disabled}}">
+                                    <div class="col-12 sm-12 lg-6 xl-6 field_header {{cred.class_disabled}}">
                                       <h6 class="title">Comienzo del computo de d&iacute;as de cr&eacute;dito</h6>
                                       <h6 class="content">{{cred.comienza_credito_text}}</h6>
                                     </div>
@@ -168,21 +168,21 @@
                                 </div>
                                 <div class="col-12" *ngIf="prv.forma_pago.length > 0" style="border-top: solid 1px lightgray!important;padding:0!important;">
                                   <div class="col-12 row" style="padding: 0;" *ngFor="let form of prv.forma_pago">
-                                    <div class="col-12 explain">
+                                    <div class="col-12 field_header">
                                       <h6 class="title">Forma de pago</h6>
                                       <h6 class="content">{{form.forma_pago_concept}}</h6>
                                     </div>
-                                    <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 explain" *ngIf="form.tipo_referencia_pago != ''">
+                                    <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 field_header" *ngIf="form.tipo_referencia_pago != ''">
                                       <h6 class="title">Referencia de pago</h6>
                                       <h6 class="content" *ngIf="form.tipo_referencia_pago == 'clabeInterbancaria'">Por clabe interbancaria</h6>
                                       <h6 class="content" *ngIf="form.tipo_referencia_pago == 'convenio'">Por convenio</h6>
                                       <h6 class="content" *ngIf="form.tipo_referencia_pago == 'lineaCaptura'">Por linea de captura</h6>
                                     </div>
-                                    <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 explain" *ngIf="form.tipo_referencia_pago == 'clabeInterbancaria'">
+                                    <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 field_header" *ngIf="form.tipo_referencia_pago == 'clabeInterbancaria'">
                                       <h6 class="title">Clabe interbancaria</h6>
                                       <h6 class="content">{{form.clabe_interbancaria}}</h6>
                                     </div>
-                                    <div class="col-12 explain" *ngIf="form.docs_est_cuenta.length > 0">
+                                    <div class="col-12 field_header" *ngIf="form.docs_est_cuenta.length > 0">
                                       <h6 class="title">Estado de cuenta reciente</h6>
                                       <table class="centered white">
                                         <thead>
@@ -203,50 +203,50 @@
                                   </div>
                                 </div>
                                 <div class="col-12" style="border-top: solid 1px lightgray!important;padding:0!important;">
-                                  <div class="col-12 explain">
+                                  <div class="col-12 field_header">
                                     <h6 class="title">¿Recibe factura antes o despues del pago?</h6>
                                     <h6 class="content">{{prv.receptFactura}}</h6>
                                   </div>
                                 </div>
                                 <div class="col-12" style="border-top: solid 1px lightgray!important;padding:0!important;">
-                                  <div class="col-12 explain">
+                                  <div class="col-12 field_header">
                                     <h6 class="title">¿Recibes el producto o servicio antes o despues del pago?</h6>
                                     <h6 class="content">{{prv.classRecibeArtPago}}</h6>
                                   </div>
                                 </div>
                                 <div class="col-12" style="border-top: solid 1px lightgray!important;padding:0!important;">
-                                  <div class="col-12 explain"><h6 class="title">DIRECCIONES (UBICACI&Oacute;N)</h6></div>
+                                  <div class="col-12 field_header"><h6 class="title">DIRECCIONES (UBICACI&Oacute;N)</h6></div>
                                   <div class="col-12 row" style="padding: 0;" *ngFor="let dir of prv.arrayUbicacion">
                                     <div class="col-12 card card_main" style="padding: 0;margin: 0!important;height: 100%;background-color: cornsilk;">
                                       <div class="card-content" style="flex-direction: column!important;align-items: start!important;padding: 2px;">
                                         <div class="inside">
                                           <div class="col-12" style="padding: 0 !important;" *ngIf="dir.pais == '118'">
                                             <div class="col-12 row" style="padding: 0;">
-                                              <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 col-xxl-6 explain">
+                                              <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 col-xxl-6 field_header">
                                                 <h6 class="title">Pa&iacute;s</h6>
                                                 <h6 class="content">M&eacute;xico</h6>
                                               </div>
-                                              <div class="col-12 sm-3 lg-3 lx-3 explain">
+                                              <div class="col-12 sm-3 lg-3 lx-3 field_header">
                                                 <h6 class="title">Clase</h6>
                                                 <h6 class="content">{{dir.clase}}</h6>
                                               </div>
-                                              <div class="col-12 sm-3 lg-3 lx-3 explain">
+                                              <div class="col-12 sm-3 lg-3 lx-3 field_header">
                                                 <h6 class="title">Tipo</h6>
                                                 <h6 class="content">{{dir.tipo_direccion}}</h6>
                                               </div>
-                                              <div class="col-12 sm-6 lg-3 lx-3 explain">
+                                              <div class="col-12 sm-6 lg-3 lx-3 field_header">
                                                 <h6 class="title">Estado</h6>
                                                 <h6 class="content">{{dir.estado_edit}}</h6>
                                               </div>
-                                              <div class="col-12 sm-6 lg-3 lx-3 explain">
+                                              <div class="col-12 sm-6 lg-3 lx-3 field_header">
                                                 <h6 class="title">Municipio</h6>
                                                 <h6 class="content">{{dir.municipio_edit}}</h6>
                                               </div>
-                                              <div class="col-12 sm-6 lg-3 lx-3 explain">
+                                              <div class="col-12 sm-6 lg-3 lx-3 field_header">
                                                 <h6 class="title">C&oacute;digo postal</h6>
                                                 <h6 class="content">{{dir.c_postal_edit}}</h6>
                                               </div>
-                                              <div class="col-12 sm-6 lg-3 lx-3 explain">
+                                              <div class="col-12 sm-6 lg-3 lx-3 field_header">
                                                 <h6 class="title">Colonia</h6>
                                                 <h6 class="content">{{dir.colonia_edit}}</h6>
                                               </div>
@@ -254,19 +254,19 @@
                                           </div>
                                           <div class="col-12" style="padding: 0 !important;" *ngIf="dir.pais != '118'">
                                             <div class="col-12 row" style="padding: 0;">
-                                              <div class="col-12 sm-6 lg-3 lx-3 explain">
+                                              <div class="col-12 sm-6 lg-3 lx-3 field_header">
                                                 <h6 class="title">Pa&iacute;s</h6>
                                                 <h6 class="content">{{dir.pais}}</h6>
                                               </div>
-                                              <div class="col-12 sm-6 lg-3 lx-3 explain">
+                                              <div class="col-12 sm-6 lg-3 lx-3 field_header">
                                                 <h6 class="title">Clase</h6>
                                                 <h6 class="content">{{dir.clase}}</h6>
                                               </div>
-                                              <div class="col-12 sm-6 lg-3 lx-3 explain">
+                                              <div class="col-12 sm-6 lg-3 lx-3 field_header">
                                                 <h6 class="title">Tipo</h6>
                                                 <h6 class="content">{{dir.tipo_direccion}}</h6>
                                               </div>
-                                              <div class="col-12 sm-6 lg-3 lx-3 explain">
+                                              <div class="col-12 sm-6 lg-3 lx-3 field_header">
                                                 <h6 class="title">C&oacute;digo postal</h6>
                                                 <h6 class="content">{{dir.cod_postalext}}</h6>
                                               </div>
@@ -287,9 +287,9 @@
         
                     <p-tabs value="0">
                       <p-tablist>
-                        <p-tab value="0" (click)="lista_proveedores(indicador_proveedores_general);">Catálogo general de proveedores</p-tab>
-                        <p-tab value="1" (click)="lista_proveedores_mx(indicador_proveedores_mx);">Catálogo de proveedores nacionales</p-tab>
-                        <p-tab value="2" (click)="lista_proveedores_ext(indicador_proveedores_ext);">Catálogo de proveedores extranjeros</p-tab>
+                        <p-tab value="0" (click)="lista_proveedores(indicador_proveedores_general);">Cat&aacute;logo general de proveedores</p-tab>
+                        <p-tab value="1" (click)="lista_proveedores_mx(indicador_proveedores_mx);">Cat&aacute;logo de proveedores nacionales</p-tab>
+                        <p-tab value="2" (click)="lista_proveedores_ext(indicador_proveedores_ext);">Cat&aacute;logo de proveedores extranjeros</p-tab>
                       </p-tablist>
                       <p-tabpanels>
                         <p-tabpanel value="0">

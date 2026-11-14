@@ -40,7 +40,7 @@ import { Html5Qrcode, Html5QrcodeScanner } from 'html5-qrcode';
     '../../../../../styles/landing.css',
     '../../../../../styles/loading.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/navegador.css',
     '../../inventarios.css',
     './pedimentos_cat_component.component.css'

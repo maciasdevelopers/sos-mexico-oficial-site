@@ -168,53 +168,53 @@
     @for (dec_row of detalleDeclaracionImpFed; track $index) {
       @if (dec_row.vinculacion_a_pagos) {
         <div class="col-12 row">
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">{{ 'fecha_cont' | translate }}</h6>
             <h6 class="content">{{ dec_row.declaracion_fecha_contabilizacion }}</h6>
           </div>
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Tipo de declaraci&oacute;n</h6>
             <h6 class="content">{{ dec_row.declaracion_tipo }}</h6>
           </div>
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Periodicidad</h6>
             <h6 class="content">{{ dec_row.declaracion_periodicidad }}</h6>
           </div>
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Ejercicio</h6>
             <h6 class="content">{{ dec_row.declaracion_ejercicio }}</h6>
           </div>
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Periodo</h6>
             <h6 class="content">{{ dec_row.declaracion_periodo }}</h6>
           </div>
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Fecha de presentaci&oacute;n</h6>
             <h6 class="content">{{ dec_row.declaracion_fecha_presentacion }}</h6>
           </div>
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Medio de presentaci&oacute;n</h6>
             <h6 class="content">{{ dec_row.declaracion_medio_presentacion }}</h6>
           </div>
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Vencimiento obligaci&oacute;n</h6>
             <h6 class="content">{{ dec_row.declaracion_fecha_vencimiento }}</h6>
           </div>
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Versi&oacute;n</h6>
             <h6 class="content">{{ dec_row.declaracion_version }}</h6>
           </div>
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Numero de operaci&oacute;n</h6>
             <h6 class="content">{{ dec_row.declaracion_numero_operacion }}</h6>
           </div>
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">L&iacute;nea de captura</h6>
             <h6 class="content">{{ dec_row.declaracion_linea_de_captura }}</h6>
           </div>
 
           <p-divider />
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Impuestos que declara:</h6>
           </div>
           <p-table #decDesReg [value]="modelDeclaraciones.declaraciones_lista_registrada" showGridlines [resizableColumns]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10, 20, 30, 50, 100]" 
@@ -277,13 +277,13 @@
             </ng-template>
           </p-table>
 
-          <div class="col-12 explain" style="margin-bottom: 10px !important">
+          <div class="col-12 field_header" style="margin-bottom: 10px !important">
             <h6 class="title">{{ 'observ' | translate }}</h6>
             <h6 class="content">{{ dec_row.declaracion_observaciones }}</h6>
           </div>
 
           <p-divider />
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Anexos:</h6>
           </div>
           <p-table #decDesReg [value]="modelDeclaraciones.anexos_registrados" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }"
@@ -301,16 +301,22 @@
                 <th pResizableColumn pSortableColumn="name_documento">
                   {{ 'file' | translate }}&nbsp;<p-sortIcon field="name_documento" />
                 </th>
+                <th class="ultimo"></th>
               </tr>
             </ng-template>
             <ng-template #body let-anex>
               <tr>
                 <td class="name">{{ anex.name_documento }}</td>
+                <td>
+                  <a class="btn text-bg-danger rounded-3" target="_blank" [href]="anex.url" style="width: 25px!important;border-radius: 50%!important;">
+                    <i class="fa-solid fa-file-pdf"></i>
+                  </a>
+                </td>
               </tr>
             </ng-template>
             <ng-template pTemplate="emptymessage">
               <tr>
-                <td class="text-center py-4">
+                <td colspan="2" class="text-center py-4">
                   <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280"></i>
                   <p class="mt-2" style="font-size: 1.2rem; color: #374151">
                     {{ 'no_rows' | translate }}
@@ -412,10 +418,10 @@
             </div>
 
             <p-divider />
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
               <h6 class="title">Impuestos que declara:</h6>
             </div>
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
               <h6 class="title">Registrados:</h6>
             </div>
             <p-table #decDesReg [value]="modelDeclaraciones.declaraciones_lista_registrada" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" 
@@ -486,7 +492,7 @@
               </ng-template>
             </p-table>
 
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
               <h6 class="title">Para registrar:</h6>
             </div>
             <div class="col-12 input-group">
@@ -531,7 +537,7 @@
               <input id="desgPayOtrosAbonos" type="number" name="desgPayOtrosAbonos" placeholder="0.00" (input)="keyupDesgPayOtrosAbonos($event.target)"/>
             </div>
             <div class="col-12" style="display: flex !important; justify-content: end !important">
-              <div class="explain">
+              <div class="field_header">
                 <h6 class="title">Cantidad a pagar</h6>
                 <h6 class="content">{{ formatNumber(desgPayCantidadACargo) }}</h6>
               </div>
@@ -616,10 +622,10 @@
             </div>
 
             <p-divider />
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
               <h6 class="title">Anexos:</h6>
             </div>
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
               <h6 class="title">Registrados:</h6>
             </div>
             <p-table #decDesReg [value]="modelDeclaraciones.anexos_registrados" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" 
@@ -637,12 +643,18 @@
                   <th pResizableColumn pSortableColumn="name_documento">
                     {{ 'file' | translate }}&nbsp;<p-sortIcon field="name_documento" />
                   </th>
+                  <th class="ultimo"></th>
                   <th class="ultimo"><i class="fa-solid fa-eraser"></i></th>
                 </tr>
               </ng-template>
               <ng-template #body let-anex>
                 <tr>
                   <td class="name">{{ anex.name_documento }}</td>
+                  <td>
+                    <a class="btn text-bg-danger rounded-3" target="_blank" [href]="anex.url" style="width: 25px!important;border-radius: 50%!important;">
+                      <i class="fa-solid fa-file-pdf"></i>
+                    </a>
+                  </td>
                   <td>
                     <div class="form-check form-switch form-check-reverse switch_primario switch_delete" style="justify-content: center; flex-direction: column">
                       <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox" [checked]="anex.proceso_eliminacion"
@@ -653,7 +665,7 @@
               </ng-template>
               <ng-template pTemplate="emptymessage">
                 <tr>
-                  <td colspan="2" class="text-center py-4">
+                  <td colspan="3" class="text-center py-4">
                     <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280"></i>
                     <p class="mt-2" style="font-size: 1.2rem; color: #374151">
                       {{ 'no_rows' | translate }}

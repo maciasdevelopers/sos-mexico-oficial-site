@@ -52,7 +52,7 @@ import { SessionContextService } from '../../../../../servicios/session-context'
     '../../../../../styles/listas_ps.css',
     '../../../../../styles/landing.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/div_explain.css',
+    '../../../../../styles/field_header.css',
   ]
 })
 export class CotizacionesProveedoresRegistrarComponent implements OnInit {
@@ -892,7 +892,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
     }
 
     validaProvMySQL(rfc_generico:any,rfc:any,id_tax:any,nombre:any){
-      this.provServ.verificaExistsAllProveedor(this.vClasificacionProv,this.vSubClasificacionProv,rfc_generico,rfc,id_tax,nombre).subscribe(
+      this.provServ.comprobarRegistroProveedorByAllData(this.vClasificacionProv,this.vSubClasificacionProv,rfc_generico,rfc,id_tax,nombre).subscribe(
         response => {
           let translate_response = this.translate.instant(response.message);
           if (response.status == "success") {
@@ -1573,7 +1573,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
       var contPersCargo:any = document.getElementById("contPersProvCargo");
       Swal.fire({
         title: this.translate.instant("swal_attenc"),
-        text: "¿Desea agregar este personal de contacto?",
+        text: this.translate.instant("swal_insert"),
         icon: 'warning',
         confirmButtonColor: '#388E3C',
         confirmButtonText: this.translate.instant("swal_yes_insert"),
@@ -2369,7 +2369,7 @@ export class CotizacionesProveedoresRegistrarComponent implements OnInit {
           cancelButtonColor: "#D32F2F",
         }).then((result) => {
           if (result.isConfirmed) {
-            this.provServ.proveedor_registrar__compras(
+            this.provServ.proveedor_registrar_for_cotizaciones(
               this.provModelo.rfc_generico,
               this.provModelo.rfc,
               this.provModelo.id_tax,

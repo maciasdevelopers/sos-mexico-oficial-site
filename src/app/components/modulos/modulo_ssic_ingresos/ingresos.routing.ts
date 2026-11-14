@@ -8,14 +8,11 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 //import { SoporteComponent }  from './tecinfo/soporte/soporte.component';
 
 // importacion de componentes
-	import { ListaDescuentosIngresosComponent } from "./catalogos/descuentos/lista/listadescuentosingresos.component";
-	import { AltaDescuentosIngresosComponent } from "./catalogos/descuentos/alta/altadescuentosingresos.component";
-	import { ListaPromocionesIngresosComponent } from "./catalogos/promociones/lista/listapromocionesingresos.component";
-	import { AltaPromocionesIngresosComponent } from "./catalogos/promociones/alta/altapromocionesingresos.component";
+	import { ListaDescuentosIngresosComponent } from "./catalogos/descuentos_ingresos/descuento_catalogo/descuento_catalogo.component";
+	import { ListaPromocionesIngresosComponent } from "./catalogos/promociones_ingresos/promocion_catalogo/promocion_catalogo.component";
 	//ListaProdIngresosComponent
 	//ListaProdIngresosComponent
-	import { ListaClientesIngresosComponent } from "./catalogos/clientes/lista/listaclientesingresos.component";
-	import { AltaClientesIngresosComponent } from "./catalogos/clientes/alta/altaclientesingresos.component";
+	import { ListaClientesIngresosComponent } from "./catalogos/clientes_ingresos/clientes_catalogo/clientes_catalogo.component";
 
 	//ventas
   import { VentasMainComponent } from './ventas/ventas-main/ventas-main.component';
@@ -30,43 +27,41 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 	import { DetalleFacturaComponent } from './facturacion/detalle-factura/detalle-factura.component';
 	import { NewFactComponent } from "./facturacion/new-fact-component/new-fact.component";
 	import { IngresosSolicitudesCancelacion } from "./ingresos-solicitudes-cancelacion/ingresos-solicitudes-cancelacion";
+import { IngresosGuard } from "../../../servicios/ssic_guards/ingresos-guard";
 	//AltaVentasIngresosComponent
 
 console.log(localStorage.length);
 const sosRutas: Routes = [
 		//ventas
-		{path:'registro_de_ventas',component: VentasMainComponent,canActivate:[AuthGuardService]},
-		{path:'solicitudes_de_cancelacion',component: IngresosSolicitudesCancelacion,canActivate:[AuthGuardService]},
+		{path:'registro_de_ventas',component: VentasMainComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'solicitudes_de_cancelacion',component: IngresosSolicitudesCancelacion,canActivate:[AuthGuardService,IngresosGuard]},
   	//catalogos
 		//clientes
-		{path:'catalogodeclientes',component: ListaClientesIngresosComponent,canActivate:[AuthGuardService]},
-		//{path:'altadeclientes',component: AltaClientesIngresosComponent,canActivate:[AuthGuardService]},
-		{path:'catalogodedescuentos',component: ListaDescuentosIngresosComponent,canActivate:[AuthGuardService]},
-		//{path:'altadedescuentos',component: AltaDescuentosIngresosComponent,canActivate:[AuthGuardService]},
-		{path:'catalogodepromociones',component: ListaPromocionesIngresosComponent,canActivate:[AuthGuardService]},
-		//{path:'altadepromociones',component: AltaPromocionesIngresosComponent,canActivate:[AuthGuardService]},
-		{path:'altadepromociones',component: AltaPromocionesIngresosComponent,canActivate:[AuthGuardService]},
-		//{path:'',component: ListaProdIngresosComponent,canActivate:[AuthGuardService]},
-		//{path:'',redirectTo:'catalogodemercancias',pathMatch:'full',resolve:[AuthGuardService]},
-		//{path:'listadepedidos',component: ListaPedidosIngresosComponent,canActivate:[AuthGuardService]},
-		//{path:'altadeopedidos',component: AltaPedidosIngresosComponent,canActivate:[AuthGuardService]},
-		//{path:'seguimientodeventas',component: SeguimientoVentasComponent,canActivate:[AuthGuardService]},
+		{path:'clientes',component: ListaClientesIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		//{path:'altadeclientes',component: AltaClientesIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'descuentos',component: ListaDescuentosIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'promociones',component: ListaPromocionesIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		//{path:'',component: ListaProdIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		//{path:'',redirectTo:'catalogodemercancias',pathMatch:'full',resolve:[AuthGuardService,IngresosGuard]},
+		//{path:'listadepedidos',component: ListaPedidosIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		//{path:'altadeopedidos',component: AltaPedidosIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		//{path:'seguimientodeventas',component: SeguimientoVentasComponent,canActivate:[AuthGuardService,IngresosGuard]},
 		//facturación
-		//{path:'solicitudes_facturacion',component: CatSoliFactComponent,canActivate:[AuthGuardService]},
-		//{path:'solicitud_facturacion_detalle/:tknCFDI',component: DetalleFacturaComponent,canActivate:[AuthGuardService]},
-		//{path:'nueva_factura',component: NewFactComponent,canActivate:[AuthGuardService]},
+		//{path:'solicitudes_facturacion',component: CatSoliFactComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		//{path:'solicitud_facturacion_detalle/:tknCFDI',component: DetalleFacturaComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		//{path:'nueva_factura',component: NewFactComponent,canActivate:[AuthGuardService,IngresosGuard]},
 		//Reportes
-		{path:'lista_general_de_partidas',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'lista_de_partidas_abiertas',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'lista_de_partidas_cerradas',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'ventas_brutas',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'ventas_despues_de_descuentos',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'reporte_de_devoluciones',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'costo_de_ventas',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'reporte_de_ventas_netas',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'antigüedad_de_saldos_por_cobrar',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'reporte_especifico_sobre_ventas',component: ComingSoonComponent,canActivate:[AuthGuardService]},
-		{path:'conciliacion_fiscal-contable_relacionada_con_ventas',component: ComingSoonComponent,canActivate:[AuthGuardService]},
+		{path:'lista_general_de_partidas',component: ComingSoonComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'lista_de_partidas_abiertas',component: ComingSoonComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'lista_de_partidas_cerradas',component: ComingSoonComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'ventas_brutas',component: ComingSoonComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'ventas_despues_de_descuentos',component: ComingSoonComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'reporte_de_devoluciones',component: ComingSoonComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'costo_de_ventas',component: ComingSoonComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'reporte_de_ventas_netas',component: ComingSoonComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'antigüedad_de_saldos_por_cobrar',component: ComingSoonComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'reporte_especifico_sobre_ventas',component: ComingSoonComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'conciliacion_fiscal-contable_relacionada_con_ventas',component: ComingSoonComponent,canActivate:[AuthGuardService,IngresosGuard]},
 ];
 
 NgModule({

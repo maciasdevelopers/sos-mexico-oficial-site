@@ -33,7 +33,7 @@ import { ImpuestosServService } from '../../../../../../servicios/ssic/impuestos
     '../../../../../../styles/modals.css',
     '../../../../../../styles/cabecera.css',
     '../../../../../../styles/cards.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/clientes.css',
     '../../../../../../styles/collapsible.css',
     '../../../../../../styles/row.css',
@@ -1142,7 +1142,7 @@ export class NuevoReporteAsimilados implements OnInit, OnDestroy {
     }
   }
 
-  escanPdfCompra(e: any, objeto: any): void {
+  escanPdfAsimilados(e: any, objeto: any): void {
     const doc_pdf = objeto.files[0];
     const validacion_pdf = doc_pdf.size <= 2000000 && (doc_pdf.type == 'application/pdf');
     this.imagenEvidenciaPdf = validacion_pdf ? doc_pdf : null;

@@ -47,7 +47,7 @@ import { ProveedoresService } from '../../../../../servicios/proveedores.service
     '../../../../../styles/listas_ps.css',
     '../../../../../styles/landing.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/switches.css',
     '../../../../../styles/cards.css',
     '../../vhumano.css',
@@ -1346,7 +1346,7 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     }
   }
 
-  escanPdfCompra(e: any, objeto: any): void {
+  escanPdfAsimilados(e: any, objeto: any): void {
     const doc_pdf = objeto.files[0];
     const validacion_pdf = doc_pdf.size <= 2000000 && (doc_pdf.type == 'application/pdf');
     this.imagenEvidenciaPdf = validacion_pdf ? doc_pdf : null;

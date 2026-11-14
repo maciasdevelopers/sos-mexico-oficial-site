@@ -8,6 +8,10 @@ export class ComunicacionInternaService {
   private respuestaLoginUser = new Subject<string>();
   mensajeLoginUser$ = this.respuestaLoginUser.asObservable();
 
+  //ingresos
+  private respuestaRegistroClienteIngresos = new Subject<string>();
+  mensajeClienteIngresos$ = this.respuestaRegistroClienteIngresos.asObservable();
+
   private respuestaRegistroProductoInventarios = new Subject<string>();
   mensajeProdInvent$ = this.respuestaRegistroProductoInventarios.asObservable();
 
@@ -83,6 +87,8 @@ export class ComunicacionInternaService {
   //cuentas bancarias
   private respuestaInsertCUENTA = new Subject<string>();
   mensajeInsertCUENTA$ = this.respuestaInsertCUENTA.asObservable();
+  private respuestaUpdateCUENTA = new Subject<string>();
+  mensajeUpdateCUENTA$ = this.respuestaUpdateCUENTA.asObservable();
 
   //dispositivos
   private respuestaInsertDEVICE = new Subject<string>();
@@ -187,6 +193,8 @@ export class ComunicacionInternaService {
   private respuestaVHAportaSEGSocialIMSS = new Subject<string>();
   mensajeVHAportaSEGSocialIMSS$ = this.respuestaVHAportaSEGSocialIMSS.asObservable();
   //contabilidad
+  private respuestaImpEnabledDisabled = new Subject<string>();
+  mensajeImpEnabledDisabled$ = this.respuestaImpEnabledDisabled.asObservable();
   private respuestaContDeclaracionesRegistro = new Subject<string>();
   mensajeContDeclaracionesRegistro$ = this.respuestaContDeclaracionesRegistro.asObservable();
   
@@ -199,6 +207,14 @@ export class ComunicacionInternaService {
     this.respuestaLoginUser.next(mensaje);
     //private respuestaLoginUser = new Subject<string>();
     //mensajeLoginUser$ = this.respuestaLoginUser.asObservable();
+  }
+
+  //ingresos
+  mensajeClienteRegistro(mensaje: any) {
+    this.respuestaRegistroClienteIngresos.next(mensaje);
+
+  //private respuestaRegistroClienteIngresos = new Subject<string>();
+  //mensajeClienteIngresos$ = this.respuestaRegistroClienteIngresos.asObservable();
   }
 
   mensajeRegistroProdInvent(mensaje: any) {
@@ -303,6 +319,10 @@ export class ComunicacionInternaService {
   //cuentas bancarias
   mensajeCuentaInsert(mensaje: any) {
     this.respuestaInsertCUENTA.next(mensaje);
+  }
+
+  mensajeCuentaUpdate(mensaje: any) {
+    this.respuestaUpdateCUENTA.next(mensaje);
   }
 
   //dispositivos
@@ -485,13 +505,18 @@ export class ComunicacionInternaService {
   }
 
   //contabilidad
+  mensajeImpEnabledDisabled(mensaje: any) {
+    this.respuestaImpEnabledDisabled.next(mensaje);
+    //private respuestaImpEnabledDisabled = new Subject<string>();
+    //mensajeImpEnabledDisabled$ = this.respuestaImpEnabledDisabled.asObservable();
+  }
+
   mensajeDeclaracionesRegistro(mensaje: any) {
     this.respuestaContDeclaracionesRegistro.next(mensaje);
     //private respuestaContDeclaracionesRegistro = new Subject<string>();
     //mensajeContDeclaracionesRegistro$ = this.respuestaContDeclaracionesRegistro.asObservable();
   }
 
-  //contabilidad
   mensajePublicacionRegistro(mensaje: any) {
     this.respuestaPublicacionRegistro.next(mensaje);
     //private respuestaContDeclaracionesRegistro = new Subject<string>();

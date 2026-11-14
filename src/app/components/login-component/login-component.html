@@ -35,7 +35,7 @@
           <div id="passwordHelpBlock" class="col-12 col-sm-10 col-md-9 col-lg-9 col-xl-8 col-xxl-7 form-text" style="padding: 0!important;margin: 0!important;">{{'log_in_password_policies' | translate}}</div>
           <div class="col-12 spaceButton" style="padding: 0!important;">
             <button class="btn btn_extend text-bg-primary rounded-3 rounded-3" type="submit" 
-              [disabled]="usuario.codigo_acceso == '' || usuario.password == '' || !mayusLogin || !numberLogin || !symbolLogin"><i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'log_in' | translate}}
+              [disabled]="usuario.codigo_acceso == '' || usuario.contrasena == '' || !mayusLogin || !numberLogin || !symbolLogin"><i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'log_in' | translate}}
             </button>
           </div>
           <div id="progress_bar_main_login" class="col-12 col-sm-10 col-md-9 col-lg-9 col-xl-8 col-xxl-7 row progress" style="margin-top: 5px;padding: 0;background-color: #4B5DB4;">
@@ -70,7 +70,7 @@
   
         <div class="col-12" *ngIf="process_reset_pass == 'one'">
           <form class="formdata_log" name="formPassFaseUno_Uno" #formPassFaseUno_Uno="ngForm" autocomplete="off" (ngSubmit)="onVerifiyCodeVerif()">
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
               <h6 class="title">{{'alert_code' | translate}}</h6>
             </div>
   
@@ -91,19 +91,19 @@
               <label class="active activeInput" for="pass_act" id="lblpass_act"><i class="fa-solid fa-lock"></i>&nbsp;{{'login_password' | translate}}</label>
               <input type="password" id="primerCPassword" required (keyup)="keyupPrimerClave($event.target);">
               <div [class]="strengthClassPrimera" style="margin: 0;margin-top: 2px;"><span></span></div>
-              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 explain" style="margin: 0!important;">
-                <h6><i class="fa-solid" [ngClass]="contras.passPrimera.length >= 8 ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Mínimo 8 caracteres</h6>
+              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
+                <h6><i class="fa-solid" [ngClass]="contras.newPassword.length >= 8 ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Mínimo 8 caracteres</h6>
               </div>
-              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 explain" style="margin: 0!important;">
+              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
                 <h6><i class="fa-solid" [ngClass]="mayusPrimera ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Una mayúscula</h6>
               </div>
-              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 explain" style="margin: 0!important;">
+              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
                 <h6><i class="fa-solid" [ngClass]="minusPrimera ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Minúsculas</h6>
               </div>
-              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 explain" style="margin: 0!important;">
+              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
                 <h6><i class="fa-solid" [ngClass]="numberPrimera ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Un número</h6>
               </div>
-              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 explain" style="margin: 0!important;">
+              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
                 <h6><i class="fa-solid" [ngClass]="symbolPrimera ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Un carácter especial</h6>
               </div>
             </div>
@@ -112,19 +112,19 @@
               <label class="active activeInput" for="pass_conf" id="lblpass_conf"><i class="fa-solid fa-lock"></i>&nbsp;{{'login_password_confirm' | translate}}</label>
               <input class="validate" type="password" id="secondCPassword" required (keyup)="keyupClaveConfirmacion($event.target);">
               <div [class]="strengthClassConfirmacion" style="margin: 0;margin-top: 2px;"><span></span></div>
-              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 explain" style="margin: 0!important;">
-                <h6><i class="fa-solid" [ngClass]="contras.passSegunda.length >= 8 ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Mínimo 8 caracteres</h6>
+              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
+                <h6><i class="fa-solid" [ngClass]="contras.confirmPassword.length >= 8 ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Mínimo 8 caracteres</h6>
               </div>
-              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 explain" style="margin: 0!important;">
+              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
                 <h6><i class="fa-solid" [ngClass]="mayusConfirmacion ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Una mayúscula</h6>
               </div>
-              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 explain" style="margin: 0!important;">
+              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
                 <h6><i class="fa-solid" [ngClass]="minusConfirmacion ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Minúsculas</h6>
               </div>
-              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 explain" style="margin: 0!important;">
+              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
                 <h6><i class="fa-solid" [ngClass]="numberConfirmacion ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Un número</h6>
               </div>
-              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 explain" style="margin: 0!important;">
+              <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
                 <h6><i class="fa-solid" [ngClass]="symbolConfirmacion ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Un carácter especial</h6>
               </div>
             </div>

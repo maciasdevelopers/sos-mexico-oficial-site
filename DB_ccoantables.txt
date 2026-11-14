@@ -1,0 +1,86 @@
+CREATE TABLE cont_cuentas_contables_catalogo (
+    id BIGINT(20) PRIMARY KEY not null AUTO_INCREMENT,
+    cuenta_clave VARCHAR(20) NOT NULL, -- Ej. '1000-001-001'
+    
+    -- S: Subjective (Contexto y necesidad del negocio/usuario)
+    s_solicitud_contexto TEXT NOT NULL, 
+    -- Ej. "Se requiere abrir la cuenta para registro de caja chica de la sucursal Norte"
+    
+    -- O: Objective (Datos duros, normatividad y configuración detectada)
+    obj_codigo_sat VARCHAR(10) NULL,
+    obj_naturaleza ENUM("deudora","acreedora") NOT NULL,
+    obj_nivel char(1),
+    obj_es_afectable BOOLEAN DEFAULT TRUE,
+    obj_aplica_diot BOOLEAN DEFAULT FALSE,
+    obj_aplica_revaluacion BOOLEAN DEFAULT FALSE,
+    
+    -- A: Assessment (Evaluación, diagnóstico de validación o inconsistencias)
+    asses_estado_validacion VARCHAR(30) DEFAULT 'PENDIENTE_REVISION' 
+        CHECK (asses_estado_validacion IN ('APROBADA', 'RECHAZADA', 'REQUIERE_AJUSTE', 'PENDIENTE_REVISION')),
+    asses_diagnostico_tecnico TEXT NULL,
+    -- Ej. "Validación exitosa: El código SAT 101.01 coincide con la naturaleza Deudora y es cuenta auxiliar de registro."
+    
+    -- P: Plan (Acciones a ejecutar, migración o reglas de autorización)
+    plan_accion TEXT NOT NULL,
+    -- Ej. "Habilitar para recepción de pólizas de diario y asignar permisos al módulo de finanzas."
+    plan_fecha_programada_activacion DATE NULL,
+    
+    -- Control y trazabilidad
+    evaluado_por VARCHAR(100) NOT NULL,
+    empresa int(10),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Índices de consulta rápida
+CREATE INDEX idx_soap_cuenta ON cont_cuentas_contables_catalogo(cuenta_clave);
+CREATE INDEX idx_soap_estado ON cont_cuentas_contables_catalogo(asses_estado_validacion);
+
+
+
+
+
+
+
+
+
+CREATE TABLE cont_cuentas_contables_catalogo (
+    id BIGINT(20) PRIMARY KEY not null AUTO_INCREMENT,
+    cuenta_clave VARCHAR(20) NOT NULL, -- Ej. '1000-001-001'
+    
+    -- S: Subjective (Contexto y necesidad del negocio/usuario)
+    s_solicitud_contexto TEXT NOT NULL, 
+    -- Ej. "Se requiere abrir la cuenta para registro de caja chica de la sucursal Norte"
+    
+    -- O: Objective (Datos duros, normatividad y configuración detectada)
+    obj_codigo_sat VARCHAR(10) NULL,
+    obj_naturaleza CHAR(1) NOT NULL CHECK (o_naturaleza IN ('D', 'A')),
+    obj_nivel SMALLINT NOT NULL CHECK (o_nivel BETWEEN 1 AND 4),
+    obj_es_afectable BOOLEAN DEFAULT TRUE,
+    obj_aplica_diot BOOLEAN DEFAULT FALSE,
+    obj_aplica_revaluacion BOOLEAN DEFAULT FALSE,
+    
+    -- A: Assessment (Evaluación, diagnóstico de validación o inconsistencias)
+    asses_estado_validacion VARCHAR(30) DEFAULT 'PENDIENTE_REVISION' 
+        CHECK (a_estado_validacion IN ('APROBADA', 'RECHAZADA', 'REQUIERE_AJUSTE', 'PENDIENTE_REVISION')),
+    asses_diagnostico_tecnico TEXT NULL,
+    -- Ej. "Validación exitosa: El código SAT 101.01 coincide con la naturaleza Deudora y es cuenta auxiliar de registro."
+    
+    -- P: Plan (Acciones a ejecutar, migración o reglas de autorización)
+    plan_accion TEXT NOT NULL,
+    -- Ej. "Habilitar para recepción de pólizas de diario y asignar permisos al módulo de finanzas."
+    plan_fecha_programada_activacion DATE NULL,
+    
+    -- Control y trazabilidad
+    evaluado_por VARCHAR(100) NOT NULL,
+    empresa int(10),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    CONSTRAINT fk_cuenta_evaluada FOREIGN KEY (cuenta_clave) 
+        REFERENCES cuentas_contables(clave) ON DELETE CASCADE
+);
+
+-- Índices de consulta rápida
+CREATE INDEX idx_soap_cuenta ON evaluacion_cuentas_soap(cuenta_clave);
+CREATE INDEX idx_soap_estado ON evaluacion_cuentas_soap(a_estado_validacion);

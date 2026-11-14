@@ -73,33 +73,33 @@
                         <tr *ngIf="paRow === pedimentoSelected">
                           <td colspan="7">
                             <div class="col-12" *ngFor="let det of paRow.detalle">
-                              <div class="col-12 explain">
+                              <div class="col-12 field_header">
                                 <h6 class="title">Folio de pedimento</h6>
                                 <h6 class="content">{{det.folio_pedimento}}</h6>
                               </div>
 
-                              <div class="col-12 explain">
+                              <div class="col-12 field_header">
                                 <h6 class="title">fecha de importaci&oacute;n</h6>
                                 <h6 class="content">{{det.fecha_importacion}}</h6>
                               </div>
 
-                              <div class="col-12 explain">
+                              <div class="col-12 field_header">
                                 <h6 class="title">n&uacute;mero de pedimento</h6>
                                 <h6 class="content">{{det.numero_pedimento}}</h6>
                               </div>
 
-                              <div class="col-12 explain">
+                              <div class="col-12 field_header">
                                 <h6 class="title">Aduana</h6>
                                 <h6 class="content">{{det.aduana}}</h6>
                               </div>
 
-                              <div class="col-12 explain">
+                              <div class="col-12 field_header">
                                 <h6 class="title">{{'observ' | translate}}</h6>
                                 <h6 class="content">{{det.comentarios}}</h6>
                               </div>
 
                               <div class="col-12" *ngFor="let evd of det.evidencia_file">
-                                <div class="col-12 explain">
+                                <div class="col-12 field_header">
                                   <h6 class="title">Documento</h6>
                                   <h6 class="content">{{evd.name_documento}}</h6>
                                 </div>

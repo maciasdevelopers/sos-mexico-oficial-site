@@ -1,0 +1,45 @@
+<div class="login_window col-12">
+  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 lateral_login_left">
+    <div class="login_card">
+      <form class="formdata_log" name="formLoginSupport" #formLoginSupport="ngForm" autocomplete="off" (ngSubmit)="soporteLogin(formLoginSupport)">
+        <div class="input_group">
+          <label for="soporte_username" class="activeLoginLabel"><i class="fa-solid fa-user"></i>&nbsp;{{'login_username' | translate}}</label>
+          <input type="text" id="soporte_username" placeholder="name@example.com" required (keyup)="loginValidaCredentialCode($event.target);"/>
+        </div>
+        <div class="input_group input_group_pass">
+          <label for="soporte_password" class="activeLoginLabel"><i class="fa-solid fa-lock"></i>&nbsp;{{'login_password' | translate}}</label>
+          <input type="password" id="soporte_password" placeholder="********" zxcvbn="passwordStrength" zx-min-score="2" zx-max-score="8" zx-extras="formLoginSsicUno" required (keyup)="loginValidaCredentialPassword($event.target);"/>
+          <a class="btn waves-light blue darken-2" [ngClass]="!visor_pass_active ? 'disabled' : ''" 
+            [attr.disabled]="!visor_pass_active ? true : null" [attr.aria-disabled]="!visor_pass_active ? true : null"
+            (click)="visor_pass_active && viewPassword('soporte_password');">
+            <i class="fa-solid fa-eye"></i>
+          </a>  
+        </div>
+
+        <div id="passwordHelpBlock" class="col-12" style="display:flex;justify-content:right;padding: 0!important;">
+          <a class="underlineHover forgot_pass">{{'log_in_pass_reset' | translate}}</a>
+        </div>
+        <div id="passwordHelpBlock" class="col-12 form-text">{{'log_in_password_policies' | translate}}</div>
+        <div class="col-12" style="padding: 0!important;display: flex!important;justify-content: right!important;">
+          <button class="btn btn_extend text-bg-primary rounded-3 rounded-3" type="submit" 
+            [disabled]="!enableSendLoginData"><i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'log_in' | translate}}
+          </button>
+        </div>
+        <div id="progress_bar_main_login" class="col-12 progress" style="margin-top: 5px;padding: 0;background-color: #4B5DB4;">
+          <div id="progress_login" class="progress-bar progress-bar-striped progress-bar-animated noneView" role="progressbar" [style.width.%]="porcentaje_barra" [attr.aria-valuenow]="porcentaje_barra" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-8 col-xxl-8 lateral_login_right">
+    <!--<img class="main-logo" src="./assets/images/logotypo.png" alt="SOS México" />-->
+    
+    <div class="brand-header">
+      <img class="main-logo" src="./assets/images/logotypo.png" alt="SOS México" />
+      <div class="gold-line"></div>
+      <h1 class="hero-title">SOS <span class="gold-text">M&eacute;xico</span></h1>
+    </div>
+    <div class="ssic-tag">{{'title_site' | translate}}</div>
+
+  </div>
+</div>

@@ -1,22 +1,22 @@
 @for (cancd of desglose_solicitud_cancelacion; track $index) {
-  <div class="col-12 explain">
+  <div class="col-12 field_header">
     <h6 class="title">folio</h6>
     <h6 class="content">{{cancd.cancel_soli_folio}}</h6>
   </div>
-  <div class="col-12 explain">
+  <div class="col-12 field_header">
     <h6 class="title">{{'reem_single' | translate}}</h6>
     <h6 class="content">{{cancd.doc_anterior_folio}}</h6>
   </div>
-  <div class="col-12 explain">
+  <div class="col-12 field_header">
     <h6 class="title">{{'observ' | translate}}</h6>
     <h6 class="content">{{cancd.cancel_soli_observaciones}}</h6>
   </div>
-  <div class="col-12 explain">
+  <div class="col-12 field_header">
     <h6 class="title">cancelaci&oacute;n realizada</h6>
     <h6 class="content">{{cancd.cancel_soli_cancel_realizada ? ['yes_auth' | translate] : ['not_auth' | translate]}}</h6>
   </div>
 }
-<div class="col-12 explain">
+<div class="col-12 field_header">
   <h6 class="title">{{'ordens_pag' | translate}}</h6>
 </div>
 <p-divider />
@@ -259,7 +259,7 @@
 @for (cancd of desglose_solicitud_cancelacion; track $index) {
   @if (!cancd.cancel_soli_cancel_realizada) {
     <p-divider />
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">confirmar cancelación</h6>
     </div>
     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">

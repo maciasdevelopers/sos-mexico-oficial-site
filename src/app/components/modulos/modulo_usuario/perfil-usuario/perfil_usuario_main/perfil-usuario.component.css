@@ -1,0 +1,49 @@
+.btn_user_profile_data,
+.btn_user_profile{
+  border-radius: 8px!important;
+  width: 100%!important;
+  height: 100px!important;
+  display: flex!important;
+  justify-content: center!important;
+  flex-direction: column!important;
+}
+
+.btn_user_profile_data {
+  background-color: #eaeaea !important;
+  color: #353535 !important;
+  height: 100% !important;
+}
+
+.btn_user_profile_menu{
+  background-color: #2761F5!important;
+  color: white!important;
+}
+
+.btn_user_profile i{
+  font-size: 40px;
+  text-align: center;
+  display: contents;
+  width: 100px!important;
+  height: 100px!important;
+}
+
+.btn_user_profile_menu:hover, .btn_seccion_selected{
+  background-color: #142552!important;
+}
+
+.seccion_profile{
+  min-height: 300px;
+	border: #295EFF 2px solid !important;
+  border-style: dashed !important;
+	border-radius: 8px;
+}
+
+.profile_seccion_no_selected{
+  height: 100%!important;
+	color: #353535!important;
+  font-weight: bold!important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+}

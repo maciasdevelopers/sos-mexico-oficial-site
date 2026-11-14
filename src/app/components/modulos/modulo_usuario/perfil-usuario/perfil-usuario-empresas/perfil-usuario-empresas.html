@@ -1,0 +1,12 @@
+<div class="col-12 field_header">
+  <h6 class="title">{{'company_vinc' | translate}}</h6>
+</div>
+
+<ul class="list-group">
+  <!-- style="height: 20vh;max-height: 250px;overflow:overlay"-->
+  <li class="list-group-item" *ngFor="let emplist of listEmpresasUserVinculadas"style="padding: 5px!important;border: none;border-bottom: 1px solid rgba(0,0,0,.125);">
+    <div class="form-check form-switch form-check-reverse switch_primario" style="padding-right: 0!important;">
+      <label class="form-check-label" for="flexSwitchCheckReverse" style="text-align: right;font-size: smaller;">{{emplist.name_abrev+" - "+emplist.company_name}}</label>
+    </div>
+  </li>
+</ul>

@@ -1,0 +1,15 @@
+.admin_lateral_aside {
+  padding: 10px!important;
+}
+
+.admin_lateral_nav li{
+  padding: 2px!important;
+}
+
+.admin_lateral_nav .btn_admin_nav{
+  width: 100%!important;
+  border-radius: 4px!important;
+  justify-content: left!important;
+  background-color: transparent;
+  color: #353535;
+}

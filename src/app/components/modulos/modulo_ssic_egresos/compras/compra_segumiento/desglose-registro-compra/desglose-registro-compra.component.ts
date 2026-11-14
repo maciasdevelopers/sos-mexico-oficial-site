@@ -16,7 +16,6 @@ import { ProveedoresService } from '../../../../../../servicios/proveedores.serv
   selector: 'app-desglose-registro-compra',
   standalone: false,
   templateUrl: './desglose-registro-compra.component.html',
-  //styleUrl: './desglose-registro-compra.component.css'
   styleUrls: [
     '../../../../../../styles/listas_ps.css',
     '../../../../../../styles/datatable.css',
@@ -37,8 +36,7 @@ import { ProveedoresService } from '../../../../../../servicios/proveedores.serv
     '../../../../../../styles/paginador.css',
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
-    '../../../../../../styles/div_explain.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/switches.css',
     '../../../../../../styles/totales.css',
     './desglose-registro-compra.component.css',
@@ -156,6 +154,9 @@ export class DesgloseRegistroCompraComponent implements OnInit {
   public cargandoCompras:string = '';
   public compra_proceso_pago: boolean = false;
 
+  //póliza de diario
+  desglose_poliza:any = [];
+
   constructor(
     public _comprServ: ComprasServService,
     private translate: TranslateService,
@@ -253,6 +254,8 @@ export class DesgloseRegistroCompraComponent implements OnInit {
             this.descargaDataProvComprasList();
             this.listar_anticipos_proveedor();
           });
+
+          this.poliza_contable_diario();
         }
         if (response.status == 'error') {
           Swal.fire({
@@ -268,6 +271,42 @@ export class DesgloseRegistroCompraComponent implements OnInit {
         console.log(error);
       }
     )
+  }
+
+  poliza_contable_diario(){
+    this.desglose_poliza = [
+      // 1. Cargos a Inventarios o Gastos (según los conceptos/homologación de artículos)
+      ...this.dataConceptosINTERNO.map((concepto:any) => ({
+        cuenta_code: concepto.articulo_cuenta_contable || '1150-001-000',
+        cuenta_descripcion: concepto.Descripcion,
+        poliza_debe: concepto.Importe, // Subtotal por concepto
+        poliza_haber: 0.00
+      })),
+    
+      // 2. Cargos por Traslados (IVA / IEPS)
+      ...this.dataCFDI_impuestos_trasladados_lista.map((traslado:any) => ({
+        cuenta_code: traslado.cuenta_contable || '1180-001-000', // IVA Pendiente de Acreditar
+        cuenta_descripcion: `IVA Trasladado ${traslado.TasaOCuota * 100}%`,
+        poliza_debe: traslado.Importe,
+        poliza_haber: 0.00
+      })),
+    
+      // 3. Abonos por Retenciones (Si existen)
+      ...this.dataCFDI_impuestos_retenidos_lista.map((retencion:any) => ({
+        cuenta_code: retencion.cuenta_contable || '2160-001-000',
+        cuenta_descripcion: `Retención de Impuesto ${retencion.Impuesto}`,
+        poliza_debe: 0.00,
+        poliza_haber: retencion.Importe
+      })),
+    
+      // 4. Abono a Proveedores por el Gran Total (o Total menos Anticipo)
+      {
+        cuenta_code: this.dataCFDIEmisor[0]?.cuenta_proveedor || '2110-001-0001',
+        cuenta_descripcion: `Proveedor: ${this.dataCFDIEmisor['Nombre'] || 'Proveedor Nacional'}`,
+        poliza_debe: 0.00,
+        poliza_haber: this.compra_total// - (this.proveedorAnticipoAplicado || 0)
+      }
+    ];
   }
 
   listar_articulos_proveedor(token_cat_proveedores: any) {
@@ -401,7 +440,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
     })
   }
 
-  cargaXmlCompra(e: any, objeto: any): void {
+  cargaXmlUpdtCompra(e: any, objeto: any): void {
     const doc_xml = objeto.files[0];
     console.log(doc_xml.type);
     const validacion_xml = doc_xml.size <= 2000000 && doc_xml.type == 'text/xml'; 
@@ -818,7 +857,7 @@ export class DesgloseRegistroCompraComponent implements OnInit {
   }
 
   //Factura CFDI (PDF)
-  escanPdfCompra(e: any, objeto: any): void {
+  escanPdfUpdtCompra(e: any, objeto: any): void {
     const doc_pdf = objeto.files[0];
     const validacion_pdf = doc_pdf.size <= 2000000 && (doc_pdf.type == 'application/pdf');
     this.imagenEvidenciaPdf = validacion_pdf ? doc_pdf : null;

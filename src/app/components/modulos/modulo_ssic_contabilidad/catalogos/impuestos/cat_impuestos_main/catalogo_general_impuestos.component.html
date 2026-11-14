@@ -1,0 +1,42 @@
+<bienvenido-component></bienvenido-component>
+<div id="vContent" class="marco" #vContent>
+  <div class="contenido">
+    <app-loader></app-loader>
+    <header class="sticky-top">
+      <nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
+    </header>
+    <main class="contenidoPagina">
+      <div class="listas_ps revanecer">
+        <div class="lista-div lista-divNoFlex row">
+          <h4 class="col-12">CATALOGO DE IMPUESTOS</h4>
+          <div class="col-12">
+            <div class="col-12 row" style="padding: 0;">
+              <p-tabs value="0">
+                <p-tablist>
+                  <p-tab value="0">Esquemas de impuestos</p-tab>
+                  <p-tab value="1">Catalogo de impuestos</p-tab>
+                </p-tablist>
+                <p-tabpanels>
+                  <p-tabpanel value="0">
+                    <contabilidad_esquemas_impuestos></contabilidad_esquemas_impuestos>
+                  </p-tabpanel>
+                  <p-tabpanel value="1">
+                    <contabilidad_cat_general_impuestos></contabilidad_cat_general_impuestos>
+                  </p-tabpanel>
+                </p-tabpanels>
+              </p-tabs>
+
+
+
+
+
+
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <app-footer-inside></app-footer-inside>
+  </div>
+</div>

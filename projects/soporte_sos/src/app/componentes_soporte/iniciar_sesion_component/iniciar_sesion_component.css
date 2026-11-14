@@ -1,0 +1,119 @@
+/* Contenedor principal de la página */
+.login_window{
+  height: 100vh!important;
+  background-image: radial-gradient(circle at 1.94% 27.59%, #002c57 0, #002b59 10%, #002959 20%, #002759 30%, #002558 40%, #092256 50%, #1e1f53 60%, #2b1b4f 70%, #34174b 80%, #3c1346 90%, #430e40 100%);
+  background-image: radial-gradient(circle at 1.94% 27.59%, #000D8C 0, #000C42 30%, #000A33 60%, #000829 90%, #00071A 100%);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  flex-direction: row;
+  padding: 20px;
+}
+
+.login_card {
+	background-color: rgba(53,53,53,0.3);
+	height: 100%;
+	padding: 40px;
+	border-radius: 10px;
+}
+
+.login_card div.form-text{
+  text-align: justify;
+  word-break: break-word;
+  font-size: smaller;
+  padding: 0!important;
+  margin: 0!important;
+  color: white!important;
+}
+
+.login_card a.forgot_pass{
+  text-align: justify;
+  word-break: break-word;
+  font-size: smaller;
+  text-align: center;
+  font-family: lato !important;
+  color: #007bff !important;
+}
+
+.underlineHover {
+  display:inline-block;
+  text-decoration: none;
+  font-weight: 400;
+  cursor: pointer;
+  font-size: inherit;
+  font-family: lato !important;
+}
+
+.underlineHover:after {
+  display: block;
+  left: 0;
+  bottom: -10px;
+  width: 0;
+  height: 2px;
+  background-color: #56baed;
+  content: "";
+  transition: width 0.2s;
+}
+
+.underlineHover:hover {
+  color: #0d0d0d;
+}
+
+.underlineHover:hover:after{
+  width: 100%;
+}
+
+.login_card div.input_group input{
+  background-color: #00071A!important;
+  color: white!important;
+}
+
+.lateral_login_right {
+	display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.brand-header {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	flex-direction: row;
+}
+
+.main-logo {
+  max-height: 70px;
+}
+
+.gold-line {
+  height: 50px;
+  width: 2px;
+  background-color: #c0a16b;
+  margin: 10px;
+}
+
+.ssic-tag {
+  color: #c0a16b;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 25px;
+  font-family: roboto;
+  color: white;
+}
+
+.gold-text { color: #c0a16b; }
+
+@media screen and (max-width: 800px) {
+	.login_window{
+    flex-direction: column-reverse!important;
+  }
+
+}

@@ -19,7 +19,7 @@ import { DashboardModule } from '../dashboard.module';
 
 //catalogos
   //impuestos
-    import { CatalogoGeneralImpuestosComponent } from "./catalogos/impuestos/catalogo_general_impuestos.component";
+    import { CatalogoGeneralImpuestosComponent } from './catalogos/impuestos/cat_impuestos_main/catalogo_general_impuestos.component';
   //cuentas contables
     import { CuentasContablesListaComponent } from './catalogos/cuentas_contables/cuentas_contables_lista/cuentas_contables_lista.component';
     import { CuentasContablesRegistroComponent } from './catalogos/cuentas_contables/cuentas_contables_registro/cuentas_contables_registro.component';
@@ -94,6 +94,10 @@ import { ReporteAmortizaciones } from './reportes/reporte-amortizaciones/reporte
 import { ReportePagos } from './reportes/reporte-pagos/reporte-pagos';
 import { TooltipModule } from 'primeng/tooltip';
 import { CargaMasivaCFDI } from './carga-masiva-cfdi/carga-masiva-cfdi';
+import { EsquemasImpuestos } from './catalogos/impuestos/esquemas-impuestos/esquemas-impuestos';
+import { CatGeneralImpuestos } from './catalogos/impuestos/cat-general-impuestos/cat-general-impuestos';
+import { NgHeaderTemplateDirective } from '@ng-select/ng-select';
+import { CardModule } from 'primeng/card';
 
 // PrimeNG modules adicionales
 // import { CalendarModule } from 'primeng/calendar';
@@ -139,6 +143,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     ReporteAmortizaciones,
     ReportePagos,
     CargaMasivaCFDI,
+    EsquemasImpuestos,
+    CatGeneralImpuestos
   ],
   imports: [
     CommonModule,
@@ -156,7 +162,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     //TooltipModule,
     NgxFileDropModule,
     BienvenidoModule,
-    LoaderModule, 
+    LoaderModule,
     DashboardModule,
     NavegadorPrincipalModule,
     FooterModule,
@@ -179,23 +185,27 @@ export function HttpLoaderFactory(http: HttpClient) {
     InputTextModule,
     DialogModule,
     DatePickerModule,
+    AccordionModule,
     Toast,
     TooltipModule,
+    CardModule,
     TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: HttpLoaderFactory,
-        deps: [ HttpClient ]
-      }
+        loader: {
+            provide: TranslateLoader,
+            useFactory: HttpLoaderFactory,
+            deps: [HttpClient]
+        }
     })
     //SocketIoModule.forRoot(configSocket)
-  ],
+    ,
+    NgHeaderTemplateDirective
+],
   ///  InputTextareaModule,
   ///  AutoCompleteModule
   ///  //SocketIoModule.forRoot(configSocket)
   ///],
   exports:[
-    FormsModule,
+    FormsModule
   ],
   providers: [
     appRoutingProviders,

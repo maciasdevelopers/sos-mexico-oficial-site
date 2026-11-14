@@ -36,7 +36,7 @@ import { ComunicacionInternaService } from '../../../../servicios/comunicacion-i
     '../../../../styles/listas_ps.css',
     '../../../../styles/landing.css',
     '../../../../styles/colores.css',
-    '../../../../styles/explain.css',
+    '../../../../styles/field_header.css',
     '../../../../styles/switches.css',
     '../finanzas.css',
     './dispersion-nominas.css',

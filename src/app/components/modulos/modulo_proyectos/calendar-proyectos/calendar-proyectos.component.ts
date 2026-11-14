@@ -9,7 +9,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { ServNavSuperiorService } from '../../../../servicios/ssic/serv-nav-superior.service';
 import { Router } from '@angular/router';
 import { HttpCancelService } from '../../../../servicios/ssic/http-cancel.service';
-import { UsuariosService } from '../../../../servicios/serv_user.service';
+import { UsuariosService } from '../../../../servicios/soporte/usuarios/serv_user.service';
 //fullcalendar
 import { CalendarOptions, DateSelectArg, EventClickArg, EventApi } from '@fullcalendar/core';
 import interactionPlugin from '@fullcalendar/interaction';

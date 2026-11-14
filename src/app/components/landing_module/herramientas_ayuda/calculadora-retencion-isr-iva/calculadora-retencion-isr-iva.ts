@@ -14,7 +14,7 @@ import numeral from 'numeral';
     '../../../../styles/cards.css',
     '../../../../styles/input_group.css',
     '../../../../styles/switches.css',
-    '../../../../styles/explain.css',
+    '../../../../styles/field_header.css',
     '../../../../styles/listas_ps.css',
     '../../../../styles/page_landing_index.css',
     './calculadora-retencion-isr-iva.css'

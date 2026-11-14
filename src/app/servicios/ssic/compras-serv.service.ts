@@ -363,78 +363,6 @@ export class ComprasServService {
     ); // enviar las peticiones ajax
   }
 
-  registraCompraPorReembolso(
-    token_reem: any,
-    token_solicitud_reem: any,
-    dataCFDI_name_documento: any,
-    fecha_contabilizacion: any,
-    fecha_vencimiento: any,
-    compra_total: any,
-    tokenProveedor: any,
-
-    dataCFDI_comprobante_fecha: any,
-    dataCFDI_comprobante_TipoCambio: any,
-    dataCFDI_comprobante_Moneda: any,
-    dataCFDI_comprobante_MoneDecimales: any,
-    dataCFDI_comprobante_formaPago: any,
-    dataCFDI_comprobante_MetodoPago: any,
-    dataCFDI_receptor_UsoCFDI: any,
-
-    cfdi_conceptos: any,
-    cfdi_impuestos_retenidos: any,
-    cfdi_impuestos_trasladados: any,
-    compra_contado_credito: any,
-    receptFactura: any,
-    uuid_anticipo: any,
-    classRecibeArtPago: any,
-    tipoLugarRecepcion: any,
-    tknLugarRecepcion: any,
-    imagenEvidenciaVerificacion: File,
-    compra_observaciones: any,
-    compra_anexos: any): Observable<any> {
-    const formdataCompra = new FormData();
-    console.log(cfdi_conceptos);
-    imagenEvidenciaVerificacion ? formdataCompra.append('imagenEvidenciaVerificacion', imagenEvidenciaVerificacion, imagenEvidenciaVerificacion.name) : formdataCompra.append('imagenEvidenciaVerificacion', '');
-    for (var i = 0; i < compra_anexos.length; i++) {
-      formdataCompra.append("compra_anexos[]", compra_anexos[i]);
-    }
-
-    let json = JSON.stringify({
-      "token_reem": token_reem,
-      "token_solicitud_reem": token_solicitud_reem,
-      "dataCFDI_name_documento": dataCFDI_name_documento,
-      "fecha_contabilizacion": fecha_contabilizacion,
-      "fecha_vencimiento": fecha_vencimiento,
-      "total": compra_total,
-      "token_proveedor": tokenProveedor,
-      "dataCFDI_comprobante_fecha": dataCFDI_comprobante_fecha,
-      "cfdi_TipoCambio": dataCFDI_comprobante_TipoCambio,
-      "cfdi_Moneda": dataCFDI_comprobante_Moneda,
-      "cfdi_MoneDecimales": dataCFDI_comprobante_MoneDecimales,
-      "dataCFDI_comprobante_formaPago": dataCFDI_comprobante_formaPago,
-      "dataCFDI_comprobante_MetodoPago": dataCFDI_comprobante_MetodoPago,
-      "dataCFDI_receptor_UsoCFDI": dataCFDI_receptor_UsoCFDI,
-      "cfdi_conceptos": cfdi_conceptos,
-      "cfdi_impuestos_retenidos": cfdi_impuestos_retenidos,
-      "cfdi_impuestos_trasladados": cfdi_impuestos_trasladados,
-      "compra_contado_credito": compra_contado_credito,
-      "receptFactura": receptFactura,
-      "uuid_anticipo": uuid_anticipo,
-      "classRecibeArtPago": classRecibeArtPago,
-      "tipoLugarEntrega": tipoLugarRecepcion,
-      "tknLugarRecepcion": tknLugarRecepcion,
-      "compra_observaciones": compra_observaciones
-    });
-
-    console.log(json)
-    formdataCompra.append('json', json);
-    console.log(uuid_anticipo);
-
-    return this._httpClient.post(this.url + 'egresos_compras_registracompraByReembolso', formdataCompra).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
   //seguimiento
   //compras no autorizadas
   listaComprasNoAturizadas(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
@@ -574,6 +502,12 @@ export class ComprasServService {
     ); // enviar las peticiones ajax
   }
 
+  seguimientoOrdenPagoCompra(token_compra: any, buy_ord_pago_token: any): Observable<any> {
+    let data = {"token_compras": token_compra,"buy_ord_pago_token": buy_ord_pago_token};
+    return this._httpClient.post(this.url + 'egresos_compras_seguimiento_orden_pago', data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
+  }
+
   cancelaCompra(token_compra: any): Observable<any> {
     let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
     let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compra": token_compra });
@@ -647,7 +581,7 @@ export class ComprasServService {
   detailNoProrratea(token_compra: any): Observable<any> {
     let data = { "token_compra": token_compra };
     return this._httpClient.post(this.url + 'egresos_compras_detailegresosnoprorratefalse', data)
-      .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   listaProrrateos(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
@@ -677,13 +611,13 @@ export class ComprasServService {
   historialegresosprorrateos(token_prorrateo: any, token_detalle_prorrt: any): Observable<any> {
     let data = { "token_prorrateo": token_prorrateo, "token_detalle_prorrt": token_detalle_prorrt };
     return this._httpClient.post(this.url + 'egresos_compras_historialegresosprorrateos', data)
-      .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   deletehistorialegresosprorrateos(token_prorrateo: any, token_detalle_prorrt: any, token_rel_prort: any, token_detcompra: any): Observable<any> {
     let data = { "token_prorrateo": token_prorrateo, "token_detalle_prorrt": token_detalle_prorrt, "token_rel_prort": token_rel_prort, "token_detcompra": token_detcompra };
     return this._httpClient.post(this.url + 'egresos_compras_deletehistoricdetalleprorrat', data)
-      .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   guardarprorrateos(fecha_contabilizacion: string, prorrateo_moneda: string, arraySelectedProrrateos: any): Observable<any> {
@@ -761,57 +695,89 @@ export class ComprasServService {
     );
   }
 
+  //CFDI relacionados
+  partidasComprasCFDIRelacionados(CFDIRelacionadosListUUID: any): Observable<any> {
+    let data = {"cfdi_relacionados_uuids": CFDIRelacionadosListUUID};
+    console.log(data);
+    return this._httpClient.post(this.url + 'egresos_compras_partidas_by_uuid_cfdi', data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
+  }
+
   //descuentos
-  comprasRegistrarDescuento(
-    tipo_devolucion: any,
-    compra: any,
-    proveedor: any,
-    articulos: any,
-    establecimiento: any,
-    observaciones: any,
+  comprasRegistrarDescuentoSolicitud(
+    fechaContabilizacion: any,
+    cfdiComprobante: any,
+    descuentoTotal: any,
+    cfdiRelacionados: any,
+    cfdiEmisor: any,
+    cfdiReceptor: any,
+    comprasVinculadas: any,
+    cfdiConceptos: any,
+    cfdiImpuestosRetenidos: any,
+    cfdiImpuestosTrasladados: any,
+    cfdiComplemento: any,
+    documentoCFDIXml: File,
+    documentoCFDIPdf: File,
+    documentoCFDISATPdf: File,
+    descuentoObservaciones: any,
+    descuentoAnexos: any
   ): Observable<any> {
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({
-      "user_token": sessionStorage.getItem('inside_session_code'),
-      "tipo_devolucion": tipo_devolucion,
-      "compra": compra,
-      "proveedor": proveedor,
-      "articulos": articulos,
-      "establecimiento": establecimiento,
-      "observaciones": observaciones
-    });
-    console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'egresos_compras_registrardescuento', parametros, { headers: headers }).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+
+    const formDataDescuento = new FormData();
+    console.log(cfdiConceptos);
+
+    formDataDescuento.append("fechaContabilizacion", fechaContabilizacion);
+    formDataDescuento.append("descuentoTotal", descuentoTotal);
+    formDataDescuento.append("cfdiComprobante", JSON.stringify(cfdiComprobante));
+    formDataDescuento.append("cfdiRelacionados", JSON.stringify(cfdiRelacionados));
+    formDataDescuento.append("cfdiEmisor", JSON.stringify(cfdiEmisor));
+    formDataDescuento.append("cfdiReceptor", JSON.stringify(cfdiReceptor));
+    formDataDescuento.append("comprasVinculadas", JSON.stringify(comprasVinculadas));
+    formDataDescuento.append("cfdiConceptos", JSON.stringify(cfdiConceptos));
+    formDataDescuento.append("cfdiImpuestosRetenidos", JSON.stringify(cfdiImpuestosRetenidos));
+    formDataDescuento.append("cfdiImpuestosTrasladados", JSON.stringify(cfdiImpuestosTrasladados));
+    formDataDescuento.append("cfdiComplemento", JSON.stringify(cfdiComplemento));
+    formDataDescuento.append("descuentoObservaciones", descuentoObservaciones);
+
+    documentoCFDIXml ? formDataDescuento.append('documentoCFDIXml', documentoCFDIXml, documentoCFDIXml.name) : formDataDescuento.append('documentoCFDIXml', '');
+    documentoCFDIPdf ? formDataDescuento.append('documentoCFDIPdf', documentoCFDIPdf, documentoCFDIPdf.name) : formDataDescuento.append('documentoCFDIPdf', '');
+    documentoCFDISATPdf ? formDataDescuento.append('documentoCFDISATPdf', documentoCFDISATPdf, documentoCFDISATPdf.name) : formDataDescuento.append('documentoCFDISATPdf', '');
+    for (var i = 0; i < descuentoAnexos.length; i++) {
+      formDataDescuento.append("descuentoAnexos[]", descuentoAnexos[i]);
+    }
+    return this._httpClient.post(this.url + 'egresos_compras_registrar_solicitud_descuento', formDataDescuento)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
-  listaComprasDescuentos(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
-    let json = JSON.stringify({ "periodo": filtro, "periodo_inicio": periodo_inicio, "periodo_fin": periodo_fin });
-    console.log(json);
-    let data = {
-      "periodo": filtro,
-      "periodo_inicio": periodo_inicio,
-      "periodo_fin": periodo_fin
+  comprasDescuentosSolicitudes(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
+    let data = {"periodo": filtro,"periodo_inicio": periodo_inicio,"periodo_fin": periodo_fin};
+    return this._httpClient.post(this.url + 'egresos_compras_solicitudes_descuento', data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
+  }
+
+  desgloseDescuentoSolicitud(token_solicitud_descuento:string): Observable<any> {
+    let data = {"token_solicitud_descuento":token_solicitud_descuento};
+    return this._httpClient.post(this.url + 'egresos_compras_desglose_solicitud_descuento', data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
+  }
+
+  autorizarComprasDescuentos(
+    soliDescToken: string,
+    soliDescDateCont: string,
+    soliDescAccion: string,
+    soliDescObserv: string,
+    soliDescComprasVinculadas:any
+  ): Observable<any> {
+    let data = { 
+      "soliDescToken": soliDescToken,
+      "soliDescDateCont": soliDescDateCont,
+      "soliDescAccion": soliDescAccion,
+      "soliDescObserv": soliDescObserv,
+      "soliDescComprasVinculadas": soliDescComprasVinculadas
     };
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    //let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'egresos_compras_listacomprasdescuentos', parametros, { headers: headers }).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
-  }
-
-  autorizarComprasDescuentos(token_compras_descuentos: any): Observable<any> {
-    let headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({ "user_token": sessionStorage.getItem('inside_session_code'), "token_compras_descuentos": token_compras_descuentos });
-    console.log(json);
-    let parametros = 'json=' + json;
-    return this._httpClient.post(this.url + 'egresos_compras_autorizarcomprasdescuentos', parametros, { headers: headers }).pipe(
-      catchError(this.handlerError)
-    ); // enviar las peticiones ajax
+    console.log(data);
+    return this._httpClient.post(this.url + 'egresos_compras_aprobacion_solicitud_descuento', data)
+    .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
   cancelarComprasDescuentos(token_compras_descuentos: any): Observable<any> {

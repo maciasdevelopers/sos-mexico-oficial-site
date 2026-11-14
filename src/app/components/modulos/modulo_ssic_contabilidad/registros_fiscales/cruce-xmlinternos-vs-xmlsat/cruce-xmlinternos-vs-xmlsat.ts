@@ -27,7 +27,7 @@ import { Component } from '@angular/core';
     '../../../../../styles/colores.css',
     '../../../../../styles/switches.css',
     '../../../../../styles/navegador.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../contabilidad.css',
     './cruce-xmlinternos-vs-xmlsat.css'
   ],

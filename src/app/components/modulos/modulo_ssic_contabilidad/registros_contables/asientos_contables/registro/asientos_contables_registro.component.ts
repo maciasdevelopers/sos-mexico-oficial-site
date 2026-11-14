@@ -41,7 +41,7 @@ import { TranslateService } from '@ngx-translate/core';
     '../../../../../../styles/colores.css',
     '../../../../../../styles/switches.css',
     '../../../../../../styles/navegador.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../contabilidad.css',
     './asientos_contables_registro.component.css'
   ],

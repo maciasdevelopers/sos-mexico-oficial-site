@@ -54,45 +54,45 @@
         <span class="card-title">Portal para asociados</span>
         <div class="inside">
           <div class="col-12 row" *ngFor="let vnt of detalleVentaRegistrada">
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">Folio de esta venta registrada:</h6>
               <h6 class="content">{{vnt.folio_venta}}</h6>
             </div>
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">{{'kliente' | translate}}</h6>
               <h6 class="content">{{vnt.cliente}}</h6>
             </div>
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">Punto de venta</h6>
               <h6 class="content">{{vnt.punto_venta}}</h6>
             </div>
 
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">Subtotal</h6>
               <h6 class="content">{{vnt.mx_venta_subtotal+" "+vnt.moneda_code+" / "+vnt.cnvr_venta_subtotal+" "+vnt.moneda_conv_code}}</h6>
             </div>
 
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">Descuento total</h6>
               <h6 class="content">{{vnt.mx_venta_descuento+" "+vnt.moneda_code+" / "+vnt.cnvr_venta_descuento+" "+vnt.moneda_conv_code}}</h6>
             </div>
 
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">Impuestos trasladados</h6>
               <h6 class="content">{{vnt.mx_venta_traslados+" "+vnt.moneda_code+" / "+vnt.cnvr_venta_traslados+" "+vnt.moneda_conv_code}}</h6>
             </div>
 
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">Impuestos retenidos</h6>
               <h6 class="content">{{vnt.mx_venta_retenciones+" "+vnt.moneda_code+" / "+vnt.cnvr_venta_retenciones+" "+vnt.moneda_conv_code}}</h6>
             </div>
 
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">Importe total</h6>
               <h6 class="content">{{vnt.mx_venta_importe_total+" "+vnt.moneda_code+" / "+vnt.cnvr_venta_importe_total+" "+vnt.moneda_conv_code}}</h6>
             </div>
 
-            <div class="col-12 explain" style="height: 20px;">
+            <div class="col-12 field_header" style="height: 20px;">
               <h6 class="title">Punto de venta</h6>
               <h6 class="content">{{vnt.mx_venta_importe_string+" "+vnt.moneda_code+" / "+vnt.cnvr_venta_importe_string+" "+vnt.moneda_conv_code}}</h6>
             </div>
@@ -132,8 +132,8 @@
 									<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 seccion_form" style="padding: 0;">
 										<h6 class="header_text">solicitar facturaci&oacute;n</h6>
 										<ul class="col-12 list-group list_opciones">
-											<li id="fisicaBtnRS" class="list-group-item" (click)="soliFactura_tipoRS('rsFisica','fisicaBtnRS');soliFactura_especificaciones();"><i class="fa-solid fa-person"></i>Persona f&iacute;sica</li>
-											<li id="moralBtnRS" class="list-group-item" (click)="soliFactura_tipoRS('rsMoral','moralBtnRS');soliFactura_especificaciones();"><i class="fa-solid fa-people-group"></i>Persona moral</li>
+											<li id="fisicaBtnRS" class="list-group-item" (click)="soliFactura_tipoRS('rsFisica','fisicaBtnRS');soliFactura_especificaciones();"><i class="fa-solid fa-person"></i>&nbsp;Persona f&iacute;sica</li>
+											<li id="moralBtnRS" class="list-group-item" (click)="soliFactura_tipoRS('rsMoral','moralBtnRS');soliFactura_especificaciones();"><i class="fa-solid fa-people-group"></i>&nbsp;Persona moral</li>
 										</ul>
 										<div class="col-12 formulario_verificacion row">
 											<div class="col-12 input-group rfcFacturaSoli">

@@ -6,7 +6,7 @@ import { DisAuthGuardService } from "../../../servicios/disauth-guard.service";
 import { AdminGuardService } from "../../../servicios/admin-guard.service";
 
 import { ConfigGralEmpresasComponent } from "./empresas/empresas_catalogos/empresas_catalogos.component";
-import { ConfigGralUsuariosComponent } from './teci-perfiles-usuarios/teci-perfiles-usuarios.component';
+import { ConfigGralUsuariosComponent } from "./usuarios/catalogo-usuarios/catalogo-usuarios";
   
 //console.log(sessionStorage.length);//sessionStorage.length
 console.log(localStorage.length);

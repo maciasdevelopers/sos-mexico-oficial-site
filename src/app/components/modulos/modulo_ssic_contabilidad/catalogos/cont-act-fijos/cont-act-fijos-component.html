@@ -183,52 +183,52 @@
     </p-tablist>
     <p-tabpanels>
       <p-tabpanel value="0">
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Depreciaciones pendientes</h6>
         </div>
         <div class="col-12 row">
           @for (actf of deprec_pendientes_activo; track $index) {
-            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column" style="margin-right: 0!important;">
               <h6 class="title">Folio de unidad</h6>
               <h6 class="content">{{actf.folio_activof_unidad}}</h6>
             </div>
-            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column" style="margin-right: 0!important;">
               <h6 class="title">Serie</h6>
               <h6 class="content">{{actf.unidad_serie}}</h6>
             </div>
-            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column" style="margin-right: 0!important;">
               <h6 class="title">Otros</h6>
               <h6 class="content">{{actf.unidad_otros}}</h6>
             </div>
-            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column" style="margin-right: 0!important;">
               <h6 class="title">{{'observ' | translate}}</h6>
               <h6 class="content">{{actf.unidad_observaciones}}</h6>
             </div>
-            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column" style="margin-right: 0!important;">
               <h6 class="title">Costo de adquisici&oacute;n</h6>
               <h6 class="content">{{actf.costo_adquisicion}}</h6>
             </div>
-            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column" style="margin-right: 0!important;">
               <h6 class="title">Inicio de depreciaci&oacute;n</h6>
               <h6 class="content">{{actf.fecha_inicio_depreciacion}}</h6>
             </div>
-            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column" style="margin-right: 0!important;">
               <h6 class="title">&Uacute;ltimo corte contable</h6>
               <h6 class="content">{{actf.fecha_ultimo_corte_contable}}</h6>
             </div>
-            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column" style="margin-right: 0!important;">
               <h6 class="title">P&oacute;ximo corte contable</h6>
               <h6 class="content">{{actf.fecha_proximo_corte_contable}}</h6>
             </div>
-            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column" style="margin-right: 0!important;">
               <h6 class="title">&Uacute;ltimo corte fiscal</h6>
               <h6 class="content">{{actf.fecha_ultimo_corte_fiscal}}</h6>
             </div>
-            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column" style="margin-right: 0!important;">
               <h6 class="title">P&oacute;ximo corte fiscal</h6>
               <h6 class="content">{{actf.fecha_proximo_corte_fiscal}}</h6>
             </div>
-            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain explain_column" style="margin-right: 0!important;">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header field_header_column" style="margin-right: 0!important;">
               <h6 class="title">Mejoras entre depreciaci&oacute;n</h6>
               <h6 class="content">{{actf.mejoras_entre_deprec}}</h6>
             </div>
@@ -328,7 +328,7 @@
           }
         </div>
         
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Depreciaciones registradas</h6>
         </div>
         <p-table #fijListTrue [value]="deprec_registradas_activo" showGridlines [resizableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }"

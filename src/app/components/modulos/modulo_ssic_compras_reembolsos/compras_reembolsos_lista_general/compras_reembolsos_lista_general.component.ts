@@ -9,7 +9,7 @@ import { SentinelArkManager } from '../../../../servicios/sentinel-ark-manager';
 import { ComunicacionInternaService } from "../../../../servicios/comunicacion-interna.service.js";
 import { Usuarios } from "../../../../modelos/Usuarios.js";
 import { MessageService } from "primeng/api";
-import { UsuariosService } from "../../../../servicios/serv_user.service";
+import { UsuariosService } from "../../../../servicios/soporte/usuarios/serv_user.service";
 import { SessionContextService } from "../../../../servicios/session-context";
 @Component({
   selector: 'app_compras_egr_reembolsos_lista_general',
@@ -36,7 +36,7 @@ import { SessionContextService } from "../../../../servicios/session-context";
     '../../../../styles/landing.css',
     '../../../../styles/colores.css',
     '../../../../styles/totales.css',
-    '../../../../styles/explain.css',
+    '../../../../styles/field_header.css',
     '../../modulo_ssic_egresos/egresos.css',
     './compras_reembolsos_lista_general.component.css',
   ]
@@ -120,7 +120,7 @@ export class EgresosReembolsosGeneralComponent implements OnInit, OnDestroy {
     console.log(permiso_ver_docs);
     const conf_egresos = this.sessionContext.empresa_data?.conf_egresos;
     conf_egresos.forEach((eegr: any) => {
-      this.eegr_privilegio_ver_docs = permiso_ver_docs && eegr.bool_eegr_perm_ver_docs ? true : false;
+      this.eegr_privilegio_ver_docs = permiso_ver_docs && eegr.bool_perm_ver_docs ? true : false;
     });
   }
 

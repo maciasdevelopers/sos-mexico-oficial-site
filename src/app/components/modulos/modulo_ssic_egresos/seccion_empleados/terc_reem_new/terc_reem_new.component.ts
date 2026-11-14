@@ -41,7 +41,7 @@ declare var zxcvbn: any;
     '../../../../../styles/colores.css',
     '../../../../../styles/switches.css',
     '../../../../../styles/totales.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     //'../../../terceros.component.css',
     '../../egresos.css',
     './terc_reem_new.component.css'
@@ -414,7 +414,7 @@ export class TercReemRegistrarComponent implements OnInit {
     this.extraeImporteTC();
   }
 
-  cargaXmlCompra(e: any, objeto: any): void {
+  cargaXmlReem(e: any, objeto: any): void {
     const doc_xml = objeto.files[0];
     console.log(doc_xml.name);
     const validacion_xml = doc_xml.size <= 2000000 && doc_xml.type == 'text/xml';

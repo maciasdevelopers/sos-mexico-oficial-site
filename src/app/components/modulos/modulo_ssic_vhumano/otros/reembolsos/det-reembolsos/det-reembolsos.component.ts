@@ -1,7 +1,7 @@
 import { Component, OnInit, ElementRef, Renderer2, ViewChild, ViewEncapsulation, Input } from "@angular/core";
 import { Usuarios } from "../../../../../../modelos/Usuarios.js";
 import { SentinelArkManager } from "../../../../../../servicios/sentinel-ark-manager.js";
-import { UsuariosService } from "../../../../../../servicios/serv_user.service";
+import { UsuariosService } from "../../../../../../servicios/soporte/usuarios/serv_user.service";
 import { SSICReembolsosService } from "../../../../../../servicios/ssic/ssic_reembolsos.service";
 import { EmpresasServService } from '../../../../../../servicios/ssic/empresas-serv.service';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';

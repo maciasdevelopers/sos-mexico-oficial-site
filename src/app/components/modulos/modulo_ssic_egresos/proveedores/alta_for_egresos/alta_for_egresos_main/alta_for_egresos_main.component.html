@@ -1,0 +1,27 @@
+<div class="col-12 row">
+  <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-2 col-xxl-2 seccion_buttons" style="padding: 0;">
+    <div class="col-12"><!--col-6 col-sm-6 col-md-6 col-lg-6 col-xl-12 col-xxl-12-->
+      <a class="btn btn_extend btn_fase_uno" [ngClass]="window_proveedor_tipo === 'nacional' ? 'btn_fase_uno_selected' : ''" id="btnBuscaProvDB" (click)="seleccionaTipoProveedorForm('nacional');">
+        <img src="../assets/images/mx_logo.png">
+        Proveedor nacional
+      </a>
+    </div>
+    <div class="col-12">
+      <a class="btn btn_extend btn_fase_uno" [ngClass]="window_proveedor_tipo === 'extranjero' ? 'btn_fase_uno_selected' : ''" id="btnBuscaProvDB" (click)="seleccionaTipoProveedorForm('extranjero');">
+        <i class="fa-solid fa-globe"></i>
+        Proveedor extranjero
+      </a>
+    </div>
+  </div>
+  <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-10 col-xxl-10 seccion_forms">
+    @if (window_proveedor_tipo === 'nacional') {
+      <egresos_catalogos_proveedores_alta_nacional></egresos_catalogos_proveedores_alta_nacional>
+    } @else if (window_proveedor_tipo === 'extranjero') {
+      <egresos_catalogos_proveedores_alta_extranjeros></egresos_catalogos_proveedores_alta_extranjeros>
+    } @else {
+      <p class="prov_no_selected">
+        Seleccione clasificaci&oacute;n del proveedor
+      </p>
+    }
+  </div>
+</div>

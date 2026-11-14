@@ -1,0 +1,2063 @@
+<div class="col-12 field_header">
+  <h6 class="title">Permisos asignados</h6>
+</div>
+
+<p-confirmpopup #cp>
+  <ng-template #headless let-message>
+    <div class="rounded p-4">
+      <i class="fa-solid fa-circle-info"></i>&nbsp;
+      <span>{{ message.message }}</span>
+      <div class="flex items-center gap-2 mt-4">
+        <p-button id="popUpAccept" class="accept" (onClick)="cp.onAccept()" [label]="popUpAccept" size="small" />
+        <p-button id="popUpReject" class="reject" (onClick)="cp.onReject()" [label]="popUpReject" [text]="true" size="small" severity="secondary" />
+      </div>
+    </div>
+  </ng-template>
+</p-confirmpopup>
+
+<div class="listas_ps revanecer">
+  <div class="lista-div lista-divNoFlex row">
+    <h4>{{'' | translate}}</h4>
+    <p-tabs value="0" scrollable>
+      <p-tablist>
+        <p-tab value="0">{{'modules_permisos' | translate}}</p-tab>
+        <p-tab value="1">{{'ssic_menu_ger' | translate}}</p-tab>
+        <p-tab value="2">{{'ssic_menu_ing' | translate}}</p-tab>
+        <p-tab value="3">{{'ssic_menu_egr' | translate}}</p-tab>
+        <p-tab value="4">{{'ssic_menu_inven' | translate}}</p-tab>
+        <p-tab value="5">{{'ssic_menu_prod' | translate}} </p-tab>
+        <p-tab value="6">{{'ssic_menu_fnzs' | translate}}</p-tab>
+        <p-tab value="7">{{'ssic_menu_vhn' | translate}}</p-tab>
+        <p-tab value="8">{{'ssic_menu_con' | translate}}</p-tab>
+        <p-tab value="9">{{'ssic_menu_tec' | translate}}</p-tab>
+      </p-tablist>
+      <p-tabpanels>
+        <p-tabpanel value="0">
+          <div class="col-12" style="overflow: scroll;max-height: 500px;">
+            @for (module of perm_modulos; track $index) {
+              <div class="col-12 row">
+                <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                  <h6 class="title">SSIC</h6>
+                </div>
+                <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                  @if (module.acceso_ssic) {
+                    <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                  } @else {
+                    <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                    <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ssic','acceso',$event);">
+                      <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                    </a>
+                  }
+                </div>
+              </div>
+              <p-divider />
+              
+              <div class="card card_main" style="box-shadow: 0 4px 12px rgba(0,0,0,0.05)!important;padding: 10px;border-left: 10px solid #1a2a3a !important;">
+                <div class="card-content">
+                  <span class="card-title news-category">Descarga masiva de xml</span>
+                  <div class="inside">
+                    @for (xml of module.permisos_descarga_xml; track $index) {
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (xml.bool_acceso) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('descarga_xml','acceso',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (xml.bool_perm_crear) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('descarga_xml','crear',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Modificaci&oacute;n de registros</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (xml.bool_perm_editar) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('descarga_xml','editar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (xml.bool_perm_consulta) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('descarga_xml','consulta',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (xml.bool_perm_cancelar) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('descarga_xml','cancelar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Borrado definitivo del sistema</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (xml.bool_perm_elimina) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('descarga_xml','eliminar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (xml.bool_perm_ver_docs) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('descarga_xml','ver_docs',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            
+              <div class="card card_main" style="box-shadow: 0 4px 12px rgba(0,0,0,0.05)!important;padding: 10px;border-left: 10px solid #1a2a3a !important;">
+                <div class="card-content">
+                  <span class="card-title news-category">Log&iacute;stica</span>
+                  <div class="inside">
+                    @for (logis of module.permisos_logistica; track $index) {
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (logis.bool_acceso) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('logistica','acceso',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (logis.bool_perm_crear) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('logistica','crear',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Modificaci&oacute;n de registros</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (logis.bool_perm_editar) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('logistica','editar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (logis.bool_perm_consulta) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('logistica','consulta',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (logis.bool_perm_cancelar) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('logistica','cancelar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Borrado definitivo del sistema</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (logis.bool_perm_elimina) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('logistica','eliminar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (logis.bool_perm_ver_docs) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('logistica','ver_docs',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            
+              <div class="card card_main" style="box-shadow: 0 4px 12px rgba(0,0,0,0.05)!important;padding: 10px;border-left: 10px solid #1a2a3a !important;">
+                <div class="card-content">
+                  <span class="card-title news-category">Cotizaciones</span>
+                  <div class="inside">
+                    @for (cotiza of module.permisos_cotizaciones; track $index) {
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (cotiza.bool_acceso) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('cotizaciones','acceso',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (cotiza.bool_perm_crear) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('cotizaciones','crear',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Modificaci&oacute;n de registros</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (cotiza.bool_perm_editar) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('cotizaciones','editar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (cotiza.bool_perm_consulta) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('cotizaciones','consulta',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (cotiza.bool_perm_cancelar) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('cotizaciones','cancelar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Borrado definitivo del sistema</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (cotiza.bool_perm_elimina) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('cotizaciones','eliminar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (cotiza.bool_perm_ver_docs) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('cotizaciones','ver_docs',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            
+              <div class="card card_main" style="box-shadow: 0 4px 12px rgba(0,0,0,0.05)!important;padding: 10px;border-left: 10px solid #1a2a3a !important;">
+                <div class="card-content">
+                  <span class="card-title news-category">Gesti&oacute;n de proyectos</span>
+                  <div class="inside">
+                    @for (proy of module.permisos_gestion_proyectos; track $index) {
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (proy.bool_acceso) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('gestion_proyectos','acceso',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (proy.bool_perm_crear) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('gestion_proyectos','crear',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Modificaci&oacute;n de registros</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (proy.bool_perm_editar) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('gestion_proyectos','editar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (proy.bool_perm_consulta) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('gestion_proyectos','consulta',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (proy.bool_perm_cancelar) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('gestion_proyectos','cancelar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Borrado definitivo del sistema</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (proy.bool_perm_elimina) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('gestion_proyectos','eliminar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (proy.bool_perm_ver_docs) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('gestion_proyectos','ver_docs',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+  
+              <div class="card card_main" style="box-shadow: 0 4px 12px rgba(0,0,0,0.05)!important;padding: 10px;border-left: 10px solid #1a2a3a !important;">
+                <div class="card-content">
+                  <span class="card-title news-category">Asociados</span>
+                  <div class="inside">
+                    @for (asoc of module.terceros_asociados; track $index) {
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (asoc.bool_acceso) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_asoc','acceso',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (asoc.bool_perm_crear) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_asoc','crear',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Modificaci&oacute;n de registros</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (asoc.bool_perm_editar) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_asoc','editar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (asoc.bool_perm_consulta) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_asoc','consulta',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (asoc.bool_perm_cancelar) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_asoc','cancelar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Borrado definitivo del sistema</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (asoc.bool_perm_elimina) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_asoc','eliminar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (asoc.bool_perm_ver_docs) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_asoc','ver_docs',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            
+              <div class="card card_main" style="box-shadow: 0 4px 12px rgba(0,0,0,0.05)!important;padding: 10px;border-left: 10px solid #1a2a3a !important;">
+                <div class="card-content">
+                  <span class="card-title news-category">Clientes</span>
+                  <div class="inside">
+                    @for (klient of module.terceros_clientes; track $index) {
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (klient.bool_acceso) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_cli','acceso',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (klient.bool_perm_crear) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_cli','crear',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Modificaci&oacute;n de registros</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (klient.bool_perm_editar) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_cli','editar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (klient.bool_perm_consulta) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_cli','consulta',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (klient.bool_perm_cancelar) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_cli','cancelar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Borrado definitivo del sistema</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (klient.bool_perm_elimina) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_cli','eliminar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (klient.bool_perm_ver_docs) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_cli','ver_docs',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            
+              <div class="card card_main" style="box-shadow: 0 4px 12px rgba(0,0,0,0.05)!important;padding: 10px;border-left: 10px solid #1a2a3a !important;">
+                <div class="card-content">
+                  <span class="card-title news-category">Proveedores</span>
+                  <div class="inside">
+                    @for (prov of module.terceros_proveedores; track $index) {
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (prov.bool_acceso) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_prv','acceso',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (prov.bool_perm_crear) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_prv','crear',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Modificaci&oacute;n de registros</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (prov.bool_perm_editar) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_prv','editar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (prov.bool_perm_consulta) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_prv','consulta',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (prov.bool_perm_cancelar) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_prv','cancelar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Borrado definitivo del sistema</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (prov.bool_perm_elimina) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_prv','eliminar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (prov.bool_perm_ver_docs) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_prv','ver_docs',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            
+              <div class="card card_main" style="box-shadow: 0 4px 12px rgba(0,0,0,0.05)!important;padding: 10px;border-left: 10px solid #1a2a3a !important;">
+                <div class="card-content">
+                  <span class="card-title news-category">Empleados</span>
+                  <div class="inside">
+                    @for (trab of module.terceros_empleados; track $index) {
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (trab.bool_acceso) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_emp','acceso',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (trab.bool_perm_crear) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_emp','crear',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Modificaci&oacute;n de registros</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (trab.bool_perm_editar) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_emp','editar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (trab.bool_perm_consulta) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_emp','consulta',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (trab.bool_perm_cancelar) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_emp','cancelar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Borrado definitivo del sistema</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (trab.bool_perm_elimina) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_emp','eliminar',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                      <p-divider />
+                      <div class="col-12 row">
+                        <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                          <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+                        </div>
+                        <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                          @if (trab.bool_perm_ver_docs) {
+                            <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                          } @else {
+                            <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                            <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ter_emp','ver_docs',$event);">
+                              <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                            </a>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </p-tabpanel>
+        <p-tabpanel value="1">
+          @for (gere of perm_gerencia; track $index) {
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (gere.bool_acceso) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('gerencia_ssic','acceso',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (gere.bool_perm_crear) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('gerencia_ssic','crear',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Modificaci&oacute;n de registros</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (gere.bool_perm_editar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('gerencia_ssic','editar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (gere.bool_perm_consulta) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('gerencia_ssic','consulta',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (gere.bool_perm_cancelar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('gerencia_ssic','cancelar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Borrado definitivo del sistema</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (gere.bool_perm_elimina) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('gerencia_ssic','eliminar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (gere.bool_perm_ver_docs) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('gerencia_ssic','ver_docs',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+          }
+        </p-tabpanel>
+        <p-tabpanel value="2">
+          @for (ingr of perm_ingresos; track $index) {
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (ingr.bool_acceso) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ingresos_ssic','acceso',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (ingr.bool_perm_crear) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ingresos_ssic','crear',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Modificaci&oacute;n de registros</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (ingr.bool_perm_editar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ingresos_ssic','editar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (ingr.bool_perm_consulta) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ingresos_ssic','consulta',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (ingr.bool_perm_cancelar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ingresos_ssic','cancelar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Borrado definitivo del sistema</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (ingr.bool_perm_elimina) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ingresos_ssic','eliminar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (ingr.bool_perm_ver_docs) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('ingresos_ssic','ver_docs',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+          }
+        </p-tabpanel>
+        <p-tabpanel value="3">
+          @for (egre of perm_egresos; track $index) {
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (egre.bool_acceso) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('egresos_ssic','acceso',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (egre.bool_perm_crear) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('egresos_ssic','crear',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Modificaci&oacute;n de registros</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (egre.bool_perm_editar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('egresos_ssic','editar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (egre.bool_perm_consulta) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('egresos_ssic','consulta',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (egre.bool_perm_cancelar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('egresos_ssic','cancelar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Borrado definitivo del sistema</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (egre.bool_perm_elimina) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('egresos_ssic','eliminar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (egre.bool_perm_ver_docs) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('egresos_ssic','ver_docs',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+          }
+        </p-tabpanel>
+        <p-tabpanel value="4">
+          @for (invent of perm_inventarios; track $index) {
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (invent.bool_acceso) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('intentarios_ssic','acceso',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (invent.bool_perm_crear) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('intentarios_ssic','crear',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Modificaci&oacute;n de registros</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (invent.bool_perm_editar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('intentarios_ssic','editar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (invent.bool_perm_consulta) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('intentarios_ssic','consulta',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (invent.bool_perm_cancelar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('intentarios_ssic','cancelar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Borrado definitivo del sistema</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (invent.bool_perm_elimina) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('intentarios_ssic','eliminar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (invent.bool_perm_ver_docs) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('intentarios_ssic','ver_docs',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+          }
+        </p-tabpanel>
+        <p-tabpanel value="5">
+          @for (prdProc of perm_produ_process; track $index) {
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (prdProc.bool_acceso) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('produc_process_ssic','acceso',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (prdProc.bool_perm_crear) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('produc_process_ssic','crear',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Modificaci&oacute;n de registros</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (prdProc.bool_perm_editar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('produc_process_ssic','editar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (prdProc.bool_perm_consulta) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('produc_process_ssic','consulta',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (prdProc.bool_perm_cancelar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('produc_process_ssic','cancelar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Borrado definitivo del sistema</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (prdProc.bool_perm_elimina) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('produc_process_ssic','eliminar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (prdProc.bool_perm_ver_docs) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('produc_process_ssic','ver_docs',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+          }
+        </p-tabpanel>
+        <p-tabpanel value="6">
+          @for (fnzs of perm_finanzas; track $index) {
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (fnzs.bool_acceso) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('finanzas_ssic','acceso',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (fnzs.bool_perm_crear) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('finanzas_ssic','crear',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Modificaci&oacute;n de registros</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (fnzs.bool_perm_editar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('finanzas_ssic','editar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (fnzs.bool_perm_consulta) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('finanzas_ssic','consulta',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (fnzs.bool_perm_cancelar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('finanzas_ssic','cancelar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Borrado definitivo del sistema</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (fnzs.bool_perm_elimina) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('finanzas_ssic','eliminar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (fnzs.bool_perm_ver_docs) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('finanzas_ssic','ver_docs',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+          }
+        </p-tabpanel>
+        <p-tabpanel value="7">
+          @for (vhum of perm_valor_humano; track $index) {
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (vhum.bool_acceso) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('valor_humano_ssic','acceso',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (vhum.bool_perm_crear) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('valor_humano_ssic','crear',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Modificaci&oacute;n de registros</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (vhum.bool_perm_editar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('valor_humano_ssic','editar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (vhum.bool_perm_consulta) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('valor_humano_ssic','consulta',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (vhum.bool_perm_cancelar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('valor_humano_ssic','cancelar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Borrado definitivo del sistema</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (vhum.bool_perm_elimina) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('valor_humano_ssic','eliminar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (vhum.bool_perm_ver_docs) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('valor_humano_ssic','ver_docs',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+          }
+        </p-tabpanel>
+        <p-tabpanel value="8">
+          @for (cont of perm_contabilidad; track $index) {
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (cont.bool_acceso) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('contabilidad_ssic','acceso',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (cont.bool_perm_crear) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('contabilidad_ssic','crear',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Modificaci&oacute;n de registros</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (cont.bool_perm_editar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('contabilidad_ssic','editar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (cont.bool_perm_consulta) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('contabilidad_ssic','consulta',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (cont.bool_perm_cancelar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('contabilidad_ssic','cancelar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Borrado definitivo del sistema</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (cont.bool_perm_elimina) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('contabilidad_ssic','eliminar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (cont.bool_perm_ver_docs) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('contabilidad_ssic','ver_docs',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+          }
+        </p-tabpanel>
+        <p-tabpanel value="9">
+          @for (teci of perm_tec_info; track $index) {
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Acceso al m&oacute;dulo (acceso general)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (teci.bool_acceso) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('tec_info_ssic','acceso',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Captura y alta de informaci&oacute;n</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (teci.bool_perm_crear) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('tec_info_ssic','crear',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Modificaci&oacute;n de registros</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (teci.bool_perm_editar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('tec_info_ssic','editar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Lectura y revisi&oacute;n de datos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (teci.bool_perm_consulta) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('tec_info_ssic','consulta',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Invalidar folios o procesos (cancelaci&oacute;n)</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (teci.bool_perm_cancelar) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('tec_info_ssic','cancelar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Borrado definitivo del sistema</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (teci.bool_perm_elimina) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('tec_info_ssic','eliminar',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+            <p-divider />
+            <div class="col-12 row">
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 field_header" style="margin: 0!important;">
+                <h6 class="title">Gesti&oacute;n de documentos adjuntos</h6>
+              </div>
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 form-check form-switch form-check-reverse switch_primario">
+                @if (teci.bool_perm_ver_docs) {
+                  <p class="permission_letrero permission_allowed">{{'perm_allowed' | translate}}</p>
+                } @else {
+                  <p class="permission_letrero permission_denied">{{'perm_denied' | translate}}</p>
+                  <a class="btn solicita_permiso btn_extend text-bg-success rounded-3" (click)="userSolicitaPermModules('tec_info_ssic','ver_docs',$event);">
+                    <i class="fa-solid fa-lock-open"></i>&nbsp;Solicitar permiso
+                  </a>
+                }
+              </div>
+            </div>
+          }
+        </p-tabpanel>
+      </p-tabpanels>
+    </p-tabs>
+  </div>
+</div>

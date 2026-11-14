@@ -68,11 +68,8 @@ export class ServNavSuperiorService {
   }
 
   getAccesosByMenu(): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    //console.log(json);
-    let parametros = 'json='+json;
-    return this._httpClient.post<any>(this.url+'permisos_acceso_menu',parametros, {headers: headers}).pipe(catchError(this.errorHandler));
+    return this._httpClient.post<any>(this.url+'permisos_acceso_menu',null)
+    .pipe(catchError(this.errorHandler));
   }
 
   getConfigUser(): Observable<any>{
@@ -91,23 +88,6 @@ export class ServNavSuperiorService {
     console.log(json);
   }
 //ingresos
-//egresos
-  acceso_egresos_reembolsos(): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    let parametros = 'json='+json;
-    console.log(json);
-    return this._httpClient.post<any>(this.url+'permisos_egresos_acceso_reem',parametros, {headers: headers}).pipe(catchError(this.errorHandler));
-  }
-
-  acceso_egresos_justificaciones(): Observable<any>{ //no existe
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    let parametros = 'json='+json;
-    console.log(json);
-    return this._httpClient.post<any>(this.url+'permisos_egresos_acceso_just',parametros, {headers: headers}).pipe(catchError(this.errorHandler));
-  }
-
 //finanzas
 acceso_finanzas_acceso_ordenesdepago(): Observable<any>{
   //let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras

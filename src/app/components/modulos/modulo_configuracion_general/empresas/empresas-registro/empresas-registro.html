@@ -10,8 +10,8 @@
             <div class="col-12">
               <h6 class="header_text">empresa nacional</h6>
               <ul class="list-group list_opciones">
-                <li id="nacFisBtn" class="list-group-item" (click)="selectTipoNacionalidadEmp('nacional','empresaFisica','nacFisBtn');especificacionesInputRfcEmp();"><i class="fa-solid fa-person"></i>Persona f&iacute;sica</li>
-                <li id="nacMorBtn" class="list-group-item" (click)="selectTipoNacionalidadEmp('nacional','empresaMoral','nacMorBtn');especificacionesInputRfcEmp();"><i class="fa-solid fa-people-group"></i>Persona moral</li>
+                <li id="nacFisBtn" class="list-group-item" (click)="selectTipoNacionalidadEmp('nacional','empresaFisica','nacFisBtn');especificacionesInputRfcEmp();"><i class="fa-solid fa-person"></i>&nbsp;Persona f&iacute;sica</li>
+                <li id="nacMorBtn" class="list-group-item" (click)="selectTipoNacionalidadEmp('nacional','empresaMoral','nacMorBtn');especificacionesInputRfcEmp();"><i class="fa-solid fa-people-group"></i>&nbsp;Persona moral</li>
               </ul>
             </div>
             <div class="col-12 formulario_verificacion">
@@ -44,7 +44,7 @@
                     [attr.disabled]="v_clasificacion_emp == '' || v_clasificacion_emp == 'extranjero' || v_subclasificacion_emp == '' || emp_rfc == '' || emp_name_razon_social == '' ? true : null"
                     [attr.aria-disabled]="v_clasificacion_emp == '' || v_clasificacion_emp == 'extranjero' || v_subclasificacion_emp == '' || emp_rfc == '' || emp_name_razon_social == '' ? true : null"
                     (click)="v_clasificacion_emp != '' && v_clasificacion_emp == 'nacional' && v_subclasificacion_emp != '' && emp_rfc != '' && emp_name_razon_social != '' ? functionBuscaEmpNacDB() : null;">
-                    Verificar RFC
+                    Comprobar registro
                   </a>
                 </div>
               </div>
@@ -61,8 +61,8 @@
             <div class="col-12">
               <h6 class="header_text">empresa extranjera</h6>
               <ul class="list-group list_opciones">
-                <li id="extFisBtn" class="list-group-item" (click)="selectTipoNacionalidadEmp('extranjero','empresaFisica','extFisBtn');especificacionesInputRfcEmp();"><i class="fa-solid fa-person"></i>Persona f&iacute;sica</li>
-                <li id="extMorBtn" class="list-group-item" (click)="selectTipoNacionalidadEmp('extranjero','empresaMoral','extMorBtn');especificacionesInputRfcEmp();"><i class="fa-solid fa-people-group"></i>Persona moral</li>
+                <li id="extFisBtn" class="list-group-item" (click)="selectTipoNacionalidadEmp('extranjero','empresaFisica','extFisBtn');especificacionesInputRfcEmp();"><i class="fa-solid fa-person"></i>&nbsp;Persona f&iacute;sica</li>
+                <li id="extMorBtn" class="list-group-item" (click)="selectTipoNacionalidadEmp('extranjero','empresaMoral','extMorBtn');especificacionesInputRfcEmp();"><i class="fa-solid fa-people-group"></i>&nbsp;Persona moral</li>
               </ul>
             </div>
             <div class="col-12 formulario_verificacion">
@@ -100,7 +100,7 @@
                     [attr.disabled]="v_clasificacion_emp == '' || v_clasificacion_emp == 'nacional' || v_subclasificacion_emp == '' || emp_rfc == '' || emp_name_razon_social == '' ? true : null"
                     [attr.aria-disabled]="v_clasificacion_emp == '' || v_clasificacion_emp == 'nacional' || v_subclasificacion_emp == '' || emp_rfc == '' || emp_name_razon_social == '' ? true : null"
                     (click)="v_clasificacion_emp != '' && v_clasificacion_emp == 'extranjero' && v_subclasificacion_emp != '' && emp_rfc != '' && emp_name_razon_social != '' ? funtcBuscaEmpExtDB() : null;">
-                    Verificar RFC
+                    Comprobar registro
                   </a>
                 </div>
               </div>
@@ -114,19 +114,19 @@
       <form method="post" #frmAddEmp="ngForm" class="frmAddEmp" id="frmAddEmp" name="frmAddEmp" enctype="multipart/form-data" (ngSubmit)="validatePersonales && solicitaRegistroEmpresa(frmAddEmp);">
         <div class="data-reg row">
           <div class="col-12 row" style="padding: 0;">
-            <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+            <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
               <h6 class="title">Clasificaci&oacute;n de la empresa</h6>
               <h6 class="content">{{v_subclasificacion_emp == 'empresaFisica' ? 'Persona física' : 'Persona moral'}}</h6>
             </div>
-            <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+            <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
               <h6 class="title">Rfc</h6>
               <h6 class="content">{{emp_rfc != '' ? emp_rfc : '---'}}</h6>
             </div>
-            <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 explain">
+            <div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 field_header">
               <h6 class="title">idTax</h6>
               <h6 class="content">{{emp_id_tax != '' ? emp_id_tax : '---'}}</h6>
             </div>
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
               <h6 class="title">Nombre completo / raz&oacute;n social de la empresa</h6>
               <h6 class="content" (click)="decideEditarDataEmpresa();">{{emp_name_razon_social+" "}}
                 <i class="fa-solid" [ngClass]="!decisionEditNombre ? 'fa-pen-to-square fa-beat' : 'fa-solid fa-caret-up'"></i>
@@ -186,7 +186,7 @@
           </div>
           <p-divider/>
           <div class="col-12 row" style="padding:0!important;">
-            <div class="col-12 explain"><h6 class="title">DATOS GENERALES</h6></div>
+            <div class="col-12 field_header"><h6 class="title">DATOS GENERALES</h6></div>
             <div class="input-group col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4">
               <label for="txtnomCom_regPF" class="activeInput" id="lblNomComercial">Nombre comercial</label>
               <input class="validate" name="txtNomComercialPF" type="text" (keyup)="keyupComercialName($event.target);" id="txtnomCom_regPF">

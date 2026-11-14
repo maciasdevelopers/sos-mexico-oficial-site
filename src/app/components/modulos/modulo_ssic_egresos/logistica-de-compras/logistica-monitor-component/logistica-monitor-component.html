@@ -1,19 +1,19 @@
-<div class="col-12 explain">
+<div class="col-12 field_header">
   <h6 class="title">TR:</h6>
   <h6 class="content">TRANSPORTE</h6>
 </div>
 
-<div class="col-12 explain">
+<div class="col-12 field_header">
   <h6 class="title"><p-avatar shape="circle" class="indicador_unidad_entrante text-white! text-xs! font-semibold!"/></h6>
   <h6 class="content">Unidades Entrantes / Arribos</h6>
 </div>
 
-<div class="col-12 explain">
+<div class="col-12 field_header">
   <h6 class="title"><p-avatar shape="circle" class="indicador_punto_transbordo text-white! text-xs! font-semibold!"/></h6>
   <h6 class="content">PUNTO DE TRANSBORDO (PT)</h6>
 </div>
 
-<div class="col-12 explain">
+<div class="col-12 field_header">
   <h6 class="title"><p-avatar shape="circle" class="indicador_punto_saliente text-white! text-xs! font-semibold!"/></h6>
   <h6 class="content">Salientes (Siguiente Tramo)</h6>
 </div>
@@ -135,71 +135,71 @@
 
 <p-drawer [(visible)]="verLateralUnidad" header="Unidad de transporte" styleClass="w-full! md:w-80!">
   @if (unidadSeleccionada) {
-    <div class="col-12 explain explain_column" style="margin: 0!important;">
+    <div class="col-12 field_header field_header_column" style="margin: 0!important;">
       <h6 class="title"><i class="fa-solid fa-truck-moving"></i>&nbsp;{{unidadSeleccionada.folio_seguimiento_unidad}}</h6>
     </div>
-    <div class="col-12 explain explain_column" style="margin: 0!important;">
+    <div class="col-12 field_header field_header_column" style="margin: 0!important;">
       <h6 class="title">{{'med_trans' | translate}}</h6>
       <h6 class="content">{{unidadSeleccionada.tipo_transporte_extend}}</h6>
     </div>
-    <div class="col-12 explain explain_column" style="margin: 0!important;">
+    <div class="col-12 field_header field_header_column" style="margin: 0!important;">
       <h6 class="title">{{'operator_name_line' | translate}}</h6>
       <h6 class="content">{{unidadSeleccionada.operador_nombre}}</h6>
     </div>
   
-    <div class="col-12 explain explain_column" style="margin: 0!important;">
+    <div class="col-12 field_header field_header_column" style="margin: 0!important;">
       <h6 class="title">{{'operator_phone' | translate}}</h6>
       <h6 class="content">{{unidadSeleccionada.operador_telefono}}</h6>
     </div>
   
-    <div class="col-12 explain explain_column" style="margin: 0!important;">
+    <div class="col-12 field_header field_header_column" style="margin: 0!important;">
       <h6 class="title">{{'tentative_arrival_date_dest' | translate}}</h6>
       <h6 class="content">{{unidadSeleccionada.unidad_fecha_tentativa_arribo}}</h6>
     </div>
   
     <p-divider/>
     @if (unidadSeleccionada.tipo_transporte === 'terrestre') {
-      <div class="col-12 explain explain_column" style="margin: 0!important;">
+      <div class="col-12 field_header field_header_column" style="margin: 0!important;">
         <h6 class="title">{{'truck_tractor_plates' | translate}}</h6>
         <h6 class="content">{{unidadSeleccionada.identificador_principal}}</h6>
       </div>
-      <div class="col-12 explain explain_column" style="margin: 0!important;">
+      <div class="col-12 field_header field_header_column" style="margin: 0!important;">
         <h6 class="title">{{'trailer_box_plates' | translate}}</h6>
         <h6 class="content">{{unidadSeleccionada.identificador_secundario}}</h6>
       </div>
-      <div class="col-12 explain explain_column" style="margin: 0!important;">
+      <div class="col-12 field_header field_header_column" style="margin: 0!important;">
         <h6 class="title">{{'sct_sict_permit' | translate}}</h6>
         <h6 class="content">{{unidadSeleccionada.permiso_autorizacion}}</h6>
       </div>
     }
   
     @if (unidadSeleccionada.tipo_transporte === 'maritimo') {
-      <div class="col-12 explain explain_column" style="margin: 0!important;">
+      <div class="col-12 field_header field_header_column" style="margin: 0!important;">
         <h6 class="title">{{'container_no' | translate}}</h6>
         <h6 class="content">{{unidadSeleccionada.identificador_principal}}</h6>
       </div>
-      <div class="col-12 explain explain_column" style="margin: 0!important;">
+      <div class="col-12 field_header field_header_column" style="margin: 0!important;">
         <h6 class="title">{{'booking_number_res' | translate}}</h6>
         <h6 class="content">{{unidadSeleccionada.identificador_secundario}}</h6>
       </div>
     }
   
     @if (unidadSeleccionada.tipo_transporte === 'aereo') {
-      <div class="col-12 explain explain_column" style="margin: 0!important;">
+      <div class="col-12 field_header field_header_column" style="margin: 0!important;">
         <h6 class="title">{{'awb_number' | translate}}</h6>
         <h6 class="content">{{unidadSeleccionada.identificador_principal}}</h6>
       </div>
-      <div class="col-12 explain explain_column" style="margin: 0!important;">
+      <div class="col-12 field_header field_header_column" style="margin: 0!important;">
         <h6 class="title">{{'flight_code' | translate}}</h6>
         <h6 class="content">{{unidadSeleccionada.identificador_secundario}}</h6>
       </div>
     }
   
-    <div class="col-12 explain explain_column" style="margin: 0!important;">
+    <div class="col-12 field_header field_header_column" style="margin: 0!important;">
       <h6 class="title">📍 {{'origin_address_dispatch' | translate}}</h6>
       <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{unidadSeleccionada.direccion_origen}}</h6>
     </div>
-    <div class="col-12 explain explain_column" style="margin: 0!important;">
+    <div class="col-12 field_header field_header_column" style="margin: 0!important;">
       <h6 class="title">📍 {{'destination_address_stop' | translate}}</h6>
       <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{unidadSeleccionada.direccion_destino_especifica}}</h6>
     </div>

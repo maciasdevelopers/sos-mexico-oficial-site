@@ -375,34 +375,34 @@
 <p-dialog header="Declaraci&oacute;n de impuestos sobre la n&oacute;mina" [(visible)]="modal_desglose_declaracion_isn"
   [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (isninfo of desglose_impdeclaraciones_nomina; track isninfo.id; let i = $index) {
-    <div class="col-12 explain">
+    <div class="col-12 field_header">
       <h6 class="title">Folio</h6>
       <h6 class="content">{{isninfo.nomi_imp_folio}}</h6>
     </div>
     @if (isninfo.vinculacion_a_pagos) {
       <div class="col-12 row" style="padding: 0!important;">
-        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3 col-xxl-2 explain">
+        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3 col-xxl-2 field_header">
           <h6 class="title">{{'fecha_cont' | translate}}</h6>
           <h6 class="content">{{isninfo.nomi_imp_fecha_contabilizacion}}</h6>
         </div>
     
-        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3 col-xxl-2 explain">
+        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3 col-xxl-2 field_header">
           <h6 class="title">Fecha de presentaci&oacute;n</h6>
           <h6 class="content">{{isninfo.nomi_imp_fecha_presentacion}}</h6>
         </div>
-        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3 col-xxl-2 explain">
+        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3 col-xxl-2 field_header">
           <h6 class="title">Fecha de vencimiento</h6>
           <h6 class="content">{{isninfo.nomi_imp_fecha_vencimiento}}</h6>
         </div>
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Estado</h6>
           <h6 class="content">{{isninfo.nomi_imp_estado_name}}</h6>
         </div>
-        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3 col-xxl-2 explain">
+        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3 col-xxl-2 field_header">
           <h6 class="title">Ejercicio y periodo</h6>
           <h6 class="content">{{isninfo.nomi_imp_periodo}}</h6>
         </div>
-        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3 col-xxl-2 explain">
+        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3 col-xxl-2 field_header">
           <h6 class="title">Tipo de declaraci&oacute;n</h6>
           <h6 class="content">{{isninfo.nomi_imp_tipo_declaracion}}</h6>
         </div>
@@ -496,12 +496,12 @@
           </li>
         </ul>
     
-        <div class="col-12 explain" style="margin-bottom: 10px!important;">
+        <div class="col-12 field_header" style="margin-bottom: 10px!important;">
           <h6 class="title">{{'observ' | translate}}</h6>
           <h6 class="content">{{isninfo.observaciones}}</h6>
         </div>
         <div class="col-12 row">
-          <div class="explain">
+          <div class="field_header">
             <h6 class="title">Anexos registrados</h6>
           </div>
           <p-table #anexView [value]="isninfo.isnAnexos" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
@@ -554,7 +554,7 @@
               <input id="contribNominaFechaPago" type="date" name="contribNominaFechaPago" [value]="isninfo.nomi_imp_fecha_contabilizacion_edit" (change)="select_fecha_contabilizacion($event.target,isninfo);">
             </div>-->
             
-            <div class="col-12 explain explain_column">
+            <div class="col-12 field_header field_header_column">
               <h6 class="title">{{'fecha_cont' | translate}}</h6>
               <h6 class="content">{{isninfo.nomi_imp_fecha_contabilizacion}}</h6>
             </div>
@@ -741,7 +741,7 @@
             </div>
       
             <div class="col-12 row">
-              <div class="explain">
+              <div class="field_header">
                 <h6 class="title">Anexos registrados</h6>
               </div>
               <p-table #anexList [value]="isninfo.isnAnexos" showGridlines [resizableColumns]="true" [paginator]="true"
@@ -798,7 +798,7 @@
               </p-table>
             </div>
             <div class="col-12 row">
-              <div class="explain">
+              <div class="field_header">
                 <h6 class="title">Anexos para registrar</h6>
               </div>
               <div class="col-12 field_file_drop">

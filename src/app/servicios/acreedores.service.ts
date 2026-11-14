@@ -22,6 +22,13 @@ export class AcreedoresService {
     this.url = global.urlApi;
   }
 
+  acreedorCuentaContablePreliminar(acreeTipo:string,acreeSubtipo:string):Observable<any>{
+    let data = {"acreeTipo":acreeTipo,"acreeSubtipo":acreeSubtipo};
+    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_cuenta_contable_preliminar',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
   acreedoresNombresRelacionados():Observable<any>{
     const link = this.url + 'finanzas_catalogos_acreedores_nombres_relacionados';
     const cacheKlave = link;
@@ -118,19 +125,17 @@ export class AcreedoresService {
   }
 
   actualizaAcreedor(token_cat_acreedores:any,acreedor_data:any):Observable<any>{
-    const nombre = acreedor_data.nombre;
-    const correo_electronico = acreedor_data.correo_electronico;
-
     let data = {
       "token_cat_acreedores":token_cat_acreedores,
       "tipo":acreedor_data.tipoAcree,
       "subtipo":acreedor_data.subtipoAcree,
       "rfc":acreedor_data.rfc,
       "taxID":acreedor_data.taxID,
-      "nombre":nombre,
+      "nombre":acreedor_data.nombre,
       "nombre_comercial":acreedor_data.nombre_comercial,
-      "email_encrypt":correo_electronico ? this.encryptor.santoEncryptCode(correo_electronico) : '',
+      "correo_electronico":acreedor_data.correo_electronico,
       "cuenta_contable":acreedor_data.cuenta_contable,
+      "usuario_vinculado":acreedor_data.usuario_vinculado,
       "habilita_reembolsos":acreedor_data.habilita_reembolsos,
       "regimen_fiscal":acreedor_data.regimen_fiscal,
       "trabajador_vinculado":acreedor_data.trabajador_vinculado,
@@ -169,26 +174,29 @@ export class AcreedoresService {
     );
   }
 
-  registraAcreedor(acreedor_data:any,access_code:any,password_code:any):Observable<any>{
-    const nombre = acreedor_data.nombre;
-    const correo_electronico = acreedor_data.correo_electronico;
+  buscarUsuarioByFolio(user_folio:string):Observable<any>{
+    let data = {"user_folio":user_folio};
+    return this._httpClient.post(this.url+'buscar_usuario_by_folio',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
+  registraAcreedor(acreedor_data:any):Observable<any>{
     let data = {
       "tipo":acreedor_data.tipoAcree,
       "subtipo":acreedor_data.subtipoAcree,
       "rfc":acreedor_data.rfc,
       "taxID":acreedor_data.taxID,
-      "nombre":nombre,
+      "nombre":acreedor_data.nombre,
       "nombre_comercial":acreedor_data.nombre_comercial,
+      "correo_electronico":acreedor_data.correo_electronico,
+      "cuenta_contable":acreedor_data.cuenta_contable,
+      "usuario_vinculado":acreedor_data.usuario_vinculado,
+      "habilita_reembolsos":acreedor_data.habilita_reembolsos,
+      "regimen_fiscal":acreedor_data.regimen_fiscal,
       "trabajador_vinculado":acreedor_data.trabajador_vinculado,
       "proveedor_vinculado":acreedor_data.proveedor_vinculado,
       "deudor_vinculado":acreedor_data.deudor_vinculado,
-      "email":correo_electronico ? this.encryptor.santoEncryptCode(correo_electronico) : '',
-      "email_encrypt":correo_electronico ? this.encryptor.santoEncryptCode(correo_electronico) : '',
-      "access_code":access_code,
-      "password_code":password_code,
-      "habilita_reembolsos":acreedor_data.habilita_reembolsos,
-      "cuenta_contable":acreedor_data.cuenta_contable,
-      "regimen_fiscal":acreedor_data.regimen_fiscal
     };
     return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_registra',data).pipe(
       catchError(this.handlerError)

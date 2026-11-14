@@ -32,8 +32,7 @@ interface Hito {
     '../../../../../styles/paginador.css',
     '../../../../../styles/landing.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/div_explain.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/switches.css',
     '../../../../../styles/navegador.css',
     '../../egresos.css',
@@ -77,35 +76,34 @@ export class LogisticaMonitorComponent implements OnInit, OnDestroy{
             this.caminoRecorrido = res.camino_recorrido;
             
             this.caminoRecorridoTree = res.camino_recorrido.map((nodo: any) => {
-            
-            // 1. Ramas Finales (Unidades Salientes / Derecha)
-            const ramasSalientes = (nodo.unidades_salientes_adelante || []).map((u: any) => ({
-              label: u.folio_seguimiento_timeline,
-              type: 'saliente',
-              data: u
-            }));
+              // 1. Ramas Finales (Unidades Salientes / Derecha)
+              const ramasSalientes = (nodo.unidades_salientes_adelante || []).map((u: any) => ({
+                label: u.folio_seguimiento_timeline,
+                type: 'saliente',
+                data: u
+              }));
 
-            // 2. Ramas Iniciales (Unidades Entrantes / Izquierda)
-            // Para simular que entran al Hub, el Hub será el padre de las unidades en la jerarquía del componente,
-            // pero visualmente fluirá de izquierda a derecha de forma excelente.
-            const ramasEntrantes = (nodo.unidades_entrantes_atras || []).map((u: any) => ({
-              label: u.folio_seguimiento_timeline,
-              type: 'entrante',
-              expanded: true,
-              data: u,
-              // Enganchamos las salidas después de la llegada
-              children: ramasSalientes 
-            }));
+              // 2. Ramas Iniciales (Unidades Entrantes / Izquierda)
+              // Para simular que entran al Hub, el Hub será el padre de las unidades en la jerarquía del componente,
+              // pero visualmente fluirá de izquierda a derecha de forma excelente.
+              const ramasEntrantes = (nodo.unidades_entrantes_atras || []).map((u: any) => ({
+                label: u.folio_seguimiento_timeline,
+                type: 'entrante',
+                expanded: true,
+                data: u,
+                // Enganchamos las salidas después de la llegada
+                children: ramasSalientes 
+              }));
 
-            // 3. Nodo Raíz Central (El Punto de Transbordo / Hub)
-            return {
-              label: nodo.folio_seguimiento_timeline,
-              type: 'entrante',
-              expanded: true,
-              data: nodo,
-              children: ramasEntrantes
-            };
-          });
+              // 3. Nodo Raíz Central (El Punto de Transbordo / Hub)
+              return {
+                label: nodo.folio_seguimiento_timeline,
+                type: 'entrante',
+                expanded: true,
+                data: nodo,
+                children: ramasEntrantes
+              };
+            });
           }
         }
       })

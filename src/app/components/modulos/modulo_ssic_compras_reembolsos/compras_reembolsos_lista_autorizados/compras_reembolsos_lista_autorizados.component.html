@@ -165,7 +165,7 @@
   @for (byid of reembolsoPerfilCompraVinculacion; track $index) {
     <div class="col-12">
       @if (byid.compras_vinculadas.length > 0) {
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">{{byid.compras_vinculadas_total}}</h6>
         </div>
         <p-table #buyVincReem [value]="byid.compras_vinculadas" dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
@@ -208,7 +208,7 @@
           </ng-template>
         </p-table>
         <p-divider />
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Cancelaci&oacute;n de compras a reembolsos</h6>
         </div>
         <div class="col-12 input-group" style="margin-bottom: 10px!important;">

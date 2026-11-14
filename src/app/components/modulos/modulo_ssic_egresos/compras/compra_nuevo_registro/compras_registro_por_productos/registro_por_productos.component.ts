@@ -26,8 +26,6 @@ import { ComunicacionInternaService } from '../../../../../../servicios/comunica
 import { comprasModeloFContabilizacion } from '../../../../../../modelos/compras/compra/comprasModeloFContabilizacion';
 import { loteAngularModelo } from '../../../../../../modelos/loteAngularModelo';
 import { pedimentoAngularModelo } from '../../../../../../modelos/pedimentoAngularModelo';
-import { activoFijoAngularModelo } from '../../../../../../modelos/activoFijoAngularModelo';
-import { activoIntangibleAngularModelo } from '../../../../../../modelos/activoIntangibleAngularModelo';
 import { NgForm } from '@angular/forms';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import { EstablecimientosService } from '../../../../../../servicios/establecimientos';
@@ -49,7 +47,7 @@ import { Subject } from 'rxjs';
     '../../../../../../styles/modals.css',
     '../../../../../../styles/cabecera.css',
     '../../../../../../styles/cards.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/clientes.css',
     '../../../../../../styles/collapsible.css',
     '../../../../../../styles/row.css',
@@ -135,6 +133,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
   dataCFDIBuscarRetenciones: any = [];
   dataCFDIBuscarTraslados: any = [];
   dataCFDI_conceptos: any = [];
+  desglose_poliza: any = [];
   dataCFDIBuscarConcepto: any = [];
   public selectvalidatexmlArticulos: boolean = false;
   public compra_subtotal: string = '0.00';
@@ -2442,6 +2441,7 @@ export class RegistroCompraProductosComponent implements OnInit, OnDestroy {
             default:
               break;
           }
+          this.compra_by_prods = true;
           this.dataCFDI_comprobante_Moneda == "" ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'No hay moneda seleccionada para esta compra' }) : null;
         } else {
           this.provToken == "" ? this.primeAlerts.add({ severity: 'error', summary: 'SOS-México informa: ', detail: 'Debe seleccionar un proveedor para realizar esta compra' }) : null;

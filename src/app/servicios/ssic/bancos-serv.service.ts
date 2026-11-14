@@ -4,6 +4,8 @@ import { Observable,throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { InterfBancos } from '../../interfaces/interf-bancos';
 import { global } from '../global_ssic';
+//import { bancos } from 'catalogmx';
+//import * as catalogmx from 'catalogmx';
 
 @Injectable({
   providedIn: 'root'
@@ -17,6 +19,19 @@ export class BancosServService {
   }
   constructor(private _httpClient: HttpClient) {
     this.url = global.urlApi;
+  }
+
+  getCatalogMXBancos() {
+    //const catalogo = new catalogmx.BankCatalog();
+    //console.log(catalogo);
+    //return (catalogo as any).getAll();
+  }
+
+  // Método para buscar por clave de Banxico/SPEI (ej. '012')
+  getBancoPorClave(clave: string) {
+    //const lista = this.getBancos();
+    //// Buscamos directamente en el arreglo usando JS nativo
+    //return lista.find((banco: any) => banco.clave === clave);
   }
 
   getApiListaBancos():Observable<any>{

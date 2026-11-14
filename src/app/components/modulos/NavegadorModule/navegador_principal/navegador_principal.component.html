@@ -98,10 +98,10 @@
         @for (mdl of listaModulos; track $index) {
           <li class="nav-item dropdown item-menu" ngbDropdown>
             <a class="btn btn_head_menu btn_extend nav-link" [ngClass]="empresa_to_access && mdl.modulo_acceso && !mdl.modulo_mantenimiento ? 'dropdown-toggle' : 'disabled'" 
-              aria-current="page" [attr.disabled]="empresa_to_access && mdl.modulo_acceso && !mdl.modulo_mantenimiento ? false : true" ngbDropdownToggle id="menuUser{{mdl.modulo_nombre}}" 
-              [attr.aria-disabled]="empresa_to_access && mdl.modulo_acceso && !mdl.modulo_mantenimiento ? false : true">{{mdl.modulo_nombre | translate}}</a>
+              aria-current="page" [attr.disabled]="empresa_to_access && mdl.modulo_acceso && !mdl.modulo_mantenimiento ? false : true" ngbDropdownToggle id="menuUser{{mdl.inside_abrev}}" 
+              [attr.aria-disabled]="empresa_to_access && mdl.modulo_acceso && !mdl.modulo_mantenimiento ? false : true">{{mdl.inside_abrev | translate}}</a>
     
-            @if (empresa_to_access && mdl.modulo_nombre == 'ssic' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (empresa_to_access && mdl.inside_abrev == 'ssic' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserssic" style="padding: 0!important;margin: 0!important;width: max-content!important;">
                 @if (menuSSIC) {
                   <p-tree 
@@ -109,28 +109,33 @@
                     [value]="menuSSIC" 
                     styleClass="w-full md:w-[30rem]" 
                     selectionMode="single" 
+                    [filter]="true"
+                    filterPlaceholder="Search"
                     (onNodeSelect)="onNodeSelected($event);" 
                     (onNodeExpand)="onNodeExpand($event,menuSSIC);" 
                     (onNodeCollapse)="onNodeCollapse($event);"
                   >
                     <ng-template let-node pTemplate="url">
-                      <a [href]="node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary">{{ node.label | translate}}</a>
+                      <a [href]="node.disabled ? null : node.data" target="_blank" rel="noopener noreferrer" class="text-surface-700 dark:text-surface-100 hover:text-primary" 
+                        [ngClass]="node.disabled ? 'disabledView' : ''" (click)="node.disabled ? $event.preventDefault() : null">{{ node.label | translate}}</a>
                     </ng-template>
                     <ng-template let-node pTemplate="default">
-                      <b>{{ node.label | translate}}</b>
+                      <b [ngClass]="node.label">{{ node.label | translate}}</b>
                     </ng-template>
                   </p-tree>
                 }
               </div>
             }
     
-            @if (mdl.modulo_nombre == 'ter_asoc' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (mdl.inside_abrev == 'ter_asoc' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserter_asoc" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
                 <p-tree 
                   class="menu_nav" 
                   [value]="menuTercAssoc" 
                   styleClass="w-full md:w-[30rem]" 
                   selectionMode="single" 
+                  [filter]="true"
+                  filterPlaceholder="Search"
                   (onNodeSelect)="onNodeSelected($event);" 
                   (onNodeExpand)="onNodeExpand($event,menuTercAssoc);" 
                   (onNodeCollapse)="onNodeCollapse($event);"
@@ -145,13 +150,13 @@
               </div>
             }
     
-            @if (mdl.modulo_nombre == 'ter_cli' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (mdl.inside_abrev == 'ter_cli' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserter_cli" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
                 <p-tree 
                   class="menu_nav" 
                   [value]="menuTercClientes" 
                   styleClass="w-full md:w-[30rem]" 
-                  selectionMode="single" 
+                  selectionMode="single"
                   (onNodeSelect)="onNodeSelected($event);" 
                   (onNodeExpand)="onNodeExpand($event,menuTercClientes);" 
                   (onNodeCollapse)="onNodeCollapse($event);"
@@ -166,13 +171,15 @@
               </div>
             }
   
-            @if (mdl.modulo_nombre == 'cotizaciones' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (mdl.inside_abrev == 'cotizaciones' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUsercotizaciones" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
                 <p-tree 
                   class="menu_nav" 
                   [value]="menuUserCotizaciones" 
                   styleClass="w-full md:w-[30rem]" 
                   selectionMode="single" 
+                  [filter]="true"
+                  filterPlaceholder="Search"
                   (onNodeSelect)="onNodeSelected($event);" 
                   (onNodeExpand)="onNodeExpand($event,menuUserCotizaciones);" 
                   (onNodeCollapse)="onNodeCollapse($event);"
@@ -187,13 +194,15 @@
               </div>
             }
     
-            @if (mdl.modulo_nombre == 'ter_prv' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (mdl.inside_abrev == 'ter_prv' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserter_prv" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
                 <p-tree 
                   class="menu_nav" 
                   [value]="menuTercProveedores" 
                   styleClass="w-full md:w-[30rem]" 
                   selectionMode="single" 
+                  [filter]="true"
+                  filterPlaceholder="Search"
                   (onNodeSelect)="onNodeSelected($event);" 
                   (onNodeExpand)="onNodeExpand($event,menuTercProveedores);" 
                   (onNodeCollapse)="onNodeCollapse($event);"
@@ -208,13 +217,13 @@
               </div>
             }
     
-            @if (mdl.modulo_nombre == 'logistica' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (mdl.inside_abrev == 'logistica' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserlogistica" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
                 <p-tree 
                   class="menu_nav" 
                   [value]="menuLogistica" 
                   styleClass="w-full md:w-[30rem]" 
-                  selectionMode="single" 
+                  selectionMode="single"
                   (onNodeSelect)="onNodeSelected($event);" 
                   (onNodeExpand)="onNodeExpand($event,menuLogistica);" 
                   (onNodeCollapse)="onNodeCollapse($event);"
@@ -229,13 +238,13 @@
               </div>
             }
     
-            @if (mdl.modulo_nombre == 'ter_emp' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (mdl.inside_abrev == 'ter_emp' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserter_emp" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
                 <p-tree 
                   class="menu_nav" 
                   [value]="menuTercEmpleados" 
                   styleClass="w-full md:w-[30rem]" 
-                  selectionMode="single" 
+                  selectionMode="single"
                   (onNodeSelect)="onNodeSelected($event);" 
                   (onNodeExpand)="onNodeExpand($event,menuTercEmpleados);" 
                   (onNodeCollapse)="onNodeCollapse($event);"
@@ -250,13 +259,15 @@
               </div>
             }
   
-            @if (mdl.modulo_nombre == 'descarga_xml' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (mdl.inside_abrev == 'descarga_xml' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUserdescarga_xml" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
                 <p-tree 
                   class="menu_nav" 
                   [value]="menuDescargaXML" 
                   styleClass="w-full md:w-[30rem]" 
                   selectionMode="single" 
+                  [filter]="true"
+                  filterPlaceholder="Search"
                   (onNodeSelect)="onNodeSelected($event);" 
                   (onNodeExpand)="onNodeExpand($event,menuDescargaXML);" 
                   (onNodeCollapse)="onNodeCollapse($event);"
@@ -271,13 +282,15 @@
               </div>
             }
             
-            @if (mdl.modulo_nombre == 'gestion_proyectos' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
+            @if (mdl.inside_abrev == 'gestion_proyectos' && mdl.modulo_acceso && !mdl.modulo_mantenimiento) {
               <div class="menu-despegable" ngbDropdownMenu="menuUsergestion_proyectos" style="padding: 0!important;margin: 0!important;width: max-content!important;"> 
                 <p-tree 
                   class="menu_nav" 
                   [value]="menuGestionProyectos" 
                   styleClass="w-full md:w-[30rem]" 
                   selectionMode="single" 
+                  [filter]="true"
+                  filterPlaceholder="Search"
                   (onNodeSelect)="onNodeSelected($event);" 
                   (onNodeExpand)="onNodeExpand($event,menuGestionProyectos);" 
                   (onNodeCollapse)="onNodeCollapse($event);"
@@ -430,19 +443,21 @@
           <button class="btn btn_drawer_menu w-full text-left"
             [ngClass]="empresa_to_access && mdl.modulo_acceso && !mdl.modulo_mantenimiento ? '' : 'disabled'"
             (click)="mdl.expanded = !mdl.expanded">
-            {{mdl.modulo_nombre | translate}}
+            {{mdl.inside_abrev | translate}}
             <i class="fa-solid float-right" [ngClass]="mdl.expanded ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
           </button>
 
           @if (mdl.expanded) {
             <div class="drawer-submenu mt-2">
-              @let menuValue = getMenuForModule(mdl.modulo_nombre);
+              @let menuValue = getMenuForModule(mdl.inside_abrev);
 
               @if (menuValue) {
                 <p-tree
                   [value]="menuValue"
                   selectionMode="single"
-                  (onNodeSelect)="onNodeSelected($event); sidebarVisible = false">
+                  (onNodeSelect)="onNodeSelected($event); sidebarVisible = false"
+                  [filter]="true"
+                  filterPlaceholder="Search">
                   <ng-template let-node pTemplate="url">
                     <a [href]="node.data" target="_blank" rel="noopener noreferrer" style="color: white;">{{ node.label | translate}}</a>
                   </ng-template>
@@ -459,26 +474,20 @@
   </div>
 </p-drawer>
 
-<p-dialog header="{{'company_vinc' | translate}}" [(visible)]="modalEmpresasVinculadasAlUsuarioVisible" [modal]="true" [dismissableMask]="true" [style]="{ width: '30vw' }" 
-  [contentStyle]="{ 'background-color': '#37526c', color: '#fff' }" [styleClass]="'modal_empresas_vinculadas'" [closable]="true">
-  <div class="col-12 row">
-    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-7">
-      <!--<img src="./assets/images/modals/modal_welcome.png" class="img-fluid" alt="..." style="height: 70%!important;">-->
-    </div>
-    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-5 select_emp_form">
-      <ul class="list-group">
-        <!-- style="height: 20vh;max-height: 250px;overflow:overlay"-->
-        <li class="list-group-item" *ngFor="let emplist of listEmpresasVinc"style="padding: 5px!important;border: none;border-bottom: 1px solid rgba(0,0,0,.125);">
-          <div class="form-check form-switch form-check-reverse switch_primario" style="padding-right: 0!important;">
-            <label class="form-check-label" for="flexSwitchCheckReverse" style="text-align: right;font-size: smaller;">{{emplist.name_abrev+" - "+emplist.company_name}}</label>
-            <input class="form-check-input" type="checkbox" [checked]="empresa_vinculada_token(emplist.empresa_token) ? true : false" [ngClass]="empresa_vinculada_token(emplist.empresa_token) ? 'disabled' : ''" 
-              [attr.disabled]="empresa_vinculada_token(emplist.empresa_token) ? true : null" [attr.aria-disabled]="empresa_vinculada_token(emplist.empresa_token) ? true : null" 
-              (click)="!empresa_vinculada_token(emplist.empresa_token) && cambiarEmpresa(emplist.empresa_token);">
-          </div>
-        </li>
-      </ul>
-    </div>
-  </div>
+<p-dialog header="{{'company_vinc' | translate}}" class="window_cancelacion" [(visible)]="modalEmpresasVinculadasAlUsuarioVisible" [modal]="true" [style]="{ width: '24rem' }" 
+  [contentStyle]="{ 'background-color': '#37526c', color: '#fff' }" [styleClass]="'modal_empresas_vinculadas'" [closable]="true">  
+
+  <ul class="list-group">
+    <!-- style="height: 20vh;max-height: 250px;overflow:overlay"-->
+    <li class="list-group-item" *ngFor="let emplist of listEmpresasVinc"style="padding: 5px!important;border: none;border-bottom: 1px solid rgba(0,0,0,.125);">
+      <div class="form-check form-switch form-check-reverse switch_primario" style="padding-right: 0!important;">
+        <label class="form-check-label" for="flexSwitchCheckReverse" style="text-align: right;font-size: smaller;">{{emplist.name_abrev+" - "+emplist.company_name}}</label>
+        <input class="form-check-input" type="checkbox" [checked]="empresa_vinculada_token(emplist.empresa_token) ? true : false" [ngClass]="empresa_vinculada_token(emplist.empresa_token) ? 'disabled' : ''" 
+          [attr.disabled]="empresa_vinculada_token(emplist.empresa_token) ? true : null" [attr.aria-disabled]="empresa_vinculada_token(emplist.empresa_token) ? true : null" 
+          (click)="!empresa_vinculada_token(emplist.empresa_token) && cambiarEmpresa(emplist.empresa_token);">
+      </div>
+    </li>
+  </ul>
 </p-dialog>
 
 <p-dialog header="Notificaciones" [(visible)]="modalNotificacionesAlUsuarioVisible" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">

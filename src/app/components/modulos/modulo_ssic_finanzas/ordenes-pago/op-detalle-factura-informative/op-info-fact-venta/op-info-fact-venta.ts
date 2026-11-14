@@ -7,7 +7,7 @@ import Swal from 'sweetalert2';
 import { SessionContextService } from '../../../../../../servicios/session-context';
 import { DomSanitizer } from '@angular/platform-browser';
 import xmlFormat from 'xml-formatter';
-import { UsuariosService } from '../../../../../../servicios/serv_user.service';
+import { UsuariosService } from '../../../../../../servicios/soporte/usuarios/serv_user.service';
 import { NominaService } from '../../../../../../servicios/ssic/nomina-service';
 import { nominaTotalesModelo } from '../../../../../../modelos/nominas/nominaTotalesModelo';
 import numeral from 'numeral';
@@ -38,7 +38,7 @@ import numeral from 'numeral';
     '../../../../../../styles/listas_ps.css',
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/switches.css',
     '../../../finanzas.css',
     './op-info-fact-venta.css',

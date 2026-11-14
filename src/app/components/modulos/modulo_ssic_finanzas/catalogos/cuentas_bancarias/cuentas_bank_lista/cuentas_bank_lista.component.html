@@ -1,0 +1,199 @@
+<bienvenido-component></bienvenido-component>
+<div id="vContent" class="marco" #vContent>
+  <div class="contenido"><app-loader></app-loader>
+    <nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
+    <div class="contenidoPagina">
+      <div class="listas_ps">
+        <div class="lista-div lista-divNoFlex">
+          <h4>CATALOGO DE CUENTAS BANCARIAS</h4>
+          <div class="col-12">
+            <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
+              <a class="btn btn_extend bg-indigo-600" (click)="listaCuentasBancariaTRUE();">
+                <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
+              </a>
+              <a class="btn btn_extend bg-indigo-600" (click)="verVentanaNuevaCuentaBancaria();">
+                <i class="fa-solid fa-plus"></i>&nbsp;Registrar nueva cuenta bancaria
+              </a>
+              <a class="btn btn_extend bg-indigo-600" (click)="verVentanaNuevaCBankDelet();">
+                <i class="fa-solid fa-trash" style="margin-left: 5px;"></i>&nbsp;Cuentas bancarias eliminadas
+              </a>
+              <a class="btn btn_extend bg-green-600 descarga_lista_excel"
+                [ngClass]="arrayCuentBanc.length == 0 ? 'disabled' : ''"
+                [attr.disabled]="arrayCuentBanc.length == 0 ? true : null"
+                [attr.aria-disabled]="arrayCuentBanc.length == 0 ? true : null"
+                (click)="arrayCuentBanc.length > 0 && descarga_excel_bancos();">
+                <i class="fa-solid fa-file-excel" style="margin-left: 5px;"></i>&nbsp;descargar
+              </a>
+            </div>
+          </div>
+          <div class="col-12">
+            <p-table #listCuentBanc id="lisCuentBancos" [value]="arrayCuentBanc" dataKey="id" [paginator]="true"
+              [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
+              [globalFilterFields]="['token_cuenta','folio_cuenta','banco_clave','banco_nombre_comercial','cuenta_bancaria','cuenta_view','cuenta_time','egresos','ingresos','v_humano']">
+              <ng-template #caption>
+                <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                  <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('hoy');">
+                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                  </a>
+                  <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('esta_semana');">
+                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                  </a>
+                  <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('este_mes');">
+                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                  </a>
+                  <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('mes_anterior');">
+                    <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                  </a>
+                  <a id="menuDroAccountBank" class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                    <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                  </a>
+                  <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroAccountBank" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                    <div class="col-12 input-group">
+                      <label for="account_bank_otras_fechas" class="activeInput">Periodo de fechas</label>
+                      <p-datepicker id="account_bank_otras_fechas" name="account_bank_otras_fechas" [(ngModel)]="rangoPeriodoCuentBanc" appendTo="body" dateFormat="dd/mm/yy" 
+                        placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verCuentasBancariaTRUE('otras_fechas');"/>
+                    </div>
+                  </div>
+                  <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('all_partidas');">
+                    <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                  </a>
+                  <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
+                    <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
+                  </a>
+                  <p-iconfield iconPosition="left" class="ml-auto">
+                    <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                    <input pInputText type="text" (input)="listCuentBanc.filterGlobal($event.target.value, 'contains')"
+                      placeholder="{{'bus_car' | translate}}" />
+                  </p-iconfield>
+                </div>
+              </ng-template>
+              <ng-template #header>
+                <tr>
+                  <th class="ultimo"></th>
+                  <th pSortableColumn="folio_cuenta">folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
+                  <th pSortableColumn="banco_nombre_comercial">banco&nbsp;<p-sortIcon field="banco_nombre_comercial" /></th>
+                  <th pSortableColumn="cuenta_bancaria">cuenta&nbsp;<p-sortIcon field="cuenta_bancaria" /></th>
+                  <th pSortableColumn="cuenta_moneda">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="cuenta_moneda" /></th>
+                  <th pSortableColumn="cuenta_contable">Cuenta contable&nbsp;<p-sortIcon field="cuenta_contable" /></th>
+                  <th pSortableColumn="egresos">Egresos y cuentas por pagar&nbsp;<p-sortIcon field="egresos" /></th>
+                  <th pSortableColumn="ingresos">Ingresos y cuentas por cobrar&nbsp;<p-sortIcon field="ingresos" /></th>
+                  <th pSortableColumn="v_humano">Valor humano&nbsp;<p-sortIcon field="v_humano" /></th>
+                  <th pSortableColumn="saldo_cuenta_format">Saldo&nbsp;<p-sortIcon field="saldo_cuenta_format" /></th>
+                  <th class="ultimo"></th>
+                </tr>
+              </ng-template>
+              <ng-template #body let-ctaBank>
+                <tr>
+                  <td class="ultimo">
+                    <a class="btn bg-blue-600" (click)="functViewCuenta(ctaBank);">
+                      <i class="fa-solid fa-info"></i>
+                    </a>
+                  </td>
+                  <td>{{ctaBank.folio_cuenta}}</td>
+                  <td class="name">{{ctaBank.banco_clave+' - '+ctaBank.banco_nombre_comercial}}</td>
+                  <td class="noneView">{{ctaBank.cuenta_bancaria}}</td>
+                  <td>
+                    <a class="btn btn_extend bg-blue-600" (click)="functCuentaNumber(ctaBank.token_cuenta);">
+                      {{ctaBank.cuenta_bancaria}}&nbsp;<i class="fa-solid" [ngClass]="ctaBank.cuenta_view ? 'fa-user-clock' : 'fa-eye'"></i>&nbsp;{{ctaBank.cuenta_view ? " "+ctaBank.cuenta_time : ""}}
+                    </a>
+                  </td>
+                  <td>{{ctaBank.cuenta_moneda}}</td>
+                  <td>{{ctaBank.cuenta_contable}}</td>
+                  <td>{{ctaBank.egresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                  <td>{{ctaBank.ingresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                  <td>{{ctaBank.v_humano ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                  <td class="td_importes">{{ctaBank.saldo_cuenta_format}}</td>
+                  <td class="ultimo">
+                    <a class="btn btn_extend text-bg-danger rounded-3"
+                      (click)="functDeleteCuenta(ctaBank.token_cuenta);">
+                      <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                    </a>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="11" class="text-center py-4">
+                    <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                    <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                      {{'no_rows' | translate}}
+                    </p>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-dialog header="Registro de cuentas bancarias" [(visible)]="viewModalNuevaCBancaria" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  <fnzs_cuentas_bancarias_registro></fnzs_cuentas_bancarias_registro>
+</p-dialog>
+
+<p-dialog header="Informaci&oacute;n de cuentas bancarias registradas" [(visible)]="verModalCuentaRegistrada" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (verModalCuentaRegistrada) {
+    <fnzs_cuentas_bancarias_info [cuenta_bank_id]="tokenCuentaRegistrada"></fnzs_cuentas_bancarias_info>
+  }
+</p-dialog>
+
+<p-dialog header="Cuentas bancarias eliminadas" [(visible)]="viewModalCuentBankDelet" [modal]="true"
+  [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  <p-table #deletedCBank [value]="arrayCuentBankDelet"
+    [globalFilterFields]="['folio_cuenta','nombre_comercial','cuenta','egresos','ingresos','v_humano','token_cuenta']"
+    dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+    <ng-template #caption>
+      <div class="flex">
+        <p-iconfield iconPosition="left" class="ml-auto">
+          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+          <input pInputText type="text" (input)="deletedCBank.filterGlobal($event.target.value, 'contains')"
+            placeholder="{{'bus_car' | translate}}" />
+        </p-iconfield>
+      </div>
+    </ng-template>
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="folio_cuenta">folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
+        <th pSortableColumn="nombre_comercial">banco&nbsp;<p-sortIcon field="nombre_comercial" /></th>
+        <th pSortableColumn="cuenta">cuenta&nbsp;<p-sortIcon field="cuenta" /></th>
+        <th pSortableColumn="egresos">Egresos y cuentas por pagar&nbsp;<p-sortIcon field="egresos" /></th>
+        <th pSortableColumn="ingresos">Ingresos y cuentas por cobrar&nbsp;<p-sortIcon field="ingresos" /></th>
+        <th pSortableColumn="v_humano">Valor humano&nbsp;<p-sortIcon field="v_humano" /></th>
+        <th class="ultimo"></th>
+        <th class="ultimo"></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-ctaBank>
+      <tr>
+        <td>{{ctaBank.folio_cuenta}}</td>
+        <td>{{ctaBank.nombre_comercial}}</td>
+        <td>{{ctaBank.cuenta}}</td>
+        <td>{{ctaBank.egresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+        <td>{{ctaBank.ingresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+        <td>{{ctaBank.v_humano ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+        <td class="ultimo">
+          <a class="btn btn_extend text-bg-success rounded-3" (click)="functRestauraCuenta(ctaBank.token_cuenta);">
+            <i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
+          </a>
+        </td>
+        <td class="ultimo">
+          <a class="btn btn_extend text-bg-danger rounded-3" (click)="functDeletPermCuenta(ctaBank.token_cuenta);">
+            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+          </a>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="8" class="text-center py-4">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+            {{'no_rows' | translate}}
+          </p>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-dialog>

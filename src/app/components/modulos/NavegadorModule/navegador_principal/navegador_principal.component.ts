@@ -108,6 +108,11 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
 
   private destruiyeNavBar$ = new Subject<void>();
 
+  get empresa$() {
+    //console.log(this.sessionContext.empresa$());empresa_to_access_modules
+    return this.sessionContext.empresa$();
+  }
+
   constructor(
     private routerr: Router,
     private translate: TranslateService,
@@ -129,11 +134,20 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.empresa$.pipe(takeUntil(this.destruiyeNavBar$)).subscribe(empresa => {
+      if (empresa) {
+        this.sessionContext.loadModulosList();
+        this.sessionContext.startPollingModulos(30000);
+        this.sessionContext.loadSettingsList();
+      }
+    });
+
     this.sessionContext.lenguaje$.pipe(takeUntil(this.destruiyeNavBar$)).subscribe(lang => {
       if (lang) {
         this.translate.use(lang);
       }
     });
+
     this.sessionContext.modulos$.subscribe(modulos => {
       this.listaModulos = modulos.map((m: any) => ({ ...m, expanded: false }));
     });
@@ -142,7 +156,6 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     });
     this.inicializaMenus();
     this.listenNotificaciones();
-    //this.servMouse.tiempo_inactivo_contador();
     this.listaEmpresasVinculadasUser();
     this.relojAutomatico();
     this.getPermLogin();
@@ -151,7 +164,6 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     contadorReloj.pipe(takeUntil(this.destruiyeNavBar$)).subscribe((n: any) => {
       this.relojAutomatico();
     });
-    //setInterval(() => this.notificaComprasPriodicasDia(), 300000);
   }
 
   listenNotificaciones() {
@@ -173,11 +185,33 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
 
   inicializaMenus() {
     const es_admin_emp = this.sessionContext.empresa_data?.es_administradora;
+
+    // Si sector_gerencia puede ser undefined/null, usa navegación segura y encadenamiento lógico
+    const sector_gerencia = this.sessionContext.empresa_data?.conf_gerencia || [];
+    const sector_ingresos = this.sessionContext.empresa_data?.conf_ingresos || [];
+    const sector_egresos = this.sessionContext.empresa_data?.conf_egresos || [];
+    const sector_inventarios = this.sessionContext.empresa_data?.conf_inventarios || [];
+    const sector_produ_process = this.sessionContext.empresa_data?.conf_produ_process || [];
+    const sector_finanzas = this.sessionContext.empresa_data?.conf_finanzas || [];
+    const sector_valor_humano = this.sessionContext.empresa_data?.conf_valor_humano || [];
+    const sector_contabilidad = this.sessionContext.empresa_data?.conf_contabilidad || [];
+    const sector_tec_info = this.sessionContext.empresa_data?.conf_tec_info || [];
+    
+    // Retorna true si al menos un elemento tiene bool_acceso en true/1
+    const acceso_gerencia: boolean = sector_gerencia.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_ingresos: boolean = sector_ingresos.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_egresos: boolean = sector_egresos.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_inventarios: boolean = sector_inventarios.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_produ_process: boolean = sector_produ_process.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_finanzas: boolean = sector_finanzas.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_valor_humano: boolean = sector_valor_humano.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_contabilidad: boolean = sector_contabilidad.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_tec_info: boolean = sector_tec_info.some((gere: any) => Boolean(gere.bool_acceso));
     console.log(es_admin_emp);
 
     this.menuSSIC = [
       {
-        key: '0', label: 'ssic_menu_ger', data: 'folder_monitoreo',
+        key: '0', label: 'ssic_menu_ger', data: 'folder_monitoreo', disabled:!acceso_gerencia,styleClass: acceso_gerencia ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           {
             key: '0-0', label: 'menu_moni', data: 'folder_monitoreo',
@@ -210,12 +244,12 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
           {
             key: '0-1', label: 'menu_reports', data: 'folder_reportes',
             children: [
-              { key: '0-1-0', label: 'clientes', link: './plataformas/ssic/ingresos/catalogodeclientes' },
+              { key: '0-1-0', label: 'clientes', link: './plataformas/ssic/ingresos/clientes' },
               { key: '0-1-1', label: 'menu_sales_products', link: './plataformas/ssic/ingresos/productos_para_venta' },
               { key: '0-1-2', label: 'menu_sales_services', link: './plataformas/ssic/ingresos/servicios_para_venta' },
               { key: '0-1-3', label: 'menu_sales_taxes', link: './plataformas/ssic/ingresos/impuestos_aplicables_a_ventas' },
-              { key: '0-1-4', label: 'menu_discounts', link: './plataformas/ssic/ingresos/catalogodedescuentos' },
-              { key: '0-1-5', label: 'menu_promotions', link: './plataformas/ssic/ingresos/catalogodepromociones' },
+              { key: '0-1-4', label: 'menu_discounts', link: './plataformas/ssic/ingresos/descuentos' },
+              { key: '0-1-5', label: 'menu_promotions', link: './plataformas/ssic/ingresos/promociones' },
             ]
           },
           {
@@ -269,15 +303,15 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '1', label: 'ssic_menu_ing', data: 'folder_monitoreo',
+        key: '1', label: 'ssic_menu_ing', data: 'folder_monitoreo', disabled:!acceso_ingresos,styleClass: acceso_ingresos ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           { key: '1-0', label: 'menu_sales', link: './plataformas/ssic/ingresos/registro_de_ventas' },
           {
             key: '1-1', label: 'menu_catalogs',
             children: [
-              { key: '1-1-0', label: 'clientes', link: './plataformas/ssic/ingresos/catalogodeclientes' },
-              { key: '1-1-4', label: 'menu_discounts', link: './plataformas/ssic/ingresos/catalogodedescuentos' },
-              { key: '1-1-5', label: 'menu_promotions', link: './plataformas/ssic/ingresos/catalogodepromociones' },
+              { key: '1-1-0', label: 'clientes', link: './plataformas/ssic/ingresos/clientes' },
+              { key: '1-1-4', label: 'menu_discounts', link: './plataformas/ssic/ingresos/descuentos' },
+              { key: '1-1-5', label: 'menu_promotions', link: './plataformas/ssic/ingresos/promociones' },
               { key: '1-1-6', label: 'menu_sales_taxes', link: './plataformas/ssic/contabilidad/catalogo_general_impuestos' },
             ]
           },
@@ -309,7 +343,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '2', label: 'ssic_menu_egr', data: 'folder_monitoreo',
+        key: '2', label: 'ssic_menu_egr', data: 'folder_monitoreo', disabled:!acceso_egresos,styleClass: acceso_egresos ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           { key: '2-0', label: 'menu_purchases', link: './plataformas/ssic/egresos/ordenes_de_compra' },
           { key: '2-1', label: 'menu_purchasing_logistics', link: './plataformas/ssic/egresos/logistica_de_compras' },
@@ -335,10 +369,11 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
               { key: '2-5-6', label: 'menu_tax_accounting_reconc_purchases', link: './plataformas/ssic/egresos/conciliacion_fiscal-contable_relacionada_con_compras' },
             ]
           },
+          {key: '2-6', label: 'Reclasificación de compras', link: './plataformas/ssic/egresos/reclasificacion_compras'},
         ]
       },
       {
-        key: '3', label: 'ssic_menu_inven', data: 'folder_monitoreo',
+        key: '3', label: 'ssic_menu_inven', data: 'folder_monitoreo', disabled:!acceso_inventarios,styleClass: acceso_inventarios ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           {
             key: '3-0', label: 'menu_inv_movement_records',
@@ -391,7 +426,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '4', label: 'ssic_menu_prod', data: 'folder_monitoreo',
+        key: '4', label: 'ssic_menu_prod', data: 'folder_monitoreo', disabled:!acceso_produ_process,styleClass: acceso_produ_process ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           {
             key: '4-0', label: 'menu_planning',
@@ -423,7 +458,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '5', label: 'ssic_menu_fnzs', data: 'folder_monitoreo',
+        key: '5', label: 'ssic_menu_fnzs', data: 'folder_monitoreo', disabled:!acceso_finanzas,styleClass: acceso_finanzas ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           { key: '5-0', label: 'menu_collection_orders', link: './plataformas/ssic/finanzas/ordenes_de_cobro' },
           { key: '5-1', label: 'menu_payment_orders', link: './plataformas/ssic/finanzas/ordenes_de_pago' },
@@ -479,7 +514,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '6', label: 'ssic_menu_vhn', data: 'folder_monitoreo',
+        key: '6', label: 'ssic_menu_vhn', data: 'folder_monitoreo', disabled:!acceso_valor_humano,styleClass: acceso_valor_humano ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           {
             key: '6-0', label: 'menu_human_val_linked_records',
@@ -528,7 +563,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '7', label: 'ssic_menu_con', data: 'folder_monitoreo',
+        key: '7', label: 'ssic_menu_con', data: 'folder_monitoreo', disabled:!acceso_contabilidad,styleClass: acceso_contabilidad ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           {
             key: '7-0', label: 'menu_accounting_records',
@@ -615,12 +650,12 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        key: '8', label: 'ssic_menu_tec', data: 'folder_monitoreo',
+        key: '8', label: 'ssic_menu_tec', data: 'folder_monitoreo', disabled:!acceso_tec_info,styleClass: acceso_tec_info ? 'nodo-destacado text-blue-600 font-bold' : 'nodo-bloqueado opacity-50',
         children: [
           {
             key: '8-0', label: 'menu_support_assistance',
             children: [
-              { key: '8-0-0', label: 'menu_virtual_support', link: './plataformas/ssic/tecnologias_de_la_informacion/soporte_sos' }
+              { key: '8-0-0', label: 'menu_virtual_support', link: './plataformas/ssic/tecnologias_de_la_informacion/soporte_admin' }
             ]
           },
           {
@@ -746,10 +781,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
     ];
   }
 
-  get empresa$() {
-    //console.log(this.sessionContext.empresa$());empresa_to_access_modules
-    return this.sessionContext.empresa$();
-  }
+
 
   get empresa_data() {
     //console.log(this.sessionContext.empresa_data);
@@ -769,7 +801,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
 
     if (siblings) {
       siblings.forEach((node: any) => {
-        if (node.key !== nodeExpanded.key) {
+        if (node.disabled || node.key !== nodeExpanded.key) {
           node.expanded = false;
         }
       });
@@ -860,6 +892,7 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
   }
 
   cambiarEmpresa(empresa_token: any) {
+    this.sessionContext.stopPollingModulos();
     this.sessionContext.selectEmpresaVinc(empresa_token)
     .subscribe({
       next: (context) => {
@@ -868,8 +901,12 @@ export class NavegadorPrincipalComponent implements OnInit, OnDestroy {
         localStorage.setItem('user_code', context.large_token_access);
         sessionStorage.setItem('inside_session_code', context.large_token_access);
         this.sessionContext.setEmpresa(context);
+        this.sessionContext.loadModulosList();
+        this.sessionContext.loadSettingsList();
+        this.inicializaMenus();
+        this.listaEmpresasVinculadasUser();
         this.modalEmpresasVinculadasAlUsuarioVisible = false;
-        // Opcional: refrescar app
+        this.cd.detectChanges();
         window.location.reload();
       }
     });

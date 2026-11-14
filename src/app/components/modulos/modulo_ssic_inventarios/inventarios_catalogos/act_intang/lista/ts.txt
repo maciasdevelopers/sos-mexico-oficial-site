@@ -54,7 +54,7 @@ import { QRCodeComponent } from 'angularx-qrcode';
     '../../../../styles/landing.css',
     '../../../../styles/loading.css',
     '../../../../styles/colores.css',
-    '../../../../styles/explain.css',
+    '../../../../styles/field_header.css',
     '../inventarios.css',
     './listaactivointangegresos.component.css'
   ],

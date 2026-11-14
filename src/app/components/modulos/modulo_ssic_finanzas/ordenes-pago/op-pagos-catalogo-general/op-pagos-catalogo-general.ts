@@ -36,7 +36,7 @@ import { ComunicacionInternaService } from '../../../../../servicios/comunicacio
     '../../../../../styles/listas_ps.css',
     '../../../../../styles/landing.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/switches.css',
     '../../finanzas.css',
     './op-pagos-catalogo-general.css',
@@ -262,11 +262,6 @@ export class OpPagosCatalogoGeneral implements OnInit, OnDestroy {
     return this.cancelacion_pago_token != '' && OKFechaCont && OKObservaciones;
   }
 
-  ngOnDestroy(): void {
-    this.destruir$.next();
-    this.destruir$.complete();
-  }
-
   pagos_realizados_solicitar_cancelacion(form: { reset: () => void; }):void{
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
@@ -312,5 +307,10 @@ export class OpPagosCatalogoGeneral implements OnInit, OnDestroy {
         );
       }
     });
+  }
+
+  ngOnDestroy(): void {
+    this.destruir$.next();
+    this.destruir$.complete();
   }
 }

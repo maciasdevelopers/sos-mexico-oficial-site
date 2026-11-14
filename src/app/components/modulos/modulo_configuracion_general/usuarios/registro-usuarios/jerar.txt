@@ -1,0 +1,33 @@
+SGL1 (Operador / Single):
+
+    Acción de Registro: Solo Captura / Creación inicial.
+
+    Control: Puede crear registros nuevos y editar solo borradores propios. No puede autorizar, cancelar ni cerrar periodos.
+
+SNR2 (Supervisor / Senior):
+
+    Acción de Registro: Validación y Aprobación.
+
+    Control: Puede autorizar registros de usuarios SGL1, aprobar solicitudes de cancelación y ejecutar cierres operativos parciales.
+
+MADM (Administrador / Master):
+
+    Acción de Registro: Control Fiscal y Administrativo Total.
+
+    Control: Puede ejecutar cancelaciones definitivas de CFDI, reabrir/cerrar periodos contables, hacer ajustes de auditoría y timbrar nóminas.
+
+ONWR (Dueño / Owner):
+
+    Acción de Registro: Mismas que MADM + Conmutación de Empresas.
+
+    Control: Puede alternar entre empresas vinculadas y asignar qué usuarios colaboran en cada una.
+
+RADM (Super Admin / Root):
+
+    Acción de Registro: Control de Infraestructura / Sistema.
+
+    Control: Administra altas/bajas de empresas en la plataforma y mantenimientos globales.
+
+
+ALTER TABLE teci_permisos_usuario teci_usuarios_acceso_modulos;
+alter table teci_permisos_menu rename to teci_usuarios_permisos_menu;

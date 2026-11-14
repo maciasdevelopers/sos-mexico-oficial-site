@@ -252,27 +252,27 @@
             <p-accordion-content>
               <div class="col-12">
                 @for (comp of cfdTrab.nomina_cfdi_comprobante; track $index) {
-                  <div class="col-12 explain"><h6 class="title">FechaContabilizacion</h6><h6 class="content">{{comp.FechaContabilizacion}}</h6></div>
-                  <div class="col-12 explain"><h6 class="title">Version</h6><h6 class="content">{{comp.Version}}</h6></div>
-                  <div class="col-12 explain"><h6 class="title">Serie</h6><h6 class="content">{{comp.Serie}}</h6></div>
-                  <div class="col-12 explain"><h6 class="title">Folio</h6><h6 class="content">{{comp.Folio}}</h6></div>
-                  <div class="col-12 explain"><h6 class="title">Fecha</h6><h6 class="content">{{comp.Fecha}}</h6></div>
-                  <div class="col-12 explain"><h6 class="title">FormaDePago</h6><h6 class="content">{{comp.FormaDePago}}</h6></div>
-                  <div class="col-12 explain"><h6 class="title">Subtotal</h6><h6 class="content">{{comp.Subtotal}}</h6></div>
-                  <div class="col-12 explain"><h6 class="title">Descuento</h6><h6 class="content">{{comp.Descuento}}</h6></div>
-                  <div class="col-12 explain"><h6 class="title">Moneda</h6><h6 class="content">{{comp.Moneda}}</h6></div>
-                  <div class="col-12 explain"><h6 class="title">TipoDeCambio</h6><h6 class="content">{{comp.TipoDeCambio}}</h6></div>
-                  <div class="col-12 explain"><h6 class="title">Total</h6><h6 class="content">{{comp.Total}}</h6></div>
-                  <div class="col-12 explain"><h6 class="title">Confirmacion</h6><h6 class="content">{{comp.Confirmacion}}</h6></div>
-                  <div class="col-12 explain"><h6 class="title">TipoDeComprobante</h6><h6 class="content">{{comp.TipoDeComprobante}}</h6></div>
-                  <div class="col-12 explain"><h6 class="title">MetodoDePago</h6><h6 class="content">{{comp.MetodoDePago}}</h6></div>
-                  <div class="col-12 explain"><h6 class="title">LugarDeExpedición</h6><h6 class="content">{{comp.LugarDeExpedicion}}</h6></div>
-                  <div class="col-12 explain"><h6 class="title">NoDeCertificado</h6><h6 class="content">{{comp.NoDeCertificado}}</h6></div>
-                  <div class="col-12 explain explain_column">
+                  <div class="col-12 field_header"><h6 class="title">FechaContabilizacion</h6><h6 class="content">{{comp.FechaContabilizacion}}</h6></div>
+                  <div class="col-12 field_header"><h6 class="title">Version</h6><h6 class="content">{{comp.Version}}</h6></div>
+                  <div class="col-12 field_header"><h6 class="title">Serie</h6><h6 class="content">{{comp.Serie}}</h6></div>
+                  <div class="col-12 field_header"><h6 class="title">Folio</h6><h6 class="content">{{comp.Folio}}</h6></div>
+                  <div class="col-12 field_header"><h6 class="title">Fecha</h6><h6 class="content">{{comp.Fecha}}</h6></div>
+                  <div class="col-12 field_header"><h6 class="title">FormaDePago</h6><h6 class="content">{{comp.FormaDePago}}</h6></div>
+                  <div class="col-12 field_header"><h6 class="title">Subtotal</h6><h6 class="content">{{comp.Subtotal}}</h6></div>
+                  <div class="col-12 field_header"><h6 class="title">Descuento</h6><h6 class="content">{{comp.Descuento}}</h6></div>
+                  <div class="col-12 field_header"><h6 class="title">Moneda</h6><h6 class="content">{{comp.Moneda}}</h6></div>
+                  <div class="col-12 field_header"><h6 class="title">TipoDeCambio</h6><h6 class="content">{{comp.TipoDeCambio}}</h6></div>
+                  <div class="col-12 field_header"><h6 class="title">Total</h6><h6 class="content">{{comp.Total}}</h6></div>
+                  <div class="col-12 field_header"><h6 class="title">Confirmacion</h6><h6 class="content">{{comp.Confirmacion}}</h6></div>
+                  <div class="col-12 field_header"><h6 class="title">TipoDeComprobante</h6><h6 class="content">{{comp.TipoDeComprobante}}</h6></div>
+                  <div class="col-12 field_header"><h6 class="title">MetodoDePago</h6><h6 class="content">{{comp.MetodoDePago}}</h6></div>
+                  <div class="col-12 field_header"><h6 class="title">LugarDeExpedición</h6><h6 class="content">{{comp.LugarDeExpedicion}}</h6></div>
+                  <div class="col-12 field_header"><h6 class="title">NoDeCertificado</h6><h6 class="content">{{comp.NoDeCertificado}}</h6></div>
+                  <div class="col-12 field_header field_header_column">
                     <h6 class="title">Sello</h6>
                     <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{comp.Sello}}</h6>
                   </div>
-                  <div class="col-12 explain explain_column">
+                  <div class="col-12 field_header field_header_column">
                     <h6 class="title">Certificado</h6>
                     <h6 class="content" style="text-align: justify;word-wrap: break-word;max-width: 100%;">{{comp.Certificado}}</h6>
                   </div>
@@ -288,9 +288,9 @@
             <p-accordion-content>
               <div class="col-12">
                 @for (emi of cfdTrab.nomina_cfdi_emisor; track $index) {
-                  <div class="explain"><h6 class="title">EmisorRfc</h6><h6 class="content">{{ emi.EmisorRfc }}</h6></div>
-                  <div class="explain"><h6 class="title">EmisorNombre</h6><h6 class="content">{{ emi.EmisorNombre }}</h6></div>
-                  <div class="explain"><h6 class="title">EmisorRegimenFiscal</h6><h6 class="content">{{ emi.EmisorRegimenFiscal }}</h6></div>
+                  <div class="field_header"><h6 class="title">EmisorRfc</h6><h6 class="content">{{ emi.EmisorRfc }}</h6></div>
+                  <div class="field_header"><h6 class="title">EmisorNombre</h6><h6 class="content">{{ emi.EmisorNombre }}</h6></div>
+                  <div class="field_header"><h6 class="title">EmisorRegimenFiscal</h6><h6 class="content">{{ emi.EmisorRegimenFiscal }}</h6></div>
                 }
               </div>
             </p-accordion-content>
@@ -303,11 +303,11 @@
             <p-accordion-content>
               <div class="col-12">
                 @for (rec of cfdTrab.nomina_cfdi_receptor; track $index) {
-                  <div class="explain"><h6 class="title">ReceptorRfc</h6><h6 class="content">{{ rec.ReceptorRfc }}</h6></div>
-                  <div class="explain"><h6 class="title">ReceptorNombre</h6><h6 class="content">{{ rec.ReceptorNombre }}</h6></div>
-                  <div class="explain"><h6 class="title">ReceptorUsoCFDI</h6><h6 class="content">{{ rec.ReceptorUsoCFDI }}</h6></div>
-                  <div class="explain"><h6 class="title">ReceptorRegimenFiscal</h6><h6 class="content">{{ rec.ReceptorRegimenFiscal }}</h6></div>
-                  <div class="explain"><h6 class="title">ReceptorDomicilioFiscal</h6><h6 class="content">{{ rec.ReceptorDomicilioFiscal }}</h6></div>
+                  <div class="field_header"><h6 class="title">ReceptorRfc</h6><h6 class="content">{{ rec.ReceptorRfc }}</h6></div>
+                  <div class="field_header"><h6 class="title">ReceptorNombre</h6><h6 class="content">{{ rec.ReceptorNombre }}</h6></div>
+                  <div class="field_header"><h6 class="title">ReceptorUsoCFDI</h6><h6 class="content">{{ rec.ReceptorUsoCFDI }}</h6></div>
+                  <div class="field_header"><h6 class="title">ReceptorRegimenFiscal</h6><h6 class="content">{{ rec.ReceptorRegimenFiscal }}</h6></div>
+                  <div class="field_header"><h6 class="title">ReceptorDomicilioFiscal</h6><h6 class="content">{{ rec.ReceptorDomicilioFiscal }}</h6></div>
                 }
               </div>
             </p-accordion-content>
@@ -375,31 +375,31 @@
             <p-accordion-content>
               <div class="col-12 row">
                 @for (last of cfdTrab.nomina_cfdi_complemento; track $index) {
-                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain">
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header">
                     <h6 class="title">Version</h6>
                     <h6 class="content">{{ last.Version }}</h6>
                   </div>
-                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain">
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header">
                     <h6 class="title">UUID</h6>
                     <h6 class="content">{{ last.UUID }}</h6>
                   </div>
-                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain">
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header">
                     <h6 class="title">FechaTimbrado</h6>
                     <h6 class="content">{{ last.FechaTimbrado }}</h6>
                   </div>
-                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain">
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header">
                     <h6 class="title">RfcProvCertif</h6>
                     <h6 class="content">{{ last.RfcProvCertif }}</h6>
                   </div>
-                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain">
+                  <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header">
                     <h6 class="title">NoCertificadoSAT</h6>
                     <h6 class="content">{{ last.NoCertificadoSAT }}</h6>
                   </div>
-                  <div class="explain explain_column">
+                  <div class="field_header field_header_column">
                     <h6 class="title">SelloCFD</h6>
                     <h6 class="content content_text_large">{{ last.SelloCFD }}</h6>
                   </div>
-                  <div class="explain explain_column">
+                  <div class="field_header field_header_column">
                     <h6 class="title">SelloSAT</h6>
                     <h6 class="content content_text_large">{{ last.SelloSAT }}</h6>
                   </div>
@@ -415,11 +415,11 @@
             <p-accordion-content>
               <div class="col-12 row">
                 @for (rel of cfdTrab.nomina_cfdi_relacionados; track $index) {
-                  <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain">
+                  <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header">
                     <h6 class="title">tipo_de_relacion</h6>
                     <h6 class="content">{{ rel.tipo_de_relacion }}</h6>
                   </div>
-                  <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain">
+                  <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header">
                     <h6 class="title">UUID</h6>
                     <h6 class="content">{{ rel.UUID }}</h6>
                   </div>
@@ -435,49 +435,49 @@
             <p-accordion-content>
               <div class="col-12">
                 @for (nomi of cfdTrab.nomina_cfdi_nomina; track $index) {
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">FechaFinalPago</h6>
                     <h6 class="content">{{ nomi.FechaFinalPago }}</h6>
                   </div>
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">FechaInicialPago</h6>
                     <h6 class="content">{{ nomi.FechaInicialPago }}</h6>
                   </div>
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">FechaPago</h6>
                     <h6 class="content">{{ nomi.FechaPago }}</h6>
                   </div>
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">NumDiasPagados</h6>
                     <h6 class="content">{{ nomi.NumDiasPagados }}</h6>
                   </div>
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">TipoNomina</h6>
                     <h6 class="content">{{ nomi.TipoNomina }}</h6>
                   </div>
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">TotalDeducciones</h6>
                     <h6 class="content">{{ nomi.TotalDeducciones }}</h6>
                   </div>
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">TotalOtrosPagos</h6>
                     <h6 class="content">{{ nomi.TotalOtrosPagos }}</h6>
                   </div>
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">TotalPercepciones</h6>
                     <h6 class="content">{{ nomi.TotalPercepciones }}</h6>
                   </div>
-                  <div class="col-12 explain">
+                  <div class="col-12 field_header">
                     <h6 class="title">Version</h6>
                     <h6 class="content">{{ nomi.Version }}</h6>
                   </div>
                   
                   @for (nomi_emisor of nomi.Emisor; track $index) {
                     <p-divider/>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">Emisor</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">RegistroPatronal</h6>
                       <h6 class="content">{{ nomi_emisor.RegistroPatronal }}</h6>
                     </div>
@@ -485,78 +485,78 @@
                   
                   @for (nomi_receptor of nomi.Receptor; track $index) {
                     <p-divider/>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">Receptor</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">Antigüedad</h6>
                       <h6 class="content">{{ nomi_receptor.Antiguedad }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">Banco</h6>
                       <h6 class="content">{{ nomi_receptor.Banco }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">ClaveEntFed</h6>
                       <h6 class="content">{{ nomi_receptor.ClaveEntFed }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">CuentaBancaria</h6>
                       <h6 class="content">{{ nomi_receptor.CuentaBancaria }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">Curp</h6>
                       <h6 class="content">{{ nomi_receptor.Curp }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">Departamento</h6>
                       <h6 class="content">{{ nomi_receptor.Departamento }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">FechaInicioRelLaboral</h6>
                       <h6 class="content">{{ nomi_receptor.FechaInicioRelLaboral }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">NumEmpleado</h6>
                       <h6 class="content">{{ nomi_receptor.NumEmpleado }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">NumSeguridadSocial</h6>
                       <h6 class="content">{{ nomi_receptor.NumSeguridadSocial }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">PeriodicidadPago</h6>
                       <h6 class="content">{{ nomi_receptor.PeriodicidadPago }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">Puesto</h6>
                       <h6 class="content">{{ nomi_receptor.Puesto }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">RiesgoPuesto</h6>
                       <h6 class="content">{{ nomi_receptor.RiesgoPuesto }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">SalarioBaseCotApor</h6>
                       <h6 class="content">{{ nomi_receptor.SalarioBaseCotApor }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">SalarioDiarioIntegrado</h6>
                       <h6 class="content">{{ nomi_receptor.SalarioDiarioIntegrado }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">Sindicalizado</h6>
                       <h6 class="content">{{ nomi_receptor.Sindicalizado }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">TipoContrato</h6>
                       <h6 class="content">{{ nomi_receptor.TipoContrato }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">TipoJornada</h6>
                       <h6 class="content">{{ nomi_receptor.TipoJornada }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">TipoRegimen</h6>
                       <h6 class="content">{{ nomi_receptor.TipoRegimen }}</h6>
                     </div>
@@ -564,18 +564,18 @@
                   
                   @for (nomi_percep of nomi.Percepciones; track $index) {
                     <p-divider/>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">Percepciones</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">TotalExento</h6>
                       <h6 class="content">{{ nomi_percep.TotalExento }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">TotalGravado</h6>
                       <h6 class="content">{{ nomi_percep.TotalGravado }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">TotalSueldos</h6>
                       <h6 class="content">{{ nomi_percep.TotalSueldos }}</h6>
                     </div>
@@ -623,14 +623,14 @@
                   
                   @for (nomi_deducc of nomi.Deducciones; track $index) {
                     <p-divider/>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">Deducciones</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">TotalImpuestosRetenidos</h6>
                       <h6 class="content">{{ nomi_deducc.TotalImpuestosRetenidos }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">TotalOtrasDeducciones</h6>
                       <h6 class="content">{{ nomi_deducc.TotalOtrasDeducciones }}</h6>
                     </div>
@@ -676,31 +676,31 @@
                   
                   @for (nomi_pagos_otros of nomi.OtrosPagos; track $index) {
                     <p-divider/>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">Otros pagos</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">Clave</h6>
                       <h6 class="content">{{ nomi_pagos_otros.Clave }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">Concepto</h6>
                       <h6 class="content">{{ nomi_pagos_otros.Concepto }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">Importe</h6>
                       <h6 class="content">{{ nomi_pagos_otros.Importe }}</h6>
                     </div>
-                    <div class="col-12 explain">
+                    <div class="col-12 field_header">
                       <h6 class="title">TipoOtroPago</h6>
                       <h6 class="content">{{ nomi_pagos_otros.TipoOtroPago }}</h6>
                     </div>                    
                     @for (subs_emple of nomi_pagos_otros.SubsidioAlEmpleo; track $index) {
                       <p-divider/>
-                      <div class="col-12 explain">
+                      <div class="col-12 field_header">
                         <h6 class="title">Subsidio al empleo</h6>
                       </div>
-                      <div class="col-12 explain">
+                      <div class="col-12 field_header">
                         <h6 class="title">SubsidioCausado</h6>
                         <h6 class="content">{{ subs_emple.SubsidioCausado }}</h6>
                       </div>

@@ -42,7 +42,7 @@ import Swal from 'sweetalert2';
     '../../../../../styles/listas_ps.css',
     '../../../../../styles/landing.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/switches.css',
     '../../finanzas.css',
     './multipago-orden-component.css',
@@ -449,7 +449,7 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
       return numeral(total_importe_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
     }
 
-  calculaTotalSaldo() {
+  calculaDeudaRestante() {
     var deuda_total = 0;
     var pagos_previos = 0;
     var total_por_pagar = 0;
@@ -469,7 +469,7 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
     return numeral(saldo_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
-  calculaTotalSaldoSimple() {
+  calculaDeudaRestanteSimple() {
     var deuda_total = 0;
     var pagos_previos = 0;
     var total_por_pagar = 0;
@@ -488,6 +488,38 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
     var saldo_restante = deuda_total_actualizada - total_por_pagar;//parseFloat(this.pay_order_importe.toString()) - total_por_pagar
     return numeral(saldo_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales)));
   }
+  
+    calculaPagoEnExceso() {
+      var total_por_pagar = 0;
+      var moneda_autorizada = "";
+      var moneda_autorizada_decimales = "";
+      this.ordenes_pago_listaProceso.forEach((row: any) => {
+        total_por_pagar += parseFloat(row.importe_por_pagar);
+        moneda_autorizada = row.orden_moneda_final_autorizada_name;
+        const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.orden_moneda_final_autorizada_name);
+        moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
+      });
+  
+      var importe_pago_registrado = this.pay_order_importe;
+      var saldo_a_favor = importe_pago_registrado - total_por_pagar;
+      return numeral(saldo_a_favor).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
+    }
+  
+    calculaPagoEnExcesoSimple() {
+      var total_por_pagar = 0;
+      var moneda_autorizada = "";
+      var moneda_autorizada_decimales = "";
+      this.ordenes_pago_listaProceso.forEach((row: any) => {
+        total_por_pagar += parseFloat(row.importe_por_pagar);
+        moneda_autorizada = row.orden_moneda_final_autorizada_name;
+        const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.orden_moneda_final_autorizada_name);
+        moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
+      });
+  
+      var importe_pago_registrado = this.pay_order_importe;
+      var saldo_a_favor = importe_pago_registrado - total_por_pagar;
+      return numeral(saldo_a_favor).format('0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales)));
+    }
 
   ordenes_pago_adeudo() {
     var importe_autorizado = 0;
@@ -872,7 +904,7 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
           //proveedor
           this.pay_tercero_token,
           //calculo_total
-          this.calculaTotalSaldoSimple(),
+          this.calculaPagoEnExcesoSimple(),
           this.pay_order_moneda_code,
           this.pay_order_tipo_cambio,
           this.pay_order_forma_pago,
@@ -892,7 +924,7 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
                   })
                 }, 1000);
                 //setTimeout(function(e:any){e.reembolsosLista();},3000);
-                this.calculaTotalSaldo();
+                this.calculaDeudaRestante();
                 this.ver_ordenes_pago_liberadas();
                 this.comeBackPrincipalMenu();
                 this.relInterna.mensajePagoRealizado("pago_orden_general_realizado");

@@ -20,14 +20,16 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { LenguajesService } from '../../../servicios/lenguajes.service';
 import { DashboardModule } from '../dashboard.module';
 
-import { ListaDescuentosIngresosComponent } from './catalogos/descuentos/lista/listadescuentosingresos.component';
-import { AltaDescuentosIngresosComponent } from './catalogos/descuentos/alta/altadescuentosingresos.component';
-import { ListaPromocionesIngresosComponent } from './catalogos/promociones/lista/listapromocionesingresos.component';
-import { AltaPromocionesIngresosComponent } from './catalogos/promociones/alta/altapromocionesingresos.component';
+import { ListaDescuentosIngresosComponent } from './catalogos/descuentos_ingresos/descuento_catalogo/descuento_catalogo.component';
+import { AltaDescuentosIngresosComponent } from './catalogos/descuentos_ingresos/descuento_alta/descuento_alta.component';
+import { ListaPromocionesIngresosComponent } from './catalogos/promociones_ingresos/promocion_catalogo/promocion_catalogo.component';
+import { AltaPromocionesIngresosComponent } from './catalogos/promociones_ingresos/promocion_alta/promocion_alta.component';
 //ListaProdIngresosComponent
 //ListaProdIngresosComponent
-import { ListaClientesIngresosComponent } from './catalogos/clientes/lista/listaclientesingresos.component';
-import { AltaClientesIngresosComponent } from './catalogos/clientes/alta/altaclientesingresos.component';
+import { ListaClientesIngresosComponent } from './catalogos/clientes_ingresos/clientes_catalogo/clientes_catalogo.component';
+import { AltaClientesIngresosMAINComponent } from './catalogos/clientes_ingresos/alta/alta_clientes_main/alta_clientes_main.component';
+import { AltaClienteMxComponent } from './catalogos/clientes_ingresos/alta/alta_cliente_mx/alta_cliente_mx.component';
+import { AltaClienteExtComponent } from './catalogos/clientes_ingresos/alta/alta_cliente_ext/alta_cliente_ext.component';
 
 import { VentasMainComponent } from './ventas/ventas-main/ventas-main.component';
 import { ListaPedidosIngresosComponent } from './ventas/seguimiento_venta/venta_pedidos_lista/listapedidosingresos.component'; 
@@ -82,6 +84,15 @@ import { NotaRemisionRegistro } from './ventas/seguimiento_venta/notas_remision/
 import { NotasRemisionLista } from './ventas/seguimiento_venta/notas_remision/notas-remision-lista/notas-remision-lista';
 import { NotaDeVentaRegistro } from './ventas/seguimiento_venta/notas_de_venta/nota-de-venta-registro/nota-de-venta-registro';
 import { NotasDeVentaLista } from './ventas/seguimiento_venta/notas_de_venta/notas-de-venta-lista/notas-de-venta-lista';
+import { DescuentoInfo } from './catalogos/descuentos_ingresos/descuento_info/descuento_info';
+import { CardModule } from 'primeng/card';
+import { PromocionInfo } from './catalogos/promociones_ingresos/promocion_info/promocion-info';
+import { ClientesInfo } from './catalogos/clientes_ingresos/cliente-info/cliente-info-main/cliente-info-main';
+import { ClienteInfoContactos } from './catalogos/clientes_ingresos/cliente-info/cliente-info-contactos/cliente-info-contactos';
+import { ClienteInfoDocFiscales } from './catalogos/clientes_ingresos/cliente-info/cliente-info-doc-fiscales/cliente-info-doc-fiscales';
+import { ClienteInfoCreditos } from './catalogos/clientes_ingresos/cliente-info/cliente-info-creditos/cliente-info-creditos';
+import { ClienteInfoCobro } from './catalogos/clientes_ingresos/cliente-info/cliente-info-cobro/cliente-info-cobro';
+import { ClienteInfoLocation } from './catalogos/clientes_ingresos/cliente-info/cliente-info-location/cliente-info-location';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -95,7 +106,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     ListaPromocionesIngresosComponent,
     AltaPromocionesIngresosComponent,
     ListaClientesIngresosComponent,
-    AltaClientesIngresosComponent,
+    AltaClientesIngresosMAINComponent,
+    AltaClienteMxComponent,
+    AltaClienteExtComponent,
 
     VentasMainComponent,
     ListaPedidosIngresosComponent,
@@ -113,6 +126,14 @@ export function HttpLoaderFactory(http: HttpClient) {
     NotasRemisionLista,
     NotaDeVentaRegistro,
     NotasDeVentaLista,
+    DescuentoInfo,
+    PromocionInfo,
+    ClientesInfo,
+    ClienteInfoContactos,
+    ClienteInfoDocFiscales,
+    ClienteInfoCreditos,
+    ClienteInfoCobro,
+    ClienteInfoLocation,
   ],
   imports: [
     //BrowserModule,
@@ -158,6 +179,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     IconFieldModule,
     InputIconModule,
     DatePickerModule,
+    CardModule,
     TranslateModule.forRoot({
         loader: {
             provide: TranslateLoader,

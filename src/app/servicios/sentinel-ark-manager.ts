@@ -58,6 +58,17 @@ export class SentinelArkManager {
     return this.http.post(this.url+'verif_codigopass_ssic',parametros, {headers: headers}); // enviar las peticiones ajax
   }
 
+  resetPasswordUserProfile(currentPassword:string,newPassword:string,confirmPassword:string):Observable<any>{
+    let data = {
+      "currentPassword":this.encryptor.santoEncryptPass(currentPassword),
+      "newPassword":this.encryptor.santoEncryptPass(newPassword),
+      "confirmPassword":this.encryptor.santoEncryptPass(confirmPassword)
+    };
+    console.log(data)
+    return this.http.post(this.url+'keter_davidic_update_escudos',data)
+    .pipe(catchError(this.handlerError))
+  }
+
   resetPasswordSsic(user_token_text:any,passPrimera:any,passSegunda:any):Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
     let json = JSON.stringify({
@@ -242,7 +253,6 @@ export class SentinelArkManager {
       withCredentials: true                // ✅ para enviar cookies
     }).pipe(catchError(this.handlerError));
   }
-
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){
 		let errorMessage = 'Ocurrió un error inesperado. Intente más tarde.';

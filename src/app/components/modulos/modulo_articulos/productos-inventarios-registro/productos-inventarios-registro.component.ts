@@ -29,7 +29,7 @@ import { NgForm } from '@angular/forms';
     '../../../../styles/modals.css',
     '../../../../styles/cabecera.css',
     '../../../../styles/cards.css',
-    '../../../../styles/explain.css',
+    '../../../../styles/field_header.css',
     '../../../../styles/clientes.css',
     '../../../../styles/collapsible.css',
     '../../../../styles/row.css',
@@ -38,7 +38,6 @@ import { NgForm } from '@angular/forms';
     '../../../../styles/radioButtons.css',
     '../../../../styles/paginador.css',
     '../../../../styles/landing.css',
-    '../../../../styles/div_explain.css',
     '../../../../styles/switches.css',
     '../../modulo_ssic_inventarios/inventarios.css',
   ],
@@ -92,7 +91,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
   @ViewChild('formAddProdCat') formAddProducto!: NgForm;
   constructor(
     private confirmationService: ConfirmationService,
-    private messageService: MessageService,
+    private primeAlerts: MessageService,
     private relInterna: ComunicacionInternaService,
     private validator: ValidatorServService,
     private _medidasCat: UniMedServService,

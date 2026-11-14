@@ -20,7 +20,7 @@ import { Subject, takeUntil } from 'rxjs';
   styleUrls: [
     './cotizaciones_proveedores_listado.component.css',
     '../../compras.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/colores.css',
     '../../../../../styles/listas_ps.css',
     '../../../../../styles/datatable.css',

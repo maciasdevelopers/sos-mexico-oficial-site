@@ -1,9 +1,9 @@
 <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
   <label class="activeInput"><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</label>
-  <input id="facturaxml" class="validate" type="file" placeholder="XML" accept=".xml" (change)="cargaXmlCompra($event,$event.target);">
+  <input id="facturaxml" class="validate" type="file" placeholder="XML" accept=".xml" (change)="cargaXmlVisor($event,$event.target);">
 </div>
 
-<div class="col-12 explain">
+<div class="col-12 field_header">
   <h6 class="title">Informaci&oacute;n del CFDI</h6>
 </div>
 
@@ -12,24 +12,24 @@
     @case ('validoXml') {
       <div class="col-12" style="padding: 5px!important;">
         <!--COMPROBANTE-->
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Comprobante</h6>
         </div>
         <div class="col-12">
           @for (comp of dataCFDI_comprobante_obj | keyvalue: keepOrder; track $index) {
-            <div [ngClass]="comp.key === 'sello' || comp.key === 'certificado' ? 'explain explain_column' : 'col-12 explain'">
+            <div [ngClass]="comp.key === 'sello' || comp.key === 'certificado' ? 'field_header field_header_column' : 'col-12 field_header'">
               <h6 class="title">{{ formatLabel($any(comp.key)) }}</h6>
               <h6 class="content" [ngClass]="comp.key === 'sello' || comp.key === 'certificado' ? 'content_text_large' : ''"> {{ comp.value }}</h6>
             </div>
           }
         </div>
         <!--EMISOR-->
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Emisor</h6>
         </div>
         <div class="col-12">
           @for (emi of dataCFDIEmisor_obj | keyvalue: keepOrder; track $index) {
-            <div class="explain">
+            <div class="field_header">
               <ng-container>
                 <h6 class="title">{{ formatLabel($any(emi.key)) }}</h6>
                 <h6 class="content">{{ emi.value }}</h6>
@@ -38,12 +38,12 @@
           }
         </div>
         <!--RECEPTOR-->
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Receptor</h6>
         </div>
         <div class="col-12">
           @for (rec of dataCFDIReceptor_obj | keyvalue: keepOrder; track $index) {
-            <div class="explain">
+            <div class="field_header">
               <ng-container>
                 <h6 class="title">{{ formatLabel($any(rec.key)) }}</h6>
                 <h6 class="content">{{ rec.value }}</h6>
@@ -52,7 +52,7 @@
           }
         </div>
         <!--LISTA Y SERVICIOS-->
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Listado conceptos del CFDI</h6>
         </div>
         <div class="col-12">
@@ -252,12 +252,12 @@
           </div>
         </div>
         <!--IMPUESTOS-->
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Impuestos</h6>
         </div>
         <div class="col-12">
           <div class="col-12 row">
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
               <h6 class="title">Retenciones</h6>
               <h6 class="content">Total&nbsp;{{dataCFDI_impuestos_retenidos_total | currency: dataCFDI_comprobante_Moneda}}</h6>
             </div>
@@ -302,7 +302,7 @@
             </p-table>
           </div>
           <div class="col-12 row">
-            <div class="col-12 explain">
+            <div class="col-12 field_header">
               <h6 class="title">Traslados</h6>
               <h6 class="content">Total&nbsp;{{dataCFDI_impuestos_trasladados_total | currency: dataCFDI_comprobante_Moneda}}</h6>
             </div>
@@ -348,13 +348,13 @@
           </div>
         </div>
         <!--COMPLEMENTO-->
-        <div class="col-12 explain">
+        <div class="col-12 field_header">
           <h6 class="title">Complemento</h6>
         </div>
         <div class="col-12">
           <div class="col-12 row">
             @for (last of dataCFDIComplemento_obj | keyvalue: keepOrder; track $index) {
-              <div [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'explain explain_column' : 'col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 explain'">
+              <div [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'field_header field_header_column' : 'col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 field_header'">
                 <h6 class="title">{{ formatLabel($any(last.key)) }}</h6>
                 <h6 class="content" [ngClass]="last.key === 'SelloCFD' || last.key === 'SelloSAT' ? 'content_text_large' : ''">{{ last.value }}</h6>
               </div>
@@ -362,7 +362,7 @@
           </div>
           <div class="col-12 row">
             @for (cporte of dataCFDIComplemento_carta_porte_obj | keyvalue: keepOrder; track $index) {
-              <div class="explain">
+              <div class="field_header">
                 <h6 class="title">{{ formatLabel($any(cporte.key)) }}</h6>
                 <h6 class="content">{{ cporte.value }}</h6>
               </div>
@@ -371,13 +371,13 @@
         </div>
         @if (dataCFDIRelacionados_obj.uuids?.length > 0) {
           <!--CFDI RELACIONADOS-->
-          <div class="col-12 explain">
+          <div class="col-12 field_header">
             <h6 class="title">Cfdi relacionados</h6>
           </div>
           <div class="col-12">
             @for (rel of dataCFDIRelacionados_obj | keyvalue: keepOrder; track $index) {
               <div class="col-12">
-                <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 explain">
+                <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 field_header">
                   <h6 class="title">{{ formatLabel($any(rel.key)) }}</h6>
                   <h6 class="content">{{ rel.value }}</h6>
                 </div>

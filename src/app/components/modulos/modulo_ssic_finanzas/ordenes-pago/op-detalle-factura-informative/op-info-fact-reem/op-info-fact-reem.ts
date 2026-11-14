@@ -7,7 +7,7 @@ import Swal from 'sweetalert2';
 import { SessionContextService } from '../../../../../../servicios/session-context';
 import { DomSanitizer } from '@angular/platform-browser';
 import xmlFormat from 'xml-formatter';
-import { UsuariosService } from '../../../../../../servicios/serv_user.service';
+import { UsuariosService } from '../../../../../../servicios/soporte/usuarios/serv_user.service';
 
 @Component({
   selector: 'fnzs_op_detalle_factura_reembolso',
@@ -35,7 +35,7 @@ import { UsuariosService } from '../../../../../../servicios/serv_user.service';
     '../../../../../../styles/listas_ps.css',
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
-    '../../../../../../styles/explain.css',
+    '../../../../../../styles/field_header.css',
     '../../../../../../styles/switches.css',
     '../../../finanzas.css',
     './op-info-fact-reem.css',
@@ -110,7 +110,7 @@ export class OpDetalleFactReembolso implements OnChanges{
 
   viewDocumento(token_reem: any, token_solicitud_reem: any, event: any) {
     const conf_finanzas = this.sessionContext.empresa_data?.conf_finanzas;
-    const fnzs_perm_ver_docs = conf_finanzas.reduce((item: any) => item.bool_fnzs_perm_ver_docs);
+    const fnzs_perm_ver_docs = conf_finanzas.reduce((item: any) => item.bool_perm_ver_docs);
     if (fnzs_perm_ver_docs) {
       for (let a = 0; a < this.data_reembolso_detalle.length; a++) {
         const row = this.data_reembolso_detalle[a];

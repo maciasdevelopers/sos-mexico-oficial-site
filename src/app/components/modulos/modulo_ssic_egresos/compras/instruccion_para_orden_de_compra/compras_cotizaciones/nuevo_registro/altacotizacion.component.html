@@ -135,7 +135,7 @@
                               <tr *ngIf="inside === registroSelectedCotizaciones">
                                 <td colspan="7" style="overflow: overlay!important;">
                                   <div class="col-12">
-                                    <div class="col-12 explain"
+                                    <div class="col-12 field_header"
                                       *ngIf="inside.requi_caracteristicas_list.length > 0 || inside.requi_caracteristicas_other != null">
                                       <h6 class="title">caracter&iacute;sticas:</h6>
                                       <h6 class="content" *ngIf="inside.requi_caracteristicas_list.length > 0">
@@ -147,11 +147,11 @@
                                         inside.requi_caracteristicas_other != null ? "Otras características: " :
                                         "")+inside.requi_caracteristicas_other}}</h6>
                                     </div>
-                                    <div class="col-12 explain">
+                                    <div class="col-12 field_header">
                                       <h6 class="title"><i class="fas fa-balance-scale-right"></i> unidad de medida</h6>
                                       <h6 class="content">{{inside.requi_unidad_medida_name}}</h6>
                                     </div>
-                                    <div class="col-12 explain">
+                                    <div class="col-12 field_header">
                                       <h6 class="title">Proveedores seleccionados</h6>
                                       <h6 class="content">{{inside.proveedores.length}}</h6>
                                     </div>
@@ -813,7 +813,7 @@
                                       <tr *ngIf="inside === registroSelectedCotizaciones">
                                         <td colspan="7" style="overflow: overlay!important;">
                                           <div class="col-12">
-                                            <div class="col-12 explain"
+                                            <div class="col-12 field_header"
                                               *ngIf="inside.requi_caracteristicas_list.length > 0 || inside.requi_caracteristicas_other != null">
                                               <h6 class="title">caracter&iacute;sticas:</h6>
                                               <h6 class="content" *ngIf="inside.requi_caracteristicas_list.length > 0">
@@ -825,12 +825,12 @@
                                                 inside.requi_caracteristicas_other != null ? "Otras características: " :
                                                 "")+inside.requi_caracteristicas_other}}</h6>
                                             </div>
-                                            <div class="col-12 explain">
+                                            <div class="col-12 field_header">
                                               <h6 class="title"><i class="fas fa-balance-scale-right"></i> unidad de
                                                 medida</h6>
                                               <h6 class="content">{{inside.requi_unidad_medida_name}}</h6>
                                             </div>
-                                            <div class="col-12 explain">
+                                            <div class="col-12 field_header">
                                               <h6 class="title">Proveedores seleccionados</h6>
                                               <h6 class="content">{{inside.proveedores.length}}</h6>
                                             </div>

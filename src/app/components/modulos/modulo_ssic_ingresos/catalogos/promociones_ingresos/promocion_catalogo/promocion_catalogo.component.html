@@ -1,0 +1,272 @@
+<bienvenido-component></bienvenido-component>
+<div id="vContent" class="marco" #vContent>
+	<div class="contenido"><app-loader></app-loader>
+		<nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
+		<div class="contenidoPagina">
+			<div class="listas_ps revanecer">
+				<div id="listaServicios" class="lista-div lista-divNoFlex row">
+					<h4 class="col-12">CATALOGO DE PROMOCIONES</h4>
+					<div class="col-12">
+						<div class="btn-group lista_botones col" role="group" aria-label="Basic example">
+							<a class="btn btn_extend bg-indigo-600">
+                <i class="fa-solid fa-plus"></i>&nbsp;Registrar nueva promoci&oacute;n
+              </a>
+							<a class="btn btn_extend bg-indigo-600" (click)="listaPromocionesHabilitadas();listaPromocionesDeshabilitadas();">
+                <i class="fa-solid fa-rotate"></i>&nbsp;{{'list_updt' | translate}}
+              </a>
+							<a class="btn btn_extend bg-indigo-600" (click)="openWindowPromocionesEliminadas();">
+                <i class="fa-solid fa-trash"></i>&nbsp;Promociones eliminadas
+              </a>
+						</div>
+					</div>
+
+					<p-tabs value="0">
+						<p-tablist>
+							<p-tab value="0" (click)="listaPromocionesHabilitadas();">Promociones vigentes</p-tab>
+							<p-tab value="1" (click)="listaPromocionesDeshabilitadas();">Promociones deshabilitadas</p-tab>
+							<p-tab value="2"><i class="fa-solid fa-plus"></i>&nbsp;Registrar nueva promoci&oacute;n</p-tab>
+						</p-tablist>
+						<p-tabpanels>
+							<p-tabpanel value="0">
+                <p-table #listPromoTable [value]="arrayPromociones" id="table_ing_promociones_true" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
+									[globalFilterFields]="['folio','alias','concepto']">
+									<ng-template #caption>
+										<div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+											<a class="btn btn_extend" [ngClass]="indicadorPromocionesEnabled == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verPromocionesHabilitadas('hoy');">
+												<i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+											</a>
+											<a class="btn btn_extend" [ngClass]="indicadorPromocionesEnabled == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verPromocionesHabilitadas('esta_semana');">
+												<i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+											</a>
+											<a class="btn btn_extend" [ngClass]="indicadorPromocionesEnabled == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verPromocionesHabilitadas('este_mes');">
+												<i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+											</a>
+											<a class="btn btn_extend" [ngClass]="indicadorPromocionesEnabled == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verPromocionesHabilitadas('mes_anterior');">
+												<i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+											</a>
+											<a id="menuDropPromocionesVigentes" class="btn btn_extend" [ngClass]="indicadorPromocionesEnabled == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+												<i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+											</a>
+											<div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropPromocionesVigentes" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+												<div class="col-12 input-group">
+													<label for="promo_vig_otras_fechas" class="activeInput">Periodo de fechas</label>
+													<p-datepicker id="promo_vig_otras_fechas" name="promo_vig_otras_fechas" [(ngModel)]="rangoPeriodoPromocionesEnabled" appendTo="body" dateFormat="dd/mm/yy" 
+														placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verPromocionesHabilitadas('otras_fechas');"/>
+												</div>
+											</div>
+											<a class="btn btn_extend" [ngClass]="indicadorPromocionesEnabled == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verPromocionesHabilitadas('all_partidas');">
+												<i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+											</a>
+											<a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
+												<i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
+											</a>
+											<p-iconfield iconPosition="left" class="ml-auto">
+												<p-inputicon><i class="pi pi-search"></i></p-inputicon>
+												<input pInputText type="text" (input)="listPromoTable.filterGlobal($event.target.value, 'contains')"
+													placeholder="{{'bus_car' | translate}}" />
+											</p-iconfield>
+										</div>
+									</ng-template>
+									<ng-template #header>
+										<tr>
+											<th class="ultimo"></th>
+											<th>Folio</th>
+											<th>Alias</th>
+											<th>{{'concept' | translate}}</th>
+											<th class="ultimo"></th>
+										</tr>
+									</ng-template>
+									<ng-template #body let-listaPromo>
+										<tr>
+											<td class="ultimo">
+                        <a class="btn bg-blue-600" (click)="openPromocionInfo(listaPromo);">
+                          <i class="fa-solid fa-info"></i>
+                        </a>
+                      </td>
+                      <td>{{listaPromo.folio}}</td>
+                      <td>{{listaPromo.alias}}</td>
+                      <td>{{listaPromo.concepto}}</td>
+                      <td class="ultimo">
+                        <a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaPromocion(listaPromo.token_promocion);">
+                          <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                        </a>
+                      </td>
+										</tr>
+									</ng-template>
+									<ng-template pTemplate="emptymessage">
+										<tr>
+											<td colspan="5" class="text-center py-4">
+												<i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+												<p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+													{{'no_rows' | translate}}
+												</p>
+											</td>
+										</tr>
+									</ng-template>
+								</p-table>
+							</p-tabpanel>
+							<p-tabpanel value="1">
+                <p-table #listDisabledDescuent [value]="listPromocionesDisabled" id="table_ing_promociones_disabled" dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
+									[globalFilterFields]="['folio','alias','concepto']">
+              		<ng-template #caption>
+              		  <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+              		    <a class="btn btn_extend" [ngClass]="indicadorPromocionesDisabled == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verPromocionesDeshabilitadas('hoy');">
+              		      <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+              		    </a>
+              		    <a class="btn btn_extend" [ngClass]="indicadorPromocionesDisabled == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verPromocionesDeshabilitadas('esta_semana');">
+              		      <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+              		    </a>
+              		    <a class="btn btn_extend" [ngClass]="indicadorPromocionesDisabled == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verPromocionesDeshabilitadas('este_mes');">
+              		      <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+              		    </a>
+              		    <a class="btn btn_extend" [ngClass]="indicadorPromocionesDisabled == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verPromocionesDeshabilitadas('mes_anterior');">
+              		      <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+              		    </a>
+              		    <a id="menuDropPromoDisabled" class="btn btn_extend" [ngClass]="indicadorPromocionesDisabled == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+              		      <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+              		    </a>
+              		    <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropPromoDisabled" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+              		      <div class="col-12 input-group">
+              		        <label for="promo_disabled_otras_fechas" class="activeInput">Periodo de fechas</label>
+              		        <p-datepicker id="promo_disabled_otras_fechas" name="promo_disabled_otras_fechas" [(ngModel)]="rangoPeriodoPromocionesDisabled" appendTo="body" dateFormat="dd/mm/yy" 
+              		          placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verPromocionesDeshabilitadas('otras_fechas');"/>
+              		      </div>
+              		    </div>
+              		    <a class="btn btn_extend" [ngClass]="indicadorPromocionesDisabled == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verPromocionesDeshabilitadas('all_partidas');">
+              		      <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+              		    </a>
+              		    <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
+              		      <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
+              		    </a>
+              		    <p-iconfield iconPosition="left" class="ml-auto">
+              		      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              		      <input pInputText type="text" (input)="listDisabledDescuent.filterGlobal($event.target.value, 'contains')"
+              		        placeholder="{{'bus_car' | translate}}" />
+              		    </p-iconfield>
+              		  </div>
+              		</ng-template>
+									<ng-template #header>
+										<tr>
+											<th class="ultimo"></th>
+											<th>Folio</th>
+											<th>Alias</th>
+											<th>{{'concept' | translate}}</th>
+											<th class="ultimo"></th>
+										</tr>
+									</ng-template>
+									<ng-template #body let-listPromo>
+										<tr>
+											<td class="ultimo">
+												<a class="btn bg-blue-600" (click)="openPromocionInfo(listPromo);">
+													<i class="fa-solid fa-info"></i>
+												</a>
+                      </td>
+                      <td>{{listPromo.folio}}</td>
+                      <td>{{listPromo.alias}}</td>
+                      <td>{{listPromo.concepto}}</td>
+                      <td class="ultimo">
+                        <a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaPromocion(listPromo.token_promocion);">
+                          <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                        </a>
+                      </td>
+										</tr>
+									</ng-template>
+									<ng-template pTemplate="emptymessage">
+										<tr>
+											<td colspan="5" class="text-center py-4">
+												<i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+												<p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+													{{'no_rows' | translate}}
+												</p>
+											</td>
+										</tr>
+									</ng-template>
+								</p-table>
+							</p-tabpanel>
+							<p-tabpanel value="2"> 
+								<ingr_catalogos_promociones_registro style="display: flex;justify-content: center;flex-wrap: wrap;align-content: center;align-items: center;"></ingr_catalogos_promociones_registro>
+							</p-tabpanel>
+						</p-tabpanels>
+					</p-tabs>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade bd-example-modal-lg" id="windowInfoPromocion" tabindex="-1" role="dialog" aria-labelledby="windowInfoPromocionLabel" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen" style="margin: 1%;width: 98%!important;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5 bg-blue-ModalTitle" id="windowInfoPromocionLabel">INFORMACI&Oacute;N DE PROMOCION REGISTRADA</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: transparent !important;"></button>
+      </div>
+      <div class="modal-body">
+        <div class="col-12">
+
+        </div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+    </div>
+  </div>
+</div>
+
+<p-dialog header="Informaci&oacute;n de promoci&oacute;n registrada" [(visible)]="windowPromocionesInfo" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+	@if (windowPromocionesInfo) {
+		<ingr_catalogos_promociones_info [desglose_promocion]="tokenPromocionInfo"></ingr_catalogos_promociones_info>
+	}
+</p-dialog>
+
+<p-dialog header="Descuentos eliminados" [(visible)]="windowPromocionesDeleted" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  <p-table #listDeletedPromo id="table_ing_promociones_false" [value]="arrayPromocionesDelete" dataKey="id" [paginator]="true"
+		[rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
+		[globalFilterFields]="['folio','fecha_delete','alias','concepto']">
+		<ng-template #caption>
+			<div class="flex">
+        <p-iconfield iconPosition="left" class="ml-auto">
+					<p-inputicon><i class="pi pi-search"></i></p-inputicon>
+					<input pInputText type="text" (input)="listDeletedPromo.filterGlobal($event.target.value, 'contains')"
+						placeholder="{{'bus_car' | translate}}" />
+				</p-iconfield>
+			</div>
+		</ng-template>
+		<ng-template #header>
+			<tr>
+				<th pSortableColumn="folio">Folio&nbsp;<p-sortIcon field="folio" /></th>
+				<th pSortableColumn="fecha_delete">{{'f_delete' | translate}}&nbsp;<p-sortIcon field="fecha_delete" /></th>
+				<th pSortableColumn="alias">Alias&nbsp;<p-sortIcon field="alias" /></th>
+				<th pSortableColumn="concepto">{{'concept' | translate}}&nbsp;<p-sortIcon field="concepto" /></th>
+				<th class="ultimo"></th>
+				<th class="ultimo"></th>
+			</tr>
+		</ng-template>
+		<ng-template #body let-listaPromodel>
+			<tr>
+				<td>{{listaPromodel.folio}}</td>
+				<td>{{listaPromodel.fecha_delete}}</td>
+        <td>{{listaPromodel.alias}}</td>
+        <td>{{listaPromodel.concepto}}</td>
+				<td class="ultimo">
+          <a class="btn btn_extend text-bg-success rounded-3" (click)="restauraPromocion(listaPromodel.token_promocion);">
+            <i class="fa-solid fa-trash-arrow-up"></i>&nbsp;{{'restore_row' | translate}}
+          </a>
+				</td>
+				<td class="ultimo">
+          <a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaPermPromocion(listaPromodel.token_promocion);">
+            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+          </a>
+				</td>
+			</tr>
+		</ng-template>
+		<ng-template pTemplate="emptymessage">
+			<tr>
+				<td colspan="6" class="text-center py-4">
+					<i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+					<p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+						{{'no_rows' | translate}}
+					</p>
+				</td>
+			</tr>
+		</ng-template>
+	</p-table>
+</p-dialog>

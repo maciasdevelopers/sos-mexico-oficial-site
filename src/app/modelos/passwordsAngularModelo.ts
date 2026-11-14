@@ -1,7 +1,7 @@
 export class passwordsAngularModelo{
-    constructor(
-        public passPrimera:string,
-        public passSegunda:string,
-        public passOlder:string,
-    ){}
+  constructor(
+    public currentPassword:string,
+    public newPassword:string,
+    public confirmPassword:string,
+  ){}
 }

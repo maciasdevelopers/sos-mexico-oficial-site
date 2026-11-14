@@ -34,7 +34,7 @@ import { UniMedServService, UnidadMedida } from '../../../../../servicios/uni-me
     '../../../../../styles/landing.css',
     '../../../../../styles/loading.css',
     '../../../../../styles/colores.css',
-    '../../../../../styles/explain.css',
+    '../../../../../styles/field_header.css',
     '../../../../../styles/navegador.css',
     '../../inventarios.css',
     './unidades-medida.component.css'

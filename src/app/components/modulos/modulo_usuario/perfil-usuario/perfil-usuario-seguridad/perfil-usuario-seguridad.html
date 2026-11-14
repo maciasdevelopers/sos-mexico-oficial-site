@@ -1,0 +1,93 @@
+<p-confirmpopup #cp>
+  <ng-template #headless let-message>
+    <div class="rounded p-4">
+      <i class="fa-solid fa-circle-info"></i>&nbsp;
+      <span>{{ message.message }}</span>
+      <div class="flex items-center gap-2 mt-4">
+        <p-button id="popUpAccept" class="accept" (onClick)="cp.onAccept()" [label]="popUpAccept" size="small" />
+        <p-button id="popUpReject" class="reject" (onClick)="cp.onReject()" [label]="popUpReject" [text]="true" size="small" severity="secondary" />
+      </div>
+    </div>
+  </ng-template>
+</p-confirmpopup>
+
+<div class="col-12 field_header">
+  <h6 class="title">{{'reset_password' | translate}}</h6>
+</div>
+
+<form class="formdata_log" id="formActPass" name="formActPass">
+  <div class="col-12">
+    <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 input-group input_group_pass">
+      <label for="currentPasswordSSIC" class="activeInput" style="margin: 0!important;"><i class="fa-solid fa-lock"></i>&nbsp;{{'current_password' | translate}}</label>
+      <input type="password" id="currentPasswordSSIC" class="form-control validate" aria-describedby="passwordHelpBlock" required (keyup)="validaCurrentPasswordReset($event.target);"
+        zxcvbn="passwordStrength" zx-min-score="2" zx-max-score="8" zx-extras="formLoginSsicUno" autocomplete="new-password">
+      <a class="btn waves-light blue darken-2" [ngClass]="!visor_current_pass_active ? 'disabled' : ''" [attr.disabled]="!visor_current_pass_active ? true : null" [attr.aria-disabled]="!visor_current_pass_active ? true : null"
+        (click)="visor_current_pass_active && viewPassword('currentPasswordSSIC');"><i class="fa-solid fa-eye"></i></a>  
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 input-group input_group_pass" style="padding-bottom: 2px !important;">
+      <label for="newPasswordSSIC" class="active activeInput" for="pass_act" id="lblpass_act"><i class="fa-solid fa-lock"></i>&nbsp;{{'new_password' | translate}}</label>
+      <input type="password" id="newPasswordSSIC" required (keyup)="keyupPrimerClave($event.target);">
+      <a class="btn waves-light blue darken-2" [ngClass]="!visor_new_pass_active ? 'disabled' : ''" [attr.disabled]="!visor_new_pass_active ? true : null" [attr.aria-disabled]="!visor_new_pass_active ? true : null"
+        (click)="visor_new_pass_active && viewPassword('newPasswordSSIC');"><i class="fa-solid fa-eye"></i></a>  
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6" style="padding-top: 0 !important;">
+      <div [class]="strengthClassPrimera" style="margin: 0;margin-top: 2px;"><span></span></div>
+      <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
+        <h6><i class="fa-solid" [ngClass]="contras.newPassword.length >= 8 ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Mínimo 8 caracteres</h6>
+      </div>
+      <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
+        <h6><i class="fa-solid" [ngClass]="mayusPrimera ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Una mayúscula</h6>
+      </div>
+      <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
+        <h6><i class="fa-solid" [ngClass]="minusPrimera ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Minúsculas</h6>
+      </div>
+      <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
+        <h6><i class="fa-solid" [ngClass]="numberPrimera ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Un número</h6>
+      </div>
+      <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
+        <h6><i class="fa-solid" [ngClass]="symbolPrimera ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Un carácter especial</h6>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 input-group input_group_pass" style="padding-bottom: 2px !important;">
+      <label class="active activeInput" for="pass_conf" id="lblpass_conf"><i class="fa-solid fa-lock"></i>&nbsp;{{'login_password_confirm' | translate}}</label>
+      <input class="validate" type="password" id="confirmPasswordSSIC" required (keyup)="keyupClaveConfirmacion($event.target);">
+      <a class="btn waves-light blue darken-2" [ngClass]="!visor_confirm_pass_active ? 'disabled' : ''" [attr.disabled]="!visor_confirm_pass_active ? true : null" [attr.aria-disabled]="!visor_confirm_pass_active ? true : null"
+        (click)="visor_confirm_pass_active && viewPassword('confirmPasswordSSIC');"><i class="fa-solid fa-eye"></i></a>  
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6" style="padding-top: 0 !important;">
+      <div [class]="strengthClassConfirmacion" style="margin: 0;margin-top: 2px;"><span></span></div>
+      <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
+        <h6><i class="fa-solid" [ngClass]="contras.confirmPassword.length >= 8 ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Mínimo 8 caracteres</h6>
+      </div>
+      <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
+        <h6><i class="fa-solid" [ngClass]="mayusConfirmacion ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Una mayúscula</h6>
+      </div>
+      <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
+        <h6><i class="fa-solid" [ngClass]="minusConfirmacion ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Minúsculas</h6>
+      </div>
+      <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
+        <h6><i class="fa-solid" [ngClass]="numberConfirmacion ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Un número</h6>
+      </div>
+      <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 field_header" style="margin: 0!important;">
+        <h6><i class="fa-solid" [ngClass]="symbolConfirmacion ? 'fa-check-double' : 'fa-xmark'"></i>&nbsp;Un carácter especial</h6>
+      </div>
+    </div>
+  </div>
+
+  <p id="eqpassword" class="eqpass">Campos vacios</p>
+  <div id="divCargaActPass" class="progress progressResetPass noneView" role="progressbar" aria-label="Success striped example" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar progress-bar-striped bg-success" style="width: 100%"></div>
+  </div>
+  <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+    <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!btnModalActPass ? 'disabled' : ''" [attr.disabled]="!btnModalActPass ? true : null" 
+      [attr.aria-disabled]="!btnModalActPass ? true : null" (click)="btnModalActPass && resetPassWordYa($event);">
+      <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+    </a>
+  </div>
+</form> 

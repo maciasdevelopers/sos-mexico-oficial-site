@@ -38,7 +38,7 @@ import { Subject, takeUntil } from 'rxjs';
     '../../../../styles/listas_ps.css',
     '../../../../styles/switches.css',
     '../../../../styles/colores.css',
-    '../../../../styles/explain.css',
+    '../../../../styles/field_header.css',
     '../../../../styles/dirpostales.css',
     '../../modulo_ssic_egresos/egresos.css',
     './compras_comisiones_lista_conc.component.css'

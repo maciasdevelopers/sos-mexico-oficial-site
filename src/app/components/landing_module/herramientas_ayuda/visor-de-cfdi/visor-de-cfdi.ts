@@ -16,7 +16,7 @@ import numeral from 'numeral';
     '../../../../styles/input_group.css',
     '../../../../styles/buttons.css',
     '../../../../styles/encabezados.css',
-    '../../../../styles/explain.css',
+    '../../../../styles/field_header.css',
     '../../../../styles/listas_ps.css',
     '../../../../styles/page_landing_index.css',
     './visor-de-cfdi.css'
@@ -150,7 +150,7 @@ export class VisorDeCfdi implements OnInit {
     });
   }
 
-  async cargaXmlCompra(e: any, objeto: any): Promise<void> {
+  async cargaXmlVisor(e: any, objeto: any): Promise<void> {
     const doc_xml = objeto.files[0];
 
     const xml_tipo = doc_xml.type == 'text/xml' && doc_xml.name.toLowerCase().endsWith('.xml');

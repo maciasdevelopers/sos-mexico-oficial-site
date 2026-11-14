@@ -1,51 +1,51 @@
 <p-dialog header="Informaci&oacute;n de nominas" [(visible)]="nominas_info_view" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (detNomi of data_nominas; track $index) {
     <div class="col-12 row">
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Folio</h6>
         <h6 class="content">{{detNomi.folio_interior}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">N&uacute;mero de n&oacute;mina</h6>
         <h6 class="content">{{detNomi.nomina_numero}}</h6>
       </div>
       <p-divider />
 
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago (Efectivo)</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">reporte total</h6>
         <h6 class="content">{{detNomi.nomina_reporte_efectivo}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">pagado</h6>
         <h6 class="content">{{detNomi.nomina_pago_efectivo}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Saldo</h6>
         <h6 class="content">{{detNomi.nomina_saldo_efectivo}}</h6>
       </div>
       <p-divider />
 
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago (Especie)</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">reporte total</h6>
         <h6 class="content">{{detNomi.nomina_reporte_especie}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">pagado</h6>
         <h6 class="content">{{detNomi.nomina_pago_especie}}</h6>
       </div>
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Saldo</h6>
         <h6 class="content">{{detNomi.nomina_saldo_especie}}</h6>
       </div>
       <p-divider />
 
-      <div class="col-12 explain">
+      <div class="col-12 field_header">
         <h6 class="title">Desglose completo</h6>
       </div>
       <p-table #listNewReporteTrabs [value]="detNomi.desglose_completo" dataKey="id" [paginator]="true" [rows]="10"

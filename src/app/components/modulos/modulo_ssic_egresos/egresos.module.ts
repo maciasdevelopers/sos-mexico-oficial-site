@@ -24,7 +24,9 @@ import { DashboardModule } from '../dashboard.module';
 
 import { ListaProvEgresosComponent } from './proveedores/lista/listaprovegresos.component';
 import { ValidacionProvEgresosComponent } from "./proveedores/validacion/validacionprovegresos.component";
-import { AltaProvEgresosComponent } from "./proveedores/alta/altaprovegresos.component";
+import { AltaProvEgresosMAINComponent } from './proveedores/alta_for_egresos/alta_for_egresos_main/alta_for_egresos_main.component';
+import { AltaProvEgresosNacionalComponent } from './proveedores/alta_for_egresos/alta_proveedor_mx/alta_proveedor_mx.component';
+import { AltaProvEgresosExtranjerosComponent } from './proveedores/alta_for_egresos/alta_proveedor_ext/alta_proveedor_ext.component';
 import { EgresosAltaProvReembolsosComponent } from './proveedores/alta_para_reembolsos/egresos_alta_prov_reembolsos.component';
 
 //compras_requisicion
@@ -86,11 +88,10 @@ import { PopoverModule } from 'primeng/popover';
 import { DialogModule } from 'primeng/dialog';
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
-registerLocaleData(localeMX);
 import { EEGRComisionesAvisosComponent } from '../modulo_ssic_compras_reembolsos/comisiones-avisos/comisiones-avisos.component';
 import { NgxMaterialIntlTelInputComponent } from 'ngx-material-intl-tel-input';
 import { ComprasSolicitarDescuentosComponent } from './compras/compra_nuevo_registro/compras_solicitar_descuentos/compras_solicitar_descuentos.component';
-import { ComprasSolicitudesDeDescuentoComponent } from './compras/compra_segumiento/compras_solicitudes_descuento/compras_solicitudes_descuento.component';
+import { ComprasSolicitudesDeDescuentoComponent } from './compras/compra_segumiento/compras_solicitudes_descuento/buy_soli_descto_list/buy_soli_descto_list.component';
 import { FacturacionproveedorComponent } from './compras/compra_nuevo_registro/compras_facturacion/facturacionproveedor.component';
 import { NotasCreditoProvAltaComponent } from './compras/compra_nuevo_registro/compras_notas_de_credito_prov/compras_notascreditoprvalta/compras_notascreditoprvalta.component';
 import { NotasCreditoProvListaComponent } from './compras/compra_nuevo_registro/compras_notas_de_credito_prov/compras_notascreditoprvlista/compras_notascreditoprvlista.component';
@@ -118,7 +119,8 @@ import { ConciliacionCFDIComponent } from './compras/conciliacion-cfdi/conciliac
 import { CardModule } from 'primeng/card';
 import { FieldsetModule } from 'primeng/fieldset';
 import { DesgloseRegistroCompraComponent } from './compras/compra_segumiento/desglose-registro-compra/desglose-registro-compra.component';
-import { SeguimientoOrdenpagoRegistroCompraComponent } from './compras/compra_segumiento/seguimiento-ordenpago-registro-compra/seguimiento-ordenpago-registro-compra.component';
+import { SeguimientoInsideOrdenPagoCompraComponent } from './compras/compra_segumiento/compra_seguimiento_orden_pago/seguim_orden_pago_inside/seguim_orden_pago_inside.component'; 
+import { SeguimientoWebOrdenPagoCompraComponent } from './compras/compra_segumiento/compra_seguimiento_orden_pago/seguim_orden_pago_web/seguim_orden_pago_web.component';
 import { SeguimientoOrdenrecepcionRegistroCompraComponent } from './compras/compra_segumiento/seguimiento-ordenrecepcion-registro-compra/seguimiento-ordenrecepcion-registro-compra.component';
 import { DataViewModule } from 'primeng/dataview';
 import { PanelMenuModule } from 'primeng/panelmenu';
@@ -157,7 +159,20 @@ import { TextTruncatePipe } from '../../../pipes/text-truncate-pipe';
 import { AvatarModule } from 'primeng/avatar';
 import { TreeModule } from 'primeng/tree';
 import { OrganizationChartModule } from 'primeng/organizationchart';
+import { ReclasificacionMain } from './reclasificacion_compras/reclasificacion-main/reclasificacion-main';
+import { ReclasificacionDesglose } from './reclasificacion_compras/reclasificacion-desglose/reclasificacion-desglose';
+import { BuySoliDescDetalle } from './compras/compra_segumiento/compras_solicitudes_descuento/buy-soli-desc-detalle/buy-soli-desc-detalle';
+import { PolizasTemplatesModule } from '../modulo_polizas_templates/polizasTemplates.module';
+import { ProveedorInfo } from './proveedores/proveedor-info/proveedor-info-main/proveedor-info-main';
+import { ProveedorInfoPago } from './proveedores/proveedor-info/proveedor-info-pago/proveedor-info-pago';
+import { ProveedorInfoContactos } from './proveedores/proveedor-info/proveedor-info-contactos/proveedor-info-contactos';
+import { ProveedorInfoCreditos } from './proveedores/proveedor-info/proveedor-info-creditos/proveedor-info-creditos';
+import { ProveedorInfoDocFiscales } from './proveedores/proveedor-info/proveedor-info-doc-fiscales/proveedor-info-doc-fiscales';
+import { ProveedorInfoPagosEnExceso } from './proveedores/proveedor-info/proveedor-info-pexceso/proveedor-info-pexceso';
+import { ProveedorInfoAnticipos } from './proveedores/proveedor-info/proveedor-info-anticipos/proveedor-info-anticipos';
+import { ProveedorInfoLocation } from './proveedores/proveedor-info/proveedor-info-location/proveedor-info-location';
 
+registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader();
 }
@@ -166,7 +181,9 @@ export function HttpLoaderFactory(http: HttpClient) {
   declarations: [
     ListaProvEgresosComponent,
     ValidacionProvEgresosComponent,
-    AltaProvEgresosComponent,
+    AltaProvEgresosMAINComponent,
+    AltaProvEgresosNacionalComponent,
+    AltaProvEgresosExtranjerosComponent,
     EgresosAltaProvReembolsosComponent,
     //compras
     ListaRequisicionComponent,
@@ -205,7 +222,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     NotasDebitoProvListaComponent,
     ConciliacionCFDIComponent,
     DesgloseRegistroCompraComponent,
-    SeguimientoOrdenpagoRegistroCompraComponent,
+    SeguimientoInsideOrdenPagoCompraComponent,
+    SeguimientoWebOrdenPagoCompraComponent,
     SeguimientoOrdenrecepcionRegistroCompraComponent,
     ProvVinculacionUsuarios,
     EgresosSolicitudesDeCancelacion,
@@ -226,7 +244,18 @@ export function HttpLoaderFactory(http: HttpClient) {
     LogisticaMonitorComponent,
     //CompraPeriodicaComponent,
     //ComprasDescuentosComponent,
-    TextTruncatePipe
+    TextTruncatePipe,
+    ReclasificacionMain,
+    ReclasificacionDesglose,
+    BuySoliDescDetalle,
+    ProveedorInfo,
+    ProveedorInfoPago,
+    ProveedorInfoContactos,
+    ProveedorInfoCreditos,
+    ProveedorInfoDocFiscales,
+    ProveedorInfoPagosEnExceso,
+    ProveedorInfoAnticipos,
+    ProveedorInfoLocation,
   ],
   imports: [
     //BrowserModule,
@@ -296,13 +325,14 @@ export function HttpLoaderFactory(http: HttpClient) {
     TreeModule,
     OrganizationChartModule,
     TranslateModule.forRoot({
-        loader: {
-            provide: TranslateLoader,
-            useFactory: HttpLoaderFactory,
-            deps: [HttpClient]
-        }
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
     }),
     NavegadorPrincipalModule,
+    PolizasTemplatesModule,
     EstablecimientosModule,
     A11yModule
 ],

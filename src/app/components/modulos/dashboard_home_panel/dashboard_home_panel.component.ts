@@ -1,8 +1,4 @@
 import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
-import { EmpresasServService } from '../../../servicios/ssic/empresas-serv.service';
-import { ChatServService } from '../../../servicios/ssic/chat-serv.service';
-import { SentinelArkManager } from '../../../servicios/sentinel-ark-manager';
-import { TranslateService } from '@ngx-translate/core';
 import { FnzsIndicadoresService } from '../../../servicios/ssic/fnzs-indicadores.service';
 import "bootstrap";
 import { SessionContextService } from '../../../servicios/session-context';
@@ -29,7 +25,7 @@ import { Router } from '@angular/router';
     '../../../styles/tooltips.css',
     '../../../styles/modals.css',
     '../../../styles/switches.css',
-    '../../../styles/div_explain.css',
+    '../../../styles/field_header.css',
     '../../../styles/cards.css',
     '../../../styles/page_landing_index.css',
   ]
@@ -48,29 +44,24 @@ export class DashboardHomePanelComponent implements OnInit, OnDestroy {
 
   // Variable para el binding [(ngModel)]
   busqueda_empresa: string = '';
-
   arrayConversacionChat: any = [];
-  listEmpresasVinc: any = [];
   private destroy$ = new Subject<void>();
 
-  constructor(private sentinela: SentinelArkManager,
-    private chatServ: ChatServService,
+  get empresa$() {
+    return this.sessionContext.empresa$();
+  }
+
+  constructor(
     private indicadores_serv: FnzsIndicadoresService,
     private cd: ChangeDetectorRef,
     private sessionContext: SessionContextService,
-    private empService: EmpresasServService,
-    public router: Router,
-    private translate: TranslateService) {
+    public router: Router) {
     //this.trans_late.use('es');
   }
 
   ngOnInit(): void {
-    this.listaEmpresasVinculadasUser();
-
     this.empresa$.pipe(takeUntil(this.destroy$)).subscribe(empresa => {
       if (empresa) {
-        this.sessionContext.loadModulosList();
-        this.sessionContext.loadSettingsList();
         this.lista_indicadores();
         this.listaChats();
       }
@@ -79,10 +70,6 @@ export class DashboardHomePanelComponent implements OnInit, OnDestroy {
     this.sessionContext.modulos$.pipe(takeUntil(this.destroy$)).subscribe(modulos => {
       this.generarAccesosDirectos(modulos);
     });
-  }
-
-  get empresa$() {
-    return this.sessionContext.empresa$();
   }
 
   generarAccesosDirectos(modulos: any[]) {
@@ -123,42 +110,6 @@ export class DashboardHomePanelComponent implements OnInit, OnDestroy {
         }
       }, error => { console.log(error); }
     );
-  }
-
-  listaEmpresasVinculadasUser() {
-    this.empService.listaEmpresasVinc().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.listEmpresasVinc = response.emp_result;
-          this.cd.detectChanges();
-        }
-      }, error => { console.log(error); }
-    );
-  }
-
-get empresasFiltradas() {
-  const termino = this.busqueda_empresa.toLowerCase().trim();
-  if (!termino) return this.listEmpresasVinc;
-
-  return this.listEmpresasVinc.filter((emp:any) =>
-    emp.name_abrev?.toLowerCase().includes(termino) ||
-    emp.company_name?.toLowerCase().includes(termino)
-  );
-}
-
-  cambiarEmpresa(empresa_token: any) {
-    this.sessionContext.selectEmpresaVinc(empresa_token)
-      .subscribe({
-        next: (context) => {
-          console.log(context);
-          // Guardar token nuevo
-          localStorage.setItem('user_code', context.large_token_access);
-          sessionStorage.setItem('inside_session_code', context.large_token_access);
-          this.sessionContext.setEmpresa(context);
-          // Opcional: refrescar app
-          //window.location.reload();
-        }
-      });
   }
 
   loadingContext() {
