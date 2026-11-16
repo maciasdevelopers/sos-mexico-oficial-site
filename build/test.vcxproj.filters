@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\sistemas\sos_entorno\sos-mexico-oficial-site\build\CMakeFiles\5278e3504af6a17e9315b6e1bf48bad1\symbols.node.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\sistemas\sos_entorno\sos-mexico-oficial-site\build\CMakeFiles\d07c4b4352f2ccd92bc6ab8383fc81ad\test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\sistemas\sos_entorno\sos-mexico-oficial-site\node_modules\nan\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\sistemas\sos_entorno\sos-mexico-oficial-site\build\CMakeFiles\test" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{2C66F558-38F6-3A43-A19C-713FCB86FDC8}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

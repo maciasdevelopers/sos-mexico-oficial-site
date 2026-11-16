@@ -1,0 +1,6 @@
+C:/sistemas/sos_entorno/sos-mexico-oficial-site/build/CMakeFiles/lint.dir
+C:/sistemas/sos_entorno/sos-mexico-oficial-site/build/CMakeFiles/test.dir
+C:/sistemas/sos_entorno/sos-mexico-oficial-site/build/CMakeFiles/forcetest.dir
+C:/sistemas/sos_entorno/sos-mexico-oficial-site/build/CMakeFiles/docs.dir
+C:/sistemas/sos_entorno/sos-mexico-oficial-site/build/CMakeFiles/ALL_BUILD.dir
+C:/sistemas/sos_entorno/sos-mexico-oficial-site/build/CMakeFiles/ZERO_CHECK.dir

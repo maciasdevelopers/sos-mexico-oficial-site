@@ -35,22 +35,34 @@ export class ListaPreciosServiceService {
       .pipe(catchError(this.handlerError));
     }
 
-    registraListaPrecios(token_cat_productos:any,token_lista_precios:any,precio_detalle:any,arrayImpuestos:any):Observable<any>{
-      let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-      let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_productos":token_cat_productos,
-        "token_lista_precios":token_lista_precios,"precio_detalle":precio_detalle,"arrayImpuestos":arrayImpuestos});
-      console.log(json);
-      let parametros = 'json='+json;
-      return this._httpClient.post(this.url+'ingresos_catalogos_registralistapreciosmercancias',parametros, {headers: headers})
+    registraListaPrecios(
+      token_articulo:string,
+      esquemas_impuestos:any,
+      impuestos:any,
+      precio_base:string,
+      pub_gen_precio:string,
+      medio_mayoreo_precio:string,
+      mayoreo_distribuidor_precio:string,
+      esp_corpo_precio:string,
+      promo_liquida_precio:string
+    ):Observable<any>{
+      let data = {
+        "token_articulo":token_articulo,
+        "esquemas_impuestos":esquemas_impuestos,
+        "impuestos":impuestos,
+        "precio_base":precio_base,
+        "pub_gen_precio":pub_gen_precio,
+        "medio_mayoreo_precio":medio_mayoreo_precio,
+        "mayoreo_distribuidor_precio":mayoreo_distribuidor_precio,
+        "esp_corpo_precio":esp_corpo_precio,
+        "promo_liquida_precio":promo_liquida_precio
+      };
+      return this._httpClient.post(this.url+'ingresos_catalogos_registralistapreciosmercancias',data)
       .pipe(catchError(this.handlerError));
     }
 
     updateListaPrecios():Observable<any>{
-      let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-      let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-      console.log(json);
-      let parametros = 'json='+json;
-      return this._httpClient.post(this.url+'ingresos_catalogos_updatelistapreciosmercancias',parametros, {headers: headers})
+      return this._httpClient.post(this.url+'ingresos_catalogos_updatelistapreciosmercancias',null)
       .pipe(catchError(this.handlerError));
     }
 
@@ -61,21 +73,21 @@ export class ListaPreciosServiceService {
     }
 
     simulaprecioservicio(token_cat_servicios:any,precio_base:any):Observable<any>{
-      let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-      let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_servicios":token_cat_servicios,"precio_base":precio_base});
-      console.log(json);
-      let parametros = 'json='+json;
-      return this._httpClient.post(this.url+'ingresos_catalogos_simulaprecioservicio',parametros, {headers: headers})
+      let data = {
+        "token_cat_servicios":token_cat_servicios,
+        "precio_base":precio_base
+      };
+      return this._httpClient.post(this.url+'ingresos_catalogos_simulaprecioservicio',data)
       .pipe(catchError(this.handlerError));
     }
 
     registraListaPreciosServ(token_cat_servicios:any,token_lista_precios:any,precio_detalle:any):Observable<any>{
-      let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-      let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"token_cat_servicios":token_cat_servicios,
-        "token_lista_precios":token_lista_precios,"precio_detalle":precio_detalle});
-      console.log(json);
-      let parametros = 'json='+json;
-      return this._httpClient.post(this.url+'ingresos_catalogos_registralistapreciosserv',parametros, {headers: headers})
+      let data = {
+        "token_cat_servicios":token_cat_servicios,
+        "token_lista_precios":token_lista_precios,
+        "precio_detalle":precio_detalle
+      };
+      return this._httpClient.post(this.url+'ingresos_catalogos_registralistapreciosserv',data)
       .pipe(catchError(this.handlerError));
     }
 

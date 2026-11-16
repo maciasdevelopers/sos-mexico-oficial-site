@@ -31,7 +31,33 @@
               </div>
             </td>
             <td class="name">{{gralLP.concepto}}</td>
-            <td><input class="inputImpuestos" type="number" id="inputMoneda{{rowIndex}}"></td>
+            <td>
+              <div class="col-12 input-group">
+                <p-select 
+                  [options]="catalogo_monedas_api" 
+                  [id]="gralLP.id_moneda_selector" 
+                  name="creditoMonedaProv" 
+                  optionLabel="_filtro_busqueda" 
+                  [filter]="true" 
+                  filterBy="_filtro_busqueda" 
+                  [showClear]="true" 
+                  appendTo="body" 
+                  [placeholder]="'opt_select' | translate" 
+                  class="w-full md:w-56"  
+                  (onChange)="monedaNewChange($event.value,gralLP);">
+                  <ng-template #selectedItem let-selectedOption>
+                    <div class="flex items-center gap-2">
+                      <div>{{selectedOption.code+" "+selectedOption.langEN}}</div>
+                    </div>
+                  </ng-template>
+                  <ng-template let-mon #item>
+                    <div class="flex items-center gap-2">
+                      <div>{{mon.code+" "+mon.langEN}}</div>
+                    </div>
+                  </ng-template>
+                </p-select>
+              </div>
+            </td>
             <td>
               <div class="col-12 input-group">
                 <p-select [options]="impuestosIngresos" id="selectLPImpuestos{{rowIndex}}" name="desgPayConcepto" [(ngModel)]="impuesto_selected" optionLabel="folio_impuesto" [filter]="true" appendTo="body" [showClear]="true" 
@@ -49,17 +75,22 @@
                 </p-select>
               </div>
             </td>
-            <td><input class="inputPrecioBase" type="number" id="inputPrecioBase{{rowIndex}}"></td>
-            <td><input class="inputPrecioPublicoGeneral" type="number" id="inputPrecioPublicoGeneral{{rowIndex}}"></td>
-            <td><input class="inputPrecioMedioMayoreo" type="number" id="inputPrecioMedioMayoreo{{rowIndex}}"></td>
-            <td><input class="inputPrecioMayoreo" type="number" id="inputPrecioMayoreo{{rowIndex}}"></td>
-            <td><input class="inputPrecioEspecialCorporativo" type="number" id="inputPrecioEspecialCorporativo{{rowIndex}}"></td>
-            <td><input class="inputPrecioPromocionalLiquidacion" type="number" id="inputPrecioPromocionalLiquidacion{{rowIndex}}"></td>
+            <td><input class="inputPrecioBase" type="number" [id]="gralLP.idGralInputPrecioBase" (keyup)="inputNewPrecioBase($event.target,gralLP);"></td>
+            <td><input class="inputPrecioPublicoGeneral" type="number" [id]="gralLP.idGralInputPrecioPublicoGeneral" (keyup)="inputNewPubGenPrecio($event.target,gralLP);"></td>
+            <td><input class="inputPrecioMedioMayoreo" type="number" [id]="gralLP.idGralInputPrecioMedioMayoreo" (keyup)="inputNewMedioMayoreoPrecio($event.target,gralLP);"></td>
+            <td><input class="inputPrecioMayoreo" type="number" [id]="gralLP.idGralInputPrecioMayoreo" (keyup)="inputNewlpMayoreodistribuidorPrecio($event.target,gralLP);"></td>
+            <td><input class="inputPrecioEspecialCorporativo" type="number" [id]="gralLP.idGralInputPrecioEspecialCorporativo" (keyup)="inputNewEspCorpoPrecio($event.target,gralLP);"></td>
+            <td><input class="inputPrecioPromocionalLiquidacion" type="number" [id]="gralLP.idGralInputPrecioPromocionalLiquidacion" (keyup)="inputNewPromoLiquidaPrecio($event.target,gralLP);"></td>
             <td class="ultimo">
-              <a class="btn btn_extend text-bg-success rounded-3">
-                <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
-              </a>
-              <!--<a href="" class="btn waves-effect btn-floating waves-light green darken-2 modal-trigger">&#xf1f8;</a>-->
+              @if (gralLP.lista_vacia) {
+                <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBTNArtLPReg(gralLP) ? 'disabled' : ''" 
+                  [attr.disabled]="!habilitaBTNArtLPReg(gralLP) ? true : null" [attr.aria-disabled]="!habilitaBTNArtLPReg(gralLP) ? true : null"
+                  (click)="registraPrecioLista(gralLP);">
+                  <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                </a>
+                <!--<a href="" class="btn waves-effect btn-floating waves-light green darken-2 modal-trigger">&#xf1f8;</a>-->
+              } @else {
+              }
             </td>
           </tr>
         </ng-template>
@@ -132,8 +163,7 @@
                 </td>
                 <td class="dat-first">${{preciosprod.simulacion}}</td>
                 <td class="dat-third ultimo">
-                  <button class="btn text-bg-success rounded-3"
-                    (click)="registraPrecioLista($event.target,mercLP.c_token,preciosprod.token_lista_precios,pos2);">
+                  <button class="btn text-bg-success rounded-3"><!--(click)="registraPrecioLista($event.target,mercLP.c_token,preciosprod.token_lista_precios,pos2);"-->
                     <i class="fa-solid fa-floppy-disk"></i>
                   </button>
                 </td>

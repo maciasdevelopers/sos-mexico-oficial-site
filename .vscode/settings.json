@@ -1,4 +1,5 @@
 {
   "git.alwaysShowStagedChangesResourceGroup": true,
-  "git.followTagsWhenSync": true
+  "git.followTagsWhenSync": true,
+  "cmake.sourceDirectory": "C:/sistemas/sos_entorno/sos-mexico-oficial-site/node_modules/nan"
 }
