@@ -60,8 +60,8 @@
             </td>
             <td>
               <div class="col-12 input-group">
-                <p-select [options]="impuestosIngresos" id="selectLPImpuestos{{rowIndex}}" name="desgPayConcepto" [(ngModel)]="impuesto_selected" optionLabel="folio_impuesto" [filter]="true" appendTo="body" [showClear]="true" 
-                  filterBy="folio_impuesto,concepto_impuesto,abreviacion_impuesto" [placeholder]="'opt_select' | translate" optionValue="token_catalogo_impuesto" class="w-full md:w-56" (onChange)="changeDesgPayConcepto($event.value,rowIndex);">
+                <p-select [options]="impuestosIngresos" id="selectLPImpuestos{{rowIndex}}" name="desgPayConcepto" optionLabel="folio_impuesto" [filter]="true" appendTo="body" [showClear]="true" 
+                  filterBy="folio_impuesto,concepto_impuesto,abreviacion_impuesto" [placeholder]="'opt_select' | translate" optionValue="token_catalogo_impuesto" class="w-full md:w-56" (onChange)="changeDesgPayConcepto($event.value,gralLP,rowIndex);">
                   <ng-template #selectedItem let-sel>
                     <div class="flex items-center gap-2">
                       <div>{{sel.folio_impuesto+' '+sel.concepto_impuesto+' ('+sel.abreviacion_impuesto+')'}}</div>

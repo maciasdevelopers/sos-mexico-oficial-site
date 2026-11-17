@@ -159,13 +159,16 @@ export class ListaPreciosComponent implements OnInit {
     typeof mnd !== 'undefined' ? this.validator.correctoSelectBrowser(creditoMonedaProv) : this.validator.errorSelectBrowser(creditoMonedaProv);
   }
 
-  changeDesgPayConcepto(token_catalogo_impuesto: any,index:number) {
+  changeDesgPayConcepto(token_catalogo_impuesto: any,articulo: any,index:number) {
     console.log(token_catalogo_impuesto);
     var desgPayConcepto = document.getElementById("selectLPImpuestos"+index);
     let impList = this.impuestosIngresos.find((row: any) => row.token_catalogo_impuesto === token_catalogo_impuesto);
     const validacion = token_catalogo_impuesto != '' && typeof impList !== 'undefined';
-    //this.modelDeclaracionPagar.concepto_de_pago_token = validacion ? impList.token_catalogo_impuesto : '';
-    //this.modelDeclaracionPagar.concepto_de_pago_name = validacion ? impList.folio_impuesto + ' ' + impList.concepto_impuesto + ' (' + impList.abreviacion_impuesto + ')' : '';
+    if (validacion) {      
+      articulo.impuestos.push({
+        "token_catalogo_impuesto": token_catalogo_impuesto
+      });
+    }
     validacion ? this.validator.correctoSelectBrowser(desgPayConcepto) : this.validator.errorSelectBrowser(desgPayConcepto);
   }
 
@@ -253,10 +256,10 @@ export class ListaPreciosComponent implements OnInit {
                   showConfirmButton:false,
                   timer: 3000
                 });
-                //this.getListaPrecios();
+                this.catalogoGralListaPrecios();
                 //this.getProductosLista();
                 //this.getServiciosLista();
-                this.getCatalogoGeneralImpuestos();
+                this.limpiarPartidaListaPrecios(articulo);
               }
               if (response.status == 'error') {
                 Swal.fire({
@@ -295,10 +298,10 @@ export class ListaPreciosComponent implements OnInit {
                   showConfirmButton:false,
                   timer: 3000
                 });
-                //this.getListaPrecios();
+                this.catalogoGralListaPrecios();
                 //this.getProductosLista();
                 //this.getServiciosLista();
-                this.getCatalogoGeneralImpuestos();
+                this.limpiarPartidaListaPrecios(articulo);
               }
               if (response.status == 'error') {
                 Swal.fire({
@@ -317,6 +320,26 @@ export class ListaPreciosComponent implements OnInit {
         }
       }
     })
+  }
+
+  limpiarPartidaListaPrecios(articulo:any){
+    var gralInputPrecioBase = document.getElementById(articulo.idGralInputPrecioBase);
+    this.validator.limpiaInputRow(gralInputPrecioBase);
+
+    var gralInputPrecioPublicoGeneral = document.getElementById(articulo.idGralInputPrecioPublicoGeneral);
+    this.validator.limpiaInputRow(gralInputPrecioPublicoGeneral);
+    
+    var gralInputPrecioMedioMayoreo = document.getElementById(articulo.idGralInputPrecioMedioMayoreo);
+    this.validator.limpiaInputRow(gralInputPrecioMedioMayoreo);
+    
+    var gralInputPrecioMayoreo = document.getElementById(articulo.idGralInputPrecioMayoreo);
+    this.validator.limpiaInputRow(gralInputPrecioMayoreo);
+    
+    var gralInputPrecioEspecialCorporativo = document.getElementById(articulo.idGralInputPrecioEspecialCorporativo);
+    this.validator.limpiaInputRow(gralInputPrecioEspecialCorporativo);
+    
+    var gralInputPrecioPromocionalLiquidacion = document.getElementById(articulo.idGralInputPrecioPromocionalLiquidacion);
+    this.validator.limpiaInputRow(gralInputPrecioPromocionalLiquidacion);
   }
 
   monedaUpdateChange(opcion: any) {
