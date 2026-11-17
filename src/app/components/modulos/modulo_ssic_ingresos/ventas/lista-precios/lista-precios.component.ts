@@ -165,7 +165,7 @@ export class ListaPreciosComponent implements OnInit {
     let impList = this.impuestosIngresos.find((row: any) => row.token_catalogo_impuesto === token_catalogo_impuesto);
     const validacion = token_catalogo_impuesto != '' && typeof impList !== 'undefined';
     if (validacion) {      
-      articulo.impuestos.push({
+      articulo.lp_impuestos_new.push({
         "token_catalogo_impuesto": token_catalogo_impuesto
       });
     }
