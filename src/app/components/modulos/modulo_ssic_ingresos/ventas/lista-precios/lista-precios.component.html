@@ -75,7 +75,7 @@
                 </p-select>
               </div>
             </td>
-            <td><input class="inputPrecioBase" type="number" [id]="gralLP.idGralInputPrecioBase" (keyup)="inputNewPrecioBase($event.target,gralLP);"></td>
+            <td><input class="inputPrecioBase" type="number" [id]="gralLP.idGralInputPrecioBase" [value]="gralLP.lp_precio_base" (keyup)="inputNewPrecioBase($event.target,gralLP);"></td>
             <td><input class="inputPrecioPublicoGeneral" type="number" [id]="gralLP.idGralInputPrecioPublicoGeneral" (keyup)="inputNewPubGenPrecio($event.target,gralLP);"></td>
             <td><input class="inputPrecioMedioMayoreo" type="number" [id]="gralLP.idGralInputPrecioMedioMayoreo" (keyup)="inputNewMedioMayoreoPrecio($event.target,gralLP);"></td>
             <td><input class="inputPrecioMayoreo" type="number" [id]="gralLP.idGralInputPrecioMayoreo" (keyup)="inputNewlpMayoreodistribuidorPrecio($event.target,gralLP);"></td>
