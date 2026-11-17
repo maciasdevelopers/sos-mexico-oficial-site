@@ -76,11 +76,11 @@
               </div>
             </td>
             <td><input class="inputPrecioBase" type="number" [id]="gralLP.idGralInputPrecioBase" [value]="gralLP.lp_precio_base" (keyup)="inputNewPrecioBase($event.target,gralLP);"></td>
-            <td><input class="inputPrecioPublicoGeneral" type="number" [id]="gralLP.idGralInputPrecioPublicoGeneral" (keyup)="inputNewPubGenPrecio($event.target,gralLP);"></td>
-            <td><input class="inputPrecioMedioMayoreo" type="number" [id]="gralLP.idGralInputPrecioMedioMayoreo" (keyup)="inputNewMedioMayoreoPrecio($event.target,gralLP);"></td>
-            <td><input class="inputPrecioMayoreo" type="number" [id]="gralLP.idGralInputPrecioMayoreo" (keyup)="inputNewlpMayoreodistribuidorPrecio($event.target,gralLP);"></td>
-            <td><input class="inputPrecioEspecialCorporativo" type="number" [id]="gralLP.idGralInputPrecioEspecialCorporativo" (keyup)="inputNewEspCorpoPrecio($event.target,gralLP);"></td>
-            <td><input class="inputPrecioPromocionalLiquidacion" type="number" [id]="gralLP.idGralInputPrecioPromocionalLiquidacion" (keyup)="inputNewPromoLiquidaPrecio($event.target,gralLP);"></td>
+            <td><input class="inputPrecioPublicoGeneral" type="number" [id]="gralLP.idGralInputPrecioPublicoGeneral" [value]="gralLP.lp_pup_gen_precio" (keyup)="inputNewPubGenPrecio($event.target,gralLP);"></td>
+            <td><input class="inputPrecioMedioMayoreo" type="number" [id]="gralLP.idGralInputPrecioMedioMayoreo" [value]="gralLP.lp_medio_mayoreo_precio" (keyup)="inputNewMedioMayoreoPrecio($event.target,gralLP);"></td>
+            <td><input class="inputPrecioMayoreo" type="number" [id]="gralLP.idGralInputPrecioMayoreo" [value]="gralLP.lp_mayoreo_distribuidor_precio" (keyup)="inputNewlpMayoreodistribuidorPrecio($event.target,gralLP);"></td>
+            <td><input class="inputPrecioEspecialCorporativo" type="number" [id]="gralLP.idGralInputPrecioEspecialCorporativo" [value]="gralLP.lp_esp_corpo_precio" (keyup)="inputNewEspCorpoPrecio($event.target,gralLP);"></td>
+            <td><input class="inputPrecioPromocionalLiquidacion" type="number" [id]="gralLP.idGralInputPrecioPromocionalLiquidacion" [value]="gralLP.lp_promo_liquida_precio" (keyup)="inputNewPromoLiquidaPrecio($event.target,gralLP);"></td>
             <td class="ultimo">
               @if (gralLP.lista_vacia) {
                 <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBTNArtLPReg(gralLP) ? 'disabled' : ''" 
