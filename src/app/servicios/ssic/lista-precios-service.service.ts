@@ -83,11 +83,29 @@ export class ListaPreciosServiceService {
       .pipe(catchError(this.handlerError));
     }
 
-    registraListaPreciosServ(token_cat_servicios:any,token_lista_precios:any,precio_detalle:any):Observable<any>{
+    registraListaPreciosServ(
+      token_articulo:string,
+      moneda_homologada:string,
+      esquemas_impuestos:any,
+      impuestos:any,
+      precio_base:string,
+      pub_gen_precio:string,
+      medio_mayoreo_precio:string,
+      mayoreo_distribuidor_precio:string,
+      esp_corpo_precio:string,
+      promo_liquida_precio:string
+    ):Observable<any>{
       let data = {
-        "token_cat_servicios":token_cat_servicios,
-        "token_lista_precios":token_lista_precios,
-        "precio_detalle":precio_detalle
+        "token_articulo":token_articulo,
+        "moneda_homologada":moneda_homologada,
+        "esquemas_impuestos":esquemas_impuestos,
+        "impuestos":impuestos,
+        "precio_base":precio_base,
+        "pub_gen_precio":pub_gen_precio,
+        "medio_mayoreo_precio":medio_mayoreo_precio,
+        "mayoreo_distribuidor_precio":mayoreo_distribuidor_precio,
+        "esp_corpo_precio":esp_corpo_precio,
+        "promo_liquida_precio":promo_liquida_precio
       };
       return this._httpClient.post(this.url+'ingresos_catalogos_registralistapreciosserv',data)
       .pipe(catchError(this.handlerError));

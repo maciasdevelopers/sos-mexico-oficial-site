@@ -85,7 +85,7 @@
               @if (gralLP.lista_vacia) {
                 <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBTNArtLPReg(gralLP) ? 'disabled' : ''" 
                   [attr.disabled]="!habilitaBTNArtLPReg(gralLP) ? true : null" [attr.aria-disabled]="!habilitaBTNArtLPReg(gralLP) ? true : null"
-                  (click)="registraPrecioLista(gralLP);">
+                  (click)="registraArtListaPrecios(gralLP);">
                   <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
                 </a>
                 <!--<a href="" class="btn waves-effect btn-floating waves-light green darken-2 modal-trigger">&#xf1f8;</a>-->
@@ -163,7 +163,7 @@
                 </td>
                 <td class="dat-first">${{preciosprod.simulacion}}</td>
                 <td class="dat-third ultimo">
-                  <button class="btn text-bg-success rounded-3"><!--(click)="registraPrecioLista($event.target,mercLP.c_token,preciosprod.token_lista_precios,pos2);"-->
+                  <button class="btn text-bg-success rounded-3"><!--(click)="registraArtListaPrecios($event.target,mercLP.c_token,preciosprod.token_lista_precios,pos2);"-->
                     <i class="fa-solid fa-floppy-disk"></i>
                   </button>
                 </td>

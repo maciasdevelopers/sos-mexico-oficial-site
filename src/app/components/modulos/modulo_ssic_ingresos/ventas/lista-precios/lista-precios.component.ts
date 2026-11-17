@@ -218,7 +218,7 @@ export class ListaPreciosComponent implements OnInit {
     return okMoneda && okPrecioBase && otrosPrecios;
   }
 
-  registraPrecioLista(articulo:any){
+  registraArtListaPrecios(articulo:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: "¿Desea guardar el precio de este producto?",
@@ -230,47 +230,91 @@ export class ListaPreciosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.precServ.registraListaPreciosProd(
-          articulo.token_articulo,
-          articulo.lp_moneda_homologada_new,
-          articulo.lp_esquemas_impuestos_new,
-          articulo.lp_impuestos_new,
-          articulo.lp_precio_base_new,
-          articulo.lp_pub_gen_precio_new,
-          articulo.lp_medio_mayoreo_precio_new,
-          articulo.lp_mayoreo_distribuidor_precio_new,
-          articulo.lp_esp_corpo_precio_new,
-          articulo.lp_promo_liquida_precio_new
-        ).subscribe(
-          response => {
-            let translate_response = this.translate.instant(response.message);
-            if (response.status == 'success') {
-              Swal.fire({
-                position:'center',
-                icon: 'success',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              });
-              //this.getListaPrecios();
-              //this.getProductosLista();
-              //this.getServiciosLista();
-              this.getCatalogoGeneralImpuestos();
+        if (articulo.identificador == 'Producto') {
+          this.precServ.registraListaPreciosProd(
+            articulo.token_articulo,
+            articulo.lp_moneda_homologada_new,
+            articulo.lp_esquemas_impuestos_new,
+            articulo.lp_impuestos_new,
+            articulo.lp_precio_base_new,
+            articulo.lp_pub_gen_precio_new,
+            articulo.lp_medio_mayoreo_precio_new,
+            articulo.lp_mayoreo_distribuidor_precio_new,
+            articulo.lp_esp_corpo_precio_new,
+            articulo.lp_promo_liquida_precio_new
+          ).subscribe(
+            response => {
+              let translate_response = this.translate.instant(response.message);
+              if (response.status == 'success') {
+                Swal.fire({
+                  position:'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                });
+                //this.getListaPrecios();
+                //this.getProductosLista();
+                //this.getServiciosLista();
+                this.getCatalogoGeneralImpuestos();
+              }
+              if (response.status == 'error') {
+                Swal.fire({
+                  position:'top-end',
+                  icon: 'warning',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                })
+              }
+            },
+            error => {
+              console.log(error);
             }
-            if (response.status == 'error') {
-              Swal.fire({
-                position:'top-end',
-                icon: 'warning',
-                title: translate_response,
-                showConfirmButton:false,
-                timer: 3000
-              })
+          );
+        } else {
+          this.precServ.registraListaPreciosServ(
+            articulo.token_articulo,
+            articulo.lp_moneda_homologada_new,
+            articulo.lp_esquemas_impuestos_new,
+            articulo.lp_impuestos_new,
+            articulo.lp_precio_base_new,
+            articulo.lp_pub_gen_precio_new,
+            articulo.lp_medio_mayoreo_precio_new,
+            articulo.lp_mayoreo_distribuidor_precio_new,
+            articulo.lp_esp_corpo_precio_new,
+            articulo.lp_promo_liquida_precio_new
+          ).subscribe(
+            response => {
+              let translate_response = this.translate.instant(response.message);
+              if (response.status == 'success') {
+                Swal.fire({
+                  position:'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                });
+                //this.getListaPrecios();
+                //this.getProductosLista();
+                //this.getServiciosLista();
+                this.getCatalogoGeneralImpuestos();
+              }
+              if (response.status == 'error') {
+                Swal.fire({
+                  position:'top-end',
+                  icon: 'warning',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                })
+              }
+            },
+            error => {
+              console.log(error);
             }
-          },
-          error => {
-            console.log(error);
-          }
-        );
+          );
+        }
       }
     })
   }
@@ -705,7 +749,7 @@ export class ListaPreciosComponent implements OnInit {
               const serv = this.lista_precios_servicios[i];
               if (serv['c_token'] == token_cat_servicios && this.lista_precios_servicios[i]['arrayListaPrecios'][position2]['token_lista_precios'] == token_lista_precios) {
                 var precio_detalle = this.lista_precios_servicios[i]['arrayListaPrecios'][position2]['precio_detalle'];
-                this.precServ.registraListaPreciosServ(token_cat_servicios,token_lista_precios,precio_detalle).subscribe(
+                /*this.precServ.registraListaPreciosServ(token_cat_servicios,token_lista_precios,precio_detalle).subscribe(
                   response => {
                     let translate_response = this.translate.instant(response.message);
                     if (response.status == 'success') {
@@ -734,7 +778,7 @@ export class ListaPreciosComponent implements OnInit {
                   error => {
                     console.log(error);
                   }
-                );
+                );*/
               }
             }
           } else {
