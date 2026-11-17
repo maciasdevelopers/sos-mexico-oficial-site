@@ -230,8 +230,9 @@ export class ListaPreciosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.precServ.registraListaPrecios(
+        this.precServ.registraListaPreciosProd(
           articulo.token_articulo,
+          articulo.lp_moneda_homologada_new,
           articulo.lp_esquemas_impuestos_new,
           articulo.lp_impuestos_new,
           articulo.lp_precio_base_new,

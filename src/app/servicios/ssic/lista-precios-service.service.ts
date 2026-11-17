@@ -35,8 +35,9 @@ export class ListaPreciosServiceService {
       .pipe(catchError(this.handlerError));
     }
 
-    registraListaPrecios(
+    registraListaPreciosProd(
       token_articulo:string,
+      moneda_homologada:string,
       esquemas_impuestos:any,
       impuestos:any,
       precio_base:string,
@@ -48,6 +49,7 @@ export class ListaPreciosServiceService {
     ):Observable<any>{
       let data = {
         "token_articulo":token_articulo,
+        "moneda_homologada":moneda_homologada,
         "esquemas_impuestos":esquemas_impuestos,
         "impuestos":impuestos,
         "precio_base":precio_base,
