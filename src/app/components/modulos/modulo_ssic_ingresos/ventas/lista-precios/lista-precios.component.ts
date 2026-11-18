@@ -51,7 +51,7 @@ export class ListaPreciosComponent implements OnInit {
   public form_precios_detail:boolean = false;
   preciosDetailImpuestos:any = [];
 
-  impuestosIngresos:any = [];
+  esquemasImpuestos:any = [];
   impuesto_selected: any = null;
   catalogo_monedas_api: any = [];
   moneda_selected = null;
@@ -92,11 +92,11 @@ export class ListaPreciosComponent implements OnInit {
   }
 
   getCatalogoGeneralImpuestos(){
-    this._catImp.catalogoImpuestosTrueIngresos().subscribe(
+    this._catImp.esquemaImpuestosCatalogoEnabled().subscribe(
       response => {
         if (response.status == 'success') {
-          this.impuestosIngresos = response.impuestos;
-          console.log(this.impuestosIngresos); 
+          this.esquemasImpuestos = response.esquemas;
+          console.log(this.esquemasImpuestos); 
         }
       },
       error => {
@@ -214,14 +214,14 @@ export class ListaPreciosComponent implements OnInit {
     typeof mnd !== 'undefined' ? this.validator.correctoSelectBrowser(creditoMonedaProv) : this.validator.errorSelectBrowser(creditoMonedaProv);
   }
 
-  changeDesgPayConcepto(token_catalogo_impuesto: any,articulo: any,index:number) {
-    console.log(token_catalogo_impuesto);
+  changeDesgPayConcepto(esquema_token: any,articulo: any,index:number) {
+    console.log(esquema_token);
     var desgPayConcepto = document.getElementById("selectLPImpuestos"+index);
-    let impList = this.impuestosIngresos.find((row: any) => row.token_catalogo_impuesto === token_catalogo_impuesto);
-    const validacion = token_catalogo_impuesto != '' && typeof impList !== 'undefined';
+    let impList = this.esquemasImpuestos.find((row: any) => row.esquema_token === esquema_token);
+    const validacion = esquema_token != '' && typeof impList !== 'undefined';
     if (validacion) {      
       articulo.lp_impuestos_new.push({
-        "token_catalogo_impuesto": token_catalogo_impuesto
+        "esquema_token": esquema_token
       });
     }
     validacion ? this.validator.correctoSelectBrowser(desgPayConcepto) : this.validator.errorSelectBrowser(desgPayConcepto);
@@ -405,14 +405,14 @@ export class ListaPreciosComponent implements OnInit {
     validacion ? this.validator.correctoSelectBrowser(lprecios_update_moneda) : this.validator.errorSelectBrowser(lprecios_update_moneda);
   }
 
-  lPreciosEditImpuestos(token_catalogo_impuesto: any,articulo: any) {
-    console.log(token_catalogo_impuesto);
+  lPreciosEditImpuestos(esquema_token: any,articulo: any) {
+    console.log(esquema_token);
     var lprecios_update_impuestos = document.getElementById("lprecios_update_impuestos");
-    let impList = this.impuestosIngresos.find((row: any) => row.token_catalogo_impuesto === token_catalogo_impuesto);
-    const validacion = token_catalogo_impuesto != '' && typeof impList !== 'undefined';
+    let impList = this.esquemasImpuestos.find((row: any) => row.esquema_token === esquema_token);
+    const validacion = esquema_token != '' && typeof impList !== 'undefined';
     if (validacion) {      
       articulo.lp_impuestos_new.push({
-        "token_catalogo_impuesto": token_catalogo_impuesto
+        "esquema_token": esquema_token
       });
     }
     validacion ? this.validator.correctoSelectBrowser(lprecios_update_impuestos) : this.validator.errorSelectBrowser(lprecios_update_impuestos);
