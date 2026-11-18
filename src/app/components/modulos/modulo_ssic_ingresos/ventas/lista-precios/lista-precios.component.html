@@ -588,6 +588,7 @@
                   <th class="ultimo"></th>
                   <th pSortableColumn="esquema_folio">folio&nbsp;<p-sortIcon field="esquema_folio" /></th>
                   <th pSortableColumn="esquema_concepto">{{'desc' | translate}}&nbsp;<p-sortIcon field="esquema_concepto" /></th>
+                  <th class="ultimo"></th>
                 </tr>
               </ng-template>
               <ng-template #body let-esqList let-rowIndex="rowIndex">
@@ -599,6 +600,15 @@
                   </td>
                   <td>{{esqList.esquema_folio}}</td>
                   <td>{{esqList.esquema_concepto}}</td>
+                  <td class="ultimo">
+                    <div class="form-check form-switch form-check-reverse switch_primario switch_delete"
+                      style="justify-content: center;flex-direction: column;">
+                      <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox"
+                        [checked]="esqList.esquema_proceso_eliminacion == true"
+                        (click)="deleteAnexoDocs(esqList);"
+                        style="width: 80%!important;">
+                    </div>
+                  </td>
                 </tr>
               </ng-template>
               <ng-template pTemplate="emptymessage">

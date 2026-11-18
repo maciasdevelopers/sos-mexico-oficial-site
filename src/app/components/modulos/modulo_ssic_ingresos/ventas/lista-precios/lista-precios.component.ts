@@ -1,4 +1,4 @@
-import { Component,OnInit, ElementRef, Renderer2, ViewChild, Input } from '@angular/core';
+import { Component,OnInit, ElementRef, Renderer2, ViewChild, Input, ChangeDetectorRef } from '@angular/core';
 import { ListaPreciosServiceService } from '../../../../../servicios/ssic/lista-precios-service.service';
 import { ProductosService } from '../../../../../servicios/ssic/productos.service';
 import { ServiciosService } from '../../../../../servicios/ssic/servicios.service';
@@ -65,6 +65,7 @@ export class ListaPreciosComponent implements OnInit {
     private validator:ValidatorServService,
     private _catImp: ImpuestosServService,
     private translate:TranslateService,
+    private cd: ChangeDetectorRef,
     private _servicioServ:ServiciosService) {
   }
 
@@ -454,6 +455,24 @@ export class ListaPreciosComponent implements OnInit {
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
+  deleteAnexoDocs(esquema:any): void {
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_delete"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_delete"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        esquema.esquema_proceso_eliminacion = esquema.esquema_proceso_eliminacion ? false : true;
+        this.cd.detectChanges();
+      }
+    });
+  }
+
   habilitaBTNArtLPUpdate(articulo:any){
     const okMoneda = articulo.lp_moneda_homologada_new != '' && this.validator.filtroAlfaNumerico(articulo.lp_moneda_homologada_new) && articulo.lp_moneda_homologada_new != articulo.lp_moneda_homologada;
     const okImpuestos = articulo.lp_esquemas_impuestos_new.length > 0 || articulo.lp_esquema_imp_new.length;
@@ -543,6 +562,7 @@ export class ListaPreciosComponent implements OnInit {
         }
       });
     }
+
     actualizaPrecioProducto(articulo:any){
       Swal.fire({
         title: this.translate.instant("swal_attenc"),
