@@ -9,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import numeral from 'numeral';
 import { MonedasService } from '../../../../../servicios/monedas.service';
+import { Popover } from 'primeng/popover';
 
 @Component({
   selector: 'ingresos_ventas_lista_precios',
@@ -48,11 +49,13 @@ export class ListaPreciosComponent implements OnInit {
   public window_lista_precios_detalle:boolean = false;
   lista_precios_detalle:any = null;
   public form_precios_detail:boolean = false;
+  preciosDetailImpuestos:any = [];
 
   impuestosIngresos:any = [];
   impuesto_selected: any = null;
   catalogo_monedas_api: any = [];
   moneda_selected = null;
+  @ViewChild('popOverImpuestos') popOverImpuestos!: Popover;
 
   constructor(
     private router:ActivatedRoute,
@@ -310,6 +313,11 @@ export class ListaPreciosComponent implements OnInit {
                 });
                 articulo.token_det_list_precios = response.token_registrado;
                 this.listaPreciosActualizacion(articulo);
+
+                let partida_prod = this.lista_precios_mercancias.find((rowProd:any) => rowProd.token_det_list_precios === articulo.token_det_list_precios)
+                if (typeof partida_prod !== 'undefined') {
+                  this.listaPreciosActualizacion(partida_prod);
+                }
                 this.limpiarPartidaListaPrecios(articulo);
               }
               if (response.status == 'error') {
@@ -351,6 +359,11 @@ export class ListaPreciosComponent implements OnInit {
                 });
                 articulo.token_det_list_precios = response.token_registrado;
                 this.listaPreciosActualizacion(articulo);
+
+                let partida_serv = this.lista_precios_servicios.find((rowServ:any) => rowServ.token_det_list_precios === articulo.token_det_list_precios)
+                if (typeof partida_serv !== 'undefined') {
+                  this.listaPreciosActualizacion(partida_serv);
+                }
                 this.limpiarPartidaListaPrecios(articulo);
               }
               if (response.status == 'error') {
@@ -376,6 +389,11 @@ export class ListaPreciosComponent implements OnInit {
     this.window_lista_precios_detalle = true;
     this.lista_precios_detalle = articulo;
     this.form_precios_detail = true;
+    this.preciosDetailImpuestos = [];
+  }
+
+  toggleMails(event: any) {
+    this.popOverImpuestos.toggle(event);
   }
   
   lPreciosEditMoneda(opcion: any,articulo:any) {

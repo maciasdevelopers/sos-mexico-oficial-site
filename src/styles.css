@@ -215,7 +215,8 @@ div.p-popover-content{
   border-radius: 8px;
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
   padding: 5px;
-  max-width: 300px;
+  /*max-width: 300px;*/
+  max-width: max-content;
   word-wrap: break-word;
   font-family: "Segoe UI", sans-serif;
   font-size: 0.95rem;
