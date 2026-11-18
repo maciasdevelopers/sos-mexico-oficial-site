@@ -23,7 +23,7 @@
             <th class="ultimo"></th>
           </tr>
         </ng-template>
-        <ng-template #body let-gralLP let-rowIndex="rowIndex">
+        <ng-template #body let-gralLP>
           @if (gralLP.lista_vacia) {
             <tr>
               <td class="img_dat">
@@ -61,8 +61,8 @@
               </td>
               <td>
                 <div class="col-12 input-group">
-                  <p-select [options]="esquemasImpuestos" id="selectLPImpuestos{{rowIndex}}" name="desgPayConcepto" optionLabel="esquema_folio" [filter]="true" appendTo="body" [showClear]="true" 
-                    filterBy="esquema_folio,esquema_concepto" [placeholder]="'opt_select' | translate" optionValue="esquema_token" class="w-full md:w-56" (onChange)="changeDesgPayConcepto($event.value,gralLP,rowIndex);">
+                  <p-select [options]="esquemasImpuestos" [id]="gralLP.id_esq_impuest" name="desgPayConcepto" optionLabel="esquema_folio" [filter]="true" appendTo="body" [showClear]="true" 
+                    filterBy="esquema_folio,esquema_concepto" [placeholder]="'opt_select' | translate" optionValue="esquema_token" class="w-full md:w-56" (onChange)="esquemaImpAplicar($event.value,gralLP);">
                     <ng-template #selectedItem let-sel>
                       <div class="flex items-center gap-2">
                         <div>{{sel.esquema_folio+' '+sel.esquema_concepto}}</div>
@@ -100,16 +100,14 @@
               <td class="name">{{gralLP.concepto}}</td>
               <td>{{gralLP.lp_moneda_homologada}}</td>
               <td>
-
                 impuestos vinculados
-                
                 <p-button type="button" icon="pi pi-percentage" 
-                  [badge]="gralLP.lp_esquema_imp.length.toString()" 
-                  [ngClass]="gralLP.lp_esquema_imp.length == 0 ? 'disabled' : ''"
+                  [badge]="gralLP.lp_esquemas_impuestos.length.toString()" 
+                  [ngClass]="gralLP.lp_esquemas_impuestos.length == 0 ? 'disabled' : ''"
                   severity="info"
-                  [disabled]="gralLP.lp_esquema_imp.length == 0 ? true : null"
-                  [aria-disabled]="gralLP.lp_esquema_imp.length == 0 ? true : null"
-                  (onClick)="gralLP.lp_esquema_imp.length > 0 && 
+                  [disabled]="gralLP.lp_esquemas_impuestos.length == 0 ? true : null"
+                  [aria-disabled]="gralLP.lp_esquemas_impuestos.length == 0 ? true : null"
+                  (onClick)="gralLP.lp_esquemas_impuestos.length > 0 && 
                   popOverImpuestos.toggle($event)">
                 </p-button>
                 <p-popover #popOverImpuestos>
@@ -119,17 +117,17 @@
                         <h6 class="title">Impuestos vinculados</h6>
                       </div>
                       <ul class="list-group">
-                        <li *ngFor="let gralImpvinc of gralLP.lp_esquema_imp;index as positionCont" class="list-group-item">
+                        <li *ngFor="let gralImpEsqVinc of gralLP.lp_esquemas_impuestos;index as positionCont" class="list-group-item">
                           <div class="col-12 field_header">
                             <h6 class="title">{{positionCont +1}}</h6>
                           </div>
                           <div class="col-12 field_header">
                             <h6 class="title">Abreviaci&oacute;n</h6>
-                            <h6 class="content">{{gralImpvinc.esquema_concepto}}</h6>
+                            <h6 class="content">{{gralImpEsqVinc.esquema_concepto}}</h6>
                           </div>
                           <div class="col-12 field_header">
                             <h6 class="title">Concepto</h6>
-                            <h6 class="content">{{gralImpvinc.esquema_folio}}</h6>
+                            <h6 class="content">{{gralImpEsqVinc.esquema_folio}}</h6>
                           </div>
                         </li>
                       </ul>
@@ -180,7 +178,7 @@
             <th class="ultimo"></th>
           </tr>
         </ng-template>
-        <ng-template #body let-mercLP let-rowIndex="rowIndex">
+        <ng-template #body let-mercLP>
           @if (mercLP.lista_vacia) {
             <tr>
               <td class="img_dat">
@@ -218,8 +216,8 @@
               </td>
               <td>
                 <div class="col-12 input-group">
-                  <p-select [options]="esquemasImpuestos" id="selectLPImpuestos{{rowIndex}}" name="desgPayConcepto" optionLabel="esquema_folio" [filter]="true" appendTo="body" [showClear]="true" 
-                    filterBy="esquema_folio,esquema_concepto" [placeholder]="'opt_select' | translate" optionValue="esquema_token" class="w-full md:w-56" (onChange)="changeDesgPayConcepto($event.value,mercLP,rowIndex);">
+                  <p-select [options]="esquemasImpuestos" [id]="mercLP.id_esq_impuest" name="desgPayConcepto" optionLabel="esquema_folio" [filter]="true" appendTo="body" [showClear]="true" 
+                    filterBy="esquema_folio,esquema_concepto" [placeholder]="'opt_select' | translate" optionValue="esquema_token" class="w-full md:w-56" (onChange)="esquemaImpAplicar($event.value,mercLP);">
                     <ng-template #selectedItem let-sel>
                       <div class="flex items-center gap-2">
                         <div>{{sel.esquema_folio+' '+sel.esquema_concepto}}</div>
@@ -257,21 +255,40 @@
               <td class="name">{{mercLP.concepto}}</td>
               <td>{{mercLP.lp_moneda_homologada}}</td>
               <td>
-                <div class="col-12 input-group">
-                  <p-select [options]="esquemasImpuestos" id="selectLPImpuestos{{rowIndex}}" name="desgPayConcepto" optionLabel="esquema_folio" [filter]="true" appendTo="body" [showClear]="true" 
-                    filterBy="esquema_folio,esquema_concepto" [placeholder]="'opt_select' | translate" optionValue="esquema_token" class="w-full md:w-56" (onChange)="changeDesgPayConcepto($event.value,mercLP,rowIndex);">
-                    <ng-template #selectedItem let-sel>
-                      <div class="flex items-center gap-2">
-                        <div>{{sel.folio_impuesto+' '+sel.esquema_concepto}}</div>
+                impuestos vinculados
+                <p-button type="button" icon="pi pi-percentage" 
+                  [badge]="mercLP.lp_esquemas_impuestos.length.toString()" 
+                  [ngClass]="mercLP.lp_esquemas_impuestos.length == 0 ? 'disabled' : ''"
+                  severity="info"
+                  [disabled]="mercLP.lp_esquemas_impuestos.length == 0 ? true : null"
+                  [aria-disabled]="mercLP.lp_esquemas_impuestos.length == 0 ? true : null"
+                  (onClick)="mercLP.lp_esquemas_impuestos.length > 0 && 
+                  popOverMercImpuestos.toggle($event)">
+                </p-button>
+                <p-popover #popOverMercImpuestos>
+                  <div class="flex flex-col gap-4">
+                    <div>
+                      <div class="col-12 field_header">
+                        <h6 class="title">Impuestos vinculados</h6>
                       </div>
-                    </ng-template>
-                    <ng-template let-imp #item>
-                      <div class="flex items-center gap-2">
-                        <div>{{imp.esquema_folio+' '+imp.esquema_concepto}}</div>
-                      </div>
-                    </ng-template>
-                  </p-select>
-                </div>
+                      <ul class="list-group">
+                        <li *ngFor="let prodImpEsqVinc of mercLP.lp_esquemas_impuestos;index as positionCont" class="list-group-item">
+                          <div class="col-12 field_header">
+                            <h6 class="title">{{positionCont +1}}</h6>
+                          </div>
+                          <div class="col-12 field_header">
+                            <h6 class="title">Abreviaci&oacute;n</h6>
+                            <h6 class="content">{{prodImpEsqVinc.esquema_concepto}}</h6>
+                          </div>
+                          <div class="col-12 field_header">
+                            <h6 class="title">Concepto</h6>
+                            <h6 class="content">{{prodImpEsqVinc.esquema_folio}}</h6>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </p-popover>
               </td>
               <td class="td_importes">{{mercLP.lp_precio_base_format}}</td>
               <td class="td_importes">{{mercLP.lp_pub_gen_precio_format}}</td>
@@ -317,7 +334,7 @@
             <th class="ultimo"></th>
           </tr>
         </ng-template>
-        <ng-template #body let-lpServ let-rowIndex="rowIndex">
+        <ng-template #body let-lpServ>
           @if (lpServ.lista_vacia) {
             <tr>
               <td class="img_dat">
@@ -355,8 +372,8 @@
               </td>
               <td>
                 <div class="col-12 input-group">
-                  <p-select [options]="esquemasImpuestos" id="selectLPImpuestos{{rowIndex}}" name="desgPayConcepto" optionLabel="esquema_folio" [filter]="true" appendTo="body" [showClear]="true" 
-                    filterBy="esquema_folio,esquema_concepto" [placeholder]="'opt_select' | translate" optionValue="esquema_token" class="w-full md:w-56" (onChange)="changeDesgPayConcepto($event.value,lpServ,rowIndex);">
+                  <p-select [options]="esquemasImpuestos" [id]="lpServ.id_esq_impuest" name="desgPayConcepto" optionLabel="esquema_folio" [filter]="true" appendTo="body" [showClear]="true" 
+                    filterBy="esquema_folio,esquema_concepto" [placeholder]="'opt_select' | translate" optionValue="esquema_token" class="w-full md:w-56" (onChange)="esquemaImpAplicar($event.value,lpServ);">
                     <ng-template #selectedItem let-sel>
                       <div class="flex items-center gap-2">
                         <div>{{sel.esquema_folio+' '+sel.esquema_concepto}}</div>
@@ -394,21 +411,40 @@
               <td class="name">{{lpServ.concepto}}</td>
               <td>{{lpServ.lp_moneda_homologada}}</td>
               <td>
-                <div class="col-12 input-group">
-                  <p-select [options]="esquemasImpuestos" id="selectLPImpuestos{{rowIndex}}" name="desgPayConcepto" optionLabel="esquema_folio" [filter]="true" appendTo="body" [showClear]="true" 
-                    filterBy="esquema_folio,esquema_concepto" [placeholder]="'opt_select' | translate" optionValue="esquema_token" class="w-full md:w-56" (onChange)="changeDesgPayConcepto($event.value,lpServ,rowIndex);">
-                    <ng-template #selectedItem let-sel>
-                      <div class="flex items-center gap-2">
-                        <div>{{sel.esquema_folio+' '+sel.esquema_concepto}}</div>
+                impuestos vinculados
+                <p-button type="button" icon="pi pi-percentage" 
+                  [badge]="lpServ.lp_esquemas_impuestos.length.toString()" 
+                  [ngClass]="lpServ.lp_esquemas_impuestos.length == 0 ? 'disabled' : ''"
+                  severity="info"
+                  [disabled]="lpServ.lp_esquemas_impuestos.length == 0 ? true : null"
+                  [aria-disabled]="lpServ.lp_esquemas_impuestos.length == 0 ? true : null"
+                  (onClick)="lpServ.lp_esquemas_impuestos.length > 0 && 
+                  popOverServImpuestos.toggle($event)">
+                </p-button>
+                <p-popover #popOverServImpuestos>
+                  <div class="flex flex-col gap-4">
+                    <div>
+                      <div class="col-12 field_header">
+                        <h6 class="title">Impuestos vinculados</h6>
                       </div>
-                    </ng-template>
-                    <ng-template let-imp #item>
-                      <div class="flex items-center gap-2">
-                        <div>{{imp.esquema_folio+' '+imp.esquema_concepto}}</div>
-                      </div>
-                    </ng-template>
-                  </p-select>
-                </div>
+                      <ul class="list-group">
+                        <li *ngFor="let servImpEsqVinc of lpServ.lp_esquemas_impuestos;index as positionCont" class="list-group-item">
+                          <div class="col-12 field_header">
+                            <h6 class="title">{{positionCont +1}}</h6>
+                          </div>
+                          <div class="col-12 field_header">
+                            <h6 class="title">Abreviaci&oacute;n</h6>
+                            <h6 class="content">{{servImpEsqVinc.esquema_concepto}}</h6>
+                          </div>
+                          <div class="col-12 field_header">
+                            <h6 class="title">Concepto</h6>
+                            <h6 class="content">{{servImpEsqVinc.esquema_folio}}</h6>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </p-popover>
               </td>
               <td class="td_importes">{{lpServ.lp_precio_base_format}}</td>
               <td class="td_importes">{{lpServ.lp_pub_gen_precio_format}}</td>
@@ -496,7 +532,7 @@
                 </p-select>
               </div>
               
-              <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+              <!--<div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
                 <label for="trabEditApellidoPaterno" class="activeInput">{{'menu_sales_taxes' | translate}}</label>
                 <p-select [options]="esquemasImpuestos" id="lprecios_update_impuestos" name="desgPayConcepto" optionLabel="esquema_folio" [filter]="true" appendTo="body" [showClear]="true" 
                   filterBy="esquema_folio,esquema_impuesto" [placeholder]="'opt_select' | translate" optionValue="esquema_token" 
@@ -512,7 +548,7 @@
                     </div>
                   </ng-template>
                 </p-select>
-              </div>
+              </div>-->
               
               <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
                 <label for="lpreciosUpdatePrecioBase" class="activeInput">Precio base</label>
@@ -582,7 +618,7 @@
             </div>
           </p-tabpanel>
           <p-tabpanel value="1">
-            <p-table [value]="lista_precios_detalle.lp_esquema_imp" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <p-table [value]="esquemasImpuestos" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
               <ng-template #header>
                 <tr>
                   <th class="ultimo"></th>
@@ -594,18 +630,20 @@
               <ng-template #body let-esqList let-rowIndex="rowIndex">
                 <tr>
                   <td class="ultimo">
-                    <a class="btn bg-blue-600"><!-- (click)="verDetalleEsquemaImpuesto(esqList.esquema_token);"-->
+                    <a class="btn bg-blue-600" (click)="verDetalleEsquemaImpuesto(esqList.esquema_token);">
                       <i class="fa-solid fa-pen-to-square"></i>
                     </a>
                   </td>
                   <td>{{esqList.esquema_folio}}</td>
                   <td>{{esqList.esquema_concepto}}</td>
                   <td class="ultimo">
-                    <div class="form-check form-switch form-check-reverse switch_primario switch_delete"
-                      style="justify-content: center;flex-direction: column;">
+                    <div class="form-check form-switch form-check-reverse switch_primario switch_select" style="justify-content: center;flex-direction: column;">
                       <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox"
-                        [checked]="esqList.esquema_proceso_eliminacion == true"
-                        (click)="deleteAnexoDocs(esqList);"
+                        [ngClass]="lista_precios_detalle.esquema_impuestos_aplicado == esqList.esquema_token ? 'disabled' : ''"
+                        [attr.disabled]="lista_precios_detalle.esquema_impuestos_aplicado == esqList.esquema_token ? true : null"
+                        [attr.aria-disabled]="lista_precios_detalle.esquema_impuestos_aplicado == esqList.esquema_token ? true : null"
+                        [checked]="lista_precios_detalle.esquema_impuestos_aplicado == esqList.esquema_token"
+                        (click)="nuevoEsquemaImpuestos(lista_precios_detalle,esqList);"
                         style="width: 80%!important;">
                     </div>
                   </td>
@@ -643,5 +681,54 @@
         }
       </div>
     }
+  }
+</p-dialog>
+
+<p-dialog header="Informaci&oacute;n de esquemas de impuestos registrados" class="responsive" [(visible)]="window_detalle_esquema" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false">
+  @for (detEsq of impEsquemasDetalle; track $index) {
+    <div class="col-12 field_header">
+      <h6 class="title">Descripci&oacute;n</h6>
+      <h6 class="content">{{detEsq.esquema_concepto}}</h6>
+    </div>
+
+    <p-table #detEsqImp [value]="detEsq.impuestos" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+      [globalFilterFields]="['vinculado','token_catalogo_impuesto','folio_impuesto','abreviacion_impuesto','concepto_impuesto','txtimporte','base_aplicable']">
+      <ng-template #caption>
+        <div class="flex">
+          <p-iconfield iconPosition="left" class="ml-auto">
+            <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+            <input pInputText type="text" (input)="detEsqImp.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+          </p-iconfield>
+        </div>
+      </ng-template>
+      <ng-template #header>
+        <tr>
+          <th pSortableColumn="folio_impuesto">Folio&nbsp;<p-sortIcon field="folio_impuesto" /></th>
+          <th pSortableColumn="abreviacion_impuesto">Abreviaci&oacute;n&nbsp;<p-sortIcon field="abreviacion_impuesto" /></th>
+          <th pSortableColumn="concepto_impuesto">Concepto&nbsp;<p-sortIcon field="concepto_impuesto" /></th>
+          <th pSortableColumn="txtimporte">Importe del impuesto&nbsp;<p-sortIcon field="txtimporte" /></th>
+          <th pSortableColumn="base_aplicable">Aplica sobre&nbsp;<p-sortIcon field="base_aplicable" /></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-impVig>
+        <tr>
+          <td>{{impVig.folio_impuesto}}</td>
+          <td class="td_names_rfc">{{impVig.abreviacion_impuesto}}</td>
+          <td class="td_names_rfc">{{impVig.concepto_impuesto}}</td>
+          <td class="td_importes">{{impVig.txtimporte}}</td>
+          <td>{{impVig.base_aplicable}}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="5" class="text-center py-4">
+            <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+            <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+              {{'no_rows' | translate}}
+            </p>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
   }
 </p-dialog>

@@ -44,8 +44,7 @@ export class ListaPreciosServiceService {
     registraListaPreciosProd(
       token_articulo:string,
       moneda_homologada:string,
-      esquemas_impuestos:any,
-      impuestos:any,
+      esquema_impuestos:any,
       precio_base:string,
       pub_gen_precio:string,
       medio_mayoreo_precio:string,
@@ -56,8 +55,7 @@ export class ListaPreciosServiceService {
       let data = {
         "token_articulo":token_articulo,
         "moneda_homologada":moneda_homologada,
-        "esquemas_impuestos":esquemas_impuestos,
-        "impuestos":impuestos,
+        "esquema_impuestos":esquema_impuestos,
         "precio_base":precio_base,
         "pub_gen_precio":pub_gen_precio,
         "medio_mayoreo_precio":medio_mayoreo_precio,
@@ -73,8 +71,7 @@ export class ListaPreciosServiceService {
       token_articulo:string,
       token_det_list_precios:string,
       moneda_homologada:string,
-      esquemas_impuestos:any,
-      impuestos:any,
+      esquema_impuestos:any,
       precio_base:string,
       pub_gen_precio:string,
       medio_mayoreo_precio:string,
@@ -86,8 +83,7 @@ export class ListaPreciosServiceService {
         "token_articulo":token_articulo,
         "token_det_list_precios":token_det_list_precios,
         "moneda_homologada":moneda_homologada,
-        "esquemas_impuestos":esquemas_impuestos,
-        "impuestos":impuestos,
+        "esquema_impuestos":esquema_impuestos,
         "precio_base":precio_base,
         "pub_gen_precio":pub_gen_precio,
         "medio_mayoreo_precio":medio_mayoreo_precio,
@@ -117,8 +113,7 @@ export class ListaPreciosServiceService {
     registraListaPreciosServ(
       token_articulo:string,
       moneda_homologada:string,
-      esquemas_impuestos:any,
-      impuestos:any,
+      esquema_impuestos:any,
       precio_base:string,
       pub_gen_precio:string,
       medio_mayoreo_precio:string,
@@ -129,8 +124,7 @@ export class ListaPreciosServiceService {
       let data = {
         "token_articulo":token_articulo,
         "moneda_homologada":moneda_homologada,
-        "esquemas_impuestos":esquemas_impuestos,
-        "impuestos":impuestos,
+        "esquema_impuestos":esquema_impuestos,
         "precio_base":precio_base,
         "pub_gen_precio":pub_gen_precio,
         "medio_mayoreo_precio":medio_mayoreo_precio,
@@ -139,6 +133,34 @@ export class ListaPreciosServiceService {
         "promo_liquida_precio":promo_liquida_precio
       };
       return this._httpClient.post(this.url+'ingresos_catalogos_registralistapreciosserv',data)
+      .pipe(catchError(this.handlerError));
+    }
+
+    actualizaListaPreciosServ(
+      token_articulo:string,
+      token_det_list_precios:string,
+      moneda_homologada:string,
+      esquema_impuestos:any,
+      precio_base:string,
+      pub_gen_precio:string,
+      medio_mayoreo_precio:string,
+      mayoreo_distribuidor_precio:string,
+      esp_corpo_precio:string,
+      promo_liquida_precio:string
+    ):Observable<any>{
+      let data = {
+        "token_articulo":token_articulo,
+        "token_det_list_precios":token_det_list_precios,
+        "moneda_homologada":moneda_homologada,
+        "esquema_impuestos":esquema_impuestos,
+        "precio_base":precio_base,
+        "pub_gen_precio":pub_gen_precio,
+        "medio_mayoreo_precio":medio_mayoreo_precio,
+        "mayoreo_distribuidor_precio":mayoreo_distribuidor_precio,
+        "esp_corpo_precio":esp_corpo_precio,
+        "promo_liquida_precio":promo_liquida_precio
+      };
+      return this._httpClient.post(this.url+'ingresos_catalogos_updatelistapreciosserv',data)
       .pipe(catchError(this.handlerError));
     }
 

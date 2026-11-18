@@ -36,6 +36,8 @@ import { Popover } from 'primeng/popover';
     '../../../../../styles/landing.css',
     '../../../../../styles/navegador.css',
     '../../../../../styles/field_header.css',
+    '../../../../../styles/switches.css',
+    '../../../../../styles/colores.css',
     '../../ingresos.css',
     './lista-precios.component.css'
   ]
@@ -49,7 +51,11 @@ export class ListaPreciosComponent implements OnInit {
   public window_lista_precios_detalle:boolean = false;
   lista_precios_detalle:any = null;
   public form_precios_detail:boolean = false;
-  preciosDetailImpuestos:any = [];
+
+  public window_detalle_esquema:boolean = false;
+  public impEsquemasDetalle:any = [];
+
+  preciosDetailEsqImpuestos:any = [];
 
   esquemasImpuestos:any = [];
   impuesto_selected: any = null;
@@ -165,16 +171,16 @@ export class ListaPreciosComponent implements OnInit {
       response => {
         if (response.status == 'success') {
           articulo.lista_vacia = response.lista_vacia;
+
           articulo.token_det_list_precios = response.token_det_list_precios;
           articulo.lp_articulo_tipo = response.lp_articulo_tipo;
           articulo.lp_moneda_homologada = response.lp_moneda_homologada;
           articulo.lp_moneda_homologada_new = response.lp_moneda_homologada_new;
           articulo.lp_moneda_decimales = response.lp_moneda_decimales;
           articulo.lp_moneda_decimales_new = response.lp_moneda_decimales_new;
+          articulo.esquema_impuestos_aplicar = response.esquema_impuestos_aplicar;
+          articulo.esquema_impuestos_aplicado = response.esquema_impuestos_aplicado;
           articulo.lp_esquemas_impuestos = response.lp_esquemas_impuestos;
-          articulo.lp_esquemas_impuestos_new = response.lp_esquemas_impuestos_new;
-          articulo.lp_esquema_imp = response.lp_esquema_imp;
-          articulo.lp_esquema_imp_new = response.lp_esquema_imp_new;
           articulo.lp_precio_base = response.lp_precio_base;
           articulo.lp_precio_base_new = response.lp_precio_base_new;
           articulo.lp_precio_base_format = response.lp_precio_base_format;
@@ -215,16 +221,12 @@ export class ListaPreciosComponent implements OnInit {
     typeof mnd !== 'undefined' ? this.validator.correctoSelectBrowser(creditoMonedaProv) : this.validator.errorSelectBrowser(creditoMonedaProv);
   }
 
-  changeDesgPayConcepto(esquema_token: any,articulo: any,index:number) {
+  esquemaImpAplicar(esquema_token: any,articulo:any) {
     console.log(esquema_token);
-    var desgPayConcepto = document.getElementById("selectLPImpuestos"+index);
+    var desgPayConcepto = document.getElementById(articulo.id_esq_impuest);
     let impList = this.esquemasImpuestos.find((row: any) => row.esquema_token === esquema_token);
     const validacion = esquema_token != '' && typeof impList !== 'undefined';
-    if (validacion) {      
-      articulo.lp_esquema_imp_new.push({
-        "esquema_token": esquema_token
-      });
-    }
+    articulo.esquema_impuestos_aplicar = validacion ? esquema_token : '';
     validacion ? this.validator.correctoSelectBrowser(desgPayConcepto) : this.validator.errorSelectBrowser(desgPayConcepto);
   }
 
@@ -266,7 +268,7 @@ export class ListaPreciosComponent implements OnInit {
   
   habilitaBTNArtLPReg(articulo:any){
     const okMoneda = articulo.lp_moneda_homologada_new != '' && this.validator.filtroAlfaNumerico(articulo.lp_moneda_homologada_new);
-    const okImpuestos = articulo.lp_esquemas_impuestos_new.length > 0 || articulo.lp_esquema_imp_new.length;
+    const okEsqImpuestos = articulo.esquema_impuestos_aplicar != '';
     const okPrecioBase = articulo.lp_precio_base_new > 0 && this.validator.filtroNum(articulo.lp_precio_base_new);
     const okPubgenPrecio = articulo.lp_pub_gen_precio_new > 0 && this.validator.filtroNum(articulo.lp_pub_gen_precio_new);
     const okMedioMayoreoPrecio = articulo.lp_medio_mayoreo_precio_new > 0 && this.validator.filtroNum(articulo.lp_medio_mayoreo_precio_new);
@@ -274,7 +276,7 @@ export class ListaPreciosComponent implements OnInit {
     const okEspCorpoPrecio = articulo.lp_esp_corpo_precio_new > 0 && this.validator.filtroNum(articulo.lp_esp_corpo_precio_new);
     const okPromoLiquidaPrecio = articulo.lp_promo_liquida_precio_new > 0 && this.validator.filtroNum(articulo.lp_promo_liquida_precio_new);
     const otrosPrecios = okPubgenPrecio || okMedioMayoreoPrecio || okMayoreoDistribuidorPrecio || okEspCorpoPrecio || okPromoLiquidaPrecio;
-    return okMoneda && okPrecioBase && otrosPrecios;
+    return okMoneda && okPrecioBase && okEsqImpuestos && otrosPrecios;
   }
 
   registraArtListaPrecios(articulo:any){
@@ -293,8 +295,7 @@ export class ListaPreciosComponent implements OnInit {
           this.precServ.registraListaPreciosProd(
             articulo.token_articulo,
             articulo.lp_moneda_homologada_new,
-            articulo.lp_esquemas_impuestos_new,
-            articulo.lp_esquema_imp_new,
+            articulo.esquema_impuestos_aplicar,
             articulo.lp_precio_base_new,
             articulo.lp_pub_gen_precio_new,
             articulo.lp_medio_mayoreo_precio_new,
@@ -339,8 +340,7 @@ export class ListaPreciosComponent implements OnInit {
           this.precServ.registraListaPreciosServ(
             articulo.token_articulo,
             articulo.lp_moneda_homologada_new,
-            articulo.lp_esquemas_impuestos_new,
-            articulo.lp_esquema_imp_new,
+            articulo.esquema_impuestos,
             articulo.lp_precio_base_new,
             articulo.lp_pub_gen_precio_new,
             articulo.lp_medio_mayoreo_precio_new,
@@ -390,7 +390,7 @@ export class ListaPreciosComponent implements OnInit {
     this.window_lista_precios_detalle = true;
     this.lista_precios_detalle = articulo;
     this.form_precios_detail = true;
-    this.preciosDetailImpuestos = [];
+    this.preciosDetailEsqImpuestos = [];
   }
 
   toggleMails(event: any) {
@@ -404,19 +404,6 @@ export class ListaPreciosComponent implements OnInit {
     articulo.lp_moneda_decimales_new = typeof mnd !== 'undefined' ? mnd.decimales : articulo.lp_moneda_decimales;
     const validacion = typeof mnd !== 'undefined' && articulo.lp_moneda_homologada_new != articulo.lp_moneda_homologada;
     validacion ? this.validator.correctoSelectBrowser(lprecios_update_moneda) : this.validator.errorSelectBrowser(lprecios_update_moneda);
-  }
-
-  lPreciosEditImpuestos(esquema_token: any,articulo: any) {
-    console.log(esquema_token);
-    var lprecios_update_impuestos = document.getElementById("lprecios_update_impuestos");
-    let impList = this.esquemasImpuestos.find((row: any) => row.esquema_token === esquema_token);
-    const validacion = esquema_token != '' && typeof impList !== 'undefined';
-    if (validacion) {      
-      articulo.lp_esquema_imp_new.push({
-        "esquema_token": esquema_token
-      });
-    }
-    validacion ? this.validator.correctoSelectBrowser(lprecios_update_impuestos) : this.validator.errorSelectBrowser(lprecios_update_impuestos);
   }
 
   lPreciosEditPrecioBase(event: any,articulo:any) {
@@ -455,7 +442,22 @@ export class ListaPreciosComponent implements OnInit {
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  deleteAnexoDocs(esquema:any): void {
+  verDetalleEsquemaImpuesto(esquema_token:any){
+    this._catImp.seleccionarEsquemaImpuestosInfo(esquema_token).subscribe(
+      response => {
+        if (response.status == 'success') {
+          console.log(response.esquemas);
+          this.window_detalle_esquema = true;
+          this.impEsquemasDetalle = response.esquemas; 
+        }
+      }, 
+      error => {
+        console.log(error);
+      }
+    )
+  }
+
+  nuevoEsquemaImpuestos(articulo:any,esquema:any): void {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_delete"),
@@ -467,7 +469,7 @@ export class ListaPreciosComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        esquema.esquema_proceso_eliminacion = esquema.esquema_proceso_eliminacion ? false : true;
+        articulo.esquema_impuestos_aplicar = esquema.esquema_token;
         this.cd.detectChanges();
       }
     });
@@ -475,7 +477,7 @@ export class ListaPreciosComponent implements OnInit {
 
   habilitaBTNArtLPUpdate(articulo:any){
     const okMoneda = articulo.lp_moneda_homologada_new != '' && this.validator.filtroAlfaNumerico(articulo.lp_moneda_homologada_new) && articulo.lp_moneda_homologada_new != articulo.lp_moneda_homologada;
-    const okImpuestos = articulo.lp_esquemas_impuestos_new.length > 0 || articulo.lp_esquema_imp_new.length;
+    const okImpuestos = articulo.esquema_impuestos_aplicar != '' && articulo.esquema_impuestos_aplicar != articulo.esquema_impuestos_aplicado;
     
     const okPrecioBase = articulo.lp_precio_base_new > 0 && this.validator.filtroNum(articulo.lp_precio_base_new) && articulo.lp_precio_base_new != articulo.lp_precio_base;
     const okPubgenPrecio = articulo.lp_pub_gen_precio_new > 0 && this.validator.filtroNum(articulo.lp_pub_gen_precio_new) && articulo.lp_pub_gen_precio_new != articulo.lp_pub_gen_precio;
@@ -483,7 +485,9 @@ export class ListaPreciosComponent implements OnInit {
     const okMayoreoDistribuidorPrecio = articulo.lp_mayoreo_distribuidor_precio_new > 0 && this.validator.filtroNum(articulo.lp_mayoreo_distribuidor_precio_new) && articulo.lp_mayoreo_distribuidor_precio_new != articulo.lp_mayoreo_distribuidor_precio;
     const okEspCorpoPrecio = articulo.lp_esp_corpo_precio_new > 0 && this.validator.filtroNum(articulo.lp_esp_corpo_precio_new) && articulo.lp_esp_corpo_precio_new != articulo.lp_esp_corpo_precio;
     const okPromoLiquidaPrecio = articulo.lp_promo_liquida_precio_new > 0 && this.validator.filtroNum(articulo.lp_promo_liquida_precio_new) && articulo.lp_promo_liquida_precio_new != articulo.lp_promo_liquida_precio;
-    return okMoneda || okPrecioBase || okPubgenPrecio || okMedioMayoreoPrecio || okMayoreoDistribuidorPrecio || okEspCorpoPrecio || okPromoLiquidaPrecio;
+    //const esquemasParaEliminar = articulo.lp_esquemas_impuestos.filter((rowEsq:any) => rowEsq.esquema_proceso_eliminacion);
+    //const okEsquemaEliminar = esquemasParaEliminar.length > 0;
+    return okMoneda || okImpuestos || okPrecioBase || okPubgenPrecio || okMedioMayoreoPrecio || okMayoreoDistribuidorPrecio || okEspCorpoPrecio || okPromoLiquidaPrecio;// || okEsquemaEliminar;
   }
 
   limpiarPartidaListaPrecios(articulo:any){
@@ -522,8 +526,7 @@ export class ListaPreciosComponent implements OnInit {
           this.precServ.registraListaPreciosProd(
             articulo.token_articulo,
             articulo.lp_moneda_homologada_new,
-            articulo.lp_esquemas_impuestos_new,
-            articulo.lp_esquema_imp_new,
+            articulo.esquema_impuestos_aplicar,
             articulo.lp_precio_base_new,
             articulo.lp_pub_gen_precio_new,
             articulo.lp_medio_mayoreo_precio_new,
@@ -580,8 +583,7 @@ export class ListaPreciosComponent implements OnInit {
             articulo.token_articulo,
             articulo.token_det_list_precios,
             articulo.lp_moneda_homologada_new,
-            articulo.lp_esquemas_impuestos_new,
-            articulo.lp_esquema_imp_new,
+            articulo.esquema_impuestos_aplicar,
             articulo.lp_precio_base_new,
             articulo.lp_pub_gen_precio_new,
             articulo.lp_medio_mayoreo_precio_new,
@@ -645,8 +647,7 @@ export class ListaPreciosComponent implements OnInit {
           this.precServ.registraListaPreciosServ(
             articulo.token_articulo,
             articulo.lp_moneda_homologada_new,
-            articulo.lp_esquemas_impuestos_new,
-            articulo.lp_esquema_imp_new,
+            articulo.esquema_impuestos_aplicar,
             articulo.lp_precio_base_new,
             articulo.lp_pub_gen_precio_new,
             articulo.lp_medio_mayoreo_precio_new,
@@ -699,12 +700,11 @@ export class ListaPreciosComponent implements OnInit {
       }).then((result) => {
         if (result.isConfirmed) {
           this.form_precios_detail = false;
-          this.precServ.actualizaListaPreciosProd(
+          this.precServ.actualizaListaPreciosServ(
             articulo.token_articulo,
             articulo.token_det_list_precios,
             articulo.lp_moneda_homologada_new,
-            articulo.lp_esquemas_impuestos_new,
-            articulo.lp_esquema_imp_new,
+            articulo.esquema_impuestos_aplicar,
             articulo.lp_precio_base_new,
             articulo.lp_pub_gen_precio_new,
             articulo.lp_medio_mayoreo_precio_new,

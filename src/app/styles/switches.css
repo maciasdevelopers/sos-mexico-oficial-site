@@ -16,6 +16,7 @@
 .form-switch label{z-index: 999;font-family: lato;font-weight: bold;}
 
 .switch_delete input{height: 15px!important; background-color: #dc3545!important; position: relative!important;}
+.switch_select input{height: 15px!important; background-color: #1976d2!important; position: relative!important;}
 
 .radio_check label{
   line-height: 20px;
