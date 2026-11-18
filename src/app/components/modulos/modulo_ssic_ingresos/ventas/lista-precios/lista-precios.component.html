@@ -463,7 +463,6 @@
         <p-tablist>
           <p-tab value="0">Precios registrados</p-tab>
           <p-tab value="1">Esquemas de impuestos vinculados</p-tab>
-          <p-tab value="2">Impuestos individuales vinculados</p-tab>
         </p-tablist>
         <p-tabpanels>
           <p-tabpanel value="0">
@@ -582,47 +581,24 @@
               </div>
             </div>
           </p-tabpanel>
-          <p-tabpanel value="1"></p-tabpanel>
-          <p-tabpanel value="2">
+          <p-tabpanel value="1">
             <p-table [value]="lista_precios_detalle.lp_impuestos" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
               <ng-template #header>
                 <tr>
-                  <th pSortableColumn="abreviacion_impuesto">Abreviaci&oacute;n&nbsp;<p-sortIcon field="abreviacion_impuesto" /></th>
-                  <th pSortableColumn="concepto_impuesto">Concepto&nbsp;<p-sortIcon field="concepto_impuesto" /></th>
-                  <th pSortableColumn="modulo">M&oacute;dulo&nbsp;<p-sortIcon field="modulo" /></th>
-                  <th pSortableColumn="nivel_aplicacion">Nivel de aplicaci&oacute;n&nbsp;<p-sortIcon field="nivel_aplicacion" /></th>
-                  <th pSortableColumn="catalogo_sat">Clave sat&nbsp;<p-sortIcon field="catalogo_sat" /></th>
-                  <th pSortableColumn="tipo_impuesto">Tipo&nbsp;<p-sortIcon field="tipo_impuesto" /></th>
-                  <th pSortableColumn="exento">Exento&nbsp;<p-sortIcon field="exento" /></th>
-                  <th pSortableColumn="calculo">Tasa o cuota&nbsp;<p-sortIcon field="calculo" /></th>
-                  <th pSortableColumn="txtimporte">Importe del impuesto&nbsp;<p-sortIcon field="txtimporte" /></th>
-                  <th pSortableColumn="tipo_cambio">Tipo de cambio aplicado&nbsp;<p-sortIcon field="tipo_cambio" /></th>
-                  <th pSortableColumn="monedas_codigo">Moneda aplicada&nbsp;<p-sortIcon field="monedas_codigo" /></th>
-                  <th pSortableColumn="base_aplicable">Aplica sobre&nbsp;<p-sortIcon field="base_aplicable" /></th>
-                  <th pSortableColumn="desglose">Desglose&nbsp;<p-sortIcon field="desglose" /></th>
-                  <th pSortableColumn="gl_por_pagarcobrar">GL por pagar o cobrar&nbsp;<p-sortIcon field="gl_por_pagarcobrar" /></th>
-                  <th pSortableColumn="gl_pagada_o_cobrada">GL efectivamente pagada o cobrada&nbsp;<p-sortIcon field="gl_pagada_o_cobrada" /></th>
-                  <th pSortableColumn="observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="observaciones" /></th>
+                  <th class="ultimo"></th>
+                  <th pSortableColumn="esquema_folio">folio&nbsp;<p-sortIcon field="esquema_folio" /></th>
+                  <th pSortableColumn="esquema_concepto">{{'desc' | translate}}&nbsp;<p-sortIcon field="esquema_concepto" /></th>
                 </tr>
               </ng-template>
-              <ng-template #body let-lpImp let-rowIndex="rowIndex">
+              <ng-template #body let-esqList let-rowIndex="rowIndex">
                 <tr>
-                  <td class="td_names_rfc">{{lpImp.abreviacion_impuesto}}</td>
-                  <td class="td_names_rfc">{{lpImp.concepto_impuesto}}</td>
-                  <td>{{lpImp.modulo}}</td>
-                  <td>{{lpImp.nivel_aplicacion}}</td>
-                  <td>{{lpImp.catalogo_sat}}</td>
-                  <td>{{lpImp.tipo_impuesto}}</td>
-                  <td>{{lpImp.exento | translate}}</td>
-                  <td>{{lpImp.exento == 'yes' ? '---' : lpImp.calculo}}</td>
-                  <td class="td_importes">{{lpImp.exento == 'yes' ? '---' : lpImp.txtimporte}}</td>
-                  <td class="td_importes">{{lpImp.exento == 'yes' ? '---' : lpImp.tipo_cambio}}</td>
-                  <td>{{lpImp.exento == 'yes' ? '---' : lpImp.monedas_codigo+" - "+lpImp.monedas_moneda}}</td>
-                  <td>{{lpImp.exento == 'yes' ? '---' : lpImp.base_aplicable}}</td>
-                  <td>{{lpImp.exento == 'yes' ? '---' : lpImp.desglose | translate}}</td>
-                  <td>{{lpImp.exento == 'yes' ? '---' : lpImp.gl_por_pagarcobrar}}</td>
-                  <td>{{lpImp.exento == 'yes' ? '---' : lpImp.gl_pagada_o_cobrada}}</td>
-                  <td class="td_names_rfc">{{lpImp.observaciones}}</td>
+                  <td class="ultimo">
+                    <a class="btn bg-blue-600"><!-- (click)="verDetalleEsquemaImpuesto(esqList.esquema_token);"-->
+                      <i class="fa-solid fa-pen-to-square"></i>
+                    </a>
+                  </td>
+                  <td>{{esqList.esquema_folio}}</td>
+                  <td>{{esqList.esquema_concepto}}</td>
                 </tr>
               </ng-template>
               <ng-template pTemplate="emptymessage">
