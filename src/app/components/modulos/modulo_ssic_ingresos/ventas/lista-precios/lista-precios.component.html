@@ -104,12 +104,12 @@
                 impuestos vinculados
                 
                 <p-button type="button" icon="pi pi-percentage" 
-                  [badge]="gralLP.lp_impuestos.length.toString()" 
-                  [ngClass]="gralLP.lp_impuestos.length == 0 ? 'disabled' : ''"
+                  [badge]="gralLP.lp_esquema_imp.length.toString()" 
+                  [ngClass]="gralLP.lp_esquema_imp.length == 0 ? 'disabled' : ''"
                   severity="info"
-                  [disabled]="gralLP.lp_impuestos.length == 0 ? true : null"
-                  [aria-disabled]="gralLP.lp_impuestos.length == 0 ? true : null"
-                  (onClick)="gralLP.lp_impuestos.length > 0 && 
+                  [disabled]="gralLP.lp_esquema_imp.length == 0 ? true : null"
+                  [aria-disabled]="gralLP.lp_esquema_imp.length == 0 ? true : null"
+                  (onClick)="gralLP.lp_esquema_imp.length > 0 && 
                   popOverImpuestos.toggle($event)">
                 </p-button>
                 <p-popover #popOverImpuestos>
@@ -119,7 +119,7 @@
                         <h6 class="title">Impuestos vinculados</h6>
                       </div>
                       <ul class="list-group">
-                        <li *ngFor="let gralImpvinc of gralLP.lp_impuestos;index as positionCont" class="list-group-item">
+                        <li *ngFor="let gralImpvinc of gralLP.lp_esquema_imp;index as positionCont" class="list-group-item">
                           <div class="col-12 field_header">
                             <h6 class="title">{{positionCont +1}}</h6>
                           </div>
@@ -582,7 +582,7 @@
             </div>
           </p-tabpanel>
           <p-tabpanel value="1">
-            <p-table [value]="lista_precios_detalle.lp_impuestos" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+            <p-table [value]="lista_precios_detalle.lp_esquema_imp" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
               <ng-template #header>
                 <tr>
                   <th class="ultimo"></th>

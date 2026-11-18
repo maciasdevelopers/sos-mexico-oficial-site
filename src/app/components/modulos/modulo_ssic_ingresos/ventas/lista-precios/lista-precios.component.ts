@@ -172,8 +172,8 @@ export class ListaPreciosComponent implements OnInit {
           articulo.lp_moneda_decimales_new = response.lp_moneda_decimales_new;
           articulo.lp_esquemas_impuestos = response.lp_esquemas_impuestos;
           articulo.lp_esquemas_impuestos_new = response.lp_esquemas_impuestos_new;
-          articulo.lp_impuestos = response.lp_impuestos;
-          articulo.lp_impuestos_new = response.lp_impuestos_new;
+          articulo.lp_esquema_imp = response.lp_esquema_imp;
+          articulo.lp_esquema_imp_new = response.lp_esquema_imp_new;
           articulo.lp_precio_base = response.lp_precio_base;
           articulo.lp_precio_base_new = response.lp_precio_base_new;
           articulo.lp_precio_base_format = response.lp_precio_base_format;
@@ -220,7 +220,7 @@ export class ListaPreciosComponent implements OnInit {
     let impList = this.esquemasImpuestos.find((row: any) => row.esquema_token === esquema_token);
     const validacion = esquema_token != '' && typeof impList !== 'undefined';
     if (validacion) {      
-      articulo.lp_impuestos_new.push({
+      articulo.lp_esquema_imp_new.push({
         "esquema_token": esquema_token
       });
     }
@@ -265,7 +265,7 @@ export class ListaPreciosComponent implements OnInit {
   
   habilitaBTNArtLPReg(articulo:any){
     const okMoneda = articulo.lp_moneda_homologada_new != '' && this.validator.filtroAlfaNumerico(articulo.lp_moneda_homologada_new);
-    const okImpuestos = articulo.lp_esquemas_impuestos_new.length > 0 || articulo.lp_impuestos_new.length;
+    const okImpuestos = articulo.lp_esquemas_impuestos_new.length > 0 || articulo.lp_esquema_imp_new.length;
     const okPrecioBase = articulo.lp_precio_base_new > 0 && this.validator.filtroNum(articulo.lp_precio_base_new);
     const okPubgenPrecio = articulo.lp_pub_gen_precio_new > 0 && this.validator.filtroNum(articulo.lp_pub_gen_precio_new);
     const okMedioMayoreoPrecio = articulo.lp_medio_mayoreo_precio_new > 0 && this.validator.filtroNum(articulo.lp_medio_mayoreo_precio_new);
@@ -293,7 +293,7 @@ export class ListaPreciosComponent implements OnInit {
             articulo.token_articulo,
             articulo.lp_moneda_homologada_new,
             articulo.lp_esquemas_impuestos_new,
-            articulo.lp_impuestos_new,
+            articulo.lp_esquema_imp_new,
             articulo.lp_precio_base_new,
             articulo.lp_pub_gen_precio_new,
             articulo.lp_medio_mayoreo_precio_new,
@@ -339,7 +339,7 @@ export class ListaPreciosComponent implements OnInit {
             articulo.token_articulo,
             articulo.lp_moneda_homologada_new,
             articulo.lp_esquemas_impuestos_new,
-            articulo.lp_impuestos_new,
+            articulo.lp_esquema_imp_new,
             articulo.lp_precio_base_new,
             articulo.lp_pub_gen_precio_new,
             articulo.lp_medio_mayoreo_precio_new,
@@ -411,7 +411,7 @@ export class ListaPreciosComponent implements OnInit {
     let impList = this.esquemasImpuestos.find((row: any) => row.esquema_token === esquema_token);
     const validacion = esquema_token != '' && typeof impList !== 'undefined';
     if (validacion) {      
-      articulo.lp_impuestos_new.push({
+      articulo.lp_esquema_imp_new.push({
         "esquema_token": esquema_token
       });
     }
@@ -456,7 +456,7 @@ export class ListaPreciosComponent implements OnInit {
 
   habilitaBTNArtLPUpdate(articulo:any){
     const okMoneda = articulo.lp_moneda_homologada_new != '' && this.validator.filtroAlfaNumerico(articulo.lp_moneda_homologada_new) && articulo.lp_moneda_homologada_new != articulo.lp_moneda_homologada;
-    const okImpuestos = articulo.lp_esquemas_impuestos_new.length > 0 || articulo.lp_impuestos_new.length;
+    const okImpuestos = articulo.lp_esquemas_impuestos_new.length > 0 || articulo.lp_esquema_imp_new.length;
     
     const okPrecioBase = articulo.lp_precio_base_new > 0 && this.validator.filtroNum(articulo.lp_precio_base_new) && articulo.lp_precio_base_new != articulo.lp_precio_base;
     const okPubgenPrecio = articulo.lp_pub_gen_precio_new > 0 && this.validator.filtroNum(articulo.lp_pub_gen_precio_new) && articulo.lp_pub_gen_precio_new != articulo.lp_pub_gen_precio;
@@ -504,7 +504,7 @@ export class ListaPreciosComponent implements OnInit {
             articulo.token_articulo,
             articulo.lp_moneda_homologada_new,
             articulo.lp_esquemas_impuestos_new,
-            articulo.lp_impuestos_new,
+            articulo.lp_esquema_imp_new,
             articulo.lp_precio_base_new,
             articulo.lp_pub_gen_precio_new,
             articulo.lp_medio_mayoreo_precio_new,
@@ -561,7 +561,7 @@ export class ListaPreciosComponent implements OnInit {
             articulo.token_det_list_precios,
             articulo.lp_moneda_homologada_new,
             articulo.lp_esquemas_impuestos_new,
-            articulo.lp_impuestos_new,
+            articulo.lp_esquema_imp_new,
             articulo.lp_precio_base_new,
             articulo.lp_pub_gen_precio_new,
             articulo.lp_medio_mayoreo_precio_new,
@@ -626,7 +626,7 @@ export class ListaPreciosComponent implements OnInit {
             articulo.token_articulo,
             articulo.lp_moneda_homologada_new,
             articulo.lp_esquemas_impuestos_new,
-            articulo.lp_impuestos_new,
+            articulo.lp_esquema_imp_new,
             articulo.lp_precio_base_new,
             articulo.lp_pub_gen_precio_new,
             articulo.lp_medio_mayoreo_precio_new,
@@ -684,7 +684,7 @@ export class ListaPreciosComponent implements OnInit {
             articulo.token_det_list_precios,
             articulo.lp_moneda_homologada_new,
             articulo.lp_esquemas_impuestos_new,
-            articulo.lp_impuestos_new,
+            articulo.lp_esquema_imp_new,
             articulo.lp_precio_base_new,
             articulo.lp_pub_gen_precio_new,
             articulo.lp_medio_mayoreo_precio_new,
