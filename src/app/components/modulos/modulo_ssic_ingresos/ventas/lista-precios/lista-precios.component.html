@@ -12,10 +12,10 @@
           <tr>
             <th class="ultimo"></th>
             <th pSortableColumn="concepto">Articulo&nbsp;<p-sortIcon field="concepto" /></th>
-            <th pSortableColumn="selectKardesx">Moneda&nbsp;<p-sortIcon field="selectKardesx" /></th>
-            <th pSortableColumn="selectKardesx">Impuestos&nbsp;<p-sortIcon field="selectKardesx" /></th>
+            <th pSortableColumn="selectKardesx">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="selectKardesx" /></th>
+            <th pSortableColumn="selectKardesx">{{'menu_sales_taxes' | translate}}&nbsp;<p-sortIcon field="selectKardesx" /></th>
             <th pSortableColumn="catalogo_listas_precios">Precio base&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th pSortableColumn="catalogo_listas_precios">Público General (Menudeo)&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
+            <th pSortableColumn="catalogo_listas_precios">P&uacute;blico General (Menudeo)&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
             <th pSortableColumn="catalogo_listas_precios">Medio Mayoreo / Comercial&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
             <th pSortableColumn="catalogo_listas_precios">Mayoreo / Distribuidor&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
             <th pSortableColumn="catalogo_listas_precios">Precio Especial / Corporativo&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
@@ -24,75 +24,111 @@
           </tr>
         </ng-template>
         <ng-template #body let-gralLP let-rowIndex="rowIndex">
-          <tr>
-            <td class="img_dat">
-              <div class="col-12">
-                <img class="circle optimizedImage" fill ngSrc="{{gralLP.imagen}}" alt="">
-              </div>
-            </td>
-            <td class="name">{{gralLP.concepto}}</td>
-            <td>
-              <div class="col-12 input-group">
-                <p-select 
-                  [options]="catalogo_monedas_api" 
-                  [id]="gralLP.id_moneda_selector" 
-                  name="creditoMonedaProv" 
-                  optionLabel="_filtro_busqueda" 
-                  [filter]="true" 
-                  filterBy="_filtro_busqueda" 
-                  [showClear]="true" 
-                  appendTo="body" 
-                  [placeholder]="'opt_select' | translate" 
-                  class="w-full md:w-56"  
-                  (onChange)="monedaNewChange($event.value,gralLP);">
-                  <ng-template #selectedItem let-selectedOption>
-                    <div class="flex items-center gap-2">
-                      <div>{{selectedOption.code+" "+selectedOption.langEN}}</div>
-                    </div>
-                  </ng-template>
-                  <ng-template let-mon #item>
-                    <div class="flex items-center gap-2">
-                      <div>{{mon.code+" "+mon.langEN}}</div>
-                    </div>
-                  </ng-template>
-                </p-select>
-              </div>
-            </td>
-            <td>
-              <div class="col-12 input-group">
-                <p-select [options]="impuestosIngresos" id="selectLPImpuestos{{rowIndex}}" name="desgPayConcepto" optionLabel="folio_impuesto" [filter]="true" appendTo="body" [showClear]="true" 
-                  filterBy="folio_impuesto,concepto_impuesto,abreviacion_impuesto" [placeholder]="'opt_select' | translate" optionValue="token_catalogo_impuesto" class="w-full md:w-56" (onChange)="changeDesgPayConcepto($event.value,gralLP,rowIndex);">
-                  <ng-template #selectedItem let-sel>
-                    <div class="flex items-center gap-2">
-                      <div>{{sel.folio_impuesto+' '+sel.concepto_impuesto+' ('+sel.abreviacion_impuesto+')'}}</div>
-                    </div>
-                  </ng-template>
-                  <ng-template let-imp #item>
-                    <div class="flex items-center gap-2">
-                      <div>{{imp.folio_impuesto+' '+imp.concepto_impuesto+' ('+imp.abreviacion_impuesto+')'}}</div>
-                    </div>
-                  </ng-template>
-                </p-select>
-              </div>
-            </td>
-            <td><input class="inputPrecioBase" type="number" [id]="gralLP.idGralInputPrecioBase" [value]="gralLP.lp_precio_base" (keyup)="inputNewPrecioBase($event.target,gralLP);"></td>
-            <td><input class="inputPrecioPublicoGeneral" type="number" [id]="gralLP.idGralInputPrecioPublicoGeneral" [value]="gralLP.lp_pub_gen_precio" (keyup)="inputNewPubGenPrecio($event.target,gralLP);"></td>
-            <td><input class="inputPrecioMedioMayoreo" type="number" [id]="gralLP.idGralInputPrecioMedioMayoreo" [value]="gralLP.lp_medio_mayoreo_precio" (keyup)="inputNewMedioMayoreoPrecio($event.target,gralLP);"></td>
-            <td><input class="inputPrecioMayoreo" type="number" [id]="gralLP.idGralInputPrecioMayoreo" [value]="gralLP.lp_mayoreo_distribuidor_precio" (keyup)="inputNewlpMayoreodistribuidorPrecio($event.target,gralLP);"></td>
-            <td><input class="inputPrecioEspecialCorporativo" type="number" [id]="gralLP.idGralInputPrecioEspecialCorporativo" [value]="gralLP.lp_esp_corpo_precio" (keyup)="inputNewEspCorpoPrecio($event.target,gralLP);"></td>
-            <td><input class="inputPrecioPromocionalLiquidacion" type="number" [id]="gralLP.idGralInputPrecioPromocionalLiquidacion" [value]="gralLP.lp_promo_liquida_precio" (keyup)="inputNewPromoLiquidaPrecio($event.target,gralLP);"></td>
-            <td class="ultimo">
-              @if (gralLP.lista_vacia) {
+          @if (gralLP.lista_vacia) {
+            <tr>
+              <td class="img_dat">
+                <div class="col-12">
+                  <img class="circle optimizedImage" fill ngSrc="{{gralLP.imagen}}" alt="">
+                </div>
+              </td>
+              <td class="name">{{gralLP.concepto}}</td>
+              <td>
+                <div class="col-12 input-group">
+                  <p-select 
+                    [options]="catalogo_monedas_api"
+                    [id]="gralLP.id_moneda_selector" 
+                    name="creditoMonedaProv" 
+                    optionLabel="_filtro_busqueda" 
+                    [filter]="true" 
+                    filterBy="_filtro_busqueda" 
+                    [showClear]="true" 
+                    appendTo="body" 
+                    [placeholder]="'opt_select' | translate" 
+                    class="w-full md:w-56"  
+                    (onChange)="monedaNewChange($event.value,gralLP);">
+                    <ng-template #selectedItem let-selectedOption>
+                      <div class="flex items-center gap-2">
+                        <div>{{selectedOption.code+" "+selectedOption.langEN}}</div>
+                      </div>
+                    </ng-template>
+                    <ng-template let-mon #item>
+                      <div class="flex items-center gap-2">
+                        <div>{{mon.code+" "+mon.langEN}}</div>
+                      </div>
+                    </ng-template>
+                  </p-select>
+                </div>
+              </td>
+              <td>
+                <div class="col-12 input-group">
+                  <p-select [options]="impuestosIngresos" id="selectLPImpuestos{{rowIndex}}" name="desgPayConcepto" optionLabel="folio_impuesto" [filter]="true" appendTo="body" [showClear]="true" 
+                    filterBy="folio_impuesto,concepto_impuesto,abreviacion_impuesto" [placeholder]="'opt_select' | translate" optionValue="token_catalogo_impuesto" class="w-full md:w-56" (onChange)="changeDesgPayConcepto($event.value,gralLP,rowIndex);">
+                    <ng-template #selectedItem let-sel>
+                      <div class="flex items-center gap-2">
+                        <div>{{sel.folio_impuesto+' '+sel.concepto_impuesto+' ('+sel.abreviacion_impuesto+')'}}</div>
+                      </div>
+                    </ng-template>
+                    <ng-template let-imp #item>
+                      <div class="flex items-center gap-2">
+                        <div>{{imp.folio_impuesto+' '+imp.concepto_impuesto+' ('+imp.abreviacion_impuesto+')'}}</div>
+                      </div>
+                    </ng-template>
+                  </p-select>
+                </div>
+              </td>
+              <td><input class="inputPrecioBase" type="number" [id]="gralLP.idPriceListInputPrecioBase" (keyup)="inputNewPrecioBase($event.target,gralLP);"></td>
+              <td><input class="inputPrecioPublicoGeneral" type="number" [id]="gralLP.idPriceListInputPrecioPublicoGeneral" (keyup)="inputNewPubGenPrecio($event.target,gralLP);"></td>
+              <td><input class="inputPrecioMedioMayoreo" type="number" [id]="gralLP.idPriceListInputPrecioMedioMayoreo" (keyup)="inputNewMedioMayoreoPrecio($event.target,gralLP);"></td>
+              <td><input class="inputPrecioMayoreo" type="number" [id]="gralLP.idPriceListInputPrecioMayoreo" (keyup)="inputNewlpMayoreodistribuidorPrecio($event.target,gralLP);"></td>
+              <td><input class="inputPrecioEspecialCorporativo" type="number" [id]="gralLP.idPriceListInputPrecioEspecialCorporativo" (keyup)="inputNewEspCorpoPrecio($event.target,gralLP);"></td>
+              <td><input class="inputPrecioPromocionalLiquidacion" type="number" [id]="gralLP.idPriceListInputPrecioPromocionalLiquidacion" (keyup)="inputNewPromoLiquidaPrecio($event.target,gralLP);"></td>
+              <td class="ultimo">
                 <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBTNArtLPReg(gralLP) ? 'disabled' : ''" 
                   [attr.disabled]="!habilitaBTNArtLPReg(gralLP) ? true : null" [attr.aria-disabled]="!habilitaBTNArtLPReg(gralLP) ? true : null"
                   (click)="registraArtListaPrecios(gralLP);">
                   <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
                 </a>
-                <!--<a href="" class="btn waves-effect btn-floating waves-light green darken-2 modal-trigger">&#xf1f8;</a>-->
-              } @else {
-              }
-            </td>
-          </tr>
+              </td>
+            </tr>
+          } @else {
+            <tr>
+              <td class="img_dat">
+                <div class="col-12">
+                  <img class="circle optimizedImage" fill ngSrc="{{gralLP.imagen}}" alt="">
+                </div>
+              </td>
+              <td class="name">{{gralLP.concepto}}</td>
+              <td>{{gralLP.lp_moneda_homologada}}</td>
+              <td>
+                <div class="col-12 input-group">
+                  <p-select [options]="impuestosIngresos" id="selectLPImpuestos{{rowIndex}}" name="desgPayConcepto" optionLabel="folio_impuesto" [filter]="true" appendTo="body" [showClear]="true" 
+                    filterBy="folio_impuesto,concepto_impuesto,abreviacion_impuesto" [placeholder]="'opt_select' | translate" optionValue="token_catalogo_impuesto" class="w-full md:w-56" (onChange)="changeDesgPayConcepto($event.value,gralLP,rowIndex);">
+                    <ng-template #selectedItem let-sel>
+                      <div class="flex items-center gap-2">
+                        <div>{{sel.folio_impuesto+' '+sel.concepto_impuesto+' ('+sel.abreviacion_impuesto+')'}}</div>
+                      </div>
+                    </ng-template>
+                    <ng-template let-imp #item>
+                      <div class="flex items-center gap-2">
+                        <div>{{imp.folio_impuesto+' '+imp.concepto_impuesto+' ('+imp.abreviacion_impuesto+')'}}</div>
+                      </div>
+                    </ng-template>
+                  </p-select>
+                </div>
+              </td>
+              <td class="td_importes">{{gralLP.lp_precio_base_format}}</td>
+              <td class="td_importes">{{gralLP.lp_pub_gen_precio_format}}</td>
+              <td class="td_importes">{{gralLP.lp_medio_mayoreo_precio_format}}</td>
+              <td class="td_importes">{{gralLP.lp_mayoreo_distribuidor_precio_format}}</td>
+              <td class="td_importes">{{gralLP.lp_esp_corpo_precio_format}}</td>
+              <td class="td_importes">{{gralLP.lp_promo_liquida_precio_format}}</td>
+              <td class="ultimo">
+                <a class="btn btn_extend text-bg-success rounded-3" (click)="verDetalleListaPrecios(gralLP);">
+                  <i class="fa-solid fa-pen"></i>&nbsp;{{'edit_info' | translate}}
+                </a>
+              </td>
+            </tr>
+          }
         </ng-template>
         <ng-template pTemplate="emptymessage">
           <tr>
@@ -107,73 +143,132 @@
       </p-table>
     </p-tabpanel>
     <p-tabpanel value="1">
-      <p-table [value]="lista_precios_mercancias" [paginator]="true" [rows]="10"
-        [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+      <p-table [value]="lista_precios_mercancias" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
         <ng-template #header>
           <tr>
-            <th rowspan="2" class="ultimo"></th>
-            <th rowspan="2" pSortableColumn="producto">Producto&nbsp;<p-sortIcon field="producto" /></th>
-            <th rowspan="2" pSortableColumn="selectKardesx">precio kardex&nbsp;<p-sortIcon field="selectKardesx" /></th>
-            <th rowspan="2" pSortableColumn="catalogo_listas_precios">impuestos&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
-            <th *ngFor="let pricelist of catalogo_listas_precios;" class="thProrrt" colspan="3">{{pricelist.nombre_lista}}</th>
-          </tr>
-          <tr>
-            <ng-container *ngFor="let pricelist of catalogo_listas_precios">
-              <th>Precio</th>
-              <th>Impuesto</th>
-              <th></th>
-            </ng-container>
+            <th class="ultimo"></th>
+            <th pSortableColumn="concepto">Articulo&nbsp;<p-sortIcon field="concepto" /></th>
+            <th pSortableColumn="selectKardesx">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="selectKardesx" /></th>
+            <th pSortableColumn="selectKardesx">{{'menu_sales_taxes' | translate}}&nbsp;<p-sortIcon field="selectKardesx" /></th>
+            <th pSortableColumn="catalogo_listas_precios">Precio base&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
+            <th pSortableColumn="catalogo_listas_precios">P&uacute;blico General (Menudeo)&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
+            <th pSortableColumn="catalogo_listas_precios">Medio Mayoreo / Comercial&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
+            <th pSortableColumn="catalogo_listas_precios">Mayoreo / Distribuidor&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
+            <th pSortableColumn="catalogo_listas_precios">Precio Especial / Corporativo&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
+            <th pSortableColumn="catalogo_listas_precios">Precio Promocional / Liquidación&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
+            <th class="ultimo"></th>
           </tr>
         </ng-template>
-        <ng-template #body let-mercLP>
-          <tr>
-            <td class="img_dat">
-              <div class="col-12">
-                <img class="circle optimizedImage" fill ngSrc="./assets/images/catalogos/default_producto.jpg" alt="">
-              </div>
-            </td>
-            <td>{{mercLP.clave+" "+mercLP.clasificacion+" "+mercLP.producto}}</td>
-            <td>${{mercLP.selectKardesx}}</td>
-            <td class="ultimo">
-              <a class="btn btnRow text-bg-success rounded-3 modal-trigger">
-                <i class="fa-solid fa-info"></i>
-              </a>
-            </td>
-            <td class="td_detalle" *ngFor="let preciosprod of mercLP.catalogo_listas_precios;index as pos2" [style]="preciosprod.content_color">
-              <tr *ngIf="preciosprod.validate_button == true">
-                <td class="dat-first">
-                  <input type="number" [value]="preciosprod.precio_detalle" (keyup)="validaPrecioLista($event.target,mercLP.c_token,pos2);">
-                </td>
-                <td class="dat-first">
-                  <a class="btn bg-blue-300"><i class="fas fa-tags"></i>
-                    <span class="notificacion">{{preciosprod.retenciones}}</span>
-                  </a>
-                  ${{preciosprod.simulacion}}
-                </td>
-                <td class="dat-third ultimo">
-                  <button class="btn text-bg-success rounded-3"
-                    (click)="actualizaPrecioLista($event.target,preciosprod.token_lista_precios,preciosprod.tkn_detalle_lista,'pos1',pos2);">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                  </button>
-                </td>
-              </tr>
-              <tr *ngIf="preciosprod.validate_button == false">
-                <td class="dat-first">
-                  <input type="number" (keyup)="validaPrecioLista($event.target,mercLP.c_token,pos2);">
-                </td>
-                <td class="dat-first">${{preciosprod.simulacion}}</td>
-                <td class="dat-third ultimo">
-                  <button class="btn text-bg-success rounded-3"><!--(click)="registraArtListaPrecios($event.target,mercLP.c_token,preciosprod.token_lista_precios,pos2);"-->
-                    <i class="fa-solid fa-floppy-disk"></i>
-                  </button>
-                </td>
-              </tr>
-            </td>
-          </tr>
+        <ng-template #body let-mercLP let-rowIndex="rowIndex">
+          @if (mercLP.lista_vacia) {
+            <tr>
+              <td class="img_dat">
+                <div class="col-12">
+                  <img class="circle optimizedImage" fill ngSrc="{{mercLP.imagen}}" alt="">
+                </div>
+              </td>
+              <td class="name">{{mercLP.concepto}}</td>
+              <td>
+                <div class="col-12 input-group">
+                  <p-select 
+                    [options]="catalogo_monedas_api"
+                    [id]="mercLP.id_moneda_selector" 
+                    name="creditoMonedaProv" 
+                    optionLabel="_filtro_busqueda" 
+                    [filter]="true" 
+                    filterBy="_filtro_busqueda" 
+                    [showClear]="true" 
+                    appendTo="body" 
+                    [placeholder]="'opt_select' | translate" 
+                    class="w-full md:w-56"  
+                    (onChange)="monedaNewChange($event.value,mercLP);">
+                    <ng-template #selectedItem let-selectedOption>
+                      <div class="flex items-center gap-2">
+                        <div>{{selectedOption.code+" "+selectedOption.langEN}}</div>
+                      </div>
+                    </ng-template>
+                    <ng-template let-mon #item>
+                      <div class="flex items-center gap-2">
+                        <div>{{mon.code+" "+mon.langEN}}</div>
+                      </div>
+                    </ng-template>
+                  </p-select>
+                </div>
+              </td>
+              <td>
+                <div class="col-12 input-group">
+                  <p-select [options]="impuestosIngresos" id="selectLPImpuestos{{rowIndex}}" name="desgPayConcepto" optionLabel="folio_impuesto" [filter]="true" appendTo="body" [showClear]="true" 
+                    filterBy="folio_impuesto,concepto_impuesto,abreviacion_impuesto" [placeholder]="'opt_select' | translate" optionValue="token_catalogo_impuesto" class="w-full md:w-56" (onChange)="changeDesgPayConcepto($event.value,mercLP,rowIndex);">
+                    <ng-template #selectedItem let-sel>
+                      <div class="flex items-center gap-2">
+                        <div>{{sel.folio_impuesto+' '+sel.concepto_impuesto+' ('+sel.abreviacion_impuesto+')'}}</div>
+                      </div>
+                    </ng-template>
+                    <ng-template let-imp #item>
+                      <div class="flex items-center gap-2">
+                        <div>{{imp.folio_impuesto+' '+imp.concepto_impuesto+' ('+imp.abreviacion_impuesto+')'}}</div>
+                      </div>
+                    </ng-template>
+                  </p-select>
+                </div>
+              </td>
+              <td><input class="inputPrecioBase" type="number" [id]="mercLP.idPriceListInputPrecioBase" (keyup)="inputNewPrecioBase($event.target,mercLP);"></td>
+              <td><input class="inputPrecioPublicoGeneral" type="number" [id]="mercLP.idPriceListInputPrecioPublicoGeneral" (keyup)="inputNewPubGenPrecio($event.target,mercLP);"></td>
+              <td><input class="inputPrecioMedioMayoreo" type="number" [id]="mercLP.idPriceListInputPrecioMedioMayoreo" (keyup)="inputNewMedioMayoreoPrecio($event.target,mercLP);"></td>
+              <td><input class="inputPrecioMayoreo" type="number" [id]="mercLP.idPriceListInputPrecioMayoreo" (keyup)="inputNewlpMayoreodistribuidorPrecio($event.target,mercLP);"></td>
+              <td><input class="inputPrecioEspecialCorporativo" type="number" [id]="mercLP.idPriceListInputPrecioEspecialCorporativo" (keyup)="inputNewEspCorpoPrecio($event.target,mercLP);"></td>
+              <td><input class="inputPrecioPromocionalLiquidacion" type="number" [id]="mercLP.idPriceListInputPrecioPromocionalLiquidacion" (keyup)="inputNewPromoLiquidaPrecio($event.target,mercLP);"></td>
+              <td class="ultimo">
+                <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBTNArtLPReg(mercLP) ? 'disabled' : ''" 
+                  [attr.disabled]="!habilitaBTNArtLPReg(mercLP) ? true : null" [attr.aria-disabled]="!habilitaBTNArtLPReg(mercLP) ? true : null"
+                  (click)="registraProdListaPrecios(mercLP);">
+                  <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                </a>
+              </td>
+            </tr>
+          } @else {
+            <tr>
+              <td class="img_dat">
+                <div class="col-12">
+                  <img class="circle optimizedImage" fill ngSrc="{{mercLP.imagen}}" alt="">
+                </div>
+              </td>
+              <td class="name">{{mercLP.concepto}}</td>
+              <td>{{mercLP.lp_moneda_homologada}}</td>
+              <td>
+                <div class="col-12 input-group">
+                  <p-select [options]="impuestosIngresos" id="selectLPImpuestos{{rowIndex}}" name="desgPayConcepto" optionLabel="folio_impuesto" [filter]="true" appendTo="body" [showClear]="true" 
+                    filterBy="folio_impuesto,concepto_impuesto,abreviacion_impuesto" [placeholder]="'opt_select' | translate" optionValue="token_catalogo_impuesto" class="w-full md:w-56" (onChange)="changeDesgPayConcepto($event.value,mercLP,rowIndex);">
+                    <ng-template #selectedItem let-sel>
+                      <div class="flex items-center gap-2">
+                        <div>{{sel.folio_impuesto+' '+sel.concepto_impuesto+' ('+sel.abreviacion_impuesto+')'}}</div>
+                      </div>
+                    </ng-template>
+                    <ng-template let-imp #item>
+                      <div class="flex items-center gap-2">
+                        <div>{{imp.folio_impuesto+' '+imp.concepto_impuesto+' ('+imp.abreviacion_impuesto+')'}}</div>
+                      </div>
+                    </ng-template>
+                  </p-select>
+                </div>
+              </td>
+              <td class="td_importes">{{mercLP.lp_precio_base_format}}</td>
+              <td class="td_importes">{{mercLP.lp_pub_gen_precio_format}}</td>
+              <td class="td_importes">{{mercLP.lp_medio_mayoreo_precio_format}}</td>
+              <td class="td_importes">{{mercLP.lp_mayoreo_distribuidor_precio_format}}</td>
+              <td class="td_importes">{{mercLP.lp_esp_corpo_precio_format}}</td>
+              <td class="td_importes">{{mercLP.lp_promo_liquida_precio_format}}</td>
+              <td class="ultimo">
+                <a class="btn btn_extend text-bg-success rounded-3" (click)="verDetalleListaPrecios(mercLP);">
+                  <i class="fa-solid fa-pen"></i>&nbsp;{{'edit_info' | translate}}
+                </a>
+              </td>
+            </tr>
+          }
         </ng-template>
         <ng-template pTemplate="emptymessage">
           <tr>
-            <td colspan="5" class="text-center py-4">
+            <td colspan="11" class="text-center py-4">
               <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
               <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                 {{'no_rows' | translate}}
@@ -188,59 +283,129 @@
         [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
         <ng-template #header>
           <tr>
-            <th rowspan="2" class="ultimo"></th>
-            <th rowspan="2" pSortableColumn="servicio">servicio&nbsp;<p-sortIcon field="servicio" /></th>
-            <th *ngFor="let pricelist of catalogo_listas_precios;" class="thProrrt" colspan="3">{{pricelist.nombre_lista}}</th>
-          </tr>
-          <tr>
-            <ng-container *ngFor="let pricelist of catalogo_listas_precios">
-              <th>Precio</th>
-              <th>Simulacion</th>
-              <th></th>
-            </ng-container>
+            <th class="ultimo"></th>
+            <th pSortableColumn="concepto">Articulo&nbsp;<p-sortIcon field="concepto" /></th>
+            <th pSortableColumn="selectKardesx">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="selectKardesx" /></th>
+            <th pSortableColumn="selectKardesx">{{'menu_sales_taxes' | translate}}&nbsp;<p-sortIcon field="selectKardesx" /></th>
+            <th pSortableColumn="catalogo_listas_precios">Precio base&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
+            <th pSortableColumn="catalogo_listas_precios">P&uacute;blico General (Menudeo)&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
+            <th pSortableColumn="catalogo_listas_precios">Medio Mayoreo / Comercial&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
+            <th pSortableColumn="catalogo_listas_precios">Mayoreo / Distribuidor&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
+            <th pSortableColumn="catalogo_listas_precios">Precio Especial / Corporativo&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
+            <th pSortableColumn="catalogo_listas_precios">Precio Promocional / Liquidación&nbsp;<p-sortIcon field="catalogo_listas_precios" /></th>
+            <th class="ultimo"></th>
           </tr>
         </ng-template>
-        <ng-template #body let-arraYsrvvig>
-          <tr>
-            <td class="img"><img src="{{arraYsrvvig.imagen}}" alt="Contact Person"></td>
-            <td>{{arraYsrvvig.clave+" "+arraYsrvvig.clasificacion+" "+arraYsrvvig.servicio}}</td>
-            <td class="td_detalle" *ngFor="let preciosserv of arraYsrvvig.catalogo_listas_precios;index as pos2" [style]="preciosserv.content_color">
-              <tr *ngIf="preciosserv.validate_button == true">
-                <td class="dat-first"><input type="number" [value]="preciosserv.precio_detalle"
-                    (keyup)="validaServicioPrecioLista($event.target,arraYsrvvig.c_token,pos2);"></td>
-                <td class="dat-second" *ngIf="preciosserv.impuestoArray.length > 0">
-                  <a class="btn btnRow text-bg-success rounded-3 modal-trigger"><i
-                      class="fa-solid fa-info"></i></a> ${{preciosserv.simulacion}}
-                </td>
-                <td class="dat-second" *ngIf="preciosserv.impuestoArray.length == 0">${{preciosserv.simulacion}}
-                </td>
-
-                <td class="ultimo">
-                  <button
-                    (click)="actualizaPrecioLista($event.target,arraYsrvvig.c_token,preciosserv.token_lista_precios,preciosserv.tkn_detalle_lista,pos2);"
-                    class="btn text-bg-success rounded-3"><i class="fa-solid fa-pen-to-square"></i></button>
-                </td>
-              </tr>
-              <tr *ngIf="preciosserv.validate_button == false">
-                <td class="dat-first">
-                  <input type="number" (keyup)="validaServicioPrecioLista($event.target,arraYsrvvig.c_token,pos2);">
-                </td>
-                <td class="dat-second">${{preciosserv.simulacion}}</td>
-                <td class="ultimo">
-                  <button *ngIf="preciosserv.precio_detalle == ''" disabled class="btn text-bg-success rounded-3">
-                    <i class="fa-solid fa-floppy-disk"></i>
-                  </button>
-                  <button class="btn text-bg-success rounded-3" *ngIf="preciosserv.precio_detalle != ''"
-                    (click)="registraServicioPrecioLista($event.target,arraYsrvvig.c_token,preciosserv.token_lista_precios,'pos1',pos2);"><i
-                      class="fa-solid fa-floppy-disk"></i></button>
-                </td>
-              </tr>
-            </td>
-          </tr>
+        <ng-template #body let-lpServ let-rowIndex="rowIndex">
+          @if (lpServ.lista_vacia) {
+            <tr>
+              <td class="img_dat">
+                <div class="col-12">
+                  <img class="circle optimizedImage" fill ngSrc="{{lpServ.imagen}}" alt="">
+                </div>
+              </td>
+              <td class="name">{{lpServ.concepto}}</td>
+              <td>
+                <div class="col-12 input-group">
+                  <p-select 
+                    [options]="catalogo_monedas_api"
+                    [id]="lpServ.id_moneda_selector" 
+                    name="creditoMonedaProv" 
+                    optionLabel="_filtro_busqueda" 
+                    [filter]="true" 
+                    filterBy="_filtro_busqueda" 
+                    [showClear]="true" 
+                    appendTo="body" 
+                    [placeholder]="'opt_select' | translate" 
+                    class="w-full md:w-56"  
+                    (onChange)="monedaNewChange($event.value,lpServ);">
+                    <ng-template #selectedItem let-selectedOption>
+                      <div class="flex items-center gap-2">
+                        <div>{{selectedOption.code+" "+selectedOption.langEN}}</div>
+                      </div>
+                    </ng-template>
+                    <ng-template let-mon #item>
+                      <div class="flex items-center gap-2">
+                        <div>{{mon.code+" "+mon.langEN}}</div>
+                      </div>
+                    </ng-template>
+                  </p-select>
+                </div>
+              </td>
+              <td>
+                <div class="col-12 input-group">
+                  <p-select [options]="impuestosIngresos" id="selectLPImpuestos{{rowIndex}}" name="desgPayConcepto" optionLabel="folio_impuesto" [filter]="true" appendTo="body" [showClear]="true" 
+                    filterBy="folio_impuesto,concepto_impuesto,abreviacion_impuesto" [placeholder]="'opt_select' | translate" optionValue="token_catalogo_impuesto" class="w-full md:w-56" (onChange)="changeDesgPayConcepto($event.value,lpServ,rowIndex);">
+                    <ng-template #selectedItem let-sel>
+                      <div class="flex items-center gap-2">
+                        <div>{{sel.folio_impuesto+' '+sel.concepto_impuesto+' ('+sel.abreviacion_impuesto+')'}}</div>
+                      </div>
+                    </ng-template>
+                    <ng-template let-imp #item>
+                      <div class="flex items-center gap-2">
+                        <div>{{imp.folio_impuesto+' '+imp.concepto_impuesto+' ('+imp.abreviacion_impuesto+')'}}</div>
+                      </div>
+                    </ng-template>
+                  </p-select>
+                </div>
+              </td>
+              <td><input class="inputPrecioBase" type="number" [id]="lpServ.idPriceListInputPrecioBase" (keyup)="inputNewPrecioBase($event.target,lpServ);"></td>
+              <td><input class="inputPrecioPublicoGeneral" type="number" [id]="lpServ.idPriceListInputPrecioPublicoGeneral" (keyup)="inputNewPubGenPrecio($event.target,lpServ);"></td>
+              <td><input class="inputPrecioMedioMayoreo" type="number" [id]="lpServ.idPriceListInputPrecioMedioMayoreo" (keyup)="inputNewMedioMayoreoPrecio($event.target,lpServ);"></td>
+              <td><input class="inputPrecioMayoreo" type="number" [id]="lpServ.idPriceListInputPrecioMayoreo" (keyup)="inputNewlpMayoreodistribuidorPrecio($event.target,lpServ);"></td>
+              <td><input class="inputPrecioEspecialCorporativo" type="number" [id]="lpServ.idPriceListInputPrecioEspecialCorporativo" (keyup)="inputNewEspCorpoPrecio($event.target,lpServ);"></td>
+              <td><input class="inputPrecioPromocionalLiquidacion" type="number" [id]="lpServ.idPriceListInputPrecioPromocionalLiquidacion" (keyup)="inputNewPromoLiquidaPrecio($event.target,lpServ);"></td>
+              <td class="ultimo">
+                <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBTNArtLPReg(lpServ) ? 'disabled' : ''" 
+                  [attr.disabled]="!habilitaBTNArtLPReg(lpServ) ? true : null" [attr.aria-disabled]="!habilitaBTNArtLPReg(lpServ) ? true : null"
+                  (click)="registraServListaPrecios(lpServ);">
+                  <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+                </a>
+              </td>
+            </tr>
+          } @else {
+            <tr>
+              <td class="img_dat">
+                <div class="col-12">
+                  <img class="circle optimizedImage" fill ngSrc="{{lpServ.imagen}}" alt="">
+                </div>
+              </td>
+              <td class="name">{{lpServ.concepto}}</td>
+              <td>{{lpServ.lp_moneda_homologada}}</td>
+              <td>
+                <div class="col-12 input-group">
+                  <p-select [options]="impuestosIngresos" id="selectLPImpuestos{{rowIndex}}" name="desgPayConcepto" optionLabel="folio_impuesto" [filter]="true" appendTo="body" [showClear]="true" 
+                    filterBy="folio_impuesto,concepto_impuesto,abreviacion_impuesto" [placeholder]="'opt_select' | translate" optionValue="token_catalogo_impuesto" class="w-full md:w-56" (onChange)="changeDesgPayConcepto($event.value,lpServ,rowIndex);">
+                    <ng-template #selectedItem let-sel>
+                      <div class="flex items-center gap-2">
+                        <div>{{sel.folio_impuesto+' '+sel.concepto_impuesto+' ('+sel.abreviacion_impuesto+')'}}</div>
+                      </div>
+                    </ng-template>
+                    <ng-template let-imp #item>
+                      <div class="flex items-center gap-2">
+                        <div>{{imp.folio_impuesto+' '+imp.concepto_impuesto+' ('+imp.abreviacion_impuesto+')'}}</div>
+                      </div>
+                    </ng-template>
+                  </p-select>
+                </div>
+              </td>
+              <td class="td_importes">{{lpServ.lp_precio_base_format}}</td>
+              <td class="td_importes">{{lpServ.lp_pub_gen_precio_format}}</td>
+              <td class="td_importes">{{lpServ.lp_medio_mayoreo_precio_format}}</td>
+              <td class="td_importes">{{lpServ.lp_mayoreo_distribuidor_precio_format}}</td>
+              <td class="td_importes">{{lpServ.lp_esp_corpo_precio_format}}</td>
+              <td class="td_importes">{{lpServ.lp_promo_liquida_precio_format}}</td>
+              <td class="ultimo">
+                <a class="btn btn_extend text-bg-success rounded-3" (click)="verDetalleListaPrecios(lpServ);">
+                  <i class="fa-solid fa-pen"></i>&nbsp;{{'edit_info' | translate}}
+                </a>
+              </td>
+            </tr>
+          }
         </ng-template>
         <ng-template pTemplate="emptymessage">
           <tr>
-            <td colspan="3" class="text-center py-4">
+            <td colspan="11" class="text-center py-4">
               <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
               <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                 {{'no_rows' | translate}}
@@ -264,3 +429,151 @@
     </p-tabpanel>
   </p-tabpanels>
 </p-tabs>
+
+<p-dialog header="Informaci&oacute;n de lista de precios" [(visible)]="window_lista_precios_detalle" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (lista_precios_detalle) {
+    <div class="col-12 field_header field_header_column">
+      <h6 class="title">Articulo</h6>
+      <h6 class="content">{{lista_precios_detalle.concepto}}</h6>
+    </div>
+
+    @if (form_precios_detail) {
+      <div class="col-12 row">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+          <label for="trabEditApellidoPaterno" class="activeInput">{{'mon_name' | translate}}</label>
+          <p-select 
+            [options]="catalogo_monedas_api" 
+            [(ngModel)]="lista_precios_detalle.lp_moneda_homologada"
+            optionValue="code"
+            id="lprecios_update_moneda" 
+            name="creditoMonedaProv" 
+            optionLabel="_filtro_busqueda" 
+            [filter]="true" 
+            filterBy="_filtro_busqueda" 
+            [showClear]="true" 
+            appendTo="body" 
+            [placeholder]="'opt_select' | translate" 
+            class="w-full md:w-56"  
+            (onChange)="lPreciosEditMoneda($event.value,lista_precios_detalle);">
+            <ng-template #selectedItem let-selectedOption>
+              <div class="flex items-center gap-2">
+                <div>{{selectedOption.code+" "+selectedOption.langEN}}</div>
+              </div>
+            </ng-template>
+            <ng-template let-mon #item>
+              <div class="flex items-center gap-2">
+                <div>{{mon.code+" "+mon.langEN}}</div>
+              </div>
+            </ng-template>
+          </p-select>
+        </div>
+        
+        <!--<div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+          <label for="trabEditApellidoPaterno" class="activeInput">{{'surname' | translate}}</label>
+          <h6 class="title">Articulo</h6>
+          <h6 class="content">{{lista_precios_detalle.concepto}}</h6>
+        </div>-->
+        
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+          <label for="trabEditApellidoPaterno" class="activeInput">{{'menu_sales_taxes' | translate}}</label>
+          <p-select [options]="impuestosIngresos" id="lprecios_update_impuestos" name="desgPayConcepto" optionLabel="folio_impuesto" [filter]="true" appendTo="body" [showClear]="true" 
+            filterBy="folio_impuesto,concepto_impuesto,abreviacion_impuesto" [placeholder]="'opt_select' | translate" optionValue="token_catalogo_impuesto" 
+            class="w-full md:w-56" (onChange)="lPreciosEditImpuestos($event.value,lista_precios_detalle);">
+            <ng-template #selectedItem let-sel>
+              <div class="flex items-center gap-2">
+                <div>{{sel.folio_impuesto+' '+sel.concepto_impuesto+' ('+sel.abreviacion_impuesto+')'}}</div>
+              </div>
+            </ng-template>
+            <ng-template let-imp #item>
+              <div class="flex items-center gap-2">
+                <div>{{imp.folio_impuesto+' '+imp.concepto_impuesto+' ('+imp.abreviacion_impuesto+')'}}</div>
+              </div>
+            </ng-template>
+          </p-select>
+        </div>
+        
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+          <label for="lpreciosUpdatePrecioBase" class="activeInput">Precio base</label>
+          <input 
+            class="lpreciosUpdatePrecioBase" 
+            type="number" 
+            id="lpreciosUpdatePrecioBase" 
+            [value]="lista_precios_detalle.lp_precio_base" 
+            (keyup)="lPreciosEditPrecioBase($event.target,lista_precios_detalle);"
+          >
+        </div>
+        
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+          <label for="lpreciosUpdatePrecioPublicoGeneral" class="activeInput">P&uacute;blico General (Menudeo)</label>
+          <input 
+            class="lpreciosUpdatePrecioPublicoGeneral" 
+            type="number" 
+            id="lpreciosUpdatePrecioPublicoGeneral" 
+            [value]="lista_precios_detalle.lp_pub_gen_precio" 
+            (keyup)="lPreciosEditPrecioPubGen($event.target,lista_precios_detalle);"
+          >
+        </div>
+        
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+          <label for="lpreciosUpdatePrecioMedioMayoreo" class="activeInput">Medio Mayoreo / Comercial</label>
+          <input 
+            class="lpreciosUpdatePrecioMedioMayoreo" 
+            type="number" 
+            id="lpreciosUpdatePrecioMedioMayoreo" 
+            [value]="lista_precios_detalle.lp_medio_mayoreo_precio" 
+            (keyup)="lPreciosEditPrecioMedioMayoreo($event.target,lista_precios_detalle);"
+          >
+        </div>
+        
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+          <label for="lpreciosUpdatePrecioMayoreo" class="activeInput">Mayoreo / Distribuidor</label>
+          <input 
+            class="lpreciosUpdatePrecioMayoreo" 
+            type="number" 
+            id="lpreciosUpdatePrecioMayoreo" 
+            [value]="lista_precios_detalle.lp_mayoreo_distribuidor_precio" 
+            (keyup)="lPreciosEditPrecioMayoreodistribuidor($event.target,lista_precios_detalle);"
+          >
+        </div>
+        
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+          <label for="lpreciosUpdatePrecioEspCorpo" class="activeInput">Precio Especial / Corporativo</label>
+          <input 
+            class="lpreciosUpdatePrecioEspCorpo" 
+            type="number" 
+            id="lpreciosUpdatePrecioEspCorpo" 
+            [value]="lista_precios_detalle.lp_esp_corpo_precio" 
+            (keyup)="lPreciosEditPrecioEspCorpo($event.target,lista_precios_detalle);"
+          >
+        </div>
+        
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 input-group">
+          <label for="lpreciosUpdatePrecioPromoLiqui" class="activeInput">Precio Promocional / Liquidación</label>
+          <input 
+            class="lpreciosUpdatePrecioPromoLiqui" 
+            type="number" 
+            id="lpreciosUpdatePrecioPromoLiqui" 
+            [value]="lista_precios_detalle.lp_promo_liquida_precio" 
+            (keyup)="lPreciosEditPrecioPromoLiquida($event.target,lista_precios_detalle);"
+          >
+        </div>
+      </div>
+  
+      <div class="col-12" style="display: flex;justify-content: end;">
+        @if (lista_precios_detalle.identificador == 'Producto') {
+          <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBTNArtLPUpdate(lista_precios_detalle) ? 'disabled' : ''" 
+            [attr.disabled]="!habilitaBTNArtLPUpdate(lista_precios_detalle) ? true : null" [attr.aria-disabled]="!habilitaBTNArtLPUpdate(lista_precios_detalle) ? true : null"
+            (click)="actualizaPrecioProducto(lista_precios_detalle);">
+            <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+          </a>
+        } @else {
+          <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBTNArtLPUpdate(lista_precios_detalle) ? 'disabled' : ''" 
+            [attr.disabled]="!habilitaBTNArtLPUpdate(lista_precios_detalle) ? true : null" [attr.aria-disabled]="!habilitaBTNArtLPUpdate(lista_precios_detalle) ? true : null"
+            (click)="actualizaPrecioProducto(lista_precios_detalle);">
+            <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+          </a>
+        }
+      </div>
+    }
+  }
+</p-dialog>

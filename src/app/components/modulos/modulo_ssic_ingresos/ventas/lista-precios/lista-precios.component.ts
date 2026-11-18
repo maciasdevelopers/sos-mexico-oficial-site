@@ -7,6 +7,7 @@ import { ValidatorServService } from '../../../../../servicios/validator-serv.se
 import { ImpuestosServService } from '../../../../../servicios/ssic/impuestos-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
+import numeral from 'numeral';
 import { MonedasService } from '../../../../../servicios/monedas.service';
 
 @Component({
@@ -33,6 +34,7 @@ import { MonedasService } from '../../../../../servicios/monedas.service';
     '../../../../../styles/paginador.css',
     '../../../../../styles/landing.css',
     '../../../../../styles/navegador.css',
+    '../../../../../styles/field_header.css',
     '../../ingresos.css',
     './lista-precios.component.css'
   ]
@@ -42,6 +44,10 @@ export class ListaPreciosComponent implements OnInit {
   lista_precios_general:any = [];
   lista_precios_mercancias:any = [];
   lista_precios_servicios:any = [];
+
+  public window_lista_precios_detalle:boolean = false;
+  lista_precios_detalle:any = null;
+  public form_precios_detail:boolean = false;
 
   impuestosIngresos:any = [];
   impuesto_selected: any = null;
@@ -126,7 +132,7 @@ export class ListaPreciosComponent implements OnInit {
     this.precServ.getProductosListaPrecios().subscribe(
       response => {
         if (response.status == 'success') {
-          this.lista_precios_mercancias = response.datosProducto;
+          this.lista_precios_mercancias = response.price_list;
           console.log(this.lista_precios_mercancias);
         }
       },
@@ -140,8 +146,54 @@ export class ListaPreciosComponent implements OnInit {
     this.precServ.getServiciosListaPrecios().subscribe(
       response => {
         if (response.status == 'success') {
-          this.lista_precios_servicios = response.datosServicio;
+          this.lista_precios_servicios = response.price_list;
           console.log(this.lista_precios_servicios);
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
+  }
+  
+  listaPreciosActualizacion(articulo:any){
+    this.precServ.getListaPreciosUpdated(articulo.token_det_list_precios).subscribe(
+      response => {
+        if (response.status == 'success') {
+          articulo.lista_vacia = response.lista_vacia;
+          articulo.token_det_list_precios = response.token_det_list_precios;
+          articulo.lp_articulo_tipo = response.lp_articulo_tipo;
+          articulo.lp_moneda_homologada = response.lp_moneda_homologada;
+          articulo.lp_moneda_homologada_new = response.lp_moneda_homologada_new;
+          articulo.lp_moneda_decimales = response.lp_moneda_decimales;
+          articulo.lp_moneda_decimales_new = response.lp_moneda_decimales_new;
+          articulo.lp_esquemas_impuestos = response.lp_esquemas_impuestos;
+          articulo.lp_esquemas_impuestos_new = response.lp_esquemas_impuestos_new;
+          articulo.lp_impuestos = response.lp_impuestos;
+          articulo.lp_impuestos_new = response.lp_impuestos_new;
+          articulo.lp_precio_base = response.lp_precio_base;
+          articulo.lp_precio_base_new = response.lp_precio_base_new;
+          articulo.lp_precio_base_format = response.lp_precio_base_format;
+          articulo.lp_pub_gen_token = response.lp_pub_gen_token;
+          articulo.lp_pub_gen_precio = response.lp_pub_gen_precio;
+          articulo.lp_pub_gen_precio_new = response.lp_pub_gen_precio_new;
+          articulo.lp_pub_gen_precio_format = response.lp_pub_gen_precio_format;
+          articulo.lp_medio_mayoreo_token = response.lp_medio_mayoreo_token;
+          articulo.lp_medio_mayoreo_precio = response.lp_medio_mayoreo_precio;
+          articulo.lp_medio_mayoreo_precio_new = response.lp_medio_mayoreo_precio_new;
+          articulo.lp_medio_mayoreo_precio_format = response.lp_medio_mayoreo_precio_format;
+          articulo.lp_mayoreo_distribuidor_token = response.lp_mayoreo_distribuidor_token;
+          articulo.lp_mayoreo_distribuidor_precio = response.lp_mayoreo_distribuidor_precio;
+          articulo.lp_mayoreo_distribuidor_precio_new = response.lp_mayoreo_distribuidor_precio_new;
+          articulo.lp_mayoreo_distribuidor_precio_format = response.lp_mayoreo_distribuidor_precio_format;
+          articulo.lp_esp_corpo_token = response.lp_esp_corpo_token;
+          articulo.lp_esp_corpo_precio = response.lp_esp_corpo_precio;
+          articulo.lp_esp_corpo_precio_new = response.lp_esp_corpo_precio_new;
+          articulo.lp_esp_corpo_precio_format = response.lp_esp_corpo_precio_format;
+          articulo.lp_promo_liquida_token = response.lp_promo_liquida_token;
+          articulo.lp_promo_liquida_precio = response.lp_promo_liquida_precio;
+          articulo.lp_promo_liquida_precio_new = response.lp_promo_liquida_precio_new;
+          articulo.lp_promo_liquida_precio_format = response.lp_promo_liquida_precio_format;
         }
       },
       error => {
@@ -224,7 +276,7 @@ export class ListaPreciosComponent implements OnInit {
   registraArtListaPrecios(articulo:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
-      text: "¿Desea guardar el precio de este producto?",
+      text: this.translate.instant("swal_insert"),
       icon: 'warning',
       confirmButtonColor: '#388E3C',
       confirmButtonText: this.translate.instant("swal_yes_insert"),
@@ -256,9 +308,8 @@ export class ListaPreciosComponent implements OnInit {
                   showConfirmButton:false,
                   timer: 3000
                 });
-                this.catalogoGralListaPrecios();
-                //this.getProductosLista();
-                //this.getServiciosLista();
+                articulo.token_det_list_precios = response.token_registrado;
+                this.listaPreciosActualizacion(articulo);
                 this.limpiarPartidaListaPrecios(articulo);
               }
               if (response.status == 'error') {
@@ -298,9 +349,8 @@ export class ListaPreciosComponent implements OnInit {
                   showConfirmButton:false,
                   timer: 3000
                 });
-                this.catalogoGralListaPrecios();
-                //this.getProductosLista();
-                //this.getServiciosLista();
+                articulo.token_det_list_precios = response.token_registrado;
+                this.listaPreciosActualizacion(articulo);
                 this.limpiarPartidaListaPrecios(articulo);
               }
               if (response.status == 'error') {
@@ -319,445 +369,111 @@ export class ListaPreciosComponent implements OnInit {
           );
         }
       }
-    })
+    });
+  }
+
+  verDetalleListaPrecios(articulo:any){
+    this.window_lista_precios_detalle = true;
+    this.lista_precios_detalle = articulo;
+    this.form_precios_detail = true;
+  }
+  
+  lPreciosEditMoneda(opcion: any,articulo:any) {
+    var lprecios_update_moneda = document.getElementById("lprecios_update_moneda");
+    const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
+    articulo.lp_moneda_homologada_new = typeof mnd !== 'undefined' ? mnd.code : articulo.lp_moneda_homologada;
+    articulo.lp_moneda_decimales_new = typeof mnd !== 'undefined' ? mnd.decimales : articulo.lp_moneda_decimales;
+    const validacion = typeof mnd !== 'undefined' && articulo.lp_moneda_homologada_new != articulo.lp_moneda_homologada;
+    validacion ? this.validator.correctoSelectBrowser(lprecios_update_moneda) : this.validator.errorSelectBrowser(lprecios_update_moneda);
+  }
+
+  lPreciosEditImpuestos(token_catalogo_impuesto: any,articulo: any) {
+    console.log(token_catalogo_impuesto);
+    var lprecios_update_impuestos = document.getElementById("lprecios_update_impuestos");
+    let impList = this.impuestosIngresos.find((row: any) => row.token_catalogo_impuesto === token_catalogo_impuesto);
+    const validacion = token_catalogo_impuesto != '' && typeof impList !== 'undefined';
+    if (validacion) {      
+      articulo.lp_impuestos_new.push({
+        "token_catalogo_impuesto": token_catalogo_impuesto
+      });
+    }
+    validacion ? this.validator.correctoSelectBrowser(lprecios_update_impuestos) : this.validator.errorSelectBrowser(lprecios_update_impuestos);
+  }
+
+  lPreciosEditPrecioBase(event: any,articulo:any) {
+    articulo.lp_precio_base_new = event.value;
+    const validacion = event.value != "" && this.validator.filtroNum(event.value) && articulo.lp_precio_base_new != articulo.lp_precio_base;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  lPreciosEditPrecioPubGen(event: any,articulo:any) {
+    articulo.lp_pub_gen_precio_new = event.value;
+    const validacion = event.value != "" && this.validator.filtroNum(event.value) && articulo.lp_pub_gen_precio_new != articulo.lp_pub_gen_precio;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  lPreciosEditPrecioMedioMayoreo(event: any,articulo:any) {
+    articulo.lp_medio_mayoreo_precio_new = event.value;
+    const validacion = event.value != "" && this.validator.filtroNum(event.value) && articulo.lp_medio_mayoreo_precio_new != articulo.lp_medio_mayoreo_precio;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  lPreciosEditPrecioMayoreodistribuidor(event: any,articulo:any) {
+    articulo.lp_mayoreo_distribuidor_precio_new = event.value;
+    const validacion = event.value != "" && this.validator.filtroNum(event.value) && articulo.lp_mayoreo_distribuidor_precio_new != articulo.lp_mayoreo_distribuidor_precio;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  lPreciosEditPrecioEspCorpo(event: any,articulo:any) {
+    articulo.lp_esp_corpo_precio_new = event.value;
+    const validacion = event.value != "" && this.validator.filtroNum(event.value) && articulo.lp_esp_corpo_precio_new != articulo.lp_esp_corpo_precio;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  lPreciosEditPrecioPromoLiquida(event: any,articulo:any) {
+    articulo.lp_promo_liquida_precio_new = event.value;
+    const validacion = event.value != "" && this.validator.filtroNum(event.value) && articulo.lp_promo_liquida_precio_new != articulo.lp_promo_liquida_precio;
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  habilitaBTNArtLPUpdate(articulo:any){
+    const okMoneda = articulo.lp_moneda_homologada_new != '' && this.validator.filtroAlfaNumerico(articulo.lp_moneda_homologada_new) && articulo.lp_moneda_homologada_new != articulo.lp_moneda_homologada;
+    const okImpuestos = articulo.lp_esquemas_impuestos_new.length > 0 || articulo.lp_impuestos_new.length;
+    
+    const okPrecioBase = articulo.lp_precio_base_new > 0 && this.validator.filtroNum(articulo.lp_precio_base_new) && articulo.lp_precio_base_new != articulo.lp_precio_base;
+    const okPubgenPrecio = articulo.lp_pub_gen_precio_new > 0 && this.validator.filtroNum(articulo.lp_pub_gen_precio_new) && articulo.lp_pub_gen_precio_new != articulo.lp_pub_gen_precio;
+    const okMedioMayoreoPrecio = articulo.lp_medio_mayoreo_precio_new > 0 && this.validator.filtroNum(articulo.lp_medio_mayoreo_precio_new) && articulo.lp_medio_mayoreo_precio_new != articulo.lp_medio_mayoreo_precio;
+    const okMayoreoDistribuidorPrecio = articulo.lp_mayoreo_distribuidor_precio_new > 0 && this.validator.filtroNum(articulo.lp_mayoreo_distribuidor_precio_new) && articulo.lp_mayoreo_distribuidor_precio_new != articulo.lp_mayoreo_distribuidor_precio;
+    const okEspCorpoPrecio = articulo.lp_esp_corpo_precio_new > 0 && this.validator.filtroNum(articulo.lp_esp_corpo_precio_new) && articulo.lp_esp_corpo_precio_new != articulo.lp_esp_corpo_precio;
+    const okPromoLiquidaPrecio = articulo.lp_promo_liquida_precio_new > 0 && this.validator.filtroNum(articulo.lp_promo_liquida_precio_new) && articulo.lp_promo_liquida_precio_new != articulo.lp_promo_liquida_precio;
+    return okMoneda || okPrecioBase || okPubgenPrecio || okMedioMayoreoPrecio || okMayoreoDistribuidorPrecio || okEspCorpoPrecio || okPromoLiquidaPrecio;
   }
 
   limpiarPartidaListaPrecios(articulo:any){
-    var gralInputPrecioBase = document.getElementById(articulo.idGralInputPrecioBase);
+    var gralInputPrecioBase = document.getElementById(articulo.idPriceListInputPrecioBase);
     this.validator.limpiaInputRow(gralInputPrecioBase);
 
-    var gralInputPrecioPublicoGeneral = document.getElementById(articulo.idGralInputPrecioPublicoGeneral);
+    var gralInputPrecioPublicoGeneral = document.getElementById(articulo.idPriceListInputPrecioPublicoGeneral);
     this.validator.limpiaInputRow(gralInputPrecioPublicoGeneral);
     
-    var gralInputPrecioMedioMayoreo = document.getElementById(articulo.idGralInputPrecioMedioMayoreo);
+    var gralInputPrecioMedioMayoreo = document.getElementById(articulo.idPriceListInputPrecioMedioMayoreo);
     this.validator.limpiaInputRow(gralInputPrecioMedioMayoreo);
     
-    var gralInputPrecioMayoreo = document.getElementById(articulo.idGralInputPrecioMayoreo);
+    var gralInputPrecioMayoreo = document.getElementById(articulo.idPriceListInputPrecioMayoreo);
     this.validator.limpiaInputRow(gralInputPrecioMayoreo);
     
-    var gralInputPrecioEspecialCorporativo = document.getElementById(articulo.idGralInputPrecioEspecialCorporativo);
+    var gralInputPrecioEspecialCorporativo = document.getElementById(articulo.idPriceListInputPrecioEspecialCorporativo);
     this.validator.limpiaInputRow(gralInputPrecioEspecialCorporativo);
     
-    var gralInputPrecioPromocionalLiquidacion = document.getElementById(articulo.idGralInputPrecioPromocionalLiquidacion);
+    var gralInputPrecioPromocionalLiquidacion = document.getElementById(articulo.idPriceListInputPrecioPromocionalLiquidacion);
     this.validator.limpiaInputRow(gralInputPrecioPromocionalLiquidacion);
   }
 
-  monedaUpdateChange(opcion: any) {
-    var creditoMonedaProv = document.getElementById("creditoMonedaProv");
-    const mnd = this.catalogo_monedas_api.find((row: any) => row._filtro_busqueda === opcion._filtro_busqueda);
-    //this.provModelo.moneda_code = typeof mnd !== 'undefined' ? mnd.code : '';
-    //this.provModelo.moneda_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
-    //this.pay_order_tipo_cambio = typeof mnd !== 'undefined' && mnd.code == "MXN" ? 1.00 : 0;
-    typeof mnd !== 'undefined' ? this.validator.correctoSelectBrowser(creditoMonedaProv) : this.validator.errorSelectBrowser(creditoMonedaProv);
-  }
-
   //mercancias
-    vinculaImpuestoproducto(event:any,token_cat_impuestos:any,token_cat_productos:any){
+    registraProdListaPrecios(articulo:any){
       Swal.fire({
         title: this.translate.instant("swal_attenc"),
-        text: "¿Desea vincular este impuesto con la mercancia seleccionada?",
-        icon: 'warning',
-        confirmButtonColor: '#388E3C',
-        confirmButtonText: 'Sí, vincular',
-        showCancelButton: true,
-        cancelButtonColor: '#D32F2F',
-        cancelButtonText: this.translate.instant("swal_cancel"),
-      }).then((result) => {
-        if (result.isConfirmed) {
-          for (let i = 0; i < this.lista_precios_mercancias.length; i++) {
-            const mercancia = this.lista_precios_mercancias[i];
-            if (mercancia['c_token'] == token_cat_productos) {
-              //var simulated = mercancia['simulated'];
-              for (let position2 = 0; position2 < mercancia['arrayListaPrecios'].length; position2++) {
-                var precio_detalle = mercancia['arrayListaPrecios'][position2]['precio_detalle'];
-                var simulacion = mercancia['arrayListaPrecios'][position2]['simulacion'];
-
-                if (simulacion == '0.00') {
-                  if (precio_detalle != '') {
-                    simulacion = precio_detalle;
-                  } else {
-                    simulacion = 10.00;
-                  }
-                }
-
-                for (let index = 0; index < this.impuestosIngresos.length; index++) {
-                  const impuestoo = this.impuestosIngresos[index];
-                  if (impuestoo['c_token'] == token_cat_impuestos) {
-                    var tipo = '';
-
-                    if (impuestoo['tipo'] == '001'){
-                      tipo = 'impuestos Federales';
-                    }
-                    if (impuestoo['tipo'] == '002'){
-                      tipo = 'impuestos Estatales';
-                    }
-                    if (impuestoo['tipo'] == '003'){
-                      tipo = 'impuestos Locales';
-                    }
-
-                    var importe_imp:any = 0;
-                    if (impuestoo['por_cuo'] == 'cuota') {
-                      importe_imp = impuestoo['importe'];
-                    } else {
-                      importe_imp = simulacion * (impuestoo['importe'] / 100);
-                    }
-
-                    mercancia['arrayListaPrecios'][position2]['impuestoArray'].push({
-                      "token_cat_impuestos":impuestoo['c_token'],
-                      "tipo":tipo,
-                      "concepto":impuestoo['concepto']+ '('+impuestoo['alias']+')',
-                      "ret_tras":impuestoo['ret_tras'],
-                      "importe":impuestoo['importe']+' ('+impuestoo['por_cuo']+')',
-                      "formatTotalImp":"$"+parseFloat(importe_imp),
-                    })
-
-                    if (impuestoo['ret_tras'] == 'retenido') {
-                      simulacion = parseFloat(simulacion) - parseFloat(importe_imp);
-                    }
-
-                    if (impuestoo['ret_tras'] == 'trasladado') {
-                      simulacion = parseFloat(simulacion) + parseFloat(importe_imp);
-                    }
-
-                    mercancia['arrayListaPrecios'][position2]['simulacion'] = simulacion;
-                    mercancia['simulated'] = simulacion;
-                  }
-                }
-              }
-              event.checked = true;
-              event.disabled = true;
-            }
-          }
-        } else {
-          event.checked = false;
-          event.disabled = false;
-        }
-      })
-    }
-
-    unVincImpuestoproducto(event:any,token_cat_impuestos:any,token_cat_productos:any){
-      Swal.fire({
-        title: this.translate.instant("swal_attenc"),
-        text: "¿Desea desvincular este impuesto de la mercancia seleccionada?",
-        icon: 'warning',
-        confirmButtonColor: '#388E3C',
-        confirmButtonText: 'Sí, desvincular',
-        showCancelButton: true,
-        cancelButtonColor: '#D32F2F',
-        cancelButtonText: this.translate.instant("swal_cancel"),
-      }).then((result) => {
-        if (result.isConfirmed) {
-          var modalContentImpuestos = $(event).parents(".modalContentImpuestos").find(".tabimpuestosLista");
-          for (let index = 0; index < this.impuestosIngresos.length; index++) {
-            const impuestoo = this.impuestosIngresos[index];
-            if (impuestoo['c_token'] == token_cat_impuestos) {
-              var radioButton = $(modalContentImpuestos).find("input.checkboxImp").eq(index);
-              radioButton.attr("checked");
-              radioButton.removeAttr("disabled");
-
-              for (let i = 0; i < this.lista_precios_mercancias.length; i++) {
-                const mercancia = this.lista_precios_mercancias[i];
-                if (mercancia['c_token'] == token_cat_productos) {
-
-                  for (let position2 = 0; position2 < mercancia['arrayListaPrecios'].length; position2++) {
-                    for (let im = 0; im < mercancia['arrayListaPrecios'][position2]['impuestoArray'].length; im++) {
-                      const inside = mercancia['arrayListaPrecios'][position2]['impuestoArray'][im];
-                      if (inside['token_cat_impuestos'] == token_cat_impuestos) {
-                        mercancia['arrayListaPrecios'][position2]['impuestoArray'].splice(im,1);
-                      }
-                    }
-
-                    if (mercancia['arrayListaPrecios'][position2]['impuestoArray'].length > 0) {
-                      this.revinculaImpproducto(token_cat_productos,position2);
-                    } else {
-                      mercancia['arrayListaPrecios'][position2]['simulacion'] = '0.00';
-                    }
-                  }
-
-                }
-              }
-
-            }
-          }
-        }
-      })
-    }
-
-    validaPrecioLista(event:any,token_cat_productos:any,position2:any){
-      if (event.value != '' && this.validator.filtroCosto(event.value) == true) {
-        this.validator.correctoInputRow(event);
-        for (let i = 0; i < this.lista_precios_mercancias.length; i++) {
-          const mercancia = this.lista_precios_mercancias[i];
-          if (mercancia['c_token'] == token_cat_productos) {
-            mercancia['arrayListaPrecios'][position2]['precio_detalle'] = event.value;
-
-            var precio_detalle = mercancia['arrayListaPrecios'][position2]['precio_detalle'];
-            var simulacion = mercancia['arrayListaPrecios'][position2]['simulacion'];
-            simulacion = precio_detalle;
-
-            for (let imp = 0; imp <  mercancia['arrayListaPrecios'][position2]['impuestoArray'].length; imp++) {
-              const implist =  mercancia['arrayListaPrecios'][position2]['impuestoArray'][imp];
-              for (let index = 0; index < this.impuestosIngresos.length; index++) {
-                const impuestoo = this.impuestosIngresos[index];
-                if (impuestoo['c_token'] == implist['token_cat_impuestos']) {
-                  var importe_imp:any = 0;
-                  if (impuestoo['por_cuo'] == 'cuota') {
-                    importe_imp = impuestoo['importe'];
-                  } else {
-                    importe_imp = simulacion * (impuestoo['importe'] / 100);
-                  }
-
-                  if (impuestoo['ret_tras'] == 'retenido') {
-                    simulacion = parseFloat(simulacion) - parseFloat(importe_imp);
-                  }
-
-                  if (impuestoo['ret_tras'] == 'trasladado') {
-                    simulacion = parseFloat(simulacion) + parseFloat(importe_imp);
-                  }
-
-                  mercancia['arrayListaPrecios'][position2]['simulacion'] = simulacion;
-                }
-              }
-            }
-
-            
-            
-          }
-        }
-        console.log(this.lista_precios_mercancias);
-      } else {
-        this.validator.errorInputRow(event);
-        for (let i = 0; i < this.lista_precios_mercancias.length; i++) {
-          const mercancia = this.lista_precios_mercancias[i];
-          if (mercancia['c_token'] == token_cat_productos) {
-            mercancia['arrayListaPrecios'][position2]['precio_detalle'] = '';
-          }
-        }
-      }
-    }
-
-    vinculaImpuestoproducto2(event:any,token_cat_impuestos:any,token_cat_productos:any,position2:any){
-      Swal.fire({
-        title: this.translate.instant("swal_attenc"),
-        text: "¿Desea vincular este impuesto con la mercancia seleccionada?",
-        icon: 'warning',
-        confirmButtonColor: '#388E3C',
-        confirmButtonText: 'Sí, vincular',
-        showCancelButton: true,
-        cancelButtonColor: '#D32F2F',
-        cancelButtonText: this.translate.instant("swal_cancel"),
-      }).then((result) => {
-        if (result.isConfirmed) {
-          for (let i = 0; i < this.lista_precios_mercancias.length; i++) {
-            const mercancia = this.lista_precios_mercancias[i];
-            if (mercancia['c_token'] == token_cat_productos) {
-              var precio_detalle = mercancia['arrayListaPrecios'][position2]['precio_detalle'];
-              var simulacion = mercancia['arrayListaPrecios'][position2]['simulacion'];
-
-              if (simulacion == '0.00') {
-                if (precio_detalle != '') {
-                  simulacion = precio_detalle;
-                } else {
-                  simulacion = 10.00;
-                }
-              }
-
-              for (let index = 0; index < this.impuestosIngresos.length; index++) {
-                const impuestoo = this.impuestosIngresos[index];
-                if (impuestoo['c_token'] == token_cat_impuestos) {
-                  var tipo = '';
-
-                  if (impuestoo['tipo'] == '001'){
-                    tipo = 'impuestos Federales';
-                  }
-                  if (impuestoo['tipo'] == '002'){
-                    tipo = 'impuestos Estatales';
-                  }
-                  if (impuestoo['tipo'] == '003'){
-                    tipo = 'impuestos Locales';
-                  }
-
-                  var importe_imp:any = 0;
-                  if (impuestoo['por_cuo'] == 'cuota') {
-                    importe_imp = impuestoo['importe'];
-                  } else {
-                    importe_imp = simulacion * (impuestoo['importe'] / 100);
-                  }
-
-                  mercancia['arrayListaPrecios'][position2]['impuestoArray'].push({
-                    "token_cat_impuestos":impuestoo['c_token'],
-                    "tipo":tipo,
-                    "concepto":impuestoo['concepto']+ '('+impuestoo['alias']+')',
-                    "ret_tras":impuestoo['ret_tras'],
-                    "importe":impuestoo['importe']+' ('+impuestoo['por_cuo']+')',
-                    "formatTotalImp":"$"+parseFloat(importe_imp),
-                  })
-
-                  if (impuestoo['ret_tras'] == 'retenido') {
-                    simulacion = parseFloat(simulacion) - parseFloat(importe_imp);
-                  }
-
-                  if (impuestoo['ret_tras'] == 'trasladado') {
-                    simulacion = parseFloat(simulacion) + parseFloat(importe_imp);
-                  }
-
-                  mercancia['arrayListaPrecios'][position2]['simulacion'] = simulacion;
-
-                }
-              }
-
-              event.checked = true;
-              event.disabled = true;
-            }
-          }
-        } else {
-          event.checked = false;
-          event.disabled = false;
-        }
-      })
-    }
-
-    unVincImpuestoproducto2(event:any,token_cat_impuestos:any,token_cat_productos:any,position2:any){
-      Swal.fire({
-        title: this.translate.instant("swal_attenc"),
-        text: "¿Desea desvincular este impuesto de la mercancia seleccionada?",
-        icon: 'warning',
-        confirmButtonColor: '#388E3C',
-        confirmButtonText: 'Sí, desvincular',
-        showCancelButton: true,
-        cancelButtonColor: '#D32F2F',
-        cancelButtonText: this.translate.instant("swal_cancel"),
-      }).then((result) => {
-        if (result.isConfirmed) {
-          var modalContentImpuestos = $(event).parents(".modalContentImpuestos").find(".tabimpuestosLista");
-          for (let index = 0; index < this.impuestosIngresos.length; index++) {
-            const impuestoo = this.impuestosIngresos[index];
-            if (impuestoo['c_token'] == token_cat_impuestos) {
-              var radioButton = $(modalContentImpuestos).find("input.checkboxImp").eq(index);
-              radioButton.attr("checked");
-              radioButton.removeAttr("disabled");
-
-              for (let i = 0; i < this.lista_precios_mercancias.length; i++) {
-                const mercancia = this.lista_precios_mercancias[i];
-                if (mercancia['c_token'] == token_cat_productos) {
-
-                  for (let im = 0; im < mercancia['arrayListaPrecios'][position2]['impuestoArray'].length; im++) {
-                    const inside = mercancia['arrayListaPrecios'][position2]['impuestoArray'][im];
-                    if (inside['token_cat_impuestos'] == token_cat_impuestos) {
-                      mercancia['arrayListaPrecios'][position2]['impuestoArray'].splice(im,1);
-                    }
-                  }
-
-                  if (mercancia['arrayListaPrecios'][position2]['impuestoArray'].length > 0) {
-                    this.revinculaImpproducto(token_cat_productos,position2);
-                  } else {
-                    mercancia['arrayListaPrecios'][position2]['simulacion'] = '0.00';
-                  }
-                }
-              }
-
-            }
-          }
-        }
-      })
-    }
-
-    revinculaImpproducto(token_cat_productos:any,position2:any){
-      for (let i = 0; i < this.lista_precios_mercancias.length; i++) {
-        const mercancia = this.lista_precios_mercancias[i];
-        if (mercancia['c_token'] == token_cat_productos) {
-          var precio_detalle = mercancia['arrayListaPrecios'][position2]['precio_detalle'];
-          var simulacion = mercancia['arrayListaPrecios'][position2]['simulacion'];
-
-          simulacion = precio_detalle;
-
-          for (let ar = 0; ar < mercancia['arrayListaPrecios'][position2]['impuestoArray'].length; ar++) {
-            const relista = mercancia['arrayListaPrecios'][position2]['impuestoArray'][ar];
-            for (let index = 0; index < this.impuestosIngresos.length; index++) {
-              const impuestoo = this.impuestosIngresos[index];
-              if (impuestoo['c_token'] == relista['token_cat_impuestos']) {
-                var importe_imp:any = 0;
-                if (impuestoo['por_cuo'] == 'cuota') {
-                  importe_imp = impuestoo['importe'];
-                } else {
-                  importe_imp = simulacion * (impuestoo['importe'] / 100);
-                }
-
-                relista['formatTotalImp'] = "$"+parseFloat(importe_imp);
-
-                if (impuestoo['ret_tras'] == 'retenido') {
-                  simulacion = parseFloat(simulacion) - parseFloat(importe_imp);
-                }
-
-                if (impuestoo['ret_tras'] == 'trasladado') {
-                  simulacion = parseFloat(simulacion) + parseFloat(importe_imp);
-                }
-
-                mercancia['arrayListaPrecios'][position2]['simulacion'] = simulacion;
-              }
-            }
-          }
-        }
-      }
-    }
-
-    actualizaPrecioLista(event:any,token_lista_precios:any,tkn_detalle_lista:any,position1:any,position2:any){
-      if (event.value != '' && this.validator.filtroCosto(event.value) == true) {
-        this.validator.correctoInputRow(event);
-      } else {
-        this.validator.errorInputRow(event);
-      }
-    }
-
-  //servicios
-    validaServicioPrecioLista(event:any,token_cat_servicios:any,position2:any){
-      if (event.value != '' && this.validator.filtroCosto(event.value) == true) {
-        this.validator.correctoInputRow(event);
-
-        for (let i = 0; i < this.lista_precios_servicios.length; i++) {
-          const serv = this.lista_precios_servicios[i];
-          if (serv['c_token'] == token_cat_servicios) {
-            this.lista_precios_servicios[i]['arrayListaPrecios'][position2]['precio_detalle'] = event.value;
-            console.log(this.lista_precios_servicios[i]);
-            this.precServ.simulaprecioservicio(this.lista_precios_servicios[i]['c_token'],event.value).subscribe(
-              response => {
-                if (response.status == 'success') {
-                  this.lista_precios_servicios[i]['arrayListaPrecios'][position2]['simulacion'] = response.simulacion;
-                }
-                if (response.status == 'error') {
-                  let translate_response = this.translate.instant(response.message);
-                  Swal.fire({
-                    position:'top-end',
-                    icon: 'warning',
-                    title: translate_response,
-                    showConfirmButton:false,
-                    timer: 3000
-                  })
-                }
-              },
-              error => {
-                console.log(error);
-              }
-            );
-          }
-        }
-      } else {
-        this.validator.errorInputRow(event);
-        for (let i = 0; i < this.lista_precios_servicios.length; i++) {
-          const serv = this.lista_precios_servicios[i];
-          if (serv['c_token'] == token_cat_servicios) {
-            this.lista_precios_servicios[i]['arrayListaPrecios'][position2]['precio_detalle'] = '';
-            console.log(this.lista_precios_servicios[i]);
-          }
-        }
-      }
-    }
-
-    registraServicioPrecioLista(event:any,token_cat_servicios:any,token_lista_precios:any,position1:any,position2:any){
-
-      Swal.fire({
-        title: this.translate.instant("swal_attenc"),
-        text: "¿Desea guardar los cambios realizados?",
+        text: this.translate.instant("swal_insert"),
         icon: 'warning',
         confirmButtonColor: '#388E3C',
         confirmButtonText: this.translate.instant("swal_yes_insert"),
@@ -766,62 +482,235 @@ export class ListaPreciosComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
       }).then((result) => {
         if (result.isConfirmed) {
-
-          if (token_cat_servicios != '') {
-            for (let i = 0; i < this.lista_precios_servicios.length; i++) {
-              const serv = this.lista_precios_servicios[i];
-              if (serv['c_token'] == token_cat_servicios && this.lista_precios_servicios[i]['arrayListaPrecios'][position2]['token_lista_precios'] == token_lista_precios) {
-                var precio_detalle = this.lista_precios_servicios[i]['arrayListaPrecios'][position2]['precio_detalle'];
-                /*this.precServ.registraListaPreciosServ(token_cat_servicios,token_lista_precios,precio_detalle).subscribe(
-                  response => {
-                    let translate_response = this.translate.instant(response.message);
-                    if (response.status == 'success') {
-                      Swal.fire({
-                        position:'center',
-                        icon: 'success',
-                        title: translate_response,
-                        showConfirmButton:false,
-                        timer: 3000
-                      });
-                      //this.getListaPrecios();
-                      //this.getProductosLista();
-                      //this.getServiciosLista();
-                      this.getCatalogoGeneralImpuestos();
-                    }
-                    if (response.status == 'error') {
-                      Swal.fire({
-                        position:'top-end',
-                        icon: 'warning',
-                        title: translate_response,
-                        showConfirmButton:false,
-                        timer: 3000
-                      })
-                    }
-                  },
-                  error => {
-                    console.log(error);
-                  }
-                );*/
+          this.precServ.registraListaPreciosProd(
+            articulo.token_articulo,
+            articulo.lp_moneda_homologada_new,
+            articulo.lp_esquemas_impuestos_new,
+            articulo.lp_impuestos_new,
+            articulo.lp_precio_base_new,
+            articulo.lp_pub_gen_precio_new,
+            articulo.lp_medio_mayoreo_precio_new,
+            articulo.lp_mayoreo_distribuidor_precio_new,
+            articulo.lp_esp_corpo_precio_new,
+            articulo.lp_promo_liquida_precio_new
+          ).subscribe(
+            response => {
+              let translate_response = this.translate.instant(response.message);
+              if (response.status == 'success') {
+                Swal.fire({
+                  position:'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                });
+                articulo.token_det_list_precios = response.token_registrado;
+                this.listaPreciosActualizacion(articulo);
+                this.limpiarPartidaListaPrecios(articulo);
               }
+              if (response.status == 'error') {
+                Swal.fire({
+                  position:'top-end',
+                  icon: 'warning',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                })
+              }
+            },
+            error => {
+              console.log(error);
             }
-          } else {
-            Swal.fire({
-              position:'top-end',
-              icon: 'warning',
-              title: 'error en servicio seleccionado',
-              showConfirmButton:false,
-              timer: 3000
-            })
-          }
+          );
         }
-      })
+      });
+    }
+    actualizaPrecioProducto(articulo:any){
+      Swal.fire({
+        title: this.translate.instant("swal_attenc"),
+        text: this.translate.instant("swal_update"),
+        icon: 'warning',
+        confirmButtonColor: '#388E3C',
+        confirmButtonText: this.translate.instant("swal_yes_update"),
+        showCancelButton: true,
+        cancelButtonColor: '#D32F2F',
+        cancelButtonText: this.translate.instant("swal_cancel"),
+      }).then((result) => {
+        if (result.isConfirmed) {
+          this.form_precios_detail = false;
+          this.precServ.actualizaListaPreciosProd(
+            articulo.token_articulo,
+            articulo.token_det_list_precios,
+            articulo.lp_moneda_homologada_new,
+            articulo.lp_esquemas_impuestos_new,
+            articulo.lp_impuestos_new,
+            articulo.lp_precio_base_new,
+            articulo.lp_pub_gen_precio_new,
+            articulo.lp_medio_mayoreo_precio_new,
+            articulo.lp_mayoreo_distribuidor_precio_new,
+            articulo.lp_esp_corpo_precio_new,
+            articulo.lp_promo_liquida_precio_new
+          ).subscribe(
+            response => {
+              let translate_response = this.translate.instant(response.message);
+              if (response.status == 'success') {
+                Swal.fire({
+                  position:'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                });
+                this.listaPreciosActualizacion(articulo);
+                let partida_general = this.lista_precios_general.find((row_gral:any) => row_gral.token_det_list_precios === articulo.token_det_list_precios)
+                if (typeof partida_general !== 'undefined') {
+                  this.listaPreciosActualizacion(partida_general);
+                }
+
+                let partida_prod = this.lista_precios_mercancias.find((rowProd:any) => rowProd.token_det_list_precios === articulo.token_det_list_precios)
+                if (typeof partida_prod !== 'undefined') {
+                  this.listaPreciosActualizacion(partida_prod);
+                }
+                this.form_precios_detail = true;
+              }
+              if (response.status == 'error') {
+                Swal.fire({
+                  position:'top-end',
+                  icon: 'warning',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                })
+              }
+            },
+            error => {
+              console.log(error);
+            }
+          );
+        }
+      });
     }
 
-    actualizaServicioPrecioLista(event:any,token_cat_servicios:any,token_lista_precios:any,tkn_detalle_lista:any,position2:any){
-      if (event.value != '' && this.validator.filtroCosto(event.value) == true) {
-        this.validator.correctoInputRow(event);
-      } else {
-        this.validator.errorInputRow(event);
-      }
+  //servicios
+    registraServListaPrecios(articulo:any){
+      Swal.fire({
+        title: this.translate.instant("swal_attenc"),
+        text: this.translate.instant("swal_insert"),
+        icon: 'warning',
+        confirmButtonColor: '#388E3C',
+        confirmButtonText: this.translate.instant("swal_yes_insert"),
+        showCancelButton: true,
+        cancelButtonColor: '#D32F2F',
+        cancelButtonText: this.translate.instant("swal_cancel"),
+      }).then((result) => {
+        if (result.isConfirmed) {
+          this.precServ.registraListaPreciosServ(
+            articulo.token_articulo,
+            articulo.lp_moneda_homologada_new,
+            articulo.lp_esquemas_impuestos_new,
+            articulo.lp_impuestos_new,
+            articulo.lp_precio_base_new,
+            articulo.lp_pub_gen_precio_new,
+            articulo.lp_medio_mayoreo_precio_new,
+            articulo.lp_mayoreo_distribuidor_precio_new,
+            articulo.lp_esp_corpo_precio_new,
+            articulo.lp_promo_liquida_precio_new
+          ).subscribe(
+            response => {
+              let translate_response = this.translate.instant(response.message);
+              if (response.status == 'success') {
+                Swal.fire({
+                  position:'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                });
+                articulo.token_det_list_precios = response.token_registrado;
+                this.listaPreciosActualizacion(articulo);
+                this.limpiarPartidaListaPrecios(articulo);
+              }
+              if (response.status == 'error') {
+                Swal.fire({
+                  position:'top-end',
+                  icon: 'warning',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                })
+              }
+            },
+            error => {
+              console.log(error);
+            }
+          );
+        }
+      });
+    }
+
+    actualizaServicioPrecioLista(articulo:any){
+      Swal.fire({
+        title: this.translate.instant("swal_attenc"),
+        text: this.translate.instant("swal_update"),
+        icon: 'warning',
+        confirmButtonColor: '#388E3C',
+        confirmButtonText: this.translate.instant("swal_yes_update"),
+        showCancelButton: true,
+        cancelButtonColor: '#D32F2F',
+        cancelButtonText: this.translate.instant("swal_cancel"),
+      }).then((result) => {
+        if (result.isConfirmed) {
+          this.form_precios_detail = false;
+          this.precServ.actualizaListaPreciosProd(
+            articulo.token_articulo,
+            articulo.token_det_list_precios,
+            articulo.lp_moneda_homologada_new,
+            articulo.lp_esquemas_impuestos_new,
+            articulo.lp_impuestos_new,
+            articulo.lp_precio_base_new,
+            articulo.lp_pub_gen_precio_new,
+            articulo.lp_medio_mayoreo_precio_new,
+            articulo.lp_mayoreo_distribuidor_precio_new,
+            articulo.lp_esp_corpo_precio_new,
+            articulo.lp_promo_liquida_precio_new
+          ).subscribe(
+            response => {
+              let translate_response = this.translate.instant(response.message);
+              if (response.status == 'success') {
+                Swal.fire({
+                  position:'center',
+                  icon: 'success',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                });
+                this.listaPreciosActualizacion(articulo);
+                let partida_general = this.lista_precios_general.find((row_gral:any) => row_gral.token_det_list_precios === articulo.token_det_list_precios)
+                if (typeof partida_general !== 'undefined') {
+                  this.listaPreciosActualizacion(partida_general);
+                }
+
+                let partida_serv = this.lista_precios_servicios.find((rowServ:any) => rowServ.token_det_list_precios === articulo.token_det_list_precios)
+                if (typeof partida_serv !== 'undefined') {
+                  this.listaPreciosActualizacion(partida_serv);
+                }
+                this.form_precios_detail = true;
+              }
+              if (response.status == 'error') {
+                Swal.fire({
+                  position:'top-end',
+                  icon: 'warning',
+                  title: translate_response,
+                  showConfirmButton:false,
+                  timer: 3000
+                })
+              }
+            },
+            error => {
+              console.log(error);
+            }
+          );
+        }
+      });
     }
 }

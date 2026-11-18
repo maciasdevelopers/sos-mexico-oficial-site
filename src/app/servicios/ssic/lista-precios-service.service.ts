@@ -29,9 +29,15 @@ export class ListaPreciosServiceService {
     .pipe(catchError(this.handlerError));
   }
 
+  getListaPreciosUpdated(token_det_list_precios:string):Observable<any>{
+    let data = {"token_det_list_precios": token_det_list_precios};
+    return this._httpClient.post(this.url+'ingresos_catalogos_lista_precios_updated',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   //mercancias
     getProductosListaPrecios():Observable<any>{
-      return this._httpClient.post(this.url+'ingresos_catalogos_lista_precios_general',null)
+      return this._httpClient.post(this.url+'ingresos_catalogos_lista_precios_mercancias',null)
       .pipe(catchError(this.handlerError));
     }
 
@@ -63,14 +69,39 @@ export class ListaPreciosServiceService {
       .pipe(catchError(this.handlerError));
     }
 
-    updateListaPrecios():Observable<any>{
-      return this._httpClient.post(this.url+'ingresos_catalogos_updatelistapreciosmercancias',null)
+    actualizaListaPreciosProd(
+      token_articulo:string,
+      token_det_list_precios:string,
+      moneda_homologada:string,
+      esquemas_impuestos:any,
+      impuestos:any,
+      precio_base:string,
+      pub_gen_precio:string,
+      medio_mayoreo_precio:string,
+      mayoreo_distribuidor_precio:string,
+      esp_corpo_precio:string,
+      promo_liquida_precio:string
+    ):Observable<any>{
+      let data = {
+        "token_articulo":token_articulo,
+        "token_det_list_precios":token_det_list_precios,
+        "moneda_homologada":moneda_homologada,
+        "esquemas_impuestos":esquemas_impuestos,
+        "impuestos":impuestos,
+        "precio_base":precio_base,
+        "pub_gen_precio":pub_gen_precio,
+        "medio_mayoreo_precio":medio_mayoreo_precio,
+        "mayoreo_distribuidor_precio":mayoreo_distribuidor_precio,
+        "esp_corpo_precio":esp_corpo_precio,
+        "promo_liquida_precio":promo_liquida_precio
+      };
+      return this._httpClient.post(this.url+'ingresos_catalogos_updatelistapreciosmercancias',data)
       .pipe(catchError(this.handlerError));
     }
 
   //servicios
     getServiciosListaPrecios():Observable<any>{
-      return this._httpClient.post(this.url+'ingresos_catalogos_lista_precios_general',null)
+      return this._httpClient.post(this.url+'ingresos_catalogos_lista_precios_servicios',null)
       .pipe(catchError(this.handlerError));
     }
 
