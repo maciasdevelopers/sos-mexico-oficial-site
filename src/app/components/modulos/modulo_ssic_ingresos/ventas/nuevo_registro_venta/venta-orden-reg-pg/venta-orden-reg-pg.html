@@ -65,7 +65,7 @@
             <img class="circle optimizedImage" fill ngSrc="{{listaPVentas.imagen}}" alt="">
           </div>
         </td>
-        <td class="name">{{listaPVentas.clasificacion+" "+listaPVentas.sat+" "+listaPVentas.clave+" "+listaPVentas.concepto}}</td>
+        <td class="name">{{listaPVentas.clasificacion+" "+listaPVentas.sat_clave_code+" "+listaPVentas.concepto}}</td>
         <td class="ultimo">
           @if (listaPVentas.series.length == 0) {
             <a pButton type="button" class="btn p-button-rounded bg-blue-600 disabled" disabled>
@@ -102,8 +102,8 @@
             </a>
           }
         </td>
-        <td>${{listaPVentas.precioBase}}</td>
-        <td>${{listaPVentas.precioBaseConImp}}</td>
+        <td class="td_importes">${{listaPVentas.precioBase}}</td>
+        <td class="td_importes">${{listaPVentas.precioBaseConImp}}</td>
         <td>
           <input pInputText type="number" [(ngModel)]="listaPVentas.dataCantidad" (keyup)="cantidadKeyup($event)" class="form-control form-control-sm"/>
         </td>
@@ -138,7 +138,7 @@
             </a>
           }
         </td>
-        <td class="tdImportePartida">${{listaPVentas.importePartida}}</td>
+        <td class="td_importes">${{listaPVentas.importePartida}}</td>
         <td class="ultimo">
           <a pButton type="button" class="btn text-bg-success rounded-3" (click)="descargaArticulo($event, listaPVentas)">
             <i class="fa-solid fa-cart-plus"></i>

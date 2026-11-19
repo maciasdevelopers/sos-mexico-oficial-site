@@ -460,10 +460,10 @@ export class ListaPreciosComponent implements OnInit {
   nuevoEsquemaImpuestos(articulo:any,esquema:any): void {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
-      text: this.translate.instant("swal_delete"),
+      text: this.translate.instant("swal_update"),
       icon: 'warning',
       confirmButtonColor: '#388E3C',
-      confirmButtonText: this.translate.instant("swal_yes_delete"),
+      confirmButtonText: this.translate.instant("swal_yes_update"),
       showCancelButton: true,
       cancelButtonColor: '#D32F2F',
       cancelButtonText: this.translate.instant("swal_cancel"),
