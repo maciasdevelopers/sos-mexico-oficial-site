@@ -687,7 +687,7 @@ export class ListaPreciosComponent implements OnInit {
       });
     }
 
-    actualizaServicioPrecioLista(articulo:any){
+    actualizaPrecioServicio(articulo:any){
       Swal.fire({
         title: this.translate.instant("swal_attenc"),
         text: this.translate.instant("swal_update"),

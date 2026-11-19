@@ -675,7 +675,7 @@
         } @else {
           <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBTNArtLPUpdate(lista_precios_detalle) ? 'disabled' : ''" 
             [attr.disabled]="!habilitaBTNArtLPUpdate(lista_precios_detalle) ? true : null" [attr.aria-disabled]="!habilitaBTNArtLPUpdate(lista_precios_detalle) ? true : null"
-            (click)="actualizaPrecioProducto(lista_precios_detalle);">
+            (click)="actualizaPrecioServicio(lista_precios_detalle);">
             <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
           </a>
         }
