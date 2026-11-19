@@ -105,7 +105,7 @@
         <td class="td_importes">${{listaPVentas.precioBase}}</td>
         <td class="td_importes">${{listaPVentas.precioBaseConImp}}</td>
         <td>
-          <input pInputText type="number" [(ngModel)]="listaPVentas.dataCantidad" (keyup)="cantidadKeyup($event.target)" class="form-control form-control-sm"/>
+          <input pInputText type="number" (keyup)="cantidadKeyup($event.target,listaPVentas)" class="form-control form-control-sm"/>
         </td>
         <td class="ultimo">
           @if (listaPVentas.arrayDescuentos.length == 0) {

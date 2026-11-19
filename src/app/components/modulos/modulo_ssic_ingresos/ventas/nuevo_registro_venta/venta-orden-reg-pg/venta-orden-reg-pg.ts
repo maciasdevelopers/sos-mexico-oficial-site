@@ -235,14 +235,13 @@ export class VentaOrdenRegPg implements OnInit{
     this.modalPromocionesVisible = true;
   }
 
-  cantidadKeyup(event:any){
-    let cantidadTxt:any = event.value;
+  cantidadKeyup(event:any,listaPVentas:any){
     const validacion = event.value != "" && this.validator.filtroNum(event.value);
+    listaPVentas.dataCantidad = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
 
     if (validacion) {
-      event.classList.remove("error");
-      this.operacionVentaPartida(event);
+      this.operacionVentaPartida(listaPVentas);
     } 
   }
 
@@ -263,117 +262,112 @@ export class VentaOrdenRegPg implements OnInit{
     });
   }
 
-  operacionVentaPartida(valor:any){
-    let trPrincipal = $(valor).parents("#trDataVentas");
-    let tdTknVenta:any = $(valor).parents("#trDataVentas").find("#tdTknVenta").html();
-    let precioBase:any = $(valor).parents("#trDataVentas").find("#tdPrecioBase").html();
-    let cantidad:any = $(valor).parents("#trDataVentas").find(".txtCantidadVenta").val();
-    let btnInfoDesc:any = $(valor).parents("#trDataVentas").find("#infoDesc");
-    let btnInfoImp = $(valor).parents("#trDataVentas").find("#infoImp");
-    let txtTotalDescuento = $(valor).parents("#trDataVentas").find(".txtTotalDescuento");
-    let txtTotalImpuesto = $(valor).parents("#trDataVentas").find(".txtTotalImpuesto");
-    let importePartida:any = $(valor).parents("#trDataVentas").find(".tdImportePartida");
-    let valPrecio:any = precioBase.replace("$","");
-    let subTotal:any = parseFloat(valPrecio) * parseFloat(cantidad);
+  operacionVentaPartida(articuloVenta:any){
+    //let trPrincipal = $(valor).parents("#trDataVentas");
+    //let tdTknVenta:any = $(valor).parents("#trDataVentas").find("#tdTknVenta").html();
+    //let precioBase:any = $(valor).parents("#trDataVentas").find("#tdPrecioBase").html();
+    //let cantidad:any = $(valor).parents("#trDataVentas").find(".txtCantidadVenta").val();
+    //let btnInfoDesc:any = $(valor).parents("#trDataVentas").find("#infoDesc");
+    //let btnInfoImp = $(valor).parents("#trDataVentas").find("#infoImp");
+    //let txtTotalDescuento = $(valor).parents("#trDataVentas").find(".txtTotalDescuento");
+    //let txtTotalImpuesto = $(valor).parents("#trDataVentas").find(".txtTotalImpuesto");
+    //let importePartida:any = $(valor).parents("#trDataVentas").find(".tdImportePartida");
+    //let valPrecio:any = precioBase.replace("$","");
+    //let subTotal:any = parseFloat(valPrecio) * parseFloat(cantidad);
 
     //alert("precioBase "+subTotal)
 
-    //Descuentos
+    /*//Descuentos
       let totalDescuentosPartidav:any = 0;
-      for (let a = 0; a < this.articulosParaVentaLista.length; a++) {
-        const element = a;
-        if (this.articulosParaVentaLista[element]['token_articulo'] == tdTknVenta) {
-          if (this.articulosParaVentaLista[element]['arrayDescuentos'].length == 0) {
-            totalDescuentosPartidav = 0;
-          } else {
-            let rutaDescuento = $(valor).parents("#trDataVentas").find("table.tabListaDescuentosVenta tbody");
-            let tdRows = $(rutaDescuento).find("tr.trListaDescModal");
-            //alert("tdRows.length "+tdRows.length);
-            if (tdRows.length == 1) {
-              let tdSelectDescuentos = $(rutaDescuento).find("tr").eq(0).find("td").eq(9);
-              let tdInput = tdSelectDescuentos.find("input#txtSelectDescuento");
-              let cuoPorc = $(rutaDescuento).find("tr").eq(0).find("#tdCoutaPorc").html();
-              let monto = $(rutaDescuento).find("tr").eq(0).find("#tdMonto").html();
-              let importeDescuento = $(rutaDescuento).find("tr").eq(0).find("#tdImporteDescuento");
-              let descuento:any = 0;
-              if ($(tdInput).is(":checked") || $(tdInput).is(":disabled")) {
+      if (articuloVenta.arrayDescuentos.length == 0) {
+        totalDescuentosPartidav = 0;
+      } else {
+        const descSelected = articuloVenta.arrayDescuentos.filter((desc:any) => desc.seleccionado);
+        //let rutaDescuento = $(valor).parents("#trDataVentas").find("table.tabListaDescuentosVenta tbody");
+        //let tdRows = $(rutaDescuento).find("tr.trListaDescModal");
+        alert("tdRows.length "+descSelected.length);
+        if (tdRows.length == 1) {
+          let tdSelectDescuentos = $(rutaDescuento).find("tr").eq(0).find("td").eq(9);
+          let tdInput = tdSelectDescuentos.find("input#txtSelectDescuento");
+          let cuoPorc = $(rutaDescuento).find("tr").eq(0).find("#tdCoutaPorc").html();
+          let monto = $(rutaDescuento).find("tr").eq(0).find("#tdMonto").html();
+          let importeDescuento = $(rutaDescuento).find("tr").eq(0).find("#tdImporteDescuento");
+          let descuento:any = 0;
+          if ($(tdInput).is(":checked") || $(tdInput).is(":disabled")) {
+            if (cuoPorc == 'cuota') {
+              descuento = parseFloat(monto.replace("$",""));
+            } else {
+                let valorDesc = monto.replace("%","");
+                descuento = parseFloat(valorDesc) / 100;
+                descuento = parseFloat(subTotal) * parseFloat(descuento);
+            }
+    
+            totalDescuentosPartidav = totalDescuentosPartidav + descuento;
+            //alert(totalDescuentosPartidav);
+            let nuDesc = new NumeralPipe(descuento);
+            txtTotalDescuento.html(nuDesc.format('$0,0.00'));
+            importeDescuento.html(nuDesc.format('$0,0.00'));
+            this.arrayTokenDescuento[0] = tdInput.val();
+          }
+        }
+        if (tdRows.length > 1) {
+          //alert("tdRows.length"+tdRows.length);
+          //totalDescuentosPartidav = 0;
+          for (let i = 0; i < tdRows.length; i++) {
+            let descuento:any = 0;
+            let tdSelectDescuentos = $(rutaDescuento).find("tr").eq(i).find("td").eq(9);
+            let tdInput = tdSelectDescuentos.find("input#txtSelectDescuento");
+            let tdInputAdd = tdSelectDescuentos.find("input#txtSelectDescuento").val();
+
+            let cuoPorc = $(tdInput).parent("label").parent("p").parent("td").parent("tr").find("#tdCoutaPorc").html();
+            //alert(cuoPorc);
+            let monto = $(tdInput).parent("label").parent("p").parent("td").parent("tr").find("#tdMonto").html();
+            let importeDescuento = $(tdInput).parent("label").parent("p").parent("td").parent("tr").find("#tdImporteDescuento");
+            //alert(monto);
+            this.arrayTokenDescuento[i] = tdInputAdd;
+            console.log(this.arrayTokenDescuento);
+
+            if (i == 0) {
+              if ( $(tdInput).is(":checked") || $(tdInput).is(":disabled") ) {
+                //alert(importeDescuento.html());
                 if (cuoPorc == 'cuota') {
-                  descuento = parseFloat(monto.replace("$",""));
+                    descuento = monto.replace("$","");
                 } else {
                     let valorDesc = monto.replace("%","");
                     descuento = parseFloat(valorDesc) / 100;
                     descuento = parseFloat(subTotal) * parseFloat(descuento);
                 }
-        
-                totalDescuentosPartidav = totalDescuentosPartidav + descuento;
-                //alert(totalDescuentosPartidav);
+                totalDescuentosPartidav = parseFloat(totalDescuentosPartidav) + parseFloat(descuento);
+                //alert("totalDescuentosPartidav1 "+totalDescuentosPartidav);
                 let nuDesc = new NumeralPipe(descuento);
                 txtTotalDescuento.html(nuDesc.format('$0,0.00'));
                 importeDescuento.html(nuDesc.format('$0,0.00'));
-                this.arrayTokenDescuento[0] = tdInput.val();
               }
             }
-            if (tdRows.length > 1) {
-              //alert("tdRows.length"+tdRows.length);
-              //totalDescuentosPartidav = 0;
-              for (let i = 0; i < tdRows.length; i++) {
-                let descuento:any = 0;
-                let tdSelectDescuentos = $(rutaDescuento).find("tr").eq(i).find("td").eq(9);
-                let tdInput = tdSelectDescuentos.find("input#txtSelectDescuento");
-                let tdInputAdd = tdSelectDescuentos.find("input#txtSelectDescuento").val();
 
-                let cuoPorc = $(tdInput).parent("label").parent("p").parent("td").parent("tr").find("#tdCoutaPorc").html();
-                //alert(cuoPorc);
-                let monto = $(tdInput).parent("label").parent("p").parent("td").parent("tr").find("#tdMonto").html();
-                let importeDescuento = $(tdInput).parent("label").parent("p").parent("td").parent("tr").find("#tdImporteDescuento");
-                //alert(monto);
-                this.arrayTokenDescuento[i] = tdInputAdd;
-                console.log(this.arrayTokenDescuento);
-
-                if (i == 0) {
-                  if ( $(tdInput).is(":checked") || $(tdInput).is(":disabled") ) {
-                    //alert(importeDescuento.html());
-                    if (cuoPorc == 'cuota') {
-                        descuento = monto.replace("$","");
-                    } else {
-                        let valorDesc = monto.replace("%","");
-                        descuento = parseFloat(valorDesc) / 100;
-                        descuento = parseFloat(subTotal) * parseFloat(descuento);
-                    }
-                    totalDescuentosPartidav = parseFloat(totalDescuentosPartidav) + parseFloat(descuento);
-                    //alert("totalDescuentosPartidav1 "+totalDescuentosPartidav);
-                    let nuDesc = new NumeralPipe(descuento);
-                    txtTotalDescuento.html(nuDesc.format('$0,0.00'));
-                    importeDescuento.html(nuDesc.format('$0,0.00'));
-                  }
+            if (i > 0) {
+              if ( $(tdInput).is(":checked") || $(tdInput).is(":disabled") ) {
+                //alert(importeDescuento.html());
+                if (cuoPorc == 'cuota') {
+                    descuento = monto.replace("$","");
+                } else {
+                    let valorDesc = monto.replace("%","");
+                    descuento = parseFloat(valorDesc) / 100;
+                    let replaceImPartida = importePartida.html().replace("$","");
+                    replaceImPartida = replaceImPartida.replace(",","");
+                    descuento = parseFloat(replaceImPartida) * parseFloat(descuento);
                 }
-
-                if (i > 0) {
-                  if ( $(tdInput).is(":checked") || $(tdInput).is(":disabled") ) {
-                    //alert(importeDescuento.html());
-                    if (cuoPorc == 'cuota') {
-                        descuento = monto.replace("$","");
-                    } else {
-                        let valorDesc = monto.replace("%","");
-                        descuento = parseFloat(valorDesc) / 100;
-                        let replaceImPartida = importePartida.html().replace("$","");
-                        replaceImPartida = replaceImPartida.replace(",","");
-                        descuento = parseFloat(replaceImPartida) * parseFloat(descuento);
-                    }
-                    totalDescuentosPartidav = parseFloat(totalDescuentosPartidav) + parseFloat(descuento);
-                    //alert("totalDescuentosPartidav2 "+totalDescuentosPartidav);
-                    let nuDesc = new NumeralPipe(totalDescuentosPartidav);
-                    txtTotalDescuento.html(nuDesc.format('$0,0.00'));
-                    importeDescuento.html(nuDesc.format('$0,0.00'));
-                  }
-                }
-
+                totalDescuentosPartidav = parseFloat(totalDescuentosPartidav) + parseFloat(descuento);
+                //alert("totalDescuentosPartidav2 "+totalDescuentosPartidav);
+                let nuDesc = new NumeralPipe(totalDescuentosPartidav);
+                txtTotalDescuento.html(nuDesc.format('$0,0.00'));
+                importeDescuento.html(nuDesc.format('$0,0.00'));
               }
             }
+
           }
         }
       }
-
     //Promociones
       let totalPromocionesPartidav:any = 0;
       
@@ -384,7 +378,7 @@ export class VentaOrdenRegPg implements OnInit{
       subTotal = subTotal - parseFloat(totalPromocionesPartidav);
       subTotal = subTotal.toFixed(2);
       conteoPartida = new NumeralPipe(subTotal);
-      importePartida.html(conteoPartida.format('$0,0.00'));
+      importePartida.html(conteoPartida.format('$0,0.00'));*/
   }
 
   descargaArticulo(event:any, articulo: any){
