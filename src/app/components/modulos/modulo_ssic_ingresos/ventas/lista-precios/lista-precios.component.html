@@ -84,10 +84,26 @@
               <td class="td_importes">{{gralLP.lp_pub_gen_precio_format}}
                 <!--<input class="inputPrecioPublicoGeneral" type="number" [id]="gralLP.idPriceListInputPrecioPublicoGeneral" (keyup)="inputNewPubGenPrecio($event.target,gralLP);">-->
               </td>
-              <td><input class="inputPrecioMedioMayoreo" type="number" [id]="gralLP.idPriceListInputPrecioMedioMayoreo" (keyup)="inputNewMedioMayoreoPrecio($event.target,gralLP);"></td>
-              <td><input class="inputPrecioMayoreo" type="number" [id]="gralLP.idPriceListInputPrecioMayoreo" (keyup)="inputNewlpMayoreodistribuidorPrecio($event.target,gralLP);"></td>
-              <td><input class="inputPrecioEspecialCorporativo" type="number" [id]="gralLP.idPriceListInputPrecioEspecialCorporativo" (keyup)="inputNewEspCorpoPrecio($event.target,gralLP);"></td>
-              <td><input class="inputPrecioPromocionalLiquidacion" type="number" [id]="gralLP.idPriceListInputPrecioPromocionalLiquidacion" (keyup)="inputNewPromoLiquidaPrecio($event.target,gralLP);"></td>
+              <td>
+                <input class="inputPrecioMedioMayoreo" type="number" [id]="gralLP.idPriceListInputPrecioMedioMayoreo" [ngClass]="!enableFieldPrecios(gralLP) ? 'disabled' : ''"
+                [attr.disabled]="!enableFieldPrecios(gralLP) ? true : null" [attr.aria-disabled]="!enableFieldPrecios(gralLP) ? true : null"
+                (keyup)="inputNewMedioMayoreoPrecio($event.target,gralLP);">
+              </td>
+              <td>
+                <input class="inputPrecioMayoreo" type="number" [id]="gralLP.idPriceListInputPrecioMayoreo" [ngClass]="!enableFieldPrecios(gralLP) ? 'disabled' : ''"
+                [attr.disabled]="!enableFieldPrecios(gralLP) ? true : null" [attr.aria-disabled]="!enableFieldPrecios(gralLP) ? true : null"
+                (keyup)="inputNewlpMayoreodistribuidorPrecio($event.target,gralLP);">
+              </td>
+              <td>
+                <input class="inputPrecioEspecialCorporativo" type="number" [id]="gralLP.idPriceListInputPrecioEspecialCorporativo" [ngClass]="!enableFieldPrecios(gralLP) ? 'disabled' : ''"
+                [attr.disabled]="!enableFieldPrecios(gralLP) ? true : null" [attr.aria-disabled]="!enableFieldPrecios(gralLP) ? true : null"
+                (keyup)="inputNewEspCorpoPrecio($event.target,gralLP);">
+              </td>
+              <td>
+                <input class="inputPrecioPromocionalLiquidacion" type="number" [id]="gralLP.idPriceListInputPrecioPromocionalLiquidacion" [ngClass]="!enableFieldPrecios(gralLP) ? 'disabled' : ''"
+                [attr.disabled]="!enableFieldPrecios(gralLP) ? true : null" [attr.aria-disabled]="!enableFieldPrecios(gralLP) ? true : null"
+                (keyup)="inputNewPromoLiquidaPrecio($event.target,gralLP);">
+              </td>
               <td class="ultimo">
                 <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBTNArtLPReg(gralLP) ? 'disabled' : ''" 
                   [attr.disabled]="!habilitaBTNArtLPReg(gralLP) ? true : null" [attr.aria-disabled]="!habilitaBTNArtLPReg(gralLP) ? true : null"
@@ -237,12 +253,34 @@
                   </p-select>
                 </div>
               </td>
-              <td><input class="inputPrecioBase" type="number" [id]="mercLP.idPriceListInputPrecioBase" (keyup)="inputNewPrecioBase($event.target,mercLP);"></td>
-              <td><input class="inputPrecioPublicoGeneral" type="number" [id]="mercLP.idPriceListInputPrecioPublicoGeneral" (keyup)="inputNewPubGenPrecio($event.target,mercLP);"></td>
-              <td><input class="inputPrecioMedioMayoreo" type="number" [id]="mercLP.idPriceListInputPrecioMedioMayoreo" (keyup)="inputNewMedioMayoreoPrecio($event.target,mercLP);"></td>
-              <td><input class="inputPrecioMayoreo" type="number" [id]="mercLP.idPriceListInputPrecioMayoreo" (keyup)="inputNewlpMayoreodistribuidorPrecio($event.target,mercLP);"></td>
-              <td><input class="inputPrecioEspecialCorporativo" type="number" [id]="mercLP.idPriceListInputPrecioEspecialCorporativo" (keyup)="inputNewEspCorpoPrecio($event.target,mercLP);"></td>
-              <td><input class="inputPrecioPromocionalLiquidacion" type="number" [id]="mercLP.idPriceListInputPrecioPromocionalLiquidacion" (keyup)="inputNewPromoLiquidaPrecio($event.target,mercLP);"></td>
+              <td>
+                <input class="inputPrecioBase" type="number" [id]="mercLP.idPriceListInputPrecioBase" [ngClass]="!enableFieldPrecios(mercLP) ? 'disabled' : ''"
+                [attr.disabled]="!enableFieldPrecios(mercLP) ? true : null" [attr.aria-disabled]="!enableFieldPrecios(mercLP) ? true : null"
+                (keyup)="inputNewPrecioBase($event.target,mercLP);">
+              </td>
+              <td class="td_importes">{{mercLP.lp_pub_gen_precio_format}}
+                <!--<input class="inputPrecioPublicoGeneral" type="number" [id]="mercLP.idPriceListInputPrecioPublicoGeneral" (keyup)="inputNewPubGenPrecio($event.target,mercLP);">-->
+              </td>
+              <td>
+                <input class="inputPrecioMedioMayoreo" type="number" [id]="mercLP.idPriceListInputPrecioMedioMayoreo" [ngClass]="!enableFieldPrecios(mercLP) ? 'disabled' : ''"
+                [attr.disabled]="!enableFieldPrecios(mercLP) ? true : null" [attr.aria-disabled]="!enableFieldPrecios(mercLP) ? true : null"
+                (keyup)="inputNewMedioMayoreoPrecio($event.target,mercLP);">
+              </td>
+              <td>
+                <input class="inputPrecioMayoreo" type="number" [id]="mercLP.idPriceListInputPrecioMayoreo" [ngClass]="!enableFieldPrecios(mercLP) ? 'disabled' : ''"
+                [attr.disabled]="!enableFieldPrecios(mercLP) ? true : null" [attr.aria-disabled]="!enableFieldPrecios(mercLP) ? true : null"
+                (keyup)="inputNewlpMayoreodistribuidorPrecio($event.target,mercLP);">
+              </td>
+              <td>
+                <input class="inputPrecioEspecialCorporativo" type="number" [id]="mercLP.idPriceListInputPrecioEspecialCorporativo" [ngClass]="!enableFieldPrecios(mercLP) ? 'disabled' : ''"
+                [attr.disabled]="!enableFieldPrecios(mercLP) ? true : null" [attr.aria-disabled]="!enableFieldPrecios(mercLP) ? true : null"
+                (keyup)="inputNewEspCorpoPrecio($event.target,mercLP);">
+              </td>
+              <td>
+                <input class="inputPrecioPromocionalLiquidacion" type="number" [id]="mercLP.idPriceListInputPrecioPromocionalLiquidacion" [ngClass]="!enableFieldPrecios(mercLP) ? 'disabled' : ''"
+                [attr.disabled]="!enableFieldPrecios(mercLP) ? true : null" [attr.aria-disabled]="!enableFieldPrecios(mercLP) ? true : null"
+                (keyup)="inputNewPromoLiquidaPrecio($event.target,mercLP);">
+              </td>
               <td class="ultimo">
                 <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBTNArtLPReg(mercLP) ? 'disabled' : ''" 
                   [attr.disabled]="!habilitaBTNArtLPReg(mercLP) ? true : null" [attr.aria-disabled]="!habilitaBTNArtLPReg(mercLP) ? true : null"
@@ -393,12 +431,34 @@
                   </p-select>
                 </div>
               </td>
-              <td><input class="inputPrecioBase" type="number" [id]="lpServ.idPriceListInputPrecioBase" (keyup)="inputNewPrecioBase($event.target,lpServ);"></td>
-              <td><input class="inputPrecioPublicoGeneral" type="number" [id]="lpServ.idPriceListInputPrecioPublicoGeneral" (keyup)="inputNewPubGenPrecio($event.target,lpServ);"></td>
-              <td><input class="inputPrecioMedioMayoreo" type="number" [id]="lpServ.idPriceListInputPrecioMedioMayoreo" (keyup)="inputNewMedioMayoreoPrecio($event.target,lpServ);"></td>
-              <td><input class="inputPrecioMayoreo" type="number" [id]="lpServ.idPriceListInputPrecioMayoreo" (keyup)="inputNewlpMayoreodistribuidorPrecio($event.target,lpServ);"></td>
-              <td><input class="inputPrecioEspecialCorporativo" type="number" [id]="lpServ.idPriceListInputPrecioEspecialCorporativo" (keyup)="inputNewEspCorpoPrecio($event.target,lpServ);"></td>
-              <td><input class="inputPrecioPromocionalLiquidacion" type="number" [id]="lpServ.idPriceListInputPrecioPromocionalLiquidacion" (keyup)="inputNewPromoLiquidaPrecio($event.target,lpServ);"></td>
+              <td>
+                <input class="inputPrecioBase" type="number" [id]="lpServ.idPriceListInputPrecioBase" [ngClass]="!enableFieldPrecios(lpServ) ? 'disabled' : ''"
+                [attr.disabled]="!enableFieldPrecios(lpServ) ? true : null" [attr.aria-disabled]="!enableFieldPrecios(lpServ) ? true : null"
+                (keyup)="inputNewPrecioBase($event.target,lpServ);">
+              </td>
+              <td class="td_importes">{{lpServ.lp_pub_gen_precio_format}}
+                <!--<input class="inputPrecioPublicoGeneral" type="number" [id]="lpServ.idPriceListInputPrecioPublicoGeneral" (keyup)="inputNewPubGenPrecio($event.target,lpServ);">-->
+              </td>
+              <td>
+                <input class="inputPrecioMedioMayoreo" type="number" [id]="lpServ.idPriceListInputPrecioMedioMayoreo" [ngClass]="!enableFieldPrecios(lpServ) ? 'disabled' : ''"
+                [attr.disabled]="!enableFieldPrecios(lpServ) ? true : null" [attr.aria-disabled]="!enableFieldPrecios(lpServ) ? true : null"
+                (keyup)="inputNewMedioMayoreoPrecio($event.target,lpServ);">
+              </td>
+              <td>
+                <input class="inputPrecioMayoreo" type="number" [id]="lpServ.idPriceListInputPrecioMayoreo" [ngClass]="!enableFieldPrecios(lpServ) ? 'disabled' : ''"
+                [attr.disabled]="!enableFieldPrecios(lpServ) ? true : null" [attr.aria-disabled]="!enableFieldPrecios(lpServ) ? true : null"
+                (keyup)="inputNewlpMayoreodistribuidorPrecio($event.target,lpServ);">
+              </td>
+              <td>
+                <input class="inputPrecioEspecialCorporativo" type="number" [id]="lpServ.idPriceListInputPrecioEspecialCorporativo" [ngClass]="!enableFieldPrecios(lpServ) ? 'disabled' : ''"
+                [attr.disabled]="!enableFieldPrecios(lpServ) ? true : null" [attr.aria-disabled]="!enableFieldPrecios(lpServ) ? true : null"
+                (keyup)="inputNewEspCorpoPrecio($event.target,lpServ);">
+              </td>
+              <td>
+                <input class="inputPrecioPromocionalLiquidacion" type="number" [id]="lpServ.idPriceListInputPrecioPromocionalLiquidacion" [ngClass]="!enableFieldPrecios(lpServ) ? 'disabled' : ''"
+                [attr.disabled]="!enableFieldPrecios(lpServ) ? true : null" [attr.aria-disabled]="!enableFieldPrecios(lpServ) ? true : null"
+                (keyup)="inputNewPromoLiquidaPrecio($event.target,lpServ);">
+              </td>
               <td class="ultimo">
                 <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!habilitaBTNArtLPReg(lpServ) ? 'disabled' : ''" 
                   [attr.disabled]="!habilitaBTNArtLPReg(lpServ) ? true : null" [attr.aria-disabled]="!habilitaBTNArtLPReg(lpServ) ? true : null"
