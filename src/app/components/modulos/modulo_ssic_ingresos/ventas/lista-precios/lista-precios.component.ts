@@ -230,10 +230,27 @@ export class ListaPreciosComponent implements OnInit {
     validacion ? this.validator.correctoSelectBrowser(desgPayConcepto) : this.validator.errorSelectBrowser(desgPayConcepto);
   }
 
+  enableFieldPrecios(articulo:any){
+    const condicion = articulo.lp_moneda_homologada_new != '' && articulo.esquema_impuestos_aplicar != '';
+    return condicion;
+  }
+
   inputNewPrecioBase(event: any,articulo:any) {
-    const validacion = event.value != "" && this.validator.filtroNum(event.value);
-    articulo.lp_precio_base_new = validacion ? event.value : 0;
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    const formato = '0.' + '0'.repeat(articulo.lp_moneda_decimales_new);
+    const validacion = event.value != 0 && this.validator.filtroNum(event.value);
+    var precio_publico_general = 0;
+    if (validacion) {
+      articulo.lp_precio_base_new = event.value;
+      articulo.lp_pub_gen_precio_new = event.value;
+      precio_publico_general = articulo.lp_pub_gen_precio_new;
+      this.validator.correctoInputRow(event);  
+    } else {
+      articulo.lp_precio_base_new = 0;
+      articulo.lp_pub_gen_precio_new = 0;
+      this.validator.errorInputRow(event);
+    }
+    const precio_format_pg = numeral(precio_publico_general).format(formato);
+    articulo.lp_pub_gen_precio_format = '$'+precio_format_pg+" "+articulo.lp_moneda_homologada_new;
   }
 
   inputNewPubGenPrecio(event: any,articulo:any) {

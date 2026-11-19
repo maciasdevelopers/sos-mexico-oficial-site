@@ -76,8 +76,14 @@
                   </p-select>
                 </div>
               </td>
-              <td><input class="inputPrecioBase" type="number" [id]="gralLP.idPriceListInputPrecioBase" (keyup)="inputNewPrecioBase($event.target,gralLP);"></td>
-              <td><input class="inputPrecioPublicoGeneral" type="number" [id]="gralLP.idPriceListInputPrecioPublicoGeneral" (keyup)="inputNewPubGenPrecio($event.target,gralLP);"></td>
+              <td>
+                <input class="inputPrecioBase" type="number" [id]="gralLP.idPriceListInputPrecioBase" [ngClass]="!enableFieldPrecios(gralLP) ? 'disabled' : ''"
+                [attr.disabled]="!enableFieldPrecios(gralLP) ? true : null" [attr.aria-disabled]="!enableFieldPrecios(gralLP) ? true : null"
+                (keyup)="inputNewPrecioBase($event.target,gralLP);">
+              </td>
+              <td class="td_importes">{{gralLP.lp_pub_gen_precio_format}}
+                <!--<input class="inputPrecioPublicoGeneral" type="number" [id]="gralLP.idPriceListInputPrecioPublicoGeneral" (keyup)="inputNewPubGenPrecio($event.target,gralLP);">-->
+              </td>
               <td><input class="inputPrecioMedioMayoreo" type="number" [id]="gralLP.idPriceListInputPrecioMedioMayoreo" (keyup)="inputNewMedioMayoreoPrecio($event.target,gralLP);"></td>
               <td><input class="inputPrecioMayoreo" type="number" [id]="gralLP.idPriceListInputPrecioMayoreo" (keyup)="inputNewlpMayoreodistribuidorPrecio($event.target,gralLP);"></td>
               <td><input class="inputPrecioEspecialCorporativo" type="number" [id]="gralLP.idPriceListInputPrecioEspecialCorporativo" (keyup)="inputNewEspCorpoPrecio($event.target,gralLP);"></td>
