@@ -44,13 +44,17 @@ export class VentasServService {
     .pipe(catchError(this.handlerError))
   }
 
-  getArticuloDet(tokenArticulo:any,cantidad:any,valdescuento:any,arrayTokenDescuento:any,valpromocion:any,importePartida:any):Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded');
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code'),"tkn_articulo":tokenArticulo,
-      "cantidad":cantidad,"descuento":valdescuento,"arrayDescuentos":arrayTokenDescuento,"promocion":valpromocion,"importePartida":importePartida});
-      console.log(json);
-    let params = 'json='+json;
-    return this._httpClient.post(this.url+'ingresos_ventas_descargarttosell',params,{headers: headers})
+  getArticuloServDet(tokenArticulo:any,cantidad:any,valdescuento:any,arrayTokenDescuento:any,valpromocion:any,importePartida:any):Observable<any>{
+    let data = {
+      "tkn_articulo":tokenArticulo,
+      "cantidad":cantidad,
+      "descuento":valdescuento,
+      "arrayDescuentos":arrayTokenDescuento,
+      "promocion":valpromocion,
+      "importePartida":importePartida
+    };
+    console.log(JSON.stringify(data));
+    return this._httpClient.post(this.url+'ingresos_ventas_descargar_servicio_to_sell',data)
     .pipe(catchError(this.handlerError))
   }
 

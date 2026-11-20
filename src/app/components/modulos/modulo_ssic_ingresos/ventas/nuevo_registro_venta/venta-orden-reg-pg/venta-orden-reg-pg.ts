@@ -208,9 +208,9 @@ export class VentaOrdenRegPg implements OnInit{
     this.verSeriesArticulo = true;
   }
 
-  confirmarSeriesLotes(){
+  confirmarSeries(){
     this.verSeriesArticulo = false;
-    this.agregarArticuloAlDesglose(null, this.articuloSeleccionado);
+    this.agregarArticuloAlDesglose(this.articuloSeleccionado);
   }
 
   mostrarModalLotes(articulo: any){
@@ -219,10 +219,20 @@ export class VentaOrdenRegPg implements OnInit{
     this.verLotesArticulo = true;
   }
 
+  confirmarLotes(){
+    this.verLotesArticulo = false;
+    this.agregarArticuloAlDesglose(this.articuloSeleccionado);
+  }
+
   mostrarModalPedimentosAduanales(articulo: any){
     this.articuloSeleccionado = articulo;
     this.pedimentosSeleccionados = [];
     this.verPedimentosArticulo = true;
+  }
+
+  confirmarPedimentos(){
+    this.verPedimentosArticulo = false;
+    this.agregarArticuloAlDesglose(this.articuloSeleccionado);
   }
 
   mostrarModalDescuentos(articulo: any){
@@ -245,7 +255,7 @@ export class VentaOrdenRegPg implements OnInit{
     } 
   }
 
-  checkDescuentoInp(descuento: any){
+  checkDescuentoInp(articulo:any,descuento: any){
     Swal.fire({
       title: "Alerta",
       text: "¿Desea agregar este descuento?",
@@ -256,117 +266,67 @@ export class VentaOrdenRegPg implements OnInit{
       cancelButtonColor: '#D32F2F',
     }).then((result) => {
       if (result.isConfirmed) {
-        this.operacionVentaPartida(descuento);
+        this.operacionVentaPartida(articulo);
         Swal.fire('Agregado!', 'Este descuento se ha agregado', 'success');
       }
     });
   }
 
   operacionVentaPartida(articuloVenta:any){
-    //let trPrincipal = $(valor).parents("#trDataVentas");
-    //let tdTknVenta:any = $(valor).parents("#trDataVentas").find("#tdTknVenta").html();
-    //let precioBase:any = $(valor).parents("#trDataVentas").find("#tdPrecioBase").html();
-    //let cantidad:any = $(valor).parents("#trDataVentas").find(".txtCantidadVenta").val();
-    //let btnInfoDesc:any = $(valor).parents("#trDataVentas").find("#infoDesc");
-    //let btnInfoImp = $(valor).parents("#trDataVentas").find("#infoImp");
-    //let txtTotalDescuento = $(valor).parents("#trDataVentas").find(".txtTotalDescuento");
-    //let txtTotalImpuesto = $(valor).parents("#trDataVentas").find(".txtTotalImpuesto");
-    //let importePartida:any = $(valor).parents("#trDataVentas").find(".tdImportePartida");
+    const formato = '0.00';//'0.' + '0'.repeat(articulo.lp_moneda_decimales_new);
+    let precioBase:any = articuloVenta.precioBase;
+    let cantidad:any = articuloVenta.dataCantidad;
+    let txtTotalDescuento = articuloVenta.importeTdescuento;
+    let importePartida:any = articuloVenta.importePartida;
     //let valPrecio:any = precioBase.replace("$","");
-    //let subTotal:any = parseFloat(valPrecio) * parseFloat(cantidad);
+    let subTotal:any = parseFloat(precioBase) * parseFloat(cantidad);
 
-    //alert("precioBase "+subTotal)
+    alert("precioBase "+subTotal)
 
-    /*//Descuentos
+    //Descuentos
       let totalDescuentosPartidav:any = 0;
       if (articuloVenta.arrayDescuentos.length == 0) {
         totalDescuentosPartidav = 0;
       } else {
-        const descSelected = articuloVenta.arrayDescuentos.filter((desc:any) => desc.seleccionado);
-        //let rutaDescuento = $(valor).parents("#trDataVentas").find("table.tabListaDescuentosVenta tbody");
-        //let tdRows = $(rutaDescuento).find("tr.trListaDescModal");
-        alert("tdRows.length "+descSelected.length);
-        if (tdRows.length == 1) {
-          let tdSelectDescuentos = $(rutaDescuento).find("tr").eq(0).find("td").eq(9);
-          let tdInput = tdSelectDescuentos.find("input#txtSelectDescuento");
-          let cuoPorc = $(rutaDescuento).find("tr").eq(0).find("#tdCoutaPorc").html();
-          let monto = $(rutaDescuento).find("tr").eq(0).find("#tdMonto").html();
-          let importeDescuento = $(rutaDescuento).find("tr").eq(0).find("#tdImporteDescuento");
+        const descListSelected = articuloVenta.arrayDescuentos.filter((desc:any) => desc.seleccionado);
+        descListSelected.forEach((descS:any, i: number) => {
           let descuento:any = 0;
-          if ($(tdInput).is(":checked") || $(tdInput).is(":disabled")) {
-            if (cuoPorc == 'cuota') {
-              descuento = parseFloat(monto.replace("$",""));
+          let rowCuotPorc = descS.cuoPorc;
+          let rowMonto = descS.cantidad_base;
+          let importeDescuento = descS.tdImporteDesc;
+          this.arrayTokenDescuento[i] = descS.token_descuentos;
+
+          if (i == 0) {
+            if (rowCuotPorc == 'cuota') {
+              descuento = rowMonto.replace("$","");
             } else {
-                let valorDesc = monto.replace("%","");
-                descuento = parseFloat(valorDesc) / 100;
-                descuento = parseFloat(subTotal) * parseFloat(descuento);
+              let valorDesc = rowMonto.replace("%","");
+              descuento = parseFloat(valorDesc) / 100;
+              descuento = parseFloat(subTotal) * parseFloat(descuento);
             }
-    
-            totalDescuentosPartidav = totalDescuentosPartidav + descuento;
-            //alert(totalDescuentosPartidav);
-            let nuDesc = new NumeralPipe(descuento);
-            txtTotalDescuento.html(nuDesc.format('$0,0.00'));
-            importeDescuento.html(nuDesc.format('$0,0.00'));
-            this.arrayTokenDescuento[0] = tdInput.val();
+
+            totalDescuentosPartidav = parseFloat(totalDescuentosPartidav) + parseFloat(descuento);
+            //alert("totalDescuentosPartidav1 "+totalDescuentosPartidav);
+            let nuDesc = numeral(descuento).format(formato);//.format('$0,0.00');
+            txtTotalDescuento.nuDesc;
+            importeDescuento.nuDesc;
+          } else {
+            if (rowCuotPorc == 'cuota') {
+              descuento = rowMonto.replace("$","");
+            } else {
+              let valorDesc = rowMonto.replace("%","");
+              descuento = parseFloat(valorDesc) / 100;
+              let replaceImPartida = importePartida.replace("$","");
+              replaceImPartida = replaceImPartida.replace(",","");
+              descuento = parseFloat(replaceImPartida) * parseFloat(descuento);
+            }
+            totalDescuentosPartidav = parseFloat(totalDescuentosPartidav) + parseFloat(descuento);
+            //alert("totalDescuentosPartidav2 "+totalDescuentosPartidav);
+            let nuDesc = numeral(totalDescuentosPartidav).format(formato);//.format('$0,0.00');
+            txtTotalDescuento.nuDesc;
+            importeDescuento.nuDesc;
           }
-        }
-        if (tdRows.length > 1) {
-          //alert("tdRows.length"+tdRows.length);
-          //totalDescuentosPartidav = 0;
-          for (let i = 0; i < tdRows.length; i++) {
-            let descuento:any = 0;
-            let tdSelectDescuentos = $(rutaDescuento).find("tr").eq(i).find("td").eq(9);
-            let tdInput = tdSelectDescuentos.find("input#txtSelectDescuento");
-            let tdInputAdd = tdSelectDescuentos.find("input#txtSelectDescuento").val();
-
-            let cuoPorc = $(tdInput).parent("label").parent("p").parent("td").parent("tr").find("#tdCoutaPorc").html();
-            //alert(cuoPorc);
-            let monto = $(tdInput).parent("label").parent("p").parent("td").parent("tr").find("#tdMonto").html();
-            let importeDescuento = $(tdInput).parent("label").parent("p").parent("td").parent("tr").find("#tdImporteDescuento");
-            //alert(monto);
-            this.arrayTokenDescuento[i] = tdInputAdd;
-            console.log(this.arrayTokenDescuento);
-
-            if (i == 0) {
-              if ( $(tdInput).is(":checked") || $(tdInput).is(":disabled") ) {
-                //alert(importeDescuento.html());
-                if (cuoPorc == 'cuota') {
-                    descuento = monto.replace("$","");
-                } else {
-                    let valorDesc = monto.replace("%","");
-                    descuento = parseFloat(valorDesc) / 100;
-                    descuento = parseFloat(subTotal) * parseFloat(descuento);
-                }
-                totalDescuentosPartidav = parseFloat(totalDescuentosPartidav) + parseFloat(descuento);
-                //alert("totalDescuentosPartidav1 "+totalDescuentosPartidav);
-                let nuDesc = new NumeralPipe(descuento);
-                txtTotalDescuento.html(nuDesc.format('$0,0.00'));
-                importeDescuento.html(nuDesc.format('$0,0.00'));
-              }
-            }
-
-            if (i > 0) {
-              if ( $(tdInput).is(":checked") || $(tdInput).is(":disabled") ) {
-                //alert(importeDescuento.html());
-                if (cuoPorc == 'cuota') {
-                    descuento = monto.replace("$","");
-                } else {
-                    let valorDesc = monto.replace("%","");
-                    descuento = parseFloat(valorDesc) / 100;
-                    let replaceImPartida = importePartida.html().replace("$","");
-                    replaceImPartida = replaceImPartida.replace(",","");
-                    descuento = parseFloat(replaceImPartida) * parseFloat(descuento);
-                }
-                totalDescuentosPartidav = parseFloat(totalDescuentosPartidav) + parseFloat(descuento);
-                //alert("totalDescuentosPartidav2 "+totalDescuentosPartidav);
-                let nuDesc = new NumeralPipe(totalDescuentosPartidav);
-                txtTotalDescuento.html(nuDesc.format('$0,0.00'));
-                importeDescuento.html(nuDesc.format('$0,0.00'));
-              }
-            }
-
-          }
-        }
+        });
       }
     //Promociones
       let totalPromocionesPartidav:any = 0;
@@ -377,38 +337,147 @@ export class VentaOrdenRegPg implements OnInit{
       subTotal = subTotal - parseFloat(totalDescuentosPartidav);
       subTotal = subTotal - parseFloat(totalPromocionesPartidav);
       subTotal = subTotal.toFixed(2);
-      conteoPartida = new NumeralPipe(subTotal);
-      importePartida.html(conteoPartida.format('$0,0.00'));*/
+      conteoPartida = numeral(subTotal).format(formato);
+      articuloVenta.importePartida = conteoPartida;
   }
 
-  descargaArticulo(event:any, articulo: any){
+  descargaArticulo(articulo: any){
     this.articuloSeleccionado = articulo;
     
     if (articulo.series.length > 0 || articulo.lotes.length > 0 || articulo.pedimentos_aduanales.length > 0) {
       //this.mostrarModalSeriesLotes(articulo);
     } else {
-      this.agregarArticuloAlDesglose(event, articulo);
+      this.agregarArticuloAlDesglose(articulo);
     }
   }
 
-  agregarArticuloAlDesglose(event: any, producto: any){
-    this.arrayDesgloseVenta.push({
-      token_articulo: producto.token_articulo,
-      imagen: producto.imagen,
-      clasificacion: producto.clasificacion,
-      sat: producto.sat,
-      clave: producto.clave,
-      concepto: producto.concepto,
-      precioBase: producto.precioBase,
-      cantidad: producto.dataCantidad || 1,
-      paramDescuento: '$0.00',
-      totalPromociones: '$0.00',
-      totalImpretenido: '$0.00',
-      totalImptrasladado: '$0.00',
-      paramImportePartidaImpuesto: producto.precioBase,
-      listaRetenidos: [],
-      listaTrasladado: []
-    });
+  agregarArticuloAlDesglose(articulo:any){
+    let arrayselectLotSerAdu:any = [];
+    let cantidad:any = articulo.dataCantidad || 1;
+    let valpromocion:any = '$0.00';
+    const descuentos_seleccionados = articulo.arrayDescuentos.filter((desc:any) => desc.seleccionado);
+    const promociones_seleccionadas = articulo.arrayPromociones.filter((promo:any) => promo.seleccionado);
+
+    //this.arrayDesgloseVenta.push({
+    //  token_articulo: articulo.token_articulo,
+    //  imagen: articulo.imagen,
+    //  clasificacion: articulo.clasificacion,
+    //  sat_clave_code: articulo.sat_clave_code,
+    //  concepto: articulo.concepto,
+    //  precioBase: articulo.precioBase,
+    //  cantidad: articulo.dataCantidad || 1,
+    //  paramDescuento: '$0.00',
+    //  totalPromociones: '$0.00',
+    //  totalImpretenido: '$0.00',
+    //  totalImptrasladado: '$0.00',
+    //  paramImportePartidaImpuesto: articulo.precioBase,
+    //  listaRetenidos: [],
+    //  listaTrasladado: []
+    //});
+
+    //recorrer array de articulos
+    if (articulo.identificador == 'Producto') {
+      let txtExistenciaKardex:any = articulo.existKardex;
+      //alert('$0.00 '+txtExistenciaKardex); validar arrays de serie lote y pedimento 
+      if (articulo.series.length > 0 || articulo.lotes.length > 0 || articulo.pedimentos_aduanales.length > 0) {
+        let cantSelection:any = 0;
+
+        if (articulo.series.length > 0 && articulo.series_seleccionadas.length > 0) {
+          articulo.series_seleccionadas.forEach((serRow:any) => {
+            cantSelection += parseFloat(serRow.serie_existencia);
+          });
+        } else {
+          //infoSerieLoteImport.addClass("btnError");
+        }
+
+        if (articulo.lotes.length > 0 && articulo.lotes_seleccionados.length > 0) {
+          articulo.lotes_seleccionados.forEach((lotRow:any) => {
+            cantSelection += parseFloat(lotRow.lote_existencia);
+          });
+        } else {
+          //infoSerieLoteImport.addClass("btnError");
+        }
+
+        if (articulo.pedimentos_aduanales.length > 0 && articulo.pedimentos_aduanales_seleccionados.length > 0) {
+          articulo.pedimentos_aduanales_seleccionados.forEach((pedimRow:any) => {
+            cantSelection += parseFloat(pedimRow.pedimento_existencia);
+          });
+        } else {
+          //infoSerieLoteImport.addClass("btnError");
+        }
+
+        if (cantSelection >= cantidad) {
+          //infoSerieLoteImport.removeClass("btnError");
+          this._ventServ.getArticuloDetProd(arrayselectLotSerAdu,articulo.token_articulo,cantidad,articulo.importeTdescuento,descuentos_seleccionados,valpromocion,articulo.importePartida).subscribe(
+            response => {
+              if (response.status == 'success') {
+                //btnselectArtuloSell.addClass("btnDisabled");
+                this.renderer.removeClass(this.divOperProdServ.nativeElement,"noneView");
+                this.arrayDesgloseVenta[this.arrayDesgloseVenta.length] = response.listaArticulos[0];
+                console.log(this.arrayDesgloseVenta);
+                //this.matIzeServ.cargaModal();
+                //this.matIzeServ.cargaSelect();
+                $('.tooltipped').tooltip();
+                this.sumaImporteFunct();
+                //this.renderer.removeClass(this.divFormPagoGnral.nativeElement,"noneView");
+                //this.renderer.removeClass(this.divLugarEntrega.nativeElement,"noneView");
+              }
+            },
+            error => {
+              console.log(error);
+            }
+          )
+        } else {
+          //infoSerieLoteImport.addClass("btnError");
+        }
+
+      } else {
+        if (txtExistenciaKardex >= cantidad) {
+          let arrayselectLotSerAdu:any = [];
+          //nfoSerieLoteImport.removeClass("btnError");
+          this._ventServ.getArticuloDetProd(arrayselectLotSerAdu,articulo.token_articulo,cantidad,articulo.importeTdescuento,descuentos_seleccionados,valpromocion,articulo.importePartida).subscribe(
+            response => {
+              if (response.status == 'success') {
+                //btnselectArtuloSell.addClass("btnDisabled");
+                this.renderer.removeClass(this.divOperProdServ.nativeElement,"noneView");
+                this.arrayDesgloseVenta[this.arrayDesgloseVenta.length] = response.listaArticulos[0];
+                console.log(this.arrayDesgloseVenta);
+                //this.matIzeServ.cargaModal();
+                //this.matIzeServ.cargaSelect();
+                $('.tooltipped').tooltip();
+                this.sumaImporteFunct();
+                //this.renderer.removeClass(this.divFormPagoGnral.nativeElement,"noneView");
+                //this.renderer.removeClass(this.divLugarEntrega.nativeElement,"noneView");
+              }
+            },
+            error => {
+              console.log(error);
+            }
+          )
+        } else {
+          //infoSerieLoteImport.addClass("btnError");
+        }
+      }
+    } else {
+      this._ventServ.getArticuloServDet(articulo.token_articulo,cantidad,articulo.importeTdescuento,descuentos_seleccionados,valpromocion,articulo.importePartida).subscribe(
+        response => {
+          if (response.status == 'success') {
+            //btnselectArtuloSell.addClass("btnDisabled");
+            this.renderer.removeClass(this.divOperProdServ.nativeElement,"noneView");
+            this.arrayDesgloseVenta[this.arrayDesgloseVenta.length] = response.listaArticulos[0];
+            console.log(this.arrayDesgloseVenta);
+            //this.matIzeServ.cargaModal();
+            //this.matIzeServ.cargaSelect();
+            $('.tooltipped').tooltip();
+            this.sumaImporteFunct();
+            //this.renderer.removeClass(this.divFormPagoGnral.nativeElement,"noneView");
+          }
+        },
+        error => {
+          console.log(error);
+        }
+      )
+    }
     
     this.sumaImporteFunct();
     this.divFormPagoGnral = true;

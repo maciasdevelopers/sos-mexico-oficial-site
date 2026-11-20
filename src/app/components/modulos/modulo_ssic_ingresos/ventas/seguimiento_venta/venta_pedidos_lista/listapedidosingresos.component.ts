@@ -606,7 +606,7 @@ export class ListaPedidosIngresosComponent implements OnInit {
             }
           }
         } else {
-          this._ventServ.getArticuloDet(tokenarticulo,cantidad,valdescuento,this.arrayTokenDescuento,valpromocion,importePartida).subscribe(
+          this._ventServ.getArticuloServDet(tokenarticulo,cantidad,valdescuento,this.arrayTokenDescuento,valpromocion,importePartida).subscribe(
             response => {
               if (response.status == 'success') {
                 btnselectArtuloSell.addClass("btnDisabled");

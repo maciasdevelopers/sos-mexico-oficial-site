@@ -96,6 +96,7 @@ import { ClienteInfoLocation } from './catalogos/clientes_ingresos/cliente-info/
 import { VentaOrdenRegPg } from './ventas/nuevo_registro_venta/venta-orden-reg-pg/venta-orden-reg-pg';
 import { VentaOrdenRegCls } from './ventas/nuevo_registro_venta/venta-orden-reg-cls/venta-orden-reg-cls';
 import { ListaPreciosComponent } from './ventas/lista-precios/lista-precios.component';
+import { BadgeModule } from 'primeng/badge';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -187,6 +188,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     DatePickerModule,
     CardModule,
     NgOptimizedImage,
+    BadgeModule,
     TranslateModule.forRoot({
         loader: {
             provide: TranslateLoader,

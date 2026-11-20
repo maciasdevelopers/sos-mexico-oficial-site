@@ -34,6 +34,7 @@
   </div>
 </p-card>
 <p-divider />
+
 <p-card class="card_panel_main max-w-sm w-full" header="Cat&aacute;logo de Productos y Servicios" styleClass="mt-2 mb-3 shadow-1">
   <p-table [value]="articulosParaVentaLista" [paginator]="true" [rows]="10" [globalFilterFields]="['cancel_soli_cancel_realizada','cancel_soli_cancel_realizada','cancel_soli_folio']" [showCurrentPageReport]="true">
     <ng-template pTemplate="header">
@@ -68,79 +69,80 @@
         <td class="name">{{listaPVentas.clasificacion+" "+listaPVentas.sat_clave_code+" "+listaPVentas.concepto}}</td>
         <td class="ultimo">
           @if (listaPVentas.series.length == 0) {
-            <a pButton type="button" class="btn p-button-rounded bg-blue-600 disabled" disabled>
+            <a class="btn btn_extend bg-blue-600 disabled" disabled pButton style="width: max-content;">
               <i class="fa-solid fa-ban"></i>
+              <p-badge severity="secondary" shape="circle" value="0" />
             </a>
           } @else {
-            <a pButton type="button" class="btn p-button-rounded bg-blue-600" (click)="mostrarModalSeries(listaPVentas)">
+            <a class="btn btn_extend bg-blue-600" pButton style="width: max-content;" (click)="mostrarModalSeries(listaPVentas);">
               <!--<i class="fa-solid" [ngClass]="conceptList.articulo_homologado_token == '' ? 'fa-eye' : 'fa-check-double'"></i>-->
-              <i class="fa-solid fa-eye"></i>
+              <i class="fa-solid fa-eye"></i> 
+              <p-badge severity="secondary" shape="circle" [value]="listaPVentas.series.length" />
             </a>
           }
         </td>
         <td class="ultimo">
           @if (listaPVentas.lotes.length == 0) {
-            <a pButton type="button" class="btn p-button-rounded bg-blue-600 disabled" disabled>
+            <a class="btn btn_extend bg-blue-600 disabled" disabled pButton style="width: max-content;">
               <i class="fa-solid fa-ban"></i>
+              <p-badge severity="secondary" shape="circle" value="0" />
             </a>
           } @else {
-            <a pButton type="button" class="btn p-button-rounded bg-blue-600" (click)="mostrarModalLotes(listaPVentas)">
+            <a class="btn btn_extend bg-blue-600" pButton style="width: max-content;" (click)="mostrarModalLotes(listaPVentas);">
               <!--<i class="fa-solid" [ngClass]="conceptList.articulo_homologado_token == '' ? 'fa-eye' : 'fa-check-double'"></i>-->
-              <i class="fa-solid fa-eye"></i>
+              <i class="fa-solid fa-eye"></i> 
+              <p-badge severity="secondary" shape="circle" [value]="listaPVentas.lotes.length" />
             </a>
           }
         </td>
         <td class="ultimo">
           @if (listaPVentas.pedimentos_aduanales.length == 0) {
-            <a pButton type="button" class="btn p-button-rounded bg-blue-600 disabled" disabled>
+            <a class="btn btn_extend bg-blue-600 disabled" disabled pButton style="width: max-content;">
               <i class="fa-solid fa-ban"></i>
+              <p-badge severity="secondary" shape="circle" value="0" />
             </a>
           } @else {
-            <a pButton type="button" class="btn p-button-rounded bg-blue-600" (click)="mostrarModalPedimentosAduanales(listaPVentas)">
+            <a class="btn btn_extend bg-blue-600" pButton style="width: max-content;" (click)="mostrarModalPedimentosAduanales(listaPVentas);">
               <!--<i class="fa-solid" [ngClass]="conceptList.articulo_homologado_token == '' ? 'fa-eye' : 'fa-check-double'"></i>-->
-              <i class="fa-solid fa-eye"></i>
+              <i class="fa-solid fa-eye"></i> 
+              <p-badge severity="secondary" shape="circle" [value]="listaPVentas.pedimentos_aduanales.length" />
             </a>
           }
         </td>
         <td class="td_importes">${{listaPVentas.precioBase}}</td>
         <td class="td_importes">${{listaPVentas.precioBaseConImp}}</td>
         <td>
-          <input pInputText type="number" (keyup)="cantidadKeyup($event.target,listaPVentas)" class="form-control form-control-sm"/>
+          <input pInputText type="number" (keyup)="cantidadKeyup($event.target,listaPVentas);" class="form-control form-control-sm"/>
         </td>
         <td class="ultimo">
           @if (listaPVentas.arrayDescuentos.length == 0) {
-            <a pButton type="button" class="btn p-button-rounded bg-blue-600 disabled" disabled>
+            <a class="btn btn_extend bg-blue-600 disabled" disabled pButton style="width: max-content;">
               <i class="fa-solid fa-ban"></i>
+              <p-badge severity="secondary" shape="circle" value="0" />
             </a>
           } @else {
-            <a pButton type="button" class="btn p-button-rounded bg-blue-600 spanButton" (click)="mostrarModalDescuentos(listaPVentas)">
-              <!--<i class="fa-solid" [ngClass]="conceptList.articulo_homologado_token == '' ? 'fa-eye' : 'fa-check-double'"></i>-->
-              <i class="fa-solid fa-eye"></i>
-              <span class="spanNotificacion bg-danger">{{listaPVentas.arrayDescuentos.length}}</span>
+            <a class="btn btn_extend bg-blue-600" pButton style="width: max-content;" (click)="mostrarModalDescuentos(listaPVentas);">
+              <i class="fa-solid fa-eye"></i> 
+              <p-badge severity="secondary" shape="circle" [value]="listaPVentas.arrayDescuentos.length" />
             </a>
           }
         </td>
         <td class="ultimo">
           @if (listaPVentas.arrayPromociones.length == 0) {
-            <a pButton type="button" class="btn p-button-rounded bg-blue-600 disabled" disabled>
-              <span class="spanIcon fa-stack" style="font-size: 0.65em;">
-                <i class="fa-solid fa-bag-shopping fa-stack-2x"></i>
-                <i class="fa-solid fa-percent fa-stack-1x" style="color: #2962ff; top: 3px; font-size: 0.85em;"></i>
-              </span>
+            <a class="btn btn_extend bg-blue-600 disabled" disabled pButton style="width: max-content;">
+              <i class="fa-solid fa-ban"></i>
+              <p-badge severity="secondary" shape="circle" value="0" />
             </a>
           } @else {
-            <a pButton type="button" class="btn p-button-rounded bg-blue-600 spanButton" (click)="mostrarModalPromociones(listaPVentas)">
-              <span class="spanIcon fa-stack" style="font-size: 0.65em;">
-                <i class="fa-solid fa-bag-shopping fa-stack-2x"></i>
-                <i class="fa-solid fa-percent fa-stack-1x" style="color: #2962ff; top: 3px; font-size: 0.85em;"></i>
-              </span>
-              <span class="badge bg-danger ms-1">{{listaPVentas.arrayPromociones.length}}</span>
+            <a class="btn btn_extend bg-blue-600" pButton style="width: max-content;" (click)="mostrarModalPromociones(listaPVentas);">
+              <i class="fa-solid fa-eye"></i> 
+              <p-badge severity="secondary" shape="circle" [value]="listaPVentas.arrayPromociones.length" />
             </a>
           }
         </td>
         <td class="td_importes">${{listaPVentas.importePartida}}</td>
         <td class="ultimo">
-          <a pButton type="button" class="btn text-bg-success rounded-3" (click)="descargaArticulo($event, listaPVentas)">
+          <a pButton type="button" class="btn text-bg-success rounded-3" (click)="descargaArticulo(listaPVentas);">
             <i class="fa-solid fa-cart-plus"></i>
           </a>
         </td>
@@ -148,203 +150,477 @@
     </ng-template>
     <ng-template pTemplate="emptymessage">
       <tr>
-        <td colspan="10" class="text-center">No hay productos disponibles</td>
+        <td colspan="12" class="text-center">No hay productos disponibles</td>
+      </tr>
+    </ng-template>
+  </p-table>
+  <!-- Modal para Series -->
+  <p-dialog header="Series" [(visible)]="verSeriesArticulo" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
+    @if (articuloSeleccionado) {
+      <p-table [value]="articuloSeleccionado.series" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Serie</th>
+            <th>Existencia</th>
+            <th class="ultimo"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-ventSerie>
+          <tr>
+            <td>{{ventSerie.serie_codigo}}</td>
+            <td>{{ventSerie.serie_existencia}}</td>
+            <td>
+              <div class="form-check radio_check">
+                <input class="form-check-input" type="radio" name="artCatSelect" [value]="ventSerie.serie_token" [(ngModel)]="articuloSeleccionado.series_seleccionadas">
+                <!-- (click)="selectCliente(listClient);"-->
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  
+    <ng-template pTemplate="footer">
+      <a pButton type="button" label="Cancelar" icon="pi pi-times" class="btn btn_extend text-bg-danger rounded-3" (click)="verSeriesArticulo = false"></a>
+      <a pButton type="button" label="Aceptar" icon="pi pi-check" class="btn btn_extend text-bg-success rounded-3" (click)="confirmarSeries()"></a>
+    </ng-template>
+  </p-dialog>
+  
+  <!-- Modal para Lotes -->
+  <p-dialog header="Lotes" [(visible)]="verLotesArticulo" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
+    @if (articuloSeleccionado) {
+      <p-table [value]="articuloSeleccionado.lotes" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Lote</th>
+            <th>Existencia</th>
+            <th class="ultimo"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-ventLote>
+          <tr>
+            <td>{{ventLote.lote_folio+" "+ventLote.lote_num}}</td>
+            <td>{{ventLote.lote_existencia}}</td>
+            <td>
+              <div class="form-check radio_check">
+                <input class="form-check-input" type="radio" name="artCatSelect" [value]="ventLote.lote_token" [(ngModel)]="articuloSeleccionado.lotes_seleccionados">
+                <!-- (click)="selectCliente(listClient);"-->
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  
+    <ng-template pTemplate="footer">
+      <a pButton type="button" label="Cancelar" icon="pi pi-times" class="btn btn_extend text-bg-danger rounded-3" (click)="verLotesArticulo = false"></a>
+      <a pButton type="button" label="Aceptar" icon="pi pi-check" class="btn btn_extend text-bg-success rounded-3" (click)="confirmarLotes()"></a>
+    </ng-template>
+  </p-dialog>
+  
+  <!-- Modal para Pedimentos -->
+  <p-dialog header="Pedimentos Aduanales" [(visible)]="verPedimentosArticulo" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
+    @if (articuloSeleccionado) {
+      <p-table [value]="articuloSeleccionado.pedimentos_aduanales" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Número de Pedimento</th>
+            <th>Existencia</th>
+            <th class="ultimo"></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-ventAduanal>
+          <tr>
+            <td>{{ventAduanal.pedimento_folio+" "+ventAduanal.pedimento_numero}}</td>
+            <td>{{ventAduanal.pedimento_existencia}}</td>
+            <td>
+              <div class="form-check radio_check">
+                <input class="form-check-input" type="radio" name="artCatSelect" [value]="ventAduanal.pedimento_token" [(ngModel)]="articuloSeleccionado.pedimentos_aduanales_seleccionados">
+                <!-- (click)="selectCliente(listClient);"-->
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  
+    <ng-template pTemplate="footer">
+      <a pButton type="button" label="Cancelar" icon="pi pi-times" class="btn btn_extend text-bg-danger rounded-3" (click)="verPedimentosArticulo = false"></a>
+      <a pButton type="button" label="Aceptar" icon="pi pi-check" class="btn btn_extend text-bg-success rounded-3" (click)="confirmarPedimentos()"></a>
+    </ng-template>
+  </p-dialog>
+  
+  <!-- Modal de Descuentos -->
+  <p-dialog header="Descuentos Vinculados" [(visible)]="modalDescuentosVisible" [modal]="true" [style]="{width: '70vw', height: '70vh'}" [maximizable]="true">
+    <div class="row mb-3">
+      <div class="col-12">
+        <div class="alert alert-info">
+          <strong>Importe de descuento:</strong> {{articuloSeleccionado?.importeTdescuento}}
+        </div>
+      </div>
+    </div>
+  
+    <p-table [value]="articuloSeleccionado?.arrayDescuentos" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Folio</th>
+          <th>Alias</th>
+          <th>Concepto</th>
+          <th>Cuota/Porcentaje</th>
+          <th>Monto</th>
+          <th>Aplicación</th>
+          <th>Fecha Inicio</th>
+          <th>Fecha Término</th>
+          <th>Importe</th>
+          <th class="ultimo"></th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-ventDesc>
+        <tr>
+          <td>{{ventDesc.folioDesc}}</td>
+          <td>{{ventDesc.aliasDesc}}</td>
+          <td>{{ventDesc.conceptoDesc}}</td>
+          <td>{{ventDesc.cuoPorc}}</td>
+          <td>{{ventDesc.cantidad_base}}</td>
+          <td>{{ventDesc.periodo}}</td>
+          <td>{{ventDesc.resPeriodoInicio}}</td>
+          <td>{{ventDesc.resPeriodoFin}}</td>
+          <td>${{ventDesc.tdImporteDesc}}</td>
+          <td>
+            <!--<p-checkbox *ngIf="ventDesc.rescheck == '1FALSE'" [(ngModel)]="ventDesc.seleccionado" (onChange)="checkDescuentoInp(ventDesc)"></p-checkbox>-->
+            <div class="form-check radio_check">
+              @if (ventDesc.rescheck == '0TRUE') {
+                <input class="form-check-input" type="checkbox" name="selectDescuento" checked disabled value="{{ventDesc.token_descuentos}}">
+              } @else {
+                <input class="form-check-input" type="checkbox" name="selectDescuento" value="{{ventDesc.token_descuentos}}" [(ngModel)]="ventDesc.seleccionado" (click)="checkDescuentoInp(articuloSeleccionado,ventDesc);">
+              }
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  
+    <ng-template pTemplate="footer">
+      <button pButton pRipple type="button" label="Cerrar" icon="pi pi-times" class="p-button-secondary" (click)="modalDescuentosVisible = false"></button>
+    </ng-template>
+  </p-dialog>
+  
+  <!-- Modal de Promociones -->
+  <p-dialog header="Promociones Vinculadas" [(visible)]="modalPromocionesVisible" [modal]="true" [style]="{width: '70vw', height: '70vh'}" [maximizable]="true">
+    <div class="row mb-3">
+      <div class="col-12">
+        <div class="alert alert-info">
+          <strong>Importe de promoción:</strong> {{promocionSeleccionada?.tdImportePromo}}
+        </div>
+      </div>
+    </div>
+  
+    <p-table [value]="promocionSeleccionada?.arrayPromociones" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Folio</th>
+          <th>Alias</th>
+          <th>Concepto</th>
+          <th>Cuota/Porcentaje</th>
+          <th>Monto</th>
+          <th>Aplicación</th>
+          <th>Fecha Inicio</th>
+          <th>Fecha Término</th>
+          <th>Importe</th>
+          <th class="ultimo"></th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-ventPromo>
+        <tr>
+          <td>{{ventPromo.folioPromo}}</td>
+          <td>{{ventPromo.aliasPromo}}</td>
+          <td>{{ventPromo.conceptoPromo}}</td>
+          <td>{{ventPromo.cuoPorc}}</td>
+          <td>{{ventPromo.cantidad_base}}</td>
+          <td>{{ventPromo.periodo}}</td>
+          <td>{{ventPromo.resPeriodoInicio}}</td>
+          <td>{{ventPromo.resPeriodoFin}}</td>
+          <td>${{ventPromo.tdImportePromo}}</td>
+          <td>
+            <div class="form-check radio_check">
+              <input class="form-check-input" type="radio" name="artCatSelect" [value]="ventPromo.token_promocion" [(ngModel)]="promocionSeleccionada">
+              <!-- (click)="selectCliente(listClient);"-->
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  
+    <ng-template pTemplate="footer">
+      <button pButton pRipple type="button" label="Cerrar" icon="pi pi-times" class="p-button-secondary" (click)="modalPromocionesVisible = false"></button>
+    </ng-template>
+  </p-dialog>
+</p-card>
+<p-divider />
+
+<p-card class="card_panel_main max-w-sm w-full" header="Art&iacute;culos seleccionados" styleClass="mt-2 mb-3 shadow-1">
+  <p-table [value]="arrayDesgloseVenta" [paginator]="true" [rows]="10" [globalFilterFields]="['cancel_soli_cancel_realizada','cancel_soli_cancel_realizada','cancel_soli_folio']" [showCurrentPageReport]="true">
+    <ng-template pTemplate="header">
+      <tr>
+        <th class="ultimo"></th>
+        <th pTooltip="Clasificación" tooltipPosition="top"><i class="fas fa-sort-amount-down-alt"></i></th>
+        <th pTooltip="Unidad de Medida-SAT" tooltipPosition="top"><i class="fas fa-balance-scale"></i></th>
+        <th pTooltip="Catálogo SAT" tooltipPosition="top"><i class="fas fa-book-open"></i></th>
+        <th pTooltip="Concepto" tooltipPosition="top"><i class="fas fa-align-justify"></i></th>
+        <th pTooltip="Precio Unitario" tooltipPosition="top"><i class="fas fa-donate"></i></th>
+        <th pTooltip="Cantidad" tooltipPosition="top"><i class="fas fa-sort-numeric-down"></i></th>
+        <th pTooltip="Descuento" tooltipPosition="top"><i class="fas fa-gifts"></i></th>
+        <th pTooltip="Promoción" tooltipPosition="top"><i class="fas fa-gifts"></i></th>
+        <th pTooltip="Impuesto retenido" tooltipPosition="top"><i class="fas fa-dollar-sign"></i></th>
+        <th pTooltip="Impuesto transladado" tooltipPosition="top"><i class="fas fa-dollar-sign"></i></th>
+        <th pTooltip="Importe" tooltipPosition="top"><i class="fas fa-cash-register"></i></th>
+        <th class="ultimo"></th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-desgloseVenta>
+      <tr>
+        <!--<td class="noneView">{{listaPVentas.token_articulo}}</td>-->
+        <td class="img_dat">
+          <div class="col-12">
+            <img class="circle optimizedImage" fill ngSrc="{{desgloseVenta.imagen}}" alt="">
+          </div>
+        </td>
+        
+        <td>{{desgloseVenta.clasificacion}}</td> 
+        <td>{{desgloseVenta.sat}}</td> 
+        <td>{{desgloseVenta.clave}}</td> 
+        <td>{{desgloseVenta.concepto}}</td> 
+        <td>${{desgloseVenta.precioBase}}</td> 
+        <td>{{desgloseVenta.cantidad}}</td> 
+        <td>{{desgloseVenta.paramDescuento}}</td> 
+        <td>{{desgloseVenta.totalPromociones}}</td>  
+
+        <td id="tdModallistaRetenidos" *ngIf="desgloseVenta.listaRetenidos.length == 0">
+            <a class="btn waves-effect waves-light green darken-2 disabled" disabled>
+                <i class="fas fa-tags"></i>
+            </a>
+        </td>
+        <td id="tdModallistaRetenidos" *ngIf="desgloseVenta.listaRetenidos.length != 0">
+            <a href="#modallistaRetenidos{{desgloseVenta.token_articulo}}" 
+            class="btn waves-effect waves-light blue darken-2 modal-trigger">
+                <i class="fas fa-tags"></i>
+            </a>
+            <div id="modallistaRetenidos{{desgloseVenta.token_articulo}}" class="modallistaRetenidos modal modalDialog">
+                <div class="contenido">
+                    <div class="header">
+                        <h4>IMPUESTOS RETENIDOS VINCULADOS</h4>
+                        <a id="cierraModalListaSerieLoteImport" href="#!"class="modal-close btn btn-floating waves-effect waves-light red darken-2">&#xf011;</a>
+                    </div>
+                    <div class="modal-content">
+                        <div class="form">
+                            <div class="col s12 m6 l4 xl4">
+                                <div class="info">
+                                    <p class="titulo">Importe de retenci&oacute;n:</p>
+                                    <p class="registro">{{desgloseVenta.totalImpretenido}}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="busqueda buscar">
+                                <div class="col s12 m6 l4 xl4">
+                                    <div id="divTipoBusqueda" class="input-field inputBusqueda">
+                                        <select id="selectDescuentoVenta" name="selectDescuentoVenta">
+                                            <option value="" selected>Selecciona una opci&oacute;n</option>
+                                            <option value="folio">Folio</option>
+                                            <option value="alias">Alias</option>
+                                            <option value="concepto">Concepto</option>
+                                            <option value="cuoPorc">Cuota/porcentaje</option>
+                                            <option value="aplicacion">Aplicación</option>
+                                        </select>
+                                        <label id="lblSelectDescuentoVenta" for="selectDescuentoVenta" class="activeSelect">Tipo de busqueda</label>
+                                    </div>
+                                </div>
+                                <div class="col s12 m6 l3 xl3 noneView" id="divSelectCuoPorc">
+                                    <div class="input-field inputBusqueda noneView">
+                                        <select id="selectCuoPorc" name="selectCuoPorc">
+                                            <option value="" selected>Selecciona una opci&oacute;n</option>
+                                            <option value="cuota">Cuota</option>
+                                            <option value="porcentaje">Porcentaje</option>
+                                        </select>
+                                        <label id="lblselectCuoPorc" for="selectCuoPorc" class="activeSelect">Tipo..</label>
+                                    </div>
+                                </div>
+                                <div class="col s12 m6 l3 xl3 noneView" id="divSelectAplicacion">
+                                    <div class="input-field inputBusqueda noneView">
+                                        <select id="selectAplicacion" name="selectAplicacion">
+                                            <option value="" selected>Selecciona una opci&oacute;n</option>
+                                            <option value="eventual">Periodo eventual</option>
+                                            <option value="determinado">Periodo determinado</option>
+                                            <option value="indeterminado">Periodo indeterminado</option>
+                                        </select>
+                                        <label id="lblselectCuoPorc" for="selectAplicacion" class="activeSelect">Tipo..</label>
+                                    </div>
+                                </div>
+                                <div class="col s12 m6 l4 xl4">
+                                    <div id="divBusqueda" class="input-field inputBusqueda">
+                                        <input class="txtBuscaDescuento validate" type="text">
+                                        <label  for="first_name" id="lblBuscaDescuento" class="activeInput">Buscar...</label> 
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            <table class="centered">
+                                <thead>
+                                    <tr>
+                                        <th>tipo</th>
+                                        <th>clasificaci&oacute;n</th>
+                                        <th>alias</th>
+                                        <th>concepto</th>
+                                        <th>retenido / trasladado</th>
+                                        <th>tarifa</th>
+                                        <th>Importe</th>
+                                        <th>total</th>
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="desgloseVenta.listaRetenidos.length != 0">
+                                    <tr *ngFor="let listaRet of desgloseVenta.listaRetenidos">
+                                        <td class="noneView">{{listaRet.token_cat_impuestos}}</td> 
+                                        <td>{{listaRet.tipoImpuesto}}</td> 
+                                        <td>{{listaRet.clasificacionImp}}</td> 
+                                        <td>{{listaRet.concepto}}</td> 
+                                        <td>{{listaRet.alias}}</td> 
+                                        <td>{{listaRet.reTras}}</td> 
+                                        <td>{{listaRet.cuoPorc}}</td> 
+                                        <td>{{listaRet.ImporteImpuesto}}</td> 
+                                        <td>{{listaRet.totalImpPart}}</td> 
+                                    </tr>
+                                </tbody>
+                                <tbody *ngIf="desgloseVenta.listaRetenidos.length == 0">
+                                    <tr>
+                                        <td colspan="8">¡NO HAY REGISTROS!</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </td>
+
+        <td id="tdModallistaTrasladados" *ngIf="desgloseVenta.listaTrasladado.length == 0">
+            <a class="btn waves-effect waves-light green darken-2 disabled" disabled>
+                <i class="fas fa-tags"></i>
+            </a>
+        </td>
+        <td id="tdModallistaTrasladados" *ngIf="desgloseVenta.listaTrasladado.length != 0">
+            <a href="#modallistaTrasladados{{desgloseVenta.token_articulo}}" 
+            class="btn waves-effect waves-light blue darken-2 modal-trigger">
+                <i class="fas fa-tags"></i>
+            </a>
+            <div id="modallistaTrasladados{{desgloseVenta.token_articulo}}" class="modallistaTrasladados modal modalDialog">
+                <div class="contenido">
+                    <div class="header">
+                        <h4>IMPUESTOS TRASLADADOS VINCULADOS</h4>
+                        <a id="cierraModalListaSerieLoteImport" href="#!"class="modal-close btn btn-floating waves-effect waves-light red darken-2">&#xf011;</a>
+                    </div>
+                    <div class="modal-content">
+                        <div class="form">
+                            <div class="col s12 m6 l4 xl4">
+                                <div class="info">
+                                    <p class="titulo">Importe de trasladado:</p>
+                                    <p class="registro">{{desgloseVenta.totalImptrasladado}}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="busqueda buscar">
+                                <div class="col s12 m6 l4 xl4">
+                                    <div id="divTipoBusqueda" class="input-field inputBusqueda">
+                                        <select id="selectDescuentoVenta" name="selectDescuentoVenta">
+                                            <option value="" selected>Selecciona una opci&oacute;n</option>
+                                            <option value="folio">Folio</option>
+                                            <option value="alias">Alias</option>
+                                            <option value="concepto">Concepto</option>
+                                            <option value="cuoPorc">Cuota/porcentaje</option>
+                                            <option value="aplicacion">Aplicación</option>
+                                        </select>
+                                        <label id="lblSelectDescuentoVenta" for="selectDescuentoVenta" class="activeSelect">Tipo de busqueda</label>
+                                    </div>
+                                </div>
+                                <div class="col s12 m6 l3 xl3 noneView" id="divSelectCuoPorc">
+                                    <div class="input-field inputBusqueda noneView">
+                                        <select id="selectCuoPorc" name="selectCuoPorc">
+                                            <option value="" selected>Selecciona una opci&oacute;n</option>
+                                            <option value="cuota">Cuota</option>
+                                            <option value="porcentaje">Porcentaje</option>
+                                        </select>
+                                        <label id="lblselectCuoPorc" for="selectCuoPorc" class="activeSelect">Tipo..</label>
+                                    </div>
+                                </div>
+                                <div class="col s12 m6 l3 xl3 noneView" id="divSelectAplicacion">
+                                    <div class="input-field inputBusqueda noneView">
+                                        <select id="selectAplicacion" name="selectAplicacion">
+                                            <option value="" selected>Selecciona una opci&oacute;n</option>
+                                            <option value="eventual">Periodo eventual</option>
+                                            <option value="determinado">Periodo determinado</option>
+                                            <option value="indeterminado">Periodo indeterminado</option>
+                                        </select>
+                                        <label id="lblselectCuoPorc" for="selectAplicacion" class="activeSelect">Tipo..</label>
+                                    </div>
+                                </div>
+                                <div class="col s12 m6 l4 xl4">
+                                    <div id="divBusqueda" class="input-field inputBusqueda">
+                                        <input class="txtBuscaDescuento validate" type="text">
+                                        <label  for="first_name" id="lblBuscaDescuento" class="activeInput">Buscar...</label> 
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            <table class="centered">
+                                <thead>
+                                    <tr>
+                                        <th>tipo</th>
+                                        <th>clasificaci&oacute;n</th>
+                                        <th>alias</th>
+                                        <th>concepto</th>
+                                        <th>retenido / trasladado</th>
+                                        <th>tarifa</th>
+                                        <th>Importe</th>
+                                        <th>total</th>
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="desgloseVenta.listaTrasladado.length != 0">
+                                    <tr *ngFor="let listaTras of desgloseVenta.listaTrasladado">
+                                        <td class="noneView">{{listaTras.token_cat_impuestos}}</td> 
+                                        <td>{{listaTras.tipoImpuesto}}</td> 
+                                        <td>{{listaTras.clasificacionImp}}</td> 
+                                        <td>{{listaTras.concepto}}</td> 
+                                        <td>{{listaTras.alias}}</td> 
+                                        <td>{{listaTras.reTras}}</td> 
+                                        <td>{{listaTras.cuoPorc}}</td> 
+                                        <td>{{listaTras.ImporteImpuesto}}</td> 
+                                        <td>{{listaTras.totalImpPart}}</td> 
+                                    </tr>
+                                </tbody>
+                                <tbody *ngIf="desgloseVenta.listaTrasladado.length == 0">
+                                    <tr>
+                                        <td colspan="8">¡NO HAY REGISTROS!</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </td>
+
+        <td>${{desgloseVenta.paramImportePartidaImpuesto}}</td> 
+        <td>
+            <a class="btnDeletDetalleProdServ btn bntGuardar waves-effect btn-floating waves-light red darken-2"
+            (click)="eliminaArticulo($event.target)">&#xf1f8;</a>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="12" class="text-center">No hay productos disponibles</td>
       </tr>
     </ng-template>
   </p-table>
 </p-card>
 
-<!-- Modal para Series -->
-<p-dialog header="Series" [(visible)]="verSeriesArticulo" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
-  @if (articuloSeleccionado) {
-    <p-table [value]="articuloSeleccionado.series" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
-      <ng-template pTemplate="header">
-        <tr>
-          <th>Serie</th>
-          <th>Existencia</th>
-          <th class="ultimo"></th>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="body" let-ventSerie>
-        <tr>
-          <td>{{ventSerie.serie_codigo}}</td>
-          <td>{{ventSerie.serie_existencia}}</td>
-          <td>
-            <div class="form-check radio_check">
-              <input class="form-check-input" type="radio" name="artCatSelect" [value]="ventSerie.serie_token" [(ngModel)]="seriesSeleccionadas">
-              <!-- (click)="selectCliente(listClient);"-->
-            </div>
-          </td>
-        </tr>
-      </ng-template>
-    </p-table>
-  }
-
-  <ng-template pTemplate="footer">
-    <a pButton type="button" label="Cancelar" icon="pi pi-times" class="btn btn_extend text-bg-danger rounded-3" (click)="verSeriesArticulo = false"></a>
-    <a pButton type="button" label="Aceptar" icon="pi pi-check" class="btn btn_extend text-bg-success rounded-3" (click)="confirmarSeriesLotes()"></a>
-  </ng-template>
-</p-dialog>
-
-<!-- Modal para Lotes -->
-<p-dialog header="Lotes" [(visible)]="verLotesArticulo" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
-  @if (articuloSeleccionado) {
-    <p-table [value]="articuloSeleccionado.lotes" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
-      <ng-template pTemplate="header">
-        <tr>
-          <th>Lote</th>
-          <th>Existencia</th>
-          <th class="ultimo"></th>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="body" let-ventLote>
-        <tr>
-          <td>{{ventLote.lote_folio+" "+ventLote.lote_num}}</td>
-          <td>{{ventLote.lote_existencia}}</td>
-          <td>
-            <div class="form-check radio_check">
-              <input class="form-check-input" type="radio" name="artCatSelect" [value]="ventLote.lote_token" [(ngModel)]="lotesSeleccionados">
-              <!-- (click)="selectCliente(listClient);"-->
-            </div>
-          </td>
-        </tr>
-      </ng-template>
-    </p-table>
-  }
-
-  <ng-template pTemplate="footer">
-    <a pButton type="button" label="Cancelar" icon="pi pi-times" class="btn btn_extend text-bg-danger rounded-3" (click)="verLotesArticulo = false"></a>
-    <a pButton type="button" label="Aceptar" icon="pi pi-check" class="btn btn_extend text-bg-success rounded-3" (click)="confirmarSeriesLotes()"></a>
-  </ng-template>
-</p-dialog>
-
-<!-- Modal para Pedimentos -->
-<p-dialog header="Pedimentos Aduanales" [(visible)]="verPedimentosArticulo" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
-  @if (articuloSeleccionado) {
-    <p-table [value]="articuloSeleccionado.pedimentos_aduanales" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
-      <ng-template pTemplate="header">
-        <tr>
-          <th>Número de Pedimento</th>
-          <th>Existencia</th>
-          <th class="ultimo"></th>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="body" let-ventAduanal>
-        <tr>
-          <td>{{ventAduanal.pedimento_folio+" "+ventAduanal.pedimento_numero}}</td>
-          <td>{{ventAduanal.pedimento_existencia}}</td>
-          <td>
-            <div class="form-check radio_check">
-              <input class="form-check-input" type="radio" name="artCatSelect" [value]="ventAduanal.pedimento_token" [(ngModel)]="pedimentosSeleccionados">
-              <!-- (click)="selectCliente(listClient);"-->
-            </div>
-          </td>
-        </tr>
-      </ng-template>
-    </p-table>
-  }
-
-  <ng-template pTemplate="footer">
-    <a pButton type="button" label="Cancelar" icon="pi pi-times" class="btn btn_extend text-bg-danger rounded-3" (click)="verPedimentosArticulo = false"></a>
-    <a pButton type="button" label="Aceptar" icon="pi pi-check" class="btn btn_extend text-bg-success rounded-3" (click)="confirmarSeriesLotes()"></a>
-  </ng-template>
-</p-dialog>
-
-<!-- Modal de Descuentos -->
-<p-dialog header="Descuentos Vinculados" [(visible)]="modalDescuentosVisible" [modal]="true" [style]="{width: '70vw', height: '70vh'}" [maximizable]="true">
-  <div class="row mb-3">
-    <div class="col-12">
-      <div class="alert alert-info">
-        <strong>Importe de descuento:</strong> {{articuloSeleccionado?.importeTdescuento}}
-      </div>
-    </div>
-  </div>
-
-  <p-table [value]="articuloSeleccionado?.arrayDescuentos" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
-    <ng-template pTemplate="header">
-      <tr>
-        <th>Folio</th>
-        <th>Alias</th>
-        <th>Concepto</th>
-        <th>Cuota/Porcentaje</th>
-        <th>Monto</th>
-        <th>Aplicación</th>
-        <th>Fecha Inicio</th>
-        <th>Fecha Término</th>
-        <th>Importe</th>
-        <th class="ultimo"></th>
-      </tr>
-    </ng-template>
-    <ng-template pTemplate="body" let-ventDesc>
-      <tr>
-        <td>{{ventDesc.folioDesc}}</td>
-        <td>{{ventDesc.aliasDesc}}</td>
-        <td>{{ventDesc.conceptoDesc}}</td>
-        <td>{{ventDesc.cuoPorc}}</td>
-        <td>{{ventDesc.cantidad_base}}</td>
-        <td>{{ventDesc.periodo}}</td>
-        <td>{{ventDesc.resPeriodoInicio}}</td>
-        <td>{{ventDesc.resPeriodoFin}}</td>
-        <td>${{ventDesc.tdImporteDesc}}</td>
-        <td>
-          <p-checkbox *ngIf="ventDesc.rescheck == '1FALSE'" [(ngModel)]="ventDesc.seleccionado" (onChange)="checkDescuentoInp(ventDesc)"></p-checkbox>
-        </td>
-      </tr>
-    </ng-template>
-  </p-table>
-
-  <ng-template pTemplate="footer">
-    <button pButton pRipple type="button" label="Cerrar" icon="pi pi-times" class="p-button-secondary" (click)="modalDescuentosVisible = false"></button>
-  </ng-template>
-</p-dialog>
-
-<!-- Modal de Promociones -->
-<p-dialog header="Promociones Vinculadas" [(visible)]="modalPromocionesVisible" [modal]="true" [style]="{width: '70vw', height: '70vh'}" [maximizable]="true">
-  <div class="row mb-3">
-    <div class="col-12">
-      <div class="alert alert-info">
-        <strong>Importe de promoción:</strong> {{promocionSeleccionada?.tdImportePromo}}
-      </div>
-    </div>
-  </div>
-
-  <p-table [value]="promocionSeleccionada?.arrayPromociones" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
-    <ng-template pTemplate="header">
-      <tr>
-        <th>Folio</th>
-        <th>Alias</th>
-        <th>Concepto</th>
-        <th>Cuota/Porcentaje</th>
-        <th>Monto</th>
-        <th>Aplicación</th>
-        <th>Fecha Inicio</th>
-        <th>Fecha Término</th>
-        <th>Importe</th>
-        <th class="ultimo"></th>
-      </tr>
-    </ng-template>
-    <ng-template pTemplate="body" let-ventPromo>
-      <tr>
-        <td>{{ventPromo.folioPromo}}</td>
-        <td>{{ventPromo.aliasPromo}}</td>
-        <td>{{ventPromo.conceptoPromo}}</td>
-        <td>{{ventPromo.cuoPorc}}</td>
-        <td>{{ventPromo.cantidad_base}}</td>
-        <td>{{ventPromo.periodo}}</td>
-        <td>{{ventPromo.resPeriodoInicio}}</td>
-        <td>{{ventPromo.resPeriodoFin}}</td>
-        <td>${{ventPromo.tdImportePromo}}</td>
-        <td>
-          <div class="form-check radio_check">
-            <input class="form-check-input" type="radio" name="artCatSelect" [value]="ventPromo.token_promocion" [(ngModel)]="promocionSeleccionada">
-            <!-- (click)="selectCliente(listClient);"-->
-          </div>
-        </td>
-      </tr>
-    </ng-template>
-  </p-table>
-
-  <ng-template pTemplate="footer">
-    <button pButton pRipple type="button" label="Cerrar" icon="pi pi-times" class="p-button-secondary" (click)="modalPromocionesVisible = false"></button>
-  </ng-template>
-</p-dialog>
