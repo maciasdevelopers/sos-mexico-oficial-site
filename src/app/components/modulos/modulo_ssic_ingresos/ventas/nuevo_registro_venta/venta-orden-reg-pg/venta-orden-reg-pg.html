@@ -363,21 +363,26 @@
     <ng-template pTemplate="header">
       <tr>
         <th class="ultimo"></th>
-        <th pTooltip="Clasificación" tooltipPosition="top"><i class="fas fa-sort-amount-down-alt"></i></th>
+        <th pTooltip="Clasificaci&oacute;n" tooltipPosition="top"><i class="fas fa-sort-amount-down-alt"></i></th>
         <th pTooltip="Unidad de Medida-SAT" tooltipPosition="top"><i class="fas fa-balance-scale"></i></th>
-        <th pTooltip="Catálogo SAT" tooltipPosition="top"><i class="fas fa-book-open"></i></th>
+        <th pTooltip="Cat&aacute;logo SAT" tooltipPosition="top"><i class="fas fa-book-open"></i></th>
         <th pTooltip="Concepto" tooltipPosition="top"><i class="fas fa-align-justify"></i></th>
         <th pTooltip="Precio Unitario" tooltipPosition="top"><i class="fas fa-donate"></i></th>
         <th pTooltip="Cantidad" tooltipPosition="top"><i class="fas fa-sort-numeric-down"></i></th>
-        <th pTooltip="Descuento" tooltipPosition="top"><i class="fas fa-gifts"></i></th>
-        <th pTooltip="Promoción" tooltipPosition="top"><i class="fas fa-gifts"></i></th>
-        <th pTooltip="Impuesto retenido" tooltipPosition="top"><i class="fas fa-dollar-sign"></i></th>
-        <th pTooltip="Impuesto transladado" tooltipPosition="top"><i class="fas fa-dollar-sign"></i></th>
+        <th pTooltip="Descuento" tooltipPosition="top"><i class="fa-solid fa-tags"></i></th>
+        <th pTooltip="Promoci&oacute;n" tooltipPosition="top">
+          <span class="spanIcon fa-stack" style="font-size: 0.65em;">
+            <i class="fa-solid fa-bag-shopping fa-stack-2x"></i>
+            <i class="fa-solid fa-percent fa-stack-1x" style="color: #2962ff; top: 3px; font-size: 0.85em;"></i>
+          </span>
+        </th>
+        <th class="ultimo" pTooltip="Impuestos retenidos" tooltipPosition="top"><i class="fa-solid fa-percent"></i></th>
+        <th class="ultimo" pTooltip="Impuestos trasladados" tooltipPosition="top"><i class="fa-solid fa-percent"></i></th>
         <th pTooltip="Importe" tooltipPosition="top"><i class="fas fa-cash-register"></i></th>
         <th class="ultimo"></th>
       </tr>
     </ng-template>
-    <ng-template pTemplate="body" let-desgloseVenta>
+    <ng-template pTemplate="body" let-desgloseVenta let-rowIndex="rowIndex">
       <tr>
         <!--<td class="noneView">{{listaPVentas.token_articulo}}</td>-->
         <td class="img_dat">
@@ -387,240 +392,1047 @@
         </td>
         
         <td>{{desgloseVenta.clasificacion}}</td> 
-        <td>{{desgloseVenta.sat}}</td> 
-        <td>{{desgloseVenta.clave}}</td> 
+        <td>{{desgloseVenta.unidad_medida}}</td> 
+        <td>{{desgloseVenta.sat_clave_code}}</td> 
         <td>{{desgloseVenta.concepto}}</td> 
-        <td>${{desgloseVenta.precioBase}}</td> 
+        <td class="td_importes">${{desgloseVenta.precioBase}}</td> 
         <td>{{desgloseVenta.cantidad}}</td> 
-        <td>{{desgloseVenta.paramDescuento}}</td> 
-        <td>{{desgloseVenta.totalPromociones}}</td>  
+        <td class="td_importes">{{desgloseVenta.paramDescuento}}</td> 
+        <td class="td_importes">{{desgloseVenta.totalPromociones}}</td>  
 
-        <td id="tdModallistaRetenidos" *ngIf="desgloseVenta.listaRetenidos.length == 0">
-            <a class="btn waves-effect waves-light green darken-2 disabled" disabled>
-                <i class="fas fa-tags"></i>
+        <td class="ultimo" id="tdModallistaRetenidos">
+          @if (desgloseVenta.listaRetenidos.length == 0) {
+            <a class="btn btn_extend bg-blue-600 disabled" disabled pButton style="width: max-content;">
+              <i class="fa-solid fa-ban"></i>
+              <p-badge severity="secondary" shape="circle" value="0" />
             </a>
-        </td>
-        <td id="tdModallistaRetenidos" *ngIf="desgloseVenta.listaRetenidos.length != 0">
-            <a href="#modallistaRetenidos{{desgloseVenta.token_articulo}}" 
-            class="btn waves-effect waves-light blue darken-2 modal-trigger">
-                <i class="fas fa-tags"></i>
+          } @else {
+            <a class="btn btn_extend bg-blue-600" pButton style="width: max-content;" (click)="desgloseVenta.verRetenciones = true;">
+              <i class="fa-solid fa-eye"></i> 
+              <p-badge severity="secondary" shape="circle" [value]="desgloseVenta.listaRetenidos.length" />
             </a>
-            <div id="modallistaRetenidos{{desgloseVenta.token_articulo}}" class="modallistaRetenidos modal modalDialog">
-                <div class="contenido">
-                    <div class="header">
-                        <h4>IMPUESTOS RETENIDOS VINCULADOS</h4>
-                        <a id="cierraModalListaSerieLoteImport" href="#!"class="modal-close btn btn-floating waves-effect waves-light red darken-2">&#xf011;</a>
-                    </div>
-                    <div class="modal-content">
-                        <div class="form">
-                            <div class="col s12 m6 l4 xl4">
-                                <div class="info">
-                                    <p class="titulo">Importe de retenci&oacute;n:</p>
-                                    <p class="registro">{{desgloseVenta.totalImpretenido}}</p>
-                                </div>
-                            </div>
-                            
-                            <div class="busqueda buscar">
-                                <div class="col s12 m6 l4 xl4">
-                                    <div id="divTipoBusqueda" class="input-field inputBusqueda">
-                                        <select id="selectDescuentoVenta" name="selectDescuentoVenta">
-                                            <option value="" selected>Selecciona una opci&oacute;n</option>
-                                            <option value="folio">Folio</option>
-                                            <option value="alias">Alias</option>
-                                            <option value="concepto">Concepto</option>
-                                            <option value="cuoPorc">Cuota/porcentaje</option>
-                                            <option value="aplicacion">Aplicación</option>
-                                        </select>
-                                        <label id="lblSelectDescuentoVenta" for="selectDescuentoVenta" class="activeSelect">Tipo de busqueda</label>
-                                    </div>
-                                </div>
-                                <div class="col s12 m6 l3 xl3 noneView" id="divSelectCuoPorc">
-                                    <div class="input-field inputBusqueda noneView">
-                                        <select id="selectCuoPorc" name="selectCuoPorc">
-                                            <option value="" selected>Selecciona una opci&oacute;n</option>
-                                            <option value="cuota">Cuota</option>
-                                            <option value="porcentaje">Porcentaje</option>
-                                        </select>
-                                        <label id="lblselectCuoPorc" for="selectCuoPorc" class="activeSelect">Tipo..</label>
-                                    </div>
-                                </div>
-                                <div class="col s12 m6 l3 xl3 noneView" id="divSelectAplicacion">
-                                    <div class="input-field inputBusqueda noneView">
-                                        <select id="selectAplicacion" name="selectAplicacion">
-                                            <option value="" selected>Selecciona una opci&oacute;n</option>
-                                            <option value="eventual">Periodo eventual</option>
-                                            <option value="determinado">Periodo determinado</option>
-                                            <option value="indeterminado">Periodo indeterminado</option>
-                                        </select>
-                                        <label id="lblselectCuoPorc" for="selectAplicacion" class="activeSelect">Tipo..</label>
-                                    </div>
-                                </div>
-                                <div class="col s12 m6 l4 xl4">
-                                    <div id="divBusqueda" class="input-field inputBusqueda">
-                                        <input class="txtBuscaDescuento validate" type="text">
-                                        <label  for="first_name" id="lblBuscaDescuento" class="activeInput">Buscar...</label> 
-                                    </div>
-                                </div>
-                                
-                            </div>
-                            <table class="centered">
-                                <thead>
-                                    <tr>
-                                        <th>tipo</th>
-                                        <th>clasificaci&oacute;n</th>
-                                        <th>alias</th>
-                                        <th>concepto</th>
-                                        <th>retenido / trasladado</th>
-                                        <th>tarifa</th>
-                                        <th>Importe</th>
-                                        <th>total</th>
-                                    </tr>
-                                </thead>
-                                <tbody *ngIf="desgloseVenta.listaRetenidos.length != 0">
-                                    <tr *ngFor="let listaRet of desgloseVenta.listaRetenidos">
-                                        <td class="noneView">{{listaRet.token_cat_impuestos}}</td> 
-                                        <td>{{listaRet.tipoImpuesto}}</td> 
-                                        <td>{{listaRet.clasificacionImp}}</td> 
-                                        <td>{{listaRet.concepto}}</td> 
-                                        <td>{{listaRet.alias}}</td> 
-                                        <td>{{listaRet.reTras}}</td> 
-                                        <td>{{listaRet.cuoPorc}}</td> 
-                                        <td>{{listaRet.ImporteImpuesto}}</td> 
-                                        <td>{{listaRet.totalImpPart}}</td> 
-                                    </tr>
-                                </tbody>
-                                <tbody *ngIf="desgloseVenta.listaRetenidos.length == 0">
-                                    <tr>
-                                        <td colspan="8">¡NO HAY REGISTROS!</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+            <p-dialog header="Impuestos retenidos vinculados" [(visible)]="desgloseVenta.verRetenciones" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
+              <div class="col-12 field_header">
+                <h6 class="title">Importe de retenci&oacute;n:</h6>
+                <h6 class="content">{{desgloseVenta.totalImpRetenido}}</h6>
+              </div>
 
-                        </div>
-                    </div>
-                </div>
-            </div>
+              <p-table #ventDesgReten [value]="desgloseVenta.listaRetenidos" [paginator]="true" [rows]="10"
+                [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+                [globalFilterFields]="['vinculacion','token_catalogo_impuesto','folio_impuesto','abreviacion_impuesto','concepto_impuesto','txtimporte','base_aplicable']">
+                <ng-template #caption>
+                  <div class="flex">
+                    <p-iconfield iconPosition="left" class="ml-auto">
+                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                      <input pInputText type="text" (input)="ventDesgReten.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                    </p-iconfield>
+                  </div>
+                </ng-template>
+                <ng-template #header>
+                  <tr>
+                    <th pSortableColumn="tipoImpuesto">tipo&nbsp;<p-sortIcon field="tipoImpuesto" /></th>
+                    <th pSortableColumn="clasificacionImp">clasificaci&oacute;n&nbsp;<p-sortIcon field="clasificacionImp" /></th>
+                    <th pSortableColumn="concepto">alias&nbsp;<p-sortIcon field="concepto" /></th>
+                    <th pSortableColumn="alias">concepto&nbsp;<p-sortIcon field="alias" /></th>
+                    <th pSortableColumn="reTras">retenido / trasladado&nbsp;<p-sortIcon field="reTras" /></th>
+                    <th pSortableColumn="cuoPorc">tarifa&nbsp;<p-sortIcon field="cuoPorc" /></th>
+                    <th pSortableColumn="ImporteImpuesto">Importe&nbsp;<p-sortIcon field="ImporteImpuesto" /></th>
+                    <th pSortableColumn="totalImpPart">total&nbsp;<p-sortIcon field="totalImpPart" /></th>
+                  </tr>
+                </ng-template>
+                <ng-template #body let-listaRet>
+                  <tr>
+                    <td class="noneView">{{listaRet.token_cat_impuestos}}</td> 
+                    <td>{{listaRet.tipoImpuesto}}</td> 
+                    <td>{{listaRet.clasificacionImp}}</td> 
+                    <td>{{listaRet.concepto}}</td> 
+                    <td>{{listaRet.alias}}</td> 
+                    <td>{{listaRet.reTras}}</td> 
+                    <td>{{listaRet.cuoPorc}}</td> 
+                    <td>{{listaRet.ImporteImpuesto}}</td> 
+                    <td>{{listaRet.totalImpPart}}</td> 
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="8" class="text-center py-4">
+                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                        {{'no_rows' | translate}}
+                      </p>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </p-dialog>
+          }
         </td>
 
-        <td id="tdModallistaTrasladados" *ngIf="desgloseVenta.listaTrasladado.length == 0">
-            <a class="btn waves-effect waves-light green darken-2 disabled" disabled>
-                <i class="fas fa-tags"></i>
+        <td class="ultimo" id="tdModallistaTrasladados">
+          @if (desgloseVenta.listaTrasladado.length == 0) {
+            <a class="btn btn_extend bg-blue-600 disabled" disabled pButton style="width: max-content;">
+              <i class="fa-solid fa-ban"></i>
+              <p-badge severity="secondary" shape="circle" value="0" />
             </a>
-        </td>
-        <td id="tdModallistaTrasladados" *ngIf="desgloseVenta.listaTrasladado.length != 0">
-            <a href="#modallistaTrasladados{{desgloseVenta.token_articulo}}" 
-            class="btn waves-effect waves-light blue darken-2 modal-trigger">
-                <i class="fas fa-tags"></i>
+          } @else {
+            <a class="btn btn_extend bg-blue-600" pButton style="width: max-content;" (click)="desgloseVenta.verTraslados = true;">
+              <i class="fa-solid fa-eye"></i> 
+              <p-badge severity="secondary" shape="circle" [value]="desgloseVenta.listaTrasladado.length" />
             </a>
-            <div id="modallistaTrasladados{{desgloseVenta.token_articulo}}" class="modallistaTrasladados modal modalDialog">
-                <div class="contenido">
-                    <div class="header">
-                        <h4>IMPUESTOS TRASLADADOS VINCULADOS</h4>
-                        <a id="cierraModalListaSerieLoteImport" href="#!"class="modal-close btn btn-floating waves-effect waves-light red darken-2">&#xf011;</a>
-                    </div>
-                    <div class="modal-content">
-                        <div class="form">
-                            <div class="col s12 m6 l4 xl4">
-                                <div class="info">
-                                    <p class="titulo">Importe de trasladado:</p>
-                                    <p class="registro">{{desgloseVenta.totalImptrasladado}}</p>
-                                </div>
-                            </div>
-                            
-                            <div class="busqueda buscar">
-                                <div class="col s12 m6 l4 xl4">
-                                    <div id="divTipoBusqueda" class="input-field inputBusqueda">
-                                        <select id="selectDescuentoVenta" name="selectDescuentoVenta">
-                                            <option value="" selected>Selecciona una opci&oacute;n</option>
-                                            <option value="folio">Folio</option>
-                                            <option value="alias">Alias</option>
-                                            <option value="concepto">Concepto</option>
-                                            <option value="cuoPorc">Cuota/porcentaje</option>
-                                            <option value="aplicacion">Aplicación</option>
-                                        </select>
-                                        <label id="lblSelectDescuentoVenta" for="selectDescuentoVenta" class="activeSelect">Tipo de busqueda</label>
-                                    </div>
-                                </div>
-                                <div class="col s12 m6 l3 xl3 noneView" id="divSelectCuoPorc">
-                                    <div class="input-field inputBusqueda noneView">
-                                        <select id="selectCuoPorc" name="selectCuoPorc">
-                                            <option value="" selected>Selecciona una opci&oacute;n</option>
-                                            <option value="cuota">Cuota</option>
-                                            <option value="porcentaje">Porcentaje</option>
-                                        </select>
-                                        <label id="lblselectCuoPorc" for="selectCuoPorc" class="activeSelect">Tipo..</label>
-                                    </div>
-                                </div>
-                                <div class="col s12 m6 l3 xl3 noneView" id="divSelectAplicacion">
-                                    <div class="input-field inputBusqueda noneView">
-                                        <select id="selectAplicacion" name="selectAplicacion">
-                                            <option value="" selected>Selecciona una opci&oacute;n</option>
-                                            <option value="eventual">Periodo eventual</option>
-                                            <option value="determinado">Periodo determinado</option>
-                                            <option value="indeterminado">Periodo indeterminado</option>
-                                        </select>
-                                        <label id="lblselectCuoPorc" for="selectAplicacion" class="activeSelect">Tipo..</label>
-                                    </div>
-                                </div>
-                                <div class="col s12 m6 l4 xl4">
-                                    <div id="divBusqueda" class="input-field inputBusqueda">
-                                        <input class="txtBuscaDescuento validate" type="text">
-                                        <label  for="first_name" id="lblBuscaDescuento" class="activeInput">Buscar...</label> 
-                                    </div>
-                                </div>
-                                
-                            </div>
-                            <table class="centered">
-                                <thead>
-                                    <tr>
-                                        <th>tipo</th>
-                                        <th>clasificaci&oacute;n</th>
-                                        <th>alias</th>
-                                        <th>concepto</th>
-                                        <th>retenido / trasladado</th>
-                                        <th>tarifa</th>
-                                        <th>Importe</th>
-                                        <th>total</th>
-                                    </tr>
-                                </thead>
-                                <tbody *ngIf="desgloseVenta.listaTrasladado.length != 0">
-                                    <tr *ngFor="let listaTras of desgloseVenta.listaTrasladado">
-                                        <td class="noneView">{{listaTras.token_cat_impuestos}}</td> 
-                                        <td>{{listaTras.tipoImpuesto}}</td> 
-                                        <td>{{listaTras.clasificacionImp}}</td> 
-                                        <td>{{listaTras.concepto}}</td> 
-                                        <td>{{listaTras.alias}}</td> 
-                                        <td>{{listaTras.reTras}}</td> 
-                                        <td>{{listaTras.cuoPorc}}</td> 
-                                        <td>{{listaTras.ImporteImpuesto}}</td> 
-                                        <td>{{listaTras.totalImpPart}}</td> 
-                                    </tr>
-                                </tbody>
-                                <tbody *ngIf="desgloseVenta.listaTrasladado.length == 0">
-                                    <tr>
-                                        <td colspan="8">¡NO HAY REGISTROS!</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+            <p-dialog header="Impuestos trasladados vinculados" [(visible)]="desgloseVenta.verTraslados" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
+              <div class="col-12 field_header">
+                <h6 class="title">Importe de trasladado:</h6>
+                <h6 class="content">{{desgloseVenta.totalImpTrasladado}}</h6>
+              </div>
 
-                        </div>
-                    </div>
-                </div>
-            </div>
+              <p-table #ventDesgTras [value]="desgloseVenta.listaTrasladado" [paginator]="true" [rows]="10"
+                [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+                [globalFilterFields]="['vinculacion','token_catalogo_impuesto','folio_impuesto','abreviacion_impuesto','concepto_impuesto','txtimporte','base_aplicable']">
+                <ng-template #caption>
+                  <div class="flex">
+                    <p-iconfield iconPosition="left" class="ml-auto">
+                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                      <input pInputText type="text" (input)="ventDesgTras.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                    </p-iconfield>
+                  </div>
+                </ng-template>
+                <ng-template #header>
+                  <tr>
+                    <th pSortableColumn="tipoImpuesto">tipo&nbsp;<p-sortIcon field="tipoImpuesto" /></th>
+                    <th pSortableColumn="clasificacionImp">clasificaci&oacute;n&nbsp;<p-sortIcon field="clasificacionImp" /></th>
+                    <th pSortableColumn="concepto">alias&nbsp;<p-sortIcon field="concepto" /></th>
+                    <th pSortableColumn="alias">concepto&nbsp;<p-sortIcon field="alias" /></th>
+                    <th pSortableColumn="reTras">retenido / trasladado&nbsp;<p-sortIcon field="reTras" /></th>
+                    <th pSortableColumn="cuoPorc">tarifa&nbsp;<p-sortIcon field="cuoPorc" /></th>
+                    <th pSortableColumn="ImporteImpuesto">Importe&nbsp;<p-sortIcon field="ImporteImpuesto" /></th>
+                    <th pSortableColumn="totalImpPart">total&nbsp;<p-sortIcon field="totalImpPart" /></th>
+                  </tr>
+                </ng-template>
+                <ng-template #body let-listaTras>
+                  <tr>
+                    <td>{{listaTras.tipoImpuesto}}</td> 
+                    <td>{{listaTras.clasificacionImp}}</td> 
+                    <td>{{listaTras.concepto}}</td> 
+                    <td>{{listaTras.alias}}</td> 
+                    <td>{{listaTras.reTras}}</td> 
+                    <td>{{listaTras.cuoPorc}}</td> 
+                    <td>{{listaTras.ImporteImpuesto}}</td> 
+                    <td>{{listaTras.totalImpPart}}</td> 
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="8" class="text-center py-4">
+                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                        {{'no_rows' | translate}}
+                      </p>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </p-dialog>
+          }
         </td>
 
-        <td>${{desgloseVenta.paramImportePartidaImpuesto}}</td> 
-        <td>
-            <a class="btnDeletDetalleProdServ btn bntGuardar waves-effect btn-floating waves-light red darken-2"
-            (click)="eliminaArticulo($event.target)">&#xf1f8;</a>
+        <td class="td_importes">${{desgloseVenta.paramImportePartidaImpuesto}}</td> 
+        <td class="ultimo"> 
+          <a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaArticulo(rowIndex)">
+            <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+          </a>
         </td>
       </tr>
     </ng-template>
     <ng-template pTemplate="emptymessage">
       <tr>
-        <td colspan="12" class="text-center">No hay productos disponibles</td>
+        <td colspan="13" class="text-center">No hay productos disponibles</td>
       </tr>
     </ng-template>
   </p-table>
 </p-card>
 
+<div class="col-12" style="display: flex;justify-content: end; padding: 0;">
+  <p-fieldset legend="Totales" class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 max-w-xs">
+    <div class="desglose_totales flex justify-between">
+      <span class="text-color">Subtotal</span>
+      <span class="text-muted-color">{{txtsubtotalVenta}}</span>
+    </div>
+    <div class="desglose_totales flex justify-between">
+      <span class="text-color">- Descuento total</span>
+      <span class="text-muted-color">{{txttotalDescuentoVenta}}</span>
+    </div>
+    <div class="desglose_totales flex justify-between">
+      <span class="text-color">+ Iva</span>
+      <span class="text-muted-color">{{txtiva}}</span>
+    </div>
+    <div class="desglose_totales flex justify-between">
+      <span class="text-color">- ISR retenido</span>
+      <span class="text-muted-color">{{txtisRetenido}}</span>
+    </div>
+    <div class="desglose_totales flex justify-between">
+      <span class="text-color">- Iva retenido</span>
+      <span class="text-muted-color">{{txtivaRetenido}}</span>
+    </div>
+
+    <div class="desglose_totales flex justify-between">
+      <span class="text-color">- IEPS</span>
+      <span class="text-muted-color">{{txtieps}}</span>
+    </div>
+    <div class="desglose_totales flex justify-between">
+      <span class="text-color">- Otros impuestos federales</span>
+      <span class="text-muted-color">{{txtotrosImpuFed}}</span>
+    </div>
+    <div class="desglose_totales flex justify-between">
+      <span class="text-color">- Otros impuestos locales</span>
+      <span class="text-muted-color">{{txtotrosImpuLocal}}</span>
+    </div>
+    <p-divider />
+    <div class="desglose_totales flex justify-between">
+      <span class="text-color font-medium">Total</span>
+      <span class="text-color font-medium">{{txttotal}}</span>
+    </div>
+  </p-fieldset>
+</div>
+
+<div #divFormPagoGnral id="divFormPagoGnral" class="col-12 row formaPago"><!-- noneView-->
+  <!--COMENTARIO function formaPagoVenta(Catalogo $data)-->
+  <div class="col-12 field_header">
+    <h6 class="title">Forma de pago</h6>
+  </div>
+
+    <div class="divResponsCaja col s12 row">
+        <div class="col s12 m9 l6 xl6">
+            <div class="info" *ngFor="let respFor of datosCaja">
+                <p class="titulo tituReg">Responsable en turno</p>
+                <div class="registro reg chip">
+                    <p id="tokenPersonal" class="noneView">{{respFor.pers_token}}</p>
+                    <img class="circle responsive-img" src="/assets/images/interno/perfiles/perfil/{{respFor.img_resp}}">{{respFor.nombre}}
+                </div>
+            </div>
+        </div>
+        <div class="col s12 m3 l6 xl6">
+            <div class="info" *ngFor="let cajaFor of datosCaja">
+                <p class="titulo">Caja</p>
+                <p id="tokenCaja" class="noneView">{{cajaFor.token_caja}}</p>
+                <p class="registro">{{cajaFor.caja}}</p>
+            </div>
+        </div>
+    </div>
+
+    <ul class="tabs col s12 row">
+        <li class="tab col s4"><a class="active" href="#formaPagVentaContado">Contado</a></li>
+        <li class="tab col s4"><a href="#formaPagVentaCredito">Credito</a></li>
+        <li class="tab col s4"><a href="#formaPagVentaMixto">Mixto</a></li>
+    </ul>
+    <div id="formaPagVentaContado" class="formaPagVentaContado col s12">
+            
+        <div class="card-fpago col s12 m6 l6">
+            <div id="divPago" class="card">
+                <div class="card-header">
+                    <h6>Pago en caja</h6>
+                </div>
+                <div class="card-content white-text"> 
+                    <div class="divBtnPago">
+                        <a id="btnEfectivo" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" data-tooltip="Efectivo">
+                            <i class="fas fa-donate"></i>
+                        </a>
+                        <a id="btnCheque" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" data-tooltip="Cheque"
+                            (click)="abreFormaPagoChequeFrom($event.target);">
+                            <i class="fas fa-money-check-alt"></i>
+                        </a>
+                        <a id="btnValDespensa" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" data-tooltip="Vales de despensa"
+                            (click)="abreFormaPagoValeDespFrom($event.target);">
+                            <i class="fas fa-money-bill-alt"></i>
+                        </a>
+                    </div>
+                    <div class="divCuerpo">
+                        <div id="divPagoEfectivo" #divPagoEfectivo>
+                            <div class="divEfectivo divCard">
+                                <div class="header">
+                                    <h6>Pago en efectivo</h6>
+                                    <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" style="right: 10%; font-size: 14px;">
+                                        <i class="fas fa-trash-alt"></i></a>
+                                    <a class="btnAbrePago btn btnPago waves-effect waves-light green darken-2 noneView"
+                                        (click)="btnAbrePago($event.target);" style="right: 3%;">
+                                        <i class="fas fa-chevron-circle-down"></i></a>
+                                    <a class="btnCierraPago btn btnPago waves-effect waves-light green darken-2"
+                                        (click)="btnCierraPago($event.target);" style="right: 3%;">
+                                        <i class="fas fa-chevron-circle-up"></i></a>
+                                </div>
+                                <div class="content">
+                                    <div class="input-field">
+                                        <input id="txtMontoEfectivo" (keyup)="llenaPagoEfect($event.target);"
+                                            class="miontoformPago txtMontoEfectivo" placeholder="$0.00" type="number">
+                                        <label class="activeInput">Monto a pagar:</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="divPagoChque" class="noneView" #divPagoChque>
+                            <div class="divChqueNominativo divCard" *ngFor="let listpayCheque of listFpagoCheque">
+                                <div class="header">
+                                    <h6>Pago con cheque No. {{listpayCheque}}</h6>
+                                    <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" (click)="btnDeletePagoCheque($event.target);"
+                                        style="right: 17%; font-size: 14px;">
+                                        <i class="fas fa-trash-alt"></i></a>
+                                    <a class="btnAddPagoCheque btn btnPago waves-effect waves-light green darken-2" 
+                                        style="right: 10%;" (click)="btnAddPagoCheque($event.target);" disabled><i class="fas fa-plus"></i></a>
+                                    <a class="btnAbrePago btn btnPago waves-effect waves-light green darken-2 noneView" 
+                                        (click)="btnAbrePago($event.target);" style="right: 3%;"><i class="fas fa-chevron-circle-down"></i></a>
+                                    <a class="btnCierraPago btn btnPago waves-effect waves-light green darken-2"
+                                        (click)="btnCierraPago($event.target);" style="right: 3%;"><i class="fas fa-chevron-circle-up"></i></a>
+                                </div>
+                                <div class="content">
+                                    <div class="input-field">
+                                        <input class="txtDateCheque datepicker" name="txtDateCheque" type="date" (change)="validaDateCheque($event.target);">
+                                        <label class="activeInput">Fecha:</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <input class="txtNumRefCheque" type="text" (keyup)="validaNumRefCheque($event.target);" disabled>
+                                        <label class="activeInput">No. cheque</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <datalist id="dataListBanco">
+                                            <option *ngFor="let bankList of listaBancosVent" value="{{bankList.nombre_comercial}}"></option>
+                                        </datalist>
+                                        <input class="txtBancoCheque validate" list="dataListBanco" name="txtBanco" type="text" disabled
+                                        (keyup)="validaBancoCheque($event.target);">
+                                        <label for="txtBanco" class="activeInput active" id="lblBancoCheque">Banco:</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <input class="txtTitularCheque" type="text" (keyup)="validaTitularCheque($event.target);" disabled>
+                                        <label class="activeInput">Titular:</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <input class="miontoformPago txtMontoCheque" placeholder="$0.00" 
+                                            (keyup)="llenaPagoCheques($event.target);" type="number" disabled>
+                                        <label class="activeInput">Monto a pagar:</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="divPagoValeDespensa" class="noneView" #divPagoValeDespensa>
+                            <div class="diValeDespensa divCard" *ngFor="let listpayValeDesp of listFpagoValeDesp">
+                                <div class="header">
+                                    <h6>Pago con vale de despensa No. {{listpayValeDesp}}</h6>
+                                    <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" (click)="btnDeletePagoValeDesp($event.target);"
+                                        style="right: 17%; font-size: 14px;">
+                                        <i class="fas fa-trash-alt"></i></a>
+                                    <a class="btnAddPagoValDesp btn btnPago waves-effect waves-light green darken-2" 
+                                        style="right: 10%;" (click)="btnAddPagoValeDesp($event.target);"><i class="fas fa-plus"></i></a>
+                                    <a class="btnAbrePago btn btnPago waves-effect waves-light green darken-2 noneView" 
+                                        (click)="btnAbrePago($event.target);" style="right: 3%;"><i class="fas fa-chevron-circle-down"></i></a>
+                                    <a class="btnCierraPago btn btnPago waves-effect waves-light green darken-2" 
+                                        (click)="btnCierraPago($event.target);" style="right: 3%;"><i class="fas fa-chevron-circle-up"></i></a>
+                                </div>
+                                <div class="content">
+                                    <div class="input-field">
+                                        <input class="txtNumRefValDesp" type="text">
+                                        <label class="activeInput">Número de referencia o Código de barras:</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <input class="miontoformPago txtMontoValDesp" placeholder="$0.00" 
+                                            (keyup)="sumaFormasPago();" (keyup)="llenaPagoValeDesp($event.target);" type="text">
+                                        <label class="activeInput">Monto:</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-fpago col s12 m6 l6">
+            <div id="divPago" class="card">
+                <div class="card-header">
+                    <h6>Bancos</h6>
+                </div>
+                <div class="card-content white-text"> 
+                    <div class="divBtnPago">
+                        <a id="btnCreditoDebito" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" data-tooltip="Tarjeta de crédito / débito">
+                        <i class="fas fa-money-check"></i></a>
+                        <a id="btnSpei" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" data-tooltip="Tranferencia electrónica">
+                        <i class="fas fa-receipt"></i></a>
+                        <a id="btnMonElect" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" data-tooltip="Monedero electrónico">
+                        <i class="fas fa-comment-dollar"></i></a>
+                    </div>
+                    <div class="divCuerpo">
+                        <div id="divTarjetaCredDeb" class="noneView">
+                            <div class="divCreditDebit divCard">
+                                <div class="header">
+                                    <h6>Pago con tarjeta de crédito / débito</h6>
+                                    <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" style="right: 17%; font-size: 14px;">
+                                        <i class="fas fa-trash-alt"></i></a>
+                                    <a class="btnAddCardCredDeb btn btnPago waves-effect waves-light green darken-2" style="right: 10%;"><i class="fas fa-plus"></i></a>
+                                    <a class="btnAbrePago btn btnPago waves-effect waves-light green darken-2 noneView" style="right: 3%;"><i class="fas fa-chevron-circle-down"></i></a>
+                                    <a class="btnCierraPago btn btnPago waves-effect waves-light green darken-2" style="right: 3%;"><i class="fas fa-chevron-circle-up"></i></a>
+                                </div>
+                                <div class="content">
+                                    <div class="input-field">
+                                        <input class="txtCuentaCredDeb" type="text">
+                                        <label class="activeInput">No. cuenta:</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <input class="txtClabeIntCredDeb" type="text" maxlength="18">
+                                        <label class="activeInput">Clabe interbancaria:</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <input class="txtTitularCredDeb" type="text">
+                                        <label class="activeInput">Titular:</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <datalist id="dataListBanco">';
+                                            <!--COMENTARIO lista de bancos-->   
+                                        </datalist>
+                                        <input class="txtBanco validate valid" list="dataListBanco" name="txtBanco" type="text" value="SELECCIONA UNA OPCIóN">
+                                        <label for="txtBanco" class="activeInput active" id="lblBanco">Banco:</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <input class="txtMontoCredDeb miontoformPago" value="$0.00" type="text">
+                                        <label class="activeInput">Monto a pagar:</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="divTransferElect" class="noneView">
+                            <div class="divTransfer divCard">
+                                <div class="header">
+                                    <h6>Pago con transferencia electrónica</h6>
+                                    <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" style="right: 17%; font-size: 14px;">
+                                        <i class="fas fa-trash-alt"></i></a>
+                                    <a class="btnAddTransferElect btn btnPago waves-effect waves-light green darken-2" style="right: 10%;"><i class="fas fa-plus"></i></a>
+                                    <a class="btnAbrePago btn btnPago waves-effect waves-light green darken-2 noneView" style="right: 3%;"><i class="fas fa-chevron-circle-down"></i></a>
+                                    <a class="btnCierraPago btn btnPago waves-effect waves-light green darken-2" style="right: 3%;"><i class="fas fa-chevron-circle-up"></i></a>
+                                </div>
+                                <div class="content">
+                                    <div class="input-field">
+                                        <input class="txtCuentaTransOper" type="text">
+                                        <label class="activeInput">No. cuenta operador:</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <datalist id="dataListBanco">';
+                                            <!--COMENTARIO lista de bancos-->  
+                                        </datalist>
+                                        <input class="txtBancoOperador" class="validate valid" list="dataListBanco" name="txtBancoOperador" type="text" 
+                                            value="SELECCIONA UNA OPCIóN">
+                                        <label for="txtBancoOperador" class="activeInput active" id="lblBanco">Banco operador:</label>
+                                    </div>
+                                    <div class="input-field">';
+                                        <!--if ($selectFormPagoClient->rowCount() >= 1) {
+                                            foreach ($selectFormPagoClient->fetchAll(PDO::FETCH_OBJ) AS $resPagoCliente) {
+                                                echo '<input class="txtClabeIntTransfer" value="'.$resPagoCliente->clabe_interbancaria.'" type="text" maxlength="18">';
+                                            }
+                                        } else {
+                                            echo '<input class="txtClabeIntTransfer" type="text" maxlength="18">';
+                                        }-->
+                                        <label class="activeInput">Clabe interbancaria:</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <input class="txtCuentaTransRecp" type="text">
+                                        <label class="activeInput">No. cuenta receptor:</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <datalist id="dataListBanco">';
+                                         <!--COMENTARIO lista de bancos-->  
+                                        </datalist>
+                                        <input class="txtBancoRecept" class="validate valid" list="dataListBanco" name="txtBancoRecept" type="text" 
+                                            value="SELECCIONA UNA OPCIóN">
+                                        <label for="txtBancoRecept" class="activeInput active" id="lblBanco">Banco receptor:</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <input class="txtClaveSeg" type="text">
+                                        <label class="activeInput">Clave de seguimiento:</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <input class="txtMontoTranfer miontoformPago" value="$0.00" type="text">
+                                        <label class="activeInput">Monto a pagar:</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="divMonElectronico" class="noneView">
+                            <div class="divMonElect divCard">
+                                <div class="header">
+                                    <h6>Pago con monedero electrónico</h6>
+                                    <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" style="right: 17%; font-size: 14px;">
+                                        <i class="fas fa-trash-alt"></i></a>
+                                    <a class="btnAddCardMonElect btn btnPago waves-effect waves-light green darken-2" style="right: 10%;"><i class="fas fa-plus"></i></a>
+                                    <a class="btnAbrePago btn btnPago waves-effect waves-light green darken-2 noneView" style="right: 3%;"><i class="fas fa-chevron-circle-down"></i></a>
+                                    <a class="btnCierraPago btn btnPago waves-effect waves-light green darken-2" style="right: 3%;"><i class="fas fa-chevron-circle-up"></i></a>
+                                </div>
+                                <div class="content">
+                                    <div class="input-field">
+                                        <input class="txtCuentaMonElect" type="text">
+                                        <label class="activeInput">No. cuenta:</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <input class="txtTitularMonElect" type="text">
+                                        <label class="activeInput">Titular:</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <datalist id="dataListMonedero">';
+                                         <!--COMENTARIO lista de monedero electronico-->  
+                                        </datalist>
+                                        <input id="txtMonederoElect" class="validate valid" list="dataListMonedero" name="txtMonederoElect" type="text" 
+                                            value="SELECCIONA UNA OPCIóN">
+                                        <label id="lblMonElect" for="txtMonederoElect" class="activeInput active">Monedero electrónico:</label>
+                                    </div>
+                                    <div class="input-field">
+                                        <input class="txtMontoMonElect miontoformPago" value="$0.00" type="text">
+                                        <label class="activeInput">Monto a pagar:</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>            
+        </div>
+    </div>
+
+    <div id="formaPagVentaCredito" class="col s12">
+        <div class="datosCredito">
+            <div class="input-field">
+                <input id="txtLimiteCredit" name="txtLimiteCredit" class="validate" type="text" value="">
+                <label for="txtLimiteCredit" class="activeInput" id="lblLimiteCredit">L&iacute;mite de credito</label>
+            </div>
+            <div class="input-field">
+                <input id="txtDiasPago" name="txtDiasPago" class="validate" type="text" value="">
+                <label for="txtDiasPago" class="activeInput" id="lblDiasPago">D&iacute;as de pago</label>
+            </div>
+        </div>
+
+        <div class="cuentaBancariaCredito">
+            <table id="tabListBancosCredito" class="centered">
+                <thead>
+                     <tr id="trListBancos">
+                        <th>Clave</th>
+                        <th>Nombre comercial</th>
+                        <th class="ultimo"></th>
+                     </tr>
+                </thead>
+                <tbody>
+                    <tr id="trVacioListBancos"><td colspan="3">¡NO HAY REGISTROS!</td></tr>
+                    <tr id="trListBancos">
+                        <td></td>
+                        <td></td>
+                        <td class="ultimo">
+                            <p class="radio">
+                                <label>
+                                    <input id="txtSelectBanco" name="txtSelectBanco" class="select width-gap" type="radio">
+                                </label>
+                            </p>
+                        </td>
+                    </tr>
+                </tbody>
+                <tbody id="tbodyListabancos"></tbody>
+            </table>
+            <div class="input-field">
+                <input id="txtNumeroContrato" name="txtNumeroContrato" class="validate" type="text" required>
+                <label  for="txtNumeroContrato" class="activeInput" id="lblNumeroContrato">No. de contrato</label>
+            </div>
+            <div class="input-field">
+                <input id="txtNumeroCuenta" name="txtNumeroCuenta" class="validate" type="text" required>
+                <label  for="txtNumeroCuenta" class="activeInput" id="lblNumeroCuenta">No. de cuenta</label>
+            </div>
+            <div class="input-field">
+                <input id="txtNumeroReferencia" name="txtNumeroReferencia" class="validate" type="text">
+                <label  for="txtNumeroReferencia" class="activeInput" id="lblNumeroReferencia">No. de referencia</label>
+            </div>
+            <div class="input-field">
+                <input id="txtClabeInterbanc" name="txtClabeInterbanc" class="validate" type="password" maxlength="21" required>
+                <label  for="txtClabeInterbanc" class="activeInput" id="lblClabeInterbanc">Clabe interbancaria</label>
+            </div>
+        </div>
+    </div>
+
+    <div id="formaPagVentaMixto"></div>
+
+    <div id="divTotalPagoVenta" class="divTotalVenta col s12 row">
+        <div class="col s12 m4 l4 xl4">
+            <div class="info">
+                <p class="titulo pheader">Recibido</p>
+                <p id="pRecibido" class="registro">{{dinRecibido}}</p>
+            </div>
+        </div>
+
+        <div class="col s12 m4 l4 xl4">
+            <div class="info">
+                <p class="pheader titulo headerResta">Resta</p>
+                <p id="pResta" class="registro">{{dinResta}}</p>
+            </div>
+        </div>
+
+        <div class="col s12 m4 l4 xl4">
+            <div class="info">
+                <p class="pheader titulo headerCambio">Cambio</p>
+                <p id="pCambio" class="registro">{{dinCambio}}</p>
+            </div>
+        </div>
+    </div> 
+</div>
+
+<div #divLugarEntrega id="divLugarEntrega" class="col-12 row lugarEntrega noneView">      
+    <div class="divLugarEntrega col s12 m12 l12 row">
+        <div class="card-lugar lugarEntrega">
+            <div id="divLugar" class="card">
+                <div class="card-header">
+                    <h6>Lugar de entregas</h6>
+                </div>
+                <div class="card-content white-text"> 
+                    <div class="tabDireccion">
+                        <table class="centered">
+                            <thead>
+                                <tr>
+                                    <th>Dirección</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="trTienda" *ngFor="let dirCajaFor of datosCaja">
+                                    <td>{{dirCajaFor.dir_completa}}</td>
+                                    <td class="ultimo">
+                                        <p class="radio" style="text-align: center; margin: 0;">
+                                            <label>
+                                                <input class="txtSelectTienda select-width-gap"
+                                                    value="{{dirCajaFor.token_almacen}}" name="txtSelectTienda" type="radio" checked>
+                                            </label>
+                                        </p>
+                                    </td>
+                                </tr>
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="divBtnLugar">
+                        <a id="btnFormDireccion" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" 
+                            data-tooltip="Formulario de dirección"><i class="fas fa-address-card"></i></a>
+                        <a id="btnDireccionComplet" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" 
+                            data-tooltip="Dirección completa"><i class="fas fa-book-reader"></i></a>
+                    </div>
+                    <div class="divCuerpo">
+                        <div id="divFormDireccion" class="noneView">
+                            <div class="divEfectivo divCard">
+                                <div class="header">
+                                    <h6></h6>
+                                    <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" style="right: 2%; font-size: 14px;">
+                                        <i class="fas fa-trash-alt"></i></a>
+                                </div>
+                                <div class="content">
+                                    <div class="col s12 m6 l4">
+                                        <div class="input-field">
+                                            <input id="txtCalleDomicilio" value="" type="text">
+                                            <label class="activeInput">Calle:</label>
+                                        </div>
+                                    </div>
+                                    <div class="col s12 m6 l4">
+                                        <div class="input-field">
+                                            <input id="txtNumExtDomicilio" value="" type="text">
+                                            <label class="activeInput">No. exteriór:</label>
+                                        </div>
+                                    </div>
+                                    <div class="col s12 m6 l4">
+                                        <div class="input-field">
+                                            <input id="txtNumIntDomicilio" value="" type="text">
+                                            <label class="activeInput">No. interiór:</label>
+                                        </div>
+                                    </div>
+                                    <div class="col s12 m6 l4">
+                                        <div class="input-field">
+                                            <datalist id="dataListCodPost">
+                                            <!--COMENTARIO  ';
+                                                foreach ($this->funcionesModelo->listCodPostal() as $valCodPostal) {
+                                                    echo '<option value="'. $valCodPostal->__GET('cod_postal').'">';
+                                                }
+                                            echo '-->  
+                                            </datalist>
+                                            <input id="txtListCodPost" class="validate valid" list="dataListCodPost" type="text" value="">
+                                            <label id="lblCodPost" class="activeInput">Código postal</label>
+                                        </div>
+                                    </div>
+                                    <div class="col s12 m6 l4">
+                                        <div class="input-field">
+                                            <select id="selectColonia" name="selectColonia" disabled></select>
+                                            <label id="lblColonia" class="activeSelect disabled" for="selectColonia">Colonia</label>
+                                        </div>
+                                    </div>
+                                    <div class="col s12 m6 l4">
+                                        <div class="input-field">
+                                            <input id="txtDlegMun" class="validate" name="txtdelegFiscal" type="text" disabled>
+                                            <label class="activeInput disabled">Delegación / municipio</label>
+                                        </div>
+                                    </div>
+                                    <div class="col s12 m6 l4">
+                                        <div class="input-field">
+                                            <input id="txtEstado" class="validate" name="txtdelegFiscal" type="text" disabled>
+                                            <label class="activeInput disabled">Estado</label>
+                                        </div>
+                                    </div>
+                                    <div class="col s12 m6 l4">
+                                        <div class="input-field">
+                                            <input id="txtLocalidadDomicilio" value="" type="text">
+                                            <label class="activeInput">Localidad:</label>
+                                        </div>
+                                    </div>
+                                    <div class="col s12 m6 l4">
+                                        <div class="input-field">
+                                            <input id="txtEntrCalleDomicilio" value="" type="text">
+                                            <label class="activeInput">Entre calle:</label>
+                                        </div>
+                                    </div>
+                                    <div class="col s12 m6 l4">
+                                        <div class="input-field">
+                                            <input id="txtYCalleDomicilio" value="" type="text">
+                                            <label class="activeInput">Y calle:</label>
+                                        </div>
+                                    </div>
+                                    <div class="col s12 m6 l4">
+                                        <div class="input-field">
+                                            <input id="txtRefDomicilio" value="" type="text">
+                                            <label class="activeInput">Referencia:</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="divDireccionCompet" class="noneView">
+                            <div class="divEfectivo divCard">
+                                <div class="header">
+                                    <h6></h6>
+                                    <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" style="right: 2%; font-size: 14px;">
+                                        <i class="fas fa-trash-alt"></i></a>
+                                </div>
+                                <div class="content">
+                                    <div class="input-field">
+                                        <textarea id="txtDireccionComplet" value="" type="text"></textarea>
+                                        <label class="activeInput">Dirección completa:</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-12" style="display: flex;justify-content: end;">
+  <a class="btn btn_extend text-bg-success rounded-3" #btnVentaPreReg id="btnVentaPreReg" (click)="verPreViewVenta = true">
+    <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+  </a>
+</div>
+<p-dialog header="Reporte de venta" [(visible)]="verPreViewVenta" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">  
+  <div id="ticketVenta" class="form col-12 row">
+    <div class="col-12 field_header">
+      <h6 class="title">Datos generales del cliente</h6>
+    </div>
+    <div class="col-12 field_header">
+        <h6 class="title">Folio</h6>
+        <h6 class="content">{{clienteVentaFolio}}</h6>
+    </div>
+    <div class="col-12 field_header">
+        <h6 class="title">Nombre completo</h6>
+        <h6 class="content">{{clienteVentaNombre}}</h6>
+    </div>
+    <div class="col-12 field_header">
+        <h6 class="title">RFC</h6> 
+        <h6 class="content">{{clienteVentaRfc}}</h6>
+    </div>
+    <div class="col-12 field_header">
+        <h6 class="title">Lista de precios</h6>
+        <h6 class="content">{{clienteVentaListaPrecios}}</h6>
+    </div>
+    <div class="col-12 field_header">
+        <h6 class="title">Moneda</h6> 
+        <h6 class="content">{{clienteVentaMonedaCode}}</h6>
+    </div>
+    <div class="col-12 field_header">
+        <h6 class="title">Tipo de cambio</h6>
+        <h6 class="content">{{clienteVentaTipoCambio}}</h6>
+        <!--<input id="tipoCambioVentas" class="validate" name="tipoCambioVentas" type="text" value="$1.00">-->
+    </div>
+    <p-divider />
+
+    <div class="col-12 divTabProdServ divOperProdServ" #divOperProdServ>
+      <p-table [value]="arrayDesgloseVenta" [globalFilterFields]="['cancel_soli_cancel_realizada','cancel_soli_cancel_realizada','cancel_soli_folio']" [showCurrentPageReport]="true">
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="ultimo"></th>
+            <th>Clasificaci&oacute;n&nbsp;<i class="fas fa-sort-amount-down-alt"></i></th>
+            <th>Unidad de Medida&nbsp;<i class="fas fa-balance-scale"></i></th>
+            <th>Cat&aacute;logo SAT&nbsp;<i class="fas fa-book-open"></i></th>
+            <th>Concepto&nbsp;<i class="fas fa-align-justify"></i></th>
+            <th>Precio unitario&nbsp;<i class="fas fa-donate"></i></th>
+            <th>Cantidad&nbsp;<i class="fas fa-sort-numeric-down"></i></th>
+            <th>Descuento&nbsp;<i class="fa-solid fa-tags"></i></th>
+            <th>Promoci&oacute;n&nbsp;
+              <span class="spanIcon fa-stack" style="font-size: 0.65em;">
+                <i class="fa-solid fa-bag-shopping fa-stack-2x"></i>
+                <i class="fa-solid fa-percent fa-stack-1x" style="color: #2962ff; top: 3px; font-size: 0.85em;"></i>
+              </span>
+            </th>
+            <th class="ultimo">Impuestos retenidos&nbsp;<i class="fa-solid fa-percent"></i></th>
+            <th class="ultimo">Impuestos trasladados&nbsp;<i class="fa-solid fa-percent"></i></th>
+            <th>Importe&nbsp;<i class="fas fa-cash-register"></i></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-desgloseVenta let-rowIndex="rowIndex">
+          <tr>
+            <!--<td class="noneView">{{listaPVentas.token_articulo}}</td>-->
+            <td class="img_dat">
+              <div class="col-12">
+                <img class="circle optimizedImage" fill ngSrc="{{desgloseVenta.imagen}}" alt="">
+              </div>
+            </td>
+            
+            <td>{{desgloseVenta.clasificacion}}</td> 
+            <td>{{desgloseVenta.unidad_medida}}</td> 
+            <td>{{desgloseVenta.sat_clave_code}}</td> 
+            <td>{{desgloseVenta.concepto}}</td> 
+            <td class="td_importes">${{desgloseVenta.precioBase}}</td> 
+            <td>{{desgloseVenta.cantidad}}</td> 
+            <td class="td_importes">{{desgloseVenta.paramDescuento}}</td> 
+            <td class="td_importes">{{desgloseVenta.totalPromociones}}</td>  
+    
+            <td class="ultimo" id="tdModallistaRetenidos">
+              @if (desgloseVenta.listaRetenidos.length == 0) {
+                <a class="btn btn_extend bg-blue-600 disabled" disabled pButton style="width: max-content;">
+                  <i class="fa-solid fa-ban"></i>
+                  <p-badge severity="secondary" shape="circle" value="0" />
+                </a>
+              } @else {
+                <a class="btn btn_extend bg-blue-600" pButton style="width: max-content;" (click)="desgloseVenta.verRetenciones = true;">
+                  <i class="fa-solid fa-eye"></i> 
+                  <p-badge severity="secondary" shape="circle" [value]="desgloseVenta.listaRetenidos.length" />
+                </a>
+                <p-dialog header="Impuestos retenidos vinculados" [(visible)]="desgloseVenta.verRetenciones" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
+                  <div class="col-12 field_header">
+                    <h6 class="title">Importe de retenci&oacute;n:</h6>
+                    <h6 class="content">{{desgloseVenta.totalImpRetenido}}</h6>
+                  </div>
+    
+                  <p-table #ventDesgReten [value]="desgloseVenta.listaRetenidos" [paginator]="true" [rows]="10"
+                    [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+                    [globalFilterFields]="['vinculacion','token_catalogo_impuesto','folio_impuesto','abreviacion_impuesto','concepto_impuesto','txtimporte','base_aplicable']">
+                    <ng-template #caption>
+                      <div class="flex">
+                        <p-iconfield iconPosition="left" class="ml-auto">
+                          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                          <input pInputText type="text" (input)="ventDesgReten.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                        </p-iconfield>
+                      </div>
+                    </ng-template>
+                    <ng-template #header>
+                      <tr>
+                        <th pSortableColumn="tipoImpuesto">tipo&nbsp;<p-sortIcon field="tipoImpuesto" /></th>
+                        <th pSortableColumn="clasificacionImp">clasificaci&oacute;n&nbsp;<p-sortIcon field="clasificacionImp" /></th>
+                        <th pSortableColumn="concepto">alias&nbsp;<p-sortIcon field="concepto" /></th>
+                        <th pSortableColumn="alias">concepto&nbsp;<p-sortIcon field="alias" /></th>
+                        <th pSortableColumn="reTras">retenido / trasladado&nbsp;<p-sortIcon field="reTras" /></th>
+                        <th pSortableColumn="cuoPorc">tarifa&nbsp;<p-sortIcon field="cuoPorc" /></th>
+                        <th pSortableColumn="ImporteImpuesto">Importe&nbsp;<p-sortIcon field="ImporteImpuesto" /></th>
+                        <th pSortableColumn="totalImpPart">total&nbsp;<p-sortIcon field="totalImpPart" /></th>
+                      </tr>
+                    </ng-template>
+                    <ng-template #body let-listaRet>
+                      <tr>
+                        <td class="noneView">{{listaRet.token_cat_impuestos}}</td> 
+                        <td>{{listaRet.tipoImpuesto}}</td> 
+                        <td>{{listaRet.clasificacionImp}}</td> 
+                        <td>{{listaRet.concepto}}</td> 
+                        <td>{{listaRet.alias}}</td> 
+                        <td>{{listaRet.reTras}}</td> 
+                        <td>{{listaRet.cuoPorc}}</td> 
+                        <td>{{listaRet.ImporteImpuesto}}</td> 
+                        <td>{{listaRet.totalImpPart}}</td> 
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="8" class="text-center py-4">
+                          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                            {{'no_rows' | translate}}
+                          </p>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </p-dialog>
+              }
+            </td>
+    
+            <td class="ultimo" id="tdModallistaTrasladados">
+              @if (desgloseVenta.listaTrasladado.length == 0) {
+                <a class="btn btn_extend bg-blue-600 disabled" disabled pButton style="width: max-content;">
+                  <i class="fa-solid fa-ban"></i>
+                  <p-badge severity="secondary" shape="circle" value="0" />
+                </a>
+              } @else {
+                <a class="btn btn_extend bg-blue-600" pButton style="width: max-content;" (click)="desgloseVenta.verTraslados = true;">
+                  <i class="fa-solid fa-eye"></i> 
+                  <p-badge severity="secondary" shape="circle" [value]="desgloseVenta.listaTrasladado.length" />
+                </a>
+                <p-dialog header="Impuestos trasladados vinculados" [(visible)]="desgloseVenta.verTraslados" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
+                  <div class="col-12 field_header">
+                    <h6 class="title">Importe de trasladado:</h6>
+                    <h6 class="content">{{desgloseVenta.totalImpTrasladado}}</h6>
+                  </div>
+    
+                  <p-table #ventDesgTras [value]="desgloseVenta.listaTrasladado" [paginator]="true" [rows]="10"
+                    [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
+                    [globalFilterFields]="['vinculacion','token_catalogo_impuesto','folio_impuesto','abreviacion_impuesto','concepto_impuesto','txtimporte','base_aplicable']">
+                    <ng-template #caption>
+                      <div class="flex">
+                        <p-iconfield iconPosition="left" class="ml-auto">
+                          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                          <input pInputText type="text" (input)="ventDesgTras.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                        </p-iconfield>
+                      </div>
+                    </ng-template>
+                    <ng-template #header>
+                      <tr>
+                        <th pSortableColumn="tipoImpuesto">tipo&nbsp;<p-sortIcon field="tipoImpuesto" /></th>
+                        <th pSortableColumn="clasificacionImp">clasificaci&oacute;n&nbsp;<p-sortIcon field="clasificacionImp" /></th>
+                        <th pSortableColumn="concepto">alias&nbsp;<p-sortIcon field="concepto" /></th>
+                        <th pSortableColumn="alias">concepto&nbsp;<p-sortIcon field="alias" /></th>
+                        <th pSortableColumn="reTras">retenido / trasladado&nbsp;<p-sortIcon field="reTras" /></th>
+                        <th pSortableColumn="cuoPorc">tarifa&nbsp;<p-sortIcon field="cuoPorc" /></th>
+                        <th pSortableColumn="ImporteImpuesto">Importe&nbsp;<p-sortIcon field="ImporteImpuesto" /></th>
+                        <th pSortableColumn="totalImpPart">total&nbsp;<p-sortIcon field="totalImpPart" /></th>
+                      </tr>
+                    </ng-template>
+                    <ng-template #body let-listaTras>
+                      <tr>
+                        <td>{{listaTras.tipoImpuesto}}</td> 
+                        <td>{{listaTras.clasificacionImp}}</td> 
+                        <td>{{listaTras.concepto}}</td> 
+                        <td>{{listaTras.alias}}</td> 
+                        <td>{{listaTras.reTras}}</td> 
+                        <td>{{listaTras.cuoPorc}}</td> 
+                        <td>{{listaTras.ImporteImpuesto}}</td> 
+                        <td>{{listaTras.totalImpPart}}</td> 
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="8" class="text-center py-4">
+                          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                            {{'no_rows' | translate}}
+                          </p>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </p-dialog>
+              }
+            </td>
+    
+            <td class="td_importes">${{desgloseVenta.paramImportePartidaImpuesto}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="12" class="text-center">No hay productos disponibles</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div> 
+    
+    <div class="col-12" style="display: flex;justify-content: end; padding: 0;margin-bottom: 10px;">
+      <p-fieldset legend="Totales" class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 max-w-xs">
+        <div class="desglose_totales flex justify-between">
+          <span class="text-color">Subtotal</span>
+          <span class="text-muted-color">{{txtsubtotalVenta}}</span>
+        </div>
+        <div class="desglose_totales flex justify-between">
+          <span class="text-color">- Descuento total</span>
+          <span class="text-muted-color">{{txttotalDescuentoVenta}}</span>
+        </div>
+        <div class="desglose_totales flex justify-between">
+          <span class="text-color">+ Iva</span>
+          <span class="text-muted-color">{{txtiva}}</span>
+        </div>
+        <div class="desglose_totales flex justify-between">
+          <span class="text-color">- ISR retenido</span>
+          <span class="text-muted-color">{{txtisRetenido}}</span>
+        </div>
+        <div class="desglose_totales flex justify-between">
+          <span class="text-color">- Iva retenido</span>
+          <span class="text-muted-color">{{txtivaRetenido}}</span>
+        </div>
+    
+        <div class="desglose_totales flex justify-between">
+          <span class="text-color">- IEPS</span>
+          <span class="text-muted-color">{{txtieps}}</span>
+        </div>
+        <div class="desglose_totales flex justify-between">
+          <span class="text-color">- Otros impuestos federales</span>
+          <span class="text-muted-color">{{txtotrosImpuFed}}</span>
+        </div>
+        <div class="desglose_totales flex justify-between">
+          <span class="text-color">- Otros impuestos locales</span>
+          <span class="text-muted-color">{{txtotrosImpuLocal}}</span>
+        </div>
+        <p-divider />
+        <div class="desglose_totales flex justify-between">
+          <span class="text-color font-medium">Total</span>
+          <span class="text-color font-medium">{{txttotal}}</span>
+        </div>
+      </p-fieldset>
+    </div>
+
+    <div class="col-12" style="display: flex;justify-content: end; padding: 0;margin-bottom: 10px;">
+      <p-fieldset legend="Forma de pago" class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 max-w-xs">
+        <div class="desglose_totales flex justify-between">
+          <span class="text-color">Efectivo</span>
+          <span class="text-muted-color" *ngFor="let fpago of arrayEfectVent">{{fpago}}</span>
+        </div>
+        <div class="desglose_totales flex justify-between">
+          <span class="text-color">Cheque</span>
+          <span class="text-muted-color">{{totalFpagoCheque}}</span>
+        </div>
+        <div class="desglose_totales flex justify-between">
+          <span class="text-color font-medium">Vales de despensa</span>
+          <span class="text-color font-medium">{{totalFpagoValeDesp}}</span>
+        </div>
+      </p-fieldset>
+    </div>
+
+    <div class="col-12" style="display: flex;justify-content: end; padding: 0;">
+      <p-fieldset legend="Desglose de pago" class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 max-w-xs">
+        <div class="desglose_totales flex justify-between">
+          <span class="text-color">Recibido</span>
+          <span class="text-muted-color">{{dinRecibido}}</span>
+        </div>
+        <div class="desglose_totales flex justify-between">
+          <span class="text-color">Resta</span>
+          <span class="text-muted-color">{{dinResta}}</span>
+        </div>
+        <div class="desglose_totales flex justify-between">
+          <span class="text-color font-medium">Cambio</span>
+          <span class="text-color font-medium">{{dinCambio}}</span>
+        </div>
+      </p-fieldset>
+    </div>
+  </div>
+  <div class="col-12 row" style="display: flex;justify-content: end;padding-top: 0;padding-bottom: 0;">
+    <div style="width: max-content;padding: 0;">
+      <div class="btn-group lista_botones col" role="group" aria-label="Basic example">
+        <a class="btn btn_extend text-bg-success rounded-3" style="border-right: 2px white solid;">
+          <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;Registrar venta e imprimir ticket
+        </a>
+        <a class="btn btn_extend text-bg-success rounded-3" (click)="saveVenta();">
+          <i class="fa-regular fa-floppy-disk" style="margin-left: 5px;"></i>&nbsp;Registrar venta
+        </a>
+      </div>
+    </div>
+  </div>
+</p-dialog>

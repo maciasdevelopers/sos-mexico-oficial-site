@@ -2249,3 +2249,44 @@ p-card.card_panel_main{
 	background-color: #334155 !important;
 	color: white !important;
 }
+
+p-fieldset{
+  padding: 0!important;
+}
+
+.p-fieldset,.p-fieldset-legend {
+  background: white!important;
+  color: #353535!important;
+  padding: 0!important;
+}
+
+.p-fieldset-legend{
+  height: 30px !important;
+  width: 100% !important;
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.p-fieldset-legend span{
+  width: 100%!important;
+  text-align: center;
+  font-size: 15px;
+  font-family: ubuntu;
+}
+
+.desglose_totales{
+  padding-left: 10px;
+  padding-right: 10px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.desglose_totales span{
+  color: #353535!important;
+}
+.desglose_totales span:first-child{
+  font-weight: bold!important;
+}

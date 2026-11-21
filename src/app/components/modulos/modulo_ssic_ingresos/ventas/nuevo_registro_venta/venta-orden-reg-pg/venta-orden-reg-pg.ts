@@ -11,6 +11,7 @@ import { VentasServService } from '../../../../../../servicios/ssic/ventas-serv.
 import { NumeralPipe } from 'ngx-numeral';
 import numeral from 'numeral';
 import Swal from 'sweetalert2';
+import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
 
 @Component({
   selector: 'ingresos_ventas_registro_orden_publico_general',
@@ -127,15 +128,18 @@ export class VentaOrdenRegPg implements OnInit{
   @ViewChild('divLugarEntrega') divLugarEntregaEl: ElementRef = {} as ElementRef;
   @ViewChild('btnVentaPreReg') btnVentaPreReg: ElementRef = {} as ElementRef;
 
+  verPreViewVenta: boolean = false;
+
   constructor(
-    public renderer: Renderer2,
-    public _ventServ: VentasServService,
-    public _fcobro: FormaPagoService,
-    public _metPago: MetodoPagoServService,
+    private renderer: Renderer2,
+    private _ventServ: VentasServService,
+    private _fcobro: FormaPagoService,
+    private _metPago: MetodoPagoServService,
     private translate: TranslateService,
     private validator: ValidatorServService,
     private _client: ClientesService,
-    public _monedasServ: MonedasService,
+    private _cajServ: CajaServService,
+    private _monedasServ: MonedasService,
     private confirmationService: ConfirmationService,
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef,
@@ -147,6 +151,7 @@ export class VentaOrdenRegPg implements OnInit{
     this.preliminarVenta();
     this.listaArtParaVenta();
     this.listarMonedas();
+    this.listarCajas();
   }
 
   preliminarVenta() {
@@ -183,6 +188,21 @@ export class VentaOrdenRegPg implements OnInit{
         }
       },
       error => console.log(error)
+    );
+  }
+
+  listarCajas() {
+    this._cajServ.getresponsableCajaVentas().subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.datosCaja = response.caja;
+          this.datosCajaAlmacenDir = response.caja[0].token_almacen;
+          this.responsableEntrega = response.caja[0].pers_token;
+        }
+      },
+      error => {
+        console.log(error);
+      }
     );
   }
 
@@ -281,7 +301,7 @@ export class VentaOrdenRegPg implements OnInit{
     //let valPrecio:any = precioBase.replace("$","");
     let subTotal:any = parseFloat(precioBase) * parseFloat(cantidad);
 
-    alert("precioBase "+subTotal)
+    //alert("precioBase "+subTotal)
 
     //Descuentos
       let totalDescuentosPartidav:any = 0;
@@ -412,7 +432,7 @@ export class VentaOrdenRegPg implements OnInit{
             response => {
               if (response.status == 'success') {
                 //btnselectArtuloSell.addClass("btnDisabled");
-                this.renderer.removeClass(this.divOperProdServ.nativeElement,"noneView");
+                //this.renderer.removeClass(this.divOperProdServ.nativeElement,"noneView");
                 this.arrayDesgloseVenta[this.arrayDesgloseVenta.length] = response.listaArticulos[0];
                 console.log(this.arrayDesgloseVenta);
                 //this.matIzeServ.cargaModal();
@@ -439,7 +459,7 @@ export class VentaOrdenRegPg implements OnInit{
             response => {
               if (response.status == 'success') {
                 //btnselectArtuloSell.addClass("btnDisabled");
-                this.renderer.removeClass(this.divOperProdServ.nativeElement,"noneView");
+                //this.renderer.removeClass(this.divOperProdServ.nativeElement,"noneView");
                 this.arrayDesgloseVenta[this.arrayDesgloseVenta.length] = response.listaArticulos[0];
                 console.log(this.arrayDesgloseVenta);
                 //this.matIzeServ.cargaModal();
@@ -463,7 +483,7 @@ export class VentaOrdenRegPg implements OnInit{
         response => {
           if (response.status == 'success') {
             //btnselectArtuloSell.addClass("btnDisabled");
-            this.renderer.removeClass(this.divOperProdServ.nativeElement,"noneView");
+            //this.renderer.removeClass(this.divOperProdServ.nativeElement,"noneView");
             this.arrayDesgloseVenta[this.arrayDesgloseVenta.length] = response.listaArticulos[0];
             console.log(this.arrayDesgloseVenta);
             //this.matIzeServ.cargaModal();
@@ -484,14 +504,23 @@ export class VentaOrdenRegPg implements OnInit{
     this.divLugarEntrega = true;
   }
 
-  eliminaArticulo(event:any){
-    let tokenarticulo:any = $(event).parent("td").parent("tr").find("td").eq(0).html();
-    for (let i = 0; i < this.arrayDesgloseVenta.length; i++) {  
-      if (this.arrayDesgloseVenta[i]['token_articulo'] == tokenarticulo) {
-        this.arrayDesgloseVenta.splice(i,1);
+  eliminaArticulo(position:number){
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_delete"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_delete"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.arrayDesgloseVenta.splice(position,1);
+        this.cd.detectChanges();
+        this.sumaImporteFunct();
       }
-    }
-    this.sumaImporteFunct();
+    });
   }
 
   onSellClick(event : MouseEvent){
@@ -828,7 +857,7 @@ export class VentaOrdenRegPg implements OnInit{
     this.totalFpagoValeDesp = calcpagoVale;
     
     if (valorTotalVenta == '0.00' || totalPago == '' || totalPago == '0.00') {
-      this.renderer.setAttribute(this.btnVentaPreReg.nativeElement,"disabled","disabled");
+      //this.renderer.setAttribute(this.btnVentaPreReg.nativeElement,"disabled","disabled");
     } else {
       if (valorTotalVenta == totalPago) {
         this.todoPagoVenta();
@@ -838,7 +867,7 @@ export class VentaOrdenRegPg implements OnInit{
           sumaCambio = parseFloat(sumaCambio) + parseFloat(totalPago) - parseFloat(valorTotalVenta);
         }
         if (totalPago < valorTotalVenta) {
-          this.renderer.setAttribute(this.btnVentaPreReg.nativeElement,"disabled","disabled");
+          //this.renderer.setAttribute(this.btnVentaPreReg.nativeElement,"disabled","disabled");
           sumaResta = parseFloat(sumaResta) + parseFloat(totalPago) - parseFloat(valorTotalVenta);
         }
       }
@@ -862,7 +891,7 @@ export class VentaOrdenRegPg implements OnInit{
     this.arrayFormaPago[0] = this.arrayEfectVent;
     this.arrayFormaPago[1] = this.arrayCheque;
     this.arrayFormaPago[2] = this.arrayValDesp;
-    this.renderer.removeAttribute(this.btnVentaPreReg.nativeElement,"disabled");
+    //this.renderer.removeAttribute(this.btnVentaPreReg.nativeElement,"disabled");
   }
 
   saveVenta(){

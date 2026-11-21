@@ -23,7 +23,7 @@ import { ComingSoonComponent } from "../../coming-soon/coming-soon.component";
 		//Deudores		
 		import { DeudoresListaComponent } from './catalogos/deudores/deudores-lista/deudores-lista.component';
 		//puntos de venta
-		import { PuntoVentaListaComponent } from "./catalogos/punto_de_venta/lista/puntoventassoclista.component";
+		import { PuntoVentaListaComponent } from "./catalogos/punto_de_venta/punto_de_venta_lista/punto_de_venta_lista.component";
 		//cuentas
 		import { ListaCuentasTesoreriaComponent } from "./catalogos/cuentas_bancarias/cuentas_bank_lista/cuentas_bank_lista.component";
 		//cajas

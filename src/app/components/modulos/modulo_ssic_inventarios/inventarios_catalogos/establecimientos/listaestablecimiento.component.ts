@@ -313,11 +313,12 @@ export class EstablecimientosInventariosComponent implements OnInit, OnDestroy {
   }
 
   changefunctiontxtTipo(tipo:any,token_establecimiento:any){
+    console.log(tipo);
     var estabEditTipos = document.getElementById("estabEditTipos");
     const estab = this.establecimientoDetalle.find((row:any) => row.token_establecimiento === token_establecimiento);
-    let tpEstab = this.tipos_establecimiento.find((row:any) => tipo.tipo != '' && row.tipo === tipo.tipo);
-    this.estabModel.tipo = tipo.data_db;
-    const validacion = tipo.tipo != "" && this.validator.filtroAlfaNumerico(tipo.tipo) && typeof tpEstab !== 'undefined' && typeof estab !== 'undefined' && this.estabModel.tipo != estab.estab_tipo;
+    let tpEstab = this.tipos_establecimiento.find((row:any) => tipo != '' && row.data_db === tipo);
+    this.estabModel.tipo = tipo;
+    const validacion = tipo != "" && this.validator.filtroAlfaNumerico(tipo) && typeof tpEstab !== 'undefined' && typeof estab !== 'undefined' && this.estabModel.tipo != estab.estab_tipo;
     validacion ? this.validator.correctoSelectBrowser(estabEditTipos) : this.validator.errorSelectBrowser(estabEditTipos);
   }
 

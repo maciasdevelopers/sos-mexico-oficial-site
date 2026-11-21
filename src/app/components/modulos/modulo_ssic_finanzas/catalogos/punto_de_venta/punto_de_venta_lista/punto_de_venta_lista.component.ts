@@ -13,7 +13,7 @@ import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 
 @Component({
   selector: 'app-interno-tesoreria-catalogos',
-  templateUrl: './puntoventassoclista.component.html',
+  templateUrl: './punto_de_venta_lista.component.html',
   standalone:false,
   styleUrls: [
     '../../../../../../styles/listas_ps.css',
@@ -39,12 +39,15 @@ import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
     '../../../../../../styles/landing.css',
     '../../../../../../styles/colores.css',
     '../../../../../../styles/parallax.css',
-    './puntoventassoclista.component.css']
+    './punto_de_venta_lista.component.css']
 })
 export class PuntoVentaListaComponent implements OnInit {
   public usuario:Usuarios;
   puntoVentaListaTrue:any = [];
   puntoVentaListaFalse:any = [];
+
+  verPVentaRegistro:boolean = false;
+  verPuntosVentaEliminados:boolean = false;
   @ViewChild('listpVentaTable') table_pv!: Table;
 
   constructor(

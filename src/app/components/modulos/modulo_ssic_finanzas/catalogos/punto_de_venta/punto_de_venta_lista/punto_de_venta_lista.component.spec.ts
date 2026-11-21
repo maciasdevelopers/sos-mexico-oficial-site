@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PuntoVentaListaComponent } from './puntoventassoclista.component';
+import { PuntoVentaListaComponent } from './punto_de_venta_lista.component';
 
 describe('PuntoVentaListaComponent', () => {
   let component: PuntoVentaListaComponent;

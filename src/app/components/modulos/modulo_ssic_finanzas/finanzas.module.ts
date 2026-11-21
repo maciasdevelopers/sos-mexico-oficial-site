@@ -18,8 +18,8 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { LenguajesService } from '../../../servicios/lenguajes.service';
 import { DashboardModule } from '../dashboard.module';
 
-import { PuntoVentaAltaComponent } from './catalogos/punto_de_venta/alta/puntoventassocalta.component';
-import { PuntoVentaListaComponent } from './catalogos/punto_de_venta/lista/puntoventassoclista.component';
+import { PuntoVentaRegistroComponent } from './catalogos/punto_de_venta/punto_de_venta_registro/punto_de_venta_registro.component';
+import { PuntoVentaListaComponent } from './catalogos/punto_de_venta/punto_de_venta_lista/punto_de_venta_lista.component';
 
 import { ListaCuentasTesoreriaComponent } from './catalogos/cuentas_bancarias/cuentas_bank_lista/cuentas_bank_lista.component';
 import { AltaCuentasTesoreriaComponent } from './catalogos/cuentas_bancarias/cuentas_bank_registro/cuentas_bank_registro.component';
@@ -134,6 +134,7 @@ import { SoliCancelacionNominaEspecie } from './finanzas-solicitudes-cancelacion
 import { SoliCancelacionAnticipos } from './finanzas-solicitudes-cancelacion/soli-cancelacion-anticipos/soli-cancelacion-anticipos';
 import { TooltipModule } from 'primeng/tooltip';
 import { CuentasBankInfo } from './catalogos/cuentas_bancarias/cuentas-bank-info/cuentas-bank-info';
+import { PuntoDeVentaInfo } from './catalogos/punto_de_venta/punto-de-venta-info/punto-de-venta-info';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -142,7 +143,7 @@ export function HttpLoaderFactory(http: HttpClient) {
 
 @NgModule({
   declarations: [
-    PuntoVentaAltaComponent,
+    PuntoVentaRegistroComponent,
     PuntoVentaListaComponent,
     ListaCuentasTesoreriaComponent,
     AltaCuentasTesoreriaComponent,
@@ -223,6 +224,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     SoliCancelacionNominaEspecie,
     SoliCancelacionAnticipos,
     CuentasBankInfo,
+    PuntoDeVentaInfo,
   ],
   imports: [
     //BrowserModule,
