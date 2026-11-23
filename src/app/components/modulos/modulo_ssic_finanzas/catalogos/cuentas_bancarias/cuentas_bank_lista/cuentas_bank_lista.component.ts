@@ -48,8 +48,6 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 })
 export class ListaCuentasTesoreriaComponent implements OnInit {
   public usuario:Usuarios;
-
-
   arrayCuentBanc:any = [];
   indicadorCuentBanc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoCuentBanc: Date[] | undefined;
@@ -62,7 +60,6 @@ export class ListaCuentasTesoreriaComponent implements OnInit {
   arrayCuentBankDelet:any = [];
   @ViewChild('listCuentBanc') table_cbank!: Table;
   
-
   constructor(
     private bancos:BancosServService,
     private monedasServ:MonedasService,

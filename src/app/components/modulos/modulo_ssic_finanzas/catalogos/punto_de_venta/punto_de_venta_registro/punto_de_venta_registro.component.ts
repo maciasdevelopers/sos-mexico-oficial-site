@@ -17,6 +17,9 @@ import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.serv
 import { Subject, takeUntil } from 'rxjs';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
+import { MonederoElectService } from '../../../../../../servicios/ssic/monedero-elect.service';
+import { DispositivosServService } from '../../../../../../servicios/ssic/dispositivos-serv.service';
+import { EstablecimientosService } from '../../../../../../servicios/establecimientos';
 
 @Component({
   selector: 'finanzas_catalogos_puntodeventa_registro',
@@ -51,6 +54,10 @@ import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.ser
   './punto_de_venta_registro.component.css']
 })
 export class PuntoVentaRegistroComponent implements OnInit {
+  arrayEstablecimientos:any = [];
+  listTrabajadoresRespons:any = [];
+  trabajador_responsable = null;
+
   listaCajasRegistradas:any = [];
   indicador_cajas_registradas:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoCajasRegistradas: Date[] | undefined;
@@ -59,20 +66,36 @@ export class PuntoVentaRegistroComponent implements OnInit {
   indicadorCuentBanc:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoCuentBanc: Date[] | undefined;
 
+  listMonederoElectro:any = [];
+  indicadorMonederoElectro:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoMonederoElectro: Date[] | undefined;
+
+  listaDispositivosRegistrados:any = [];
+  indicadorDevices:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoDevices: Date[] | undefined;
+
   pageAltaEstabPostal:number = 1;
   declare Instascan: any;
   options = {};
   public usuario: Usuarios;
 
   public puntoVenta_alias:string = "";
-  public puntoVenta_nombre:string = "";
+  public puntoVenta_establecimiento:string = "";
   public puntoVenta_responsable:string = "";
+
   public vinculado_con_fondo_caja:boolean = false;
+  public puntoVenta_cajas_vinculadas:any = [];
+
   public vinculado_con_cuentas_banc:boolean = false;
+  public puntoVenta_cuentas_banc_vinculadas:any = [];
+  
   public vinculado_con_monederos_electr:boolean = false;
-  public vinculado_con_fondo_dispositivos:boolean = false;
+  public puntoVenta_monederos_electr_vinculados:any = [];
+
+  public vinculado_con_dispositivos:boolean = false;
+  public puntoVenta_dispositivos_vinculados:any = [];
+
   public puntoVenta_observaciones:string = "";
-  public validateToRegistro:boolean = false;
 
   private destruir$ = new Subject<void>();
 
@@ -80,56 +103,113 @@ export class PuntoVentaRegistroComponent implements OnInit {
     private sanitizer:DomSanitizer,
     private renderer:Renderer2,
     private relInterna:ComunicacionInternaService,
+    private estabServ:EstablecimientosService,
+    private employServ:EmpleadosService,
     private cajaServ:CajaServService,
     private cuentaBan:CuentbancService,
+    private monedero:MonederoElectService,
+    private deviceService:DispositivosServService,
     public validator:ValidatorServService,
     public encryptor:ServEncryptService,
     private translate:TranslateService,
     public pvserv:PuntoVentaService,
     public _pais:PaisService,
-    private cd: ChangeDetectorRef,
-    public _personal:EmpleadosService) {
-      this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    private cd: ChangeDetectorRef
+  ) {
+    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.listarEstablecimientos();
+    this.listaResponsablesEstablecimiento("---");
+    this.getRespuestaRegistroCajas();
+    this.getRespuestaRegistroCBank();
+    this.getRespuestaRegistroMoned();
+  }
+
+  listarEstablecimientos(){
+    this.estabServ.listaEstablecimientoscomplete().subscribe(
+      response => {
+        console.log(response.status);
+        if (response.status == 'success') {
+          this.arrayEstablecimientos = response.listaEstablecimientos;
+          console.log(this.arrayEstablecimientos);
+        }
+      },
+      error =>{
+        console.log(error);
+      }
+    )
+  }
 
   onKeyPressAlfa(e:KeyboardEvent) {
     this.validator.key_press_alfa(e);
-    this.getRespuestaRegistroCajas();
   }
 
   keyupPuntoVentaAlias(event:any){
-    if (event.value != "" && this.validator.filtroAlfaNumerico(event.value)) {
-      this.puntoVenta_alias = event.value;
-      this.validator.correctoInputRow(event);
-    } else {
-      this.puntoVenta_alias = "";
-      this.validator.errorInputRow(event);
-    }
-    this.validarRegistroPV();
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
+    this.puntoVenta_alias = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  keyupPuntoVentaNombre(event:any){
-    if (event.value != "" && this.validator.filtroDom(event.value) == true) {
-      this.puntoVenta_nombre = event.value;
-      this.validator.correctoInputRow(event);
-    } else {
-      this.puntoVenta_nombre = "";
-      this.validator.errorInputRow(event);
+  validaEstablecimiento(opcion:any){
+    var selectedEstabLista = document.getElementById("selectedEstabLista");
+    const estab = this.arrayEstablecimientos.find((row:any) => row.estab_folio === opcion.estab_folio);
+
+    const validacion = opcion.estab_folio != '' && typeof estab !== 'undefined';
+    this.puntoVenta_establecimiento = validacion ? estab.token_establecimiento : '';
+    validacion ? this.validator.correctoInputRow(selectedEstabLista) : this.validator.errorInputRow(selectedEstabLista);
+    if (validacion) {
+      this.listaResponsablesEstablecimiento(this.puntoVenta_establecimiento);
     }
-    this.validarRegistroPV();
+  }  
+  
+  listaResponsablesEstablecimiento(folio_establecimiento:any){
+    if (folio_establecimiento != "---") {
+      this.employServ.listaResponsables(folio_establecimiento).subscribe(
+        response => {
+          console.log(response);
+          if (response.status == 'success') {
+            this.listTrabajadoresRespons = response.personal;
+            //console.log(this.listTrabajadoresRespons);
+          }
+        },
+        error =>{
+          console.log(error);
+        }
+      ); 
+    } else {
+      this.employServ.catalogoGeneralTrabajadores().subscribe(
+        response => {
+          if (response.status == 'success') {
+            this.listTrabajadoresRespons = response.empleados;
+            console.log(this.listTrabajadoresRespons);
+          }
+        },
+        error => {
+          console.log(error);
+        }
+      );
+    }
   }
 
-  keyupPuntoVentaResponsable(event:any) {
-    if (event.value != "" && this.validator.filtroAlfaNumerico(event.value)) {
-      this.puntoVenta_responsable = event.value;
-      this.validator.correctoInputRow(event);
-    } else {
-      this.puntoVenta_responsable = '';
-      this.validator.errorInputRow(event);
+  changeEmpleadoComision(trabajador_token: string) {
+    console.log(trabajador_token);
+    var selectedTrabajador = document.getElementById("selectedTrabajador")
+    const workerList = this.listTrabajadoresRespons.find((trab: any) => trab.token_empleado_vhum === trabajador_token);
+    const validacion = trabajador_token != "" && typeof workerList !== 'undefined';
+    this.puntoVenta_responsable = validacion ? workerList.token_empleado_vhum : '';
+    validacion ? this.validator.correctoSelectBrowser(selectedTrabajador) : this.validator.errorSelectBrowser(selectedTrabajador);
+
+    if (!validacion) {
+      Swal.fire({
+        position: 'top-end',
+        icon: 'warning',
+        title: "trabajador invalido, revisa tu información o comunicate a soporte",
+        showConfirmButton: false,
+        timer: 3000
+      })
     }
-    this.validarRegistroPV();
   }
 
   decideVinculaFondoCaja(event: any) {
@@ -201,6 +281,24 @@ export class PuntoVentaRegistroComponent implements OnInit {
     });
   }
 
+  estaCajaVinculada(cja:any):boolean {
+    return this.puntoVenta_cajas_vinculadas.some((item: any) => item.token_caja === cja.token_caja);
+  }
+
+  onToggleCaja(cja: any, event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+    if (checked) {
+      if (!this.estaCajaVinculada(cja)) {
+        this.puntoVenta_cajas_vinculadas.push(cja);
+      }
+    } else {
+      this.puntoVenta_cajas_vinculadas = this.puntoVenta_cajas_vinculadas.filter(
+        (item: any) => item.token_caja !== cja.token_caja
+      );
+    }
+    console.log('Cajas vinculadas:', this.puntoVenta_cajas_vinculadas);
+  }
+
   decideVinculaBankAccounts(event: any) {
     this.vinculado_con_cuentas_banc = event.checked ? true : false;
     event.checked ? $("#seccion_lista_cuentas_bancarias").removeClass("noneView") : $("#seccion_lista_cuentas_bancarias").addClass("noneView");
@@ -209,7 +307,7 @@ export class PuntoVentaRegistroComponent implements OnInit {
     }
   }
 
-  getRespuestaRegistro(){
+  getRespuestaRegistroCBank(){
     this.relInterna.mensajeInsertCUENTA$.subscribe(
       (mensaje:any) => {
         if (mensaje == "registro aprobado" && this.vinculado_con_cuentas_banc) {
@@ -321,42 +419,224 @@ export class PuntoVentaRegistroComponent implements OnInit {
     }
   }
 
+  estaCuentaBankVinculada(ctaBank:any):boolean {
+    return this.puntoVenta_cuentas_banc_vinculadas.some((item: any) => item.token_cuenta === ctaBank.token_cuenta);
+  }
+
+  onToggleCuentaBank(ctaBank: any, event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+    if (checked) {
+      if (!this.estaCuentaBankVinculada(ctaBank)) {
+        this.puntoVenta_cuentas_banc_vinculadas.push(ctaBank);
+      }
+    } else {
+      this.puntoVenta_cuentas_banc_vinculadas = this.puntoVenta_cuentas_banc_vinculadas.filter(
+        (item: any) => item.token_cuenta !== ctaBank.token_cuenta
+      );
+    }
+    console.log('Cuentas vinculadas:', this.puntoVenta_cuentas_banc_vinculadas);
+  }
+
   decideVinculaMonedElectr(event: any) {
     this.vinculado_con_monederos_electr = event.checked ? true : false;
     event.checked ? $("#seccion_lista_monederos").removeClass("noneView") : $("#seccion_lista_monederos").addClass("noneView");
     if (this.vinculado_con_monederos_electr) {
-      this.listadoCajas('hoy');
+      this.verMonederosElect('hoy');
     }
+  }
+
+  listaMonederosElect() {
+    this.verMonederosElect(this.indicadorMonederoElectro);
+  }
+
+  getRespuestaRegistroMoned(){
+    this.relInterna.mensajeInsertMONEDERO$.subscribe(
+      (mensaje:any) => {
+        if (mensaje == "registro aprobado" && this.vinculado_con_monederos_electr) {
+          this.listaMonederosElect();
+        }
+      }
+    );
+  }
+
+  verMonederosElect(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
+    this.indicadorMonederoElectro = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var moned_otras_fechas = document.getElementById("moned_otras_fechas");
+      if (this.rangoPeriodoMonederoElectro && this.rangoPeriodoMonederoElectro[1]) {
+        const dateInicio = this.rangoPeriodoMonederoElectro[0];
+        const dateFin = this.rangoPeriodoMonederoElectro[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(moned_otras_fechas);
+          } else {
+            this.validator.errorInputRow(moned_otras_fechas);
+          }
+        } else {
+          this.validator.errorInputRow(moned_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(moned_otras_fechas);
+      }
+    }
+
+    this.monedero.catalogoMonederosElect(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => {
+        if (response.status === 'success') {
+          this.listMonederoElectro = response.monedero
+          this.cd.detectChanges();
+        } else {
+          this.listMonederoElectro = [];
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar monederos electrónicos:', err);
+        this.listMonederoElectro = [];
+      }
+    });
+  }
+
+  estaMonedElectVinculado(monElect:any):boolean {
+    return this.puntoVenta_monederos_electr_vinculados.some((item: any) => item.token_cuentaMon === monElect.token_cuentaMon);
+  }
+
+  onToggleMonedElect(monElect: any, event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+    if (checked) {
+      if (!this.estaMonedElectVinculado(monElect)) {
+        this.puntoVenta_monederos_electr_vinculados.push(monElect);
+      }
+    } else {
+      this.puntoVenta_monederos_electr_vinculados = this.puntoVenta_monederos_electr_vinculados.filter(
+        (item: any) => item.token_cuentaMon !== monElect.token_cuentaMon
+      );
+    }
+    console.log('Monederos vinculados:', this.puntoVenta_monederos_electr_vinculados);
   }
 
   decideVinculaDevices(event: any) {
-    this.vinculado_con_fondo_dispositivos = event.checked ? true : false;
+    this.vinculado_con_dispositivos = event.checked ? true : false;
     event.checked ? $("#seccion_lista_dispositivos").removeClass("noneView") : $("#seccion_lista_dispositivos").addClass("noneView");
-    if (this.vinculado_con_fondo_dispositivos) {
+    if (this.vinculado_con_dispositivos) {
       this.listadoCajas('hoy');
     }
   }
 
-  keyupPuntoVentaObservaciones(event:any){
-    if (event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4) {
-      this.puntoVenta_observaciones = event.value;
-      this.validator.correctoInputRow(event);
-    } else {
-      this.puntoVenta_observaciones = "";
-      this.validator.errorInputRow(event);
-    }
-    this.validarRegistroPV();
+  getRespuestaRegistro(){
+    this.relInterna.mensajeInsertDEVICE$.subscribe(
+      (mensaje:any) => {
+        mensaje == "registro aprobado" ? this.listaDispositivosTRUE() : null;
+      }
+    );
   }
 
-  validarRegistroPV(){
-    if ((this.puntoVenta_alias != "" && this.validator.filtroAlfaNumerico(this.puntoVenta_alias) == true) &&
-      (this.puntoVenta_nombre != "" && this.validator.filtroDom(this.puntoVenta_nombre) == true) &&
-      (this.puntoVenta_responsable != "" && this.validator.filtroAlfaNumerico(this.puntoVenta_responsable) == true) &&
-      (this.puntoVenta_observaciones != "" && this.validator.strFilter(this.puntoVenta_observaciones) == true && this.puntoVenta_observaciones.length >= 4)) {
-      this.validateToRegistro = true;
-    } else {
-      this.validateToRegistro = false;
+  listaDispositivosTRUE() {
+    this.verDispositivosTRUE(this.indicadorDevices);
+  }
+  
+  verDispositivosTRUE(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
+    this.indicadorDevices = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var devices_otras_fechas = document.getElementById("devices_otras_fechas");
+      if (this.rangoPeriodoDevices && this.rangoPeriodoDevices[1]) {
+        const dateInicio = this.rangoPeriodoDevices[0];
+        const dateFin = this.rangoPeriodoDevices[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(devices_otras_fechas);
+          } else {
+            this.validator.errorInputRow(devices_otras_fechas);
+          }
+        } else {
+          this.validator.errorInputRow(devices_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(devices_otras_fechas);
+      }
     }
+
+    this.deviceService.verListaDispositivos(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => {
+        if (response.status === 'success') {
+          this.listaDispositivosRegistrados = response.dispositivo;
+          this.cd.detectChanges();
+        } else {
+          this.listaDispositivosRegistrados = [];
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar la lista de dispositivos:', err);
+        this.listaDispositivosRegistrados = [];
+      }
+    }); 
+  }
+
+  estaDispositivoVinculado(disp:any):boolean {
+    return this.puntoVenta_dispositivos_vinculados.some((item: any) => item.token_dispositivos === disp.token_dispositivos);
+  }
+
+  onToggleDispositivo(disp: any, event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+    if (checked) {
+      if (!this.estaDispositivoVinculado(disp)) {
+        this.puntoVenta_dispositivos_vinculados.push(disp);
+      }
+    } else {
+      this.puntoVenta_dispositivos_vinculados = this.puntoVenta_dispositivos_vinculados.filter(
+        (item: any) => item.token_dispositivos !== disp.token_dispositivos
+      );
+    }
+    console.log('Dispositivos vinculados:', this.puntoVenta_dispositivos_vinculados);
+  }
+
+  keyupPuntoVentaObservaciones(event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    this.puntoVenta_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validateToRegistro():Boolean{
+    const okAlias = this.puntoVenta_alias != "" && this.validator.filtroAlfaNumerico(this.puntoVenta_alias);
+    const okEstablecimiento = this.puntoVenta_establecimiento != "";
+    const okResponsable = this.puntoVenta_responsable != "";
+    const okObservaciones = this.puntoVenta_observaciones != "" && this.validator.filtroAlfaNumerico(this.puntoVenta_observaciones) && this.puntoVenta_observaciones.length >= 4;
+
+    if (!okAlias || !okEstablecimiento || !okResponsable || !okObservaciones) {
+      return false;
+    }
+
+    if (this.vinculado_con_fondo_caja && this.puntoVenta_cajas_vinculadas.length == 0) {
+      return false;
+    }
+
+    if (this.vinculado_con_cuentas_banc && this.puntoVenta_cuentas_banc_vinculadas.length == 0) {
+      return false;
+    }
+
+    if (this.vinculado_con_monederos_electr && this.puntoVenta_monederos_electr_vinculados.length == 0) {
+      return false;
+    }
+
+    if (this.vinculado_con_dispositivos && this.puntoVenta_dispositivos_vinculados.length == 0) {
+      return false;
+    }
+    return true;
   }
 
   registrarPuntoVenta(){
@@ -371,10 +651,23 @@ export class PuntoVentaRegistroComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.pvserv.newPuntoVentaAsociados(
+        this.pvserv.newPuntoVentaFinanzas(
           this.puntoVenta_alias, 
-          this.puntoVenta_nombre,
+          this.puntoVenta_establecimiento,
           this.puntoVenta_responsable,
+
+          this.vinculado_con_fondo_caja,
+          this.puntoVenta_cajas_vinculadas,
+        
+          this.vinculado_con_cuentas_banc,
+          this.puntoVenta_cuentas_banc_vinculadas,
+        
+          this.vinculado_con_monederos_electr,
+          this.puntoVenta_monederos_electr_vinculados,
+        
+          this.vinculado_con_dispositivos,
+          this.puntoVenta_dispositivos_vinculados,
+
           this.puntoVenta_observaciones).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);

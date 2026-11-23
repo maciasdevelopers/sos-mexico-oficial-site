@@ -47,7 +47,7 @@ export class TECIListaDeviceComponent implements OnInit {
   arrayListaDelDispositivo:any = [];
 
   constructor(
-    private dispositivo:DispositivosServService,
+    private deviceService:DispositivosServService,
     private validator:ValidatorServService,
     private translate:TranslateService) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
@@ -58,7 +58,7 @@ export class TECIListaDeviceComponent implements OnInit {
   ngOnInit(): void {
     
 
-    this.dispositivo.verListaDispositivos().subscribe(
+    this.deviceService.verListaDispositivos('all_partidas','','').subscribe(
       response => {
         console.log(response.status);
         if (response.status == 'success') {
@@ -71,7 +71,7 @@ export class TECIListaDeviceComponent implements OnInit {
       }
     )
 
-    this.dispositivo.verListaDeleteDispositivo().subscribe(
+    this.deviceService.verListaDeleteDispositivo().subscribe(
       response => {
         console.log(response.status);
         if (response.status == 'success') {
@@ -87,7 +87,7 @@ export class TECIListaDeviceComponent implements OnInit {
   }
 
   recargaListaDispositivo(){
-    this.dispositivo.verListaDispositivos().subscribe(
+    this.deviceService.verListaDispositivos('all_partidas','','').subscribe(
       response => {
         console.log(response.status);
         if (response.status == 'success') {
@@ -100,7 +100,7 @@ export class TECIListaDeviceComponent implements OnInit {
       }
     )
 
-    this.dispositivo.verListaDeleteDispositivo().subscribe(
+    this.deviceService.verListaDeleteDispositivo().subscribe(
       response => {
         console.log(response.status);
         if (response.status == 'success') {
@@ -154,7 +154,7 @@ export class TECIListaDeviceComponent implements OnInit {
   }
 
   functViewDispositivo(token_dispositivos:any){
-    this.dispositivo.detalleDispositivo(token_dispositivos).subscribe(
+    this.deviceService.detalleDispositivo(token_dispositivos).subscribe(
       response => {
         console.log(response.status);
         if (response.status == 'success') {
@@ -302,7 +302,7 @@ export class TECIListaDeviceComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
       }).then((result) => {
         if (result.isConfirmed) {
-          this.dispositivo.unvinccajaDispositivo(this.arrayDetListDispositivo[0]['token_dispositivos'],event.value).subscribe(
+          this.deviceService.unvinccajaDispositivo(this.arrayDetListDispositivo[0]['token_dispositivos'],event.value).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
@@ -357,7 +357,7 @@ export class TECIListaDeviceComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
       }).then((result) => {
         if (result.isConfirmed) {
-          this.dispositivo.actualizacajaDispositivo(this.arrayDetListDispositivo[0]['token_dispositivos'],event.value).subscribe(
+          this.deviceService.actualizacajaDispositivo(this.arrayDetListDispositivo[0]['token_dispositivos'],event.value).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
@@ -413,7 +413,7 @@ export class TECIListaDeviceComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
       }).then((result) => {
         if (result.isConfirmed) {
-          this.dispositivo.unvincCuentaBankDispositivo(this.arrayDetListDispositivo[0]['token_dispositivos'],event.value).subscribe(
+          this.deviceService.unvincCuentaBankDispositivo(this.arrayDetListDispositivo[0]['token_dispositivos'],event.value).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
@@ -469,7 +469,7 @@ export class TECIListaDeviceComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
       }).then((result) => {
         if (result.isConfirmed) {
-          this.dispositivo.actualizacuentaBankDispositivo(this.arrayDetListDispositivo[0]['token_dispositivos'],event.value).subscribe(
+          this.deviceService.actualizacuentaBankDispositivo(this.arrayDetListDispositivo[0]['token_dispositivos'],event.value).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
@@ -525,7 +525,7 @@ export class TECIListaDeviceComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
       }).then((result) => {
         if (result.isConfirmed) {
-          this.dispositivo.unvinccuentaMonDispositivo(this.arrayDetListDispositivo[0]['token_dispositivos'],event.value).subscribe(
+          this.deviceService.unvinccuentaMonDispositivo(this.arrayDetListDispositivo[0]['token_dispositivos'],event.value).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
@@ -581,7 +581,7 @@ export class TECIListaDeviceComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
       }).then((result) => {
         if (result.isConfirmed) {
-          this.dispositivo.actualizacuentaMonDispositivo(this.arrayDetListDispositivo[0]['token_dispositivos'],event.value).subscribe(
+          this.deviceService.actualizacuentaMonDispositivo(this.arrayDetListDispositivo[0]['token_dispositivos'],event.value).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
@@ -636,7 +636,7 @@ export class TECIListaDeviceComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.dispositivo.deleteDispositivo(token_dispositivo).subscribe(
+        this.deviceService.deleteDispositivo(token_dispositivo).subscribe(
           response => {
             console.log(response.status);
             let translate_response = this.translate.instant(response.message);

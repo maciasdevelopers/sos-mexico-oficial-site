@@ -21,6 +21,50 @@ export class PuntoVentaService {
     this.url = global.urlApi;
   }
 
+  newPuntoVentaFinanzas(
+    alias:string,
+    establecimiento:string,
+    responsable:string,
+
+    vinculado_con_fondo_caja:boolean,
+    cajas_vinculadas:any,
+        
+    vinculado_con_cuentas_banc:boolean,
+    cuentas_banc_vinculadas:any,
+        
+    vinculado_con_monederos_electr:boolean,
+    monederos_electr_vinculados:any,
+        
+    vinculado_con_dispositivos:boolean,
+    dispositivos_vinculados:any,
+
+    observaciones:string
+  ): Observable<any>{
+    let data = {
+      "punto_venta_alias":alias,
+      "punto_venta_establecimiento":establecimiento,
+      "punto_venta_responsable":responsable,
+
+      "vinculado_con_fondo_caja":vinculado_con_fondo_caja,
+      "punto_venta_cajas_vinculadas":cajas_vinculadas,
+        
+      "vinculado_con_cuentas_banc":vinculado_con_cuentas_banc,
+      "punto_venta_cuentas_banc_vinculadas":cuentas_banc_vinculadas,
+        
+      "vinculado_con_monederos_electr":vinculado_con_monederos_electr,
+      "punto_venta_monederos_electr_vinculados":monederos_electr_vinculados,
+        
+      "vinculado_con_dispositivos":vinculado_con_dispositivos,
+      "punto_venta_dispositivos_vinculados":dispositivos_vinculados,
+
+      "punto_venta_observaciones":observaciones
+    };
+    console.log(JSON.stringify(data))
+    return this.httpcliente.post(this.url+'finanzas_catalogos_puntodeventa_registrar',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+
 //asociados
   catalogoPuntoDeVenta(): Observable<any>{
     let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras

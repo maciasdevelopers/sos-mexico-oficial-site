@@ -21,11 +21,39 @@
             </div>
           </div>
           <div class="col-12">
-            <p-table #deviceLista [value]="arrayListaDispositivo"
+            <p-table #deviceLista [value]="listaDispositivosRegistrados"
               [globalFilterFields]="['token_dispositivos','folio','tipo','alias']" dataKey="id" [paginator]="true"
               [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
               <ng-template #caption>
-                <div class="flex">
+                <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                  <a class="btn btn_extend" [ngClass]="indicadorDevices == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('hoy');">
+                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                  </a>
+                  <a class="btn btn_extend" [ngClass]="indicadorDevices == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('esta_semana');">
+                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                  </a>
+                  <a class="btn btn_extend" [ngClass]="indicadorDevices == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('este_mes');">
+                    <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                  </a>
+                  <a class="btn btn_extend" [ngClass]="indicadorDevices == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('mes_anterior');">
+                    <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                  </a>
+                  <a id="menuDroDevices" class="btn btn_extend" [ngClass]="indicadorDevices == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                    <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                  </a>
+                  <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroDevices" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                    <div class="col-12 input-group">
+                      <label for="devices_otras_fechas" class="activeInput">Periodo de fechas</label>
+                      <p-datepicker id="devices_otras_fechas" name="devices_otras_fechas" [(ngModel)]="rangoPeriodoDevices" appendTo="body" dateFormat="dd/mm/yy" 
+                        placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verDispositivosTRUE('otras_fechas');"/>
+                    </div>
+                  </div>
+                  <a class="btn btn_extend" [ngClass]="indicadorDevices == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('all_partidas');">
+                    <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                  </a>
+                  <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_pagos();"-->
+                    <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
+                  </a>
                   <p-iconfield iconPosition="left" class="ml-auto">
                     <p-inputicon><i class="pi pi-search"></i></p-inputicon>
                     <input pInputText type="text" (input)="deviceLista.filterGlobal($event.target.value, 'contains')"

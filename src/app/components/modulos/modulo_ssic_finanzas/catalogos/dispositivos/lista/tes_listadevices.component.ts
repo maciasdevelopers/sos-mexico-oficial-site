@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 import Swal from 'sweetalert2';
@@ -12,6 +12,7 @@ import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encryp
 import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.service';
 import { MonederoElectService } from '../../../../../../servicios/ssic/monedero-elect.service';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { Subject, takeUntil } from 'rxjs';
 
 
 @Component({
@@ -45,7 +46,9 @@ import { ComunicacionInternaService } from '../../../../../../servicios/comunica
 export class ListaDevicesTesoreriaComponent implements OnInit {
   public usuario:Usuarios;
   public dispositiv:dispositivosAngularModelo;
-  arrayListaDispositivo:any = [];
+  listaDispositivosRegistrados:any = [];
+  indicadorDevices:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoDevices: Date[] | undefined;
 
   arrayDetListDispositivo:any = [];
   dispositivo_seleccionado:string = "";
@@ -55,9 +58,11 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
   arrayMonederoElectro:any = [];
   arrayPersonal:any = [];
   arrayListaDelDispositivo:any = [];
+    
+  private destruir$ = new Subject<void>();
 
   constructor(
-    private dispositivo:DispositivosServService,
+    private deviceService:DispositivosServService,
     private validator:ValidatorServService,
     private cajaServ:CajaServService,
     private cuentaBan:CuentbancService,
@@ -65,6 +70,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     private monedero:MonederoElectService,
     private relInterna:ComunicacionInternaService,
     private encryptor:ServEncryptService,
+    private cd: ChangeDetectorRef,
     private translate:TranslateService) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.dispositiv = new dispositivosAngularModelo('','','','','','','','');
@@ -74,8 +80,8 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     this.listaDispositivosTRUE();
     this.listarDispositivosEliminados();
     this.getTiposDispositivo();
-    this.getrCajasMonedero();
-    this.getCuentasMonedero();
+    this.getCajasRegistradasActivas();
+    this.getCuentasBankRegistradasActivas();
     this.getMonederosElectronicos();
     this.getResponsablesMonedero();
     this. getRespuestaRegistro();
@@ -89,8 +95,61 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     );
   }
 
+  listaDispositivosTRUE() {
+    this.verDispositivosTRUE(this.indicadorDevices);
+  }
+  
+  verDispositivosTRUE(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
+    this.indicadorDevices = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var devices_otras_fechas = document.getElementById("devices_otras_fechas");
+      if (this.rangoPeriodoDevices && this.rangoPeriodoDevices[1]) {
+        const dateInicio = this.rangoPeriodoDevices[0];
+        const dateFin = this.rangoPeriodoDevices[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(devices_otras_fechas);
+          } else {
+            this.validator.errorInputRow(devices_otras_fechas);
+          }
+        } else {
+          this.validator.errorInputRow(devices_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(devices_otras_fechas);
+      }
+    }
+
+    this.deviceService.verListaDispositivos(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
+      next: (response) => this.procesarRespuestaDeviceList(response),
+      error: (err) => this.manejarErrorDeviceList(err)
+    }); 
+  }
+
+  private procesarRespuestaDeviceList(response: any) {
+    if (response.status === 'success') {
+      this.listaDispositivosRegistrados = response.dispositivo;
+      this.cd.detectChanges();
+    } else {
+      this.listaDispositivosRegistrados = [];
+    }
+  }
+
+  private manejarErrorDeviceList(error: any) {
+    console.error('Error al cargar la lista de dispositivos:', error);
+    this.listaDispositivosRegistrados = [];
+  }
+
   getTiposDispositivo(){
-    this.dispositivo.listaTipoDispositivo().subscribe(
+    this.deviceService.listaTipoDispositivo().subscribe(
       response => {
         console.log(response.status);
         if (response.status == 'success') {
@@ -103,7 +162,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     )
   }
 
-  getrCajasMonedero(){
+  getCajasRegistradasActivas(){
     this.cajaServ.verListaCajas('all_partidas','','').subscribe(
       response => {
         console.log(response);
@@ -117,7 +176,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     )
   }
 
-  getCuentasMonedero(){
+  getCuentasBankRegistradasActivas(){
     this.cuentaBan.catCuentasBancariasMain('all_partidas','','').subscribe(
       response =>{
         if (response.status == 'success') {
@@ -211,23 +270,9 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
       }
     )
   }
-  listaDispositivosTRUE(){
-    this.dispositivo.verListaDispositivos().subscribe(
-      response => {
-        console.log(response);
-        if (response.status == 'success') {
-          this.arrayListaDispositivo = response.dispositivo;
-          //console.log(this.arrayListaDispositivo);
-        }
-      },
-      error =>{
-        console.log(error);
-      }
-    );
-  }
 
   listarDispositivosEliminados(){
-    this.dispositivo.verListaDeleteDispositivo().subscribe(
+    this.deviceService.verListaDeleteDispositivo().subscribe(
       response => {
         console.log(response.status);
         if (response.status == 'success') {
@@ -242,7 +287,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
   }
 
   functViewDispositivo(token_dispositivos:any){
-    this.dispositivo.detalleDispositivo(token_dispositivos).subscribe(
+    this.deviceService.detalleDispositivo(token_dispositivos).subscribe(
       response => {
         console.log(response.status);
         if (response.status == 'success') {
@@ -369,7 +414,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
         cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.dispositivo.actualizaDispositivo(
+        this.deviceService.actualizaDispositivo(
           this.dispositivo_seleccionado,
           this.dispositiv.tipo_dispositivo,
           this.dispositiv.alias_dispositivo,
@@ -470,7 +515,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     }).then((result) => {
       if (result.isConfirmed) {
 
-        this.dispositivo.restaurarDispositivo(token_dispositivos).subscribe(
+        this.deviceService.restaurarDispositivo(token_dispositivos).subscribe(
           response => {
             console.log(response.status);
             let translate_response = this.translate.instant(response.message);
@@ -518,7 +563,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
     }).then((result) => {
       if (result.isConfirmed) {
 
-        this.dispositivo.deletePermDispositivo(token_dispositivos).subscribe(
+        this.deviceService.deletePermDispositivo(token_dispositivos).subscribe(
           response => {
             console.log(response.status);
             let translate_response = this.translate.instant(response.message);

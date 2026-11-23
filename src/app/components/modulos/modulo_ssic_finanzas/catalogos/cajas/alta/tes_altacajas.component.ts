@@ -1,20 +1,12 @@
 import { Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
-import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
-import { BancosServService } from '../../../../../../servicios/ssic/bancos-serv.service';
 import { cajaAngularModelo } from '../../../../../../modelos/cajaAngularModelo';
-import { DireccionesService } from '../../../../../../servicios/ssic/direcciones.service';
 import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.service';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
 import Swal from 'sweetalert2';
-import { InterfMonedas } from '../../../../../../interfaces/interf-monedas';
 import { MonedasService } from '../../../../../../servicios/monedas.service';
-import { MonederoElectService } from '../../../../../../servicios/ssic/monedero-elect.service';
-import { DispositivosServService } from '../../../../../../servicios/ssic/dispositivos-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { global } from '../../../../../../servicios/global_ssic';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { EstablecimientosService } from '../../../../../../servicios/establecimientos';
 
@@ -59,22 +51,16 @@ export class AltaCajasTesoreriaComponent implements OnInit {
 
   constructor(
     private monedasServ:MonedasService,
-    private renderer:Renderer2,
-    private cuentaBan:CuentbancService,
-    private bancos:BancosServService,
     private cajaServ:CajaServService,
-    private dirServ:DireccionesService,
     private employServ:EmpleadosService,
-    private monedero:MonederoElectService,
-    private dispositivo:DispositivosServService,
     private validator:ValidatorServService,
     private relInterna:ComunicacionInternaService,
     private translate:TranslateService,
-    private estabServ:EstablecimientosService,
-    private encryptor:ServEncryptService) {
-      this.caja = new cajaAngularModelo('','','','','','','',false,false,false,false,false,false,'');
-      this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
-      this.txtMonedaCaja = 'bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4';
+    private estabServ:EstablecimientosService
+  ) {
+    this.caja = new cajaAngularModelo('','','','','','','',false,false,false,false,false,false,'');
+    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
+    this.txtMonedaCaja = 'bmVUblp5dHpIVkZXWXhKVVJCekJIZz09OjoxMjM0NTY3ODEyMzQ1Njc4';
   }
 
   ngOnInit(): void {
