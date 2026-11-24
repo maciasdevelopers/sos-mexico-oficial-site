@@ -600,7 +600,7 @@
 	</div>
 	<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
 		<label class="form-check-label" for="flexSwitchCheckReverse">No</label>
-		<input class="form-check-input" type="checkbox" (click)="decideActivarPuntoVent($event.target);"><!---->
+		<input class="form-check-input" type="checkbox" (click)="decideActivarPuntoVenta($event.target);"><!---->
 		<label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
 	</div>
 	<div id="seccion_lista_fondo_caja" class="col-12 noneView" style="padding: 0;">
@@ -612,12 +612,12 @@
         class="w-full md:w-56" (onChange)="selectMonedaVenta($event.value);">
         <ng-template #selectedItem let-selectedOption>
           <div class="flex items-center gap-2">
-            <div>{{selectedOption.code+" "+selectedOption.langEN}}</div>
+            <div>{{selectedOption.folio_puntodeventa+" "+selectedOption.pv_alias}}</div>
           </div>
         </ng-template>
-        <ng-template let-mon #item>
+        <ng-template let-pv #item>
           <div class="flex items-center gap-2">
-            <div>{{mon.code+" "+mon.langEN}}</div>
+            <div>{{pv.folio_puntodeventa+" "+pv.pv_alias+"("+pv.pv_responsable_nombre+")"}}</div>
           </div>
         </ng-template>
       </p-select>
