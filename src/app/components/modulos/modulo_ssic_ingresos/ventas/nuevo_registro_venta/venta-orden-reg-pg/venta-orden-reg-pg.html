@@ -622,10 +622,8 @@
         </ng-template>
       </p-select>
     </div>
-	</div>
-</div>
-<p-divider/>
 
+    @if (vincularPuntoVenta && puntosVentaToken != "") {
 <div #divFormPagoGnral id="divFormPagoGnral" class="col-12 row formaPago"><!-- noneView-->
   <!--COMENTARIO function formaPagoVenta(Catalogo $data)-->
   <div class="col-12 field_header">
@@ -1153,6 +1151,12 @@
         </div>
     </div>
 </div>
+    }
+	</div>
+</div>
+<p-divider/>
+
+
 
 <div class="col-12" style="display: flex;justify-content: end;">
   <a class="btn btn_extend text-bg-success rounded-3" #btnVentaPreReg id="btnVentaPreReg" (click)="verPreViewVenta = true">
