@@ -594,6 +594,38 @@
   </p-fieldset>
 </div>
 
+<div class="col-12 row" style="padding:0!important;">
+	<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
+		<h6 class="title">Vincular con fondo de caja</h6>
+	</div>
+	<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+		<label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+		<input class="form-check-input" type="checkbox" (click)="decideActivarPuntoVent($event.target);"><!---->
+		<label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+	</div>
+	<div id="seccion_lista_fondo_caja" class="col-12 noneView" style="padding: 0;">
+    <div class="col-12 input-group">
+      <label class="activeInput">PUnto de venta</label>
+      <p-select [options]="puntosVentaLista" [(ngModel)]="venta_moneda_opcion"
+        name="venta_moneda_opcion" id="selectedMonedaCode" optionLabel="_filtro_busqueda" [filter]="true"
+        filterBy="_filtro_busqueda" [showClear]="true" [placeholder]="'opt_select' | translate"
+        class="w-full md:w-56" (onChange)="selectMonedaVenta($event.value);">
+        <ng-template #selectedItem let-selectedOption>
+          <div class="flex items-center gap-2">
+            <div>{{selectedOption.code+" "+selectedOption.langEN}}</div>
+          </div>
+        </ng-template>
+        <ng-template let-mon #item>
+          <div class="flex items-center gap-2">
+            <div>{{mon.code+" "+mon.langEN}}</div>
+          </div>
+        </ng-template>
+      </p-select>
+    </div>
+	</div>
+</div>
+<p-divider/>
+
 <div #divFormPagoGnral id="divFormPagoGnral" class="col-12 row formaPago"><!-- noneView-->
   <!--COMENTARIO function formaPagoVenta(Catalogo $data)-->
   <div class="col-12 field_header">
