@@ -7,8 +7,7 @@
 					<input class="validate" name="producto_regCat" type="text" required (keyup)="keyupPuntoVentaAlias($event.target);" (keypress)="onKeyPressAlfa($event);">
 				</div>
 				<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6 input-group">
-					<label for="producto_regCat" id="lblProducto" class="activeInput">Establecimiento</label>
-					<!--<input class="validate" name="direccionEstablecimExt" type="text" (keyup)="keyupPuntoVentaNombre($event.target);" (keypress)="onKeyPressAlfa($event);">-->          
+					<label for="producto_regCat" id="lblProducto" class="activeInput">Establecimiento</label>        
           <p-select [options]="arrayEstablecimientos" id="selectedEstabLista" name="selectedEstabLista" optionLabel="estab_alias" [filter]="true" 
             filterBy="estab_folio,estab_alias" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="validaEstablecimiento($event.value);">
             <ng-template #selectedItem let-sel>
@@ -354,7 +353,6 @@
               </ng-template>
               <ng-template #header>
                 <tr>
-                  <th class="ultimo"></th>
                   <th pSortableColumn="folio">Folio&nbsp;<p-sortIcon field="folio" /></th>
                   <th pSortableColumn="tipo">Tipo de dispositivo&nbsp;<p-sortIcon field="tipo" /></th>
                   <th pSortableColumn="alias">Alias&nbsp;<p-sortIcon field="alias" /></th>
@@ -375,7 +373,7 @@
               </ng-template>
               <ng-template pTemplate="emptymessage">
                 <tr>
-                  <td colspan="5" class="text-center py-4">
+                  <td colspan="4" class="text-center py-4">
                     <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                     <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                       {{'no_rows' | translate}}

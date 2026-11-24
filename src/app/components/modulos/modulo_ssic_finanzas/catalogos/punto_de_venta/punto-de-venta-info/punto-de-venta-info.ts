@@ -585,7 +585,14 @@ export class PuntoDeVentaInfo implements OnInit {
     this.monedero.catalogoMonederosElect(filtro,periodo_inicio,periodo_fin).subscribe({
       next: (response) => {
         if (response.status === 'success') {
-          this.listMonederoElectro = response.monedero
+          const pvtaActual = this.puntoVentaDetalle[0];
+          const monedYaVinculados = new Set(
+            (pvtaActual?.monederos_electr_vinculados || []).map((cm: any) => cm.token_cuentaMon)
+          );
+
+          this.listMonederoElectro = response.monedero.filter(
+            (cta: any) => !monedYaVinculados.has(cta.token_cuentaMon)
+          );
           this.cd.detectChanges();
         } else {
           this.listMonederoElectro = [];
@@ -670,7 +677,14 @@ export class PuntoDeVentaInfo implements OnInit {
     this.deviceService.verListaDispositivos(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
       next: (response) => {
         if (response.status === 'success') {
-          this.listaDispositivosRegistrados = response.dispositivo;
+          const pvtaActual = this.puntoVentaDetalle[0];
+          const devicesYaVinculados = new Set(
+            (pvtaActual?.dispositivos_vinculados || []).map((dv: any) => dv.token_dispositivos)
+          );
+
+          this.listaDispositivosRegistrados = response.dispositivo.filter(
+            (cta: any) => !devicesYaVinculados.has(cta.token_dispositivos)
+          );
           this.cd.detectChanges();
         } else {
           this.listaDispositivosRegistrados = [];
@@ -728,6 +742,11 @@ export class PuntoDeVentaInfo implements OnInit {
     const okResponsable = this.pVentaModel.responsable != "";
     const okObservaciones = this.pVentaModel.observaciones != "" && this.validator.filtroAlfaNumerico(this.pVentaModel.observaciones) && this.pVentaModel.observaciones.length >= 4;
 
+    const cajasDelete = puntoVenta.cajas_vinculadas.filter((cja:any) => cja.eliminar_caja);
+    const cuentasDelete = puntoVenta.cuentas_banc_vinculadas.filter((cta:any) => cta.eliminar_cuenta);
+    const moneEleDelete = puntoVenta.monederos_electr_vinculados.filter((mnd:any) => mnd.eliminar_monedero);
+    const devivesDelete = puntoVenta.dispositivos_vinculados.filter((dvc:any) => dvc.eliminar_dispositivo);
+
     if (!okAlias || !okEstablecimiento || !okResponsable || !okObservaciones) {
       return false;
     }
@@ -748,22 +767,30 @@ export class PuntoDeVentaInfo implements OnInit {
       return false;
     }
 
+    console.log(cajasDelete.length)
     const original = puntoVenta; 
     if (!original) return false;
+
+    const okCajasDelete = cajasDelete.length > 0;
+    const okCuentasDelete = cuentasDelete.length > 0;
+    const okMoneEleDelete = moneEleDelete.length > 0;
+    const okDevicesDelete = devivesDelete.length > 0;
 
     const huboCambios = 
       this.pVentaModel.alias !== original.pv_alias ||
       this.pVentaModel.establecimiento !== original.pv_direccion_token ||
       this.pVentaModel.responsable !== original.pv_responsable_token ||
       this.pVentaModel.observaciones !== original.pv_observaciones ||
+      
       this.pVentaModel.vincular_fondo_caja !== original.vinculado_con_fondo_caja ||
       this.pVentaModel.vincular_cuentas_banc !== original.vinculado_con_cuentas_banc ||
       this.pVentaModel.vincular_monederos_electr !== original.vinculado_con_monederos_electr ||
-      this.pVentaModel.vincular_dispositivos !== original.vinculado_con_dispositivos ||
-      !this.sonArreglosIguales(this.pVentaModel.cajas_vinculadas, original.cajas_vinculadas) ||
-      !this.sonArreglosIguales(this.pVentaModel.cuentas_banc_vinculadas, original.cuentas_banc_vinculadas) ||
-      !this.sonArreglosIguales(this.pVentaModel.monederos_electr_vinculados, original.monederos_electr_vinculados) ||
-      !this.sonArreglosIguales(this.pVentaModel.dispositivos_vinculados, original.dispositivos_vinculados);
+      this.pVentaModel.vincular_dispositivos !== original.vinculado_con_dispositivos;// ||
+
+      //this.pVentaModel.cajas_vinculadas.length > 0 || okCajasDelete ||
+      //this.pVentaModel.cuentas_banc_vinculadas.length > 0 || okCuentasDelete ||
+      //this.pVentaModel.monederos_electr_vinculados.length > 0 || okMoneEleDelete ||
+      //this.pVentaModel.dispositivos_vinculados.length > 0 || okDevicesDelete;
   
     // Solo devuelve true si pasó las validaciones Y hubo al menos un cambio
     return huboCambios;

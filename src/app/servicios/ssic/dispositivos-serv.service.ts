@@ -37,7 +37,8 @@ export class DispositivosServService {
 
   verListaDispositivos(filtro:any,periodo_inicio:string = '',periodo_fin:string = ''): Observable<any>{
     let data = {"periodo":filtro,"periodo_inicio":periodo_inicio,"periodo_fin":periodo_fin};
-    return this.httpcliente.post(this.url+'verlistadisovig',data).pipe(catchError(this.handlerError));
+    return this.httpcliente.post(this.url+'verlistadisovig',data)
+    .pipe(catchError(this.handlerError));
   }
 
   actualizaDispositivo(

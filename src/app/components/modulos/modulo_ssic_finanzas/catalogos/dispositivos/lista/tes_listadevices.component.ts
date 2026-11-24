@@ -77,7 +77,7 @@ export class ListaDevicesTesoreriaComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.listaDispositivosTRUE();
+    this.verDispositivosTRUE('hoy');
     this.listarDispositivosEliminados();
     this.getTiposDispositivo();
     this.getCajasRegistradasActivas();
