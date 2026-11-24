@@ -135,6 +135,7 @@ import { SoliCancelacionAnticipos } from './finanzas-solicitudes-cancelacion/sol
 import { TooltipModule } from 'primeng/tooltip';
 import { CuentasBankInfo } from './catalogos/cuentas_bancarias/cuentas-bank-info/cuentas-bank-info';
 import { PuntoDeVentaInfo } from './catalogos/punto_de_venta/punto-de-venta-info/punto-de-venta-info';
+import { CardModule } from 'primeng/card';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -264,6 +265,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ChartModule,
     IconFieldModule,
     InputIconModule,
+    CardModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

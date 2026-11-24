@@ -247,7 +247,7 @@ export class AltaVentasMostradorComponent implements OnInit {
   }
 
   listarPuntosDVenta(){
-    this.pvServ.catalogoPuntoDeVenta().subscribe(
+    this.pvServ.catalogoPuntoDeVentaAsociados().subscribe(
       response => {
         if (response.status == 'success') {
           this.listaPuntoVenta = response.catalogo;

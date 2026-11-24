@@ -1,1 +1,581 @@
-<p>punto-de-venta-info works!</p>
+@for (pvtaDet of puntoVentaDetalle; track $index) {
+  <div class="col-12 row">
+    <form class="formVentaPunto" #formVentaPunto="ngForm" [formGroup]="infoPuntoVenta" autocomplete="off" enctype="multipart/form-data" (ngSubmit)="validateToUpdate(pvtaDet) && registrarPuntoVenta();">
+      <div class="divRegImpuesto row">
+        <div class="col-12 row">
+          <div class="col-12 input-group">
+            <label for="producto_regCat" id="lblProducto" class="activeInput">* Alias</label>
+            <input class="validate" name="producto_regCat" type="text" [value]="pvtaDet.pv_alias" required (keyup)="keyupPuntoVentaAlias($event.target,pvtaDet);" (keypress)="onKeyPressAlfa($event);">
+          </div>
+          <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6 input-group">
+            <label for="producto_regCat" id="lblProducto" class="activeInput">Establecimiento</label>
+            <p-select [options]="arrayEstablecimientos" id="selectedEstabLista" formControlName="establecimiento_alias" name="selectedEstabLista" optionLabel="estab_alias" [filter]="true" 
+              filterBy="estab_folio,estab_alias" [showClear]="true" optionValue="estab_alias" appendTo="body" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="validaEstablecimiento($event.value,pvtaDet);">
+              <ng-template #selectedItem let-sel>
+                <div class="flex items-center gap-2"><div>{{sel.estab_folio+' '+sel.estab_alias}}</div></div>
+              </ng-template>
+              <ng-template let-estab #item>
+                <div class="flex items-center gap-2"><div>{{estab.estab_alias+' '+(estab.estab_ubicacion_pais == 'Mx' ? estab.colonia_main+' CP.'+estab.c_postal_main+', '+estab.municipio_main+', Estado: '+estab.estado_main : estab.dir_completa+', CP.'+estab.cod_postalext+', '+estab.pais_nombre)}}</div></div>
+              </ng-template>
+            </p-select>
+          </div>
+          <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6 input-group">
+            <label for="producto_regCat" id="lblProducto" class="activeInput">Responsable</label>
+            <p-select [options]="listTrabajadoresRespons" id="selectedTrabajador" formControlName="responsable_nombre" name="selectedTrabajador" optionLabel="nombre_completo" [filter]="true"
+              filterBy="nombre_completo" [showClear]="true" optionValue="nombre_completo" appendTo="body" [placeholder]="'opt_select' | translate" class="w-full md:w-56" 
+              (onChange)="changeEmpleadoPuntoVenta($event.value,pvtaDet);">
+              <ng-template #selectedItem let-workwerSelected>
+                <div class="flex items-center gap-2"><div>{{workwerSelected.folio_empleado+" "+workwerSelected.nombre_completo}}</div></div>
+              </ng-template>
+              <ng-template let-worker #item>
+                <div class="flex items-center gap-2"><div>{{worker.folio_empleado+" "+worker.nombre_completo}}</div></div>
+              </ng-template>
+            </p-select>
+          </div>
+          
+          <p-card class="card_panel_main max-w-sm w-full" header="Vinculo con cajas" styleClass="mt-2 mb-3 shadow-1">
+            <div class="col-12 row" style="padding:0!important;">
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
+                <h6 class="title">Vincular con fondo de caja</h6>
+              </div>
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                <input class="form-check-input" type="checkbox" [checked]="pvtaDet.vinculado_con_fondo_caja" (click)="decideVinculaFondoCaja($event.target);">
+                <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+              </div>
+              @if (pvtaDet.vinculado_con_fondo_caja) {
+                <p-divider/>
+              }
+              <div id="seccion_lista_fondo_caja" class="col-12 row" [ngClass]="pvtaDet.vinculado_con_fondo_caja ? '' : 'noneView'" style="padding: 0;">
+                <p-card class="card_panel_main max-w-sm w-full" header="Cajas vinculadas" styleClass="mt-2 mb-3 shadow-1">
+                  <p-table #listCajasVinc [value]="pvtaDet.cajas_vinculadas" [globalFilterFields]="['token_caja','caja_folio','caja_alias','establecimiento']" dataKey="id"
+                    [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+                    <ng-template #caption>
+                      <div class="flex">
+                        <p-iconfield iconPosition="left" class="ml-auto">
+                          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                          <input pInputText type="text" (input)="listCajasVinc.filterGlobal($event.target.value, 'contains')"
+                            placeholder="{{'bus_car' | translate}}" />
+                        </p-iconfield>
+                      </div>
+                    </ng-template>
+                    <ng-template #header>
+                      <tr>
+                        <th pSortableColumn="caja_folio">No. caja &nbsp;<p-sortIcon field="caja_folio" /></th>
+                        <th pSortableColumn="caja_alias">Alias &nbsp;<p-sortIcon field="caja_alias" /></th>
+                        <th class="ultimo"></th>
+                      </tr>
+                    </ng-template>
+                    <ng-template #body let-cjaVinc>
+                      <tr>
+                        <td>{{cjaVinc.caja_folio}}</td>
+                        <td>{{cjaVinc.caja_alias}}</td>
+                        <td class="ultimo">
+                          <div class="form-check form-switch form-check-reverse switch_primario switch_delete" style="justify-content: center;flex-direction: column;">
+                            <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox"
+                              [checked]="cjaVinc.eliminar_caja"
+                              (click)="cjaVinc.eliminar_caja = true;"
+                              style="width: 80%!important;">
+                          </div>
+                        </td>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="3" class="text-center py-4">
+                          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                            {{'no_rows' | translate}}
+                          </p>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </p-card>
+                <p-divider/>
+                <p-card class="card_panel_main max-w-sm w-full" header="Cajas para vincular" styleClass="mt-2 mb-3 shadow-1">
+                  <p-table #listCajasTable id="tabla_cajas_gral" [value]="listaCajasRegistradas" [globalFilterFields]="['token_caja','caja_folio','caja_alias','establecimiento']" dataKey="id"
+                    [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+                    <ng-template #caption>
+                      <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('hoy');">
+                          <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                        </a>
+                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('esta_semana');">
+                          <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                        </a>
+                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('este_mes');">
+                          <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                        </a>
+                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('mes_anterior');">
+                          <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                        </a>
+                        <a id="menuDropCajaRangos" class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                          <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                        </a>
+                        <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDropCajaRangos" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                          <div class="col-12 input-group">
+                            <label for="caja_list_otras_fechas" class="activeInput">Periodo de fechas</label>
+                            <p-datepicker id="caja_list_otras_fechas" name="caja_list_otras_fechas" [(ngModel)]="rangoPeriodoCajasRegistradas" [ngModelOptions]="{standalone: true}" appendTo="body" dateFormat="dd/mm/yy" 
+                              placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="listadoCajas('otras_fechas');" />
+                          </div>
+                        </div>
+                        <a class="btn btn_extend" [ngClass]="indicador_cajas_registradas == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="listadoCajas('all_partidas');">
+                          <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                        </a>
+                        <p-iconfield iconPosition="left" class="ml-auto">
+                          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                          <input pInputText type="text" (input)="listCajasTable.filterGlobal($event.target.value, 'contains')"
+                            placeholder="{{'bus_car' | translate}}" />
+                        </p-iconfield>
+                      </div>
+                    </ng-template>
+                    <ng-template #header>
+                      <tr>
+                        <th pSortableColumn="caja_folio">No. caja &nbsp;<p-sortIcon field="caja_folio" /></th>
+                        <th pSortableColumn="caja_alias">Alias &nbsp;<p-sortIcon field="caja_alias" /></th>
+                        <th pSortableColumn="establecimiento">Almacen (Alias) &nbsp;<p-sortIcon field="establecimiento" /></th>
+                        <th pSortableColumn="salDoCaja">Saldo&nbsp;<p-sortIcon field="salDoCaja" /></th>
+                        <th class="ultimo"></th>
+                      </tr>
+                    </ng-template>
+                    <ng-template #body let-cja>
+                      <tr>
+                        <td>{{cja.caja_folio}}</td>
+                        <td>{{cja.caja_alias}}</td>
+                        <td>{{cja.establecimiento}}</td>
+                        <td class="td_importes">{{cja.salDoCaja}}</td>
+                        <td>
+                          <div class="form-check radio_check">
+                            <input class="form-check-input" type="checkbox" name="selectCaja" [checked]="estaCajaVinculada(cja)" (change)="onToggleCaja(cja, $event)">
+                          </div>
+                        </td>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="5" class="text-center py-4">
+                          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                            {{'no_rows' | translate}}
+                          </p>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </p-card>
+              </div>
+            </div>
+          </p-card>
+          <p-divider/>
+
+          <p-card class="card_panel_main max-w-sm w-full" header="Vinculo con cuentas bancarias" styleClass="mt-2 mb-3 shadow-1">
+            <div class="col-12 row" style="padding:0!important;">
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
+                <h6 class="title">Vincular con cuentas bancarias</h6>
+              </div>
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                <input class="form-check-input" type="checkbox" [checked]="pvtaDet.vinculado_con_cuentas_banc" (click)="decideVinculaBankAccounts($event.target);">
+                <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+              </div>
+              <div id="seccion_lista_cuentas_bancarias" class="col-12" [ngClass]="pvtaDet.vinculado_con_cuentas_banc ? '' : 'noneView'" style="padding: 0;">
+                <p-card class="card_panel_main max-w-sm w-full" header="Cuentas bancarias vinculadas" styleClass="mt-2 mb-3 shadow-1">
+                  <p-table #cuentBancVinc id="lisCuentBancos" [value]="pvtaDet.cuentas_banc_vinculadas" dataKey="id" [paginator]="true"
+                    [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
+                    [globalFilterFields]="['token_cuenta','folio_cuenta','banco_clave','banco_nombre_comercial','cuenta_bancaria','cuenta_view','cuenta_time','egresos','ingresos','v_humano']">
+                    <ng-template #caption>
+                      <div class="flex">
+                        <p-iconfield iconPosition="left" class="ml-auto">
+                          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                          <input pInputText type="text" (input)="cuentBancVinc.filterGlobal($event.target.value, 'contains')"
+                            placeholder="{{'bus_car' | translate}}" />
+                        </p-iconfield>
+                      </div>
+                    </ng-template>
+                    <ng-template #header>
+                      <tr>
+                        <th pSortableColumn="folio_cuenta">folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
+                        <th pSortableColumn="banco_nombre_comercial">banco&nbsp;<p-sortIcon field="banco_nombre_comercial" /></th>
+                        <th pSortableColumn="cuenta_bancaria">cuenta&nbsp;<p-sortIcon field="cuenta_bancaria" /></th>
+                        <th pSortableColumn="cuenta_moneda">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="cuenta_moneda" /></th>
+                        <th pSortableColumn="cuenta_contable">Cuenta contable&nbsp;<p-sortIcon field="cuenta_contable" /></th>
+                        <th pSortableColumn="egresos">Egresos y cuentas por pagar&nbsp;<p-sortIcon field="egresos" /></th>
+                        <th pSortableColumn="ingresos">Ingresos y cuentas por cobrar&nbsp;<p-sortIcon field="ingresos" /></th>
+                        <th pSortableColumn="v_humano">Valor humano&nbsp;<p-sortIcon field="v_humano" /></th>
+                        <th class="ultimo"></th>
+                      </tr>
+                    </ng-template>
+                    <ng-template #body let-bankCta>
+                      <tr>
+                        <td>{{bankCta.folio_cuenta}}</td>
+                        <td class="name">{{bankCta.banco_clave+' - '+bankCta.banco_nombre_comercial}}</td>
+                        <td class="noneView">{{bankCta.cuenta_bancaria}}</td>
+                        <td>{{bankCta.cuenta_bancaria}}</td>
+                        <td>{{bankCta.cuenta_moneda}}</td>
+                        <td>{{bankCta.cuenta_contable}}</td>
+                        <td>{{bankCta.egresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                        <td>{{bankCta.ingresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                        <td>{{bankCta.v_humano ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                        <td>
+                          <div class="form-check form-switch form-check-reverse switch_primario switch_delete" style="justify-content: center;flex-direction: column;">
+                            <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox"
+                              [checked]="bankCta.eliminar_cuenta"
+                              (click)="bankCta.eliminar_cuenta = true;"
+                              style="width: 80%!important;">
+                          </div>
+                        </td>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="10" class="text-center py-4">
+                          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                            {{'no_rows' | translate}}
+                          </p>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </p-card>
+                <p-divider/>
+                <p-card class="card_panel_main max-w-sm w-full" header="Cuentas bancarias para vincular" styleClass="mt-2 mb-3 shadow-1">
+                  <p-table #listCuentBanc id="lisCuentBancos" [value]="arrayCuentBanc" dataKey="id" [paginator]="true"
+                    [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]"
+                    [globalFilterFields]="['token_cuenta','folio_cuenta','banco_clave','banco_nombre_comercial','cuenta_bancaria','cuenta_view','cuenta_time','egresos','ingresos','v_humano']">
+                    <ng-template #caption>
+                      <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('hoy');">
+                          <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                        </a>
+                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('esta_semana');">
+                          <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                        </a>
+                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('este_mes');">
+                          <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                        </a>
+                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('mes_anterior');">
+                          <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                        </a>
+                        <a id="menuDroAccountBank" class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                          <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                        </a>
+                        <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroAccountBank" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                          <div class="col-12 input-group">
+                            <label for="account_bank_otras_fechas" class="activeInput">Periodo de fechas</label>
+                            <p-datepicker id="account_bank_otras_fechas" name="account_bank_otras_fechas" [(ngModel)]="rangoPeriodoCuentBanc" [ngModelOptions]="{standalone: true}" appendTo="body" dateFormat="dd/mm/yy" 
+                              placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verCuentasBancariaTRUE('otras_fechas');"/>
+                          </div>
+                        </div>
+                        <a class="btn btn_extend" [ngClass]="indicadorCuentBanc == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verCuentasBancariaTRUE('all_partidas');">
+                          <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                        </a>
+                        <p-iconfield iconPosition="left" class="ml-auto">
+                          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                          <input pInputText type="text" (input)="listCuentBanc.filterGlobal($event.target.value, 'contains')"
+                            placeholder="{{'bus_car' | translate}}" />
+                        </p-iconfield>
+                      </div>
+                    </ng-template>
+                    <ng-template #header>
+                      <tr>
+                        <th pSortableColumn="folio_cuenta">folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
+                        <th pSortableColumn="banco_nombre_comercial">banco&nbsp;<p-sortIcon field="banco_nombre_comercial" /></th>
+                        <th pSortableColumn="cuenta_bancaria">cuenta&nbsp;<p-sortIcon field="cuenta_bancaria" /></th>
+                        <th pSortableColumn="cuenta_moneda">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="cuenta_moneda" /></th>
+                        <th pSortableColumn="cuenta_contable">Cuenta contable&nbsp;<p-sortIcon field="cuenta_contable" /></th>
+                        <th pSortableColumn="egresos">Egresos y cuentas por pagar&nbsp;<p-sortIcon field="egresos" /></th>
+                        <th pSortableColumn="ingresos">Ingresos y cuentas por cobrar&nbsp;<p-sortIcon field="ingresos" /></th>
+                        <th pSortableColumn="v_humano">Valor humano&nbsp;<p-sortIcon field="v_humano" /></th>
+                        <th pSortableColumn="saldo_cuenta_format">Saldo&nbsp;<p-sortIcon field="saldo_cuenta_format" /></th>
+                        <th class="ultimo"></th>
+                      </tr>
+                    </ng-template>
+                    <ng-template #body let-ctaBank>
+                      <tr>
+                        <td>{{ctaBank.folio_cuenta}}</td>
+                        <td class="name">{{ctaBank.banco_clave+' - '+ctaBank.banco_nombre_comercial}}</td>
+                        <td class="noneView">{{ctaBank.cuenta_bancaria}}</td>
+                        <td>
+                          <a class="btn btn_extend bg-blue-600" (click)="functCuentaNumber(ctaBank.token_cuenta);">
+                            {{ctaBank.cuenta_bancaria}}&nbsp;<i class="fa-solid" [ngClass]="ctaBank.cuenta_view ? 'fa-user-clock' : 'fa-eye'"></i>&nbsp;{{ctaBank.cuenta_view ? " "+ctaBank.cuenta_time : ""}}
+                          </a>
+                        </td>
+                        <td>{{ctaBank.cuenta_moneda}}</td>
+                        <td>{{ctaBank.cuenta_contable}}</td>
+                        <td>{{ctaBank.egresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                        <td>{{ctaBank.ingresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                        <td>{{ctaBank.v_humano ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                        <td class="td_importes">{{ctaBank.saldo_cuenta_format}}</td>
+                        <td>
+                          <div class="form-check radio_check">
+                            <input class="form-check-input" type="checkbox" name="selectCaja" [checked]="estaCuentaBankVinculada(ctaBank)" (change)="onToggleCuentaBank(ctaBank, $event)">
+                          </div>
+                        </td>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="11" class="text-center py-4">
+                          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                            {{'no_rows' | translate}}
+                          </p>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </p-card>
+              </div>
+            </div>
+            <p-divider/>
+          </p-card>
+          <p-divider/>
+          
+          <p-card class="card_panel_main max-w-sm w-full" header="Vinculo con monederos electr&oacute;nicos" styleClass="mt-2 mb-3 shadow-1">
+            <div class="col-12 row" style="padding:0!important;">
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
+                <h6 class="title">Vincular con monederos electr&oacute;nicos</h6>
+              </div>
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                <input class="form-check-input" type="checkbox" [checked]="pvtaDet.vinculado_con_monederos_electr" (click)="decideVinculaMonedElectr($event.target);"><!---->
+                <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+              </div>
+              <div id="seccion_lista_monederos" class="col-12" [ngClass]="pvtaDet.vinculado_con_monederos_electr ? '' : 'noneView'" style="padding: 0;">
+                <p-card class="card_panel_main max-w-sm w-full" header="Monederos electr&oacute;nicos vinculados" styleClass="mt-2 mb-3 shadow-1">
+                  <p-table #monElectVinc id="tableMonederoElectro" [value]="pvtaDet.monederos_electr_vinculados" [globalFilterFields]="['token_cuentaMon','folio_cuenta','monedero','cuenta_monedero','egresos','ingresos','v_humano']"
+                    dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+                    <ng-template #caption>
+                      <div class="flex">
+                        <p-iconfield iconPosition="left" class="ml-auto">
+                          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                          <input pInputText type="text" (input)="monElectVinc.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                        </p-iconfield>
+                      </div>
+                    </ng-template>
+                    <ng-template #header>
+                      <tr>
+                        <th pSortableColumn="folio_cuenta">Folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
+                        <th pSortableColumn="monedero">Monedero&nbsp;<p-sortIcon field="monedero" /></th>
+                        <th pSortableColumn="cuenta_monedero">Cuenta&nbsp;<p-sortIcon field="cuenta_monedero" /></th>
+                        <th pSortableColumn="egresos">Egresos y cuentas por pagar&nbsp;<p-sortIcon field="egresos" /></th>
+                        <th pSortableColumn="ingresos">Ingresos y cuentas por cobrar&nbsp;<p-sortIcon field="ingresos" /></th>
+                        <th pSortableColumn="v_humano">Valor humano&nbsp;<p-sortIcon field="v_humano" /></th>
+                        <th class="ultimo"></th>
+                      </tr>
+                    </ng-template>
+                    <ng-template #body let-monVincElect>
+                      <tr>
+                        <td>{{monVincElect.folio_cuenta}}</td>
+                        <td>{{monVincElect.plataforma_electronica}}</td>
+                        <td>{{monVincElect.cuenta_monedero}}</td>
+                        <td>{{monVincElect.egresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                        <td>{{monVincElect.ingresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                        <td>{{monVincElect.v_humano ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                        <td class="ultimo">
+                          <div class="form-check form-switch form-check-reverse switch_primario switch_delete" style="justify-content: center;flex-direction: column;">
+                            <input class="form-check-input selectSwitchProvProd" name="selectImpProd" type="checkbox"
+                              [checked]="monVincElect.eliminar_monedero"
+                              (click)="monVincElect.eliminar_monedero = true;"
+                              style="width: 80%!important;">
+                          </div>
+                        </td>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="7" class="text-center py-4">
+                          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                            {{'no_rows' | translate}}
+                          </p>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </p-card>
+                <p-divider/>
+                <p-card class="card_panel_main max-w-sm w-full" header="Monederos electr&oacute;nicos para vincular" styleClass="mt-2 mb-3 shadow-1">
+                  <p-table #monElectList id="tableMonederoElectro" [value]="listMonederoElectro" [globalFilterFields]="['token_cuentaMon','folio_cuenta','monedero','cuenta_monedero','egresos','ingresos','v_humano']"
+                    dataKey="id" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+                    <ng-template #caption>
+                      <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('hoy');">
+                          <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                        </a>
+                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('esta_semana');">
+                          <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                        </a>
+                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('este_mes');">
+                          <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                        </a>
+                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('mes_anterior');">
+                          <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                        </a>
+                        <a id="menuDroElectMoned" class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                          <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                        </a>
+                        <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroElectMoned" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                          <div class="col-12 input-group">
+                            <label for="moned_otras_fechas" class="activeInput">Periodo de fechas</label>
+                            <p-datepicker id="moned_otras_fechas" name="moned_otras_fechas" [(ngModel)]="rangoPeriodoMonederoElectro" [ngModelOptions]="{standalone: true}" appendTo="body" dateFormat="dd/mm/yy" 
+                              placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verMonederosElect('otras_fechas');"/>
+                          </div>
+                        </div>
+                        <a class="btn btn_extend" [ngClass]="indicadorMonederoElectro == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verMonederosElect('all_partidas');">
+                          <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                        </a>
+                        <p-iconfield iconPosition="left" class="ml-auto">
+                          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                          <input pInputText type="text" (input)="monElectList.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+                        </p-iconfield>
+                      </div>
+                    </ng-template>
+                    <ng-template #header>
+                      <tr>
+                        <th pSortableColumn="folio_cuenta">Folio&nbsp;<p-sortIcon field="folio_cuenta" /></th>
+                        <th pSortableColumn="monedero">Monedero&nbsp;<p-sortIcon field="monedero" /></th>
+                        <th pSortableColumn="cuenta_monedero">Cuenta&nbsp;<p-sortIcon field="cuenta_monedero" /></th>
+                        <th pSortableColumn="egresos">Egresos y cuentas por pagar&nbsp;<p-sortIcon field="egresos" /></th>
+                        <th pSortableColumn="ingresos">Ingresos y cuentas por cobrar&nbsp;<p-sortIcon field="ingresos" /></th>
+                        <th pSortableColumn="v_humano">Valor humano&nbsp;<p-sortIcon field="v_humano" /></th>
+                        <th pSortableColumn="saldo_cuenta_format">Saldo&nbsp;<p-sortIcon field="saldo_cuenta_format" /></th>
+                        <th class="ultimo"></th>
+                      </tr>
+                    </ng-template>
+                    <ng-template #body let-monElect>
+                      <tr>
+                        <td>{{monElect.folio_cuenta}}</td>
+                        <td>{{monElect.plataforma_electronica}}</td>
+                        <td>{{monElect.cuenta_monedero}}</td>
+                        <td>{{monElect.egresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                        <td>{{monElect.ingresos ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                        <td>{{monElect.v_humano ? ['enabled' | translate] : ['disabled' | translate]}}</td>
+                        <td>{{monElect.saldo_cuenta_format}}</td>
+                        <td>
+                          <div class="form-check radio_check">
+                            <input class="form-check-input" type="checkbox" name="selectCaja" [checked]="estaMonedElectVinculado(monElect)" (change)="onToggleMonedElect(monElect, $event)">
+                          </div>
+                        </td>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="8" class="text-center py-4">
+                          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                            {{'no_rows' | translate}}
+                          </p>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </p-card>
+              </div>
+            </div>
+          </p-card>
+          <p-divider/>
+
+          <p-card class="card_panel_main max-w-sm w-full" header="Vinculo con dispositivos" styleClass="mt-2 mb-3 shadow-1">
+            <div class="col-12 row" style="padding:0!important;">
+              <div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
+                <h6 class="title">Vincular con dispositivos</h6>
+              </div>
+              <div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
+                <label class="form-check-label" for="flexSwitchCheckReverse">No</label>
+                <input class="form-check-input" type="checkbox" [checked]="pvtaDet.vinculado_con_dispositivos" (click)="decideVinculaDevices($event.target);"><!---->
+                <label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
+              </div>
+              <div id="seccion_lista_dispositivos" class="col-12" [ngClass]="pvtaDet.vinculado_con_dispositivos ? '' : 'noneView'" style="padding: 0;">
+                <p-table #deviceLista [value]="listaDispositivosRegistrados"
+                  [globalFilterFields]="['token_dispositivos','folio','tipo','alias']" dataKey="id" [paginator]="true"
+                  [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+                  <ng-template #caption>
+                    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                      <a class="btn btn_extend" [ngClass]="indicadorDevices == 'hoy' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('hoy');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Hoy
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorDevices == 'esta_semana' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('esta_semana');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Esta semana
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorDevices == 'este_mes' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('este_mes');">
+                        <i class="fa-solid fa-calendar-days"></i>&nbsp;Este mes
+                      </a>
+                      <a class="btn btn_extend" [ngClass]="indicadorDevices == 'mes_anterior' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('mes_anterior');">
+                        <i class="fa-solid fa-arrow-left"></i>&nbsp;mes anterior
+                      </a>
+                      <a id="menuDroDevices" class="btn btn_extend" [ngClass]="indicadorDevices == 'otras_fechas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" ngbDropdownToggle>
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;otras fechas
+                      </a>
+                      <div class="dropdown-menu-end menu-despegable" ngbDropdownMenu="menuDroDevices" style="padding: 0!important; margin: 0!important; width: max-content!important; max-height: 400px; overflow-y: auto;">
+                        <div class="col-12 input-group">
+                          <label for="devices_otras_fechas" class="activeInput">Periodo de fechas</label>
+                          <p-datepicker id="devices_otras_fechas" name="devices_otras_fechas" [(ngModel)]="rangoPeriodoDevices" [ngModelOptions]="{standalone: true}" appendTo="body" dateFormat="dd/mm/yy" 
+                            placeholder="dd/mm/aaaa" selectionMode="range" (onSelect)="verDispositivosTRUE('otras_fechas');"/>
+                        </div>
+                      </div>
+                      <a class="btn btn_extend" [ngClass]="indicadorDevices == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="verDispositivosTRUE('all_partidas');">
+                        <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
+                      </a>
+                      <p-iconfield iconPosition="left" class="ml-auto">
+                        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                        <input pInputText type="text" (input)="deviceLista.filterGlobal($event.target.value, 'contains')"
+                          placeholder="{{'bus_car' | translate}}" />
+                      </p-iconfield>
+                    </div>
+                  </ng-template>
+                  <ng-template #header>
+                    <tr>
+                      <th class="ultimo"></th>
+                      <th pSortableColumn="folio">Folio&nbsp;<p-sortIcon field="folio" /></th>
+                      <th pSortableColumn="tipo">Tipo de dispositivo&nbsp;<p-sortIcon field="tipo" /></th>
+                      <th pSortableColumn="alias">Alias&nbsp;<p-sortIcon field="alias" /></th>
+                      <th class="ultimo"></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template #body let-disp>
+                    <tr>
+                      <td>{{disp.folio}}</td>
+                      <td>{{disp.tipo}}</td>
+                      <td>{{disp.alias}}</td>
+                      <td>
+                        <div class="form-check radio_check">
+                          <input class="form-check-input" type="checkbox" name="selectCaja" [checked]="estaDispositivoVinculado(disp)" (change)="onToggleDispositivo(disp, $event)">
+                        </div>
+                      </td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="5" class="text-center py-4">
+                        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                          {{'no_rows' | translate}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </div>
+            </div>
+          </p-card>
+          <p-divider/>
+  
+          <div class="col-12 input-group">
+            <label for="producto_regCat" id="lblProducto" class="activeInput">{{'observ' | translate}}</label>
+            <textarea id="reem_large_observ" class="validate" (keyup)="keyupPuntoVentaObservaciones($event.target);" (keypress)="onKeyPressAlfa($event);" [value]="pvtaDet.pv_observaciones"></textarea>
+          </div>
+          
+          <div class="col-12 row" style="display: flex;justify-content: end;">
+            <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validateToUpdate(pvtaDet) ? 'disabled' : ''"
+              [attr.disabled]="!validateToUpdate(pvtaDet) ? true : null" [attr.aria-disabled]="!validateToUpdate(pvtaDet) ? true : null">
+              <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+}

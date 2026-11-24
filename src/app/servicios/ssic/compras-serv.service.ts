@@ -23,8 +23,6 @@ export class ComprasServService {
   }
 
   listaGeneralCompras(filtro: any, periodo_inicio: string = '', periodo_fin: string = ''): Observable<any> {
-    let json = JSON.stringify({ "periodo": filtro, "periodo_inicio": periodo_inicio, "periodo_fin": periodo_fin });
-    console.log(json);
     let data = {
       "periodo": filtro,
       "periodo_inicio": periodo_inicio,

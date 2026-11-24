@@ -9,8 +9,8 @@
 				<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 col-xxl-6 input-group">
 					<label for="producto_regCat" id="lblProducto" class="activeInput">Establecimiento</label>
 					<!--<input class="validate" name="direccionEstablecimExt" type="text" (keyup)="keyupPuntoVentaNombre($event.target);" (keypress)="onKeyPressAlfa($event);">-->          
-          <p-select [options]="arrayEstablecimientos" id="selectedEstabLista" name="selectedEstabLista" optionLabel="regimen" [filter]="true" 
-            filterBy="regimen" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="validaEstablecimiento($event.value);">
+          <p-select [options]="arrayEstablecimientos" id="selectedEstabLista" name="selectedEstabLista" optionLabel="estab_alias" [filter]="true" 
+            filterBy="estab_folio,estab_alias" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="validaEstablecimiento($event.value);">
             <ng-template #selectedItem let-sel>
               <div class="flex items-center gap-2"><div>{{sel.estab_folio+' '+sel.estab_alias}}</div></div>
             </ng-template>
@@ -25,7 +25,7 @@
           <p-select [options]="listTrabajadoresRespons" id="selectedTrabajador" [(ngModel)]="trabajador_responsable" name="selectedTrabajador" 
             optionValue="token_empleado_vhum" optionLabel="nombre_completo" [filter]="true" filterBy="nombre_completo" appendTo="body" 
             [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" 
-            (onChange)="changeEmpleadoComision($event.value);">
+            (onChange)="changeEmpleadoPuntoVenta($event.value);">
             <ng-template #selectedItem let-workwerSelected>
               <div class="flex items-center gap-2"><div>{{workwerSelected.folio_empleado+" "+workwerSelected.nombre_completo}}</div></div>
             </ng-template>

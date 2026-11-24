@@ -32,13 +32,8 @@ export class EmpleadosService {
   }
 
   catalogoGeneralTrabajadores(): Observable<any>{
-    let headers = new HttpHeaders().set('Content-Type','application/x-www-form-urlencoded'); //cabeceras
-    let json = JSON.stringify({"user_token":sessionStorage.getItem('inside_session_code')});
-    console.log(json);
-    let parametros = 'json='+json;
-    return this.httpcliente.post(this.url+'valor_humano_catalogo_general_trabajadores',parametros, {headers: headers}).pipe(
-      catchError(this.handlerError)
-    );
+    return this.httpcliente.post(this.url+'valor_humano_catalogo_general_trabajadores',null)
+    .pipe(catchError(this.handlerError));
   }
 
   catalogoGeneralTrabajadoresXRegistroPatronal(registro_patronal:string): Observable<any>{

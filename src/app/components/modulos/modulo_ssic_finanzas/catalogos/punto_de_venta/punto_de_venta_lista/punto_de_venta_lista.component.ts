@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { PuntoVentaService } from '../../../../../../servicios/punto-venta.service';
 import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
@@ -9,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Table } from 'primeng/table';
 import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
+import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 
 @Component({
@@ -43,8 +44,14 @@ import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 })
 export class PuntoVentaListaComponent implements OnInit {
   public usuario:Usuarios;
-  puntoVentaListaTrue:any = [];
-  puntoVentaListaFalse:any = [];
+  puntoVentaListaActivos:any = [];
+  indicadorPuntoVenta:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
+  rangoPeriodoPuntoVenta: Date[] | undefined;
+
+  verPuntoVentaInfo:boolean = false;
+  puntoVentaToken:string = "";
+
+  puntoVentaListaEliminados:any = [];
 
   verPVentaRegistro:boolean = false;
   verPuntosVentaEliminados:boolean = false;
@@ -57,27 +64,77 @@ export class PuntoVentaListaComponent implements OnInit {
     private validator:ValidatorServService,
     private translate:TranslateService,
     private servXlsx:DescargaExcel,
-    private encryptor:ServEncryptService) {
+    private relInterna:ComunicacionInternaService,
+    private encryptor:ServEncryptService,
+    private cd: ChangeDetectorRef
+  ) {
     this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
   }
 
   ngOnInit(): void {
-    this.catalogo_puntos_de_venta_true();
+    this.verPuntosDeVentaActivos('hoy');
     this.catalogo_puntos_de_venta_false();
   }
 
-  catalogo_puntos_de_venta_true(){
-    this.pvserv.catalogoPuntoDeVenta().subscribe(
-      response => {
-        console.log(response.status);
-        if (response.status == 'success') {
-          this.puntoVentaListaTrue = response.catalogo;
-        }
-      },
-      error =>{
-        console.log(error);
+  getRespuestaRegistro(){
+    this.relInterna.mensajeInsertCUENTA$.subscribe(
+      (mensaje:any) => {
+        mensaje == "registro aprobado" ? this.listaPuntosVentaActivos() : null;
       }
     );
+  }
+
+  listaPuntosVentaActivos() {
+    this.verPuntosDeVentaActivos(this.indicadorPuntoVenta);
+  }
+
+  verPuntosDeVentaActivos(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas'){
+    this.indicadorPuntoVenta = filtro;
+    let periodo_inicio = '';
+    let periodo_fin = '';
+
+    if (filtro == 'otras_fechas') {
+      var puntos_venta_otras_fechas = document.getElementById("puntos_venta_otras_fechas");
+      if (this.rangoPeriodoPuntoVenta && this.rangoPeriodoPuntoVenta[1]) {
+        const dateInicio = this.rangoPeriodoPuntoVenta[0];
+        const dateFin = this.rangoPeriodoPuntoVenta[1];
+        if (dateInicio && dateFin) {
+          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
+          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
+          if (validacionInicio && validacionFin) {
+            periodo_inicio = dateInicio.toISOString().split('T')[0];
+            periodo_fin = dateFin.toISOString().split('T')[0];
+            this.validator.correctoInputRow(puntos_venta_otras_fechas);
+          } else {
+            this.validator.errorInputRow(puntos_venta_otras_fechas);
+          }
+        } else {
+          this.validator.errorInputRow(puntos_venta_otras_fechas);
+          return;
+        }
+      } else {
+        this.validator.errorInputRow(puntos_venta_otras_fechas);
+      }
+    }
+
+    this.pvserv.catalogoPuntoDeVenta(filtro,periodo_inicio,periodo_fin).subscribe({
+      next: (response) => this.procesarRespuestaPuntosVenta(response),
+      error: (err) => this.manejarErrorPuntosVenta(err)
+    });
+  }
+
+  private procesarRespuestaPuntosVenta(response: any) {
+    if (response.status === 'success') {
+      this.puntoVentaListaActivos = response.catalogo;
+      this.cd.detectChanges();
+    } else {
+      this.puntoVentaListaActivos = [];
+    }
+  }
+
+  private manejarErrorPuntosVenta(error: any) {
+    console.error('Error al cargar puntos de venta:', error);
+    this.puntoVentaListaActivos = [];
   }
 
   descarga_excel_pventa(){ 
@@ -88,25 +145,16 @@ export class PuntoVentaListaComponent implements OnInit {
       {label: "Responsable", field: "pv_responsable", align: "center"},
       {label: this.translate.instant("observ"), field: "pv_observaciones", align: "left"}
     ];
-    this.servXlsx.descarga_xlsx_documento(this.puntoVentaListaTrue,columnas,'Punto de venta','catálogo de puntos de venta.xlsx');
+    this.servXlsx.descarga_xlsx_documento(this.puntoVentaListaActivos,columnas,'Punto de venta','catálogo de puntos de venta.xlsx');
   }
 
-  catalogo_puntos_de_venta_false(){
-    this.pvserv.catalogoPuntoVentaEliminadosAsociados().subscribe(
-      response => {
-        console.log(response.status);
-        if (response.status == 'success') {
-          this.puntoVentaListaFalse = response.catalogo;
-        }
-      },
-      error =>{
-        console.log(error);
-      }
-    );
+  desglosePuntoVenta(token_puntodeventa:any):void{
+    this.verPuntoVentaInfo = true;
+    this.puntoVentaToken = token_puntodeventa;
   }
 
   actualizaPuntoVenta(token_puntodeventa:any,pv_alias:any,pv_tipo:any,pv_tasa_tarifa:any,pv_importe:any):void{
-    Swal.fire({
+    /*Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
       icon: 'warning',
@@ -117,7 +165,7 @@ export class PuntoVentaListaComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.pvserv.actualizarPuntoVentaAsociados(token_puntodeventa,pv_alias,pv_tipo,pv_tasa_tarifa,pv_importe).subscribe(
+        this.pvserv.actualizarPuntoVenta(token_puntodeventa,pv_alias,pv_tipo,pv_tasa_tarifa,pv_importe).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -130,7 +178,7 @@ export class PuntoVentaListaComponent implements OnInit {
                   timer: 3000
                 })
               },1000);
-              this.catalogo_puntos_de_venta_true();
+              this.listaPuntosVentaActivos();
             }
             if (response.status == 'error') {
               Swal.fire({
@@ -147,7 +195,7 @@ export class PuntoVentaListaComponent implements OnInit {
           }
         )
       }
-    });
+    });*/
   }
 
   eliminaPuntoVenta(token_puntodeventa:any){
@@ -162,7 +210,7 @@ export class PuntoVentaListaComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.pvserv.papeleraSavePuntoVentaAsociados(token_puntodeventa).subscribe(
+        this.pvserv.papeleraSavePuntoVenta(token_puntodeventa).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -175,7 +223,7 @@ export class PuntoVentaListaComponent implements OnInit {
                   timer: 3000
                 })
               },1000);
-              this.catalogo_puntos_de_venta_true();
+              this.listaPuntosVentaActivos();
               this.catalogo_puntos_de_venta_false();
             }
             if (response.status == 'error') {
@@ -196,6 +244,20 @@ export class PuntoVentaListaComponent implements OnInit {
     });
   }
 
+  catalogo_puntos_de_venta_false(){
+    this.pvserv.catalogoPuntoVentaEliminados().subscribe(
+      response => {
+        console.log(response.status);
+        if (response.status == 'success') {
+          this.puntoVentaListaEliminados = response.catalogo;
+        }
+      },
+      error =>{
+        console.log(error);
+      }
+    );
+  }
+
   restauraPuntoVenta(token_puntodeventa:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
@@ -208,7 +270,7 @@ export class PuntoVentaListaComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.pvserv.restaurarPuntoVentaAsociados(token_puntodeventa).subscribe(
+        this.pvserv.restaurarPuntoVenta(token_puntodeventa).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -221,7 +283,7 @@ export class PuntoVentaListaComponent implements OnInit {
                   timer: 3000
                 })
               },1000);
-              this.catalogo_puntos_de_venta_true();
+              this.listaPuntosVentaActivos();
               this.catalogo_puntos_de_venta_false();
             }
             if (response.status == 'error') {
@@ -254,7 +316,7 @@ export class PuntoVentaListaComponent implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.pvserv.eliminarPermPuntoVentaAsociados(token_puntodeventa).subscribe(
+        this.pvserv.eliminarPermPuntoVenta(token_puntodeventa).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -267,7 +329,7 @@ export class PuntoVentaListaComponent implements OnInit {
                   timer: 3000
                 })
               },1000);
-              this.catalogo_puntos_de_venta_true();
+              this.listaPuntosVentaActivos();
               this.catalogo_puntos_de_venta_false();
             }
             if (response.status == 'error') {
