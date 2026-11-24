@@ -157,7 +157,6 @@ export class VentaOrdenRegPg implements OnInit{
     this.preliminarVenta();
     this.listaArtParaVenta();
     this.listarMonedas();
-    this.listarCajas();
   }
 
   preliminarVenta() {
@@ -194,21 +193,6 @@ export class VentaOrdenRegPg implements OnInit{
         }
       },
       error => console.log(error)
-    );
-  }
-
-  listarCajas() {
-    this._cajServ.getresponsableCajaVentas().subscribe(
-      response => {
-        if (response.status == 'success') {
-          this.datosCaja = response.caja;
-          this.datosCajaAlmacenDir = response.caja[0].token_almacen;
-          this.responsableEntrega = response.caja[0].pers_token;
-        }
-      },
-      error => {
-        console.log(error);
-      }
     );
   }
 
@@ -564,6 +548,22 @@ export class VentaOrdenRegPg implements OnInit{
     const pvt = this.puntosVentaLista.find((row: any) => row.pv_alias === alias_punto_venta);
     this.puntosVentaToken = typeof pvt !== 'undefined' ? pvt.token_puntodeventa : '';
     typeof pvt !== 'undefined' ? this.validator.correctoSelectBrowser(selectedPuntoVenta) : this.validator.errorSelectBrowser(selectedPuntoVenta);
+    this.listarCajas();
+  }
+
+  listarCajas() {
+    this._cajServ.getresponsableCajaVentas().subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.datosCaja = response.caja;
+          this.datosCajaAlmacenDir = response.caja[0].token_almacen;
+          this.responsableEntrega = response.caja[0].pers_token;
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 
   sumaImporteFunct(){

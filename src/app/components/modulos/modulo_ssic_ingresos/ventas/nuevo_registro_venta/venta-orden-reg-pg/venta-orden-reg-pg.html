@@ -224,7 +224,7 @@
       <p-table [value]="articuloSeleccionado.pedimentos_aduanales" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
         <ng-template pTemplate="header">
           <tr>
-            <th>Número de Pedimento</th>
+            <th>N&uacute;mero de Pedimento</th>
             <th>Existencia</th>
             <th class="ultimo"></th>
           </tr>
@@ -268,9 +268,9 @@
           <th>Concepto</th>
           <th>Cuota/Porcentaje</th>
           <th>Monto</th>
-          <th>Aplicación</th>
+          <th>Aplicaci&oacute;n</th>
           <th>Fecha Inicio</th>
-          <th>Fecha Término</th>
+          <th>Fecha T&eacute;rmino</th>
           <th>Importe</th>
           <th class="ultimo"></th>
         </tr>
@@ -310,7 +310,7 @@
     <div class="row mb-3">
       <div class="col-12">
         <div class="alert alert-info">
-          <strong>Importe de promoción:</strong> {{promocionSeleccionada?.tdImportePromo}}
+          <strong>Importe de promoci&oacute;n:</strong> {{promocionSeleccionada?.tdImportePromo}}
         </div>
       </div>
     </div>
@@ -323,9 +323,9 @@
           <th>Concepto</th>
           <th>Cuota/Porcentaje</th>
           <th>Monto</th>
-          <th>Aplicación</th>
+          <th>Aplicaci&oacute;n</th>
           <th>Fecha Inicio</th>
-          <th>Fecha Término</th>
+          <th>Fecha T&eacute;rmino</th>
           <th>Importe</th>
           <th class="ultimo"></th>
         </tr>
@@ -593,8 +593,9 @@
     </div>
   </p-fieldset>
 </div>
+<p-divider/>
 
-<div class="col-12 row" style="padding:0!important;">
+<div class="col-12 row" style="padding-top: 0 !important;padding-bottom: 0 !important;">
 	<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
 		<h6 class="title">Vincular punto de venta</h6>
 	</div>
@@ -603,560 +604,584 @@
 		<input class="form-check-input" type="checkbox" (click)="decideActivarPuntoVenta($event.target);"><!---->
 		<label class="form-check-label" for="flexSwitchCheckReverse">{{'yes' | translate}}</label>
 	</div>
-	<div id="seccion_lista_fondo_caja" class="col-12 noneView" style="padding: 0;">
-    <div class="col-12 input-group">
-      <label class="activeInput">Punto de venta</label>
-      <p-select [options]="puntosVentaLista"
-        name="punto_venta" id="selectedPuntoVenta" optionLabel="pv_alias" optionValue="pv_alias" [filter]="true"
-        filterBy="pv_alias" [showClear]="true" [placeholder]="'opt_select' | translate"
-        class="w-full md:w-56" (onChange)="selectPuntoDeVenta($event.value);">
-        <ng-template #selectedItem let-selectedOption>
-          <div class="flex items-center gap-2">
-            <div>{{selectedOption.folio_puntodeventa+" "+selectedOption.pv_alias}}</div>
-          </div>
-        </ng-template>
-        <ng-template let-pv #item>
-          <div class="flex items-center gap-2">
-            <div>{{pv.folio_puntodeventa+" "+pv.pv_alias+"("+pv.pv_responsable_nombre+")"}}</div>
-          </div>
-        </ng-template>
-      </p-select>
-    </div>
-
-    @if (vincularPuntoVenta && puntosVentaToken != "") {
-<div #divFormPagoGnral id="divFormPagoGnral" class="col-12 row formaPago"><!-- noneView-->
-  <!--COMENTARIO function formaPagoVenta(Catalogo $data)-->
-  <div class="col-12 field_header">
-    <h6 class="title">Forma de pago</h6>
+</div>
+<div id="seccion_lista_fondo_caja" class="col-12 noneView" style="padding: 0;">
+  <div class="col-12 input-group">
+    <label class="activeInput">Punto de venta</label>
+    <p-select [options]="puntosVentaLista"
+      name="punto_venta" id="selectedPuntoVenta" optionLabel="pv_alias" optionValue="pv_alias" [filter]="true"
+      filterBy="pv_alias" [showClear]="true" [placeholder]="'opt_select' | translate"
+      class="w-full md:w-56" (onChange)="selectPuntoDeVenta($event.value);">
+      <ng-template #selectedItem let-selectedOption>
+        <div class="flex items-center gap-2">
+          <div>{{selectedOption.folio_puntodeventa+" "+selectedOption.pv_alias}}</div>
+        </div>
+      </ng-template>
+      <ng-template let-pv #item>
+        <div class="flex items-center gap-2">
+          <div>{{pv.folio_puntodeventa+" "+pv.pv_alias+"("+pv.pv_responsable_nombre+")"}}</div>
+        </div>
+      </ng-template>
+    </p-select>
   </div>
 
-    <div class="divResponsCaja col s12 row">
-        <div class="col s12 m9 l6 xl6">
-            <div class="info" *ngFor="let respFor of datosCaja">
-                <p class="titulo tituReg">Responsable en turno</p>
-                <div class="registro reg chip">
-                    <p id="tokenPersonal" class="noneView">{{respFor.pers_token}}</p>
-                    <img class="circle responsive-img" src="/assets/images/interno/perfiles/perfil/{{respFor.img_resp}}">{{respFor.nombre}}
+  @if (vincularPuntoVenta && puntosVentaToken != "") {
+    <div #divFormPagoGnral id="divFormPagoGnral" class="col-12 row formaPago"><!-- noneView-->        
+      <div class="divResponsCaja col-12 row">
+          <div class="col s12 m9 l6 xl6">
+              <div class="info" *ngFor="let respFor of datosCaja">
+                  <p class="titulo tituReg">Responsable en turno</p>
+                  <div class="registro reg chip">
+                      <p id="tokenPersonal" class="noneView">{{respFor.pers_token}}</p>
+                      <img class="circle responsive-img" src="/assets/images/interno/perfiles/perfil/{{respFor.img_resp}}">{{respFor.nombre}}
+                  </div>
+              </div>
+          </div>
+          <div class="col s12 m3 l6 xl6">
+              <div class="info" *ngFor="let cajaFor of datosCaja">
+                  <p class="titulo">Caja</p>
+                  <p id="tokenCaja" class="noneView">{{cajaFor.token_caja}}</p>
+                  <p class="registro">{{cajaFor.caja}}</p>
+              </div>
+          </div>
+      </div>
+
+      <!--COMENTARIO function formaPagoVenta(Catalogo $data)-->
+      <div class="col-12 field_header">
+        <h6 class="title">Forma de pago</h6>
+      </div>
+      
+      <p-tabs value="0">
+        <p-tablist>
+          <p-tab value="0">Contado</p-tab>
+          <p-tab value="1">Credito</p-tab>
+          <p-tab value="2">Mixto</p-tab>
+        </p-tablist>
+        <p-tabpanels>
+          <p-tabpanel value="0">
+            <!--Pago en caja-->
+            <div class="col-12">
+              <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
+                <a class="btn btn_extend bg-indigo-600">
+                  <i class="fa-solid fa-hand-holding-dollar"></i>&nbsp;Efectivo
+                </a>
+                <a class="btn btn_extend bg-indigo-600" (click)="abreFormaPagoChequeFrom($event.target);">
+                  <i class="fa-solid fa-money-check-dollar"></i>&nbsp;Cheque
+                </a>
+                <a class="btn btn_extend bg-indigo-600" (click)="abreFormaPagoValeDespFrom($event.target);">
+                  <i class="fa-solid fa-money-bill-1-wave"></i>&nbsp;Vales de despensa
+                </a>
+              </div>
+            </div>
+
+            <p-card class="card_panel_main max-w-sm w-full" header="Efectivo (Monto a pagar)" styleClass="mt-2 mb-3 shadow-1">
+              <div class="col-12 input-group input_group_pass">
+                <input id="txtMontoEfectivo" (keyup)="llenaPagoEfect($event.target);" class="miontoformPago txtMontoEfectivo" placeholder="$0.00" type="number">
+                <a class="btn text-bg-danger rounded-3">
+                  <i class="fa-solid fa-eraser"></i>
+                </a>
+                <!--<a class="btnAbrePago btn btnPago waves-effect waves-light green darken-2 noneView" (click)="btnAbrePago($event.target);" style="right: 3%;">
+                  <i class="fas fa-chevron-circle-down"></i>
+                </a>
+                <a class="btnCierraPago btn btnPago waves-effect waves-light green darken-2" (click)="btnCierraPago($event.target);" style="right: 3%;">
+                  <i class="fas fa-chevron-circle-up"></i>
+                </a>-->
+              </div>
+            </p-card>
+
+            <p-card class="card_panel_main max-w-sm w-full" header="Pago con cheque" styleClass="mt-2 mb-3 shadow-1">              
+              <p-table id="list_table_pventa" #listpVentaTable [value]="listFpagoCheque"
+                [globalFilterFields]="['token_caja','caja_folio','caja_alias','establecimiento']" dataKey="id"
+                [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+                <ng-template #caption>
+                  <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                    <a class="btn bg-blue-600" style="margin-right:5px!important;" (click)="btnDeletePagoCheque($event.target);">
+                      <i class="fas fa-trash-alt"></i>
+                    </a>
+                    <a class="btn bg-blue-600" style="margin-right:5px!important;" (click)="btnAddPagoCheque($event.target);">
+                      <i class="fas fa-plus"></i>
+                    </a>
+                    <!--<a class="btn bg-blue-600" style="margin-right:5px!important;" (click)="btnAbrePago($event.target);">
+                      <i class="fas fa-chevron-circle-down"></i>
+                    </a>
+                    <a class="btn bg-blue-600" style="margin-right:5px!important;" (click)="btnCierraPago($event.target);">
+                      <i class="fas fa-chevron-circle-up"></i>
+                    </a>-->
+                    <p-iconfield iconPosition="left" class="ml-auto">
+                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                      <input pInputText type="text" (input)="listpVentaTable.filterGlobal($event.target.value, 'contains')"
+                        placeholder="{{'bus_car' | translate}}" />
+                    </p-iconfield>
+                  </div>
+                </ng-template>
+                <ng-template #header>
+                  <tr>
+                    <th class="ultimo"></th>
+                    <th>Fecha</th>
+                    <th>No. cheque</th>
+                    <th>Banco</th>
+                    <th>Titular</th>
+                    <th>Monto a pagar</th>
+                    <th class="ultimo"></th>
+                  </tr>
+                </ng-template>
+                <ng-template #body let-listpayCheque>
+                  <tr>
+                    <td class="ultimo">{{listpayCheque}}</td>
+                    <td>
+                      <input class="txtDateCheque datepicker" name="txtDateCheque" type="date" (change)="validaDateCheque($event.target);">
+                    </td>
+                    <td>
+                      <input class="txtNumRefCheque" type="text" (keyup)="validaNumRefCheque($event.target);" disabled>
+                    </td>
+                    <td>
+                      <datalist id="dataListBanco">
+                          <option *ngFor="let bankList of listaBancosVent" value="{{bankList.nombre_comercial}}"></option>
+                      </datalist>
+                      <input class="txtBancoCheque validate" list="dataListBanco" name="txtBanco" type="text" disabled (keyup)="validaBancoCheque($event.target);">
+                    </td>
+                    <td>
+                      <input class="txtTitularCheque" type="text" (keyup)="validaTitularCheque($event.target);" disabled>
+                    </td>
+                    <td>
+                      <input class="miontoformPago txtMontoCheque" placeholder="$0.00" (keyup)="llenaPagoCheques($event.target);" type="number" disabled>
+                    </td>
+                    <td class="ultimo">
+                      <a class="btn btn_extend text-bg-danger rounded-3" (click)="btnDeletePagoCheque($event.target);">
+                        <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}:
+                      </a>
+                    </td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="7" class="text-center py-4">
+                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                        {{'no_rows' | translate}}
+                      </p>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </p-card>
+
+            <p-card class="card_panel_main max-w-sm w-full" header="Pago con vales de despensa" styleClass="mt-2 mb-3 shadow-1">              
+              <p-table id="list_table_pventa" #listpVentaTable [value]="listFpagoValeDesp"
+                [globalFilterFields]="['token_caja','caja_folio','caja_alias','establecimiento']" dataKey="id"
+                [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50,100]">
+                <ng-template #caption>
+                  <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+                    <a class="btn bg-blue-600" style="margin-right:5px!important;" (click)="btnDeletePagoValeDesp($event.target);">
+                      <i class="fas fa-trash-alt"></i>
+                    </a>
+                    <a class="btn bg-blue-600" style="margin-right:5px!important;" (click)="btnAddPagoValeDesp($event.target);">
+                      <i class="fas fa-plus"></i>
+                    </a>
+                    <!--<a class="btnAbrePago btn btnPago waves-effect waves-light green darken-2 noneView" (click)="btnAbrePago($event.target);" style="right: 3%;">
+                      <i class="fas fa-chevron-circle-down"></i>
+                    </a>
+                    <a class="btnCierraPago btn btnPago waves-effect waves-light green darken-2" (click)="btnCierraPago($event.target);" style="right: 3%;">
+                      <i class="fas fa-chevron-circle-up"></i>
+                    </a>-->
+                    <p-iconfield iconPosition="left" class="ml-auto">
+                      <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+                      <input pInputText type="text" (input)="listpVentaTable.filterGlobal($event.target.value, 'contains')"
+                        placeholder="{{'bus_car' | translate}}" />
+                    </p-iconfield>
+                  </div>
+                </ng-template>
+                <ng-template #header>
+                  <tr>
+                    <th class="ultimo"></th>
+                    <th>N&uacute;mero de referencia o C&oacute;digo de barras</th>
+                    <th>Monto a pagar</th>
+                    <th class="ultimo"></th>
+                  </tr>
+                </ng-template>
+                <ng-template #body let-listpayCheque>
+                  <tr>
+                    <td class="ultimo">{{listpayCheque}}</td>
+                    <td>
+                      <input class="txtNumRefValDesp" type="text">
+                    </td>
+                    <td>
+                      <input class="miontoformPago txtMontoValDesp" placeholder="$0.00" (keyup)="sumaFormasPago();" (keyup)="llenaPagoValeDesp($event.target);" type="text">
+                    </td>
+                    <td class="ultimo">
+                      <a class="btn btn_extend text-bg-danger rounded-3" (click)="btnDeletePagoValeDesp($event.target);">
+                        <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}:
+                      </a>
+                    </td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="4" class="text-center py-4">
+                      <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+                      <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                        {{'no_rows' | translate}}
+                      </p>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </p-card>
+    
+            <p-card class="card_panel_main max-w-sm w-full" header="Bancos" styleClass="mt-2 mb-3 shadow-1">
+              <div class="col-12">
+                <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
+                  <a id="btnCreditoDebito" class="btn btn_extend bg-indigo-600">
+                    <i class="fas fa-money-check"></i>&nbsp;Tarjeta de cr&eacute;dito / d&eacute;bito
+                  </a>
+                  <a id="btnSpei" class="btn btn_extend bg-indigo-600">
+                    <i class="fas fa-receipt"></i>&nbsp;Tranferencia electr&oacute;nica
+                  </a>
+                  <a id="btnMonElect" class="btn btn_extend bg-indigo-600">
+                    <i class="fas fa-comment-dollar"></i>&nbsp;Monedero electr&oacute;nico
+                  </a>
+                </div>
+              </div>
+              
+              <div class="col-12 field_header">
+                <h6 class="title">Pago con tarjeta de cr&eacute;dito / d&eacute;bito</h6>
+              </div>
+              <div class="col-12">
+                <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
+                  <a class="btnDelete btn text-bg-danger rounded-3">
+                    <i class="fas fa-trash-alt"></i>
+                  </a>
+                  <a class="btnAddCardCredDeb btn text-bg-success rounded-3">
+                    <i class="fas fa-plus"></i>
+                  </a>
+                  <a class="btnAbrePago btn text-bg-success rounded-3">
+                    <i class="fas fa-chevron-circle-down"></i>
+                  </a>
+                  <a class="btnCierraPago btn text-bg-success rounded-3">
+                    <i class="fas fa-chevron-circle-up"></i>
+                  </a>
+                </div>
+              </div>
+              <div class="col-12 row">
+                <div class="col-12 input-group">
+                  <label class="activeInput">No. cuenta:</label>
+                  <input class="txtCuentaCredDeb" type="text">
+                </div>
+                <div class="col-12 input-group">
+                  <label class="activeInput">Clabe interbancaria:</label>
+                  <input class="txtClabeIntCredDeb" type="text" maxlength="18">
+                </div>
+                <div class="col-12 input-group">
+                  <label class="activeInput">Titular:</label>
+                  <input class="txtTitularCredDeb" type="text">
+                </div>
+                <div class="col-12 input-group">
+                  <label for="txtBanco" class="activeInput active" id="lblBanco">Banco:</label>
+                  <datalist id="dataListBanco">';<!--COMENTARIO lista de bancos-->   </datalist>
+                  <input class="txtBanco validate valid" list="dataListBanco" name="txtBanco" type="text" value="SELECCIONA UNA OPCI&oacute;N">
+                </div>
+                <div class="col-12 input-group">
+                  <label class="activeInput">Monto a pagar:</label>
+                  <input class="txtMontoCredDeb miontoformPago" value="$0.00" type="text">
+                </div>
+              </div>
+              
+              <div class="col-12 field_header">
+                <h6 class="title">Pago con transferencia electr&oacute;nica</h6>
+              </div>
+              <div class="col-12">
+                <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
+                  <a class="btnDelete btn text-bg-danger rounded-3">
+                    <i class="fas fa-trash-alt"></i>
+                  </a>
+                  <a class="btnAddTransferElect btn text-bg-success rounded-3">
+                    <i class="fas fa-plus"></i>
+                  </a>
+                  <a class="btnAbrePago btn text-bg-success rounded-3">
+                    <i class="fas fa-chevron-circle-down"></i>
+                  </a>
+                  <a class="btnCierraPago btn text-bg-success rounded-3">
+                    <i class="fas fa-chevron-circle-up"></i>
+                  </a>
+                </div>
+              </div>
+              <div class="col-12 row">
+                <div class="col-12 input-group">
+                  <label class="activeInput">No. cuenta operador:</label>
+                  <input class="txtCuentaTransOper" type="text">
+                </div>
+                <div class="col-12 input-group">
+                  <label for="txtBancoOperador" class="activeInput active" id="lblBanco">Banco operador:</label>
+                  <datalist id="dataListBanco">';<!--COMENTARIO lista de bancos-->  </datalist>
+                  <input class="txtBancoOperador" class="validate valid" list="dataListBanco" name="txtBancoOperador" type="text" value="SELECCIONA UNA OPCI&oacute;N">
+                </div>
+                <div class="col-12 input-group">';
+                  <label class="activeInput">Clabe interbancaria:</label>
+                  <!--if ($selectFormPagoClient->rowCount() >= 1) {
+                    foreach ($selectFormPagoClient->fetchAll(PDO::FETCH_OBJ) AS $resPagoCliente) {
+                      echo '<input class="txtClabeIntTransfer" value="'.$resPagoCliente->clabe_interbancaria.'" type="text" maxlength="18">';
+                    }
+                  } else {
+                    echo '<input class="txtClabeIntTransfer" type="text" maxlength="18">';
+                  }-->
+                </div>
+                <div class="col-12 input-group">
+                  <label class="activeInput">No. cuenta receptor:</label>
+                  <input class="txtCuentaTransRecp" type="text">
+                </div>
+                <div class="col-12 input-group">
+                  <label for="txtBancoRecept" class="activeInput active" id="lblBanco">Banco receptor:</label>
+                  <datalist id="dataListBanco">';<!--COMENTARIO lista de bancos-->  </datalist>
+                  <input class="txtBancoRecept" class="validate valid" list="dataListBanco" name="txtBancoRecept" type="text"  value="SELECCIONA UNA OPCI&oacute;N">
+                </div>
+                <div class="col-12 input-group">
+                  <label class="activeInput">Clave de seguimiento:</label>
+                  <input class="txtClaveSeg" type="text">
+                </div>
+                <div class="col-12 input-group">
+                  <label class="activeInput">Monto a pagar:</label>
+                  <input class="txtMontoTranfer miontoformPago" value="$0.00" type="text">
+                </div>
+              </div>
+              
+              <div class="col-12 field_header">
+                <h6 class="title">Pago con monedero electr&oacute;nico</h6>
+              </div>
+              <div class="col-12">
+                <div class="btn-group lista_botones col" role="group" arial-label="Basic example">
+                  <a class="btnDelete btn text-bg-danger rounded-3">
+                    <i class="fas fa-trash-alt"></i>
+                  </a>
+                  <a class="btnAddCardMonElect btn text-bg-success rounded-3">
+                    <i class="fas fa-plus"></i>
+                  </a>
+                  <a class="btnAbrePago btn text-bg-success rounded-3">
+                    <i class="fas fa-chevron-circle-down"></i>
+                  </a>
+                  <a class="btnCierraPago btn text-bg-success rounded-3">
+                    <i class="fas fa-chevron-circle-up"></i>
+                  </a>
+                </div>
+              </div>
+              <div class="col-12 row">
+                <div class="col-12 input-group">
+                  <label class="activeInput">No. cuenta:</label>
+                  <input class="txtCuentaMonElect" type="text">
+                </div>
+                <div class="col-12 input-group">
+                  <label class="activeInput">Titular:</label>
+                  <input class="txtTitularMonElect" type="text">
+                </div>
+                <div class="col-12 input-group">
+                  <label id="lblMonElect" for="txtMonederoElect" class="activeInput active">Monedero electr&oacute;nico:</label>
+                  <datalist id="dataListMonedero">';<!--COMENTARIO lista de monedero electronico-->  </datalist>
+                  <input id="txtMonederoElect" class="validate valid" list="dataListMonedero" name="txtMonederoElect" type="text" value="SELECCIONA UNA OPCI&oacute;N">
+                </div>
+                <div class="col-12 input-group">
+                  <label class="activeInput">Monto a pagar:</label>
+                  <input class="txtMontoMonElect miontoformPago" value="$0.00" type="text">
+                </div>
+              </div>
+            </p-card>
+          </p-tabpanel>
+          <p-tabpanel value="1">
+            <div class="datosCredito">
+                <div class="input-field">
+                    <input id="txtLimiteCredit" name="txtLimiteCredit" class="validate" type="text" value="">
+                    <label for="txtLimiteCredit" class="activeInput" id="lblLimiteCredit">L&iacute;mite de credito</label>
+                </div>
+                <div class="input-field">
+                    <input id="txtDiasPago" name="txtDiasPago" class="validate" type="text" value="">
+                    <label for="txtDiasPago" class="activeInput" id="lblDiasPago">D&iacute;as de pago</label>
                 </div>
             </div>
-        </div>
-        <div class="col s12 m3 l6 xl6">
-            <div class="info" *ngFor="let cajaFor of datosCaja">
-                <p class="titulo">Caja</p>
-                <p id="tokenCaja" class="noneView">{{cajaFor.token_caja}}</p>
-                <p class="registro">{{cajaFor.caja}}</p>
+    
+            <div class="cuentaBancariaCredito">
+                <table id="tabListBancosCredito" class="centered">
+                    <thead>
+                         <tr id="trListBancos">
+                            <th>Clave</th>
+                            <th>Nombre comercial</th>
+                            <th class="ultimo"></th>
+                         </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="trVacioListBancos"><td colspan="3">¡NO HAY REGISTROS!</td></tr>
+                        <tr id="trListBancos">
+                            <td></td>
+                            <td></td>
+                            <td class="ultimo">
+                                <p class="radio">
+                                    <label>
+                                        <input id="txtSelectBanco" name="txtSelectBanco" class="select width-gap" type="radio">
+                                    </label>
+                                </p>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tbody id="tbodyListabancos"></tbody>
+                </table>
+                <div class="input-field">
+                    <input id="txtNumeroContrato" name="txtNumeroContrato" class="validate" type="text" required>
+                    <label  for="txtNumeroContrato" class="activeInput" id="lblNumeroContrato">No. de contrato</label>
+                </div>
+                <div class="input-field">
+                    <input id="txtNumeroCuenta" name="txtNumeroCuenta" class="validate" type="text" required>
+                    <label  for="txtNumeroCuenta" class="activeInput" id="lblNumeroCuenta">No. de cuenta</label>
+                </div>
+                <div class="input-field">
+                    <input id="txtNumeroReferencia" name="txtNumeroReferencia" class="validate" type="text">
+                    <label  for="txtNumeroReferencia" class="activeInput" id="lblNumeroReferencia">No. de referencia</label>
+                </div>
+                <div class="input-field">
+                    <input id="txtClabeInterbanc" name="txtClabeInterbanc" class="validate" type="password" maxlength="21" required>
+                    <label  for="txtClabeInterbanc" class="activeInput" id="lblClabeInterbanc">Clabe interbancaria</label>
+                </div>
             </div>
-        </div>
+          </p-tabpanel>
+          <p-tabpanel value="2"></p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+      
+      <div class="col-12" style="display: flex;justify-content: end; padding: 0;">
+        <p-fieldset legend="Totales" class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-3 max-w-xs">
+          <div class="desglose_totales flex justify-between">
+            <span class="text-color">Recibido</span>
+            <span class="text-muted-color">{{dinRecibido}}</span>
+          </div>
+          <div class="desglose_totales flex justify-between">
+            <span class="text-color">Resta</span>
+            <span class="text-muted-color">{{dinResta}}</span>
+          </div>
+          <p-divider />
+          <div class="desglose_totales flex justify-between">
+            <span class="text-color font-medium">Cambio</span>
+            <span class="text-color font-medium">{{dinCambio}}</span>
+          </div>
+        </p-fieldset>
+      </div>
     </div>
-
-    <ul class="tabs col s12 row">
-        <li class="tab col s4"><a class="active" href="#formaPagVentaContado">Contado</a></li>
-        <li class="tab col s4"><a href="#formaPagVentaCredito">Credito</a></li>
-        <li class="tab col s4"><a href="#formaPagVentaMixto">Mixto</a></li>
-    </ul>
-    <div id="formaPagVentaContado" class="formaPagVentaContado col s12">
-            
-        <div class="card-fpago col s12 m6 l6">
-            <div id="divPago" class="card">
-                <div class="card-header">
-                    <h6>Pago en caja</h6>
-                </div>
-                <div class="card-content white-text"> 
-                    <div class="divBtnPago">
-                        <a id="btnEfectivo" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" data-tooltip="Efectivo">
-                            <i class="fas fa-donate"></i>
-                        </a>
-                        <a id="btnCheque" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" data-tooltip="Cheque"
-                            (click)="abreFormaPagoChequeFrom($event.target);">
-                            <i class="fas fa-money-check-alt"></i>
-                        </a>
-                        <a id="btnValDespensa" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" data-tooltip="Vales de despensa"
-                            (click)="abreFormaPagoValeDespFrom($event.target);">
-                            <i class="fas fa-money-bill-alt"></i>
-                        </a>
-                    </div>
-                    <div class="divCuerpo">
-                        <div id="divPagoEfectivo" #divPagoEfectivo>
-                            <div class="divEfectivo divCard">
-                                <div class="header">
-                                    <h6>Pago en efectivo</h6>
-                                    <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" style="right: 10%; font-size: 14px;">
-                                        <i class="fas fa-trash-alt"></i></a>
-                                    <a class="btnAbrePago btn btnPago waves-effect waves-light green darken-2 noneView"
-                                        (click)="btnAbrePago($event.target);" style="right: 3%;">
-                                        <i class="fas fa-chevron-circle-down"></i></a>
-                                    <a class="btnCierraPago btn btnPago waves-effect waves-light green darken-2"
-                                        (click)="btnCierraPago($event.target);" style="right: 3%;">
-                                        <i class="fas fa-chevron-circle-up"></i></a>
-                                </div>
-                                <div class="content">
-                                    <div class="input-field">
-                                        <input id="txtMontoEfectivo" (keyup)="llenaPagoEfect($event.target);"
-                                            class="miontoformPago txtMontoEfectivo" placeholder="$0.00" type="number">
-                                        <label class="activeInput">Monto a pagar:</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div id="divPagoChque" class="noneView" #divPagoChque>
-                            <div class="divChqueNominativo divCard" *ngFor="let listpayCheque of listFpagoCheque">
-                                <div class="header">
-                                    <h6>Pago con cheque No. {{listpayCheque}}</h6>
-                                    <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" (click)="btnDeletePagoCheque($event.target);"
-                                        style="right: 17%; font-size: 14px;">
-                                        <i class="fas fa-trash-alt"></i></a>
-                                    <a class="btnAddPagoCheque btn btnPago waves-effect waves-light green darken-2" 
-                                        style="right: 10%;" (click)="btnAddPagoCheque($event.target);" disabled><i class="fas fa-plus"></i></a>
-                                    <a class="btnAbrePago btn btnPago waves-effect waves-light green darken-2 noneView" 
-                                        (click)="btnAbrePago($event.target);" style="right: 3%;"><i class="fas fa-chevron-circle-down"></i></a>
-                                    <a class="btnCierraPago btn btnPago waves-effect waves-light green darken-2"
-                                        (click)="btnCierraPago($event.target);" style="right: 3%;"><i class="fas fa-chevron-circle-up"></i></a>
-                                </div>
-                                <div class="content">
-                                    <div class="input-field">
-                                        <input class="txtDateCheque datepicker" name="txtDateCheque" type="date" (change)="validaDateCheque($event.target);">
-                                        <label class="activeInput">Fecha:</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <input class="txtNumRefCheque" type="text" (keyup)="validaNumRefCheque($event.target);" disabled>
-                                        <label class="activeInput">No. cheque</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <datalist id="dataListBanco">
-                                            <option *ngFor="let bankList of listaBancosVent" value="{{bankList.nombre_comercial}}"></option>
-                                        </datalist>
-                                        <input class="txtBancoCheque validate" list="dataListBanco" name="txtBanco" type="text" disabled
-                                        (keyup)="validaBancoCheque($event.target);">
-                                        <label for="txtBanco" class="activeInput active" id="lblBancoCheque">Banco:</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <input class="txtTitularCheque" type="text" (keyup)="validaTitularCheque($event.target);" disabled>
-                                        <label class="activeInput">Titular:</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <input class="miontoformPago txtMontoCheque" placeholder="$0.00" 
-                                            (keyup)="llenaPagoCheques($event.target);" type="number" disabled>
-                                        <label class="activeInput">Monto a pagar:</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div id="divPagoValeDespensa" class="noneView" #divPagoValeDespensa>
-                            <div class="diValeDespensa divCard" *ngFor="let listpayValeDesp of listFpagoValeDesp">
-                                <div class="header">
-                                    <h6>Pago con vale de despensa No. {{listpayValeDesp}}</h6>
-                                    <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" (click)="btnDeletePagoValeDesp($event.target);"
-                                        style="right: 17%; font-size: 14px;">
-                                        <i class="fas fa-trash-alt"></i></a>
-                                    <a class="btnAddPagoValDesp btn btnPago waves-effect waves-light green darken-2" 
-                                        style="right: 10%;" (click)="btnAddPagoValeDesp($event.target);"><i class="fas fa-plus"></i></a>
-                                    <a class="btnAbrePago btn btnPago waves-effect waves-light green darken-2 noneView" 
-                                        (click)="btnAbrePago($event.target);" style="right: 3%;"><i class="fas fa-chevron-circle-down"></i></a>
-                                    <a class="btnCierraPago btn btnPago waves-effect waves-light green darken-2" 
-                                        (click)="btnCierraPago($event.target);" style="right: 3%;"><i class="fas fa-chevron-circle-up"></i></a>
-                                </div>
-                                <div class="content">
-                                    <div class="input-field">
-                                        <input class="txtNumRefValDesp" type="text">
-                                        <label class="activeInput">Número de referencia o Código de barras:</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <input class="miontoformPago txtMontoValDesp" placeholder="$0.00" 
-                                            (keyup)="sumaFormasPago();" (keyup)="llenaPagoValeDesp($event.target);" type="text">
-                                        <label class="activeInput">Monto:</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="card-fpago col s12 m6 l6">
-            <div id="divPago" class="card">
-                <div class="card-header">
-                    <h6>Bancos</h6>
-                </div>
-                <div class="card-content white-text"> 
-                    <div class="divBtnPago">
-                        <a id="btnCreditoDebito" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" data-tooltip="Tarjeta de crédito / débito">
-                        <i class="fas fa-money-check"></i></a>
-                        <a id="btnSpei" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" data-tooltip="Tranferencia electrónica">
-                        <i class="fas fa-receipt"></i></a>
-                        <a id="btnMonElect" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" data-tooltip="Monedero electrónico">
-                        <i class="fas fa-comment-dollar"></i></a>
-                    </div>
-                    <div class="divCuerpo">
-                        <div id="divTarjetaCredDeb" class="noneView">
-                            <div class="divCreditDebit divCard">
-                                <div class="header">
-                                    <h6>Pago con tarjeta de crédito / débito</h6>
-                                    <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" style="right: 17%; font-size: 14px;">
-                                        <i class="fas fa-trash-alt"></i></a>
-                                    <a class="btnAddCardCredDeb btn btnPago waves-effect waves-light green darken-2" style="right: 10%;"><i class="fas fa-plus"></i></a>
-                                    <a class="btnAbrePago btn btnPago waves-effect waves-light green darken-2 noneView" style="right: 3%;"><i class="fas fa-chevron-circle-down"></i></a>
-                                    <a class="btnCierraPago btn btnPago waves-effect waves-light green darken-2" style="right: 3%;"><i class="fas fa-chevron-circle-up"></i></a>
-                                </div>
-                                <div class="content">
-                                    <div class="input-field">
-                                        <input class="txtCuentaCredDeb" type="text">
-                                        <label class="activeInput">No. cuenta:</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <input class="txtClabeIntCredDeb" type="text" maxlength="18">
-                                        <label class="activeInput">Clabe interbancaria:</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <input class="txtTitularCredDeb" type="text">
-                                        <label class="activeInput">Titular:</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <datalist id="dataListBanco">';
-                                            <!--COMENTARIO lista de bancos-->   
-                                        </datalist>
-                                        <input class="txtBanco validate valid" list="dataListBanco" name="txtBanco" type="text" value="SELECCIONA UNA OPCIóN">
-                                        <label for="txtBanco" class="activeInput active" id="lblBanco">Banco:</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <input class="txtMontoCredDeb miontoformPago" value="$0.00" type="text">
-                                        <label class="activeInput">Monto a pagar:</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div id="divTransferElect" class="noneView">
-                            <div class="divTransfer divCard">
-                                <div class="header">
-                                    <h6>Pago con transferencia electrónica</h6>
-                                    <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" style="right: 17%; font-size: 14px;">
-                                        <i class="fas fa-trash-alt"></i></a>
-                                    <a class="btnAddTransferElect btn btnPago waves-effect waves-light green darken-2" style="right: 10%;"><i class="fas fa-plus"></i></a>
-                                    <a class="btnAbrePago btn btnPago waves-effect waves-light green darken-2 noneView" style="right: 3%;"><i class="fas fa-chevron-circle-down"></i></a>
-                                    <a class="btnCierraPago btn btnPago waves-effect waves-light green darken-2" style="right: 3%;"><i class="fas fa-chevron-circle-up"></i></a>
-                                </div>
-                                <div class="content">
-                                    <div class="input-field">
-                                        <input class="txtCuentaTransOper" type="text">
-                                        <label class="activeInput">No. cuenta operador:</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <datalist id="dataListBanco">';
-                                            <!--COMENTARIO lista de bancos-->  
-                                        </datalist>
-                                        <input class="txtBancoOperador" class="validate valid" list="dataListBanco" name="txtBancoOperador" type="text" 
-                                            value="SELECCIONA UNA OPCIóN">
-                                        <label for="txtBancoOperador" class="activeInput active" id="lblBanco">Banco operador:</label>
-                                    </div>
-                                    <div class="input-field">';
-                                        <!--if ($selectFormPagoClient->rowCount() >= 1) {
-                                            foreach ($selectFormPagoClient->fetchAll(PDO::FETCH_OBJ) AS $resPagoCliente) {
-                                                echo '<input class="txtClabeIntTransfer" value="'.$resPagoCliente->clabe_interbancaria.'" type="text" maxlength="18">';
-                                            }
-                                        } else {
-                                            echo '<input class="txtClabeIntTransfer" type="text" maxlength="18">';
-                                        }-->
-                                        <label class="activeInput">Clabe interbancaria:</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <input class="txtCuentaTransRecp" type="text">
-                                        <label class="activeInput">No. cuenta receptor:</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <datalist id="dataListBanco">';
-                                         <!--COMENTARIO lista de bancos-->  
-                                        </datalist>
-                                        <input class="txtBancoRecept" class="validate valid" list="dataListBanco" name="txtBancoRecept" type="text" 
-                                            value="SELECCIONA UNA OPCIóN">
-                                        <label for="txtBancoRecept" class="activeInput active" id="lblBanco">Banco receptor:</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <input class="txtClaveSeg" type="text">
-                                        <label class="activeInput">Clave de seguimiento:</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <input class="txtMontoTranfer miontoformPago" value="$0.00" type="text">
-                                        <label class="activeInput">Monto a pagar:</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div id="divMonElectronico" class="noneView">
-                            <div class="divMonElect divCard">
-                                <div class="header">
-                                    <h6>Pago con monedero electrónico</h6>
-                                    <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" style="right: 17%; font-size: 14px;">
-                                        <i class="fas fa-trash-alt"></i></a>
-                                    <a class="btnAddCardMonElect btn btnPago waves-effect waves-light green darken-2" style="right: 10%;"><i class="fas fa-plus"></i></a>
-                                    <a class="btnAbrePago btn btnPago waves-effect waves-light green darken-2 noneView" style="right: 3%;"><i class="fas fa-chevron-circle-down"></i></a>
-                                    <a class="btnCierraPago btn btnPago waves-effect waves-light green darken-2" style="right: 3%;"><i class="fas fa-chevron-circle-up"></i></a>
-                                </div>
-                                <div class="content">
-                                    <div class="input-field">
-                                        <input class="txtCuentaMonElect" type="text">
-                                        <label class="activeInput">No. cuenta:</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <input class="txtTitularMonElect" type="text">
-                                        <label class="activeInput">Titular:</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <datalist id="dataListMonedero">';
-                                         <!--COMENTARIO lista de monedero electronico-->  
-                                        </datalist>
-                                        <input id="txtMonederoElect" class="validate valid" list="dataListMonedero" name="txtMonederoElect" type="text" 
-                                            value="SELECCIONA UNA OPCIóN">
-                                        <label id="lblMonElect" for="txtMonederoElect" class="activeInput active">Monedero electrónico:</label>
-                                    </div>
-                                    <div class="input-field">
-                                        <input class="txtMontoMonElect miontoformPago" value="$0.00" type="text">
-                                        <label class="activeInput">Monto a pagar:</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>            
-        </div>
-    </div>
-
-    <div id="formaPagVentaCredito" class="col s12">
-        <div class="datosCredito">
-            <div class="input-field">
-                <input id="txtLimiteCredit" name="txtLimiteCredit" class="validate" type="text" value="">
-                <label for="txtLimiteCredit" class="activeInput" id="lblLimiteCredit">L&iacute;mite de credito</label>
-            </div>
-            <div class="input-field">
-                <input id="txtDiasPago" name="txtDiasPago" class="validate" type="text" value="">
-                <label for="txtDiasPago" class="activeInput" id="lblDiasPago">D&iacute;as de pago</label>
-            </div>
-        </div>
-
-        <div class="cuentaBancariaCredito">
-            <table id="tabListBancosCredito" class="centered">
-                <thead>
-                     <tr id="trListBancos">
-                        <th>Clave</th>
-                        <th>Nombre comercial</th>
-                        <th class="ultimo"></th>
-                     </tr>
-                </thead>
-                <tbody>
-                    <tr id="trVacioListBancos"><td colspan="3">¡NO HAY REGISTROS!</td></tr>
-                    <tr id="trListBancos">
-                        <td></td>
-                        <td></td>
-                        <td class="ultimo">
-                            <p class="radio">
-                                <label>
-                                    <input id="txtSelectBanco" name="txtSelectBanco" class="select width-gap" type="radio">
-                                </label>
-                            </p>
-                        </td>
-                    </tr>
-                </tbody>
-                <tbody id="tbodyListabancos"></tbody>
-            </table>
-            <div class="input-field">
-                <input id="txtNumeroContrato" name="txtNumeroContrato" class="validate" type="text" required>
-                <label  for="txtNumeroContrato" class="activeInput" id="lblNumeroContrato">No. de contrato</label>
-            </div>
-            <div class="input-field">
-                <input id="txtNumeroCuenta" name="txtNumeroCuenta" class="validate" type="text" required>
-                <label  for="txtNumeroCuenta" class="activeInput" id="lblNumeroCuenta">No. de cuenta</label>
-            </div>
-            <div class="input-field">
-                <input id="txtNumeroReferencia" name="txtNumeroReferencia" class="validate" type="text">
-                <label  for="txtNumeroReferencia" class="activeInput" id="lblNumeroReferencia">No. de referencia</label>
-            </div>
-            <div class="input-field">
-                <input id="txtClabeInterbanc" name="txtClabeInterbanc" class="validate" type="password" maxlength="21" required>
-                <label  for="txtClabeInterbanc" class="activeInput" id="lblClabeInterbanc">Clabe interbancaria</label>
-            </div>
-        </div>
-    </div>
-
-    <div id="formaPagVentaMixto"></div>
-
-    <div id="divTotalPagoVenta" class="divTotalVenta col s12 row">
-        <div class="col s12 m4 l4 xl4">
-            <div class="info">
-                <p class="titulo pheader">Recibido</p>
-                <p id="pRecibido" class="registro">{{dinRecibido}}</p>
-            </div>
-        </div>
-
-        <div class="col s12 m4 l4 xl4">
-            <div class="info">
-                <p class="pheader titulo headerResta">Resta</p>
-                <p id="pResta" class="registro">{{dinResta}}</p>
-            </div>
-        </div>
-
-        <div class="col s12 m4 l4 xl4">
-            <div class="info">
-                <p class="pheader titulo headerCambio">Cambio</p>
-                <p id="pCambio" class="registro">{{dinCambio}}</p>
-            </div>
-        </div>
-    </div> 
-</div>
-
-<div #divLugarEntrega id="divLugarEntrega" class="col-12 row lugarEntrega noneView">      
-    <div class="divLugarEntrega col s12 m12 l12 row">
-        <div class="card-lugar lugarEntrega">
-            <div id="divLugar" class="card">
-                <div class="card-header">
-                    <h6>Lugar de entregas</h6>
-                </div>
-                <div class="card-content white-text"> 
-                    <div class="tabDireccion">
-                        <table class="centered">
-                            <thead>
-                                <tr>
-                                    <th>Dirección</th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr class="trTienda" *ngFor="let dirCajaFor of datosCaja">
-                                    <td>{{dirCajaFor.dir_completa}}</td>
-                                    <td class="ultimo">
-                                        <p class="radio" style="text-align: center; margin: 0;">
-                                            <label>
-                                                <input class="txtSelectTienda select-width-gap"
-                                                    value="{{dirCajaFor.token_almacen}}" name="txtSelectTienda" type="radio" checked>
-                                            </label>
-                                        </p>
-                                    </td>
-                                </tr>
-                                
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="divBtnLugar">
-                        <a id="btnFormDireccion" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" 
-                            data-tooltip="Formulario de dirección"><i class="fas fa-address-card"></i></a>
-                        <a id="btnDireccionComplet" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" 
-                            data-tooltip="Dirección completa"><i class="fas fa-book-reader"></i></a>
-                    </div>
-                    <div class="divCuerpo">
-                        <div id="divFormDireccion" class="noneView">
-                            <div class="divEfectivo divCard">
-                                <div class="header">
-                                    <h6></h6>
-                                    <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" style="right: 2%; font-size: 14px;">
-                                        <i class="fas fa-trash-alt"></i></a>
-                                </div>
-                                <div class="content">
-                                    <div class="col s12 m6 l4">
-                                        <div class="input-field">
-                                            <input id="txtCalleDomicilio" value="" type="text">
-                                            <label class="activeInput">Calle:</label>
-                                        </div>
-                                    </div>
-                                    <div class="col s12 m6 l4">
-                                        <div class="input-field">
-                                            <input id="txtNumExtDomicilio" value="" type="text">
-                                            <label class="activeInput">No. exteriór:</label>
-                                        </div>
-                                    </div>
-                                    <div class="col s12 m6 l4">
-                                        <div class="input-field">
-                                            <input id="txtNumIntDomicilio" value="" type="text">
-                                            <label class="activeInput">No. interiór:</label>
-                                        </div>
-                                    </div>
-                                    <div class="col s12 m6 l4">
-                                        <div class="input-field">
-                                            <datalist id="dataListCodPost">
-                                            <!--COMENTARIO  ';
-                                                foreach ($this->funcionesModelo->listCodPostal() as $valCodPostal) {
-                                                    echo '<option value="'. $valCodPostal->__GET('cod_postal').'">';
-                                                }
-                                            echo '-->  
-                                            </datalist>
-                                            <input id="txtListCodPost" class="validate valid" list="dataListCodPost" type="text" value="">
-                                            <label id="lblCodPost" class="activeInput">Código postal</label>
-                                        </div>
-                                    </div>
-                                    <div class="col s12 m6 l4">
-                                        <div class="input-field">
-                                            <select id="selectColonia" name="selectColonia" disabled></select>
-                                            <label id="lblColonia" class="activeSelect disabled" for="selectColonia">Colonia</label>
-                                        </div>
-                                    </div>
-                                    <div class="col s12 m6 l4">
-                                        <div class="input-field">
-                                            <input id="txtDlegMun" class="validate" name="txtdelegFiscal" type="text" disabled>
-                                            <label class="activeInput disabled">Delegación / municipio</label>
-                                        </div>
-                                    </div>
-                                    <div class="col s12 m6 l4">
-                                        <div class="input-field">
-                                            <input id="txtEstado" class="validate" name="txtdelegFiscal" type="text" disabled>
-                                            <label class="activeInput disabled">Estado</label>
-                                        </div>
-                                    </div>
-                                    <div class="col s12 m6 l4">
-                                        <div class="input-field">
-                                            <input id="txtLocalidadDomicilio" value="" type="text">
-                                            <label class="activeInput">Localidad:</label>
-                                        </div>
-                                    </div>
-                                    <div class="col s12 m6 l4">
-                                        <div class="input-field">
-                                            <input id="txtEntrCalleDomicilio" value="" type="text">
-                                            <label class="activeInput">Entre calle:</label>
-                                        </div>
-                                    </div>
-                                    <div class="col s12 m6 l4">
-                                        <div class="input-field">
-                                            <input id="txtYCalleDomicilio" value="" type="text">
-                                            <label class="activeInput">Y calle:</label>
-                                        </div>
-                                    </div>
-                                    <div class="col s12 m6 l4">
-                                        <div class="input-field">
-                                            <input id="txtRefDomicilio" value="" type="text">
-                                            <label class="activeInput">Referencia:</label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div id="divDireccionCompet" class="noneView">
-                            <div class="divEfectivo divCard">
-                                <div class="header">
-                                    <h6></h6>
-                                    <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" style="right: 2%; font-size: 14px;">
-                                        <i class="fas fa-trash-alt"></i></a>
-                                </div>
-                                <div class="content">
-                                    <div class="input-field">
-                                        <textarea id="txtDireccionComplet" value="" type="text"></textarea>
-                                        <label class="activeInput">Dirección completa:</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-    }
-	</div>
+  }
 </div>
 <p-divider/>
 
-
+<div class="col-12 field_header">
+  <h6 class="title">Lugar de entrega</h6>
+</div>
+<div #divLugarEntrega id="divLugarEntrega" class="col-12 row lugarEntrega"><!-- noneView-->
+  <div class="tabDireccion">
+    <table class="centered">
+      <thead>
+        <tr>
+          <th>Direcci&oacute;n</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="trTienda" *ngFor="let dirCajaFor of datosCaja">
+          <td>{{dirCajaFor.dir_completa}}</td>
+          <td class="ultimo">
+            <p class="radio" style="text-align: center; margin: 0;">
+              <label> 
+                <input class="txtSelectTienda select-width-gap" value="{{dirCajaFor.token_almacen}}" name="txtSelectTienda" type="radio" checked>
+              </label>
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="divBtnLugar">
+    <a id="btnFormDireccion" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom" data-tooltip="Formulario de direcci&oacute;n">
+      <i class="fas fa-address-card"></i>
+    </a>
+    <a id="btnDireccionComplet" class="btn waves-effect waves-light green darken-2 tooltipped" data-position="bottom"  data-tooltip="Direcci&oacute;n completa">
+      <i class="fas fa-book-reader"></i>
+    </a>
+  </div>
+  <div class="divCuerpo">
+    <div id="divFormDireccion"><!-- class="noneView"-->
+      <div class="divEfectivo divCard">
+        <div class="header">
+          <h6></h6>
+          <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" style="right: 2%; font-size: 14px;">
+            <i class="fas fa-trash-alt"></i>
+          </a>
+        </div>
+        <div class="content">
+          <div class="input-field">
+            <label class="activeInput">Calle:</label>
+            <input id="txtCalleDomicilio" value="" type="text">
+          </div>
+          <div class="input-field">
+            <label class="activeInput">No. exteri&oacute;r:</label>
+            <input id="txtNumExtDomicilio" value="" type="text">
+          </div>
+          <div class="input-field">
+            <label class="activeInput">No. interi&oacute;r:</label>
+            <input id="txtNumIntDomicilio" value="" type="text">
+          </div>
+          <div class="input-field">
+            <label id="lblCodPost" class="activeInput">C&oacute;digo postal</label>
+            <datalist id="dataListCodPost">
+            <!--COMENTARIO  ';
+                foreach ($this->funcionesModelo->listCodPostal() as $valCodPostal) {
+                    echo '<option value="'. $valCodPostal->__GET('cod_postal').'">';
+                }
+            echo '-->  
+            </datalist>
+            <input id="txtListCodPost" class="validate valid" list="dataListCodPost" type="text" value="">
+          </div>
+          <div class="input-field">
+            <label id="lblColonia" class="activeSelect disabled" for="selectColonia">Colonia</label>
+            <select id="selectColonia" name="selectColonia" disabled></select>
+          </div>
+          <div class="input-field">
+            <label class="activeInput disabled">Delegaci&oacute;n / municipio</label>
+            <input id="txtDlegMun" class="validate" name="txtdelegFiscal" type="text" disabled>
+          </div>
+          <div class="input-field">
+            <label class="activeInput disabled">Estado</label>
+            <input id="txtEstado" class="validate" name="txtdelegFiscal" type="text" disabled>
+          </div>
+          <div class="input-field">
+            <label class="activeInput">Localidad:</label>
+            <input id="txtLocalidadDomicilio" value="" type="text">
+          </div>
+          <div class="input-field">
+            <label class="activeInput">Entre calle:</label>
+            <input id="txtEntrCalleDomicilio" value="" type="text">
+          </div>
+          <div class="input-field">
+            <label class="activeInput">Y calle:</label>
+            <input id="txtYCalleDomicilio" value="" type="text">
+          </div>
+          <div class="input-field">
+            <label class="activeInput">Referencia:</label>
+            <input id="txtRefDomicilio" value="" type="text">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="divDireccionCompet"><!-- class="noneView"-->
+      <div class="divEfectivo divCard">
+        <div class="header">
+          <h6></h6>
+          <a class="btnDelete btn btnPago waves-effect waves-light red darken-2" style="right: 2%; font-size: 14px;">
+            <i class="fas fa-trash-alt"></i>
+          </a>
+        </div>
+        <div class="content">
+          <div class="input-field">
+            <label class="activeInput">Direcci&oacute;n completa:</label>
+            <textarea id="txtDireccionComplet" value="" type="text"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p-divider/>
 
 <div class="col-12" style="display: flex;justify-content: end;">
   <a class="btn btn_extend text-bg-success rounded-3" #btnVentaPreReg id="btnVentaPreReg" (click)="verPreViewVenta = true">
