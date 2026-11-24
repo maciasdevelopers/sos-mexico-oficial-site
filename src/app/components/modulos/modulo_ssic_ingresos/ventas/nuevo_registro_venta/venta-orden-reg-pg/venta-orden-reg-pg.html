@@ -596,7 +596,7 @@
 
 <div class="col-12 row" style="padding:0!important;">
 	<div class="col-12 col-sm-8 col-md-8 col-lg-9 col-xl-9 col-xxl-9 field_header">
-		<h6 class="title">Vincular con fondo de caja</h6>
+		<h6 class="title">Vincular punto de venta</h6>
 	</div>
 	<div class="col-12 col-sm-4 col-md-4 col-lg-3 col-xl-3 col-xxl-3 form-check form-switch form-check-reverse switch_primario">
 		<label class="form-check-label" for="flexSwitchCheckReverse">No</label>
@@ -605,11 +605,11 @@
 	</div>
 	<div id="seccion_lista_fondo_caja" class="col-12 noneView" style="padding: 0;">
     <div class="col-12 input-group">
-      <label class="activeInput">PUnto de venta</label>
-      <p-select [options]="puntosVentaLista" [(ngModel)]="venta_moneda_opcion"
-        name="venta_moneda_opcion" id="selectedMonedaCode" optionLabel="_filtro_busqueda" [filter]="true"
-        filterBy="_filtro_busqueda" [showClear]="true" [placeholder]="'opt_select' | translate"
-        class="w-full md:w-56" (onChange)="selectMonedaVenta($event.value);">
+      <label class="activeInput">Punto de venta</label>
+      <p-select [options]="puntosVentaLista"
+        name="punto_venta" id="selectedPuntoVenta" optionLabel="pv_alias" optionValue="pv_alias" [filter]="true"
+        filterBy="pv_alias" [showClear]="true" [placeholder]="'opt_select' | translate"
+        class="w-full md:w-56" (onChange)="selectPuntoDeVenta($event.value);">
         <ng-template #selectedItem let-selectedOption>
           <div class="flex items-center gap-2">
             <div>{{selectedOption.folio_puntodeventa+" "+selectedOption.pv_alias}}</div>
