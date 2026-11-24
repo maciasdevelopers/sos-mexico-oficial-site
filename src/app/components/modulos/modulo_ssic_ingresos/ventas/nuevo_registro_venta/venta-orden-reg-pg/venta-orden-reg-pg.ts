@@ -106,6 +106,7 @@ export class VentaOrdenRegPg implements OnInit{
 
   vincularPuntoVenta:boolean = false;
   puntosVentaLista: any = [];
+  puntosVentaToken:string = "";
 
   public txtsubtotalVenta:string = '$0.00';
   public txttotalDescuentoVenta:string = '$0.00';
@@ -557,8 +558,12 @@ export class VentaOrdenRegPg implements OnInit{
     });
   }
 
-  private manejarErrorPuntosVenta(error: any) {
-
+  selectPuntoDeVenta(alias_punto_venta:string) {
+    console.log(alias_punto_venta);
+    var selectedPuntoVenta = document.getElementById("selectedPuntoVenta");
+    const pvt = this.puntosVentaLista.find((row: any) => row.pv_alias === alias_punto_venta);
+    this.puntosVentaToken = typeof pvt !== 'undefined' ? pvt.token_puntodeventa : '';
+    typeof pvt !== 'undefined' ? this.validator.correctoSelectBrowser(selectedPuntoVenta) : this.validator.errorSelectBrowser(selectedPuntoVenta);
   }
 
   sumaImporteFunct(){
