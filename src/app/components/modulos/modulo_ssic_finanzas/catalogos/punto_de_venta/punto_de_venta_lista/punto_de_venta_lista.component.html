@@ -91,7 +91,7 @@
                 <td class="ultimo">
                   <a class="btn btn_extend text-bg-danger rounded-3" [ngClass]="pv.pv_autorizado ? 'disabled' : ''" [attr.disabled]="pv.pv_autorizado ? true : null"
                     [attr.aria-disabled]="pv.pv_autorizado ? true : null" (click)="!pv.pv_autorizado && eliminaPuntoVenta(pv.token_puntodeventa);">
-                    <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}
+                    <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}:
                   </a>
                 </td>
               </tr>

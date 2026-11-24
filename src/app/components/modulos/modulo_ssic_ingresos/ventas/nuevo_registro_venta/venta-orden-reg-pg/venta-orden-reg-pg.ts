@@ -12,6 +12,7 @@ import { NumeralPipe } from 'ngx-numeral';
 import numeral from 'numeral';
 import Swal from 'sweetalert2';
 import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
+import { PuntoVentaService } from '../../../../../../servicios/punto-venta.service';
 
 @Component({
   selector: 'ingresos_ventas_registro_orden_publico_general',
@@ -103,6 +104,9 @@ export class VentaOrdenRegPg implements OnInit{
   divLugarEntrega: boolean = false;
   divTipoUsuario: boolean = true;
 
+  vincularPuntoVenta:boolean = false;
+  puntosVentaLista: any = [];
+
   public txtsubtotalVenta:string = '$0.00';
   public txttotalDescuentoVenta:string = '$0.00';
   public txtiva:string = '$0.00';
@@ -132,6 +136,7 @@ export class VentaOrdenRegPg implements OnInit{
 
   constructor(
     private renderer: Renderer2,
+    private pvserv:PuntoVentaService,
     private _ventServ: VentasServService,
     private _fcobro: FormaPagoService,
     private _metPago: MetodoPagoServService,
@@ -525,6 +530,35 @@ export class VentaOrdenRegPg implements OnInit{
 
   onSellClick(event : MouseEvent){
     (event.target as HTMLLinkElement).disabled = true;
+  }
+
+  decideActivarPuntoVenta(event: any) {
+    this.vincularPuntoVenta = event.checked ? true : false;
+    event.checked ? $("#seccion_lista_fondo_caja").removeClass("noneView") : $("#seccion_lista_fondo_caja").addClass("noneView");
+    if (this.vincularPuntoVenta) {
+      this.listaPuntosDeVentaActivos();
+    }
+  }
+
+  listaPuntosDeVentaActivos(){
+    this.pvserv.catalogoPuntoDeVenta('all_partidas','','').subscribe({
+      next: (response) => {
+        if (response.status === 'success') {
+          this.puntosVentaLista = response.catalogo;
+          this.cd.detectChanges();
+        } else {
+          this.puntosVentaLista = [];
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar puntos de venta:', err);
+        this.puntosVentaLista = [];
+      }
+    });
+  }
+
+  private manejarErrorPuntosVenta(error: any) {
+
   }
 
   sumaImporteFunct(){
