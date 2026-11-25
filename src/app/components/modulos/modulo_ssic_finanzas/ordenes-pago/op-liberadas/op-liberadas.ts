@@ -166,6 +166,11 @@ export class OpLiberadas implements OnInit, OnDestroy {
     this.ordenes_pago_listaProceso = [];
   }
 
+  apagarVentanaGeneralMultipago(){
+    console.log('Multipago registrado. Refrescando datos...');
+    this.multipago_window_ver = false;
+  }
+
   getRespuestaAcreedoresMovimientos() {
     this.relInterna.mensajeAcreedorMovRegistrado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
