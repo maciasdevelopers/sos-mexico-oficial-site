@@ -52,7 +52,7 @@ import { FinanzasGuard } from "../../../servicios/ssic_guards/finanzas-guard";
 console.log(localStorage.length);
 const sosRutas: Routes = [
   //ordenes de cobro
-		{path:'ordenes_de_cobro',component:ComingSoonComponent,canActivate:[AuthGuardService,FinanzasGuard]},
+		{path:'ordenes_de_cobro',component:ListaOrdenesCobroComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 		//{path:'ordenes_de_cobro',component:ListaOrdenesCobroComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 		//{path:'ordendepago_prov_detalle/:token_ordenPago',component:OrdenPagoProvDetTesComponent,canActivate:[AuthGuardService,FinanzasGuard]},
 		//{path:'ordendepago_client_detalle/:token_ordenPago',component:OrdenPagoClientDetTesComponent,canActivate:[AuthGuardService,FinanzasGuard]},
