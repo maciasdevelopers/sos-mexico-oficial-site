@@ -250,6 +250,8 @@ export class PuntoVentaListaComponent implements OnInit {
         console.log(response.status);
         if (response.status == 'success') {
           this.puntoVentaListaEliminados = response.catalogo;
+        } else {
+          this.puntoVentaListaEliminados = [];
         }
       },
       error =>{
@@ -285,6 +287,7 @@ export class PuntoVentaListaComponent implements OnInit {
               },1000);
               this.listaPuntosVentaActivos();
               this.catalogo_puntos_de_venta_false();
+              this.cd.detectChanges();
             }
             if (response.status == 'error') {
               Swal.fire({
