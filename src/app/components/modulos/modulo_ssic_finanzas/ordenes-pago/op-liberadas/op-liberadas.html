@@ -173,7 +173,11 @@
 
 <p-dialog header="Confirmaci&oacute;n de pago de ordenes" [(visible)]="orden_pago_simple_ver" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (orden_pago_simple_ver && orden_pago_general_token != '' && ordenes_pago_listaProceso.length > 0) {
-    <fnzs_pago_orden_general_form_component [orden_de_pago_token]="orden_pago_general_token" [orden_de_pago_partida]="ordenes_pago_listaProceso"></fnzs_pago_orden_general_form_component>
+    <fnzs_pago_orden_general_form_component 
+      [orden_de_pago_token]="orden_pago_general_token" 
+      [orden_de_pago_partida]="ordenes_pago_listaProceso"
+      (pagoRegistradoAlert)="apagarVentanaGeneralPagos()"
+    ></fnzs_pago_orden_general_form_component>
   }
 </p-dialog>
 
