@@ -87,16 +87,20 @@ export class PuntoVentaService {
     responsable:string,
 
     vinculado_con_fondo_caja:boolean,
-    cajas_vinculadas:any,
+    cajasEliminar:any,
+    cajasNuevas:any,
         
     vinculado_con_cuentas_banc:boolean,
-    cuentas_banc_vinculadas:any,
+    cuentasBankEliminar:any,
+    cuentasBankNuevas:any,
         
     vinculado_con_monederos_electr:boolean,
-    monederos_electr_vinculados:any,
+    moneEleEliminar:any,
+    monederosNuevos:any,
         
     vinculado_con_dispositivos:boolean,
-    dispositivos_vinculados:any,
+    dispositivosEliminar:any,
+    dispositivosNuevos:any,
 
     observaciones:string
   ):Observable<any>{
@@ -107,19 +111,24 @@ export class PuntoVentaService {
       "punto_venta_responsable":responsable,
 
       "vinculado_con_fondo_caja":vinculado_con_fondo_caja,
-      "punto_venta_cajas_vinculadas":cajas_vinculadas,
+      "cajas_eliminar":cajasEliminar,
+      "cajas_nuevas":cajasNuevas,
         
       "vinculado_con_cuentas_banc":vinculado_con_cuentas_banc,
-      "punto_venta_cuentas_banc_vinculadas":cuentas_banc_vinculadas,
+      "cuentas_banc_eliminar":cuentasBankEliminar,
+      "cuentas_banc_nuevas":cuentasBankNuevas,
         
       "vinculado_con_monederos_electr":vinculado_con_monederos_electr,
-      "punto_venta_monederos_electr_vinculados":monederos_electr_vinculados,
+      "monederos_electr_eliminar":moneEleEliminar,
+      "monederos_electr_nuevas":monederosNuevos,
         
       "vinculado_con_dispositivos":vinculado_con_dispositivos,
-      "punto_venta_dispositivos_vinculados":dispositivos_vinculados,
+      "dispositivos_eliminar":dispositivosEliminar,
+      "dispositivos_nuevas":dispositivosNuevos,
 
       "punto_venta_observaciones":observaciones
     };
+    console.log(data);
     return this.httpcliente.post(this.url+'finanzas_catalogos_puntodeventa_actualizar',data)
     .pipe(catchError(this.handlerError))
   }

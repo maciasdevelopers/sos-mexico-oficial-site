@@ -1,6 +1,6 @@
 @for (pvtaDet of puntoVentaDetalle; track $index) {
   <div class="col-12 row">
-    <form class="formVentaPunto" #formVentaPunto="ngForm" [formGroup]="infoPuntoVenta" autocomplete="off" enctype="multipart/form-data" (ngSubmit)="validateToUpdate(pvtaDet) && registrarPuntoVenta();">
+    <form class="formVentaPunto" #formVentaPunto="ngForm" [formGroup]="infoPuntoVenta" autocomplete="off" enctype="multipart/form-data" (ngSubmit)="validateToUpdate(pvtaDet) && updatePuntoVenta(pvtaDet);">
       <div class="divRegImpuesto row">
         <div class="col-12 row">
           <div class="col-12 input-group">

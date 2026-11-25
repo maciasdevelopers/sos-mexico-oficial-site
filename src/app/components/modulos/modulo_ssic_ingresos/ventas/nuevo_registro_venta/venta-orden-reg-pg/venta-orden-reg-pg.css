@@ -1,0 +1,48 @@
+.venta_pg_header_bar {
+  background-color: #e7e7ea;
+  border-radius: 8px;
+  padding: 6px 12px !important;
+  align-items: center;
+}
+
+.venta_pg_caja_ficha {
+  background-color: #f8f9fa;
+  border: 1px solid #d3d3d3;
+  border-radius: 8px;
+  padding: 10px 12px !important;
+}
+
+.venta_pg_responsable_chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.venta_pg_avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #2962ff;
+}
+
+.venta_pg_pv_badges {
+  border-top: 1px solid #d3d3d3;
+  padding-top: 8px !important;
+}
+
+.desglose_totales {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;
+  font-size: 0.9rem;
+}
+
+.venta_pg_alerta_resta {
+  color: #b02a37 !important;
+}
+
+.venta_pg_ok {
+  color: #146c43 !important;
+}

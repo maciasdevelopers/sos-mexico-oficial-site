@@ -1,15 +1,11 @@
-import { Component,OnInit, ElementRef, ViewEncapsulation, Renderer2, ViewChild, Input, ChangeDetectorRef} from '@angular/core';
-import { Usuarios } from '../../../../../../modelos/Usuarios';
+import { Component,OnInit, Input, ChangeDetectorRef} from '@angular/core';
 import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
 
-import { PaisService } from '../../../../../../servicios/ssic/pais.service';
 import { PuntoVentaService } from '../../../../../../servicios/punto-venta.service';
-import { ServEncryptService } from '../../../../../../servicios/ssic/serv-encrypt.service';
 import { TranslateService } from '@ngx-translate/core';
 import { EmpleadosService } from '../../../../../../servicios/ssic/empleados.service';
 
 import Swal from 'sweetalert2';
-import { DomSanitizer } from '@angular/platform-browser';
 import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
 import { Subject, takeUntil } from 'rxjs';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
@@ -60,7 +56,6 @@ export class PuntoDeVentaInfo implements OnInit {
   public pVentaModel:puntoDeVentaModelo;
   arrayEstablecimientos:any = [];
   listTrabajadoresRespons:any = [];
-  trabajador_responsable = null;
 
   listaCajasRegistradas:any = [];
   indicador_cajas_registradas:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
@@ -78,11 +73,6 @@ export class PuntoDeVentaInfo implements OnInit {
   indicadorDevices:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoDevices: Date[] | undefined;
 
-  pageAltaEstabPostal:number = 1;
-  declare Instascan: any;
-  options = {};
-  public usuario: Usuarios;
-
   infoPuntoVenta: FormGroup;
 
   private destruir$ = new Subject<void>();
@@ -97,13 +87,10 @@ export class PuntoDeVentaInfo implements OnInit {
     private monedero:MonederoElectService,
     private deviceService:DispositivosServService,
     public validator:ValidatorServService,
-    public encryptor:ServEncryptService,
     private translate:TranslateService,
     public pvserv:PuntoVentaService,
-    public _pais:PaisService,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1,"","","","","","","",1,1,"","","","");
     this.infoPuntoVenta = this.fb.group({
       establecimiento_alias: [null],
       responsable_nombre: [null],
@@ -131,6 +118,7 @@ export class PuntoDeVentaInfo implements OnInit {
     this.getRespuestaRegistroCajas();
     this.getRespuestaRegistroCBank();
     this.getRespuestaRegistroMoned();
+    this.getRespuestaRegistroDevices();
   }
 
   @Input() set punto_venta_id(value: string) {
@@ -149,41 +137,58 @@ export class PuntoDeVentaInfo implements OnInit {
           this.puntoVentaDetalle.forEach((pvta:any) => {
             this.pVentaModel.alias = pvta.pv_alias;
 
-            this.pVentaModel.establecimiento = pvta.pv_direccion_token;
-            this.infoPuntoVenta.patchValue({establecimiento_alias: pvta.pv_direccion_alias});
+            this.pVentaModel.establecimiento = pvta.pv_direccion_token ?? "";
+            this.infoPuntoVenta.patchValue({establecimiento_alias: pvta.pv_direccion_alias ?? null});
             
-            this.pVentaModel.responsable = pvta.pv_responsable_token;
-            this.infoPuntoVenta.patchValue({responsable_nombre: pvta.pv_responsable_nombre});
+            this.pVentaModel.responsable = pvta.pv_responsable_token ?? "";
+            this.infoPuntoVenta.patchValue({responsable_nombre: pvta.pv_responsable_nombre ?? null});
 
-            this.pVentaModel.vincular_fondo_caja = !!pvta.vinculado_con_fondo_caja;
+            pvta.vinculado_con_fondo_caja = !!pvta.vinculado_con_fondo_caja;
+            this.pVentaModel.vincular_fondo_caja = pvta.vinculado_con_fondo_caja;
             this.pVentaModel.cajas_vinculadas = [];
             pvta.cajas_vinculadas = (pvta.cajas_vinculadas || []).map((caja: any) => ({
               ...caja,
               eliminar_caja: false
             }));
-            
-            this.pVentaModel.vincular_cuentas_banc = !!pvta.vinculado_con_cuentas_banc;
+
+            pvta.vinculado_con_cuentas_banc = !!pvta.vinculado_con_cuentas_banc;
+            this.pVentaModel.vincular_cuentas_banc = pvta.vinculado_con_cuentas_banc;
             this.pVentaModel.cuentas_banc_vinculadas = [];
             pvta.cuentas_banc_vinculadas = (pvta.cuentas_banc_vinculadas || []).map((cuenta: any) => ({
               ...cuenta,
               eliminar_cuenta: false
             }));
 
-            this.pVentaModel.vincular_monederos_electr = !!pvta.vinculado_con_monederos_electr;
+            pvta.vinculado_con_monederos_electr = !!pvta.vinculado_con_monederos_electr;
+            this.pVentaModel.vincular_monederos_electr = pvta.vinculado_con_monederos_electr;
             this.pVentaModel.monederos_electr_vinculados = [];
             pvta.monederos_electr_vinculados = (pvta.monederos_electr_vinculados || []).map((monedero: any) => ({
               ...monedero,
               eliminar_monedero: false
             }));
-            
-            this.pVentaModel.vincular_dispositivos = !!pvta.vinculado_con_dispositivos;
+
+            pvta.vinculado_con_dispositivos = !!pvta.vinculado_con_dispositivos;
+            this.pVentaModel.vincular_dispositivos = pvta.vinculado_con_dispositivos;
             this.pVentaModel.dispositivos_vinculados = [];
             pvta.dispositivos_vinculados = (pvta.dispositivos_vinculados || []).map((dispositivo: any) => ({
               ...dispositivo,
               eliminar_dispositivo: false
             }));
 
-            this.pVentaModel.observaciones = pvta.pv_observaciones;
+            this.pVentaModel.observaciones = pvta.pv_observaciones ?? "";
+
+            if (this.pVentaModel.vincular_fondo_caja) {
+              this.listadoCajas('hoy');
+            }
+            if (this.pVentaModel.vincular_cuentas_banc) {
+              this.verCuentasBancariaTRUE('hoy');
+            }
+            if (this.pVentaModel.vincular_monederos_electr) {
+              this.verMonederosElect('hoy');
+            }
+            if (this.pVentaModel.vincular_dispositivos) {
+              this.verDispositivosTRUE('hoy');
+            }
           });
         }
         if (response.status == 'error') {
@@ -204,7 +209,7 @@ export class PuntoDeVentaInfo implements OnInit {
   }
 
   listarEstablecimientos(){
-    this.estabServ.listaEstablecimientoscomplete().subscribe(
+    this.estabServ.listaEstablecimientoscomplete().pipe(takeUntil(this.destruir$)).subscribe(
       response => {
         console.log(response.status);
         if (response.status == 'success') {
@@ -223,8 +228,9 @@ export class PuntoDeVentaInfo implements OnInit {
   }
 
   keyupPuntoVentaAlias(event:any,puntoVenta:any){
-    this.pVentaModel.alias = event.value;
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && this.pVentaModel.alias !== puntoVenta.pv_alias;
+    const valor = event?.value ?? "";
+    this.pVentaModel.alias = valor;
+    const validacion = valor !== "" && this.validator.filtroAlfaNumerico(valor) && this.pVentaModel.alias !== puntoVenta.pv_alias;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
@@ -242,20 +248,19 @@ export class PuntoDeVentaInfo implements OnInit {
   
   listaResponsablesEstablecimiento(folio_establecimiento:any){
     if (folio_establecimiento != "---") {
-      this.employServ.listaResponsables(folio_establecimiento).subscribe(
+      this.employServ.listaResponsables(folio_establecimiento).pipe(takeUntil(this.destruir$)).subscribe(
         response => {
           console.log(response);
           if (response.status == 'success') {
             this.listTrabajadoresRespons = response.personal;
-            //console.log(this.listTrabajadoresRespons);
           }
         },
         error =>{
           console.log(error);
         }
-      ); 
+      );
     } else {
-      this.employServ.catalogoGeneralTrabajadores().subscribe(
+      this.employServ.catalogoGeneralTrabajadores().pipe(takeUntil(this.destruir$)).subscribe(
         response => {
           if (response.status == 'success') {
             this.listTrabajadoresRespons = response.empleados;
@@ -274,6 +279,7 @@ export class PuntoDeVentaInfo implements OnInit {
     var selectedTrabajador = document.getElementById("selectedTrabajador")
     const workerList = this.listTrabajadoresRespons.find((trab: any) => trab.nombre_completo === trabajador_nombre);
     this.pVentaModel.responsable = workerList.token_empleado_vhum;
+
     const validacion = trabajador_nombre != "" && typeof workerList !== 'undefined' && this.pVentaModel.responsable !== puntoVenta.pv_responsable_token;
     validacion ? this.validator.correctoSelectBrowser(selectedTrabajador) : this.validator.errorSelectBrowser(selectedTrabajador);
 
@@ -289,10 +295,13 @@ export class PuntoDeVentaInfo implements OnInit {
   }
 
   decideVinculaFondoCaja(event: any) {
-    this.pVentaModel.vincular_fondo_caja = event.checked ? true : false;
-    event.checked ? $("#seccion_lista_fondo_caja").removeClass("noneView") : $("#seccion_lista_fondo_caja").addClass("noneView");
-    if (this.pVentaModel.vincular_fondo_caja) {
+    const checked = !!event.checked;
+    this.pVentaModel.vincular_fondo_caja = checked;
+    checked ? $("#seccion_lista_fondo_caja").removeClass("noneView") : $("#seccion_lista_fondo_caja").addClass("noneView");
+    if (checked) {
       this.listadoCajas('hoy');
+    } else {
+      this.pVentaModel.cajas_vinculadas = [];
     }
   }
 
@@ -385,10 +394,14 @@ export class PuntoDeVentaInfo implements OnInit {
   }
 
   decideVinculaBankAccounts(event: any) {
-    this.pVentaModel.vincular_cuentas_banc = event.checked ? true : false;
-    event.checked ? $("#seccion_lista_cuentas_bancarias").removeClass("noneView") : $("#seccion_lista_cuentas_bancarias").addClass("noneView");
-    if (this.pVentaModel.vincular_cuentas_banc) {
+    //this.pVentaModel.vincular_cuentas_banc = event.checked ? true : false;
+    const checked = !!event.checked;
+    this.pVentaModel.vincular_cuentas_banc = checked;
+    checked ? $("#seccion_lista_cuentas_bancarias").removeClass("noneView") : $("#seccion_lista_cuentas_bancarias").addClass("noneView");
+    if (checked) {
       this.verCuentasBancariaTRUE('hoy');
+    } else {
+      this.pVentaModel.cuentas_banc_vinculadas = [];
     }
   }
 
@@ -435,7 +448,7 @@ export class PuntoDeVentaInfo implements OnInit {
       }
     }
 
-    this.cuentaBan.catCuentasBancariasMain(filtro,periodo_inicio,periodo_fin).subscribe({
+    this.cuentaBan.catCuentasBancariasMain(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
       next: (response) => {
         if (response.status === 'success') {
           const pvtaActual = this.puntoVentaDetalle[0];
@@ -532,10 +545,13 @@ export class PuntoDeVentaInfo implements OnInit {
   }
 
   decideVinculaMonedElectr(event: any) {
-    this.pVentaModel.vincular_monederos_electr = event.checked ? true : false;
-    event.checked ? $("#seccion_lista_monederos").removeClass("noneView") : $("#seccion_lista_monederos").addClass("noneView");
-    if (this.pVentaModel.vincular_monederos_electr) {
+    const checked = !!event.checked;
+    this.pVentaModel.vincular_monederos_electr = checked;
+    checked ? $("#seccion_lista_monederos").removeClass("noneView") : $("#seccion_lista_monederos").addClass("noneView");
+    if (checked) {
       this.verMonederosElect('hoy');
+    } else {
+      this.pVentaModel.monederos_electr_vinculados = [];
     }
   }
 
@@ -582,7 +598,7 @@ export class PuntoDeVentaInfo implements OnInit {
       }
     }
 
-    this.monedero.catalogoMonederosElect(filtro,periodo_inicio,periodo_fin).subscribe({
+    this.monedero.catalogoMonederosElect(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
       next: (response) => {
         if (response.status === 'success') {
           const pvtaActual = this.puntoVentaDetalle[0];
@@ -626,14 +642,17 @@ export class PuntoDeVentaInfo implements OnInit {
   }
 
   decideVinculaDevices(event: any) {
-    this.pVentaModel.vincular_dispositivos = event.checked ? true : false;
-    event.checked ? $("#seccion_lista_dispositivos").removeClass("noneView") : $("#seccion_lista_dispositivos").addClass("noneView");
-    if (this.pVentaModel.vincular_dispositivos) {
+    const checked = !!event.checked;
+    this.pVentaModel.vincular_dispositivos = checked;
+    checked ? $("#seccion_lista_dispositivos").removeClass("noneView") : $("#seccion_lista_dispositivos").addClass("noneView");
+    if (checked) {
       this.verDispositivosTRUE('hoy');
+    } else {
+      this.pVentaModel.dispositivos_vinculados = [];
     }
   }
 
-  getRespuestaRegistro(){
+  getRespuestaRegistroDevices(){
     this.relInterna.mensajeInsertDEVICE$.subscribe(
       (mensaje:any) => {
         mensaje == "registro aprobado" ? this.listaDispositivosTRUE() : null;
@@ -722,81 +741,87 @@ export class PuntoDeVentaInfo implements OnInit {
     this.pVentaModel.observaciones = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
-  
-  private sonArreglosIguales(arr1: any[], arr2: any[]): boolean {
-    if (!arr1 && !arr2) return true;
-    if (!arr1 || !arr2) return false;
-    if (arr1.length !== arr2.length) return false;
-  
-    // Si son arreglos de objetos o primitivos, los ordenamos y comparamos como JSON
-    // (Si el orden de los elementos SÍ importa, quita el .sort())
-    const copia1 = [...arr1].sort();
-    const copia2 = [...arr2].sort();
-  
-    return JSON.stringify(copia1) === JSON.stringify(copia2);
-  }
 
   validateToUpdate(puntoVenta:any):Boolean{
-    const okAlias = this.pVentaModel.alias != "" && this.validator.filtroAlfaNumerico(this.pVentaModel.alias);
-    const okEstablecimiento = this.pVentaModel.establecimiento != "";
-    const okResponsable = this.pVentaModel.responsable != "";
-    const okObservaciones = this.pVentaModel.observaciones != "" && this.validator.filtroAlfaNumerico(this.pVentaModel.observaciones) && this.pVentaModel.observaciones.length >= 4;
+    const original = puntoVenta; 
+    if (!original) return false;
 
-    const cajasDelete = puntoVenta.cajas_vinculadas.filter((cja:any) => cja.eliminar_caja);
-    const cuentasDelete = puntoVenta.cuentas_banc_vinculadas.filter((cta:any) => cta.eliminar_cuenta);
-    const moneEleDelete = puntoVenta.monederos_electr_vinculados.filter((mnd:any) => mnd.eliminar_monedero);
-    const devivesDelete = puntoVenta.dispositivos_vinculados.filter((dvc:any) => dvc.eliminar_dispositivo);
+    const alias = this.pVentaModel.alias ?? "";
+    const establecimiento = this.pVentaModel.establecimiento ?? "";
+    const responsable = this.pVentaModel.responsable ?? "";
+    const observaciones = this.pVentaModel.observaciones ?? "";
+    
+    const okAlias = alias !== "" && this.validator.filtroAlfaNumerico(alias);
+    const okEstablecimiento = establecimiento !== "";
+    const okResponsable = responsable !== "";
+    const okObservaciones = observaciones != "" && this.validator.filtroAlfaNumerico(observaciones) && observaciones.length >= 4;
 
     if (!okAlias || !okEstablecimiento || !okResponsable || !okObservaciones) {
       return false;
     }
 
-    if (this.pVentaModel.vincular_fondo_caja && this.pVentaModel.cajas_vinculadas.length == 0) {
+    const cajasNuevas = this.pVentaModel.cajas_vinculadas;
+    const cuentasNuevas = this.pVentaModel.cuentas_banc_vinculadas;
+    const monederosNuevos = this.pVentaModel.monederos_electr_vinculados;
+    const dispositivosNuevos = this.pVentaModel.dispositivos_vinculados;
+
+    const cajasExistentes = original.cajas_vinculadas || [];
+    const cuentasExistentes = original.cuentas_banc_vinculadas || [];
+    const monederosExistentes = original.monederos_electr_vinculados || [];
+    const dispositivosExistentes = original.dispositivos_vinculados || [];
+
+    const cajasDelete = puntoVenta.cajas_vinculadas.filter((cja:any) => cja.eliminar_caja);
+    const cuentasDelete = puntoVenta.cuentas_banc_vinculadas.filter((cta:any) => cta.eliminar_cuenta);
+    const moneEleDelete = puntoVenta.monederos_electr_vinculados.filter((mnd:any) => mnd.eliminar_monedero);
+    const devicesDelete = puntoVenta.dispositivos_vinculados.filter((dvc:any) => dvc.eliminar_dispositivo);
+
+    const totalCajasActivas = cajasExistentes.filter((cja:any) => !cja.eliminar_caja).length + cajasNuevas.length;
+    const totalCuentasActivas = cuentasExistentes.filter((cta:any) => !cta.eliminar_cuenta).length + cuentasNuevas.length;
+    const totalMonederosActivos = monederosExistentes.filter((mnd:any) => !mnd.eliminar_monedero).length + monederosNuevos.length;
+    const totalDispositivosActivos = dispositivosExistentes.filter((dvc:any) => !dvc.eliminar_dispositivo).length + dispositivosNuevos.length;
+
+    if (this.pVentaModel.vincular_fondo_caja && totalCajasActivas === 0) {
       return false;
     }
 
-    if (this.pVentaModel.vincular_cuentas_banc && this.pVentaModel.cuentas_banc_vinculadas.length == 0) {
+    if (this.pVentaModel.vincular_cuentas_banc && totalCuentasActivas === 0) {
       return false;
     }
 
-    if (this.pVentaModel.vincular_monederos_electr && this.pVentaModel.monederos_electr_vinculados.length == 0) {
+    if (this.pVentaModel.vincular_monederos_electr && totalMonederosActivos === 0) {
       return false;
     }
 
-    if (this.pVentaModel.vincular_dispositivos && this.pVentaModel.dispositivos_vinculados.length == 0) {
+    if (this.pVentaModel.vincular_dispositivos && totalDispositivosActivos === 0) {
       return false;
     }
-
-    console.log(cajasDelete.length)
-    const original = puntoVenta; 
-    if (!original) return false;
 
     const okCajasDelete = cajasDelete.length > 0;
     const okCuentasDelete = cuentasDelete.length > 0;
     const okMoneEleDelete = moneEleDelete.length > 0;
-    const okDevicesDelete = devivesDelete.length > 0;
+    const okDevicesDelete = devicesDelete.length > 0;
 
     const huboCambios = 
-      this.pVentaModel.alias !== original.pv_alias ||
-      this.pVentaModel.establecimiento !== original.pv_direccion_token ||
-      this.pVentaModel.responsable !== original.pv_responsable_token ||
-      this.pVentaModel.observaciones !== original.pv_observaciones ||
+      alias !== (original.pv_alias ?? "") ||
+      establecimiento !== (original.pv_direccion_token ?? "") ||
+      responsable !== (original.pv_responsable_token ?? "") ||
+      observaciones !== (original.pv_observaciones ?? "") ||
       
-      this.pVentaModel.vincular_fondo_caja !== original.vinculado_con_fondo_caja ||
-      this.pVentaModel.vincular_cuentas_banc !== original.vinculado_con_cuentas_banc ||
-      this.pVentaModel.vincular_monederos_electr !== original.vinculado_con_monederos_electr ||
-      this.pVentaModel.vincular_dispositivos !== original.vinculado_con_dispositivos;// ||
+      this.pVentaModel.vincular_fondo_caja !== !!original.vinculado_con_fondo_caja ||
+      this.pVentaModel.vincular_cuentas_banc !== !!original.vinculado_con_cuentas_banc ||
+      this.pVentaModel.vincular_monederos_electr !== !!original.vinculado_con_monederos_electr ||
+      this.pVentaModel.vincular_dispositivos !== !!original.vinculado_con_dispositivos ||
 
-      //this.pVentaModel.cajas_vinculadas.length > 0 || okCajasDelete ||
-      //this.pVentaModel.cuentas_banc_vinculadas.length > 0 || okCuentasDelete ||
-      //this.pVentaModel.monederos_electr_vinculados.length > 0 || okMoneEleDelete ||
-      //this.pVentaModel.dispositivos_vinculados.length > 0 || okDevicesDelete;
+      this.pVentaModel.cajas_vinculadas.length > 0 || okCajasDelete ||
+      this.pVentaModel.cuentas_banc_vinculadas.length > 0 || okCuentasDelete ||
+      this.pVentaModel.monederos_electr_vinculados.length > 0 || okMoneEleDelete ||
+      this.pVentaModel.dispositivos_vinculados.length > 0 || okDevicesDelete;
   
     // Solo devuelve true si pasó las validaciones Y hubo al menos un cambio
     return huboCambios;
   }
 
-  registrarPuntoVenta(){
+  updatePuntoVenta(puntoVenta:any){
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -808,22 +833,38 @@ export class PuntoDeVentaInfo implements OnInit {
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.pvserv.newPuntoVentaFinanzas(
+        const cajasEliminar = puntoVenta.cajas_vinculadas.filter((cja:any) => cja.eliminar_caja);
+        const cajasNuevas = this.pVentaModel.cajas_vinculadas;
+
+        const cuentasBankEliminar = puntoVenta.cuentas_banc_vinculadas.filter((cta:any) => cta.eliminar_cuenta);
+        const cuentasBankNuevas = this.pVentaModel.cuentas_banc_vinculadas;
+
+        const moneEleEliminar = puntoVenta.monederos_electr_vinculados.filter((mnd:any) => mnd.eliminar_monedero);
+        const monederosNuevos = this.pVentaModel.monederos_electr_vinculados;
+        const dispositivosEliminar = puntoVenta.dispositivos_vinculados.filter((dvc:any) => dvc.eliminar_dispositivo);
+        const dispositivosNuevos = this.pVentaModel.dispositivos_vinculados;
+        
+        this.pvserv.actualizarPuntoVenta(
+          puntoVenta.token_puntodeventa,
           this.pVentaModel.alias, 
           this.pVentaModel.establecimiento,
           this.pVentaModel.responsable,
 
           this.pVentaModel.vincular_fondo_caja,
-          this.pVentaModel.cajas_vinculadas,
+          cajasEliminar,
+          cajasNuevas,
         
           this.pVentaModel.vincular_cuentas_banc,
-          this.pVentaModel.cuentas_banc_vinculadas,
+          cuentasBankEliminar,
+          cuentasBankNuevas,
         
           this.pVentaModel.vincular_monederos_electr,
-          this.pVentaModel.monederos_electr_vinculados,
+          moneEleEliminar,
+          monederosNuevos,
         
           this.pVentaModel.vincular_dispositivos,
-          this.pVentaModel.dispositivos_vinculados,
+          dispositivosEliminar,
+          dispositivosNuevos,
 
           this.pVentaModel.observaciones).subscribe(
           response => {
