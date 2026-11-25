@@ -705,7 +705,7 @@ export class OrdenPagoService {
     pay_cuenta_bancaria:any,
     pay_monedero_electronico:any,
     lista_movimientos:any,
-    acr_saldo_aplicar:any,
+    acr_total_saldo_aplicar:any,
     pay_observacion:any,
     evidencias_pagos:any
   ):Observable<any>{
@@ -772,7 +772,7 @@ export class OrdenPagoService {
       });
     }
 
-    formDataPago.append("acr_total_saldo_aplicar",acr_saldo_aplicar !== 'undefined' ? acr_saldo_aplicar.acr_total_saldo_aplicar : '0');
+    formDataPago.append("acr_total_saldo_aplicar",acr_total_saldo_aplicar ? acr_total_saldo_aplicar : '0');
     formDataPago.append("pay_observacion",pay_observacion);
 
     for (var i_docs = 0; i_docs < evidencias_pagos.length; i_docs++) {

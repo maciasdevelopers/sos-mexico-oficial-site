@@ -751,26 +751,19 @@ export class OpDeudoresComponent implements OnInit {
         const cuent_list = this.listaCuentasBancarias.filter((row: any) => row.select_for_pagos === true);
         const moned_list = this.listaCuentasMonederoElectronico.filter((row: any) => row.select_for_pagos === true);
         const lista_movimientos = this.deu_pagos_lista_for_movimientos.filter((row: any) => row.importe_por_pagar != "0.00");
-        const acr_total_saldo_aplicar = this.acreedorDetalleForCompensacion.find((row: any) => row.token_cat_acreedores === acreedor_vinculado_token && row.acr_total_saldo_aplicar > 0);
+        
+        var acr_total_saldo_aplicar = 0;
+        if (this.deu_pago_forma_pago == "por-compensacion" && this.acreedorDetalleForCompensacion.length == 1) {
+          const acr_list = this.acreedorDetalleForCompensacion.filter((row: any) => row.acr_total_saldo_aplicar > 0);
+          acr_list.forEach((acr: any) => {
+            acr_total_saldo_aplicar += parseFloat(acr.acr_total_saldo_aplicar.toString());
+          });
+        }
+
+        //const acr_total_saldo_aplicar = this.acreedorDetalleForCompensacion.find((row: any) => row.token_cat_acreedores === acreedor_vinculado_token && row.acr_total_saldo_aplicar > 0);
+        //console.log(this.acreedorDetalleForCompensacion);
 
         this.ordenPago.confirmaMovimientoDeudor(
-          //this.pay_deu_importe,
-          //this.deu_pago_fecha_contabilizacion,
-          //caja_list,
-          //cuent_list,
-          //moned_list,
-          //proveedor
-          //token_cat_deudores,
-          //calculo_total
-          //this.deu_pago_moneda_code,
-          //this.deu_pago_tipo_cambio,
-          //this.deu_pago_forma_pago,
-          //lista_movimientos,
-          //this.pay_deu_observacion,
-          //this.docsDeuPayAnexos
-
-
-
           token_cat_deudores,
           this.deu_pago_fecha_contabilizacion,
           this.deu_pago_moneda_code,
