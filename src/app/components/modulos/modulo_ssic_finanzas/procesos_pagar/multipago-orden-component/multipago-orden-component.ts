@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, output, SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
 import { CajaServService } from '../../../../../servicios/ssic/caja-serv.service';
@@ -103,6 +103,8 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
   public ordPayAnexosNames: any = [];
   public docsOrdPayAnexos: any[] = [];
   public filespayOrder: NgxFileDropEntry[] = [];
+
+  multipagoRegistradoAlert = output<void>();
 
   private destruir$ = new Subject<void>();
 
@@ -928,6 +930,7 @@ export class MultiPagoOrdenComponent implements OnInit, OnDestroy{
                 this.ver_ordenes_pago_liberadas();
                 this.comeBackPrincipalMenu();
                 this.relInterna.mensajePagoRealizado("pago_orden_general_realizado");
+                this.multipagoRegistradoAlert.emit();
                 this.ver_form_registro_multipago = true;
               }
               if (response.status == 'error') {

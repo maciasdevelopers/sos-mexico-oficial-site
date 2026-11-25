@@ -844,7 +844,6 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        this.orden_pago_simple_form = false;
         const caja_list = this.listaCajasRegistradas.filter((row: any) => row.select_for_pagos === true);
         const cuent_list = this.listaCuentasBancarias.filter((row: any) => row.select_for_pagos === true);
         const moned_list = this.listaCuentasMonederoElectronico.filter((row: any) => row.select_for_pagos === true);
@@ -882,8 +881,9 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
                 //setTimeout(function(e:any){e.reembolsosLista();},3000);
                 this.calculaDeudaRestante();
                 this.relInterna.mensajePagoRealizado("pago_orden_general_realizado");
-                this.orden_pago_simple_form = true;
                 this.pagoRegistradoAlert.emit();
+                this.orden_pago_simple_form = false;
+                this.orden_pago_simple_form = true;
               }
               if (response.status == 'error') {
                 Swal.fire({

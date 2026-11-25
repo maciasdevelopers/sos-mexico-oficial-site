@@ -160,7 +160,10 @@ export class OpLiberadas implements OnInit, OnDestroy {
   }
 
   apagarVentanaGeneralPagos(){
+    console.log('Pago general registrado. Refrescando datos...');
     this.orden_pago_simple_ver = false;
+    this.orden_pago_general_token = "";
+    this.ordenes_pago_listaProceso = [];
   }
 
   getRespuestaAcreedoresMovimientos() {
