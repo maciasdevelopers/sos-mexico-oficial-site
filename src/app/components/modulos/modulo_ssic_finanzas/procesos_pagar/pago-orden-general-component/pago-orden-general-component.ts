@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, output, SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
 import { CajaServService } from '../../../../../servicios/ssic/caja-serv.service';
@@ -56,6 +56,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
   @Input() orden_de_pago_partida!: any;
 
   public formasPagoOpciones: any[] = [];
+  pagoRegistradoAlert = output<void>();
 
   //anticipos proveedor  
   ordenes_pago_anticipo_total: number = 0;
@@ -882,6 +883,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
                 this.calculaDeudaRestante();
                 this.relInterna.mensajePagoRealizado("pago_orden_general_realizado");
                 this.orden_pago_simple_form = true;
+                this.pagoRegistradoAlert.emit();
               }
               if (response.status == 'error') {
                 Swal.fire({
