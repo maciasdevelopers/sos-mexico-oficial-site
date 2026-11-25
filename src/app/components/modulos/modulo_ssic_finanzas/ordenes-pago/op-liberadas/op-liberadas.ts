@@ -159,6 +159,10 @@ export class OpLiberadas implements OnInit, OnDestroy {
       'importe_autorizado_final', 'importe_restante_format'];*/
   }
 
+  apagarVentanaGeneralPagos(){
+    this.orden_pago_simple_ver = false;
+  }
+
   getRespuestaAcreedoresMovimientos() {
     this.relInterna.mensajeAcreedorMovRegistrado$.pipe(takeUntil(this.destruir$)).subscribe(
       (mensaje: any) => {
