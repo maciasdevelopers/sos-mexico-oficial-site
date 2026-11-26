@@ -144,6 +144,11 @@ export class PuntoVentaService {
     .pipe(catchError(this.handlerError))
   }
 
+  getMiPuntoDeVenta():Observable<any>{
+    return this.httpcliente.post(this.url+'finanzas_catalogos_mi_punto_de_venta',null)
+    .pipe(catchError(this.handlerError))
+  }
+
 //asociados
   newPuntoVentaAsociados(alias:any,nombre:any,responsable:any,observaciones:any): Observable<any>{
     let data = {
