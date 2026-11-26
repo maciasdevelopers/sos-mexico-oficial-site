@@ -1,0 +1,96 @@
+CORRECCIONES PROPUESTAS
+Componente: PagoOrdenGeneralComponent
+
+OBJETIVO
+Impedir que el pago exceda en mas de 1.00 MXN el total aplicado a las ordenes,
+sin comparar importes que esten expresados en monedas distintas.
+
+HALLAZGO
+El componente calcula el exceso como:
+
+  pay_order_importe - suma(orden.importe_por_pagar)
+
+La validacion actual compara el resultado con 100 centavos. Eso solo equivale
+a 1.00 cuando ambos importes estan en MXN (o cuando la regla de negocio realmente
+se refiere a una unidad de la moneda seleccionada) y tienen dos decimales.
+El componente permite seleccionar otra moneda y un tipo de cambio, por lo que
+no se debe asumir que 100 centavos de la moneda seleccionada son 1.00 MXN.
+
+CORRECCIONES
+
+1. Centralizar el calculo numerico del exceso
+
+Crear un metodo que devuelva el exceso como numero, sin formato ni simbolo
+monetario. Debe sumar los importes por pagar y calcular la diferencia una sola
+vez. Comprobar que los valores de entrada sean finitos; no usar el resultado
+formateado por calculaPagoEnExceso() ni calculaPagoEnExcesoSimple() para validar.
+
+Mantener los metodos de formato solo para la presentacion y hacer que usen ese
+mismo calculo numerico. Al enviar el pago, enviar el valor numerico (o su
+representacion decimal sin separadores de miles), de acuerdo con el contrato
+que espera el servidor.
+
+2. Aplicar el limite en MXN
+
+Definir la unidad del limite como 1.00 MXN. Si la moneda de pago seleccionada
+es MXN, el exceso calculado puede compararse directamente con 1.00.
+Si se selecciona otra moneda, convertir el exceso a MXN usando exactamente la
+misma convencion de tipo de cambio que usa el servidor. No asumir si la tasa
+se multiplica o se divide: confirmar primero que significa
+pay_order_tipo_cambio en el endpoint.
+
+Una vez que el exceso este expresado en MXN, compararlo en centavos enteros:
+
+  excesoCentavosMXN = Math.round(excesoMXN * 100)
+  valido = Number.isFinite(excesoMXN)
+           && excesoCentavosMXN >= 0
+           && excesoCentavosMXN <= 100
+
+El limite es inclusivo: 1.00 MXN se permite; 1.01 MXN se rechaza. Si no se
+puede convertir a MXN por faltar una tasa valida, la validacion debe fallar.
+
+Si el requisito real fuera permitir hasta 1.00 de la moneda seleccionada, en
+lugar de 1.00 MXN, documentar ese cambio y utilizar los decimales configurados
+para esa moneda. No mezclar ambas interpretaciones.
+
+3. Integrar la regla en el flujo de guardado
+
+Incluir la validacion del exceso en validate_pago_for_ord_buy_reem_prov_acree,
+junto con validacion_pagando. Conservar tambien la condicion de que el importe
+pagado sea mayor o igual al total por pagar.
+
+El formulario ya usa este getter al enviar y para deshabilitar el boton. Agregar
+una indicacion visible junto al campo PAGO EN EXCESO cuando la regla falle,
+explicando que el excedente maximo permitido es 1.00 MXN. Mostrar tambien el
+codigo de moneda del importe; no presentar todos los importes solo con "$".
+
+Agregar una comprobacion equivalente al inicio de onSavePagoSimple para que el
+metodo no pueda continuar si la validacion falla, incluso si se invoca desde
+otro lugar del componente.
+
+4. Mantener validacion en el servidor
+
+El componente Angular solo puede impedir el envio desde la interfaz. El
+endpoint que registra el pago debe recalcular el total por pagar, convertir el
+exceso a MXN con la misma regla de tipo de cambio y rechazar un exceso superior
+a 1.00 MXN. No confiar en el saldo_a_favor enviado por el navegador como fuente
+de verdad.
+
+PRUEBAS DE ACEPTACION
+
+- En MXN: exceso de 0.99 -> aceptar.
+- En MXN: exceso de 1.00 -> aceptar.
+- En MXN: exceso de 1.01 -> rechazar y mostrar el mensaje de validacion.
+- Importe pagado menor que el total por pagar -> rechazar.
+- Importe no numerico, NaN, infinito o tasa de cambio invalida -> rechazar.
+- En moneda distinta de MXN: aplicar la conversion con la convencion acordada
+  con el servidor y verificar los casos equivalentes a 1.00 y 1.01 MXN.
+- La presentacion y el valor enviado al servidor deben corresponder al mismo
+  calculo numerico del exceso.
+
+ARCHIVOS A MODIFICAR AL IMPLEMENTAR
+
+- pago-orden-general-component.ts
+- pago-orden-general-component.html
+- El endpoint/servicio del servidor que confirma el pago, para repetir la regla
+  de negocio en el backend.

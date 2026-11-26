@@ -1,0 +1,38 @@
+<section class="conversion-moneda">
+  <h2>Conversion de moneda</h2>
+  <p>
+    Las tasas de este ejemplo son ilustrativas. La tasa se define como MXN por
+    cada unidad de la moneda indicada.
+  </p>
+
+  <label for="importe">Importe de origen</label>
+  <input
+    id="importe"
+    name="importe"
+    type="number"
+    min="0"
+    step="0.01"
+    [(ngModel)]="importe">
+
+  <label for="moneda-origen">Moneda de origen</label>
+  <select id="moneda-origen" name="monedaOrigen" [(ngModel)]="monedaOrigen">
+    @for (moneda of monedas; track moneda.codigo) {
+      <option [value]="moneda.codigo">{{ moneda.codigo }} - {{ moneda.nombre }}</option>
+    }
+  </select>
+
+  <label for="moneda-destino">Moneda de destino</label>
+  <select id="moneda-destino" name="monedaDestino" [(ngModel)]="monedaDestino">
+    @for (moneda of monedas; track moneda.codigo) {
+      <option [value]="moneda.codigo">{{ moneda.codigo }} - {{ moneda.nombre }}</option>
+    }
+  </select>
+
+  <p>Tasa de origen: {{ tasaOrigen }}</p>
+
+  @if (resultadoFormateado; as resultado) {
+    <p>Importe convertido: <strong>{{ resultado }}</strong></p>
+  } @else {
+    <p role="alert">Ingresa un importe y tasas validas para ver la conversion.</p>
+  }
+</section>

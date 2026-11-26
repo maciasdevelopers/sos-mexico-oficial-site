@@ -1,0 +1,200 @@
+CONVERSIONES MONETARIAS EN EL PROYECTO
+======================================
+
+Proposito
+---------
+Este documento describe los patrones de moneda encontrados en el proyecto y
+propone una regla comun para pagos, cobros y conversiones. El ejemplo Angular
+aislado esta en:
+
+  ejemplo-conversiones-monedas\conversion-moneda.component.ts.txt
+  ejemplo-conversiones-monedas\conversion-moneda.component.html.txt
+
+Los archivos .txt son muestras y no forman parte del build. Para probarlos en
+Angular, copia su contenido a archivos .ts y .html con los nombres indicados en
+templateUrl, revisa imports y registralos deliberadamente en tu aplicacion.
+
+Alcance del analisis
+--------------------
+Se buscaron referencias de moneda, decimales y tipo de cambio en el proyecto.
+La busqueda encontro 839 coincidencias en 149 archivos; muchas son nombres de
+campos, columnas o etiquetas, no operaciones de conversion. Se revisaron las
+operaciones principales de ventas, pagos, reembolsos, anticipos y movimientos
+financieros. El codigo de los servicios API de backend no esta completo en este
+workspace; por ello, el comportamiento de esos endpoints debe confirmarse en el
+servidor.
+
+Hallazgo principal: la tasa no tiene una convencion explicita uniforme
+-----------------------------------------------------------------------
+En varios calculos del proyecto, el tipo de cambio se usa como:
+
+  MXN por cada 1 unidad de moneda extranjera
+
+Con esa convencion:
+
+  montoMXN = montoExtranjero * tipoCambio
+  montoExtranjero = montoMXN / tipoCambio
+
+Hay evidencia de la multiplicacion en reembolsos y movimientos financieros.
+En ventas de mostrador tambien se divide el total en MXN para mostrar el total
+en moneda extranjera y se multiplica el efectivo extranjero para compararlo
+con importes en MXN. Esta convencion coincide con el ejemplo practico de este
+documento, pero debe confirmarse con el backend y quedar escrita como contrato.
+
+El proyecto tambien usa emp_moneda_code para identificar la moneda de la
+empresa, mientras varias pantallas asignan 1.00 especificamente cuando el
+codigo es MXN. Antes de generalizar conversiones, se debe decidir si la moneda
+base contable es siempre MXN o si puede ser la moneda configurada para cada
+empresa. Si puede variar, la moneda base debe ser emp_moneda_code y no se debe
+tratar MXN como base universal.
+
+Patrones y riesgos observados
+-----------------------------
+
+1. El catalogo de monedas
+
+   MonedasService e InterfMonedas proveen codigo/nombre y decimales, pero no
+   ofrecen una cotizacion compartida. El tipo de cambio se captura o se envia
+   por transaccion. Esto es razonable para conservar la tasa usada en cada
+   operacion, pero cada flujo debe persistir tambien su moneda, fecha y
+   convencion de tasa.
+
+2. Pagos y ordenes de pago
+
+   PagoOrdenGeneralComponent calcula el excedente como el importe del pago
+   menos la suma de importes por pagar. OrdenPagoService envia moneda, tipo de
+   cambio, importe y saldo_a_favor al endpoint.
+
+   No se deben sumar fondos o comparar saldos expresados en monedas distintas
+   sin convertirlos primero a una moneda comun. Antes de comparar pago,
+   obligaciones, anticipos y saldos a favor, comprobar que todos esten en la
+   misma moneda o convertir cada importe con su propia moneda/tasa. El limite
+   de un peso para el pago en exceso se compara en la moneda base acordada:
+   para MXN, excesoMXN <= 1.00 (100 centavos). No comparar un excedente en USD
+   directamente con 1.00 MXN.
+
+3. Cobros de mostrador
+
+   Altaventamostrador usa division para convertir totales de MXN a moneda
+   extranjera y multiplicacion para convertir efectivo extranjero a MXN. Son
+   operaciones inversas bajo una misma tasa, pero se deben probar juntos para
+   asegurar que total, efectivo recibido, cambio y moneda del cambio se
+   presenten de forma coherente.
+
+4. Reembolsos, anticipos y movimientos
+
+   Hay flujos que calculan el importe resultante multiplicando importe por tipo
+   de cambio. El mismo importe debe llevar siempre su codigo de moneda y el
+   resultado debe identificarse como moneda base. No se debe reutilizar el
+   valor convertido como si aun estuviera en la moneda original.
+
+5. Redondeo y tipos numericos
+
+   Existen calculos con parseFloat y valores formateados por numeral. Los
+   numeros de punto flotante pueden producir diferencias de precision y los
+   textos formateados son para mostrar, no para calcular ni comparar. El
+   redondeo debe hacerse una sola vez, en el limite contable establecido, con
+   los decimales de la moneda destino.
+
+Regla recomendada para pagos y cobros
+-------------------------------------
+
+1. Identificar explicitamente:
+   - importe y codigo de moneda de origen;
+   - importe y codigo de moneda destino;
+   - moneda funcional/base de la empresa;
+   - tipo de cambio y su direccion, por ejemplo "MXN por 1 USD";
+   - fecha y origen de la cotizacion.
+
+2. Usar una funcion compartida de conversion en lugar de duplicar formulas.
+   Si la tasa significa "unidades de moneda base por una unidad extranjera":
+
+     importeBase = importeOrigen * tasaOrigen
+     importeDestino = importeBase / tasaDestino
+
+   La tasa de la moneda base siempre es 1. Para convertir entre la misma
+   moneda, no se aplica una cotizacion y se conserva el importe.
+
+3. Nunca sumar ni comparar importes de monedas distintas. Por ejemplo, antes
+   de comprobar el pago en exceso, convertir pago y total por pagar a la misma
+   moneda y aplicar el limite en esa moneda.
+
+4. Validar antes de calcular: importe finito; tasa finita y mayor que cero;
+   codigo de moneda valido; decimales soportados; y tasa requerida presente.
+   No reemplazar una tasa faltante de moneda extranjera por 1.
+
+5. Conservar el importe original, moneda, tasa, importe convertido, moneda
+   base y fecha de la tasa. No sobrescribir el importe original con el
+   convertido.
+
+6. Usar aritmetica decimal para importes contables en el servidor y columnas
+   DECIMAL/NUMERIC en la base de datos. En el cliente, mantener valores
+   numericos sin formato y redondear solo al destino. No usar numeral.format()
+   como entrada de calculos.
+
+7. El backend debe volver a calcular y validar el resultado; no debe confiar
+   en el importe convertido o saldo_a_favor que envie el navegador.
+
+8. En la interfaz mostrar siempre el codigo de moneda junto al importe
+   (USD, MXN, EUR). El simbolo "$" por si solo no identifica la moneda.
+
+Ejemplo practico
+----------------
+Supongamos tasas ilustrativas, no cotizaciones actuales:
+
+  Moneda base: MXN
+  1 MXN = 1.00 MXN
+  1 USD = 17.25 MXN
+  1 EUR = 18.70 MXN
+
+Convertir 100.00 USD a MXN:
+
+  100.00 USD * 17.25 MXN/USD = 1,725.00 MXN
+
+Convertir 1,725.00 MXN a USD:
+
+  1,725.00 MXN / 17.25 MXN/USD = 100.00 USD
+
+Convertir 100.00 USD a EUR pasando por MXN:
+
+  100.00 USD * 17.25 = 1,725.00 MXN
+  1,725.00 MXN / 18.70 = 92.2459... EUR
+  Redondeado a 2 decimales = 92.25 EUR
+
+Validar un exceso maximo de 1.00 MXN si se pago en USD:
+
+  Exceso de 0.05 USD * 17.25 = 0.8625 MXN -> 0.86 MXN, permitido
+  Exceso de 0.06 USD * 17.25 = 1.0350 MXN -> 1.04 MXN, rechazado
+
+El redondeo de conversion debe coincidir con la regla contable del backend.
+Si el sistema necesita comparar el valor sin redondear, debe documentar esa
+regla y aplicarla tanto en cliente como en servidor.
+
+Pruebas que deben cubrirse
+--------------------------
+- MXN a MXN: no cambia el valor.
+- USD a MXN y MXN a USD: la conversion inversa recupera el importe dentro de
+  la precision de la moneda.
+- USD a EUR: convertir por la moneda base y redondear solo en EUR.
+- Tasa cero, negativa, vacia, NaN o infinita: rechazar la operacion.
+- Importe negativo o no numerico: rechazar segun la regla del flujo.
+- Total de pagos con fondos de monedas distintas: normalizar antes de sumar.
+- Pago en exceso equivalente a 0.99 MXN y 1.00 MXN: permitir si el limite es
+  inclusivo; 1.01 MXN: rechazar.
+- Revisar formato mostrado, importe enviado y valor persistido con los mismos
+  decimales y codigo de moneda.
+
+Archivos revisados como referencias principales
+-----------------------------------------------
+- src\app\interfaces\interf-monedas.ts
+- src\app\servicios\monedas.service.ts
+- src\app\components\modulos\modulo_ssic_finanzas\procesos_pagar\pago-orden-general-component\pago-orden-general-component.ts
+- src\app\servicios\ssic\orden-pago.service.ts
+- src\app\components\modulos\modulo_terceros_asociados\altaventamostrador\altaventamostrador.component.ts
+- src\app\components\modulos\modulo_ssic_egresos\seccion_empleados\terc_reem_new\terc_reem_new.component.ts
+- src\app\components\modulos\modulo_ssic_finanzas\registro_de_movimientos_financieros\movimientos-cuentas-propias\movimientos-cuentas-propias.component.ts
+- src\app\components\modulos\modulo_ssic_contabilidad\reportes\reporte-pagos\OrdenPagoService.php
+
+El componente de ejemplo contiene tasas fijas solo para demostrar el calculo.
+En produccion, las tasas deben venir de una fuente autorizada o capturarse en
+la transaccion, con su fecha, validacion y persistencia.

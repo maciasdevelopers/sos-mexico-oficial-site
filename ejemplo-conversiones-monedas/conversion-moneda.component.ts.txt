@@ -1,0 +1,84 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+interface MonedaDemo {
+  codigo: string;
+  nombre: string;
+  decimales: number;
+  mxnPorUnidad: number;
+}
+
+@Component({
+  selector: 'app-conversion-moneda-demo',
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './conversion-moneda.component.html'
+})
+export class ConversionMonedaComponent {
+  // Tasas ilustrativas: MXN equivalentes a una unidad de la moneda.
+  readonly monedas: MonedaDemo[] = [
+    { codigo: 'MXN', nombre: 'Peso mexicano', decimales: 2, mxnPorUnidad: 1 },
+    { codigo: 'USD', nombre: 'Dolar estadounidense', decimales: 2, mxnPorUnidad: 17.25 },
+    { codigo: 'EUR', nombre: 'Euro', decimales: 2, mxnPorUnidad: 18.70 }
+  ];
+
+  importe = 100;
+  monedaOrigen = 'USD';
+  monedaDestino = 'MXN';
+
+  get resultadoConvertido(): number | null {
+    const origen = this.monedas.find(moneda => moneda.codigo === this.monedaOrigen);
+    const destino = this.monedas.find(moneda => moneda.codigo === this.monedaDestino);
+
+    if (
+      !origen ||
+      !destino ||
+      !Number.isFinite(this.importe) ||
+      this.importe < 0 ||
+      !this.esTasaValida(origen.mxnPorUnidad) ||
+      !this.esTasaValida(destino.mxnPorUnidad)
+    ) {
+      return null;
+    }
+
+    const importeEnMXN = this.importe * origen.mxnPorUnidad;
+    const importeDestino = importeEnMXN / destino.mxnPorUnidad;
+
+    if (!Number.isFinite(importeDestino)) {
+      return null;
+    }
+
+    return this.redondear(importeDestino, destino.decimales);
+  }
+
+  get resultadoFormateado(): string | null {
+    const resultado = this.resultadoConvertido;
+    const destino = this.monedas.find(moneda => moneda.codigo === this.monedaDestino);
+
+    if (resultado === null || !destino) {
+      return null;
+    }
+
+    return new Intl.NumberFormat('es-MX', {
+      style: 'currency',
+      currency: destino.codigo,
+      minimumFractionDigits: destino.decimales,
+      maximumFractionDigits: destino.decimales
+    }).format(resultado);
+  }
+
+  get tasaOrigen(): string {
+    const origen = this.monedas.find(moneda => moneda.codigo === this.monedaOrigen);
+    return origen ? `1 ${origen.codigo} = ${origen.mxnPorUnidad} MXN` : '';
+  }
+
+  private esTasaValida(tasa: number): boolean {
+    return Number.isFinite(tasa) && tasa > 0;
+  }
+
+  private redondear(importe: number, decimales: number): number {
+    const factor = 10 ** decimales;
+    const epsilon = Number.EPSILON * Math.max(1, Math.abs(importe));
+    return Math.round((importe + Math.sign(importe) * epsilon) * factor) / factor;
+  }
+}

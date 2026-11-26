@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, output, SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
 import { CajaServService } from '../../../../../servicios/ssic/caja-serv.service';
@@ -55,7 +55,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
   @Input() orden_de_pago_token!: string;
   @Input() orden_de_pago_partida!: any;
 
-  public formasPagoOpciones: any[] = [];
+  public formasPagoOpciones: any[] = [];pagoRegistradoAlert = output<void>();
 
   //anticipos proveedor  
   ordenes_pago_anticipo_total: number = 0;
@@ -82,6 +82,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
   public emp_moneda_decimales: string = "";
   public pay_order_moneda_code: string = "";
   public pay_order_moneda_decimales: number = 0;
+  private readonly pagoEnExcesoMaximoMXNCentavos = 100;
 
   public orden_pago_simple_form: boolean = false;
   ordenes_pago_listaProceso_prv_name: string = "";
@@ -137,7 +138,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
         this.orden_pago_simple_form = true;
         this.ordenes_pago_listaProceso =  this.orden_de_pago_partida;
         console.log(this.ordenes_pago_listaProceso);
-
+        
         this.ordenes_pago_listaProceso_prv_token = this.ordenes_pago_listaProceso[0]["orden_emisor_personal_token"];
         this.ordenes_pago_listaProceso_prv_name = this.ordenes_pago_listaProceso[0]["orden_emisor_personal_nombre"];
         if (this.ordenes_pago_listaProceso[0]["factura_relacionada_typo"] == 'compras') {
@@ -314,7 +315,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
       moneda_autorizada = row.orden_moneda_final_autorizada_name;
       const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.orden_moneda_final_autorizada_name);
       moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
-    });
+    });//parseFloat(this.pay_order_importe.toString()) - total_por_pagar
     return numeral(total_autorizado_inicial).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
@@ -327,7 +328,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
       moneda_autorizada = row.orden_moneda_final_autorizada_name;
       const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.orden_moneda_final_autorizada_name);
       moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
-    });
+    });//parseFloat(this.pay_order_importe.toString()) - total_por_pagar
     return numeral(total_autorizado_final).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
@@ -340,7 +341,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
       moneda_autorizada = row.orden_moneda_final_autorizada_name;
       const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.orden_moneda_final_autorizada_name);
       moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
-    });
+    });//parseFloat(this.pay_order_importe.toString()) - total_por_pagar
     return numeral(total_pagos_realizados).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
@@ -353,7 +354,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
       moneda_autorizada = row.orden_moneda_final_autorizada_name;
       const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.orden_moneda_final_autorizada_name);
       moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
-    });
+    });//parseFloat(this.pay_order_importe.toString()) - total_por_pagar
     return numeral(total_importe_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
@@ -373,7 +374,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     });
 
     var deuda_total_actualizada = deuda_total - pagos_previos;
-    var deuda_restante = deuda_total_actualizada - total_por_pagar;
+    var deuda_restante = deuda_total_actualizada - total_por_pagar;//parseFloat(this.pay_order_importe.toString()) - total_por_pagar
     return numeral(deuda_restante).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
@@ -393,40 +394,72 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     });
 
     var deuda_total_actualizada = deuda_total - pagos_previos;
-    var deuda_restante = deuda_total_actualizada - total_por_pagar;
+    var deuda_restante = deuda_total_actualizada - total_por_pagar;//parseFloat(this.pay_order_importe.toString()) - total_por_pagar
     return numeral(deuda_restante).format('0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales)));
   }
 
+  private calculaTotalPorPagarNumerico(): number {
+    return this.ordenes_pago_listaProceso.reduce((total: number, row: any) => {
+      const importe = Number(row.importe_por_pagar);
+      if (row.importe_por_pagar === null || row.importe_por_pagar === undefined ||
+        String(row.importe_por_pagar).trim() === '' || !Number.isFinite(importe)) {
+        return Number.NaN;
+      }
+
+      return total + importe;
+    }, 0);
+  }
+
+  calculaPagoEnExcesoNumerico(): number {
+    const importePago = Number(this.pay_order_importe);
+    const totalPorPagar = this.calculaTotalPorPagarNumerico();
+
+    if (!Number.isFinite(importePago) || !Number.isFinite(totalPorPagar)) {
+      return Number.NaN;
+    }
+
+    return importePago - totalPorPagar;
+  }
+
+  private calculaPagoEnExcesoMXN(): number {
+    const exceso = this.calculaPagoEnExcesoNumerico();
+    const tipoCambio = this.pay_order_moneda_code === 'MXN'
+      ? 1
+      : Number(this.pay_order_tipo_cambio);
+
+    if (!Number.isFinite(exceso) || !Number.isFinite(tipoCambio) || tipoCambio <= 0) {
+      return Number.NaN;
+    }
+
+    return exceso * tipoCambio;
+  }
+
+  private pagoEnExcesoDentroDelLimite(): boolean {
+    const excesoMXN = this.calculaPagoEnExcesoMXN();
+    if (!Number.isFinite(excesoMXN) || excesoMXN < 0) {
+      return false;
+    }
+
+    const excesoEnCentavosMXN = Math.round(excesoMXN * 100);
+    return Number.isSafeInteger(excesoEnCentavosMXN) &&
+      excesoEnCentavosMXN <= this.pagoEnExcesoMaximoMXNCentavos;
+  }
+
   calculaPagoEnExceso() {
-    var total_por_pagar = 0;
     var moneda_autorizada = "";
     var moneda_autorizada_decimales = "";
     this.ordenes_pago_listaProceso.forEach((row: any) => {
-      total_por_pagar += parseFloat(row.importe_por_pagar);
       moneda_autorizada = row.orden_moneda_final_autorizada_name;
       const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.orden_moneda_final_autorizada_name);
       moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
     });
 
-    var importe_pago_registrado = this.pay_order_importe;
-    var saldo_a_favor = importe_pago_registrado - total_por_pagar;
+    const saldo_a_favor = this.calculaPagoEnExcesoNumerico();
     return numeral(saldo_a_favor).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
   calculaPagoEnExcesoSimple() {
-    var total_por_pagar = 0;
-    var moneda_autorizada = "";
-    var moneda_autorizada_decimales = "";
-    this.ordenes_pago_listaProceso.forEach((row: any) => {
-      total_por_pagar += parseFloat(row.importe_por_pagar);
-      moneda_autorizada = row.orden_moneda_final_autorizada_name;
-      const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.orden_moneda_final_autorizada_name);
-      moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
-    });
-
-    var importe_pago_registrado = this.pay_order_importe;
-    var saldo_a_favor = importe_pago_registrado - total_por_pagar;
-    return numeral(saldo_a_favor).format('0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales)));
+    return this.calculaPagoEnExcesoNumerico();
   }
 
   ordenes_pago_adeudo() {
@@ -721,7 +754,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
           } else {
             let mensajeError = '';
             if (file.size > 2000000) {
-              mensajeError = 'El archivo ' + nameFile + ' excede el tamaño permitido (2MB)';
+              mensajeError = 'El event.value ' + nameFile + ' excede el tamaño permitido (2MB)';
             }
             if (typoElement != 'application/pdf' && typoElement != 'text/xml' && typoElement != 'image/jpeg' && typoElement != 'image/jpg' && typoElement != 'image/png') {
               mensajeError = 'El archivo ' + nameFile + ' debe ser en formato pdf, xml, png o jpg';
@@ -793,44 +826,30 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     const sald_list = this.ordenes_pago_listaProceso_prv_saldos_a_favor.filter((row: any) => row.select_for_pagos === true);
     const validacion_salida_dinero = OKCaja || OKCuenta || OKMoned || (this.proveedorAnticipoaplicado > 0) || (sald_list !== 'undefined' && sald_list.length > 0);
 
-    var importe_registrado_por_pagar = 0;
-    const pagar_list = this.ordenes_pago_listaProceso.filter((row: any) => row.importe_por_pagar != "0.00");
-    if (pagar_list.length == this.ordenes_pago_listaProceso.length) {
-      this.ordenes_pago_listaProceso.forEach((row: any) => {
-        importe_registrado_por_pagar += parseFloat(row.importe_por_pagar);
-      });
-    }
-    const validacion_pagando = pagar_list.length == this.ordenes_pago_listaProceso.length && importe_registrado_por_pagar > 0 && this.pay_order_importe >= importe_registrado_por_pagar;
+    const pagar_list = this.ordenes_pago_listaProceso.filter((row: any) => {
+      const importe = Number(row.importe_por_pagar);
+      return Number.isFinite(importe) && importe > 0;
+    });
+    const importe_registrado_por_pagar = this.calculaTotalPorPagarNumerico();
+    const validacion_pagando =
+      pagar_list.length === this.ordenes_pago_listaProceso.length &&
+      Number.isFinite(importe_registrado_por_pagar) &&
+      importe_registrado_por_pagar > 0 &&
+      Number.isFinite(this.pay_order_importe) &&
+      this.pay_order_importe >= importe_registrado_por_pagar;
+    const validacionPagoEnExceso = this.pagoEnExcesoDentroDelLimite();
 
     const validacion_observacion = this.pay_order_observacion != "" && this.validator.strFilter(this.pay_order_observacion) == true && this.pay_order_observacion.length >= 4;
     const validacion_documents = this.ordPayAnexosNames.length > 0;
 
-    return validacion_fecha_contabilizacion && validacion_importe && validacion_moneda && validacion_tipo_cambio && validacion_salida_dinero && validacion_pagando && validacion_observacion && validacion_documents;
+    return validacion_fecha_contabilizacion && validacion_importe && validacion_moneda && validacion_tipo_cambio && validacion_salida_dinero && validacion_pagando && validacionPagoEnExceso && validacion_observacion && validacion_documents;
   }
 
-  // ─── CORRECCIONES EN onSavePagoSimple ────────────────────────────────────────
-  //
-  // ERROR 1 (original línea 846): se cerraba el formulario ANTES de conocer el
-  //   resultado del HTTP. Ahora orden_pago_simple_form se cierra SOLO después de
-  //   un response.status == 'success'.
-  //
-  // ERROR 2 (original línea 884): se reabre el formulario en caso de éxito.
-  //   Eliminado. El formulario debe quedar cerrado y el padre cierra el p-dialog
-  //   al recibir el evento mensajePagoRealizado.
-  //
-  // ERROR 3 (original línea 882): calculaDeudaRestante() solo retorna un string,
-  //   no actualiza estado. Se eliminó la llamada sin uso. Si necesitas refrescar
-  //   los datos de la orden después del pago, llama al servicio que refresca la
-  //   partida desde el backend.
-  //
-  // ERROR 4 (original líneas 883-884): el evento al padre se emitía con el
-  //   formulario ya reabierto (condición de carrera). Ahora se cierra primero y
-  //   luego se notifica al padre.
-  //
-  // ERROR 5 (original líneas 896-898): el bloque error HTTP estaba vacío y dejaba
-  //   al usuario sin feedback. Ahora muestra un Swal de error.
-  // ─────────────────────────────────────────────────────────────────────────────
   onSavePagoSimple(form: NgForm): void {
+    if (!this.validate_pago_for_ord_buy_reem_prov_acree) {
+      return;
+    }
+
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_insert"),
@@ -842,7 +861,6 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
       cancelButtonText: this.translate.instant("swal_cancel"),
     }).then((result) => {
       if (result.isConfirmed) {
-        // ✅ CORRECCIÓN: NO cerrar el formulario aquí. Esperar la respuesta del servidor.
         const caja_list = this.listaCajasRegistradas.filter((row: any) => row.select_for_pagos === true);
         const cuent_list = this.listaCuentasBancarias.filter((row: any) => row.select_for_pagos === true);
         const moned_list = this.listaCuentasMonederoElectronico.filter((row: any) => row.select_for_pagos === true);
@@ -877,19 +895,14 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
                     timer: 3000
                   })
                 }, 1000);
-
-                // ✅ CORRECCIÓN: cerrar el formulario SOLO en éxito, después del Swal.
-                this.orden_pago_simple_form = false;
-
-                // ✅ CORRECCIÓN: notificar al padre DESPUÉS de cerrar el formulario,
-                //   para que cierre el p-dialog sin condición de carrera.
+                //setTimeout(function(e:any){e.reembolsosLista();},3000);
+                this.calculaDeudaRestante();
                 this.relInterna.mensajePagoRealizado("pago_orden_general_realizado");
-
-                // ✅ CORRECCIÓN: se eliminó this.calculaDeudaRestante() porque solo
-                //   retorna un string y no actualiza ningún estado del componente.
+                this.pagoRegistradoAlert.emit();
+                this.orden_pago_simple_form = false;
+                this.orden_pago_simple_form = true;
               }
               if (response.status == 'error') {
-                // ✅ El formulario permanece abierto para que el usuario pueda corregir.
                 Swal.fire({
                   position: 'top-end',
                   icon: 'warning',
@@ -900,16 +913,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
               }
             },
             error => {
-              // ✅ CORRECCIÓN: el bloque error estaba vacío. Ahora notifica al usuario
-              //   y mantiene el formulario abierto para reintento.
-              console.log(error);
-              Swal.fire({
-                position: 'top-end',
-                icon: 'error',
-                title: this.translate.instant("swal_error") || "Ocurrió un error al procesar el pago. Intente de nuevo.",
-                showConfirmButton: false,
-                timer: 4000
-              });
+              //console.log(error);
             }
           );
       }
