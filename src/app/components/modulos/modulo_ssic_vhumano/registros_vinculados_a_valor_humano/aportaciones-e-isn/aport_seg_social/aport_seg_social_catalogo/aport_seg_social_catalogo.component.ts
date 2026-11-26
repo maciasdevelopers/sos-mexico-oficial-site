@@ -261,6 +261,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
               mes_periodo_fin.setDate(new Date(mes_periodo_fin.getFullYear(), mes_periodo_fin.getMonth() + 1, 0).getDate());
               console.log(mes_periodo_fin);
               this.aportacionImssForm.patchValue({pago_rcv_infonavit: [mes_periodo_inicio, mes_periodo_fin]});
+              this.bimestre_pago_rcv_infonavit = [mes_periodo_inicio, mes_periodo_fin];
             }
 
             this.modelIMSSAport.folio_sua = imss.folio_sua;
@@ -366,6 +367,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
       this.modelIMSSAport.pago_rcv_infonavit_fin = fin;
 
       const validacionInicio = fechaInicio && this.validator.filtroFecha(fechaInicio.toISOString().split('T')[0]) && typeof imss !== 'undefined' && this.modelIMSSAport.pago_rcv_infonavit_inicio != imss.pago_rcv_infonavit_inicio;
+      console.log(validacionInicio);
       const validacionFin = fechaFin && this.validator.filtroFecha(fechaFin.toISOString().split('T')[0]) && typeof imss !== 'undefined' && this.modelIMSSAport.pago_rcv_infonavit_fin != imss.pago_rcv_infonavit_fin;
 
       if (!validacionInicio && !validacionFin) {

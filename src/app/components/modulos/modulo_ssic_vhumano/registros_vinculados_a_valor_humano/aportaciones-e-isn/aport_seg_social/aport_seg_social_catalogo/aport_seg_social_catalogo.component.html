@@ -610,7 +610,7 @@
     } @else {
       @if (aportacion_seguridad_social_form) {
         <form class="formAportSegSocial" #formAportSegSocial="ngForm" autocomplete="off" [formGroup]="aportacionImssForm"
-          name="formAportSegSocial" enctype="multipart/form-data" (ngSubmit)="validaReportAssocialUpdate(aport.aport_ssocial_token) && aportacionSegSocialReporteUpdate(formAportSegSocial, aport.aport_ssocial_token)">
+          name="formAportSegSocial" enctype="multipart/form-data" (ngSubmit)="validaReportAssocialUpdate(aport.aport_ssocial_token) && aportacionSegSocialReporteUpdate(formAportSegSocial, aport)">
           <div class="bloque">
             <h6 class="bloque-header">
               Datos del patr&oacute;n o sujeto obligado registrados en el IMSS
@@ -651,7 +651,7 @@
               </div>
               <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
                 <label class="activeInput" for="bimestre_rcv">Bimestre que comprende el pago rcv e infonavit:</label>
-                <p-datepicker id="bimestre_rcv" name="bimestre_rcv" formControlName="pago_rcv_infonavit" view="month" selectionMode="range" dateFormat="MM/yy"
+                <p-datepicker id="bimestre_rcv" name="bimestre_rcv" formControlName="pago_rcv_infonavit" [(ngModel)]="bimestre_pago_rcv_infonavit" view="month" selectionMode="range" dateFormat="MM/yy"
                   [placeholder]="'opt_select' | translate" [readonlyInput]="true" (onSelect)="selectBimestrePagoRcv(aport.aport_ssocial_token)"/>
               </div>
               <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
