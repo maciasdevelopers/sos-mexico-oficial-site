@@ -1,4 +1,5 @@
-<!-- Folio preliminar -->
+<!--
+<!-_- Folio preliminar -_->
 <div class="col-12 row venta_pg_header_bar mb-2">
   <div class="col-12 col-md-6 field_header">
     <h6 class="title">Folio preliminar de venta:&nbsp;</h6>
@@ -10,7 +11,7 @@
   </div>
 </div>
 
-<!-- Datos Generales del Cliente -->
+<!-_- Datos Generales del Cliente -_->
 <p-card class="card_panel_main max-w-sm w-full" header="Datos Generales del Cliente" styleClass="mt-2 mb-3 shadow-1">
   <div class="col-12 row">
     <div class="col-12 col-sm-6 col-md-4 col-lg-3 field_header field_header_column">
@@ -60,7 +61,7 @@
 </p-card>
 <p-divider />
 
-<!-- Catálogo de Productos y Servicios -->
+<!-_- Catálogo de Productos y Servicios -_->
 <p-card class="card_panel_main max-w-sm w-full" header="Cat&aacute;logo de Productos y Servicios" styleClass="mt-2 mb-3 shadow-1">
   <p-table #tablaCatalogoPVentas [value]="articulosParaVentaLista" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10,20,30,50]"
     [globalFilterFields]="['clasificacion','sat_clave_code','concepto']" [showCurrentPageReport]="true">
@@ -189,7 +190,7 @@
     </ng-template>
   </p-table>
 
-  <!-- Modal para Series -->
+  <!-_- Modal para Series -_->
   <p-dialog header="Series" [(visible)]="verSeriesArticulo" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
     @if (articuloSeleccionado) {
       <p-table [value]="articuloSeleccionado.series" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
@@ -219,7 +220,7 @@
     </ng-template>
   </p-dialog>
 
-  <!-- Modal para Lotes -->
+  <!-_- Modal para Lotes -_->
   <p-dialog header="Lotes" [(visible)]="verLotesArticulo" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
     @if (articuloSeleccionado) {
       <p-table [value]="articuloSeleccionado.lotes" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
@@ -249,7 +250,7 @@
     </ng-template>
   </p-dialog>
 
-  <!-- Modal para Pedimentos -->
+  <!-_- Modal para Pedimentos -_->
   <p-dialog header="Pedimentos Aduanales" [(visible)]="verPedimentosArticulo" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
     @if (articuloSeleccionado) {
       <p-table [value]="articuloSeleccionado.pedimentos_aduanales" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
@@ -279,7 +280,7 @@
     </ng-template>
   </p-dialog>
 
-  <!-- Modal de Descuentos -->
+  <!-_- Modal de Descuentos -_->
   <p-dialog header="Descuentos Vinculados" [(visible)]="modalDescuentosVisible" [modal]="true" [style]="{width: '70vw', height: '70vh'}" [maximizable]="true">
     <div class="col-12 field_header mb-2">
       <h6 class="title">Importe de descuento:&nbsp;</h6>
@@ -330,7 +331,7 @@
     </ng-template>
   </p-dialog>
 
-  <!-- Modal de Promociones -->
+  <!-_- Modal de Promociones -_->
   <p-dialog header="Promociones Vinculadas" [(visible)]="modalPromocionesVisible" [modal]="true" [style]="{width: '70vw', height: '70vh'}" [maximizable]="true">
     <div class="col-12 field_header mb-2">
       <h6 class="title">Importe de promoci&oacute;n:&nbsp;</h6>
@@ -379,7 +380,7 @@
 </p-card>
 <p-divider />
 
-<!-- Artículos seleccionados -->
+<!-_- Artículos seleccionados -_->
 <p-card class="card_panel_main max-w-sm w-full" header="Art&iacute;culos seleccionados" styleClass="mt-2 mb-3 shadow-1">
   <p-table [value]="arrayDesgloseVenta" [paginator]="true" [rows]="10" [showCurrentPageReport]="true">
     <ng-template pTemplate="header">
@@ -561,7 +562,7 @@
   </p-table>
 </p-card>
 
-<!-- Totales de Venta -->
+<!-_- Totales de Venta -_->
 <div class="col-12" style="display: flex; justify-content: end; padding: 0;">
   <p-fieldset legend="Totales de la venta" class="col-12 col-sm-12 col-md-6 col-lg-5 col-xl-4 col-xxl-3 max-w-xs">
     <div class="desglose_totales flex justify-between">
@@ -605,9 +606,9 @@
 </div>
 <p-divider />
 
-<!-- ====================================================================== -->
-<!-- SECCIÓN 3: GESTIÓN DE LUGAR DE ENTREGA                                 -->
-<!-- ====================================================================== -->
+<!-_- ====================================================================== -_->
+<!-_- SECCIÓN 3: GESTIÓN DE LUGAR DE ENTREGA                                 -_->
+<!-_- ====================================================================== -_->
 <p-card class="card_panel_main max-w-sm w-full" header="Gesti&oacute;n de Lugar de Entrega" styleClass="mt-2 mb-3 shadow-1">
   <div class="col-12 mb-3">
     <div class="btn-group lista_botones col" role="group" aria-label="Modalidad de entrega">
@@ -630,7 +631,7 @@
     </div>
   </div>
 
-  <!-- Modalidad 1: Establecimiento / Tienda / Almacén -->
+  <!-_- Modalidad 1: Establecimiento / Tienda / Almacén -_->
   @if (modalidadEntrega === 'establecimiento') {
     <p-table #tablaLugaresEntrega [value]="listaDireccionesEntrega" dataKey="token" [paginator]="true" [rows]="5"
       [globalFilterFields]="['origen','alias','direccion']">
@@ -673,7 +674,7 @@
     </p-table>
   }
 
-  <!-- Modalidad 2: Domicilio con Código Postal Dipomex -->
+  <!-_- Modalidad 2: Domicilio con Código Postal Dipomex -_->
   @if (modalidadEntrega === 'domicilio_cp') {
     <div class="col-12 row" style="padding: 0;">
       <div class="col-12 col-lg-5 mb-2">
@@ -748,7 +749,7 @@
     </div>
   }
 
-  <!-- Modalidad 3: Dirección completa texto libre -->
+  <!-_- Modalidad 3: Dirección completa texto libre -_->
   @if (modalidadEntrega === 'direccion_libre') {
     <div class="col-12 row" style="padding: 0;">
       <div class="col-12 input-group">
@@ -759,14 +760,14 @@
     </div>
   }
 
-  <!-- Modalidad 4: Entrega inmediata / Sin envío -->
+  <!-_- Modalidad 4: Entrega inmediata / Sin envío -_->
   @if (modalidadEntrega === 'sin_envio') {
     <div class="col-12 field_header">
       <h6 class="title"><i class="fa-solid fa-circle-check"></i>&nbsp;El cliente recoge en mostrador o el servicio no requiere env&iacute;o f&iacute;sico.</h6>
     </div>
   }
 
-  <!-- Datos de contacto y logística de entrega -->
+  <!-_- Datos de contacto y logística de entrega -_->
   @if (modalidadEntrega !== 'sin_envio') {
     <p-divider />
     <div class="col-12 row" style="padding: 0;">
@@ -796,7 +797,7 @@
 </p-card>
 <p-divider />
 
-<!-- Botón principal de Previsualización y Guardado -->
+<!-_- Botón principal de Previsualización y Guardado -_->
 <div class="col-12" style="display: flex; justify-content: end; gap: 10px;">
   <a class="btn btn_extend text-bg-success rounded-3" #btnVentaPreReg id="btnVentaPreReg"
     [ngClass]="arrayDesgloseVenta.length === 0 ? 'disabled' : ''"
@@ -805,9 +806,9 @@
   </a>
 </div>
 
-<!-- ====================================================================== -->
-<!-- MODAL DE PREVISUALIZACIÓN / REPORTE DE VENTA                           -->
-<!-- ====================================================================== -->
+<!-_- ====================================================================== -_->
+<!-_- MODAL DE PREVISUALIZACIÓN / REPORTE DE VENTA                           -_->
+<!-_- ====================================================================== -_->
 <p-dialog header="Reporte preliminar de venta" [(visible)]="verPreViewVenta" [modal]="true" [style]="{width: '72vw', height: '80vh'}" [maximizable]="true">
   <div id="ticketVenta" class="form col-12 row">
     <div class="col-12 field_header mb-1">
@@ -989,3 +990,4 @@
     </div>
   </ng-template>
 </p-dialog>
+-->
