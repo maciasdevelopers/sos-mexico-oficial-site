@@ -17,6 +17,7 @@ import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.ser
 import { MonederoElectService } from '../../../../../../servicios/ssic/monedero-elect.service';
 import { EstablecimientosService } from '../../../../../../servicios/establecimientos';
 import { DireccionesService } from '../../../../../../servicios/ssic/direcciones.service';
+import { puntoVentaUserModelo } from '../../../../../../modelos/ventas/puntoVentaUserModelo';
 
 export interface PagoChequeItem {
   id: number;
@@ -104,7 +105,7 @@ export interface PagoMonederoItem {
   providers: [ConfirmationService]
 })
 export class VentaOrdenRegPg implements OnInit {
-  
+  public modelPventa: puntoVentaUserModelo;
 
 
 
@@ -129,11 +130,25 @@ export class VentaOrdenRegPg implements OnInit {
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef,
     private messageService: MessageService
-  ) {}
+  ) {
+    this.modelPventa = new puntoVentaUserModelo('','',[],[],[],[]);
+  }
 
   ngOnInit(): void {
   }
   getPuntoVentaVinculado(){
-    
+    this.pvserv.getMiPuntoDeVenta().subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.modelPventa.tokenPuntoVenta = response.tokenPuntoVenta;
+          this.modelPventa.nombrePuntoVenta = response.nombrePuntoVenta;
+          this.modelPventa.cajasVinc = response.cajasVinc;
+          this.modelPventa.cuentasBancvinc = response.cuentasBancvinc;
+          this.modelPventa.monederosElectronicos = response.monederosElectronicos;
+          this.modelPventa.dispositivos = response.dispositivos;
+        }
+      },
+      error => console.log(error)
+    );
   } 
 }
