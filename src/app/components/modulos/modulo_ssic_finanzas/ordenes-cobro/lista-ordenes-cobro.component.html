@@ -6,19 +6,9 @@
     <main class="contenidoPagina">
       <div class="listas_ps revanecer">
         <div class="lista-div lista-divNoFlex row">
-          <h4>Órdenes de cobro</h4>
-          <header class="encabezado">
-            <div>
-              <p class="sobretitulo">Finanzas / Cuentas por cobrar</p>
-              <h1>Órdenes de cobro</h1>
-              <p class="descripcion">
-                Administra la cartera, emisión de órdenes y aplicación de cobros recibidos.
-              </p>
-            </div>
-            <span class="estado-modulo">Integración de cobranza pendiente</span>
-          </header>
+          <h4>&Oacute;rdenes de cobro</h4>
   
-          <section class="indicadores" aria-label="Indicadores de cobranza">
+          <section class="indicadores" aria-label="Indicadores de cobranza" style="margin-bottom: 10px;">
             @for (indicador of indicadores; track indicador.etiqueta) {
               <article class="indicador">
                 <span>{{ indicador.etiqueta }}</span>
@@ -27,8 +17,51 @@
               </article>
             }
           </section>
+
+          <p-tabs value="0" (valueChange)="cambioDeSeccion($event)" scrollable>
+            <p-tablist>
+              <p-tab value="0">{{'list_general' | translate}}</p-tab>
+              <p-tab value="1">{{'list_pend' | translate}}</p-tab>
+              <p-tab value="2">{{'list_lib' | translate}}</p-tab>
+              <p-tab value="3">Vencidas</p-tab>
+              <p-tab value="4">{{'list_conc' | translate}}</p-tab>
+              <p-tab value="5">Cobros registrados</p-tab>
+              <p-tab value="6">Carga de CFDI de Cobro</p-tab>
+              <p-tab value="7">Clientes</p-tab>
+              <p-tab value="8">{{'advance_prepay' | translate}}</p-tab>
+            </p-tablist>
+            <p-tabpanels>
+              <p-tabpanel value="0">
+                <fnzs_oc_catalogo_general></fnzs_oc_catalogo_general>
+              </p-tabpanel>
+              <p-tabpanel value="1">
+                <fnzs_oc_catalogo_pendientes></fnzs_oc_catalogo_pendientes>
+              </p-tabpanel>
+              <p-tabpanel value="2">
+                <fnzs_oc_catalogo_liberadas></fnzs_oc_catalogo_liberadas>
+              </p-tabpanel>
+              <p-tabpanel value="3">
+                <fnzs_oc_catalogo_vencidas></fnzs_oc_catalogo_vencidas>
+              </p-tabpanel>
+              <p-tabpanel value="4">
+                <fnzs_oc_catalogo_concluidas></fnzs_oc_catalogo_concluidas>
+              </p-tabpanel>
+              <p-tabpanel value="5">
+                <fnzs_oc_cobros_catalogo_general></fnzs_oc_cobros_catalogo_general>
+              </p-tabpanel>
+              <p-tabpanel value="6">
+                <fnzs_oc_cobros_carga_cfdi></fnzs_oc_cobros_carga_cfdi>
+              </p-tabpanel>
+              <p-tabpanel value="7">
+                <fnzs_oc_clientes></fnzs_oc_clientes>
+              </p-tabpanel>
+              <p-tabpanel value="8">
+                <fnzs_oc_anticipos></fnzs_oc_anticipos>
+              </p-tabpanel>
+            </p-tabpanels>
+          </p-tabs>
   
-          <nav class="pestanas" role="tablist" aria-label="Secciones de órdenes de cobro">
+          <!--<nav class="pestanas" role="tablist" aria-label="Secciones de órdenes de cobro">
             @for (seccion of secciones; track seccion.id) {
               <button
                 type="button"
@@ -41,50 +74,7 @@
                 {{ seccion.etiqueta }}
               </button>
             }
-          </nav>
-  
-          <section class="panel" role="tabpanel" [id]="'panel-' + seccionActual.id"
-            [attr.aria-labelledby]="'tab-' + seccionActual.id">
-            <header class="panel-encabezado">
-              <div>
-                <h2>{{ seccionActual.titulo }}</h2>
-                <p>{{ seccionActual.descripcion }}</p>
-              </div>
-              <button type="button" class="btn-recargar" disabled aria-disabled="true">
-                Actualizar
-              </button>
-            </header>
-  
-            @switch (seccionActual.id) {
-              @case ('general') {
-                <app-oc-catalogo-general></app-oc-catalogo-general>
-              }
-              @case ('pendientes') {
-                <app-oc-catalogo-pendientes></app-oc-catalogo-pendientes>
-              }
-              @case ('emitidas') {
-                <app-oc-emitidas></app-oc-emitidas>
-              }
-              @case ('vencidas') {
-                <app-oc-catalogo-vencidas></app-oc-catalogo-vencidas>
-              }
-              @case ('concluidas') {
-                <app-oc-catalogo-concluidas></app-oc-catalogo-concluidas>
-              }
-              @case ('cobros') {
-                <app-oc-cobros-catalogo-general></app-oc-cobros-catalogo-general>
-              }
-              @case ('cfdi') {
-                <app-oc-cobros-carga-cfdi></app-oc-cobros-carga-cfdi>
-              }
-              @case ('clientes') {
-                <app-oc-clientes></app-oc-clientes>
-              }
-              @case ('anticipos') {
-                <app-oc-anticipos></app-oc-anticipos>
-              }
-            }
-          </section>
+          </nav>-->
         </div>
       </div>
     </main>

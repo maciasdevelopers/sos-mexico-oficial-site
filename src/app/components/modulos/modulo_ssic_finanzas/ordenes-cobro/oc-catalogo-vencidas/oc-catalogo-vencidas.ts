@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-oc-catalogo-vencidas',
+  selector: 'fnzs_oc_catalogo_vencidas',
   standalone: false,
   templateUrl: './oc-catalogo-vencidas.html',
   styleUrl: './oc-catalogo-vencidas.css'

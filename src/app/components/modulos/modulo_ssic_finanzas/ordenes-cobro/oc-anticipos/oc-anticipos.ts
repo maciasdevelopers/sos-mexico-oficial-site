@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-oc-anticipos',
+  selector: 'fnzs_oc_anticipos',
   standalone: false,
   templateUrl: './oc-anticipos.html',
   styleUrl: './oc-anticipos.css'

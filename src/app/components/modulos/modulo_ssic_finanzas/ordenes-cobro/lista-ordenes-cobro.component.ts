@@ -1,4 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, AfterViewInit, inject, PLATFORM_ID, ChangeDetectorRef, effect } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { Chart } from 'chart.js/auto';
+import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
+import { SessionContextService } from '../../../../servicios/session-context';
 
 interface SeccionOrdenCobro {
   id: string;
@@ -40,6 +44,14 @@ interface SeccionOrdenCobro {
   ]
 })
 export class ListaOrdenesCobroComponent {
+
+  constructor(
+    private translate: TranslateService,
+    private sessionContext: SessionContextService,
+    private relInterna: ComunicacionInternaService,
+    private cd: ChangeDetectorRef) {
+  }
+
   readonly secciones: [SeccionOrdenCobro, ...SeccionOrdenCobro[]] = [
     {
       id: 'general',
@@ -113,6 +125,21 @@ export class ListaOrdenesCobroComponent {
   seleccionarSeccion(id: string): void {
     if (this.secciones.some(seccion => seccion.id === id)) {
       this.seccionActiva = id;
+    }
+  }
+
+  cambioDeSeccion(tabIndex: string | number){
+    const index_tabla = tabIndex.toString();
+    switch (index_tabla) {
+      case '1': this.relInterna.mensajeOrdPagoSeccionModule('seccion_op_pendientes'); break;
+      case '2': this.relInterna.mensajeOrdPagoSeccionModule('seccion_op_liberadas'); break;
+      case '3': this.relInterna.mensajeOrdPagoSeccionModule('seccion_op_concluidas'); break;
+      case '4': this.relInterna.mensajeOrdPagoSeccionModule('seccion_op_pagos_done'); break;
+      case '5': this.relInterna.mensajeOrdPagoSeccionModule('seccion_op_acreedores'); break;
+      case '6': this.relInterna.mensajeOrdPagoSeccionModule('seccion_op_deudores'); break;
+      case '7': this.relInterna.mensajeOrdPagoSeccionModule('seccion_op_anticipos'); break;
+      default:
+        break;
     }
   }
 }

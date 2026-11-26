@@ -1,9 +1,7 @@
-import { Component, OnInit, ElementRef, Renderer2, ViewChild, Input, AfterViewInit, inject, PLATFORM_ID, ChangeDetectorRef, effect } from '@angular/core';
-import { Usuarios } from '../../../../modelos/Usuarios';
+import { Component, OnInit, ElementRef, ViewChild, AfterViewInit, inject, PLATFORM_ID, ChangeDetectorRef, effect } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Chart } from 'chart.js/auto';
 import { ComunicacionInternaService } from '../../../../servicios/comunicacion-interna.service';
-import { Table } from 'primeng/table';
 import { SessionContextService } from '../../../../servicios/session-context';
 
 @Component({
@@ -39,7 +37,6 @@ import { SessionContextService } from '../../../../servicios/session-context';
   ]
 })
 export class ListaOrdenesPagoComponent implements OnInit, AfterViewInit {
-  public usuario: Usuarios;
 
   //permisos
   public fnzs_privilegio_consulta: boolean = false;
@@ -63,7 +60,6 @@ export class ListaOrdenesPagoComponent implements OnInit, AfterViewInit {
     private sessionContext: SessionContextService,
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
   }
 
   themeEffect = effect(() => {

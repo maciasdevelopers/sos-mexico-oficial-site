@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-oc-emitidas',
+  selector: 'fnzs_oc_catalogo_liberadas',
   standalone: false,
   templateUrl: './oc-emitidas.html',
   styleUrl: './oc-emitidas.css'

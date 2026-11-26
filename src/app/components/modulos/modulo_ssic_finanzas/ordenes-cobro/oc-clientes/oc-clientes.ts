@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-oc-clientes',
+  selector: 'fnzs_oc_clientes',
   standalone: false,
   templateUrl: './oc-clientes.html',
   styleUrl: './oc-clientes.css'

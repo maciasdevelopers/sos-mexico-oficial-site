@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-oc-catalogo-pendientes',
+  selector: 'fnzs_oc_catalogo_pendientes',
   standalone: false,
   templateUrl: './oc-catalogo-pendientes.html',
   styleUrl: './oc-catalogo-pendientes.css'

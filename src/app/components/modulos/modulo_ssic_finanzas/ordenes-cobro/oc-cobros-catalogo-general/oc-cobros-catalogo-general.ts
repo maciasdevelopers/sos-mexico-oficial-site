@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-oc-cobros-catalogo-general',
+  selector: 'fnzs_oc_cobros_catalogo_general',
   standalone: false,
   templateUrl: './oc-cobros-catalogo-general.html',
   styleUrl: './oc-cobros-catalogo-general.css'
