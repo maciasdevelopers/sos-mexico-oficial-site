@@ -1,137 +1,135 @@
-<div class="col-12 input-group">
-  <label for="fechaAltaProd" class="activeInput">{{'ter_cero' | translate}}</label>
-  <p-select [options]="pago_lista_terceros" [(ngModel)]="pay_tercero_opcion" name="pay_order_moneda_opcion" id="selectedTerceroPagos" optionLabel="orden_emisor_personal_folio" [filter]="true"
-    filterBy="orden_emisor_personal_folio,orden_emisor_personal_nombre,orden_emisor_personal_nombre_comercial" 
-    [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="seleccionaTerceroParaPagos($event.value);">
-    <ng-template #selectedItem let-selectedOption>
-      <div class="flex items-center gap-2">
-        <div>{{selectedOption.orden_emisor_personal_folio+" "+selectedOption.orden_emisor_personal_nombre+" "+selectedOption.orden_emisor_personal_nombre_comercial}}</div>
-      </div>
-    </ng-template>
-    <ng-template let-mon #item>
-      <div class="flex items-center gap-2">
-        <div>{{mon.orden_emisor_personal_folio+" "+mon.orden_emisor_personal_nombre+" "+mon.orden_emisor_personal_nombre_comercial}}</div>
-      </div>
-    </ng-template>
-  </p-select>
-</div>      
-
-<p-table #opliberadas id="tabla_order_pago_list_liberadas" [value]="ordenes_pago_lista_liberadas"
-  [globalFilterFields]="searchPagoLiberadas" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
-  [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
-  <ng-template #caption>
-    <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
-      <p-iconfield iconPosition="left" class="ml-auto">
-        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-        <input pInputText type="text" (input)="opliberadas.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
-      </p-iconfield>
-    </div>
-  </ng-template>
-  <ng-template #header>
-    <tr>
-      <th rowspan="2" class="ultimo"></th>
-      <th rowspan="2" class="ultimo"></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="folio_ordenPago">{{'folio' | translate}}&nbsp;<p-sortIcon field="folio_ordenPago" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_orden_pago">{{'fecha_cont_pay_order' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_orden_pago" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="factura_relacionada_string">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="factura_relacionada_string" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_doc_anterior">{{'fecha_cont_doc_ant' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_doc_anterior" /></th>
-      <th colspan="3" pResizableColumn pSortableColumn="orden_emisor_personal_folio">{{'ter_cero' | translate}}&nbsp;<p-sortIcon field="orden_emisor_personal_folio" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="orden_emisor_emp">{{'company_name' | translate}}&nbsp;<p-sortIcon field="orden_emisor_emp" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="autorizacion_pay">{{'autho_riza' | translate}}&nbsp;<p-sortIcon field="autorizacion_pay" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="fecha_autorizacion_pay">{{'date_autho_riza' | translate}}&nbsp;<p-sortIcon field="fecha_autorizacion_pay" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="pago_anticipado">{{'prepayment' | translate}}&nbsp;<p-sortIcon field="pago_anticipado" /></th>
-      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_total_inicial">{{'monto_total' | translate}}&nbsp;<p-sortIcon field="importe_total_inicial" /></th>
-      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_inicial_format">{{'monto_total_autorizado' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_inicial_format" /></th>
-      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_final">{{'monto_total_convertido' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_final" /></th>
-      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="pagos_realizados_format">{{'payed' | translate}}&nbsp;<p-sortIcon field="pagos_realizados_format" /></th>
-      <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="debe_format">{{'debe' | translate}}&nbsp;<p-sortIcon field="debe_format" /></th>
-    </tr>
-    <tr>
-      <th pResizableColumn pSortableColumn="orden_emisor_personal_folio">{{'folio' | translate}}&nbsp;<p-sortIcon field="orden_emisor_personal_folio" /></th>
-      <th pResizableColumn pSortableColumn="orden_emisor_personal_nombre">{{'name' | translate}}&nbsp;<p-sortIcon field="orden_emisor_personal_nombre" /></th>
-      <th pResizableColumn pSortableColumn="orden_emisor_personal_nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="orden_emisor_personal_nombre_comercial" /></th>
-    </tr>
-  </ng-template>
-  <ng-template #body let-lPay>
-    <tr>
-      <td class="td_selector">
-        <div class="form-check radio_check">
-          @if (ver_form_registro_multipago && ordenes_pago_listaProceso.length > 0) {
-            <input class="form-check-input" type="checkbox" name="op_lib_id" [checked]="lPay.pago_proceso" disabled>
-          }
-          @else {
-            <input class="form-check-input" type="checkbox" name="op_lib_id" [checked]="lPay.pago_proceso" (click)="seleccionMasivaPagar(lPay.token_ordenPago,$event.target);">
-          }
+@if (!ver_form_registro_multipago || ordenes_pago_listaProceso.length == 0) {
+  <div class="col-12 input-group">
+    <label for="fechaAltaProd" class="activeInput">{{'ter_cero' | translate}}</label>
+    <p-select [options]="pago_lista_terceros" [(ngModel)]="pay_tercero_opcion" name="pay_order_moneda_opcion" id="selectedTerceroPagos" optionLabel="orden_emisor_personal_folio" [filter]="true"
+      filterBy="orden_emisor_personal_folio,orden_emisor_personal_nombre,orden_emisor_personal_nombre_comercial" 
+      [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="seleccionaTerceroParaPagos($event.value);">
+      <ng-template #selectedItem let-selectedOption>
+        <div class="flex items-center gap-2">
+          <div>{{selectedOption.orden_emisor_personal_folio+" "+selectedOption.orden_emisor_personal_nombre+" "+selectedOption.orden_emisor_personal_nombre_comercial}}</div>
         </div>
-      </td>
-      <td class="ultimo">
-        <a class="btn bg-blue-600" [ngSwitch]="lPay.factura_relacionada_typo" [class.disabled]="lPay.factura_relacionada_typo === '---'" [attr.disabled]="lPay.factura_relacionada_typo === '---' ? true : null"
-          [attr.aria-disabled]="lPay.factura_relacionada_typo === '---' ? 'true' : null" (click)="desglose_facturaSeleccionada(lPay)">
-          <i class="fa-solid fa-info"></i>
-        </a>
-      </td>
-      <td>{{lPay.folio_ordenPago}}</td>
-      <td>
-        @if (lPay.fecha_contabilizacion_orden_pago != '') {
-          {{lPay.fecha_contabilizacion_orden_pago | date: 'yyyy-MM-dd'}}
-        }
-      </td>
-      <td>{{lPay.factura_relacionada_string}}</td>
-      <td>
-        @if (lPay.fecha_contabilizacion_doc_anterior != '') {
-          {{lPay.fecha_contabilizacion_doc_anterior | date: 'yyyy-MM-dd'}}
-        }
-      </td>
-      <td class="name">{{lPay.orden_emisor_personal_folio}}</td>
-      <td class="name">{{lPay.orden_emisor_personal_nombre}}</td>
-      <td class="name">{{lPay.orden_emisor_personal_nombre_comercial}}</td>
-      
-      <td>{{lPay.orden_emisor_emp}}</td>
-      <td>{{lPay.autorizacion_pay ? ['yes_auth' | translate] : ['not_auth' | translate]}}</td>
-      <td>
-        @if (lPay.fecha_autorizacion_pay != '') {
-          {{lPay.fecha_autorizacion_pay}}
-        } @else {
-          ---
-        }
-      </td>
-      <td class="td_importes">{{lPay.pago_anticipado}}</td>
-      <td class="td_importes">{{lPay.importe_total_inicial}}</td>
-      <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
-      <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
-      <td class="td_importes">{{lPay.pagos_realizados_format}}</td>
-      <td class="td_importes">{{lPay.debe_format}}</td>
-    </tr>
-  </ng-template>
-  <ng-template pTemplate="emptymessage">
-    <tr>
-      <td colspan="18" class="text-center py-4">
-        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
-        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
-          {{'no_rows' | translate}}
-        </p>
-      </td>
-    </tr>
-  </ng-template>
-</p-table>
-
-<div class="col-12" style="display: flex !important;justify-content: end!important;">
+      </ng-template>
+      <ng-template let-mon #item>
+        <div class="flex items-center gap-2">
+          <div>{{mon.orden_emisor_personal_folio+" "+mon.orden_emisor_personal_nombre+" "+mon.orden_emisor_personal_nombre_comercial}}</div>
+        </div>
+      </ng-template>
+    </p-select>
+  </div>      
   
-  @if (ver_form_registro_multipago && ordenes_pago_listaProceso.length > 0) {
-    <a class="btn btn_extend bg-red-700" style="font-family:'roboto_cr'!important;font-size: smaller;height: 20px;line-height: 20px;" (click)="comeBackPrincipalMenu();">
-      <i class="fa-solid fa-chevron-left"></i>&nbsp;Reiniciar proceso de pago
-    </a>
-  }
-  @else {
+  <p-table #opliberadas id="tabla_order_pago_list_liberadas" [value]="ordenes_pago_lista_liberadas"
+    [globalFilterFields]="searchPagoLiberadas" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10"
+    [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]">
+    <ng-template #caption>
+      <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;" ngbDropdown>
+        <p-iconfield iconPosition="left" class="ml-auto">
+          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+          <input pInputText type="text" (input)="opliberadas.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+        </p-iconfield>
+      </div>
+    </ng-template>
+    <ng-template #header>
+      <tr>
+        <th rowspan="2" class="ultimo"></th>
+        <th rowspan="2" class="ultimo"></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="folio_ordenPago">{{'folio' | translate}}&nbsp;<p-sortIcon field="folio_ordenPago" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_orden_pago">{{'fecha_cont_pay_order' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_orden_pago" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="factura_relacionada_string">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="factura_relacionada_string" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion_doc_anterior">{{'fecha_cont_doc_ant' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion_doc_anterior" /></th>
+        <th colspan="3" pResizableColumn pSortableColumn="orden_emisor_personal_folio">{{'ter_cero' | translate}}&nbsp;<p-sortIcon field="orden_emisor_personal_folio" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="orden_emisor_emp">{{'company_name' | translate}}&nbsp;<p-sortIcon field="orden_emisor_emp" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="autorizacion_pay">{{'autho_riza' | translate}}&nbsp;<p-sortIcon field="autorizacion_pay" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="fecha_autorizacion_pay">{{'date_autho_riza' | translate}}&nbsp;<p-sortIcon field="fecha_autorizacion_pay" /></th>
+        <th rowspan="2" pResizableColumn pSortableColumn="pago_anticipado">{{'prepayment' | translate}}&nbsp;<p-sortIcon field="pago_anticipado" /></th>
+        <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_total_inicial">{{'monto_total' | translate}}&nbsp;<p-sortIcon field="importe_total_inicial" /></th>
+        <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_inicial_format">{{'monto_total_autorizado' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_inicial_format" /></th>
+        <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="importe_autorizado_final">{{'monto_total_convertido' | translate}}&nbsp;<p-sortIcon field="importe_autorizado_final" /></th>
+        <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="pagos_realizados_format">{{'payed' | translate}}&nbsp;<p-sortIcon field="pagos_realizados_format" /></th>
+        <th rowspan="2" style="padding-left: 5px;padding-right: 5px;" pResizableColumn pSortableColumn="debe_format">{{'debe' | translate}}&nbsp;<p-sortIcon field="debe_format" /></th>
+      </tr>
+      <tr>
+        <th pResizableColumn pSortableColumn="orden_emisor_personal_folio">{{'folio' | translate}}&nbsp;<p-sortIcon field="orden_emisor_personal_folio" /></th>
+        <th pResizableColumn pSortableColumn="orden_emisor_personal_nombre">{{'name' | translate}}&nbsp;<p-sortIcon field="orden_emisor_personal_nombre" /></th>
+        <th pResizableColumn pSortableColumn="orden_emisor_personal_nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="orden_emisor_personal_nombre_comercial" /></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-lPay>
+      <tr>
+        <td class="td_selector">
+          <div class="form-check radio_check">
+            @if (ver_form_registro_multipago && ordenes_pago_listaProceso.length > 0) {
+              <input class="form-check-input" type="checkbox" name="op_lib_id" [checked]="lPay.pago_proceso" disabled>
+            }
+            @else {
+              <input class="form-check-input" type="checkbox" name="op_lib_id" [checked]="lPay.pago_proceso" (click)="seleccionMasivaPagar(lPay.token_ordenPago,$event.target);">
+            }
+          </div>
+        </td>
+        <td class="ultimo">
+          <a class="btn bg-blue-600" [ngSwitch]="lPay.factura_relacionada_typo" [class.disabled]="lPay.factura_relacionada_typo === '---'" [attr.disabled]="lPay.factura_relacionada_typo === '---' ? true : null"
+            [attr.aria-disabled]="lPay.factura_relacionada_typo === '---' ? 'true' : null" (click)="desglose_facturaSeleccionada(lPay)">
+            <i class="fa-solid fa-info"></i>
+          </a>
+        </td>
+        <td>{{lPay.folio_ordenPago}}</td>
+        <td>
+          @if (lPay.fecha_contabilizacion_orden_pago != '') {
+            {{lPay.fecha_contabilizacion_orden_pago | date: 'yyyy-MM-dd'}}
+          }
+        </td>
+        <td>{{lPay.factura_relacionada_string}}</td>
+        <td>
+          @if (lPay.fecha_contabilizacion_doc_anterior != '') {
+            {{lPay.fecha_contabilizacion_doc_anterior | date: 'yyyy-MM-dd'}}
+          }
+        </td>
+        <td class="name">{{lPay.orden_emisor_personal_folio}}</td>
+        <td class="name">{{lPay.orden_emisor_personal_nombre}}</td>
+        <td class="name">{{lPay.orden_emisor_personal_nombre_comercial}}</td>
+        
+        <td>{{lPay.orden_emisor_emp}}</td>
+        <td>{{lPay.autorizacion_pay ? ['yes_auth' | translate] : ['not_auth' | translate]}}</td>
+        <td>
+          @if (lPay.fecha_autorizacion_pay != '') {
+            {{lPay.fecha_autorizacion_pay}}
+          } @else {
+            ---
+          }
+        </td>
+        <td class="td_importes">{{lPay.pago_anticipado}}</td>
+        <td class="td_importes">{{lPay.importe_total_inicial}}</td>
+        <td class="td_importes">{{lPay.importe_autorizado_inicial_format}}</td>
+        <td class="td_importes">{{lPay.importe_autorizado_final}}</td>
+        <td class="td_importes">{{lPay.pagos_realizados_format}}</td>
+        <td class="td_importes">{{lPay.debe_format}}</td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="18" class="text-center py-4">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+          <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+            {{'no_rows' | translate}}
+          </p>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+  
+  <div class="col-12" style="display: flex !important;justify-content: end!important;">
     <a class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validacionMasivaPagar ? 'disabled' : ''"
       [attr.disabled]="!validacionMasivaPagar ? true : null" [attr.aria-disabled]="!validacionMasivaPagar ? true : null"
       type="submit" name="btnPagoOrdenesGral" (click)="validacionMasivaPagar && listar_pago_masiva();">
       <i class="fa-solid fa-money-bill-wave"></i>&nbsp;{{'pay' | translate}}
     </a>
-  }
-</div>
-
-@if (ver_form_registro_multipago) {
+  </div>
+} @else {
+  <div class="col-12" style="display: flex !important;justify-content: end!important;">
+    <a class="btn btn_extend bg-red-700" style="font-family:'roboto_cr'!important;font-size: smaller;height: 20px;line-height: 20px;" (click)="comeBackPrincipalMenu();">
+      <i class="fa-solid fa-chevron-left"></i>&nbsp;Reiniciar proceso de pago
+    </a>
+  </div>
+  
   <form class="formAddPagoNuevo" #formAddPagoNuevo="ngForm" autocomplete="off" name="formAddPagoNuevo" enctype="multipart/form-data" (ngSubmit)="validate_pago_for_ord_buy_reem_prov_acree && onSaveMultiPago(formAddPagoNuevo);">
     <div class="col-12">
       <div class="col-12 field_header">
@@ -164,7 +162,7 @@
         <h6 class="title">PAGO EN EXCESO</h6>
         <h6 class="content">${{pay_order_importe != 0 ? calculaPagoEnExceso() : '0.00'}}</h6>
       </div>
-
+  
       <div class="col-12 row" style="margin: 0!important;">
         <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
           <label class="activeInput">{{'fecha_cont' | translate}}</label>
@@ -529,13 +527,13 @@
         <ng-template pTemplate="footer" class="footer_importes">
           <tr>
             <td class="td_importes" colspan="5">Total:</td>
-
+  
             <td class="td_importes"><strong>${{calculaTotalInicial()}}</strong></td>
             <td class="td_importes"><strong>${{calculaTotalAutorizadoInicial()}}</strong></td>
             <td class="td_importes"><strong>${{calculaTotalAutorizadoFinal()}}</strong></td>
             <td class="td_importes"><strong>${{calculaTotalPagosRealizados()}}</strong></td>
             <td class="td_importes"><strong>${{calculaTotalImporteRestante()}}</strong></td>
-
+  
             <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaTotalPagandoFormat() : '0.00'}}</strong></td>
             <td class="td_importes"><strong>${{pay_order_importe != 0 ? calculaDeudaRestante() : '0.00'}}</strong></td>
           </tr>
@@ -551,12 +549,12 @@
           </tr>
         </ng-template>
       </p-table>
-
+  
       <div class="col-12 input-group" style="margin-bottom: 10px!important;">
         <label class="activeInput">{{'observ' | translate}}</label>
         <textarea id="pago_large_observ" class="validate" (keyup)="keyupObservacionPago($event.target);"></textarea>
       </div>
-
+  
       <div class="col-12 field_file_drop">
         <ngx-file-drop dropZoneLabel="Drop files here" (onFileDrop)="droppedPagoOrden($event)" (onFileOver)="fileOverPagoOrden($event)" (onFileLeave)="fileLeavePagoOrden($event)">
           <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">              
@@ -565,7 +563,7 @@
             </a>
           </ng-template>
         </ngx-file-drop>
-
+  
         <p-table #orderPagoList [value]="filespayOrder" showGridlines [resizableColumns]="true" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
           [globalFilterFields]="['relativePath']">
           <ng-template #caption>
@@ -604,7 +602,7 @@
           </ng-template>
         </p-table>
       </div>
-
+  
       <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
         <button class="btn btn_extend text-bg-success rounded-3"
           [ngClass]="!validate_pago_for_ord_buy_reem_prov_acree ? 'disabled' : ''"
