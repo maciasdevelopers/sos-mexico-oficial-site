@@ -55,8 +55,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
   @Input() orden_de_pago_token!: string;
   @Input() orden_de_pago_partida!: any;
 
-  public formasPagoOpciones: any[] = [];
-  pagoRegistradoAlert = output<void>();
+  public formasPagoOpciones: any[] = [];pagoRegistradoAlert = output<void>();
 
   //anticipos proveedor  
   ordenes_pago_anticipo_total: number = 0;
@@ -139,16 +138,6 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
         this.ordenes_pago_listaProceso =  this.orden_de_pago_partida;
         console.log(this.ordenes_pago_listaProceso);
         
-        //this.orden_de_pago_partida.forEach((ord: any) => {
-        //  var importe_pagado = 0;
-        //  const lpag = ord.lista_pagos_realizados;
-        //  lpag.forEach((pr: any) => {
-        //    const pagado = pr.monto_pago_simple ? parseFloat(pr.monto_pago_simple.toString()) : 0;
-        //    importe_pagado += pagado;
-        //  });
-        //  this.importe_pago_realizado = importe_pagado;
-        //});
-
         this.ordenes_pago_listaProceso_prv_token = this.ordenes_pago_listaProceso[0]["orden_emisor_personal_token"];
         this.ordenes_pago_listaProceso_prv_name = this.ordenes_pago_listaProceso[0]["orden_emisor_personal_nombre"];
         if (this.ordenes_pago_listaProceso[0]["factura_relacionada_typo"] == 'compras') {
@@ -294,16 +283,8 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     var importe_autorizado = 0;
     var moneda_autorizada = "";
     var moneda_autorizada_decimales = "";
-    //console.log(this.ordenes_pago_listaProceso);
     this.ordenes_pago_listaProceso.forEach((row: any) => {
-      //var importe_pagado = 0;
-      //const lpag = row.lista_pagos_realizados;
-      //lpag.forEach((pr: any) => {
-      //  const pagado = pr.monto_pago_simple ? parseFloat(pr.monto_pago_simple.toString()) : 0;
-      //  importe_pagado += pagado;
-      //});
       importe_autorizado += parseFloat(row.importe_por_pagar);
-      //importe_autorizado += importe_pagado;
       moneda_autorizada = row.orden_moneda_final_autorizada_name;
       const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.orden_moneda_final_autorizada_name);
       moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
@@ -320,7 +301,7 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
       moneda_autorizada = row.orden_moneda_final_autorizada_name;
       const mnd = this.catalogo_monedas_api.find((mon: any) => mon.code === row.orden_moneda_final_autorizada_name);
       moneda_autorizada_decimales = typeof mnd !== 'undefined' ? mnd.decimales : '';
-    });//parseFloat(this.pay_order_importe.toString()) - total_por_pagar
+    });
     return numeral(total_inicial).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales > 0 ? this.pay_order_moneda_decimales.toString() : moneda_autorizada_decimales))) + " " + (this.pay_order_moneda_code != '' ? this.pay_order_moneda_code : moneda_autorizada);
   }
 
@@ -493,8 +474,6 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
       ord.importe_por_pagar_format = numeral(ord.importe_por_pagar).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())));
       ord.debe_simple = parseFloat(ord.importe_restante) - parseFloat(ord.importe_por_pagar);
       ord.debe_format = numeral(ord.debe_simple).format('0,0.' + '0'.repeat(parseInt(this.pay_order_moneda_decimales.toString())));
-      //const decimales = Number(this.pay_order_moneda_decimales);
-      //ord.debe_format = new Intl.NumberFormat('es-MX', { minimumFractionDigits: decimales, maximumFractionDigits: decimales}).format(ord.debe_simple);
     }
   }
 
@@ -719,12 +698,10 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     this.docsOrdPayAnexos = [];
     for (let i = 0; i < files.length; i++) {
       const droppedFile = files[i]
-      // Is it a file?
       if (droppedFile.fileEntry.isFile) {
         const fileEntry = droppedFile.fileEntry as FileSystemFileEntry;
         fileEntry.file((file: File) => {
           console.log(droppedFile.fileEntry, file);
-          //this.docsOrdPayAnexos.push(file,droppedFile.relativePath);
           var typoElement = file.type;
           var nameFile = file.name;
           console.log(typoElement + " " + nameFile)
@@ -761,7 +738,6 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
           }
         });
       } else {
-        // It was a directory (empty directories are added, otherwise only files)
         const fileEntry = droppedFile.fileEntry as FileSystemDirectoryEntry;
         console.log(droppedFile.relativePath, fileEntry);
       }
@@ -825,11 +801,17 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
       });
     }
     const validacion_pagando = pagar_list.length == this.ordenes_pago_listaProceso.length && importe_registrado_por_pagar > 0 && this.pay_order_importe >= importe_registrado_por_pagar;
+    
+    const pagoEnCentavos = Math.round(this.pay_order_importe * 100);
+    const totalEnCentavos = Math.round(importe_registrado_por_pagar * 100);
+    const excesoEnCentavos = pagoEnCentavos - totalEnCentavos;
+    const validacionPagoEnExceso =
+      Number.isFinite(excesoEnCentavos) && excesoEnCentavos <= 100;
 
     const validacion_observacion = this.pay_order_observacion != "" && this.validator.strFilter(this.pay_order_observacion) == true && this.pay_order_observacion.length >= 4;
     const validacion_documents = this.ordPayAnexosNames.length > 0;
 
-    return validacion_fecha_contabilizacion && validacion_importe && validacion_moneda && validacion_tipo_cambio && validacion_salida_dinero && validacion_pagando && validacion_observacion && validacion_documents;
+    return validacion_fecha_contabilizacion && validacion_importe && validacion_moneda && validacion_tipo_cambio && validacion_salida_dinero && validacion_pagando && validacionPagoEnExceso && validacion_observacion && validacion_documents;
   }
 
   onSavePagoSimple(form: NgForm): void {
