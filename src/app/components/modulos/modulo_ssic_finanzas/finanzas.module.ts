@@ -136,6 +136,17 @@ import { TooltipModule } from 'primeng/tooltip';
 import { CuentasBankInfo } from './catalogos/cuentas_bancarias/cuentas-bank-info/cuentas-bank-info';
 import { PuntoDeVentaInfo } from './catalogos/punto_de_venta/punto-de-venta-info/punto-de-venta-info';
 import { CardModule } from 'primeng/card';
+import { OcCatalogoGeneral } from './ordenes-cobro/oc-catalogo-general/oc-catalogo-general';
+import { OcCatalogoPendientes } from './ordenes-cobro/oc-catalogo-pendientes/oc-catalogo-pendientes';
+import { OcEmitidas } from './ordenes-cobro/oc-emitidas/oc-emitidas';
+import { OcCatalogoVencidas } from './ordenes-cobro/oc-catalogo-vencidas/oc-catalogo-vencidas';
+import { OcCatalogoConcluidas } from './ordenes-cobro/oc-catalogo-concluidas/oc-catalogo-concluidas';
+import { OcCobrosCatalogoGeneral } from './ordenes-cobro/oc-cobros-catalogo-general/oc-cobros-catalogo-general';
+import { OcCobrosCargaCfdi } from './ordenes-cobro/oc-cobros-carga-cfdi/oc-cobros-carga-cfdi';
+import { OcClientes } from './ordenes-cobro/oc-clientes/oc-clientes';
+import { OcAnticipos } from './ordenes-cobro/oc-anticipos/oc-anticipos';
+import { OcGraficaGeneral } from './ordenes-cobro/oc-grafica-general/oc-grafica-general';
+import { OcInfoFactVenta } from './ordenes-cobro/oc-detalle-factura-informative/oc-info-fact-venta/oc-info-fact-venta';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -226,6 +237,17 @@ export function HttpLoaderFactory(http: HttpClient) {
     SoliCancelacionAnticipos,
     CuentasBankInfo,
     PuntoDeVentaInfo,
+    OcCatalogoGeneral,
+    OcCatalogoPendientes,
+    OcEmitidas,
+    OcCatalogoVencidas,
+    OcCatalogoConcluidas,
+    OcCobrosCatalogoGeneral,
+    OcCobrosCargaCfdi,
+    OcClientes,
+    OcAnticipos,
+    OcGraficaGeneral,
+    OcInfoFactVenta,
   ],
   imports: [
     //BrowserModule,

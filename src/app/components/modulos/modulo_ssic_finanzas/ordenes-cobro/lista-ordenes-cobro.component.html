@@ -1,1 +1,93 @@
-<p>lista-ordenes-cobro works!</p>
+<bienvenido-component></bienvenido-component>
+<div id="vContent" class="marco" #vContent>
+  <div class="contenido">
+    <app-loader></app-loader>
+    <nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
+    <main class="contenidoPagina">
+      <div class="listas_ps revanecer">
+        <div class="lista-div lista-divNoFlex row">
+          <h4>Órdenes de cobro</h4>
+          <header class="encabezado">
+            <div>
+              <p class="sobretitulo">Finanzas / Cuentas por cobrar</p>
+              <h1>Órdenes de cobro</h1>
+              <p class="descripcion">
+                Administra la cartera, emisión de órdenes y aplicación de cobros recibidos.
+              </p>
+            </div>
+            <span class="estado-modulo">Integración de cobranza pendiente</span>
+          </header>
+  
+          <section class="indicadores" aria-label="Indicadores de cobranza">
+            @for (indicador of indicadores; track indicador.etiqueta) {
+              <article class="indicador">
+                <span>{{ indicador.etiqueta }}</span>
+                <strong aria-label="Sin datos">—</strong>
+                <small>{{ indicador.descripcion }}</small>
+              </article>
+            }
+          </section>
+  
+          <nav class="pestanas" role="tablist" aria-label="Secciones de órdenes de cobro">
+            @for (seccion of secciones; track seccion.id) {
+              <button
+                type="button"
+                role="tab"
+                [id]="'tab-' + seccion.id"
+                [attr.aria-controls]="'panel-' + seccion.id"
+                [attr.aria-selected]="seccionActiva === seccion.id"
+                [class.activa]="seccionActiva === seccion.id"
+                (click)="seleccionarSeccion(seccion.id)">
+                {{ seccion.etiqueta }}
+              </button>
+            }
+          </nav>
+  
+          <section class="panel" role="tabpanel" [id]="'panel-' + seccionActual.id"
+            [attr.aria-labelledby]="'tab-' + seccionActual.id">
+            <header class="panel-encabezado">
+              <div>
+                <h2>{{ seccionActual.titulo }}</h2>
+                <p>{{ seccionActual.descripcion }}</p>
+              </div>
+              <button type="button" class="btn-recargar" disabled aria-disabled="true">
+                Actualizar
+              </button>
+            </header>
+  
+            @switch (seccionActual.id) {
+              @case ('general') {
+                <app-oc-catalogo-general></app-oc-catalogo-general>
+              }
+              @case ('pendientes') {
+                <app-oc-catalogo-pendientes></app-oc-catalogo-pendientes>
+              }
+              @case ('emitidas') {
+                <app-oc-emitidas></app-oc-emitidas>
+              }
+              @case ('vencidas') {
+                <app-oc-catalogo-vencidas></app-oc-catalogo-vencidas>
+              }
+              @case ('concluidas') {
+                <app-oc-catalogo-concluidas></app-oc-catalogo-concluidas>
+              }
+              @case ('cobros') {
+                <app-oc-cobros-catalogo-general></app-oc-cobros-catalogo-general>
+              }
+              @case ('cfdi') {
+                <app-oc-cobros-carga-cfdi></app-oc-cobros-carga-cfdi>
+              }
+              @case ('clientes') {
+                <app-oc-clientes></app-oc-clientes>
+              }
+              @case ('anticipos') {
+                <app-oc-anticipos></app-oc-anticipos>
+              }
+            }
+          </section>
+        </div>
+      </div>
+    </main>
+    <app-footer-inside></app-footer-inside>
+  </div>
+</div>
