@@ -807,13 +807,20 @@ export class PagoOrdenGeneralComponent implements OnInit, OnChanges, OnDestroy{
     const excesoEnCentavos = pagoEnCentavos - totalEnCentavos;
     const validacionPagoEnExceso =
       Number.isFinite(excesoEnCentavos) && excesoEnCentavos <= 100;
+      
+    const pago_en_exceso = parseFloat(this.calculaPagoEnExcesoSimple());
+    const validacion_pago_en_exceso = !isNaN(pago_en_exceso) && pago_en_exceso <= 1;
 
     const validacion_observacion = this.pay_order_observacion != "" && this.validator.strFilter(this.pay_order_observacion) == true && this.pay_order_observacion.length >= 4;
     const validacion_documents = this.ordPayAnexosNames.length > 0;
 
-    return validacion_fecha_contabilizacion && validacion_importe && validacion_moneda && validacion_tipo_cambio && validacion_salida_dinero && validacion_pagando && validacionPagoEnExceso && validacion_observacion && validacion_documents;
+    return validacion_fecha_contabilizacion && validacion_importe && validacion_moneda && validacion_tipo_cambio && validacion_salida_dinero && validacion_pagando && validacionPagoEnExceso && validacion_pago_en_exceso && validacion_observacion && validacion_documents;
   }
 
+get pagoEnExcesoSuperaLimite(): boolean {
+  return this.pay_order_importe != 0 && parseFloat(this.calculaPagoEnExcesoSimple()) > 1;
+}
+  
   onSavePagoSimple(form: NgForm): void {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
