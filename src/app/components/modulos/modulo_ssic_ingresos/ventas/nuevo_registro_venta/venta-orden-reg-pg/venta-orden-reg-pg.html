@@ -1,34 +1,56 @@
-<!--
-<!-_- Folio preliminar -_->
+<div class="col-12 row">
+  <div class="col-12 col-md-4 mb-2">
+    <p-card class="card_panel_main max-w-sm w-full" header="Punto de venta">
+      <p class="m-0">Folio:&nbsp;{{modelPventa.folioPuntoVenta}}</p>
+      <p class="m-0">Nombre:&nbsp;{{modelPventa.nombrePuntoVenta}}</p>
+    </p-card>
+  </div>
+  <div class="col-12 col-md-8 mb-2">
+    <p-card class="card_panel_main max-w-sm w-full" header="Lugar de entregas">
+      <p class="m-0">{{modelPventa.establecimientoAliasPuntoVenta}}</p>
+      <p class="m-0">{{modelPventa.establecimientoDireccionPuntoVenta}}</p>
+    </p-card>
+  </div>
+</div>
+
+<div class="col-12 field_header">
+  <h6 class="title">Puede cobrar</h6>
+  @if (capacitado_cobranza) {
+    <h6 class="content">{{'yes' | translate}}</h6>
+  } @else {
+    <h6 class="content">No</h6>
+  }
+</div>
+<p-divider />
+
 <div class="col-12 row venta_pg_header_bar mb-2">
   <div class="col-12 col-md-6 field_header">
     <h6 class="title">Folio preliminar de venta:&nbsp;</h6>
     <h6 class="content">{{newFolioVenta || 'Generando...'}}</h6>
   </div>
-  <div class="col-12 col-md-6 field_header" style="justify-content: flex-end;">
+  <!--<div class="col-12 col-md-6 field_header" style="justify-content: flex-end;">
     <h6 class="title">M&eacute;todo de pago SAT:&nbsp;</h6>
     <p-badge [value]="metodoPagoSat" [severity]="metodoPagoSat === 'PUE' ? 'success' : 'warn'" />
-  </div>
+  </div>-->
 </div>
 
-<!-_- Datos Generales del Cliente -_->
 <p-card class="card_panel_main max-w-sm w-full" header="Datos Generales del Cliente" styleClass="mt-2 mb-3 shadow-1">
   <div class="col-12 row">
     <div class="col-12 col-sm-6 col-md-4 col-lg-3 field_header field_header_column">
       <h6 class="title">Folio</h6>
-      <h6 class="content">{{clienteVentaFolio}}</h6>
+      <h6 class="content">{{modelClienteVenta.clienteVentaFolio}}</h6>
     </div>
     <div class="col-12 col-sm-6 col-md-4 col-lg-3 field_header field_header_column">
       <h6 class="title">Nombre Completo</h6>
-      <h6 class="content">{{clienteVentaNombre}}</h6>
+      <h6 class="content">{{modelClienteVenta.clienteVentaNombre}}</h6>
     </div>
     <div class="col-12 col-sm-6 col-md-4 col-lg-3 field_header field_header_column">
       <h6 class="title">RFC</h6>
-      <h6 class="content">{{clienteVentaRfc}}</h6>
+      <h6 class="content">{{modelClienteVenta.clienteVentaRfc}}</h6>
     </div>
     <div class="col-12 col-sm-6 col-md-4 col-lg-3 field_header field_header_column">
       <h6 class="title">Lista de Precios</h6>
-      <h6 class="content">{{clienteVentaListaPrecios}}</h6>
+      <h6 class="content">{{modelClienteVenta.clienteVentaListaPrecios}}</h6>
     </div>
   </div>
   <div class="col-12 row mt-2">
@@ -53,13 +75,18 @@
     <div class="col-12 col-sm-12 col-md-6 col-lg-3 col-xl-3 input-group">
       <label class="activeInput">Tipo de Cambio</label>
       <input id="venta_tipo_cambio" type="number" min="0.0001" step="0.01" max="100000000000000"
-        [(ngModel)]="clienteVentaTipoCambio" name="clienteVentaTipoCambio"
-        [disabled]="clienteVentaMonedaCode === 'MXN'"
+        [(ngModel)]="modelVenta.ventaTipoCambio" name="clienteVentaTipoCambio"
+        [disabled]="modelVenta.ventaMonedaCode === 'MXN'"
         (keyup)="changeTipoCambioVenta($event.target)" />
     </div>
   </div>
 </p-card>
 <p-divider />
+
+<!--
+<!-_- Folio preliminar -_->
+<!-_- Datos Generales del Cliente -_->
+
 
 <!-_- Catálogo de Productos y Servicios -_->
 <p-card class="card_panel_main max-w-sm w-full" header="Cat&aacute;logo de Productos y Servicios" styleClass="mt-2 mb-3 shadow-1">

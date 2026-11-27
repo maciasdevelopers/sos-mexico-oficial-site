@@ -13,7 +13,7 @@ export class FinanzasGuard implements CanActivate {
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean | UrlTree{
     const sector_finanzas = this.sessionContext.empresa_data?.conf_finanzas || [];
-    const acceso_finanzas: boolean = sector_finanzas.some((gere: any) => Boolean(gere.bool_acceso));
+    const acceso_finanzas: boolean = sector_finanzas.some((fnzs: any) => Boolean(fnzs.bool_acceso));
     const tiene_sesion_local = localStorage.length > 0;
 
     if (!tiene_sesion_local) {

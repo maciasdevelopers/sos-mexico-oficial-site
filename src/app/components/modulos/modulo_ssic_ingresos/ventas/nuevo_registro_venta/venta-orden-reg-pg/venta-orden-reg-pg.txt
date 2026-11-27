@@ -1962,12 +1962,13 @@ export class VentaOrdenRegPg implements OnInit {
   arrayvClientes: any[] = [];
   arrayListaPVentas: any[] = [];
 
-  public newFolioVenta: string = '';
+
   public clienteVentaFolio: string = 'Público general';
   public clienteVentaToken: string = '---';
   public clienteVentaNombre: string = 'Público general';
   public clienteVentaRfc: string = 'XAXX010101000';
   public clienteVentaListaPrecios: string = 'Público general';
+  
   public clienteVentaMonedaCode: string = 'MXN';
   public clienteVentaMonedaDecimales: string = '2';
   public clienteVentaTipoCambio: number = 1.00;

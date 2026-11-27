@@ -98,6 +98,7 @@ import { VentaOrdenRegCls } from './ventas/nuevo_registro_venta/venta-orden-reg-
 import { ListaPreciosComponent } from './ventas/lista-precios/lista-precios.component';
 import { BadgeModule } from 'primeng/badge';
 import { FieldsetModule } from 'primeng/fieldset';
+import { ChipModule } from 'primeng/chip';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -191,6 +192,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgOptimizedImage,
     BadgeModule,
     FieldsetModule,
+    ChipModule,
     TranslateModule.forRoot({
         loader: {
             provide: TranslateLoader,
