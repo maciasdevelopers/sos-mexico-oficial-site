@@ -1,0 +1,10 @@
+^C:\SISTEMAS\SOS_ENTORNO\SOS-MEXICO-OFICIAL-SITE\BUILD\CMAKEFILES\D07C4B4352F2CCD92BC6AB8383FC81AD\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/sistemas/sos_entorno/sos-mexico-oficial-site/node_modules/nan -BC:/sistemas/sos_entorno/sos-mexico-oficial-site/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/sistemas/sos_entorno/sos-mexico-oficial-site/build/nan.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
