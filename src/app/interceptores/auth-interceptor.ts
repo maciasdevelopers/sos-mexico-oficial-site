@@ -72,7 +72,9 @@ export class AuthInterceptor implements HttpInterceptor {
         //console.log("Cuerpo del error:", error.error);
         //console.log("Texto del estado:", error.statusText);
         let mensajeCuerpo = 'Ocurrió un error inesperado';
-
+        let severidad: 'error' | 'warn' = 'error';
+        let resumen = 'Atención';
+        
         // Excluimos las rutas de autenticación pública y recuperación de contraseña de la alerta Swal global
         const esRutaPublicaAuth = req.url.includes('usuario_login_main') ||
           req.url.includes('verif_codigopass_ssic') ||
@@ -106,6 +108,25 @@ export class AuthInterceptor implements HttpInterceptor {
             });
             return throwError(() => error);
           }
+        } else if (error.status === 422) {
+          severidad = 'warn';
+          resumen = 'Revisa la información';
+
+          const body = error.error;
+          const errores = body?.errors as
+            | Record<string, string[] | string>
+            | undefined;
+
+          const primerErrorCampo = errores
+            ? Object.values(errores)
+                .map(valor => Array.isArray(valor) ? valor[0] : valor)
+                .find((valor): valor is string => typeof valor === 'string')
+            : undefined;
+
+          mensajeCuerpo =
+            (typeof body?.message === 'string' ? body.message : undefined) ??
+            primerErrorCampo ??
+            'Verifica los datos ingresados e intenta de nuevo.';
         } else if (error.status === 403) {
           mensajeCuerpo = 'No tiene permisos para realizar esta acción.';
         } else if (error.status === 500) {
@@ -120,7 +141,7 @@ export class AuthInterceptor implements HttpInterceptor {
 
         // Mostrar la alerta automáticamente para errores no 401 públicos
         console.log('Error '+mensajeCuerpo)
-        this.primeAlerts.add({ severity: 'error', summary: 'Atención', detail: mensajeCuerpo });
+        this.primeAlerts.add({ severity: severidad, summary: resumen, detail: mensajeCuerpo });
         // Lanzamos el error para que el componente también sepa que falló si es necesario
         return throwError(() => error);
       })

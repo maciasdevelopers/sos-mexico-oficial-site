@@ -19,6 +19,7 @@ import { EmpleadosService } from '../../../../../servicios/ssic/empleados.servic
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
 import numeral from 'numeral';
 import { SessionContextService } from '../../../../../servicios/session-context';
+import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'app-control-mov-banc',
@@ -108,6 +109,7 @@ export class ControlMovBancComponent implements OnInit {
     private _client:ClientesService,
     private _prov:ProveedoresService,
     private _persServ:EmpleadosService,
+    private relInterna: ComunicacionInternaService,
     private _fpago:FormaPagoService,
     private _metPago:MetodoPagoServService,
     private mov_banc:MovimientosDineroService
@@ -157,19 +159,9 @@ export class ControlMovBancComponent implements OnInit {
         console.log(error);
       }
     );
-
-    this._prov.catalogoProveedoresForProcesos().subscribe(
-      response => {
-        if (response.status == 'success') {
-          response.proveedores.sort((a:any,b:any) => a.nombre.localeCompare(b.nombre));
-          this.list_proveedores = response.proveedores;
-          console.log(this.list_proveedores);
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
+    
+    this.getRespuestaRegistroProveed();
+    this.listaProveedores();
 
     this._persServ.catalogoGeneralTrabajadores().subscribe(
       response => {
@@ -201,6 +193,31 @@ export class ControlMovBancComponent implements OnInit {
     });
 
     this.recargaListaCuentaBancaria();
+  }
+
+  getRespuestaRegistroProveed() {
+    this.relInterna.mensajeProveedorEgresos$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "registro aprobado") {
+          this.listaProveedores();
+        }
+      }
+    );
+  }
+
+  listaProveedores(){
+    this._prov.catalogoProveedoresForProcesos().subscribe(
+      response => {
+        if (response.status == 'success') {
+          response.proveedores.sort((a:any,b:any) => a.nombre.localeCompare(b.nombre));
+          this.list_proveedores = response.proveedores;
+          console.log(this.list_proveedores);
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 
   recargaListaCuentaBancaria(){

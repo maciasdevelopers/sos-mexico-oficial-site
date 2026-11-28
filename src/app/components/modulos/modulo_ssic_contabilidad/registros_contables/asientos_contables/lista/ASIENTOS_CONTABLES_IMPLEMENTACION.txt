@@ -1,0 +1,402 @@
+GUIA DE IMPLEMENTACION: ASIENTOS CONTABLES AUTOMATICOS
+Proyecto: SOS-Mexico (Angular + Laravel 11)
+Estado: propuesta tecnica basada en la inspeccion del codigo disponible.
+
+IMPORTANTE
+----------
+Este documento describe como implementar la funcionalidad; no significa que
+las tablas, endpoints o reglas propuestas ya existan. En Laravel se encontro
+el catalogo cont_cuentas_contables_catalogo y el control
+periodos_contables_control, pero no se encontraron tablas ni rutas API para
+asientos contables. Angular ya tiene componentes y un servicio que llaman a
+esos endpoints inexistentes actualmente.
+
+1. LO QUE YA EXISTE Y DESAJUSTES A CORREGIR
+-------------------------------------------
+Angular:
+- Lista, captura y consulta en:
+  registros_contables/asientos_contables/{lista,registro,consulta}
+- Servicio: src/app/servicios/ssic/asientos-contables.service.ts
+- El servicio intenta usar:
+  contabilidad_asientos_contables_lista
+  contabilidad_asientos_contables_detalle
+  contabilidad_asientos_contables_registra
+  contabilidad_asientos_contables_actualiza
+  contabilidad_asientos_contables_elimina
+  contabilidad_asientos_contables_autoriza
+  contabilidad_catalogos_tipos_poliza
+  contabilidad_catalogos_cuentas_movimientos
+- Ninguna de esas rutas de asientos/tipos de poliza aparece en
+  backend/laravel11/routes/api.php.
+- El catalogo de cuentas existente en Laravel es
+  contabilidad_catalogos_cuenta_contable_lista, controlado por
+  CONT_CuentasContablesController::cuentasContablesCatalogo.
+- La respuesta del catalogo contiene data.nombre_cuenta, data.cuenta_clave
+  y data.token_cuenta_contable en un arbol. El formulario Angular, sin
+  embargo, busca cuenta.nombre y cuenta.numero. Se debe normalizar el arbol
+  a una lista plana {token_cuenta_contable, numero, nombre} o adaptar el
+  formulario; no se debe enviar el objeto completo como dato confiable.
+- En la lista HTML los inputs de fechas y p-select no estan enlazados con
+  fecha_inicio, fecha_fin y tipo_poliza mediante ngModel. La accion de
+  detalle tampoco navega al token recibido. Conectar estos controles antes
+  de depender de sus filtros/consulta.
+- La ruta Angular de registro y consulta esta comentada en
+  contabilidad.routing.ts; habilitarla con los guards existentes.
+
+Laravel:
+- API autenticada/contextual agrupada en routes/api.php con los middleware
+  refresh.user, jwt.auth, refresh.moriah y moriah.context.
+- La empresa y el usuario deben derivarse del contexto autenticado
+  ($request->get('malchut_ctx') y user_auth), no confiarse al cliente.
+- El catalogo global de cuentas usa cont_cuentas_contables_catalogo;
+  cuentas auxiliares pueden depender de empresa.
+- Se encontro periodos_contables_control con empresa_periodo, ejercicio,
+  mes, modulo y estado. Validar contra el periodo general abierto.
+- Migraciones versionadas de las tablas operativas del proyecto no estan
+  presentes en database/migrations (solo migraciones Laravel base); la
+  base de datos real se administra fuera de ese directorio. Verificar el
+  esquema real antes de ejecutar migraciones nuevas.
+
+2. REGLA DE NEGOCIO: CUANDO CREAR CADA ASIENTO
+----------------------------------------------
+No generar un asiento por cada alta, edicion o clic. Generarlo solo cuando
+la operacion fuente alcanza su estado contable definitivo (por ejemplo,
+factura validada/compra devengada, pago confirmado, nomina autorizada o
+depreciacion contabilizada). Usar el mismo commit/DB::transaction que
+confirma ese estado siempre que las tablas compartan la conexion.
+
+Un mismo movimiento fuente puede causar mas de un asiento, pero un mismo
+evento de contabilizacion no debe duplicarse. Definir una clave unica por
+empresa + modulo fuente + token/ID fuente + tipo de evento.
+
+Matriz inicial de eventos (cuentas y momento exacto deben aprobarse con
+Contabilidad):
+
+Evento de origen              Momento sugerido            Ejemplo de partidas
+----------------------------  --------------------------  -------------------------
+Compra/CFDI devengada          Factura validada/devengada  Debe gasto/inventario e
+                                                          IVA acreditable; Haber
+                                                          proveedor/retenciones.
+Pago de proveedor              Pago aplicado/confirmado   Debe proveedor; Haber banco
+                                                          o caja.
+Venta/CFDI                     CFDI confirmado             Debe cliente/banco; Haber
+                                                          ingreso e IVA trasladado.
+Cobro de cliente               Cobro aplicado              Debe banco; Haber cliente.
+Nomina                         Nomina autorizada            Debe gastos de nomina;
+                                                          Haber bancos, impuestos y
+                                                          retenciones por pagar.
+Recepcion de inventario       Recepcion contabilizable     Debe inventario; Haber
+                                                          mercancia por recibir/
+                                                          proveedor, segun politica.
+Depreciacion/amortizacion      Ejecucion aprobada           Debe gasto; Haber
+                                                          depreciacion/amortizacion
+                                                          acumulada.
+Cancelacion de operacion       Cancelacion autorizada       Asiento inverso vinculado
+                                                          al asiento original.
+
+La app ya tiene compras, ordenes de devengacion/recepcion, pagos, nomina y
+depreciaciones en distintos modulos/controladores. Revisar la transicion de
+estado concreta en cada controlador antes de conectar el evento. No asumir
+que registro de una compra equivale a devengacion o pago.
+
+Las cuentas de la matriz no deben codificarse por numero en Angular o en un
+switch del controlador. Crear politicas/configuracion por empresa y tipo de
+evento, usando cuentas afectables existentes. Exigir configurar cuentas para
+IVA, retenciones, impuestos y diferencias cuando apliquen. Si falta una
+cuenta o el periodo esta cerrado, fallar la transaccion fuente con un error
+visible (o dejar el movimiento en una cola/revision explicita); nunca omitir
+el asiento silenciosamente.
+
+3. MODELO DE DATOS PROPUESTO
+----------------------------
+Nombres sugeridos; comprobar disponibilidad y convenciones antes de crear.
+Usar InnoDB, claves foraneas si el esquema legacy lo permite y DECIMAL, nunca
+FLOAT/DOUBLE para importes.
+
+A) cont_asientos_contables (encabezado)
+- id BIGINT UNSIGNED PK
+- token_asiento CHAR(36) UNIQUE NOT NULL
+- empresa BIGINT UNSIGNED NOT NULL (id de main_empresas)
+- folio VARCHAR(40) NOT NULL; unique por empresa/ejercicio/tipo si aplica
+- fecha DATE NOT NULL
+- ejercicio SMALLINT NOT NULL
+- mes TINYINT NOT NULL
+- tipo_poliza VARCHAR(20) NOT NULL (DIARIO, INGRESO, EGRESO, NOMINA...)
+- concepto VARCHAR(255) NOT NULL
+- observaciones TEXT NULL
+- estado VARCHAR(20) NOT NULL (BORRADOR, AUTORIZADO, CANCELADO)
+- origen_modulo VARCHAR(40) NULL
+- origen_tipo_evento VARCHAR(60) NULL
+- origen_token VARCHAR(100) NULL
+- asiento_reversa_de BIGINT UNSIGNED NULL
+- total_debe DECIMAL(19,4) NOT NULL DEFAULT 0
+- total_haber DECIMAL(19,4) NOT NULL DEFAULT 0
+- creado_por BIGINT UNSIGNED NOT NULL
+- autorizado_por BIGINT UNSIGNED NULL
+- autorizado_en DATETIME NULL
+- created_at / updated_at
+- indice empresa, fecha; indice empresa, estado, fecha
+- UNIQUE(empresa, origen_modulo, origen_tipo_evento, origen_token)
+  (Permitir NULLs para asientos manuales. Confirmar comportamiento del motor.)
+
+B) cont_asientos_contables_movimientos (partidas)
+- id BIGINT UNSIGNED PK
+- asiento_id BIGINT UNSIGNED FK al encabezado
+- numero_linea SMALLINT UNSIGNED NOT NULL
+- cuenta_token CHAR(36) NOT NULL (token_cuenta_contable)
+- cuenta_id BIGINT UNSIGNED NOT NULL (ID resuelto en servidor)
+- concepto VARCHAR(255) NULL
+- debe DECIMAL(19,4) NOT NULL DEFAULT 0
+- haber DECIMAL(19,4) NOT NULL DEFAULT 0
+- moneda CHAR(3) NULL; tipo_cambio DECIMAL(19,8) NULL
+- referencia_origen VARCHAR(100) NULL
+- created_at / updated_at
+- UNIQUE(asiento_id, numero_linea)
+- CHECK: debe >= 0, haber >= 0 y solo uno de ambos puede ser mayor que 0.
+  Validar tambien en Laravel pues CHECK no esta soportado igual en motores
+  antiguos.
+
+C) cont_asientos_configuracion (reglas de contabilizacion)
+- id BIGINT UNSIGNED PK
+- empresa BIGINT UNSIGNED NULL (NULL = regla global cuando sea permitido)
+- evento VARCHAR(60) NOT NULL
+- clave_regla VARCHAR(80) NOT NULL (ej. gasto, iva_acreditable, proveedor)
+- cuenta_token CHAR(36) NOT NULL
+- lado VARCHAR(5) NOT NULL (DEBE/HABER)
+- activo BOOLEAN NOT NULL DEFAULT TRUE
+- UNIQUE(empresa, evento, clave_regla)
+
+No usar FK obligatoria al catalogo si las cuentas auxiliares no estan en la
+misma tabla. El servicio debe resolver cada token contra
+cont_cuentas_contables_catalogo/auxiliares, verificar empresa, que la cuenta
+sea afectable y que este activa. Las cuentas padre no reciben movimientos.
+
+4. MIGRACION LARAVEL (EJEMPLO DE ESQUELETO)
+-------------------------------------------
+Crear migracion con php artisan make:migration create_cont_asientos_contables_tables.
+El SQL final depende del motor y del esquema real:
+
+Schema::create('cont_asientos_contables', function (Blueprint $table) {
+    $table->bigIncrements('id');
+    $table->uuid('token_asiento')->unique();
+    $table->unsignedBigInteger('empresa');
+    $table->string('folio', 40);
+    $table->date('fecha');
+    $table->unsignedSmallInteger('ejercicio');
+    $table->unsignedTinyInteger('mes');
+    $table->string('tipo_poliza', 20);
+    $table->string('concepto', 255);
+    $table->text('observaciones')->nullable();
+    $table->string('estado', 20)->default('BORRADOR');
+    $table->string('origen_modulo', 40)->nullable();
+    $table->string('origen_tipo_evento', 60)->nullable();
+    $table->string('origen_token', 100)->nullable();
+    $table->unsignedBigInteger('asiento_reversa_de')->nullable();
+    $table->decimal('total_debe', 19, 4)->default(0);
+    $table->decimal('total_haber', 19, 4)->default(0);
+    $table->unsignedBigInteger('creado_por');
+    $table->unsignedBigInteger('autorizado_por')->nullable();
+    $table->dateTime('autorizado_en')->nullable();
+    $table->timestamps();
+    $table->index(['empresa', 'fecha']);
+    $table->index(['empresa', 'estado', 'fecha']);
+    $table->unique(
+        ['empresa', 'origen_modulo', 'origen_tipo_evento', 'origen_token'],
+        'cont_asiento_origen_unico'
+    );
+});
+
+Schema::create('cont_asientos_contables_movimientos', function (Blueprint $table) {
+    $table->bigIncrements('id');
+    $table->unsignedBigInteger('asiento_id');
+    $table->unsignedSmallInteger('numero_linea');
+    $table->uuid('cuenta_token');
+    $table->unsignedBigInteger('cuenta_id');
+    $table->string('concepto', 255)->nullable();
+    $table->decimal('debe', 19, 4)->default(0);
+    $table->decimal('haber', 19, 4)->default(0);
+    $table->char('moneda', 3)->nullable();
+    $table->decimal('tipo_cambio', 19, 8)->nullable();
+    $table->string('referencia_origen', 100)->nullable();
+    $table->timestamps();
+    $table->foreign('asiento_id')
+        ->references('id')->on('cont_asientos_contables')->cascadeOnDelete();
+    $table->unique(['asiento_id', 'numero_linea']);
+    $table->index('cuenta_token');
+});
+
+Crear una tercera tabla para cont_asientos_configuracion conforme al apartado
+3. Crear indices/unique y FK compatibles con el motor real. No editar las
+migraciones base de Laravel ni migrar produccion sin respaldo y validacion.
+
+5. SERVICIO LARAVEL: GUARDADO ATOMICO E IDEMPOTENTE
+---------------------------------------------------
+Crear App\Services\AsientosContablesService y modelos para encabezado,
+movimientos y configuracion. Centralizar aqui validacion, sumas y persistencia.
+Pseudocodigo del metodo de registro manual:
+
+public function registrarManual(Request $request)
+{
+    $datos = $request->validate([
+        'fecha' => ['required', 'date_format:Y-m-d'],
+        'tipo_poliza' => ['required', 'string', 'max:20'],
+        'concepto' => ['required', 'string', 'max:255'],
+        'observaciones' => ['nullable', 'string'],
+        'movimientos' => ['required', 'array', 'min:2'],
+        'movimientos.*.token_cuenta_contable' => ['required', 'uuid'],
+        'movimientos.*.tipo_movimiento' => ['required', 'in:DEBE,HABER'],
+        'movimientos.*.monto' => ['required', 'numeric', 'gt:0'],
+        'movimientos.*.concepto' => ['nullable', 'string', 'max:255'],
+    ]);
+
+    $empresaToken = $request->get('malchut_ctx')->malchut_hotam;
+    $usuarioToken = $request->get('user_auth')->keter_davidic;
+    // Resolver IDs internos empresa/usuario desde los tokens autenticados.
+
+    return DB::transaction(function () use ($datos, $empresaId, $usuarioId) {
+        // Verificar periodo_contables_control para empresa/ejercicio/mes
+        // y modulo='general', estado='abierto'.
+        // Resolver tokens de cuenta y comprobar cuenta afectable y empresa.
+        // Calcular importes con DECIMAL/string (no float); validar debe=haber.
+        // Crear folio de forma segura/con bloqueo si hay consecutivo.
+        // Insertar encabezado y todas las partidas.
+        // En error lanzar excepcion para revertir TODO.
+    });
+}
+
+No copiar literalmente $empresaId/$usuarioId: son variables explicativas;
+resolverlos con las relaciones/contexto del proyecto. Validar servidor:
+fecha dentro del ejercicio, periodo abierto, permiso del usuario, cuenta
+perteneciente al plan habilitado, montos > 0, al menos 2 partidas, solo DEBE
+o HABER por partida, totales iguales con precision contable. El frontend
+puede mostrar diferencia, pero no es autoridad.
+
+Para registrarAutomatico:
+1. Recibir empresa autenticada, modulo/evento, token fuente y lineas
+   calculadas en servidor; no aceptar importes ni cuentas calculadas desde
+   Angular como verdades contables.
+2. Dentro de DB::transaction bloquear/leer movimiento fuente y comprobar su
+   estado definitivo y periodo abierto.
+3. Buscar por la clave idempotente (empresa, origen_modulo, evento,
+   origen_token); si ya existe devolver ese asiento sin duplicarlo.
+4. Resolver reglas en cont_asientos_configuracion; fallar si falta
+   configuracion o la cuenta no es afectable.
+5. Crear encabezado y partidas, comprobar debe=haber y cambiar la fuente a
+   contabilizada en el mismo commit.
+6. Agregar restriccion UNIQUE como segunda defensa ante concurrencia. Tratar
+   la colision idempotente devolviendo el asiento ya creado.
+
+No borrar un asiento contabilizado ni modificar sus partidas. Cancelar
+mediante un asiento inverso con asiento_reversa_de, referencia al original
+y motivo/auditoria, dentro de una transaccion. Solo BORRADOR puede editarse
+o eliminarse; AUTORIZADO/contabilizado es inmutable.
+
+6. RUTAS Y CONTROLADORES LARAVEL
+-------------------------------
+Agregar controlador CONT_AsientosContablesController y registrar rutas en el
+grupo autenticado/contextual existente de routes/api.php:
+
+Route::post('contabilidad_asientos_contables_lista',
+    [CONT_AsientosContablesController::class, 'lista']);
+Route::post('contabilidad_asientos_contables_detalle',
+    [CONT_AsientosContablesController::class, 'detalle']);
+Route::post('contabilidad_asientos_contables_registra',
+    [CONT_AsientosContablesController::class, 'registra']);
+Route::post('contabilidad_asientos_contables_actualiza',
+    [CONT_AsientosContablesController::class, 'actualiza']);
+Route::post('contabilidad_asientos_contables_elimina',
+    [CONT_AsientosContablesController::class, 'elimina']);
+Route::post('contabilidad_asientos_contables_autoriza',
+    [CONT_AsientosContablesController::class, 'autoriza']);
+Route::post('contabilidad_catalogos_tipos_poliza',
+    [CONT_AsientosContablesController::class, 'tiposPoliza']);
+
+Usar el endpoint ya existente de cuentas contables y transformar su arbol
+en servidor/Angular. Si se agrega un endpoint dedicado de cuentas afectables,
+debe filtrar cuentas de detalle y devolver la forma esperada por el formulario.
+
+Formato recomendado de respuesta:
+{"status":"success","asiento_contable":{
+  "token_asiento":"uuid","fecha":"2026-01-15","tipo_poliza":"DIARIO",
+  "concepto":"...","estado":"BORRADOR","total_debe":"100.00",
+  "total_haber":"100.00","movimientos":[
+    {"token_cuenta_contable":"uuid","numero_cuenta":"...","nombre_cuenta":"...",
+     "tipo_movimiento":"DEBE","monto":"100.00","concepto":"..."}
+  ]
+}}
+
+La lista debe filtrar SIEMPRE por empresa autenticada, paginar en servidor y
+aceptar fecha_inicio, fecha_fin y tipo_poliza opcionales. Detalle/actualiza/
+elimina/autoriza buscan por token + empresa, no por token solo.
+Usar errores 422 para validacion, 404 para token no visible y 409 para periodo
+cerrado, asiento ya contabilizado o conflicto de idempotencia. Mantener el
+formato status/message si el resto del frontend depende de el.
+
+7. INTEGRACION ANGULAR
+----------------------
+En el componente de captura usar un modelo tipado:
+
+interface MovimientoAsiento {
+  token_cuenta_contable: string;
+  tipo_movimiento: 'DEBE' | 'HABER';
+  monto: string; // decimal en texto, no confiar en aritmetica float
+  concepto?: string;
+}
+
+Payload:
+{
+  fecha: 'YYYY-MM-DD',
+  tipo_poliza: 'DIARIO',
+  concepto: '...',
+  observaciones: '',
+  movimientos: [
+    { token_cuenta_contable: 'uuid', tipo_movimiento: 'DEBE',
+      monto: '100.00', concepto: '...' },
+    { token_cuenta_contable: 'uuid', tipo_movimiento: 'HABER',
+      monto: '100.00', concepto: '...' }
+  ]
+}
+
+Recomendaciones concretas:
+- Sustituir any por interfaces de respuesta/payload en
+  asientos-contables.service.ts.
+- Corregir el catalogo: mapear data.cuenta_clave -> numero y
+  data.nombre_cuenta -> nombre; excluir padres/no afectables.
+- Vincular filtros HTML con [(ngModel)] y nombres/valores reales del catalogo.
+- Al entrar a /asientos_contables_registro/:token_asiento cargar detalle;
+  habilitar edicion solo si estado BORRADOR.
+- Conectar verDetalle(token) con la ruta/modal cargando ese token. El
+  componente actual en el dialog no recibe el token.
+- Enviar decimal como string; mostrar debe/haber y bloquear submit si no
+  cuadra, pero repetir toda validacion en Laravel.
+- Mostrar errores HTTP 422/409 y el message recibido. No quedarse solo con
+  console.log ni mostrar exito si status != success.
+- Deshabilitar doble submit durante la peticion. El backend sigue siendo
+  responsable de la idempotencia.
+- Una operacion fuente (compra, pago, nomina, etc.) debe solicitar al backend
+  su contabilizacion automaticamente al confirmar el estado. No crear desde
+  el navegador un asiento manual duplicado para ese mismo origen.
+
+8. PRUEBAS MINIMAS ANTES DE PRODUCCION
+--------------------------------------
+Laravel feature tests:
+1. Asiento manual balanceado guarda encabezado y partidas atomicamente.
+2. Asiento descuadrado, cuenta padre/inactiva, periodo cerrado o menos de dos
+   partidas devuelve error y no deja filas parciales.
+3. Un usuario de empresa A no puede leer/editar asiento de empresa B.
+4. Autorizar hace inmutable el asiento; cancelar crea reversa enlazada.
+5. Repetir el mismo evento fuente no duplica asiento, incluso en concurrencia.
+6. Si falla el guardado del asiento, tambien se revierte el cambio del
+   movimiento fuente cuando forman parte de la misma transaccion.
+
+Angular:
+1. El formulario envia tokens de cuenta y partidas en la forma esperada.
+2. Los filtros fecha/tipo cambian la solicitud y el detalle consulta el token
+   seleccionado.
+3. Errores de validacion se muestran y no limpian la captura.
+
+Conciliar reportes de diario/mayor contra los movimientos fuente en una
+empresa de pruebas. Validar con Contabilidad la naturaleza de cada cuenta,
+IVA/retenciones, moneda/tipo de cambio, devengacion vs pago y fecha contable.
+No habilitar contabilizacion masiva hasta aprobar esta matriz y probar
+reversa, cierres de periodo e idempotencia.

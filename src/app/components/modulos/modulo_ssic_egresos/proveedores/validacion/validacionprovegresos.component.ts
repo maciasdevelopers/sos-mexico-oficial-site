@@ -20,6 +20,7 @@ import { QRCodeComponent } from 'angularx-qrcode';
 // To use Html5Qrcode (more info below)
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 import { TranslateService } from '@ngx-translate/core';
+import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'app-interno-egresos-catalogos-proveedores-autorizacion',
@@ -67,12 +68,24 @@ export class ValidacionProvEgresosComponent implements OnInit {
     public _fpago: FormaPagoService,
     private sanitizer:DomSanitizer,
     public _provServ: ProveedoresService,
+    private relInterna: ComunicacionInternaService,
     private translate:TranslateService,
     public encryptor:ServEncryptService) {
   }
 
   ngOnInit(): void {
+    this.getRespuestaRegistroProveed();
     this.listaProveedores();
+  }
+
+  getRespuestaRegistroProveed() {
+    this.relInterna.mensajeProveedorEgresos$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "registro aprobado") {
+          this.listaProveedores();
+        }
+      }
+    );
   }
 
   listaProveedores(){

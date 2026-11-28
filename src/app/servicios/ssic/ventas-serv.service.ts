@@ -44,7 +44,7 @@ export class VentasServService {
     .pipe(catchError(this.handlerError))
   }
 
-  getArticuloServDet(tokenArticulo:string,cantidad:number,valdescuento:string,arrayTokenDescuento:any,valpromocion:string,importePartida:string):Observable<any>{
+  getArticuloServDet(tokenArticulo:string,cantidad:number,valdescuento:number,arrayTokenDescuento:any,valpromocion:string,importePartida:string):Observable<any>{
     let data = {
       "tkn_articulo":tokenArticulo,
       "cantidad":cantidad,

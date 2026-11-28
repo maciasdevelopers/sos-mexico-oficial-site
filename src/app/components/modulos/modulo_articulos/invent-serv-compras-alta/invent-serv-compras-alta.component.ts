@@ -85,6 +85,7 @@ export class InventServComprasAltaComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.getRespuestaRegistroProveed();
     this.listaClasificacionServicios();
     this.monedasCatalogoApi();
     this.unidadMedidaCatalogoGeneral();
@@ -141,6 +142,16 @@ export class InventServComprasAltaComponent implements OnInit {
         console.log(error);
       }
     )
+  }
+
+  getRespuestaRegistroProveed() {
+    this.relInterna.mensajeProveedorEgresos$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "registro aprobado") {
+          this.proveedoresLista();
+        }
+      }
+    );
   }
 
   proveedoresLista(){

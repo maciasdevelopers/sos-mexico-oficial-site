@@ -318,14 +318,6 @@ export class CargaCfdisTraslado implements OnInit, OnDestroy{
     }
   }
 
-  getRespuestaRegistroProveed() {
-    //this.proveedorRegistroSubscription = this.relInterna.mensajeProveedorEgresos$.subscribe(
-    //  (mensaje: any) => {
-    //    mensaje == "registro aprobado" ? this.revisa_emisor_proveedor_registrado() : null;
-    //  }
-    //);
-  }
-
   revisa_emisor_proveedor_registrado() {
     this._provServ.verificaExistProveedorByRFC(this.modeloTrasladoCFDI.dataCFDI_emisor_Rfc).subscribe(
       response => {

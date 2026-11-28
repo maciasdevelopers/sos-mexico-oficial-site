@@ -14,6 +14,7 @@ import { TranslateService } from '@ngx-translate/core';
 import Swal from 'sweetalert2';
 import { DomSanitizer } from '@angular/platform-browser';
 import { MonedasService } from '../../../../../../servicios/monedas.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'app-inventarios-servicios-ventas-mostrador-registro',
@@ -78,6 +79,7 @@ export class InventServVentasMostradorRegistroComponent implements OnInit {
     public _clasifServ: ClasificacionService,
     public _servicioServ:ServiciosService,
     public uni_med:UniMedServService,
+    private relInterna: ComunicacionInternaService,
     private translate:TranslateService,
     private _monedasServ: MonedasService,
     public _provServ: ProveedoresService) {
@@ -101,9 +103,22 @@ export class InventServVentasMostradorRegistroComponent implements OnInit {
     );
 
     this.monedasCatalogoApi();
-    this.unidadMedidaServiciosAPI()
+    this.unidadMedidaServiciosAPI();
     this.unidadMedidaServiciosSAT();
+    this.getRespuestaRegistroProveed();
+  }
 
+  getRespuestaRegistroProveed() {
+    this.relInterna.mensajeProveedorEgresos$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "registro aprobado") {
+          this.listaProveedoresGral();
+        }
+      }
+    );
+  }
+
+  listaProveedoresGral(){
     this._provServ.catalogoProveedoresForProcesos().subscribe(
       response => {
           if (response.status == 'success') {

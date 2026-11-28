@@ -429,38 +429,38 @@
         <th class="ultimo"></th>
       </tr>
     </ng-template>
-    <ng-template pTemplate="body" let-desgloseVenta let-rowIndex="rowIndex">
+    <ng-template pTemplate="body" let-ventDesg let-rowIndex="rowIndex">
       <tr>
         <td class="img_dat">
           <div class="col-12">
-            <img class="circle optimizedImage" fill ngSrc="{{desgloseVenta.imagen}}" alt="">
+            <img class="circle optimizedImage" fill ngSrc="{{ventDesg.imagen}}" alt="">
           </div>
         </td>
-        <td>{{desgloseVenta.clasificacion}}</td>
-        <td>{{desgloseVenta.unidad_medida}}</td>
-        <td>{{desgloseVenta.sat_clave_code}}</td>
-        <td class="name">{{desgloseVenta.concepto}}</td>
-        <td class="td_importes">${{desgloseVenta.precioBase}}</td>
-        <td>{{desgloseVenta.cantidad}}</td>
-        <td class="td_importes">{{desgloseVenta.paramDescuento}}</td>
-        <td class="td_importes">{{desgloseVenta.totalPromociones}}</td>
-        <td class="ultimo">
-          @if (desgloseVenta.listaRetenidos.length == 0) {
+        <td>{{ventDesg.clasificacion}}</td>
+        <td>{{ventDesg.unidad_medida}}</td>
+        <td>{{ventDesg.sat_clave_code}}</td>
+        <td class="name">{{ventDesg.concepto}}</td>
+        <td class="td_importes">${{ventDesg.precioBase}}</td>
+        <td>{{ventDesg.cantidad}}</td>
+        <td class="td_importes">{{ventDesg.paramDescuento}}</td>
+        <td class="td_importes">{{ventDesg.totalPromociones}}</td>
+        <td class="ultimo">{{ventDesg.listaRetenidos}}
+          <!--@if (ventDesg.listaRetenidos.length == 0) {
             <a class="btn btn_extend bg-blue-600 disabled" disabled pButton style="width: max-content;">
               <i class="fa-solid fa-ban"></i>
               <p-badge severity="secondary" shape="circle" value="0" />
             </a>
           } @else {
-            <a class="btn btn_extend bg-blue-600" pButton style="width: max-content;" (click)="desgloseVenta.verRetenciones = true;">
+            <a class="btn btn_extend bg-blue-600" pButton style="width: max-content;" (click)="ventDesg.verRetenciones = true;">
               <i class="fa-solid fa-eye"></i>
-              <p-badge severity="secondary" shape="circle" [value]="desgloseVenta.listaRetenidos.length" />
+              <p-badge severity="secondary" shape="circle" [value]="ventDesg.listaRetenidos.length" />
             </a>
-            <p-dialog header="Impuestos retenidos vinculados" [(visible)]="desgloseVenta.verRetenciones" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
+            <p-dialog header="Impuestos retenidos vinculados" [(visible)]="ventDesg.verRetenciones" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
               <div class="col-12 field_header">
                 <h6 class="title">Importe de retenci&oacute;n:&nbsp;</h6>
-                <h6 class="content">{{desgloseVenta.totalImpRetenido}}</h6>
+                <h6 class="content">{{ventDesg.totalImpRetenido}}</h6>
               </div>
-              <p-table #ventDesgReten [value]="desgloseVenta.listaRetenidos" [paginator]="true" [rows]="10"
+              <p-table #ventDesgReten [value]="ventDesg.listaRetenidos" [paginator]="true" [rows]="10"
                 [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
                 [globalFilterFields]="['tipoImpuesto','clasificacionImp','concepto','alias','reTras','cuoPorc']">
                 <ng-template #caption>
@@ -505,25 +505,25 @@
                 </ng-template>
               </p-table>
             </p-dialog>
-          }
+          }-->
         </td>
         <td class="ultimo">
-          @if (desgloseVenta.listaTrasladado.length == 0) {
+          @if (ventDesg.listaTrasladado.length == 0) {
             <a class="btn btn_extend bg-blue-600 disabled" disabled pButton style="width: max-content;">
               <i class="fa-solid fa-ban"></i>
               <p-badge severity="secondary" shape="circle" value="0" />
             </a>
           } @else {
-            <a class="btn btn_extend bg-blue-600" pButton style="width: max-content;" (click)="desgloseVenta.verTraslados = true;">
+            <a class="btn btn_extend bg-blue-600" pButton style="width: max-content;" (click)="ventDesg.verTraslados = true;">
               <i class="fa-solid fa-eye"></i>
-              <p-badge severity="secondary" shape="circle" [value]="desgloseVenta.listaTrasladado.length" />
+              <p-badge severity="secondary" shape="circle" [value]="ventDesg.listaTrasladado.length" />
             </a>
-            <p-dialog header="Impuestos trasladados vinculados" [(visible)]="desgloseVenta.verTraslados" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
+            <p-dialog header="Impuestos trasladados vinculados" [(visible)]="ventDesg.verTraslados" [modal]="true" [style]="{width: '60vw', height: '70vh'}" [maximizable]="true">
               <div class="col-12 field_header">
                 <h6 class="title">Importe de trasladado:&nbsp;</h6>
-                <h6 class="content">{{desgloseVenta.totalImpTrasladado}}</h6>
+                <h6 class="content">{{ventDesg.totalImpTrasladado}}</h6>
               </div>
-              <p-table #ventDesgTras [value]="desgloseVenta.listaTrasladado" [paginator]="true" [rows]="10"
+              <p-table #ventDesgTras [value]="ventDesg.listaTrasladado" [paginator]="true" [rows]="10"
                 [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10,20,30,50,100]"
                 [globalFilterFields]="['tipoImpuesto','clasificacionImp','concepto','alias','reTras','cuoPorc']">
                 <ng-template #caption>
@@ -570,7 +570,7 @@
             </p-dialog>
           }
         </td>
-        <td class="td_importes">${{desgloseVenta.paramImportePartidaImpuesto}}</td>
+        <td class="td_importes">${{ventDesg.paramImportePartidaImpuesto}}</td>
         <td class="ultimo">
           <a class="btn btn_extend text-bg-danger rounded-3" (click)="eliminaArticulo(rowIndex)">
             <i class="fa-solid fa-eraser"></i>&nbsp;{{'delete_row' | translate}}

@@ -137,7 +137,8 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
       {clave:"2629743", valor:"Por mes"},//clave:"periodMonth",
       {clave:"31556926",valor:"Por año"}//clave:"periodYear",
     ];
-    this.cotizaciones_lista();  
+    this.cotizaciones_lista();
+    this.getRespuestaRegistroProveed();
     this.proveedoresLista();
     this.listar_catalogo_general_prod_serv();
     this.getRespuestaProveedorArticulos();
@@ -369,6 +370,16 @@ export class RegistroCompraInstruccionComponent implements OnInit, OnDestroy {
   }
 
   //proveedores
+  getRespuestaRegistroProveed() {
+    this.relInterna.mensajeProveedorEgresos$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "registro aprobado") {
+          this.proveedoresLista();
+        }
+      }
+    );
+  }
+
   proveedoresLista(){
     this._provServ.catalogoProveedoresForProcesos().subscribe(
       response => {

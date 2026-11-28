@@ -104,6 +104,7 @@ export class ProductosInventariosRegistroComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.getRespuestaRegistroProveed();
     if (this.arrayClasifProductos.length === 0) this.listarClasificacionProductos();
     if (this.unidadMedidaCatalogoApi.length === 0) this.catalogoUnidadDeMedidaApi();
     if (this.catalogoMonedasApi.length === 0) this.monedasCatalogoApi();
@@ -149,6 +150,16 @@ export class ProductosInventariosRegistroComponent implements OnInit {
       },
       error => {
         console.log(error);
+      }
+    );
+  }
+
+  getRespuestaRegistroProveed() {
+    this.relInterna.mensajeProveedorEgresos$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "registro aprobado") {
+          this.proveedores_lista();
+        }
       }
     );
   }

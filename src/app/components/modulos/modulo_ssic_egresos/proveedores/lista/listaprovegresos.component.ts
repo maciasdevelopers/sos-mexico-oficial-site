@@ -74,13 +74,6 @@ export class ListaProvEgresosComponent implements OnInit, OnDestroy {
   arrayCatProvDeleted: any = [];
   public window_prov_deleted_view: boolean = false;
 
-
-
-
-
-
-
-
   private destruir$ = new Subject<void>();
 
   constructor(

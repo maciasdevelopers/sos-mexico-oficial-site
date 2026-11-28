@@ -17,6 +17,7 @@ import numeral from 'numeral';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { SessionContextService } from '../../../../../../../servicios/session-context';
+import { ComunicacionInternaService } from '../../../../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'app_interno_egresos_compras_cotizacion_registro',
@@ -92,6 +93,7 @@ export class AltaCotizacionComponent implements OnInit {
     private _provServ: ProveedoresService,
     private sentinela: SentinelArkManager,
     private _fpago: FormaPagoService,
+    private relInterna: ComunicacionInternaService,
     private _mPago: MetodoPagoServService,
     private translate: TranslateService,
     private sessionContext: SessionContextService,
@@ -103,6 +105,7 @@ export class AltaCotizacionComponent implements OnInit {
   ngOnInit(): void {
     //this.loadPageServ.comienza_contador_carga();
     this.url_activa = this.router.url;
+    this.getRespuestaRegistroProveed()
     this.monedas_lista();
     this.unidad_medida();
     this.listFormaPago();
@@ -174,6 +177,16 @@ export class AltaCotizacionComponent implements OnInit {
       this.lista_metodo_pago = data;
       console.log(this.lista_metodo_pago);
     });
+  }
+
+  getRespuestaRegistroProveed() {
+    this.relInterna.mensajeProveedorEgresos$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "registro aprobado") {
+          this.proveedores_lista();
+        }
+      }
+    );
   }
 
   proveedores_lista() {

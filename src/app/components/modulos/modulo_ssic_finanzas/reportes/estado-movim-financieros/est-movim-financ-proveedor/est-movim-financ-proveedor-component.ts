@@ -10,6 +10,7 @@ import { MovimientosFinancierosService } from '../../../../../../servicios/ssic/
 import { LoaderServService } from '../../../../../../servicios/ssic/loader-serv.service';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
+import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'fnzs_reportes_estado_movimientos_financieros_proveedor',
@@ -67,6 +68,7 @@ export class EstadoMovimientosFinancierosProveedorComponent implements OnInit {
     private provServ: ProveedoresService,
     private validator:ValidatorServService,
     private translate:TranslateService,
+    private relInterna: ComunicacionInternaService,
     private servXlsx: DescargaExcel,
     private readonly loaderServ:LoaderServService,
     private mov_finan:MovimientosFinancierosService
@@ -75,7 +77,18 @@ export class EstadoMovimientosFinancierosProveedorComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.getRespuestaRegistroProveed();
     this.lista_proveedores();
+  }
+
+  getRespuestaRegistroProveed() {
+    this.relInterna.mensajeProveedorEgresos$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "registro aprobado") {
+          this.lista_proveedores();
+        }
+      }
+    );
   }
 
   lista_proveedores() {

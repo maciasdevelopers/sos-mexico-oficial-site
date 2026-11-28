@@ -12,6 +12,7 @@ import { ProveedoresService } from '../../../../../servicios/proveedores.service
 import { CargaPaginaService } from '../../../../../servicios/carga-pagina.service';
 import { SessionContextService } from '../../../../../servicios/session-context';
 import { Subject, takeUntil } from 'rxjs';
+import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'out_compras_proveedor_listado',
@@ -77,6 +78,7 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
     private validator:ValidatorServService,
     private dirServ:DireccionesService,
     private sessionContext: SessionContextService,
+    private relInterna: ComunicacionInternaService,
     public _pais:PaisService,
     private loadPageServ: CargaPaginaService,
     public proveedorServ: ProveedoresService,
@@ -91,7 +93,7 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
     this.lista_proveedores('hoy');
     this.lista_proveedores_mx('hoy');
     this.lista_proveedores_ext('hoy');
-    this.listen();
+    this.getRespuestaRegistroProveed();
   }
 
   get privilegio_consulta() {
@@ -102,9 +104,14 @@ export class CotizacionesProveedoresListadoComponent implements OnInit, OnDestro
     $(modal).removeClass("open");
   }
 
-  listen(){
-    //const messaging = getMessaging();
-    //onMessage(messaging, (payload) => {this.lista_proveedores();});
+  getRespuestaRegistroProveed() {
+    this.relInterna.mensajeProveedorEgresos$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "registro aprobado") {
+          this.recargar_lista_proveedores();
+        }
+      }
+    );
   }
 
   //listas

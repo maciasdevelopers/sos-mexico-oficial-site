@@ -18,6 +18,7 @@ import { CFDIService } from '../../../../../servicios/xml/cfdi.service';
 import { reemNewFaseUnoModelo } from '../../../../../modelos/reembolsos/reemNewFaseUnoModelo';
 import { reemNewFaseDosModelo } from '../../../../../modelos/reembolsos/reemNewFaseDosModelo';
 import { SessionContextService } from '../../../../../servicios/session-context';
+import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 declare var zxcvbn: any;
 @Component({
   selector: 'terc_reembolso_new_solicitud',
@@ -91,6 +92,7 @@ export class TercReemRegistrarComponent implements OnInit {
     private _monedasServ: MonedasService,
     private _provServ: ProveedoresService,
     private primeAlerts: MessageService,
+    private relInterna: ComunicacionInternaService,
     private sessionContext: SessionContextService,
     private cfdiServ: CFDIService
   ) {
@@ -155,6 +157,7 @@ export class TercReemRegistrarComponent implements OnInit {
   ngOnInit(): void {
     this.usuario_habilita_reembolsos = this.identidad.habilita_reembolsos;
     this.get_mes();
+    this.getRespuestaRegistroProveed();
     this.define_acreedor_first();
     this.translate.get(['provs', 'gen_pub']).subscribe(translations => {
       this.list_pagado_a = [
@@ -210,6 +213,16 @@ export class TercReemRegistrarComponent implements OnInit {
     //this.min_date = año+"-"+mes+"-0"+primer_dia;
     this.max_date = año + "-" + mes + "-" + ultimo_dia;
     console.log(this.min_date + " " + this.max_date);
+  }
+
+  getRespuestaRegistroProveed() {
+    this.relInterna.mensajeProveedorEgresos$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "registro aprobado") {
+          this.lista_proveedores();
+        }
+      }
+    );
   }
 
   lista_proveedores() {

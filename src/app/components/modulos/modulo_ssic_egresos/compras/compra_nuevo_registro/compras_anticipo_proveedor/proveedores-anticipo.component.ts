@@ -9,6 +9,7 @@ import { FormaPagoService } from '../../../../../../servicios/ssic/forma-pago.se
 import { NgForm } from '@angular/forms';
 import numeral from 'numeral';
 import { Subject, takeUntil } from 'rxjs';
+import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 
 @Component({
   selector: 'app_compras_proveedores_anticipo',
@@ -78,6 +79,7 @@ export class ProveedoresAnticipoComponent implements OnInit, OnDestroy {
     private provSer:ProveedoresService,
     private provMon:MonedasService,
     private validator:ValidatorServService,
+    private relInterna: ComunicacionInternaService,
     private translate: TranslateService,
     private formPag: FormaPagoService,
     private cd: ChangeDetectorRef
@@ -85,6 +87,7 @@ export class ProveedoresAnticipoComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit():void{
+    this.getRespuestaRegistroProveed();
     this.ver_solicitudes_anticipo_proveedor('hoy');
     this.listar_anticipos_proveedor();
     this.lista_Prov();
@@ -179,6 +182,16 @@ export class ProveedoresAnticipoComponent implements OnInit, OnDestroy {
           const folio_ant = this.solicitudes_anticipos_list.find((ant:any) => ant.anticipo_uuid === anticipo_uuid);
           this.desglose_anticipo_folio = typeof folio_ant !== 'undefined' ? folio_ant.anticipo_folio : '';
           this.info_anticipo_desglose = response.anticipos_registrados;
+        }
+      }
+    );
+  }
+
+  getRespuestaRegistroProveed() {
+    this.relInterna.mensajeProveedorEgresos$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "registro aprobado") {
+          this.lista_Prov();
         }
       }
     );

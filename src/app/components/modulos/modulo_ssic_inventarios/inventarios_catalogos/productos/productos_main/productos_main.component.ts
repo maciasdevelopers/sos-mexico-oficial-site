@@ -127,6 +127,7 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.getRespuestaRegistroProveed();
     this.getRespuestaRegistroINVENT();
     this.getRespuestaRegistroMostrador();
     this.getRespuestaProductoGeneralesVer();
@@ -281,6 +282,16 @@ export class ProductosInventariosMainComponent implements OnInit, OnDestroy {
       },
       error => {
         console.log(error);
+      }
+    );
+  }
+
+  getRespuestaRegistroProveed() {
+    this.relInterna.mensajeProveedorEgresos$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "registro aprobado") {
+          this.proveedores_lista();
+        }
       }
     );
   }

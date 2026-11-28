@@ -98,6 +98,7 @@ export class InventServiciosMainComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.getRespuestaRegistroProveed();
     this.getRespuestaRegistroINVENT();
     this.getRespuestaServicioComprasVer();
     this.getRespuestaServicioVentasVer();
@@ -368,6 +369,16 @@ export class InventServiciosMainComponent implements OnInit {
     let validacion = event.value != '' && this.validator.filtroNumericoSat(event.value) == true && (event.value.length == 7 || event.value.length == 8) && this.servicioModelo.clave_sat != r_content["sat_clave_code"];
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     //this.servicioValidate();
+  }
+
+  getRespuestaRegistroProveed() {
+    this.relInterna.mensajeProveedorEgresos$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "registro aprobado") {
+          this.llenarProvClavesNuevasList();
+        }
+      }
+    );
   }
 
   llenarProvClavesNuevasList(){

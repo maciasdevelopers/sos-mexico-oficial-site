@@ -26,6 +26,7 @@ import xmlFormat from 'xml-formatter';
 import { EmpleadosService } from "../../../../../../servicios/ssic/empleados.service";
 import { interval } from "rxjs";
 import { SessionContextService } from "../../../../../../servicios/session-context.js";
+import { ComunicacionInternaService } from "../../../../../../servicios/comunicacion-interna.service.js";
 
 @Component({
   selector: 'app-vh-reembolsos',
@@ -97,6 +98,7 @@ export class VHumReemDetComponent implements OnInit {
     private sentinela: SentinelArkManager,
     private reem_serv: SSICReembolsosService,
     private translate: TranslateService,
+    private relInterna: ComunicacionInternaService,
     private sessionContext: SessionContextService,
     private validator: ValidatorServService,
     private act_rute: ActivatedRoute,
@@ -153,6 +155,7 @@ export class VHumReemDetComponent implements OnInit {
         }
       );
 
+      this.getRespuestaRegistroProveed();
       this.lista_proveedores();
       this.reembolsos_detalle(this.tokenReembolso);
       const contadorReloj = interval(1000);
@@ -200,6 +203,16 @@ export class VHumReemDetComponent implements OnInit {
 
   cerrarModal(modal: any) {
     $(modal).removeClass("open");
+  }
+
+  getRespuestaRegistroProveed() {
+    this.relInterna.mensajeProveedorEgresos$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "registro aprobado") {
+          this.lista_proveedores();
+        }
+      }
+    );
   }
 
   lista_proveedores() {
