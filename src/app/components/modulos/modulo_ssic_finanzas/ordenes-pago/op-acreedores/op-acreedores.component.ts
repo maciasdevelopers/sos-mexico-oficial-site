@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { NgxFileDropEntry } from 'ngx-file-drop';
 import { AcreedoresService } from '../../../../../servicios/acreedores.service';
@@ -87,6 +87,15 @@ export class OpAcreedoresComponent implements OnInit {
   search_acreedor_movimientos_realizados: string = "";
   search_acreedor_lista_for_movimientos: any = [];
   acree_pagos_lista_for_movimientos: any = [];
+
+  acree_forma_pago_selected: string | null = null;
+
+  public acreeTiposMovimiento: any = [
+    { clave: 'Recibe del acreedor (debe)', valor: 'debe' },
+    { clave: 'Entrega al acreedor (haber)', valor: 'haber' }
+  ];
+  acree_tipo_mov_selected: string | null = null;
+
   public acree_pago_fecha_contabilizacion: string = "";
   public acree_pago_moneda_code: string = "";
   public acree_pago_moneda_decimales: number = 0;
@@ -98,7 +107,7 @@ export class OpAcreedoresComponent implements OnInit {
   public docsArcPayAnexos: any[] = [];
   public arcPayAnexosNames: any = [];
   public pay_acree_importe: number = 0;
-  @ViewChild('formAddPagoAcreedor') formAddPagoAcreedor!: NgForm;
+  @ViewChild('formElement') formElement!: ElementRef<HTMLFormElement>;
 
   //deudores
   deudorDetalleForCompensacion: any = [];
@@ -375,6 +384,45 @@ export class OpAcreedoresComponent implements OnInit {
     this.acree_pago_tipo_cambio = validacion ? event.value : 0;
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
+  
+  opcionesFormaPagoAcreedor(acrInfo:any): { label: string; value: string }[] {
+    const opciones: { label: string; value: string }[] = [];
+  
+    if (this.listaCajasRegistradas?.length > 0) {
+      opciones.push({ label: 'por caja', value: 'por-caja' });
+    }
+  
+    if (this.listaCuentasBancarias?.length > 0) {
+      opciones.push({ label: 'por cuenta bancaria', value: 'por-cuenta-bancaria' });
+    }
+  
+    if (this.listaCuentasMonederoElectronico?.length > 0) {
+      opciones.push({ label: 'por monedero electrónico', value: 'por-monedero-electronico' });
+    }
+  
+    if (acrInfo?.deudor_vinculado_token !== '') {
+      opciones.push({
+        label: `por compensación ${acrInfo.deudor_vinculado_folio} ${acrInfo.deudor_vinculado_nombre}`,
+        value: 'por-compensacion'
+      });
+    }
+  
+    return opciones;
+  }
+  
+  onChangeFormaPago(value: string, token_cat_deudores: any): void {
+    var pagos_acr_forma_pago = document.getElementById("pagos_acr_forma_pago");
+    if (this.acree_pago_moneda_code !== '' && value) {
+      // Si tu función select_acree_forma_pago espera un objeto con .value (como $event.target)
+      const validacion = value != "" && this.validator.filtroAlfaNumerico(value);
+      this.acree_pago_forma_pago = validacion ? value : '';
+      validacion ? this.validator.correctoSelectBrowser(pagos_acr_forma_pago) : this.validator.errorSelectBrowser(pagos_acr_forma_pago);
+      validacion && this.acree_pago_forma_pago == "por-compensacion" ? this.infoDeudorForCompensacion(token_cat_deudores) : null;
+    } else {
+      this.acree_pago_forma_pago = '';
+      this.validator.errorSelectBrowser(pagos_acr_forma_pago);
+    }
+  }
 
   select_acree_forma_pago(event: any, token_cat_deudores: any) {
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
@@ -397,10 +445,11 @@ export class OpAcreedoresComponent implements OnInit {
     );
   }
 
-  select_acree_debe_haber(event: any) {
-    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value);
-    this.acree_pago_movi_debe_haber = validacion ? event.value : '';
-    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  select_acree_debe_haber(tipoMovim: any) {
+    var pagos_acr_debe_o_haber = document.getElementById("pagos_acr_debe_o_haber");
+    const validacion = tipoMovim != "" && this.validator.filtroAlfaNumerico(tipoMovim);
+    this.acree_pago_movi_debe_haber = validacion ? tipoMovim : '';
+    validacion ? this.validator.correctoSelectBrowser(pagos_acr_debe_o_haber) : this.validator.errorSelectBrowser(pagos_acr_debe_o_haber);
   }
 
   select_acree_caja(event: any, token_caja: string) {
@@ -695,6 +744,8 @@ export class OpAcreedoresComponent implements OnInit {
     this.monedas_acree_pago = null;
     console.log("selectedMonedaCode");
     this.acree_pago_tipo_cambio = 1.00;
+    this.acree_forma_pago_selected = null;
+    this.acree_tipo_mov_selected = null;
     this.validator.limpiaInputRow(document.getElementById("pagos_acr_tipo_cambio"));
     $("#pagos_acr_tipo_cambio").val(this.acree_pago_tipo_cambio);
     this.acree_pago_forma_pago = "";
@@ -787,12 +838,12 @@ export class OpAcreedoresComponent implements OnInit {
                 this.showCajasRegistradas();
                 this.getCuentasBancarias();
                 this.getMonederosElectronicos();
-                form.reset();
+                this.formElement.nativeElement.reset();
                 form.resetForm();
                 this.limpiaAcreeSeccionPagos();
                 this.lista_acreedores();
-                this.infoAcreeDetalle(token_cat_acreedores);
-                this.formAddPagoAcreedor.resetForm();
+                //this.infoAcreeDetalle(token_cat_acreedores);
+                this.acreeDetalleVer = false;
               }
               if (response.status == 'error') {
                 Swal.fire({

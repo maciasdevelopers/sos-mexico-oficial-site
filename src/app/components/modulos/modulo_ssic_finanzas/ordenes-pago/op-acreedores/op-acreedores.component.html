@@ -198,7 +198,7 @@
               </p-table>
             </p-tabpanel>
             <p-tabpanel value="1">
-              <form class="formAddPagoAcreedor" #formAddPagoAcreedor="ngForm" autocomplete="off" name="formAddPagoAcreedor" enctype="multipart/form-data"
+              <form class="formAddPagoAcreedor" #formElement #formAddPagoAcreedor="ngForm" autocomplete="off" name="formAddPagoAcreedor" enctype="multipart/form-data"
                 (ngSubmit)="pay_acr_to_validate && onSavePagoAcreedor(acrInfo.token_cat_acreedores,acrInfo.deudor_vinculado_token,formAddPagoAcreedor);">
                 <div class="col-12 row" style="margin: 0!important;">
                   <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-2 col-xxl-2 input-group">
@@ -229,25 +229,51 @@
                   </div>
                   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
                     <label for="fechaAltaProd" class="activeInput">{{'f_pago' | translate}}</label>
-                    <select id="pagos_acr_forma_pago" class="browser-default" [ngClass]="acree_pago_moneda_code == '' ? 'disabled' : ''" [attr.disabled]="acree_pago_moneda_code == '' ? true : null" 
+                    <!--<select id="pagos_acr_forma_pago" class="browser-default" [ngClass]="acree_pago_moneda_code == '' ? 'disabled' : ''" [attr.disabled]="acree_pago_moneda_code == '' ? true : null" 
                       [attr.aria-disabled]="acree_pago_moneda_code == '' ? true : null" (change)="acree_pago_moneda_code != '' && select_acree_forma_pago($event.target,acrInfo.deudor_vinculado_token);">
                       <option value="" disabled selected>{{'bus_car_por' | translate}}</option>
                       <option value="por-caja" *ngIf="listaCajasRegistradas.length > 0">por caja</option>
                       <option value="por-cuenta-bancaria" *ngIf="listaCuentasBancarias.length > 0">por cuenta bancaria</option>
                       <option value="por-monedero-electronico" *ngIf="listaCuentasMonederoElectronico.length > 0"> por monedero electr&oacute;nico</option>
                       <option value="por-compensacion" *ngIf="acrInfo.deudor_vinculado_token != ''">por compensaci&oacute;n {{acrInfo.deudor_vinculado_folio+" "+acrInfo.deudor_vinculado_nombre}}</option>
-                      <!--<option value="por-anticipos" *ngIf="ordenes_pago_listaProceso_prv_anticipos.length > 0">por anticipos</option>
-                      <option value="por-saldos" *ngIf="ordenes_pago_listaProceso_prv_saldos_a_favor.length > 0">por saldos</option>-->
-                    </select>
+                      <!-_-<option value="por-anticipos" *ngIf="ordenes_pago_listaProceso_prv_anticipos.length > 0">por anticipos</option>
+                      <option value="por-saldos" *ngIf="ordenes_pago_listaProceso_prv_saldos_a_favor.length > 0">por saldos</option>-_->
+                    </select>-->
+                    
+                    <p-select
+                      id="pagos_acr_forma_pago"
+                      [options]="opcionesFormaPagoAcreedor(acrInfo)"
+                      [(ngModel)]="acree_forma_pago_selected" [ngModelOptions]="{standalone: true}"
+                      optionLabel="label"
+                      optionValue="value"
+                      [placeholder]="'bus_car_por' | translate"
+                      [disabled]="acree_pago_moneda_code == ''"
+                      appendTo="body"
+                      styleClass="w-100"
+                      (onChange)="onChangeFormaPago($event.value,acrInfo.deudor_vinculado_token)">
+                    </p-select>
                   </div>
                   <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
                     <label for="fechaAltaProd" class="activeInput">Tipo de movimiento</label>
-                    <select id="pagos_acr_debe_o_haber" class="browser-default" [ngClass]="acree_pago_forma_pago == '' ? 'disabled' : ''" [attr.disabled]="acree_pago_forma_pago == '' ? true : null"
+                    <!--<select id="pagos_acr_debe_o_haber" class="browser-default" [ngClass]="acree_pago_forma_pago == '' ? 'disabled' : ''" [attr.disabled]="acree_pago_forma_pago == '' ? true : null"
                       [attr.aria-disabled]="acree_pago_forma_pago == '' ? true : null" (change)="select_acree_debe_haber($event.target);">
                       <option value="" disabled selected>{{'opt_select' | translate}}</option>
                       <option value="debe">Recibe del acreedor (debe)</option>
                       <option value="haber">Entrega al acreedor (haber)</option>
-                    </select>
+                    </select>-->
+                    
+                    <p-select
+                      id="pagos_acr_debe_o_haber"
+                      [options]="acreeTiposMovimiento"
+                      [(ngModel)]="acree_tipo_mov_selected" [ngModelOptions]="{standalone: true}"
+                      optionLabel="clave"
+                      optionValue="valor"
+                      [placeholder]="'bus_car_por' | translate"
+                      [disabled]="acree_pago_forma_pago == ''"
+                      appendTo="body"
+                      styleClass="w-100"
+                      (onChange)="select_acree_debe_haber($event.value)">
+                    </p-select>
                   </div>
     
                   <div class="col-12" [ngClass]="acree_pago_forma_pago != 'por-caja' ? 'noneView' : ''" style="margin-top: 5px!important;">
