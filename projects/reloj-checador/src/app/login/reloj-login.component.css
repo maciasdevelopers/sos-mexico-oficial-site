@@ -1,0 +1,18 @@
+:host { display: block; min-height: 100vh; }
+.login-page { display: grid; min-height: 100vh; place-items: center; padding: 28px 16px; background: radial-gradient(circle at top left, #e1f3ed, transparent 38%), #f2f5f8; }
+.login-card { width: min(100%, 430px); padding: 38px; border: 1px solid #e1e9ed; border-radius: 20px; background: #fff; box-shadow: 0 20px 60px #123c2d12; }
+.brand-mark { display: grid; width: 52px; height: 52px; place-items: center; margin-bottom: 24px; border-radius: 15px; background: #147d64; color: #fff; font-size: 1.1rem; font-weight: 850; letter-spacing: -.06em; }
+.eyebrow { margin-bottom: 8px; color: #55708f; font-size: .72rem; font-weight: 800; letter-spacing: .12em; }
+h1 { margin: 0; color: #172436; font-size: 2rem; letter-spacing: -.04em; }
+.intro { margin: 8px 0 24px; color: #6b7b8f; }
+form { display: grid; gap: 12px; }
+label { margin-top: 6px; color: #42546a; font-size: .86rem; font-weight: 700; }
+input, select { width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid #d7e0e9; border-radius: 9px; background: #fff; color: #172436; font: inherit; }
+.button { min-height: 44px; margin-top: 8px; padding: 10px 16px; border: 0; border-radius: 9px; font: inherit; font-weight: 750; cursor: pointer; }
+.button:disabled { cursor: not-allowed; opacity: .55; }
+.button-primary { background: #147d64; color: #fff; }
+.button-link { background: transparent; color: #51677f; }
+.notice { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; }
+.notice-error { background: #fff0ef; color: #a52e27; }
+.privacy-note { margin: 22px 0 0; color: #8290a0; font-size: .78rem; line-height: 1.5; text-align: center; }
+@media (max-width: 480px) { .login-card { padding: 28px 22px; } }

@@ -64,15 +64,15 @@
                 <div class="alert alert-info">
                   <div class="row">
                     <div class="col-md-3">
-                      <strong>Total Débito:</strong> {{ asiento.total_debito | number:'1.2-2' }}
+                      <strong>Total Debe:</strong> {{ asiento.total_debe | number:'1.2-4' }}
                     </div>
                     <div class="col-md-3">
-                      <strong>Total Crédito:</strong> {{ asiento.total_credito | number:'1.2-2' }}
+                      <strong>Total Haber:</strong> {{ asiento.total_haber | number:'1.2-4' }}
                     </div>
                     <div class="col-md-3">
                       <strong>Diferencia:</strong> 
-                      <span [class]="asiento.diferencia == 0 ? 'text-success' : 'text-danger'">
-                        {{ asiento.diferencia | number:'1.2-2' }}
+                      <span [class]="estaCuadrado ? 'text-success' : 'text-danger'">
+                        {{ diferencia | number:'1.2-4' }}
                       </span>
                     </div>
                     <div class="col-md-3">
@@ -120,8 +120,8 @@
                         <tr>
                           <td colspan="3" class="text-right"><strong>Totales:</strong></td>
                           <td colspan="2">
-                            <strong>Débito: {{ asiento.total_debito | number:'1.2-2' }}</strong><br>
-                            <strong>Crédito: {{ asiento.total_credito | number:'1.2-2' }}</strong>
+                            <strong>Debe: {{ asiento.total_debe | number:'1.2-4' }}</strong><br>
+                            <strong>Haber: {{ asiento.total_haber | number:'1.2-4' }}</strong>
                           </td>
                         </tr>
                       </ng-template>
@@ -136,7 +136,7 @@
 
       <!-- Mensaje cuando no hay datos -->
       <div *ngIf="!loading && !asiento" class="alert alert-warning text-center">
-        No se encontró información del asiento contable
+        {{ errorMensaje || 'No se encontró información del asiento contable.' }}
       </div>
     </div>
   </div>

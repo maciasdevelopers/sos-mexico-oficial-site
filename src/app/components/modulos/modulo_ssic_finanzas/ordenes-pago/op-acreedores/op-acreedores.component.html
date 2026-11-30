@@ -85,7 +85,7 @@
   </ng-template>
 </p-table>
 
-<p-dialog header="Informaci&oacute;n del acreedor" [(visible)]="acreeDetalleVer" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+<p-dialog header="Informaci&oacute;n del acreedor" [(visible)]="acreeDetalleVer" (onHide)="activeAcreeTab = '0'" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @for (acrInfo of acreeDetalleData; track $index) {
     <div class="col-12 row">
       <div class="col-12 field_header">
@@ -125,7 +125,7 @@
         <h6 class="content">{{acrInfo.acr_total_saldo}}</h6>
       </div>
       <div class="col-12" style="padding: 0!important;margin-top: 5px!important;">
-        <p-tabs value="0" scrollable>
+        <p-tabs [(value)]="activeAcreeTab" scrollable>
           <p-tablist>
             <p-tab value="0">Desglose de deuda al acreedor</p-tab>
             <p-tab value="1" (click)="data_para_pagos_m_b_m();">Registro de movimientos a favor del acreedor</p-tab>

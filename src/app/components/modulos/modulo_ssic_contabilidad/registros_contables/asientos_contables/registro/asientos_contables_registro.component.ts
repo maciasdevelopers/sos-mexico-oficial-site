@@ -1,18 +1,22 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { AsientosContablesService } from '../../../../../../servicios/ssic/asientos-contables.service';
-import { CuentasContablesService } from '../../../../../../servicios/ssic/cuentas-contables-service.service';
-import { TableModule } from 'primeng/table';
-//import { CalendarModule } from 'primeng/calendar';
-//import { DropdownModule } from 'primeng/dropdown';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
-//import { InputTextareaModule } from 'primeng/inputtextarea';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import Swal from 'sweetalert2';
-import { TranslateService } from '@ngx-translate/core';
-//import { Math }
+import {
+  AsientoDetalle,
+  AsientoPayload,
+  AsientosContablesService,
+  CuentaContableOption,
+  EstadoAsiento,
+  MovimientoAsiento,
+  MovimientoAsientoPayload,
+  TipoMovimientoAsiento,
+  TipoPolizaOption
+} from '../../../../../../servicios/ssic/asientos-contables.service';
+
+interface MovimientoCaptura extends MovimientoAsiento {
+  cuenta_contable?: CuentaContableOption;
+}
 
 @Component({
   selector: 'app-asientos-contables-registro',
@@ -44,371 +48,188 @@ import { TranslateService } from '@ngx-translate/core';
     '../../../../../../styles/field_header.css',
     '../../../contabilidad.css',
     './asientos_contables_registro.component.css'
-  ],
-  providers: [
-    TableModule,
-    //CalendarModule,
-    //DropdownModule,
-    ButtonModule,
-    InputTextModule,
-    //InputTextareaModule
-  ],
+  ]
 })
 export class AsientosContablesRegistroComponent implements OnInit {
-  tokenAsiento: any = null;
-  esEdicion: boolean = false;
-
-  // Datos del asiento
-  fecha: any = null;
-  tipo_poliza: any = null;
-  concepto: string = '';
-  observaciones: string = '';
-  estado: string = 'BORRADOR';
-
-  // Catálogos
-  tiposPoliza: any[] = [];
-  cuentasContables: any[] = [];
-  cuentasFiltradas: any[] = [];
-
-  // Movimientos (partidas)
-  movimientos: any[] = [];
-  nuevoMovimiento: any = {
-    cuenta_contable: null,
-    tipo_movimiento: 'DEBE',
-    monto: 0,
-    concepto: ''
-  };
-
-  // Totales
-  totalDebe: number = 0;
-  totalHaber: number = 0;
-  diferencia: number = 0;
-
-  // UI
-  loading: boolean = false;
-  viewFormulario: boolean = true;
+  tokenAsiento: string | null = null;
+  esEdicion = false;
+  fecha = '';
+  tipo_poliza = '';
+  concepto = '';
+  observaciones = '';
+  estado: EstadoAsiento = 'BORRADOR';
+  tiposPoliza: TipoPolizaOption[] = [];
+  cuentasContables: CuentaContableOption[] = [];
+  tiposMovimiento = [
+    { label: 'DEBE', value: 'DEBE' as const },
+    { label: 'HABER', value: 'HABER' as const }
+  ];
+  movimientos: MovimientoCaptura[] = [];
+  nuevoMovimiento: {
+    cuenta_contable: CuentaContableOption | null;
+    tipo_movimiento: TipoMovimientoAsiento;
+    monto: number | null;
+    concepto: string;
+  } = this.crearMovimientoVacio();
+  loading = false;
+  cargandoCatalogos = false;
+  totalDebe = 0;
+  totalHaber = 0;
+  diferencia = 0;
 
   constructor(
-    private asientosService: AsientosContablesService,
-    private cuentasService: CuentasContablesService,
-    private route: ActivatedRoute,
-    private translate:TranslateService,
-    private router: Router
-  ) {
-  }
+    private readonly asientosService: AsientosContablesService,
+    private readonly route: ActivatedRoute,
+    private readonly router: Router
+  ) {}
 
   ngOnInit(): void {
+    this.tokenAsiento = this.route.snapshot.paramMap.get('token_asiento');
+    this.esEdicion = Boolean(this.tokenAsiento);
     this.cargarCatalogos();
-    this.tokenAsiento = this.route.snapshot.params['token_asiento'];
-    
+
     if (this.tokenAsiento) {
-      this.esEdicion = true;
       this.cargarAsiento(this.tokenAsiento);
     }
   }
 
-  cargarCatalogos() {
-    // Cargar tipos de póliza
-    this.asientosService.catalogoTiposPoliza().subscribe(
-      response => {
-        if (response.status === 'success') {
-          this.tiposPoliza = response.tipos_poliza;
-        }
-      },
-      error => {
-        console.log('Error al cargar tipos de póliza:', error);
-      }
-    );
-
-    // Cargar catálogo de cuentas contables
-    this.cuentasService.catalogoCuentaContable().subscribe(
-      response => {
-        if (response.status === 'success') {
-          this.cuentasContables = response.cuentas_contables;
-        }
-      },
-      error => {
-        console.log('Error al cargar cuentas contables:', error);
-      }
-    );
-  }
-
-  cargarAsiento(token: any) {
-    this.loading = true;
-    this.asientosService.detalleAsientoContable(token).subscribe(
-      response => {
-        this.loading = false;
-        if (response.status === 'success') {
-          const asiento = response.asiento_contable;
-          this.fecha = new Date(asiento.fecha);
-          this.tipo_poliza = this.tiposPoliza.find((t: any) => t.value === asiento.tipo_poliza) || null;
-          this.concepto = asiento.concepto;
-          this.observaciones = asiento.observaciones || '';
-          this.estado = asiento.estado;
-          this.movimientos = asiento.movimientos || [];
-          this.calcularTotales();
-        }
-      },
-      error => {
-        this.loading = false;
-        console.log('Error al cargar asiento:', error);
-        Swal.fire({
-          position: 'top-end',
-          icon: 'error',
-          title: 'Error al cargar el asiento contable',
-          showConfirmButton: false,
-          timer: 3000
-        });
-      }
-    );
-  }
-
-  filtrarCuentas(event: any) {
-    const filtered: any[] = [];
-    const query = event.query.toLowerCase();
-    for (const cuenta of this.cuentasContables) {
-      if (cuenta.nombre.toLowerCase().includes(query) || 
-          cuenta.numero.includes(query)) {
-        filtered.push(cuenta);
-      }
-    }
-    this.cuentasFiltradas = filtered;
-  }
-
-  agregarMovimiento() {
-    if (!this.nuevoMovimiento.cuenta_contable) {
-      Swal.fire({
-        position: 'top-end',
-        icon: 'warning',
-        title: 'Seleccione una cuenta contable',
-        showConfirmButton: false,
-        timer: 3000
-      });
-      return;
-    }
-
-    if (!this.nuevoMovimiento.monto || this.nuevoMovimiento.monto <= 0) {
-      Swal.fire({
-        position: 'top-end',
-        icon: 'warning',
-        title: 'Ingrese un monto válido',
-        showConfirmButton: false,
-        timer: 3000
-      });
-      return;
-    }
-
-    const movimiento = {
-      ...this.nuevoMovimiento,
-      token_cuenta: this.nuevoMovimiento.cuenta_contable.token_cuenta_contable,
-      numero_cuenta: this.nuevoMovimiento.cuenta_contable.numero,
-      nombre_cuenta: this.nuevoMovimiento.cuenta_contable.nombre
-    };
-
-    this.movimientos.push(movimiento);
-    this.calcularTotales();
-    this.limpiarMovimiento();
-  }
-
-  limpiarMovimiento() {
-    this.nuevoMovimiento = {
-      cuenta_contable: null,
-      tipo_movimiento: 'DEBE',
-      monto: 0,
-      concepto: ''
-    };
-  }
-
-  eliminarMovimiento(index: number) {
-    Swal.fire({
-      title: '¿Eliminar este movimiento?',
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#388E3C',
-      cancelButtonColor: '#D32F2F',
-      confirmButtonText: 'Sí, eliminar',
-      cancelButtonText: 'Cancelar'
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.movimientos.splice(index, 1);
-        this.calcularTotales();
-      }
-    });
-  }
-
-  calcularTotales() {
-    this.totalDebe = 0;
-    this.totalHaber = 0;
-
-    this.movimientos.forEach((mov: any) => {
-      if (mov.tipo_movimiento === 'DEBE') {
-        this.totalDebe += parseFloat(mov.monto);
-      } else {
-        this.totalHaber += parseFloat(mov.monto);
-      }
-    });
-
-    this.diferencia = this.totalDebe - this.totalHaber;
-  }
-  
   get tieneDiferencia(): boolean {
-    return Math.abs(this.diferencia) > 0.01;
+    return Math.abs(this.diferencia) > 0.00005;
   }
 
-  validarFormulario(): boolean {
-    if (!this.fecha) {
-      Swal.fire({
-        position: 'top-end',
-        icon: 'warning',
-        title: 'Seleccione la fecha del asiento',
-        showConfirmButton: false,
-        timer: 3000
-      });
-      return false;
-    }
-
-    if (!this.tipo_poliza) {
-      Swal.fire({
-        position: 'top-end',
-        icon: 'warning',
-        title: 'Seleccione el tipo de póliza',
-        showConfirmButton: false,
-        timer: 3000
-      });
-      return false;
-    }
-
-    if (!this.concepto || this.concepto.trim() === '') {
-      Swal.fire({
-        position: 'top-end',
-        icon: 'warning',
-        title: 'Ingrese el concepto del asiento',
-        showConfirmButton: false,
-        timer: 3000
-      });
-      return false;
-    }
-
-    if (this.movimientos.length < 2) {
-      Swal.fire({
-        position: 'top-end',
-        icon: 'warning',
-        title: 'El asiento debe tener al menos 2 movimientos',
-        showConfirmButton: false,
-        timer: 3000
-      });
-      return false;
-    }
-
-    if (Math.abs(this.diferencia) > 0.01) {
-      Swal.fire({
-        position: 'top-end',
-        icon: 'error',
-        title: 'El asiento no está cuadrado. Diferencia: ' + this.diferencia.toFixed(2),
-        showConfirmButton: false,
-        timer: 3000
-      });
-      return false;
-    }
-
-    return true;
+  get puedeEditar(): boolean {
+    return !this.esEdicion || this.estado === 'BORRADOR';
   }
 
-  guardarAsiento() {
-    if (!this.validarFormulario()) {
+  cargarCatalogos(): void {
+    this.cargandoCatalogos = true;
+    this.asientosService.catalogoTiposPoliza().subscribe({
+      next: response => {
+        if (response.status === 'success' && response.tipos_poliza) {
+          this.tiposPoliza = response.tipos_poliza;
+        } else {
+          this.mostrarError(response.message || 'No se pudieron cargar los tipos de póliza.');
+        }
+        this.cargandoCatalogos = false;
+      },
+      error: error => {
+        this.cargandoCatalogos = false;
+        this.mostrarError(this.obtenerMensajeError(error));
+      }
+    });
+
+    this.asientosService.catalogoCuentasParaMovimientos().subscribe({
+      next: response => {
+        if (response.status === 'success' && response.cuentas_contables) {
+          this.cuentasContables = response.cuentas_contables.map(cuenta => ({
+            ...cuenta,
+            label: `${cuenta.numero_cuenta} - ${cuenta.nombre_cuenta}`
+          }));
+        } else {
+          this.mostrarError(response.message || 'No se pudieron cargar las cuentas contables.');
+        }
+      },
+      error: error => this.mostrarError(this.obtenerMensajeError(error))
+    });
+  }
+
+  cargarAsiento(token: string): void {
+    this.loading = true;
+    this.asientosService.detalleAsientoContable(token).subscribe({
+      next: response => {
+        this.loading = false;
+        if (response.status !== 'success' || !response.asiento_contable) {
+          this.mostrarError(response.message || 'No se encontró el asiento contable.');
+          return;
+        }
+        this.asignarAsiento(response.asiento_contable);
+      },
+      error: error => {
+        this.loading = false;
+        this.mostrarError(this.obtenerMensajeError(error));
+      }
+    });
+  }
+
+  agregarMovimiento(): void {
+    const cuenta = this.nuevoMovimiento.cuenta_contable;
+    const monto = Number(this.nuevoMovimiento.monto);
+    if (!cuenta) {
+      this.mostrarError('Seleccione una cuenta contable.', 'warning');
+      return;
+    }
+    if (!Number.isFinite(monto) || monto <= 0) {
+      this.mostrarError('Ingrese un monto mayor a cero.', 'warning');
       return;
     }
 
-    this.loading = true;
-    const fechaFormateada = this.formatDate(this.fecha);
-
-    const data:any = {
-      fecha: fechaFormateada,
-      tipo_poliza: this.tipo_poliza.value,
-      concepto: this.concepto,
-      observaciones: this.observaciones,
-      movimientos: this.movimientos.map((mov: any) => ({
-        token_cuenta_contable: mov.token_cuenta,
-        tipo_movimiento: mov.tipo_movimiento,
-        monto: mov.monto,
-        concepto: mov.concepto
-      }))
-    };
-
-    if (this.esEdicion) {
-      data['token_asiento'] = this.tokenAsiento;
-      this.asientosService.actualizarAsientoContable(
-        this.tokenAsiento,
-        fechaFormateada,
-        this.tipo_poliza.value,
-        this.concepto,
-        data.movimientos,
-        this.observaciones
-      ).subscribe(
-        response => {
-          this.loading = false;
-          if (response.status === 'success') {
-            Swal.fire({
-              position: 'center',
-              icon: 'success',
-              title: 'Asiento actualizado correctamente',
-              showConfirmButton: false,
-              timer: 3000
-            });
-            this.router.navigate(['./plataformas/ssic/contabilidad/asientos_contables']);
-          } else {
-            Swal.fire({
-              position: 'top-end',
-              icon: 'error',
-              title: response.message,
-              showConfirmButton: false,
-              timer: 3000
-            });
-          }
-        },
-        error => {
-          this.loading = false;
-          console.log('Error al actualizar asiento:', error);
-        }
-      );
-    } else {
-      this.asientosService.registrarAsientoContable(
-        fechaFormateada,
-        this.tipo_poliza.value,
-        this.concepto,
-        data.movimientos,
-        this.observaciones
-      ).subscribe(
-        response => {
-          this.loading = false;
-          if (response.status === 'success') {
-            Swal.fire({
-              position: 'center',
-              icon: 'success',
-              title: 'Asiento registrado correctamente',
-              showConfirmButton: false,
-              timer: 3000
-            });
-            this.router.navigate(['./plataformas/ssic/contabilidad/asientos_contables']);
-          } else {
-            Swal.fire({
-              position: 'top-end',
-              icon: 'error',
-              title: response.message,
-              showConfirmButton: false,
-              timer: 3000
-            });
-          }
-        },
-        error => {
-          this.loading = false;
-          console.log('Error al registrar asiento:', error);
-        }
-      );
-    }
+    this.movimientos = [
+      ...this.movimientos,
+      {
+        token_cuenta_contable: cuenta.token_cuenta_contable,
+        tipo_movimiento: this.nuevoMovimiento.tipo_movimiento,
+        monto: String(monto),
+        concepto: this.nuevoMovimiento.concepto.trim(),
+        numero_cuenta: cuenta.numero_cuenta,
+        nombre_cuenta: cuenta.nombre_cuenta
+      }
+    ];
+    this.calcularTotales();
+    this.nuevoMovimiento = this.crearMovimientoVacio();
   }
 
-  cancelar() {
+  eliminarMovimiento(index: number): void {
+    this.movimientos = this.movimientos.filter((_, currentIndex) => currentIndex !== index);
+    this.calcularTotales();
+  }
+
+  calcularTotales(): void {
+    this.totalDebe = this.sumarMovimientos('DEBE');
+    this.totalHaber = this.sumarMovimientos('HABER');
+    this.diferencia = Math.round((this.totalDebe - this.totalHaber) * 10000) / 10000;
+  }
+
+  guardarAsiento(): void {
+    if (!this.validarFormulario()) return;
+
+    const payload: AsientoPayload = {
+      fecha: this.fecha,
+      tipo_poliza: this.tipo_poliza,
+      concepto: this.concepto.trim(),
+      observaciones: this.observaciones.trim(),
+      movimientos: this.movimientos.map(movimiento => this.aPayload(movimiento))
+    };
+
+    this.loading = true;
+    const solicitud = this.tokenAsiento
+      ? this.asientosService.actualizarAsientoContable(this.tokenAsiento, payload)
+      : this.asientosService.registrarAsientoContable(payload);
+
+    solicitud.subscribe({
+      next: response => {
+        this.loading = false;
+        if (response.status !== 'success') {
+          this.mostrarError(response.message || 'No se pudo guardar el asiento.');
+          return;
+        }
+        Swal.fire({
+          position: 'center',
+          icon: 'success',
+          title: response.message || (this.esEdicion
+            ? 'Asiento actualizado correctamente'
+            : 'Asiento registrado correctamente'),
+          showConfirmButton: false,
+          timer: 2500
+        }).then(() => this.regresar());
+      },
+      error: error => {
+        this.loading = false;
+        this.mostrarError(this.obtenerMensajeError(error));
+      }
+    });
+  }
+
+  cancelar(): void {
     Swal.fire({
       title: '¿Cancelar la operación?',
       text: 'Los datos no guardados se perderán',
@@ -418,19 +239,103 @@ export class AsientosContablesRegistroComponent implements OnInit {
       cancelButtonColor: '#D32F2F',
       confirmButtonText: 'Sí, cancelar',
       cancelButtonText: 'No'
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.router.navigate(['./plataformas/ssic/contabilidad/asientos_contables']);
-      }
+    }).then(result => {
+      if (result.isConfirmed) this.regresar();
     });
   }
 
-  formatDate(date: any): string {
-    if (!date) return '';
-    const d = new Date(date);
-    const year = d.getFullYear();
-    const month = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
+  private asignarAsiento(asiento: AsientoDetalle): void {
+    this.fecha = asiento.fecha.substring(0, 10);
+    this.tipo_poliza = asiento.tipo_poliza;
+    this.concepto = asiento.concepto;
+    this.observaciones = asiento.observaciones || '';
+    this.estado = asiento.estado;
+    this.movimientos = (asiento.movimientos || []).map(movimiento => ({
+      ...movimiento,
+      cuenta_contable: this.cuentasContables.find(
+        cuenta => cuenta.token_cuenta_contable === movimiento.token_cuenta_contable
+      )
+    }));
+    this.calcularTotales();
+  }
+
+  private validarFormulario(): boolean {
+    if (!this.puedeEditar) {
+      this.mostrarError('Solo se pueden modificar asientos en borrador.');
+      return false;
+    }
+    if (!this.fecha) {
+      this.mostrarError('Seleccione la fecha del asiento.', 'warning');
+      return false;
+    }
+    if (!this.tipo_poliza) {
+      this.mostrarError('Seleccione el tipo de póliza.', 'warning');
+      return false;
+    }
+    if (!this.concepto.trim()) {
+      this.mostrarError('Ingrese el concepto del asiento.', 'warning');
+      return false;
+    }
+    if (this.movimientos.length < 2) {
+      this.mostrarError('El asiento debe tener al menos dos movimientos.', 'warning');
+      return false;
+    }
+    this.calcularTotales();
+    if (this.tieneDiferencia) {
+      this.mostrarError(`El asiento no está cuadrado. Diferencia: ${this.diferencia.toFixed(4)}`);
+      return false;
+    }
+    return true;
+  }
+
+  private aPayload(movimiento: MovimientoAsiento): MovimientoAsientoPayload {
+    return {
+      token_cuenta_contable: movimiento.token_cuenta_contable,
+      tipo_movimiento: movimiento.tipo_movimiento,
+      monto: movimiento.monto,
+      concepto: movimiento.concepto
+    };
+  }
+
+  private sumarMovimientos(tipo: TipoMovimientoAsiento): number {
+    return Math.round(this.movimientos
+      .filter(movimiento => movimiento.tipo_movimiento === tipo)
+      .reduce((total, movimiento) => total + Number(movimiento.monto), 0) * 10000) / 10000;
+  }
+
+  private crearMovimientoVacio(): {
+    cuenta_contable: CuentaContableOption | null;
+    tipo_movimiento: TipoMovimientoAsiento;
+    monto: number | null;
+    concepto: string;
+  } {
+    return {
+      cuenta_contable: null,
+      tipo_movimiento: 'DEBE',
+      monto: null,
+      concepto: ''
+    };
+  }
+
+  private regresar(): void {
+    this.router.navigate(['/plataformas/ssic/contabilidad/asientos_contables']);
+  }
+
+  private mostrarError(message: string, icon: 'error' | 'warning' = 'error'): void {
+    Swal.fire({
+      position: 'top-end',
+      icon,
+      title: message,
+      showConfirmButton: false,
+      timer: 4000
+    });
+  }
+
+  private obtenerMensajeError(error: unknown): string {
+    if (error instanceof HttpErrorResponse) {
+      const body = error.error as { message?: string } | null;
+      return body?.message || error.message || 'Ocurrió un error al procesar la solicitud.';
+    }
+    return 'Ocurrió un error al procesar la solicitud.';
   }
 }

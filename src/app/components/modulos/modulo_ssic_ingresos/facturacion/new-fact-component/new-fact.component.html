@@ -3,12 +3,223 @@
 	<div class="contenido">
 		<app-loader></app-loader>
 		<nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
-		<div class="contenidoPagina">
+		<main class="contenidoPagina">
 			<div class="listas_ps revanecer">
-				<div id="formClient" class="fmAlta">
-					<h4 style="height:100%">&#xf4ce; REGISTRO DE FACTURA</h4>
+				<div class="fmAlta">
+					<div class="d-flex justify-content-between align-items-center">
+						<h4>EMITIR CFDI 4.0</h4>
+						<button type="button" class="btn btn-secondary" (click)="volverAlListado()">Volver al listado</button>
+					</div>
+
+					<div *ngIf="configuracion" class="alert"
+						[class.alert-success]="configuracion.configured"
+						[class.alert-warning]="!configuracion.configured">
+						Facturama — entorno {{ configuracion.environment }}.
+						<span *ngIf="configuracion.configured">
+							Emisor: {{ configuracion.issuer?.Name }} ({{ configuracion.issuer?.Rfc }}).
+						</span>
+						<span *ngIf="!configuracion.configured">
+							La emisión está bloqueada hasta completar esta configuración:
+						</span>
+					</div>
+					<ul *ngIf="configuracion && !configuracion.configured">
+						<li *ngFor="let requisito of configuracion.missing_configuration">{{ requisito }}</li>
+					</ul>
+					<p *ngIf="error" class="alert alert-danger" role="alert">{{ error }}</p>
+
+					<div *ngIf="resultado" class="alert"
+						[class.alert-success]="resultado.validacion_xml === 'VALIDADO'"
+						[class.alert-warning]="resultado.validacion_xml !== 'VALIDADO'">
+						CFDI {{ resultado.estado }}. UUID: <strong>{{ resultado.uuid_sat }}</strong>.
+						Validación local: {{ resultado.validacion_xml }}.
+						<button type="button" class="btn btn-link" (click)="descargarXml()">Descargar XML</button>
+						<button type="button" class="btn btn-link" (click)="nuevaEmision()">Emitir otro CFDI</button>
+					</div>
+
+					<form #facturaForm="ngForm" (ngSubmit)="emitir(facturaForm)" (input)="alEditar()" (change)="alEditar()"
+						*ngIf="!resultado">
+						<h5>Datos del comprobante</h5>
+						<div class="row">
+							<div class="col-md-3">
+								<label for="serie">Serie</label>
+								<input id="serie" name="serie" class="form-control" [(ngModel)]="factura.serie" maxlength="25">
+							</div>
+							<div class="col-md-3">
+								<label for="folio">Folio</label>
+								<input id="folio" name="folio" class="form-control" [(ngModel)]="factura.folio"
+									required maxlength="40" pattern="[A-Za-z0-9._-]+">
+							</div>
+							<div class="col-md-3">
+								<label for="currency">Moneda</label>
+								<select id="currency" name="currency" class="form-control" [(ngModel)]="factura.currency">
+									<option value="MXN">MXN</option>
+									<option value="USD">USD</option>
+									<option value="EUR">EUR</option>
+								</select>
+							</div>
+							<div class="col-md-3" *ngIf="factura.currency !== 'MXN'">
+								<label for="exchange_rate">Tipo de cambio</label>
+								<input id="exchange_rate" name="exchange_rate" type="number" class="form-control"
+									[(ngModel)]="factura.exchange_rate" min="0.000001" step="0.000001" required>
+							</div>
+							<div class="col-md-3">
+								<label for="payment_form">Forma de pago SAT</label>
+								<input id="payment_form" name="payment_form" class="form-control"
+									[(ngModel)]="factura.payment_form" required maxlength="2" pattern="[0-9]{2}">
+							</div>
+							<div class="col-md-3">
+								<label for="payment_method">Método de pago</label>
+								<select id="payment_method" name="payment_method" class="form-control"
+									[(ngModel)]="factura.payment_method">
+									<option value="PUE">PUE</option>
+									<option value="PPD">PPD</option>
+								</select>
+							</div>
+							<div class="col-md-3">
+								<label for="exportation">Exportación</label>
+								<select id="exportation" name="exportation" class="form-control"
+									[(ngModel)]="factura.exportation">
+									<option value="01">01 - No aplica</option>
+									<option value="02">02 - Definitiva</option>
+									<option value="03">03 - Temporal</option>
+									<option value="04">04 - Definitiva con clave distinta</option>
+								</select>
+							</div>
+						</div>
+
+						<h5 class="mt-4">Receptor</h5>
+						<div class="row">
+							<div class="col-md-3">
+								<label for="receiver_rfc">RFC</label>
+								<input id="receiver_rfc" name="receiver_rfc" class="form-control"
+									[(ngModel)]="factura.receiver.rfc" required maxlength="13">
+							</div>
+							<div class="col-md-5">
+								<label for="receiver_name">Nombre o razón social</label>
+								<input id="receiver_name" name="receiver_name" class="form-control"
+									[(ngModel)]="factura.receiver.name" required maxlength="255">
+							</div>
+							<div class="col-md-2">
+								<label for="receiver_use">Uso CFDI</label>
+								<input id="receiver_use" name="receiver_use" class="form-control"
+									[(ngModel)]="factura.receiver.cfdi_use" required maxlength="3">
+							</div>
+							<div class="col-md-2">
+								<label for="receiver_regime">Régimen fiscal</label>
+								<input id="receiver_regime" name="receiver_regime" class="form-control"
+									[(ngModel)]="factura.receiver.fiscal_regime" required maxlength="3" pattern="[0-9]{3}">
+							</div>
+							<div class="col-md-3">
+								<label for="receiver_zip">Código postal fiscal</label>
+								<input id="receiver_zip" name="receiver_zip" class="form-control"
+									[(ngModel)]="factura.receiver.tax_zip_code" required maxlength="5" pattern="[0-9]{5}">
+							</div>
+						</div>
+
+						<div class="d-flex justify-content-between align-items-center mt-4">
+							<h5>Conceptos</h5>
+							<button type="button" class="btn btn-secondary" (click)="agregarConcepto()">Agregar concepto</button>
+						</div>
+						<div *ngFor="let concepto of factura.items; let i = index" class="card p-3 mb-3">
+							<div class="d-flex justify-content-between">
+								<h6>Concepto {{ i + 1 }}</h6>
+								<button type="button" class="btn btn-link text-danger" (click)="quitarConcepto(i)"
+									[disabled]="factura.items.length === 1">Eliminar concepto</button>
+							</div>
+							<div class="row">
+								<div class="col-md-2">
+									<label [for]="'product_code_' + i">Clave producto SAT</label>
+									<input [id]="'product_code_' + i" [name]="'product_code_' + i" class="form-control"
+										[(ngModel)]="concepto.product_code" required maxlength="8">
+								</div>
+								<div class="col-md-6">
+									<label [for]="'description_' + i">Descripción</label>
+									<input [id]="'description_' + i" [name]="'description_' + i" class="form-control"
+										[(ngModel)]="concepto.description" required maxlength="1000">
+								</div>
+								<div class="col-md-2">
+									<label [for]="'unit_code_' + i">Clave unidad SAT</label>
+									<input [id]="'unit_code_' + i" [name]="'unit_code_' + i" class="form-control"
+										[(ngModel)]="concepto.unit_code" required maxlength="3">
+								</div>
+								<div class="col-md-2">
+									<label [for]="'unit_' + i">Unidad</label>
+									<input [id]="'unit_' + i" [name]="'unit_' + i" class="form-control"
+										[(ngModel)]="concepto.unit" required maxlength="50">
+								</div>
+								<div class="col-md-3">
+									<label [for]="'quantity_' + i">Cantidad</label>
+									<input [id]="'quantity_' + i" [name]="'quantity_' + i" type="number" class="form-control"
+										[(ngModel)]="concepto.quantity" min="0.000001" step="0.000001" required>
+								</div>
+								<div class="col-md-3">
+									<label [for]="'unit_price_' + i">Valor unitario</label>
+									<input [id]="'unit_price_' + i" [name]="'unit_price_' + i" type="number" class="form-control"
+										[(ngModel)]="concepto.unit_price" min="0" step="0.000001" required>
+								</div>
+								<div class="col-md-3">
+									<label [for]="'discount_' + i">Descuento del concepto</label>
+									<input [id]="'discount_' + i" [name]="'discount_' + i" type="number" class="form-control"
+										[(ngModel)]="concepto.discount" min="0" step="0.01">
+								</div>
+								<div class="col-md-3">
+									<label [for]="'tax_object_' + i">Objeto de impuesto</label>
+									<select [id]="'tax_object_' + i" [name]="'tax_object_' + i" class="form-control"
+										[(ngModel)]="concepto.tax_object">
+										<option value="01">01 - No objeto de impuesto</option>
+										<option value="02">02 - Sí objeto de impuesto</option>
+										<option value="03">03 - Sí objeto, no obligado al desglose</option>
+									</select>
+								</div>
+							</div>
+							<div class="d-flex justify-content-between align-items-center mt-3">
+								<strong>Impuestos (tasa decimal; ejemplo 0.16 para 16%)</strong>
+								<button type="button" class="btn btn-link" (click)="agregarImpuesto(concepto)">Agregar impuesto</button>
+							</div>
+							<div *ngFor="let impuesto of concepto.taxes; let j = index" class="row align-items-end mt-2">
+								<div class="col-md-3">
+									<label [for]="'tax_name_' + i + '_' + j">Impuesto</label>
+									<select [id]="'tax_name_' + i + '_' + j" [name]="'tax_name_' + i + '_' + j"
+										class="form-control" [(ngModel)]="impuesto.name">
+										<option value="IVA">IVA</option>
+										<option value="IEPS">IEPS</option>
+										<option value="ISR">ISR</option>
+									</select>
+								</div>
+								<div class="col-md-3">
+									<label [for]="'tax_rate_' + i + '_' + j">Tasa</label>
+									<input [id]="'tax_rate_' + i + '_' + j" [name]="'tax_rate_' + i + '_' + j"
+										type="number" class="form-control" [(ngModel)]="impuesto.rate"
+										min="0" max="1" step="0.000001" required>
+								</div>
+								<div class="col-md-3">
+									<label [for]="'retention_' + i + '_' + j">
+										<input [id]="'retention_' + i + '_' + j" [name]="'retention_' + i + '_' + j"
+											type="checkbox" [(ngModel)]="impuesto.is_retention">
+										Es retención
+									</label>
+								</div>
+								<div class="col-md-3">
+									<button type="button" class="btn btn-link text-danger"
+										(click)="quitarImpuesto(concepto, j)">Quitar impuesto</button>
+								</div>
+							</div>
+						</div>
+						<p class="text-end">
+							Total estimado: <strong>{{ totalEstimado | currency:factura.currency:'symbol':'1.2-2' }}</strong>
+							<small>El total definitivo se calcula y valida en el backend.</small>
+						</p>
+
+						<div class="d-flex gap-2">
+							<button type="submit" class="btn btn-primary"
+								[disabled]="!facturaForm.form.valid || !configuracion?.configured || cargando">
+								{{ cargando ? 'Enviando a timbrar...' : 'Validar y timbrar CFDI' }}
+							</button>
+							<a class="btn btn-link" routerLink="/sos_inside/ingresos/solicitudes_facturacion">Cancelar</a>
+						</div>
+					</form>
 				</div>
 			</div>
-		</div>
+		</main>
 	</div>
 </div>

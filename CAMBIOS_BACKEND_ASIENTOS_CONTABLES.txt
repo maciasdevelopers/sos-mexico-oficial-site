@@ -1,0 +1,225 @@
+CAMBIOS DEL BACKEND LARAVEL: ASIENTOS CONTABLES
+================================================
+
+Este documento describe los cambios realizados en el backend Laravel y contiene
+el SQL MySQL/MariaDB equivalente para crear manualmente las tablas desde el
+administrador de base de datos del hosting (por ejemplo, phpMyAdmin).
+
+Backend modificado:
+C:\sistemas\sos_entorno\backend_laravel\backend_pruebas_actualizado
+
+IMPORTANTE
+----------
+1. Antes de ejecutar el SQL, confirma que seleccionaste la base de datos del
+   backend correcto y genera un respaldo.
+2. Ejecuta el bloque completo una sola vez. Crea tres tablas nuevas; no borra
+   ni altera tablas existentes.
+3. Este SQL corresponde a MySQL/MariaDB e InnoDB. No lo ejecutes en la base de
+   datos Angular u otra base que no utilice este backend.
+4. No ejecutes también la migración Laravel para estas tablas: si las creas
+   manualmente, una ejecución posterior de la migración intentará crearlas de
+   nuevo. Si en el futuro se ejecutan migraciones desde el hosting o un proceso
+   de despliegue, registra esta migración como aplicada en la tabla `migrations`
+   de Laravel después de comprobar que las tres tablas existen, o coordina con
+   quien administre el despliegue.
+5. El SQL crea la estructura, pero no configura reglas contables ni crea
+   cuentas. Estas se administran desde el módulo/configuración y deben ser
+   validadas por Contabilidad.
+
+
+CAMBIOS REALIZADOS
+------------------
+
+1. app/Services/AsientosContablesService.php
+   - Registro transaccional de asientos manuales en estado BORRADOR.
+   - Validación de balance Debe/Haber, cuentas y periodo contable abierto.
+   - Edición y eliminación limitadas a asientos manuales en borrador.
+   - Autorización de asientos y reversas mediante un asiento inverso.
+   - Registro automático con protección contra duplicados por evento/token
+     de origen.
+
+2. app/Http/Controllers/CONT_AsientosContablesController.php
+   - Endpoints para listar, consultar, registrar, actualizar, eliminar,
+     autorizar y revertir asientos.
+   - Endpoints para tipos de póliza, cuentas afectables y configuración de
+     reglas de contabilización.
+   - Los datos se aíslan por empresa y se obtiene empresa/usuario del contexto
+     autenticado existente.
+
+3. routes/api.php
+   - Se añadieron rutas POST autenticadas para las operaciones anteriores.
+     Los nombres registrados incluyen:
+       contabilidad_asientos_contables_lista
+       contabilidad_asientos_contables_detalle
+       contabilidad_asientos_contables_registra
+       contabilidad_asientos_contables_actualiza
+       contabilidad_asientos_contables_elimina
+       contabilidad_asientos_contables_autoriza
+       contabilidad_asientos_contables_revierte
+       contabilidad_catalogos_tipos_poliza
+       contabilidad_catalogos_cuentas_movimientos
+       contabilidad_asientos_configuracion_lista
+       contabilidad_asientos_configuracion_guarda
+
+4. app/Http/Controllers/CONT_ActivosFijosDeprecController.php
+   - La depreciación calculada se conecta al servicio de asientos dentro de la
+     transacción de origen. Si la contabilización falla, la operación fuente
+     se revierte, según la decisión del usuario.
+
+5. app/Http/Controllers/EGRE_ComprasRegistroController.php
+   - El registro de compra CFDI genera un asiento `compra_devengada` dentro de
+     la transacción existente.
+   - Los importes se leen de la compra, sus partidas, impuestos CFDI y moneda
+     persistidos; se clasifican por destino (`gasto`, `inventario`,
+     `activo_fijo`, `activo_diferido`). Se valida que el total calculado
+     coincida con el total del CFDI antes de registrar la póliza.
+   - Se contabilizan por separado IVA acreditable, IEPS acreditable, otros
+     traslados, retenciones, proveedor y anticipo aplicado. Una regla ausente,
+     periodo cerrado o descuadre revierte la compra completa.
+
+6. app/Http/Controllers/FNZS_PagosGestionController.php
+   - `generaPagoSimple` y `generaMultipago` generan `pago_proveedor` dentro de
+     la transacción existente cuando el pago pertenece a un proveedor.
+   - La rutina reconcilia movimientos de caja/banco/monedero, aplicaciones a
+     órdenes, anticipos y saldos a favor; cualquier diferencia revierte el
+     pago.
+   - Antes de contabilizar, verifica que las órdenes vinculadas correspondan
+     al mismo proveedor y empresa, y que los anticipos y saldos aplicados
+     puedan resolverse dentro de esa misma empresa/proveedor. Un vínculo
+     incompleto o ajeno produce un error y revierte la transacción.
+   - Los movimientos de caja/banco/monedero se consideran dentro de la empresa
+     del pago; los importes vinculados se convierten y concilian antes de
+     generar el asiento.
+
+7. app/Http/Controllers/CONT_AsientosContablesController.php
+   - `compra_devengada` acepta reglas para activos fijos/diferidos, IEPS,
+     otros traslados y anticipos.
+   - `pago_proveedor` acepta reglas para anticipos y saldos a favor aplicados
+     o generados. No se requieren cambios al SQL de las tablas contables.
+
+8. database/migrations/2026_11_29_000000_create_cont_asientos_contables_tables.php
+   - Migración que define las tres tablas incluidas en el SQL de este archivo.
+
+ESTADO DE LA AUTOMATIZACIÓN
+--------------------------
+Los hooks conectados son depreciación de activos fijos, compra CFDI y pago a
+proveedor (pago simple y multipago). Se ejecutan dentro de la transacción de
+origen: si falta configurar alguna clave usada, la póliza no cuadra o el
+periodo está cerrado, también se revierte la operación financiera.
+
+Antes de habilitar los eventos en producción, Contabilidad debe configurar
+cuentas afectables y lados:
+  compra_devengada:
+    DEBE: gasto, inventario, activo_fijo, activo_diferido,
+          iva_acreditable, ieps_acreditable, otros_traslados
+    HABER: proveedor, retenciones, anticipo_proveedor
+  pago_proveedor:
+    DEBE: proveedor, anticipo_proveedor, saldo_favor_generado
+    HABER: banco_caja, saldo_favor_aplicado
+Los importes que no sean cero requieren una regla activa. `anticipo_proveedor`
+tiene lado HABER en la compra y DEBE en el pago; la configuración es por evento.
+
+Ventas, cobros independientes, recepción de inventario y autorización/pago de
+nómina aún no llaman al servicio. Sus controladores no ofrecen en todos los
+casos una transacción atómica o el método revisado no representa todavía la
+confirmación contable definitiva. No se deben tratar como automatizados.
+
+VALIDACIÓN LOCAL
+----------------
+- `php -l` pasó en los tres controladores Laravel modificados.
+- No fue posible ejecutar `php artisan route:list` ni las pruebas: el PHP CLI
+  disponible es 8.0.30 y el proyecto requiere PHP `^8.2`; Artisan falla al
+  cargar dependencias del vendor con esta versión.
+
+
+SQL DE CREACIÓN (MySQL/MariaDB)
+-------------------------------
+
+CREATE TABLE `cont_asientos_contables` (
+  `id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `token_asiento` CHAR(36) NOT NULL,
+  `empresa` BIGINT UNSIGNED NOT NULL,
+  `folio` VARCHAR(40) NOT NULL,
+  `fecha` DATE NOT NULL,
+  `ejercicio` SMALLINT UNSIGNED NOT NULL,
+  `mes` TINYINT UNSIGNED NOT NULL,
+  `tipo_poliza` VARCHAR(20) NOT NULL,
+  `concepto` text NOT NULL,
+  `observaciones` TEXT NULL,
+  `estado` VARCHAR(20) NOT NULL DEFAULT 'BORRADOR',
+  `origen_modulo` VARCHAR(40) NULL,
+  `origen_tipo_evento` VARCHAR(60) NULL,
+  `origen_token` VARCHAR(100) NULL,
+  `asiento_reversa_de` BIGINT(20) UNSIGNED NULL,
+  `motivo_reversa` TEXT NULL,
+  `total_debe` DECIMAL(19,4) NOT NULL DEFAULT 0.0000,
+  `total_haber` DECIMAL(19,4) NOT NULL DEFAULT 0.0000,
+  `creado_por` int(10) UNSIGNED NOT NULL,
+  `autorizado_por` int(10) UNSIGNED NULL,
+  `autorizado_en` DATETIME NULL,
+  `created_at` TIMESTAMP NULL DEFAULT NULL,
+  `updated_at` TIMESTAMP NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `cont_asientos_contables_token_asiento_unique` (`token_asiento`),
+  UNIQUE KEY `cont_asiento_empresa_folio_unico` (`empresa`, `folio`),
+  UNIQUE KEY `cont_asiento_origen_unico`
+    (`empresa`, `origen_modulo`, `origen_tipo_evento`, `origen_token`),
+  UNIQUE KEY `cont_asiento_reversa_unica` (`empresa`, `asiento_reversa_de`),
+  KEY `cont_asientos_contables_empresa_fecha_index` (`empresa`, `fecha`),
+  KEY `cont_asientos_contables_empresa_estado_fecha_index`
+    (`empresa`, `estado`, `fecha`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `cont_asientos_contables_movimientos` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `asiento_contable` BIGINT UNSIGNED NOT NULL,
+  `numero_linea` SMALLINT UNSIGNED NOT NULL,
+  `cuenta_token` CHAR(36) NOT NULL,
+  `cuenta_id` BIGINT UNSIGNED NOT NULL,
+  `cuenta_origen` VARCHAR(20) NOT NULL,
+  `concepto` VARCHAR(255) NULL,
+  `debe` DECIMAL(19,4) NOT NULL DEFAULT 0.0000,
+  `haber` DECIMAL(19,4) NOT NULL DEFAULT 0.0000,
+  `referencia_origen` VARCHAR(100) NULL,
+  `created_at` TIMESTAMP NULL DEFAULT NULL,
+  `updated_at` TIMESTAMP NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  CONSTRAINT `cont_asiento_mov_asiento_fk`
+    FOREIGN KEY (`asiento_contable`)
+    REFERENCES `cont_asientos_contables` (`id`)
+    ON DELETE CASCADE,
+  UNIQUE KEY `cont_asiento_mov_linea_unica` (`asiento_contable`, `numero_linea`),
+  KEY `cont_asiento_mov_cuenta_idx` (`cuenta_token`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `cont_asientos_configuracion` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `empresa` BIGINT UNSIGNED NOT NULL,
+  `evento` VARCHAR(60) NOT NULL,
+  `clave_regla` VARCHAR(80) NOT NULL,
+  `cuenta_token` CHAR(36) NOT NULL,
+  `lado` VARCHAR(5) NOT NULL,
+  `activo` TINYINT(1) NOT NULL DEFAULT 1,
+  `created_at` TIMESTAMP NULL DEFAULT NULL,
+  `updated_at` TIMESTAMP NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `cont_asiento_config_empresa_evento_clave_unica`
+    (`empresa`, `evento`, `clave_regla`),
+  KEY `cont_asientos_configuracion_empresa_evento_activo_index`
+    (`empresa`, `evento`, `activo`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+RELACIONES Y CONSIDERACIONES
+----------------------------
+- Los movimientos tienen una llave foránea a su encabezado y se eliminan en
+  cascada si se elimina el encabezado.
+- La aplicación valida empresa, usuario, periodo y cuentas. No se agregaron
+  llaves foráneas a tablas externas de empresa, usuarios o catálogo contable,
+  para no asumir nombres/tipos de esas tablas en el esquema existente.
+- `asiento_reversa_de` almacena el ID del asiento original. La unicidad por
+  empresa evita registrar más de una reversa del mismo asiento.
+- La unicidad de origen evita duplicar un evento automático cuando se repite
+  la solicitud con la misma empresa, módulo, tipo de evento y token de origen.
+
+FIN DEL DOCUMENTO

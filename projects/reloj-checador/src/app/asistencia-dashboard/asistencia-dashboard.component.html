@@ -1,0 +1,319 @@
+<main class="page">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">VALOR HUMANO</p>
+      <h1>Reloj checador</h1>
+      <p class="muted">Asistencia de {{ auth.userName }}</p>
+    </div>
+    <div class="top-actions">
+      <button class="button button-light" type="button" (click)="cargarEstado()">Actualizar</button>
+      <a *ngIf="!esNativo && apkDisponible" class="button button-secondary" href="/downloads/reloj-checador.apk" download>
+        Descargar APK
+      </a>
+      <button *ngIf="!esNativo && !apkDisponible" class="button button-light" type="button" disabled
+        title="El APK se habilitará cuando se publique el instalador firmado.">
+        APK no publicado
+      </button>
+      <button class="button button-light" type="button" (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <p *ngIf="error" class="notice notice-error" role="alert">{{ error }}</p>
+  <p *ngIf="aviso" class="notice notice-success" role="status">{{ aviso }}</p>
+
+  <section class="grid">
+    <article class="card clock-card">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">MI ASISTENCIA</p>
+          <h2>{{ estado?.empleado?.nombre || 'Cargando usuario...' }}</h2>
+        </div>
+        <span class="pill" *ngIf="estado?.zona_horaria">{{ estado?.zona_horaria }}</span>
+      </div>
+
+      <div class="shift" *ngIf="estado?.jornada as jornada; else noShift">
+        <span>Jornada asignada</span>
+        <strong>{{ jornada.nombre }}</strong>
+        <span *ngIf="jornada.hora_entrada && jornada.hora_salida">
+          {{ jornada.hora_entrada.slice(0, 5) }} – {{ jornada.hora_salida.slice(0, 5) }}
+        </span>
+      </div>
+      <ng-template #noShift>
+        <p class="muted">No hay una jornada programada para hoy. Si esperabas trabajar, consulta con Valor Humano.</p>
+      </ng-template>
+
+      <div class="punch-action">
+        <div>
+          <span class="muted">Siguiente registro</span>
+          <strong>{{ nombreSiguienteMarcacion }}</strong>
+        </div>
+        <button class="button button-primary" type="button"
+          [disabled]="!estado?.siguiente_marcacion || cargando"
+          (click)="registrarMarcacion()">
+          {{ cargando ? 'Registrando…' : 'Registrar ahora' }}
+        </button>
+      </div>
+
+      <div class="timeline" *ngIf="estado?.marcaciones?.length">
+        <div class="timeline-row" *ngFor="let marca of estado?.marcaciones">
+          <span class="dot"></span>
+          <span>{{ etiquetaMarcacion(marca.tipo) }}</span>
+          <time>{{ marca.hora_local }}</time>
+        </div>
+      </div>
+      <p class="muted" *ngIf="estado && estado.marcaciones.length === 0">Aún no hay marcaciones registradas hoy.</p>
+    </article>
+
+    <article class="card history-card">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">CONSULTA PERSONAL</p>
+          <h2>Mis marcaciones</h2>
+        </div>
+      </div>
+      <div class="filters">
+        <label>Desde <input type="date" name="fechaDesde" [(ngModel)]="fechaDesde"></label>
+        <label>Hasta <input type="date" name="fechaHasta" [(ngModel)]="fechaHasta"></label>
+        <button class="button button-secondary" type="button" (click)="cargarHistorial()">Consultar</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fecha</th><th>Registro</th><th>Hora</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let marca of historial">
+              <td>{{ marca.fecha }}</td>
+              <td>{{ etiquetaMarcacion(marca.tipo) }}</td>
+              <td>{{ marca.hora_local }}</td>
+            </tr>
+            <tr *ngIf="historial.length === 0"><td colspan="3" class="empty">No hay registros en el periodo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <section class="grid request-grid">
+    <article class="card">
+      <p class="eyebrow">SOLICITUDES</p>
+      <h2>Solicitar ausencia o permiso</h2>
+      <form class="form-grid" #solicitudForm="ngForm" (ngSubmit)="crearSolicitud()">
+        <label class="full">Tipo
+          <select name="tipoSolicitud" [(ngModel)]="tipoSolicitud" (ngModelChange)="cambiarTipoSolicitud()" required>
+            <option value="VACACIONES">Vacaciones</option>
+            <option value="PERMISO">Permiso</option>
+            <option value="CITA_MEDICA">Salida por cita médica</option>
+          </select>
+        </label>
+        <label>Desde
+          <input type="date" name="fechaDesdeSolicitud" [(ngModel)]="fechaDesdeSolicitud"
+            [min]="fechaMinimaSolicitud" (ngModelChange)="cambiarFechaInicioSolicitud()" required>
+        </label>
+        <label>Hasta
+          <input type="date" name="fechaHastaSolicitud" [(ngModel)]="fechaHastaSolicitud"
+            [min]="fechaDesdeSolicitud" [readonly]="tipoSolicitud === 'CITA_MEDICA'" required>
+        </label>
+        <ng-container *ngIf="tipoSolicitud !== 'VACACIONES'">
+          <label>Hora de salida (opcional para permiso)
+            <input type="time" name="horaInicioSolicitud" [(ngModel)]="horaInicioSolicitud"
+              [required]="tipoSolicitud === 'CITA_MEDICA'">
+          </label>
+          <label>Hora de regreso
+            <input type="time" name="horaFinSolicitud" [(ngModel)]="horaFinSolicitud"
+              [required]="tipoSolicitud === 'CITA_MEDICA'">
+          </label>
+        </ng-container>
+        <label class="full" *ngIf="tipoSolicitud === 'PERMISO'">Motivo
+          <textarea name="detalleSolicitud" [(ngModel)]="detalleSolicitud" required minlength="3" maxlength="1000"
+            rows="3" placeholder="Describe brevemente el motivo del permiso"></textarea>
+        </label>
+        <p class="full privacy-hint" *ngIf="tipoSolicitud === 'CITA_MEDICA'">
+          No incluyas diagnósticos ni información clínica; solo se requiere el horario de salida y regreso.
+        </p>
+        <button class="button button-primary full" type="submit"
+          [disabled]="!solicitudForm.valid || !solicitudValida || cargandoSolicitud">
+          {{ cargandoSolicitud ? 'Enviando…' : 'Enviar solicitud' }}
+        </button>
+      </form>
+    </article>
+
+    <article class="card">
+      <p class="eyebrow">HISTORIAL</p>
+      <h2>Mis solicitudes</h2>
+      <div class="request-list" *ngIf="solicitudesPropias.length; else sinSolicitudes">
+        <div class="request-row" *ngFor="let solicitud of solicitudesPropias">
+          <div>
+            <strong>{{ etiquetaSolicitud(solicitud.tipo) }}</strong>
+            <span>{{ solicitud.fecha_desde }}<ng-container *ngIf="solicitud.fecha_hasta !== solicitud.fecha_desde"> – {{ solicitud.fecha_hasta }}</ng-container></span>
+            <span *ngIf="solicitud.hora_inicio && solicitud.hora_fin">{{ solicitud.hora_inicio.slice(0, 5) }} – {{ solicitud.hora_fin.slice(0, 5) }}</span>
+            <small *ngIf="solicitud.resolucion">{{ solicitud.resolucion }}</small>
+          </div>
+          <div class="request-status">
+            <span class="status" [class.status-approved]="solicitud.estado === 'APROBADA'"
+              [class.status-rejected]="solicitud.estado === 'RECHAZADA'">
+              {{ etiquetaEstadoSolicitud(solicitud.estado) }}
+            </span>
+            <button *ngIf="solicitud.estado === 'PENDIENTE'" class="text-button danger-text"
+              type="button" (click)="cancelarSolicitud(solicitud)">Cancelar</button>
+          </div>
+        </div>
+      </div>
+      <ng-template #sinSolicitudes><p class="muted">Aún no tienes solicitudes.</p></ng-template>
+    </article>
+  </section>
+
+  <section class="card" *ngIf="incidenciasPropias.length">
+    <p class="eyebrow">MIS INCIDENCIAS · {{ fechaDesde }} A {{ fechaHasta }}</p>
+    <h2>Revisión de asistencia</h2>
+    <div class="incidence" *ngFor="let incidencia of incidenciasPropias">
+      <div>
+        <strong>{{ incidencia.fecha_local }} · {{ incidencia.tipo.replace('_', ' ') }}</strong>
+        <span>{{ incidencia.minutos }} min · {{ incidencia.estado }}</span>
+        <p *ngIf="incidencia.justificacion" class="muted">{{ incidencia.justificacion }}</p>
+      </div>
+      <form class="inline-form" *ngIf="incidencia.estado === 'PENDIENTE' && !incidencia.justificacion"
+        #justificacionForm="ngForm" (ngSubmit)="justificarIncidencia(incidencia, justificacion.value)">
+        <input #justificacion name="justificacion" ngModel required minlength="5"
+          placeholder="Describe el motivo" aria-label="Justificación de incidencia">
+        <button class="button button-secondary" type="submit" [disabled]="!justificacionForm.valid">Enviar justificación</button>
+      </form>
+    </div>
+  </section>
+
+  <ng-container *ngIf="estado?.puede_gestionar">
+    <div class="admin-heading">
+      <p class="eyebrow">ADMINISTRACIÓN</p>
+      <h2>Control de asistencia</h2>
+    </div>
+    <section class="grid admin-grid">
+      <article class="card">
+        <p class="eyebrow">CATÁLOGO</p>
+        <h3>Crear jornada</h3>
+        <form class="form-grid" #jornadaForm="ngForm" (ngSubmit)="crearJornada()">
+          <label class="full">Nombre
+            <input name="nombreJornada" [(ngModel)]="nombreJornada" required maxlength="100">
+          </label>
+          <label>Tolerancia (min)
+            <input name="tolerancia" type="number" [(ngModel)]="toleranciaMinutos" min="0" max="180" required>
+          </label>
+          <fieldset class="full weekdays">
+            <legend>Días laborables</legend>
+            <label *ngFor="let dia of diasSemana">
+              <input type="checkbox" [checked]="diasSeleccionados.includes(dia.id)"
+                (change)="alternarDia(dia.id, $any($event.target).checked)">
+              {{ dia.nombre }}
+            </label>
+          </fieldset>
+          <label>Entrada <input type="time" name="entrada" [(ngModel)]="horaEntrada" required></label>
+          <label>Salida <input type="time" name="salida" [(ngModel)]="horaSalida" required></label>
+          <label class="full check">
+            <input type="checkbox" name="incluirComida" [(ngModel)]="incluirComida"> Configurar salida y regreso de comida
+          </label>
+          <ng-container *ngIf="incluirComida">
+            <label>Inicio comida <input type="time" name="inicioComida" [(ngModel)]="inicioComida" required></label>
+            <label>Fin comida <input type="time" name="finComida" [(ngModel)]="finComida" required></label>
+          </ng-container>
+          <button class="button button-primary full" type="submit" [disabled]="!jornadaForm.valid">Crear jornada</button>
+        </form>
+        <div class="schedule-list" *ngIf="jornadas.length">
+          <h4>Jornadas existentes</h4>
+          <p *ngFor="let jornada of jornadas">{{ jornada.nombre }} <span>{{ jornada.tolerancia_minutos }} min de tolerancia</span></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">ASIGNACIÓN</p>
+        <h3>Asignar jornada</h3>
+        <form class="form-grid" #asignacionForm="ngForm" (ngSubmit)="asignarJornada()">
+          <label class="full">Trabajador
+            <select name="empleado" [(ngModel)]="empleadoAsignacion" required>
+              <option [ngValue]="null">Selecciona trabajador</option>
+              <option *ngFor="let empleado of empleados" [ngValue]="empleado.id">
+                {{ empleado.nombre_completo || 'Empleado #' + empleado.id }}
+              </option>
+            </select>
+          </label>
+          <label class="full">Jornada
+            <select name="jornada" [(ngModel)]="jornadaAsignacion" required>
+              <option [ngValue]="null">Selecciona jornada</option>
+              <option *ngFor="let jornada of jornadas" [ngValue]="jornada.id">{{ jornada.nombre }}</option>
+            </select>
+          </label>
+          <label class="full">Vigente desde <input type="date" name="vigenteDesde" [(ngModel)]="fechaAsignacion" required></label>
+          <label class="full">Vigente hasta (opcional)
+            <input type="date" name="vigenteHasta" [(ngModel)]="fechaFinAsignacion">
+          </label>
+          <button class="button button-primary full" type="submit" [disabled]="!asignacionForm.valid">Asignar horario</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="card request-review">
+      <p class="eyebrow">AUTORIZACIONES</p>
+      <h3>Solicitudes pendientes</h3>
+      <div class="request-list" *ngIf="solicitudesGestion.length; else sinPendientes">
+        <div class="request-row" *ngFor="let solicitud of solicitudesGestion">
+          <div>
+            <strong>{{ solicitud.nombre_completo || 'Empleado' }} · {{ etiquetaSolicitud(solicitud.tipo) }}</strong>
+            <span>{{ solicitud.fecha_desde }}<ng-container *ngIf="solicitud.fecha_hasta !== solicitud.fecha_desde"> – {{ solicitud.fecha_hasta }}</ng-container></span>
+            <span *ngIf="solicitud.hora_inicio && solicitud.hora_fin">{{ solicitud.hora_inicio.slice(0, 5) }} – {{ solicitud.hora_fin.slice(0, 5) }}</span>
+            <span *ngIf="solicitud.detalle">{{ solicitud.detalle }}</span>
+          </div>
+          <div class="request-actions">
+            <button class="button button-primary" type="button"
+              (click)="revisarSolicitud(solicitud, 'APROBADA')">Aprobar</button>
+            <button class="button button-light" type="button"
+              (click)="revisarSolicitud(solicitud, 'RECHAZADA')">Rechazar</button>
+            <form *ngIf="solicitudEnRevision === solicitud.id" class="reject-form"
+              (ngSubmit)="confirmarRechazoSolicitud()" #rechazoForm="ngForm">
+              <input name="resolucionSolicitud" [(ngModel)]="resolucionSolicitud" required minlength="3"
+                maxlength="1000" placeholder="Motivo de rechazo">
+              <button class="text-button danger-text" type="submit" [disabled]="!rechazoForm.valid">Confirmar rechazo</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <ng-template #sinPendientes><p class="muted">No hay solicitudes pendientes de revisión.</p></ng-template>
+    </section>
+
+    <section class="card report-card">
+      <div class="section-title">
+        <div><p class="eyebrow">REPORTE DIARIO</p><h3>Asistencias e incidencias</h3></div>
+        <div class="filters">
+          <label>Fecha <input type="date" name="fechaReporte" [(ngModel)]="fechaReporte"></label>
+          <button class="button button-secondary" type="button" (click)="cargarReporte()">Consultar</button>
+        </div>
+      </div>
+      <p *ngIf="cargandoReporte" class="muted">Cargando reporte…</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Trabajador</th><th>Estado</th><th>Marcaciones</th><th>Incidencias / resolución</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let fila of reporte">
+              <td>{{ fila.nombre }}</td>
+              <td><span class="status" [class.status-missing]="fila.estado === 'FALTA'">{{ nombreEstado(fila.estado) }}</span></td>
+              <td><span class="mark-chip" *ngFor="let marca of fila.marcaciones">
+                {{ etiquetaMarcacion(marca.tipo) }} {{ marca.hora_local }}
+              </span></td>
+              <td>
+                <div class="report-incidence" *ngFor="let incidencia of fila.incidencias">
+                  <span>{{ incidencia.tipo.replace('_', ' ') }} · {{ incidencia.minutos }} min · {{ incidencia.estado }}</span>
+                  <small *ngIf="incidencia.justificacion">{{ incidencia.justificacion }}</small>
+                  <div *ngIf="incidencia.estado === 'PENDIENTE'">
+                    <button class="text-button" type="button" (click)="iniciarRevision(incidencia)">Resolver</button>
+                    <div class="resolution" *ngIf="incidenciaEnRevision === incidencia.id">
+                      <input name="resolucion-{{ incidencia.id }}" [(ngModel)]="resolucion" placeholder="Nota de resolución">
+                      <button class="text-button" type="button" (click)="resolverIncidencia('JUSTIFICADA')">Justificada</button>
+                      <button class="text-button danger-text" type="button" (click)="resolverIncidencia('NO_JUSTIFICADA')">No justificada</button>
+                    </div>
+                  </div>
+                </div>
+                <span *ngIf="fila.incidencias.length === 0" class="muted">—</span>
+              </td>
+            </tr>
+            <tr *ngIf="!cargandoReporte && reporte.length === 0"><td colspan="4" class="empty">No hay trabajadores con jornada asignada en esta fecha.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </ng-container>
+</main>

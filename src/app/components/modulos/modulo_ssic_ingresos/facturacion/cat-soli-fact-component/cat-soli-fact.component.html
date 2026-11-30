@@ -6,7 +6,60 @@
     <main class="contenidoPagina">
       <div class="listas_ps revanecer">
         <div id="listaClientes" class="lista-div lista-divNoFlex row">
+          <section class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+              <h4>FACTURAS TIMBRADAS</h4>
+              <a class="btn btn-primary" routerLink="/sos_inside/ingresos/nueva_factura">Emitir CFDI</a>
+            </div>
+            <p *ngIf="configuracionSat" class="alert"
+              [class.alert-success]="configuracionSat.configured"
+              [class.alert-warning]="!configuracionSat.configured">
+              Proveedor: Facturama ({{ configuracionSat.environment }}).
+              <span *ngIf="configuracionSat.configured">Emisor {{ configuracionSat.issuer?.Rfc }} configurado.</span>
+              <span *ngIf="!configuracionSat.configured">
+                La emisión está deshabilitada hasta completar la configuración del backend.
+              </span>
+            </p>
+            <ul *ngIf="configuracionSat && !configuracionSat.configured">
+              <li *ngFor="let requisito of configuracionSat.missing_configuration">{{ requisito }}</li>
+            </ul>
+            <p *ngIf="errorFacturasSat" class="alert alert-danger" role="alert">{{ errorFacturasSat }}</p>
+            <table class="responsive-table centered">
+              <thead>
+                <tr>
+                  <th>Folio</th>
+                  <th>Fecha</th>
+                  <th>RFC receptor</th>
+                  <th>UUID SAT</th>
+                  <th>Total</th>
+                  <th>Estado</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let factura of facturasSat">
+                  <td>{{ factura.serie }} {{ factura.folio }}</td>
+                  <td>{{ factura.fecha_emision | date:'short' }}</td>
+                  <td>{{ factura.receptor_rfc }}</td>
+                  <td>{{ factura.uuid_sat || 'Pendiente' }}</td>
+                  <td>{{ factura.total | currency:factura.currency:'symbol':'1.2-2' }}</td>
+                  <td>{{ factura.estado }} / XML: {{ factura.validacion_xml }}</td>
+                  <td>
+                    <button *ngIf="factura.uuid_sat" type="button" class="btn btn-secondary"
+                      (click)="descargarXml(factura)">Descargar XML</button>
+                    <span *ngIf="factura.mensaje_error" class="text-danger">{{ factura.mensaje_error }}</span>
+                  </td>
+                </tr>
+                <tr *ngIf="facturasSat.length === 0">
+                  <td colspan="7">No hay facturas timbradas registradas.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="col-12">
           <h4>SOLICITUDES DE CFDI</h4>
+          <p *ngIf="errorSolicitudes" class="alert alert-danger" role="alert">{{ errorSolicitudes }}</p>
 
           <table class="responsive-table centered">
             <thead>

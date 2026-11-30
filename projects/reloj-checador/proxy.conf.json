@@ -1,0 +1,7 @@
+{
+  "/api": {
+    "target": "https://testsistemas.sos-mexico.com.mx",
+    "secure": true,
+    "changeOrigin": true
+  }
+}

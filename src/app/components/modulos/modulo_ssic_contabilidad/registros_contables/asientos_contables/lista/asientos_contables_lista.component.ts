@@ -1,14 +1,14 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { AsientosContablesService } from '../../../../../../servicios/ssic/asientos-contables.service';
-import { TableModule } from 'primeng/table';
-//import { CalendarModule } from 'primeng/calendar';
-//import { DropdownModule } from 'primeng/dropdown';
-import { ButtonModule } from 'primeng/button';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
+import { TableLazyLoadEvent } from 'primeng/table';
 import Swal from 'sweetalert2';
+import {
+  AsientoListItem,
+  AsientosContablesService,
+  EstadoAsiento,
+  TipoPolizaOption
+} from '../../../../../../servicios/ssic/asientos-contables.service';
 
 @Component({
   selector: 'app-asientos-contables-lista',
@@ -40,180 +40,230 @@ import Swal from 'sweetalert2';
     '../../../../../../styles/field_header.css',
     '../../../contabilidad.css',
     './asientos_contables_lista.component.css'
-  ],
-  providers: [
-    TableModule,
-    //CalendarModule,
-    //DropdownModule,
-    ButtonModule
-  ],
+  ]
 })
 export class AsientosContablesListaComponent implements OnInit {
-  listaAsientos: any[] = [];
-  viewLista: boolean = false;
-  loading: boolean = false;
-
-  // Filtros
-  fecha_inicio: any = null;
-  fecha_fin: any = null;
-  tipo_poliza: any = null;
-  tiposPoliza: any[] = [];
-
-  ver_form_registro_asiento_contable: boolean = false;
-  ver_form_consulta_asiento_contable: boolean = false;
+  listaAsientos: AsientoListItem[] = [];
+  tiposPoliza: TipoPolizaOption[] = [];
+  fecha_inicio = '';
+  fecha_fin = '';
+  tipo_poliza = '';
+  loading = false;
+  errorMensaje = '';
+  totalRecords = 0;
+  rows = 10;
+  first = 0;
 
   constructor(
-    private asientosService: AsientosContablesService,
-    private translate: TranslateService,
-    private router: Router
-  ) {
-  }
+    private readonly asientosService: AsientosContablesService,
+    private readonly router: Router
+  ) {}
 
   ngOnInit(): void {
     this.cargarTiposPoliza();
-    this.buscarAsientos();
   }
 
-  cargarTiposPoliza() {
-    this.asientosService.catalogoTiposPoliza().subscribe(
-      response => {
-        if (response.status === 'success') {
+  cargarTiposPoliza(): void {
+    this.asientosService.catalogoTiposPoliza().subscribe({
+      next: response => {
+        if (response.status === 'success' && response.tipos_poliza) {
           this.tiposPoliza = response.tipos_poliza;
+        } else {
+          this.mostrarError(response.message || 'No se pudieron cargar los tipos de póliza.');
         }
       },
-      error => {
-        console.log('Error al cargar tipos de póliza:', error);
-      }
-    );
+      error: error => this.mostrarError(this.obtenerMensajeError(error))
+    });
   }
 
-  buscarAsientos() {
+  onLazyLoad(event: TableLazyLoadEvent): void {
+    const rows = event.rows || this.rows;
+    const first = event.first || 0;
+    this.buscarAsientos(Math.floor(first / rows) + 1, rows);
+  }
+
+  buscarAsientos(page = 1, perPage = this.rows): void {
     this.loading = true;
-    this.viewLista = false;
-    
-    const fechaInicio = this.fecha_inicio ? this.formatDate(this.fecha_inicio) : '';
-    const fechaFin = this.fecha_fin ? this.formatDate(this.fecha_fin) : '';
-    const tipoPoliza = this.tipo_poliza ? this.tipo_poliza.value : '';
+    this.errorMensaje = '';
+    this.rows = perPage;
+    this.first = (page - 1) * perPage;
 
-    this.asientosService.listaAsientosContables(fechaInicio, fechaFin, tipoPoliza).subscribe(
-      response => {
+    this.asientosService.listaAsientosContables(
+      this.fecha_inicio,
+      this.fecha_fin,
+      this.tipo_poliza,
+      page,
+      perPage
+    ).subscribe({
+      next: response => {
         this.loading = false;
-        this.viewLista = true;
-        if (response.status === 'success') {
-          this.listaAsientos = response.asientos_contables;
+        if (response.status !== 'success') {
+          this.listaAsientos = [];
+          this.totalRecords = 0;
+          this.mostrarError(response.message || 'No se pudieron cargar los asientos contables.');
+          return;
         }
+        this.listaAsientos = response.asientos_contables || [];
+        this.totalRecords = response.pagination?.total || 0;
       },
-      error => {
+      error: error => {
         this.loading = false;
-        console.log('Error al cargar asientos contables:', error);
+        this.listaAsientos = [];
+        this.totalRecords = 0;
+        this.mostrarError(this.obtenerMensajeError(error));
       }
-    );
+    });
   }
 
-  limpiarFiltros() {
-    this.fecha_inicio = null;
-    this.fecha_fin = null;
-    this.tipo_poliza = null;
-    this.buscarAsientos();
+  buscarDesdeFiltros(): void {
+    this.buscarAsientos(1, this.rows);
   }
 
-  verDetalle(token_asiento: any) {
-    this.ver_form_consulta_asiento_contable = true;
-    //this.router.navigate(['./plataformas/ssic/contabilidad/asientos_contables_consulta', token_asiento]);
+  limpiarFiltros(): void {
+    this.fecha_inicio = '';
+    this.fecha_fin = '';
+    this.tipo_poliza = '';
+    this.buscarAsientos(1, this.rows);
   }
 
-  nuevoAsiento() {
-    this.ver_form_registro_asiento_contable = true;
-    //this.router.navigate(['./plataformas/ssic/contabilidad/asientos_contables_registro']);
+  verDetalle(token_asiento: string): void {
+    this.router.navigate(['/plataformas/ssic/contabilidad/asientos_contables_consulta', token_asiento]);
   }
 
-  editarAsiento(token_asiento: any) {
-    this.router.navigate(['./plataformas/ssic/contabilidad/asientos_contables_registro', token_asiento]);
+  nuevoAsiento(): void {
+    this.router.navigate(['/plataformas/ssic/contabilidad/asientos_contables_registro']);
   }
 
-  eliminarAsiento(token_asiento: any) {
+  configurarReglas(): void {
+    this.router.navigate(['/plataformas/ssic/contabilidad/asientos_contables_configuracion']);
+  }
+
+  editarAsiento(token_asiento: string): void {
+    this.router.navigate(['/plataformas/ssic/contabilidad/asientos_contables_registro', token_asiento]);
+  }
+
+  eliminarAsiento(token_asiento: string): void {
     Swal.fire({
       title: '¿Está seguro de eliminar este asiento contable?',
-      text: 'Esta acción no se puede deshacer',
+      text: 'Solo se pueden eliminar asientos en borrador.',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#388E3C',
       cancelButtonColor: '#D32F2F',
       confirmButtonText: 'Sí, eliminar',
       cancelButtonText: 'Cancelar'
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.asientosService.eliminarAsientoContable(token_asiento).subscribe(
-          response => {
-            if (response.status === 'success') {
-              Swal.fire({
-                position: 'center',
-                icon: 'success',
-                title: 'Asiento eliminado correctamente',
-                showConfirmButton: false,
-                timer: 3000
-              });
-              this.buscarAsientos();
-            } else {
-              Swal.fire({
-                position: 'top-end',
-                icon: 'error',
-                title: response.message,
-                showConfirmButton: false,
-                timer: 3000
-              });
-            }
-          },
-          error => {
-            console.log('Error al eliminar asiento:', error);
+    }).then(result => {
+      if (!result.isConfirmed) return;
+
+      this.asientosService.eliminarAsientoContable(token_asiento).subscribe({
+        next: response => {
+          if (response.status === 'success') {
+            Swal.fire({
+              position: 'center',
+              icon: 'success',
+              title: response.message || 'Asiento eliminado correctamente',
+              showConfirmButton: false,
+              timer: 2500
+            });
+            this.buscarAsientos(Math.floor(this.first / this.rows) + 1, this.rows);
+          } else {
+            this.mostrarError(response.message || 'No se pudo eliminar el asiento.');
           }
-        );
-      }
+        },
+        error: error => this.mostrarError(this.obtenerMensajeError(error))
+      });
     });
   }
 
-  autorizarAsiento(token_asiento: any) {
+  autorizarAsiento(token_asiento: string): void {
     Swal.fire({
       title: '¿Autorizar este asiento contable?',
-      text: 'Una vez autorizado no podrá modificarse',
+      text: 'Una vez autorizado no podrá modificarse.',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#388E3C',
       cancelButtonColor: '#D32F2F',
       confirmButtonText: 'Sí, autorizar',
       cancelButtonText: 'Cancelar'
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.asientosService.autorizarAsientoContable(token_asiento).subscribe(
-          response => {
-            if (response.status === 'success') {
-              Swal.fire({
-                position: 'center',
-                icon: 'success',
-                title: 'Asiento autorizado correctamente',
-                showConfirmButton: false,
-                timer: 3000
-              });
-              this.buscarAsientos();
-            } else {
-              Swal.fire({
-                position: 'top-end',
-                icon: 'error',
-                title: response.message,
-                showConfirmButton: false,
-                timer: 3000
-              });
-            }
-          },
-          error => {
-            console.log('Error al autorizar asiento:', error);
+    }).then(result => {
+      if (!result.isConfirmed) return;
+
+      this.asientosService.autorizarAsientoContable(token_asiento).subscribe({
+        next: response => {
+          if (response.status === 'success') {
+            Swal.fire({
+              position: 'center',
+              icon: 'success',
+              title: response.message || 'Asiento autorizado correctamente',
+              showConfirmButton: false,
+              timer: 2500
+            });
+            this.buscarAsientos(Math.floor(this.first / this.rows) + 1, this.rows);
+          } else {
+            this.mostrarError(response.message || 'No se pudo autorizar el asiento.');
           }
-        );
-      }
+        },
+        error: error => this.mostrarError(this.obtenerMensajeError(error))
+      });
     });
   }
 
-  getSeverityEstado(estado: string) {
+  revertirAsiento(token_asiento: string): void {
+    const hoy = new Date();
+    const fechaActual = [
+      hoy.getFullYear(),
+      String(hoy.getMonth() + 1).padStart(2, '0'),
+      String(hoy.getDate()).padStart(2, '0')
+    ].join('-');
+
+    Swal.fire({
+      title: 'Crear asiento de reversa',
+      html: `<label for="fecha-reversa">Fecha contable</label>
+        <input id="fecha-reversa" type="date" class="swal2-input" value="${fechaActual}">
+        <label for="motivo-reversa">Motivo</label>
+        <textarea id="motivo-reversa" class="swal2-textarea"
+          placeholder="Indique el motivo de la reversa"></textarea>`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Crear reversa',
+      cancelButtonText: 'Cancelar',
+      preConfirm: () => {
+        const fecha = (document.getElementById('fecha-reversa') as HTMLInputElement).value;
+        const motivo = (document.getElementById('motivo-reversa') as HTMLTextAreaElement).value.trim();
+        if (!fecha || !motivo) {
+          Swal.showValidationMessage('La fecha y el motivo son obligatorios.');
+          return;
+        }
+        return { fecha, motivo };
+      }
+    }).then(result => {
+      if (!result.isConfirmed || !result.value) return;
+
+      this.asientosService.revertirAsientoContable(
+        token_asiento,
+        result.value.fecha,
+        result.value.motivo
+      ).subscribe({
+        next: response => {
+          if (response.status !== 'success') {
+            this.mostrarError(response.message || 'No se pudo crear el asiento de reversa.');
+            return;
+          }
+          Swal.fire({
+            position: 'center',
+            icon: 'success',
+            title: response.message || 'Reversa creada correctamente',
+            showConfirmButton: false,
+            timer: 2500
+          });
+          this.buscarAsientos(Math.floor(this.first / this.rows) + 1, this.rows);
+        },
+        error: error => this.mostrarError(this.obtenerMensajeError(error))
+      });
+    });
+  }
+
+  getSeverityEstado(estado: EstadoAsiento): string {
     switch (estado) {
       case 'BORRADOR':
         return 'warn';
@@ -222,16 +272,31 @@ export class AsientosContablesListaComponent implements OnInit {
       case 'CANCELADO':
         return 'danger';
       default:
-        return '';
+        return 'info';
     }
   }
 
-  formatDate(date: any): string {
+  formatDate(date: string | null): string {
     if (!date) return '';
-    const d = new Date(date);
-    const year = d.getFullYear();
-    const month = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
+    return date.substring(0, 10);
+  }
+
+  private mostrarError(message: string): void {
+    this.errorMensaje = message;
+    Swal.fire({
+      position: 'top-end',
+      icon: 'error',
+      title: message,
+      showConfirmButton: false,
+      timer: 4000
+    });
+  }
+
+  private obtenerMensajeError(error: unknown): string {
+    if (error instanceof HttpErrorResponse) {
+      const body = error.error as { message?: string } | null;
+      return body?.message || error.message || 'Ocurrió un error al procesar la solicitud.';
+    }
+    return 'Ocurrió un error al procesar la solicitud.';
   }
 }

@@ -1,0 +1,83 @@
+<bienvenido-component></bienvenido-component>
+<div class="marco">
+  <div class="contenido">
+    <app-loader></app-loader>
+    <header class="sticky-top">
+      <nav_principal_inside_app class="nav_class col-12"></nav_principal_inside_app>
+    </header>
+    <main class="contenidoPagina">
+      <div class="listas_ps revanecer">
+        <div class="lista-div lista-divNoFlex row">
+          <div class="col-12 d-flex justify-content-between align-items-center">
+            <h4>Reglas de contabilización automática</h4>
+            <button pButton type="button" label="Regresar" icon="pi pi-arrow-left"
+              class="p-button-secondary" (click)="regresar()"></button>
+          </div>
+
+          <p *ngIf="errorMensaje" class="col-12 alert alert-danger" role="alert">
+            {{ errorMensaje }}
+          </p>
+
+          <div class="col-12 row">
+            <div class="col-12 col-md-4 input-group">
+              <label for="eventoAsiento" class="activeInput">Evento</label>
+              <p-select inputId="eventoAsiento" name="evento" [options]="eventos"
+                [(ngModel)]="evento" optionLabel="label" optionValue="value"
+                (ngModelChange)="cambiarEvento()" placeholder="Seleccione evento"></p-select>
+            </div>
+            <div class="col-12 col-md-3 input-group">
+              <label for="claveRegla" class="activeInput">Clave contable</label>
+              <p-select inputId="claveRegla" name="clave_regla" [options]="clavesDisponibles"
+                [(ngModel)]="clave_regla" optionLabel="label" optionValue="value"
+                placeholder="Seleccione clave"></p-select>
+            </div>
+            <div class="col-12 col-md-3 input-group">
+              <label for="cuentaRegla" class="activeInput">Cuenta afectable</label>
+              <p-select inputId="cuentaRegla" name="cuenta_token" [options]="cuentas"
+                [(ngModel)]="cuenta_token" optionLabel="label" optionValue="token_cuenta_contable"
+                [filter]="true" filterBy="label" placeholder="Seleccione cuenta"></p-select>
+            </div>
+            <div class="col-12 col-md-2 input-group">
+              <label for="ladoRegla" class="activeInput">Lado</label>
+              <p-select inputId="ladoRegla" name="lado"
+                [options]="[{label: 'Debe', value: 'DEBE'}, {label: 'Haber', value: 'HABER'}]"
+                [(ngModel)]="lado" optionLabel="label" optionValue="value"></p-select>
+            </div>
+            <div class="col-12 d-flex align-items-center gap-2 mb-3">
+              <input id="reglaActiva" name="activo" type="checkbox" [(ngModel)]="activo">
+              <label for="reglaActiva">Regla activa</label>
+              <button pButton type="button" label="Guardar regla" icon="pi pi-save"
+                class="p-button-success" [disabled]="saving || loading"
+                (click)="guardarRegla()"></button>
+            </div>
+          </div>
+
+          <p-table [value]="reglas" [loading]="loading" responsiveLayout="scroll">
+            <ng-template pTemplate="header">
+              <tr>
+                <th>Evento</th>
+                <th>Clave</th>
+                <th>Cuenta contable</th>
+                <th>Lado</th>
+                <th>Estado</th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-regla>
+              <tr>
+                <td>{{ nombreEvento(regla.evento) }}</td>
+                <td>{{ regla.clave_regla }}</td>
+                <td>{{ nombreCuenta(regla.cuenta_token) }}</td>
+                <td>{{ regla.lado }}</td>
+                <td>{{ regla.activo ? 'Activa' : 'Inactiva' }}</td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr><td colspan="5" class="text-center">No hay reglas contables configuradas.</td></tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </main>
+    <app-footer-inside></app-footer-inside>
+  </div>
+</div>

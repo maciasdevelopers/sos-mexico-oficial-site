@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
 
 import { CatSoliFactComponent } from './cat-soli-fact.component';
+import { CFDIService } from '../../../../../servicios/xml/cfdi.service';
+import { FacturacionSatService } from '../../../../../servicios/ssic/facturacion-sat.service';
 
 describe('CatSoliFactComponent', () => {
   let component: CatSoliFactComponent;
@@ -8,7 +11,33 @@ describe('CatSoliFactComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CatSoliFactComponent ]
+      declarations: [ CatSoliFactComponent ],
+      providers: [
+        {
+          provide: CFDIService,
+          useValue: { list_soli_facturacion: () => of({ status: 'success', listSoliCFDI: [] }) }
+        },
+        {
+          provide: FacturacionSatService,
+          useValue: {
+            configuracion: () => of({
+              status: 'success',
+              configuracion: {
+                configured: false,
+                environment: 'sandbox',
+                issuer: null,
+                missing_configuration: []
+              }
+            }),
+            lista: () => of({
+              status: 'success',
+              facturas: [],
+              pagination: { current_page: 1, per_page: 50, total: 0, last_page: 1 }
+            }),
+            descargarXml: () => of(new Blob())
+          }
+        }
+      ]
     })
     .compileComponents();
   });

@@ -1,115 +1,206 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable,throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { global } from '../global_ssic';
+
+export type EstadoAsiento = 'BORRADOR' | 'AUTORIZADO' | 'CANCELADO';
+export type TipoMovimientoAsiento = 'DEBE' | 'HABER';
+
+export interface TipoPolizaOption {
+  value: string;
+  label: string;
+}
+
+export interface CuentaContableOption {
+  token_cuenta_contable: string;
+  numero_cuenta: string;
+  nombre_cuenta: string;
+  label?: string;
+}
+
+export interface MovimientoAsientoPayload {
+  token_cuenta_contable: string;
+  tipo_movimiento: TipoMovimientoAsiento;
+  monto: string;
+  concepto?: string;
+}
+
+export interface MovimientoAsiento extends MovimientoAsientoPayload {
+  numero_cuenta: string;
+  nombre_cuenta: string;
+}
+
+export interface AsientoListItem {
+  token_asiento: string;
+  fecha: string;
+  tipo_poliza: string;
+  folio: string;
+  concepto: string;
+  total_debe: string;
+  total_haber: string;
+  estado: EstadoAsiento;
+  asiento_reversa_de?: string | number | null;
+  tiene_reversa?: boolean;
+}
+
+export interface AsientoDetalle extends AsientoListItem {
+  observaciones: string | null;
+  movimientos: MovimientoAsiento[];
+}
+
+export interface AsientoPayload {
+  fecha: string;
+  tipo_poliza: string;
+  concepto: string;
+  observaciones: string;
+  movimientos: MovimientoAsientoPayload[];
+}
+
+export interface ApiResponse {
+  status: 'success' | 'error';
+  message?: string;
+}
+
+export interface AsientoListaResponse extends ApiResponse {
+  asientos_contables?: AsientoListItem[];
+  pagination?: {
+    current_page: number;
+    per_page: number;
+    total: number;
+    last_page: number;
+  };
+}
+
+export interface AsientoDetalleResponse extends ApiResponse {
+  asiento_contable?: AsientoDetalle;
+}
+
+export interface TiposPolizaResponse extends ApiResponse {
+  tipos_poliza?: TipoPolizaOption[];
+}
+
+export interface CuentasContablesResponse extends ApiResponse {
+  cuentas_contables?: CuentaContableOption[];
+}
+
+export interface EventoContableOption {
+  label: string;
+  claves: string[];
+}
+
+export interface ReglaContable {
+  evento: string;
+  clave_regla: string;
+  cuenta_token: string;
+  lado: TipoMovimientoAsiento;
+  activo: boolean;
+}
+
+export interface ConfiguracionContableResponse extends ApiResponse {
+  eventos?: Record<string, EventoContableOption>;
+  reglas?: ReglaContable[];
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class AsientosContablesService {
-  public url: string;
-  httpOptions = {
-    Headers: new HttpHeaders({
-      'Content-Type': 'application/json'
-    })
-  }
+  private readonly url: string;
 
-  constructor(private _httpClient: HttpClient) {
+  constructor(private readonly http: HttpClient) {
     this.url = global.urlApi;
   }
 
-  // Lista de asientos contables (pólizas)
-  listaAsientosContables(fecha_inicio:any, fecha_fin:any, tipo_poliza:any):Observable<any>{
-    let data = {
-      "fecha_inicio":fecha_inicio,
-      "fecha_fin":fecha_fin,
-      "tipo_poliza":tipo_poliza
-    };
-    return this._httpClient.post(this.url+'contabilidad_asientos_contables_lista',data)
-    .pipe(catchError(this.handlerError));
+  listaAsientosContables(
+    fecha_inicio: string,
+    fecha_fin: string,
+    tipo_poliza: string,
+    page: number,
+    per_page: number
+  ): Observable<AsientoListaResponse> {
+    return this.http.post<AsientoListaResponse>(this.url + 'contabilidad_asientos_contables_lista', {
+      fecha_inicio,
+      fecha_fin,
+      tipo_poliza,
+      page,
+      per_page
+    });
   }
 
-  // Consulta detalle de asiento contable
-  detalleAsientoContable(token_asiento:any):Observable<any>{
-    let data = {"token_asiento":token_asiento};
-    return this._httpClient.post(this.url+'contabilidad_asientos_contables_detalle',data)
-    .pipe(catchError(this.handlerError));
+  detalleAsientoContable(token_asiento: string): Observable<AsientoDetalleResponse> {
+    return this.http.post<AsientoDetalleResponse>(
+      this.url + 'contabilidad_asientos_contables_detalle',
+      { token_asiento }
+    );
   }
 
-  // Registro de asiento contable (póliza)
-  registrarAsientoContable(
-    fecha:any,
-    tipo_poliza:any,
-    concepto:any,
-    movimientos:any,
-    observaciones:any
-  ):Observable<any>{
-    let data = {
-      "fecha":fecha,
-      "tipo_poliza":tipo_poliza,
-      "concepto":concepto,
-      "movimientos":movimientos,
-      "observaciones":observaciones
-    };
-    return this._httpClient.post(this.url+'contabilidad_asientos_contables_registra',data)
-    .pipe(catchError(this.handlerError));
+  registrarAsientoContable(payload: AsientoPayload): Observable<AsientoDetalleResponse> {
+    return this.http.post<AsientoDetalleResponse>(
+      this.url + 'contabilidad_asientos_contables_registra',
+      payload
+    );
   }
 
-  // Actualizar asiento contable
   actualizarAsientoContable(
-    token_asiento:any,
-    fecha:any,
-    tipo_poliza:any,
-    concepto:any,
-    movimientos:any,
-    observaciones:any
-  ):Observable<any>{
-    let data = {
-      "token_asiento":token_asiento,
-      "fecha":fecha,
-      "tipo_poliza":tipo_poliza,
-      "concepto":concepto,
-      "movimientos":movimientos,
-      "observaciones":observaciones
-    };
-    return this._httpClient.post(this.url+'contabilidad_asientos_contables_actualiza',data)
-    .pipe(catchError(this.handlerError));
+    token_asiento: string,
+    payload: AsientoPayload
+  ): Observable<AsientoDetalleResponse> {
+    return this.http.post<AsientoDetalleResponse>(
+      this.url + 'contabilidad_asientos_contables_actualiza',
+      { ...payload, token_asiento }
+    );
   }
 
-  // Eliminar asiento contable
-  eliminarAsientoContable(token_asiento:any):Observable<any>{
-    let data = {"token_asiento":token_asiento};
-    return this._httpClient.post(this.url+'contabilidad_asientos_contables_elimina',data)
-    .pipe(catchError(this.handlerError));
+  eliminarAsientoContable(token_asiento: string): Observable<ApiResponse> {
+    return this.http.post<ApiResponse>(
+      this.url + 'contabilidad_asientos_contables_elimina',
+      { token_asiento }
+    );
   }
 
-  // Autorizar asiento contable
-  autorizarAsientoContable(token_asiento:any):Observable<any>{
-    let data = {"token_asiento":token_asiento};
-    return this._httpClient.post(this.url+'contabilidad_asientos_contables_autoriza',data)
-    .pipe(catchError(this.handlerError));
+  autorizarAsientoContable(token_asiento: string): Observable<AsientoDetalleResponse> {
+    return this.http.post<AsientoDetalleResponse>(
+      this.url + 'contabilidad_asientos_contables_autoriza',
+      { token_asiento }
+    );
   }
 
-  // Lista de tipos de póliza
-  catalogoTiposPoliza():Observable<any>{
-    return this._httpClient.post(this.url+'contabilidad_catalogos_tipos_poliza',null)
-    .pipe(catchError(this.handlerError));
+  revertirAsientoContable(
+    token_asiento: string,
+    fecha: string,
+    motivo: string
+  ): Observable<AsientoDetalleResponse> {
+    return this.http.post<AsientoDetalleResponse>(
+      this.url + 'contabilidad_asientos_contables_revierte',
+      { token_asiento, fecha, motivo }
+    );
   }
 
-  // Catálogo de cuentas contables para movimientos
-  catalogoCuentasParaMovimientos():Observable<any>{
-    return this._httpClient.post(this.url+'contabilidad_catalogos_cuentas_movimientos',null)
-    .pipe(catchError(this.handlerError));
+  catalogoTiposPoliza(): Observable<TiposPolizaResponse> {
+    return this.http.post<TiposPolizaResponse>(
+      this.url + 'contabilidad_catalogos_tipos_poliza',
+      {}
+    );
   }
 
-  handlerError(error: { error: { message: string; }; status: any; message: any; }){
-    let errorMessage = 'Ocurrió un error inesperado. Intente más tarde.';
-    if(error.error instanceof ErrorEvent){
-      errorMessage = `Error: ${error.error.message}`;
-    } else {
-      errorMessage = error.error.message;
-    }
-    return throwError(errorMessage);
+  catalogoCuentasParaMovimientos(): Observable<CuentasContablesResponse> {
+    return this.http.post<CuentasContablesResponse>(
+      this.url + 'contabilidad_catalogos_cuentas_movimientos',
+      {}
+    );
+  }
+
+  configuracionContable(): Observable<ConfiguracionContableResponse> {
+    return this.http.post<ConfiguracionContableResponse>(
+      this.url + 'contabilidad_asientos_configuracion_lista',
+      {}
+    );
+  }
+
+  guardarReglaContable(regla: ReglaContable): Observable<ApiResponse> {
+    return this.http.post<ApiResponse>(
+      this.url + 'contabilidad_asientos_configuracion_guarda',
+      regla
+    );
   }
 }

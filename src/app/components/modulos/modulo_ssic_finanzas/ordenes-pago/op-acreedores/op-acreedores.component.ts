@@ -82,6 +82,7 @@ export class OpAcreedoresComponent implements OnInit {
   list_acreedores_general: any = [];
   acreeDetalleData: any = [];
   public acreeDetalleVer:boolean = false;
+  public activeAcreeTab: string = '0';
   search_acreedor_estado_de_cuenta: any = [];
   search_pagos_acreedor_list: string = "";
   search_acreedor_movimientos_realizados: string = "";

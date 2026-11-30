@@ -37,6 +37,9 @@
     },
     {
       "path": "./projects/soporte_sos/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/reloj-checador/tsconfig.app.json"
     }
   ]
 }

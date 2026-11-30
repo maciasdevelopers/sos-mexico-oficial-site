@@ -30,6 +30,7 @@ import { CargaMasivaCFDI } from "./carga-masiva-cfdi/carga-masiva-cfdi";
   import { AsientosContablesListaComponent } from './registros_contables/asientos_contables/lista/asientos_contables_lista.component';
   import { AsientosContablesRegistroComponent } from './registros_contables/asientos_contables/registro/asientos_contables_registro.component';
   import { AsientosContablesConsultaComponent } from './registros_contables/asientos_contables/consulta/asientos_contables_consulta.component';
+  import { AsientosContablesConfiguracionComponent } from './registros_contables/asientos_contables/configuracion/asientos_contables_configuracion.component';
   import { ContabilidadOrdenesDevengacionComponent } from "./registros_contables/contabilidad_ordenes_devengacion/contabilidad_ordenes_devengacion.component";
   import { CruceXmlinternosVsXmlsat } from './registros_fiscales/cruce-xmlinternos-vs-xmlsat/cruce-xmlinternos-vs-xmlsat';
 import { ReporteDeContabilidad } from "./reportes/reporte-de-contabilidad/reporte-de-contabilidad";
@@ -46,9 +47,10 @@ const sosRutas: Routes = [
     {path:'registros_contables_para_autorizar',component:RegistrosParaAutorizarComponent,canActivate:[AuthGuardService,ContabilidadGuard] }, 
     {path:'asientos_contables',component:AsientosContablesListaComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
     {path:'devengacion_de_servicios',component:ContabilidadOrdenesDevengacionComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
-    //{path:'asientos_contables_registro',component:AsientosContablesRegistroComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
-    //{path:'asientos_contables_registro/:token_asiento',component:AsientosContablesRegistroComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
-    //{path:'asientos_contables_consulta/:token_asiento',component:AsientosContablesConsultaComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
+    {path:'asientos_contables_registro',component:AsientosContablesRegistroComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
+    {path:'asientos_contables_registro/:token_asiento',component:AsientosContablesRegistroComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
+    {path:'asientos_contables_consulta/:token_asiento',component:AsientosContablesConsultaComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
+    {path:'asientos_contables_configuracion',component:AsientosContablesConfiguracionComponent,canActivate:[AuthGuardService,ContabilidadGuard] },
     {path:'ejecucion_de_depreciaciones_contables',component:ComingSoonComponent,canActivate:[AuthGuardService,ContabilidadGuard] }, 
     {path:'ejecucion_de_amortizaciones_contables',component:ComingSoonComponent,canActivate:[AuthGuardService,ContabilidadGuard] }, 
     {path:'reconciliacion_interna_contables',component:ComingSoonComponent,canActivate:[AuthGuardService,ContabilidadGuard] }, 

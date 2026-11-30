@@ -81,6 +81,7 @@ import { ContActDiferidosComponent } from './catalogos/cont-act-diferidos/cont-a
 import { AsientosContablesListaComponent } from './registros_contables/asientos_contables/lista/asientos_contables_lista.component';
 import { AsientosContablesRegistroComponent } from './registros_contables/asientos_contables/registro/asientos_contables_registro.component';
 import { AsientosContablesConsultaComponent } from './registros_contables/asientos_contables/consulta/asientos_contables_consulta.component';
+import { AsientosContablesConfiguracionComponent } from './registros_contables/asientos_contables/configuracion/asientos_contables_configuracion.component';
 import { ContabilidadOrdenesDevengacionComponent } from './registros_contables/contabilidad_ordenes_devengacion/contabilidad_ordenes_devengacion.component';
 import { ContabilidadSolicitudesCancelacion } from './contabilidad-solicitudes-cancelacion/contabilidad-solicitudes-cancelacion';
 import { CruceXmlinternosVsXmlsat } from './registros_fiscales/cruce-xmlinternos-vs-xmlsat/cruce-xmlinternos-vs-xmlsat';
@@ -131,6 +132,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     AsientosContablesListaComponent,
     AsientosContablesRegistroComponent,
     AsientosContablesConsultaComponent,
+    AsientosContablesConfiguracionComponent,
     ContabilidadOrdenesDevengacionComponent,
     ContabilidadSolicitudesCancelacion,
     CruceXmlinternosVsXmlsat,

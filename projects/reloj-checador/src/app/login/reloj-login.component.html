@@ -1,0 +1,44 @@
+<main class="login-page">
+  <section class="login-card">
+    <div class="brand-mark" aria-hidden="true">SOS</div>
+    <p class="eyebrow">SISTEMAS SOS-MÉXICO</p>
+    <h1>Reloj checador</h1>
+    <p class="intro">Accede con tu usuario habitual del sistema.</p>
+
+    <p *ngIf="error" class="notice notice-error" role="alert">{{ error }}</p>
+
+    <form *ngIf="!empresas.length" (ngSubmit)="iniciarSesion()" #loginForm="ngForm">
+      <label for="codigoAcceso">Código de acceso o correo</label>
+      <input id="codigoAcceso" name="codigoAcceso" [(ngModel)]="codigoAcceso"
+        autocomplete="username" required>
+
+      <label for="contrasena">Contraseña</label>
+      <input id="contrasena" name="contrasena" type="password" [(ngModel)]="contrasena"
+        autocomplete="current-password" required>
+
+      <button class="button button-primary" type="submit"
+        [disabled]="!loginForm.valid || cargando">
+        {{ cargando ? 'Validando…' : 'Iniciar sesión' }}
+      </button>
+    </form>
+
+    <form *ngIf="empresas.length" (ngSubmit)="seleccionarEmpresa()" #empresaForm="ngForm">
+      <label for="empresa">Empresa</label>
+      <select id="empresa" name="empresa" [(ngModel)]="empresaSeleccionada" required>
+        <option value="" disabled>Selecciona una empresa</option>
+        <option *ngFor="let empresa of empresas" [value]="empresa.empresa_token">
+          {{ empresa.name_abrev || empresa.company_name }}
+        </option>
+      </select>
+      <button class="button button-primary" type="submit"
+        [disabled]="!empresaForm.valid || cargando">
+        {{ cargando ? 'Conectando…' : 'Continuar' }}
+      </button>
+      <button class="button button-link" type="button" (click)="cambiarUsuario()">
+        Usar otra cuenta
+      </button>
+    </form>
+
+    <p class="privacy-note">Tu sesión se valida con los servicios de autenticación de SOS-México.</p>
+  </section>
+</main>

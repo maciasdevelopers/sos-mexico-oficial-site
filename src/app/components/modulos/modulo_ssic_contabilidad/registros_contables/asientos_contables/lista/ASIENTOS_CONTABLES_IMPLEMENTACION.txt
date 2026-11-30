@@ -1,23 +1,22 @@
 GUIA DE IMPLEMENTACION: ASIENTOS CONTABLES AUTOMATICOS
 Proyecto: SOS-Mexico (Angular + Laravel 11)
-Estado: propuesta tecnica basada en la inspeccion del codigo disponible.
+Estado: modulo inicial implementado; la contabilizacion automatica cubre por
+ahora depreciacion, compras CFDI y pagos a proveedores.
 
-IMPORTANTE
-----------
-Este documento describe como implementar la funcionalidad; no significa que
-las tablas, endpoints o reglas propuestas ya existan. En Laravel se encontro
-el catalogo cont_cuentas_contables_catalogo y el control
-periodos_contables_control, pero no se encontraron tablas ni rutas API para
-asientos contables. Angular ya tiene componentes y un servicio que llaman a
-esos endpoints inexistentes actualmente.
+ESTADO Y ALCANCE
+----------------
+El backend ya incluye migracion, endpoints autenticados, reglas por evento y
+asientos manuales/automaticos. La migracion aun no se ha aplicado ni validado
+contra la base de datos real. Las reglas contables deben configurarse y
+aprobarse antes de habilitar los eventos automaticos.
 
-1. LO QUE YA EXISTE Y DESAJUSTES A CORREGIR
--------------------------------------------
+1. ESTRUCTURA Y ESTADO EN ANGULAR
+---------------------------------
 Angular:
 - Lista, captura y consulta en:
   registros_contables/asientos_contables/{lista,registro,consulta}
 - Servicio: src/app/servicios/ssic/asientos-contables.service.ts
-- El servicio intenta usar:
+- El servicio Angular consume los endpoints implementados:
   contabilidad_asientos_contables_lista
   contabilidad_asientos_contables_detalle
   contabilidad_asientos_contables_registra
@@ -26,22 +25,14 @@ Angular:
   contabilidad_asientos_contables_autoriza
   contabilidad_catalogos_tipos_poliza
   contabilidad_catalogos_cuentas_movimientos
-- Ninguna de esas rutas de asientos/tipos de poliza aparece en
-  backend/laravel11/routes/api.php.
-- El catalogo de cuentas existente en Laravel es
-  contabilidad_catalogos_cuenta_contable_lista, controlado por
-  CONT_CuentasContablesController::cuentasContablesCatalogo.
-- La respuesta del catalogo contiene data.nombre_cuenta, data.cuenta_clave
-  y data.token_cuenta_contable en un arbol. El formulario Angular, sin
-  embargo, busca cuenta.nombre y cuenta.numero. Se debe normalizar el arbol
-  a una lista plana {token_cuenta_contable, numero, nombre} o adaptar el
-  formulario; no se debe enviar el objeto completo como dato confiable.
-- En la lista HTML los inputs de fechas y p-select no estan enlazados con
-  fecha_inicio, fecha_fin y tipo_poliza mediante ngModel. La accion de
-  detalle tampoco navega al token recibido. Conectar estos controles antes
-  de depender de sus filtros/consulta.
-- La ruta Angular de registro y consulta esta comentada en
-  contabilidad.routing.ts; habilitarla con los guards existentes.
+- Las rutas de asientos y configuracion estan agregadas en
+  C:\sistemas\sos_entorno\backend_laravel\backend_pruebas_actualizado\routes\api.php.
+- El endpoint de cuentas afectables devuelve una lista plana con token,
+  numero_cuenta y nombre_cuenta, que consume el formulario Angular.
+- La lista enlaza fechas y tipo de poliza con sus filtros; las acciones de
+  detalle y edicion navegan usando el token del asiento.
+- Las rutas Angular de lista, captura, consulta y configuracion estan
+  habilitadas con AuthGuardService y ContabilidadGuard.
 
 Laravel:
 - API autenticada/contextual agrupada en routes/api.php con los middleware
@@ -52,10 +43,9 @@ Laravel:
   cuentas auxiliares pueden depender de empresa.
 - Se encontro periodos_contables_control con empresa_periodo, ejercicio,
   mes, modulo y estado. Validar contra el periodo general abierto.
-- Migraciones versionadas de las tablas operativas del proyecto no estan
-  presentes en database/migrations (solo migraciones Laravel base); la
-  base de datos real se administra fuera de ese directorio. Verificar el
-  esquema real antes de ejecutar migraciones nuevas.
+- La migracion de las tablas contables esta en database/migrations; no se ha
+  aplicado contra la base real. Verificar respaldo, motor y esquema antes de
+  ejecutarla.
 
 2. REGLA DE NEGOCIO: CUANDO CREAR CADA ASIENTO
 ----------------------------------------------
@@ -379,7 +369,7 @@ Recomendaciones concretas:
 
 8. PRUEBAS MINIMAS ANTES DE PRODUCCION
 --------------------------------------
-Laravel feature tests:
+Escenarios de prueba recomendados (pendientes de ejecutar):
 1. Asiento manual balanceado guarda encabezado y partidas atomicamente.
 2. Asiento descuadrado, cuenta padre/inactiva, periodo cerrado o menos de dos
    partidas devuelve error y no deja filas parciales.
@@ -400,3 +390,37 @@ empresa de pruebas. Validar con Contabilidad la naturaleza de cada cuenta,
 IVA/retenciones, moneda/tipo de cambio, devengacion vs pago y fecha contable.
 No habilitar contabilizacion masiva hasta aprobar esta matriz y probar
 reversa, cierres de periodo e idempotencia.
+
+9. ESTADO DE ESTA IMPLEMENTACION
+-------------------------------
+Implementado en el backend
+C:\sistemas\sos_entorno\backend_laravel\backend_pruebas_actualizado:
+- Migracion aditiva para encabezados, movimientos y reglas contables por
+  empresa/evento.
+- Endpoints autenticados para listar, consultar, registrar, actualizar,
+  eliminar borradores, autorizar, crear reversas y administrar reglas.
+- Validacion de empresa desde malchut_ctx, periodo general abierto, cuenta
+  afectable, balance Debe/Haber e idempotencia para eventos automaticos.
+- Componentes Angular independientes para lista, captura, detalle y
+  configuracion de reglas.
+- Integracion transaccional del evento de depreciacion contable de activos
+  fijos. Si falta una regla o el periodo esta cerrado, la transaccion fuente
+  se revierte, conforme a la decision del usuario. Si el importe calculado es
+  cero, se registra la depreciacion sin crear un asiento de importe cero.
+- Integracion transaccional de compra CFDI, con desglose por destino, impuestos,
+  retenciones y anticipo aplicado.
+- Integracion transaccional de pagos simples y multipagos a proveedores, con
+  conciliacion de aplicaciones, anticipos y saldos a favor.
+
+Pendiente:
+- Ventas/CFDI, cobros independientes, recepcion de inventario, nomina y
+  amortizacion aun no generan asientos automaticamente.
+- Configurar y validar con Contabilidad las cuentas afectables/lados para
+  cada clave contable antes de usar compras o pagos. Una regla faltante o un
+  descuadre revierte la operacion fuente; no se omite el asiento.
+- Probar en una base de pruebas el desglose de importes, moneda/tipo de cambio,
+  cierres de periodo, reversa e idempotencia.
+- La migracion no se ejecuto contra ninguna base de datos. Validar respaldo y
+  motor/esquema antes de ejecutarla en el backend.
+- No se pudieron ejecutar Artisan ni pruebas Laravel: el CLI disponible es
+  PHP 8.0.30 y el proyecto requiere PHP ^8.2.

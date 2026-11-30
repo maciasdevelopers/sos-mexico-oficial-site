@@ -1,0 +1,108 @@
+INTEGRACION DE FACTURACION CFDI 4.0 - FACTURAMA
+================================================
+
+Resumen
+-------
+Se conecto el modulo de ingresos de Angular con endpoints Laravel para consultar
+la configuracion de Facturama, emitir CFDI de ingreso, listar los CFDI registrados
+y descargar su XML. El proveedor se integra en modo sandbox por defecto. No se
+realizo ningun timbrado durante la implementacion.
+
+Archivos principales del backend
+--------------------------------
+- app/Services/FacturamaClient.php: autenticacion, configuracion y solicitud a la API.
+- app/Services/FacturacionSatService.php: preparacion de conceptos, emision,
+  idempotencia por solicitud, almacenamiento del XML y validacion local CFDI 4.0.
+- app/Http/Controllers/INGR_FacturacionSATController.php: endpoints, validaciones,
+  contexto autenticado de empresa/usuario y descarga privada del XML.
+- app/Exceptions/FacturamaApiException.php: errores controlados del proveedor.
+- config/facturama.php: configuracion de Facturama.
+- routes/api.php: rutas de configuracion, listado, emision y XML.
+- database/migrations/2026_11_29_030000_create_ingresos_cfdi_sat_table.php:
+  migracion de persistencia.
+- composer.json y composer.lock: dependencia eclipxe/cfdiutils y BCMath.
+
+Archivos principales de Angular
+-------------------------------
+- src/app/servicios/ssic/facturacion-sat.service.ts: contratos y llamadas HTTP.
+- src/app/components/modulos/modulo_ssic_ingresos/ingresos.routing.ts:
+  rutas activadas de listado, detalle y nueva factura.
+- src/app/components/modulos/modulo_ssic_ingresos/facturacion/new-fact-component/:
+  formulario CFDI de ingreso.
+- src/app/components/modulos/modulo_ssic_ingresos/facturacion/cat-soli-fact-component/:
+  listado de CFDI y solicitudes heredadas.
+
+Requisitos de hosting
+---------------------
+- PHP 8.2 o superior, segun composer.json.
+- Extensiones PHP BCMath y XSL habilitadas.
+- Completar la instalacion de dependencias con Composer en el entorno compatible.
+- Crear la tabla con la migracion Laravel o ejecutar manualmente el SQL incluido
+  mas abajo en la base de datos correcta.
+- Configurar credenciales y emisor solamente en el .env del backend. No incluir
+  credenciales en Angular ni en el repositorio.
+- Registrar previamente en Facturama el Certificado de Sello Digital (CSD) que
+  corresponda al emisor. Los archivos/secretos del CSD no se guardan aqui.
+- Probar primero en sandbox y comprobar XML, UUID, receptor, impuestos y totales
+  antes de habilitar produccion.
+
+Variables de entorno del backend
+--------------------------------
+FACTURAMA_ENVIRONMENT=sandbox
+FACTURAMA_API_USER=
+FACTURAMA_API_PASSWORD=
+FACTURAMA_ISSUERS='{"ID_EMPRESA":{"rfc":"RFC_EMISOR","name":"RAZON SOCIAL","fiscal_regime":"601","expedition_place":"00000"}}'
+
+FACTURAMA_ISSUERS es un objeto JSON indexado por el ID de empresa que utiliza
+el contexto autenticado del sistema. Sustituir ID_EMPRESA, RFC, razon social,
+regimen fiscal y codigo postal por valores verificados. Al pasar a produccion,
+cambiar FACTURAMA_ENVIRONMENT a production y usar las credenciales de produccion.
+Despues de cambiar variables de entorno, limpiar la cache de configuracion Laravel
+con el procedimiento de despliegue habitual.
+
+SQL manual MySQL/MariaDB
+------------------------
+El SQL equivalente a la migracion para crear la tabla es:
+
+CREATE TABLE `ingresos_cfdi_sat` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `token_factura` CHAR(36) NOT NULL,
+  `empresa` BIGINT UNSIGNED NOT NULL,
+  `request_token` CHAR(36) NOT NULL,
+  `request_hash` CHAR(64) NOT NULL,
+  `folio` VARCHAR(40) NOT NULL,
+  `serie` VARCHAR(25) NULL,
+  `fecha_emision` DATETIME NOT NULL,
+  `emisor_rfc` VARCHAR(13) NOT NULL,
+  `receptor_rfc` VARCHAR(13) NOT NULL,
+  `moneda` CHAR(3) NOT NULL,
+  `total` DECIMAL(19,2) NOT NULL,
+  `entorno` VARCHAR(12) NOT NULL,
+  `estado` VARCHAR(25) NOT NULL DEFAULT 'EN_PROCESO',
+  `validacion_xml` VARCHAR(20) NOT NULL DEFAULT 'PENDIENTE',
+  `facturama_id` VARCHAR(100) NULL,
+  `uuid_sat` CHAR(36) NULL,
+  `xml` LONGTEXT NULL,
+  `mensaje_error` TEXT NULL,
+  `creado_por` BIGINT UNSIGNED NOT NULL,
+  `created_at` TIMESTAMP NULL,
+  `updated_at` TIMESTAMP NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `ingresos_cfdi_sat_token_factura_unique` (`token_factura`),
+  UNIQUE KEY `ingresos_cfdi_sat_uuid_sat_unique` (`uuid_sat`),
+  UNIQUE KEY `ingresos_cfdi_sat_request_unico` (`empresa`, `request_token`),
+  UNIQUE KEY `ingresos_cfdi_sat_folio_unico` (`empresa`, `folio`),
+  KEY `ingresos_cfdi_sat_estado_fecha_idx` (`empresa`, `estado`, `fecha_emision`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+Alcance y pendientes operativos
+-------------------------------
+- La emision implementada es CFDI de ingreso (tipo I), con conceptos e impuestos
+  capturados en el formulario. No cubre complementos de pago, notas de credito,
+  cancelacion ante PAC ni todos los catalogos SAT.
+- La validacion local del XML requiere XSL. El registro conserva XML y UUID si
+  Facturama timbra pero la validacion local encuentra observaciones.
+- Las solicitudes usan una clave de idempotencia; los reintentos de una solicitud
+  deben conservar su request_token y los mismos datos.
+- No se ejecuta la migracion en hosting y no se debe habilitar produccion hasta
+  configurar credenciales, emisor y CSD verificados.

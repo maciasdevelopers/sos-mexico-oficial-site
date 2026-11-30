@@ -1,5 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { CFDIService } from '../../../../../servicios/xml/cfdi.service';
+import {
+  FacturacionSatConfiguracion,
+  FacturacionSatRegistro,
+  FacturacionSatService
+} from '../../../../../servicios/ssic/facturacion-sat.service';
 
 @Component({
   selector: 'app-cat-soli-fact',
@@ -24,20 +29,26 @@ import { CFDIService } from '../../../../../servicios/xml/cfdi.service';
 })
 export class CatSoliFactComponent implements OnInit {
   listSoliFact:any = [];
+  facturasSat: FacturacionSatRegistro[] = [];
+  configuracionSat: FacturacionSatConfiguracion | null = null;
+  errorFacturasSat = '';
+  errorSolicitudes = '';
 
   searchCFDI:any;
   arrayProyectos:any = [];
   pageCFDI:number = 1;
 
   constructor(
-    private cfdiServ:CFDIService
+    private cfdiServ:CFDIService,
+    private facturacionSat: FacturacionSatService
   ) {
 
   }
 
   ngOnInit(): void {
-    
     this.listaXmlSoliDone();
+    this.cargarFacturasSat();
+    this.cargarConfiguracionSat();
   }
 
   listaXmlSoliDone(){
@@ -46,14 +57,51 @@ export class CatSoliFactComponent implements OnInit {
         if (response.status == 'success') {
           //console.log(response);
           this.listSoliFact = response.listSoliCFDI;
-          console.log(this.listSoliFact);
         }
       },
       error => {
-        console.log(error);
+        this.errorSolicitudes = error?.error?.message ?? 'No se pudieron cargar las solicitudes de facturación.';
       }
     );
   }
 
+  cargarConfiguracionSat(): void {
+    this.facturacionSat.configuracion().subscribe({
+      next: response => {
+        this.configuracionSat = response.configuracion;
+      },
+      error: error => {
+        this.configuracionSat = null;
+        this.errorFacturasSat = error?.error?.message ?? 'No se pudo consultar la configuración del proveedor.';
+      }
+    });
+  }
+
+  cargarFacturasSat(): void {
+    this.facturacionSat.lista().subscribe({
+      next: response => {
+        this.facturasSat = response.facturas;
+      },
+      error: error => {
+        this.errorFacturasSat = error?.error?.message ?? 'No se pudieron cargar las facturas timbradas.';
+      }
+    });
+  }
+
+  descargarXml(factura: FacturacionSatRegistro): void {
+    this.facturacionSat.descargarXml(factura.token_factura).subscribe({
+      next: archivo => {
+        const url = URL.createObjectURL(archivo);
+        const enlace = document.createElement('a');
+        enlace.href = url;
+        enlace.download = `CFDI-${factura.uuid_sat}.xml`;
+        enlace.click();
+        URL.revokeObjectURL(url);
+      },
+      error: error => {
+        this.errorFacturasSat = error?.error?.message ?? 'No se pudo descargar el XML timbrado.';
+      }
+    });
+  }
 
 }

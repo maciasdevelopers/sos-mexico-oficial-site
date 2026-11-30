@@ -47,9 +47,9 @@ const sosRutas: Routes = [
 		//{path:'altadeopedidos',component: AltaPedidosIngresosComponent,canActivate:[AuthGuardService,IngresosGuard]},
 		//{path:'seguimientodeventas',component: SeguimientoVentasComponent,canActivate:[AuthGuardService,IngresosGuard]},
 		//facturación
-		//{path:'solicitudes_facturacion',component: CatSoliFactComponent,canActivate:[AuthGuardService,IngresosGuard]},
-		//{path:'solicitud_facturacion_detalle/:tknCFDI',component: DetalleFacturaComponent,canActivate:[AuthGuardService,IngresosGuard]},
-		//{path:'nueva_factura',component: NewFactComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'solicitudes_facturacion',component: CatSoliFactComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'solicitud_facturacion_detalle/:tknCFDI',component: DetalleFacturaComponent,canActivate:[AuthGuardService,IngresosGuard]},
+		{path:'nueva_factura',component: NewFactComponent,canActivate:[AuthGuardService,IngresosGuard]},
 		//Reportes
 		{path:'lista_general_de_partidas',component: ComingSoonComponent,canActivate:[AuthGuardService,IngresosGuard]},
 		{path:'lista_de_partidas_abiertas',component: ComingSoonComponent,canActivate:[AuthGuardService,IngresosGuard]},

@@ -1,0 +1,267 @@
+RELOJ CHECADOR - BACKEND LARAVEL Y APLICACION ANGULAR
+=====================================================
+
+BASE DE DATOS RECOMENDADA
+-------------------------
+No crear otro schema/base de datos para esta primera integracion. Crear las
+seis tablas nuevas dentro de la misma base MySQL/MariaDB indicada por
+DB_DATABASE en el .env del Laravel existente. Esa base ya contiene la identidad,
+las empresas y el catalogo de empleados que el reloj necesita validar.
+
+No duplicar teci_usuarios_catalogo ni vhum_empleados_catalogo. La autenticacion
+se resuelve con los middleware existentes (JWT de usuario + contexto de empresa);
+el trabajador se obtiene de teci_usuarios_catalogo.empleado y se verifica
+contra vhum_empleados_catalogo.empleado_empresa. La empresa activa se toma del
+contexto firmado, nunca del cuerpo de la peticion.
+
+CAMBIOS DEL BACKEND
+-------------------
+- Migraciones:
+  backend_laravel/laravel11/database/migrations/2026_11_29_040000_create_vhum_reloj_checador_tables.php
+  backend_laravel/laravel11/database/migrations/2026_11_29_050000_create_vhum_asistencia_solicitudes_table.php
+- Servicio:
+  backend_laravel/laravel11/app/Services/RelojChecadorService.php
+- Controlador:
+  backend_laravel/laravel11/app/Http/Controllers/VHUM_RelojChecadorController.php
+- Rutas autenticadas en:
+  backend_laravel/laravel11/routes/api.php
+
+Tablas nuevas:
+1. vhum_asistencia_jornadas: jornadas, tolerancia y empresa.
+2. vhum_asistencia_jornada_dias: horario por dia de semana, con comida opcional.
+3. vhum_asistencia_asignaciones: trabajador, jornada y periodo de vigencia.
+4. vhum_asistencia_marcaciones: eventos de entrada, comida, regreso y salida.
+5. vhum_asistencia_incidencias: retardos, regreso tardio de comida y salida
+   anticipada; guarda justificacion y resolucion.
+6. vhum_asistencia_solicitudes: vacaciones, permisos y salidas por citas
+   medicas, con fechas/horario, estado y auditoria de aprobacion/cancelacion.
+
+No se ejecuta una migracion automaticamente en hosting. Elegir solo una opcion:
+A) ejecutar `php artisan migrate --path=database/migrations/2026_11_29_040000_create_vhum_reloj_checador_tables.php`
+   desde un despliegue autorizado; o
+B) ejecutar manualmente el SQL de abajo en la base indicada por DB_DATABASE.
+No ejecutar ambos metodos, ya que intentarian crear las mismas tablas.
+La migracion de solicitudes se puede ejecutar por separado con:
+`php artisan migrate --path=database/migrations/2026_11_29_050000_create_vhum_asistencia_solicitudes_table.php`
+El backend es Laravel 11 y debe ejecutarse con PHP 8.2 o superior, conforme al
+composer.json del proyecto. El usuario SQL usado por Laravel debe tener permisos
+para crear y consultar estas tablas.
+
+SQL MANUAL MYSQL / MARIADB
+--------------------------
+El SQL crea las tablas de asistencia dentro de la base ya existente. Seleccionar
+la base correcta en phpMyAdmin/cliente SQL antes de ejecutar. Hacer respaldo
+previo y confirmar que la migracion Laravel equivalente aun no se haya ejecutado.
+
+CREATE TABLE `vhum_asistencia_jornadas` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `empresa` BIGINT UNSIGNED NOT NULL,
+  `nombre` VARCHAR(100) NOT NULL,
+  `tolerancia_minutos` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `activa` TINYINT(1) NOT NULL DEFAULT 1,
+  `creado_por` BIGINT UNSIGNED NOT NULL,
+  `created_at` TIMESTAMP NULL,
+  `updated_at` TIMESTAMP NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `vhum_asist_jornada_nombre_unico` (`empresa`, `nombre`),
+  KEY `vhum_asist_jornada_empresa_activa_idx` (`empresa`, `activa`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `vhum_asistencia_solicitudes` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `empresa` BIGINT UNSIGNED NOT NULL,
+  `empleado_id` BIGINT UNSIGNED NOT NULL,
+  `tipo` VARCHAR(20) NOT NULL,
+  `fecha_desde` DATE NOT NULL,
+  `fecha_hasta` DATE NOT NULL,
+  `hora_inicio` TIME NULL,
+  `hora_fin` TIME NULL,
+  `detalle` TEXT NULL,
+  `estado` VARCHAR(20) NOT NULL DEFAULT 'PENDIENTE',
+  `creado_por` BIGINT UNSIGNED NOT NULL,
+  `revisado_por` BIGINT UNSIGNED NULL,
+  `revisado_en` DATETIME NULL,
+  `resolucion` TEXT NULL,
+  `cancelado_por` BIGINT UNSIGNED NULL,
+  `cancelado_en` DATETIME NULL,
+  `created_at` TIMESTAMP NULL,
+  `updated_at` TIMESTAMP NULL,
+  PRIMARY KEY (`id`),
+  KEY `vhum_asist_solicitud_empleado_idx`
+    (`empresa`, `empleado_id`, `estado`, `fecha_desde`, `fecha_hasta`),
+  KEY `vhum_asist_solicitud_revision_idx` (`empresa`, `estado`, `fecha_desde`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `vhum_asistencia_jornada_dias` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `jornada_id` BIGINT UNSIGNED NOT NULL,
+  `dia_semana` TINYINT UNSIGNED NOT NULL,
+  `hora_entrada` TIME NOT NULL,
+  `hora_salida` TIME NOT NULL,
+  `inicio_comida` TIME NULL,
+  `fin_comida` TIME NULL,
+  `created_at` TIMESTAMP NULL,
+  `updated_at` TIMESTAMP NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `vhum_asist_dia_unico` (`jornada_id`, `dia_semana`),
+  CONSTRAINT `vhum_asist_dias_jornada_fk`
+    FOREIGN KEY (`jornada_id`) REFERENCES `vhum_asistencia_jornadas` (`id`)
+    ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `vhum_asistencia_asignaciones` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `empresa` BIGINT UNSIGNED NOT NULL,
+  `empleado_id` BIGINT UNSIGNED NOT NULL,
+  `jornada_id` BIGINT UNSIGNED NOT NULL,
+  `vigente_desde` DATE NOT NULL,
+  `vigente_hasta` DATE NULL,
+  `creado_por` BIGINT UNSIGNED NOT NULL,
+  `created_at` TIMESTAMP NULL,
+  `updated_at` TIMESTAMP NULL,
+  PRIMARY KEY (`id`),
+  KEY `vhum_asist_asig_vigencia_idx` (`empresa`, `empleado_id`, `vigente_desde`, `vigente_hasta`),
+  KEY `vhum_asist_asig_jornada_idx` (`empresa`, `jornada_id`),
+  CONSTRAINT `vhum_asist_asig_jornada_fk`
+    FOREIGN KEY (`jornada_id`) REFERENCES `vhum_asistencia_jornadas` (`id`)
+    ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `vhum_asistencia_marcaciones` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `empresa` BIGINT UNSIGNED NOT NULL,
+  `empleado_id` BIGINT UNSIGNED NOT NULL,
+  `fecha_local` DATE NOT NULL,
+  `tipo` VARCHAR(20) NOT NULL,
+  `marcado_en` DATETIME NOT NULL,
+  `request_token` CHAR(36) NOT NULL,
+  `registrado_por` BIGINT UNSIGNED NOT NULL,
+  `created_at` TIMESTAMP NULL,
+  `updated_at` TIMESTAMP NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `vhum_asist_marca_request_unico` (`empresa`, `request_token`),
+  UNIQUE KEY `vhum_asist_marca_tipo_unico` (`empresa`, `empleado_id`, `fecha_local`, `tipo`),
+  KEY `vhum_asist_marca_reporte_idx` (`empresa`, `fecha_local`, `empleado_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `vhum_asistencia_incidencias` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `empresa` BIGINT UNSIGNED NOT NULL,
+  `empleado_id` BIGINT UNSIGNED NOT NULL,
+  `fecha_local` DATE NOT NULL,
+  `tipo` VARCHAR(30) NOT NULL,
+  `minutos` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `estado` VARCHAR(20) NOT NULL DEFAULT 'PENDIENTE',
+  `justificacion` TEXT NULL,
+  `justificada_por` BIGINT UNSIGNED NULL,
+  `justificada_en` DATETIME NULL,
+  `resolucion` TEXT NULL,
+  `resuelta_por` BIGINT UNSIGNED NULL,
+  `resuelta_en` DATETIME NULL,
+  `creado_por` BIGINT UNSIGNED NOT NULL,
+  `created_at` TIMESTAMP NULL,
+  `updated_at` TIMESTAMP NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `vhum_asist_incidencia_unica` (`empresa`, `empleado_id`, `fecha_local`, `tipo`),
+  KEY `vhum_asist_incidencia_estado_idx` (`empresa`, `fecha_local`, `estado`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ENDPOINTS
+---------
+Todos usan el grupo Laravel existente con JWT y contexto firmado de empresa:
+- GET  /api/vhum_reloj_checador/estado
+- POST /api/vhum_reloj_checador/marcar
+- GET  /api/vhum_reloj_checador/historial?desde=AAAA-MM-DD&hasta=AAAA-MM-DD
+- GET  /api/vhum_reloj_checador/empleados
+- GET  /api/vhum_reloj_checador/jornadas
+- POST /api/vhum_reloj_checador/jornadas
+- POST /api/vhum_reloj_checador/asignaciones
+- GET  /api/vhum_reloj_checador/reporte?fecha=AAAA-MM-DD
+- POST /api/vhum_reloj_checador/incidencias/{id}/justificar
+- POST /api/vhum_reloj_checador/incidencias/{id}/resolver
+- GET  /api/vhum_reloj_checador/solicitudes
+- POST /api/vhum_reloj_checador/solicitudes
+- POST /api/vhum_reloj_checador/solicitudes/{id}/cancelar
+- GET  /api/vhum_reloj_checador/solicitudes/gestion
+- POST /api/vhum_reloj_checador/solicitudes/{id}/resolver
+
+El backend toma la hora del servidor, aplica la zona horaria IANA de la empresa,
+valida el orden de las marcaciones y usa request_token UUID para evitar duplicar
+una marca por reintentos de red. Las operaciones de reporte, jornada, asignacion
+y resolucion requieren jerarquia SNR2, MADM, ONWR o RADM.
+Una nueva asignacion cierra la vigencia anterior el dia previo, preservando el
+historial de jornadas del trabajador. Las incidencias personales se consultan en
+el rango de historial y guardan quien presento y quien resolvio la justificacion.
+
+FRONTEND
+--------
+- Aplicacion independiente en projects/reloj-checador.
+- Compilar: `npx.cmd ng build reloj-checador`
+- Desarrollo: `npx.cmd ng serve reloj-checador --port 4202`
+- El servidor local usa projects/reloj-checador/proxy.conf.json para evitar CORS
+  durante desarrollo. Los tokens de sesion se leen del origen local; para una
+  prueba autenticada local deben estar disponibles en el storage de localhost.
+- Login propio para el reloj, usando el endpoint general `usuario_login_main`
+  y las cuentas normales de SOS-Mexico, no las cuentas exclusivas de soporte.
+  El usuario elige una empresa que ya tenga vinculada. Los tokens del reloj usan
+  claves `reloj_*` para no sobreescribir el storage principal del portal. El
+  header `X-SOS-Client-App: reloj-checador` hace que Laravel priorice los tokens
+  del reloj y no refresque las cookies compartidas con el portal.
+- La aplicacion reutiliza `global.urlApi`, envia `Authorization` y
+  `X-Moriah-Key`, y requiere que el API permita CORS desde el origen de la app.
+  Para Android tambien se debe permitir el origen `https://localhost`.
+  El CORS debe permitir el header `X-SOS-Client-App` y exponer
+  `X-Refreshed-Token` y `X-Refreshed-Moriah` para renovar la sesion.
+  No habilitar `Access-Control-Allow-Origin: *` junto con credenciales.
+- Antes de habilitar el reloj, desplegar controlador/rutas/migracion o crear las
+  tablas manualmente. El frontend no funcionara contra una API que aun no tenga
+  registrados los endpoints nuevos.
+
+SOLICITUDES Y APK ANDROID
+-------------------------
+- La app permite solicitar vacaciones por rango de fechas, permisos de dia u
+  horario, y salidas por cita medica con horas de salida/regreso. Las solicitudes
+  quedan PENDIENTE hasta que un perfil de supervision las apruebe o rechace.
+  Solo pueden cancelarse mientras sigan pendientes; no se permite aprobar la
+  solicitud propia.
+- No se calcula ni descuenta saldo vacacional, no se consultan feriados ni se
+  modifica nomina: no se encontro una politica de saldo configurada y el sistema
+  debe conservar el control manual de la empresa. Las vacaciones aprobadas y los
+  permisos aprobados de dia completo aparecen como ausencia autorizada en el
+  reporte. La aprobacion de una cita/permiso por horas no crea marcaciones
+  automaticas ni sustituye la marcacion de asistencia.
+- No se solicitan diagnosticos ni documentos medicos. El comentario de la cita
+  es opcional; se indica al usuario que no incluya datos clinicos.
+- Capacitor esta configurado en `projects/reloj-checador/capacitor.config.ts`
+  y el proyecto nativo
+  Android se encuentra en `projects/reloj-checador/android`.
+- Para compilar APK de depuracion en Windows con JDK y Android SDK configurados:
+  `npm.cmd run android:reloj-checador:debug`
+  El archivo generado queda en
+  `projects/reloj-checador/android/app/build/outputs/apk/debug/app-debug.apk`.
+- Para habilitar el boton de descarga del sitio, publicar el APK en la ruta
+  estatica `/downloads/reloj-checador.apk`. El boton consulta esa ruta y solo se
+  habilita si el instalador existe; no se enlaza un archivo inexistente.
+- El APK de depuracion sirve para pruebas internas y usa una firma de depuracion.
+  Para distribucion a usuarios, generar un APK release y firmarlo con un keystore
+  administrado de forma segura; no guardar el keystore ni sus claves en Git.
+- En el entorno de desarrollo actual no estan instalados Java/JDK, Gradle ni
+  Android SDK. Se genero el proyecto nativo, pero no se produjo un APK aqui. Se
+  requiere configurar esos componentes y construir/firma en una maquina Android.
+
+ALCANCE Y CONSIDERACIONES DE NOMINA
+-----------------------------------
+- Incluye jornadas semanales, tolerancia, asignacion por periodo, entrada/salida,
+  comida opcional, historial, reporte diario, retardos, salida anticipada y flujo
+  de justificacion/resolucion.
+- No incluye huella, reconocimiento facial, geolocalizacion, dispositivos
+  fisicos, calculo de nomina ni exportacion a NOI. Las marcaciones no se editan
+  ni borran desde esta interfaz.
+- Las faltas del reporte se muestran como ausencia cuando no existe entrada en
+  una fecha pasada; no se genera automaticamente una incidencia de falta.
+- La asignacion requiere que el trabajador ya exista, este activo y tenga usuario
+  vinculado en la empresa. Las jornadas actuales son del mismo dia y no admiten
+  turnos que crucen medianoche.
+- Antes de usar en produccion, verificar reglas internas, convenios laborales,
+  zona horaria, retencion de datos y la forma en que las incidencias se llevaran
+  a nomina. Este modulo no determina por si mismo descuentos o cumplimiento legal.

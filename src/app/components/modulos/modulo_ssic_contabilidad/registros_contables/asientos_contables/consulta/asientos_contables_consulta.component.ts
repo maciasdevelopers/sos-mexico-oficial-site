@@ -1,12 +1,13 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { AsientosContablesService } from '../../../../../../servicios/ssic/asientos-contables.service';
-import { TableModule } from 'primeng/table';
-import { ButtonModule } from 'primeng/button';
-import { TagModule } from 'primeng/tag';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import Swal from 'sweetalert2';
+import {
+  AsientoDetalle,
+  AsientosContablesService,
+  EstadoAsiento,
+  TipoMovimientoAsiento
+} from '../../../../../../servicios/ssic/asientos-contables.service';
 
 @Component({
   selector: 'app-asientos-contables-consulta',
@@ -38,57 +39,43 @@ import Swal from 'sweetalert2';
     '../../../../../../styles/field_header.css',
     '../../../contabilidad.css',
     './asientos_contables_consulta.component.css'
-  ],
-  providers: [
-    TableModule,
-    ButtonModule,
-    TagModule
-  ],
+  ]
 })
 export class AsientosContablesConsultaComponent implements OnInit {
-  tokenAsiento: any = null;
-  asiento: any = null;
-  movimientos: any[] = [];
-  loading: boolean = false;
+  tokenAsiento: string | null = null;
+  asiento: AsientoDetalle | null = null;
+  loading = false;
+  errorMensaje = '';
 
   constructor(
-    private asientosService: AsientosContablesService,
-    private route: ActivatedRoute,
-    private router: Router
+    private readonly asientosService: AsientosContablesService,
+    private readonly route: ActivatedRoute,
+    private readonly router: Router
   ) {}
 
   ngOnInit(): void {
-    this.tokenAsiento = this.route.snapshot.params['token_asiento'];
-    if (this.tokenAsiento) {
-      this.cargarAsiento(this.tokenAsiento);
+    this.tokenAsiento = this.route.snapshot.paramMap.get('token_asiento');
+    if (!this.tokenAsiento) {
+      this.errorMensaje = 'No se indicó el asiento que se desea consultar.';
+      return;
     }
+    this.cargarAsiento(this.tokenAsiento);
   }
 
-  cargarAsiento(token: any) {
-    this.loading = true;
-    this.asientosService.detalleAsientoContable(token).subscribe(
-      response => {
-        this.loading = false;
-        if (response.status === 'success') {
-          this.asiento = response.asiento_contable;
-          this.movimientos = response.asiento_contable.movimientos || [];
-        }
-      },
-      error => {
-        this.loading = false;
-        console.log('Error al cargar asiento:', error);
-        Swal.fire({
-          position: 'top-end',
-          icon: 'error',
-          title: 'Error al cargar el asiento contable',
-          showConfirmButton: false,
-          timer: 3000
-        });
-      }
-    );
+  get diferencia(): number {
+    if (!this.asiento) return 0;
+    return Number(this.asiento.total_debe) - Number(this.asiento.total_haber);
   }
 
-  getSeverityEstado(estado: string) {
+  get estaCuadrado(): boolean {
+    return Math.abs(this.diferencia) < 0.00005;
+  }
+
+  get movimientos(): AsientoDetalle['movimientos'] {
+    return this.asiento?.movimientos || [];
+  }
+
+  getSeverityEstado(estado: EstadoAsiento): string {
     switch (estado) {
       case 'BORRADOR':
         return 'warn';
@@ -97,32 +84,53 @@ export class AsientosContablesConsultaComponent implements OnInit {
       case 'CANCELADO':
         return 'danger';
       default:
-        return '';
+        return 'info';
     }
   }
 
-  getSeverityTipo(tipo: string) {
-    switch (tipo) {
-      case 'DEBE':
-        return 'success';
-      case 'HABER':
-        return 'danger';
-      default:
-        return '';
-    }
+  getSeverityTipo(tipo: TipoMovimientoAsiento): string {
+    return tipo === 'DEBE' ? 'success' : 'danger';
   }
 
-  regresar() {
-    this.router.navigate(['./plataformas/ssic/contabilidad/asientos_contables']);
-  }
-
-  imprimir() {
-    Swal.fire({
-      position: 'center',
-      icon: 'info',
-      title: 'Función de impresión en desarrollo',
-      showConfirmButton: false,
-      timer: 3000
+  cargarAsiento(token: string): void {
+    this.loading = true;
+    this.errorMensaje = '';
+    this.asientosService.detalleAsientoContable(token).subscribe({
+      next: response => {
+        this.loading = false;
+        if (response.status !== 'success' || !response.asiento_contable) {
+          this.errorMensaje = response.message || 'No se encontró información del asiento contable.';
+          return;
+        }
+        this.asiento = response.asiento_contable;
+      },
+      error: error => {
+        this.loading = false;
+        this.errorMensaje = this.obtenerMensajeError(error);
+        Swal.fire({
+          position: 'top-end',
+          icon: 'error',
+          title: this.errorMensaje,
+          showConfirmButton: false,
+          timer: 4000
+        });
+      }
     });
+  }
+
+  regresar(): void {
+    this.router.navigate(['/plataformas/ssic/contabilidad/asientos_contables']);
+  }
+
+  imprimir(): void {
+    window.print();
+  }
+
+  private obtenerMensajeError(error: unknown): string {
+    if (error instanceof HttpErrorResponse) {
+      const body = error.error as { message?: string } | null;
+      return body?.message || error.message || 'Ocurrió un error al consultar el asiento.';
+    }
+    return 'Ocurrió un error al consultar el asiento.';
   }
 }
