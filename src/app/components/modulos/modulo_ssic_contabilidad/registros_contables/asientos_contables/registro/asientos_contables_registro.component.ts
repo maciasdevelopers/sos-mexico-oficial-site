@@ -19,7 +19,7 @@ interface MovimientoCaptura extends MovimientoAsiento {
 }
 
 @Component({
-  selector: 'app-asientos-contables-registro',
+  selector: 'cont_asientos_contables_registro',
   templateUrl: './asientos_contables_registro.component.html',
   standalone: false,
   styleUrls: [

@@ -20,7 +20,7 @@ interface ClaveOption {
 }
 
 @Component({
-  selector: 'app-asientos-contables-configuracion',
+  selector: 'cont_asientos_contables_configuracion',
   templateUrl: './asientos_contables_configuracion.component.html',
   standalone: false,
   styleUrls: ['../../../contabilidad.css']

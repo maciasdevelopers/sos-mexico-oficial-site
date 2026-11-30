@@ -54,6 +54,9 @@ export class AsientosContablesListaComponent implements OnInit {
   rows = 10;
   first = 0;
 
+  contVerVentanaRegistro:boolean = false;
+  contVerVentanaConfiguracion:boolean = false;
+
   constructor(
     private readonly asientosService: AsientosContablesService,
     private readonly router: Router
@@ -128,10 +131,6 @@ export class AsientosContablesListaComponent implements OnInit {
 
   verDetalle(token_asiento: string): void {
     this.router.navigate(['/plataformas/ssic/contabilidad/asientos_contables_consulta', token_asiento]);
-  }
-
-  nuevoAsiento(): void {
-    this.router.navigate(['/plataformas/ssic/contabilidad/asientos_contables_registro']);
   }
 
   configurarReglas(): void {
