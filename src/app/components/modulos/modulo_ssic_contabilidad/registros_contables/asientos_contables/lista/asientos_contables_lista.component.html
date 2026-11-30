@@ -43,7 +43,7 @@
             </div>
           </div>
 
-          <p *ngIf="errorMensaje" class="alert alert-danger" role="alert">{{ errorMensaje }}</p>
+          <!--<p *ngIf="errorMensaje" class="alert alert-danger" role="alert">{{ errorMensaje }}</p>-->
 
           <p-table [value]="listaAsientos" [lazy]="true" (onLazyLoad)="onLazyLoad($event)"
             [paginator]="true" [rows]="rows" [first]="first" [totalRecords]="totalRecords"

@@ -69,14 +69,14 @@
           </div>
           <div class="card-body">
             <div class="row mb-3">
-              <div class="col-md-4">
+              <div class="input-group col-md-4">
                 <label for="cuentaMovimiento" class="activeInput">Cuenta Contable <span class="text-danger">*</span></label>
                 <p-select inputId="cuentaMovimiento" name="cuenta_movimiento"
                   [options]="cuentasContables" [(ngModel)]="nuevoMovimiento.cuenta_contable"
                   optionLabel="label" [filter]="true" filterBy="label"
                   placeholder="Buscar cuenta..." [showClear]="true"></p-select>
               </div>
-              <div class="col-md-2">
+              <div class="input-group col-md-2">
                 <label for="tipoMovimiento" class="activeInput">Tipo <span class="text-danger">*</span></label>
                 <p-select inputId="tipoMovimiento" name="tipo_movimiento"
                   [options]="tiposMovimiento" [(ngModel)]="nuevoMovimiento.tipo_movimiento"
