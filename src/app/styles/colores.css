@@ -17,6 +17,18 @@
 .bg-yellow-300{background-color: #ffda6a!important;}
 .bg-red-600{background-color: #b02a37!important;color: white!important;}
 .bg-red-700{background-color: #842029!important;color: white!important;}
+
+.btn-warning-custom {
+  background-color: #ffcd39 !important;
+  border-color: #ffcd39 !important;
+  color: #212529 !important; /* Asegura que el icono pi-replay se vea nítido */
+}
+
+.btn-warning-custom:hover {
+  background-color: #ffca2c !important;
+  border-color: #ffc720 !important;
+}
+
 div.menuSuperior nav ul li.item-sup ul.listNotificaciones li.li-notif-ingresos{
   border-left: 5px solid #45ac29;
 }

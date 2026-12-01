@@ -69,30 +69,35 @@
                 <td>{{ asiento.total_debe | number:'1.2-2' }}</td>
                 <td>{{ asiento.total_haber | number:'1.2-2' }}</td>
                 <td>
-                  <p-tag [severity]="getSeverityEstado(asiento.estado)" [value]="asiento.estado"></p-tag>
+                  <p-tag class="btn btn_extend bg-gray-700" [severity]="getSeverityEstado(asiento.estado)" [value]="asiento.estado"></p-tag>
                 </td>
                 <td>
-                  <button pButton type="button" icon="pi pi-eye"
-                    class="p-button-rounded p-button-info p-button-sm"
-                    (click)="verDetalle(asiento.token_asiento)" pTooltip="Ver Detalle"
-                    tooltipPosition="top"></button>
-                  <button *ngIf="asiento.estado === 'BORRADOR'" pButton type="button" icon="pi pi-pencil"
-                    class="p-button-rounded p-button-warning p-button-sm"
-                    (click)="editarAsiento(asiento.token_asiento)" pTooltip="Editar"
-                    tooltipPosition="top"></button>
-                  <button *ngIf="asiento.estado === 'BORRADOR'" pButton type="button" icon="pi pi-trash"
-                    class="p-button-rounded p-button-danger p-button-sm"
-                    (click)="eliminarAsiento(asiento.token_asiento)" pTooltip="Eliminar"
-                    tooltipPosition="top"></button>
-                  <button *ngIf="asiento.estado === 'BORRADOR'" pButton type="button" icon="pi pi-check"
-                    class="p-button-rounded p-button-success p-button-sm"
-                    (click)="autorizarAsiento(asiento.token_asiento)" pTooltip="Autorizar"
-                    tooltipPosition="top"></button>
-                  <button *ngIf="asiento.estado === 'AUTORIZADO' && !asiento.asiento_reversa_de && !asiento.tiene_reversa"
-                    pButton type="button" icon="pi pi-replay"
-                    class="p-button-rounded p-button-warning p-button-sm"
-                    (click)="revertirAsiento(asiento.token_asiento)" pTooltip="Crear reversa"
-                    tooltipPosition="top"></button>
+                  <div class="flex_td" style="display: flex;flex-wrap: wrap;flex-direction: row;justify-content: space-around;">
+                    <a pButton type="button" icon="pi pi-eye" class="btn bg-blue-600 p-button-info p-button-sm"
+                      (click)="verDetalle(asiento.token_asiento)" pTooltip="Ver Detalle"
+                      tooltipPosition="top"></a>
+                    @if (asiento.estado === 'BORRADOR') {
+                    <a pButton type="button" icon="pi pi-pencil"
+                      class="btn btn-warning-custom p-button-sm"
+                      (click)="editarAsiento(asiento.token_asiento)" pTooltip="Editar"
+                      tooltipPosition="top"></a>
+                    <a pButton type="button" icon="pi pi-trash"
+                      class="btn text-bg-danger rounded-3 p-button-sm"
+                      (click)="eliminarAsiento(asiento.token_asiento)" pTooltip="Eliminar"
+                      tooltipPosition="top"></a>
+                    <a pButton type="button" icon="pi pi-check"
+                      class="btn text-bg-success rounded-3 p-button-sm"
+                      (click)="autorizarAsiento(asiento.token_asiento)" pTooltip="Autorizar"
+                      tooltipPosition="top"></a>
+                    }
+                    @if (asiento.estado === 'AUTORIZADO' && !asiento.asiento_reversa_de && !asiento.tiene_reversa) {
+                    <a 
+                      pButton type="button" icon="pi pi-replay"
+                      class="btn btn-warning-custom p-button-sm"
+                      (click)="revertirAsiento(asiento.token_asiento)" pTooltip="Crear reversa"
+                      tooltipPosition="top"></a>
+                    }
+                  </div>
                 </td>
               </tr>
             </ng-template>

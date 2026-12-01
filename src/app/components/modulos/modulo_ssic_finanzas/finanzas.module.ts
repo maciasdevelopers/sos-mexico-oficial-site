@@ -81,7 +81,6 @@ import { DeudoresRegistroComponent } from './catalogos/deudores/deudores-registr
 import { ListboxModule } from 'primeng/listbox';
 import { DialogModule } from 'primeng/dialog';
 import { OpAnticiposComponent } from './ordenes-pago/op-anticipos/op-anticipos.component';
-import { OpAcreedoresComponent } from './ordenes-pago/op-acreedores/op-acreedores.component';
 import { OpDeudoresComponent } from './ordenes-pago/op-deudores/op-deudores.component';
 import { DatePickerModule } from 'primeng/datepicker';
 import { IconFieldModule } from 'primeng/iconfield';
@@ -147,6 +146,9 @@ import { OcClientes } from './ordenes-cobro/oc-clientes/oc-clientes';
 import { OcAnticipos } from './ordenes-cobro/oc-anticipos/oc-anticipos';
 import { OcGraficaGeneral } from './ordenes-cobro/oc-grafica-general/oc-grafica-general';
 import { OcInfoFactVenta } from './ordenes-cobro/oc-detalle-factura-informative/oc-info-fact-venta/oc-info-fact-venta';
+import { OpAcreeList } from './ordenes-pago/op-acreedores/op-acree-list/op-acree-list';
+import { OpAcreeDesgDeuda } from './ordenes-pago/op-acreedores/op-acree-desg-deuda/op-acree-desg-deuda';
+import { OpAcreeRegMovim } from './ordenes-pago/op-acreedores/op-acree-reg-movim/op-acree-reg-movim';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -187,7 +189,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     DeudoresListaComponent,
     DeudoresRegistroComponent,
     OpAnticiposComponent,
-    OpAcreedoresComponent,
     OpDeudoresComponent,
     OpLiberadas,
     DispersionNominasComponent,
@@ -248,6 +249,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     OcAnticipos,
     OcGraficaGeneral,
     OcInfoFactVenta,
+    OpAcreeList,
+    OpAcreeDesgDeuda,
+    OpAcreeRegMovim,
   ],
   imports: [
     //BrowserModule,

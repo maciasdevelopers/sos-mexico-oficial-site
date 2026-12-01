@@ -1,59 +1,59 @@
-import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, Input, OnInit, output, ViewChild } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { NgxFileDropEntry } from 'ngx-file-drop';
-import { AcreedoresService } from '../../../../../servicios/acreedores.service';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
-import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { Usuarios } from '../../../../../modelos/Usuarios';
+import { AcreedoresService } from '../../../../../../servicios/acreedores.service';
+import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
+import { ValidatorServService } from '../../../../../../servicios/validator-serv.service';
+import { Usuarios } from '../../../../../../modelos/Usuarios';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { CajaServService } from '../../../../../servicios/ssic/caja-serv.service';
-import { CuentbancService } from '../../../../../servicios/ssic/cuentbanc.service';
-import { MonederoElectService } from '../../../../../servicios/ssic/monedero-elect.service';
-import { MonedasService } from '../../../../../servicios/monedas.service';
-import { DeudoresService } from '../../../../../servicios/deudores.service';
+import { SentinelArkManager } from '../../../../../../servicios/sentinel-ark-manager';
+import { CajaServService } from '../../../../../../servicios/ssic/caja-serv.service';
+import { CuentbancService } from '../../../../../../servicios/ssic/cuentbanc.service';
+import { MonederoElectService } from '../../../../../../servicios/ssic/monedero-elect.service';
+import { MonedasService } from '../../../../../../servicios/monedas.service';
+import { DeudoresService } from '../../../../../../servicios/deudores.service';
 import numeral from 'numeral';
 import Swal from 'sweetalert2';
-import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
-import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
-import { SessionContextService } from '../../../../../servicios/session-context';
+import { OrdenPagoService } from '../../../../../../servicios/ssic/orden-pago.service';
+import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
+import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
+import { SessionContextService } from '../../../../../../servicios/session-context';
 
 @Component({
-  selector: 'app_ordenes_pago_op_acreedores',
+  selector: 'app_ordenes_pago_op_acreedor_movimientos_registro',
   standalone: false,
-  templateUrl: './op-acreedores.component.html',
+  templateUrl: './op-acree-reg-movim.html',
   styleUrls: [
-    '../../../../../styles/listas_ps.css',
-    '../../../../../styles/datatable.css',
-    '../../../../../styles/tabs.css',
-    '../../../../../styles/input_group.css',
-    '../../../../../styles/buttons.css',
-    '../../../../../styles/modals.css',
-    '../../../../../styles/cabecera.css',
-    '../../../../../styles/clientes.css',
-    '../../../../../styles/collapsible.css',
-    '../../../../../styles/encabezados.css',
-    '../../../../../styles/buscador.css',
-    '../../../../../styles/radioButtons.css',
-    '../../../../../styles/paginador.css',
-    '../../../../../styles/breadcrumb.css',
-    '../../../../../styles/dropdown.css',
-    '../../../../../styles/canvas.css',
-    '../../../../../styles/loading.css',
-    '../../../../../styles/navegador.css',
-    '../../../../../styles/listas_ps.css',
-    '../../../../../styles/landing.css',
-    '../../../../../styles/colores.css',
-    '../../../../../styles/field_header.css',
-    '../../../../../styles/switches.css',
-    '../../finanzas.css',
-    './op-acreedores.component.css',
+    '../../../../../../styles/listas_ps.css',
+    '../../../../../../styles/datatable.css',
+    '../../../../../../styles/tabs.css',
+    '../../../../../../styles/input_group.css',
+    '../../../../../../styles/buttons.css',
+    '../../../../../../styles/modals.css',
+    '../../../../../../styles/cabecera.css',
+    '../../../../../../styles/clientes.css',
+    '../../../../../../styles/collapsible.css',
+    '../../../../../../styles/encabezados.css',
+    '../../../../../../styles/buscador.css',
+    '../../../../../../styles/radioButtons.css',
+    '../../../../../../styles/paginador.css',
+    '../../../../../../styles/breadcrumb.css',
+    '../../../../../../styles/dropdown.css',
+    '../../../../../../styles/canvas.css',
+    '../../../../../../styles/loading.css',
+    '../../../../../../styles/navegador.css',
+    '../../../../../../styles/listas_ps.css',
+    '../../../../../../styles/landing.css',
+    '../../../../../../styles/colores.css',
+    '../../../../../../styles/field_header.css',
+    '../../../../../../styles/switches.css',
+    '../../../finanzas.css',
+    './op-acree-reg-movim.css'
   ]
 })
-export class OpAcreedoresComponent implements OnInit {
-  public usuario: Usuarios;
-  public identidad: any;
+export class OpAcreeRegMovim {
+  public tokenAcreedor:string = "";
+  acreeDetalleData: any = [];
 
   public pay_importe: number = 0;
 
@@ -76,13 +76,6 @@ export class OpAcreedoresComponent implements OnInit {
   public emp_moneda_code: string = "";
   public emp_moneda_decimales: string = "";
 
-  //acreedores 
-  indicadorAcree:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
-  rangoPeriodoAcree: Date[] | undefined;
-  list_acreedores_general: any = [];
-  acreeDetalleData: any = [];
-  public acreeDetalleVer:boolean = false;
-  public activeAcreeTab: string = '0';
   search_acreedor_estado_de_cuenta: any = [];
   search_pagos_acreedor_list: string = "";
   search_acreedor_movimientos_realizados: string = "";
@@ -112,6 +105,7 @@ export class OpAcreedoresComponent implements OnInit {
 
   //deudores
   deudorDetalleForCompensacion: any = [];
+  movimientoAcreeRealizado = output<void>();
 
   constructor(
     private acreedServ: AcreedoresService,
@@ -129,33 +123,16 @@ export class OpAcreedoresComponent implements OnInit {
     private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef
   ) {
-    this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
-    this.identidad = this.sentinela.getIdentifUsuario();
   }
 
   ngOnInit(): void {
-    this.getRespuestaOrdSeccionModule();
+    if (this.listaCajasRegistradas.length === 0) this.showCajasRegistradas();
+    if (this.listaCuentasBancarias.length === 0) this.getCuentasBancarias();
+    if (this.listaCuentasMonederoElectronico.length === 0) this.getMonederosElectronicos();
+    if (this.catalogo_monedas_api.length === 0) this.monedas_lista();
+    //this.getRespuestaOrdSeccionModule();
     this.emp_moneda_code = this.sessionContext.empresa_data?.e_moneda_code;
     this.emp_moneda_decimales = this.sessionContext.empresa_data?.e_moneda_decimales;
-    this.getRespuestaAcreedores();
-    this.getRespuestaAnticipos();
-    this.search_acreedor_estado_de_cuenta = [
-      'tipo_registro_e_cuenta', 
-      'folio_e_cuenta', 
-      'cancelacion_doc_anterior', 
-      'fecha_contabilizacion',
-      'tipo_cambio_movimiento', 
-      'forma_pago_vinculada', 
-      'forma_pago_cfdi', 
-      'metodo_pago_cfdi',
-      'f_m_pago_cfdi',
-      'observacionesPago',
-      'pago_moneda',
-      'monto_pago', 
-      'estado_cuenta_debe_format', 
-      'estado_cuenta_haber_format',
-      'estado_cuenta_saldo_format'
-    ];
     this.search_cajas_registradas = ['caja_folio', 'caja_alias', 'establecimiento', 'salDoCaja', 'select_for_pagos', 'token_caja'];
     this.search_cuentas_bancarias = ['select_for_pagos', 'folio_cuenta', 'banco_clave', 'banco_nombre_comercial', 'token_cuenta', 'cuenta_bancaria', 'cuenta_view', 'cuenta_time', 'saldo_cuenta_format'];
     this.search_cuentas_monedero_electronico = ['select_for_pagos', 'token_cuentaMon', 'folio_cuenta', 'monedero', 'cuenta_frontend', 'saldo_cuenta_format'];
@@ -163,89 +140,29 @@ export class OpAcreedoresComponent implements OnInit {
       'metodo_pago_cfdi', 'monto_pago', 'tipo_cambio', 'observacionesPago', 'token_pagos', 'debe_format'];
   }
 
-  getRespuestaOrdSeccionModule() {
-    this.relInterna.mensajeOrdPagoSeccionModule$.subscribe(
-      (mensaje: any) => {
-        if (mensaje == "seccion_op_acreedores") {
-          console.log(mensaje);
-          if (this.list_acreedores_general.length === 0) this.catalogo_acreedores('hoy');
-        }
-      }
-    );
-  }
-
-  getRespuestaAnticipos() {
-    this.relInterna.mensajeAnticipoDeudorInsert$.subscribe(
-      (mensaje: any) => {
-        if (mensaje == "anticipo_autorizado") {
-          this.lista_acreedores();
-        }
-      }
-    );
-  }
-
-  getRespuestaAcreedores() {
-    this.relInterna.mensajeListaAcreedores$.subscribe(
-      (mensaje: any) => {
-        console.log(mensaje)
-        if (mensaje == "listar_acreedores") {
-          this.lista_acreedores();
-        }
-      }
-    );
-  }
-
-  lista_acreedores() {
-    this.catalogo_acreedores(this.indicadorAcree);
-  }
-
-  catalogo_acreedores(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
-    this.indicadorAcree = filtro;
-    let periodo_inicio = '';
-    let periodo_fin = '';
-
-    if (filtro == 'otras_fechas') {
-      var acree_gral_otras_fechas = document.getElementById("acree_gral_otras_fechas");
-      if (this.rangoPeriodoAcree && this.rangoPeriodoAcree[1]) {
-        const dateInicio = this.rangoPeriodoAcree[0];
-        const dateFin = this.rangoPeriodoAcree[1];
-        if (dateInicio && dateFin) {
-          const validacionInicio = this.validator.filtroFecha(dateInicio.toISOString().split('T')[0]);
-          const validacionFin = this.validator.filtroFecha(dateFin.toISOString().split('T')[0]);
-          if (validacionInicio && validacionFin) {
-            periodo_inicio = dateInicio.toISOString().split('T')[0];
-            periodo_fin = dateFin.toISOString().split('T')[0];
-            this.validator.correctoInputRow(acree_gral_otras_fechas);
-          } else {
-            this.validator.errorInputRow(acree_gral_otras_fechas);
-          }
-        } else {
-          this.validator.errorInputRow(acree_gral_otras_fechas);
-          return;
-        }
-      } else {
-        this.validator.errorInputRow(acree_gral_otras_fechas);
-      }
-    }
-
-    this.acreedServ.catalogoAcreedoresGeneral(filtro,periodo_inicio,periodo_fin).subscribe({
-      next: (response) => this.procesarRespuestaAcree(response),
-      error: (err) => this.manejarErrorAcree(err)
-    });
-  }
-
-  private procesarRespuestaAcree(response: any) {
-    if (response.status === 'success') {
-      this.list_acreedores_general = response.acreedores;
-      this.cd.detectChanges();
-    } else {
-      this.list_acreedores_general = [];
+  @Input() set acreedor_token_id(valor: string){
+    if (valor) {
+      this.tokenAcreedor = valor;
+      this.infoAcreeDetalle();
     }
   }
 
-  private manejarErrorAcree(error: any) {
-    console.error('Error al cargar acreedores:', error);
-    this.list_acreedores_general = [];
+  infoAcreeDetalle() {
+    this.limpiaAcreedorSeccionPagos();
+    this.acreedServ.verDetalleAcreedorPagos(this.tokenAcreedor).subscribe(
+      response => {
+        if (response.status == 'success') {
+          console.log(response)
+          this.acreeDetalleData = response.acreedor;
+          this.acreeDetalleData.forEach((acr: any) => {
+            this.acree_pagos_lista_for_movimientos = acr.pagos_acreedor_list;
+          });
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 
   showCajasRegistradas() {
@@ -301,67 +218,7 @@ export class OpAcreedoresComponent implements OnInit {
     )
   }
 
-  infoAcreeDetalle(token_cat_acreedores: any) {
-    this.limpiaAcreedorSeccionPagos();
-    this.acreedServ.verDetalleAcreedorPagos(token_cat_acreedores).subscribe(
-      response => {
-        if (response.status == 'success') {
-          console.log(response)
-          this.acreeDetalleData = response.acreedor;
-          this.acreeDetalleData.forEach((acr: any) => {
-            this.acree_pagos_lista_for_movimientos = acr.pagos_acreedor_list;
-          });
-          this.acreeDetalleVer = true;
-        }
-      },
-      error => {
-        console.log(error);
-      }
-    );
-  }
 
-  data_para_pagos_m_b_m(){
-    if (this.listaCajasRegistradas.length === 0) this.showCajasRegistradas();
-    if (this.listaCuentasBancarias.length === 0) this.getCuentasBancarias();
-    if (this.listaCuentasMonederoElectronico.length === 0) this.getMonederosElectronicos();
-    if (this.catalogo_monedas_api.length === 0) this.monedas_lista();
-  }
-
-  descarga_excel_acredores() {
-    const columnas: ExcelColumnas[] = [
-      { label: "folio", field: "folio", align: "left" },
-      { label: "acreedor", field: "nombre", align: "left" },
-      { label: this.translate.instant("comercial_name"), field: "nombre_comercial", align: "left" },
-      { label: "pais", field: "pais", align: "left" },
-      { label: "rfc", field: "rfc_acree", align: "left" },
-      { label: "idTax", field: "tax_id_acree", align: "left" },
-      { label: "Cuenta contable", field: "cuenta_contable", align: "left" },
-      { label: "Deuda al acreedor", field: "deuda_al_acreedor", align: "right" }
-    ];
-    this.servXlsx.descarga_xlsx_documento(this.list_acreedores_general, columnas, 'Acreedores', 'acreedores.xlsx');
-  }
-
-  descarga_excel_acr_estado_cuenta(estado_de_cuenta: any) {
-    const est_cuenta_acr = estado_de_cuenta.map((payDone: any) => ({
-      ...payDone,
-      excel_folio_est_cuenta: payDone.tipo_registro_e_cuenta == 'PAGO' ? payDone.pago_folio : (payDone.tipo_registro_e_cuenta == 'CANCELACION' ? payDone.cancelacion_folio : payDone.movimiento_folio),
-      excel_forma_pago: payDone.forma_pago_cfdi + " / " + payDone.metodo_pago_cfdi
-    }));
-    const columnas: ExcelColumnas[] = [
-      { label: "folio", field: "excel_folio_est_cuenta", align: "center" },
-      { label: this.translate.instant("fecha_cont"), field: "fecha_contabilizacion", align: "center" },
-      { label: this.translate.instant("doc_ant"), field: "cancelacion_doc_anterior", align: "center" },
-      { label: this.translate.instant("f_pago"), field: "forma_pago_vinculada", align: "center" },
-      { label: this.translate.instant("f_m_pago_cfdi"), field: "excel_forma_pago", align: "center" },
-      { label: this.translate.instant("observ"), field: "observacionesPago", align: "left" },
-      { label: this.translate.instant("total_import"), field: "monto_pago", align: "right" },
-      { label: this.translate.instant("mon_tipo_cambio"), field: "tipo_cambio_movimiento", align: "right" },
-      { label: "debe", field: "estado_cuenta_debe_format", align: "right" },
-      { label: "haber", field: "estado_cuenta_haber_format", align: "right" },
-      { label: "saldo", field: "estado_cuenta_saldo_format", align: "right" }
-    ];
-    this.servXlsx.descarga_xlsx_documento(est_cuenta_acr, columnas, 'Estado de cuenta de acreedores', 'estado_de_cuenta_de_acreedores.xlsx');
-  }
 
   select_acree_pago_fecha_contab(event: any): void {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value);
@@ -842,9 +699,9 @@ export class OpAcreedoresComponent implements OnInit {
                 this.formElement.nativeElement.reset();
                 form.resetForm();
                 this.limpiaAcreeSeccionPagos();
-                this.lista_acreedores();
+                //this.lista_acreedores();
                 //this.infoAcreeDetalle(token_cat_acreedores);
-                this.acreeDetalleVer = false;
+                this.movimientoAcreeRealizado.emit();
               }
               if (response.status == 'error') {
                 Swal.fire({
@@ -863,5 +720,4 @@ export class OpAcreedoresComponent implements OnInit {
       }
     })
   }
-
 }

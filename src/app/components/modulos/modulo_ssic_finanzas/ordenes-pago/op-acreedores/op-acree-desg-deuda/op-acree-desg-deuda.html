@@ -1,0 +1,146 @@
+@for (acrInfo of acreeEstadoCuentaDetalle; track $index) {
+  <div class="col-12 row">
+    <div class="col-12 field_header">
+      <h6 class="title">Folio</h6>
+      <h6 class="content">{{acrInfo.folio}}</h6>
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">Tipo de acreedor</h6>
+      <h6 class="content">{{acrInfo.tipo}}</h6>
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">Tipo de persona</h6>
+      <h6 class="content">{{acrInfo.subtipo}}</h6>
+    </div>
+    <div class="col-12 field_header" *ngIf="acrInfo.rfc_acr != ''">
+      <h6 class="title">RFC con Homoclave</h6>
+      <h6 class="content">{{acrInfo.rfc_acr}}</h6>
+    </div>
+    <div class="col-12 field_header" *ngIf="acrInfo.tax_id_acr != ''">
+      <h6 class="title">Tax ID</h6>
+      <h6 class="content">{{acrInfo.tax_id_acr}}</h6>
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">Nombre / Raz&oacute;n social</h6>
+      <h6 class="content">{{acrInfo.nombre}}</h6>
+    </div>
+    <div class="col-12 field_header" *ngIf="acrInfo.nombre_comercial != ''">
+      <h6 class="title">Nombre Comercial</h6>
+      <h6 class="content">{{acrInfo.nombre_comercial}}</h6>
+    </div>
+    <div class="col-12 field_header" *ngIf="acrInfo.cuenta_contable != ''">
+      <h6 class="title">Cuenta contable</h6>
+      <h6 class="content">{{acrInfo.cuenta_contable}}</h6>
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">Deuda al acreedor</h6>
+      <h6 class="content">{{acrInfo.acr_total_saldo}}</h6>
+    </div>
+    <div class="col-12" style="padding: 0!important;margin-top: 5px!important;">
+      <p-table #acrEstCuenta [value]="acrInfo.estado_de_cuenta" showGridlines [resizableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }" [globalFilterFields]="search_acreedor_estado_de_cuenta">
+        <ng-template #caption>
+          <div class="flex"
+            style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
+            <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="margin-right:5px!important;"
+              (click)="descarga_excel_acr_estado_cuenta(acrInfo.estado_de_cuenta);">descargar
+              <i class="fa-solid fa-file-excel"></i>
+            </a>
+            <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="acrEstCuenta.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th pResizableColumn pSortableColumn="folio_e_cuenta">folio&nbsp;<p-sortIcon field="folio_e_cuenta" /></th>
+            <th pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
+            <th pResizableColumn pSortableColumn="cancelacion_doc_anterior">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="cancelacion_doc_anterior" /></th>
+            <th pResizableColumn pSortableColumn="forma_pago_vinculada">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="forma_pago_vinculada" /></th>
+            <th pResizableColumn pSortableColumn="forma_pago_cfdi">{{'f_m_pago_cfdi' | translate}}&nbsp;<p-sortIcon field="forma_pago_cfdi" /></th>
+            <th pResizableColumn pSortableColumn="observacionesPago">{{'observ' | translate}}&nbsp;<p-sortIcon field="observacionesPago" /></th>
+            <th pResizableColumn pSortableColumn="monto_pago">{{'total_import' | translate}}&nbsp;<p-sortIcon field="monto_pago" /></th>
+            <th pResizableColumn pSortableColumn="tipo_cambio_movimiento">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="tipo_cambio_movimiento" /></th>
+            <th pResizableColumn pSortableColumn="estado_cuenta_debe_format">debe&nbsp;(-)&nbsp;<p-sortIcon field="estado_cuenta_debe_format" /></th>
+            <th pResizableColumn pSortableColumn="estado_cuenta_haber_format">haber&nbsp;(+)&nbsp;<p-sortIcon field="estado_cuenta_haber_format" /></th>
+            <th pResizableColumn pSortableColumn="estado_cuenta_saldo_format">saldo&nbsp;(=)&nbsp;<p-sortIcon field="estado_cuenta_saldo_format" /></th>            
+            <!--cancelacion cancel_buy-->
+            <th class="ultimo"></th>
+            <th pSortableColumn="pago_orden_cancel_fecha_cont">fecha de cancelaci&oacute;n&nbsp;<p-sortIcon field="pago_orden_cancel_fecha_cont" /></th>
+            <th pSortableColumn="pago_orden_cancel_user">cancela&nbsp;<p-sortIcon field="pago_orden_cancel_user" /></th>
+            <th pSortableColumn="pago_orden_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_orden_cancel_comentarios" /></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-estCuentAcree let-i="rowIndex">
+          <tr>
+            <td class="name">{{estCuentAcree.folio_e_cuenta}}</td>
+            <td>{{estCuentAcree.fecha_contabilizacion}}</td>
+            <td>{{estCuentAcree.cancelacion_doc_anterior}}</td>
+            <td>{{estCuentAcree.forma_pago_vinculada}}</td>
+            <td>{{estCuentAcree.f_m_pago_cfdi}}</td>
+            <td>{{estCuentAcree.observacionesPago}}</td>
+            <td class="td_importes">{{estCuentAcree.monto_pago}}</td>
+            <td class="td_importes">{{estCuentAcree.tipo_cambio_movimiento}}</td>
+            <td class="td_importes">{{estCuentAcree.estado_cuenta_debe_format}}</td>
+            <td class="td_importes">{{estCuentAcree.estado_cuenta_haber_format}}</td>
+            <td class="td_importes">{{estCuentAcree.estado_cuenta_saldo_format}}</td>
+            
+            <td class="ultimo">
+              @if (estCuentAcree.op_cancel) {
+                <a class="btn btn_extend bg-gray-700" disabled aria-disabled="true">
+                  <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Moviemiento cancelado
+                </a>
+              } @else {
+                <a class="btn btn_extend text-bg-danger rounded-3" (click)="mov_acree_solicitar_cancelacion(estCuentAcree);">
+                  <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
+                </a>
+              }
+            </td>
+            <td>{{estCuentAcree.estado_cuenta_cancel_fecha_cont}}</td>
+            <td>{{estCuentAcree.estado_cuenta_cancel_user}}</td>
+            <td>{{estCuentAcree.estado_cuenta_cancel_comentarios}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="15" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <tr>
+            <td class="td_importes" colspan="8"><strong>Totales</strong></td>
+            <td class="td_importes"><strong>{{acrInfo.acr_total_debe}}<!--{{ totalDebe | currency:'MXN':'symbol' }}--></strong></td>
+            <td class="td_importes"><strong>{{acrInfo.acr_total_haber}}<!--{{ totalHaber | currency:'MXN':'symbol' }}--></strong></td>
+            <td class="td_importes"><strong>{{acrInfo.acr_total_saldo}}<!--{{ totalSaldo | currency:'MXN':'symbol' }}--></strong></td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+}
+
+<p-dialog header="Cancelaci&oacute;n de movimiento {{cancelacion_mov_acree_folio}}" class="window_cancelacion" [(visible)]="mov_acree_window_cancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (viewNewCancelacionForm) {
+    <form class="formCancelMovAcree" #formCancelMovAcree="ngForm" name="formCancelMovAcree" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelacionPago && mov_acree_enviar_solicitud_cancelacion(formCancelMovAcree);">
+      <div class="col-12 input-group">
+        <label class="activeInput" for="cancelPayFechaCont">{{'fecha_cont' | translate}}</label>
+        <input id="cancelPayFechaCont" name="cancelPayFechaCont" type="date" (change)="cancel_fecha_contabilizacion($event.target);">
+      </div>
+      <div class="col-12 input-group" style="margin-bottom: 10px!important;">
+        <label class="activeInput" for="cancelPayObservaciones">{{'observ' | translate}}</label>
+        <textarea id="cancelPayObservaciones" name="cancelPayObservaciones" class="validate" (keyup)="keyupObservacionCancelacion($event.target);"></textarea>
+      </div>
+      <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegistroCancelacionPago ? 'disabled' : ''" 
+          [attr.disabled]="!validaRegistroCancelacionPago ? true : null" [attr.aria-disabled]="!validaRegistroCancelacionPago ? true : null">
+          <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+        </button>
+      </div>
+    </form>
+  }
+</p-dialog>
