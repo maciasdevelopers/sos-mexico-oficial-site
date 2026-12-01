@@ -57,7 +57,10 @@ export class OpDeudorList {
   indicadorDeudores:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoDeudores: Date[] | undefined;
 
-  public deudorDetalleVer:boolean = false;
+  public deuWindowDesgloseDeudaVer:boolean = false;
+  public deuTokenDesgloseDeuda:string = '';
+  public deuWindowRegistroMovimientoVer:boolean = false;
+  public deuTokenRegistroMov:string = '';
   
   constructor(
     private deudorServ: DeudoresService,
@@ -175,11 +178,13 @@ export class OpDeudorList {
     this.servXlsx.descarga_xlsx_documento(this.list_deudores_general, columnas, 'Deudores', 'deudores.xlsx');
   }
 
-  infodeuDetalle(token_cat_deudores: any) {
-    this.deudorDetalleVer = true;
+  infodeuDeudaDesglose(deudor: any) {
+    this.deuWindowDesgloseDeudaVer = true;
+    this.deuTokenDesgloseDeuda = deudor.token_cat_deudores;
   }
 
-  infodeuDetalle(token_cat_deudores: any) {
-    this.deudorDetalleVer = true;
+  infodeuNuevoMovimiento(deudor: any) {
+    this.deuWindowRegistroMovimientoVer = true;
+    this.deuTokenRegistroMov = deudor.token_cat_deudores;
   }
 }

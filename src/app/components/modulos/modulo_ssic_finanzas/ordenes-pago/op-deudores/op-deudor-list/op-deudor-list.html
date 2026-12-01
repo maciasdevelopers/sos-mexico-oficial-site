@@ -60,12 +60,12 @@
   <ng-template #body let-row_deu>
     <tr>
       <td class="ultimo">
-        <a class="btn bg-blue-600" (click)="infodeuDetalle(row_deu.token_cat_deudores);">
+        <a class="btn bg-blue-600" (click)="infodeuDeudaDesglose(row_deu);">
           <i class="fa-solid fa-info"></i>
         </a>
       </td>
       <td class="ultimo">
-        <a class="btn bg-blue-600" (click)="infodeuDetalle(row_deu.token_cat_deudores);">
+        <a class="btn bg-blue-600" (click)="infodeuNuevoMovimiento(row_deu);">
           <i class="fa-solid fa-info"></i>
         </a>
       </td>
@@ -91,10 +91,14 @@
   </ng-template>
 </p-table>
 
-<p-dialog header="Informaci&oacute;n del deudor" [(visible)]="deudorDetalleVer" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <app_ordenes_pago_op_deudor_desg_deuda></app_ordenes_pago_op_deudor_desg_deuda>
+<p-dialog header="Informaci&oacute;n del deudor" [(visible)]="deuWindowDesgloseDeudaVer" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+ @if (deuWindowDesgloseDeudaVer) {
+   <app_ordenes_pago_op_deudor_desg_deuda></app_ordenes_pago_op_deudor_desg_deuda>
+ } 
 </p-dialog>
 
-<p-dialog header="Informaci&oacute;n del deudor" [(visible)]="deudorDetalleVer" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-  <app_ordenes_pago_op_deudor_reg_movim></app_ordenes_pago_op_deudor_reg_movim>
+<p-dialog header="Informaci&oacute;n del deudor" [(visible)]="deuWindowRegistroMovimientoVer" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (deuWindowRegistroMovimientoVer) {
+    <app_ordenes_pago_op_deudor_reg_movim></app_ordenes_pago_op_deudor_reg_movim>
+  }
 </p-dialog>
