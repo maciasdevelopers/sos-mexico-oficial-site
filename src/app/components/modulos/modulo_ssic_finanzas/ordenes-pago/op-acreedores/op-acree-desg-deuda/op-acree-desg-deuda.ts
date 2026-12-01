@@ -168,7 +168,7 @@ export class OpAcreeDesgDeuda {
       }).then((result) => {
         if (result.isConfirmed) {
           this.viewNewCancelacionForm = false;
-          this.acreedServ.movAcreedorSolicitarCancelacion(this.cancelacion_mov_acree_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
+          this.acreedServ.movAcreedorSolicitarCancelacion(this.tokenAcreedorDeuda,this.cancelacion_mov_acree_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {

@@ -64,6 +64,11 @@
           <i class="fa-solid fa-info"></i>
         </a>
       </td>
+      <td class="ultimo">
+        <a class="btn bg-blue-600" (click)="infodeuDetalle(row_deu.token_cat_deudores);">
+          <i class="fa-solid fa-info"></i>
+        </a>
+      </td>
       <td>{{row_deu.folio}}</td>
       <td [ngClass]="row_deu.deu_titular != 'N/A' ? 'name' : ''">{{row_deu.deu_titular}}</td>
       <td [ngClass]="row_deu.nombre_comercial != 'N/A' ? 'name' : ''">{{row_deu.nombre_comercial}}</td>

@@ -53,26 +53,63 @@ import { SessionContextService } from '../../../../../../servicios/session-conte
   ]
 })
 export class OpDeudorList {
-
   list_deudores_general: any = [];
   indicadorDeudores:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoDeudores: Date[] | undefined;
 
   public deudorDetalleVer:boolean = false;
-
-  deudorDetalleData: any = [];
-  deu_pagos_lista_for_movimientos: any = [];
-
-
-
-    constructor(
+  
+  constructor(
     private deudorServ: DeudoresService,
+    private relInterna: ComunicacionInternaService,
     private validator: ValidatorServService,
     private translate: TranslateService,
     private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef
   ) {
   
+  }
+
+  ngOnInit(): void {
+    this.getRespuestaOrdSeccionModule();
+    this.getRespuestaDeudores();
+    this.getRespuestaAnticipos();
+  }
+
+  getRespuestaOrdSeccionModule() {
+    this.relInterna.mensajeOrdPagoSeccionModule$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "seccion_op_deudores") {
+          console.log(mensaje);
+          if (this.list_deudores_general.length === 0) this.ver_lista_deudores('hoy');
+        }
+      }
+    );
+  }
+
+  getRespuestaAnticipos() {
+    this.relInterna.mensajeAnticipoDeudorInsert$.subscribe(
+      (mensaje: any) => {
+        if (mensaje == "anticipo_autorizado") {
+          this.lista_deudores();
+        }
+      }
+    );
+  }
+
+  getRespuestaDeudores() {
+    this.relInterna.mensajeListaDeudores$.subscribe(
+      (mensaje: any) => {
+        console.log(mensaje)
+        if (mensaje == "listar_deudores") {
+          this.lista_deudores();
+        }
+      }
+    );
+  }
+
+  lista_deudores() {
+    this.ver_lista_deudores(this.indicadorDeudores);
   }
 
   ver_lista_deudores(filtro: 'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas') {
@@ -110,6 +147,20 @@ export class OpDeudorList {
     });
   }
 
+  private procesarRespuestaDeudores(response: any) {
+    if (response.status === 'success') {
+      this.list_deudores_general = response.deudores;
+      this.cd.detectChanges();
+    } else {
+      this.list_deudores_general = [];
+    }
+  }
+
+  private manejarErrorDeudores(error: any) {
+    console.error('Error al cargar pagos realizados:', error);
+    this.list_deudores_general = [];
+  }
+
   descarga_excel_deudores() {
     const columnas: ExcelColumnas[] = [
       { label: "folio", field: "folio", align: "left" },
@@ -128,18 +179,7 @@ export class OpDeudorList {
     this.deudorDetalleVer = true;
   }
 
-  private procesarRespuestaDeudores(response: any) {
-    if (response.status === 'success') {
-      this.list_deudores_general = response.deudores;
-      this.cd.detectChanges();
-    } else {
-      this.list_deudores_general = [];
-    }
+  infodeuDetalle(token_cat_deudores: any) {
+    this.deudorDetalleVer = true;
   }
-
-  private manejarErrorDeudores(error: any) {
-    console.error('Error al cargar pagos realizados:', error);
-    this.list_deudores_general = [];
-  }
-
 }
