@@ -53,6 +53,7 @@ export class OpAcreeDesgDeuda {
 
   constructor(
     private acreedServ: AcreedoresService,
+    private relInterna: ComunicacionInternaService,
     private validator: ValidatorServService,
     private translate: TranslateService,
     private servXlsx: DescargaExcel,
@@ -167,7 +168,7 @@ export class OpAcreeDesgDeuda {
       }).then((result) => {
         if (result.isConfirmed) {
           this.viewNewCancelacionForm = false;
-          /*this.ordenPago.ordenPagoSolicitarCancelacion(this.cancelacion_mov_acree_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
+          this.acreedServ.movAcreedorSolicitarCancelacion(this.cancelacion_mov_acree_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
@@ -181,7 +182,7 @@ export class OpAcreeDesgDeuda {
                 form.reset();
                 this.mov_acree_window_cancelacion = false;
                 this.limpia_form_cancelacion();
-                this.lista_ordenes_pago_general();
+                this.infoAcreeDeuda();
                 this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
               }
               if (response.status == 'error') {
@@ -195,7 +196,7 @@ export class OpAcreeDesgDeuda {
               }
             },
             error => { console.log(error); }
-          );*/
+          );
         }
       });
     }

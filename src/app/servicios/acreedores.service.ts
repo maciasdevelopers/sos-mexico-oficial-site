@@ -124,6 +124,13 @@ export class AcreedoresService {
     );
   }
 
+  movAcreedorSolicitarCancelacion(token_cat_acreedores:any,contabilizacion:any,observaciones:any):Observable<any>{
+    let data = {"token_cat_acreedores":token_cat_acreedores,"solicitud_fecha_contabilizacion":contabilizacion,"solicitud_observaciones":observaciones};
+    console.log(data);
+    return this._httpClient.post(this.url+'finanzas_catalogos_acreedores_solicitar_cancelacion_movim',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   actualizaAcreedor(token_cat_acreedores:any,acreedor_data:any):Observable<any>{
     let data = {
       "token_cat_acreedores":token_cat_acreedores,
