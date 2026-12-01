@@ -149,6 +149,9 @@ import { OcInfoFactVenta } from './ordenes-cobro/oc-detalle-factura-informative/
 import { OpAcreeList } from './ordenes-pago/op-acreedores/op-acree-list/op-acree-list';
 import { OpAcreeDesgDeuda } from './ordenes-pago/op-acreedores/op-acree-desg-deuda/op-acree-desg-deuda';
 import { OpAcreeRegMovim } from './ordenes-pago/op-acreedores/op-acree-reg-movim/op-acree-reg-movim';
+import { OpDeudorList } from './ordenes-pago/op-deudores/op-deudor-list/op-deudor-list';
+import { OpDeudorDeuda } from './ordenes-pago/op-deudores/op-deudor-deuda/op-deudor-deuda';
+import { OpDeudorRegmovim } from './ordenes-pago/op-deudores/op-deudor-regmovim/op-deudor-regmovim';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -252,6 +255,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     OpAcreeList,
     OpAcreeDesgDeuda,
     OpAcreeRegMovim,
+    OpDeudorList,
+    OpDeudorDeuda,
+    OpDeudorRegmovim,
   ],
   imports: [
     //BrowserModule,
