@@ -125,8 +125,8 @@ export class OpAcreeDesgDeuda {
 
   mov_acree_solicitar_cancelacion(movAcree:any){
     this.mov_acree_window_cancelacion = true;
-    this.cancelacion_mov_acree_token = movAcree.token_ordenPago;
-    this.cancelacion_mov_acree_folio = movAcree.folio_ordenPago;
+    this.cancelacion_mov_acree_token = movAcree.movimiento_token;
+    this.cancelacion_mov_acree_folio = movAcree.folio_e_cuenta;
     this.limpia_form_cancelacion();
   }
   
