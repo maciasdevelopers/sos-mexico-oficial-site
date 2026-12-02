@@ -1,10 +1,9 @@
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
-import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import Swal from 'sweetalert2';
+import { FNZSSoliCancelacionService } from '../../../../../servicios/ssic/finanzas/fnzssoli-cancelacion-service';
 
 @Component({
   selector: 'fnzs_solicitud_cancelacion_anticipos',
@@ -45,10 +44,9 @@ export class SoliCancelacionAnticipos implements OnInit{
   expandedCancelOrdenPago: { [s: string]: boolean } = {};
 
   constructor(
-    private ordenPago: OrdenPagoService,
+    private fnzsSoliCanServ: FNZSSoliCancelacionService,
     private validator: ValidatorServService,
     private translate: TranslateService,
-    private sentinela: SentinelArkManager,
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef) {
   }
@@ -68,7 +66,7 @@ export class SoliCancelacionAnticipos implements OnInit{
   solicitud_de_cancelacion_anticipo(canc_soli: any) {
     this.desglose_solicitud_cancelacion = [];
     
-    this.ordenPago.solicitud_cancelacion_anticipo(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
+    this.fnzsSoliCanServ.solicitud_cancelacion_anticipo(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
       response => {
         if (response.status == 'success') {
           this.desglose_solicitud_cancelacion.push(canc_soli);
@@ -110,7 +108,7 @@ export class SoliCancelacionAnticipos implements OnInit{
       cancelButtonColor: '#D32F2F',
     }).then((result) => {
       if (result.isConfirmed) {
-        this.ordenPago.confirma_cancelacion_anticipo(cancel_soli_token, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
+        this.fnzsSoliCanServ.confirma_cancelacion_anticipo(cancel_soli_token, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {

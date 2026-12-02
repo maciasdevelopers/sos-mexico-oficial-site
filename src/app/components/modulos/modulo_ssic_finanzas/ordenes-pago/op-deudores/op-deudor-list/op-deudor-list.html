@@ -60,13 +60,13 @@
   <ng-template #body let-row_deu>
     <tr>
       <td class="ultimo">
-        <a class="btn bg-blue-600" (click)="infodeuDeudaDesglose(row_deu);">
-          <i class="fa-solid fa-info"></i>
+        <a class="btn btn_extend bg-blue-600" (click)="infodeuDeudaDesglose(row_deu);">
+          <i class="fa-solid fa-info"></i>&nbsp;Desglose de deuda
         </a>
       </td>
       <td class="ultimo">
-        <a class="btn bg-blue-600" (click)="infodeuNuevoMovimiento(row_deu);">
-          <i class="fa-solid fa-info"></i>
+        <a class="btn btn_extend bg-blue-600" (click)="infodeuNuevoMovimiento(row_deu);">
+          <i class="fa-solid fa-hand-holding-dollar"></i>&nbsp;Registro de movimientos
         </a>
       </td>
       <td>{{row_deu.folio}}</td>
@@ -91,14 +91,14 @@
   </ng-template>
 </p-table>
 
-<p-dialog header="Informaci&oacute;n del deudor" [(visible)]="deuWindowDesgloseDeudaVer" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+<p-dialog header="Desglose de deuda al deudor" [(visible)]="deuWindowDesgloseDeudaVer" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
  @if (deuWindowDesgloseDeudaVer) {
    <app_ordenes_pago_op_deudor_desg_deuda></app_ordenes_pago_op_deudor_desg_deuda>
  } 
 </p-dialog>
 
-<p-dialog header="Informaci&oacute;n del deudor" [(visible)]="deuWindowRegistroMovimientoVer" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+<p-dialog header="Registro de movimientos a favor del deudor" [(visible)]="deuWindowRegistroMovimientoVer" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (deuWindowRegistroMovimientoVer) {
-    <app_ordenes_pago_op_deudor_reg_movim></app_ordenes_pago_op_deudor_reg_movim>
+    <fnzs_solicitud_cancelacion_acreedor_movimiento></fnzs_solicitud_cancelacion_acreedor_movimiento>
   }
 </p-dialog>

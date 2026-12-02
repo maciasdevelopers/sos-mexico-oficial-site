@@ -152,6 +152,7 @@ import { OpAcreeRegMovim } from './ordenes-pago/op-acreedores/op-acree-reg-movim
 import { OpDeudorList } from './ordenes-pago/op-deudores/op-deudor-list/op-deudor-list';
 import { OpDeudorDeuda } from './ordenes-pago/op-deudores/op-deudor-deuda/op-deudor-deuda';
 import { OpDeudorRegmovim } from './ordenes-pago/op-deudores/op-deudor-regmovim/op-deudor-regmovim';
+import { SoliCancelacionMovAcree } from './finanzas-solicitudes-cancelacion/soli-cancelacion-mov-acree/soli-cancelacion-mov-acree';
 
 registerLocaleData(localeMX);
 export function HttpLoaderFactory(http: HttpClient) {
@@ -258,6 +259,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     OpDeudorList,
     OpDeudorDeuda,
     OpDeudorRegmovim,
+    SoliCancelacionMovAcree,
   ],
   imports: [
     //BrowserModule,

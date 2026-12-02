@@ -1,13 +1,12 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Usuarios } from '../../../../../modelos/Usuarios';
-import { OrdenPagoService } from '../../../../../servicios/ssic/orden-pago.service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
-import { NominaDispersionService } from '../../../../../servicios/ssic/nomina-dispersion-service';
 import { Subject } from 'rxjs';
+import { FNZSSoliCancelacionService } from '../../../../../servicios/ssic/finanzas/fnzssoli-cancelacion-service';
 
 @Component({
   selector: 'fnzs_op_pagos_cancelaciones',
@@ -57,12 +56,12 @@ export class FinanzasSolicitudesDeCancelacion implements OnInit, OnDestroy {
   windowSoliCancelacionOrdenDispersionEfectivoInfo:boolean = false;
   windowSoliCancelacionOrdenDispersionEspecieInfo:boolean = false;
   windowSoliCancelacionAnticipoInfo:boolean = false;
+  windowSoliCancelacionAcreedorMovimientoInfo:boolean = false;
 
   private destroy$ = new Subject<void>();
 
   constructor(
-    private ordenPago: OrdenPagoService,
-    private ordenDisper: NominaDispersionService,
+    private fnzsSoliCanServ: FNZSSoliCancelacionService,
     private validator: ValidatorServService,
     private translate: TranslateService,
     private sentinela: SentinelArkManager,
@@ -122,7 +121,7 @@ export class FinanzasSolicitudesDeCancelacion implements OnInit, OnDestroy {
       }
     }
 
-    this.ordenPago.listando_solicitudes_cancelacion(filtro,periodo_inicio,periodo_fin).subscribe({
+    this.fnzsSoliCanServ.listando_solicitudes_cancelacion(filtro,periodo_inicio,periodo_fin).subscribe({
       next: (response) => this.procesarRespuestaSoliCan(response),
       error: (err) => this.manejarErrorSoliCan(err)
     });
@@ -169,6 +168,9 @@ export class FinanzasSolicitudesDeCancelacion implements OnInit, OnDestroy {
       case 'ANTICIPO':
         this.windowSoliCancelacionAnticipoInfo = true;
         break;
+      case 'ACREEDORMOV':
+        this.windowSoliCancelacionAcreedorMovimientoInfo = true;
+        break;
     
       default:
         break;
@@ -180,7 +182,7 @@ export class FinanzasSolicitudesDeCancelacion implements OnInit, OnDestroy {
       (mensaje: any) => {
         if (mensaje == "cancelacion_realizada") {
           const cancel_soli_token = this.dataSolicitudCancelacion.cancel_soli_token;
-          this.ordenPago.actualiza_solicitud_de_cancelacion(cancel_soli_token).subscribe(
+          this.fnzsSoliCanServ.actualiza_solicitud_de_cancelacion(cancel_soli_token).subscribe(
             response => {
               if (response.status == 'success') {
                 const solicitud = this.solicitudes_cancelacion.find((soli_l:any) => soli_l.cancel_soli_token === cancel_soli_token);
@@ -206,6 +208,7 @@ export class FinanzasSolicitudesDeCancelacion implements OnInit, OnDestroy {
                 if (this.windowSoliCancelacionReembolsoInfo) this.windowSoliCancelacionReembolsoInfo = false;
                 if (this.windowSoliCancelacionMCPInfo) this.windowSoliCancelacionMCPInfo = false;
                 if (this.windowSoliCancelacionAnticipoInfo) this.windowSoliCancelacionAnticipoInfo = false;
+                if (this.windowSoliCancelacionAcreedorMovimientoInfo) this.windowSoliCancelacionAcreedorMovimientoInfo = false;
               }
             },
             error => {

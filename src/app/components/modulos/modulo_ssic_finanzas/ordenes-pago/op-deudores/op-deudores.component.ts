@@ -20,7 +20,7 @@ import { AcreedoresService } from '../../../../../servicios/acreedores.service';
 import { SessionContextService } from '../../../../../servicios/session-context';
 
 @Component({
-  selector: 'app_ordenes_pago_op_deudores',
+  selector: 'app_ordenes_pago_op_deudor_es',
   standalone: false,
 
   templateUrl: './op-deudores.component.html',
