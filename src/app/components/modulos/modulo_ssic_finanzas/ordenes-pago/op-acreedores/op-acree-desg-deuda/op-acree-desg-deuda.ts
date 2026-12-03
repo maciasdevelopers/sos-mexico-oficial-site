@@ -130,74 +130,74 @@ export class OpAcreeDesgDeuda {
     this.limpia_form_cancelacion();
   }
   
-    limpia_form_cancelacion() {
-      this.viewNewCancelacionForm = true;
-      this.cancelacion_fecha_contabilizacion = "";
-      this.cancelacion_observaciones = "";
-    }
-  
-    cancel_fecha_contabilizacion(event:any): void {
-      const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
-      this.cancelacion_fecha_contabilizacion = validacion ? event.value : '';
-      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-      console.log(this.cancelacion_fecha_contabilizacion);
-    }
-  
-    keyupObservacionCancelacion(event:any){
-      const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
-      this.cancelacion_observaciones = validacion ? event.value : "";
-      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    }
-  
-    get validaRegistroCancelacionPago():Boolean{
-      const OKFechaCont = this.cancelacion_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_fecha_contabilizacion);
-      const OKObservaciones = this.cancelacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_observaciones);
-      return this.cancelacion_mov_acree_token != '' && OKFechaCont && OKObservaciones;
-    }
-  
-    mov_acree_enviar_solicitud_cancelacion(form: { reset: () => void; }):void{
-      Swal.fire({
-        title: this.translate.instant("swal_attenc"),
-        text: this.translate.instant("swal_insert"),
-        icon: 'warning',
-        confirmButtonColor: '#388E3C',
-        confirmButtonText: this.translate.instant("swal_yes_insert"),
-        showCancelButton: true,
-        cancelButtonColor: '#D32F2F',
-        cancelButtonText: this.translate.instant("swal_cancel"),
-      }).then((result) => {
-        if (result.isConfirmed) {
-          this.viewNewCancelacionForm = false;
-          this.acreedServ.movAcreedorSolicitarCancelacion(this.tokenAcreedorDeuda,this.cancelacion_mov_acree_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
-            response => {
-              let translate_response = this.translate.instant(response.message);
-              if (response.status == 'success') {
-                Swal.fire({
-                  position:'center',
-                  icon: 'success',
-                  title: translate_response,
-                  showConfirmButton:false,
-                  timer: 3000
-                });
-                form.reset();
-                this.mov_acree_window_cancelacion = false;
-                this.limpia_form_cancelacion();
-                this.infoAcreeDeuda();
-                this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
-              }
-              if (response.status == 'error') {
-                Swal.fire({
-                  position: 'top-end',
-                  icon: 'warning',
-                  title: translate_response,
-                  showConfirmButton: false,
-                  timer: 3000
-                })
-              }
-            },
-            error => { console.log(error); }
-          );
-        }
-      });
-    }
+  limpia_form_cancelacion() {
+    this.viewNewCancelacionForm = true;
+    this.cancelacion_fecha_contabilizacion = "";
+    this.cancelacion_observaciones = "";
+  }
+
+  cancel_fecha_contabilizacion(event:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
+    this.cancelacion_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(this.cancelacion_fecha_contabilizacion);
+  }
+
+  keyupObservacionCancelacion(event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    this.cancelacion_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaRegistroCancelacionPago():Boolean{
+    const OKFechaCont = this.cancelacion_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_fecha_contabilizacion);
+    const OKObservaciones = this.cancelacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_observaciones);
+    return this.cancelacion_mov_acree_token != '' && OKFechaCont && OKObservaciones;
+  }
+
+  mov_acree_enviar_solicitud_cancelacion(form: { reset: () => void; }):void{
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.viewNewCancelacionForm = false;
+        this.acreedServ.movAcreedorSolicitarCancelacion(this.tokenAcreedorDeuda,this.cancelacion_mov_acree_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position:'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              });
+              form.reset();
+              this.mov_acree_window_cancelacion = false;
+              this.limpia_form_cancelacion();
+              this.infoAcreeDeuda();
+              this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => { console.log(error); }
+        );
+      }
+    });
+  }
 }

@@ -178,6 +178,15 @@ export class OpDeudorList {
     this.servXlsx.descarga_xlsx_documento(this.list_deudores_general, columnas, 'Deudores', 'deudores.xlsx');
   }
 
+  onMovDeudorRegistrado(): void {
+    console.log('Movimiento registrado, actualizando información general...');
+    this.deuWindowDesgloseDeudaVer = true;
+    this.deuTokenDesgloseDeuda = this.deuTokenRegistroMov;
+
+    this.deuWindowRegistroMovimientoVer = false;
+    this.deuTokenRegistroMov = "";
+  }
+
   infodeuDeudaDesglose(deudor: any) {
     this.deuWindowDesgloseDeudaVer = true;
     this.deuTokenDesgloseDeuda = deudor.token_cat_deudores;

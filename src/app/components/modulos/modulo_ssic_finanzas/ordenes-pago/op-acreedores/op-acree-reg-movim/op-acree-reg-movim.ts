@@ -51,7 +51,7 @@ import { SessionContextService } from '../../../../../../servicios/session-conte
     './op-acree-reg-movim.css'
   ]
 })
-export class OpAcreeRegMovim {
+export class OpAcreeRegMovim implements OnInit{
   public tokenAcreedor:string = "";
   acreeDetalleData: any = [];
 
@@ -130,7 +130,6 @@ export class OpAcreeRegMovim {
     if (this.listaCuentasBancarias.length === 0) this.getCuentasBancarias();
     if (this.listaCuentasMonederoElectronico.length === 0) this.getMonederosElectronicos();
     if (this.catalogo_monedas_api.length === 0) this.monedas_lista();
-    //this.getRespuestaOrdSeccionModule();
     this.emp_moneda_code = this.sessionContext.empresa_data?.e_moneda_code;
     this.emp_moneda_decimales = this.sessionContext.empresa_data?.e_moneda_decimales;
     this.search_cajas_registradas = ['caja_folio', 'caja_alias', 'establecimiento', 'salDoCaja', 'select_for_pagos', 'token_caja'];

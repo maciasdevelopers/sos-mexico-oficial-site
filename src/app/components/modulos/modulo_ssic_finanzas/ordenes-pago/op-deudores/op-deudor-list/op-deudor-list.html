@@ -93,12 +93,12 @@
 
 <p-dialog header="Desglose de deuda al deudor" [(visible)]="deuWindowDesgloseDeudaVer" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
  @if (deuWindowDesgloseDeudaVer) {
-   <app_ordenes_pago_op_deudor_desg_deuda></app_ordenes_pago_op_deudor_desg_deuda>
+   <app_ordenes_pago_op_deudor_desg_deuda [desglose_deuda_deudor]="deuTokenDesgloseDeuda"></app_ordenes_pago_op_deudor_desg_deuda>
  } 
 </p-dialog>
 
 <p-dialog header="Registro de movimientos a favor del deudor" [(visible)]="deuWindowRegistroMovimientoVer" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (deuWindowRegistroMovimientoVer) {
-    <fnzs_solicitud_cancelacion_acreedor_movimiento></fnzs_solicitud_cancelacion_acreedor_movimiento>
+    <app_ordenes_pago_op_deudor_reg_movim [deudor_token_id]="deuTokenRegistroMov" (movimientoAcreeRealizado)="onMovDeudorRegistrado()"></app_ordenes_pago_op_deudor_reg_movim>
   }
 </p-dialog>

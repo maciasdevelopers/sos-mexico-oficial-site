@@ -81,7 +81,6 @@ import { DeudoresRegistroComponent } from './catalogos/deudores/deudores-registr
 import { ListboxModule } from 'primeng/listbox';
 import { DialogModule } from 'primeng/dialog';
 import { OpAnticiposComponent } from './ordenes-pago/op-anticipos/op-anticipos.component';
-import { OpDeudoresComponent } from './ordenes-pago/op-deudores/op-deudores.component';
 import { DatePickerModule } from 'primeng/datepicker';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
@@ -193,7 +192,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     DeudoresListaComponent,
     DeudoresRegistroComponent,
     OpAnticiposComponent,
-    OpDeudoresComponent,
     OpLiberadas,
     DispersionNominasComponent,
     FederacionEstadosMunicipios,

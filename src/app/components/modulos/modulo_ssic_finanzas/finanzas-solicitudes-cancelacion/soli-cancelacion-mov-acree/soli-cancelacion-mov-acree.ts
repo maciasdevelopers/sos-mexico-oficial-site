@@ -39,10 +39,11 @@ import { FNZSSoliCancelacionService } from '../../../../../servicios/ssic/finanz
   ]
 })
 export class SoliCancelacionMovAcree implements OnInit{
-  public dataSoliCancelacionAnticipo:any = [];
+  public dataSoliCancelacionMovAcreedor:any = [];
   desglose_solicitud_cancelacion:any = [];
-  desgloseSoliCancelacionAnticipo: any = [];
+  estadoCuentaAcreedor: any = [];
   expandedCancelOrdenPago: { [s: string]: boolean } = {};
+  search_acreedor_estado_de_cuenta: any = [];
 
   constructor(
     private fnzsSoliCanServ: FNZSSoliCancelacionService,
@@ -54,25 +55,42 @@ export class SoliCancelacionMovAcree implements OnInit{
 
   @Input() set SoliCancelacion(value: string) {
     if (value) {
-      this.dataSoliCancelacionAnticipo = value;
-      this.solicitud_de_cancelacion_anticipo(this.dataSoliCancelacionAnticipo);
+      this.dataSoliCancelacionMovAcreedor = value;
+      this.solicitud_de_cancel_mov_acree(this.dataSoliCancelacionMovAcreedor);
     }
   }
 
   ngOnInit(): void {
     // Al arrancar, inicializamos el formulario con el primer camión obligatorio
     //this.anadirTransporte();
+    this.search_acreedor_estado_de_cuenta = [
+      'tipo_registro_e_cuenta', 
+      'folio_e_cuenta', 
+      'cancelacion_doc_anterior', 
+      'fecha_contabilizacion',
+      'tipo_cambio_movimiento', 
+      'forma_pago_vinculada', 
+      'forma_pago_cfdi', 
+      'metodo_pago_cfdi',
+      'f_m_pago_cfdi',
+      'observacionesPago',
+      'pago_moneda',
+      'monto_pago', 
+      'estado_cuenta_debe_format', 
+      'estado_cuenta_haber_format',
+      'estado_cuenta_saldo_format'
+    ];
   }
   
-    solicitud_de_cancelacion_anticipo(canc_soli: any) {
+    solicitud_de_cancel_mov_acree(canc_soli: any) {
       this.desglose_solicitud_cancelacion = [];
       
       this.fnzsSoliCanServ.solicitud_cancelacion_movimiento_acreedor(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
         response => {
           if (response.status == 'success') {
             this.desglose_solicitud_cancelacion.push(canc_soli);
-            this.desgloseSoliCancelacionAnticipo = response.orden_pago;
-            console.log(this.desgloseSoliCancelacionAnticipo);
+            this.estadoCuentaAcreedor = response.movimientos;
+            console.log(this.estadoCuentaAcreedor);
           }
         },
         error => {
@@ -81,23 +99,22 @@ export class SoliCancelacionMovAcree implements OnInit{
       );
     }
   
-    confirmaCancelacionFechaCont(event: any, cancel_soli_token: any) {
-      const canc_comfirm = this.desglose_solicitud_cancelacion.find((canc: any) => canc.cancel_soli_token === cancel_soli_token);
+    confirmaCancelacionFechaCont(event: any, canc_mov: any) {
       const validacion = event.value != "" && this.validator.filtroFecha(event.value);
-      canc_comfirm.f_contab_confirma_cancelacion = validacion ? event.value : '';
+      canc_mov.f_contab_confirma_cancelacion = validacion ? event.value : '';
       validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
     }
   
-    confirmaCancelacionObserva(event: any, cancel_soli_token: any) {
-      const canc_comfirm = this.desglose_solicitud_cancelacion.find((canc: any) => canc.cancel_soli_token === cancel_soli_token);
+    confirmaCancelacionObserva(event: any, canc_mov: any) {//cancel_soli_token
       const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
-      canc_comfirm.comentarios_confirma_cancelacion = validacion ? event.value : "";
+      canc_mov.comentarios_confirma_cancelacion = validacion ? event.value : "";
       validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-      console.log(canc_comfirm.comentarios_confirma_cancelacion);
+      console.log(canc_mov.comentarios_confirma_cancelacion);
       console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
     }
   
-    confirmaCancelacionAnticipo(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
+    confirmaCancelacionMovAcreedor(canc_mov: any) {
+      //cancd.cancel_soli_token,cancd.f_contab_confirma_cancelacion,cancd.comentarios_confirma_cancelacion
       Swal.fire({
         title: this.translate.instant("swal_attenc"),
         text: this.translate.instant("swal_update"),
@@ -109,12 +126,12 @@ export class SoliCancelacionMovAcree implements OnInit{
         cancelButtonColor: '#D32F2F',
       }).then((result) => {
         if (result.isConfirmed) {
-          this.fnzsSoliCanServ.confirma_cancelacion_movimiento_acreedor(cancel_soli_token, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
+          this.fnzsSoliCanServ.confirma_cancelacion_movimiento_acreedor(canc_mov.cancel_soli_token,canc_mov.f_contab_confirma_cancelacion,canc_mov.comentarios_confirma_cancelacion).subscribe(
             response => {
               let translate_response = this.translate.instant(response.message);
               if (response.status == 'success') {
                 //this.lista_solicitudes_cancelacion();
-                this.solicitud_de_cancelacion_anticipo(this.dataSoliCancelacionAnticipo);
+                this.solicitud_de_cancel_mov_acree(this.dataSoliCancelacionMovAcreedor);
                 this.relInterna.mensajeFNZSSoliCancelacion("cancelacion_realizada");
                 setTimeout(function () {
                   Swal.fire({

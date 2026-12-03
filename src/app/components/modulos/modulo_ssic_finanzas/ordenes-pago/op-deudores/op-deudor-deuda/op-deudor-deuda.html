@@ -1,1 +1,137 @@
-<p>op-deudor-deuda works!</p>
+@for (deuInfo of deudorEstadoCuentaDetalle; track $index) {
+  <div class="col-12 row">
+    <div class="col-12 field_header">
+      <h6 class="title">Folio</h6>
+      <h6 class="content">{{deuInfo.folio}}</h6>
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">Tipo de deudor</h6>
+      <h6 class="content">{{deuInfo.tipo}}</h6>
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">Tipo de persona</h6>
+      <h6 class="content">{{deuInfo.subtipo}}</h6>
+    </div>
+    <div class="col-12 field_header" *ngIf="deuInfo.rfc_ddr != ''">
+      <h6 class="title">RFC con Homoclave</h6>
+      <h6 class="content">{{deuInfo.rfc_ddr}}</h6>
+    </div>
+    <div class="col-12 field_header" *ngIf="deuInfo.tax_id_ddr != ''">
+      <h6 class="title">Tax ID</h6>
+      <h6 class="content">{{deuInfo.tax_id_ddr}}</h6>
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">Nombre / Raz&oacute;n social</h6>
+      <h6 class="content">{{deuInfo.nombre}}</h6>
+    </div>
+    <div class="col-12 field_header" *ngIf="deuInfo.nombre_comercial_deudor != ''">
+      <h6 class="title">Nombre Comercial</h6>
+      <h6 class="content">{{deuInfo.nombre_comercial_deudor}}</h6>
+    </div>
+    <div class="col-12 field_header" *ngIf="deuInfo.cuenta_contable != ''">
+      <h6 class="title">Cuenta contable</h6>
+      <h6 class="content">{{deuInfo.cuenta_contable}}</h6>
+    </div>
+    <div class="col-12 field_header">
+      <h6 class="title">Deuda al deudor</h6>
+      <h6 class="content">{{deuInfo.deu_total_saldo}}</h6>
+    </div>
+    <div class="col-12" style="padding: 0!important;margin-top: 5px!important;">
+      <p-table #deuEstCuenta [value]="deuInfo.estado_de_cuenta" [tableStyle]="{ 'min-width': '50rem' }" [globalFilterFields]="search_deudor_estado_de_cuenta">
+        <ng-template #caption>
+          <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
+            <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="margin-right:5px!important;"
+              (click)="descarga_excel_deu_estado_cuenta(deuInfo.estado_de_cuenta);">descargar
+              <i class="fa-solid fa-file-excel"></i>
+            </a>
+            <p-iconfield iconPosition="left" class="ml-auto" style="margin:0!important;">
+              <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+              <input pInputText type="text" (input)="deuEstCuenta.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+            </p-iconfield>
+          </div>
+        </ng-template>
+        <ng-template #header>
+          <tr>
+            <th pResizableColumn pSortableColumn="folio_e_cuenta">folio&nbsp;<p-sortIcon field="folio_e_cuenta" /></th>
+            <th pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
+            <th pResizableColumn pSortableColumn="cancelacion_doc_anterior">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="cancelacion_doc_anterior" /></th>
+            <th pResizableColumn pSortableColumn="forma_pago_vinculada">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="forma_pago_vinculada" /></th>
+            <th pResizableColumn pSortableColumn="forma_pago_cfdi">{{'f_m_pago_cfdi' | translate}}&nbsp;<p-sortIcon field="forma_pago_cfdi" /></th>
+            <th pResizableColumn pSortableColumn="observacionesPago">{{'observ' | translate}}&nbsp;<p-sortIcon field="observacionesPago" /></th>
+            <th pResizableColumn pSortableColumn="monto_pago">{{'total_import' | translate}}&nbsp;<p-sortIcon field="monto_pago" /></th>
+            <th pResizableColumn pSortableColumn="tipo_cambio_movimiento">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="tipo_cambio_movimiento" /></th>
+            <th pResizableColumn pSortableColumn="estado_cuenta_debe_format">debe&nbsp;(+)&nbsp;<p-sortIcon field="estado_cuenta_debe_format" /></th>
+            <th pResizableColumn pSortableColumn="estado_cuenta_haber_format">haber&nbsp;(-)&nbsp;<p-sortIcon field="estado_cuenta_haber_format" /></th>
+            <th pResizableColumn pSortableColumn="estado_cuenta_saldo_format">saldo&nbsp;(=)&nbsp;<p-sortIcon field="estado_cuenta_saldo_format" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-estCuentDeu let-i="rowIndex">
+          <tr>
+            <td class="name">{{estCuentDeu.folio_e_cuenta}}</td>
+            <td>{{estCuentDeu.fecha_contabilizacion}}</td>
+            <td>{{estCuentDeu.cancelacion_doc_anterior}}</td>
+            <td>{{estCuentDeu.forma_pago_vinculada}}</td>
+            <td>{{estCuentDeu.f_m_pago_cfdi}}</td>
+            <td class="name">{{estCuentDeu.observacionesPago}}</td>
+            <td class="td_importes">{{estCuentDeu.monto_pago}}</td>
+            <td class="td_importes">{{estCuentDeu.tipo_cambio_movimiento}}</td>
+            <td class="td_importes">{{estCuentDeu.estado_cuenta_debe_format}}</td>
+            <td class="td_importes">{{estCuentDeu.estado_cuenta_haber_format}}</td>
+            <td class="td_importes">{{estCuentDeu.estado_cuenta_saldo_format}}</td>
+
+            <td class="ultimo">
+              @if (estCuentDeu.op_cancel) {
+                <a class="btn btn_extend bg-gray-700" disabled aria-disabled="true">
+                  <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Moviemiento cancelado
+                </a>
+              } @else {
+                <a class="btn btn_extend text-bg-danger rounded-3" (click)="mov_deu_solicitar_cancelacion(estCuentDeu);">
+                  <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
+                </a>
+              }
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="11" class="text-center py-4">
+              <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+              <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+                {{'no_rows' | translate}}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <tr>
+            <td class="td_importes" colspan="8"><strong>Totales</strong></td>
+            <td class="td_importes"><strong>{{deuInfo.deu_total_debe}}</strong></td>
+            <td class="td_importes"><strong>{{deuInfo.deu_total_haber}}</strong></td>
+            <td class="td_importes"><strong>{{deuInfo.deu_total_saldo}}</strong></td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+}
+
+<p-dialog header="Cancelaci&oacute;n de movimiento {{cancelacion_mov_deu_folio}}" class="window_cancelacion" [(visible)]="mov_deu_window_cancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (viewNewCancelacionForm) {
+    <form class="formCancelMovAcree" #formCancelMovAcree="ngForm" name="formCancelMovAcree" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelacionPago && mov_deu_enviar_solicitud_cancelacion(formCancelMovAcree);">
+      <div class="col-12 input-group">
+        <label class="activeInput" for="cancelPayFechaCont">{{'fecha_cont' | translate}}</label>
+        <input id="cancelPayFechaCont" name="cancelPayFechaCont" type="date" (change)="cancel_fecha_contabilizacion($event.target);">
+      </div>
+      <div class="col-12 input-group" style="margin-bottom: 10px!important;">
+        <label class="activeInput" for="cancelPayObservaciones">{{'observ' | translate}}</label>
+        <textarea id="cancelPayObservaciones" name="cancelPayObservaciones" class="validate" (keyup)="keyupObservacionCancelacion($event.target);"></textarea>
+      </div>
+      <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegistroCancelacionPago ? 'disabled' : ''" 
+          [attr.disabled]="!validaRegistroCancelacionPago ? true : null" [attr.aria-disabled]="!validaRegistroCancelacionPago ? true : null">
+          <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+        </button>
+      </div>
+    </form>
+  }
+</p-dialog>
