@@ -9322,3 +9322,137 @@ SOS170511kasperky.$
   2300-005-000	2300-005-000	FIDEICOMISOS EXTRANJEROS
   2300-005-001	2300-005-001	Fideicomiso XXX
 
+
+
+
+
+          //$acreedor_deuda_total = 0;
+          //$acreedor_deuda_restante = 0;
+          //$acreedor_deuda_debe = 0;
+          //$acreedor_deuda_haber = 0;
+          //$acreedor_deuda_saldo = 0;
+          //$pagos_acreedor_moneda = "";
+          //$estado_cuenta_acreedor = array();
+
+          /*$pagos = DB::table("fnzs_pagos_pago AS pago")
+          ->join("fnzs_catalogo_acreedores AS acreedor", "pago.vinc_acreedor", "=", "acreedor.id")
+          ->leftJoin("fnzs_catalogo_acreedores_movimientos_pagos_vinculados AS vinc", "pago.id", "=", "vinc.pago_vinculado")
+          ->leftJoin("fnzs_catalogo_acreedores_movimientos AS mov", "vinc.mov_realizado", "=", "mov.id")
+          ->where("acreedor.token_cat_acreedores", $vAcr->token_cat_acreedores)
+          ->select([
+            DB::raw("'PAGO' AS tipo_registro_e_cuenta"),
+            "pago.token_pagos AS token_pagos",
+            "pago.token_pagos AS id_registro",
+            "pago.folio_pagos AS folio_movimiento",
+            "pago.fecha_contabilizacion AS fecha_contabilizacion",
+            "pago.observacionesPago AS observaciones",
+            "pago.forma_pago_pago AS forma_pago_pago",
+            "pago.monto_pago AS monto_movimiento",
+            "pago.tipo_cambio AS tipo_cambio_movimiento",
+            "pago.p_moneda AS moneda_movimiento",
+            DB::raw("NULL AS movimiento_id"),
+          ]);
+
+          $cancelaciones = DB::table("fnzs_pagos_pago AS pago")
+          ->join("fnzs_catalogo_acreedores AS acreedor", "pago.vinc_acreedor", "=", "acreedor.id")
+          ->leftJoin("fnzs_catalogo_acreedores_movimientos_pagos_vinculados AS vinc", "pago.id", "=", "vinc.pago_vinculado")
+          ->leftJoin("fnzs_catalogo_acreedores_movimientos AS mov", "vinc.mov_realizado", "=", "mov.id")
+          ->where("pago.pago_cancelado", TRUE)
+          ->where("acreedor.token_cat_acreedores", $vAcr->token_cat_acreedores)
+          ->select([
+            DB::raw("'CANCELACION' AS tipo_registro_e_cuenta"),
+            "pago.token_pagos AS token_pagos",
+            "pago.token_pagos AS id_registro",
+            "pago.pago_folio_cancelacion AS folio_movimiento",
+            "pago.pago_fecha_contabilizacion_cancelacion AS fecha_contabilizacion",
+            "pago.pago_comentarios_cancelacion AS observaciones",
+            "pago.forma_pago_pago AS forma_pago_pago",
+            "pago.monto_pago AS monto_movimiento",
+            "pago.tipo_cambio AS tipo_cambio_movimiento",
+            "pago.p_moneda AS moneda_movimiento",
+            DB::raw("NULL AS movimiento_id"),
+          ]);
+
+          $movimientos = DB::table("fnzs_catalogo_acreedores_movimientos AS mov")
+          ->join("fnzs_catalogo_acreedores AS acreedor", "acreedor.id", "=", "mov.vinc_acreedor")
+          ->leftJoin("fnzs_catalogo_acreedores_movimientos_pagos_vinculados AS vinc", "mov.id", "=", "vinc.mov_realizado")
+          ->leftJoin("fnzs_pagos_pago AS pago", "vinc.pago_vinculado", "=", "pago.id")
+          ->where("acreedor.token_cat_acreedores", $vAcr->token_cat_acreedores)
+          ->select([
+            DB::raw("'MOVIMIENTO' AS tipo_registro_e_cuenta"),
+            "mov.token_acre_mov AS token_acre_mov",
+            "mov.token_acre_mov AS id_registro",
+            "mov.folio_acre_mov AS folio_movimiento",
+            "mov.acre_fecha_contabilizacion AS fecha_contabilizacion",
+            "mov.acre_observaciones_mov AS observaciones",
+            //"'---' AS forma_pago_pago",
+            DB::raw("'---' AS forma_pago_pago"),
+            "mov.acre_monto_mov AS monto_movimiento",
+            "mov.acre_tipo_cambio AS tipo_cambio_movimiento",
+            "mov.acre_mov_moneda AS moneda_movimiento",
+            "mov.id AS movimiento_id",
+          ]);
+
+          $queryEstadoDeCuenta = $pagos->unionAll($cancelaciones)->unionAll($movimientos)
+          ->orderBy("fecha_contabilizacion", "asc")
+          ->get();
+          $contador = 0;
+          foreach ($queryEstadoDeCuenta as $vECuenta) {
+            $token_pagos = $vECuenta->token_pagos;
+            $payment_observaciones = !is_null($vECuenta->observaciones) ? $JwtAuth->desencriptar($vECuenta->observaciones) : '';
+					  $forma_pago_registrada = $vECuenta->forma_pago_pago;
+
+					  $cfdi_comprobante_metodo_de_pago = "";
+					  $queryMetodoPago = DB::table("cfdi_comprobantes_fiscales AS cfdi")
+            ->join("cfdi_vinculacion_compras AS vinc_buy", "cfdi.id", "=", "vinc_buy.comprobante_fiscal")
+            ->join("eegr_compras AS buy", "vinc_buy.compra_vinculada", "buy.id")
+            ->join("fnzs_pagos_orden AS order", "buy.id", "order.factura_compra")
+            ->join("fnzs_pagos_pago_ordenes_vinculadas AS vinc", "order.id", "=", "vinc.orden_pago_vinculada")
+            ->join("fnzs_pagos_pago AS payment", "vinc.pago_realizado", "=", "payment.id")
+            ->where("payment.token_pagos", $token_pagos)
+            ->select("cfdi.cfdi_comprobante_metodo_de_pago")->first();
+
+            $cfdi_comprobante_metodo_de_pago = $queryMetodoPago ? $queryMetodoPago->cfdi_comprobante_metodo_de_pago : "";
+
+            $e_cuenta_debe = $vECuenta->tipo_registro_e_cuenta == "MOVIMIENTO" || $vECuenta->tipo_registro_e_cuenta == "CANCELACION" ? $vECuenta->monto_movimiento : 0;
+            $e_cuenta_haber = $vECuenta->tipo_registro_e_cuenta == "PAGO" ? $vECuenta->monto_movimiento : 0;
+            $e_cuenta_saldo = count($estado_cuenta_acreedor) == 0 ? $e_cuenta_haber - $e_cuenta_debe : ($estado_cuenta_acreedor[$contador-1]["estado_cuenta_saldo"] +  $e_cuenta_haber) - $e_cuenta_debe;
+            
+            $row_cuenta_estado = array(
+              "contador" => $contador, 
+              "tipo_registro_e_cuenta" => $vECuenta->tipo_registro_e_cuenta,
+              
+              //pagos
+              "pago_token" => $token_pagos,
+              "pago_folio" => $vECuenta->tipo_registro_e_cuenta == "PAGO" ? "PAGO-".$JwtAuth->generarFolio($vECuenta->folio_movimiento) : "",
+              
+              //movimientos
+              "movimiento_token" => $vECuenta->tipo_registro_e_cuenta == "MOVIMIENTO" ? $vECuenta->id_registro : "",
+              "movimiento_folio" => $vECuenta->tipo_registro_e_cuenta == "MOVIMIENTO" ? "MOV-".$JwtAuth->generarFolio($vECuenta->folio_movimiento) : "",
+
+              //neutrales
+					  	"fecha_contabilizacion" => !empty($vECuenta->fecha_contabilizacion) ? gmdate('Y-m-d H:i:s', $vECuenta->fecha_contabilizacion) : "",
+              "tipo_cambio_movimiento" => "$".number_format($vECuenta->tipo_cambio_movimiento,$JwtAuth->getMonedaAPI($vECuenta->moneda_movimiento),'.',',')." $vECuenta->moneda_movimiento",
+              "forma_pago_vinculada" => "---",
+              "forma_pago_cfdi" => $forma_pago_registrada." - ".$JwtAuth->getFormasPagoAPI($forma_pago_registrada),
+              "metodo_pago_cfdi" => $cfdi_comprobante_metodo_de_pago,
+              "observacionesPago" => $payment_observaciones,
+              "pago_moneda" => $vECuenta->moneda_movimiento,
+							"pago_moneda_decimales" =>$JwtAuth->getMonedaAPI($vECuenta->moneda_movimiento),
+              "monto_pago" => "$".number_format($vECuenta->monto_movimiento * $vECuenta->tipo_cambio_movimiento,$JwtAuth->getMonedaAPI($vECuenta->moneda_movimiento),'.', ',')." $vECuenta->moneda_movimiento",
+              "estado_cuenta_debe" => $e_cuenta_debe,
+              "estado_cuenta_debe_format" => "$".number_format($e_cuenta_debe,$JwtAuth->getMonedaAPI($vECuenta->moneda_movimiento),'.', ',')." $vECuenta->moneda_movimiento",
+              "estado_cuenta_haber" => $e_cuenta_haber,
+              "estado_cuenta_haber_format" => "$".number_format($e_cuenta_haber,$JwtAuth->getMonedaAPI($vECuenta->moneda_movimiento),'.', ',')." $vECuenta->moneda_movimiento",
+              "estado_cuenta_saldo" => $e_cuenta_saldo,
+              "estado_cuenta_saldo_format" => "$".number_format($e_cuenta_saldo,$JwtAuth->getMonedaAPI($vECuenta->moneda_movimiento),'.', ',')." $vECuenta->moneda_movimiento",
+            );
+            $estado_cuenta_acreedor[] = $row_cuenta_estado;
+            ++$contador;
+          }
+
+          for ($i=0; $i < count($estado_cuenta_acreedor); $i++) { 
+            $pagos_acreedor_moneda = $vECuenta->moneda_movimiento;
+            $acreedor_deuda_debe = $acreedor_deuda_debe + floatval($estado_cuenta_acreedor[$i]["estado_cuenta_debe"] ?? 0);
+            $acreedor_deuda_haber = $acreedor_deuda_haber + floatval($estado_cuenta_acreedor[$i]["estado_cuenta_haber"] ?? 0);
+          }*/
