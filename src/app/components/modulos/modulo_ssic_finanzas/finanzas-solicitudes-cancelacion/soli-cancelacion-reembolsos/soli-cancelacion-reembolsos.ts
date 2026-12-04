@@ -122,7 +122,7 @@ export class SoliCancelacionReembolsos implements OnInit{
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.solicitud_de_cancelacion_reembolso(this.dataSoliCancelacionReembolso);
-              this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
+              this.relInterna.mensajeFNZSSoliCancelacion("cancelacion_realizada");
               setTimeout(function () {
                 Swal.fire({
                   position: 'center',

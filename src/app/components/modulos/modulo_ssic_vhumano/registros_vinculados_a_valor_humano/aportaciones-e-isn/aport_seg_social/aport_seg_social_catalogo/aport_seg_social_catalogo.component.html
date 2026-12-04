@@ -74,6 +74,11 @@
       <th rowspan="2" pResizableColumn pSortableColumn="observaciones">{{ 'observ' | translate }}&nbsp;<p-sortIcon field="observaciones" /></th>
       <th colspan="3">IMSS</th>
       <th colspan="3">INFONAVIT</th>
+      <!--cancelacion cancel_buy-->
+      <th class="ultimo"></th>
+      <th pSortableColumn="pago_orden_cancel_fecha_cont">fecha de cancelaci&oacute;n&nbsp;<p-sortIcon field="pago_orden_cancel_fecha_cont" /></th>
+      <th pSortableColumn="pago_orden_cancel_user">cancela&nbsp;<p-sortIcon field="pago_orden_cancel_user" /></th>
+      <th pSortableColumn="pago_orden_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_orden_cancel_comentarios" /></th>
       <th rowspan="2" class="ultimo"></th>
     </tr>
     <tr>
@@ -211,6 +216,20 @@
           <i class="fa-solid fa-floppy-disk"></i>&nbsp;{{ 'sav_cam' | translate }}
         </a>
       </td>
+      <td class="ultimo">
+        @if (aport.op_cancel) {
+          <a class="btn btn_extend bg-gray-700" disabled aria-disabled="true">
+            <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Orden de pago cancelada
+          </a>
+        } @else {
+          <a class="btn btn_extend text-bg-danger rounded-3" (click)="orden_pago_solicitar_cancelacion(aport);">
+            <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
+          </a>
+        }
+      </td>
+      <td>{{aport.pago_orden_cancel_fecha_cont}}</td>
+      <td>{{aport.pago_orden_cancel_user}}</td>
+      <td>{{aport.pago_orden_cancel_comentarios}}</td>
       <td class="ultimo">
         <a class="btn btn_extend text-bg-danger rounded-3" [ngClass]="!aport.puede_eliminar ? 'disabled' : ''" [attr.disabled]="!aport.puede_eliminar ? true : null" 
           [attr.aria-disabled]="!aport.puede_eliminar ? true : null" (click)="aport.puede_eliminar && deleteAportacionSegSocial(aport.aport_ssocial_token)">
