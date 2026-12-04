@@ -59,6 +59,8 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
   public identidad: any;
   public modelIMSSAport: aportacionesIMSSModelo;
   public modelSoliCancelacion: solicitudCancelacionModelo;
+  public apport_window_cancelacion: boolean =false;
+  public viewNewCancelacionForm: boolean =false;
   catalogo_registros_patronales:any = [];
   searchPagoGeneral:any = [];
   search_pagos_done:any = [];
@@ -1282,15 +1284,10 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
   }
 
   orden_pago_solicitar_cancelacion(lPay: any) {
-    this.orden_pago_window_cancelacion = true;
+    this.apport_window_cancelacion = true;
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
     this.modelSoliCancelacion.documento_vinculado_token = lPay.token_ordenPago;
     this.modelSoliCancelacion.documento_vinculado_folio = lPay.folio_ordenPago;
-    this.viewNewCancelacionForm = true;
-  }
-
-  limpia_form_cancelacion() {
-    this.modelSoliCancelacion.soli_fecha_contabilizacion = "";
-    this.modelSoliCancelacion.soli_observaciones = "";
   }
 
   cancel_fecha_contabilizacion(event:any): void {
@@ -1337,10 +1334,10 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
                 timer: 3000
               });
               form.reset();
-              this.orden_pago_window_cancelacion = false;
-              this.limpia_form_cancelacion();
-              this.lista_ordenes_pago_general();
-              this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
+              this.apport_window_cancelacion = false;
+              this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
+              this.listando_imss_aportaciones();
+              this.relInterna.mensajeFNZSSoliCancelacion("seccion_vhum_soli_cancelacion");
             }
             if (response.status == 'error') {
               Swal.fire({
