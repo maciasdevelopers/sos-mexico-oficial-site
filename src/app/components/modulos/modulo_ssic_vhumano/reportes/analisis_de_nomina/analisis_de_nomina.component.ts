@@ -343,7 +343,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
               this.nomina_window_cancelacion = false;
               this.limpia_form_cancelacion();
               this.listando_reportes_de_nomina();
-              this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
+              this.relInterna.mensajeFNZSSoliCancelacion("seccion_vhum_soli_cancelacion");
             }
             if (response.status == 'error') {
               Swal.fire({
