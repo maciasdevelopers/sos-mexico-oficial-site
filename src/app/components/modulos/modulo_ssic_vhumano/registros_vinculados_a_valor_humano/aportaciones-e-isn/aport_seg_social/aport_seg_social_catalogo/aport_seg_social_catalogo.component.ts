@@ -15,6 +15,7 @@ import { SessionContextService } from '../../../../../../../servicios/session-co
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { ComunicacionInternaService } from '../../../../../../../servicios/comunicacion-interna.service';
+import { solicitudCancelacionModelo } from '../../../../../../../modelos/solicitudCancelacionModelo';
 
 interface Row {
   type: 'section' | 'label' | 'label_aport' | 'input' | 'subtotal';
@@ -57,6 +58,7 @@ interface Row {
 export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnDestroy {
   public identidad: any;
   public modelIMSSAport: aportacionesIMSSModelo;
+  public modelSoliCancelacion: solicitudCancelacionModelo;
   catalogo_registros_patronales:any = [];
   searchPagoGeneral:any = [];
   search_pagos_done:any = [];
@@ -108,6 +110,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
     this.modelIMSSAport = new aportacionesIMSSModelo('','','','','','','','','','','','','','0','0','0','0','');
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
     this.aportacionImssForm = this.fb.group({
       registro_patronal: [null],
       periodo_pago_seguros: [null],
@@ -1277,6 +1280,84 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
       }
     });
   }
+
+  orden_pago_solicitar_cancelacion(lPay: any) {
+    this.orden_pago_window_cancelacion = true;
+    this.modelSoliCancelacion.documento_vinculado_token = lPay.token_ordenPago;
+    this.modelSoliCancelacion.documento_vinculado_folio = lPay.folio_ordenPago;
+    this.viewNewCancelacionForm = true;
+  }
+
+  limpia_form_cancelacion() {
+    this.modelSoliCancelacion.soli_fecha_contabilizacion = "";
+    this.modelSoliCancelacion.soli_observaciones = "";
+  }
+
+  cancel_fecha_contabilizacion(event:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
+    this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+  }
+
+  keyupObservacionCancelacion(event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    this.modelSoliCancelacion.soli_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaRegistroCancelacionPago():Boolean{
+    const OKFechaCont = this.modelSoliCancelacion.soli_fecha_contabilizacion != "" && this.validator.filtroFecha(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    const OKObservaciones = this.modelSoliCancelacion.soli_observaciones != '' && this.validator.filtroAlfaNumerico(this.modelSoliCancelacion.soli_observaciones);
+    return this.modelSoliCancelacion.documento_vinculado_token != '' && OKFechaCont && OKObservaciones;
+  }
+
+  orden_pago_enviar_solicitud_cancelacion(form: { reset: () => void; }):void{
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.viewNewCancelacionForm = false;
+        this.ordenPago.ordenPagoSolicitarCancelacion(this.modelSoliCancelacion.documento_vinculado_token,this.modelSoliCancelacion.soli_fecha_contabilizacion,this.modelSoliCancelacion.soli_observaciones).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position:'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              });
+              form.reset();
+              this.orden_pago_window_cancelacion = false;
+              this.limpia_form_cancelacion();
+              this.lista_ordenes_pago_general();
+              this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => { console.log(error); }
+        );
+      }
+    });
+  }
+
 
   deleteAportacionSegSocial(aport_ssocial_token:string){
     Swal.fire({
