@@ -37,7 +37,7 @@
       <h6 class="content">{{deuInfo.deu_total_saldo}}</h6>
     </div>
     <div class="col-12" style="padding: 0!important;margin-top: 5px!important;">
-      <p-table #deuEstCuenta [value]="deuInfo.estado_de_cuenta" [tableStyle]="{ 'min-width': '50rem' }" [globalFilterFields]="search_deudor_estado_de_cuenta">
+      <p-table #deuEstCuenta [value]="deuInfo.estado_de_cuenta" [tableStyle]="{ 'min-width': '50rem' }" [globalFilterFields]="search_deudor_estado_de_cuenta">        
         <ng-template #caption>
           <div class="flex" style="display: flex!important;justify-content: end;align-items: center;flex-wrap: wrap;flex-direction: row!important;align-content: center;">
             <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="margin-right:5px!important;"
@@ -53,6 +53,7 @@
         <ng-template #header>
           <tr>
             <th pResizableColumn pSortableColumn="folio_e_cuenta">folio&nbsp;<p-sortIcon field="folio_e_cuenta" /></th>
+            <th pResizableColumn pSortableColumn="folio_e_cuenta">folio cancelaci&oacute;n&nbsp;<p-sortIcon field="folio_e_cuenta" /></th>
             <th pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
             <th pResizableColumn pSortableColumn="cancelacion_doc_anterior">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="cancelacion_doc_anterior" /></th>
             <th pResizableColumn pSortableColumn="forma_pago_vinculada">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="forma_pago_vinculada" /></th>
@@ -63,11 +64,17 @@
             <th pResizableColumn pSortableColumn="estado_cuenta_debe_format">debe&nbsp;(+)&nbsp;<p-sortIcon field="estado_cuenta_debe_format" /></th>
             <th pResizableColumn pSortableColumn="estado_cuenta_haber_format">haber&nbsp;(-)&nbsp;<p-sortIcon field="estado_cuenta_haber_format" /></th>
             <th pResizableColumn pSortableColumn="estado_cuenta_saldo_format">saldo&nbsp;(=)&nbsp;<p-sortIcon field="estado_cuenta_saldo_format" /></th>
+            <!--cancelacion cancel_buy-->
+            <th class="ultimo"></th>
+            <th pSortableColumn="pago_orden_cancel_fecha_cont">fecha de cancelaci&oacute;n&nbsp;<p-sortIcon field="pago_orden_cancel_fecha_cont" /></th>
+            <th pSortableColumn="pago_orden_cancel_user">cancela&nbsp;<p-sortIcon field="pago_orden_cancel_user" /></th>
+            <th pSortableColumn="pago_orden_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_orden_cancel_comentarios" /></th>
           </tr>
         </ng-template>
         <ng-template #body let-estCuentDeu let-i="rowIndex">
           <tr>
             <td class="name">{{estCuentDeu.folio_e_cuenta}}</td>
+            <td class="name">{{estCuentDeu.cancelacion_folio}}</td>
             <td>{{estCuentDeu.fecha_contabilizacion}}</td>
             <td>{{estCuentDeu.cancelacion_doc_anterior}}</td>
             <td>{{estCuentDeu.forma_pago_vinculada}}</td>
@@ -78,23 +85,36 @@
             <td class="td_importes">{{estCuentDeu.estado_cuenta_debe_format}}</td>
             <td class="td_importes">{{estCuentDeu.estado_cuenta_haber_format}}</td>
             <td class="td_importes">{{estCuentDeu.estado_cuenta_saldo_format}}</td>
-
             <td class="ultimo">
-              @if (estCuentDeu.op_cancel) {
-                <a class="btn btn_extend bg-gray-700" disabled aria-disabled="true">
-                  <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Moviemiento cancelado
-                </a>
+              @if (!estCuentDeu.mov_cancel_show_btn) {
+                <p class="btn btn_extend bg-gray-700 disabled">
+                  <i class="fa-solid fa-ban"></i>&nbsp;Solicitar cancelaci&oacute;n
+                </p>
               } @else {
-                <a class="btn btn_extend text-bg-danger rounded-3" (click)="mov_deu_solicitar_cancelacion(estCuentDeu);">
-                  <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
-                </a>
+                @if (estCuentDeu.mov_cancel) {
+                  <p class="ant_authorizado btn_extend">
+                    <i class="fa-solid fa-check-double"></i>&nbsp;Moviemiento cancelado
+                  </p>
+                } @else {
+                  <a class="btn btn_extend text-bg-danger rounded-3" (click)="mov_deu_solicitar_cancelacion(estCuentDeu);">
+                    <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
+                  </a>
+                }
               }
             </td>
+
+            @if (estCuentDeu.motivo_no_show_btn != '') {
+              <td colspan="3" class="name">{{estCuentDeu.motivo_no_show_btn}}</td>
+            } @else {
+              <td>{{estCuentDeu.estado_cuenta_cancel_fecha_cont}}</td>
+              <td>{{estCuentDeu.estado_cuenta_cancel_user}}</td>
+              <td>{{estCuentDeu.estado_cuenta_cancel_comentarios}}</td>
+            }
           </tr>
         </ng-template>
         <ng-template pTemplate="emptymessage">
           <tr>
-            <td colspan="11" class="text-center py-4">
+            <td colspan="15" class="text-center py-4">
               <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
               <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                 {{'no_rows' | translate}}
@@ -104,10 +124,11 @@
         </ng-template>
         <ng-template pTemplate="footer">
           <tr>
-            <td class="td_importes" colspan="8"><strong>Totales</strong></td>
+            <td class="td_importes" colspan="9"><strong>Totales</strong></td>
             <td class="td_importes"><strong>{{deuInfo.deu_total_debe}}</strong></td>
             <td class="td_importes"><strong>{{deuInfo.deu_total_haber}}</strong></td>
             <td class="td_importes"><strong>{{deuInfo.deu_total_saldo}}</strong></td>
+            <td class="td_importes" colspan="4"></td>
           </tr>
         </ng-template>
       </p-table>

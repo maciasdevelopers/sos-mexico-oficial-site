@@ -57,6 +57,7 @@ export class FinanzasSolicitudesDeCancelacion implements OnInit, OnDestroy {
   windowSoliCancelacionOrdenDispersionEspecieInfo:boolean = false;
   windowSoliCancelacionAnticipoInfo:boolean = false;
   windowSoliCancelacionAcreedorMovimientoInfo:boolean = false;
+  windowSoliCancelacionDeudorMovimientoInfo:boolean = false;
 
   private destroy$ = new Subject<void>();
 
@@ -171,6 +172,9 @@ export class FinanzasSolicitudesDeCancelacion implements OnInit, OnDestroy {
       case 'ACREEDORMOV':
         this.windowSoliCancelacionAcreedorMovimientoInfo = true;
         break;
+      case 'DEUDORMOV':
+        this.windowSoliCancelacionDeudorMovimientoInfo = true;
+        break;
     
       default:
         break;
@@ -209,6 +213,7 @@ export class FinanzasSolicitudesDeCancelacion implements OnInit, OnDestroy {
                 if (this.windowSoliCancelacionMCPInfo) this.windowSoliCancelacionMCPInfo = false;
                 if (this.windowSoliCancelacionAnticipoInfo) this.windowSoliCancelacionAnticipoInfo = false;
                 if (this.windowSoliCancelacionAcreedorMovimientoInfo) this.windowSoliCancelacionAcreedorMovimientoInfo = false;
+                if (this.windowSoliCancelacionDeudorMovimientoInfo) this.windowSoliCancelacionDeudorMovimientoInfo = false;
               }
             },
             error => {

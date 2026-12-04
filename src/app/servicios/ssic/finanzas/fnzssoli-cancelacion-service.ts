@@ -153,6 +153,22 @@ export class FNZSSoliCancelacionService {
     );
   }
 
+  solicitud_cancelacion_movimiento_deudor(token_cancel_soli_deu_mov:string,token_deu_mov:string):Observable<any>{
+    let data = {"token_cancel_soli_deu_mov":token_cancel_soli_deu_mov,"token_deu_mov":token_deu_mov};
+    console.log(data);
+    return this.httpClient.post(this.url+'finanzas_deudor_movimiento_solicitud_cancelacion',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  confirma_cancelacion_movimiento_deudor(token_cancel_soli_deu_mov:string,fecha_contabilizacion:string,comentarios_confirma_cancelacion:string):Observable<any>{
+    let json = JSON.stringify({"token_cancel_soli_deu_mov":token_cancel_soli_deu_mov,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
+    console.log(json);
+    let data = {"token_cancel_soli_deu_mov":token_cancel_soli_deu_mov,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
+    return this.httpClient.post(this.url+'finanzas_deudor_movimiento_confirmar_cancelacion',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
   handlerError(error: { error: { message: string; }; status: any; message: any; }){
 		let errorMessage = 'Ocurrió un error inesperado. Intente más tarde.';
 		if(error.error instanceof ErrorEvent){

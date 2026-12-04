@@ -152,3 +152,9 @@
     <fnzs_solicitud_cancelacion_acreedor_movimiento [SoliCancelacion]="dataSolicitudCancelacion"></fnzs_solicitud_cancelacion_acreedor_movimiento>
   }
 </p-dialog>
+
+<p-dialog header="Solicitud de cancelaci&oacute;n de movimientos al deudor" [(visible)]="windowSoliCancelacionDeudorMovimientoInfo" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (windowSoliCancelacionDeudorMovimientoInfo) {
+    <fnzs_solicitud_cancelacion_deudor_movimiento [SoliCancelacion]="dataSolicitudCancelacion"></fnzs_solicitud_cancelacion_deudor_movimiento>
+  }
+</p-dialog>

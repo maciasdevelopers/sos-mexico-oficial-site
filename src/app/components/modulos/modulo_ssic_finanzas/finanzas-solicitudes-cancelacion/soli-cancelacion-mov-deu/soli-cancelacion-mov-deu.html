@@ -1,0 +1,100 @@
+@for (cancd of desglose_solicitud_cancelacion; track $index) {
+  <div class="col-12 field_header">
+    <h6 class="title">folio</h6>
+    <h6 class="content">{{cancd.cancel_soli_folio}}</h6>
+  </div>
+  <div class="col-12 field_header">
+    <h6 class="title">{{'reem_single' | translate}}</h6>
+    <h6 class="content">{{cancd.doc_anterior_folio}}</h6>
+  </div>
+  <div class="col-12 field_header">
+    <h6 class="title">{{'observ' | translate}}</h6>
+    <h6 class="content">{{cancd.cancel_soli_observaciones}}</h6>
+  </div>
+  <div class="col-12 field_header">
+    <h6 class="title">cancelaci&oacute;n realizada</h6>
+    <h6 class="content">{{cancd.cancel_soli_cancel_realizada ? ['yes_auth' | translate] : ['not_auth' | translate]}}</h6>
+  </div>
+}
+<div class="col-12 field_header">
+  <h6 class="title">Desglose de deuda</h6>
+</div>
+<p-divider />
+
+<p-table #acrEstCuenta [value]="estadoCuentaDeudor" showGridlines [resizableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }" [globalFilterFields]="search_deudor_estado_de_cuenta">
+  <ng-template #caption>
+    <div class="flex">
+      <p-iconfield iconPosition="left" class="ml-auto">
+        <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+        <input pInputText type="text" (input)="acrEstCuenta.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}" />
+      </p-iconfield>
+    </div>
+  </ng-template>
+  <ng-template #header>
+    <tr>
+      <th pResizableColumn pSortableColumn="folio_e_cuenta">folio&nbsp;<p-sortIcon field="folio_e_cuenta" /></th>
+      <th pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
+      <th pResizableColumn pSortableColumn="cancelacion_doc_anterior">{{'doc_ant' | translate}}&nbsp;<p-sortIcon field="cancelacion_doc_anterior" /></th>
+      <th pResizableColumn pSortableColumn="forma_pago_vinculada">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="forma_pago_vinculada" /></th>
+      <th pResizableColumn pSortableColumn="forma_pago_cfdi">{{'f_m_pago_cfdi' | translate}}&nbsp;<p-sortIcon field="forma_pago_cfdi" /></th>
+      <th pResizableColumn pSortableColumn="observacionesPago">{{'observ' | translate}}&nbsp;<p-sortIcon field="observacionesPago" /></th>
+      <th pResizableColumn pSortableColumn="monto_pago">{{'total_import' | translate}}&nbsp;<p-sortIcon field="monto_pago" /></th>
+      <th pResizableColumn pSortableColumn="tipo_cambio_movimiento">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="tipo_cambio_movimiento" /></th>
+      <th pResizableColumn pSortableColumn="estado_cuenta_debe_format">debe&nbsp;(-)&nbsp;<p-sortIcon field="estado_cuenta_debe_format" /></th>
+      <th pResizableColumn pSortableColumn="estado_cuenta_haber_format">haber&nbsp;(+)&nbsp;<p-sortIcon field="estado_cuenta_haber_format" /></th>
+      <th pResizableColumn pSortableColumn="estado_cuenta_saldo_format">saldo&nbsp;(=)&nbsp;<p-sortIcon field="estado_cuenta_saldo_format" /></th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-estCuentAcree let-i="rowIndex">
+    <tr>
+      <td class="name">{{estCuentAcree.folio_e_cuenta}}</td>
+      <td>{{estCuentAcree.fecha_contabilizacion}}</td>
+      <td>{{estCuentAcree.cancelacion_doc_anterior}}</td>
+      <td>{{estCuentAcree.forma_pago_vinculada}}</td>
+      <td>{{estCuentAcree.f_m_pago_cfdi}}</td>
+      <td>{{estCuentAcree.observacionesPago}}</td>
+      <td class="td_importes">{{estCuentAcree.monto_pago}}</td>
+      <td class="td_importes">{{estCuentAcree.tipo_cambio_movimiento}}</td>
+      <td class="td_importes">{{estCuentAcree.estado_cuenta_debe_format}}</td>
+      <td class="td_importes">{{estCuentAcree.estado_cuenta_haber_format}}</td>
+      <td class="td_importes">{{estCuentAcree.estado_cuenta_saldo_format}}</td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="15" class="text-center py-4">
+        <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
+        <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
+          {{'no_rows' | translate}}
+        </p>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+@for (cancd of desglose_solicitud_cancelacion; track $index) {
+  @if (!cancd.cancel_soli_cancel_realizada) {
+    <p-divider />
+    <div class="col-12 field_header">
+      <h6 class="title">confirmar cancelación</h6>
+    </div>
+    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
+      <label class="activeInput">{{'fecha_cont' | translate}}</label>
+      <input class="validate datepicker" id="fechaContabilizacionPago" name="fechaContabilizacionCompra" type="date" (change)="confirmaCancelacionFechaCont($event.target,cancd);">
+    </div>
+    <div class="col-12 input-group" style="margin-bottom: 10px!important;">
+      <label for="stockmin_regCat" id="lblStockmin" class="activeInput">{{'observ' | translate}}</label>
+      <textarea class="validate" name="large_descript" (keyup)="confirmaCancelacionObserva($event.target,cancd);"></textarea>
+    </div>
+    <div class="col-12" style="display: flex !important;justify-content: end!important;">
+      <a class="btn btn_extend text-bg-success rounded-3" type="submit" name="btnAltaProducto2"
+        [ngClass]="cancd.f_contab_confirma_cancelacion == '' || cancd.comentarios_confirma_cancelacion == '' ? 'disabled' : ''"
+        [attr.disabled]="cancd.f_contab_confirma_cancelacion == '' || cancd.comentarios_confirma_cancelacion == '' ? true : null"
+        [attr.aria-disabled]="cancd.f_contab_confirma_cancelacion == '' || cancd.comentarios_confirma_cancelacion == '' ? true : null"
+        (click)="(cancd.f_contab_confirma_cancelacion != '' && cancd.comentarios_confirma_cancelacion != '') && confirmaCancelacionMovDeudor(cancd);">
+        <i class="fa-solid fa-floppy-disk"
+          style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;{{'sav_cam' | translate}}
+      </a>
+    </div>
+  }
+}

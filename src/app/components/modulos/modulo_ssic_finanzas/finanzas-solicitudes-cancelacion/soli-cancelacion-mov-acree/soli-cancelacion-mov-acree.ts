@@ -5,7 +5,6 @@ import { ComunicacionInternaService } from '../../../../../servicios/comunicacio
 import Swal from 'sweetalert2';
 import { FNZSSoliCancelacionService } from '../../../../../servicios/ssic/finanzas/fnzssoli-cancelacion-service';
 
-
 @Component({
   selector: 'fnzs_solicitud_cancelacion_acreedor_movimiento',
   standalone: false,
@@ -82,82 +81,82 @@ export class SoliCancelacionMovAcree implements OnInit{
     ];
   }
   
-    solicitud_de_cancel_mov_acree(canc_soli: any) {
-      this.desglose_solicitud_cancelacion = [];
-      
-      this.fnzsSoliCanServ.solicitud_cancelacion_movimiento_acreedor(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
-        response => {
-          if (response.status == 'success') {
-            this.desglose_solicitud_cancelacion.push(canc_soli);
-            this.estadoCuentaAcreedor = response.movimientos;
-            console.log(this.estadoCuentaAcreedor);
-          }
-        },
-        error => {
-          console.log(error);
+  solicitud_de_cancel_mov_acree(canc_soli: any) {
+    this.desglose_solicitud_cancelacion = [];
+    
+    this.fnzsSoliCanServ.solicitud_cancelacion_movimiento_acreedor(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.desglose_solicitud_cancelacion.push(canc_soli);
+          this.estadoCuentaAcreedor = response.movimientos;
+          console.log(this.estadoCuentaAcreedor);
         }
-      );
-    }
-  
-    confirmaCancelacionFechaCont(event: any, canc_mov: any) {
-      const validacion = event.value != "" && this.validator.filtroFecha(event.value);
-      canc_mov.f_contab_confirma_cancelacion = validacion ? event.value : '';
-      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    }
-  
-    confirmaCancelacionObserva(event: any, canc_mov: any) {//cancel_soli_token
-      const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
-      canc_mov.comentarios_confirma_cancelacion = validacion ? event.value : "";
-      validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-      console.log(canc_mov.comentarios_confirma_cancelacion);
-      console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
-    }
-  
-    confirmaCancelacionMovAcreedor(canc_mov: any) {
-      //cancd.cancel_soli_token,cancd.f_contab_confirma_cancelacion,cancd.comentarios_confirma_cancelacion
-      Swal.fire({
-        title: this.translate.instant("swal_attenc"),
-        text: this.translate.instant("swal_update"),
-        icon: 'warning',
-        confirmButtonColor: '#388E3C',
-        confirmButtonText: this.translate.instant("swal_yes_update"),
-        showCancelButton: true,
-        cancelButtonText: this.translate.instant("swal_cancel"),
-        cancelButtonColor: '#D32F2F',
-      }).then((result) => {
-        if (result.isConfirmed) {
-          this.fnzsSoliCanServ.confirma_cancelacion_movimiento_acreedor(canc_mov.cancel_soli_token,canc_mov.f_contab_confirma_cancelacion,canc_mov.comentarios_confirma_cancelacion).subscribe(
-            response => {
-              let translate_response = this.translate.instant(response.message);
-              if (response.status == 'success') {
-                //this.lista_solicitudes_cancelacion();
-                this.solicitud_de_cancel_mov_acree(this.dataSoliCancelacionMovAcreedor);
-                this.relInterna.mensajeFNZSSoliCancelacion("cancelacion_realizada");
-                setTimeout(function () {
-                  Swal.fire({
-                    position: 'center',
-                    icon: 'success',
-                    title: translate_response,
-                    showConfirmButton: false,
-                    timer: 3000
-                  })
-                }, 1000);
-              }
-              if (response.status == 'error') {
+      },
+      error => {
+        console.log(error);
+      }
+    );
+  }
+
+  confirmaCancelacionFechaCont(event: any, canc_mov: any) {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value);
+    canc_mov.f_contab_confirma_cancelacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  confirmaCancelacionObserva(event: any, canc_mov: any) {//cancel_soli_token
+    const validacion = event.value != "" && this.validator.strFilter(event.value) == true && event.value.length >= 4;
+    canc_mov.comentarios_confirma_cancelacion = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(canc_mov.comentarios_confirma_cancelacion);
+    console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
+  }
+
+  confirmaCancelacionMovAcreedor(canc_mov: any) {
+    //cancd.cancel_soli_token,cancd.f_contab_confirma_cancelacion,cancd.comentarios_confirma_cancelacion
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_update"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_update"),
+      showCancelButton: true,
+      cancelButtonText: this.translate.instant("swal_cancel"),
+      cancelButtonColor: '#D32F2F',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.fnzsSoliCanServ.confirma_cancelacion_movimiento_acreedor(canc_mov.cancel_soli_token,canc_mov.f_contab_confirma_cancelacion,canc_mov.comentarios_confirma_cancelacion).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              //this.lista_solicitudes_cancelacion();
+              this.solicitud_de_cancel_mov_acree(this.dataSoliCancelacionMovAcreedor);
+              this.relInterna.mensajeFNZSSoliCancelacion("cancelacion_realizada");
+              setTimeout(function () {
                 Swal.fire({
-                  position: 'top-end',
-                  icon: 'warning',
+                  position: 'center',
+                  icon: 'success',
                   title: translate_response,
                   showConfirmButton: false,
                   timer: 3000
                 })
-              }
-            },
-            error => {
-              console.log(error);
+              }, 1000);
             }
-          );
-        }
-      })
-    }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => {
+            console.log(error);
+          }
+        );
+      }
+    })
+  }
 }

@@ -47,6 +47,7 @@
   <ng-template #header>
     <tr>
       <th class="ultimo"></th>
+      <th class="ultimo"></th>
       <th pResizableColumn pSortableColumn="folio">folio&nbsp;<p-sortIcon field="folio" /></th>
       <th pResizableColumn pSortableColumn="deu_titular">deudor&nbsp;<p-sortIcon field="deu_titular" /></th>
       <th pResizableColumn pSortableColumn="nombre_comercial">{{'comercial_name' | translate}} &nbsp;<p-sortIcon field="nombre_comercial" /></th>
@@ -81,7 +82,7 @@
   </ng-template>
   <ng-template pTemplate="emptymessage">
     <tr>
-      <td colspan="9" class="text-center py-4">
+      <td colspan="10" class="text-center py-4">
         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
           {{'no_rows' | translate}}

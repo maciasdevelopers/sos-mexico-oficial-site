@@ -168,7 +168,7 @@ export class OpDeudorDeuda {
     }).then((result) => {
       if (result.isConfirmed) {
         this.viewNewCancelacionForm = false;
-        /*this.acreedServ.movAcreedorSolicitarCancelacion(this.tokenDeudorDeuda,this.cancelacion_mov_deu_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
+        this.deudorServ.movDeudorSolicitarCancelacion(this.tokenDeudorDeuda,this.cancelacion_mov_deu_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -196,7 +196,7 @@ export class OpDeudorDeuda {
             }
           },
           error => { console.log(error); }
-        );*/
+        );
       }
     });
   }

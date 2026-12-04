@@ -121,6 +121,18 @@ export class DeudoresService {
     .pipe(catchError(this.handlerError)); // enviar las peticiones ajax
   }
 
+  movDeudorSolicitarCancelacion(token_cat_deudores:string,token_deu_mov:string,contabilizacion:any,observaciones:any):Observable<any>{
+    let data = {
+      "token_cat_deudores":token_cat_deudores,
+      "token_deu_mov":token_deu_mov,
+      "solicitud_fecha_contabilizacion":contabilizacion,
+      "solicitud_observaciones":observaciones
+    };
+    console.log(data);
+    return this._httpClient.post(this.url+'finanzas_catalogos_deudores_solicitar_cancelacion_movim',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   actualizaDeudor(token_cat_deudores:any,deudor_data:any):Observable<any>{
     const nombre = deudor_data.nombre;
     const correo_electronico = deudor_data.correo_electronico;
