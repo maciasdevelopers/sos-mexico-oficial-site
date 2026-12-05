@@ -1322,7 +1322,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
     }).then((result) => {
       if (result.isConfirmed) {
         this.viewNewCancelacionForm = false;
-        this.ordenPago.ordenPagoSolicitarCancelacion(this.modelSoliCancelacion.documento_vinculado_token,this.modelSoliCancelacion.soli_fecha_contabilizacion,this.modelSoliCancelacion.soli_observaciones).subscribe(
+        /*this.ordenPago.ordenPagoSolicitarCancelacion(this.modelSoliCancelacion.documento_vinculado_token,this.modelSoliCancelacion.soli_fecha_contabilizacion,this.modelSoliCancelacion.soli_observaciones).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -1350,11 +1350,10 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
             }
           },
           error => { console.log(error); }
-        );
+        );*/
       }
     });
   }
-
 
   deleteAportacionSegSocial(aport_ssocial_token:string){
     Swal.fire({
