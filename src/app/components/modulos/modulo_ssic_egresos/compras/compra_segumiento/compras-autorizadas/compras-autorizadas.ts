@@ -7,6 +7,7 @@ import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 import { FormBuilder } from '@angular/forms';
 import { Subject, takeUntil } from 'rxjs';
 import Swal from 'sweetalert2';
+import { solicitudCancelacionModelo } from '../../../../../../modelos/solicitudCancelacionModelo';
 
 @Component({
   selector: 'app_interno_egresos_compras_autorizadas',
@@ -56,9 +57,9 @@ export class ComprasAutorizadas implements OnInit, OnDestroy {
   //cancelación de compra
   public compra_window_cancelacion:boolean = false;
   public viewNewCancelacionForm:boolean = false;
+  public modelSoliCancelacion: solicitudCancelacionModelo; 
   public cancelacion_compra_token: string = "";
   public cancelacion_compra_folio: string = "";
-  public cancelacion_fecha_contabilizacion: string = "";
   public cancelacion_observaciones: string = "";
 
   constructor(
@@ -70,6 +71,7 @@ export class ComprasAutorizadas implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef, 
     private fb: FormBuilder
   ) {
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
   }
 
   ngOnInit(): void {

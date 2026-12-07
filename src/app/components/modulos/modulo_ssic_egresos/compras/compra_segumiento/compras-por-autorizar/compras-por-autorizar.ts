@@ -58,7 +58,7 @@ export class ComprasPorAutorizar implements OnInit, OnDestroy {
   public viewNewCancelacionForm:boolean = false;
   public cancelacion_compra_token: string = "";
   public cancelacion_compra_folio: string = "";
-  public cancelacion_fecha_contabilizacion: string = "";
+  public modelSoliCancelacion: solicitudCancelacionModelo;
   public cancelacion_observaciones: string = "";
 
   constructor(

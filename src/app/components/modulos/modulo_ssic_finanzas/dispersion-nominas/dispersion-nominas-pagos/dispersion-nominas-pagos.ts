@@ -60,7 +60,7 @@ export class DispersionNominasPagos implements OnInit, OnDestroy {
   public viewNewCancelacionForm:boolean = false;
   public cancelacion_pago_token: string = "";
   public cancelacion_pago_folio: string = "";
-  public cancelacion_fecha_contabilizacion: string = "";
+  public modelSoliCancelacion: solicitudCancelacionModelo;
   public cancelacion_observaciones: string = "";
 
   private destruir$ = new Subject<void>();

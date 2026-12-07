@@ -58,9 +58,9 @@ interface Row {
 export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnDestroy {
   public identidad: any;
   public modelIMSSAport: aportacionesIMSSModelo;
-  public modelSoliCancelacion: solicitudCancelacionModelo;
   public apport_window_cancelacion: boolean =false;
   public viewNewCancelacionForm: boolean =false;
+  public modelSoliCancelacion: solicitudCancelacionModelo;
   catalogo_registros_patronales:any = [];
   searchPagoGeneral:any = [];
   search_pagos_done:any = [];

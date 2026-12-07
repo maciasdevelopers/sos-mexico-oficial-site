@@ -84,7 +84,7 @@ export class OpAnticiposComponent implements OnInit{
   public viewNewCancelacionForm:boolean = false;
   public cancelacion_anticipo_uuid: string = "";
   public cancelacion_anticipo_folio: string = "";
-  public cancelacion_fecha_contabilizacion: string = "";
+  public modelSoliCancelacion: solicitudCancelacionModelo;
   public cancelacion_observaciones: string = "";
 
   constructor(

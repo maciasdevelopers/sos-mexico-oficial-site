@@ -96,7 +96,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
   public viewNewCancelacionForm:boolean = false;
   public cancelacion_nomina_token: string = "";
   public cancelacion_nomina_folio: string = "";
-  public cancelacion_fecha_contabilizacion: string = "";
+  public modelSoliCancelacion: solicitudCancelacionModelo;
   public cancelacion_observaciones: string = "";
   
 
