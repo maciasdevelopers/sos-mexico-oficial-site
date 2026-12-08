@@ -20,6 +20,8 @@ import { asimiladosModelo } from '../../../../../modelos/asimiladosModelo';
 import { ComprasServService } from '../../../../../servicios/ssic/compras-serv.service';
 import { ImpuestosServService } from '../../../../../servicios/ssic/impuestos-serv.service';
 import { ProveedoresService } from '../../../../../servicios/proveedores.service';
+import { solicitudCancelacionModelo } from '../../../../../modelos/solicitudCancelacionModelo';
+import { VhumanoCancelacionesService } from '../../../../../servicios/ssic/vhumano-cancelaciones-service';
 
 @Component({
   selector: 'vhumano_reportes_asimilados_analisis',
@@ -62,6 +64,10 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
   list_asimilados_reportes: any = [];
   indicador_asim_rep_list:'hoy'|'esta_semana'|'este_mes'|'mes_anterior'|'otras_fechas'|'all_partidas' = 'hoy';
   rangoPeriodoListAsimRep: Date[] | undefined;
+  
+    public asimilados_window_cancelacion:boolean = false;
+    public viewNewCancelacionForm:boolean = false;
+    public modelSoliCancelacion: solicitudCancelacionModelo;
   
   public ver_asimilados_seguimiento_pagos: boolean = false;
   asimilados_seguimiento_pagos: any = [];
@@ -169,9 +175,11 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
     private cd: ChangeDetectorRef,
     private _comprServ: ComprasServService,
     private _catImp: ImpuestosServService,
+    private vhumCancelServ: VhumanoCancelacionesService,
     private servXlsx: DescargaExcel,
     private fb: FormBuilder
   ){
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
     this.identidad = this.sentinela.getIdentifUsuario();
     this.modelAsimilados = new asimiladosModelo('','','','',2,'',0.00,false,'',0.00,false,'');
     this.asimiladoForm = this.fb.group({
@@ -1514,6 +1522,79 @@ export class VHReportesAsimiladosAnalisisComponent implements OnInit {
           error=> {
             console.log(error);
           }
+        );
+      }
+    });
+  }
+  
+  asimilados_solicitar_cancelacion(nomina: any) {
+    this.asimilados_window_cancelacion = true;
+    this.viewNewCancelacionForm = true;
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
+    this.modelSoliCancelacion.documento_vinculado_token = nomina.token_reporte_asim;
+    this.modelSoliCancelacion.documento_vinculado_folio = nomina.asim_folio;
+  }
+
+  cancel_fecha_contabilizacion(event:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
+    this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+  }
+
+  keyupObservacionCancelacion(event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    this.modelSoliCancelacion.soli_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaRegistroCancelacionAsim():Boolean{
+    const OKFechaCont = this.modelSoliCancelacion.soli_fecha_contabilizacion != "" && this.validator.filtroFecha(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    const OKObservaciones = this.modelSoliCancelacion.soli_observaciones != '' && this.validator.filtroAlfaNumerico(this.modelSoliCancelacion.soli_observaciones);
+    return this.modelSoliCancelacion.documento_vinculado_token != '' && OKFechaCont && OKObservaciones;
+  }
+  
+  asimilados_enviar_solicitud_cancelacion(form: { reset: () => void; }):void{
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.viewNewCancelacionForm = false;
+        this.vhumCancelServ.asimiladosSolicitarCancelacion(this.modelSoliCancelacion.documento_vinculado_token,this.modelSoliCancelacion.soli_fecha_contabilizacion,this.modelSoliCancelacion.soli_observaciones).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position:'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              });
+              form.reset();
+              this.asimilados_window_cancelacion = false;
+              this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
+              this.listando_asimilados_reportes();
+              this.relInterna.mensajeFNZSSoliCancelacion("seccion_vhum_soli_cancelacion");
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => { console.log(error); }
         );
       }
     });

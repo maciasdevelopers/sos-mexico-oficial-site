@@ -13,6 +13,7 @@ import { ComunicacionInternaService } from '../../../../../servicios/comunicacio
 import { Subject } from 'rxjs';
 import { ExcelColumnas } from '../../../../../interfaces/ExcelColumnas';
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
+import { solicitudCancelacionModelo } from '../../../../../modelos/solicitudCancelacionModelo';
 
 @Component({
   selector: 'finanzas_op_anticipos',
@@ -82,10 +83,7 @@ export class OpAnticiposComponent implements OnInit{
 
   public anticipo_window_cancelacion:boolean = false;
   public viewNewCancelacionForm:boolean = false;
-  public cancelacion_anticipo_uuid: string = "";
-  public cancelacion_anticipo_folio: string = "";
   public modelSoliCancelacion: solicitudCancelacionModelo;
-  public cancelacion_observaciones: string = "";
 
   constructor(
     private provSer:ProveedoresService,
@@ -99,6 +97,7 @@ export class OpAnticiposComponent implements OnInit{
     private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef
   ){
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
   }
 
   ngOnInit(): void {
@@ -698,35 +697,30 @@ export class OpAnticiposComponent implements OnInit{
 
   anticipo_solicitar_cancelacion(ant: any) {
     this.anticipo_window_cancelacion = true;
-    this.cancelacion_anticipo_uuid = ant.anticipo_uuid;
-    this.cancelacion_anticipo_folio = ant.anticipo_folio;
-    this.limpia_form_cancelacion();
-  }
-
-  limpia_form_cancelacion() {
     this.viewNewCancelacionForm = true;
-    this.cancelacion_fecha_contabilizacion = "";
-    this.cancelacion_observaciones = "";
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
+    this.modelSoliCancelacion.documento_vinculado_token = ant.anticipo_uuid;
+    this.modelSoliCancelacion.documento_vinculado_folio = ant.anticipo_folio;
   }
 
   cancel_fecha_contabilizacion(event:any): void {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
-    this.cancelacion_fecha_contabilizacion = validacion ? event.value : '';
+    this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.cancelacion_fecha_contabilizacion);
+    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion(event:any){
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
-    this.cancelacion_observaciones = validacion ? event.value : "";
+    this.modelSoliCancelacion.soli_observaciones = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   get validaRegistroCancelacionAnticipo():Boolean{
-    const OKFechaCont = this.cancelacion_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_fecha_contabilizacion);
-    const OKObservaciones = this.cancelacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_observaciones);
+    const OKFechaCont = this.modelSoliCancelacion.soli_fecha_contabilizacion != "" && this.validator.filtroFecha(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    const OKObservaciones = this.modelSoliCancelacion.soli_observaciones != '' && this.validator.filtroAlfaNumerico(this.modelSoliCancelacion.soli_observaciones);
 
-    return this.cancelacion_anticipo_uuid != '' && OKFechaCont && OKObservaciones;
+    return this.modelSoliCancelacion.documento_vinculado_token != '' && OKFechaCont && OKObservaciones;
   }
 
   anticipo_enviar_solicitud_cancelacion(form: { reset: () => void; }):void{
@@ -742,7 +736,11 @@ export class OpAnticiposComponent implements OnInit{
     }).then((result) => {
       if (result.isConfirmed) {
         this.viewNewCancelacionForm = false;
-        this.provSer.anticipoSolicitarCancelacion(this.cancelacion_anticipo_uuid,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
+        this.provSer.anticipoSolicitarCancelacion(
+          this.modelSoliCancelacion.documento_vinculado_token,
+          this.modelSoliCancelacion.soli_fecha_contabilizacion,
+          this.modelSoliCancelacion.soli_observaciones
+        ).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -755,7 +753,7 @@ export class OpAnticiposComponent implements OnInit{
               });
               form.reset();
               this.anticipo_window_cancelacion = false;
-              this.limpia_form_cancelacion();
+              this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
               this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
             }
             if (response.status == 'error') {

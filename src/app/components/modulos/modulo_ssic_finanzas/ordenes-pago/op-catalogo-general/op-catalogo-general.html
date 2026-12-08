@@ -261,9 +261,9 @@
   </ng-template>
 </p-table>
 
-<p-dialog header="Cancelaci&oacute;n de pago {{cancelacion_orden_pago_folio}}" class="window_cancelacion" [(visible)]="orden_pago_window_cancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+<p-dialog header="Cancelaci&oacute;n de orden de pago {{modelSoliCancelacion.documento_vinculado_folio}}" class="window_cancelacion" [(visible)]="pagoOrdenWindowCancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (viewNewCancelacionForm) {
-    <form class="formCancelPago" #formCancelPago="ngForm" name="formCancelPago" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelacionPago && orden_pago_enviar_solicitud_cancelacion(formCancelPago);">
+    <form class="formCancelOrdenPago" #formCancelOrdenPago="ngForm" name="formCancelOrdenPago" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelOrdenPago && orden_pago_enviar_solicitud_cancelacion(formCancelOrdenPago);">
       <div class="col-12 input-group">
         <label class="activeInput" for="cancelPayFechaCont">{{'fecha_cont' | translate}}</label>
         <input id="cancelPayFechaCont" name="cancelPayFechaCont" type="date" (change)="cancel_fecha_contabilizacion($event.target);">
@@ -273,8 +273,8 @@
         <textarea id="cancelPayObservaciones" name="cancelPayObservaciones" class="validate" (keyup)="keyupObservacionCancelacion($event.target);"></textarea>
       </div>
       <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
-        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegistroCancelacionPago ? 'disabled' : ''" 
-          [attr.disabled]="!validaRegistroCancelacionPago ? true : null" [attr.aria-disabled]="!validaRegistroCancelacionPago ? true : null">
+        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegistroCancelOrdenPago ? 'disabled' : ''" 
+          [attr.disabled]="!validaRegistroCancelOrdenPago ? true : null" [attr.aria-disabled]="!validaRegistroCancelOrdenPago ? true : null">
           <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
         </button>
       </div>

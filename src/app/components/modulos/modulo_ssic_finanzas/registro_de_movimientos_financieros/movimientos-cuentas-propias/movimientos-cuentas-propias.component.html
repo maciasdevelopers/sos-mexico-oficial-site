@@ -368,7 +368,7 @@
 
 <p-dialog header="Cancelaci&oacute;n de movimiento entre cuentas propias {{cancelacion_movimiento_folio}}" class="window_cancelacion" [(visible)]="cancelacion_movimiento_window" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (cancelacion_movimiento_form) {
-    <form class="formCancelPago" #formCancelPago="ngForm" name="formCancelPago" enctype="multipart/form-data" (ngSubmit)="validaRegSoliCancelMCP && catalogoMovimientoCuentasPropiasCancelar(formCancelPago);">
+    <form class="formCancelMCP" #formCancelMCP="ngForm" name="formCancelMCP" enctype="multipart/form-data" (ngSubmit)="validaRegSoliCancelMCP && catalogoMovimientoCuentasPropiasCancelar(formCancelMCP);">
       <div class="col-12 input-group">
         <label class="activeInput" for="cancelPayFechaCont">{{'fecha_cont' | translate}}</label>
         <input id="cancelPayFechaCont" name="cancelPayFechaCont" type="date" (change)="cancel_fecha_contabilizacion_mcp($event.target);">

@@ -15,6 +15,10 @@ import { SentinelArkManager } from '../../../../../../../servicios/sentinel-ark-
 import { ImssService } from '../../../../../../../servicios/ssic/imss-service';
 import { SessionContextService } from '../../../../../../../servicios/session-context';
 import { Subject, takeUntil } from 'rxjs';
+import { solicitudCancelacionModelo } from '../../../../../../../modelos/solicitudCancelacionModelo';
+import { ExcelColumnas } from '../../../../../../../interfaces/ExcelColumnas';
+import { DescargaExcel } from '../../../../../../../servicios/descarga-excel';
+import { VhumanoCancelacionesService } from '../../../../../../../servicios/ssic/vhumano-cancelaciones-service';
 
 @Component({
   selector: 'vhum_isnomina_catalogo',
@@ -82,6 +86,10 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
   public modal_deleted_declaraciones_isn: boolean = false;
   catalogo_deleted_declaraciones_isn: any = [];
 
+  public isn_window_cancelacion:boolean = false;
+  public viewNewCancelacionForm:boolean = false;
+  public modelSoliCancelacion: solicitudCancelacionModelo;
+
   private destruir$ = new Subject<void>();
 
   constructor(
@@ -93,12 +101,15 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
     private nominaServ: NominaService,
     private cfdiServ: CFDIService,
     private sentinela: SentinelArkManager,
+    private servXlsx: DescargaExcel,
     private relInterna: ComunicacionInternaService,
+    private vhumCancelServ: VhumanoCancelacionesService,
     private cd: ChangeDetectorRef,
     private fb: FormBuilder
   ) {
     this.identidad = this.sentinela.getIdentifUsuario();
     this.modelNominaImp = new nominaImpuestoModelo('', '', '', '', '', '', '', '', '', '', '', 2, 0, 0, 0, 0, 0, 0, '0.00', 0, 0, 0, 0, 0, 0, 0, 0, '');
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
     this.isnForm = this.fb.group({
       estado: [this.modelNominaImp.estado_entidad || null],
       ejercicio: [null],
@@ -154,7 +165,26 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
   }
 
   descarga_excel_isn() {
-
+    const columnas: ExcelColumnas[] = [
+      { label: "folio", field: "nomi_imp_folio", rowspan: 2, align: "center" },
+      { label: this.translate.instant("fecha_cont"), field: "nomi_imp_fecha_contabilizacion", rowspan: 2, align: "left" },
+      { label: "Fecha de presentación", field: "nomi_imp_fecha_presentacion", rowspan: 2, align: "left" },
+      { label: "Fecha de vencimiento", field: "nomi_imp_fecha_vencimiento", rowspan: 2, align: "left" },
+      { label: "Estado", field: "nomi_imp_estado_all_info", rowspan: 2, align: "left" },
+      { label: "Ejercicio", field: "nomi_imp_ejercicio", rowspan: 2, align: "left" },
+      { label: "Tipo de declaración", field: "nomi_imp_tipo_declaracion", rowspan: 2, align: "left" },
+      {
+        label: "Orden de pago", colspan: 4, align: "center", children: [
+          { label: "Cantidad a pagar", field: "nomi_imp_impuesto_total_a_pagar", align: "right" },
+          { label: "Pagado", field: "nomi_imp_pago", align: "right" },
+          { label: "Saldo", field: "nomi_imp_saldo", align: "right" },
+          { label: "Orden de pago", field: "nomi_imp_ord_pago_folio", align: "left" },
+        ]
+      },
+      { label: this.translate.instant("cfdi_xml_import"), field: "nomi_imp_factura_doc_xml", rowspan: 2, align: "left" },
+      { label: this.translate.instant("cfdi_pdf_import"), field: "nomi_imp_factura_doc_pdf", rowspan: 2, align: "left" }
+    ];
+    this.servXlsx.descarga_xlsx_documento(this.catalogo_declaraciones_isn, columnas, 'Impuestos sobre nómina', 'impuestos_sobre_nomina.xlsx');
   }
 
   listando_isn_declaraciones() {
@@ -1016,6 +1046,83 @@ export class IsnCatalogoComponent implements OnInit, OnDestroy {
           error => {
             console.log(error);
           }
+        );
+      }
+    });
+  }
+
+  isn_openform_cancelacion(payDone: any) {
+    this.isn_window_cancelacion = true;
+    this.viewNewCancelacionForm = true;
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
+    this.modelSoliCancelacion.documento_vinculado_token = payDone.nomi_imp_token;
+    this.modelSoliCancelacion.documento_vinculado_folio = payDone.nomi_imp_folio;
+  }
+  
+  cancel_fecha_contabilizacion(event:any): void {
+    const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
+    this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+  }
+
+  keyupObservacionCancelacion(event:any){
+    const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
+    this.modelSoliCancelacion.soli_observaciones = validacion ? event.value : "";
+    validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
+  }
+
+  get validaRegistroCancelISN():Boolean{
+    const OKFechaCont = this.modelSoliCancelacion.soli_fecha_contabilizacion != "" && this.validator.filtroFecha(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    const OKObservaciones = this.modelSoliCancelacion.soli_observaciones != '' && this.validator.filtroAlfaNumerico(this.modelSoliCancelacion.soli_observaciones);
+    return this.modelSoliCancelacion.documento_vinculado_token != '' && OKFechaCont && OKObservaciones;
+  }
+
+  isn_enviar_solicitud_cancelacion(form: { reset: () => void; }):void{
+    Swal.fire({
+      title: this.translate.instant("swal_attenc"),
+      text: this.translate.instant("swal_insert"),
+      icon: 'warning',
+      confirmButtonColor: '#388E3C',
+      confirmButtonText: this.translate.instant("swal_yes_insert"),
+      showCancelButton: true,
+      cancelButtonColor: '#D32F2F',
+      cancelButtonText: this.translate.instant("swal_cancel"),
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.viewNewCancelacionForm = false;
+        this.vhumCancelServ.isnSolicitarCancelacion(
+          this.modelSoliCancelacion.documento_vinculado_token,
+          this.modelSoliCancelacion.soli_fecha_contabilizacion,
+          this.modelSoliCancelacion.soli_observaciones
+        ).subscribe(
+          response => {
+            let translate_response = this.translate.instant(response.message);
+            if (response.status == 'success') {
+              Swal.fire({
+                position:'center',
+                icon: 'success',
+                title: translate_response,
+                showConfirmButton:false,
+                timer: 3000
+              });
+              form.reset();
+              this.isn_window_cancelacion = false;
+              this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
+              this.listando_isn_declaraciones();
+              this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
+            }
+            if (response.status == 'error') {
+              Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: translate_response,
+                showConfirmButton: false,
+                timer: 3000
+              })
+            }
+          },
+          error => { console.log(error); }
         );
       }
     });

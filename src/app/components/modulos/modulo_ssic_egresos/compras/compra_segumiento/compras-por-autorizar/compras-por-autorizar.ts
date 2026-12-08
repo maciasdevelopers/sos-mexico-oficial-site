@@ -7,6 +7,7 @@ import { ComunicacionInternaService } from '../../../../../../servicios/comunica
 import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
 import { FormBuilder } from '@angular/forms';
 import Swal from 'sweetalert2';
+import { solicitudCancelacionModelo } from '../../../../../../modelos/solicitudCancelacionModelo';
 
 @Component({
   selector: 'app_interno_egresos_compras_por_autorizar',
@@ -56,10 +57,7 @@ export class ComprasPorAutorizar implements OnInit, OnDestroy {
   //cancelación de compra
   public compra_window_cancelacion:boolean = false;
   public viewNewCancelacionForm:boolean = false;
-  public cancelacion_compra_token: string = "";
-  public cancelacion_compra_folio: string = "";
   public modelSoliCancelacion: solicitudCancelacionModelo;
-  public cancelacion_observaciones: string = "";
 
   constructor(
     private validator:ValidatorServService,
@@ -70,6 +68,7 @@ export class ComprasPorAutorizar implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef, 
     private fb: FormBuilder
   ) {
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
   }
 
   ngOnInit(): void {
@@ -120,7 +119,6 @@ export class ComprasPorAutorizar implements OnInit, OnDestroy {
         return;
       }
     }
-
 
     this._comprServ.listaComprasNoAturizadas(filtro,periodo_inicio,periodo_fin).pipe(takeUntil(this.destruir$)).subscribe({
       next: (response) => this.procesarRespuesta(response),
@@ -382,35 +380,30 @@ export class ComprasPorAutorizar implements OnInit, OnDestroy {
 
   compra_realizada_openform_cancelacion(cBuy: any) {
     this.compra_window_cancelacion = true;
-    this.cancelacion_compra_token = cBuy.token_compras;
-    this.cancelacion_compra_folio = cBuy.folio_compra;
-    this.limpia_form_cancelacion();
-  }
-
-  limpia_form_cancelacion() {
     this.viewNewCancelacionForm = true;
-    this.cancelacion_fecha_contabilizacion = "";
-    this.cancelacion_observaciones = "";
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
+    this.modelSoliCancelacion.documento_vinculado_token = cBuy.token_compras;
+    this.modelSoliCancelacion.documento_vinculado_folio = cBuy.folio_compra;
   }
 
   cancel_fecha_contabilizacion(event:any): void {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
-    this.cancelacion_fecha_contabilizacion = validacion ? event.value : '';
+    this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.cancelacion_fecha_contabilizacion);
+    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion(event:any){
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
-    this.cancelacion_observaciones = validacion ? event.value : "";
+    this.modelSoliCancelacion.soli_observaciones = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   get validaRegSoliCancelBuy():Boolean{
-    const OKFechaCont = this.cancelacion_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_fecha_contabilizacion);
-    const OKObservaciones = this.cancelacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_observaciones);
+    const OKFechaCont = this.modelSoliCancelacion.soli_fecha_contabilizacion != "" && this.validator.filtroFecha(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    const OKObservaciones = this.modelSoliCancelacion.soli_observaciones != '' && this.validator.filtroAlfaNumerico(this.modelSoliCancelacion.soli_observaciones);
 
-    return this.cancelacion_compra_token != '' && OKFechaCont && OKObservaciones;
+    return this.modelSoliCancelacion.documento_vinculado_token != '' && OKFechaCont && OKObservaciones;
   }
 
   compra_solicitar_cancelacion(form: { reset: () => void; }):void{
@@ -426,7 +419,11 @@ export class ComprasPorAutorizar implements OnInit, OnDestroy {
     }).then((result) => {
       if (result.isConfirmed) {
         this.viewNewCancelacionForm = false;
-        this._comprServ.comprasSolicitarCancelacion(this.cancelacion_compra_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
+        this._comprServ.comprasSolicitarCancelacion(
+          this.modelSoliCancelacion.documento_vinculado_token,
+          this.modelSoliCancelacion.soli_fecha_contabilizacion,
+          this.modelSoliCancelacion.soli_observaciones
+        ).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -439,7 +436,7 @@ export class ComprasPorAutorizar implements OnInit, OnDestroy {
               });
               form.reset();
               this.compra_window_cancelacion = false;
-              this.limpia_form_cancelacion();
+              this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
               this.listaComprasPorAtuth();
             }
             if (response.status == 'error') {

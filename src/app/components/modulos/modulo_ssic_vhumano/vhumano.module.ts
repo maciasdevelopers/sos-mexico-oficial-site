@@ -78,6 +78,8 @@ import { AsimiladosSoliCancelacion } from './vhumano-solicitudes-cancelacion/asi
 import { NominaEfectivoPagSeg } from './reportes/analisis_de_nomina/nomina-efectivo-pag-seg/nomina-efectivo-pag-seg';
 import { NominaEspeciePagSeg } from './reportes/analisis_de_nomina/nomina-especie-pag-seg/nomina-especie-pag-seg';
 import { NominaDesglose } from './reportes/analisis_de_nomina/nomina-desglose/nomina-desglose';
+import { AportSegSocialInfo } from './registros_vinculados_a_valor_humano/aportaciones-e-isn/aport_seg_social/aport-seg-social-info/aport-seg-social-info';
+import { ImpSobreNomiInfo } from './registros_vinculados_a_valor_humano/aportaciones-e-isn/imp_sobre_nomi/imp-sobre-nomi-info/imp-sobre-nomi-info';
 
 //const configSocket:SocketIoConfig = {url:'',options:{}};
 
@@ -128,6 +130,8 @@ const dbConfig: DBConfig = {
     NominaEfectivoPagSeg,
     NominaEspeciePagSeg,
     NominaDesglose,
+    AportSegSocialInfo,
+    ImpSobreNomiInfo,
   ],
   imports: [
     //BrowserModule,

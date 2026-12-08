@@ -96,6 +96,12 @@
                       <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
                       <th rowspan="2"><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</th>
                       <th rowspan="2"><i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}</th>
+                      <!--cancelacion cancel_buy-->
+                      <th rowspan="2" class="ultimo"></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="nomina_cancel_folio">folio&nbsp;<p-sortIcon field="nomina_cancel_folio" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="nomina_cancel_fecha_cont">fecha de cancelaci&oacute;n&nbsp;<p-sortIcon field="nomina_cancel_fecha_cont" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="nomina_cancel_user">cancela&nbsp;<p-sortIcon field="nomina_cancel_user" /></th>
+                      <th rowspan="2" pResizableColumn pSortableColumn="nomina_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="nomina_cancel_comentarios" /></th>
                       <th rowspan="2" class="ultimo"></th>
                     </tr>
                     <tr>
@@ -144,6 +150,21 @@
                           <i class="fa-solid fa-file-pdf"></i>&nbsp;{{asim_row.asim_factura_doc_pdf}}
                         </a>
                       </td>
+                      <td class="ultimo">
+                        @if (asim_row.asim_cancel) {
+                          <a class="btn btn_extend bg-gray-700" disabled aria-disabled="true">
+                            <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;N&oacute;mina cancelada
+                          </a>
+                        } @else {
+                          <a class="btn btn_extend text-bg-danger rounded-3" (click)="asimilados_solicitar_cancelacion(asim_row);">
+                            <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Solicitar cancelaci&oacute;n
+                          </a>
+                        }
+                      </td>
+                      <td class="name">{{asim_row.asim_cancel_folio}}</td>
+                      <td>{{asim_row.asim_cancel_fecha_cont}}</td>
+                      <td>{{asim_row.asim_cancel_user}}</td>
+                      <td>{{asim_row.asim_cancel_comentarios}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-danger rounded-3"
                           [ngClass]="!asim_row.puede_eliminar ? 'disabled' : ''"

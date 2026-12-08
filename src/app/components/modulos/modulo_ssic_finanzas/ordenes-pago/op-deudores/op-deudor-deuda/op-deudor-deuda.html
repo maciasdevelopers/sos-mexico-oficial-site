@@ -136,9 +136,9 @@
   </div>
 }
 
-<p-dialog header="Cancelaci&oacute;n de movimiento {{cancelacion_mov_deu_folio}}" class="window_cancelacion" [(visible)]="mov_deu_window_cancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+<p-dialog header="Cancelaci&oacute;n de movimiento {{modelSoliCancelacion.documento_vinculado_folio}}" class="window_cancelacion" [(visible)]="mov_deu_window_cancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (viewNewCancelacionForm) {
-    <form class="formCancelMovAcree" #formCancelMovAcree="ngForm" name="formCancelMovAcree" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelacionPago && mov_deu_enviar_solicitud_cancelacion(formCancelMovAcree);">
+    <form class="formCancelMovAcree" #formCancelMovAcree="ngForm" name="formCancelMovAcree" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelMovDeudor && mov_deu_enviar_solicitud_cancelacion(formCancelMovAcree);">
       <div class="col-12 input-group">
         <label class="activeInput" for="cancelPayFechaCont">{{'fecha_cont' | translate}}</label>
         <input id="cancelPayFechaCont" name="cancelPayFechaCont" type="date" (change)="cancel_fecha_contabilizacion($event.target);">
@@ -148,8 +148,8 @@
         <textarea id="cancelPayObservaciones" name="cancelPayObservaciones" class="validate" (keyup)="keyupObservacionCancelacion($event.target);"></textarea>
       </div>
       <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
-        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegistroCancelacionPago ? 'disabled' : ''" 
-          [attr.disabled]="!validaRegistroCancelacionPago ? true : null" [attr.aria-disabled]="!validaRegistroCancelacionPago ? true : null">
+        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegistroCancelMovDeudor ? 'disabled' : ''" 
+          [attr.disabled]="!validaRegistroCancelMovDeudor ? true : null" [attr.aria-disabled]="!validaRegistroCancelMovDeudor ? true : null">
           <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
         </button>
       </div>

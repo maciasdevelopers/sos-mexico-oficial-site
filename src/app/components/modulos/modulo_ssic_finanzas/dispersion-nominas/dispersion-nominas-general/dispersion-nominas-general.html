@@ -264,7 +264,7 @@
 <p-dialog header="Cancelaci&oacute;n de dispersión de nomina en efectivo {{cancelacion_orden_dispers_efectivo_folio}}" class="window_cancelacion" 
   [(visible)]="orden_dispers_efectivo_window_cancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (viewNewCancelacionDispersEfectivoForm) {
-    <form class="formCancelPago" #formCancelPago="ngForm" name="formCancelPago" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelacionDispersionEfectivo && orden_dispersion_efectivo_solicitar_cancelacion(formCancelPago);">
+    <form class="formCancelDispEfect" #formCancelDispEfect="ngForm" name="formCancelDispEfect" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelacionDispersionEfectivo && orden_dispersion_efectivo_solicitar_cancelacion(formCancelDispEfect);">
       <div class="col-12 input-group">
         <label class="activeInput" for="cancelPayFechaCont">{{'fecha_cont' | translate}}</label>
         <input id="cancelPayFechaCont" name="cancelPayFechaCont" type="date" (change)="cancel_fecha_contabilizacion_efectivo($event.target);">
@@ -286,7 +286,7 @@
 <p-dialog header="Cancelaci&oacute;n de dispersión de nomina en especie {{cancelacion_orden_dispers_especie_folio}}" class="window_cancelacion" 
   [(visible)]="orden_dispers_especie_window_cancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (viewNewCancelacionDispersEspecieForm) {
-    <form class="formCancelPago" #formCancelPago="ngForm" name="formCancelPago" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelacionDispersionEspecie && orden_dispersion_especie_solicitar_cancelacion(formCancelPago);">
+    <form class="formCancelDisperEsp" #formCancelDisperEsp="ngForm" name="formCancelDisperEsp" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelacionDispersionEspecie && orden_dispersion_especie_solicitar_cancelacion(formCancelDisperEsp);">
       <div class="col-12 input-group">
         <label class="activeInput" for="cancelPayFechaCont">{{'fecha_cont' | translate}}</label>
         <input id="cancelPayFechaCont" name="cancelPayFechaCont" type="date" (change)="cancel_fecha_contabilizacion_especie($event.target);">

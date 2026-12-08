@@ -6,6 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ComunicacionInternaService } from '../../../../../../servicios/comunicacion-interna.service';
 import { ExcelColumnas } from '../../../../../../interfaces/ExcelColumnas';
 import { DescargaExcel } from '../../../../../../servicios/descarga-excel';
+import { solicitudCancelacionModelo } from '../../../../../../modelos/solicitudCancelacionModelo';
 
 @Component({
   selector: 'app_ordenes_pago_op_deudor_desg_deuda',
@@ -47,10 +48,7 @@ export class OpDeudorDeuda {
   
   public mov_deu_window_cancelacion:boolean = false;
   public viewNewCancelacionForm:boolean = false;
-  public cancelacion_mov_deu_token: string = "";
-  public cancelacion_mov_deu_folio: string = "";
   public modelSoliCancelacion: solicitudCancelacionModelo;
-  public cancelacion_observaciones: string = "";
 
   constructor(
     private relInterna: ComunicacionInternaService,
@@ -60,6 +58,7 @@ export class OpDeudorDeuda {
     private servXlsx: DescargaExcel,
     private cd: ChangeDetectorRef
   ) {
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
   }
 
   ngOnInit(): void {
@@ -125,34 +124,29 @@ export class OpDeudorDeuda {
   
   mov_deu_solicitar_cancelacion(movDeu:any){
     this.mov_deu_window_cancelacion = true;
-    this.cancelacion_mov_deu_token = movDeu.movimiento_token;
-    this.cancelacion_mov_deu_folio = movDeu.folio_e_cuenta;
-    this.limpia_form_cancelacion();
-  }
-  
-  limpia_form_cancelacion() {
     this.viewNewCancelacionForm = true;
-    this.cancelacion_fecha_contabilizacion = "";
-    this.cancelacion_observaciones = "";
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
+    this.modelSoliCancelacion.documento_vinculado_token = movDeu.movimiento_token;
+    this.modelSoliCancelacion.documento_vinculado_folio = movDeu.folio_e_cuenta;
   }
 
   cancel_fecha_contabilizacion(event:any): void {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
-    this.cancelacion_fecha_contabilizacion = validacion ? event.value : '';
+    this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.cancelacion_fecha_contabilizacion);
+    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion(event:any){
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
-    this.cancelacion_observaciones = validacion ? event.value : "";
+    this.modelSoliCancelacion.soli_observaciones = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  get validaRegistroCancelacionPago():Boolean{
-    const OKFechaCont = this.cancelacion_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_fecha_contabilizacion);
-    const OKObservaciones = this.cancelacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_observaciones);
-    return this.cancelacion_mov_deu_token != '' && OKFechaCont && OKObservaciones;
+  get validaRegistroCancelMovDeudor():Boolean{
+    const OKFechaCont = this.modelSoliCancelacion.soli_fecha_contabilizacion != "" && this.validator.filtroFecha(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    const OKObservaciones = this.modelSoliCancelacion.soli_observaciones != '' && this.validator.filtroAlfaNumerico(this.modelSoliCancelacion.soli_observaciones);
+    return this.modelSoliCancelacion.documento_vinculado_token != '' && OKFechaCont && OKObservaciones;
   }
 
   mov_deu_enviar_solicitud_cancelacion(form: { reset: () => void; }):void{
@@ -168,7 +162,12 @@ export class OpDeudorDeuda {
     }).then((result) => {
       if (result.isConfirmed) {
         this.viewNewCancelacionForm = false;
-        this.deudorServ.movDeudorSolicitarCancelacion(this.tokenDeudorDeuda,this.cancelacion_mov_deu_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
+        this.deudorServ.movDeudorSolicitarCancelacion(
+          this.tokenDeudorDeuda,
+          this.modelSoliCancelacion.documento_vinculado_token,
+          this.modelSoliCancelacion.soli_fecha_contabilizacion,
+          this.modelSoliCancelacion.soli_observaciones
+        ).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -181,7 +180,7 @@ export class OpDeudorDeuda {
               });
               form.reset();
               this.mov_deu_window_cancelacion = false;
-              this.limpia_form_cancelacion();
+              this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
               this.infoDeuDeuda();
               this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
             }

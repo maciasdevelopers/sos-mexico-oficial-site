@@ -13,6 +13,8 @@ import { nominaTotalesModelo } from '../../../../../modelos/nominas/nominaTotale
 import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { SessionContextService } from '../../../../../servicios/session-context';
 import { Subject, takeUntil } from 'rxjs';
+import { solicitudCancelacionModelo } from '../../../../../modelos/solicitudCancelacionModelo';
+import { VhumanoCancelacionesService } from '../../../../../servicios/ssic/vhumano-cancelaciones-service';
 
 @Component({
   selector: 'vhumano_reportes_nomina_analisis',
@@ -63,9 +65,6 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
   public ver_nomina_especie_seguimiento_pagos: boolean = false;
   public ver_nomina_desglose: boolean = false;
 
-
-
-
   catalogo_monedas_api: any = [];
   list_nomina_reportes_eliminados: any = [];
 
@@ -94,13 +93,8 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
 
   public nomina_window_cancelacion:boolean = false;
   public viewNewCancelacionForm:boolean = false;
-  public cancelacion_nomina_token: string = "";
-  public cancelacion_nomina_folio: string = "";
   public modelSoliCancelacion: solicitudCancelacionModelo;
-  public cancelacion_observaciones: string = "";
   
-
-
   constructor(
     private translate: TranslateService,
     private validator: ValidatorServService,
@@ -109,11 +103,13 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
     private nominaServ: NominaService,
     private sentinela: SentinelArkManager,
     private cfdiServ: CFDIService,
+    private vhumCancelServ: VhumanoCancelacionesService,
     private sessionContext: SessionContextService,
     private _monedasServ: MonedasService,
     private cd: ChangeDetectorRef,
     private servXlsx: DescargaExcel
   ) {
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
     this.identidad = this.sentinela.getIdentifUsuario();
     //,'0.00'
   }
@@ -285,34 +281,29 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
 
   nomina_solicitar_cancelacion(nomina: any) {
     this.nomina_window_cancelacion = true;
-    this.cancelacion_nomina_token = nomina.token_nominas_periodos;
-    this.cancelacion_nomina_folio = nomina.folio_interior;
-    this.limpia_form_cancelacion();
-  }
-
-  limpia_form_cancelacion() {
     this.viewNewCancelacionForm = true;
-    this.cancelacion_fecha_contabilizacion = "";
-    this.cancelacion_observaciones = "";
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
+    this.modelSoliCancelacion.documento_vinculado_token = nomina.token_nominas_periodos;
+    this.modelSoliCancelacion.documento_vinculado_folio = nomina.folio_interior;
   }
 
   cancel_fecha_contabilizacion(event:any): void {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
-    this.cancelacion_fecha_contabilizacion = validacion ? event.value : '';
+    this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.cancelacion_fecha_contabilizacion);
+    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion(event:any){
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
-    this.cancelacion_observaciones = validacion ? event.value : "";
+    this.modelSoliCancelacion.soli_observaciones = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
   get validaRegistroCancelacionNomina():Boolean{
-    const OKFechaCont = this.cancelacion_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_fecha_contabilizacion);
-    const OKObservaciones = this.cancelacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_observaciones);
-    return this.cancelacion_nomina_token != '' && OKFechaCont && OKObservaciones;
+    const OKFechaCont = this.modelSoliCancelacion.soli_fecha_contabilizacion != "" && this.validator.filtroFecha(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    const OKObservaciones = this.modelSoliCancelacion.soli_observaciones != '' && this.validator.filtroAlfaNumerico(this.modelSoliCancelacion.soli_observaciones);
+    return this.modelSoliCancelacion.documento_vinculado_token != '' && OKFechaCont && OKObservaciones;
   }
   
   nomina_enviar_solicitud_cancelacion(form: { reset: () => void; }):void{
@@ -328,7 +319,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
     }).then((result) => {
       if (result.isConfirmed) {
         this.viewNewCancelacionForm = false;
-        this.nominaServ.nominaSolicitarCancelacion(this.cancelacion_nomina_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
+        this.vhumCancelServ.nominaSolicitarCancelacion(this.modelSoliCancelacion.documento_vinculado_token,this.modelSoliCancelacion.soli_fecha_contabilizacion,this.modelSoliCancelacion.soli_observaciones).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -341,7 +332,7 @@ export class VHReportesNominaAnalisisComponent implements OnInit, OnDestroy {
               });
               form.reset();
               this.nomina_window_cancelacion = false;
-              this.limpia_form_cancelacion();
+              this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
               this.listando_reportes_de_nomina();
               this.relInterna.mensajeFNZSSoliCancelacion("seccion_vhum_soli_cancelacion");
             }

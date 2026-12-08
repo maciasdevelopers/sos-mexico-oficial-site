@@ -278,7 +278,7 @@
   }
 </p-dialog>
 
-<p-dialog header="Cancelaci&oacute;n de n&oacute;mina {{cancelacion_nomina_folio}}" class="window_cancelacion" [(visible)]="nomina_window_cancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+<p-dialog header="Cancelaci&oacute;n de n&oacute;mina {{modelSoliCancelacion.documento_vinculado_folio}}" class="window_cancelacion" [(visible)]="nomina_window_cancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (viewNewCancelacionForm) {
     <form class="formCancelNomina" #formCancelNomina="ngForm" name="formCancelNomina" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelacionNomina && nomina_enviar_solicitud_cancelacion(formCancelNomina);">
       <div class="col-12 input-group">

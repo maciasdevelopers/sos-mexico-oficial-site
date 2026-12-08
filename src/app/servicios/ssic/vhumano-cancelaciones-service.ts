@@ -42,6 +42,13 @@ export class VhumanoCancelacionesService {
   }
 
   //nomina en efectivo
+  nominaSolicitarCancelacion(nomina:any,contabilizacion:any,observaciones:any):Observable<any>{
+    let data = {"nomina":nomina,"solicitud_fecha_contabilizacion":contabilizacion,"solicitud_observaciones":observaciones};
+    console.log(data);
+    return this.httpClient.post(this.url+'valor_humano_nomina_solicitar_cancelacion',data)
+    .pipe(catchError(this.handlerError));
+  }
+
   solicitud_cancelacion_nomina(token_soli_cancel:any,nomina:any):Observable<any>{
     let data = {"token_soli_cancel":token_soli_cancel,"nomina":nomina};
     console.log(data);
@@ -76,10 +83,17 @@ export class VhumanoCancelacionesService {
   }
 
   //asimilados
+  asimiladosSolicitarCancelacion(token_reporte_asim:any,contabilizacion:any,observaciones:any):Observable<any>{
+    let data = {"token_reporte_asim":token_reporte_asim,"solicitud_fecha_contabilizacion":contabilizacion,"solicitud_observaciones":observaciones};
+    console.log(data);
+    return this.httpClient.post(this.url+'valor_humano_asimilados_solicitar_cancelacion',data)
+    .pipe(catchError(this.handlerError));
+  }
+  
   solicitud_cancelacion_asimilados(token_cancel_asimilados:any,token_asimilados:any):Observable<any>{
     let data = {"token_cancel_asimilados":token_cancel_asimilados,"token_asimilados":token_asimilados};
     console.log(data);
-    return this.httpClient.post(this.url+'vhumano_cancelaciones_solicitud_cancelacion_asimilados',data)
+    return this.httpClient.post(this.url+'valor_humano_asimilados_solicitud_cancelacion',data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -87,33 +101,23 @@ export class VhumanoCancelacionesService {
     let json = JSON.stringify({"token_cancel_asimilados":token_cancel_asimilados,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
     console.log(json);
     let data = {"token_cancel_asimilados":token_cancel_asimilados,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
-    return this.httpClient.post(this.url+'egresos_cancelaciones_confirmar_cancelacion_asimilados',data).pipe(
+    return this.httpClient.post(this.url+'valor_humano_asimilados_confirmar_cancelacion',data).pipe(
       catchError(this.handlerError)
     );
   }
 
-  //impuestos sobre nómina
-  solicitud_cancelacion_isn(token_cancel_isn:any,token_isn:any):Observable<any>{
-    let data = {"token_cancel_isn":token_cancel_isn,"token_isn":token_isn};
+  //aportaciones_seguridad_socia
+  aportacionSegSocialSolicitarCancelacion(aportacion_seguridad_social:any,contabilizacion:any,observaciones:any):Observable<any>{
+    let data = {"aportacion_seguridad_social":aportacion_seguridad_social,"solicitud_fecha_contabilizacion":contabilizacion,"solicitud_observaciones":observaciones};
     console.log(data);
-    return this.httpClient.post(this.url+'vhumano_cancelaciones_solicitud_cancelacion_isn',data)
+    return this.httpClient.post(this.url+'valor_humano_aportaciones_seguridad_social_solicitar_cancelacion',data)
     .pipe(catchError(this.handlerError));
   }
 
-  confirma_cancelacion_isn(token_cancel_isn:any,fecha_contabilizacion:any,comentarios_confirma_cancelacion:any):Observable<any>{
-    let json = JSON.stringify({"token_cancel_isn":token_cancel_isn,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
-    console.log(json);
-    let data = {"token_cancel_isn":token_cancel_isn,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
-    return this.httpClient.post(this.url+'egresos_cancelaciones_confirmar_cancelacion_isn',data).pipe(
-      catchError(this.handlerError)
-    );
-  }
-
-  //impuestos sobre nómina
   solicitud_cancelacion_imss(token_cancel_imss:any,token_imss:any):Observable<any>{
     let data = {"token_cancel_imss":token_cancel_imss,"token_imss":token_imss};
     console.log(data);
-    return this.httpClient.post(this.url+'vhumano_cancelaciones_solicitud_cancelacion_imss',data)
+    return this.httpClient.post(this.url+'valor_humano_aportaciones_seguridad_social_solicitud_cancelacion',data)
     .pipe(catchError(this.handlerError));
   }
 
@@ -121,7 +125,31 @@ export class VhumanoCancelacionesService {
     let json = JSON.stringify({"token_cancel_imss":token_cancel_imss,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
     console.log(json);
     let data = {"token_cancel_imss":token_cancel_imss,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
-    return this.httpClient.post(this.url+'egresos_cancelaciones_confirmar_cancelacion_imss',data).pipe(
+    return this.httpClient.post(this.url+'valor_humano_aportaciones_seguridad_social_confirmar_cancelacion',data).pipe(
+      catchError(this.handlerError)
+    );
+  }
+
+  //impuestos sobre nómina
+  isnSolicitarCancelacion(nomi_imp_token:any,contabilizacion:any,observaciones:any):Observable<any>{
+    let data = {"nomi_imp_token":nomi_imp_token,"solicitud_fecha_contabilizacion":contabilizacion,"solicitud_observaciones":observaciones};
+    console.log(data);
+    return this.httpClient.post(this.url+'valor_humano_isn_solicitar_cancelacion',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  solicitud_cancelacion_isn(token_cancel_isn:any,token_isn:any):Observable<any>{
+    let data = {"token_soli_cancel":token_cancel_isn,"token_isn":token_isn};
+    console.log(data);
+    return this.httpClient.post(this.url+'valor_humano_isn_solicitud_cancelacion',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  confirma_cancelacion_isn(token_cancel_isn:any,fecha_contabilizacion:any,comentarios_confirma_cancelacion:any):Observable<any>{
+    let json = JSON.stringify({"token_cancel_isn":token_cancel_isn,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
+    console.log(json);
+    let data = {"token_cancel_isn":token_cancel_isn,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
+    return this.httpClient.post(this.url+'valor_humano_isn_confirmar_cancelacion',data).pipe(
       catchError(this.handlerError)
     );
   }

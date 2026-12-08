@@ -43,7 +43,7 @@ export class IsnSoliCancelacion {
   public dataSoliCancelacionISN:any = [];
   desglose_solicitud_cancelacion: any = [];
   desglose_solicitud_cancel_isn: any = [];
-  desglose_soli_cancel_isn:boolean = false;
+  soli_cancel_isn_puede_realizar:boolean = false;
 
   constructor(
     private vhumCancelServ: VhumanoCancelacionesService,
@@ -74,9 +74,9 @@ export class IsnSoliCancelacion {
       response => {
         console.log(response)
         if (response.status == 'success') {
-          this.desglose_soli_cancel_isn = response.canceled_isn; 
-          this.desglose_soli_cancel_isn = response.data_isn;
-          console.log(this.desglose_soli_cancel_isn);
+          this.soli_cancel_isn_puede_realizar = response.cancelacion_habilitada; 
+          this.desglose_solicitud_cancel_isn = response.isn_vinculado;
+          console.log(this.desglose_solicitud_cancel_isn);
         } else {
           let translate_response = this.translate.instant(response.message);
           Swal.fire({

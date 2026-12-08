@@ -16,6 +16,7 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { ComunicacionInternaService } from '../../../../../../../servicios/comunicacion-interna.service';
 import { solicitudCancelacionModelo } from '../../../../../../../modelos/solicitudCancelacionModelo';
+import { VhumanoCancelacionesService } from '../../../../../../../servicios/ssic/vhumano-cancelaciones-service';
 
 interface Row {
   type: 'section' | 'label' | 'label_aport' | 'input' | 'subtotal';
@@ -107,6 +108,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
     private ctraserv:CentrosTrabajoService,
     private sessionContext: SessionContextService,
     private relInterna:ComunicacionInternaService,
+    private vhumCancelServ: VhumanoCancelacionesService,
     private fb: FormBuilder,
     private cd: ChangeDetectorRef,
   ) {
@@ -1303,7 +1305,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  get validaRegistroCancelacionPago():Boolean{
+  get validaRegistroCancelAportaciones():Boolean{
     const OKFechaCont = this.modelSoliCancelacion.soli_fecha_contabilizacion != "" && this.validator.filtroFecha(this.modelSoliCancelacion.soli_fecha_contabilizacion);
     const OKObservaciones = this.modelSoliCancelacion.soli_observaciones != '' && this.validator.filtroAlfaNumerico(this.modelSoliCancelacion.soli_observaciones);
     return this.modelSoliCancelacion.documento_vinculado_token != '' && OKFechaCont && OKObservaciones;
@@ -1322,7 +1324,11 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
     }).then((result) => {
       if (result.isConfirmed) {
         this.viewNewCancelacionForm = false;
-        /*this.ordenPago.ordenPagoSolicitarCancelacion(this.modelSoliCancelacion.documento_vinculado_token,this.modelSoliCancelacion.soli_fecha_contabilizacion,this.modelSoliCancelacion.soli_observaciones).subscribe(
+        this.vhumCancelServ.aportacionSegSocialSolicitarCancelacion(
+          this.modelSoliCancelacion.documento_vinculado_token,
+          this.modelSoliCancelacion.soli_fecha_contabilizacion,
+          this.modelSoliCancelacion.soli_observaciones
+        ).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -1350,7 +1356,7 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
             }
           },
           error => { console.log(error); }
-        );*/
+        );
       }
     });
   }

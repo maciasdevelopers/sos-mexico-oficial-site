@@ -10,6 +10,7 @@ import { ValidatorServService } from '../../../../../servicios/validator-serv.se
 import Swal from 'sweetalert2';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { MessageService } from 'primeng/api';
+import { solicitudCancelacionModelo } from '../../../../../modelos/solicitudCancelacionModelo';
 
 @Component({
   selector: 'fnzs_op_catalogo_general',
@@ -56,12 +57,9 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
   public factura_relacionada_token:string = '';
   public factura_relacionada_typo:string = '';
 
-  public orden_pago_window_cancelacion:boolean = false;
+  public pagoOrdenWindowCancelacion:boolean = false;
   public viewNewCancelacionForm:boolean = false;
-  public cancelacion_orden_pago_token: string = "";
-  public cancelacion_orden_pago_folio: string = "";
   public modelSoliCancelacion: solicitudCancelacionModelo;
-  public cancelacion_observaciones: string = "";
   private destruir$ = new Subject<void>();
 
   constructor(
@@ -74,6 +72,7 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef, 
     private primeAlerts: MessageService
   ) {
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
     this.usuario = new Usuarios(1, "", "", "", "", "", "", "", 1, 1, "", "", "", "");
     this.identidad = this.sentinela.getIdentifUsuario();
   }
@@ -415,35 +414,30 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
   }
 
   orden_pago_solicitar_cancelacion(lPay: any) {
-    this.orden_pago_window_cancelacion = true;
-    this.cancelacion_orden_pago_token = lPay.token_ordenPago;
-    this.cancelacion_orden_pago_folio = lPay.folio_ordenPago;
-    this.limpia_form_cancelacion();
-  }
-
-  limpia_form_cancelacion() {
+    this.pagoOrdenWindowCancelacion = true;
     this.viewNewCancelacionForm = true;
-    this.cancelacion_fecha_contabilizacion = "";
-    this.cancelacion_observaciones = "";
+    this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
+    this.modelSoliCancelacion.documento_vinculado_token = lPay.token_ordenPago;
+    this.modelSoliCancelacion.documento_vinculado_folio = lPay.folio_ordenPago;
   }
 
   cancel_fecha_contabilizacion(event:any): void {
     const validacion = event.value != "" && this.validator.filtroFecha(event.value); 
-    this.cancelacion_fecha_contabilizacion = validacion ? event.value : '';
+    this.modelSoliCancelacion.soli_fecha_contabilizacion = validacion ? event.value : '';
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
-    console.log(this.cancelacion_fecha_contabilizacion);
+    console.log(this.modelSoliCancelacion.soli_fecha_contabilizacion);
   }
 
   keyupObservacionCancelacion(event:any){
     const validacion = event.value != "" && this.validator.filtroAlfaNumerico(event.value) && event.value.length >= 4;
-    this.cancelacion_observaciones = validacion ? event.value : "";
+    this.modelSoliCancelacion.soli_observaciones = validacion ? event.value : "";
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
-  get validaRegistroCancelacionPago():Boolean{
-    const OKFechaCont = this.cancelacion_fecha_contabilizacion != "" && this.validator.filtroFecha(this.cancelacion_fecha_contabilizacion);
-    const OKObservaciones = this.cancelacion_observaciones != '' && this.validator.filtroAlfaNumerico(this.cancelacion_observaciones);
-    return this.cancelacion_orden_pago_token != '' && OKFechaCont && OKObservaciones;
+  get validaRegistroCancelOrdenPago():Boolean{
+    const OKFechaCont = this.modelSoliCancelacion.soli_fecha_contabilizacion != "" && this.validator.filtroFecha(this.modelSoliCancelacion.soli_fecha_contabilizacion);
+    const OKObservaciones = this.modelSoliCancelacion.soli_observaciones != '' && this.validator.filtroAlfaNumerico(this.modelSoliCancelacion.soli_observaciones);
+    return this.modelSoliCancelacion.documento_vinculado_token != '' && OKFechaCont && OKObservaciones;
   }
 
   orden_pago_enviar_solicitud_cancelacion(form: { reset: () => void; }):void{
@@ -459,7 +453,11 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
     }).then((result) => {
       if (result.isConfirmed) {
         this.viewNewCancelacionForm = false;
-        this.ordenPago.ordenPagoSolicitarCancelacion(this.cancelacion_orden_pago_token,this.cancelacion_fecha_contabilizacion,this.cancelacion_observaciones).subscribe(
+        this.ordenPago.ordenPagoSolicitarCancelacion(
+          this.modelSoliCancelacion.documento_vinculado_token,
+          this.modelSoliCancelacion.soli_fecha_contabilizacion,
+          this.modelSoliCancelacion.soli_observaciones
+        ).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
@@ -471,8 +469,8 @@ export class OpCatalogoGeneral implements OnInit, OnDestroy {
                 timer: 3000
               });
               form.reset();
-              this.orden_pago_window_cancelacion = false;
-              this.limpia_form_cancelacion();
+              this.pagoOrdenWindowCancelacion = false;
+              this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
               this.lista_ordenes_pago_general();
               this.relInterna.mensajeFNZSSoliCancelacion("seccion_fnzs_soli_cancelacion");
             }
