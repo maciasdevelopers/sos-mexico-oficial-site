@@ -149,6 +149,23 @@
             </div>
 
             <div class="input-group col-12">
+              <label for="selListaPrecios" class="activeInput"><span class="obligatorio">{{'list_prec' | translate}}</span></label>
+              <p-select [options]="catalogo_listas_precios" id="selListaPrecios" name="selListaPrecios" optionLabel="lp_nombre" [filter]="true" filterBy="lp_nombre" optionValue="token_lista_precios" 
+                appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectListaPrecios($event.value);">
+                <ng-template #selectedItem let-selListPrec>
+                  <div class="flex items-center gap-2">
+                    <div>{{selListPrec.lp_nombre}}</div>
+                  </div>
+                </ng-template>
+                <ng-template let-precList #item>
+                  <div class="flex items-center gap-2">
+                    <div>{{precList.lp_nombre}}</div>
+                  </div>
+                </ng-template>
+              </p-select>
+            </div>
+
+            <div class="input-group col-12">
               <label for="selRegimenFiscal" class="activeInput"><span class="obligatorio">{{'reg_fis' | translate}}</span></label>
               @switch (vSubClasificacionClient) {
                 @case ('clientFisica') {

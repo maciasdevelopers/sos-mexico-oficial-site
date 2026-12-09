@@ -72,6 +72,7 @@
       <th rowspan="2" class="ultimo"></th>
       <!--cancelacion cancel_buy-->
       <th rowspan="2" class="ultimo"></th>
+      <th rowspan="2" pSortableColumn="pago_orden_cancel_fecha_cont">folio de cancelaci&oacute;n&nbsp;<p-sortIcon field="pago_orden_cancel_fecha_cont" /></th>
       <th rowspan="2" pSortableColumn="pago_orden_cancel_fecha_cont">fecha de cancelaci&oacute;n&nbsp;<p-sortIcon field="pago_orden_cancel_fecha_cont" /></th>
       <th rowspan="2" pSortableColumn="pago_orden_cancel_user">cancela&nbsp;<p-sortIcon field="pago_orden_cancel_user" /></th>
       <th rowspan="2" pSortableColumn="pago_orden_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_orden_cancel_comentarios" /></th>
@@ -162,7 +163,7 @@
       </td>
 
       <td class="ultimo">
-        @if (isnl.op_cancel) {
+        @if (isnl.nomi_imp_cancelado) {
           <a class="btn btn_extend bg-gray-700" disabled aria-disabled="true">
             <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Registro de ISN cancelado
           </a>
@@ -172,9 +173,10 @@
           </a>
         }
       </td>
-      <td>{{isnl.pago_orden_cancel_fecha_cont}}</td>
-      <td>{{isnl.pago_orden_cancel_user}}</td>
-      <td>{{isnl.pago_orden_cancel_comentarios}}</td>
+      <td class="name">{{isnl.nomi_imp_cancelado_folio}}</td>
+      <td>{{isnl.nomi_imp_cancelado_fecha_cont}}</td>
+      <td>{{isnl.nomi_imp_cancelado_user}}</td>
+      <td>{{isnl.nomi_imp_cancelado_comentarios}}</td>
 
       <td class="ultimo">
         <a class="btn btn_extend text-bg-danger rounded-3" [ngClass]="!isnl.puede_eliminar ? 'disabled' : ''"
@@ -187,7 +189,7 @@
   </ng-template>
   <ng-template pTemplate="emptymessage">
     <tr>
-      <td colspan="18" class="text-center py-4">
+      <td colspan="19" class="text-center py-4">
         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
           {{'no_rows' | translate}}

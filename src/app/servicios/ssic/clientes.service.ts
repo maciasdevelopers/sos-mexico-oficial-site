@@ -36,6 +36,7 @@ export class ClientesService {
     data_nombre_comercial:any,
     data_curp:any,
     data_sitWeb:any,
+    data_listaPreciosTkn:any,
     data_tknRegimenFiscal:any,
 
     data_decideinfocontacto:any,
@@ -98,6 +99,7 @@ export class ClientesService {
     formData.append('comercial_nombre',data_nombre_comercial);
     formData.append('curp',data_curp);
     formData.append('sitio_web',data_sitWeb);
+    formData.append('listaPrecios',data_listaPreciosTkn);
     formData.append('tknRegimenFiscal',data_tknRegimenFiscal);
 
     formData.append('decideinfocontacto',data_decideinfocontacto ? 'true' : 'false');
@@ -151,6 +153,7 @@ export class ClientesService {
     data_nombre_comercial:any,
     data_pais:any,
     data_sitWeb:any,
+    data_listaPreciosTkn:any,
     data_tknRegimenFiscal:any,
 
     data_decideinfocontacto:any,
@@ -194,6 +197,8 @@ export class ClientesService {
     docContratos ? formData.append('docContratos',docContratos,docContratos.name) : formData.append('docContratos','');
     formData.append('base64AltaPdfContratos',data_base64CodeContratos);
 
+    docEstadoCuenta ? formData.append('docEstadoCuenta',docEstadoCuenta,docEstadoCuenta.name) : formData.append('docEstadoCuenta','');
+
     for (var i = 0; i < data_files_anexos.length; i++) {
       formData.append("files_anexos[]", data_files_anexos[i]);
     }
@@ -207,6 +212,7 @@ export class ClientesService {
     formData.append('comercial_nombre',data_nombre_comercial);
     formData.append('paistoken',data_pais);
     formData.append('sitio_web',data_sitWeb);
+    formData.append('listaPrecios',data_listaPreciosTkn);
     formData.append('tknRegimenFiscal',data_tknRegimenFiscal);
 
     formData.append('decideinfocontacto',data_decideinfocontacto ? 'true' : 'false');
@@ -319,6 +325,7 @@ export class ClientesService {
       "nombre":clientInfo.nombre_cliente_edit,
       "nombre_comercial":clientInfo.nombre_comercial_edit,
       "sitio_web":clientInfo.sitio_web_edit,
+      "listaPrecios":clientInfo.lista_precios_token_edit,
       "regimen_fiscal":clientInfo.regimen_fiscal_token_edit
     };
     console.log(data);

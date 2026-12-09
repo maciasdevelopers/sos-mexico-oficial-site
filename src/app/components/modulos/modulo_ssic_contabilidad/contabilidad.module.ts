@@ -83,7 +83,7 @@ import { AsientosContablesRegistroComponent } from './registros_contables/asient
 import { AsientosContablesConsultaComponent } from './registros_contables/asientos_contables/consulta/asientos_contables_consulta.component';
 import { AsientosContablesConfiguracionComponent } from './registros_contables/asientos_contables/configuracion/asientos_contables_configuracion.component';
 import { ContabilidadOrdenesDevengacionComponent } from './registros_contables/contabilidad_ordenes_devengacion/contabilidad_ordenes_devengacion.component';
-import { ContabilidadSolicitudesCancelacion } from './contabilidad-solicitudes-cancelacion/contabilidad-solicitudes-cancelacion';
+import { ContabilidadSolicitudesCancelacion } from './contabilidad-solicitudes-cancelacion/contabilidad_cancel_soli_list/contabilidad_cancel_soli_list';
 import { CruceXmlinternosVsXmlsat } from './registros_fiscales/cruce-xmlinternos-vs-xmlsat/cruce-xmlinternos-vs-xmlsat';
 import { ReporteDeContabilidad } from './reportes/reporte-de-contabilidad/reporte-de-contabilidad';
 import { ReporteComprasSinCfdi } from './reportes/reporte-compras-sin-cfdi/reporte-compras-sin-cfdi';
@@ -99,6 +99,7 @@ import { EsquemasImpuestos } from './catalogos/impuestos/esquemas-impuestos/esqu
 import { CatGeneralImpuestos } from './catalogos/impuestos/cat-general-impuestos/cat-general-impuestos';
 import { NgHeaderTemplateDirective } from '@ng-select/ng-select';
 import { CardModule } from 'primeng/card';
+import { DecImpFedCancelacion } from './contabilidad-solicitudes-cancelacion/dec-imp-fed-cancelacion/dec-imp-fed-cancelacion';
 
 // PrimeNG modules adicionales
 // import { CalendarModule } from 'primeng/calendar';
@@ -146,7 +147,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     ReportePagos,
     CargaMasivaCFDI,
     EsquemasImpuestos,
-    CatGeneralImpuestos
+    CatGeneralImpuestos,
+    DecImpFedCancelacion
   ],
   imports: [
     CommonModule,

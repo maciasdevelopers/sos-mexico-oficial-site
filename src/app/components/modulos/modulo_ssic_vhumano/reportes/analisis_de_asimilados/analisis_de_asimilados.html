@@ -151,9 +151,9 @@
                         </a>
                       </td>
                       <td class="ultimo">
-                        @if (asim_row.asim_cancel) {
+                        @if (asim_row.asim_reporte_cancelado) {
                           <a class="btn btn_extend bg-gray-700" disabled aria-disabled="true">
-                            <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;N&oacute;mina cancelada
+                            <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Reporte cancelado
                           </a>
                         } @else {
                           <a class="btn btn_extend text-bg-danger rounded-3" (click)="asimilados_solicitar_cancelacion(asim_row);">
@@ -161,10 +161,10 @@
                           </a>
                         }
                       </td>
-                      <td class="name">{{asim_row.asim_cancel_folio}}</td>
-                      <td>{{asim_row.asim_cancel_fecha_cont}}</td>
-                      <td>{{asim_row.asim_cancel_user}}</td>
-                      <td>{{asim_row.asim_cancel_comentarios}}</td>
+                      <td class="name">{{asim_row.asim_reporte_cancelado_folio}}</td>
+                      <td>{{asim_row.asim_reporte_cancelado_fecha_cont}}</td>
+                      <td>{{asim_row.asim_reporte_cancelado_user}}</td>
+                      <td>{{asim_row.asim_reporte_cancelado_comentarios}}</td>
                       <td class="ultimo">
                         <a class="btn btn_extend text-bg-danger rounded-3"
                           [ngClass]="!asim_row.puede_eliminar ? 'disabled' : ''"
@@ -178,7 +178,7 @@
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
                     <tr>
-                      <td colspan="14" class="text-center py-4">
+                      <td colspan="16" class="text-center py-4">
                         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
                         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                           {{'no_rows' | translate}}
@@ -1115,5 +1115,26 @@
     </div>
   } @empty {
     <div>No hay elementos</div>
+  }
+</p-dialog>
+
+<p-dialog header="Cancelaci&oacute;n de impuestos sobre la n&oacute;mina {{modelSoliCancelacion.documento_vinculado_folio}}" class="window_cancelacion" [(visible)]="asimilados_window_cancelacion" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+  @if (viewNewCancelacionForm) {
+    <form class="formCancelISN" #formCancelISN="ngForm" name="formCancelISN" enctype="multipart/form-data" (ngSubmit)="validaRegistroCancelacionAsim && asimilados_enviar_solicitud_cancelacion(formCancelISN);">
+      <div class="col-12 input-group">
+        <label class="activeInput" for="cancelPayFechaCont">{{'fecha_cont' | translate}}</label>
+        <input id="cancelPayFechaCont" name="cancelPayFechaCont" type="date" (change)="cancel_fecha_contabilizacion($event.target);">
+      </div>
+      <div class="col-12 input-group" style="margin-bottom: 10px!important;">
+        <label class="activeInput" for="cancelPayObservaciones">{{'observ' | translate}}</label>
+        <textarea id="cancelPayObservaciones" name="cancelPayObservaciones" class="validate" (keyup)="keyupObservacionCancelacion($event.target);"></textarea>
+      </div>
+      <div class="col-12" style="display: flex !important;justify-content: end!important;margin-top: 5px!important;">
+        <button class="btn btn_extend text-bg-success rounded-3" [ngClass]="!validaRegistroCancelacionAsim ? 'disabled' : ''" 
+          [attr.disabled]="!validaRegistroCancelacionAsim ? true : null" [attr.aria-disabled]="!validaRegistroCancelacionAsim ? true : null">
+          <i class="fa-regular fa-floppy-disk"></i>&nbsp;{{'sav_cam' | translate}}
+        </button>
+      </div>
+    </form>
   }
 </p-dialog>

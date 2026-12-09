@@ -24,98 +24,76 @@
 <p-table [value]="desglose_solicitud_cancel_imss" dataKey="folio_pagos">
   <ng-template #header>
     <tr>
-      <th rowspan="2" pResizableColumn pSortableColumn="folio_compra">folio de compra&nbsp;<p-sortIcon field="folio_compra" /></th>
-      <th rowspan="2" pResizableColumn pSortableColumn="fecha_contabilizacion">{{'fecha_cont' | translate}}&nbsp;<p-sortIcon field="fecha_contabilizacion" /></th>
-      <th colspan="3" pResizableColumn>{{'prov' | translate}}</th>
-      <th colspan="2">Compra a cr&eacute;dito</th>
-      <th rowspan="2" pSortableColumn="compra_moneda">{{'mon_name' | translate}}&nbsp;<p-sortIcon field="compra_moneda" /></th>
-      <th rowspan="2" pSortableColumn="compra_subtotal">Subtotal&nbsp;<p-sortIcon field="compra_subtotal" /></th>
-      <th rowspan="2" pSortableColumn="compra_descuento">Descuento&nbsp;<p-sortIcon field="compra_descuento" /></th>
-      <th rowspan="2" pSortableColumn="compra_retenciones">Retenciones&nbsp;<p-sortIcon field="compra_retenciones" /></th>
-      <th rowspan="2" pSortableColumn="compra_traslados">Traslados&nbsp;<p-sortIcon field="compra_traslados" /></th>
-      <th rowspan="2" pSortableColumn="importe_total_compra">Total&nbsp;<p-sortIcon field="importe_total_compra" /></th>
-      <th colspan="16">Facturas (CFDI)</th>
-      <th colspan="3"><i class="fa-solid fa-dolly"></i>&nbsp;Orden de recepci&oacute;n</th>
-      <th colspan="3"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
+      <th rowspan="2" pResizableColumn pSortableColumn="aport_ssocial_folio">folio&nbsp;<p-sortIcon field="aport_ssocial_folio" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="aport_ssocial_fecha_contabilizacion">{{ 'fecha_cont' | translate }}&nbsp;<p-sortIcon field="aport_ssocial_fecha_contabilizacion"/></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="aport_ssocial_fecha_presentacion">Fecha de presentaci&oacute;n&nbsp;<p-sortIcon field="aport_ssocial_fecha_presentacion"/></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="aport_ssocial_registro_patronal_serie">Registro Patronal&nbsp;<p-sortIcon field="aport_ssocial_registro_patronal_serie" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="periodo_pago_seguros_imss">Per&iacute;odo que comprende el pago de seguros imss (Mes-Año)&nbsp;<p-sortIcon field="periodo_pago_seguros_imss"/></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="pago_rcv_infonavit">Bimestre que comprende el pago rcv e infonavit&nbsp;<p-sortIcon field="pago_rcv_infonavit"/></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="folio_sua">Folio sua&nbsp;<p-sortIcon field="folio_sua" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="clave_recepcion_archivo_pago">Clave de recepci&oacute;n de archivo de pago&nbsp;<p-sortIcon field="clave_recepcion_archivo_pago"/></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="propuesta_fecha_limite_pago">Fecha L&iacute;mite de Pago&nbsp;<p-sortIcon field="propuesta_fecha_limite_pago" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="linea_captura_sipare">Referencia de pago (L&iacute;nea de Captura SIPARE)&nbsp;<p-sortIcon field="linea_captura_sipare"/></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="propuesta_s_m_g_d_f">S.M.G.D.F&nbsp;<p-sortIcon field="propuesta_s_m_g_d_f" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="propuesta_fecha_salario_minimo_pago">Fecha SAL. MIN.&nbsp;<p-sortIcon field="propuesta_fecha_salario_minimo_pago" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="propuesta_valor_uma">Valor UMA&nbsp;<p-sortIcon field="propuesta_valor_uma" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="propuesta_num_de_cotizantes">No. de cotizantes&nbsp;<p-sortIcon field="propuesta_num_de_cotizantes" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="propuesta_num_dias_a_cotizar">No. de d&iacute;as a cotizar&nbsp;<p-sortIcon field="propuesta_num_dias_a_cotizar" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="propuesta_num_de_acreditados">No. de acreditados&nbsp;<p-sortIcon field="propuesta_num_de_acreditados" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="cuotas_patronales">Cuotas Patronales ($)&nbsp;<p-sortIcon field="cuotas_patronales" /></th>
+      <th rowspan="2" pResizableColumn pSortableColumn="cuotas_obreras">Cuotas Obreras ($)&nbsp;<p-sortIcon field="cuotas_obreras" /></th>
+      <th colspan="4"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
+      <th rowspan="2" pResizableColumn pSortableColumn="observaciones">{{ 'observ' | translate }}&nbsp;<p-sortIcon field="observaciones" /></th>
+      <th colspan="2">IMSS</th>
+      <th colspan="2">INFONAVIT</th>
     </tr>
     <tr>
-      <th pResizableColumn pSortableColumn="proveedor_folio">folio&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
-      <th pResizableColumn pSortableColumn="proveedor_nombre">{{'prov' | translate}}&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
-      <th pResizableColumn pSortableColumn="proveedor_nombre_comercial">{{'comercial_name' | translate}}&nbsp;<p-sortIcon field="proveedor_nombre" /></th>
-      <th pSortableColumn="compra_a_credito">Tipo&nbsp;<p-sortIcon field="compra_a_credito" /></th>
-      <th pSortableColumn="fecha_vencimiento">Fecha de vencimiento&nbsp;<p-sortIcon field="fecha_vencimiento" /></th>
-      <!--facturas CFDI-->
-      <th pSortableColumn="aplica_recepcion_facturas">Aplica recepci&oacute;n de facturas&nbsp;<p-sortIcon field="aplica_recepcion_facturas" /></th>
-      <th pSortableColumn="recibeFactura">recibi&oacute; Factura&nbsp;<p-sortIcon field="recibeFactura" /></th>
-      <th pSortableColumn="cfdi_comprobante_version">Versi&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_version" /></th>
-      <th pSortableColumn="cfdi_comprobante_serie">Serie&nbsp;<p-sortIcon field="cfdi_comprobante_serie" /></th>
-      <th pSortableColumn="cfdi_comprobante_folio">Folio&nbsp;<p-sortIcon field="cfdi_comprobante_folio" /></th>
-      <th pSortableColumn="cfdi_comprobante_fecha">Fecha&nbsp;<p-sortIcon field="cfdi_comprobante_fecha" /></th>
-      <th pSortableColumn="cfdi_comprobante_forma_de_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_forma_de_pago" /></th>
-      <th pSortableColumn="cfdi_comprobante_metodo_de_pago">{{'m_pago' | translate}}&nbsp;<p-sortIcon field="cfdi_comprobante_metodo_de_pago" /></th>
-      <th pSortableColumn="cfdi_comprobante_subtotal">Subtotal&nbsp;<p-sortIcon field="cfdi_comprobante_subtotal" /></th>
-      <th pSortableColumn="cfdi_comprobante_moneda">Moneda&nbsp;<p-sortIcon field="cfdi_comprobante_moneda" /></th>
-      <th pSortableColumn="cfdi_comprobante_tipo_de_cambio">Tipo de cambio&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_cambio" /></th>
-      <th pSortableColumn="cfdi_comprobante_total">Total&nbsp;<p-sortIcon field="cfdi_comprobante_total" /></th>
-      <th pSortableColumn="cfdi_comprobante_confirmacion">Confirmaci&oacute;n&nbsp;<p-sortIcon field="cfdi_comprobante_confirmacion" /></th>
-      <th pSortableColumn="cfdi_comprobante_tipo_de_comprobante">Tipo de comprobante&nbsp;<p-sortIcon field="cfdi_comprobante_tipo_de_comprobante" /></th>
-      <th pSortableColumn="cfdi_complementoFechaTimbrado">Fecha de timbrado&nbsp;<p-sortIcon field="cfdi_complementoFechaTimbrado" /></th>
-      <th pSortableColumn="cfdi_complementoUUID">UUID&nbsp;<p-sortIcon field="cfdi_complementoUUID" /></th>
-      <!--ordenes de recepción-->
-      <th pSortableColumn="total_articulos">articulos recibidos&nbsp;<p-sortIcon field="total_articulos" /></th>
-      <th pResizableColumn>lugar de recepci&oacute;n</th>
-      <th></th>
-      <!--ordenes de pago-->
-      <th pSortableColumn="folio_orden_pago">Orden de pago&nbsp;<p-sortIcon field="folio_orden_pago" /></th>
-      <th pResizableColumn>Pago realizado</th>
-      <th></th>
+      <th pResizableColumn pSortableColumn="cuotas_totales">Suma Total ($)&nbsp;<p-sortIcon field="cuotas_totales" /></th>
+      <th pResizableColumn pSortableColumn="nomi_imp_pago">pagado&nbsp;<p-sortIcon field="nomi_imp_pago" /></th>
+      <th pResizableColumn pSortableColumn="nomi_imp_saldo">Saldo&nbsp;<p-sortIcon field="nomi_imp_saldo" /></th>
+      <th pResizableColumn pSortableColumn="aport_ssocial_ord_pago_folio">Orden de pago&nbsp;<p-sortIcon field="aport_ssocial_ord_pago_folio" /></th>
+      <th rowspan="2"><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</th>
+      <th rowspan="2"><i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}</th>
+      <th rowspan="2"><i class="fa-solid fa-file-code"></i>&nbsp;{{'cfdi_xml_import' | translate}}</th>
+      <th rowspan="2"><i class="fa-solid fa-file-pdf"></i>&nbsp;{{'cfdi_pdf_import' | translate}}</th>
     </tr>
   </ng-template>
-  <ng-template #body let-cBuy>
+  <ng-template #body let-aport>
     <tr>
-      <td>{{cBuy.folio_compra}}</td>
-      <td>{{cBuy.fecha_contabilizacion}}</td>
-      <td>{{cBuy.proveedor_folio}}</td>
-      <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre}}</td>
-      <td class="name" style="text-transform: uppercase !important;">{{cBuy.proveedor_nombre_comercial}}</td>
-      <td>{{cBuy.compra_a_credito}}</td>
-      <td>{{cBuy.fecha_vencimiento}}</td>
-      <td>{{cBuy.compra_moneda}}</td>
-      <td class="td_importes">{{cBuy.compra_subtotal}}</td>
-      <td class="td_importes">{{cBuy.compra_descuento}}</td>
-      <td class="td_importes">{{cBuy.compra_retenciones}}</td>
-      <td class="td_importes">{{cBuy.compra_traslados}}</td>
-      <td class="td_importes">{{cBuy.importe_total_compra}}</td>
-      <!--facturas CFDI-->
-      <td>{{cBuy.aplica_recepcion_facturas}}</td>
-      <td>{{cBuy.recibeFactura === true ? 'Antes' : 'Despues'}}</td>
-      <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_version}}</td>
-      <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_serie}}</td>
-      <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_folio}}</td>
-      <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_fecha}}</td>
-      <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_forma_de_pago}}</td>
-      <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_metodo_de_pago}}</td>
-      <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_subtotal}}</td>
-      <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_moneda}}</td>
-      <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_tipo_de_cambio}}</td>
-      <td class="td_importes">{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_total}}</td>
-      <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_confirmacion}}</td>
-      <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_comprobante_tipo_de_comprobante}} </td>
-      <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_complementoFechaTimbrado}} </td>
-      <td>{{cBuy.aplica_recepcion_facturas == 'No' ? "N/A" : cBuy.cfdi_complementoUUID}}</td>
-      <!--ordenes de recepción-->
-      <td>{{cBuy.articulos_recibidos+" / "+cBuy.total_articulos}}</td>
-      <td>{{cBuy.lugarRecepcionTipo == 'N/A' ? cBuy.lugarRecepcionTipo : cBuy.lugarRecepcionTipo+" "+cBuy.lugarRecepcionDireccion}}</td>
-      <td>{{cBuy.existe_orden_recepcion ? 'Orden ' + cBuy.folio_orden_recepcion : ''}}</td>
-      <!--ordenes de pago-->
-      <td class="name">{{cBuy.folio_orden_pago == '---' ? '---' : cBuy.folio_orden_pago+" "+cBuy.fecha_contabilizacion_orden_pago}}</td>
-      <td class="name">{{cBuy.pagos_realizados_folio == '---' ? '---' : cBuy.pagos_realizados_folio+" "+cBuy.pagos_realizados_fecha_contabilizacion}}</td>
-      <td class="ultimo">{{cBuy.existe_orden_pago ? 'Orden ' + cBuy.folio_orden_pago : 'Generar orden'}}</td>
+      <td>{{ aport.aport_ssocial_folio }}</td>
+      <td class="name">{{ aport.aport_ssocial_fecha_contabilizacion | date: 'yyyy-MM-dd' }}</td>
+      <td class="name">{{ aport.aport_ssocial_fecha_presentacion | date: 'yyyy-MM-dd' }}</td>
+      <td class="name">{{ aport.aport_ssocial_registro_patronal_serie }}</td>
+      <td class="name">{{ aport.periodo_pago_seguros_imss }}</td>
+      <td class="name">{{ aport.pago_rcv_infonavit }}</td>
+      <td class="name">{{ aport.folio_sua }}</td>
+      <td class="name">{{ aport.clave_recepcion_archivo_pago }}</td>
+      <td class="name">{{ aport.propuesta_fecha_limite_pago | date: 'yyyy-MM-dd' }}</td>
+      <td class="name">{{ aport.linea_captura_sipare }}</td>
+      <td class="td_importes">{{ aport.propuesta_s_m_g_d_f }}</td>
+      <td class="name">{{ aport.propuesta_fecha_salario_minimo_pago | date: 'yyyy-MM-dd' }}</td>
+      <td class="td_importes">{{ aport.propuesta_valor_uma }}</td>
+      <td class="td_importes">{{ aport.propuesta_num_de_cotizantes }}</td>
+      <td class="td_importes">{{ aport.propuesta_num_dias_a_cotizar }}</td>
+      <td class="td_importes">{{ aport.propuesta_num_de_acreditados }}</td>
+      <td class="td_importes">{{ aport.cuotas_patronales }}</td>
+      <td class="td_importes">{{ aport.cuotas_obreras }}</td>
+      <td class="td_importes">{{ aport.cuotas_totales }}</td>
+      <td class="td_importes">{{ aport.aport_ssocial_pago }}</td>
+      <td class="td_importes">{{ aport.aport_ssocial_saldo }}</td>
+      <td>{{ aport.aport_ssocial_ord_pago_folio }}</td>
+      <td class="name">{{ aport.observaciones }}</td>
+      <!--imss-->
+      <td>{{ aport.aport_ssocial_factura_doc_xml }}</td>
+      <td>{{ aport.aport_ssocial_factura_doc_pdf }}</td>
+      <!--infonavit-->
+      <td>{{ aport.aport_infonavit_factura_doc_xml }}</td>
+      <td>{{ aport.aport_infonavit_factura_doc_pdf }}</td>
     </tr>
   </ng-template>
   <ng-template pTemplate="emptymessage">
     <tr>
-      <td colspan="35" class="text-center py-4">
+      <td colspan="27" class="text-center py-4">
         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
         <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
           {{'no_rows' | translate}}
@@ -125,10 +103,10 @@
   </ng-template>
 </p-table>
 @for (cancd of desglose_solicitud_cancelacion; track $index) {
-  @if (!cancd.cancel_soli_cancel_realizada && desglose_soli_cancel_imss) {
+  @if (!cancd.cancel_soli_cancel_realizada && permiso_ejecutar_cancelacion) {
     <p-divider />
     <div class="col-12 field_header">
-      <h6 class="title">confirmar cancelación</h6>
+      <h6 class="title">confirmar cancelaci&oacute;n</h6>
     </div>
     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
       <label class="activeInput">{{'fecha_cont' | translate}}</label>

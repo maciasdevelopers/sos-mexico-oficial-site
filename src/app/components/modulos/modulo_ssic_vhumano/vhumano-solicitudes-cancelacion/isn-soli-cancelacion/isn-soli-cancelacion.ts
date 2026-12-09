@@ -1,9 +1,7 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, output } from '@angular/core';
 import { VhumanoCancelacionesService } from '../../../../../servicios/ssic/vhumano-cancelaciones-service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -45,12 +43,12 @@ export class IsnSoliCancelacion {
   desglose_solicitud_cancel_isn: any = [];
   soli_cancel_isn_puede_realizar:boolean = false;
 
+  emitISNReporteCancelado = output<void>();
+
   constructor(
     private vhumCancelServ: VhumanoCancelacionesService,
     private validator: ValidatorServService,
-    private translate: TranslateService,
-    private sentinela: SentinelArkManager,
-    private relInterna: ComunicacionInternaService
+    private translate: TranslateService
   ) {
   }
 
@@ -128,7 +126,6 @@ export class IsnSoliCancelacion {
             if (response.status == 'success') {
               //this.lista_solicitudes_cancelacion();
               this.solicitud_de_cancelacion_isn(this.dataSoliCancelacionISN);
-              this.relInterna.mensajeSoliCancelVHUM("cancelacion_realizada");
               setTimeout(function () {
                 Swal.fire({
                   position: 'center',
@@ -138,6 +135,7 @@ export class IsnSoliCancelacion {
                   timer: 3000
                 })
               }, 1000);
+              this.emitISNReporteCancelado.emit();
             }
             if (response.status == 'error') {
               Swal.fire({

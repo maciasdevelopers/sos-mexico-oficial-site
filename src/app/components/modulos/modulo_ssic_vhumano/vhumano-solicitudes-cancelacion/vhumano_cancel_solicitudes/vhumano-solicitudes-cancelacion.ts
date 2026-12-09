@@ -1,16 +1,13 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
-import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { DescargaExcel } from '../../../../../servicios/descarga-excel';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { Usuarios } from '../../../../../modelos/Usuarios';
 import { VhumanoCancelacionesService } from '../../../../../servicios/ssic/vhumano-cancelaciones-service';
-import Swal from 'sweetalert2';
 import { Subject } from 'rxjs';
 
 @Component({
-  selector: 'app-vhumano-solicitudes-cancelacion',
+  selector: 'vhumano_cancelacion_solicitudes',
   standalone: false,
   templateUrl: './vhumano-solicitudes-cancelacion.html',
   styleUrls: [
@@ -51,9 +48,6 @@ export class VHumanoSolicitudesCancelacion implements OnInit, OnDestroy {
   private destruir$ = new Subject<void>();
 
   desglose_solicitud_cancelacion: any = [];
-  //windowSoliCancelacionNominaESPInfo:boolean = false;
-  //desglose_solicitud_cancel_nomina_especie: any = [];
-  //desglose_soli_cancel_nomina_especie:boolean = false;
   windowSoliCancelacionNominaEFInfo:boolean = false;
   windowSoliCancelacionAsimilados:boolean = false;
   windowSoliCancelacionISN:boolean = false;
@@ -62,9 +56,7 @@ export class VHumanoSolicitudesCancelacion implements OnInit, OnDestroy {
   constructor(
     private vhumCancelServ: VhumanoCancelacionesService,
     private validator: ValidatorServService,
-    private translate: TranslateService,
     private sentinela: SentinelArkManager,
-    private servXlsx: DescargaExcel,
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef
   ) {
@@ -74,6 +66,17 @@ export class VHumanoSolicitudesCancelacion implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.ver_solicitudes_cancelacion('hoy');
+  }
+  
+  alConfirmarCancelacion() {
+    // 1. Cierras las ventanas abiertas
+    this.windowSoliCancelacionNominaEFInfo = false;
+    this.windowSoliCancelacionAsimilados = false;
+    this.windowSoliCancelacionISN = false;
+    this.windowSoliCancelacionIMSS = false;
+  
+    // 2. Recargas la tabla manteniendo el filtro de fecha actual
+    this.lista_solicitudes_cancelacion();
   }
 
   getRespuestaOrdSeccionModule() {

@@ -15,6 +15,7 @@ export class clienteModelo{
     public curp:string,
     public sitio_web:string,
     public paistoken:string,
+    public listaPreciosVinculada:string,
     public tknRegimenFiscal:string,
     public cuenta_contable:string,
 		//contacto

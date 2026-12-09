@@ -150,9 +150,17 @@
 @for (cancd of desglose_solicitud_cancelacion; track $index) {
   @if (!cancd.cancel_soli_cancel_realizada) {
     <p-divider />
-    <div class="col-12 field_header">
-      <h6 class="title">confirmar cancelación</h6>
+    <div class="col-12 field_header" style="margin-top: 5px;margin-bottom: 15px;">
+      <h6 class="title">confirmar cancelaci&oacute;n</h6>
     </div>
+    <div class="col-12 form-check form-switch form-check-reverse switch_primario" style="justify-content: flex-start !important;">
+      <input class="form-check-input" type="checkbox" [(ngModel)]="cancd.aplicar_cancelacion_ordenes_de_pago">
+      <label class="form-check-label" for="flexSwitchCheckReverse">Aplicar cancelaci&oacute;n de &oacute;rdenes de pago</label>
+    </div>
+    <div class="col-12 form-check form-switch form-check-reverse switch_primario" style="justify-content: flex-start !important;">
+      <p>Si este bot&oacute;n no se ejecuta, la cancelaci&oacute;n de las &oacute;rdenes de pago vinculadas a este documento no ser&aacute;n liberadas para vincularlas a otros pagos.</p>
+    </div>
+    <p-divider />
     <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
       <label class="activeInput">{{'fecha_cont' | translate}}</label>
       <input class="validate datepicker" id="fechaContabilizacionPago" name="fechaContabilizacionCompra" type="date" (change)="confirmaCancelacionFechaCont($event.target,cancd.cancel_soli_token);">
@@ -166,7 +174,7 @@
         [ngClass]="cancd.f_contab_confirma_cancelacion == '' || cancd.comentarios_confirma_cancelacion == '' ? 'disabled' : ''"
         [attr.disabled]="cancd.f_contab_confirma_cancelacion == '' || cancd.comentarios_confirma_cancelacion == '' ? true : null"
         [attr.aria-disabled]="cancd.f_contab_confirma_cancelacion == '' || cancd.comentarios_confirma_cancelacion == '' ? true : null"
-        (click)="(cancd.f_contab_confirma_cancelacion != '' && cancd.comentarios_confirma_cancelacion != '') && confirmaCancelPago(cancd.cancel_soli_token,cancd.f_contab_confirma_cancelacion,cancd.comentarios_confirma_cancelacion);">
+        (click)="(cancd.f_contab_confirma_cancelacion != '' && cancd.comentarios_confirma_cancelacion != '') && confirmaCancelPago(cancd.cancel_soli_token,cancd.aplicar_cancelacion_ordenes_de_pago,cancd.f_contab_confirma_cancelacion,cancd.comentarios_confirma_cancelacion);">
         <i class="fa-solid fa-floppy-disk"
           style="height: 15px!important;line-height: 15px!important;width: 15px!important;font-size: small!important;"></i>&nbsp;{{'sav_cam' | translate}}
       </a>

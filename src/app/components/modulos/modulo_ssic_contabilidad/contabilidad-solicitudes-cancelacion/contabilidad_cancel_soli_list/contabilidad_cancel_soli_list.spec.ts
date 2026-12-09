@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ContabilidadSolicitudesCancelacion } from './contabilidad-solicitudes-cancelacion';
+import { ContabilidadSolicitudesCancelacion } from './contabilidad_cancel_soli_list';
 
 describe('ContabilidadSolicitudesCancelacion', () => {
   let component: ContabilidadSolicitudesCancelacion;

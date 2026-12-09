@@ -55,10 +55,15 @@ export class FNZSSoliCancelacionService {
     .pipe(catchError(this.handlerError));
   }
 
-  confirma_cancelacion_pago(cancel_soli_token:string,fecha_contabilizacion:string,comentarios_confirma_cancelacion:string):Observable<any>{
-    let json = JSON.stringify({"cancel_soli_token":cancel_soli_token,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
+  confirma_cancelacion_pago(cancel_soli_token:string,afectar_ordenes_pago:boolean,fecha_contabilizacion:string,comentarios_confirma_cancelacion:string):Observable<any>{
+    let json = JSON.stringify({
+      "cancel_soli_token":cancel_soli_token,
+      "afectar_ordenes_pago":afectar_ordenes_pago,
+      "fecha_contabilizacion":fecha_contabilizacion,
+      "comentarios_confirma_cancelacion":comentarios_confirma_cancelacion
+    });
     console.log(json);
-    let data = {"cancel_soli_token":cancel_soli_token,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
+    let data = {"cancel_soli_token":cancel_soli_token,"afectar_ordenes_pago":afectar_ordenes_pago,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
     return this.httpClient.post(this.url+'finanzas_orden_pago_confirmar_cancelacion_pago',data).pipe(
       catchError(this.handlerError)
     );
@@ -167,6 +172,22 @@ export class FNZSSoliCancelacionService {
     return this.httpClient.post(this.url+'finanzas_deudor_movimiento_confirmar_cancelacion',data).pipe(
       catchError(this.handlerError)
     );
+  }
+
+  //nominas
+  solicitud_cancelacion_pago_nomina(token_cancel_solip:string,token_pagos:string):Observable<any>{
+    let data = {"token_cancel_solip":token_cancel_solip,"token_pagos":token_pagos};
+    console.log(data);
+    return this.httpClient.post(this.url+'finanzas_orden_dispersion_nomina_pago_solicitud_cancelacion',data)
+    .pipe(catchError(this.handlerError));
+  }
+
+  confirmar_cancelacion_pago_nomina(cancel_soli_token:string,afectar_ordenes_pago:boolean,fecha_contabilizacion:string,comentarios_confirma_cancelacion:string):Observable<any>{
+    let json = JSON.stringify({"cancel_soli_token":cancel_soli_token,"afectar_ordenes_pago":afectar_ordenes_pago,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion});
+    console.log(json);
+    let data = {"cancel_soli_token":cancel_soli_token,"afectar_ordenes_pago":afectar_ordenes_pago,"fecha_contabilizacion":fecha_contabilizacion,"comentarios_confirma_cancelacion":comentarios_confirma_cancelacion};
+    return this.httpClient.post(this.url+'finanzas_orden_dispersion_nomina_pago_confirmar_cancelacion',data)
+    .pipe(catchError(this.handlerError));
   }
 
   handlerError(error: { error: { message: string; }; status: any; message: any; }){

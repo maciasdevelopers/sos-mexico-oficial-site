@@ -36,9 +36,6 @@
                 <a class="btn btn_extend" [ngClass]="indicador_cancel_soli == 'all_partidas' ? ' bg-indigo-600': ' bg-blue-600'" style="margin-right:5px!important;" (click)="ver_solicitudes_cancelacion('all_partidas');">
                   <i class="fa-solid fa-list-ul"></i>&nbsp;todos los registros
                 </a>
-                <a class="btn btn_extend bg-green-600 descarga_lista_excel" style="height: 25px !important;"><!-- (click)="descarga_excel_lgeneral();"-->
-                  <i class="fa-solid fa-file-excel" style="margin-left: 5px"></i>&nbsp;descargar
-                </a>
                 <p-iconfield iconPosition="left" class="ml-auto">
                   <p-inputicon><i class="pi pi-search"></i></p-inputicon>
                   <input pInputText type="text" (input)="tsoliCancelacion.filterGlobal($event.target.value, 'contains')" placeholder="{{'bus_car' | translate}}"/>
@@ -89,7 +86,10 @@
 
 <p-dialog header="Solicitud de cancelaci&oacute;n de nómina (Efectivo)" [(visible)]="windowSoliCancelacionNominaEFInfo" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (windowSoliCancelacionNominaEFInfo) {
-    <vhum_solicitud_cancelacion_nomina [SoliCancelacion]="desglose_solicitud_cancelacion"></vhum_solicitud_cancelacion_nomina>
+    <vhum_solicitud_cancelacion_nomina 
+      [SoliCancelacion]="desglose_solicitud_cancelacion"
+      (emitNominaCancelada)="alConfirmarCancelacion()"
+    ></vhum_solicitud_cancelacion_nomina>
   }
 </p-dialog>
 
@@ -204,7 +204,7 @@
     @if (!cancd.cancel_soli_cancel_realizada && desglose_soli_cancel_nomina_especie) {
       <p-divider />
       <div class="col-12 field_header">
-        <h6 class="title">confirmar cancelación</h6>
+        <h6 class="title">confirmar cancelaci&oacute;n</h6>
       </div>
       <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3 col-xxl-3 input-group">
         <label class="activeInput">{{'fecha_cont' | translate}}</label>
@@ -230,18 +230,27 @@
 
 <p-dialog header="Solicitud de cancelaci&oacute;n de asimilados" [(visible)]="windowSoliCancelacionAsimilados" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (windowSoliCancelacionAsimilados) {
-    <vhum_solicitud_cancelacion_asimilados [SoliCancelacion]="desglose_solicitud_cancelacion"></vhum_solicitud_cancelacion_asimilados>
+    <vhum_solicitud_cancelacion_asimilados 
+      [SoliCancelacion]="desglose_solicitud_cancelacion"
+      (emitAsimReporteCancelado)="alConfirmarCancelacion()"
+    ></vhum_solicitud_cancelacion_asimilados>
   }
 </p-dialog>
 
 <p-dialog header="Solicitud de cancelaci&oacute;n de impuestos sobre nómina" [(visible)]="windowSoliCancelacionISN" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (windowSoliCancelacionISN) {
-    <vhum_solicitud_cancelacion_isn [SoliCancelacion]="desglose_solicitud_cancelacion"></vhum_solicitud_cancelacion_isn>
+    <vhum_solicitud_cancelacion_isn
+      [SoliCancelacion]="desglose_solicitud_cancelacion"
+      (emitISNReporteCancelado)="alConfirmarCancelacion()"
+    ></vhum_solicitud_cancelacion_isn>
   }
 </p-dialog>
 
 <p-dialog header="Solicitud de cancelaci&oacute;n de aportaciones de seguridad social" [(visible)]="windowSoliCancelacionIMSS" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
   @if (windowSoliCancelacionIMSS) {
-    <vhum_solicitud_cancelacion_imss [SoliCancelacion]="desglose_solicitud_cancelacion"></vhum_solicitud_cancelacion_imss>
+    <vhum_solicitud_cancelacion_imss
+      [SoliCancelacion]="desglose_solicitud_cancelacion"
+      (emitApportReporteCancelado)="alConfirmarCancelacion()"
+    ></vhum_solicitud_cancelacion_imss>
   }
 </p-dialog>

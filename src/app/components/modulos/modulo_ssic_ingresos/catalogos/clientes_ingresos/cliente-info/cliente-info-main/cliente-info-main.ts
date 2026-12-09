@@ -1,22 +1,16 @@
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
-import { ServiciosService } from '../../../../../../../servicios/ssic/servicios.service';
-import { MonedasService } from '../../../../../../../servicios/monedas.service';
-import { FormaPagoService } from '../../../../../../../servicios/ssic/forma-pago.service';
-import { DomSanitizer } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { ClientesService } from '../../../../../../../servicios/ssic/clientes.service';
 import { ValidatorServService } from '../../../../../../../servicios/validator-serv.service';
 import { RegimenFiscalService } from '../../../../../../../servicios/regimen-fiscal.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { PaisService } from '../../../../../../../servicios/ssic/pais.service';
-import { DireccionesService } from '../../../../../../../servicios/ssic/direcciones.service';
 import { CountryISO } from 'ngx-material-intl-tel-input';
 import { PhoneNumberUtil, PhoneNumberFormat } from 'google-libphonenumber';
 import Swal from 'sweetalert2';
 import { InterfUmedida } from '../../../../../../../interfaces/interf-umedida';
 import { InterfPais } from '../../../../../../../interfaces/interf-pais';
-import numeral from 'numeral';
 import { MessageService } from 'primeng/api';
+import { ListaPreciosServiceService } from '../../../../../../../servicios/ssic/lista-precios-service.service';
 //<qrcode [qrdata]="'Tu cadena de datos'" [width]="256" [errorCorrectionLevel]="'M'"></qrcode> imports QRCodeComponent,
 
 @Component({
@@ -53,6 +47,7 @@ export class ClientesInfo implements OnInit{
   AllRegFisArray:any = [];
   PfAllRegFisArray:any = [];
   PmAllRegFisArray:any = [];
+  catalogo_listas_precios:any = [];
 
   prorrateo_moneda_opcion = null;
   arrayUmedida: InterfUmedida[] = [];
@@ -62,13 +57,10 @@ export class ClientesInfo implements OnInit{
   public imagenPerfilPdfFiscal:any;
   public imagenPerfilPdfEstCuenta:any;
 
-  
   public tokenInfoCliente:string = "";
   detalleClienteArray:any = [];
 
   //contacto
-
-
   separateDialCode = false;
   CountryISO = CountryISO.Mexico;
   preferredCountries: CountryISO[] = [CountryISO.Mexico, CountryISO.UnitedStates];
@@ -78,23 +70,23 @@ export class ClientesInfo implements OnInit{
   //creditos
   public decideaceptcredito:boolean = false; 
 
-
   public decideformacobroDetail:boolean = false;
   //public bool_valida_creditos:boolean = false;
 
   constructor(
     //private renderer: Renderer2,
-    private dirServ:DireccionesService,
     private translate:TranslateService,
     private _clientServ: ClientesService,
     private validator: ValidatorServService,
     private _regimen:RegimenFiscalService,
     private fb: FormBuilder,
+    private precServ:ListaPreciosServiceService,
     private cd: ChangeDetectorRef,
     private messageService: MessageService
   ) {
     this.formInsideData = this.fb.group({
       phone: ['', [Validators.required]],
+      lista_de_precios: null,
       regimen_fiscal: null,
       creditos_moneda: null,
       comienza_cobro: null
@@ -112,6 +104,20 @@ export class ClientesInfo implements OnInit{
     this.reg_fiscal_all();
     this.reg_fiscal_pf();
     this.reg_fiscal_pm();
+    this.catalogoListaPrecios();
+  }
+
+  catalogoListaPrecios(){
+    this.precServ.getCatalogoListaPrecios().subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.catalogo_listas_precios = response.price_list;
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 
   reg_fiscal_all(){
@@ -183,6 +189,7 @@ export class ClientesInfo implements OnInit{
             //this.imagenPerfilPdfEstCuenta = this.sanitizer.bypassSecurityTrustHtml(cli.forma_cobro_preferencial[0]['doc_estado_cuenta']);
 
             this.formInsideData.patchValue({
+              lista_de_precios: cli.lista_precios_token,
               regimen_fiscal: cli.regimen_fiscal_token,// prv.regimen_fiscal_descripcion
               creditos_moneda: cli.creditos_moneda_code,
               comienza_cobro: cli.creditos_comienza
@@ -248,6 +255,15 @@ export class ClientesInfo implements OnInit{
     validacion ? this.validator.correctoInputRow(event) : this.validator.errorInputRow(event);
   }
 
+  selectListaPrecios(lista_precios_id: any,clientInfo:any){
+    var selListaPrecios = document.getElementById("selListaPrecios");
+    const lprec = this.catalogo_listas_precios.find((row: any) => row.token_lista_precios === lista_precios_id);
+    clientInfo.lista_precios_token_edit = lprec.token_lista_precios;
+
+    const validacion = lista_precios_id != "" && typeof lprec !== 'undefined' && clientInfo.lista_precios_token_edit != clientInfo.lista_precios_token;
+    validacion ? this.validator.correctoSelectBrowser(selListaPrecios) : this.validator.errorSelectBrowser(selListaPrecios);
+  }
+
   changeRegimenFiscal(token_regimen_fiscal:any,clientInfo:any){
     var selRegimenFiscal = document.getElementById("selRegimenFiscal");
     const regfis = this.AllRegFisArray.find((row:any) => row.token_regimen_fiscal === token_regimen_fiscal);
@@ -264,6 +280,7 @@ export class ClientesInfo implements OnInit{
       (clientInfo.id_tax_back == '' || clientInfo.id_tax == clientInfo.id_tax_back) &&
       (clientInfo.nombre_comercial_edit == '' || clientInfo.nombre_comercial_edit == clientInfo.nombre_comercial) &&
       (clientInfo.sitio_web_edit == '' || clientInfo.sitio_web_edit == clientInfo.sitio_web) &&
+      (clientInfo.lista_precios_token_edit == '' || clientInfo.lista_precios_token_edit == clientInfo.lista_precios_token) &&
       (clientInfo.regimen_fiscal_token_edit == '' || clientInfo.regimen_fiscal_token_edit == clientInfo.regimen_fiscal_token)
     );
   }

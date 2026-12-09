@@ -1,10 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, output } from '@angular/core';
 import Swal from 'sweetalert2';
 import { VhumanoCancelacionesService } from '../../../../../servicios/ssic/vhumano-cancelaciones-service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import { nominaTotalesModelo } from '../../../../../modelos/nominas/nominaTotalesModelo';
 import numeral from 'numeral';
 
@@ -43,21 +41,21 @@ import numeral from 'numeral';
 })
 export class NominaSoliCancelacion implements OnInit{
   public dataSoliCancelacionNomina:any = [];
-  desglose_solicitud_cancelacion: any = [];
+  desglose_solicitud_cancelacion:any = [];
   cancelacion_nomina_habilitada:boolean = false;
-  solicitud_cancel_nomina_vinculada: any = [];
-  solicitud_cancel_nomina_desglose: any = [];
-  solicitud_cancel_nomina_ordenes_pago: any = [];
+  solicitud_cancel_nomina_vinculada:any = [];
+  solicitud_cancel_nomina_desglose:any = [];
+  solicitud_cancel_nomina_ordenes_pago:any = [];
   expandedCancelOrdenPago: { [s: string]: boolean } = {};
-  nomina_busqueda_filtro: any = [];
+  nomina_busqueda_filtro:any = [];
   public nomina_totales: nominaTotalesModelo;
+
+  emitNominaCancelada = output<void>();
 
   constructor(
     private vhumCancelServ: VhumanoCancelacionesService,
     private validator: ValidatorServService,
     private translate: TranslateService,
-    private sentinela: SentinelArkManager,
-    private relInterna: ComunicacionInternaService,
   ) {
     this.nomina_totales = new nominaTotalesModelo('0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00', '0.00');
   }
@@ -275,9 +273,7 @@ export class NominaSoliCancelacion implements OnInit{
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
-              //this.lista_solicitudes_cancelacion();
               this.solicitud_de_cancelacion_nomina(this.dataSoliCancelacionNomina);
-              this.relInterna.mensajeSoliCancelVHUM("cancelacion_realizada");
               setTimeout(function () {
                 Swal.fire({
                   position: 'center',
@@ -287,6 +283,7 @@ export class NominaSoliCancelacion implements OnInit{
                   timer: 3000
                 })
               }, 1000);
+              this.emitNominaCancelada.emit();
             }
             if (response.status == 'error') {
               Swal.fire({

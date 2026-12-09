@@ -1,8 +1,7 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, output } from '@angular/core';
 import { VhumanoCancelacionesService } from '../../../../../servicios/ssic/vhumano-cancelaciones-service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -41,14 +40,15 @@ import Swal from 'sweetalert2';
 export class AsimiladosSoliCancelacion implements OnInit{
   public dataSoliCancelacionAsimilados:any = [];
   desglose_solicitud_cancelacion:any = [];
-  desglose_soli_cancel_asimilados:boolean = false;
-  desglose_solicitud_cancel_asimilados: any = [];
+  perm_asim_ejecutar_cancelacion:boolean = false;
+  asimilados_documento_vinculado: any = [];
+
+  emitAsimReporteCancelado = output<void>();
 
   constructor(
     private vhumCancelServ: VhumanoCancelacionesService,
     private validator: ValidatorServService,
-    private translate: TranslateService,
-    private relInterna: ComunicacionInternaService
+    private translate: TranslateService
   ) {
   }
 
@@ -72,9 +72,9 @@ export class AsimiladosSoliCancelacion implements OnInit{
       response => {
         console.log(response)
         if (response.status == 'success') {
-          this.desglose_soli_cancel_asimilados = response.canceled_asimilados; 
-          this.desglose_solicitud_cancel_asimilados = response.data_asimilados;
-          console.log(this.desglose_solicitud_cancel_asimilados);
+          this.perm_asim_ejecutar_cancelacion = response.cancelacion_habilitada; 
+          this.asimilados_documento_vinculado = response.asim_reporte_vinculado;
+          console.log(this.asimilados_documento_vinculado);
         } else {
           let translate_response = this.translate.instant(response.message);
           Swal.fire({
@@ -125,7 +125,6 @@ export class AsimiladosSoliCancelacion implements OnInit{
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
               this.solicitud_de_cancelacion_asimilados(this.dataSoliCancelacionAsimilados);
-              this.relInterna.mensajeSoliCancelVHUM("cancelacion_realizada");
               setTimeout(function () {
                 Swal.fire({
                   position: 'center',
@@ -135,6 +134,7 @@ export class AsimiladosSoliCancelacion implements OnInit{
                   timer: 3000
                 })
               }, 1000);
+              this.emitAsimReporteCancelado.emit();
             }
             if (response.status == 'error') {
               Swal.fire({

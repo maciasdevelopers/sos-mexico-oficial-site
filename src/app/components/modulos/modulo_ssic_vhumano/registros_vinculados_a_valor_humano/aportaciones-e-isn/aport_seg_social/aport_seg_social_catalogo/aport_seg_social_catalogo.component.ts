@@ -1287,9 +1287,10 @@ export class AportacionesSeguridadSocialCatalogoComponent implements OnInit, OnD
 
   orden_pago_solicitar_cancelacion(lPay: any) {
     this.apport_window_cancelacion = true;
+    this.viewNewCancelacionForm = true;
     this.modelSoliCancelacion = new solicitudCancelacionModelo('','','','');
-    this.modelSoliCancelacion.documento_vinculado_token = lPay.token_ordenPago;
-    this.modelSoliCancelacion.documento_vinculado_folio = lPay.folio_ordenPago;
+    this.modelSoliCancelacion.documento_vinculado_token = lPay.aport_ssocial_token;
+    this.modelSoliCancelacion.documento_vinculado_folio = lPay.aport_ssocial_folio;
   }
 
   cancel_fecha_contabilizacion(event:any): void {

@@ -1,25 +1,19 @@
 import { ChangeDetectorRef, Component, OnInit, Renderer2, ViewChild, ViewEncapsulation } from "@angular/core";
 import { Usuarios } from "../../../../../../../modelos/Usuarios";
 import { global } from "../../../../../../../servicios/global_ssic";
-import { HttpCancelService } from "../../../../../../../servicios/ssic/http-cancel.service";
 import { ClientesService } from "../../../../../../../servicios/ssic/clientes.service";
 import { InterfPais } from "../../../../../../../interfaces/interf-pais";
 import { PaisService } from "../../../../../../../servicios/ssic/pais.service";
-import { DireccionesService } from "../../../../../../../servicios/ssic/direcciones.service";
 import { MonedasService } from "../../../../../../../servicios/monedas.service";
 import { InterfPagoForma } from "../../../../../../../interfaces/interf-pago-forma";
 import { FormaPagoService } from "../../../../../../../servicios/ssic/forma-pago.service";
 import { MetodoPagoServService } from "../../../../../../../servicios/ssic/metodo-pago-serv.service";
-import { InterfMetodoPago } from "../../../../../../../interfaces/interf-metodo-pago";
 import { ValidatorServService } from "../../../../../../../servicios/validator-serv.service";
-import { ServEncryptService } from "../../../../../../../servicios/ssic/serv-encrypt.service";
 import { TranslateService } from "@ngx-translate/core";
 import { clienteModelo } from "../../../../../../../modelos/clientes/clienteModelo";
 import { NgxFileDropEntry, FileSystemFileEntry, FileSystemDirectoryEntry } from "ngx-file-drop";
 import Swal from "sweetalert2";
-import { Router } from "@angular/router";
 import { DomSanitizer, SafeResourceUrl, SafeUrl } from "@angular/platform-browser";
-import numeral from 'numeral';
 import { Html5QrcodeScanner, Html5Qrcode } from "html5-qrcode";
 import { FormGroup, Validators, FormBuilder, NgForm } from '@angular/forms';
 import { CountryISO } from 'ngx-material-intl-tel-input';
@@ -28,6 +22,7 @@ import { ConfirmationService, MessageService } from "primeng/api";
 import { Popover } from 'primeng/popover';
 import { ComunicacionInternaService } from "../../../../../../../servicios/comunicacion-interna.service";
 import { contactoDatosModelo } from "../../../../../../../modelos/clientes/contactoDatosModelo";
+import { ListaPreciosServiceService } from "../../../../../../../servicios/ssic/lista-precios-service.service";
 
 @Component({
   selector: 'ingresos_registro_de_clientes_alta_extranjeros',
@@ -61,6 +56,7 @@ export class AltaClienteExtComponent implements OnInit {
   public modeloCliente: clienteModelo;
 
   // nuevo registro
+  catalogo_listas_precios:any = [];
   AllRegFisArray: any = [];
   PfAllRegFisArray: any = [];
   PmAllRegFisArray: any = [];
@@ -129,6 +125,7 @@ export class AltaClienteExtComponent implements OnInit {
     private sanitizer: DomSanitizer,
     private fb: FormBuilder,
     private confirmationService: ConfirmationService,
+    private precServ:ListaPreciosServiceService,
     private relInterna: ComunicacionInternaService,
     private cd: ChangeDetectorRef,
     private messageService: MessageService
@@ -139,7 +136,7 @@ export class AltaClienteExtComponent implements OnInit {
       //datos generales
       "nacional", "", "", "", "", "", "", "", "",
       //datos comerciales
-      "", "", "", "", "", "",
+      "", "", "", "", "", "", "",
       //contacto
       false, [],
       //informacion fiscal
@@ -182,6 +179,7 @@ export class AltaClienteExtComponent implements OnInit {
 
     this.listarPaises();
     this.listandoRegimenFiscal();
+    this.catalogoListaPrecios();
   }
 
   listarPaises() {
@@ -198,6 +196,19 @@ export class AltaClienteExtComponent implements OnInit {
         }
       },
       error => console.log(error)
+    );
+  }
+
+  catalogoListaPrecios(){
+    this.precServ.getCatalogoListaPrecios().subscribe(
+      response => {
+        if (response.status == 'success') {
+          this.catalogo_listas_precios = response.price_list;
+        }
+      },
+      error => {
+        console.log(error);
+      }
     );
   }
 
@@ -384,7 +395,7 @@ export class AltaClienteExtComponent implements OnInit {
       //datos generales
       "nacional", "", "", "", "", "", "", "", "",
       //datos comerciales
-      "", "", "", "", "", "",
+      "", "", "", "", "", "", "",
       //contacto
       false, [],
       //informacion fiscal
@@ -450,6 +461,15 @@ export class AltaClienteExtComponent implements OnInit {
     this.validateAllPersonales();
   }
 
+  selectListaPrecios(lista_precios_id: any) {
+    var selListaPrecios = document.getElementById("selListaPrecios");
+    const lprec = this.catalogo_listas_precios.find((row: any) => row.token_lista_precios === lista_precios_id);
+    const validacion = lista_precios_id != "" && typeof lprec !== 'undefined';
+    this.modeloCliente.listaPreciosVinculada = validacion ? lprec.token_lista_precios : '';
+    validacion ? this.validator.correctoSelectBrowser(selListaPrecios) : this.validator.errorSelectBrowser(selListaPrecios);
+    this.validateAllPersonales();
+  }
+
   changeRegimenFiscal(token_regimen_fiscal: any) {
     var selRegimenFiscal = document.getElementById("selRegimenFiscal");
     const regfis = this.AllRegFisArray.find((row: any) => row.token_regimen_fiscal === token_regimen_fiscal);
@@ -470,6 +490,7 @@ export class AltaClienteExtComponent implements OnInit {
     var txtComercial_name: any = document.getElementById("txtnomCom_regPF");
     var selPaisExtPF_reg: any = document.getElementById("selPaisExtPF_reg");
     var txtsitWebPF_reg: any = document.getElementById("txtsitWebPF_reg");
+    var selListaPrecios: any = document.getElementById("selListaPrecios");
     var selRegimenFiscal: any = document.getElementById("selRegimenFiscal");
     //var cuentaContableClient: any = document.getElementById("cuentaContableClient");
 
@@ -488,6 +509,11 @@ export class AltaClienteExtComponent implements OnInit {
 
     if (this.modeloCliente.sitio_web && !this.validator.filtroUrl("https://" + this.modeloCliente.sitio_web)) {
       this.validator.errorInputRow(txtsitWebPF_reg);
+      this.validatePersonales = false;
+    }
+
+    if (!this.modeloCliente.listaPreciosVinculada) {
+      this.validator.errorSelectBrowser(selListaPrecios);
       this.validatePersonales = false;
     }
 
@@ -1315,6 +1341,7 @@ export class AltaClienteExtComponent implements OnInit {
             this.modeloCliente.comercial_nombre,
             this.modeloCliente.paistoken,
             this.modeloCliente.sitio_web,
+            this.modeloCliente.listaPreciosVinculada,
             this.modeloCliente.tknRegimenFiscal,
 
             this.modeloCliente.decideinfocontacto,

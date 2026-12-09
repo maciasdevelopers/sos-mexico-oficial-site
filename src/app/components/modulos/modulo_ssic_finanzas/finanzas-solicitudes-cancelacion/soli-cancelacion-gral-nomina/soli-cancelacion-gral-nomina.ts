@@ -5,6 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
 import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import Swal from 'sweetalert2';
+import { FNZSSoliCancelacionService } from '../../../../../servicios/ssic/finanzas/fnzssoli-cancelacion-service';
 
 @Component({
   selector: 'fnzs_solicitud_cancelacion_gral_nomina',
@@ -44,7 +45,7 @@ export class SoliCancelacionGralNomina implements OnInit{
   desgloseSoliCancelacionDispersionPago: any = [];
 
   constructor(
-    private ordenDisper: NominaDispersionService,
+    private fnzsSoliCanServ: FNZSSoliCancelacionService,
     private validator: ValidatorServService,
     private translate: TranslateService,
     private sentinela: SentinelArkManager,
@@ -68,7 +69,7 @@ export class SoliCancelacionGralNomina implements OnInit{
     this.desglose_solicitud_cancelacion = [];
     this.desglose_solicitud_cancelacion.push(canc_soli);
 
-    this.ordenDisper.solicitud_cancelacion_pago_nomina(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
+    this.fnzsSoliCanServ.solicitud_cancelacion_pago_nomina(canc_soli.cancel_soli_token,canc_soli.doc_anterior_token).subscribe(
       response => {
         console.log(response)
         if (response.status == 'success') {
@@ -111,7 +112,7 @@ export class SoliCancelacionGralNomina implements OnInit{
     console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
   }
 
-  confirmaCancelPagoNomina(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
+  confirmaCancelPagoNomina(cancel_soli_token:string, afectar_ordenes_pago:boolean, f_contabilizacion:string, comentarios_confirma_cancelacion:string) {
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
       text: this.translate.instant("swal_update"),
@@ -123,7 +124,7 @@ export class SoliCancelacionGralNomina implements OnInit{
       cancelButtonColor: '#D32F2F',
     }).then((result) => {
       if (result.isConfirmed) {
-        this.ordenDisper.confirmar_cancelacion_pago_nomina(cancel_soli_token, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
+        this.fnzsSoliCanServ.confirmar_cancelacion_pago_nomina(cancel_soli_token, afectar_ordenes_pago, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {

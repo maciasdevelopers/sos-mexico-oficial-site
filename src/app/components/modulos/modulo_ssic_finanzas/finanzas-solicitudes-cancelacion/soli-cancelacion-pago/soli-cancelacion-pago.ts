@@ -110,7 +110,7 @@ export class SoliCancelacionPago implements OnInit{
     console.log("this.desglose_solicitud_cancelacion " + this.desglose_solicitud_cancelacion);
   }
 
-  confirmaCancelPago(cancel_soli_token: any, f_contabilizacion: any, comentarios_confirma_cancelacion: any) {
+  confirmaCancelPago(cancel_soli_token:string, afectar_ordenes_pago:boolean, f_contabilizacion:string, comentarios_confirma_cancelacion:string) {
     console.log(this.desglose_solicitud_cancel_pago);
     Swal.fire({
       title: this.translate.instant("swal_attenc"),
@@ -123,7 +123,7 @@ export class SoliCancelacionPago implements OnInit{
       cancelButtonColor: '#D32F2F',
     }).then((result) => {
       if (result.isConfirmed) {
-        this.fnzsSoliCanServ.confirma_cancelacion_pago(cancel_soli_token, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
+        this.fnzsSoliCanServ.confirma_cancelacion_pago(cancel_soli_token, afectar_ordenes_pago, f_contabilizacion, comentarios_confirma_cancelacion).subscribe(
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {

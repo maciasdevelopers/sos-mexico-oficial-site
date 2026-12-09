@@ -65,6 +65,24 @@
             <input class="validate" name="txtSitioWebPF" type="text" [attr.value]="clientInfo.sitio_web != '---' ? clientInfo.sitio_web : ''"
               (change)="changeSitioWeb($event.target, clientInfo);" id="txtsitWebPF_reg">
           </div>
+          
+          <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
+            <label for="selListaPrecios" class="active activeInput obligatorios">{{'list_prec' | translate}}{{" "+clientInfo.lista_precios_nombre+" "}}<span class="obligatorio">* Obligatorio</span></label>
+            <p-select [options]="catalogo_listas_precios" formControlName="lista_de_precios" id="selListaPrecios" name="selListaPrecios" optionLabel="lp_nombre" [filter]="true" filterBy="lp_nombre" optionValue="token_lista_precios" 
+              appendTo="body" [showClear]="true" [placeholder]="'opt_select' | translate" class="w-full md:w-56" (onChange)="selectListaPrecios($event.value,clientInfo);">
+              <ng-template #selectedItem let-selListPrec>
+                <div class="flex items-center gap-2">
+                  <div>{{selListPrec.lp_nombre}}</div>
+                </div>
+              </ng-template>
+              <ng-template let-precList #item>
+                <div class="flex items-center gap-2">
+                  <div>{{precList.lp_nombre}}</div>
+                </div>
+              </ng-template>
+            </p-select>
+          </div>
+
           <div class="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4 col-xxl-4 input-group">
             <label for="selRegimenFiscal" class="active activeInput obligatorios">R&eacute;gimen fiscal{{" "+clientInfo.regimen_fiscal_descripcion+" "}}<span class="obligatorio">* Obligatorio</span></label>
             @switch (clientInfo.subClasificacionSimple) {

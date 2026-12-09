@@ -70,15 +70,20 @@
       <th rowspan="2" pResizableColumn pSortableColumn="propuesta_num_de_acreditados">No. de acreditados&nbsp;<p-sortIcon field="propuesta_num_de_acreditados" /></th>
       <th rowspan="2" pResizableColumn pSortableColumn="cuotas_patronales">Cuotas Patronales ($)&nbsp;<p-sortIcon field="cuotas_patronales" /></th>
       <th rowspan="2" pResizableColumn pSortableColumn="cuotas_obreras">Cuotas Obreras ($)&nbsp;<p-sortIcon field="cuotas_obreras" /></th>
+      
       <th colspan="5"><i class="fa-solid fa-money-check"></i>&nbsp;Orden de pago</th>
+      
       <th rowspan="2" pResizableColumn pSortableColumn="observaciones">{{ 'observ' | translate }}&nbsp;<p-sortIcon field="observaciones" /></th>
+      
       <th colspan="3">IMSS</th>
       <th colspan="3">INFONAVIT</th>
+      
       <!--cancelacion cancel_buy-->
-      <th class="ultimo"></th>
-      <th pSortableColumn="pago_orden_cancel_fecha_cont">fecha de cancelaci&oacute;n&nbsp;<p-sortIcon field="pago_orden_cancel_fecha_cont" /></th>
-      <th pSortableColumn="pago_orden_cancel_user">cancela&nbsp;<p-sortIcon field="pago_orden_cancel_user" /></th>
-      <th pSortableColumn="pago_orden_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_orden_cancel_comentarios" /></th>
+      <th rowspan="2" class="ultimo"></th>
+      <th rowspan="2" pSortableColumn="pago_orden_cancel_fecha_cont">folio de cancelaci&oacute;n&nbsp;<p-sortIcon field="pago_orden_cancel_fecha_cont" /></th>
+      <th rowspan="2" pSortableColumn="pago_orden_cancel_fecha_cont">fecha de cancelaci&oacute;n&nbsp;<p-sortIcon field="pago_orden_cancel_fecha_cont" /></th>
+      <th rowspan="2" pSortableColumn="pago_orden_cancel_user">cancela&nbsp;<p-sortIcon field="pago_orden_cancel_user" /></th>
+      <th rowspan="2" pSortableColumn="pago_orden_cancel_comentarios">{{'observ' | translate}}&nbsp;<p-sortIcon field="pago_orden_cancel_comentarios" /></th>
       <th rowspan="2" class="ultimo"></th>
     </tr>
     <tr>
@@ -217,9 +222,9 @@
         </a>
       </td>
       <td class="ultimo">
-        @if (aport.op_cancel) {
+        @if (aport.aport_cancelada) {
           <a class="btn btn_extend bg-gray-700" disabled aria-disabled="true">
-            <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Orden de pago cancelada
+            <i class="fa-solid fa-clock-rotate-left"></i>&nbsp;Registro cancelado
           </a>
         } @else {
           <a class="btn btn_extend text-bg-danger rounded-3" (click)="orden_pago_solicitar_cancelacion(aport);">
@@ -227,9 +232,10 @@
           </a>
         }
       </td>
-      <td>{{aport.pago_orden_cancel_fecha_cont}}</td>
-      <td>{{aport.pago_orden_cancel_user}}</td>
-      <td>{{aport.pago_orden_cancel_comentarios}}</td>
+      <td class="name">{{aport.aport_cancelada_folio}}</td>
+      <td>{{aport.aport_cancelada_fecha_cont}}</td>
+      <td>{{aport.aport_cancelada_user}}</td>
+      <td>{{aport.aport_cancelada_comentarios}}</td>
       <td class="ultimo">
         <a class="btn btn_extend text-bg-danger rounded-3" [ngClass]="!aport.puede_eliminar ? 'disabled' : ''" [attr.disabled]="!aport.puede_eliminar ? true : null" 
           [attr.aria-disabled]="!aport.puede_eliminar ? true : null" (click)="aport.puede_eliminar && deleteAportacionSegSocial(aport.aport_ssocial_token)">
@@ -240,7 +246,7 @@
   </ng-template>
   <ng-template pTemplate="emptymessage">
     <tr>
-      <td colspan="32" class="text-center py-4">
+      <td colspan="37" class="text-center py-4">
         <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280"></i>
         <p class="mt-2" style="font-size: 1.2rem; color: #374151">
           {{ 'no_rows' | translate }}

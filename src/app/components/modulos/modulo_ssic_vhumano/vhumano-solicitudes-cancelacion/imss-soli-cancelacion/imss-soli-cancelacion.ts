@@ -1,9 +1,7 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, output } from '@angular/core';
 import { VhumanoCancelacionesService } from '../../../../../servicios/ssic/vhumano-cancelaciones-service';
 import { ValidatorServService } from '../../../../../servicios/validator-serv.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SentinelArkManager } from '../../../../../servicios/sentinel-ark-manager';
-import { ComunicacionInternaService } from '../../../../../servicios/comunicacion-interna.service';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -42,15 +40,15 @@ import Swal from 'sweetalert2';
 export class ImssSoliCancelacion implements OnInit{
   public dataSoliCancelacionIMSS:any = [];
   desglose_solicitud_cancelacion:any = [];
-  desglose_soli_cancel_imss:boolean = false;
+  permiso_ejecutar_cancelacion:boolean = false;
   desglose_solicitud_cancel_imss: any = [];
+
+  emitApportReporteCancelado = output<void>();
 
   constructor(
     private vhumCancelServ: VhumanoCancelacionesService,
     private validator: ValidatorServService,
-    private translate: TranslateService,
-    private sentinela: SentinelArkManager,
-    private relInterna: ComunicacionInternaService
+    private translate: TranslateService
   ) {
   }
 
@@ -74,9 +72,9 @@ export class ImssSoliCancelacion implements OnInit{
       response => {
         console.log(response)
         if (response.status == 'success') {
-          this.desglose_soli_cancel_imss = response.canceled_orden_pago; 
-          this.desglose_solicitud_cancel_imss = response.data_compras;
+          this.desglose_solicitud_cancel_imss = response.apport_vinculada;
           console.log(this.desglose_solicitud_cancel_imss);
+          this.permiso_ejecutar_cancelacion = response.cancelacion_habilitada; 
         } else {
           let translate_response = this.translate.instant(response.message);
           Swal.fire({
@@ -126,7 +124,6 @@ export class ImssSoliCancelacion implements OnInit{
           response => {
             let translate_response = this.translate.instant(response.message);
             if (response.status == 'success') {
-              this.relInterna.mensajeSoliCancelVHUM("cancelacion_realizada");
               this.solicitud_de_cancelacion_imss(this.dataSoliCancelacionIMSS);
               setTimeout(function () {
                 Swal.fire({
@@ -137,6 +134,7 @@ export class ImssSoliCancelacion implements OnInit{
                   timer: 3000
                 })
               }, 1000);
+              this.emitApportReporteCancelado.emit();
             }
             if (response.status == 'error') {
               Swal.fire({
