@@ -60,6 +60,7 @@
             <th pResizableColumn rowspan="2" pSortableColumn="forma_pago">{{'f_pago' | translate}}&nbsp;<p-sortIcon field="forma_pago" /></th>
             <th pResizableColumn rowspan="2" pSortableColumn="tipo_cambio">{{'mon_tipo_cambio' | translate}}&nbsp;<p-sortIcon field="tipo_cambio" /></th>
             <th pResizableColumn rowspan="2" pSortableColumn="cantidad_anticipo_format">{{'total_import' | translate}}&nbsp;<p-sortIcon field="cantidad_anticipo_format" /></th>
+            <th pResizableColumn rowspan="2" pSortableColumn="ant_autorizado">{{'yes_auth' | translate}}&nbsp;<p-sortIcon field="ant_autorizado" /></th>
             <th pResizableColumn rowspan="2" pSortableColumn="observaciones">{{'observ' | translate}}&nbsp;<p-sortIcon field="observaciones" /></th>
           </tr>
           <tr>
@@ -84,12 +85,19 @@
             <td>{{ant.anticipo_forma_pago}}</td>
             <td class="td_importes">{{ant.anticipo_tipo_cambio_format}}</td>
             <td class="td_importes">{{ant.anticipo_cantidad_anticipo_format}}</td>
+            <td class="name">
+              @if (ant.ant_autorizado) {
+                {{'yes' | translate}}
+              } @else {
+                No
+              }
+            </td>
             <td class="name">{{ant.anticipo_observaciones}}</td>
           </tr>
         </ng-template>
         <ng-template pTemplate="emptymessage">
           <tr>
-            <td colspan="10" class="text-center py-4">
+            <td colspan="11" class="text-center py-4">
               <i class="fa-solid fa-box-open" style="font-size: 2rem; color: #6b7280;"></i>
               <p class="mt-2" style="font-size: 1.2rem; color: #374151;">
                 {{'no_rows' | translate}}
